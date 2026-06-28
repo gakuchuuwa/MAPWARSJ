@@ -58,19 +58,19 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/panjun/chimei_fanchong.png": {
-            "scale": 0.94,
+            "scale": 1,
             "offsetX": 0,
             "offsetY": -30
         },
         "/assets/litang/dingxiang_d_lijing.png": {
-            "scale": 1.06,
+            "scale": 1.07,
             "offsetX": 3,
-            "offsetY": -23
+            "offsetY": -21
         },
         "/assets/litang/lingwu_guoziyi.png": {
-            "scale": 1.06,
+            "scale": 1.09,
             "offsetX": 11,
-            "offsetY": -1
+            "offsetY": -3
         },
         "/assets/wuzhou/wuzhou (5).png": {
             "scale": 1,
@@ -78,7 +78,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -6
         },
         "/assets/xianqin/shang_fuhao.png": {
-            "scale": 1.02,
+            "scale": 1.01,
             "offsetX": 0,
             "offsetY": -23
         },
@@ -93,7 +93,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -26
         },
         "/assets/litang/tang_lishimin.png": {
-            "scale": 1.12,
+            "scale": 1.1,
             "offsetX": 0,
             "offsetY": -11
         },
@@ -158,9 +158,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 34
         },
         "/assets/liuhan/yangshao_zhoubo.png": {
-            "scale": 1.18,
+            "scale": 1.22,
             "offsetX": 13,
-            "offsetY": -10
+            "offsetY": -9
         },
         "/assets/zhaosong/9ff5b235-5237-437a-8f96-112418dc8dc9.png": {
             "scale": 1.02,
@@ -238,14 +238,14 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 23
         },
         "/assets/zhaosong/song_zhaokuangyin.png": {
-            "scale": 1,
+            "scale": 0.9299999999999999,
             "offsetX": 0,
             "offsetY": -11
         },
         "/assets/xianqin/wei_wuqi.png": {
-            "scale": 1,
-            "offsetX": 3,
-            "offsetY": 25
+            "scale": 0.99,
+            "offsetX": 0,
+            "offsetY": 30
         },
         "/assets/wuzhou/6f42fa26-9e0f-4686-87bb-8f82556d4b80.png": {
             "scale": 0.96,
@@ -253,7 +253,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -29
         },
         "/assets/litang/heyuan_d_heichichangzhi.png": {
-            "scale": 1.04,
+            "scale": 1.05,
             "offsetX": 0,
             "offsetY": 0
         },
@@ -268,9 +268,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -32
         },
         "/assets/xianqin/chunshen_huangxie.png": {
-            "scale": 1.02,
+            "scale": 1,
             "offsetX": 0,
-            "offsetY": 8
+            "offsetY": 7
         },
         "/assets/JIANGNAN/e77548d8-eaf3-4324-807b-023a328e7711.png": {
             "scale": 0.88,
@@ -288,14 +288,14 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -12
         },
         "/assets/xianqin/wu_sunwu.png": {
-            "scale": 1.07,
+            "scale": 1.06,
             "offsetX": 0,
             "offsetY": -8
         },
         "/assets/LINGNAN/gouding_wubo.png": {
-            "scale": 1,
+            "scale": 0.97,
             "offsetX": 0,
-            "offsetY": 25
+            "offsetY": 19
         },
         "/assets/LINGNAN/_fallback_LINGNAN.png": {
             "scale": 0.94,
@@ -328,9 +328,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/liuhan/huaiyang_zhouyafu.png": {
-            "scale": 1,
+            "scale": 1.02,
             "offsetX": 12,
-            "offsetY": 19
+            "offsetY": 20
         },
         "/assets/daming/daming (5).png": {
             "scale": 1.04,
@@ -373,7 +373,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -22
         },
         "/assets/litang/qianzhou_lisheng.png": {
-            "scale": 1.04,
+            "scale": 1.05,
             "offsetX": 0,
             "offsetY": 1
         },
@@ -413,7 +413,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 7
         },
         "/assets/litang/juandu_peixingjian.png": {
-            "scale": 1.26,
+            "scale": 1.29,
             "offsetX": 0,
             "offsetY": 9
         },
@@ -443,9 +443,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 11
         },
         "/assets/CENTRAL/weihaiwei_sudingfang.png": {
-            "scale": 1.02,
+            "scale": 1,
             "offsetX": 12,
-            "offsetY": -6
+            "offsetY": -14
         },
         "/assets/NORTH/yang_aner_yanganer.png": {
             "scale": 1,
@@ -478,9 +478,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 18
         },
         "/assets/STEPPE/dada_ming_dayanhan.png": {
-            "scale": 1,
+            "scale": 0.8399999999999999,
             "offsetX": 13,
-            "offsetY": 44
+            "offsetY": -26
         },
         "/assets/CENTRAL/92102f92-195a-4120-addd-c2ce96ff27f1.png": {
             "scale": 1.04,
@@ -578,17 +578,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -32
         },
         "/assets/xianqin/jin_xianzhen.png": {
-            "scale": 1,
+            "scale": 0.8799999999999999,
             "offsetX": 0,
-            "offsetY": -49
+            "offsetY": -47
         },
         "/assets/liuhan/guangwu_xinwuxian.png": {
-            "scale": 0.98,
+            "scale": 0.8999999999999999,
             "offsetX": 22,
             "offsetY": 15
         },
         "/assets/DIANQIAN/luoyue_zhengce.png": {
-            "scale": 0.98,
+            "scale": 0.97,
             "offsetX": 0,
             "offsetY": -44
         },
@@ -603,7 +603,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -2
         },
         "/assets/xianqin/zhou_jifa.png": {
-            "scale": 1.2,
+            "scale": 1.21,
             "offsetX": 0,
             "offsetY": -5
         },
@@ -630,7 +630,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         "/assets/panjun/3112895c-8953-4834-bd6f-808bf18f51cd.png": {
             "scale": 1.02,
             "offsetX": 5,
-            "offsetY": 16
+            "offsetY": 20
         },
         "/assets/daming/huai_zhuyuanzhang.png": {
             "scale": 1.12,
@@ -658,9 +658,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 4
         },
         "/assets/STEPPE/tiele_qibiheli.png": {
-            "scale": 1.08,
+            "scale": 0.8399999999999999,
             "offsetX": 0,
-            "offsetY": -9
+            "offsetY": -12
         },
         "/assets/CENTRAL/yuan_cj_d_yuanshu_zn.png": {
             "scale": 1,
@@ -698,7 +698,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 14
         },
         "/assets/JIANGNAN/wuwu_d_lvmeng.png": {
-            "scale": 1,
+            "scale": 0.99,
             "offsetX": 0,
             "offsetY": -11
         },
@@ -728,9 +728,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 11
         },
         "/assets/NORTH/dizhou_wangyanzhang.png": {
-            "scale": 1,
+            "scale": 0.95,
             "offsetX": 15,
-            "offsetY": 3
+            "offsetY": 6
         },
         "/assets/JIANGNAN/chizhou_wumingche.png": {
             "scale": 1.04,
@@ -788,14 +788,14 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 19
         },
         "/assets/STEPPE/choros_tuohuan.png": {
-            "scale": 1.1,
+            "scale": 1.05,
             "offsetX": 0,
-            "offsetY": -1
+            "offsetY": 22
         },
         "/assets/liuhan/lulin_liuxiu.png": {
-            "scale": 1.02,
+            "scale": 1.06,
             "offsetX": 0,
-            "offsetY": -3
+            "offsetY": -7
         },
         "/assets/HEXI/ffe5bdee-035f-40bd-bcd1-3443fb18abcf.png": {
             "scale": 0.98,
@@ -803,7 +803,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -1
         },
         "/assets/zhaosong/yue_d_yuefei.png": {
-            "scale": 1.16,
+            "scale": 1.18,
             "offsetX": 4,
             "offsetY": -28
         },
@@ -858,9 +858,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -32
         },
         "/assets/WESTERN/anxi_guoxin.png": {
-            "scale": 0.92,
+            "scale": 1.1,
             "offsetX": 11,
-            "offsetY": -15
+            "offsetY": 1
         },
         "/assets/WESTERN/352cfbef-fdfc-48b5-95db-5d153aecf86c.png": {
             "scale": 1,
@@ -903,14 +903,14 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -12
         },
         "/assets/KOREA/chen3_chenwang.png": {
-            "scale": 1.04,
+            "scale": 0.99,
             "offsetX": 0,
-            "offsetY": -14
+            "offsetY": 5
         },
         "/assets/KOREA/baiji_jiebai.png": {
-            "scale": 1.12,
+            "scale": 0.99,
             "offsetX": 0,
-            "offsetY": -2
+            "offsetY": -5
         },
         "/assets/TIBET/ced868fb-1d60-44d4-8d8e-a5b67a8a1109.png": {
             "scale": 0.94,
@@ -1018,14 +1018,14 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 16
         },
         "/assets/STEPPE/borjigin_tuolei.png": {
-            "scale": 0.96,
+            "scale": 1.2400000000000002,
             "offsetX": 11,
-            "offsetY": 29
+            "offsetY": -14
         },
         "/assets/STEPPE/liao_d_yelvabaoji.png": {
-            "scale": 1.1,
+            "scale": 0.95,
             "offsetX": 12,
-            "offsetY": -10
+            "offsetY": -6
         },
         "/assets/JAPAN/edo_dechuangjiakang.png": {
             "scale": 0.94,
@@ -1058,7 +1058,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -10
         },
         "/assets/litang/cai_lisu.png": {
-            "scale": 1.22,
+            "scale": 1.14,
             "offsetX": 0,
             "offsetY": 6
         },
@@ -1073,9 +1073,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -36
         },
         "/assets/STEPPE/menggu_d_chengjisihan.png": {
-            "scale": 1,
+            "scale": 0.95,
             "offsetX": 0,
-            "offsetY": -43
+            "offsetY": -42
         },
         "/assets/WESTERN/chuyue_shatuonasu.png": {
             "scale": 1.01,
@@ -1103,7 +1103,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -11
         },
         "/assets/KOREA/gaogouli_yizhiwende.png": {
-            "scale": 1.24,
+            "scale": 1.17,
             "offsetX": -5,
             "offsetY": 0
         },
@@ -1138,7 +1138,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -7
         },
         "/assets/LINGNAN/muong_shencongyue.png": {
-            "scale": 0.92,
+            "scale": 0.91,
             "offsetX": 0,
             "offsetY": 5
         },
@@ -1158,9 +1158,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -12
         },
         "/assets/STEPPE/huige_gulipeiluo.png": {
-            "scale": 0.98,
+            "scale": 0.8999999999999999,
             "offsetX": 0,
-            "offsetY": -35
+            "offsetY": 2
         },
         "/assets/NORTHEAST/bohai_dazuorong.png": {
             "scale": 1.02,
@@ -1218,7 +1218,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -5
         },
         "/assets/TIBET/bailang_tangzeng.png": {
-            "scale": 1.08,
+            "scale": 1.09,
             "offsetX": 0,
             "offsetY": -22
         },
@@ -1258,12 +1258,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -24
         },
         "/assets/NORTHEAST/aola_menglielun.png": {
-            "scale": 1.18,
+            "scale": 0.8999999999999999,
             "offsetX": 0,
-            "offsetY": -18
+            "offsetY": 15
         },
         "/assets/NORTHEAST/dajin_wanyanaguda.png": {
-            "scale": 1,
+            "scale": 0.99,
             "offsetX": 0,
             "offsetY": 0
         },
@@ -1283,9 +1283,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 11
         },
         "/assets/JIANGNAN/wenzhou_zhangcong.png": {
-            "scale": 0.92,
+            "scale": 0.87,
             "offsetX": 0,
-            "offsetY": -7
+            "offsetY": -17
         },
         "/assets/JIANGNAN/gumie_liuyu.png": {
             "scale": 1,
@@ -1333,19 +1333,19 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 36
         },
         "/assets/NORTHEAST/eluoke_amuhar.png": {
-            "scale": 1.08,
+            "scale": 1,
             "offsetX": 0,
-            "offsetY": 11
+            "offsetY": -2
         },
         "/assets/NORTHEAST/jilimi_takuna.png": {
-            "scale": 1.02,
+            "scale": 0.8499999999999999,
             "offsetX": 8,
-            "offsetY": -39
+            "offsetY": -14
         },
         "/assets/zhaosong/huan_zhongshidao.png": {
-            "scale": 1.1,
+            "scale": 0.97,
             "offsetX": 14,
-            "offsetY": -9
+            "offsetY": -13
         },
         "/assets/CENTRAL_ASIA/seljuq_sangjiaer.png": {
             "scale": 0.8099999999999999,
@@ -1353,9 +1353,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -36
         },
         "/assets/xianqin/yue_goujian.png": {
-            "scale": 1.16,
-            "offsetX": 14,
-            "offsetY": 0
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": 1
         },
         "/assets/JIANGNAN/202606220310.png": {
             "scale": 1.18,
@@ -1403,14 +1403,14 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 4
         },
         "/assets/manqing/manzhou_nuerhachi.png": {
-            "scale": 1.12,
-            "offsetX": 9,
-            "offsetY": -53
+            "scale": 1.06,
+            "offsetX": 0,
+            "offsetY": -48
         },
         "/assets/manqing/aisin_d_huangtaiji.png": {
-            "scale": 1,
+            "scale": 1.09,
             "offsetX": 0,
-            "offsetY": -14
+            "offsetY": 1
         },
         "/assets/CENTRAL_ASIA/202606220324.png": {
             "scale": 1.18,
@@ -1483,7 +1483,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -35
         },
         "/assets/panjun/bailian_wangconger.png": {
-            "scale": 1.4,
+            "scale": 1.41,
             "offsetX": 0,
             "offsetY": 4
         },
@@ -1520,7 +1520,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         "/assets/WESTERN/keerkezi_manasi.png": {
             "scale": 1,
             "offsetX": 17,
-            "offsetY": 6
+            "offsetY": -20
         },
         "/assets/zhaosong/kang_liangshidu.png": {
             "scale": 1,
@@ -1563,9 +1563,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/liuhan/xijue_ganshouchang.png": {
-            "scale": 1.08,
+            "scale": 0.97,
             "offsetX": 12,
-            "offsetY": 20
+            "offsetY": -76
         },
         "/assets/BASHU/yangzhou_wangping.png": {
             "scale": 0.99,
@@ -1609,8 +1609,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         },
         "/assets/litang/zhongshan_yangaoging.png": {
             "scale": 1,
-            "offsetX": 0,
-            "offsetY": -15
+            "offsetX": 12,
+            "offsetY": -14
         },
         "/assets/JAPAN/c67e7a78-cfaf-451c-8592-40e971a2d329.png": {
             "scale": 1,
@@ -1635,7 +1635,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         "/assets/LINGNAN/guangping_ruanwenzhang.png": {
             "scale": 1,
             "offsetX": 0,
-            "offsetY": 0
+            "offsetY": 7
         },
         "/assets/BASHU/shu_liubei.png": {
             "scale": 1,
@@ -1703,7 +1703,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -10
         },
         "/assets/xianqin/ouyue_zouyao.png": {
-            "scale": 0.98,
+            "scale": 0.95,
             "offsetX": 0,
             "offsetY": 6
         },
@@ -1718,9 +1718,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -19
         },
         "/assets/zhaosong/kejia_wentianxiang.png": {
-            "scale": 1.06,
+            "scale": 0.98,
             "offsetX": 0,
-            "offsetY": -21
+            "offsetY": -4
         },
         "/assets/zhaosong/f4995d69-5f23-4dc0-952c-c291c1b577d7.png": {
             "scale": 1.06,
@@ -1748,12 +1748,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 24
         },
         "/assets/zhaosong/xiangzhou_lvwenhuan.png": {
-            "scale": 1.14,
+            "scale": 1.0599999999999998,
             "offsetX": 0,
-            "offsetY": 0
+            "offsetY": 6
         },
         "/assets/JIANGNAN/wuyue_qianliu.png": {
-            "scale": 0.94,
+            "scale": 0.8799999999999999,
             "offsetX": 9,
             "offsetY": -4
         },
@@ -1798,9 +1798,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/xianqin/zhao_lianpo.png": {
-            "scale": 1,
+            "scale": 0.96,
             "offsetX": 8,
-            "offsetY": 0
+            "offsetY": 5
         },
         "/assets/CENTRAL/wazhai_limi_wz.png": {
             "scale": 0.95,
@@ -1818,12 +1818,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 30
         },
         "/assets/WESTERN/yuchi_weichiyao.png": {
-            "scale": 1.02,
+            "scale": 0.99,
             "offsetX": 0,
             "offsetY": 11
         },
         "/assets/WESTERN/yumi_anguo.png": {
-            "scale": 1,
+            "scale": 0.96,
             "offsetX": 0,
             "offsetY": -23
         },
@@ -1858,7 +1858,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 3
         },
         "/assets/BASHU/wudu_zhangyi.png": {
-            "scale": 0.97,
+            "scale": 0.94,
             "offsetX": 0,
             "offsetY": -15
         },
@@ -1883,9 +1883,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 5
         },
         "/assets/HEXI/huizhou_yaodui.png": {
-            "scale": 1.09,
+            "scale": 1.2000000000000002,
             "offsetX": 0,
-            "offsetY": -25
+            "offsetY": 0
         },
         "/assets/liuhan/xiayang_d_dengyu.png": {
             "scale": 1.14,
@@ -1898,9 +1898,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -30
         },
         "/assets/xianqin/xichu_xiangyu.png": {
-            "scale": 1.02,
+            "scale": 0.99,
             "offsetX": 0,
-            "offsetY": 1
+            "offsetY": 5
         },
         "/assets/BASHU/wuxi_shamoke.png": {
             "scale": 1,
@@ -1928,7 +1928,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -18
         },
         "/assets/JIANGNAN/xiao_d_xiaomohe.png": {
-            "scale": 1.16,
+            "scale": 1.2,
             "offsetX": 12,
             "offsetY": 0
         },
@@ -1940,10 +1940,10 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         "/assets/BASHU/miaomin_shiliudeng.png": {
             "scale": 1.1,
             "offsetX": 0,
-            "offsetY": -51
+            "offsetY": -49
         },
         "/assets/STEPPE/tuoba_tuobagui.png": {
-            "scale": 1.1,
+            "scale": 1.03,
             "offsetX": -18,
             "offsetY": -28
         },
@@ -1968,7 +1968,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 7
         },
         "/assets/xianqin/qi_qihuangong.png": {
-            "scale": 0.96,
+            "scale": 0.9299999999999999,
             "offsetX": 0,
             "offsetY": -14
         },
@@ -1983,7 +1983,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 10
         },
         "/assets/KOREA/sheng_d_liyiqi.png": {
-            "scale": 1.06,
+            "scale": 1.03,
             "offsetX": -2,
             "offsetY": -3
         },
@@ -1993,7 +1993,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -16
         },
         "/assets/yingqin/xin_baiqi.png": {
-            "scale": 1.14,
+            "scale": 1.13,
             "offsetX": 0,
             "offsetY": 16
         },
@@ -2038,12 +2038,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 5
         },
         "/assets/BASHU/boren_ada.png": {
-            "scale": 1.05,
+            "scale": 1.09,
             "offsetX": 0,
             "offsetY": -3
         },
         "/assets/LINGNAN/dayue_chenguojun.png": {
-            "scale": 1.05,
+            "scale": 1.09,
             "offsetX": 0,
             "offsetY": -3
         },
@@ -2063,17 +2063,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 13
         },
         "/assets/BASHU/cong_puhu.png": {
-            "scale": 1.04,
+            "scale": 1.06,
             "offsetX": 0,
             "offsetY": -7
         },
         "/assets/LINGNAN/jingjiang_qushisi.png": {
-            "scale": 1.04,
+            "scale": 1.06,
             "offsetX": 0,
             "offsetY": -7
         },
         "/assets/panjun/__闲置__PANJUN_11.png": {
-            "scale": 1.04,
+            "scale": 1.06,
             "offsetX": 0,
             "offsetY": -7
         },
@@ -2088,14 +2088,14 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -18
         },
         "/assets/BASHU/daxi_ming_zhangxianzhong.png": {
-            "scale": 1.05,
+            "scale": 1.06,
             "offsetX": 0,
-            "offsetY": 15
+            "offsetY": 16
         },
         "/assets/LINGNAN/luodian_shexiang.png": {
-            "scale": 1.05,
+            "scale": 1.06,
             "offsetX": 0,
-            "offsetY": 15
+            "offsetY": 16
         },
         "/assets/LINGNAN/zangke_xielongyu.png": {
             "scale": 1.32,
@@ -2160,7 +2160,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         "/assets/NORTH/wangyan_wangyan_tx.png": {
             "scale": 1.1,
             "offsetX": 0,
-            "offsetY": -51
+            "offsetY": -49
         },
         "/assets/BASHU/qianhui_baiyanhu.png": {
             "scale": 0.98,
@@ -2263,7 +2263,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -36
         },
         "/assets/LINGNAN/闲置202606280332.png": {
-            "scale": 0.97,
+            "scale": 0.94,
             "offsetX": 0,
             "offsetY": -15
         },
@@ -2308,12 +2308,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 8
         },
         "/assets/BASHU/yong_lujili.png": {
-            "scale": 1.07,
+            "scale": 1.06,
             "offsetX": 0,
             "offsetY": -8
         },
         "/assets/LINGNAN/shixing_houandou.png": {
-            "scale": 1.07,
+            "scale": 1.06,
             "offsetX": 0,
             "offsetY": -8
         },
@@ -2330,20 +2330,20 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         "/assets/BASHU/zhuoshi_zhuowangsun.png": {
             "scale": 1,
             "offsetX": 0,
-            "offsetY": -32
+            "offsetY": -33
         },
         "/assets/LINGNAN/shengmiao_baoli_miao.png": {
             "scale": 1,
             "offsetX": 0,
-            "offsetY": -32
+            "offsetY": -33
         },
         "/assets/BASHU/zuo_d_wufu_zd.png": {
-            "scale": 1.2000000000000002,
+            "scale": 1.2100000000000002,
             "offsetX": 0,
             "offsetY": 42
         },
         "/assets/LINGNAN/xian_d_xianfuren.png": {
-            "scale": 1.2000000000000002,
+            "scale": 1.2100000000000002,
             "offsetX": 0,
             "offsetY": 42
         },
@@ -2358,24 +2358,24 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -4
         },
         "/assets/CENTRAL_ASIA/wuhu_dukake.png": {
-            "scale": 1,
+            "scale": 1.01,
             "offsetX": 0,
-            "offsetY": 1
+            "offsetY": 3
         },
         "/assets/WESTERN/wensu_guyi.png": {
-            "scale": 1,
+            "scale": 1.01,
             "offsetX": 0,
-            "offsetY": 1
+            "offsetY": 3
         },
         "/assets/CENTRAL_ASIA/xianhai_shamalike.png": {
-            "scale": 1.06,
+            "scale": 1.01,
             "offsetX": 0,
-            "offsetY": -35
+            "offsetY": 3
         },
         "/assets/WESTERN/weiwuer_yusubu.png": {
-            "scale": 1.06,
+            "scale": 1.01,
             "offsetX": 0,
-            "offsetY": -35
+            "offsetY": -34
         },
         "/assets/CENTRAL_ASIA/xisi_yakubusafaer.png": {
             "scale": 0.8099999999999998,
@@ -2438,17 +2438,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -14
         },
         "/assets/CENTRAL_ASIA/pangzha_halixingge.png": {
-            "scale": 1.05,
+            "scale": 1.04,
             "offsetX": 0,
             "offsetY": -34
         },
         "/assets/DIANQIAN/nanzhao_geluofeng.png": {
-            "scale": 1.05,
+            "scale": 1.04,
             "offsetX": 0,
             "offsetY": -34
         },
         "/assets/WESTERN/sai_gejiayun.png": {
-            "scale": 1.05,
+            "scale": 1.04,
             "offsetX": 0,
             "offsetY": -34
         },
@@ -2473,17 +2473,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 3
         },
         "/assets/CENTRAL_ASIA/loulan_suojie.png": {
-            "scale": 1.1800000000000002,
+            "scale": 1.1500000000000001,
             "offsetX": 0,
             "offsetY": 33
         },
         "/assets/DIANQIAN/ava_sijifa.png": {
-            "scale": 1.1800000000000002,
+            "scale": 1.1500000000000001,
             "offsetX": 0,
             "offsetY": 33
         },
         "/assets/WESTERN/tuoming_tuomin.png": {
-            "scale": 1.1800000000000002,
+            "scale": 1.1500000000000001,
             "offsetX": 0,
             "offsetY": 33
         },
@@ -2578,12 +2578,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 30
         },
         "/assets/CENTRAL_ASIA/huarazim_mohemo.png": {
-            "scale": 1.04,
+            "scale": 1.08,
             "offsetX": 0,
             "offsetY": -3
         },
         "/assets/WESTERN/tuerhute_wobaxi.png": {
-            "scale": 1.04,
+            "scale": 1.08,
             "offsetX": 0,
             "offsetY": -3
         },
@@ -2634,8 +2634,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         },
         "/assets/CENTRAL/202606280349.png": {
             "scale": 1,
-            "offsetX": 0,
-            "offsetY": -15
+            "offsetX": 12,
+            "offsetY": -14
         },
         "/assets/CENTRAL/huangfu_huangfusong.png": {
             "scale": 0.8599999999999999,
@@ -2803,14 +2803,14 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -48
         },
         "/assets/DIANQIAN/basha_d_daogengmeng.png": {
-            "scale": 0.98,
+            "scale": 0.97,
             "offsetX": 0,
-            "offsetY": -53
+            "offsetY": -48
         },
         "/assets/LINGNAN/202606282316.png": {
-            "scale": 0.98,
+            "scale": 0.97,
             "offsetX": 0,
-            "offsetY": -53
+            "offsetY": -48
         },
         "/assets/DIANQIAN/dian_duanjianwei.png": {
             "scale": 0.99,
@@ -2863,7 +2863,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -66
         },
         "/assets/LINGNAN/nongzhigao_huangshimi.png": {
-            "scale": 0.98,
+            "scale": 0.97,
             "offsetX": 0,
             "offsetY": -44
         },
@@ -2968,12 +2968,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -3
         },
         "/assets/HEXI/dai_d_tuobashiyijian.png": {
-            "scale": 0.95,
+            "scale": 0.8499999999999999,
             "offsetX": 0,
             "offsetY": 0
         },
         "/assets/STEPPE/yuwen_yuwentai.png": {
-            "scale": 0.95,
+            "scale": 0.8499999999999999,
             "offsetX": 0,
             "offsetY": 0
         },
@@ -2998,14 +2998,14 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -6
         },
         "/assets/HEXI/guiyi_caoyijin.png": {
-            "scale": 0.9199999999999999,
+            "scale": 0.8999999999999999,
             "offsetX": 0,
-            "offsetY": -34
+            "offsetY": -30
         },
         "/assets/STEPPE/chahar_lindanhan.png": {
-            "scale": 0.9199999999999999,
+            "scale": 0.8999999999999999,
             "offsetX": 0,
-            "offsetY": -34
+            "offsetY": -30
         },
         "/assets/HEXI/helian_helianbobo.png": {
             "scale": 1.03,
@@ -3038,12 +3038,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -15
         },
         "/assets/HEXI/woye_huangfugui.png": {
-            "scale": 0.95,
+            "scale": 0.9099999999999999,
             "offsetX": 0,
             "offsetY": -25
         },
         "/assets/WESTERN/shache_xian_suoche_wang.png": {
-            "scale": 0.95,
+            "scale": 0.9099999999999999,
             "offsetX": 0,
             "offsetY": -25
         },
@@ -3381,6 +3381,1761 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 5
+        },
+        "/assets/JIANGNAN/wan_liuyuan.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -22
+        },
+        "/assets/JIANGNAN/wan_lukang.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -29
+        },
+        "/assets/JIANGNAN/wang_s_wanghua.png": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": 12
+        },
+        "/assets/JIANGNAN/wenling_shilang.png": {
+            "scale": 0.95,
+            "offsetX": 0,
+            "offsetY": -11
+        },
+        "/assets/JIANGNAN/wuling_xiangdancheng.png": {
+            "scale": 1.1900000000000002,
+            "offsetX": 0,
+            "offsetY": 5
+        },
+        "/assets/JIANGNAN/xie_cj_d_xingfangde.png": {
+            "scale": 1.1,
+            "offsetX": 0,
+            "offsetY": -21
+        },
+        "/assets/JIANGNAN/xushouhui_zhaopusheng.png": {
+            "scale": 0.94,
+            "offsetX": 0,
+            "offsetY": -11
+        },
+        "/assets/JIANGNAN/yang_zhou_yangxingmi.png": {
+            "scale": 1.06,
+            "offsetX": 0,
+            "offsetY": 15
+        },
+        "/assets/JIANGNAN/yezongliu_yezongliu.png": {
+            "scale": 1.09,
+            "offsetX": 0,
+            "offsetY": 9
+        },
+        "/assets/JIANGNAN/ying_caojingzong.png": {
+            "scale": 0.8999999999999999,
+            "offsetX": 0,
+            "offsetY": -16
+        },
+        "/assets/JIANGNAN/yiyang_d_mengzongzheng.png": {
+            "scale": 0.8299999999999998,
+            "offsetX": 0,
+            "offsetY": -34
+        },
+        "/assets/KOREA/__闲置__KOREA_01.png": {
+            "scale": 1.2800000000000002,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/KOREA/__闲置__KOREA_02.png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": -22
+        },
+        "/assets/KOREA/chungju_d_quanli.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 19
+        },
+        "/assets/KOREA/danluo_jintongjing.png": {
+            "scale": 1.1800000000000002,
+            "offsetX": 0,
+            "offsetY": -43
+        },
+        "/assets/KOREA/donghui_nanlv.png": {
+            "scale": 0.95,
+            "offsetX": 0,
+            "offsetY": -25
+        },
+        "/assets/KOREA/gaya_jinshoulu.png": {
+            "scale": 0.9299999999999999,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/KOREA/goryeo_jiangganzan.png": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/KOREA/hui_bunaihou.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -25
+        },
+        "/assets/KOREA/jingcheng_d_yuyouzhao.png": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": -9
+        },
+        "/assets/KOREA/joseon_lichenggui.png": {
+            "scale": 1.1900000000000002,
+            "offsetX": 0,
+            "offsetY": 16
+        },
+        "/assets/KOREA/lelang_wangqi.png": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": -20
+        },
+        "/assets/KOREA/luzhou_zhangwenxiu.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": 10
+        },
+        "/assets/KOREA/naju_d_wangjian_kr.png": {
+            "scale": 1.08,
+            "offsetX": 0,
+            "offsetY": 17
+        },
+        "/assets/KOREA/sabeol_jinshimin.png": {
+            "scale": 0.8499999999999999,
+            "offsetX": 0,
+            "offsetY": -9
+        },
+        "/assets/KOREA/sambyeol_lishunchen.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/KOREA/ssangseong_cuiying.png": {
+            "scale": 0.99,
+            "offsetX": 0,
+            "offsetY": -29
+        },
+        "/assets/KOREA/ssangseong_lizichun.png": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/KOREA/woju_yinguan.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": 14
+        },
+        "/assets/KOREA/xingliao_dayanlin.png": {
+            "scale": 0.99,
+            "offsetX": 0,
+            "offsetY": -13
+        },
+        "/assets/KOREA/xuantu_yuangaisuwen.png": {
+            "scale": 0.96,
+            "offsetX": 0,
+            "offsetY": -57
+        },
+        "/assets/LINGNAN/buyi_d_weichaoyuan.png": {
+            "scale": 0.99,
+            "offsetX": 0,
+            "offsetY": -33
+        },
+        "/assets/LINGNAN/cen_d_cenmeng.png": {
+            "scale": 1.1500000000000001,
+            "offsetX": 0,
+            "offsetY": 14
+        },
+        "/assets/xianqin/mi_chu_chuzhuangwang.png": {
+            "scale": 1.1500000000000001,
+            "offsetX": 0,
+            "offsetY": 14
+        },
+        "/assets/LINGNAN/chen_chenbaxian.png": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": 24
+        },
+        "/assets/LINGNAN/daozhou_yangzaixing.png": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": 23
+        },
+        "/assets/xianqin/__闲置__xianqin_02.png": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": 23
+        },
+        "/assets/LINGNAN/dayu_wangshouren.png": {
+            "scale": 0.9299999999999999,
+            "offsetX": 1,
+            "offsetY": -6
+        },
+        "/assets/LINGNAN/dengmaoqi_dengmaoqi.png": {
+            "scale": 0.9199999999999999,
+            "offsetX": 0,
+            "offsetY": -19
+        },
+        "/assets/LINGNAN/dongzu_wumian.png": {
+            "scale": 1.1800000000000002,
+            "offsetX": 0,
+            "offsetY": -6
+        },
+        "/assets/panjun/__闲置__PANJUN_05.png": {
+            "scale": 1.1800000000000002,
+            "offsetX": 0,
+            "offsetY": -6
+        },
+        "/assets/LINGNAN/geng_gengjingzhong.png": {
+            "scale": 0.99,
+            "offsetX": 0,
+            "offsetY": -3
+        },
+        "/assets/LINGNAN/paiwan_alugu.png": {
+            "scale": 0.97,
+            "offsetX": 0,
+            "offsetY": 19
+        },
+        "/assets/LINGNAN/guangzhou_liuyin.png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": -13
+        },
+        "/assets/LINGNAN/jing_dingbuling.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": 8
+        },
+        "/assets/yingqin/baiyang_mengtian.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": 8
+        },
+        "/assets/LINGNAN/linyi_fanyangmai.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": -17
+        },
+        "/assets/LINGNAN/longwu_huangdaozhou.png": {
+            "scale": 0.9199999999999999,
+            "offsetX": 0,
+            "offsetY": 14
+        },
+        "/assets/panjun/__闲置__PANJUN_01.png": {
+            "scale": 0.9199999999999999,
+            "offsetX": 0,
+            "offsetY": 14
+        },
+        "/assets/LINGNAN/miao_qing_yangwanzhe.png": {
+            "scale": 1.1300000000000001,
+            "offsetX": 0,
+            "offsetY": 19
+        },
+        "/assets/xianqin/linhu_zhaowulingwang.png": {
+            "scale": 1.1300000000000001,
+            "offsetX": 0,
+            "offsetY": 19
+        },
+        "/assets/LINGNAN/nanyue_zhaotuo.png": {
+            "scale": 1.07,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/xianqin/shen_shenbo.png": {
+            "scale": 1.07,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/LINGNAN/panyao_panhu.png": {
+            "scale": 0.99,
+            "offsetX": 0,
+            "offsetY": 30
+        },
+        "/assets/LINGNAN/qian_songjingyang.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": 1
+        },
+        "/assets/LINGNAN/ryukyu_shangbazhi.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": -7
+        },
+        "/assets/LINGNAN/shaozhou_zhangzhensun.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": -6
+        },
+        "/assets/xianqin/yan_leyi.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": -6
+        },
+        "/assets/LINGNAN/taiping_shidakai.png": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": -17
+        },
+        "/assets/liuhan/guide_d_xiaohe.png": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": -17
+        },
+        "/assets/LINGNAN/xinjiang_maji.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 7
+        },
+        "/assets/LINGNAN/yingzhou_liulong_ying.png": {
+            "scale": 0.8799999999999999,
+            "offsetX": 0,
+            "offsetY": -21
+        },
+        "/assets/zhaosong/danyang_yuyunwen.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 7
+        },
+        "/assets/litang/__闲置__litang_01.png": {
+            "scale": 1.08,
+            "offsetX": 0,
+            "offsetY": 4
+        },
+        "/assets/litang/__闲置__litang_02.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -3
+        },
+        "/assets/litang/__闲置__litang_03.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": -10
+        },
+        "/assets/litang/__闲置__litang_05.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": -10
+        },
+        "/assets/litang/pingyuan_yanzhenqing.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -43
+        },
+        "/assets/liuhan/suzhou_huoqubing.png": {
+            "scale": 1.07,
+            "offsetX": 1,
+            "offsetY": -11
+        },
+        "/assets/liuhan/xianyu_hanxin.png": {
+            "scale": 1.1300000000000001,
+            "offsetX": 0,
+            "offsetY": -10
+        },
+        "/assets/liuhan/xiyuduhu_banchao.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -3
+        },
+        "/assets/liuhan/__闲置__liuhan_01.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": 17
+        },
+        "/assets/liuhan/__闲置__liuhan_02.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -31
+        },
+        "/assets/liuhan/__闲置__liuhan_03.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -24
+        },
+        "/assets/liuhan/__闲置__liuhan_04.png": {
+            "scale": 1.3000000000000003,
+            "offsetX": 0,
+            "offsetY": -74
+        },
+        "/assets/liuhan/__闲置__liuhan_05.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -47
+        },
+        "/assets/liuhan/__闲置__liuhan_06.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": -32
+        },
+        "/assets/liuhan/dixiang_wangmang.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 6
+        },
+        "/assets/liuhan/quli_chentang.png": {
+            "scale": 1.1500000000000001,
+            "offsetX": 0,
+            "offsetY": -26
+        },
+        "/assets/liuhan/shuofang_weiqing.png": {
+            "scale": 1.05,
+            "offsetX": 0,
+            "offsetY": -10
+        },
+        "/assets/manqing/qinghai_yuezhongqi.png": {
+            "scale": 0.94,
+            "offsetX": 0,
+            "offsetY": -13
+        },
+        "/assets/manqing/__闲置__manqing_01.png": {
+            "scale": 0.8999999999999999,
+            "offsetX": 0,
+            "offsetY": 15
+        },
+        "/assets/manqing/__闲置__manqing_02.png": {
+            "scale": 0.96,
+            "offsetX": 0,
+            "offsetY": 20
+        },
+        "/assets/NORTHEAST/yizhou_wanyanloushi.png": {
+            "scale": 0.96,
+            "offsetX": 0,
+            "offsetY": 20
+        },
+        "/assets/manqing/__闲置__manqing_03.png": {
+            "scale": 1.11,
+            "offsetX": 0,
+            "offsetY": 23
+        },
+        "/assets/NORTHEAST/huimo_gaoyanshou.png": {
+            "scale": 1.11,
+            "offsetX": 0,
+            "offsetY": 23
+        },
+        "/assets/manqing/__闲置__manqing_04.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -2
+        },
+        "/assets/manqing/__闲置__manqing_05.png": {
+            "scale": 1.1600000000000001,
+            "offsetX": 0,
+            "offsetY": -30
+        },
+        "/assets/NORTHEAST/wula_buzhantai.png": {
+            "scale": 1.1600000000000001,
+            "offsetX": 0,
+            "offsetY": -30
+        },
+        "/assets/manqing/__闲置__manqing_06.png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": -27
+        },
+        "/assets/manqing/__闲置__manqing_07.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -3
+        },
+        "/assets/NORTHEAST/wuji_yilizhi.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -3
+        },
+        "/assets/NORTH/liangshidu_longjia.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": -16
+        },
+        "/assets/NORTH/liwang_liguangbi.png": {
+            "scale": 1.09,
+            "offsetX": 0,
+            "offsetY": -44
+        },
+        "/assets/NORTH/loufan_xuerengui.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -18
+        },
+        "/assets/NORTH/pinghai_laihuer.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/NORTH/qingyuan_bd_zhoudewei.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -11
+        },
+        "/assets/NORTH/shanrong_tianchou.png": {
+            "scale": 1.08,
+            "offsetX": 0,
+            "offsetY": -21
+        },
+        "/assets/NORTH/you_wangba.png": {
+            "scale": 1.1700000000000002,
+            "offsetX": 0,
+            "offsetY": 12
+        },
+        "/assets/NORTH/guzhu_tianyu.png": {
+            "scale": 1.1700000000000002,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/NORTH/jianzhou_nvzhen_limanzhu.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -14
+        },
+        "/assets/NORTHEAST/haixi_nvzhen_baiyindali.png": {
+            "scale": 1.09,
+            "offsetX": 0,
+            "offsetY": 14
+        },
+        "/assets/NORTHEAST/heishui_nishuli.png": {
+            "scale": 0.95,
+            "offsetX": 0,
+            "offsetY": -22
+        },
+        "/assets/NORTHEAST/hezhe_sharhuda.png": {
+            "scale": 1.08,
+            "offsetX": 0,
+            "offsetY": -5
+        },
+        "/assets/NORTHEAST/houliao_yelvliuge.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": 13
+        },
+        "/assets/NORTHEAST/jilin_fujun.png": {
+            "scale": 1.1300000000000001,
+            "offsetX": 0,
+            "offsetY": -18
+        },
+        "/assets/NORTHEAST/jilizhou_chengmingzhen.png": {
+            "scale": 0.8599999999999999,
+            "offsetX": 0,
+            "offsetY": -62
+        },
+        "/assets/NORTHEAST/jurchen_wanyanzongbi.png": {
+            "scale": 0.94,
+            "offsetX": 0,
+            "offsetY": 12
+        },
+        "/assets/NORTHEAST/keerqin_aoba.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -10
+        },
+        "/assets/NORTHEAST/kuye_kuye_qiuzhang.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -8
+        },
+        "/assets/NORTHEAST/manzhou_nuerhachi.png": {
+            "scale": 1.06,
+            "offsetX": 0,
+            "offsetY": -48
+        },
+        "/assets/NORTHEAST/mao_wenlong_maowenlong.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 35
+        },
+        "/assets/NORTHEAST/maomingan_gentemuer.png": {
+            "scale": 0.97,
+            "offsetX": 0,
+            "offsetY": 21
+        },
+        "/assets/NORTHEAST/mohe_wanyanzonghan.png": {
+            "scale": 1.08,
+            "offsetX": 0,
+            "offsetY": 21
+        },
+        "/assets/NORTHEAST/nanai_zhahaluo.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -3
+        },
+        "/assets/NORTHEAST/nifuhe_barhudai.png": {
+            "scale": 0.8599999999999999,
+            "offsetX": 0,
+            "offsetY": 21
+        },
+        "/assets/NORTHEAST/nuergan_kangwang.png": {
+            "scale": 1.1300000000000001,
+            "offsetX": 0,
+            "offsetY": 9
+        },
+        "/assets/NORTHEAST/qing_wanyanchenheshang.png": {
+            "scale": 1.1,
+            "offsetX": 0,
+            "offsetY": -9
+        },
+        "/assets/NORTHEAST/suolun_bomuboguoer.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -8
+        },
+        "/assets/NORTHEAST/sushen_tudiji.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 28
+        },
+        "/assets/NORTHEAST/wuliangha_zhelemei.png": {
+            "scale": 1.11,
+            "offsetX": 0,
+            "offsetY": 8
+        },
+        "/assets/NORTHEAST/wure_wuzhaodu.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -38
+        },
+        "/assets/NORTHEAST/xiongding_murongyong.png": {
+            "scale": 1.3700000000000003,
+            "offsetX": 0,
+            "offsetY": -7
+        },
+        "/assets/NORTHEAST/yehe_jintaiji.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": -14
+        },
+        "/assets/NORTHEAST/yeren_nvzhen_boke.png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": 3
+        },
+        "/assets/NORTHEAST/yilou_naoya.png": {
+            "scale": 1.09,
+            "offsetX": 0,
+            "offsetY": 18
+        },
+        "/assets/NORTHEAST/yingzhou_ying_d_muronghuang.png": {
+            "scale": 0.9299999999999999,
+            "offsetX": 0,
+            "offsetY": -9
+        },
+        "/assets/NORTHEAST/__闲置__NORTHEAST_02.png": {
+            "scale": 0.8799999999999999,
+            "offsetX": 0,
+            "offsetY": 5
+        },
+        "/assets/STEPPE/xibo_d_zakulan.png": {
+            "scale": 0.8799999999999999,
+            "offsetX": 0,
+            "offsetY": 5
+        },
+        "/assets/TIBET/nvguo_mojie.png": {
+            "scale": 0.8799999999999999,
+            "offsetX": 0,
+            "offsetY": 5
+        },
+        "/assets/WESTERN/saman_yisimayi.png": {
+            "scale": 0.8799999999999999,
+            "offsetX": 0,
+            "offsetY": 5
+        },
+        "/assets/NORTHEAST/dawoer_baldaqi.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 27
+        },
+        "/assets/NORTHEAST/dongdan_yelvbei.png": {
+            "scale": 0.95,
+            "offsetX": 0,
+            "offsetY": -39
+        },
+        "/assets/NORTHEAST/dongping_langtan.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 15
+        },
+        "/assets/NORTHEAST/dongxia_puxianwannu.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -14
+        },
+        "/assets/NORTHEAST/ewenki_bombogor.png": {
+            "scale": 0.96,
+            "offsetX": 0,
+            "offsetY": -16
+        },
+        "/assets/NORTHEAST/feiyaka_cemutehe.png": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": 12
+        },
+        "/assets/panjun/__闲置__PANJUN_13.png": {
+            "scale": 0.8799999999999999,
+            "offsetX": 0,
+            "offsetY": -14
+        },
+        "/assets/panjun/jibei_xuxuan_cm.png": {
+            "scale": 0.8799999999999999,
+            "offsetX": 0,
+            "offsetY": -14
+        },
+        "/assets/panjun/__闲置__PANJUN_14.png": {
+            "scale": 0.94,
+            "offsetX": 0,
+            "offsetY": 19
+        },
+        "/assets/panjun/__闲置__PANJUN_15.png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": -29
+        },
+        "/assets/panjun/__闲置__PANJUN_17.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -19
+        },
+        "/assets/panjun/__闲置__PANJUN_16.png": {
+            "scale": 1.08,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/panjun/__闲置__PANJUN_18.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -6
+        },
+        "/assets/panjun/__闲置__PANJUN_19.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -30
+        },
+        "/assets/panjun/__闲置__PANJUN_03.png": {
+            "scale": 1,
+            "offsetX": 5,
+            "offsetY": 20
+        },
+        "/assets/panjun/baibo_guotai_bb.png": {
+            "scale": 1,
+            "offsetX": 5,
+            "offsetY": 20
+        },
+        "/assets/panjun/dashun_lizicheng.png": {
+            "scale": 0.9299999999999999,
+            "offsetX": 0,
+            "offsetY": -18
+        },
+        "/assets/panjun/__闲置__PANJUN_02.png": {
+            "scale": 1.1700000000000002,
+            "offsetX": 0,
+            "offsetY": -18
+        },
+        "/assets/panjun/__闲置__PANJUN_04.png": {
+            "scale": 0.97,
+            "offsetX": 0,
+            "offsetY": -38
+        },
+        "/assets/panjun/__闲置__PANJUN_06.png": {
+            "scale": 0.99,
+            "offsetX": 0,
+            "offsetY": -25
+        },
+        "/assets/WESTERN/__闲置__WESTERN_01.png": {
+            "scale": 0.99,
+            "offsetX": 0,
+            "offsetY": -25
+        },
+        "/assets/panjun/__闲置__PANJUN_07.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 11
+        },
+        "/assets/panjun/__闲置__PANJUN_08.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -24
+        },
+        "/assets/panjun/__闲置__PANJUN_09.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/panjun/__闲置__PANJUN_10.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": 33
+        },
+        "/assets/panjun/__闲置__PANJUN_12.png": {
+            "scale": 0.99,
+            "offsetX": 0,
+            "offsetY": 33
+        },
+        "/assets/pugan/__闲置__pugan_05.png": {
+            "scale": 1.07,
+            "offsetX": 0,
+            "offsetY": -49
+        },
+        "/assets/NORTHEAST/xianbei_tuobamao.png": {
+            "scale": 0.8799999999999999,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/STEPPE/__闲置__STEPPE_01.png": {
+            "scale": 0.8799999999999999,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/TIBET/gar_kham_dengbazeren.png": {
+            "scale": 0.8799999999999999,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/WESTERN/qiemo_anmoshenpan.png": {
+            "scale": 0.8799999999999999,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/STEPPE/ashina_ashinayandu.png": {
+            "scale": 0.9099999999999999,
+            "offsetX": 0,
+            "offsetY": -26
+        },
+        "/assets/STEPPE/b45b886b-2bd2-490c-b637-2be609461f8e.png": {
+            "scale": 1.2000000000000002,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/TIBET/xianlingqiang_dianling.png": {
+            "scale": 1.2000000000000002,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/STEPPE/baidi_baidibushuai.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": -5
+        },
+        "/assets/STEPPE/bayegu_qulishi.png": {
+            "scale": 0.95,
+            "offsetX": 0,
+            "offsetY": -26
+        },
+        "/assets/TIBET/gling_lingesar.png": {
+            "scale": 0.95,
+            "offsetX": 0,
+            "offsetY": -26
+        },
+        "/assets/STEPPE/bulat_boduanchaer.png": {
+            "scale": 1.3400000000000003,
+            "offsetX": 0,
+            "offsetY": -9
+        },
+        "/assets/TIBET/xiaobolu_meijinmang.png": {
+            "scale": 1.3400000000000003,
+            "offsetX": 0,
+            "offsetY": -9
+        },
+        "/assets/STEPPE/buriat_tumenjiergale.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -9
+        },
+        "/assets/STEPPE/chechen_chechenhanshuolei.png": {
+            "scale": 0.8999999999999999,
+            "offsetX": 0,
+            "offsetY": 13
+        },
+        "/assets/TIBET/lopi_abo.png": {
+            "scale": 0.8999999999999999,
+            "offsetX": 0,
+            "offsetY": 13
+        },
+        "/assets/STEPPE/chenli_d_wutang.png": {
+            "scale": 1.1300000000000001,
+            "offsetX": 0,
+            "offsetY": -22
+        },
+        "/assets/STEPPE/dingling_dinglingwang.png": {
+            "scale": 1.2200000000000002,
+            "offsetX": 0,
+            "offsetY": -7
+        },
+        "/assets/STEPPE/donghu_tuiyin.png": {
+            "scale": 0.9199999999999999,
+            "offsetX": 0,
+            "offsetY": 1
+        },
+        "/assets/STEPPE/duolu_ashinahelu.png": {
+            "scale": 0.8699999999999999,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/TIBET/tsangpa_pengcuonanjie.png": {
+            "scale": 0.8699999999999999,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/STEPPE/gaoche_afuzhiluo.png": {
+            "scale": 0.9099999999999999,
+            "offsetX": 0,
+            "offsetY": -32
+        },
+        "/assets/TIBET/gaoliang_fengang.png": {
+            "scale": 0.9099999999999999,
+            "offsetX": 0,
+            "offsetY": -32
+        },
+        "/assets/STEPPE/geluolu_chisipijia.png": {
+            "scale": 1.1600000000000001,
+            "offsetX": 0,
+            "offsetY": 15
+        },
+        "/assets/TIBET/golog_wandezhaxi.png": {
+            "scale": 1.1600000000000001,
+            "offsetX": 0,
+            "offsetY": 15
+        },
+        "/assets/STEPPE/heisha_d_houlilu.png": {
+            "scale": 0.9099999999999999,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/TIBET/lang_clan_jiangqujianzan.png": {
+            "scale": 0.9099999999999999,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/STEPPE/hongirad_dexuechan.png": {
+            "scale": 0.8999999999999999,
+            "offsetX": 0,
+            "offsetY": 26
+        },
+        "/assets/STEPPE/huihu_dongmohedagan.png": {
+            "scale": 0.8899999999999999,
+            "offsetX": 0,
+            "offsetY": -7
+        },
+        "/assets/STEPPE/huyan_huyanwang.png": {
+            "scale": 1.11,
+            "offsetX": 0,
+            "offsetY": -28
+        },
+        "/assets/STEPPE/jalair_muhuali.png": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": -21
+        },
+        "/assets/TIBET/ali_gandancaiwang.png": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": -21
+        },
+        "/assets/STEPPE/jiluo_d_douxian.png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": 19
+        },
+        "/assets/TIBET/gongbu_gongbumangbuzhi.png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": 19
+        },
+        "/assets/STEPPE/kereyid_wanghan.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -19
+        },
+        "/assets/STEPPE/kiyad_yesugai.png": {
+            "scale": 0.8799999999999999,
+            "offsetX": 0,
+            "offsetY": -24
+        },
+        "/assets/STEPPE/kumo_xiwanghuilibao.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -19
+        },
+        "/assets/TIBET/nandou_sushili.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -19
+        },
+        "/assets/STEPPE/kumoxi_ahuihui.png": {
+            "scale": 0.8399999999999999,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/STEPPE/mengwu_hebulerhan.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": -21
+        },
+        "/assets/STEPPE/merkit_tuoheituoa.png": {
+            "scale": 0.9199999999999999,
+            "offsetX": 0,
+            "offsetY": -28
+        },
+        "/assets/TIBET/pazhu_redangunsangpa.png": {
+            "scale": 0.9199999999999999,
+            "offsetX": 0,
+            "offsetY": -28
+        },
+        "/assets/STEPPE/naiman_taiyanghan.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -2
+        },
+        "/assets/TIBET/jiantang_sangjiejia.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -2
+        },
+        "/assets/STEPPE/nuoyan_d_sanyinnuoyan.png": {
+            "scale": 0.9299999999999999,
+            "offsetX": 0,
+            "offsetY": 22
+        },
+        "/assets/STEPPE/ogodei_chuormahan.png": {
+            "scale": 1.08,
+            "offsetX": 0,
+            "offsetY": 8
+        },
+        "/assets/STEPPE/oirat_ming_gaerdan.png": {
+            "scale": 0.8899999999999999,
+            "offsetX": 0,
+            "offsetY": 32
+        },
+        "/assets/TIBET/niang_suonanjiabo.png": {
+            "scale": 0.8899999999999999,
+            "offsetX": 0,
+            "offsetY": 32
+        },
+        "/assets/STEPPE/ongut_alagusi.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -25
+        },
+        "/assets/TIBET/xining_yangyingju.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -25
+        },
+        "/assets/STEPPE/pugu_puguhuaien.png": {
+            "scale": 1.2000000000000002,
+            "offsetX": 0,
+            "offsetY": 18
+        },
+        "/assets/STEPPE/pulei_dougu.png": {
+            "scale": 1.4100000000000004,
+            "offsetX": 0,
+            "offsetY": 42
+        },
+        "/assets/STEPPE/qidan_shulvping.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": -10
+        },
+        "/assets/TIBET/gaxa_zhashiduanzhubu.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": -10
+        },
+        "/assets/WESTERN/yangguan_banyong.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": -10
+        },
+        "/assets/STEPPE/rouran_shelun.png": {
+            "scale": 0.9099999999999999,
+            "offsetX": 0,
+            "offsetY": -9
+        },
+        "/assets/STEPPE/shiwei_saigou.png": {
+            "scale": 1.09,
+            "offsetX": 0,
+            "offsetY": 1
+        },
+        "/assets/STEPPE/sunite_sunitezasake.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -29
+        },
+        "/assets/TIBET/gongtang_gongtangang.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -29
+        },
+        "/assets/STEPPE/tatar_mieguzhen.png": {
+            "scale": 1.08,
+            "offsetX": 0,
+            "offsetY": -9
+        },
+        "/assets/TIBET/tufa_d_tufanutan.png": {
+            "scale": 0.8399999999999999,
+            "offsetX": 0,
+            "offsetY": -12
+        },
+        "/assets/STEPPE/tumed_andahan.png": {
+            "scale": 0.8099999999999998,
+            "offsetX": 0,
+            "offsetY": -18
+        },
+        "/assets/STEPPE/tumengken_tumengken.png": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": 21
+        },
+        "/assets/STEPPE/tushetu_tuxietuhan.png": {
+            "scale": 0.9299999999999999,
+            "offsetX": 0,
+            "offsetY": -16
+        },
+        "/assets/STEPPE/tuva_qinggunzabu.png": {
+            "scale": 1.1700000000000002,
+            "offsetX": 0,
+            "offsetY": -7
+        },
+        "/assets/TIBET/kangba_suonuomugunbu.png": {
+            "scale": 1.1700000000000002,
+            "offsetX": 0,
+            "offsetY": -7
+        },
+        "/assets/WESTERN/shanshan_weituqi.png": {
+            "scale": 1.1700000000000002,
+            "offsetX": 0,
+            "offsetY": -7
+        },
+        "/assets/STEPPE/wala_yexian.png": {
+            "scale": 1.05,
+            "offsetX": 0,
+            "offsetY": 9
+        },
+        "/assets/TIBET/daca_dacajilong.png": {
+            "scale": 0.7999999999999998,
+            "offsetX": 0,
+            "offsetY": -32
+        },
+        "/assets/STEPPE/wuhuan_tadun.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": -34
+        },
+        "/assets/WESTERN/qiuci_baiba.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": -12
+        },
+        "/assets/STEPPE/wuli_d_celeng.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -7
+        },
+        "/assets/TIBET/shaodang_mitang.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -7
+        },
+        "/assets/STEPPE/wuyuan_d_chengui.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": 4
+        },
+        "/assets/TIBET/khoshut_gushihan.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": 4
+        },
+        "/assets/STEPPE/wuzhou_liguang.png": {
+            "scale": 1.1700000000000002,
+            "offsetX": 0,
+            "offsetY": 5
+        },
+        "/assets/STEPPE/wuzhumuqin_duoerji.png": {
+            "scale": 0.96,
+            "offsetX": 0,
+            "offsetY": -35
+        },
+        "/assets/TIBET/nanjie_nanjiewangqiu.png": {
+            "scale": 0.96,
+            "offsetX": 0,
+            "offsetY": -35
+        },
+        "/assets/STEPPE/xiajiasi_are.png": {
+            "scale": 0.97,
+            "offsetX": 0,
+            "offsetY": 40
+        },
+        "/assets/STEPPE/xingan_kalunshiwei.png": {
+            "scale": 1.06,
+            "offsetX": 0,
+            "offsetY": 33
+        },
+        "/assets/STEPPE/xiongnu_maodun.png": {
+            "scale": 0.9099999999999999,
+            "offsetX": 0,
+            "offsetY": -8
+        },
+        "/assets/TIBET/supi_xinuoluo.png": {
+            "scale": 0.9099999999999999,
+            "offsetX": 0,
+            "offsetY": -8
+        },
+        "/assets/STEPPE/xueyantuo_yinan.png": {
+            "scale": 1.1,
+            "offsetX": 0,
+            "offsetY": 30
+        },
+        "/assets/TIBET/xihai_d_fulianchou.png": {
+            "scale": 1.1,
+            "offsetX": 0,
+            "offsetY": 30
+        },
+        "/assets/STEPPE/yaoluoge_yaoluogepusa.png": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": -25
+        },
+        "/assets/WESTERN/zhuxie_zhuxiechixin.png": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": -25
+        },
+        "/assets/STEPPE/yel_yelvxiuge.png": {
+            "scale": 1.05,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/STEPPE/yuan_d_hubilie.png": {
+            "scale": 1.05,
+            "offsetX": 0,
+            "offsetY": -14
+        },
+        "/assets/STEPPE/yujiulu_yujiulv.png": {
+            "scale": 1.1500000000000001,
+            "offsetX": 0,
+            "offsetY": -3
+        },
+        "/assets/WESTERN/huite_amuersana.png": {
+            "scale": 1.1500000000000001,
+            "offsetX": 0,
+            "offsetY": -3
+        },
+        "/assets/STEPPE/yunzhong_tuobaliwei.png": {
+            "scale": 0.7799999999999998,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/TIBET/tuyu_d_kualv.png": {
+            "scale": 0.7799999999999998,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/STEPPE/zhadalan_zhamuhe.png": {
+            "scale": 0.8799999999999999,
+            "offsetX": 0,
+            "offsetY": -17
+        },
+        "/assets/TIBET/xiangxiong_limixia_x.png": {
+            "scale": 0.8799999999999999,
+            "offsetX": 0,
+            "offsetY": -17
+        },
+        "/assets/STEPPE/zhasaketu_zhasaketuhan.png": {
+            "scale": 0.99,
+            "offsetX": 0,
+            "offsetY": -17
+        },
+        "/assets/STEPPE/zhuerqi_sachabieqi.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -11
+        },
+        "/assets/STEPPE/zubu_mogusi.png": {
+            "scale": 0.7599999999999998,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/TIBET/monpa_meireiluozhujiacuo.png": {
+            "scale": 0.7599999999999998,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/TIBET/445d9924-1004-4813-bce9-964405472d5b.png": {
+            "scale": 1.1500000000000001,
+            "offsetX": 0,
+            "offsetY": 29
+        },
+        "/assets/TIBET/anding_wei_buyantiemuer.png": {
+            "scale": 0.9099999999999999,
+            "offsetX": 0,
+            "offsetY": 19
+        },
+        "/assets/TIBET/bailan_pabala.png": {
+            "scale": 1.07,
+            "offsetX": 0,
+            "offsetY": -24
+        },
+        "/assets/TIBET/dalung_sangjiwen.png": {
+            "scale": 0.9299999999999999,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/TIBET/dong_nangqianjiabo.png": {
+            "scale": 0.9099999999999999,
+            "offsetX": 0,
+            "offsetY": 30
+        },
+        "/assets/TIBET/dulan_dashibatuer.png": {
+            "scale": 0.94,
+            "offsetX": 0,
+            "offsetY": -4
+        },
+        "/assets/TIBET/duomi_lunkongre.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -63
+        },
+        "/assets/TIBET/fuguo_yizeng.png": {
+            "scale": 0.8599999999999999,
+            "offsetX": 0,
+            "offsetY": -5
+        },
+        "/assets/WESTERN/hepan_peishenfu.png": {
+            "scale": 0.8599999999999999,
+            "offsetX": 0,
+            "offsetY": -5
+        },
+        "/assets/TIBET/ganden_zongkaba.png": {
+            "scale": 0.95,
+            "offsetX": 0,
+            "offsetY": 18
+        },
+        "/assets/TIBET/gandenpozhang_dibasangjiejiacuo.png": {
+            "scale": 0.9199999999999999,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/NORTHEAST/dongbei (1).png": {
+            "scale": 0.8799999999999999,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/TIBET/gurkha_baduersaye.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/TIBET/jiashi_lixuance.png": {
+            "scale": 1.1400000000000001,
+            "offsetX": 0,
+            "offsetY": 16
+        },
+        "/assets/TIBET/jinchuan_g_shaluoben.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 10
+        },
+        "/assets/TIBET/kalun_dexinga.png": {
+            "scale": 0.94,
+            "offsetX": 0,
+            "offsetY": -31
+        },
+        "/assets/WESTERN/weili_fan_d.png": {
+            "scale": 0.94,
+            "offsetX": 0,
+            "offsetY": -31
+        },
+        "/assets/TIBET/karmapa_queyingduoji.png": {
+            "scale": 0.94,
+            "offsetX": 0,
+            "offsetY": -34
+        },
+        "/assets/TIBET/keliya_fuduxin.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/TIBET/khyungpo_qiongbobangse.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 6
+        },
+        "/assets/TIBET/kongsa_kongsayiduo.png": {
+            "scale": 0.8999999999999999,
+            "offsetX": 0,
+            "offsetY": -9
+        },
+        "/assets/NORTHEAST/dongbei (2).png": {
+            "scale": 0.8799999999999999,
+            "offsetX": 0,
+            "offsetY": 5
+        },
+        "/assets/TIBET/qifu_d_qifuchipan.png": {
+            "scale": 0.95,
+            "offsetX": 0,
+            "offsetY": 16
+        },
+        "/assets/TIBET/tubo_songzanganbu.png": {
+            "scale": 1.05,
+            "offsetX": 0,
+            "offsetY": 9
+        },
+        "/assets/TIBET/xiutu_xiutuwang.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": 7
+        },
+        "/assets/TIBET/yangtong_chisongdezan.png": {
+            "scale": 0.9099999999999999,
+            "offsetX": 0,
+            "offsetY": -12
+        },
+        "/assets/WESTERN/bailong_suomai.png": {
+            "scale": 0.9099999999999999,
+            "offsetX": 0,
+            "offsetY": -5
+        },
+        "/assets/WESTERN/chagatai_tuhulutiemuer.png": {
+            "scale": 0.8599999999999999,
+            "offsetX": 0,
+            "offsetY": -23
+        },
+        "/assets/WESTERN/duerbote_duerbote_taiji.png": {
+            "scale": 0.8699999999999999,
+            "offsetX": 0,
+            "offsetY": -10
+        },
+        "/assets/WESTERN/kala_satuke.png": {
+            "scale": 0.99,
+            "offsetX": 0,
+            "offsetY": 37
+        },
+        "/assets/WESTERN/kepantuo_hanritianzhong.png": {
+            "scale": 0.7999999999999998,
+            "offsetX": 0,
+            "offsetY": -15
+        },
+        "/assets/WESTERN/ruoqiang_ruoqiang_wang.png": {
+            "scale": 0.96,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/WESTERN/tujishi_sulukehan.png": {
+            "scale": 0.9199999999999999,
+            "offsetX": 0,
+            "offsetY": -12
+        },
+        "/assets/WESTERN/xiye_xiye_wang.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": -36
+        },
+        "/assets/WESTERN/yiduhu_baershu.png": {
+            "scale": 1.06,
+            "offsetX": 0,
+            "offsetY": 23
+        },
+        "/assets/wuzhou/__闲置__wuzhou_01.png": {
+            "scale": 0.8099999999999998,
+            "offsetX": 0,
+            "offsetY": -41
+        },
+        "/assets/wuzhou/__闲置__wuzhou_02.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": 4
+        },
+        "/assets/wuzhou/__闲置__wuzhou_03.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 16
+        },
+        "/assets/wuzhou/__闲置__wuzhou_04.png": {
+            "scale": 0.9299999999999999,
+            "offsetX": 0,
+            "offsetY": 11
+        },
+        "/assets/wuzhou/__闲置__wuzhou_05.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -29
+        },
+        "/assets/wuzhou/__闲置__wuzhou_06.png": {
+            "scale": 0.9299999999999999,
+            "offsetX": 0,
+            "offsetY": -15
+        },
+        "/assets/wuzhou/__闲置__wuzhou_07.png": {
+            "scale": 0.96,
+            "offsetX": 0,
+            "offsetY": -28
+        },
+        "/assets/wuzhou/__闲置__wuzhou_08.png": {
+            "scale": 0.99,
+            "offsetX": 0,
+            "offsetY": -7
+        },
+        "/assets/wuzhou/__闲置__wuzhou_09.png": {
+            "scale": 0.8099999999999998,
+            "offsetX": 0,
+            "offsetY": -16
+        },
+        "/assets/wuzhou/__闲置__wuzhou_10.png": {
+            "scale": 1.1,
+            "offsetX": 0,
+            "offsetY": 16
+        },
+        "/assets/wuzhou/__闲置__wuzhou_11.png": {
+            "scale": 1.1600000000000001,
+            "offsetX": 0,
+            "offsetY": 9
+        },
+        "/assets/wuzhou/__闲置__wuzhou_12.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": 29
+        },
+        "/assets/wuzhou/__闲置__wuzhou_13.png": {
+            "scale": 0.8999999999999999,
+            "offsetX": 0,
+            "offsetY": -13
+        },
+        "/assets/wuzhou/__闲置__wuzhou_14.png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": 10
+        },
+        "/assets/wuzhou/__闲置__wuzhou_15.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -19
+        },
+        "/assets/wuzhou/__闲置__wuzhou_16.png": {
+            "scale": 0.95,
+            "offsetX": 0,
+            "offsetY": 5
+        },
+        "/assets/wuzhou/__闲置__wuzhou_17.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": 9
+        },
+        "/assets/wuzhou/__闲置__wuzhou_18.png": {
+            "scale": 0.97,
+            "offsetX": 0,
+            "offsetY": -9
+        },
+        "/assets/wuzhou/__闲置__wuzhou_19.png": {
+            "scale": 1.1600000000000001,
+            "offsetX": 0,
+            "offsetY": 2
+        },
+        "/assets/xianqin/__闲置__xianqin_01.png": {
+            "scale": 0.7499999999999998,
+            "offsetX": 0,
+            "offsetY": -15
+        },
+        "/assets/xianqin/__闲置__xianqin_03.png": {
+            "scale": 1.2000000000000002,
+            "offsetX": 0,
+            "offsetY": -42
+        },
+        "/assets/xianqin/__闲置__xianqin_04.png": {
+            "scale": 1.2300000000000002,
+            "offsetX": 0,
+            "offsetY": -28
+        },
+        "/assets/xianqin/__闲置__xianqin_05.png": {
+            "scale": 1.1400000000000001,
+            "offsetX": 0,
+            "offsetY": -43
+        },
+        "/assets/xianqin/__闲置__xianqin_06.png": {
+            "scale": 0.94,
+            "offsetX": 0,
+            "offsetY": -31
+        },
+        "/assets/xianqin/__闲置__xianqin_07.png": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": -11
+        },
+        "/assets/xianqin/__闲置__xianqin_08.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -25
+        },
+        "/assets/xianqin/__闲置__xianqin_09.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": -30
+        },
+        "/assets/xianqin/__闲置__xianqin_11.png": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": 6
+        },
+        "/assets/xianqin/__闲置__xianqin_12.png": {
+            "scale": 1.1500000000000001,
+            "offsetX": 0,
+            "offsetY": 18
+        },
+        "/assets/xianqin/heng1_limu_yanyue.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -17
+        },
+        "/assets/xianqin/jiaodong_tiandan.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 13
+        },
+        "/assets/yingqin/__闲置__yingqin_01.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/yingqin/__闲置__yingqin_02.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -11
+        },
+        "/assets/yingqin/__闲置__yingqin_03.png": {
+            "scale": 1.1,
+            "offsetX": 0,
+            "offsetY": 15
+        },
+        "/assets/yingqin/__闲置__yingqin_04.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 23
+        },
+        "/assets/yingqin/__闲置__yingqin_05.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 7
+        },
+        "/assets/yingqin/__闲置__yingqin_06.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -5
+        },
+        "/assets/yingqin/__闲置__yingqin_07.png": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": -42
+        },
+        "/assets/yingqin/__闲置__yingqin_08.png": {
+            "scale": 0.99,
+            "offsetX": 0,
+            "offsetY": 6
+        },
+        "/assets/yingqin/__闲置__yingqin_09.png": {
+            "scale": 1.07,
+            "offsetX": 0,
+            "offsetY": 2
+        },
+        "/assets/yingqin/__闲置__yingqin_10.png": {
+            "scale": 1.05,
+            "offsetX": 0,
+            "offsetY": 5
+        },
+        "/assets/yingqin/__闲置__yingqin_11.png": {
+            "scale": 1.06,
+            "offsetX": 0,
+            "offsetY": 13
+        },
+        "/assets/yingqin/ruo_wangjian.png": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": 11
+        },
+        "/assets/zhaosong/sizhou_hanshizhong.png": {
+            "scale": 1.2300000000000002,
+            "offsetX": 0,
+            "offsetY": -24
+        },
+        "/assets/zhaosong/tingzhou_d_chenmin.png": {
+            "scale": 0.97,
+            "offsetX": 0,
+            "offsetY": -7
+        },
+        "/assets/zhaosong/zaoyang_d_menggong.png": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": 15
+        },
+        "/assets/zhaosong/__闲置__zhaosong_01.png": {
+            "scale": 0.97,
+            "offsetX": 0,
+            "offsetY": 13
+        },
+        "/assets/zhaosong/__闲置__zhaosong_02.png": {
+            "scale": 0.8599999999999999,
+            "offsetX": 0,
+            "offsetY": -26
+        },
+        "/assets/zhaosong/__闲置__zhaosong_03.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": -17
+        },
+        "/assets/zhaosong/__闲置__zhaosong_04.png": {
+            "scale": 0.9199999999999999,
+            "offsetX": 0,
+            "offsetY": -5
+        },
+        "/assets/zhaosong/__闲置__zhaosong_05.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 7
+        },
+        "/assets/zhaosong/__闲置__zhaosong_06.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -22
+        },
+        "/assets/zhaosong/__闲置__zhaosong_07.png": {
+            "scale": 1.05,
+            "offsetX": 0,
+            "offsetY": 13
+        },
+        "/assets/zhaosong/__闲置__zhaosong_08.png": {
+            "scale": 0.9199999999999999,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/zhaosong/__闲置__zhaosong_09.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 25
+        },
+        "/assets/zhaosong/__闲置__zhaosong_10.png": {
+            "scale": 0.9199999999999999,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/zhaosong/__闲置__zhaosong_11.png": {
+            "scale": 0.95,
+            "offsetX": 0,
+            "offsetY": 25
+        },
+        "/assets/zhaosong/__闲置__zhaosong_12.png": {
+            "scale": 1.1700000000000002,
+            "offsetX": 0,
+            "offsetY": 8
+        },
+        "/assets/zhaosong/changshaguo_xinqiji.png": {
+            "scale": 0.8599999999999999,
+            "offsetX": 0,
+            "offsetY": -39
+        },
+        "/assets/zhaosong/changshan_yanyangzhao.png": {
+            "scale": 0.7499999999999998,
+            "offsetX": 0,
+            "offsetY": -19
+        },
+        "/assets/zhaosong/chaozhou_d_zhangshijie.png": {
+            "scale": 1.2500000000000002,
+            "offsetX": 0,
+            "offsetY": 25
         }
     },
     "folderGuides": {
