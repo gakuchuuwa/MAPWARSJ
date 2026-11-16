@@ -11650,6 +11650,44 @@ export class Scene13WarLayer {
 
 
 
+    /** 敌战计伏兵（lane < 0、非攻城器械/非主将）全图就近找可直达的敌兵，优先打兵而非直奔城门 */
+
+    private findReachableAmbushFoe(m: WarMan): WarMan | null {
+
+        if (m.lane >= 0 || m.siegeW || m.hero || WALL_PASS_TYPES.has(m.key)) return null;
+
+        const isSiegeAtk = this.battleType === 'siege' && this.siegeWithWalls && m.f === 0;
+
+        const isSiegeDef = this.battleType === 'siege' && m.f === 1;
+
+        const rng = m.key ? this.statsFor(m.key, m.f, false).rng : 0;
+
+        const closedOut = isSiegeAtk && (this.ensureGateInfo(), !this.ringOpen() && !this.insideRing(m.x, m.y));
+
+        const reach2 = closedOut && rng > 65 ? this.rangedShootReach2(m) : 0;
+
+        let best: WarMan | null = null, bd = Infinity;
+
+        for (const o of this.men) {
+
+            if (o.f === m.f || o.hp <= 0 || o.siegeW) continue;
+
+            if (isSiegeDef && (o.hero || this.isInsideAttackerCamp(o.x, o.y))) continue;
+
+            const d = (o.x - m.x) ** 2 + (o.y - m.y) ** 2;
+
+            if (closedOut && this.insideRing(o.x, o.y) && (rng <= 65 || d > reach2)) continue;
+
+            if (d < bd) { bd = d; best = o; }
+
+        }
+
+        return best;
+
+    }
+
+
+
     /** 远程兵站着不动就射得到的距离²（射程 + 自身半径 + 余量） */
 
     private rangedShootReach2(m: WarMan): number {
@@ -12730,6 +12768,18 @@ export class Scene13WarLayer {
                 if (reserve) manChosen.claims++;
 
                 return manChosen;
+
+            }
+
+            // 敌战计伏兵全图还有可直达的敌兵时，不提前锁城门/建筑（走 aimAtRaw 去追敌兵）
+
+            if (!manChosen && !isHero && (wm.lane ?? 0) < 0 && !(wm as { siegeW?: boolean }).siegeW
+
+                && !(bg && bg.f !== m.f && mRng <= 65 && (wm.stuckT ?? 0) > 0.35)
+
+                && this.findReachableAmbushFoe(m as WarMan)) {
+
+                return null;
 
             }
 
@@ -15382,6 +15432,40 @@ export class Scene13WarLayer {
         const mapFoe = this.rangedMapFoe(m);
 
         if (mapFoe) return { x: mapFoe.x + ringX, y: mapFoe.y + ringY };
+
+        const ambushFoe = this.findReachableAmbushFoe(m);
+
+        if (ambushFoe) {
+
+            // 攻城战伏兵从城后/侧翼绕行去找城外守军时，若贴到外墙，沿城心切向绕墙走出，避免被外墙顶住改砍城门
+
+            if (this.battleType === 'siege' && this.siegeWithWalls && m.f === 0 && !this.insideRing(m.x, m.y) && !this.insideRing(ambushFoe.x, ambushFoe.y)) {
+
+                const bg = this.blockedWall(m);
+
+                const cc = this.defCityCenter();
+
+                if (bg && cc) {
+
+                    const rx = m.x - cc.x, ry = m.y - cc.y;
+
+                    const rl = Math.hypot(rx, ry) || 1;
+
+                    const tx = -ry / rl, ty = rx / rl;
+
+                    const fx = ambushFoe.x - m.x, fy = ambushFoe.y - m.y;
+
+                    const sign = tx * fx + ty * fy >= 0 ? 1 : -1;
+
+                    return { x: m.x + tx * sign * 220, y: m.y + ty * sign * 220 };
+
+                }
+
+            }
+
+            return { x: ambushFoe.x + ringX, y: ambushFoe.y + ringY };
+
+        }
 
 
 

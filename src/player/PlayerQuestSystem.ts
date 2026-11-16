@@ -2529,62 +2529,21 @@ export class PlayerQuestSystem {
         this.emitChange();
     }
 
-    private marchHostToFirstBattle(host: Army, targetPos: { lat: number; lng: number }): void {
-        const from = host.getPosition();
-        if (getEuclideanDistance(from, targetPos) <= 0.12) {
-            this.onHostReachFirstBattle();
-            return;
+    /** 消费军团已走过的史载途经点，记入行军记录 */
+    private consumeReachedRouteStops(host: Army): void {
+        const routed = host as Army & { __routeRest?: { name: string; lat: number; lng: number }[]; classicBattleId?: string };
+        while (routed.__routeRest?.length && getEuclideanDistance(host.getPosition(), routed.__routeRest[0]) <= 0.15) {
+            const reached = routed.__routeRest.shift()!;
+            if (routed.classicBattleId) marchTimeRecorder.stop(routed.classicBattleId, reached.name, host.getPosition());
+            gameLog('expedition', `[编年史] ${host.name} 行军途经【${reached.name}】`);
         }
-        // 🔴 [2026-11-13 历史模拟器] 有史载途经地 → 一站一站走（到站再出发下一站，中途被打断从当前站续走，不回头）
-        const routed = host as Army & { __routeRest?: { name: string; lat: number; lng: number }[] };
-        if (!routed.__routeRest) {
-            const via = getClassicBattleById((host as Army & { classicBattleId?: string }).classicBattleId)?.routeVia;
-            if (via?.length) routed.__routeRest = via.map((p) => ({ ...p }));
-        }
-        if (routed.__routeRest) {
-            while (routed.__routeRest.length && getEuclideanDistance(host.getPosition(), routed.__routeRest[0]) <= 0.15) {
-                const reached = routed.__routeRest.shift()!;
-                const bid = (host as Army & { classicBattleId?: string }).classicBattleId;
-                if (bid) marchTimeRecorder.stop(bid, reached.name, host.getPosition());
-            }
-            const stop = routed.__routeRest[0];
-            if (stop) {
-                gameLog('expedition', `[编年史] ${host.name} 行军途经【${stop.name}】`);
-                this.marchHostLeg(host, stop, () => this.marchHostToFirstBattle(host, targetPos));
-                return;
-            }
-            this.marchHostLeg(host, targetPos, () => this.onHostReachFirstBattle());
-            return;
-        }
-        if (roadRegistry.isInitialized()) {
-            let path = findPathFromPoint(from, targetPos);
-            if (!path || path.length < 2) {
-                const anchor = roadRegistry.getNearestCityPos(targetPos.lat, targetPos.lng, 5);
-                if (anchor) {
-                    const via = findPathFromPoint(from, anchor);
-                    if (via && via.length >= 2) path = [...via, targetPos];
-                }
-            }
-            if (path && path.length >= 2) {
-                const marchPath = joinStartToRoadPolyline(from, path, GameConfig.ROAD.JOIN_EPS);
-                host.setTargetCity(null);
-                host.setOnArriveCallback(() => this.onHostReachFirstBattle());
-                host.moveAlongPath(
-                    marchPath.slice(1).map((p) => ({ lat: p.lat, lng: p.lng, sea: (p as { sea?: boolean }).sea })),
-                );
-                return;
-            }
-        }
-        host.setTargetCity(null);
-        host.setOnArriveCallback(() => this.onHostReachFirstBattle());
-        host.moveAlongPath([{ lat: targetPos.lat, lng: targetPos.lng }]);
     }
 
-    /** 一段行军：沿路网走到 to（路网不通则直行），到站回调 */
-    private marchHostLeg(host: Army, to: { lat: number; lng: number }, onArrive: () => void): void {
-        const from = host.getPosition();
-        host.setTargetCity(null);
-        host.setOnArriveCallback(onArrive);
+    /** 拼接单段路网折线（路网不通时兜底直连） */
+    private buildFirstBattleLeg(
+        from: { lat: number; lng: number },
+        to: { lat: number; lng: number },
+    ): Array<{ lat: number; lng: number; sea?: boolean }> {
         if (roadRegistry.isInitialized()) {
             let path = findPathFromPoint(from, to);
             if (!path || path.length < 2) {
@@ -2594,13 +2553,76 @@ export class PlayerQuestSystem {
                     if (via && via.length >= 2) path = [...via, to];
                 }
             }
-            if (path && path.length >= 2) {
-                const marchPath = joinStartToRoadPolyline(from, path, GameConfig.ROAD.JOIN_EPS);
-                host.moveAlongPath(marchPath.slice(1).map((p) => ({ lat: p.lat, lng: p.lng, sea: (p as { sea?: boolean }).sea })));
-                return;
-            }
+            if (path && path.length >= 2) return path;
         }
-        host.moveAlongPath([{ lat: to.lat, lng: to.lng }]);
+        return [from, to];
+    }
+
+    private marchHostToFirstBattle(host: Army, targetPos: { lat: number; lng: number }): void {
+        const from = host.getPosition();
+        if (getEuclideanDistance(from, targetPos) <= 0.12) {
+            this.onHostReachFirstBattle();
+            return;
+        }
+        // 🔴 [2026-11-13 历史模拟器] 有史载途经地 → 按途经路标依次拼路，中途被打断从剩余途经地续走、不回头；
+        //    [2026-11-17] 整条途经路一次交给 moveAlongPath，使过途经据点时仍按最终终点量 40km，保留一字长蛇阵。
+        const routed = host as Army & { __routeRest?: { name: string; lat: number; lng: number }[]; classicBattleId?: string };
+        if (!routed.__routeRest) {
+            const via = getClassicBattleById(routed.classicBattleId)?.routeVia;
+            if (via?.length) routed.__routeRest = via.map((p) => ({ ...p }));
+        }
+        this.consumeReachedRouteStops(host);
+        const waypoints = [...(routed.__routeRest ?? []), targetPos];
+        let legStart: { lat: number; lng: number } = from;
+        const fullPath: Array<{ lat: number; lng: number; sea?: boolean }> = [];
+        for (let i = 0; i < waypoints.length; i++) {
+            const wp = waypoints[i];
+            let leg = this.buildFirstBattleLeg(legStart, wp);
+            if (i === 0) {
+                leg = joinStartToRoadPolyline(from, leg, GameConfig.ROAD.JOIN_EPS);
+            }
+            fullPath.push(...(fullPath.length ? leg.slice(1) : leg));
+            legStart = wp;
+        }
+        host.setTargetCity(null);
+        host.setOnArriveCallback(() => this.onHostReachFirstBattle());
+        host.moveAlongPath(
+            fullPath.slice(1).map((p) => ({ lat: p.lat, lng: p.lng, sea: p.sea })),
+        );
+    }
+
+    /** 战场外等待（等玩家会合或等第 1 段战略播报念完）时，按乱斗口径摆出大地图攻击形态而不真开战 */
+    private applyFirstBattleStandbyCombatPose(
+        host: Army,
+        enemyArmy: Army | undefined,
+        fbState: NonNullable<PlayerQuest['firstBattle']>,
+    ): void {
+        const enemyAlive = !!enemyArmy && !enemyArmy.isDestroyed;
+        const targetPos = { lat: fbState.targetLat, lng: fbState.targetLng };
+        if (fbState.battleType === 'siege') {
+            if (fbState.role === 'defender') {
+                host.isSiegeAttacker = false;
+                host.setVisualCombatPose(true, 'siege', enemyAlive ? enemyArmy.getPosition() : targetPos);
+                if (enemyAlive) {
+                    enemyArmy.isSiegeAttacker = true;
+                    enemyArmy.siegeTargetCityId = fbState.targetCityId ?? null;
+                    enemyArmy.setVisualCombatPose(true, 'siege', targetPos);
+                }
+            } else {
+                host.isSiegeAttacker = true;
+                host.siegeTargetCityId = fbState.targetCityId ?? null;
+                host.setVisualCombatPose(true, 'siege', targetPos);
+            }
+            return;
+        }
+        const hPos = host.getPosition();
+        const hostTarget = enemyAlive
+            ? enemyArmy.getPosition()
+            : (getEuclideanDistance(hPos, targetPos) >= 0.01 ? targetPos : { lat: hPos.lat, lng: hPos.lng + 0.03 });
+        host.setVisualCombatPose(true, 'field', hostTarget);
+        if (enemyAlive) {
+            enemyArmy.setVisualCombatPose(true, 'field', host.getPosition());
+        }
     }
 
     private onHostReachFirstBattle(): void {
@@ -2613,10 +2635,7 @@ export class PlayerQuestSystem {
         if (this.awaitingPlayerLegionId === host.id) {
             // 玩家还没追到军中：到了战场原地等会合，采取大地图视觉战斗形态但不真开战
             const enemyArmy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
-            const poseTarget = (fbState.battleType === 'field' && enemyArmy && !enemyArmy.isDestroyed)
-                ? enemyArmy.getPosition()
-                : { lat: fbState.targetLat, lng: fbState.targetLng };
-            host.setVisualCombatPose(true, fbState.battleType, poseTarget);
+            this.applyFirstBattleStandbyCombatPose(host, enemyArmy, fbState);
             if (fbState.battleId) marchTimeRecorder.onLegionWaitAtBattlefield(fbState.battleId, host.getPosition());
             return;
         }
@@ -2628,13 +2647,17 @@ export class PlayerQuestSystem {
             if (spawnedEnemy) spawnedEnemy.scriptMarchExempt = true;
         }
         // 🔴 [2026-11-12 主人定] 城下/战场外驻足听完第 1 段战略播报再进战术模式播第 2 段：
-        //    短途行军或就地接战时若第 1 段尚未念完，双方在战场/城下保持列阵对峙（scriptMarchExempt），念完下一拍立即接战。
+        //    短途行军或就地接战时若第 1 段尚未念完，双方在战场/城下保持列阵对峙并采用攻击形态，念完下一拍立即接战。
+        const standbyEnemy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
         if (this.classicBriefing.isBusy()) {
             host.scriptMarchExempt = true;
             host.stopMovement(false);
+            this.applyFirstBattleStandbyCombatPose(host, standbyEnemy, fbState);
             return;
         }
         host.scriptMarchExempt = false;
+        host.setVisualCombatPose(false);
+        if (standbyEnemy && !standbyEnemy.isDestroyed) standbyEnemy.setVisualCombatPose(false);
 
         if (fbState.battleType === 'field') {
             const enemyArmy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
@@ -2794,6 +2817,8 @@ export class PlayerQuestSystem {
             delete (host as { forceFirstBattleField?: boolean }).forceFirstBattleField;
             host.scriptMarchExempt = false;
             host.chronicleKeep = false;
+            host.isSiegeAttacker = false;
+            host.siegeTargetCityId = null;
             host.setVisualCombatPose(false);
             if (kickAi) {
                 this.deps.kickLegionAi(host.id);
@@ -3005,6 +3030,7 @@ export class PlayerQuestSystem {
             this.claimRouteCities(q, host);
             marchTimeRecorder.sample(fbState.battleId!, host.getPosition(), this.deps.hero.getPosition());
         }
+        this.consumeReachedRouteStops(host);
 
         const targetPos = { lat: fbState.targetLat, lng: fbState.targetLng };
         const distToTarget = getEuclideanDistance(host.getPosition(), targetPos);

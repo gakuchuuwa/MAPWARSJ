@@ -24,7 +24,7 @@ import { tradeWindEffect } from '../map/TradeWindEffect';
 import { getEuclideanDistance, joinStartToRoadPolyline } from '../core/DistanceUtils';
 import { gameLog } from '../utils/GameLogger';
 import { getCityAnchoredGenerals } from '../data/CityGeneralBridge';
-import { isGeneralOnStage } from '../data/generalOnStage';
+import { getGameMode, isGeneralOnStage } from '../data/generalOnStage';
 import { getScriptEventStart } from '../events/scriptPeriod';
 import { HorseStable, type HorseStableSave } from './HorseStable';
 import {
@@ -1478,7 +1478,7 @@ export class PlayerHero {
             (k) => !!k && !!WAR_TYPES[k] && !isShipUnitKey(k) && !this.learnedUnits.some((u) => u.unitKey === k),
         );
         if (candidates.length === 0) return;
-        const pickKey = candidates[Math.floor(Math.random() * candidates.length)];
+        const pickKey = this.pickRandomWithHistoricalCavalry(candidates, (k) => k);
         const name = WAR_TYPES[pickKey]?.name ?? pickKey;
         const oppFactionId: string =
             (typeof opponent.getFactionId === 'function' ? opponent.getFactionId() : entity?.factionId) ||
@@ -1579,6 +1579,18 @@ export class PlayerHero {
      * `joining` 只用于「这次没学到新卡（同文化三排重叠）时，也换成本军团三排之一」的兜底。
      * 舰队/英雄本（将军/元帅档）仍按 2026-10-23 口径：入伍时若为骑兵类才换，其余只收藏。
      */
+    /** 从候选中随机挑一项；历史模式（centenarian）优先从骑兵兵模中抽取，池内无骑兵时退回全池 */
+    private pickRandomWithHistoricalCavalry<T>(items: readonly T[], unitKeyOf: (item: T) => string | null): T {
+        const cavPool = getGameMode() === 'centenarian'
+            ? items.filter((item) => {
+                const k = unitKeyOf(item);
+                return !!k && factionlessAppearancePriority(k) === 0;
+            })
+            : [];
+        const pool = cavPool.length > 0 ? cavPool : items;
+        return pool[Math.floor(Math.random() * pool.length)];
+    }
+
     public syncLearnedUnits(joining = false): void {
         // 🔴 [2026-09-09 主人定「这种是玩家奖励，终身获取的」]
         //    已学兵种**永不回收**：军团战败、脱离势力、改投他家、掉阶，一律保留。
@@ -1630,7 +1642,7 @@ export class PlayerHero {
             const randomRest = [...landRest, ...shipRest];
             const drawPool = !hasLandOfLegion() && landRest.length > 0 ? landRest : randomRest;
             if (drawPool.length > 0) {
-                pick = drawPool[Math.floor(Math.random() * drawPool.length)];
+                pick = this.pickRandomWithHistoricalCavalry(drawPool, (p) => (p.ship ? null : p.key));
             } else if (isMarshal && heroRest.length > 0) {
                 pick = heroRest[0];
             } else {
@@ -1685,7 +1697,7 @@ export class PlayerHero {
                     .map((u, i) => ({ u, i }))
                     .filter((x) => landKeys.includes(x.u.unitKey));
                 if (ownedIdx.length) {
-                    const pick = ownedIdx[Math.floor(Math.random() * ownedIdx.length)];
+                    const pick = this.pickRandomWithHistoricalCavalry(ownedIdx, (x) => x.u.unitKey);
                     if (pick.i !== this.selectedUnit) {
                         this.selectedUnit = pick.i;
                         if (this.playMode === 'auto') this.useTourCaravan = false;

@@ -3978,9 +3978,9 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'BIREME',
         commanderUnit: 'hero_yodit',
         slots: [
-            { type: 'shotel_warrior', count: 4 },
+            { type: 'elite_shotel_warrior', count: 4 },
             { type: 'antiquity_light_cavalry', count: 2 },
-            { type: 'bowman', count: 3 },
+            { type: 'elite_pattiyoda_longbowman', count: 3 },
         ],
     },
     // ── 埃塞俄比亚 · 封建时代 · 封建时代拉利贝拉军团　（本次新建）────────────────
