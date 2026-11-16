@@ -7841,7 +7841,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "斯特拉波·地理志；阿庇安·叙利亚战记；普鲁塔克·亚历山大传；查士丁·腓力史概要",
         "chapter": {
             "no": 9,
-            "title": "继业者定鼎、皮洛士西征与秦并六国前夜",
+            "title": "塞琉古东界、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": true,
@@ -7903,7 +7903,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·赵世家；史记·匈奴列传；战国策·赵策",
         "chapter": {
             "no": 9,
-            "title": "继业者定鼎、皮洛士西征与秦并六国前夜",
+            "title": "塞琉古东界、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -7968,7 +7968,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·赵世家；史记·六国年表；战国策·中山策",
         "chapter": {
             "no": 9,
-            "title": "继业者定鼎、皮洛士西征与秦并六国前夜",
+            "title": "塞琉古东界、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8033,7 +8033,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦本纪；史记·白起王翦列传；睡虎地秦简·编年纪",
         "chapter": {
             "no": 9,
-            "title": "继业者定鼎、皮洛士西征与秦并六国前夜",
+            "title": "塞琉古东界、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8093,7 +8093,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·白起王翦列传；史记·穰侯列传；战国策·魏策；睡虎地秦简·编年纪",
         "chapter": {
             "no": 9,
-            "title": "继业者定鼎、皮洛士西征与秦并六国前夜",
+            "title": "塞琉古东界、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8141,7 +8141,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦本纪；史记·白起王翦列传；史记·魏世家",
         "chapter": {
             "no": 9,
-            "title": "继业者定鼎、皮洛士西征与秦并六国前夜",
+            "title": "塞琉古东界、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8194,7 +8194,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·乐毅列传；史记·田敬仲完世家；吕氏春秋·权勋；战国策·燕策",
         "chapter": {
             "no": 9,
-            "title": "继业者定鼎、皮洛士西征与秦并六国前夜",
+            "title": "塞琉古东界、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8254,7 +8254,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·白起王翦列传；史记·楚世家；战国策·秦策；睡虎地秦简·编年纪",
         "chapter": {
             "no": 9,
-            "title": "继业者定鼎、皮洛士西征与秦并六国前夜",
+            "title": "塞琉古东界、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8319,7 +8319,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·白起王翦列传；史记·穰侯列传；战国策·魏策；资治通鉴·周纪",
         "chapter": {
             "no": 9,
-            "title": "继业者定鼎、皮洛士西征与秦并六国前夜",
+            "title": "塞琉古东界、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8378,7 +8378,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·廉颇蔺相如列传；史记·赵世家；战国策·赵策",
         "chapter": {
             "no": 9,
-            "title": "继业者定鼎、皮洛士西征与秦并六国前夜",
+            "title": "塞琉古东界、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8426,7 +8426,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦本纪；史记·白起王翦列传；史记·韩世家",
         "chapter": {
             "no": 9,
-            "title": "继业者定鼎、皮洛士西征与秦并六国前夜",
+            "title": "塞琉古东界、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8485,7 +8485,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·白起王翦列传；史记·廉颇蔺相如列传；战国策·赵策；资治通鉴·周纪",
         "chapter": {
             "no": 9,
-            "title": "继业者定鼎、皮洛士西征与秦并六国前夜",
+            "title": "塞琉古东界、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8540,7 +8540,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·白起王翦列传；史记·赵世家；战国策·赵策",
         "chapter": {
             "no": 9,
-            "title": "继业者定鼎、皮洛士西征与秦并六国前夜",
+            "title": "塞琉古东界、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8593,7 +8593,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·魏公子列传；史记·白起王翦列传；史记·春申君列传",
         "chapter": {
             "no": 9,
-            "title": "继业者定鼎、皮洛士西征与秦并六国前夜",
+            "title": "塞琉古东界、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8648,7 +8648,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·周本纪；史记·秦本纪",
         "chapter": {
             "no": 9,
-            "title": "继业者定鼎、皮洛士西征与秦并六国前夜",
+            "title": "塞琉古东界、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8713,7 +8713,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦本纪；史记·吕不韦列传",
         "chapter": {
             "no": 9,
-            "title": "继业者定鼎、皮洛士西征与秦并六国前夜",
+            "title": "塞琉古东界、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8778,7 +8778,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦本纪；史记·蒙恬列传；史记·六国年表",
         "chapter": {
             "no": 9,
-            "title": "继业者定鼎、皮洛士西征与秦并六国前夜",
+            "title": "塞琉古东界、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8843,7 +8843,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·魏公子列传；史记·秦本纪；资治通鉴·周纪",
         "chapter": {
             "no": 10,
-            "title": "布匿启幕与秦灭六国统一中原",
+            "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
             "first": true,
@@ -8903,7 +8903,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·廉颇蔺相如列传；资治通鉴·秦纪",
         "chapter": {
             "no": 10,
-            "title": "布匿启幕与秦灭六国统一中原",
+            "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8951,7 +8951,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦始皇本纪；史记·楚世家；史记·春申君列传",
         "chapter": {
             "no": 10,
-            "title": "布匿启幕与秦灭六国统一中原",
+            "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9015,7 +9015,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦始皇本纪；史记·赵世家",
         "chapter": {
             "no": 10,
-            "title": "布匿启幕与秦灭六国统一中原",
+            "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9080,7 +9080,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦始皇本纪；史记·赵世家；史记·廉颇蔺相如列传",
         "chapter": {
             "no": 10,
-            "title": "布匿启幕与秦灭六国统一中原",
+            "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9127,7 +9127,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·廉颇蔺相如列传；战国策·赵策；资治通鉴·秦纪",
         "chapter": {
             "no": 10,
-            "title": "布匿启幕与秦灭六国统一中原",
+            "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9187,7 +9187,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦始皇本纪；史记·赵世家；史记·廉颇蔺相如列传",
         "chapter": {
             "no": 10,
-            "title": "布匿启幕与秦灭六国统一中原",
+            "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9234,7 +9234,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦始皇本纪；史记·韩世家；睡虎地秦简·编年记",
         "chapter": {
             "no": 10,
-            "title": "布匿启幕与秦灭六国统一中原",
+            "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9295,7 +9295,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦始皇本纪；史记·赵世家；史记·廉颇蔺相如列传",
         "chapter": {
             "no": 10,
-            "title": "布匿启幕与秦灭六国统一中原",
+            "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9360,7 +9360,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦始皇本纪；史记·燕召公世家；史记·刺客列传",
         "chapter": {
             "no": 10,
-            "title": "布匿启幕与秦灭六国统一中原",
+            "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9425,7 +9425,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦始皇本纪；史记·魏世家",
         "chapter": {
             "no": 10,
-            "title": "布匿启幕与秦灭六国统一中原",
+            "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9491,7 +9491,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·白起王翦列传；史记·蒙恬列传",
         "chapter": {
             "no": 10,
-            "title": "布匿启幕与秦灭六国统一中原",
+            "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9557,7 +9557,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦始皇本纪；史记·白起王翦列传",
         "chapter": {
             "no": 10,
-            "title": "布匿启幕与秦灭六国统一中原",
+            "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9617,7 +9617,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦始皇本纪；史记·楚世家；史记·蒙恬列传",
         "chapter": {
             "no": 10,
-            "title": "布匿启幕与秦灭六国统一中原",
+            "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9678,7 +9678,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦始皇本纪；史记·白起王翦列传；史记·燕召公世家",
         "chapter": {
             "no": 10,
-            "title": "布匿启幕与秦灭六国统一中原",
+            "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9749,7 +9749,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦始皇本纪；史记·田敬仲完世家",
         "chapter": {
             "no": 10,
-            "title": "布匿启幕与秦灭六国统一中原",
+            "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9819,7 +9819,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "淮南子·人间训；史记·平津侯主父列传",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": true,
@@ -9885,7 +9885,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·蒙恬列传；史记·匈奴列传；史记·秦始皇本纪",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -9946,7 +9946,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦始皇本纪；史记·南越列传",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -10011,7 +10011,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·陈涉世家；汉书·陈胜项籍传",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -10071,7 +10071,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦始皇本纪；史记·陈涉世家",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -10118,7 +10118,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·项羽本纪；史记·秦始皇本纪",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -10183,7 +10183,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·项羽本纪；史记·高祖本纪",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -10248,7 +10248,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·高祖本纪；史记·淮阴侯列传；史记·曹相国世家",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -10303,7 +10303,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·项羽本纪；史记·高祖本纪",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -10363,7 +10363,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·淮阴侯列传；史记·张耳陈馀列传",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -10423,7 +10423,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·淮阴侯列传；史记·项羽本纪；史记·樊郦滕灌列传",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -10492,7 +10492,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·项羽本纪；史记·高祖本纪",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -10546,7 +10546,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·项羽本纪；史记·高祖本纪；史记·淮阴侯列传",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -10606,7 +10606,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·韩信卢绾列传；史记·匈奴列传；汉书·韩彭英卢吴传",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -10671,7 +10671,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·高祖本纪；史记·匈奴列传；史记·陈丞相世家",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -10731,7 +10731,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·高祖本纪；史记·韩信卢绾列传；汉书·高帝纪",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -10802,7 +10802,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·高祖本纪；史记·韩信卢绾列传；史记·绛侯周勃世家",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -10863,7 +10863,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·韩信卢绾列传；史记·高祖本纪；汉书·韩彭英卢吴传",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -10939,7 +10939,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·黥布列传；史记·高祖本纪；汉书·韩彭英卢吴传",
         "chapter": {
             "no": 11,
-            "title": "第二次布匿战争与楚汉争霸",
+            "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -11005,7 +11005,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·韩信卢绾列传；史记·樊郦滕灌列传；史记·绛侯周勃世家",
         "chapter": {
             "no": 12,
-            "title": "马其顿战争、汉初平叛与马加比之乱",
+            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": true,
@@ -11081,7 +11081,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "李维·自建城以来·第三十六卷；阿庇安·罗马史·叙利亚战争；普鲁塔克·老加图传",
         "chapter": {
             "no": 12,
-            "title": "马其顿战争、汉初平叛与马加比之乱",
+            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -11141,7 +11141,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "李维·自建城以来·第三十七卷；阿庇安·罗马史·叙利亚战争",
         "chapter": {
             "no": 12,
-            "title": "马其顿战争、汉初平叛与马加比之乱",
+            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -11206,7 +11206,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "李维·自建城以来·第三十八卷；波利比乌斯·通史·第二十一卷",
         "chapter": {
             "no": 12,
-            "title": "马其顿战争、汉初平叛与马加比之乱",
+            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -11272,7 +11272,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "李维·自建城以来·第三十八卷；阿庇安·罗马史·叙利亚战争",
         "chapter": {
             "no": 12,
-            "title": "马其顿战争、汉初平叛与马加比之乱",
+            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -11333,7 +11333,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "李维·自建城以来·第四十卷；阿庇安·罗马史·伊比利亚战争",
         "chapter": {
             "no": 12,
-            "title": "马其顿战争、汉初平叛与马加比之乱",
+            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -11398,7 +11398,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "李维·自建城以来·第四十卷",
         "chapter": {
             "no": 12,
-            "title": "马其顿战争、汉初平叛与马加比之乱",
+            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -11453,7 +11453,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿庇安·罗马史·伊比利亚战争；李维·自建城以来·第四十卷",
         "chapter": {
             "no": 12,
-            "title": "马其顿战争、汉初平叛与马加比之乱",
+            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -11520,7 +11520,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "李维·自建城以来·第四十二卷；波利比乌斯·通史·第二十七卷",
         "chapter": {
             "no": 12,
-            "title": "马其顿战争、汉初平叛与马加比之乱",
+            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -11580,7 +11580,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "李维·自建城以来·第四十三卷",
         "chapter": {
             "no": 12,
-            "title": "马其顿战争、汉初平叛与马加比之乱",
+            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -11635,7 +11635,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "李维·自建城以来·第四十四卷；普鲁塔克·埃米利乌斯·保卢斯传；波利比乌斯·通史·第二十九卷",
         "chapter": {
             "no": 12,
-            "title": "马其顿战争、汉初平叛与马加比之乱",
+            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -11706,7 +11706,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿庇安·罗马史·伊比利亚战争",
         "chapter": {
             "no": 12,
-            "title": "马其顿战争、汉初平叛与马加比之乱",
+            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -11771,7 +11771,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿庇安·罗马史·伊比利亚战争；波利比乌斯·通史·第三十五卷",
         "chapter": {
             "no": 12,
-            "title": "马其顿战争、汉初平叛与马加比之乱",
+            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -11832,7 +11832,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿庇安·罗马史·伊比利亚战争；波利比乌斯·通史·第三十五卷",
         "chapter": {
             "no": 12,
-            "title": "马其顿战争、汉初平叛与马加比之乱",
+            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -11893,7 +11893,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿庇安·罗马史·布匿战争",
         "chapter": {
             "no": 12,
-            "title": "马其顿战争、汉初平叛与马加比之乱",
+            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -11950,7 +11950,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "查士丁·腓力史概要·第四十一卷；狄奥多罗斯·历史丛书·第三十三卷；贝希斯敦希腊铭文对照考",
         "chapter": {
             "no": 12,
-            "title": "马其顿战争、汉初平叛与马加比之乱",
+            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -12018,7 +12018,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿庇安·罗马史·伊比利亚战争；狄奥多罗斯·历史丛书·第三十三卷",
         "chapter": {
             "no": 12,
-            "title": "马其顿战争、汉初平叛与马加比之乱",
+            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -13196,7 +13196,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·大宛列传；汉书·张骞李广利传；汉书·武帝纪",
         "chapter": {
             "no": 14,
-            "title": "丝路开边、帕提亚兴起与恺撒高卢内战",
+            "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": true,
@@ -13267,7 +13267,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·大宛列传；汉书·张骞李广利传；汉书·武帝纪",
         "chapter": {
             "no": 14,
-            "title": "丝路开边、帕提亚兴起与恺撒高卢内战",
+            "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -13323,7 +13323,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·匈奴列传；汉书·赵充国辛庆忌传；汉书·武帝纪",
         "chapter": {
             "no": 14,
-            "title": "丝路开边、帕提亚兴起与恺撒高卢内战",
+            "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -13389,7 +13389,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·李将军列传；汉书·李广苏建传；资治通鉴·汉纪十三",
         "chapter": {
             "no": 14,
-            "title": "丝路开边、帕提亚兴起与恺撒高卢内战",
+            "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -13450,7 +13450,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·匈奴列传；汉书·武帝纪；汉书·匈奴传",
         "chapter": {
             "no": 14,
-            "title": "丝路开边、帕提亚兴起与恺撒高卢内战",
+            "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -13515,7 +13515,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "汉书·武帝纪；汉书·匈奴传；汉书·张骞李广利传",
         "chapter": {
             "no": 14,
-            "title": "丝路开边、帕提亚兴起与恺撒高卢内战",
+            "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -13572,7 +13572,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "汉书·匈奴传；汉书·傅常郑甘陈段传；汉书·西域传",
         "chapter": {
             "no": 14,
-            "title": "丝路开边、帕提亚兴起与恺撒高卢内战",
+            "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -13632,7 +13632,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "汉书·西域传；汉书·傅常郑甘陈段传；资治通鉴·汉纪十七",
         "chapter": {
             "no": 14,
-            "title": "丝路开边、帕提亚兴起与恺撒高卢内战",
+            "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -13699,7 +13699,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "汉书·冯奉世传；汉书·西域传",
         "chapter": {
             "no": 14,
-            "title": "丝路开边、帕提亚兴起与恺撒高卢内战",
+            "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -13766,7 +13766,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "汉书·赵充国辛庆忌传；资治通鉴·汉纪十八",
         "chapter": {
             "no": 14,
-            "title": "丝路开边、帕提亚兴起与恺撒高卢内战",
+            "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -13834,7 +13834,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "普鲁塔克·克拉苏传；卡西乌斯·狄奥·罗马史·第四十卷",
         "chapter": {
             "no": 14,
-            "title": "丝路开边、帕提亚兴起与恺撒高卢内战",
+            "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -13901,7 +13901,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "恺撒·内战记·第一卷；卡西乌斯·狄奥·罗马史·第四十一卷",
         "chapter": {
             "no": 14,
-            "title": "丝路开边、帕提亚兴起与恺撒高卢内战",
+            "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -13973,7 +13973,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "恺撒·内战记·第三卷；普鲁塔克·庞培传",
         "chapter": {
             "no": 14,
-            "title": "丝路开边、帕提亚兴起与恺撒高卢内战",
+            "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -14049,7 +14049,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "恺撒·内战记·第三卷；普鲁塔克·恺撒传；阿庇安·内战史·第二卷",
         "chapter": {
             "no": 14,
-            "title": "丝路开边、帕提亚兴起与恺撒高卢内战",
+            "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -14110,7 +14110,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "亚历山大里亚战记；卡西乌斯·狄奥·罗马史·第四十二卷",
         "chapter": {
             "no": 14,
-            "title": "丝路开边、帕提亚兴起与恺撒高卢内战",
+            "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -14176,7 +14176,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "亚历山大里亚战记；普鲁塔克·恺撒传；苏维托尼乌斯·恺撒传",
         "chapter": {
             "no": 14,
-            "title": "丝路开边、帕提亚兴起与恺撒高卢内战",
+            "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -14254,7 +14254,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿非利加战记；普鲁塔克·恺撒传；阿庇安·内战史·第二卷",
         "chapter": {
             "no": 14,
-            "title": "丝路开边、帕提亚兴起与恺撒高卢内战",
+            "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
             "first": false,
@@ -16506,7 +16506,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·刘永传；后汉书·盖延传",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": true,
@@ -16572,7 +16572,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·邓禹列传；后汉书·冯异列传",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -16627,7 +16627,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·冯异列传；后汉书·刘盆子传",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -16676,7 +16676,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·彭宠传；后汉书·祭遵传",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -16746,7 +16746,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·耿弇列传；后汉书·张步传",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -16812,7 +16812,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·冯异列传；后汉书·隗嚣传",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -16873,7 +16873,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·来歙列传；后汉书·隗嚣传",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -16934,7 +16934,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·来歙列传；后汉书·隗嚣传",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -17005,7 +17005,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·岑彭列传；后汉书·公孙述列传",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -17059,7 +17059,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·吴汉列传；后汉书·公孙述列传",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -17130,7 +17130,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·马援列传；后汉书·西羌传",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -17191,7 +17191,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·张堪列传；后汉书·光武帝纪",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -17240,7 +17240,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·马援列传；后汉书·南蛮西南夷列传",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -17303,7 +17303,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·马援列传；后汉书·乌桓鲜卑列传",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -17358,7 +17358,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·南蛮西南夷列传；资治通鉴·汉纪三十七",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -17413,7 +17413,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·马援列传；后汉书·马成列传",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -17468,7 +17468,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·南匈奴列传；资治通鉴·汉纪三十七",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -17524,7 +17524,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·马援列传；后汉书·宗均列传",
         "chapter": {
             "no": 17,
-            "title": "东汉定鼎与不列颠、高句丽边疆",
+            "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -18587,7 +18587,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·孝和孝殇帝纪；后汉书·南匈奴列传",
         "chapter": {
             "no": 19,
-            "title": "图拉真东征、犹太起义与东汉羌乱",
+            "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": true,
@@ -18635,7 +18635,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·南匈奴列传；资治通鉴·汉纪四十一",
         "chapter": {
             "no": 19,
-            "title": "图拉真东征、犹太起义与东汉羌乱",
+            "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -18695,7 +18695,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "狄奥·卡西乌斯·罗马史·第六十八卷；图拉真纪功柱浮雕",
         "chapter": {
             "no": 19,
-            "title": "图拉真东征、犹太起义与东汉羌乱",
+            "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -18769,7 +18769,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "狄奥·卡西乌斯·罗马史·第六十八卷；阿利安·帕提亚战记残篇",
         "chapter": {
             "no": 19,
-            "title": "图拉真东征、犹太起义与东汉羌乱",
+            "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -18841,7 +18841,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "狄奥·卡西乌斯·罗马史·第六十八卷；欧特罗皮乌斯·罗马史纲",
         "chapter": {
             "no": 19,
-            "title": "图拉真东征、犹太起义与东汉羌乱",
+            "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -18912,7 +18912,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "狄奥·卡西乌斯·罗马史·第六十八卷",
         "chapter": {
             "no": 19,
-            "title": "图拉真东征、犹太起义与东汉羌乱",
+            "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -18975,7 +18975,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·西域传；后汉书·班勇传",
         "chapter": {
             "no": 19,
-            "title": "图拉真东征、犹太起义与东汉羌乱",
+            "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -19030,7 +19030,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·班梁列传附班勇传；资治通鉴·汉纪四十五",
         "chapter": {
             "no": 19,
-            "title": "图拉真东征、犹太起义与东汉羌乱",
+            "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -19096,7 +19096,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·班勇传；资治通鉴·汉纪四十五",
         "chapter": {
             "no": 19,
-            "title": "图拉真东征、犹太起义与东汉羌乱",
+            "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -19162,7 +19162,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·班勇传；后汉书·西域传",
         "chapter": {
             "no": 19,
-            "title": "图拉真东征、犹太起义与东汉羌乱",
+            "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -19218,7 +19218,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·班勇传；后汉书·西域传",
         "chapter": {
             "no": 19,
-            "title": "图拉真东征、犹太起义与东汉羌乱",
+            "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -19285,7 +19285,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·西羌传；后汉书·孝顺帝纪",
         "chapter": {
             "no": 19,
-            "title": "图拉真东征、犹太起义与东汉羌乱",
+            "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -19340,7 +19340,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·西羌传；资治通鉴·汉纪四十六",
         "chapter": {
             "no": 19,
-            "title": "图拉真东征、犹太起义与东汉羌乱",
+            "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -19394,7 +19394,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·西羌传；后汉书·孝顺帝纪",
         "chapter": {
             "no": 19,
-            "title": "图拉真东征、犹太起义与东汉羌乱",
+            "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -19443,7 +19443,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·南匈奴列传；资治通鉴·汉纪四十六",
         "chapter": {
             "no": 19,
-            "title": "图拉真东征、犹太起义与东汉羌乱",
+            "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -19497,7 +19497,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·西羌传；后汉书·皇甫规列传",
         "chapter": {
             "no": 19,
-            "title": "图拉真东征、犹太起义与东汉羌乱",
+            "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -19557,7 +19557,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·南匈奴列传；资治通鉴·汉纪四十六",
         "chapter": {
             "no": 19,
-            "title": "图拉真东征、犹太起义与东汉羌乱",
+            "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -19612,7 +19612,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·西羌传；后汉书·孝顺孝冲孝质帝纪",
         "chapter": {
             "no": 20,
-            "title": "马可·奥勒留边防与黄巾、凉州之乱",
+            "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": true,
@@ -19672,7 +19672,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·皇甫张段列传附张奂传；资治通鉴·汉纪四十七",
         "chapter": {
             "no": 20,
-            "title": "马可·奥勒留边防与黄巾、凉州之乱",
+            "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -19732,7 +19732,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·张奂传；资治通鉴·汉纪四十八",
         "chapter": {
             "no": 20,
-            "title": "马可·奥勒留边防与黄巾、凉州之乱",
+            "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -19787,7 +19787,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·皇甫张段列传附段颎传；资治通鉴·汉纪四十八",
         "chapter": {
             "no": 20,
-            "title": "马可·奥勒留边防与黄巾、凉州之乱",
+            "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -19842,7 +19842,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·段颎传；后汉书·西羌传",
         "chapter": {
             "no": 20,
-            "title": "马可·奥勒留边防与黄巾、凉州之乱",
+            "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -19890,7 +19890,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·段颎传；资治通鉴·汉纪四十九",
         "chapter": {
             "no": 20,
-            "title": "马可·奥勒留边防与黄巾、凉州之乱",
+            "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -19950,7 +19950,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·段颎传；资治通鉴·汉纪四十九",
         "chapter": {
             "no": 20,
-            "title": "马可·奥勒留边防与黄巾、凉州之乱",
+            "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -20010,7 +20010,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·段颎传；后汉书·西羌传",
         "chapter": {
             "no": 20,
-            "title": "马可·奥勒留边防与黄巾、凉州之乱",
+            "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -20058,7 +20058,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·乌桓鲜卑列传；资治通鉴·汉纪五十",
         "chapter": {
             "no": 20,
-            "title": "马可·奥勒留边防与黄巾、凉州之乱",
+            "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -20114,7 +20114,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·乌桓鲜卑列传；资治通鉴·汉纪五十",
         "chapter": {
             "no": 20,
-            "title": "马可·奥勒留边防与黄巾、凉州之乱",
+            "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -20174,7 +20174,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·皇甫嵩朱儁列传；三国志·魏书·武帝纪",
         "chapter": {
             "no": 20,
-            "title": "马可·奥勒留边防与黄巾、凉州之乱",
+            "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -20234,7 +20234,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·朱儁传；三国志·吴书·孙破虏传",
         "chapter": {
             "no": 20,
-            "title": "马可·奥勒留边防与黄巾、凉州之乱",
+            "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -20300,7 +20300,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·董卓列传；三国志·吴书·孙破虏传",
         "chapter": {
             "no": 20,
-            "title": "马可·奥勒留边防与黄巾、凉州之乱",
+            "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -20356,7 +20356,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·乌桓鲜卑列传；三国志·魏书·鲜卑传",
         "chapter": {
             "no": 20,
-            "title": "马可·奥勒留边防与黄巾、凉州之乱",
+            "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -20422,7 +20422,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·虞傅盖臧列传附傅燮传；资治通鉴·汉纪五十一",
         "chapter": {
             "no": 20,
-            "title": "马可·奥勒留边防与黄巾、凉州之乱",
+            "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -20476,7 +20476,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·皇甫嵩传；三国志·魏书·董卓传",
         "chapter": {
             "no": 20,
-            "title": "马可·奥勒留边防与黄巾、凉州之乱",
+            "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -20530,7 +20530,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "后汉书·董卓列传；资治通鉴·汉纪五十二",
         "chapter": {
             "no": 20,
-            "title": "马可·奥勒留边防与黄巾、凉州之乱",
+            "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -24778,7 +24778,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "晋书·马隆传；资治通鉴·晋纪二",
         "chapter": {
             "no": 25,
-            "title": "西晋灭吴、永嘉之乱与君士坦丁崛起",
+            "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": true,
@@ -24845,7 +24845,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "晋书·王濬杜预传；三国志·吴书·三嗣主传",
         "chapter": {
             "no": 25,
-            "title": "西晋灭吴、永嘉之乱与君士坦丁崛起",
+            "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -24915,7 +24915,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "晋书·周处传；资治通鉴·晋纪四",
         "chapter": {
             "no": 25,
-            "title": "西晋灭吴、永嘉之乱与君士坦丁崛起",
+            "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -24970,7 +24970,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "晋书·孟观传；资治通鉴·晋纪四",
         "chapter": {
             "no": 25,
-            "title": "西晋灭吴、永嘉之乱与君士坦丁崛起",
+            "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -25036,7 +25036,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《晋书·成都王颖传》《资治通鉴·卷八十四》",
         "chapter": {
             "no": 25,
-            "title": "西晋灭吴、永嘉之乱与君士坦丁崛起",
+            "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -25096,7 +25096,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《晋书·陆机传》《资治通鉴·卷八十五》",
         "chapter": {
             "no": 25,
-            "title": "西晋灭吴、永嘉之乱与君士坦丁崛起",
+            "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -25149,7 +25149,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《晋书·嵇绍传》《资治通鉴·卷八十五》",
         "chapter": {
             "no": 25,
-            "title": "西晋灭吴、永嘉之乱与君士坦丁崛起",
+            "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -25204,7 +25204,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《晋书·刘元海载记》《资治通鉴·卷八十五》",
         "chapter": {
             "no": 25,
-            "title": "西晋灭吴、永嘉之乱与君士坦丁崛起",
+            "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -25264,7 +25264,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《晋书·河间王颙传》《资治通鉴·卷八十六》",
         "chapter": {
             "no": 25,
-            "title": "西晋灭吴、永嘉之乱与君士坦丁崛起",
+            "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -25325,7 +25325,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《晋书·石勒载记上》《资治通鉴·卷八十六》",
         "chapter": {
             "no": 25,
-            "title": "西晋灭吴、永嘉之乱与君士坦丁崛起",
+            "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -25391,7 +25391,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《晋书·石勒载记上》《资治通鉴·卷八十七》",
         "chapter": {
             "no": 25,
-            "title": "西晋灭吴、永嘉之乱与君士坦丁崛起",
+            "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -25452,7 +25452,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《晋书·石勒载记上》《资治通鉴·卷八十七》",
         "chapter": {
             "no": 25,
-            "title": "西晋灭吴、永嘉之乱与君士坦丁崛起",
+            "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -25507,7 +25507,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《晋书·刘聪载记》《资治通鉴·卷八十七》",
         "chapter": {
             "no": 25,
-            "title": "西晋灭吴、永嘉之乱与君士坦丁崛起",
+            "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -25573,7 +25573,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《晋书·孝愍帝纪》《资治通鉴·卷八十九》",
         "chapter": {
             "no": 25,
-            "title": "西晋灭吴、永嘉之乱与君士坦丁崛起",
+            "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -25639,7 +25639,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《晋书·孝愍帝纪》《资治通鉴·卷八十九》",
         "chapter": {
             "no": 25,
-            "title": "西晋灭吴、永嘉之乱与君士坦丁崛起",
+            "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -25693,7 +25693,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《晋书·祖逖传》《资治通鉴·卷九十》",
         "chapter": {
             "no": 25,
-            "title": "西晋灭吴、永嘉之乱与君士坦丁崛起",
+            "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -25759,7 +25759,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《晋书·刘曜载记》《资治通鉴·卷九十》",
         "chapter": {
             "no": 25,
-            "title": "西晋灭吴、永嘉之乱与君士坦丁崛起",
+            "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
             "first": false,
@@ -31026,7 +31026,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "魏书·肃宗纪；魏书·章武王融传；资治通鉴·卷一百五十一",
         "chapter": {
             "no": 31,
-            "title": "查士丁尼中兴、六镇之乱与东西魏北齐北周",
+            "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": true,
@@ -31086,7 +31086,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "梁书·陈庆之传；魏书·肃宗纪；资治通鉴·卷一百五十一",
         "chapter": {
             "no": 31,
-            "title": "查士丁尼中兴、六镇之乱与东西魏北齐北周",
+            "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -31152,7 +31152,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "魏书·尔朱荣传；北齐书·神武纪上；资治通鉴·卷一百五十二",
         "chapter": {
             "no": 31,
-            "title": "查士丁尼中兴、六镇之乱与东西魏北齐北周",
+            "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -31212,7 +31212,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "梁书·陈庆之传；魏书·杨昱传；资治通鉴·卷一百五十三",
         "chapter": {
             "no": 31,
-            "title": "查士丁尼中兴、六镇之乱与东西魏北齐北周",
+            "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -31288,7 +31288,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "北齐书·神武纪上；魏书·尔朱兆传；资治通鉴·卷一百五十五",
         "chapter": {
             "no": 31,
-            "title": "查士丁尼中兴、六镇之乱与东西魏北齐北周",
+            "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -31348,7 +31348,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "周书·文帝纪上；魏书·侯莫陈悦传；资治通鉴·卷一百五十六",
         "chapter": {
             "no": 31,
-            "title": "查士丁尼中兴、六镇之乱与东西魏北齐北周",
+            "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -31409,7 +31409,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "周书·文帝纪下；北齐书·窦泰传；资治通鉴·卷一百五十七",
         "chapter": {
             "no": 31,
-            "title": "查士丁尼中兴、六镇之乱与东西魏北齐北周",
+            "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -31469,7 +31469,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "周书·文帝纪下；北齐书·神武纪下；资治通鉴·卷一百五十七",
         "chapter": {
             "no": 31,
-            "title": "查士丁尼中兴、六镇之乱与东西魏北齐北周",
+            "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -31517,7 +31517,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "周书·文帝纪下；北齐书·神武纪下；资治通鉴·卷一百五十八",
         "chapter": {
             "no": 31,
-            "title": "查士丁尼中兴、六镇之乱与东西魏北齐北周",
+            "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -31577,7 +31577,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "周书·韦孝宽传；北齐书·神武纪下；资治通鉴·卷一百五十九",
         "chapter": {
             "no": 31,
-            "title": "查士丁尼中兴、六镇之乱与东西魏北齐北周",
+            "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -31643,7 +31643,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "北齐书·慕容绍宗传；梁书·武帝纪下；资治通鉴·卷一百六十",
         "chapter": {
             "no": 31,
-            "title": "查士丁尼中兴、六镇之乱与东西魏北齐北周",
+            "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -31706,7 +31706,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "周书·突厥传；北史·蠕蠕传；资治通鉴·卷一百六十四",
         "chapter": {
             "no": 31,
-            "title": "查士丁尼中兴、六镇之乱与东西魏北齐北周",
+            "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -31767,7 +31767,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "周书·尉迟迥传；梁书·武陵王纪传；资治通鉴·卷一百六十五",
         "chapter": {
             "no": 31,
-            "title": "查士丁尼中兴、六镇之乱与东西魏北齐北周",
+            "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -31843,7 +31843,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "周书·于谨传；梁书·元帝纪；资治通鉴·卷一百六十五",
         "chapter": {
             "no": 31,
-            "title": "查士丁尼中兴、六镇之乱与东西魏北齐北周",
+            "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -31909,7 +31909,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "周书·韦孝宽传；北齐书·斛律光传；资治通鉴·卷一百六十八",
         "chapter": {
             "no": 31,
-            "title": "查士丁尼中兴、六镇之乱与东西魏北齐北周",
+            "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -31972,7 +31972,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "塔巴里·历代先知与帝王史；菲尔多西·列王纪；米南德卫士残篇",
         "chapter": {
             "no": 31,
-            "title": "查士丁尼中兴、六镇之乱与东西魏北齐北周",
+            "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -32039,7 +32039,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "北齐书·斛律光传；北齐书·兰陵王长恭传；周书·齐炀王宪传；资治通鉴·卷一百六十九",
         "chapter": {
             "no": 31,
-            "title": "查士丁尼中兴、六镇之乱与东西魏北齐北周",
+            "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -33161,7 +33161,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "隋书·炀帝纪下；隋书·高丽传；资治通鉴·卷一百八十一",
         "chapter": {
             "no": 33,
-            "title": "大业末乱、李唐扫平群雄与唐罗马波斯交兵",
+            "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": true,
@@ -33232,7 +33232,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "隋书·宇文述传；三国史记·乙支文德传；资治通鉴·卷一百八十一",
         "chapter": {
             "no": 33,
-            "title": "大业末乱、李唐扫平群雄与唐罗马波斯交兵",
+            "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -33294,7 +33294,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "隋书·杨玄感传；隋书·宇文述传；资治通鉴·卷一百八十二",
         "chapter": {
             "no": 33,
-            "title": "大业末乱、李唐扫平群雄与唐罗马波斯交兵",
+            "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -33359,7 +33359,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "隋书·炀帝纪下；隋书·来护儿传；资治通鉴·卷一百八十二",
         "chapter": {
             "no": 33,
-            "title": "大业末乱、李唐扫平群雄与唐罗马波斯交兵",
+            "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -33419,7 +33419,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "隋书·炀帝纪；资治通鉴·隋纪七",
         "chapter": {
             "no": 33,
-            "title": "大业末乱、李唐扫平群雄与唐罗马波斯交兵",
+            "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -33473,7 +33473,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·李密传；资治通鉴·隋纪八",
         "chapter": {
             "no": 33,
-            "title": "大业末乱、李唐扫平群雄与唐罗马波斯交兵",
+            "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -33534,7 +33534,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "大唐创业起居注；资治通鉴·隋纪八",
         "chapter": {
             "no": 33,
-            "title": "大业末乱、李唐扫平群雄与唐罗马波斯交兵",
+            "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -33587,7 +33587,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·太宗本纪；资治通鉴·唐纪二",
         "chapter": {
             "no": 33,
-            "title": "大业末乱、李唐扫平群雄与唐罗马波斯交兵",
+            "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -33652,7 +33652,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·窦建德传；资治通鉴·唐纪三",
         "chapter": {
             "no": 33,
-            "title": "大业末乱、李唐扫平群雄与唐罗马波斯交兵",
+            "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -33706,7 +33706,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·刘武周传；资治通鉴·唐纪四",
         "chapter": {
             "no": 33,
-            "title": "大业末乱、李唐扫平群雄与唐罗马波斯交兵",
+            "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -33766,7 +33766,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·窦建德传；资治通鉴·唐纪五",
         "chapter": {
             "no": 33,
-            "title": "大业末乱、李唐扫平群雄与唐罗马波斯交兵",
+            "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -33832,7 +33832,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·李靖传；资治通鉴·唐纪五",
         "chapter": {
             "no": 33,
-            "title": "大业末乱、李唐扫平群雄与唐罗马波斯交兵",
+            "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -33892,7 +33892,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·刘黑闼传；资治通鉴·唐纪五",
         "chapter": {
             "no": 33,
-            "title": "大业末乱、李唐扫平群雄与唐罗马波斯交兵",
+            "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -33952,7 +33952,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·隐太子建成传；资治通鉴·唐纪六",
         "chapter": {
             "no": 33,
-            "title": "大业末乱、李唐扫平群雄与唐罗马波斯交兵",
+            "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -34022,7 +34022,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·辅公祏传；资治通鉴·唐纪六",
         "chapter": {
             "no": 33,
-            "title": "大业末乱、李唐扫平群雄与唐罗马波斯交兵",
+            "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -34094,7 +34094,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·梁师都传；资治通鉴·唐纪八",
         "chapter": {
             "no": 33,
-            "title": "大业末乱、李唐扫平群雄与唐罗马波斯交兵",
+            "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -34165,7 +34165,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·李靖传；资治通鉴·唐纪九",
         "chapter": {
             "no": 34,
-            "title": "东突厥覆灭、倭马亚兴起与唐灭百济高句丽",
+            "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": true,
@@ -34232,7 +34232,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·吐谷浑传；资治通鉴·唐纪十",
         "chapter": {
             "no": 34,
-            "title": "东突厥覆灭、倭马亚兴起与唐灭百济高句丽",
+            "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -34297,7 +34297,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·吐蕃传；资治通鉴·唐纪十一",
         "chapter": {
             "no": 34,
-            "title": "东突厥覆灭、倭马亚兴起与唐灭百济高句丽",
+            "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -34353,7 +34353,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·高昌传；资治通鉴·唐纪十一",
         "chapter": {
             "no": 34,
-            "title": "东突厥覆灭、倭马亚兴起与唐灭百济高句丽",
+            "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -34429,7 +34429,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·郭孝恪传；资治通鉴·唐纪十三",
         "chapter": {
             "no": 34,
-            "title": "东突厥覆灭、倭马亚兴起与唐灭百济高句丽",
+            "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -34492,7 +34492,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "资治通鉴·唐纪十四；三国史记·高句丽本纪",
         "chapter": {
             "no": 34,
-            "title": "东突厥覆灭、倭马亚兴起与唐灭百济高句丽",
+            "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -34547,7 +34547,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·铁勒传；资治通鉴·唐纪十四",
         "chapter": {
             "no": 34,
-            "title": "东突厥覆灭、倭马亚兴起与唐灭百济高句丽",
+            "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -34610,7 +34610,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·突厥传上；资治通鉴·唐纪十五",
         "chapter": {
             "no": 34,
-            "title": "东突厥覆灭、倭马亚兴起与唐灭百济高句丽",
+            "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -34671,7 +34671,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·苏定方传；资治通鉴·唐纪十六",
         "chapter": {
             "no": 34,
-            "title": "东突厥覆灭、倭马亚兴起与唐灭百济高句丽",
+            "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -34741,7 +34741,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·苏定方传；三国史记·百济本纪",
         "chapter": {
             "no": 34,
-            "title": "东突厥覆灭、倭马亚兴起与唐灭百济高句丽",
+            "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -34804,7 +34804,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·薛仁贵传；资治通鉴·唐纪十六",
         "chapter": {
             "no": 34,
-            "title": "东突厥覆灭、倭马亚兴起与唐灭百济高句丽",
+            "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -34861,7 +34861,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·刘仁轨传；日本书纪·天智纪",
         "chapter": {
             "no": 34,
-            "title": "东突厥覆灭、倭马亚兴起与唐灭百济高句丽",
+            "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -34911,7 +34911,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "资治通鉴·唐纪十七；新唐书·西域于阗传",
         "chapter": {
             "no": 34,
-            "title": "东突厥覆灭、倭马亚兴起与唐灭百济高句丽",
+            "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -34967,7 +34967,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·李勣传；资治通鉴·唐纪十七",
         "chapter": {
             "no": 34,
-            "title": "东突厥覆灭、倭马亚兴起与唐灭百济高句丽",
+            "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -35028,7 +35028,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·李勣传；三国史记·高句丽本纪",
         "chapter": {
             "no": 34,
-            "title": "东突厥覆灭、倭马亚兴起与唐灭百济高句丽",
+            "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -35095,7 +35095,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·薛仁贵传；资治通鉴·唐纪十七",
         "chapter": {
             "no": 34,
-            "title": "东突厥覆灭、倭马亚兴起与唐灭百济高句丽",
+            "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -35156,7 +35156,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "资治通鉴·唐纪十八；三国史记·新罗本纪",
         "chapter": {
             "no": 34,
-            "title": "东突厥覆灭、倭马亚兴起与唐灭百济高句丽",
+            "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -36287,7 +36287,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "资治通鉴·唐纪二十七；新唐书·张孝嵩传",
         "chapter": {
             "no": 36,
-            "title": "图尔会战、安西远征与突厥汗国再亡",
+            "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": true,
@@ -36359,7 +36359,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·郭知运传；册府元龟·帝王部",
         "chapter": {
             "no": 36,
-            "title": "图尔会战、安西远征与突厥汗国再亡",
+            "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -36421,7 +36421,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "泰伯里·历代先知与帝王史；巴拉祖里·诸国征服史",
         "chapter": {
             "no": 36,
-            "title": "图尔会战、安西远征与突厥汗国再亡",
+            "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -36487,7 +36487,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·王君㚟传；资治通鉴·唐纪二十九",
         "chapter": {
             "no": 36,
-            "title": "图尔会战、安西远征与突厥汗国再亡",
+            "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -36542,7 +36542,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·张守珪传；资治通鉴·唐纪二十九",
         "chapter": {
             "no": 36,
-            "title": "图尔会战、安西远征与突厥汗国再亡",
+            "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -36597,7 +36597,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·郁林王恪孙祎传；资治通鉴·唐纪二十九",
         "chapter": {
             "no": 36,
-            "title": "图尔会战、安西远征与突厥汗国再亡",
+            "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -36653,7 +36653,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "泰伯里·历代先知与帝王史；伊本·阿西尔·全史",
         "chapter": {
             "no": 36,
-            "title": "图尔会战、安西远征与突厥汗国再亡",
+            "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -36720,7 +36720,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·北狄契丹传；资治通鉴·唐纪二十九",
         "chapter": {
             "no": 36,
-            "title": "图尔会战、安西远征与突厥汗国再亡",
+            "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -36781,7 +36781,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·突厥传下；资治通鉴·唐纪三十",
         "chapter": {
             "no": 36,
-            "title": "图尔会战、安西远征与突厥汗国再亡",
+            "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -36836,7 +36836,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·突厥传下；资治通鉴·唐纪三十",
         "chapter": {
             "no": 36,
-            "title": "图尔会战、安西远征与突厥汗国再亡",
+            "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -36897,7 +36897,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "泰伯里·历代先知与帝王史；伊本·阿西尔·全史",
         "chapter": {
             "no": 36,
-            "title": "图尔会战、安西远征与突厥汗国再亡",
+            "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -36954,7 +36954,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·王忠嗣传；新唐书·王忠嗣传",
         "chapter": {
             "no": 36,
-            "title": "图尔会战、安西远征与突厥汗国再亡",
+            "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -37016,7 +37016,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·突厥传下；资治通鉴·唐纪三十",
         "chapter": {
             "no": 36,
-            "title": "图尔会战、安西远征与突厥汗国再亡",
+            "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -37084,7 +37084,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·王忠嗣传；资治通鉴·唐纪三十一",
         "chapter": {
             "no": 36,
-            "title": "图尔会战、安西远征与突厥汗国再亡",
+            "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -37144,7 +37144,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·玄宗本纪；资治通鉴·唐纪三十一",
         "chapter": {
             "no": 36,
-            "title": "图尔会战、安西远征与突厥汗国再亡",
+            "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -37206,7 +37206,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "旧唐书·王忠嗣传；资治通鉴·唐纪三十一",
         "chapter": {
             "no": 36,
-            "title": "图尔会战、安西远征与突厥汗国再亡",
+            "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
             "first": false,
@@ -39285,7 +39285,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《法兰克王室年鉴》",
         "chapter": {
             "no": 39,
-            "title": "法兰克分立、维京初掠与回鹘西迁",
+            "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": true,
@@ -39351,7 +39351,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《法兰克王室年鉴》",
         "chapter": {
             "no": 39,
-            "title": "法兰克分立、维京初掠与回鹘西迁",
+            "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -39422,7 +39422,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宣信者塞奥法诺斯编年史》",
         "chapter": {
             "no": 39,
-            "title": "法兰克分立、维京初掠与回鹘西迁",
+            "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -39476,7 +39476,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《法兰克王室年鉴》",
         "chapter": {
             "no": 39,
-            "title": "法兰克分立、维京初掠与回鹘西迁",
+            "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -39529,7 +39529,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宣信者塞奥法诺斯编年史》",
         "chapter": {
             "no": 39,
-            "title": "法兰克分立、维京初掠与回鹘西迁",
+            "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -39594,7 +39594,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《续塞奥法诺斯编年史》",
         "chapter": {
             "no": 39,
-            "title": "法兰克分立、维京初掠与回鹘西迁",
+            "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -39653,7 +39653,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《资治通鉴·唐纪五十五》",
         "chapter": {
             "no": 39,
-            "title": "法兰克分立、维京初掠与回鹘西迁",
+            "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -39709,7 +39709,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《瓜廖尔铭文》",
         "chapter": {
             "no": 39,
-            "title": "法兰克分立、维京初掠与回鹘西迁",
+            "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -39777,7 +39777,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《旧唐书·李愬传》",
         "chapter": {
             "no": 39,
-            "title": "法兰克分立、维京初掠与回鹘西迁",
+            "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -39843,7 +39843,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《资治通鉴·唐纪五十七》",
         "chapter": {
             "no": 39,
-            "title": "法兰克分立、维京初掠与回鹘西迁",
+            "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -39904,7 +39904,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《资治通鉴·唐纪五十九》",
         "chapter": {
             "no": 39,
-            "title": "法兰克分立、维京初掠与回鹘西迁",
+            "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -39958,7 +39958,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《资治通鉴·唐纪六十》",
         "chapter": {
             "no": 39,
-            "title": "法兰克分立、维京初掠与回鹘西迁",
+            "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -40020,7 +40020,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《新唐书·回鹘传》",
         "chapter": {
             "no": 39,
-            "title": "法兰克分立、维京初掠与回鹘西迁",
+            "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -40087,7 +40087,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《资治通鉴·唐纪六十三》",
         "chapter": {
             "no": 39,
-            "title": "法兰克分立、维京初掠与回鹘西迁",
+            "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -40135,7 +40135,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《旧唐书·石雄传》",
         "chapter": {
             "no": 39,
-            "title": "法兰克分立、维京初掠与回鹘西迁",
+            "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -40191,7 +40191,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《资治通鉴·唐纪六十四》",
         "chapter": {
             "no": 39,
-            "title": "法兰克分立、维京初掠与回鹘西迁",
+            "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -40258,7 +40258,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《资治通鉴·唐纪六十四》",
         "chapter": {
             "no": 39,
-            "title": "法兰克分立、维京初掠与回鹘西迁",
+            "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -44513,7 +44513,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·折御卿传》与《续资治通鉴长编》卷三十七",
         "chapter": {
             "no": 44,
-            "title": "澶渊之盟、诺曼初兴与宋夏初战",
+            "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": true,
@@ -44573,7 +44573,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·杨延昭传》与《续资治通鉴长编》卷四十五",
         "chapter": {
             "no": 44,
-            "title": "澶渊之盟、诺曼初兴与宋夏初战",
+            "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -44639,7 +44639,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《续资治通鉴长编》卷五十一与《宋史·裴济传》",
         "chapter": {
             "no": 44,
-            "title": "澶渊之盟、诺曼初兴与宋夏初战",
+            "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -44705,7 +44705,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·吐蕃传》与《续资治通鉴长编》卷五十五",
         "chapter": {
             "no": 44,
-            "title": "澶渊之盟、诺曼初兴与宋夏初战",
+            "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -44765,7 +44765,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《续资治通鉴长编》卷五十八与《辽史·圣宗纪》",
         "chapter": {
             "no": 44,
-            "title": "澶渊之盟、诺曼初兴与宋夏初战",
+            "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -44836,7 +44836,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《高丽史·康兆传》与《辽史·圣宗纪》",
         "chapter": {
             "no": 44,
-            "title": "澶渊之盟、诺曼初兴与宋夏初战",
+            "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -44891,7 +44891,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《高丽史·姜邯赞传》与《辽史·萧排押传》",
         "chapter": {
             "no": 44,
-            "title": "澶渊之盟、诺曼初兴与宋夏初战",
+            "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -44946,7 +44946,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《高丽史·姜邯赞传》与《辽史·圣宗纪》",
         "chapter": {
             "no": 44,
-            "title": "澶渊之盟、诺曼初兴与宋夏初战",
+            "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -45005,7 +45005,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《坦贾武尔拉贾拉杰斯瓦拉神庙铭文》",
         "chapter": {
             "no": 44,
-            "title": "澶渊之盟、诺曼初兴与宋夏初战",
+            "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -45077,7 +45077,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《续资治通鉴长编》卷一百零六与《宋史·回鹘传》",
         "chapter": {
             "no": 44,
-            "title": "澶渊之盟、诺曼初兴与宋夏初战",
+            "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -45133,7 +45133,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "白哈基《马斯乌德史》",
         "chapter": {
             "no": 44,
-            "title": "澶渊之盟、诺曼初兴与宋夏初战",
+            "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -45195,7 +45195,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·狄青传》与《续资治通鉴长编》卷一百二十五",
         "chapter": {
             "no": 44,
-            "title": "澶渊之盟、诺曼初兴与宋夏初战",
+            "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -45261,7 +45261,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·刘平传》与《续资治通鉴长编》卷一百二十六",
         "chapter": {
             "no": 44,
-            "title": "澶渊之盟、诺曼初兴与宋夏初战",
+            "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -45311,7 +45311,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "白哈基《马斯乌德史》与伊本·艾西尔《完备史》",
         "chapter": {
             "no": 44,
-            "title": "澶渊之盟、诺曼初兴与宋夏初战",
+            "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -45361,7 +45361,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《续资治通鉴长编》卷一百三十一与《宋史·任福传》",
         "chapter": {
             "no": 44,
-            "title": "澶渊之盟、诺曼初兴与宋夏初战",
+            "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -45421,7 +45421,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《续资治通鉴长编》卷一百三十七与《宋史·葛怀敏传》",
         "chapter": {
             "no": 44,
-            "title": "澶渊之盟、诺曼初兴与宋夏初战",
+            "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -45481,7 +45481,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·景泰传》与《续资治通鉴长编》卷一百三十七",
         "chapter": {
             "no": 44,
-            "title": "澶渊之盟、诺曼初兴与宋夏初战",
+            "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -45530,7 +45530,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《辽史·兴宗纪》与《宋史·夏国传》",
         "chapter": {
             "no": 45,
-            "title": "塞尔柱西进、好水川延州与黑斯廷斯",
+            "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": true,
@@ -45595,7 +45595,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "普瓦捷的威廉《威廉公爵功业记》",
         "chapter": {
             "no": 45,
-            "title": "塞尔柱西进、好水川延州与黑斯廷斯",
+            "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -45655,7 +45655,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《辽史·兴宗纪》与《续资治通鉴长编》卷一百六十七",
         "chapter": {
             "no": 45,
-            "title": "塞尔柱西进、好水川延州与黑斯廷斯",
+            "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -45706,7 +45706,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "伊本·艾西尔《完备史》",
         "chapter": {
             "no": 45,
-            "title": "塞尔柱西进、好水川延州与黑斯廷斯",
+            "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -45780,7 +45780,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《续资治通鉴长编》卷一百七十二与《宋史·侬智高传》",
         "chapter": {
             "no": 45,
-            "title": "塞尔柱西进、好水川延州与黑斯廷斯",
+            "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -45834,7 +45834,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《续资治通鉴长编》卷一百七十四与《宋史·狄青传》",
         "chapter": {
             "no": 45,
-            "title": "塞尔柱西进、好水川延州与黑斯廷斯",
+            "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -45905,7 +45905,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿马图斯《诺曼人史》与马拉泰拉《功业记》",
         "chapter": {
             "no": 45,
-            "title": "塞尔柱西进、好水川延州与黑斯廷斯",
+            "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -45961,7 +45961,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《盎格鲁-撒克逊编年史》",
         "chapter": {
             "no": 45,
-            "title": "塞尔柱西进、好水川延州与黑斯廷斯",
+            "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -46017,7 +46017,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "伊本·艾西尔《完备史》与锡卜特《时代之镜》",
         "chapter": {
             "no": 45,
-            "title": "塞尔柱西进、好水川延州与黑斯廷斯",
+            "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -46083,7 +46083,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "伊本·艾西尔《完备史》",
         "chapter": {
             "no": 45,
-            "title": "塞尔柱西进、好水川延州与黑斯廷斯",
+            "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -46149,7 +46149,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "马拉泰拉《罗杰伯爵与吉斯卡尔功业记》",
         "chapter": {
             "no": 45,
-            "title": "塞尔柱西进、好水川延州与黑斯廷斯",
+            "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -46215,7 +46215,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "马拉泰拉《罗杰伯爵与吉斯卡尔功业记》",
         "chapter": {
             "no": 45,
-            "title": "塞尔柱西进、好水川延州与黑斯廷斯",
+            "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -46276,7 +46276,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "斯诺里·斯蒂德吕松《挪威王列传》",
         "chapter": {
             "no": 45,
-            "title": "塞尔柱西进、好水川延州与黑斯廷斯",
+            "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -46337,7 +46337,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "马拉泰拉《罗杰伯爵与吉斯卡尔功业记》",
         "chapter": {
             "no": 45,
-            "title": "塞尔柱西进、好水川延州与黑斯廷斯",
+            "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -46393,7 +46393,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "埃德萨的马修《编年史》与伊本·艾西尔《完备史》",
         "chapter": {
             "no": 45,
-            "title": "塞尔柱西进、好水川延州与黑斯廷斯",
+            "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -46466,7 +46466,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《盎格鲁-撒克逊编年史》与《巴约挂毯铭文》",
         "chapter": {
             "no": 45,
-            "title": "塞尔柱西进、好水川延州与黑斯廷斯",
+            "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -46521,7 +46521,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "奥德里克·维塔利斯《教会史》与《盎格鲁-撒克逊编年史》",
         "chapter": {
             "no": 46,
-            "title": "曼齐刻尔特、第一次十字军与靖康之变",
+            "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": true,
@@ -46589,7 +46589,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "米海尔·阿塔利亚特斯《历史》与布里恩尼奥斯《史料》",
         "chapter": {
             "no": 46,
-            "title": "曼齐刻尔特、第一次十字军与靖康之变",
+            "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -46649,7 +46649,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "米海尔·阿塔利亚特斯《历史》与伊本·艾西尔《完备史》",
         "chapter": {
             "no": 46,
-            "title": "曼齐刻尔特、第一次十字军与靖康之变",
+            "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -46717,7 +46717,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《续资治通鉴长编》卷二百三十七与《宋史·王韶传》",
         "chapter": {
             "no": 46,
-            "title": "曼齐刻尔特、第一次十字军与靖康之变",
+            "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -46772,7 +46772,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《续资治通鉴长编》卷二百四十二与《宋史·王韶传》",
         "chapter": {
             "no": 46,
-            "title": "曼齐刻尔特、第一次十字军与靖康之变",
+            "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -46833,7 +46833,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《续资治通鉴长编》卷二百五十二与《宋史·王韶传》",
         "chapter": {
             "no": 46,
-            "title": "曼齐刻尔特、第一次十字军与靖康之变",
+            "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -46881,7 +46881,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《续资治通鉴长编》卷三百十九与《宋史·夏国传》",
         "chapter": {
             "no": 46,
-            "title": "曼齐刻尔特、第一次十字军与靖康之变",
+            "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -46942,7 +46942,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《续资治通鉴长编》卷三百二十九与《宋史·徐禧传》",
         "chapter": {
             "no": 46,
-            "title": "曼齐刻尔特、第一次十字军与靖康之变",
+            "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -46996,7 +46996,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·王厚传》《皇宋十朝纲要》",
         "chapter": {
             "no": 46,
-            "title": "曼齐刻尔特、第一次十字军与靖康之变",
+            "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -47058,7 +47058,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《高丽史·尹瓘传》《金史·世纪》",
         "chapter": {
             "no": 46,
-            "title": "曼齐刻尔特、第一次十字军与靖康之变",
+            "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -47112,7 +47112,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《金史·太祖本纪》《辽史·萧奉先传》",
         "chapter": {
             "no": 46,
-            "title": "曼齐刻尔特、第一次十字军与靖康之变",
+            "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -47167,7 +47167,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《金史·太祖本纪》《辽史·天祚皇帝纪》",
         "chapter": {
             "no": 46,
-            "title": "曼齐刻尔特、第一次十字军与靖康之变",
+            "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -47223,7 +47223,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·刘法传》《宋史·夏国传》",
         "chapter": {
             "no": 46,
-            "title": "曼齐刻尔特、第一次十字军与靖康之变",
+            "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -47272,7 +47272,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·童贯传》《青溪寇轨》",
         "chapter": {
             "no": 46,
-            "title": "曼齐刻尔特、第一次十字军与靖康之变",
+            "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -47326,7 +47326,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·张叔夜传》《东都事略·徽宗纪》",
         "chapter": {
             "no": 46,
-            "title": "曼齐刻尔特、第一次十字军与靖康之变",
+            "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -47381,7 +47381,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《辽史·天祚皇帝纪》《金史·娄室传》",
         "chapter": {
             "no": 46,
-            "title": "曼齐刻尔特、第一次十字军与靖康之变",
+            "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -47436,7 +47436,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·忠义王禀传》《金史·宗翰传》",
         "chapter": {
             "no": 46,
-            "title": "曼齐刻尔特、第一次十字军与靖康之变",
+            "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -47502,7 +47502,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《三朝北盟会编》《宋史·钦宗本纪》",
         "chapter": {
             "no": 47,
-            "title": "岳飞北伐、金宋拉锯与第二次十字军",
+            "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": true,
@@ -47573,7 +47573,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·韩世忠传》《金史·宗弼传》",
         "chapter": {
             "no": 47,
-            "title": "岳飞北伐、金宋拉锯与第二次十字军",
+            "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -47628,7 +47628,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·张浚传》《金史·娄室传》",
         "chapter": {
             "no": 47,
-            "title": "岳飞北伐、金宋拉锯与第二次十字军",
+            "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -47683,7 +47683,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·吴玠传》《金史·宗弼传》",
         "chapter": {
             "no": 47,
-            "title": "岳飞北伐、金宋拉锯与第二次十字军",
+            "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -47737,7 +47737,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·吴玠传》《建炎以来系年要录》",
         "chapter": {
             "no": 47,
-            "title": "岳飞北伐、金宋拉锯与第二次十字军",
+            "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -47790,7 +47790,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·吴玠传》《金史·宗弼传》",
         "chapter": {
             "no": 47,
-            "title": "岳飞北伐、金宋拉锯与第二次十字军",
+            "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -47844,7 +47844,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·岳飞传》《鄂国金佗稡编》",
         "chapter": {
             "no": 47,
-            "title": "岳飞北伐、金宋拉锯与第二次十字军",
+            "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -47910,7 +47910,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·岳飞传》《建炎以来系年要录》",
         "chapter": {
             "no": 47,
-            "title": "岳飞北伐、金宋拉锯与第二次十字军",
+            "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -47975,7 +47975,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·刘锜传》《顺昌战胜破贼录》",
         "chapter": {
             "no": 47,
-            "title": "岳飞北伐、金宋拉锯与第二次十字军",
+            "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -48029,7 +48029,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·岳飞传》《鄂国金佗稡编》",
         "chapter": {
             "no": 47,
-            "title": "岳飞北伐、金宋拉锯与第二次十字军",
+            "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -48089,7 +48089,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·岳飞传》《建炎以来系年要录》",
         "chapter": {
             "no": 47,
-            "title": "岳飞北伐、金宋拉锯与第二次十字军",
+            "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -48147,7 +48147,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《弗赖辛的奥托腓特烈一世言行录》《米兰年鉴》",
         "chapter": {
             "no": 47,
-            "title": "岳飞北伐、金宋拉锯与第二次十字军",
+            "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -48218,7 +48218,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《拉赫温腓特烈言行录续编》《洛迪的奥托内编年史》",
         "chapter": {
             "no": 47,
-            "title": "岳飞北伐、金宋拉锯与第二次十字军",
+            "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -48277,7 +48277,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·李宝传》《金史·苏保衡传》",
         "chapter": {
             "no": 47,
-            "title": "岳飞北伐、金宋拉锯与第二次十字军",
+            "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -48342,7 +48342,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·虞允文传》《金史·海陵本纪》",
         "chapter": {
             "no": 47,
-            "title": "岳飞北伐、金宋拉锯与第二次十字军",
+            "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -48390,7 +48390,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《宋史·辛弃疾传》《建炎以来系年要录》",
         "chapter": {
             "no": 47,
-            "title": "岳飞北伐、金宋拉锯与第二次十字军",
+            "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
             "first": false,
@@ -52612,7 +52612,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "弗鲁瓦萨尔编年史；居维利埃杜盖克兰传诗；布列塔尼编年史",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": true,
@@ -52678,7 +52678,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "弗鲁瓦萨尔编年史；让德沃内特编年史；大法兰西编年史",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -52737,7 +52737,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "明太祖实录；明史太祖本纪；明史陈友谅传",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -52790,7 +52790,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "明太祖实录；明史朱文正传；国初群雄事略",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -52844,7 +52844,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "明太祖实录；明史太祖本纪；明史陈友谅传",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -52909,7 +52909,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "明太祖实录；明史徐达常遇春传；平吴录",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -52976,7 +52976,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "明太祖实录；明史太祖本纪；元史顺帝本纪",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -53052,7 +53052,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "明太祖实录；明史徐达传；明史扩廓帖木儿传",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -53114,7 +53114,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "明太祖实录；明史徐达传；明史扩廓帖木儿传",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -53173,7 +53173,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "尼康编年史；罗戈日斯基编年史；特维尔编年史",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -53228,7 +53228,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "顿河彼岸之战史诗；库利科沃会战记；尼康编年史",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -53287,7 +53287,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "明太祖实录；明史傅友德沐英传；滇载记",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -53366,7 +53366,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "尼康编年史；脱脱迷失攻占莫斯科记；西美昂编年史",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -53441,7 +53441,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "明太祖实录；明史蓝玉传；蒙古源流",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -53511,7 +53511,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《明太宗实录》",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -53566,7 +53566,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《明太宗实录》",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -53637,7 +53637,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《明史·成祖本纪》",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -53697,7 +53697,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《明史·恭闵帝本纪》",
         "chapter": {
             "no": 52,
-            "title": "朱元璋定鼎、库利科沃与帖木儿、靖难",
+            "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -53759,7 +53759,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《明太宗实录》",
         "chapter": {
             "no": 53,
-            "title": "靖难终局、永乐北征、坦能堡与阿金库尔",
+            "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": true,
@@ -53825,7 +53825,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《蒙斯特雷莱编年史》",
         "chapter": {
             "no": 53,
-            "title": "靖难终局、永乐北征、坦能堡与阿金库尔",
+            "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -53878,7 +53878,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《明史·丘福传》",
         "chapter": {
             "no": 53,
-            "title": "靖难终局、永乐北征、坦能堡与阿金库尔",
+            "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -53945,7 +53945,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《北征录》",
         "chapter": {
             "no": 53,
-            "title": "靖难终局、永乐北征、坦能堡与阿金库尔",
+            "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -54015,7 +54015,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《波兰编年史》",
         "chapter": {
             "no": 53,
-            "title": "靖难终局、永乐北征、坦能堡与阿金库尔",
+            "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -54080,7 +54080,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《北征后录》",
         "chapter": {
             "no": 53,
-            "title": "靖难终局、永乐北征、坦能堡与阿金库尔",
+            "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -54140,7 +54140,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《亨利五世功业录》",
         "chapter": {
             "no": 53,
-            "title": "靖难终局、永乐北征、坦能堡与阿金库尔",
+            "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -54200,7 +54200,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《亨利五世生平传》",
         "chapter": {
             "no": 53,
-            "title": "靖难终局、永乐北征、坦能堡与阿金库尔",
+            "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -54261,7 +54261,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《鲁昂围城诗纪》",
         "chapter": {
             "no": 53,
-            "title": "靖难终局、永乐北征、坦能堡与阿金库尔",
+            "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -54322,7 +54322,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《胡斯战争编年史》",
         "chapter": {
             "no": 53,
-            "title": "靖难终局、永乐北征、坦能堡与阿金库尔",
+            "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -54376,7 +54376,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《胡斯战争编年史》",
         "chapter": {
             "no": 53,
-            "title": "靖难终局、永乐北征、坦能堡与阿金库尔",
+            "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -54429,7 +54429,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《明太宗实录》",
         "chapter": {
             "no": 53,
-            "title": "靖难终局、永乐北征、坦能堡与阿金库尔",
+            "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -54494,7 +54494,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《波西米亚史》",
         "chapter": {
             "no": 53,
-            "title": "靖难终局、永乐北征、坦能堡与阿金库尔",
+            "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -54554,7 +54554,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《印加王室述评》",
         "chapter": {
             "no": 53,
-            "title": "靖难终局、永乐北征、坦能堡与阿金库尔",
+            "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -54613,7 +54613,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《明英宗实录》",
         "chapter": {
             "no": 53,
-            "title": "靖难终局、永乐北征、坦能堡与阿金库尔",
+            "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -54693,7 +54693,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《匈牙利人编年史》",
         "chapter": {
             "no": 54,
-            "title": "胡斯余波、君士坦丁堡陷落与土木堡",
+            "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": true,
@@ -54741,7 +54741,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《波兰编年史》",
         "chapter": {
             "no": 54,
-            "title": "胡斯余波、君士坦丁堡陷落与土木堡",
+            "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -54807,7 +54807,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《奥斯曼王室史》",
         "chapter": {
             "no": 54,
-            "title": "胡斯余波、君士坦丁堡陷落与土木堡",
+            "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -54878,7 +54878,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《奥斯曼帝国史》",
         "chapter": {
             "no": 54,
-            "title": "胡斯余波、君士坦丁堡陷落与土木堡",
+            "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -54942,7 +54942,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《明史·云南土司传》",
         "chapter": {
             "no": 54,
-            "title": "胡斯余波、君士坦丁堡陷落与土木堡",
+            "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -55004,7 +55004,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《明史·英宗前纪》",
         "chapter": {
             "no": 54,
-            "title": "胡斯余波、君士坦丁堡陷落与土木堡",
+            "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -55069,7 +55069,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《明史·于谦传》",
         "chapter": {
             "no": 54,
-            "title": "胡斯余波、君士坦丁堡陷落与土木堡",
+            "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -55127,7 +55127,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《帝国陷落史》",
         "chapter": {
             "no": 54,
-            "title": "胡斯余波、君士坦丁堡陷落与土木堡",
+            "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -55194,7 +55194,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《匈牙利人编年史》",
         "chapter": {
             "no": 54,
-            "title": "胡斯余波、君士坦丁堡陷落与土木堡",
+            "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -55266,7 +55266,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《穆罕默德二世史》",
         "chapter": {
             "no": 54,
-            "title": "胡斯余波、君士坦丁堡陷落与土木堡",
+            "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -55333,7 +55333,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《希腊史》",
         "chapter": {
             "no": 54,
-            "title": "胡斯余波、君士坦丁堡陷落与土木堡",
+            "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -55394,7 +55394,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《穆罕默德二世史》",
         "chapter": {
             "no": 54,
-            "title": "胡斯余波、君士坦丁堡陷落与土木堡",
+            "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -55460,7 +55460,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《科米纳回忆录》",
         "chapter": {
             "no": 54,
-            "title": "胡斯余波、君士坦丁堡陷落与土木堡",
+            "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -55521,7 +55521,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《斯坎德培功业史》",
         "chapter": {
             "no": 54,
-            "title": "胡斯余波、君士坦丁堡陷落与土木堡",
+            "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -55588,7 +55588,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《科米纳回忆录》",
         "chapter": {
             "no": 54,
-            "title": "胡斯余波、君士坦丁堡陷落与土木堡",
+            "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -55651,7 +55651,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《白羊王朝史》",
         "chapter": {
             "no": 54,
-            "title": "胡斯余波、君士坦丁堡陷落与土木堡",
+            "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -55712,7 +55712,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《威尼斯共和国史》",
         "chapter": {
             "no": 54,
-            "title": "胡斯余波、君士坦丁堡陷落与土木堡",
+            "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -55784,7 +55784,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《科米纳回忆录》",
         "chapter": {
             "no": 55,
-            "title": "伊凡三世独立、意大利战争与萨法维兴起",
+            "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": true,
@@ -55855,7 +55855,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《明史·王越传》",
         "chapter": {
             "no": 55,
-            "title": "伊凡三世独立、意大利战争与萨法维兴起",
+            "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -55908,7 +55908,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《伯尔尼编年史》",
         "chapter": {
             "no": 55,
-            "title": "伊凡三世独立、意大利战争与萨法维兴起",
+            "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -55962,7 +55962,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《摩尔达维亚编年史》",
         "chapter": {
             "no": 55,
-            "title": "伊凡三世独立、意大利战争与萨法维兴起",
+            "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -56028,7 +56028,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《伯尔尼编年史》",
         "chapter": {
             "no": 55,
-            "title": "伊凡三世独立、意大利战争与萨法维兴起",
+            "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -56083,7 +56083,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《科米纳回忆录》",
         "chapter": {
             "no": 55,
-            "title": "伊凡三世独立、意大利战争与萨法维兴起",
+            "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -56149,7 +56149,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《斯库台围城记》",
         "chapter": {
             "no": 55,
-            "title": "伊凡三世独立、意大利战争与萨法维兴起",
+            "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -56221,7 +56221,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《匈牙利人编年史》",
         "chapter": {
             "no": 55,
-            "title": "伊凡三世独立、意大利战争与萨法维兴起",
+            "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -56286,7 +56286,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "明宪宗实录·卷二四〇；萨冈彻辰·蒙古源流·卷五；罗卜藏丹津·蒙古黄金史",
         "chapter": {
             "no": 55,
-            "title": "伊凡三世独立、意大利战争与萨法维兴起",
+            "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -56347,7 +56347,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "萨冈彻辰·蒙古源流·卷五；罗卜藏丹津·蒙古黄金史；明孝宗实录",
         "chapter": {
             "no": 55,
-            "title": "伊凡三世独立、意大利战争与萨法维兴起",
+            "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -56410,7 +56410,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《阿巴斯世界庄严史》",
         "chapter": {
             "no": 55,
-            "title": "伊凡三世独立、意大利战争与萨法维兴起",
+            "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -56473,7 +56473,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "萨冈彻辰·蒙古源流·卷六；罗卜藏丹津·蒙古黄金史；明武宗实录·卷六五",
         "chapter": {
             "no": 55,
-            "title": "伊凡三世独立、意大利战争与萨法维兴起",
+            "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -56535,7 +56535,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《拉希德史》",
         "chapter": {
             "no": 55,
-            "title": "伊凡三世独立、意大利战争与萨法维兴起",
+            "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -56603,7 +56603,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《阿尔布克尔克评传》",
         "chapter": {
             "no": 55,
-            "title": "伊凡三世独立、意大利战争与萨法维兴起",
+            "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -56682,7 +56682,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《塞利姆书》",
         "chapter": {
             "no": 55,
-            "title": "伊凡三世独立、意大利战争与萨法维兴起",
+            "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -56743,7 +56743,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《意大利史》",
         "chapter": {
             "no": 55,
-            "title": "伊凡三世独立、意大利战争与萨法维兴起",
+            "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
             "first": false,
@@ -57889,7 +57889,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《阿劳卡纳史诗》",
         "chapter": {
             "no": 57,
-            "title": "日本战国群雄、勒班陀海战与帕尼帕特",
+            "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
             "first": true,
@@ -57949,7 +57949,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《筹海图编》",
         "chapter": {
             "no": 57,
-            "title": "日本战国群雄、勒班陀海战与帕尼帕特",
+            "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
             "first": false,
@@ -58004,7 +58004,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《阴德太平记》",
         "chapter": {
             "no": 57,
-            "title": "日本战国群雄、勒班陀海战与帕尼帕特",
+            "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
             "first": false,
@@ -58055,7 +58055,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《阿克巴书》",
         "chapter": {
             "no": 57,
-            "title": "日本战国群雄、勒班陀海战与帕尼帕特",
+            "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
             "first": false,
@@ -58118,7 +58118,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "太田牛一《信长公记》·小濑甫庵《信长记》",
         "chapter": {
             "no": 57,
-            "title": "日本战国群雄、勒班陀海战与帕尼帕特",
+            "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
             "first": false,
@@ -58166,7 +58166,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《明世宗实录》·戚继光《纪效新书》·戚祚国《戚少保年谱耆编》",
         "chapter": {
             "no": 57,
-            "title": "日本战国群雄、勒班陀海战与帕尼帕特",
+            "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
             "first": false,
@@ -58221,7 +58221,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "高坂昌信《甲阳军鉴》·《上杉家御年谱》",
         "chapter": {
             "no": 57,
-            "title": "日本战国群雄、勒班陀海战与帕尼帕特",
+            "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
             "first": false,
@@ -58277,7 +58277,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《明世宗实录》·谷应泰《明史纪事本末·沿海倭乱》",
         "chapter": {
             "no": 57,
-            "title": "日本战国群雄、勒班陀海战与帕尼帕特",
+            "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
             "first": false,
@@ -58348,7 +58348,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "巴西纪事与耶稣会书简集",
         "chapter": {
             "no": 57,
-            "title": "日本战国群雄、勒班陀海战与帕尼帕特",
+            "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
             "first": false,
@@ -58419,7 +58419,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "太田牛一《信长公记》·松平家忠《家忠日记》",
         "chapter": {
             "no": 57,
-            "title": "日本战国群雄、勒班陀海战与帕尼帕特",
+            "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
             "first": false,
@@ -58474,7 +58474,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "高坂昌信《甲阳军鉴》·大久保忠教《三河物语》",
         "chapter": {
             "no": 57,
-            "title": "日本战国群雄、勒班陀海战与帕尼帕特",
+            "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
             "first": false,
@@ -58539,7 +58539,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "太田牛一《信长公记》·大久保忠教《三河物语》",
         "chapter": {
             "no": 57,
-            "title": "日本战国群雄、勒班陀海战与帕尼帕特",
+            "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
             "first": false,
@@ -58599,7 +58599,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《上杉家御年谱》·《历代古案》",
         "chapter": {
             "no": 57,
-            "title": "日本战国群雄、勒班陀海战与帕尼帕特",
+            "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
             "first": false,
@@ -58647,7 +58647,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "太田牛一《信长公记》·路易斯·弗洛伊斯《日本史》",
         "chapter": {
             "no": 57,
-            "title": "日本战国群雄、勒班陀海战与帕尼帕特",
+            "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
             "first": false,
@@ -58701,7 +58701,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "大村由己《惟任退治记》·太田牛一《大阁军记》",
         "chapter": {
             "no": 57,
-            "title": "日本战国群雄、勒班陀海战与帕尼帕特",
+            "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
             "first": false,
@@ -58761,7 +58761,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "《满洲实录》·《清太祖武皇帝实录》·《清史稿·太祖本纪》",
         "chapter": {
             "no": 57,
-            "title": "日本战国群雄、勒班陀海战与帕尼帕特",
+            "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
             "first": false,
