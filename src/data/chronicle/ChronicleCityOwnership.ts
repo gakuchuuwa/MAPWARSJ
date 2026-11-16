@@ -39,7 +39,9 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     // 前 411 年叛投斯巴达（VIII.80）；前 405 年羊河口后吕山德收之（色诺芬《希腊史》II.2.1–2）
     city_junshitandingbao: [[-512, 'aqimeinide'], [-476, 'xila'], [-411, 'lagoniya'], [-405, 'lagoniya'], [-196, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1204, 'latin_empire'], [1261, 'baizanting'], [1453, 'osman']],
     // 雅典：前 480 年薛西斯焚卫城（希罗多德 VIII.53）；前 403 年民主复辟（色诺芬《希腊史》II.4）；前 322 年克兰农战后马其顿驻军穆尼基亚（狄奥多罗斯 XVIII.18）
-    city_yadian: [[-550, 'xila'], [-480, 'aqimeinide'], [-479, 'xila'], [-403, 'xila'], [-322, 'maqidun'], [-146, 'luoma_gongheguo'], [-88, 'bendou_d'], [-86, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting']],
+    // 前 480 年波斯占雅典在温泉关（夏）之后、萨拉米斯（秋）之前（希罗多德 VIII.50–55），整年粒度表达不了，
+    // 改由萨拉米斯一场的 city 按史切换（ChronicleDirectorScript evt_0082），本表不再写 [-480, 波斯]
+    city_yadian: [[-550, 'xila'], [-403, 'xila'], [-322, 'maqidun'], [-146, 'luoma_gongheguo'], [-88, 'bendou_d'], [-86, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting']],
     // 底比斯：据点内卡尔基斯前 446 年为雅典所平，底比斯本城仍属维奥蒂亚（前 447 科罗尼亚后独立，修昔底德 I.113）；
     // 前 382 年福比达斯袭占卡德米亚（色诺芬《希腊史》V.2.25–31）
     city_thebes: [[-550, 'boootiya'], [-445, 'boootiya'], [-382, 'lagoniya'], [-146, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1205, 'kelite'], [1470, 'osman']],

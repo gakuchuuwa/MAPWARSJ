@@ -253,6 +253,44 @@ function findNavalParamForBattle(units: { getEntity?(): any }[], title: string |
     return countNavalBattlesNamed(clean) > 1 ? null : p;
 }
 
+const NAVAL_TROOPS_MIN = 1000;
+const NAVAL_TROOPS_MAX = 20000;
+/** 🔴 [2026-11-17 主人令「海战，陆战，一律上限2万」「2万以下，兵力1：1，跟胜利方走」] 进战术/海战场面的兵力上限 */
+const TACTICAL_TROOPS_MAX = 20000;
+
+/**
+ * 进战术模式（陆战、海战）的双方兵力：
+ *   · 有史载胜方 → 双方 1:1，都取胜方兵力，封顶 2 万；
+ *   · 没有史载胜方 → 保持双方比例，大的一方压到 2 万以内。
+ * 战略地图上的真实兵力不动，战后残兵按「剩下几成」折回（见调用处）。
+ */
+function tacticalTroops(
+    att: number,
+    def: number,
+    historicalWinner: 'attacker' | 'defender' | 'draw' | null | undefined,
+): { attacker: number; defender: number } {
+    const a = Math.max(1, Math.round(att || 0));
+    const d = Math.max(1, Math.round(def || 0));
+    if (historicalWinner === 'attacker' || historicalWinner === 'defender') {
+        const w = Math.min(TACTICAL_TROOPS_MAX, historicalWinner === 'attacker' ? a : d);
+        return { attacker: w, defender: w };
+    }
+    const k = Math.min(1, TACTICAL_TROOPS_MAX / Math.max(a, d));
+    return { attacker: Math.max(1, Math.round(a * k)), defender: Math.max(1, Math.round(d * k)) };
+}
+
+/** 核定海战的进场兵力：胜方史实兵力（平局取少的一方），夹在 1000–20000；史料缺数时退回表里的游戏兵力 */
+function cappedNavalTroops(p: NavalBattleParam): number | undefined {
+    const hist = p.winner === 'attacker' ? p.attTroops
+        : p.winner === 'defender' ? p.defTroops
+            : Math.min(p.attTroops || Infinity, p.defTroops || Infinity);
+    const base = Number.isFinite(hist) && hist > 0
+        ? hist
+        : Math.max(p.gameAttTroops || 0, p.gameDefTroops || 0);
+    if (!(base > 0)) return undefined;
+    return Math.max(NAVAL_TROOPS_MIN, Math.min(NAVAL_TROOPS_MAX, Math.round(base)));
+}
+
 type NavalSideUnit = { factionId: string | null; troops: number; generalId?: string | null; name?: string; getEntity?(): any };
 
 /** 舰队用的船：与战略地图上画的同一条（锁定船型 → 军团 / 势力 / 文化） */
@@ -313,9 +351,26 @@ function startNavalWar(
         };
     };
     const param = navalParam ?? findNavalParamForBattle([attacker, defender], title);
+    const classicNavalHero = [attacker, defender].find((u) => {
+        const ent = u?.getEntity?.();
+        return ent && !ent.__quickBattleRandom && (ent.isFirstBattleHero === true || !!ent.classicBattleGeneralId || !!ent.classicBattleId);
+    });
+    const classicNavalId = (classicNavalHero?.getEntity?.()?.classicBattleId as string | undefined)
+        ?? (classicNavalHero?.getEntity?.()?.classicBattleGeneralId as string | undefined)
+        ?? classicNavalHero?.generalId
+        ?? null;
+    const classicNavalYear = getClassicBattleById(classicNavalId)?.battleYear ?? null;
+    const battleYear = param?.year ?? classicNavalYear ?? null;
     const effectiveCenter = param ? { lat: param.waterLat, lng: param.waterLng } : center;
-    const attTroopsOverride = param && param.gameAttTroops > 0 ? param.gameAttTroops : undefined;
-    const defTroopsOverride = param && param.gameDefTroops > 0 ? param.gameDefTroops : undefined;
+    // 🔴 [2026-11-17 主人问「海战为什么兵超2万了」] 海战进场兵力同陆战口径（主人 11-15 原话「不要超过2万」）：
+    //    双方 1:1、一律取胜方史实兵力，保底 1000、封顶 20000；史实数字只在字幕「史实编制」里念。
+    //    没有核定参数的海战同陆战：tacticalTroops（有史载胜方 1:1 跟胜方，封顶 2 万）。
+    const navalGameTroops = param ? cappedNavalTroops(param) : undefined;
+    const navalTac = navalGameTroops
+        ? { attacker: navalGameTroops, defender: navalGameTroops }
+        : tacticalTroops(attacker.troops, defender.troops, historicalWinner);
+    const attTroopsOverride = navalTac.attacker;
+    const defTroopsOverride = navalTac.defender;
     // 推算出来的船数不当史实念：shipsEstimated 的场次只报兵力
     const showShips = !!param && !param.shipsEstimated;
     const subtitleExtra = param && ((showShips && param.attShips > 0) || param.attTroops > 0)
@@ -336,6 +391,7 @@ function startNavalWar(
         isScriptMode: getGameMode() === 'centenarian',
         scriptedWinner: scriptedWinner ?? null,
         title,
+        battleYear,
         center: effectiveCenter,
         windCode: param?.windCode ?? null,
         weatherKind: param?.weatherKind ?? null,
@@ -504,7 +560,18 @@ function startScene13War(
             : (followedOnDefenderSide ? '守城' : '攻城'))
         : '野战';
     const resolvedBattleBriefing = battleBriefing || classicBackground || resolveHistoricalBattleBriefing(title, null);
-    app.scene13War.onDecision = (winner, survivors) => { (app as any).live?.onTacticalBattleDecision?.(winner); onDecision(winner, survivors); };   // 🔴 必须先于 start 赋值：start 失败走 forceResultByRatio 判负需要回调
+    // 🔴 [2026-11-17 主人令「海战，陆战，一律上限2万」「2万以下，兵力1：1，跟胜利方走」] 战术场面用 tac 兵力；
+    //    战后残兵按「剩下几成」折回战略地图上的真实兵力
+    const tac = tacticalTroops(attacker.troops, defender.troops, historicalWinner);
+    const backToReal = (sv: number, tacN: number, real: number) =>
+        Math.max(0, Math.round(real * Math.max(0, Math.min(1, sv / Math.max(1, tacN)))));
+    app.scene13War.onDecision = (winner, survivors) => {
+        (app as any).live?.onTacticalBattleDecision?.(winner);
+        onDecision(winner, {
+            attacker: backToReal(survivors.attacker, tac.attacker, attacker.troops),
+            defender: backToReal(survivors.defender, tac.defender, defender.troops),
+        });
+    };   // 🔴 必须先于 start 赋值：start 失败走 forceResultByRatio 判负需要回调
     app.scene13War?.start({
         attackerRegion: attRegion,
         defenderRegion: defRegion,
@@ -513,8 +580,8 @@ function startScene13War(
         // 武将 id 传给编制层：武将专属编制（秦及先秦雁行阵等）在 13 里也要生效
         attackerGeneralId,
         defenderGeneralId,
-        attackerTroops: attacker.troops,
-        defenderTroops: defender.troops,
+        attackerTroops: tac.attacker,
+        defenderTroops: tac.defender,
         attackerBonus: bonus?.attacker,
         defenderBonus: bonus?.defender,
         // [2026-09-19] 双方史实精锐番号传递给战术演出及 CombatUI 战术布局展示
@@ -544,6 +611,7 @@ function startScene13War(
         followedOnDefenderSide,
         // [2026-09-12] 剧本战斗标题（fieldBattleData.title），战斗面板大标题直接用它
         title,
+        battleYear: classicFb?.battleYear ?? null,
         // 🔴 [2026-10-02 主人定] 战役战斗过程播报（进入战术模式后，等行军播报结束完毕才能播放）
         battleBriefing: resolvedBattleBriefing,
         classicBattle: !!classicHeroGeneralId,
@@ -641,7 +709,7 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
                 },
                     `${battle.attacker.id}|${battle.defender.id}|${app.timeSystem.getElapsedGameSeconds()}|${app.timeSystem.getYear()}`,
                     battle.defender.id === followedId,
-                    (battle as any).title ?? (battle as any).customTitle ?? null,
+                    (battle as any).title ?? (battle as any).customTitle ?? navalParam1?.name ?? `${battle.attacker.factionId ? app.cityManager.getFactionName(battle.attacker.factionId) : battle.attacker.name} 大战 ${battle.defender.factionId ? app.cityManager.getFactionName(battle.defender.factionId) : battle.defender.name}`,
                     resolveScene13HistoricalWinner([battle.attacker], [battle.defender], battle.getScriptedWinner()),
                     t.center, [battle.attacker.id, battle.defender.id], navalParam1, battle.getScriptedWinner());
                 app.battleScene?.enter(t.id);

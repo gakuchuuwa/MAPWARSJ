@@ -2602,25 +2602,28 @@ export class PlayerQuestSystem {
         if (fbState.battleType === 'siege') {
             if (fbState.role === 'defender') {
                 host.isSiegeAttacker = false;
-                host.setVisualCombatPose(true, 'siege', enemyAlive ? enemyArmy.getPosition() : targetPos);
-                if (enemyAlive) {
+                if (!host.isMarching()) {
+                    host.setVisualCombatPose(true, 'siege', enemyAlive ? enemyArmy.getPosition() : targetPos);
+                }
+                if (enemyAlive && !enemyArmy.isMarching()) {
                     enemyArmy.isSiegeAttacker = true;
                     enemyArmy.siegeTargetCityId = fbState.targetCityId ?? null;
                     enemyArmy.setVisualCombatPose(true, 'siege', targetPos);
                 }
-            } else {
+            } else if (!host.isMarching()) {
                 host.isSiegeAttacker = true;
                 host.siegeTargetCityId = fbState.targetCityId ?? null;
                 host.setVisualCombatPose(true, 'siege', targetPos);
             }
             return;
         }
+        if (host.isMarching()) return;
         const hPos = host.getPosition();
         const hostTarget = enemyAlive
             ? enemyArmy.getPosition()
             : (getEuclideanDistance(hPos, targetPos) >= 0.01 ? targetPos : { lat: hPos.lat, lng: hPos.lng + 0.03 });
         host.setVisualCombatPose(true, 'field', hostTarget);
-        if (enemyAlive) {
+        if (enemyAlive && !enemyArmy.isMarching()) {
             enemyArmy.setVisualCombatPose(true, 'field', host.getPosition());
         }
     }
@@ -2633,7 +2636,8 @@ export class PlayerQuestSystem {
         const fbState = q.firstBattle;
         if (fbState.engaged) return;
         if (this.awaitingPlayerLegionId === host.id) {
-            // 玩家还没追到军中：到了战场原地等会合，采取大地图视觉战斗形态但不真开战
+            // 军团还在行军途中（未到站）→ 保持移动形态；到站停稳后再切战斗形态等玩家会合
+            if (host.isMarching()) return;
             const enemyArmy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
             this.applyFirstBattleStandbyCombatPose(host, enemyArmy, fbState);
             if (fbState.battleId) marchTimeRecorder.onLegionWaitAtBattlefield(fbState.battleId, host.getPosition());
@@ -2656,8 +2660,16 @@ export class PlayerQuestSystem {
             return;
         }
         host.scriptMarchExempt = false;
-        host.setVisualCombatPose(false);
-        if (standbyEnemy && !standbyEnemy.isDestroyed) standbyEnemy.setVisualCombatPose(false);
+        if (!host.getIsInCombat()) {
+            host.isSiegeAttacker = false;
+            host.siegeTargetCityId = null;
+            host.setVisualCombatPose(false);
+        }
+        if (standbyEnemy && !standbyEnemy.isDestroyed && !standbyEnemy.getIsInCombat()) {
+            standbyEnemy.isSiegeAttacker = false;
+            standbyEnemy.siegeTargetCityId = null;
+            standbyEnemy.setVisualCombatPose(false);
+        }
 
         if (fbState.battleType === 'field') {
             const enemyArmy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
@@ -3354,9 +3366,10 @@ export class PlayerQuestSystem {
     }
 
     /**
-     * 编年史随行军团沿途改旗：路过的空白据点（其势力无在场武将）与本场敌方据点归本方；
-     * 有其他在场势力守着的不动；本场被攻打的城由 chronicleCity 按史载前后归属，不在此列。
-     * 记入编年史归属改写，跳年不回滚。
+     * 编年史随行军团沿途改旗：只改路过的空白据点（其势力此刻无在场武将）归本方；
+     * 🔴 [2026-11-17 主人定「军团路过只改没有武将的旗帜」] 有在场武将的势力一律不动
+     *    （原先多出一条「本场对手势力的据点也改旗」，已删：温泉关斯巴达路过雅典就因此把雅典收了）。
+     * 本场被攻打的城由 chronicleCity 按史载前后归属，不在此列。记入编年史归属改写，跳年不回滚。
      */
     private claimRouteCities(q: PlayerQuest, host: Army): void {
         const fbState = q.firstBattle;
@@ -3367,7 +3380,7 @@ export class PlayerQuestSystem {
         for (const c of this.deps.cityManager.getCities()) {
             if (!c.factionId || c.factionId === mine || c.id === skip || c.id === fbState.targetCityId) continue;
             if (getEuclideanDistance(pos, { lat: c.latitude, lng: c.longitude }) > ROUTE_CLAIM_RADIUS_DEG) continue;
-            if (c.factionId !== fbState.enemyFactionId && !isFactionIdle(c.factionId)) continue;
+            if (!isFactionIdle(c.factionId)) continue;
             setChronicleCityOwner(c.id, mine);
             this.deps.cityManager.updateCity(c.id, { factionId: mine }, { skipCaptureLog: true });
             gameLog('expedition', `[编年史] ${host.name} 途经【${c.name}】→ 归 ${q.factionName}`);

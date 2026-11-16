@@ -40,7 +40,11 @@ import {summarizeTechEffects, summarizeSingleTechEffect} from '../systems/Milita
 import type { MilitaryTech } from '../data/MilitaryTechs';
 import { isScriptPeriod } from '../events/scriptPeriod';
 import { PortraitConfigManager } from '../core/PortraitConfigManager';
-import { getClassicBattleById } from '../data/GeneralFirstBattles';
+import { getClassicBattleById, GENERAL_FIRST_BATTLES } from '../data/GeneralFirstBattles';
+import { GENERAL_EXTRA_CLASSIC_BATTLES } from '../data/GeneralExtraClassicBattles';
+import { CHRONICLE_MAINLINE } from '../data/chronicle/ChronicleMainline.generated';
+import { findNavalBattleParam } from '../data/NavalBattleParams.generated';
+import { getGameMode, getCurrentStageYear } from '../data/generalOnStage';
 import { HISTORICAL_EVENT_SCRIPT } from '../data/HistoricalEventScript';
 import { BATTLEFIELDS } from '../data/Battlefields';
 import { EVENT_SITES } from '../data/eventSites';
@@ -210,22 +214,42 @@ export function resolveAttackStyleTagLabel(style: string, isAttacker: boolean): 
     return isAttacker ? '锐不可当' : '固若金汤';
 }
 
+let classicAndChronicleYearCache: Map<string, number> | null = null;
+
+function lookupClassicOrChronicleYear(cleanTitle: string): number | null {
+    if (!classicAndChronicleYearCache) {
+        const m = new Map<string, number>();
+        for (const ev of CHRONICLE_MAINLINE) {
+            const y = ev.battle?.battleYear ?? ev.year;
+            if (typeof y === 'number' && Number.isFinite(y)) {
+                if (ev.battle?.battleName && !m.has(ev.battle.battleName)) m.set(ev.battle.battleName, y);
+                if (ev.title && !m.has(ev.title)) m.set(ev.title, y);
+            }
+        }
+        for (const b of Object.values(GENERAL_FIRST_BATTLES)) {
+            if (b.battleName && !m.has(b.battleName)) m.set(b.battleName, b.battleYear);
+        }
+        for (const list of Object.values(GENERAL_EXTRA_CLASSIC_BATTLES)) {
+            for (const b of list) {
+                if (b.battleName && !m.has(b.battleName)) m.set(b.battleName, b.battleYear);
+            }
+        }
+        classicAndChronicleYearCache = m;
+    }
+    return classicAndChronicleYearCache.get(cleanTitle) ?? null;
+}
+
 /**
- * 🔴 [2026-09-16 主人定] 在战役名称前面添加真实的历史年份
- * 规则与示例：公元前331年-高加米拉战役，公元208年-赤壁之战
+ * 🔴 [2026-09-16 主人定 / 2026-11-17 改格式] 在战役名称前面添加真实的历史年份
+ * 规则与示例：前221年，秦灭齐临淄之战 / 208年，赤壁之战
  */
 export function formatBattleTitleWithYear(rawTitle: string, yearInput?: number | string | null): string {
     if (!rawTitle) return '';
 
-    // 若已经带有标准前缀「前XXX年-」或「公元XXX年-」，直接返回
-    if (/^(前\d+年|公元\d+年)-/.test(rawTitle)) {
-        return rawTitle;
-    }
-
     let year: number | null = null;
     let cleanTitle = rawTitle.trim();
 
-    // 1. 若标题本身包含年份前缀，如 "公元前334年 格拉尼库斯河战役" 或 "公元前331年-高加米拉战役"
+    // 1. 若标题本身包含年份前缀，如 "公元前334年 格拉尼库斯河战役" / "前221年，秦灭齐国之战" / "公元前331年-高加米拉战役"
     const inlineMatch = cleanTitle.match(/^(?:公元)?(前?\d+)年\s*[,，·\s-]?\s*(.+)$/);
     if (inlineMatch) {
         const yPart = inlineMatch[1];
@@ -255,10 +279,10 @@ export function formatBattleTitleWithYear(rawTitle: string, yearInput?: number |
         }
     }
 
-    // 3. 剥离末尾的 " · 野战" / " · 攻城战"
-    cleanTitle = cleanTitle.replace(/\s*·\s*(野战|攻城战)$/, '').trim();
+    // 3. 剥离末尾的 " · 野战" / " · 攻城战" / " · 海战"
+    cleanTitle = cleanTitle.replace(/\s*·\s*(野战|攻城战|海战)$/, '').trim();
 
-    // 4. 若仍无年份，通过 HISTORICAL_EVENT_SCRIPT 查表匹配战役名
+    // 4. 若仍无年份，依次查 HISTORICAL_EVENT_SCRIPT、编年史/名将经典战、核定海战表
     if (year === null) {
         const found = HISTORICAL_EVENT_SCRIPT.find(
             (ev) => ev.fieldBattleData?.title === cleanTitle
@@ -269,8 +293,17 @@ export function formatBattleTitleWithYear(rawTitle: string, yearInput?: number |
             year = found.year;
         }
     }
+    if (year === null) {
+        year = lookupClassicOrChronicleYear(cleanTitle);
+    }
+    if (year === null) {
+        const navalParam = findNavalBattleParam(null, cleanTitle);
+        if (navalParam && typeof navalParam.year === 'number') {
+            year = navalParam.year;
+        }
+    }
 
-    // 5. 若仍无年份，通过 BATTLEFIELDS 查表匹配战场地名
+    // 5. 若仍无年份，通过 EVENT_SITES 查表匹配战场地名
     if (year === null) {
         const baseName = cleanTitle.replace(/(战役|之战|围攻战|围城战)$/, '');
         const bfFound = EVENT_SITES.find((b) => b.name === cleanTitle || b.name === baseName);
@@ -279,15 +312,19 @@ export function formatBattleTitleWithYear(rawTitle: string, yearInput?: number |
         }
     }
 
-    // 6. 🔴 [2026-09-16 主人铁律] 乱斗一律不加时间！只给战场事件添加时间！
-    //    删除兜底从 timeSystem.getYear() 取当前游戏年份的逻辑——
-    //    乱斗的 title 如「尼凯亚 攻防战」「马其顿 大战 波斯帝国」不含年份、
-    //    也不会在历史事件表/战场表中命中，因此 year 保持 null，不拼年份前缀。
+    // 6. 🔴 [2026-09-16 主人铁律] 乱斗一律不加时间！只给历史模式 / 历史事件添加时间：
+    //    历史模式（centenarian）取当前历史舞台年份兜底；乱斗模式保持 year = null，不拼年份前缀。
+    if (year === null && getGameMode() === 'centenarian') {
+        const stageYear = getCurrentStageYear();
+        if (typeof stageYear === 'number' && Number.isFinite(stageYear)) {
+            year = stageYear;
+        }
+    }
 
-    // 7. 拼接格式化结果
+    // 7. 拼接格式化结果：前XXX年，XXX 或 XXX年，XXX
     if (year !== null) {
-        const prefix = year < 0 ? `前${Math.abs(year)}年` : `公元${year}年`;
-        return `${prefix}-${cleanTitle}`;
+        const prefix = year < 0 ? `前${Math.abs(year)}年` : `${year}年`;
+        return `${prefix}，${cleanTitle}`;
     }
 
     return cleanTitle;
@@ -511,8 +548,8 @@ export class CombatUI {
     /** 战术战按两军站位算出的左右（syncScene13WarStart 写入，收起面板时清）。
      *  有值时 show/showRegional 不再按跟拍军团改左右——它们在战术战启动后还会再调一次。 */
     private scene13LockedFlip: boolean | null = null;
-    /** 当前战斗类型标签（野战 / 攻城 / 守城），同步展示在顶部玩家面板与底部六计之间 */
-    private currentBattleKindLabel: '野战' | '攻城' | '守城' = '野战';
+    /** 当前战斗类型标签（野战 / 攻城 / 守城 / 海战），同步展示在顶部玩家面板与底部六计之间 */
+    private currentBattleKindLabel: '野战' | '攻城' | '守城' | '海战' = '野战';
     private techDividerKindBadge: HTMLSpanElement | null = null;
     private leftMultBadge: HTMLSpanElement | null = null;
     private rightMultBadge: HTMLSpanElement | null = null;
@@ -1770,8 +1807,8 @@ export class CombatUI {
             defenderNameTag.style.display = 'none';
         }
 
-        // 战斗类型标签（野战 / 攻城 / 守城）
-        const resolvedKind: '野战' | '攻城' | '守城' = init.battleKindLabel
+        // 战斗类型标签（野战 / 攻城 / 守城 / 海战）
+        const resolvedKind: '野战' | '攻城' | '守城' | '海战' = init.battleKindLabel
             ?? ((init.battleType === 'siege' || init.defenderCityId)
                 ? (init.followedOnDefenderSide ? '守城' : '攻城')
                 : '野战');
@@ -1789,12 +1826,8 @@ export class CombatUI {
             titleText = '遭遇战';
         }
         // 🔴 [2026-09-16 主人铁律] 乱斗一律不加时间！init.getYear() 是当前游戏时间，
-        //    不是历史事件年份，绝不能传给 formatBattleTitleWithYear。
-        //    函数自行通过历史事件表/战场表查找年份，查不到就不加。
-        const formattedTitle = formatBattleTitleWithYear(titleText);
-        const kindBadgeHtml = this.renderBattleKindBadgeHtml(this.currentBattleKindLabel);
-        this.battleTitle.style.background = 'none';
-        this.battleTitle.innerHTML = `${kindBadgeHtml}<span class="combat-title-text" style="display:inline-block;color:transparent;background:linear-gradient(180deg,#fffbe0 0%,#ffdf73 35%,#d4951a 65%,#8f5a0a 100%);-webkit-background-clip:text;background-clip:text;letter-spacing:inherit;font-weight:900;">${formattedTitle}</span>`;
+        //    不是历史事件年份，绝不能传给 formatBattleTitleWithYear（历史模式兜底见 formatBattleTitleWithYear 内部）。
+        this.renderBattleTitleBar(titleText, init.battleYear ?? null);
 
         // 势力名与军团名显示
         // 🔴 [2026-10-26 主人令「有武将的，为什么是叛军？不对呀」] 势力名一律取**显示势力**：
@@ -4435,7 +4468,8 @@ export class CombatUI {
         this.defenderDisplayFactionId = this.displayFactionId(battle.defender.factionId, battle.defender.generalId);
         this.updateMultiplierBadges(battle.attacker, battle.defender);
         this.updateSkillBadges(battle.attacker, battle.defender);
-        this.updateInfo(battle.attacker, battle.defender, '正在交战', '');
+        const rawTitle = (battle as any).title ?? (battle as any).customTitle ?? '正在交战';
+        this.updateInfo(battle.attacker, battle.defender, rawTitle, '');
         this.isCollapsed = false;
         this.updateCollapseState(true);
         this.container.style.animation = 'panel-entrance 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards';
@@ -4534,8 +4568,9 @@ export class CombatUI {
         this.defenderDisplayFactionId = this.displayFactionId(defender.factionId, defGenId);
         this.currentBattleKey = this.buildPortraitConfigKey(displayTitle, attacker, defender);
 
-        // 判定此战类型（野战 / 攻城 / 守城）
-        const isSiegeRegional = this.currentBattleType === 'siege' || defenders.some(u => u.unitType === 'city');
+        // 判定此战类型（野战 / 攻城 / 守城 / 海战）
+        const isNavalWar = (window as any).game?.navalWar?.isActive?.() === true;
+        const isSiegeRegional = !isNavalWar && (this.currentBattleType === 'siege' || defenders.some(u => u.unitType === 'city'));
         const classicHeroU = [...attackers, ...defenders].find(u => {
             const ent = u.getEntity?.();
             return ent && !ent.__quickBattleRandom && (ent.isFirstBattleHero === true || !!ent.classicBattleGeneralId);
@@ -4543,16 +4578,19 @@ export class CombatUI {
         const classicHeroId = (classicHeroU?.getEntity?.()?.classicBattleGeneralId as string | undefined) ?? classicHeroU?.generalId ?? null;
         const classicFb = getClassicBattleById((classicHeroU?.getEntity?.()?.classicBattleId as string | undefined) ?? classicHeroId) ?? undefined;
         const followedOnDef = followedId ? defenders.some(u => u.id === followedId) : false;
-        const regionalKind: '野战' | '攻城' | '守城' = isSiegeRegional
-            ? (classicFb?.battleType === 'siege'
-                ? (classicFb.role === 'defender' ? '守城' : '攻城')
-                : (followedOnDef ? '守城' : '攻城'))
-            : '野战';
+        const regionalKind: '野战' | '攻城' | '守城' | '海战' = isNavalWar
+            ? '海战'
+            : isSiegeRegional
+                ? (classicFb?.battleType === 'siege'
+                    ? (classicFb.role === 'defender' ? '守城' : '攻城')
+                    : (followedOnDef ? '守城' : '攻城'))
+                : '野战';
         this.syncBattleKindUI(regionalKind);
 
         this.updateMultiplierBadges(attacker, defender);
         this.updateSkillBadges(attacker, defender);
-        this.updateInfoDirect(attName, defName, displayTitle, displayYear, description, defenders);
+        const titleYearHint = displayYear || classicFb?.battleYear || findNavalBattleParam(null, displayTitle)?.year || null;
+        this.updateInfoDirect(attName, defName, displayTitle, displayYear, description, defenders, titleYearHint);
 
         const attackerPortraitImg = this.sideElement('attacker', this.leftPortrait, this.rightPortrait);
         const defenderPortraitImg = this.sideElement('defender', this.leftPortrait, this.rightPortrait);
@@ -6244,22 +6282,22 @@ export class CombatUI {
         this.updateStats();
     }
 
-    private getBattleKindTheme(kindLabel: '野战' | '攻城' | '守城'): { color: string; bg: string; border: string } {
+    private getBattleKindTheme(kindLabel: '野战' | '攻城' | '守城' | '海战'): { color: string; bg: string; border: string } {
         if (kindLabel === '攻城') {
             return { color: '#fecaca', bg: 'rgba(68, 16, 16, 0.92)', border: 'rgba(248, 113, 113, 0.82)' };
         }
-        if (kindLabel === '守城') {
+        if (kindLabel === '守城' || kindLabel === '海战') {
             return { color: '#bae6fd', bg: 'rgba(12, 42, 68, 0.92)', border: 'rgba(56, 189, 248, 0.82)' };
         }
         return { color: '#a7f3d0', bg: 'rgba(12, 48, 34, 0.92)', border: 'rgba(52, 211, 153, 0.82)' };
     }
 
-    private renderBattleKindBadgeHtml(kindLabel: '野战' | '攻城' | '守城'): string {
+    private renderBattleKindBadgeHtml(kindLabel: '野战' | '攻城' | '守城' | '海战'): string {
         const th = this.getBattleKindTheme(kindLabel);
         return `<span class="combat-battle-kind-badge" style="display:inline-block;padding:1px 6px;margin-right:6px;border-radius:4px;font-family:'Noto Serif SC','SimSun',serif;font-size:11.5px;font-weight:900;line-height:1.2;letter-spacing:1px;color:${th.color};background:${th.bg};border:1px solid ${th.border};box-shadow:0 1px 4px rgba(0,0,0,0.75);vertical-align:middle;">${kindLabel}</span>`;
     }
 
-    private syncBattleKindUI(kindLabel: '野战' | '攻城' | '守城'): void {
+    private syncBattleKindUI(kindLabel: '野战' | '攻城' | '守城' | '海战'): void {
         this.currentBattleKindLabel = kindLabel;
         if (this.techDividerKindBadge) {
             const th = this.getBattleKindTheme(kindLabel);
@@ -6270,20 +6308,8 @@ export class CombatUI {
         }
     }
 
-    private updateInfoDirect(attName: string, defName: string, title: string, year: string, description?: string, defUnits?: IBattleUnit | IBattleUnit[]) {
-        this.attackerDisplayName = attName;
-        this.defenderDisplayName = defName;
-        
-        let suffix = '';
-        const defs = defUnits ? (Array.isArray(defUnits) ? defUnits : [defUnits]) : [];
-        const cityUnit = defs.find(u => u.unitType === 'city');
-        if (cityUnit) {
-            if (Math.abs(getPassGarrisonCombatMultiplier(cityUnit) - 1) > 0.001) suffix = '险要';
-            else if (Math.abs(getWonderCityCombatMultiplier(cityUnit) - 1) > 0.001) suffix = '名城';
-        }
-        
-        // 🔴 [2026-09-16 主人定] 在战役名称前面添加真实历史年份（例如：公元前331年-高加米拉战役，公元208年-赤壁之战）
-        const formattedTitle = formatBattleTitleWithYear(title, year);
+    private renderBattleTitleBar(titleText: string, yearInput?: number | string | null, suffix?: string): void {
+        const formattedTitle = formatBattleTitleWithYear(titleText, yearInput);
         const kindBadgeHtml = this.renderBattleKindBadgeHtml(this.currentBattleKindLabel);
         const titleHtml = `${kindBadgeHtml}<span class="combat-title-text" style="display:inline-block;color:transparent;background:linear-gradient(180deg,#fffbe0 0%,#ffdf73 35%,#d4951a 65%,#8f5a0a 100%);-webkit-background-clip:text;background-clip:text;letter-spacing:inherit;font-weight:900;">${formattedTitle}</span>`;
         this.battleTitle.style.background = 'none';
@@ -6298,6 +6324,35 @@ export class CombatUI {
         } else {
             this.battleTitle.innerHTML = titleHtml;
         }
+    }
+
+    /** 海战场面开战同步顶部玩家面板中的战型徽记与带年份战役标题 */
+    public syncNavalWarStart(title: string, battleYear?: number | null): void {
+        this.syncBattleKindUI('海战');
+        this.renderBattleTitleBar(title, battleYear ?? null);
+    }
+
+    private updateInfoDirect(
+        attName: string,
+        defName: string,
+        title: string,
+        year: string,
+        description?: string,
+        defUnits?: IBattleUnit | IBattleUnit[],
+        titleYearHint?: number | string | null,
+    ) {
+        this.attackerDisplayName = attName;
+        this.defenderDisplayName = defName;
+        
+        let suffix = '';
+        const defs = defUnits ? (Array.isArray(defUnits) ? defUnits : [defUnits]) : [];
+        const cityUnit = defs.find(u => u.unitType === 'city');
+        if (cityUnit) {
+            if (Math.abs(getPassGarrisonCombatMultiplier(cityUnit) - 1) > 0.001) suffix = '险要';
+            else if (Math.abs(getWonderCityCombatMultiplier(cityUnit) - 1) > 0.001) suffix = '名城';
+        }
+        
+        this.renderBattleTitleBar(title, year || titleYearHint, suffix);
         
         this.battleYear.textContent = year;
         this.battleYear.style.display = year ? 'block' : 'none';

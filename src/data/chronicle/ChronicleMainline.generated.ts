@@ -1469,6 +1469,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "defender",
             "targetName": "雅典西侧萨拉米斯海峡",
+            "chronicleCity": {
+                "cityId": "city_yadian",
+                "before": "aqimeinide",
+                "after": "xila"
+            },
             "chronicleFrom": "city_yadian",
             "targetLat": 37.98,
             "targetLng": 23.72,

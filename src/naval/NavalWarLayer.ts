@@ -116,6 +116,8 @@ export interface NavalWarInit {
     /** 是否历史/剧本模式（电脑放计 1.8 / 0.2） */
     isScriptMode?: boolean;
     title?: string | null;
+    /** 历史年份（公元前为负；供顶部玩家面板标题前缀展示） */
+    battleYear?: number | null;
     /** 史实风向与天气 */
     windCode?: NavalWindCode | null;
     weatherKind?: NavalWeatherKind | null;
@@ -637,6 +639,10 @@ export class NavalWarLayer {
         this.requestNavalGroundGL();
         document.body.classList.add('naval-war-active');
         (window as any).game?.combatUI?.applyScene13Layout?.(true);
+        (window as any).game?.combatUI?.syncNavalWarStart?.(
+            init.title || `${init.attacker.name} 迎战 ${init.defender.name}`,
+            init.battleYear ?? null,
+        );
         const wind = windName(this.sim.windAng);
         this.say(init.title || `${init.attacker.name} 迎战 ${init.defender.name}`);
         this.say(`海上${wind}，${getNavalShipChineseName(init.attacker.shipKey)} 对 ${getNavalShipChineseName(init.defender.shipKey)}`);
@@ -1998,39 +2004,11 @@ export class NavalWarLayer {
         }
     }
 
-    /** 旗舰：战略地图同款名字标签（武将 / 军团 / 兵力）；乱入者/维序者代表船带同款名牌血条；其余船受了伤才显示细血条 */
+    /** 旗舰：战略地图同款名字标签（武将 / 军团 / 兵力）；其余船（含乱入者/维序者代表船）受了伤才显示细血条 */
     private drawShipBadge(ctx: CanvasRenderingContext2D, s: NavalShip, p: ShipPose, mapScale: number): void {
         if (s.state !== 'alive' || !this.init) return;
-        if (s.repRole) {
-            const isIntruder = s.repRole === 'intruder';
-            const heroName = (window as any).game?.playerHero?.name;
-            const label = isIntruder ? (heroName || '乱入者') : '维序者';
-            const textColor = isIntruder ? '#ffd27a' : '#7ae0ff';
-            const barColor = isIntruder ? '#e04a3a' : '#3a9ee0';
-            const ry = p.y - p.len * 0.48;
-            ctx.save();
-            ctx.font = "bold 13px 'Noto Serif SC','SimSun',serif";
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'bottom';
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = 'rgba(0,0,0,0.82)';
-            ctx.strokeText(label, p.x, ry);
-            ctx.fillStyle = textColor;
-            ctx.fillText(label, p.x, ry);
-            const bw = 42, bh = 4.5;
-            ctx.fillStyle = 'rgba(0,0,0,0.65)';
-            ctx.fillRect(p.x - bw / 2, ry + 2, bw, bh);
-            ctx.fillStyle = barColor;
-            ctx.fillRect(p.x - bw / 2, ry + 2, bw * Math.max(0, Math.min(1, s.hp / s.maxHp)), bh);
-            if (s.boardingWith !== null) {
-                const cr = Math.max(0, Math.min(1, s.crew / s.maxCrew));
-                ctx.fillStyle = 'rgba(10,12,16,0.72)';
-                ctx.fillRect(p.x - bw / 2, ry + 8, bw, 4);
-                ctx.fillStyle = '#f2e6c8';
-                ctx.fillRect(p.x - bw / 2, ry + 8.5, bw * cr, 3);
-            }
-            ctx.restore();
-        } else if (s.hp < s.maxHp - 0.5 || s.boardingWith !== null) {
+        // 🔴 [2026-11-17 主人令「这两个船为什么显示信息，请去掉」] 乱入者/维序者代表船不再挂名牌血条，跟普通船一样受伤才显示细血条
+        if (s.hp < s.maxHp - 0.5 || s.boardingWith !== null) {
             const w = Math.max(32, p.len * 0.45);
             const y = p.y - p.len * 0.42;
             const ratio = Math.max(0, Math.min(1, s.hp / s.maxHp));
