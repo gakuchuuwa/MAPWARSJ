@@ -1619,7 +1619,7 @@ export const CULTURE_LEGION_NAMES: Partial<Record<RegionType, string>> = {
     IMPERIAL_ROME: '古典时代罗马军团',
     // 🔴 [2026-10-05 主人令「删除吧」] `古典时代希腊雇佣军团` 已删（同族同时代不另立）→
     //    本表指向它的悬空条目 `GREEK_MERCENARY` 一并删除（该文化区 0 座据点、0 势力挂，无影响）。
-    ACHAEMENIDS: '古典时代阿契美尼德军团',
+    ACHAEMENIDS: '古典时代法尔斯军团',
     BERBER: '封建时代柏柏尔军团',
     AMERICA: '城堡时代阿兹特克军团',
     AFRICA: '城堡时代马里军团',
@@ -1631,7 +1631,7 @@ export const CULTURE_LEGION_NAMES: Partial<Record<RegionType, string>> = {
     //    实得走「建筑风格保底」，删前删后**逐区实得完全相同**（实测 PERSIAN_CASTLE 6 城→波斯军团｜
     //    CHIMU 昌昌→安第斯军团｜TARASCAN 钦聪灿→中美军团｜SEASIA_CASTLE 特罗武兰→城堡时代爪哇军团｜
     //    KARA_KHITAN 碎叶→中亚军团）。尺子：`scratch/audit_ghost_legions.mts`（清完不再有「查无此军」）。
-    PURU: '古典时代普鲁战象军团',
+    PURU: '古典时代旁遮普军团',
     EAST: '封建时代罗曼尼亚军团',
     THRACIAN: '古典时代色雷斯军团',
     // 🔴 [2026-10-05 主人令「这两个军团在历史上是不是重复了？如果是，请删除三级的，保留二级的」]
@@ -1639,7 +1639,7 @@ export const CULTURE_LEGION_NAMES: Partial<Record<RegionType, string>> = {
     //    （它的 parentLegion 就写着那时的二级名，自己承认是派生），与二级那位重复 →
     //    三级那条已删；此后二级那一支按 2026-10-16 名册改名，2026-10-20 主人令再改为【古典时代阿契美尼德军团】，指针随之改指它。
     //    ⚠️ 指针必须显式改指：若只删三级会悬空，这 15 座波斯城会掉到「建筑风格保底」。
-    PERSIAN: '古典时代阿契美尼德军团',
+    PERSIAN: '古典时代法尔斯军团',
     ARMENIANS: '封建时代巴格拉图尼军团',   // 🔴 [2026-09-18] 原漏配 → 回落兜底；二级 62 表这一支自己声明 region=ARMENIANS
     CUMAN: '城堡时代库曼军团',
     BRITONS: '城堡时代英格兰军团',
@@ -1657,15 +1657,15 @@ export const CULTURE_LEGION_NAMES: Partial<Record<RegionType, string>> = {
     BURGUNDIANS: "城堡时代尼德兰军团",
     SPANISH: '帝国时代西班牙方阵军团',
     PORTUGUESE: '帝国时代葡萄牙军团',
-    ETHIOPIANS: '封建时代拉利贝拉军团',
+    ETHIOPIANS: '封建时代阿比西尼亚军团',
     BENGALIS: '古典时代高陀军团',
     BENGALIS_ANTIQUITY: '古典时代高陀军团',  // 🔴 [2026-09-14 事故恢复] 本条随 CultureFormations.ts 被整档覆盖而丢失，按父文化延用补回，待主人复核
     GURJARAS: '封建时代古贾拉铁骑军团',
-    VIETNAMESE: "城堡时代大越军团",
+    VIETNAMESE: "城堡时代红河军团",
     KHMER: '封建时代高棉军团',   // 🔴 [2026-09-18] 原挂【城堡时代高棉军团】全仓查无此军=幽灵；本支自己声明 region=KHMER（2026-10-16 名册后即「封建时代高棉军团」）
     MAPUCHE: '帝国时代阿劳卡尼亚军团',
     MUISCA: '城堡时代穆伊斯卡军团',
-    BURMESE: '城堡时代阿瓦军团',
+    BURMESE: '城堡时代伊洛瓦底军团',
     // 🔴 [2026-11-01 主人令「古典时代赫梯军团是幽灵名…请处理」] 本条原写 `HITTITES: '古典时代赫梯军团'`，
     //    而该军团**一/二/三级与剧本表全查无此军**（同名的三级已于 2026-10-16 按「重复的删三级」删除，
     //    二级名册里从来没有这一支）＝悬空指针。按 2026-10-05「清掉幽灵指针」同一口径删除本条。
@@ -1680,7 +1680,7 @@ export const CULTURE_LEGION_NAMES: Partial<Record<RegionType, string>> = {
     SASANIAN: '封建时代霍拉桑军团',
     TURKS: '封建时代突厥军团',
     SRIVIJAYA: '封建时代三佛齐军团',
-    KUSHAN: '古典时代普鲁战象军团',
+    KUSHAN: '古典时代旁遮普军团',
     KHITAN: "封建时代河西军团",
     MOHE: '封建时代渤海军团',
     ANGLO_SAXON: '封建时代盎格鲁撒克逊军团',   // 🔴 [2026-10-16] 原指「封建时代盎格鲁-撒克逊军团」→ 查无此军（幽灵指针）；不列颠文明封建节点正名＝撒克森军团
@@ -1695,7 +1695,7 @@ export const CULTURE_LEGION_NAMES: Partial<Record<RegionType, string>> = {
     OTTOMAN: "帝国时代斯帕希军团",
     OTTOMAN_IMPERIAL: '帝国时代斯帕希军团',  // 🔴 [2026-09-14 事故恢复] 本条随 CultureFormations.ts 被整档覆盖而丢失，按父文化延用补回，待主人复核
     MANCHU: "帝国时代八旗军团",
-    MUGHAL: '帝国时代莫卧儿军团',
+    MUGHAL: '帝国时代印度斯坦军团',
     RUSSIAN: '帝国时代俄罗斯军团',
     // 🔴 [2026-09-16 修错配] 乌孙原配「东亚军团」——它 toBase16 归 STEPPE（草原），
     //    却因此拿到中原编制（jian_swordman_shielded / elite_fire_lancer / hei_kuang_heavy），
@@ -1710,7 +1710,7 @@ export const CULTURE_LEGION_NAMES: Partial<Record<RegionType, string>> = {
     HUAXIA_IMPERIAL: "帝国时代中国军团",
     MAMLUKS: "城堡时代撒拉森军团",
     TIMURID: "城堡时代河中军团",
-    DELHI: "城堡时代德里苏丹国军团",
+    DELHI: "城堡时代德里军团",
     CASTILE: '城堡时代卡斯蒂利亚军团',
 };
 

@@ -2936,7 +2936,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（坦贾武尔、恒河康达朱罗普兰；布里哈迪斯瓦拉大庙巨型花岗岩十三层高耸主殿塔Vimana、八十吨整石重型圆顶；人披铜鳞甲重型战象冲阵、乌兹钢（Wootz）开刃弯剑与软鞭剑（Urumi）、王家近卫重步象兵推进方阵）
     //    英雄队（第 10 队·主将队）：hero_generalaraiyan / hero_rajendrachola / elite_sannahya　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '封建时代朱罗军团', civ: '达罗毗荼', age: 'feudal', deStyle: 'INDI', region: 'INDIA' as RegionType,
+        name: '封建时代卡韦里军团', civ: '达罗毗荼', age: 'feudal', deStyle: 'INDI', region: 'INDIA' as RegionType,
         buildingStyle: 'INDIA',
         castleId: 'INDI_CASTLE_AGE3', castleName: '南亚/达罗毗荼 坦贾武尔寺庙高塔堡',
         formationMode: 'crane_wing',
@@ -2953,7 +2953,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（亨比；维鲁帕克沙大庙神柱殿、维塔拉神庙巨石马车、象房多重圆拱石室；精铁锁甲套长护胸板、高耸战象箭塔投射、花岗岩巨石环形城郭死守要塞大阵）
     //    英雄队（第 10 队·主将队）：hero_generalaraiyan / hero_rajendrachola / elite_sannahya　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '城堡时代维查耶那加尔军团', civ: '达罗毗荼', age: 'castle', deStyle: 'INDI', region: 'INDIA' as RegionType,
+        name: '城堡时代德干军团', civ: '达罗毗荼', age: 'castle', deStyle: 'INDI', region: 'INDIA' as RegionType,
         buildingStyle: 'INDIA',
         castleId: 'INDI_CASTLE_AGE3', castleName: '南亚/达罗毗荼 坦贾武尔寺庙高塔堡',
         formationMode: 'crane_wing',
@@ -2993,7 +2993,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     // 🔴 [2026-10-26 主人令「确保所有兵模都被套用在二级、三级军团」·按兵模样子] 上古南亚弓战车样，孔雀王朝有战车
     // 🔴 [2026-10-26 主人令「象兵战车不能同队，都必须是2档」] 战车占 2 档前排（换下战象），中排复原古典掷矛手高级；不再象车同队
     {
-        name: '古典时代孔雀军团', civ: '印度斯坦', age: 'antiquity', deStyle: 'INDI', region: 'MUGHAL' as RegionType,
+        name: '古典时代摩揭陀军团', civ: '印度斯坦', age: 'antiquity', deStyle: 'INDI', region: 'MUGHAL' as RegionType,
         buildingStyle: 'MUGHAL',
         castleId: 'HIND_CASTLE_AGE3', castleName: '印度斯坦 德里红堡莫卧儿红砂岩',
         formationMode: 'crane_wing',
@@ -3013,7 +3013,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    英雄队（第 10 队·主将队）：elite_battle_elephant / hero_prithviraj / hero_rajendrachola / elite_sannahya　— 按 248 主将表取，不进三排兵种编制
     // 🔴 [2026-10-26 主人令「看样子，不要看名字」「请修复」] 主将草原可汗骑射样→印度王者骑将样
     {
-        name: '封建时代戒日军团', civ: '印度斯坦', age: 'feudal', deStyle: 'INDI', region: 'MUGHAL' as RegionType,
+        name: '封建时代多阿布军团', civ: '印度斯坦', age: 'feudal', deStyle: 'INDI', region: 'MUGHAL' as RegionType,
         buildingStyle: 'MUGHAL',
         castleId: 'HIND_CASTLE_AGE3', castleName: '印度斯坦 德里红堡莫卧儿红砂岩',
         formationMode: 'crane_wing',
@@ -3030,7 +3030,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（德里、阿杰梅尔；顾特卜塔红砂岩高耸宣礼塔、阿莱达瓦扎石砌穹顶大拱门；大马士革钢重型弯刀（Talwar）、突厥重装锁子甲骑射手、阻击察合台蒙古侵扰的红砂岩要塞守御大阵）
     //    英雄队（第 10 队·主将队）：elite_battle_elephant / hero_prithviraj / hero_rajendrachola / elite_sannahya　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '城堡时代德里苏丹国军团', civ: '印度斯坦', age: 'castle', deStyle: 'INDI', region: 'MUGHAL' as RegionType,
+        name: '城堡时代德里军团', civ: '印度斯坦', age: 'castle', deStyle: 'INDI', region: 'MUGHAL' as RegionType,
         buildingStyle: 'MUGHAL',
         castleId: 'HIND_CASTLE_AGE3', castleName: '印度斯坦 德里红堡莫卧儿红砂岩',
         formationMode: 'crane_wing',
@@ -3047,7 +3047,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（阿格拉、德里；阿格拉红堡早期红砂岩石壁堡垒、巴布尔阿尔巴格四分石砌引水园圃营地；人马重装镜面甲（Char-aina）、重型牛皮战车锁链车垒（Araba）、大航海早期战象拖曳巨炮与中亚铁骑协同平原决战大阵）
     //    英雄队（第 10 队·主将队）：elite_battle_elephant / hero_prithviraj / hero_rajendrachola / elite_sannahya　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '帝国时代莫卧儿军团', civ: '印度斯坦', age: 'imperial', deStyle: 'INDI', region: 'MUGHAL' as RegionType,
+        name: '帝国时代印度斯坦军团', civ: '印度斯坦', age: 'imperial', deStyle: 'INDI', region: 'MUGHAL' as RegionType,
         buildingStyle: 'MUGHAL',
         castleId: 'HIND_CASTLE_AGE3', castleName: '印度斯坦 德里红堡莫卧儿红砂岩',
         formationMode: 'balance_yoke',
@@ -3092,7 +3092,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    英雄队（第 10 队·主将队）：elite_ratha_melee / hero_generalaraiyan / hero_rajendrachola　— 按 248 主将表取，不进三排兵种编制
     // 🔴 [2026-10-26 主人令「看样子，不要看名字」「请修复」] 中世纪孟加拉：战车→象轿弓象
     {
-        name: '封建时代波罗军团', civ: '孟加拉', age: 'feudal', deStyle: 'INDI', region: 'BENGALIS' as RegionType,
+        name: '封建时代文迦军团', civ: '孟加拉', age: 'feudal', deStyle: 'INDI', region: 'BENGALIS' as RegionType,
         buildingStyle: 'BENGALIS',
         castleId: 'BENG_CASTLE_AGE3', castleName: '孟加拉 恒河三角洲砖石堡',
         formationMode: 'crane_wing',
@@ -3224,7 +3224,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（白沙瓦、塔克西拉；塔克西拉法门法罗舍利塔石坛、犍陀罗希腊式条石佛龛与方石卫城；人马重装精铁具装鳞甲、双刃破甲长骑枪、希腊化重步兵长矛密集方阵与塞种骑射协同大阵）
     //    英雄队（第 10 队·主将队）：porus_elephant / hero_prithviraj　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '古典时代普鲁战象军团', civ: '普鲁', age: 'antiquity', deStyle: 'PURU', region: 'PURU' as RegionType,
+        name: '古典时代旁遮普军团', civ: '普鲁', age: 'antiquity', deStyle: 'PURU', region: 'PURU' as RegionType,
         buildingStyle: 'PURU',
         castleId: 'PURU_CASTLE_AGE3', castleName: '普鲁南亚 旁遮普红砂岩堡',
         formationMode: 'crane_wing',
@@ -3244,7 +3244,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（洪德、卡塔斯拉杰；卡塔斯拉杰砂岩神庙群石殿、盐岭悬崖条石要塞城堡；双刃开山重斩剑（Khanda）、精铁锁子胸甲、扼守开伯尔山口险隘阻击北方突骑的大象步兵协同大阵）
     //    英雄队（第 10 队·主将队）：porus_elephant / hero_prithviraj　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '封建时代沙希军团', civ: '普鲁', age: 'feudal', deStyle: 'PURU', region: 'PURU' as RegionType,
+        name: '封建时代犍陀罗军团', civ: '普鲁', age: 'feudal', deStyle: 'PURU', region: 'PURU' as RegionType,
         buildingStyle: 'PURU',
         castleId: 'PURU_CASTLE_AGE3', castleName: '普鲁南亚 旁遮普红砂岩堡',
         formationMode: 'crane_wing',
@@ -3354,7 +3354,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（洛韦克、金边；洛韦克重叠铁竹尖桩防御堡垒、洞里萨河口水运木石营寨要塞；精铁反曲长腰刀、竹节密集涂毒长刺枪、大航海早期依靠河谷水网竹障阻击步象协同大阵）
     //    英雄队（第 10 队·主将队）：elite_ballista_elephant / hero_gajahmada / hero_leloi / elite_elephant_archer　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '帝国时代洛韦克军团', civ: '高棉', age: 'imperial', deStyle: 'SEAS', region: 'KHMER' as RegionType,
+        name: '帝国时代湄公军团', civ: '高棉', age: 'imperial', deStyle: 'SEAS', region: 'KHMER' as RegionType,
         buildingStyle: 'KHMER',
         castleId: 'SEAS_CASTLE_AGE3', castleName: '东南亚/高棉 吴哥窟砂岩塔',
         formationMode: 'crane_wing',
@@ -3401,7 +3401,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（蒲甘、敏巫；阿难陀寺白色希腊十字形密檐大殿、达玛扬吉梯级无缝咬合红砖石堡；披挂熟牛皮甲战象冲阵、重型破甲刺枪、皇家桂家精锐马军（Cavalry）与巨象踏阵大阵）
     //    英雄队（第 10 队·主将队）：bayinnaung_elephant / hero_gajahmada / elite_battle_elephant / elite_elephant_archer　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '封建时代蒲甘军团', civ: '缅甸', age: 'feudal', deStyle: 'SEAS', region: 'BURMESE' as RegionType,
+        name: '封建时代伊洛瓦底军团', civ: '缅甸', age: 'feudal', deStyle: 'SEAS', region: 'BURMESE' as RegionType,
         buildingStyle: 'BURMESE',
         castleId: 'BURM_CASTLE_AGE3', castleName: '缅甸 蒲甘千佛塔金顶堡',
         formationMode: 'crane_wing',
@@ -3418,7 +3418,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（阿瓦、实皆；实皆山千白塔砖石基垒、阿瓦四方深壕柚木防御水寨；缅甸精钢双手重弯刀（Dha）、坚韧藤牌轻步兵、抵御掸族高地骑兵的山谷设伏象步协同大阵）
     //    英雄队（第 10 队·主将队）：bayinnaung_elephant / hero_gajahmada / elite_battle_elephant / elite_elephant_archer　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '城堡时代阿瓦军团', civ: '缅甸', age: 'castle', deStyle: 'SEAS', region: 'BURMESE' as RegionType,
+        name: '城堡时代伊洛瓦底军团', civ: '缅甸', age: 'castle', deStyle: 'SEAS', region: 'BURMESE' as RegionType,
         buildingStyle: 'BURMESE',
         castleId: 'BURM_CASTLE_AGE3', castleName: '缅甸 蒲甘千佛塔金顶堡',
         formationMode: 'echelon',
@@ -3490,7 +3490,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（升龙、清化；胡朝西都石城巨型青石榫卯咬合城垣、升龙皇城条石护城壕堡垒；长柄双手斩马长刀、重装精铁踏张弩、“杀鞑”刺青死士长枪列阵与白藤江潮汐铁桩火攻大阵）
     //    英雄队（第 10 队·主将队）：hero_dinhle / hero_leloi / elite_battle_elephant　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '城堡时代大越军团', civ: '越南', age: 'castle', deStyle: 'SEAS', region: 'VIETNAMESE' as RegionType,
+        name: '城堡时代红河军团', civ: '越南', age: 'castle', deStyle: 'SEAS', region: 'VIETNAMESE' as RegionType,
         buildingStyle: 'VIETNAMESE',
         castleId: 'VIET_CASTLE_AGE3', castleName: '越南 顺化京城多檐城门楼',
         formationMode: 'triangle',
@@ -3576,7 +3576,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（马六甲、淡目；淡目大清真寺多层金字塔形柚木重檐神殿、马六甲早期条石木桩防御要塞；重型破甲短矛、毒汁涂刃马来匕首、大航海早期铜制小口径回旋炮（Lantaka）与苏丹战象守御大阵）
     //    英雄队（第 10 队·主将队）：hero_gajahmada / hero_dinhle / hero_jayanegara　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '帝国时代马六甲军团', civ: '马来', age: 'imperial', deStyle: 'SEAS', region: 'MALAY' as RegionType,
+        name: '帝国时代海峡军团', civ: '马来', age: 'imperial', deStyle: 'SEAS', region: 'MALAY' as RegionType,
         buildingStyle: 'MALAY',
         castleId: 'MALA_CASTLE_AGE3', castleName: '马来 马六甲海峡水上海堡',
         formationMode: 'crane_wing',
@@ -3971,7 +3971,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（阿克苏姆、阿杜利斯；阿克苏姆单体整石雕凿巨型方尖碑台、地下条石国王陵寝干砌王宫基垒；双曲反曲木弓、铁尖倒钩投掷长标、红海海陆两栖重步兵方阵与战象冲击大阵）
     //    英雄队（第 10 队·主将队）：hero_yodit / dagnajan_elephant / hero_gidajan　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '古典时代阿克苏姆军团', civ: '埃塞俄比亚', age: 'antiquity', deStyle: 'AFRI', region: 'ETHIOPIANS' as RegionType,
+        name: '古典时代提格雷军团', civ: '埃塞俄比亚', age: 'antiquity', deStyle: 'AFRI', region: 'ETHIOPIANS' as RegionType,
         buildingStyle: 'ETHIOPIANS',
         castleId: 'ETHI_CASTLE_AGE3', castleName: '埃塞俄比亚 阿克苏姆巨石柱堡',
         formationMode: 'crane_wing',
@@ -3988,7 +3988,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（拉利贝拉、罗哈；拉利贝拉红火山凝灰岩就地向下凿空十字形石教堂、深邃石沟防御地道网；双手破甲长铁矛、生牛皮硬质圆盾、高原悬崖险道深沟设伏阻击大阵）
     //    英雄队（第 10 队·主将队）：hero_yodit / dagnajan_elephant / hero_gidajan　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '封建时代拉利贝拉军团', civ: '埃塞俄比亚', age: 'feudal', deStyle: 'AFRI', region: 'ETHIOPIANS' as RegionType,
+        name: '封建时代阿比西尼亚军团', civ: '埃塞俄比亚', age: 'feudal', deStyle: 'AFRI', region: 'ETHIOPIANS' as RegionType,
         buildingStyle: 'ETHIOPIANS',
         castleId: 'ETHI_CASTLE_AGE3', castleName: '埃塞俄比亚 阿克苏姆巨石柱堡',
         formationMode: 'balance_yoke',
@@ -4044,7 +4044,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（泰西封、伊什塔赫尔；泰西封巨型烧结砖拱券大殿（Taq Kasra）、比沙普尔悬崖浮雕战胜凯旋要塞；人马全套精铁具装重铠甲（Clibanarii）、四米双手重穿甲长枪、双曲角弓快速连射与战象突阵协同大阵）
     //    英雄队（第 10 队·主将队）：hero_shahismail / hero_artaphernes / elite_war_elephant　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '古典时代萨珊军团', civ: '波斯', age: 'antiquity', deStyle: 'PERSIAN', region: 'SASANIAN' as RegionType,
+        name: '古典时代波斯军团', civ: '波斯', age: 'antiquity', deStyle: 'PERSIAN', region: 'SASANIAN' as RegionType,
         buildingStyle: 'SASANIAN',
         castleId: 'PERS_CASTLE_AGE3', castleName: '波斯 萨珊泰西封砖石穹顶堡',
         formationMode: 'crane_wing',
@@ -4070,7 +4070,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         // 🔴 [2026-10-16 主人令] 波斯战象：精锐在霍拉桑军团 2 档；普通在伊儿军团 2 档。
         slots: [
             { type: 'war_elephant', count: 2 },
-            { type: 'sparabara', count: 4 },
+            { type: 'elite_immortal', count: 4 },
             { type: 'elite_antiquity_skirmisher', count: 3 },
         ],
     },
@@ -4079,7 +4079,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（大不里士、苏丹尼耶；苏丹尼耶完者都陵墓巨型八角形双层砖砌圆顶、大不里士泥砖石木防卫城垣；东方铁板鳞甲骑兵、复合角弓高坡抛射、重装骑射手与扎格罗斯山隘阻击大阵）
     //    英雄队（第 10 队·主将队）：hero_shahismail / hero_artaphernes / elite_war_elephant　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '城堡时代伊儿军团', civ: '波斯', age: 'castle', deStyle: 'PERSIAN', region: 'SASANIAN' as RegionType,
+        name: '城堡时代阿塞拜疆军团', civ: '波斯', age: 'castle', deStyle: 'PERSIAN', region: 'SASANIAN' as RegionType,
         buildingStyle: 'SASANIAN',
         castleId: 'PERS_CASTLE_AGE3', castleName: '波斯 萨珊泰西封砖石穹顶堡',
         formationMode: 'triangle',
@@ -4097,7 +4097,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（大不里士、阿尔达比勒；阿尔达比勒萨非祖祠砖石穹顶圣殿、大不里士早期坚固石垒城堡卫郭；大马士革精锻弧形马刀（Shamshir）、十二棱红头高顶尖盔与护胸铁板、大航海早期查尔迪兰阻击火器与高原决战铁骑大阵）
     //    英雄队（第 10 队·主将队）：hero_shahismail / hero_artaphernes / elite_war_elephant　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '帝国时代红头军团', civ: '波斯', age: 'imperial', deStyle: 'PERSIAN', region: 'SASANIAN' as RegionType,
+        name: '帝国时代伊斯法罕军团', civ: '波斯', age: 'imperial', deStyle: 'PERSIAN', region: 'SASANIAN' as RegionType,
         buildingStyle: 'SASANIAN',
         castleId: 'PERS_CASTLE_AGE3', castleName: '波斯 萨珊泰西封砖石穹顶堡',
         formationMode: 'balance_yoke',
@@ -4118,7 +4118,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（波斯波利斯、帕萨尔加德；波斯波利斯万国之门双翼牛身石雕、百柱大殿双头公牛柱头与巨石台基；双手青铜双刃短剑（Akinakes）、柳条编织蒙皮轻长盾、万人方阵战车冲阵与密集弓箭遮蔽大阵）
     //    英雄队（第 10 队·主将队）：hero_artaphernes / hero_datis　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '古典时代阿契美尼德军团', civ: '阿契美尼德', age: 'antiquity', deStyle: 'PERSIAN', region: 'ACHAEMENIDS' as RegionType,
+        name: '古典时代法尔斯军团', civ: '阿契美尼德', age: 'antiquity', deStyle: 'PERSIAN', region: 'ACHAEMENIDS' as RegionType,
         buildingStyle: 'PERSIAN',
         castleId: 'PERSIAN_CASTLE_AGE3', castleName: '阿契美尼德 波斯波利斯万国门石台',
         formationMode: 'triangle',
@@ -4172,7 +4172,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（设拉子、阿巴斯港前哨；设拉子城门坚固条石角楼哨卡、波斯湾早期海岸石砌防卫驿站营寨；乌兹钢冷锻弯刀、精铁护心镜与牛皮重盾、大航海早期波斯火绳枪卫队（Tofangchi）与驼载小炮陆防铁壁大阵）
     //    英雄队（第 10 队·主将队）：hero_artaphernes / hero_datis　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '帝国时代赞德军团', civ: '阿契美尼德', age: 'imperial', deStyle: 'PERSIAN', region: 'ACHAEMENIDS' as RegionType,
+        name: '帝国时代法尔斯军团', civ: '阿契美尼德', age: 'imperial', deStyle: 'PERSIAN', region: 'ACHAEMENIDS' as RegionType,
         buildingStyle: 'PERSIAN',
         castleId: 'PERSIAN_CASTLE_AGE3', castleName: '阿契美尼德 波斯波利斯万国门石台',
         formationMode: 'echelon',
