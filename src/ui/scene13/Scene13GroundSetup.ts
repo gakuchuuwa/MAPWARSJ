@@ -1233,18 +1233,63 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                 ? ['BUILDING:YURT_B', 'BUILDING:YURT_C', 'BUILDING:YURT_D', 'BUILDING:YURT_E', 'BUILDING:YURT_F', 'BUILDING:YURT_G']
                 : [`BUILDING:${deStyle}_HOUSE_AGE2`, `BUILDING:${deStyle}_HOUSE_AGE3`];
 
-    // ── 0. 野战远翼大山（高地/山地在远翼高地丘陵山中心摆 1 座 DE 大山，避开中央交战区） ──
+    // ── 0. 野战远翼大山（高地/山地在主战场走廊外的远翼高地上随机摆 1 座 DE 大山，每次进战随机选位且绝不压阵） ──
     if (elevM >= 350 || elevBand === 'mountain' || elevBand === 'alpine' || elevBand === 'high_alpine') {
         const mountainPool = getClimateMountainPool.call(this, isSnow);
         const N = glLayer.data?.width ?? 120;
-        const hillCands: Array<{ x: number; y: number; elev: number; plateauElev: number }> = [];
+        const atkSpawns = this.spawns.filter((s) => s.f === 0);
+        const defSpawns = this.spawns.filter((s) => s.f === 1);
+        const centroidOf = (arr: ReadonlyArray<{ x: number; y: number }>, fbX: number, fbY: number) => arr.length > 0
+            ? { x: arr.reduce((s, p) => s + p.x, 0) / arr.length, y: arr.reduce((s, p) => s + p.y, 0) / arr.length }
+            : { x: fbX, y: fbY };
+        const atkCen = centroidOf(atkSpawns, cx - 1200, cy);
+        const defCen = centroidOf(defSpawns, cx + 1200, cy);
+        const axisDx = defCen.x - atkCen.x;
+        const axisDy = defCen.y - atkCen.y;
+        const axisLen = Math.hypot(axisDx, axisDy) || 1;
+        const ux = axisDx / axisLen;
+        const uy = axisDy / axisLen;
+        let alongMin = 0;
+        let alongMax = axisLen;
+        let formationHalfW = 480;
+        for (const sp of this.spawns) {
+            const rx0 = sp.x - atkCen.x;
+            const ry0 = sp.y - atkCen.y;
+            const along = rx0 * ux + ry0 * uy;
+            const perp = Math.abs(-rx0 * uy + ry0 * ux);
+            if (along < alongMin) alongMin = along;
+            if (along > alongMax) alongMax = along;
+            if (perp > formationHalfW) formationHalfW = perp;
+        }
+        const midX = (atkCen.x + defCen.x) * 0.5;
+        const midY = (atkCen.y + defCen.y) * 0.5;
+        const MOUNTAIN_HALF_W = 580; // scale = 1.85 山体半宽，防止山体与山脚树压入主战场
+        const isInMainBattlefield = (px: number, py: number, extraMargin: number): boolean => {
+            const rx0 = px - atkCen.x;
+            const ry0 = py - atkCen.y;
+            const along = rx0 * ux + ry0 * uy;
+            const perp = Math.abs(-rx0 * uy + ry0 * ux);
+            if (along >= alongMin - 650 && along <= alongMax + 650 && perp < formationHalfW + MOUNTAIN_HALF_W + extraMargin) {
+                return true;
+            }
+            if (((px - midX) / (760 + extraMargin)) ** 2 + ((py - midY) / (540 + extraMargin * 0.6)) ** 2 < 1.0) {
+                return true;
+            }
+            for (const sp of this.spawns) {
+                if (Math.hypot(px - sp.x, (py - sp.y) * 1.45) < 620 + extraMargin) return true;
+            }
+            return false;
+        };
+
+        const hillCands: Array<{ x: number; y: number }> = [];
+        const fallbackCands: Array<{ x: number; y: number }> = [];
         for (let gy = 6; gy <= N - 6; gy += 3) {
             for (let gx = 6; gx <= N - 6; gx += 3) {
                 const pt = glLayer.cellToScreen(gx + 0.5, gy + 0.5, VW, VH);
-                if (Math.abs(pt.y - cy) < 500) continue;
-                if (!isSafeSpot(pt.x, pt.y, 680, 560, 480)) continue;
+                if (pt.x < 680 || pt.x > VW - 680 || pt.y < 420 || pt.y > VH - 420) continue;
+                if (isInMainBattlefield(pt.x, pt.y, 320)) continue;
+                if (!isSafeSpot(pt.x, pt.y, 680, 760, 560)) continue;
                 const el = glLayer.elevationLevelAt(pt.x, pt.y, VW, VH);
-                if (el < 1.8) continue;
                 let sumE = 0;
                 for (const dy of [-2, 0, 2]) {
                     for (const dx of [-2, 0, 2]) {
@@ -1252,15 +1297,22 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                         sumE += glLayer.elevationLevelAt(np.x, np.y, VW, VH);
                     }
                 }
-                hillCands.push({ x: pt.x, y: pt.y, elev: el, plateauElev: sumE / 9 });
+                const plateauElev = sumE / 9;
+                if (el >= 1.8 && plateauElev >= 1.6) {
+                    hillCands.push({ x: pt.x, y: pt.y });
+                } else {
+                    fallbackCands.push({ x: pt.x, y: pt.y });
+                }
             }
         }
-        if (hillCands.length > 0) {
-            hillCands.sort((a, b) => (b.plateauElev - a.plateauElev) || (b.elev - a.elev) || (rnd() - 0.5));
-            const hc = hillCands[0];
-            const mAsset = mountainPool[Math.floor(rnd() * mountainPool.length)];
-            pushRelic(mAsset, hc.x, hc.y, rnd() < 0.5, 1.85, 0, 0, true);
-            spawnMountainFoothillTrees.call(this, hc.x, hc.y, 1.85, 0);
+        const poolCands = hillCands.length > 0 ? hillCands : fallbackCands;
+        if (poolCands.length > 0) {
+            const hc = poolCands[Math.floor(Math.random() * poolCands.length)];
+            const mAsset = mountainPool[Math.floor(Math.random() * mountainPool.length)];
+            pushRelic(mAsset, hc.x, hc.y, Math.random() < 0.5, 1.85, 0, 0, true);
+            spawnMountainFoothillTrees.call(this, hc.x, hc.y, 1.85, 0, {
+                inCorridor: (pt) => isInMainBattlefield(pt.x, pt.y, 40),
+            });
             glLayer.flushFoundation();
         }
     }
