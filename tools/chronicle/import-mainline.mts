@@ -108,7 +108,16 @@ for (const s of orderedScript) {
         const isSiege = !s.relief && (e['战斗类型'] === '攻城战' || e['战斗类型'] === '守城战' || (e['战斗类型'] === '关隘战' && Boolean(s.city)));
         // 主人定：跟守方武将守城 → 直接从被守的据点出发（就地守城，不行军）
         const defendsCity = isSiege && s.role === 'defender' && s.city;
-        const from = defendsCity ? s.city!.cityId : (s.from ?? generals.get(s.leadGeneralId));
+        let from = defendsCity ? s.city!.cityId : (s.from ?? generals.get(s.leadGeneralId));
+        // 🔴 [2026-11-17] GG 分段核校改了出发点：换将首战直接改出发据点；同将连战军团人在上一战场，
+        //    把 GG 的出发点插成第一个途经点（先回史实集结地，再按史实路线进军）
+        const lg = ROUTE_LEGS[s.eventId];
+        const chained = out.length > 0 && out[out.length - 1].leadGeneralId === s.leadGeneralId;
+        const viaPrefix: { name: string; lat: number; lng: number }[] = [];
+        if (!defendsCity && lg?.from && lg.from.id !== from) {
+            if (chained) viaPrefix.push({ name: lg.from.name, lat: lg.from.lat, lng: lg.from.lng });
+            else if (cityIds.has(lg.from.id)) from = lg.from.id;
+        }
         if (!from || !cityIds.has(from)) errors.push(`${s.eventId} 出发据点 ${from} 不在库`);
         if (!s.enemyFactionId || !factionName.has(s.enemyFactionId)) errors.push(`${s.eventId} 对手势力 ${s.enemyFactionId} 不在库`);
         if (s.enemyGeneralId && !generals.has(s.enemyGeneralId)) errors.push(`${s.eventId} 对手武将 ${s.enemyGeneralId} 不在库`);
@@ -132,7 +141,7 @@ for (const s of orderedScript) {
             // 就地守城不行军：守方守城时途经点一律不写
             // 🔴 [2026-11-17] GG 分段核校过的场次：途经点与每段走法（陆/海、停靠港）以核校为准（tools/chronicle/import-route-legs.mts）
             ...(!defendsCity && ROUTE_LEGS[s.eventId]
-                ? { ...(ROUTE_LEGS[s.eventId].via.length ? { routeVia: ROUTE_LEGS[s.eventId].via } : {}), ...(ROUTE_LEGS[s.eventId].final ? { routeFinalLeg: ROUTE_LEGS[s.eventId].final } : {}) }
+                ? { ...(viaPrefix.length + ROUTE_LEGS[s.eventId].via.length ? { routeVia: [...viaPrefix, ...ROUTE_LEGS[s.eventId].via] } : {}), ...(ROUTE_LEGS[s.eventId].final ? { routeFinalLeg: ROUTE_LEGS[s.eventId].final } : {}) }
                 : s.route?.length && !defendsCity ? { routeVia: s.route } : {}),
             chronicleFrom: from,
             targetLat: lat,
