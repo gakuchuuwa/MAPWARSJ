@@ -110,14 +110,11 @@ for (const s of orderedScript) {
         const defendsCity = isSiege && s.role === 'defender' && s.city;
         let from = defendsCity ? s.city!.cityId : (s.from ?? generals.get(s.leadGeneralId));
         // 🔴 [2026-11-17] GG 分段核校改了出发点：换将首战直接改出发据点；同将连战军团人在上一战场，
-        //    把 GG 的出发点插成第一个途经点（先回史实集结地，再按史实路线进军）
+        //    就从上一战场按 GG 的途经点走——插回 GG 出发点实测反而走回头路（瓦尔纳→尼什→贝尔格莱德→尼什）
         const lg = ROUTE_LEGS[s.eventId];
         const chained = out.length > 0 && out[out.length - 1].leadGeneralId === s.leadGeneralId;
         const viaPrefix: { name: string; lat: number; lng: number }[] = [];
-        if (!defendsCity && lg?.from && lg.from.id !== from) {
-            if (chained) viaPrefix.push({ name: lg.from.name, lat: lg.from.lat, lng: lg.from.lng });
-            else if (cityIds.has(lg.from.id)) from = lg.from.id;
-        }
+        if (!defendsCity && lg?.from && lg.from.id !== from && !chained && cityIds.has(lg.from.id)) from = lg.from.id;
         if (!from || !cityIds.has(from)) errors.push(`${s.eventId} 出发据点 ${from} 不在库`);
         if (!s.enemyFactionId || !factionName.has(s.enemyFactionId)) errors.push(`${s.eventId} 对手势力 ${s.enemyFactionId} 不在库`);
         if (s.enemyGeneralId && !generals.has(s.enemyGeneralId)) errors.push(`${s.eventId} 对手武将 ${s.enemyGeneralId} 不在库`);

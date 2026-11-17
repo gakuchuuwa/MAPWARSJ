@@ -16115,9 +16115,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "siege",
             "role": "attacker",
             "targetName": "代北参合城",
-            "targetCityId": "city_datong",
+            "targetCityId": "city_canhe",
             "chronicleCity": {
-                "cityId": "city_datong",
+                "cityId": "city_canhe",
                 "before": "xiongnu",
                 "after": "han_d"
             },
@@ -16206,22 +16206,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "name": "彰国军城",
                                 "lat": 39.5761,
                                 "lng": 113.1894
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "bf_canhebei",
-                    "lat": 40.48,
-                    "lng": 112.56,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_jining",
-                                "name": "集宁",
-                                "lat": 41.03,
-                                "lng": 113.1
                             }
                         ]
                     }
@@ -20118,24 +20102,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": []
                     }
-                },
-                {
-                    "name": "浚稽山",
-                    "lat": 45.767504,
-                    "lng": 106.284485,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_yanran_stone",
-                                "name": "燕然勒石",
-                                "lat": 45.203318,
-                                "lng": 104.677734
-                            }
-                        ]
-                    }
                 }
             ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
             "chronicleFrom": "city_juyansai",
             "targetLat": 45.2,
             "targetLng": 100.8,
@@ -22139,13 +22111,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "siege",
             "role": "defender",
             "targetName": "翁布里亚山城佩鲁西亚",
-            "targetCityId": "city_florence",
+            "targetCityId": "city_perusia",
             "chronicleCity": {
-                "cityId": "city_florence",
+                "cityId": "city_perusia",
                 "before": "luoma_diguo",
                 "after": "luoma_diguo"
             },
-            "chronicleFrom": "city_florence",
+            "chronicleFrom": "city_perusia",
             "targetLat": 43.111,
             "targetLng": 12.39,
             "myTroops": 20000,
@@ -26353,8 +26325,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "luoma_diguo_gen_12",
         "strategic": [
-            "阿尔塔克萨塔焚毁后，罗马元老院在首都连颁凯旋尊号颂扬战功。然而败走的提里达特斯仍依仗帕提亚声援在山野游弋，亚美尼亚南境群堡亦多闭门抗命，亚美尼亚高原与高加索山脉战局远未底定。",
-            "公元五十九年秋，罗马统帅科尔布罗督军团自阿尔塔克萨塔挥师南下。冒荒原酷热与缺粮之苦横穿陶鲁斯山道，沿途击散马尔底游牧骑群并宽猛相济招抚聚落，率领罗马全师浩荡进逼亚美尼亚南部新都。"
+            "阿尔塔克萨塔焚毁后，罗马元老院连颁凯旋尊号，然败走的提里达特斯仍依仗帕提亚在山野游弋，亚美尼亚南境群堡多闭门抗命。公元五十九年秋，科尔布罗督军团自阿尔塔克萨塔南下，冒酷热缺粮横穿陶鲁斯山道，沿途击散马尔底骑群、招抚聚落，进逼亚美尼亚南部新都。"
         ],
         "tactical": [
             "提格拉诺塞塔城垣高厚且有河水环护，部分守城贵族初欲凭险顽抗。科尔布罗先督军团强攻拔除外围据守的险要石堡，继而在阵前斩杀被擒的亚美尼亚显贵，用弩炮将其首级射入城内，恰落于守将议事席间。满城贵族胆寒丧魄，当即开门献上金冠乞降，科尔布罗严束军纪秋毫无犯，完整保全南都。"
@@ -27371,19 +27342,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "漠北稽落山与燕然山",
             "routeVia": [
                 {
-                    "name": "受降城",
-                    "lat": 42.1,
-                    "lng": 107.1,
+                    "name": "bf_yinshan_beiyuan",
+                    "lat": 42.35,
+                    "lng": 107.8,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "bf_yinshan_beiyuan",
-                                "name": "bf_yinshan_beiyuan",
-                                "lat": 42.35,
-                                "lng": 107.8
-                            }
-                        ]
+                        "hops": []
                     }
                 },
                 {
@@ -27404,12 +27368,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "name": "瀚海",
                         "lat": 44.144832,
                         "lng": 103.697205
-                    },
-                    {
-                        "id": "bf_zhuoxieshan",
-                        "name": "bf_zhuoxieshan",
-                        "lat": 44.52,
-                        "lng": 101.45
                     }
                 ]
             },
@@ -30811,19 +30769,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "信都",
-                    "lat": 37.55,
-                    "lng": 115.57,
+                    "name": "蓨城",
+                    "lat": 37.68,
+                    "lng": 116.27,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_jingzhou2",
-                                "name": "蓨城",
-                                "lat": 37.68,
-                                "lng": 116.27
-                            }
-                        ]
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "平原城",
+                    "lat": 37.16,
+                    "lng": 116.43,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
                     }
                 },
                 {
@@ -39814,15 +39774,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "role": "defender",
             "targetName": "司州汲郡枋头至豫州襄邑",
             "routeVia": [
-                {
-                    "name": "濮阳",
-                    "lat": 35.7621,
-                    "lng": 115.0291,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
                 {
                     "name": "朝歌",
                     "lat": 35.6,
@@ -49311,15 +49262,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "name": "奉天",
                     "lat": 34.53,
                     "lng": 108.24,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "安定",
-                    "lat": 35.327451,
-                    "lng": 107.358398,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -72766,9 +72708,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "siege",
             "role": "attacker",
             "targetName": "尤卡坦半岛北部重镇奇琴伊察",
-            "targetCityId": "city_uxmal",
+            "targetCityId": "city_chichenitza",
             "chronicleCity": {
-                "cityId": "city_uxmal",
+                "cityId": "city_chichenitza",
                 "before": "yicha",
                 "after": "mayapan"
             },
@@ -75193,17 +75135,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "defender",
             "targetName": "法国西部普瓦图吕纳隆热原野",
-            "routeVia": [
-                {
-                    "name": "圣让当热利",
-                    "lat": 45.94,
-                    "lng": -0.52,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -78815,8 +78746,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "xiongyati_yannuoshi",
         "strategic": [
-            "瓦尔纳惨败令联军覆没、国王阵亡，奥斯曼稳控巴尔干全局。突围归国的匈雅提获匈牙利议会推为摄政总揽军政，整饬多瑙河边防并联络阿尔巴尼亚义军伺机复仇雪耻，誓要卷土重来。",
-            "公元一四四八年秋，摄政匈雅提为雪前耻，再统匈牙利与瓦拉几亚联军渡多瑙河经克鲁舍瓦茨南进。苏丹穆拉德二世集中精锐抢先截住联军，会战于科索沃黑鸟平原，双方精锐在黑鸟平原严阵以待，大战将启。"
+            "瓦尔纳惨败后奥斯曼稳控巴尔干，突围归国的匈雅提被推为匈牙利摄政，整饬多瑙河边防，联络阿尔巴尼亚义军伺机复仇。公元一四四八年秋，匈雅提再统匈牙利与瓦拉几亚联军渡多瑙河南进，苏丹穆拉德二世集中精锐抢先截住联军，双方会战于科索沃黑鸟平原。"
         ],
         "tactical": [
             "匈雅提凭借德意志与波西米亚火枪手及大车阵猛攻奥斯曼中军，双方昼夜肉搏炮火震天。次日奥斯曼两翼铁骑大迂回包抄诱使瓦拉几亚侧翼溃降，匈雅提率残部依托车阵血战突围，巴尔干诸国自此丧失主动北伐驱逐奥斯曼之力。"
@@ -78841,17 +78771,37 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "巴尔干中枢科索沃黑鸟平原",
             "routeVia": [
                 {
-                    "name": "贝尔格莱德",
-                    "lat": 44.78,
-                    "lng": 20.45
-                },
-                {
-                    "name": "克鲁舍瓦茨",
-                    "lat": 43.58,
-                    "lng": 21.33,
+                    "name": "普雷斯拉夫",
+                    "lat": 43.142315,
+                    "lng": 26.813148,
                     "leg": {
                         "mode": "land",
                         "hops": []
+                    }
+                },
+                {
+                    "name": "特尔诺沃",
+                    "lat": 43.08,
+                    "lng": 25.65,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "索非亚",
+                    "lat": 42.7,
+                    "lng": 23.32,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_seuthopolis",
+                                "name": "塞乌托波利",
+                                "lat": 42.618056,
+                                "lng": 25.305556
+                            }
+                        ]
                     }
                 },
                 {
@@ -85326,8 +85276,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "aisin_d_huangtaiji",
         "strategic": [
-            "京师解围后袁崇焕蒙冤受戮，皇太极北返盛京改国号大清，收降孔有德部铸造红衣大炮，在辽西屯田深垒。清军随即越过山海关外防线，对关外最后孤城锦州展开长达数月的严密长围。",
-            "公元一六四一年秋，明蓟辽总督洪承畴奉严旨督吴三桂等八总兵进驻松山驰救锦州。大清皇太极闻报抱病昼夜兼程赶赴前线调度，决意彻底切断明军后路。"
+            "袁崇焕蒙冤受戮，皇太极改国号大清，铸红衣大炮，长围关外孤城锦州。公元一六四一年秋，洪承畴督吴三桂等八总兵进驻松山驰救锦州，皇太极抱病昼夜兼程赶赴前线，决意切断明军后路。"
         ],
         "tactical": [
             "洪承畴集结步骑进抵乳峰山夺岗炮击清营，皇太极抵前线后看穿援军阵线脱节且后路粮储孤悬的破绽。清军当即绕过松山挖长壕截断高桥退路并夺占笔架山粮栈，夜间明军诸总兵争先溃逃，清军层层伏杀将洪承畴死困松山。"
@@ -85352,32 +85301,31 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "辽西走廊锦州南侧松山与乳峰山及笔架山",
             "routeVia": [
                 {
-                    "name": "襄平",
-                    "lat": 41.27,
-                    "lng": 123.17
-                },
-                {
-                    "name": "沈阳",
-                    "lat": 41.80203,
-                    "lng": 123.43689,
+                    "name": "山海关",
+                    "lat": 40,
+                    "lng": 119.8,
                     "leg": {
                         "mode": "land",
-                        "hops": []
+                        "hops": [
+                            {
+                                "id": "city_wuzhong",
+                                "name": "无终",
+                                "lat": 39.95,
+                                "lng": 117.4
+                            },
+                            {
+                                "id": "city_feiru",
+                                "name": "肥如",
+                                "lat": 39.89,
+                                "lng": 118.89
+                            }
+                        ]
                     }
                 },
                 {
-                    "name": "广宁",
-                    "lat": 41.6,
-                    "lng": 121.8,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "棘城",
-                    "lat": 41.58,
-                    "lng": 121.055,
+                    "name": "宁远城",
+                    "lat": 40.618,
+                    "lng": 120.72,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -88098,15 +88046,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             }
                         ]
                     }
-                },
-                {
-                    "name": "弓月城",
-                    "lat": 43.979013,
-                    "lng": 79.648132,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
                 }
             ],
             "routeFinalLeg": {
@@ -88926,26 +88865,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             }
                         ]
                     }
-                },
-                {
-                    "name": "诸罗",
-                    "lat": 23.48,
-                    "lng": 120.45,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "彰化",
-                    "lat": 24.08,
-                    "lng": 120.56,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
                 }
             ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
             "chronicleFrom": "city_qingjingsi",
             "targetLat": 23.48,
             "targetLng": 120.449,

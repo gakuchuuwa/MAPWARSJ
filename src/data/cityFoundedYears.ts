@@ -130,6 +130,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     // ── 中国秦汉以后新建 / 更名的城 ──
     city_tuodongcheng: -279,    // 滇池，约公元前279年庄蹻入滇建滇国
     city_datong: -295,          // 大同（平城），约公元前295年战国赵建平城
+    city_canhe: -200,           // 参合，西汉代郡置参合县；置县年无确载，按汉初代郡置县取约前200（与马城同例）
     city_hefei: -221,           // 合肥，约公元前221年秦置合肥县
     city_lanzhou: -81,          // 皋兰（兰州），公元前81年汉昭帝始元六年置金城郡
     city_fuyu: 346,            // 黄龙府（夫余），约前 2 世纪夫余建国（公元前108年已立国） 🔴 [2026-10-19 复核] 346 年夫余为避高句丽迁都，后期王城一般认为在今农安（中文维基《农安县》）；旧值 -200 为夫余建国、且前期王城在吉林市，非本地。
@@ -185,6 +186,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_kelong: -38,           // 科隆，公元前38年罗马建 Colonia Agrippina
     city_milan: -590,           // 米兰，公元前222年罗马建 Mediolanum 🔴 [2026-10-19 复核] 约前590 年凯尔特因苏布雷人建城（英文维基 Milan）；旧值 -222 为罗马征服年，非建城。
     city_florence: -59,         // 佛罗伦萨，公元前59年罗马建 Florentia
+    city_perusia: -500,         // 佩鲁西亚，伊特鲁里亚十二城之一，约前6世纪已成城邑（英文维基 Perugia）
     city_sofia: -500,           // 索非亚（前身色雷斯塞尔迪卡 Serdica，约公元前500年建），公元前335年亚历山大远征色雷斯经此
     city_venice: 421,           // 威尼斯，421 年建
     city_naples: -800,          // 那不勒斯，约公元前470年希腊建 Neapolis 🔴 [2026-10-19 复核] 前8 世纪库迈希腊人在此建 Parthenope 殖民聚落（英文维基 Naples），取世纪起点 -800；前470／前6 世纪重建 Neapolis。
@@ -1595,6 +1597,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_teyuna: 1200, // 约1200泰罗纳建石阶山城（失落之城）
     city_sanjulian: 1520, // 1520麦哲伦越冬圣胡利安港
     city_uxmal: 850, // 约850乌斯马尔玛雅城建盛期
+    city_chichenitza: 600, // 约600年奇琴伊察兴起（英文维基 Chichen Itza）
     city_onon: 1142, // 约1142易洛魁联盟立会于奥农多加（传统纪年）
     city_rhandeia: 62,
     city_tigranocerta: -77,

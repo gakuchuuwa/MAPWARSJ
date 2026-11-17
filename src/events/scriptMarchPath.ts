@@ -374,22 +374,22 @@ function hasBacktrack(line: readonly P[]): boolean {
     return false;
 }
 
-export function pruneRouteStopsOnTheWay<T extends P>(from: P, stops: readonly T[], target: P): { kept: T[]; passed: T[] } {
+export function pruneRouteStopsOnTheWay<T extends P>(from: P, stops: readonly T[], target: P & { leg?: ChronicleLeg }): { kept: T[]; passed: T[] } {
     const kept: T[] = [], passed: T[] = [];
     let cur: P = from;
     for (let i = 0; i < stops.length; i++) {
         const w = stops[i];
-        // GG 已按史实核校、标了陆海的途经点一律照走（以史实核校为准）
-        if ((w as { leg?: ChronicleLeg }).leg) { kept.push(w); cur = w; continue; }
-        const next: P = stops[i + 1] ?? target;
-        const legA = findPathFromPoint(cur, w) ?? [cur, w];
-        const legB = findPathFromPoint(w, next) ?? [w, next];
+        // GG 核校过的点也照此判定（主人 2026-11-17「大方向对就行，不走回头路」）：按各段走法拼路再判回头路
+        const next: P & { leg?: ChronicleLeg } = stops[i + 1] ?? target;
+        const legOf = (a: P, b: P & { leg?: ChronicleLeg }) => (b.leg && buildChronicleLeg(a, b, b.leg)) || findPathFromPoint(a, b) || [a, b];
+        const legA = legOf(cur, w as P & { leg?: ChronicleLeg });
+        const legB = legOf(w, next);
         if (!hasBacktrack([...legA, ...legB.slice(1)])) {
             kept.push(w);
             cur = w;
             continue;
         }
-        const direct = findPathFromPoint(cur, next) ?? [cur, next];
+        const direct = legOf(cur, next);
         if (pointToPolylineKm(w, direct) <= ROUTE_STOP_ON_WAY_KM) {
             passed.push(w);
             continue;

@@ -1503,7 +1503,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     yicha: [
         // 🔴 [2026-10-25 补B] 卡内克（16 世纪伊察王，有实名；佩滕伊察）｜势力 伊察｜据点 蒂卡尔（MAYANS 文化，佩滕）｜普将｜精锐「伊察弓手」T4｜立绘留空
         { generalId: 'yicha_canek', factionId: 'yicha', cityId: 'city_tikal', generalName: '卡内克', portrait: '/assets/MAYANS/yicha_canek.png', eliteName: '伊察弓手', eliteTier: 4 },
-        { generalId: 'yicha_gen_737', factionId: 'yicha', cityId: 'city_uxmal', generalName: '奇琴伊察城主', portrait: '/assets/MAYANS/yicha_gen_737.png', eliteName: '奇琴伊察卫士', eliteTier: 4 },
+        { generalId: 'yicha_gen_737', factionId: 'yicha', cityId: 'city_chichenitza', generalName: '奇琴伊察城主', portrait: '/assets/MAYANS/yicha_gen_737.png', eliteName: '奇琴伊察卫士', eliteTier: 4 },
     ],
     mengjiala: [
         // 🔴 [2026-10-25 补B] 沙姆斯丁（伊利亚斯·沙，1342–1358 孟加拉苏丹）｜势力 孟加拉｜据点 戈尔冈（BENGALIS 文化）｜普将｜精锐「孟加拉战象」T4｜立绘留空
@@ -3398,7 +3398,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'huyan_peicen', factionId: 'xiongnu', cityId: 'city_naomaohu', generalName: '呼衍蒲奴', portrait: '/assets/CENTRAL_ASIA/huyan_peicen.png', eliteName: '淖毛骑兵', eliteTier: 4 },
         { generalId: 'bfe_huyan_wang', factionId: 'xiongnu', cityId: 'city_toumancheng', generalName: '呼衍王', portrait: '/assets/XIANBEI/bfe_huyan_wang.png', eliteName: '北匈奴胡骑兵', eliteTier: 3 },
     
-        { generalId: 'xiongnu_gen_42', factionId: 'xiongnu', cityId: 'city_datong', generalName: '韩王信', portrait: '/assets/MONGOL/xiongnu_gen_42.png', eliteName: '匈奴征战锐卒', eliteTier: 4 },
+        { generalId: 'xiongnu_gen_42', factionId: 'xiongnu', cityId: 'city_canhe', generalName: '韩王信', portrait: '/assets/MONGOL/xiongnu_gen_42.png', eliteName: '匈奴征战锐卒', eliteTier: 4 },
         { generalId: 'xiongnu_gen_83', factionId: 'xiongnu', cityId: 'city_karakorum', generalName: '狐鹿姑单于', portrait: '/assets/MONGOL/xiongnu_gen_83.png', eliteName: '匈奴中军精骑', eliteTier: 3 },
         { generalId: 'xiongnu_gen_177', factionId: 'xiongnu', cityId: 'city_balikun', generalName: '於除鞬', portrait: '/assets/MONGOL/xiongnu_gen_177.png', eliteName: '匈奴征战锐卒', eliteTier: 4 },
         { generalId: 'xiongnu_gen_180', factionId: 'xiongnu', cityId: 'city_eyangling', generalName: '逢侯', portrait: '/assets/MONGOL/xiongnu_gen_180.png', eliteName: '匈奴征战锐卒', eliteTier: 4 },
@@ -6557,7 +6557,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
     antonians: [
         { generalId: 'antonians_gen_5', factionId: 'antonians', cityId: 'city_luoma', generalName: '马克·安东尼', portrait: '/assets/ROMA/antonians_gen_5.png', eliteName: '安东中军精骑', eliteTier: 3 },
-        { generalId: 'antonians_gen_105', factionId: 'antonians', cityId: 'city_luoma', generalName: '卢基乌斯·安东尼乌斯', portrait: '/assets/ROMA/antonians_gen_105.png', eliteName: '安东征战锐卒', eliteTier: 4 },
+        { generalId: 'antonians_gen_105', factionId: 'antonians', cityId: 'city_perusia', generalName: '卢基乌斯·安东尼乌斯', portrait: '/assets/ROMA/antonians_gen_105.png', eliteName: '安东征战锐卒', eliteTier: 4 },
     ],
     aquitani: [
         { generalId: 'aquitani_shouling', factionId: 'aquitani', cityId: 'city_bordeaux', generalName: '阿基坦诸部盟主', portrait: '/assets/CELTS/aquitani_shouling.png', eliteName: '阿基卫戍锐卒', eliteTier: 4 },

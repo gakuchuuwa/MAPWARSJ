@@ -2575,7 +2575,7 @@ export class PlayerQuestSystem {
         this.consumeReachedRouteStops(host);
         // 🔴 [2026-11-17] 顺路已过的途经点（经它走会走回头路、且直走本就从它 50km 内经过）不再拐进去（见 pruneRouteStopsOnTheWay）
         if (routed.__routeRest?.length) {
-            const { kept, passed } = pruneRouteStopsOnTheWay(from, routed.__routeRest, targetPos);
+            const { kept, passed } = pruneRouteStopsOnTheWay(from, routed.__routeRest, { ...targetPos, leg: classic?.routeFinalLeg });
             for (const p of passed) gameLog('expedition', `[编年史] ${host.name} 顺路经过【${p.name}】`);
             routed.__routeRest = kept;
         }

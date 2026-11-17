@@ -4,7 +4,7 @@
  "size": 120,
  "cellMeters": 25,
  "passableAll": true,
- "generatedAt": "2026-11-16T09:23:55.522Z",
+ "generatedAt": "2026-11-17T07:31:10.204Z",
  "records": [
   {
    "id": "city_weiyeena",
@@ -21354,6 +21354,48 @@
    "reliefM": 3644,
    "cliffs": 0,
    "top": "Jungle Grass 49.7% · Water, Shallow 38% · Jungle 7.8% · Rainforest 2.4%",
+   "verify": "ok"
+  },
+  {
+   "id": "city_canhe",
+   "file": "site_city_canhe.json",
+   "bytes": 319782,
+   "koppen": "BSk",
+   "theme": "PALAEARCTIC_ASIA_TEMPERATE",
+   "water": "WorldCover",
+   "waterCells": 0,
+   "waterPct": 0,
+   "reliefM": 839,
+   "cliffs": 0,
+   "top": "Dry Grass 91.7% · Forest, Autumn 5% · Bamboo 2.2% · Forest, Bush 0.6%",
+   "verify": "ok"
+  },
+  {
+   "id": "city_perusia",
+   "file": "site_city_perusia.json",
+   "bytes": 335650,
+   "koppen": "Cfa",
+   "theme": "PALAEARCTIC_EUROPE_TEMPERATE",
+   "water": "WorldCover",
+   "waterCells": 0,
+   "waterPct": 0,
+   "reliefM": 226,
+   "cliffs": 0,
+   "top": "Grass 2 91.6% · Forest 5% · Pine Forest 2.2% · Forest, Bush 0.5%",
+   "verify": "ok"
+  },
+  {
+   "id": "city_chichenitza",
+   "file": "site_city_chichenitza.json",
+   "bytes": 302523,
+   "koppen": "Aw",
+   "theme": "NEOTROPICAL_TROPICAL",
+   "water": "WorldCover",
+   "waterCells": 0,
+   "waterPct": 0,
+   "reliefM": 31,
+   "cliffs": 0,
+   "top": "Jungle Grass 91.6% · Jungle 6% · Rainforest 2.4%",
    "verify": "ok"
   }
  ],
