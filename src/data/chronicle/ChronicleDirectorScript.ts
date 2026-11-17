@@ -39,8 +39,14 @@ export interface ChronicleScriptEntry {
     relief?: true;
     /** 史载行军途经地（按先后，不含出发据点与战场本身）；每站须有史料出处（写在注释） */
     route?: { name: string; lat: number; lng: number }[];
-    /** 双方对等兵力（按局部史实折算，1:1 对等、保底 1000、封顶 20000；不填则默认 20000） */
+    /** 史载胜方兵力（按局部史实折算，保底 1000、封顶 20000；不填则默认 20000）。未填 loserTroops 时双方都按它 1:1 */
     troops?: number;
+    /**
+     * 史载败方兵力（原始史实数字，导入时封顶 20000、保底 1000）。
+     * 🔴 [2026-11-18 主人定] 填了就按：胜方比败方多 → 双方各按史实；胜方不比败方多（以少胜多）→ 双方都取败方兵力 1:1。
+     * 平局场不套此规则，仍按 troops 1:1。
+     */
+    loserTroops?: number;
 }
 
 type Win = 'attacker' | 'defender' | 'draw';
@@ -77,7 +83,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0070', '3', 'bfe2_mardonius', 'attacker', 'seleisi', 'attacker', { from: 'city_susa', route: [p('巴比伦', 32.5425, 44.4211), p('阿达纳', 37, 35.3213), p('米利都', 37.5303, 27.2783), p('羊河', 40.332, 26.6)], troops: 15000 }),
     B('evt_0072', '3', 'gen_datis', 'attacker', 'xila', 'defender', { enemyGeneralId: 'gen_miltiades', from: 'city_adana', route: [p('米利都', 37.5303, 27.2783), p('希马鲁塔', 36.965, 25.53), p('提洛', 37.39, 25.27), p('卡里斯托斯', 38.01, 24.42), p('底比斯', 38.32, 23.31)], troops: 11000 }),
     // ── 第 4 棒 · 薛西斯入侵 ──
-    B('evt_0081', '4', 'gen_leonidas', 'defender', 'aqimeinide', 'attacker', { enemyGeneralId: 'bfe2_xerxes_i', from: 'city_sparta', route: [p('科林斯', 37.906, 22.88), p('底比斯', 38.32, 23.31)], troops: 20000 }),
+    B('evt_0081', '4', 'gen_leonidas', 'defender', 'aqimeinide', 'attacker', { enemyGeneralId: 'bfe2_xerxes_i', from: 'city_sparta', route: [p('科林斯', 37.906, 22.88), p('底比斯', 38.32, 23.31)], troops: 20000, loserTroops: 7000 }),
+    // ↑ 兵力：波斯军今人估计 7 万以上（封顶记 2 万）；希腊联军希罗多德 VII.202–203 列伯罗奔尼撒约 3,100 人＋中希腊诸邦，今人合计约 7,000
     // 温泉关破后波斯入雅典焚卫城（希罗多德 VIII.50–55），萨拉米斯开战时雅典在波斯手里；战后薛西斯退兵，雅典人回城（VIII.97–117、IX.3）
     B('evt_0082', '4', 'gen_themistocles', 'defender', 'aqimeinide', 'defender', { enemyGeneralId: 'bfe2_xerxes_i', from: 'city_yadian', city: at('city_yadian', 'aqimeinide', 'xila'), troops: 20000 }),
     B('evt_0083', '4', 'gen_aristides', 'defender', 'aqimeinide', 'defender', { enemyGeneralId: 'bfe2_mardonius', from: 'city_yadian', troops: 20000 }),

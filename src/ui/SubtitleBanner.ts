@@ -6,6 +6,7 @@
  *    长篇文字无论是否包含换行，自动智能切为 1~2 行的精炼分片（按自然断句，每片约 40~85 字），
  *    以「渐显一部分 ➔ 停留 ➔ 渐隐 ➔ 渐显下一部分」的电影宽屏流式呈现，
  *    彻底杜绝多行大文本块遮挡地图，达到史诗纪录片与电影旁白般的视觉呼吸感。
+ * 3. 🔴 [2026-11-18 主人定] 每一屏最多两行（按实际排版量），整句一屏的赶路播报超两行也按标点切屏，跟语音时长换屏。
  */
 
 const BANNER_ID = 'subtitle-banner';
@@ -176,7 +177,14 @@ export class SubtitleBanner {
         // 如果是多行长文，智能切片为 1~2 行的微电影片段
         // 🔴 [2026-09-25 主人「字幕显示方式不对，可以把屏幕做的更宽些」] 每幕字数 85 → 140：
         //    字幕盒是**按最长一行收缩**的，只放大宽度上限没用 —— 切片够长，行才会真的铺开（仍控制在 2 行内）。
-        const chunks = multiline && !singleScreen ? this.splitIntoCinematicChunks(text, 140) : [text];
+        const baseChunks = multiline && !singleScreen ? this.splitIntoCinematicChunks(text, 140) : [text];
+        // 🔴 [2026-11-18 主人「字幕改为最多显示两行」] 每一屏最多两行：按实际排版量行数，超出就在标点处再切成几屏
+        const speechMs = this.takeSpeechMs();
+        const chunks = multiline ? this.fitChunksToTwoLines(el, baseChunks) : baseChunks;
+        if (multiline && chunks.length > baseChunks.length) {
+            this.playPacedChunks(el, chunks, speechMs ?? chunks.reduce((s, c) => s + c.length, 0) * SubtitleBanner.EST_MS_PER_CHAR, fallbackHoldMs);
+            return;
+        }
 
         if (chunks.length <= 1) {
             // 单条模式
@@ -229,6 +237,86 @@ export class SubtitleBanner {
         };
 
         playChunk();
+    }
+
+    /** 旁白语速估计（每字毫秒）：拿不到云健音频时长时用 */
+    private static readonly EST_MS_PER_CHAR = 240;
+    private static readonly MAX_LINES = 2;
+    /** 下一条字幕对应的语音真实时长（云健音频开播时写入），用来给切出来的几屏配节奏 */
+    private static nextSpeechMs: number | null = null;
+    private static nextSpeechAt = 0;
+
+    static setNextSpeechDuration(ms: number): void {
+        this.nextSpeechMs = Number.isFinite(ms) && ms > 0 ? ms : null;
+        this.nextSpeechAt = Date.now();
+    }
+
+    /** 只认刚写入的时长（字幕已被 1.5s 兜底先亮出来时，这个值不属于下一条） */
+    private static takeSpeechMs(): number | null {
+        const v = Date.now() - this.nextSpeechAt < 500 ? this.nextSpeechMs : null;
+        this.nextSpeechMs = null;
+        return v;
+    }
+
+    /** 同步量一段字在字幕条里排几行（同一帧里量完即还原，不会闪） */
+    private static measureLines(el: HTMLDivElement, text: string): number {
+        el.innerHTML = `<div class="sub-content">${text}</div>`;
+        const c = el.firstElementChild as HTMLElement | null;
+        if (!c) return 1;
+        const lh = parseFloat(getComputedStyle(c).lineHeight) || 30;
+        return Math.max(1, Math.round(c.getBoundingClientRect().height / lh));
+    }
+
+    private static fitChunksToTwoLines(el: HTMLDivElement, chunks: string[]): string[] {
+        const prevHtml = el.innerHTML;
+        const hadMultiline = el.classList.contains('multiline');
+        el.classList.add('multiline');
+        const fits = (s: string) => this.measureLines(el, s) <= SubtitleBanner.MAX_LINES;
+        const out: string[] = [];
+        for (const chunk of chunks) {
+            let rest = chunk.trim();
+            while (rest && !fits(rest)) {
+                // 最长且能放进两行的前缀：优先断在标点后，没有合适标点再按字切
+                let lo = 1, hi = rest.length - 1, best = 1;
+                while (lo <= hi) {
+                    const mid = (lo + hi) >> 1;
+                    if (fits(rest.slice(0, mid))) { best = mid; lo = mid + 1; } else hi = mid - 1;
+                }
+                let cut = best;
+                const head = rest.slice(0, best);
+                const m = head.match(/^[\s\S]*[，、；：。！？,;:!?”’）)]/);
+                if (m && m[0].length >= best * 0.4) cut = m[0].length;
+                out.push(rest.slice(0, cut).trim());
+                rest = rest.slice(cut).trim();
+            }
+            if (rest) out.push(rest);
+        }
+        el.innerHTML = prevHtml;
+        el.classList.toggle('multiline', hadMultiline);
+        return out.length ? out : chunks;
+    }
+
+    /** 切出来的几屏按字数分摊语音时长依次换；最后一屏留到语音念完收字幕（hide）或兜底时长到 */
+    private static playPacedChunks(el: HTMLDivElement, chunks: string[], speechMs: number, fallbackHoldMs: number): void {
+        el.classList.add('multiline');
+        const total = chunks.reduce((s, c) => s + c.length, 0) || 1;
+        let i = 0;
+        let elapsed = 0;
+        const next = () => {
+            const chunk = chunks[i++];
+            el.innerHTML = `<div class="sub-content">${chunk}</div>`;
+            void el.offsetWidth;
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+            if (i >= chunks.length) {
+                this.hideTimer = window.setTimeout(() => this.hide(), Math.max(3000, fallbackHoldMs - elapsed));
+                return;
+            }
+            const stepMs = Math.max(1200, Math.round(speechMs * chunk.length / total));
+            elapsed += stepMs;
+            this.flowTimer = window.setTimeout(next, stepMs);
+        };
+        next();
     }
 
     /** 隐藏字幕并清除所有流式轮播计时器 */

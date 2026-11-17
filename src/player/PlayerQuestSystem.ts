@@ -273,6 +273,8 @@ export interface PlayerQuestDeps {
         getConnectedCities(cityId: string): City[];
         updateCity(id: string, updates: Partial<City>, options?: { skipCaptureLog?: boolean }): void;
         updateCityLabel?(id: string): void;
+        playSiegeStandbyVolley?(cityId: string, getAttackerPos: () => { lat: number; lng: number } | null | undefined): void;
+        stopSiegeStandbyVolley?(cityId: string): void;
     };
     legionManager: {
         createLegion(
@@ -2291,7 +2293,11 @@ export class PlayerQuestSystem {
 
         const myFactionId = getFactionIdOfGeneral(g.generalId) || existingArmy?.getFactionId() || this.initialFaction.get(city.id) || city.factionId;
         // 🔴 [2026-10-27 主人令] 经典战双方兵力必须上万；🔴 [2026-10-29] 上限改 2 万（见 clampFirstBattleTroops 头注）
-        const { myTroops, enemyTroops } = clampFirstBattleTroops(fb.myTroops, fb.enemyTroops);
+        // 🔴 [2026-11-18 主人定「兵力请按史实，超过2万按2万上限，2万以下按史实」] 编年史之战兵力已在导入时按规则定好，
+        //    不再套经典战「至少 1 万」的夹取
+        const { myTroops, enemyTroops } = isChronicleBattleId(battleIdOf(fb))
+            ? { myTroops: Math.max(1, Math.round(fb.myTroops)), enemyTroops: Math.max(1, Math.round(fb.enemyTroops)) }
+            : clampFirstBattleTroops(fb.myTroops, fb.enemyTroops);
 
         // 🔴 [2026-10-25 主人令「攻城战就去攻打的城，野战就去战场」] 会面在前线时，这位武将若已带兵在别处，
         //    先把那支撤掉（兵力还他本城），免得起兵后地图上同时有两个同一个人。
@@ -2611,20 +2617,24 @@ export class PlayerQuestSystem {
         const enemyAlive = !!enemyArmy && !enemyArmy.isDestroyed;
         const targetPos = { lat: fbState.targetLat, lng: fbState.targetLng };
         if (fbState.battleType === 'siege') {
+            // 🔴 [2026-11-18 主人「攻城的时候，也不是军团打城」] 攻城对峙＝进攻军团打城、城向进攻军团还箭，
+            //    与真开战（SiegeManager）同一口径：攻方 siege 姿态瞄城，守城军团在城里也只瞄城，不再军团对军团。
+            const cityId = fbState.targetCityId;
+            const city = cityId ? this.deps.cityManager.getCity(cityId) : undefined;
+            const cityPos = city ? { lat: city.latitude, lng: city.longitude } : targetPos;
+            const attacker = fbState.role === 'defender' ? (enemyAlive ? enemyArmy : undefined) : host;
             if (fbState.role === 'defender') {
                 host.isSiegeAttacker = false;
-                if (!host.isMarching()) {
-                    host.setVisualCombatPose(true, 'siege', enemyAlive ? enemyArmy.getPosition() : targetPos);
+                if (!host.isMarching()) host.setVisualCombatPose(true, 'siege', cityPos);
+            }
+            if (attacker && !attacker.isMarching()) {
+                attacker.isSiegeAttacker = true;
+                attacker.siegeTargetCityId = cityId ?? null;
+                attacker.setVisualCombatPose(true, 'siege', cityPos);
+                if (cityId) {
+                    this.deps.cityManager.playSiegeStandbyVolley?.(cityId, () =>
+                        attacker.isDestroyed || attacker.isMarching() ? null : attacker.getPosition());
                 }
-                if (enemyAlive && !enemyArmy.isMarching()) {
-                    enemyArmy.isSiegeAttacker = true;
-                    enemyArmy.siegeTargetCityId = fbState.targetCityId ?? null;
-                    enemyArmy.setVisualCombatPose(true, 'siege', targetPos);
-                }
-            } else if (!host.isMarching()) {
-                host.isSiegeAttacker = true;
-                host.siegeTargetCityId = fbState.targetCityId ?? null;
-                host.setVisualCombatPose(true, 'siege', targetPos);
             }
             return;
         }
@@ -2649,6 +2659,13 @@ export class PlayerQuestSystem {
         if (this.awaitingPlayerLegionId === host.id) {
             // 军团还在行军途中（未到站）→ 保持移动形态；到站停稳后再切战斗形态等玩家会合
             if (host.isMarching()) return;
+            // 🔴 [2026-11-18 主人「只有己方军团，没有敌方军团」] 野战敌军按旧口径「攻方抵达战场才生成」——
+            //    先到战场等玩家也算抵达，此刻就生成，双方一起摆战斗形态对峙
+            if (fbState.battleType === 'field' && fbState.enemySpawnPending) {
+                this.spawnFirstBattleFieldEnemy(q, host);
+                const spawnedEnemy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
+                if (spawnedEnemy) spawnedEnemy.scriptMarchExempt = true;
+            }
             const enemyArmy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
             this.applyFirstBattleStandbyCombatPose(host, enemyArmy, fbState);
             if (fbState.battleId) marchTimeRecorder.onLegionWaitAtBattlefield(fbState.battleId, host.getPosition());
@@ -2671,6 +2688,7 @@ export class PlayerQuestSystem {
             return;
         }
         host.scriptMarchExempt = false;
+        if (fbState.targetCityId) this.deps.cityManager.stopSiegeStandbyVolley?.(fbState.targetCityId);
         if (!host.getIsInCombat()) {
             host.isSiegeAttacker = false;
             host.siegeTargetCityId = null;
@@ -2860,6 +2878,7 @@ export class PlayerQuestSystem {
             enemyArmy.disband();
         }
         if (q.firstBattle.targetCityId) {
+            this.deps.cityManager.stopSiegeStandbyVolley?.(q.firstBattle.targetCityId);
             const tc = this.deps.cityManager.getCity(q.firstBattle.targetCityId);
             if (tc) {
                 delete (tc as { _firstBattleDefenderGeneralId?: string })._firstBattleDefenderGeneralId;
@@ -2908,11 +2927,15 @@ export class PlayerQuestSystem {
         const fieldRewardCity: City | undefined = undefined;
 
         // 确保经典战后出征军团兵力充足（至少 10,000 人），绝不因战损低于 5,000 而在本城解散
-        const minContinueTroops = Math.max(10000, Math.min(fbState?.myTroops ?? 20000, 20000));
+        // 🔴 [2026-11-18 主人「很多战斗后军团兵力成了 3 万」] 编年史之战（历史模式）不发兵力奖励，战后只补回本场史实兵力
+        const isChronicle = isChronicleBattleId(fbState?.battleId);
+        const minContinueTroops = isChronicle
+            ? Math.max(1000, Math.min(fbState?.myTroops ?? 20000, 20000))
+            : Math.max(10000, Math.min(fbState?.myTroops ?? 20000, 20000));
         if (host.getTroops() < minContinueTroops) {
             host.setTroops(minContinueTroops);
         }
-        const wonTroopReward = fbState && (fbState.battleType === 'field' || fbState.role === 'defender');
+        const wonTroopReward = !isChronicle && fbState && (fbState.battleType === 'field' || fbState.role === 'defender');
         if (wonTroopReward) {
             const reward = Math.max(0, Math.round((fbState.enemyTroops || 0) * CLASSIC_WIN_TROOP_REWARD_RATIO));
             const before = host.getTroops();

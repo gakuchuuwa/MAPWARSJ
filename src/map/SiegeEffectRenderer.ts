@@ -41,6 +41,8 @@ interface ActiveSiegeEffect {
 export class SiegeEffectRenderer {
     private map: GameMap;
     private activeEffects = new Map<string, ActiveSiegeEffect>();
+    /** 战前对峙（等玩家会合 / 等第 1 段战略播报念完）：据点只向进攻军团齐射，不点火；真开战由 playEffect 接手 */
+    private standbyVolleys = new Map<string, { cityLocation: { lat: number; lng: number }; getTarget: TargetResolver; intervalId: ReturnType<typeof setInterval> }>();
 
     private static readonly APNG_PATH = '/effects/ezgif.com-apng-maker.png';
     private static readonly FADE_DURATION_MS = 800;
@@ -126,6 +128,8 @@ export class SiegeEffectRenderer {
         battleDurationSec?: number,
         cityVisualZoom: number = 1,
     ): void {
+        // 真开战：战前对峙的齐射交给正式特效，免得双份箭
+        this.stopStandbyVolley(cityId);
         // 连锁攻城（2026-07-18 主人定）：同城连战火势延续——不清场、不重新渐显；
         // 只换攻击目标、重排齐射，并把（可能正在淡出的）旧火快速升回各自峰值
         const existing = this.activeEffects.get(cityId);
@@ -226,7 +230,48 @@ export class SiegeEffectRenderer {
         this.disposeEffect(cityId, immediate);
     }
 
+    /** 战前对峙：据点向进攻军团齐射（只有箭，没有火）。已在放正式攻城特效或已在齐射则不重复开 */
+    public playStandbyVolley(cityId: string, location: { lat: number; lng: number }, getTarget: TargetResolver): void {
+        if (this.activeEffects.has(cityId)) return;
+        const existing = this.standbyVolleys.get(cityId);
+        if (existing) {
+            existing.getTarget = getTarget;
+            return;
+        }
+        const entry = {
+            cityLocation: location,
+            getTarget,
+            intervalId: setInterval(() => this.fireStandbyVolley(cityId), SiegeEffectRenderer.VOLLEY_INTERVAL_MS),
+        };
+        this.standbyVolleys.set(cityId, entry);
+        this.fireStandbyVolley(cityId);
+    }
+
+    public stopStandbyVolley(cityId: string): void {
+        const entry = this.standbyVolleys.get(cityId);
+        if (!entry) return;
+        clearInterval(entry.intervalId);
+        this.standbyVolleys.delete(cityId);
+    }
+
+    private fireStandbyVolley(cityId: string): void {
+        const entry = this.standbyVolleys.get(cityId);
+        if (!entry) return;
+        const target = entry.getTarget();
+        if (!target) return;
+        const renderer = getGlobalUnitRenderer();
+        if (!renderer) return;
+        renderer.spawnProjectileVolley(this.launchPoint(entry.cityLocation, target, 1), L.latLng(target.lat, target.lng), {
+            count: SiegeEffectRenderer.ARROWS_PER_VOLLEY,
+            spreadFactor: 0.022,
+            staggerMs: 70,
+            durationMs: 380,
+            type: 'fire',
+        });
+    }
+
     public stopAll(): void {
+        for (const cityId of [...this.standbyVolleys.keys()]) this.stopStandbyVolley(cityId);
         for (const cityId of [...this.activeEffects.keys()]) {
             this.disposeEffect(cityId, false);
         }

@@ -124,7 +124,18 @@ for (const s of orderedScript) {
         if (isSiege && !s.city) errors.push(`${s.eventId} 攻城战缺被攻据点`);
         for (const c of [s.city?.cityId]) if (c && !cityIds.has(c)) errors.push(`${s.eventId} 据点 ${c} 不在库`);
         for (const f of [s.city?.before, s.city?.after]) if (f && !factionName.has(f)) errors.push(`${s.eventId} 归属势力 ${f} 不在库`);
-        const troops = s.troops ?? TROOPS;
+        // 🔴 [2026-11-18 主人定] 兵力：每方封顶 2 万、保底 1000；胜方比败方多 → 各按史实；胜方不比败方多（以少胜多）→ 双方都取败方兵力
+        const clampTroops = (n: number) => Math.min(TROOPS, Math.max(1000, Math.round(n)));
+        const winnerTroopsRaw = s.troops ?? TROOPS;
+        let winnerTroops = clampTroops(winnerTroopsRaw);
+        let loserTroops = winnerTroops;
+        if (s.loserTroops != null && s.winner && s.winner !== 'draw') {
+            loserTroops = clampTroops(s.loserTroops);
+            if (!(winnerTroopsRaw > s.loserTroops)) winnerTroops = loserTroops;
+        }
+        const leadWins = s.winner === (s.role ?? 'attacker');
+        const myTroops = s.winner === 'draw' ? winnerTroops : (leadWins ? winnerTroops : loserTroops);
+        const enemyTroops = s.winner === 'draw' ? winnerTroops : (leadWins ? loserTroops : winnerTroops);
         ev.winner = s.winner;
         ev.battle = {
             generalId: s.leadGeneralId,
@@ -144,11 +155,11 @@ for (const s of orderedScript) {
             chronicleFrom: from,
             targetLat: lat,
             targetLng: lng,
-            myTroops: troops,
+            myTroops,
             enemyFactionId: s.enemyFactionId ?? '',
             enemyFactionName: factionName.get(s.enemyFactionId ?? '') ?? '',
             ...(s.enemyGeneralId ? { enemyGeneralId: s.enemyGeneralId } : {}),
-            enemyTroops: troops,
+            enemyTroops,
             introLines: [],
         };
     }

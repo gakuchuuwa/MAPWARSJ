@@ -796,6 +796,17 @@ export class CityManager {
         }
     }
 
+    /** 战前对峙（军团已到城下、等玩家会合或等播报念完）：据点向进攻军团齐射，不点火、不放大 */
+    public playSiegeStandbyVolley(cityId: string, getAttackerPos: () => { lat: number; lng: number } | null | undefined): void {
+        const city = this.getCity(cityId);
+        if (!city) return;
+        this.siegeEffectRenderer.playStandbyVolley(cityId, { lat: city.latitude, lng: city.longitude }, getAttackerPos);
+    }
+
+    public stopSiegeStandbyVolley(cityId: string): void {
+        this.siegeEffectRenderer.stopStandbyVolley(cityId);
+    }
+
     /**
      * 跟拍军中途作为援军编入已开打的攻城：补开据点放大（开战时跟拍不在场则未放大）。
      * 已在放大态则 noop；取消未走的延迟缩回。

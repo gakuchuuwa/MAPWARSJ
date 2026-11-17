@@ -2200,7 +2200,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleFrom": "city_sparta",
             "targetLat": 38.482,
             "targetLng": 22.501,
-            "myTroops": 20000,
+            "myTroops": 7000,
             "enemyFactionId": "aqimeinide",
             "enemyFactionName": "阿契美尼德",
             "enemyGeneralId": "bfe2_xerxes_i",
@@ -10633,22 +10633,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "name": "巴格达",
                                 "lat": 33.33,
                                 "lng": 44.37
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "bf_bosimen",
-                    "lat": 30.7083,
-                    "lng": 51.5986,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "bf_wukexiya",
-                                "name": "bf_wukexiya",
-                                "lat": 32.0457,
-                                "lng": 48.8506
                             }
                         ]
                     }

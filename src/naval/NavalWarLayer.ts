@@ -8,7 +8,7 @@
  *   · 船：与战略地图同一套尺寸（strategicArmyScale × drawNaval 基准）、16 向帧、残差微旋、船帆、势力染色；
  *     船尾/船头浪花直接用 NavalWakeDrawer（DE 原版浪花）。
  *   · 炮弹 / 箭 / 石弹 / 希腊火、落水水花、炮口焰：走战略地图的 ProjectileRenderer（spawnProjectileVolley naval）。
- *   · 旗舰：战略地图同款军旗（LegionFlagDrawer）与名字标签（武将青、军团白、兵力金）。
+ *   · 旗舰：战略地图同款军旗（LegionFlagDrawer）；名字/兵力标签 2026-11-18 按主人令删除（与陆战一致）。
  *   · 界面：顶部横栏已删（主人令：下面有兵力显示）——兵力看底部战斗面板（与陆战同一套 13 布局），
  *     大事走游戏统一字幕条 SubtitleBanner，右上角只留一个风向罗盘。
  *
@@ -21,7 +21,6 @@ import L from 'leaflet';
 import { LegionPhalanxDrawer } from '../map/legion/LegionPhalanxDrawer';
 import { NavalWakeDrawer, type WakeProjection } from '../map/legion/NavalWakeDrawer';
 import { LegionFlagDrawer } from '../map/legion/LegionFlagDrawer';
-import { drawUnitLabel, type UnitLabelStyle } from '../map/UnitLabelCache';
 import { strategicArmyScale } from '../map/strategicSpriteScale';
 import { SpriteTinter } from '../systems/tinting/SpriteTinter';
 import { FactionTintSystem } from '../systems/tinting/FactionTintSystem';
@@ -36,7 +35,7 @@ import { LandSeaSystem } from '../world/land-sea/LandSeaSystem';
 import { syncTacticalWeatherAt, renderTacticalWeather, queryWeatherAt, getSeaStormWaveBoostAt, type TacticalWeatherContext } from '../map/WeatherLayer';
 import { Scene13GroundLayerGL, resolveNatureSprite, TAC_MAP_HALF_W, TAC_MAP_HALF_H } from '../ui/scene13/Scene13GroundLayerGL';
 import { drawMeleeSlashEffect } from '../ui/scene13/Scene13Render';
-import { drawScene13SkillCastVfx, type Scene13SkillVfx } from '../ui/scene13/Scene13SkillVfx';
+import { drawScene13SkillCastVfx, drawShipSkillStatusVfx, type Scene13SkillVfx, type ShipSkillStatusItem } from '../ui/scene13/Scene13SkillVfx';
 import { ensureCleanImage } from '../ui/scene13/Scene13SpriteCache';
 import { buildNavalGroundData, type NavalDecorItem } from './NavalGroundBuilder';
 import {
@@ -194,9 +193,6 @@ const WEATHER_MIN_STRENGTH = 0.15;
 const DEFAULT_COLOR: Record<NavalSide, string> = { attacker: '#d94a3a', defender: '#3a7bd9' };
 
 /** 与 GlobalUnitRenderer 的战略标签同款 */
-const LABEL_STYLE_GENERAL: UnitLabelStyle = { id: 'gen', font: 'bold 13px Arial', stroke: 'black', lineWidth: 3, fill: '#00FFFF' };
-const LABEL_STYLE_NAME: UnitLabelStyle = { id: 'name', font: 'bold 13px Arial', stroke: 'rgba(0, 0, 0, 0.85)', lineWidth: 3, fill: '#ffffff' };
-const LABEL_STYLE_TROOPS: UnitLabelStyle = { id: 'troops', font: 'bold 12px Arial', stroke: 'black', lineWidth: 3, fill: '#ffd700' };
 
 interface DeFxSprite {
     img: HTMLImageElement | null;
@@ -330,6 +326,16 @@ export class NavalWarLayer {
     private decided = false;
     private fx: Fx[] = [];
     private skillVfx: Scene13SkillVfx[] = [];
+    /** 即时计落到的船（敌＝伏兵船、并＝倒戈船）头顶标记，同陆战 INSTANT_SYNC_SEC 12 秒（真实秒） */
+    private shipSkillTags = new Map<number, { six: TacticalSixSet; untilMs: number; seq: number; paid: boolean }>();
+    /** 持续三计（攻 / 胜 / 混）每方最近一次的施放序号与是否付费（叠加时取最新的那一计） */
+    private sideSkillSeq: Record<NavalSide, { gongzhan: number; shengzhan: number; hunzhan: number; paid: Partial<Record<TacticalSixSet, boolean>> }> = {
+        attacker: { gongzhan: 0, shengzhan: 0, hunzhan: 0, paid: {} },
+        defender: { gongzhan: 0, shengzhan: 0, hunzhan: 0, paid: {} },
+    };
+    private skillSeqCounter = 0;
+    /** 观众这一计是否付费（castViewerSkill 写、sixSkill 事件读） */
+    private viewerPaidNext: [boolean, boolean] = [false, false];
     private focus: { x: number; y: number; until: number } | null = null;
     private colors: Record<NavalSide, string> = { ...DEFAULT_COLOR };
     private wallT = 0;
@@ -443,6 +449,7 @@ export class NavalWarLayer {
         // 同陆战 SKILL_CAST_GAP_SEC：两计之间隔 3.4 秒
         this.skillCastWallUntil = now + 3400;
         this.lastSkillBySide[side] = SIX_NAME_BY_KEY[six] || '奇谋';
+        this.viewerPaidNext[side] = _paid === true;
         this.sim.castSixSkill(navalSide, six, true);
         if (viewerName) {
             this.say(`${viewerName} 助${this.sideName(navalSide)}施放「${this.lastSkillBySide[side]}」`);
@@ -458,13 +465,14 @@ export class NavalWarLayer {
         if (!this.isActive() || !this.sim || !this.init) return null;
         // 判完胜负：与写回引擎的兵力一致（败方清零），残局停留时数字不再跳
         if (this.finalTroops) return { ...this.finalTroops };
+        // 🔴 [2026-11-18 主人「海战六计没有增兵」] 分母取开战船力且不封顶：伏兵船驶入、回血、夺船都让兵力涨过开战数
+        //    （原先分母含伏兵船上限、结果封在开战兵力内，增兵在兵力槽上看不出来）。写回仍按 decide() 封顶 1 倍。
         const hp: Record<NavalSide, number> = { attacker: 0, defender: 0 };
-        const max: Record<NavalSide, number> = { attacker: 0, defender: 0 };
         for (const s of this.sim.ships) {
-            max[s.origSide] += s.maxHp;
             if (s.state === 'alive' || s.state === 'fled') hp[s.side] += Math.max(0, s.hp);
         }
-        const live = (side: NavalSide) => Math.round(this.init![side].troops * Math.min(1, hp[side] / (max[side] || 1)));
+        const sim = this.sim;
+        const live = (side: NavalSide) => Math.round(this.init![side].troops * hp[side] / (sim.getInitialHull(side) || 1));
         return { attacker: live('attacker'), defender: live('defender') };
     }
 
@@ -1157,9 +1165,31 @@ export class NavalWarLayer {
                     const sideIdx: 0 | 1 = e.side === 'attacker' ? 0 : 1;
                     this.lastSkillBySide[sideIdx] = name;
                     const isSelfBuff = e.six === 'gongzhan' || e.six === 'shengzhan' || e.six === 'dizhan';
-                    const points = (this.sim?.ships ?? [])
-                        .filter((s) => s.state === 'alive' && (isSelfBuff ? s.side === e.side : s.side !== e.side))
-                        .map((s) => ({ x: s.x, y: s.y }));
+                    const paid = e.isViewerCast && this.viewerPaidNext[sideIdx];
+                    if (e.isViewerCast) this.viewerPaidNext[sideIdx] = false;
+                    // 即时三计（敌 / 并 / 败）动画落在实际被这一计处理的船上；持续三计落在受影响的一方全队
+                    const hitShips = e.hitShipIds.map((id) => sim.getShip(id)).filter((s): s is NavalShip => !!s);
+                    const points = (e.six === 'dizhan' || e.six === 'bingzhan' || e.six === 'baizhan') && hitShips.length
+                        ? hitShips.map((s) => ({ x: s.x, y: s.y }))
+                        : (this.sim?.ships ?? [])
+                            .filter((s) => s.state === 'alive' && (isSelfBuff ? s.side === e.side : s.side !== e.side))
+                            .map((s) => ({ x: s.x, y: s.y }));
+                    const seq = ++this.skillSeqCounter;
+                    if (e.six === 'dizhan' || e.six === 'bingzhan') {
+                        const untilMs = performance.now() + 12000;
+                        for (const s of hitShips) this.shipSkillTags.set(s.id, { six: e.six, untilMs, seq, paid });
+                    }
+                    if (e.six === 'dizhan') {
+                        // 伏兵船驶入：落点水花（陆战落点扬尘的海上对应）
+                        for (const s of hitShips) this.fx.push({ k: 'splash', x: s.x, y: s.y, t: 0, big: true });
+                    }
+                    if (e.six === 'gongzhan' || e.six === 'shengzhan' || e.six === 'hunzhan') {
+                        const tgt: NavalSide = e.six === 'hunzhan' ? (e.side === 'attacker' ? 'defender' : 'attacker') : e.side;
+                        this.sideSkillSeq[tgt][e.six] = seq;
+                        this.sideSkillSeq[tgt].paid[e.six] = paid;
+                        // 混战计解除对方攻、胜：同陆战，被混的一方攻胜余效一并清
+                        if (e.six === 'hunzhan') { this.sideSkillSeq[tgt].gongzhan = 0; this.sideSkillSeq[tgt].shengzhan = 0; }
+                    }
                     const onLeft = (e.side === 'attacker') !== !!this.init?.followedOnDefenderSide;
                     this.skillVfx.push({
                         six: e.six,
@@ -1170,7 +1200,7 @@ export class NavalWarLayer {
                         startMs: performance.now(),
                         dur: 3.4,
                         playerCast: false,
-                        paid: false,
+                        paid,
                         targets: [],
                         points,
                     });
@@ -1437,6 +1467,7 @@ export class NavalWarLayer {
             ctx.restore();
         }
         for (const s of order) this.drawShipBadge(ctx, s, poses.get(s.id)!, mapScale);
+        drawShipSkillStatusVfx(ctx, this.collectShipSkillStatus(order, poses), vfxNow * 0.001);
         // ③ 天气：与陆战战术模式同一套整屏雨雪雾（WeatherLayer.renderTactical），盖在船上面
         const wq = this.weatherQuery();
         if (wq) {
@@ -2004,11 +2035,43 @@ export class NavalWarLayer {
         }
     }
 
-    /** 旗舰：战略地图同款名字标签（武将 / 军团 / 兵力）；其余船（含乱入者/维序者代表船）受了伤才显示细血条 */
+    /** 每条船此刻的六计持续态（同陆战 resolveUnitSkillLayers：多计叠加时显示最新的一计） */
+    private collectShipSkillStatus(ships: readonly NavalShip[], poses: Map<number, ShipPose>): ShipSkillStatusItem[] {
+        const sim = this.sim;
+        if (!sim) return [];
+        const now = performance.now();
+        const out: ShipSkillStatusItem[] = [];
+        for (const s of ships) {
+            if (s.state !== 'alive') continue;
+            const p = poses.get(s.id);
+            if (!p) continue;
+            const seqs = this.sideSkillSeq[s.side];
+            let best: { six: TacticalSixSet; rem: number; seq: number; paid: boolean } | null = null;
+            const consider = (six: TacticalSixSet, rem: number, seq: number, paid: boolean) => {
+                if (rem > 0 && (!best || seq >= best.seq)) best = { six, rem, seq, paid };
+            };
+            consider('gongzhan', sim.skillFrenzyTimer[s.side], seqs.gongzhan, !!seqs.paid.gongzhan);
+            consider('shengzhan', sim.skillShieldTimer[s.side], seqs.shengzhan, !!seqs.paid.shengzhan);
+            consider('hunzhan', sim.skillPanicTimer[s.side], seqs.hunzhan, !!seqs.paid.hunzhan);
+            const tag = this.shipSkillTags.get(s.id);
+            if (tag) {
+                if (now >= tag.untilMs) this.shipSkillTags.delete(s.id);
+                else consider(tag.six, (tag.untilMs - now) / 1000, tag.seq, tag.paid);
+            }
+            const b = best as { six: TacticalSixSet; rem: number; seq: number; paid: boolean } | null;
+            if (!b) continue;
+            out.push({ x: p.x, y: p.y, size: p.len, six: b.six, rem: b.rem, paid: b.paid, hpRatio: s.hp / Math.max(1, s.maxHp), zid: s.id });
+        }
+        return out;
+    }
+
+    /** 船受了伤才显示细血条（接舷时加兵力条）；旗舰不再挂名字/兵力标签 */
     private drawShipBadge(ctx: CanvasRenderingContext2D, s: NavalShip, p: ShipPose, mapScale: number): void {
         if (s.state !== 'alive' || !this.init) return;
         // 🔴 [2026-11-17 主人令「这两个船为什么显示信息，请去掉」] 乱入者/维序者代表船不再挂名牌血条，跟普通船一样受伤才显示细血条
-        if (s.hp < s.maxHp - 0.5 || s.boardingWith !== null) {
+        const sim = this.sim;
+        const coloredBar = !!sim && (sim.skillShieldTimer[s.side] > 0 || sim.skillPanicTimer[s.side] > 0);
+        if (!coloredBar && (s.hp < s.maxHp - 0.5 || s.boardingWith !== null)) {
             const w = Math.max(32, p.len * 0.45);
             const y = p.y - p.len * 0.42;
             const ratio = Math.max(0, Math.min(1, s.hp / s.maxHp));
@@ -2026,20 +2089,9 @@ export class NavalWarLayer {
                 ctx.fillRect(p.x - w / 2, y + 6.5, w * cr, 3);
             }
         }
-        if (s.role !== 'flag') return;
-        const side = this.init[s.side];
-        let y = p.y + 75 * mapScale;
-        if (side.generalName) {
-            drawUnitLabel(ctx, side.generalName, p.x, y, LABEL_STYLE_GENERAL);
-            y += 17;
-        }
-        const legion = side.legionName || (side.generalName ? '' : side.name);
-        if (legion) {
-            drawUnitLabel(ctx, legion, p.x, y, LABEL_STYLE_NAME);
-            y += 17;
-        }
-        const live = this.getLiveTroops();
-        if (live) drawUnitLabel(ctx, `${live[s.side]}`, p.x, y, LABEL_STYLE_TROOPS);
+        // 🔴 [2026-11-18 主人令「海战的时候，船上不要显示兵力势力等信息，和陆战保持一致」]
+        //    旗舰下的武将名 / 军团名 / 兵力三行标签已删：陆战战术模式只有军旗，兵力看底部战斗面板
+        void mapScale;
     }
 
     /** 右上角风向罗盘：海战独有的胜负变数，必须看得见 */

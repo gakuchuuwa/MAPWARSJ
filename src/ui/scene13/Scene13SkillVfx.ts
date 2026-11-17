@@ -1271,6 +1271,91 @@ function drawTopOne(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number
     else drawDefeat(ctx, v, p, lift);
 }
 
+/** 海战一条船此刻的六计持续态（屏幕坐标；size＝船长像素） */
+export interface ShipSkillStatusItem {
+    x: number;
+    y: number;
+    size: number;
+    six: TacticalSixSet;
+    /** 剩余秒数（只用于末尾淡出） */
+    rem: number;
+    paid: boolean;
+    /** 船体血量比例（胜/混画血槽用，可 >1） */
+    hpRatio: number;
+    zid: number;
+}
+
+/**
+ * 🔴 [2026-11-18 主人令「海战六计和陆战六计效果保持一致」] 海战版「持续阶段单兵特效」：
+ * 与陆战 drawScene13SkillStatusVfx 同一套配色与图标，只把士兵换成船——
+ *   · 船下脉动彩圈（lighter 叠加）；
+ *   · 【胜】绿色涨血槽、【混】红色掉血槽画在船头顶（代替小图标）；
+ *   · 【敌】伏兵船只留彩圈（陆战以扬尘代替图标，海上没有扬尘，船尾航迹已在）；
+ *   · 其余计（攻 / 并）头顶六计小图标。
+ */
+export function drawShipSkillStatusVfx(
+    ctx: CanvasRenderingContext2D,
+    items: readonly ShipSkillStatusItem[],
+    nowSec: number,
+): void {
+    if (!items.length) return;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+    for (const it of items) {
+        const pal = PALETTE[it.six];
+        const fadeOut = clamp01(it.rem / 1.0);
+        const pulse = 0.5 + 0.5 * Math.sin(nowSec * 7 + it.zid * 0.73);
+        const rx = it.size * 0.5 + pulse * 4;
+        ctx.globalAlpha = (0.42 + pulse * 0.25) * fadeOut;
+        ctx.strokeStyle = it.paid && pulse > 0.55 ? '#ffd700' : pal.main;
+        ctx.lineWidth = 3.2;
+        ellipse(ctx, it.x, it.y, rx, rx * 0.42);
+        ctx.stroke();
+    }
+    ctx.restore();
+
+    ctx.save();
+    for (const it of items) {
+        if (it.six === 'dizhan') continue;
+        const fadeOut = clamp01(it.rem / 0.6);
+        const topY = it.y - it.size * 0.42;
+        if (it.six === 'hunzhan' || it.six === 'shengzhan') {
+            const isHeal = it.six === 'shengzhan';
+            const bw = Math.max(36, Math.round(it.size * 0.5));
+            const bh = 6;
+            const x0 = Math.round(it.x - bw * 0.5);
+            const y0 = Math.round(topY - bh * 0.5);
+            const fillW = Math.max(1, Math.min(bw, Math.round(bw * clamp01(it.hpRatio))));
+            const topH = Math.ceil(bh * 0.5);
+            ctx.globalAlpha = 0.96 * fadeOut;
+            if (it.paid) {
+                ctx.fillStyle = '#ffd700';
+                ctx.fillRect(x0 - 2, y0 - 2, bw + 4, bh + 4);
+            }
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(x0 - 1, y0 - 1, bw + 2, bh + 2);
+            ctx.fillStyle = isHeal ? '#0a2612' : '#3b070b';
+            ctx.fillRect(x0, y0, bw, bh);
+            ctx.fillStyle = isHeal ? '#28f568' : '#ff2a3c';
+            ctx.fillRect(x0, y0, fillW, topH);
+            ctx.fillStyle = isHeal ? '#11ad40' : '#c80e20';
+            ctx.fillRect(x0, y0 + topH, fillW, bh - topH);
+            if (fillW > 1 && fillW < bw) {
+                ctx.fillStyle = isHeal ? '#c4ffd6' : '#ffa3ad';
+                ctx.fillRect(x0 + fillW - 2, y0, 2, bh);
+            }
+            continue;
+        }
+        const badge = getSixSmallSkillIconBadge(it.six, it.paid) ?? getSixSkillIconBadge(it.six, it.paid);
+        if (!badge) continue;
+        const pulse = 0.5 + 0.5 * Math.sin(nowSec * 7 + it.zid * 0.73);
+        ctx.globalAlpha = 0.85 * clamp01(it.rem / 1.0);
+        drawStamp(ctx, badge, it.x, topY - 10 - pulse * 2, 17);
+    }
+    ctx.restore();
+}
+
 export function syncScene13SkillCastMeta(
     effects: readonly Scene13SkillVfx[],
     nowSec: number,

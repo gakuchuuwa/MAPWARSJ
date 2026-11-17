@@ -1135,7 +1135,12 @@ export class SpeechAnnouncer {
           if (this.activeEdgeAudio === audio) this.activeEdgeAudio = null;
         };
         const voiceLabel = opts?.voice === "zh-CN-XiaoxiaoNeural" ? "晓晓 Neural（观众互动层）" : "云健 Neural（旁白层）";
-        audio.onplay = () => { console.log(`[Speech] 使用: ${voiceLabel} (直连微软)`); cb.onPlay(); };
+        audio.onplay = () => {
+          console.log(`[Speech] 使用: ${voiceLabel} (直连微软)`);
+          // 字幕超过两行要切屏：把这句真实时长交给字幕条配节奏（onPlay 里才 show 字幕）
+          SubtitleBanner.setNextSpeechDuration(audio.duration * 1000);
+          cb.onPlay();
+        };
         audio.onended = () => { cleanup(); cb.onEnd(); };
         audio.onerror = () => { cleanup(); if (!cb.isSettled()) cb.fallback(); };
         audio.play().catch(() => { cleanup(); if (!cb.isSettled()) cb.fallback(); });

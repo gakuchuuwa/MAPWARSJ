@@ -190,6 +190,15 @@ export const OPENING_TACTICAL_UI_DELAY_SEC = 3;
 export { PHASE_STALEMATE_START, PHASE_COLLAPSE_START } from './TacticalConstants';
 import { PHASE_STALEMATE_START, PHASE_COLLAPSE_START } from './TacticalConstants';
 import { isScriptPeriod } from '../events/scriptPeriod';
+import { getGameMode } from '../data/generalOnStage';
+
+/**
+ * 🔴 [2026-11-18 主人令「历史模式请关闭武将战略技能」] 战略技总闸：剧本期、历史模式（centenarian）一律无战略技
+ * ——效果、脉冲、技名显示全部随之消失；乱斗模式照旧。
+ */
+function strategicSkillsOff(): boolean {
+    return isScriptPeriod() || getGameMode() === 'centenarian';
+}
 
 // 开局脉冲按本场目标时长比例后移；慢直播：短战略提早亮相留错开窗，长战对齐第一幕末。
 const OPENING_UI_DELAY_RATIO = PHASE_STALEMATE_START;
@@ -1022,7 +1031,7 @@ const strategicOverrideByUnitId = new Map<string, string>();
  * 与 UI 查询是直接读这张表的 → 剧本开始前或攻城换技留下的技照样触发、照样弹脉冲。
  */
 function activeStrategicOverride(unitId: string): string | undefined {
-    if (isScriptPeriod()) return undefined;
+    if (strategicSkillsOff()) return undefined;
     const id = strategicOverrideByUnitId.get(unitId);
     if (!id) return undefined;
     const def = getStrategicSkillDef(id);
@@ -1073,7 +1082,7 @@ export function getGeneralStrategicSkillDef(unit: IBattleUnit) {
     if ((unit as any).isScriptArmy === true && unit.generalId !== 'gen_alexander_great') return null;
     // 🔴 [2026-09-23 主人定「军团在行军过程中使用了战略技能，这个就没有必要了吧」]
     //    历史剧本期一律没有战略技（行军、攻城都按史实走）；乱斗模式照旧。
-    if (isScriptPeriod()) return null;
+    if (strategicSkillsOff()) return null;
     let overrideId = activeStrategicOverride(unit.id);
     if (!overrideId && canUnitUseGeneralSkills(unit)) {
         const profile = getGeneralProfile(unit.generalId);
@@ -1424,7 +1433,7 @@ export function scaleIntimidateChance(base: number, _troopRatio = 1): number {
 export function getLongDriveDeepBypassChance(
     army: Pick<Army, 'id'> & IBattleUnit,
 ): number {
-    if (isScriptPeriod()) return 0;
+    if (strategicSkillsOff()) return 0;
     const def = getStrategicSkillDef('str_11');
     const catalogChance = def?.magnitude ?? 0.5;
     if (!generalHasStrategicEffect(army, 'ignore_small_city_zoc')) return 0;
@@ -1439,7 +1448,7 @@ export function emitFollowedLongDriveDeepBypassFx(
     _opts?: { dedupeMs?: number; dedupeKey?: string },
 ): boolean {
     if (army.id !== getFollowedArmyId()) return false;
-    if (isScriptPeriod()) return false;   // 🔴 [2026-09-25] 剧本期不显示战略技脉冲
+    if (strategicSkillsOff()) return false;   // 🔴 [2026-09-25] 剧本期不显示战略技脉冲；2026-11-18 历史模式同
     const skill = getStrategicSkillDef('str_11');
     if (!skill) return false;
 
