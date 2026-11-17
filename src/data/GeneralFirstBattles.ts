@@ -75,7 +75,9 @@ export interface GeneralFirstBattle {
     /** 玩家首次会面时的历史场景对话 */
     introLines: FirstBattleDialogueLine[];
     /** 🔴 [2026-11-13 编年史] 史载行军途经地（按先后）；有则军团自出发据点逐站行军，不就地摆放 */
-    routeVia?: { name: string; lat: number; lng: number }[];
+    routeVia?: { name: string; lat: number; lng: number; leg?: import('../events/scriptMarchPath').ChronicleLeg }[];
+    /** 🔴 [2026-11-17 编年史] 末段（最后一站→战场）的史实走法；与 routeVia[i].leg 同出自 GG 分段核校 */
+    routeFinalLeg?: import('../events/scriptMarchPath').ChronicleLeg;
     /** 🔴 [2026-11-13 编年史] 受这一战影响的据点：开战前归史实守方、战后归史载结果 */
     chronicleCity?: { cityId: string; before: string; after: string };
     /** 🔴 [2026-11-13 编年史] 这一场的出发据点：玩家到此与随行主将会合，军团自此起兵 */

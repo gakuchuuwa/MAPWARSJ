@@ -257,6 +257,17 @@ for na, nb, _why in HISTORIC_ADD:
                 hist_hits.append(f'{na}—{nb}（补）')
             else:
                 print(f'🔴 史实补线没加上：{na}—{nb}')
+# 编年史 GG 分段核校写到的相邻停靠港（有史料出处），一律当史实台账连上；两城已有陆路的照「陆海不重复」挡住，只报告
+gg_add, gg_land = 0, []
+for x in D.get('ggSeaPairs', []):
+    a, b = x['pair']
+    if a not in ports or b not in ports or frozenset((a, b)) in edges:
+        continue
+    if frozenset((a, b)) in land_pairs:
+        gg_land.append(f"{ports[a]['name']}—{ports[b]['name']}")
+        continue
+    gg_add += add(a, b, '史实台账', force=True)
+print(f'编年史史实海路段：补 {gg_add} 条；两城已有陆路、被陆海不重复挡住 {len(gg_land)} 条：{"、".join(gg_land)}')
 print(f'硬保留：商路 {tour_hits} 条，史实台账 {len(hist_hits)} 条')
 
 # 2. 近线

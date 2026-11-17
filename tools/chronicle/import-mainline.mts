@@ -4,6 +4,7 @@
  * 跑法：npx tsx --import ./tools/sim-preload.mjs tools/chronicle/import-mainline.mts
  * 校验失败（事件 / 武将 / 势力不存在）直接退出，不写文件。
  */
+import { CHRONICLE_ROUTE_LEGS as ROUTE_LEGS } from '../../src/data/chronicle/ChronicleRouteLegs.generated';
 import { readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { CHRONICLE_SCRIPT } from '../../src/data/chronicle/ChronicleDirectorScript';
 import type { ChronicleMainlineEvent } from '../../src/data/chronicle/ChronicleTypes';
@@ -129,7 +130,10 @@ for (const s of orderedScript) {
             ...(isSiege && s.city ? { targetCityId: s.city.cityId } : {}),
             ...(s.city ? { chronicleCity: s.city } : {}),
             // 就地守城不行军：守方守城时途经点一律不写
-            ...(s.route?.length && !defendsCity ? { routeVia: s.route } : {}),
+            // 🔴 [2026-11-17] GG 分段核校过的场次：途经点与每段走法（陆/海、停靠港）以核校为准（tools/chronicle/import-route-legs.mts）
+            ...(!defendsCity && ROUTE_LEGS[s.eventId]
+                ? { ...(ROUTE_LEGS[s.eventId].via.length ? { routeVia: ROUTE_LEGS[s.eventId].via } : {}), ...(ROUTE_LEGS[s.eventId].final ? { routeFinalLeg: ROUTE_LEGS[s.eventId].final } : {}) }
+                : s.route?.length && !defendsCity ? { routeVia: s.route } : {}),
             chronicleFrom: from,
             targetLat: lat,
             targetLng: lng,

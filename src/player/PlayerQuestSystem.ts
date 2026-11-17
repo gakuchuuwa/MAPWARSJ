@@ -27,7 +27,7 @@ import { markSpawnTierConsumed, setReservedGeneralIdsProvider } from '../legion/
 import { getEuclideanDistance, joinStartToRoadPolyline } from '../core/DistanceUtils';
 import { roadRegistry } from '../roads/RoadRegistry';
 import { clampCityTroops } from '../config/CityConfig';
-import { findPathFromPoint, prefetchEntrySea, battlefieldRoadNode, findPathToBattlefield, cutPathBeforeEnd, BATTLE_STAND_KM, pruneRouteStopsOnTheWay } from '../events/scriptMarchPath';
+import { findPathFromPoint, prefetchEntrySea, battlefieldRoadNode, findPathToBattlefield, cutPathBeforeEnd, BATTLE_STAND_KM, pruneRouteStopsOnTheWay, buildChronicleLeg, type ChronicleLeg } from '../events/scriptMarchPath';
 import { gameLog } from '../utils/GameLogger';
 import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 import type { PlayerHero } from './PlayerHero';
@@ -2566,9 +2566,10 @@ export class PlayerQuestSystem {
         }
         // 🔴 [2026-11-13 历史模拟器] 有史载途经地 → 按途经路标依次拼路，中途被打断从剩余途经地续走、不回头；
         //    [2026-11-17] 整条途经路一次交给 moveAlongPath，使过途经据点时仍按最终终点量 40km，保留一字长蛇阵。
-        const routed = host as Army & { __routeRest?: { name: string; lat: number; lng: number }[]; classicBattleId?: string };
+        const routed = host as Army & { __routeRest?: { name: string; lat: number; lng: number; leg?: ChronicleLeg }[]; classicBattleId?: string };
+        const classic = getClassicBattleById(routed.classicBattleId);
         if (!routed.__routeRest) {
-            const via = getClassicBattleById(routed.classicBattleId)?.routeVia;
+            const via = classic?.routeVia;
             if (via?.length) routed.__routeRest = via.map((p) => ({ ...p }));
         }
         this.consumeReachedRouteStops(host);
@@ -2578,12 +2579,16 @@ export class PlayerQuestSystem {
             for (const p of passed) gameLog('expedition', `[编年史] ${host.name} 顺路经过【${p.name}】`);
             routed.__routeRest = kept;
         }
-        const waypoints = [...(routed.__routeRest ?? []), targetPos];
+        // 🔴 [2026-11-17] 每段带 GG 史实核校的走法（leg：陆只走陆路、海港到港只走海路）的，按走法拼路（见 buildChronicleLeg）
+        const waypoints: Array<{ lat: number; lng: number; leg?: ChronicleLeg }> = [
+            ...(routed.__routeRest ?? []),
+            { ...targetPos, leg: classic?.routeFinalLeg },
+        ];
         let legStart: { lat: number; lng: number } = from;
         const fullPath: Array<{ lat: number; lng: number; sea?: boolean }> = [];
         for (let i = 0; i < waypoints.length; i++) {
             const wp = waypoints[i];
-            let leg = this.buildFirstBattleLeg(legStart, wp);
+            let leg = (wp.leg && buildChronicleLeg(legStart, wp, wp.leg)) || this.buildFirstBattleLeg(legStart, wp);
             if (i === 0) {
                 leg = joinStartToRoadPolyline(from, leg, GameConfig.ROAD.JOIN_EPS);
             }

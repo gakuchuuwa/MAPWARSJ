@@ -379,6 +379,8 @@ export function pruneRouteStopsOnTheWay<T extends P>(from: P, stops: readonly T[
     let cur: P = from;
     for (let i = 0; i < stops.length; i++) {
         const w = stops[i];
+        // GG 已按史实核校、标了陆海的途经点一律照走（以史实核校为准）
+        if ((w as { leg?: ChronicleLeg }).leg) { kept.push(w); cur = w; continue; }
         const next: P = stops[i + 1] ?? target;
         const legA = findPathFromPoint(cur, w) ?? [cur, w];
         const legB = findPathFromPoint(w, next) ?? [w, next];
@@ -396,4 +398,54 @@ export function pruneRouteStopsOnTheWay<T extends P>(from: P, stops: readonly T[
         cur = w;
     }
     return { kept, passed };
+}
+
+/** GG 分段核校（2026-11-17）给每一段标的走法：陆 = 只走陆路，海 = 港到港只走海路 */
+export type ChronicleLegMode = 'land' | 'sea';
+export interface ChronicleLegHop { id: string; name: string; lat: number; lng: number }
+/** 一段的走法：mode ＋ 依次经过的节点（海＝停靠港，陆＝经过的城） */
+export interface ChronicleLeg { mode: ChronicleLegMode; hops: ChronicleLegHop[] }
+
+function nodeIdNear(p: P): string | undefined {
+    return roadRegistry.getNearestCityId(p.lat, p.lng, 0.05) ?? roadRegistry.getNearestRoadNodes(p.lat, p.lng, 1, 0.05)[0]?.id;
+}
+
+function isPortNode(id: string): boolean {
+    return (roadRegistry.getAdjacencyList().get(id) ?? []).some((e) => e.isSea);
+}
+
+/**
+ * 🔴 [2026-11-17 主人「军团在历史剧本中走真实的行军道路」] 按 GG 史实核校的走法拼一段路：from → to。
+ *   海：先走到第一个停靠港（若 from 不是港），港与港之间**只走海路**（findSeaOnlyPath），末港再走到 to（若 to 不是港）；
+ *   陆：经过的城之间**只走陆路**（findLandOnlyPath），两头接入走一般寻路。
+ * 港间或城间在路网里不通时，这一小段退回一般寻路（findPathFromPoint），不让军团卡住。
+ * 游戏（PlayerQuestSystem.marchHostToFirstBattle）与念稿测算（tools/chronicle/calc-march-times.mts）共用。
+ */
+export function buildChronicleLeg(from: P, to: P, leg: ChronicleLeg): Array<P & { sea?: boolean }> | null {
+    const fromId = nodeIdNear(from), toId = nodeIdNear(to);
+    const chain: string[] = [];
+    const push = (id: string | undefined) => { if (id && chain[chain.length - 1] !== id) chain.push(id); };
+    const want = leg.mode === 'sea';
+    if (fromId && (!want || isPortNode(fromId))) push(fromId);
+    for (const h of leg.hops) push(h.id);
+    if (toId && (!want || isPortNode(toId))) push(toId);
+    if (chain.length === 0) return null;
+
+    const out: Array<P & { sea?: boolean }> = [];
+    const append = (seg: Array<P & { sea?: boolean }> | null | undefined, a: P, b: P) => {
+        const s = seg && seg.length >= 2 ? seg : (findPathFromPoint(a, b) ?? [{ lat: a.lat, lng: a.lng }, { lat: b.lat, lng: b.lng }]);
+        out.push(...(out.length ? s.slice(1) : s));
+    };
+    const pos = (id: string) => roadRegistry.getNodePos(id)!;
+
+    if (!fromId || fromId !== chain[0]) append(findPathFromPoint(from, pos(chain[0])), from, pos(chain[0]));
+    else out.push({ lat: from.lat, lng: from.lng });
+    for (let i = 1; i < chain.length; i++) {
+        const a = chain[i - 1], b = chain[i];
+        const r = want ? roadRegistry.findSeaOnlyPath(a, b) : roadRegistry.findLandOnlyPath(a, b);
+        append(r ? roadRegistry.pathToLatLngs(r) : null, pos(a), pos(b));
+    }
+    const last = chain[chain.length - 1];
+    if (!toId || toId !== last) append(findPathFromPoint(pos(last), to), pos(last), to);
+    return out.length >= 2 ? out : null;
 }
