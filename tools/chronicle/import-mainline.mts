@@ -83,7 +83,7 @@ const orderedScript = split.order.map((id) => scriptById.get(id)).filter((s): s 
 // 🔴 [2026-11-18] 战后据点修正（GG/AA 史料核查 → CC 定案）：after＝改原有被攻城的战后归属；extra＝战后另外易手的据点
 type CityFix = { after?: string; extra?: { cityId: string; after: string }[] };
 const cityFixes = new Map<string, CityFix>();
-for (const f of readdirSync('tools/chronicle').filter((n) => /^fix-gg-tactical-city-\d+\.json$/.test(n)).sort()) {
+for (const f of readdirSync('tools/chronicle').filter((n) => /^fix-gg-tactical-city-\d+[a-z]?\.json$/.test(n)).sort()) {
     const j = JSON.parse(readFileSync(`tools/chronicle/${f}`, 'utf-8')) as { city?: Record<string, CityFix> };
     for (const [id, fx] of Object.entries(j.city ?? {})) cityFixes.set(id, fx);
 }
