@@ -188,7 +188,7 @@ export function groundDecorTable(): Readonly<Record<string, GroundDecorSet>> {
 //    那个高对比是**有意的**，由 buildGroundVariation 的 isWinterSnow 分支单独管。
 
 const GROUND_VARIATION_BY_BASE: Readonly<Record<string, readonly string[]>> = {
-    des:               ['pal1', 'gr5', 'ds2'],          // DE PH_AFRICAN / AFROTROPICAL: Dirt(6) + Cracked(45) + Savannah(41) + Dirt2(11)
+    des:               ['gr5', 'ds2', 'pal1'],          // DE PH_AFRICAN / AFROTROPICAL: Dirt(6) + Savannah(41) + Dirt2(11) + Cracked(45)
     ds2:               ['pal1', 'gr5', 'des'],          // DE PALAEARCTIC_MIDDLE_EAST_DESERT: Dirt2(11) + Cracked(45) + Savannah(41) + Dirt(6)
     ds3:               ['gr7', 'gr3', 'ds4', 'pc1'],    // DE NEARCTIC / PH_MEDISOUTH: Dirt3(3) + DryGrass(100) + Grass3(9) + Dirt4(42)
     ds4:               ['gr5', 'ds3', 'des', 'pc1'],    // DE PH_AFRICAN / PH_DESERT: Dirt4(42) + Savannah(41) + Dirt3(3) + Dirt(6)
@@ -196,16 +196,16 @@ const GROUND_VARIATION_BY_BASE: Readonly<Record<string, readonly string[]>> = {
     gr2:               ['gr7', 'ds3', 'gr3', 'grs'],    // DE PALAEARCTIC_EUROPE_TEMPERATE: Grass2(12) + DryGrass(100) + Dirt3(3) + Grass3(9)
     gr3:               ['gr7', 'ds3', 'grs', 'pc3'],    // DE PALAEARCTIC_EUROPE_MEDITERRANEAN / PH_ALPINE: Grass3(9) + DryGrass(100) + Dirt3(3) + Grass(0)
     gr4:               ['gr7', 'ds3', 'gr3', 'pc3'],    // DE PH_SPRING / ASIA_TEMPERATE: DirtMud(76) + DryGrass(100) + Dirt3(3) + Grass3(9)
-    gr5:               ['des', 'pal1', 'ds4'],          // DE PH_AFRICAN: Savannah(41) + Dirt(6) + Cracked(45) + Dirt4(42)
+    gr5:               ['des', 'ds2', 'ds4', 'pal1'],   // DE PH_AFRICAN: Savannah(41) + Dirt(6) + Dirt2(11) + Dirt4(42)
     gr6:               ['fo2', 'ds3', 'gr3', 'gr2'],    // DE NEOTROPICAL_TROPICAL / PH_TROPHICAL: JungleGrass(60) + LeavesJungle(77) + Dirt3(3) + Grass3(9)
     gr7:               ['gr3', 'ds3', 'pc2', 'pc1'],    // DE ASIA_TEMPERATE / PH_AUTUMN / PH_MEDISOUTH: DryGrass(100) + Grass3(9) + Dirt3(3)
     grs:               ['gr7', 'ds3', 'gr2', 'gr3'],    // DE PH_SPRING: Grass(0) + DryGrass(100) + Dirt3(3) + Grass2(12)
     for:               ['underbrush_leaves', 'ds3', 'gr3'], // DE Underbrush(5) + UnderbrushLeaves(71) + Dirt3(3) + Grass3(9)
     fo2:               ['gr6', 'ds3', 'for', 'gr4'],    // DE PH_TROPHICALSOUTH/EAST: LeavesJungle(77) + JungleGrass(60) + Dirt3(3) + Underbrush(5)
     underbrush_leaves: ['for', 'ds3', 'gr3', 'pc3'],    // DE UnderbrushLeaves(71) + Underbrush(5) + Dirt3(3) + Grass3(9)
-    pal:               ['qs', 'pal1', 'ds2'],           // DE MIDDLE_EAST_DESERT: Desert(14) + Quicksand(46) + Cracked(45) + Dirt2(11)
+    pal:               ['qs', 'ds2', 'pal1'],           // DE MIDDLE_EAST_DESERT: Desert(14) + Quicksand(46) + Dirt2/Foundation(11/27) + Cracked(45)
     pal1:              ['ds2', 'des', 'gr5'],           // DE PH_AFRICAN_B: Cracked(45) + Dirt2(11) + Dirt(6) + Savannah(41)
-    qs:                ['pal', 'pal1', 'ds2'],          // DE Quicksand(46) + Desert(14) + Cracked(45) + Dirt2(11)
+    qs:                ['pal', 'ds2', 'pal1'],          // DE Quicksand(46) + Desert(14) + Dirt2/Foundation(11/27) + Cracked(45)
     qs2:               ['sh4', 'gr3', 'grs'],           // DE Bogland/Swamp: DirtMudQuicksand(79) + ShallowsSwamp(59) + Grass3(9)
     sh4:               ['qs2', 'gr4'],                  // DE ShallowsSwamp(59) + DirtMudQuicksand(79) + DirtMud(76)
     rck:               ['gravel_default', 'ds5'],       // DE Rock(40) + GravelDefault(70) + DesertGravel(102)
