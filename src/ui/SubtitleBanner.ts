@@ -25,85 +25,88 @@ export class SubtitleBanner {
         //    看着就像「改了没用」。改为**每次都重写**（幂等、开销一次字符串赋值），改完即生效。
         const style = document.getElementById(STYLE_ID) ?? document.createElement('style');
         if (!style.id) { style.id = STYLE_ID; document.head.appendChild(style); }
+        const isEditor = /editor/i.test(location.pathname);
             style.textContent = `
                 #${BANNER_ID} {
                     position: fixed;
-                    left: 50%;
+                    left: 0;
+                    right: 0;
+                    margin-inline: auto;
                     /* 🔴 [2026-09-25 主人「这个字幕怎么总挡着道路编辑器，字幕放到下面去」]
                        编辑器页（道路/战场/据点编辑器，路径里带 editor）→ 贴到最下面（10px），不再压工具栏；
-                       游戏内保持 84px（避开底部 HUD）。判据只看路径，不改任何游戏内位置。 */
-                    /* 🔴 [2026-10-03 主人选定「方案 A：按屏高缩放」] 游戏内 84px 固定值改成按屏高缩放：
-                       固定 px 与视口高度无关 —— 1920×1080 上 84px 占屏高 7.8%（正合适），
-                       矮窗口里却占 16%，字幕就飘在半空、压住中景（主人报的正是这个）。
-                       clamp(46px, 7.8vh, 84px)：大屏仍是 84px（观感不变）；小窗自动贴到 46px。
-                       46px 不是随手写的：底部战力条（#combat-ui-panel 的 combat-center）高 38px、
-                       其上沿离屏底 38px，留 8px 余量 → 46px 是实测出来的下限。
-                       量具：scratch/_probe_subtitle_room.mjs、scratch/_probe_bottom_bar.mjs（真机逐元素量坐标）。
-                       编辑器页仍走 10px，不受本条影响。 */
-                    bottom: ${/editor/i.test(location.pathname) ? '10px' : 'clamp(46px, 7.8vh, 84px)'};
-                    transform: translateX(-50%);
+                       平时/战力条收起时下沉到 clamp(30px, 3.8vh, 42px) 避开底部折叠标签并把中下景还给地图；
+                       战力条展开或战术模式下保持 clamp(46px, 7.8vh, 84px)（实测下限 46px）。 */
+                    bottom: ${isEditor ? '10px' : 'clamp(30px, 3.8vh, 42px)'};
+                    transform: translateY(6px);
                     z-index: 10003;
-                    /* 🔴 [2026-09-25 主人「可以把屏幕做的更宽些」] left:50% 的收缩盒，可用宽度只算到屏幕右半
-                       （1920 视口下＝960px），max-width 再大也铺不开 —— 用 width:max-content 让它按内容摊开。 */
-                    width: max-content;
+                    /* 🔴 用 left:0; right:0; margin-inline:auto 居中，避开 left:50% 导致收缩宽度被锁在 50vw（960px）的问题 */
+                    width: fit-content;
                     max-width: 92vw;
-                    padding: 12px 36px;
-                    background: linear-gradient(180deg, rgba(22, 17, 13, 0.90) 0%, rgba(12, 9, 7, 0.95) 100%);
-                    border: 1px solid rgba(212, 175, 55, 0.35);
-                    border-radius: 8px;
-                    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 235, 170, 0.12) inset, 0 2px 10px rgba(212, 175, 55, 0.15);
-                    backdrop-filter: blur(16px);
-                    -webkit-backdrop-filter: blur(16px);
+                    padding: 11px clamp(36px, 4.5vw, 64px);
+                    /* 左右渐隐的宽屏史诗长卷底，消除四边硬框与厚重阴影对沙盘的割裂感 */
+                    background: linear-gradient(
+                        90deg,
+                        rgba(16, 12, 9, 0) 0%,
+                        rgba(18, 14, 10, 0.86) 5%,
+                        rgba(12, 9, 7, 0.92) 50%,
+                        rgba(18, 14, 10, 0.86) 95%,
+                        rgba(16, 12, 9, 0) 100%
+                    );
+                    border: none;
+                    border-radius: 0;
                     font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'Cinzel', serif;
                     font-size: 22px;
                     font-weight: 700;
-                    letter-spacing: 6px;
-                    color: #f7eed8;
-                    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 14px rgba(212, 175, 55, 0.18);
+                    letter-spacing: 5px;
+                    color: #faf1dc;
+                    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.96), 0 0 12px rgba(0, 0, 0, 0.72), 0 0 14px rgba(212, 175, 55, 0.16);
                     text-align: center;
                     white-space: nowrap;
                     pointer-events: none;
                     opacity: 0;
-                    transition: opacity ${FADE_MS}ms cubic-bezier(0.2, 0.8, 0.2, 1), transform ${FADE_MS}ms cubic-bezier(0.2, 0.8, 0.2, 1);
+                    transition: opacity ${FADE_MS}ms cubic-bezier(0.2, 0.8, 0.2, 1), transform ${FADE_MS}ms cubic-bezier(0.2, 0.8, 0.2, 1), bottom 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
                     box-sizing: border-box;
                 }
+                ${isEditor ? '' : `
+                body:has(#combat-ui-panel.is-battle-visible:not(.is-collapsed), #combat-ui-panel.is-scene13) #${BANNER_ID} {
+                    bottom: clamp(46px, 7.8vh, 84px);
+                }`}
                 /* 顶部与底部的微金流光饰线 */
                 #${BANNER_ID}::before {
                     content: '';
                     position: absolute;
                     top: 0;
-                    left: 8%;
-                    right: 8%;
+                    left: 4%;
+                    right: 4%;
                     height: 1px;
-                    background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.6) 20%, rgba(255, 235, 170, 0.95) 50%, rgba(212, 175, 55, 0.6) 80%, transparent 100%);
+                    background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.35) 14%, rgba(255, 235, 170, 0.92) 50%, rgba(212, 175, 55, 0.35) 86%, transparent 100%);
                     pointer-events: none;
                 }
                 #${BANNER_ID}::after {
                     content: '';
                     position: absolute;
                     bottom: 0;
-                    left: 12%;
-                    right: 12%;
+                    left: 8%;
+                    right: 8%;
                     height: 1px;
-                    background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.3) 20%, rgba(212, 175, 55, 0.6) 50%, rgba(212, 175, 55, 0.3) 80%, transparent 100%);
+                    background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.22) 16%, rgba(212, 175, 55, 0.62) 50%, rgba(212, 175, 55, 0.22) 84%, transparent 100%);
                     pointer-events: none;
                 }
-                /* 战役背景播报流式呈现：宽屏电影双行视界（1040px），扁平延展，不遮挡大地图 */
+                /* 战役背景播报流式呈现：宽屏电影对称双行字幕带，140 字内稳控两行，避开左下/右下角 HUD */
                 #${BANNER_ID}.multiline {
-                    /* 🔴 [2026-09-25 主人「可以把屏幕做的更宽些」] 宽屏拉到 1680px / 两侧各留 32px */
-                    max-width: min(1680px, calc(100vw - 64px));
+                    max-width: min(1400px, calc(100vw - 48px));
                     white-space: normal;
-                    letter-spacing: 1.5px;
-                    line-height: 1.85;
+                    letter-spacing: 0.45px;
+                    line-height: 1.65;
                     font-size: 18px;
-                    font-weight: 500;
-                    padding: 13px 36px 12px 36px;
-                    text-align: justify;
-                    text-justify: inter-ideograph;
+                    font-weight: 600;
+                    padding: 11px clamp(36px, 4vw, 60px) 10px;
+                    text-align: center;
+                    text-wrap: balance;
                 }
                 #${BANNER_ID} .sub-content {
-                    color: #f7eed8;
-                    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.95), 0 0 10px rgba(212, 175, 55, 0.12);
+                    color: #faf1dc;
+                    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.96), 0 0 12px rgba(0, 0, 0, 0.72), 0 0 10px rgba(212, 175, 55, 0.12);
                 }
             `;
         const el = document.createElement('div');
@@ -183,7 +186,7 @@ export class SubtitleBanner {
                 : (chunks[0] || text);
             void el.offsetWidth;
             el.style.opacity = '1';
-            el.style.transform = 'translateX(-50%) translateY(0)';
+            el.style.transform = 'translateY(0)';
             this.hideTimer = window.setTimeout(() => this.hide(), fallbackHoldMs);
             return;
         }
@@ -211,12 +214,12 @@ export class SubtitleBanner {
 
             // 1. 优雅渐显
             el.style.opacity = '1';
-            el.style.transform = 'translateX(-50%) translateY(0)';
+            el.style.transform = 'translateY(0)';
 
             // 2. 停留到期后渐隐
             this.fadeTimer = window.setTimeout(() => {
                 el.style.opacity = '0';
-                el.style.transform = 'translateX(-50%) translateY(-4px)';
+                el.style.transform = 'translateY(4px)';
 
                 // 3. 渐隐完成（450ms）后，微停 120ms 淡入下一部分
                 this.flowTimer = window.setTimeout(() => {
@@ -233,7 +236,7 @@ export class SubtitleBanner {
         this.clearAllTimers();
         if (this.el) {
             this.el.style.opacity = '0';
-            this.el.style.transform = 'translateX(-50%) translateY(-4px)';
+            this.el.style.transform = 'translateY(4px)';
         }
     }
 

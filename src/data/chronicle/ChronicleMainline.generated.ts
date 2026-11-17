@@ -14112,34 +14112,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "河套河南地至阴山高阙",
             "routeVia": [
                 {
-                    "name": "回乐",
-                    "lat": 37.998341,
-                    "lng": 106.295471,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_baoanjun",
-                                "name": "保安军",
-                                "lat": 36.82,
-                                "lng": 108.77
-                            },
-                            {
-                                "id": "city_baibaocheng",
-                                "name": "白豹城",
-                                "lat": 36.95,
-                                "lng": 108.15
-                            },
-                            {
-                                "id": "city_quyancheng",
-                                "name": "朐衍",
-                                "lat": 37.7794,
-                                "lng": 107.4078
-                            }
-                        ]
-                    }
-                },
-                {
                     "name": "朔方",
                     "lat": 40.75,
                     "lng": 108.65,
@@ -14147,22 +14119,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": [
                             {
-                                "id": "city_xingqingfu2",
-                                "name": "兴庆府",
-                                "lat": 38.537412,
-                                "lng": 106.295471
+                                "id": "city_tongwancheng",
+                                "name": "统万城",
+                                "lat": 38.024286,
+                                "lng": 109.14917
                             },
                             {
-                                "id": "city_keyimen",
-                                "name": "克夷门",
-                                "lat": 39.289647,
-                                "lng": 106.776123
-                            },
-                            {
-                                "id": "city_linrong",
-                                "name": "临戎",
-                                "lat": 40.3,
-                                "lng": 107
+                                "id": "city_changze",
+                                "name": "长泽",
+                                "lat": 39.1,
+                                "lng": 107.98
                             }
                         ]
                     }
@@ -14170,14 +14136,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_toumancheng",
-                        "name": "头曼城",
-                        "lat": 41.302589,
-                        "lng": 108.50647
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_fushi",
             "targetLat": 41.195,
@@ -16284,9 +16243,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "羊河",
-                    "lat": 40.332,
-                    "lng": 26.6,
+                    "name": "特洛伊",
+                    "lat": 39.9575,
+                    "lng": 26.2389,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -16301,6 +16260,28 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "name": "斯法尔德",
                                 "lat": 38.48,
                                 "lng": 28.03
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "羊河",
+                    "lat": 40.332,
+                    "lng": 26.6,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_teluoyi",
+                                "name": "特洛伊",
+                                "lat": 39.9575,
+                                "lng": 26.2389
+                            },
+                            {
+                                "id": "city_yanghe",
+                                "name": "羊河",
+                                "lat": 40.332,
+                                "lng": 26.6
                             }
                         ]
                     }
@@ -17965,40 +17946,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": []
                     }
-                },
-                {
-                    "name": "浚稽山",
-                    "lat": 45.767504,
-                    "lng": 106.284485,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_yanran_stone",
-                                "name": "燕然勒石",
-                                "lat": 45.203318,
-                                "lng": 104.677734
-                            }
-                        ]
-                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_kulun",
-                        "name": "库伦",
-                        "lat": 47.92,
-                        "lng": 106.84
-                    },
-                    {
-                        "id": "city_douweihunhe",
-                        "name": "都尉溷河",
-                        "lat": 47.859243,
-                        "lng": 103.96637
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_toumancheng",
             "targetLat": 47.137,
@@ -19504,24 +19456,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "name": "弱水畔",
                     "lat": 42.457925,
                     "lng": 101.186829,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "涿邪山",
-                    "lat": 43.58829,
-                    "lng": 104.661255,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "瀚海",
-                    "lat": 44.144832,
-                    "lng": 103.697205,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -21130,15 +21064,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "鲁斯皮纳",
-                    "lat": 35.76,
-                    "lng": 10.82,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
                     "name": "马西利亚",
                     "lat": 43.3,
                     "lng": 5.37,
@@ -21150,18 +21075,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "name": "迦太基",
                                 "lat": 36.85,
                                 "lng": 10.32
-                            },
-                            {
-                                "id": "city_cagliari",
-                                "name": "卡利亚里",
-                                "lat": 39.22,
-                                "lng": 9.12
-                            },
-                            {
-                                "id": "city_oristano",
-                                "name": "奥里斯塔诺",
-                                "lat": 39.9,
-                                "lng": 8.59
                             },
                             {
                                 "id": "city_genoa",
@@ -21842,19 +21755,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lat": 33.2709,
                     "lng": 35.1962,
                     "leg": {
-                        "mode": "sea",
+                        "mode": "land",
                         "hops": [
                             {
                                 "id": "city_beirut",
                                 "name": "贝鲁特",
                                 "lat": 33.89,
                                 "lng": 35.5
-                            },
-                            {
-                                "id": "city_tuile",
-                                "name": "推罗",
-                                "lat": 33.2709,
-                                "lng": 35.1962
                             }
                         ]
                     }
@@ -22990,22 +22897,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "莱茵河口与埃姆斯河湾",
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_amsterdam",
-                        "name": "阿姆斯特丹",
-                        "lat": 52.3676,
-                        "lng": 4.9041
-                    },
-                    {
-                        "id": "city_bremen",
-                        "name": "不莱梅",
-                        "lat": 53.07,
-                        "lng": 8.8
+            "routeVia": [
+                {
+                    "name": "阿姆斯特丹",
+                    "lat": 52.3676,
+                    "lng": 4.9041,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
                     }
-                ]
+                }
+            ],
+            "routeFinalLeg": {
+                "mode": "sea",
+                "hops": []
             },
             "chronicleFrom": "city_vetera",
             "targetLat": 53.367,

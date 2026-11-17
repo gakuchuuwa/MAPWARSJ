@@ -7173,6 +7173,42 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
+                name: "迦太基-热那亚",
+                type: "sea",
+                id: "sea_city_jiataji_city_genoa_20261117",
+                startConnection: "city_jiataji",
+                endConnection: "city_genoa"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [10.32, 36.85],
+                    [10.37303, 37.48209],
+                    [10.35893, 37.61585],
+                    [10.34115, 37.78447],
+                    [10.31916, 37.99304],
+                    [10.31151, 38.06561],
+                    [10.29394, 38.23221],
+                    [10.23353, 38.80518],
+                    [10.22458, 38.89001],
+                    [10.20007, 39.1225],
+                    [10.14268, 39.66677],
+                    [10, 41.02],
+                    [10.25785, 41.29661],
+                    [10.12195, 41.59993],
+                    [10.09003, 41.67119],
+                    [9.94725, 41.98988],
+                    [9.8437, 42.221],
+                    [9.61827, 42.81096],
+                    [9.49526, 43.13287],
+                    [9.1674, 43.9909],
+                    [8.94, 44.4],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
                 name: "迦太基-巴勒莫",
                 type: "sea",
                 id: "sea_city_jiataji_city_palermo_1793846077370",
