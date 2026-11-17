@@ -257,7 +257,8 @@ export class SeaRouteEditor implements IEditor {
             font-size: 14px;
             border: 2px solid rgba(41,182,246,0.5);
             box-sizing: border-box;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
+            overflow-x: auto;
         ` : `
             position: fixed;
             bottom: 90px;
@@ -337,7 +338,10 @@ export class SeaRouteEditor implements IEditor {
         nextRouteBtn.style.padding = '8px 10px';
 
         this.switchRouteBtn = this.createButton('🔀 切换线路', '#009688', () => this.cycleCandidates());
-        this.switchRouteBtn.style.display = 'none';
+        // 🔴 [2026-11-17 主人「按钮不要总是移动」] 用 visibility 占位 + 定宽，出现/消失、文字(1/3)变长都不挤动后面的按钮
+        this.switchRouteBtn.style.visibility = 'hidden';
+        this.switchRouteBtn.style.width = '210px';
+        this.switchRouteBtn.style.flexShrink = '0';
         this.switchRouteBtn.title = '在多条候选海路之间切换（沿岸/海峡主航线、备选绕行航道、远洋直航、大圆弧线）';
 
         const refToggle = document.createElement('label');
@@ -884,10 +888,10 @@ export class SeaRouteEditor implements IEditor {
     private syncSwitchRouteBtn(): void {
         if (!this.switchRouteBtn) return;
         if (this.pathCandidates.length > 1 && this.selectedRouteId) {
-            this.switchRouteBtn.style.display = '';
+            this.switchRouteBtn.style.visibility = 'visible';
             this.switchRouteBtn.textContent = `🔀 切换线路 (${this.currentCandidateIdx + 1}/${this.pathCandidates.length})`;
         } else {
-            this.switchRouteBtn.style.display = 'none';
+            this.switchRouteBtn.style.visibility = 'hidden';
         }
     }
 

@@ -93811,3 +93811,18 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         },
     ]
 };
+
+/**
+ * 道路交叉点（`jn_*`）—— 路口上的连接点，不是据点：没有兵、不能攻占、AI 不当目标。
+ * 道路的 startConnection / endConnection 写 `jn_*` 就接在这里；路网里是 type 'junction' 节点。
+ * 在陆路编辑器里点「✚ 交叉点」添加，点 💾 保存时与道路一起写回本文件。
+ */
+export interface RoadJunction {
+    id: string;
+    name: string;
+    lat: number;
+    lng: number;
+}
+
+export const ROAD_JUNCTIONS: RoadJunction[] = [
+];

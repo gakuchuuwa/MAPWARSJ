@@ -24,7 +24,7 @@
 import L from 'leaflet';
 import { CityManager } from '../world/CityManager';
 import { roadRegistry } from './RoadRegistry';
-import { VECTOR_ROAD_DATA, VectorRoadFeature } from '../data/VectorRoadData';
+import { VECTOR_ROAD_DATA, VectorRoadFeature, ROAD_JUNCTIONS } from '../data/VectorRoadData';
 import { SEA_ROUTE_DATA } from '../data/VectorSeaRouteData';
 import { CITIES_V2 as CITIES } from '../data/cities_v2';
 import { BATTLEFIELDS, battlefieldMergedCityId, battlefieldSamePointCityId, updateBattlefieldCoords } from '../data/Battlefields';
@@ -34,21 +34,27 @@ import { BATTLEFIELDS, battlefieldMergedCityId, battlefieldSamePointCityId, upda
  * 道路端点 = 据点 或 战场（`bf_*`）。编辑器里凡是「按 id 找端点」的地方一律走这里，
  * 选端点、生成路线、切换候选、全面审查、定位，战场与据点同一套待遇。
  */
-type RoadEndpoint = { id: string; name: string; lat: number; lng: number; kind: 'city' | 'battlefield' };
+type RoadEndpoint = { id: string; name: string; lat: number; lng: number; kind: 'city' | 'battlefield' | 'junction' };
 function findEndpoint(id: string | null | undefined): RoadEndpoint | undefined {
     if (!id) return undefined;
     const c = CITIES.find((x) => x.id === id);
     if (c) return { id: c.id, name: c.name, lat: c.lat, lng: c.lng, kind: 'city' };
     const b = BATTLEFIELDS.find((x) => x.id === id);
     if (b) return { id: b.id, name: b.name, lat: b.lat, lng: b.lng, kind: 'battlefield' };
+    const j = ROAD_JUNCTIONS.find((x) => x.id === id);
+    if (j) return { id: j.id, name: j.name, lat: j.lat, lng: j.lng, kind: 'junction' };
     return undefined;
 }
-/** 端点显示名：战场带 ⚔ 前缀，一眼分得清 */
+/** 端点显示名：战场带 ⚔ 前缀、交叉点带 ✚ 前缀，一眼分得清 */
 function endpointLabel(ep: RoadEndpoint | undefined, fallback?: string | null): string {
     if (!ep) return fallback ?? '?';
-    return ep.kind === 'battlefield' ? `⚔${ep.name}` : ep.name;
+    if (ep.kind === 'battlefield') return `⚔${ep.name}`;
+    if (ep.kind === 'junction') return `✚${ep.name}`;
+    return ep.name;
 }
-const ALL_ENDPOINT_IDS = (): Set<string> => new Set<string>([...CITIES.map((c) => c.id), ...BATTLEFIELDS.map((b) => b.id)]);
+const ALL_ENDPOINT_IDS = (): Set<string> => new Set<string>([
+    ...CITIES.map((c) => c.id), ...BATTLEFIELDS.map((b) => b.id), ...ROAD_JUNCTIONS.map((j) => j.id),
+]);
 
 import {removeBacktracks} from '../utils/GeometryUtils';
 import {REGION_CENTERS, getCityRegion, RegionType} from '../systems/RegionSystem';
@@ -327,8 +333,13 @@ export class VectorRoadEditor implements IEditor {
         if (!this.bfHooked) {
             this.bfHooked = true;
             // 增删路后刷新战场标记的「已连 / 未连」状态
-            roadRegistry.onRoadsUpdated(() => { if (this.visible) this.renderBattlefieldMarkers(); });
+            roadRegistry.onRoadsUpdated(() => {
+                if (!this.visible) return;
+                this.renderBattlefieldMarkers();
+                this.renderJunctionMarkers();
+            });
         }
+        this.renderJunctionMarkers();
         // 道路线宽随地图缩放（Leaflet weight 固定像素，需手动按 zoom 等比缩放）
         this.map.on('zoomend', this.onZoomEnd);
         // 路网一改（增删路、拖点落位）就丢弃吸附包围盒缓存 —— 光看 features.length 挡不住
@@ -475,6 +486,8 @@ export class VectorRoadEditor implements IEditor {
     public hide(): void {
         this.visible = false;
         if (this.bfLayer) { this.map.removeLayer(this.bfLayer); this.bfLayer = null; }
+        this.setAddJunctionMode(false);
+        if (this.jnLayer) { this.map.removeLayer(this.jnLayer); this.jnLayer = null; }
         if (this.flashMarker) { this.map.removeLayer(this.flashMarker); this.flashMarker = null; }
         this.map.off('zoomend', this.onZoomEnd);
         this.clearEditLayers();
@@ -695,12 +708,15 @@ export class VectorRoadEditor implements IEditor {
         row0.appendChild(modeWrap);
         this.modeBtns = { land: landBtn, sea: seaBtn };
 
+        // 「📋 展开报告」常驻占位（visibility 显隐），出现时不把陆路/海路按钮往左挤
+        row0.appendChild(this.createReportToggleBtn());
         row0.appendChild(minBtn);
 
         // ===== Row 1: 单条道路编辑 (按钮固定不挪) =====
         const row1 = document.createElement('div');
         // flex-wrap: nowrap → 按钮强制一行排列, 不换行
-        row1.style.cssText = 'display:flex; gap:8px; align-items:center; flex-wrap:nowrap; overflow-x:auto;';
+        // 🔴 [2026-11-17 主人「UI 要固定，按钮不要总是移动」] 行高定死（含横向滚动条的位置），滚动条出没不改行高
+        row1.style.cssText = 'display:flex; gap:8px; align-items:center; flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; height:62px; flex-shrink:0; box-sizing:border-box;';
 
         const row1Label = document.createElement('span');
         row1Label.textContent = '单条编辑:';
@@ -738,7 +754,7 @@ export class VectorRoadEditor implements IEditor {
 
         // ===== Row 2: 批量工作流 =====
         const row2 = document.createElement('div');
-        row2.style.cssText = 'display:flex; gap:8px; align-items:center; flex-wrap:nowrap; overflow-x:auto; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 6px;';
+        row2.style.cssText = 'display:flex; gap:8px; align-items:center; flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; height:62px; flex-shrink:0; box-sizing:border-box; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 6px;';
 
         const row2Label = document.createElement('span');
         row2Label.textContent = '批量工作流:';
@@ -768,11 +784,12 @@ export class VectorRoadEditor implements IEditor {
             moveBfBtn.textContent = this.moveBattlefieldMode ? '📍 移动据点:开' : '📍 移动据点:关';
             moveBfBtn.style.background = this.moveBattlefieldMode ? '#e65100' : '#546e7a';
             this.renderBattlefieldMarkers();
+            this.renderJunctionMarkers();
             this.setStatus(this.moveBattlefieldMode
-                ? '📍 已开启「移动据点」：直接拖动据点或 ⚔ 战场标点，松手自动保存坐标'
+                ? '📍 已开启「移动据点」：直接拖动据点、⚔ 战场、✚ 交叉点，松手更新坐标（据点/战场自动保存；交叉点点 💾 保存）'
                 : '📍 已关闭「移动据点」（恢复正常选点画路）');
         });
-        moveBfBtn.title = '开启后可直接拖动所有据点与 ⚔ 战场标点改位置（松手自动保存回 cities_v2.ts / Battlefields.ts）';
+        moveBfBtn.title = '开启后可直接拖动所有据点、⚔ 战场、✚ 交叉点改位置（据点/战场松手自动保存回 cities_v2.ts / Battlefields.ts；交叉点随 💾 保存写回 VectorRoadData.ts）';
         const snapBfBtn = this.createButton('🧲 吸白线:开', '#00838f', () => {
             this.snapBattlefieldToWhiteLine = !this.snapBattlefieldToWhiteLine;
             snapBfBtn.textContent = this.snapBattlefieldToWhiteLine ? '🧲 吸白线:开' : '🧲 吸白线:关';
@@ -785,26 +802,41 @@ export class VectorRoadEditor implements IEditor {
         row2.appendChild(moveBfBtn);
         row2.appendChild(snapBfBtn);
 
+        // [2026-11-17 主人「添加交叉点，相当于添加了一个据点，我用来放在交叉路口」]
+        this.addJunctionBtn = this.createButton('✚ 交叉点:关', '#455a64', () => this.setAddJunctionMode(!this.addJunctionMode));
+        this.addJunctionBtn.title = '开启后点地图放交叉点（15 像素内自动吸到已有道路上）；交叉点和据点一样可选作起点/终点；开「📍 移动据点」后可拖动；右键删除（须先删掉连着它的路）；点 💾 保存写盘';
+        row2.appendChild(this.addJunctionBtn);
+
         this.panel.appendChild(row0);
+        // 🔴 [2026-11-17 主人「道路编辑器的UI要固定，框架也固定，不要让按钮总是移动」]
+        //    面板贴底（bottom:30px）居中，任何一块高度变了，上面的按钮就整体上下跳。
+        //    所以按钮区装进定高的 body：陆路两行 / 海路面板都在这同一块里，切换模式面板尺寸不变。
+        const body = document.createElement('div');
+        body.style.cssText = 'display:flex; flex-direction:column; gap:14px; height:138px; flex-shrink:0; overflow:hidden;';
+        this.panelBody = body;
         // 海路面板的宿主：SeaRouteEditor.createPanel 会把自己挂进来（见它的 setHost）
         this.seaHost = document.createElement('div');
         this.seaHost.id = 'sea-route-editor-host';
         this.seaHost.style.display = 'none';
-        this.panel.appendChild(this.seaHost);
-        this.panel.appendChild(row1);
-        this.panel.appendChild(row2);
+        body.appendChild(this.seaHost);
+        body.appendChild(row1);
+        body.appendChild(row2);
+        this.panel.appendChild(body);
         // 保存引用以便 togglePanelMinimized 切换
         this.panelRows = { row1, row2 };
 
         // [2026-05-30] Row 3: 报告区 — 自动连/审计的详细报告显示在这里 (不再用 alert)
         this.reportArea = document.createElement('div');
+        // 🔴 [2026-11-17] 报告区浮在面板**上方**（绝对定位），出现/收起都不改面板高度，按钮不跳
         this.reportArea.style.cssText = `
             display: none;
-            border-top: 1px solid rgba(255,215,0,0.2);
-            padding-top: 12px; margin-top: 4px;
+            position: absolute; left: 0; right: 0; bottom: calc(100% + 10px);
             max-height: 600px; overflow-y: auto;
             font-size: 14px; line-height: 1.7;
-            background: rgba(0,0,0,0.3);
+            background: rgba(20, 20, 30, 0.97);
+            border: 2px solid rgba(255,215,0,0.4);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.7);
+            box-sizing: border-box;
             border-radius: 10px; padding: 16px 20px;
             scrollbar-width: thin; scrollbar-color: #ffd700 #1a1a25;
         `;
@@ -991,6 +1023,126 @@ export class VectorRoadEditor implements IEditor {
         this.bfLayer = group;
     }
 
+    // ===== 道路交叉点（`jn_*`）：放在路口，和据点 / 战场一样可选作起点、终点 =====
+    private jnLayer: L.LayerGroup | null = null;
+    private addJunctionMode = false;
+    private addJunctionBtn: HTMLButtonElement | null = null;
+    private jnAddHandler: ((e: L.LeafletMouseEvent) => void) | null = null;
+
+    /** 某个端点连着几条陆路 */
+    private endpointRoadCount(id: string): number {
+        let n = 0;
+        for (const f of VECTOR_ROAD_DATA.features) {
+            if (f?.properties?.startConnection === id) n++;
+            if (f?.properties?.endConnection === id) n++;
+        }
+        return n;
+    }
+
+    private setAddJunctionMode(on: boolean): void {
+        this.addJunctionMode = on;
+        if (this.jnAddHandler) { this.map.off('click', this.jnAddHandler); this.jnAddHandler = null; }
+        if (this.addJunctionBtn) {
+            this.addJunctionBtn.textContent = on ? '✚ 交叉点:开' : '✚ 交叉点:关';
+            this.addJunctionBtn.style.background = on ? '#00897b' : '#455a64';
+        }
+        if (!on) return;
+        this.jnAddHandler = (e: L.LeafletMouseEvent) => {
+            if (!this.visible || !this.addJunctionMode || e.originalEvent?.shiftKey) return;
+            this.addJunctionAt(e.latlng.lat, e.latlng.lng);
+        };
+        this.map.on('click', this.jnAddHandler);
+        this.setStatus('✚ 已开启「交叉点」：点地图路口处放一个（靠近已有道路会自动吸上去），再点按钮关闭');
+    }
+
+    private addJunctionAt(rawLat: number, rawLng: number): void {
+        const snap = this.findSnapTarget(rawLat, rawLng, '');
+        const lat = Number((snap?.lat ?? rawLat).toFixed(6));
+        const lng = Number((snap?.lng ?? rawLng).toFixed(6));
+        const defaultName = `交叉点${ROAD_JUNCTIONS.length + 1}`;
+        const input = window.prompt('交叉点名称（可留默认）', defaultName);
+        if (input === null) return;   // 取消
+        const name = input.trim().replace(/["\\\n\r]/g, '') || defaultName;
+        const id = `jn_${Date.now()}`;
+        ROAD_JUNCTIONS.push({ id, name, lat, lng });
+        roadRegistry.addJunctionNode(id, lat, lng);
+        this.renderJunctionMarkers();
+        this.setStatus(`✚ 已加交叉点「${name}」${snap ? ' · 已吸到已有道路上' : ''} · 点它可作起点/终点 · 记得点 💾 保存`);
+    }
+
+    private deleteJunction(id: string): void {
+        const jn = ROAD_JUNCTIONS.find((j) => j.id === id);
+        if (!jn) return;
+        const n = this.endpointRoadCount(id);
+        if (n > 0) {
+            this.setStatus(`⚠️ 交叉点「${jn.name}」还连着 ${n} 条路，先删掉这些路再删它`);
+            return;
+        }
+        if (this.startCityId === id || this.endCityId === id) this.clearCitySelection();
+        ROAD_JUNCTIONS.splice(ROAD_JUNCTIONS.indexOf(jn), 1);
+        roadRegistry.removeJunctionNode(id);
+        this.renderJunctionMarkers();
+        this.setStatus(`🗑️ 已删交叉点「${jn.name}」 · 记得点 💾 保存`);
+    }
+
+    private handleJunctionDragEnd(id: string, rawLat: number, rawLng: number): void {
+        const jn = ROAD_JUNCTIONS.find((j) => j.id === id);
+        if (!jn) return;
+        const snap = this.findSnapTarget(rawLat, rawLng, '');
+        jn.lat = Number((snap?.lat ?? rawLat).toFixed(6));
+        jn.lng = Number((snap?.lng ?? rawLng).toFixed(6));
+        roadRegistry.updateNodePosition(id, jn.lat, jn.lng);
+        if (this.startCityId === id && this.startMarker) this.startMarker.setLatLng([jn.lat, jn.lng]);
+        if (this.endCityId === id && this.endMarker) this.endMarker.setLatLng([jn.lat, jn.lng]);
+        const { updatedRoads, reroutedRoads } = this.rerouteConnectedEndpoints(id, jn.lat, jn.lng);
+        this.renderJunctionMarkers();
+        const roadNote = updatedRoads > 0
+            ? (reroutedRoads > 0 ? ` · 已重算 ${reroutedRoads} 条连线` : ` · 已同步 ${updatedRoads} 条连线端点`)
+            : '';
+        this.setStatus(`✚ 已移动交叉点「${jn.name}」${snap ? ' · 已吸到已有道路上' : ''}${roadNote} · 记得点 💾 保存`);
+    }
+
+    /** 交叉点标记：青色小菱形；点 = 选作起点/终点，右键 = 删除；开「📍 移动据点」时可拖动改位置 */
+    private renderJunctionMarkers(): void {
+        if (this.jnLayer) { this.map.removeLayer(this.jnLayer); this.jnLayer = null; }
+        if (!this.visible) return;
+        const PANE = 'road-editor-bf-pane';
+        if (!this.map.getPane(PANE)) {
+            const pane = this.map.createPane(PANE);
+            pane.style.zIndex = '660';
+        }
+        const group = L.layerGroup();
+        for (const jn of ROAD_JUNCTIONS) {
+            const n = this.endpointRoadCount(jn.id);
+            const border = n > 0 ? '#00695c' : '#ff1744';
+            const icon = L.divIcon({
+                className: 'road-junction-handle',
+                iconSize: [16, 16],
+                iconAnchor: [8, 8],
+                html: `<div style="width:16px;height:16px;transform:rotate(45deg);background:#4dd0e1;border:3px solid ${border};box-shadow:0 0 0 2px rgba(255,255,255,0.85);cursor:${this.moveBattlefieldMode ? 'grab' : 'pointer'};box-sizing:border-box;"></div>`,
+            });
+            const movable = this.moveBattlefieldMode;
+            const m = L.marker([jn.lat, jn.lng], { pane: PANE, draggable: movable, icon });
+            m.bindTooltip(`${movable ? '✥ ' : ''}✚${jn.name} · ${n > 0 ? `${n} 条路` : '未连路'}${movable ? ' · 拖动移动' : ''} · 右键删除`, { direction: 'right', offset: [10, 0] });
+            m.on('click', (e: L.LeafletMouseEvent) => {
+                L.DomEvent.stopPropagation(e);
+                const ep = findEndpoint(jn.id);
+                if (ep) this.pickEndpoint(ep);
+            });
+            m.on('contextmenu', (e: L.LeafletMouseEvent) => {
+                L.DomEvent.stopPropagation(e);
+                this.deleteJunction(jn.id);
+            });
+            m.on('dragend', () => {
+                const pos = m.getLatLng();
+                this.handleJunctionDragEnd(jn.id, pos.lat, pos.lng);
+            });
+            group.addLayer(m);
+        }
+        group.addTo(this.map);
+        this.jnLayer = group;
+    }
+
     /** 若开启白线吸附且距 NE 陆路白线 ≤35km，则落到最近白线节点上 */
     private snapPointToWhiteLine(rawLat: number, rawLng: number): { lat: number; lng: number; snapped: boolean } {
         let lat = rawLat;
@@ -1141,12 +1293,13 @@ export class VectorRoadEditor implements IEditor {
     private panelMinimized: boolean = false;
     /** Row 引用, 用于 togglePanelMinimized */
     private panelRows!: { row1: HTMLDivElement; row2: HTMLDivElement };
+    /** 定高按钮区（陆路两行 + 海路宿主），最小化时整块收起 */
+    private panelBody: HTMLDivElement | null = null;
 
     private togglePanelMinimized(): void {
         this.panelMinimized = !this.panelMinimized;
         const newDisplay = this.panelMinimized ? 'none' : 'flex';
-        if (this.panelRows?.row1) this.panelRows.row1.style.display = newDisplay;
-        if (this.panelRows?.row2) this.panelRows.row2.style.display = newDisplay;
+        if (this.panelBody) this.panelBody.style.display = newDisplay;
         if (this.reportArea) this.reportArea.style.display = this.panelMinimized ? 'none' : (this.reportArea.innerHTML ? 'block' : 'none');
         // 同步缩窄面板宽度 (最小化时变窄, 让出地图)
         if (this.panel) {
@@ -1181,8 +1334,9 @@ export class VectorRoadEditor implements IEditor {
             // 在状态栏右侧显示"展开报告"按钮
             this.showReportToggleBtn();
         });
-        // 已有 toggle 按钮就移除 (因为现在 reportArea 已经显示)
-        document.getElementById('report-toggle-btn')?.remove();
+        // 报告已展开 → 收起「展开报告」按钮（只隐藏，位置保留）
+        const tgl = document.getElementById('report-toggle-btn');
+        if (tgl) tgl.style.visibility = 'hidden';
         // 给 "👁 看路" 按钮绑事件: 选中道路 + 定位
         this.reportArea.querySelectorAll('.overlap-locate').forEach(btn => {
             btn.addEventListener('click', (e) => {
@@ -1200,10 +1354,12 @@ export class VectorRoadEditor implements IEditor {
      * 点击后 reportArea 重新显示, 不丢内容
      */
     private showReportToggleBtn(): void {
-        // 已有则不重复
-        if (document.getElementById('report-toggle-btn')) return;
-        const minBtn = document.getElementById('editor-min-btn'); // panel 的最小化按钮
-        if (!minBtn || !minBtn.parentElement) return;
+        const btn = document.getElementById('report-toggle-btn');
+        if (btn) btn.style.visibility = 'visible';
+    }
+
+    /** row0 里常驻的「📋 展开报告」按钮：默认隐藏但占位 */
+    private createReportToggleBtn(): HTMLButtonElement {
         const btn = document.createElement('button');
         btn.id = 'report-toggle-btn';
         btn.textContent = '📋 展开报告';
@@ -1213,16 +1369,15 @@ export class VectorRoadEditor implements IEditor {
             border-radius: 8px; padding: 4px 14px;
             cursor: pointer; font-size: 13px; font-weight: bold;
             flex-shrink: 0; margin-right: 8px;
-            transition: filter 0.2s;
+            transition: filter 0.2s; visibility: hidden;
         `;
         btn.addEventListener('mouseenter', () => btn.style.filter = 'brightness(1.3)');
         btn.addEventListener('mouseleave', () => btn.style.filter = 'brightness(1)');
         btn.addEventListener('click', () => {
             if (this.reportArea) this.reportArea.style.display = 'block';
-            btn.remove(); // 展开后该按钮消失
+            btn.style.visibility = 'hidden';
         });
-        // 插在 minBtn 之前 (左侧)
-        minBtn.parentElement.insertBefore(btn, minBtn);
+        return btn;
     }
 
     private createButton(text: string, bg: string, onClick: () => void): HTMLButtonElement {
@@ -7188,6 +7343,19 @@ export class VectorRoadEditor implements IEditor {
 
         ts += `    ]\n`;
         ts += `};\n`;
+
+        // 道路交叉点（每个占一行：服务端按城删路的状态机只认单独一行的 `{`，单行写法不会被误删）
+        ts += `\n/**\n`;
+        ts += ` * 道路交叉点（\`jn_*\`）—— 路口上的连接点，不是据点：没有兵、不能攻占、AI 不当目标。\n`;
+        ts += ` * 道路的 startConnection / endConnection 写 \`jn_*\` 就接在这里；路网里是 type 'junction' 节点。\n`;
+        ts += ` * 在陆路编辑器里点「✚ 交叉点」添加，点 💾 保存时与道路一起写回本文件。\n`;
+        ts += ` */\n`;
+        ts += `export interface RoadJunction {\n    id: string;\n    name: string;\n    lat: number;\n    lng: number;\n}\n\n`;
+        ts += `export const ROAD_JUNCTIONS: RoadJunction[] = [\n`;
+        for (const j of ROAD_JUNCTIONS) {
+            ts += `    { id: "${j.id}", name: "${j.name}", lat: ${j.lat}, lng: ${j.lng} },\n`;
+        }
+        ts += `];\n`;
         return ts;
     }
 

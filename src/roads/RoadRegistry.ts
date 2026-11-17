@@ -17,7 +17,7 @@ import {
     unwrapLongitudePath,
 } from '../utils/GeoLongitude';
 import { ROAD_TERRAIN_COST } from '../data/RoadTerrainCost';
-import { VECTOR_ROAD_DATA, VectorRoadFeature } from '../data/VectorRoadData';
+import { VECTOR_ROAD_DATA, VectorRoadFeature, ROAD_JUNCTIONS } from '../data/VectorRoadData';
 import { SEA_ROUTE_DATA } from '../data/VectorSeaRouteData';
 import { smoothRoad } from '../utils/GeometryUtils';
 import { GridSystem } from '../systems/GridSystem';
@@ -172,6 +172,11 @@ export class RoadRegistry {
             const merged = battlefieldMergedCityId(bf.id);
             if (merged) { this.nodeAlias.set(bf.id, merged); continue; }
             if (!this.nodes.has(bf.id)) this.addNode({ id: bf.id, lat: bf.lat, lng: bf.lng, type: 'junction' });
+        }
+
+        // 1c. 道路交叉点（`jn_*`，陆路编辑器「✚ 交叉点」添加）：同样是 type 'junction'，只作路口
+        for (const jn of ROAD_JUNCTIONS) {
+            if (!this.nodes.has(jn.id)) this.addNode({ id: jn.id, lat: jn.lat, lng: jn.lng, type: 'junction' });
         }
 
         // 2. 加载矢量道路为图边
@@ -1304,6 +1309,22 @@ export class RoadRegistry {
         if (!node) return;
         node.lat = lat;
         node.lng = lng;
+        this.cityGrid = null;
+        this.clearDistanceCache();
+    }
+
+    /** 道路编辑器新加交叉点（`jn_*`）后注册进内存图，之后画到它的路才能成边 */
+    public addJunctionNode(id: string, lat: number, lng: number): void {
+        if (this.nodes.has(id)) { this.updateNodePosition(id, lat, lng); return; }
+        this.addNode({ id, lat, lng, type: 'junction' });
+        this.clearDistanceCache();
+    }
+
+    /** 道路编辑器删掉交叉点：调用方须先确认已没有路连着它 */
+    public removeJunctionNode(id: string): void {
+        if (this.nodes.get(id)?.type !== 'junction') return;
+        this.nodes.delete(id);
+        this.adjacencyList.delete(id);
         this.cityGrid = null;
         this.clearDistanceCache();
     }
