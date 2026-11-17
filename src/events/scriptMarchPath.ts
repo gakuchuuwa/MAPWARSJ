@@ -414,6 +414,18 @@ function isPortNode(id: string): boolean {
     return (roadRegistry.getAdjacencyList().get(id) ?? []).some((e) => e.isSea);
 }
 
+/** 海路段出发点不是港时，就近上船的最大距离 */
+export const EMBARK_MAX_KM = 150;
+
+function straightKm(a: P, b: P): number {
+    return Math.hypot((a.lat - b.lat) * 111, (a.lng - b.lng) * 111 * Math.cos((a.lat * Math.PI) / 180));
+}
+
+function nearestPortId(p: P): string | undefined {
+    const cand = roadRegistry.getNearestRoadNodes(p.lat, p.lng, 40, EMBARK_MAX_KM / 111);
+    return cand.find((c) => isPortNode(c.id))?.id;
+}
+
 /**
  * 🔴 [2026-11-17 主人「军团在历史剧本中走真实的行军道路」] 按 GG 史实核校的走法拼一段路：from → to。
  *   海：先走到第一个停靠港（若 from 不是港），港与港之间**只走海路**（findSeaOnlyPath），末港再走到 to（若 to 不是港）；
@@ -427,6 +439,8 @@ export function buildChronicleLeg(from: P, to: P, leg: ChronicleLeg): Array<P & 
     const push = (id: string | undefined) => { if (id && chain[chain.length - 1] !== id) chain.push(id); };
     const want = leg.mode === 'sea';
     if (fromId && (!want || isPortNode(fromId))) push(fromId);
+    // 海路段的出发点不是港（如阿达纳离海约 50km）：到 EMBARK_MAX_KM 内最近的港上船，全程走海路，不横穿陆地去远处第一个停靠港
+    else if (want) push(nearestPortId(from));
     for (const h of leg.hops) push(h.id);
     if (toId && (!want || isPortNode(toId))) push(toId);
     if (chain.length === 0) return null;
@@ -442,7 +456,13 @@ export function buildChronicleLeg(from: P, to: P, leg: ChronicleLeg): Array<P & 
     else out.push({ lat: from.lat, lng: from.lng });
     for (let i = 1; i < chain.length; i++) {
         const a = chain[i - 1], b = chain[i];
-        const r = want ? roadRegistry.findSeaOnlyPath(a, b) : roadRegistry.findLandOnlyPath(a, b);
+        let r = want ? roadRegistry.findSeaOnlyPath(a, b) : roadRegistry.findLandOnlyPath(a, b);
+        // 海路段两港之间路网没有直连海路（多因两城已有陆路、按「陆海不重复」不连海路，如科林斯—帕特雷），
+        // 只走海路要绕整个半岛（982km 对 108km）：有直连陆路就下船走这条陆路，不绕
+        if (want && r && r.totalDistance > 1.6 * straightKm(pos(a), pos(b)) + 30) {
+            const land = roadRegistry.findDirectEdgePath(a, b, false);
+            if (land && land.totalDistance < r.totalDistance) r = land;
+        }
         append(r ? roadRegistry.pathToLatLngs(r) : null, pos(a), pos(b));
     }
     const last = chain[chain.length - 1];
