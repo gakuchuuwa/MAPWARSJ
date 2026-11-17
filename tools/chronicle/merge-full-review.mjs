@@ -8,6 +8,7 @@
  * 之后：npx tsx --import ./tools/sim-preload.mjs tools/chronicle/import-mainline.mts
  */
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { loadDeliveries, resolved } from './check-gg-full-review.mjs';
 const DRY = process.argv.includes('--dry');
 const R = 'C:/MAPWARSJ/剧本模式/';
@@ -62,7 +63,11 @@ const write = (file, raw, obj, indent) => {
     // 剧本模式/ 在云盘同步目录里，云盘客户端偶尔让 Node 直接写失败（UNKNOWN -4094）：改为写临时文件再覆盖
     const tmp = `${process.env.TEMP ?? '.'}/merge-full-review-${Date.now()}.json`;
     fs.writeFileSync(tmp, text, 'utf8');
-    fs.copyFileSync(tmp, file);
+    try { fs.copyFileSync(tmp, file); }
+    catch {
+      // 云盘刚同步过的文件，Node 有时连复制也被拒（UNKNOWN -4094），Python 写同一个文件不受影响
+      execFileSync('py', ['-c', 'import shutil,sys; shutil.copyfile(sys.argv[1], sys.argv[2])', tmp, file]);
+    }
     fs.unlinkSync(tmp);
     console.log(`（直接写失败：${err.code}，已改用临时文件覆盖）`);
   }

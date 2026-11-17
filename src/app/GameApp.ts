@@ -981,6 +981,11 @@ export class GameApp {
         // 🔴 [2026-10-20 主人令「据点和势力没有关系了」「真实的历史不应该是B吗」] 历史模式据点归当年在场武将的势力
         //    （开局、跨年、切模式与时代名同一批时机；先定归属再算名字）
         syncCentenarianGeneralOwners(this.cityManager, mode === 'centenarian');
+        // 🔴 [2026-11-18 主人「阿契美尼德扩张，所到之处都占领了据点，怎么没人打就变成无人的了」]
+        //    编年史推演中，历年归属表＋战事改写优先于「按在场武将」：原先只在开局/跳年/切模式套用，跨年时被上一行盖掉
+        if (mode === 'centenarian' && isChronicleActive() && this.timeSystem) {
+            this.applyChronicleCityOwnership(this.timeSystem.getYear());
+        }
         // 🔴 [2026-10-23 主人「据点每局归哪个势力不要固定，请随机。但要保证每个势力都有据点」] 切进乱斗那一刻抽一次
         syncMeleeRandomOwners(this.cityManager, mode === 'melee');
         const year = mode === 'centenarian' ? (this.timeSystem?.getYear() ?? null) : null;

@@ -1596,12 +1596,13 @@ export class Scene13GroundLayerGL {
     const tid = this.data?.terrain?.[cellIdx];
     const tName = String(DE_TERRAIN_MANIFEST[tid]?.name ?? '');
 
-    // 1. 水体判定（🔴 2026-10-29 主人令「水域20%」：战术模式无深水，水体均为浅水 ×0.8）
+    // 1. 水体判定（战术模式无深水，水体均为浅水）
+    //    🔴 [2026-11-18 主人令「减 40%」] 原 10-29「水域20%」×0.8 看不出来 → ×0.6
     if (wVal >= 0.45) {
-      return 0.8;
+      return 0.6;
     }
 
-    // 2. 陆上沼泽 / 泥潭（水域/沼泽统一减20% → ×0.8）
+    // 2. 陆上沼泽 / 泥潭（仍按 10-29 减20% → ×0.8；11-18 只改了水面）
     if (rawSpd === 60 || /swamp|marsh|bog|quagmire|shallows|mud/i.test(tName)) {
       return 0.8;
     }

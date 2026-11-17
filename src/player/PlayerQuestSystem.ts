@@ -57,7 +57,7 @@ import { cancelChronicleOpening, consumeChronicleOpeningPrologue, isChronicleOpe
 import { toChineseNumeral, type ChronicleMainlineEvent } from '../data/chronicle/ChronicleTypes';
 import { getFirstBattleStrategicParagraphs } from '../data/GeneralFirstBattleStrategicBackgrounds';
 import { ClassicBattleBriefingRunner } from './ClassicBattleBriefingRunner';
-import { isFactionIdle } from '../data/eraFactionDisplay';
+import { isFactionWithoutOnStageGeneral } from '../data/eraFactionDisplay';
 import { marchTimeRecorder } from '../debug/MarchTimeRecorder';
 
 /** 编年史随行军团「途经据点」判定半径（度，约 9 km；与环游经过据点同口径） */
@@ -3414,7 +3414,7 @@ export class PlayerQuestSystem {
         for (const c of this.deps.cityManager.getCities()) {
             if (!c.factionId || c.factionId === mine || c.id === skip || c.id === fbState.targetCityId) continue;
             if (getEuclideanDistance(pos, { lat: c.latitude, lng: c.longitude }) > ROUTE_CLAIM_RADIUS_DEG) continue;
-            if (!isFactionIdle(c.factionId)) continue;
+            if (!isFactionWithoutOnStageGeneral(c.factionId)) continue;
             setChronicleCityOwner(c.id, mine);
             this.deps.cityManager.updateCity(c.id, { factionId: mine }, { skipCaptureLog: true });
             gameLog('expedition', `[编年史] ${host.name} 途经【${c.name}】→ 归 ${q.factionName}`);

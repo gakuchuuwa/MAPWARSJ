@@ -620,6 +620,9 @@ export class NavalWarLayer {
         this.decided = false;
         this.fx = [];
         this.skillVfx = [];
+        this.shipSkillTags.clear();
+        this.skillSeqCounter = 0;
+        for (const sd of ["attacker", "defender"] as const) this.sideSkillSeq[sd] = { gongzhan: 0, shengzhan: 0, hunzhan: 0, paid: {} };
         this.focus = null;
         this.wallT = 0;
         this.sfxAt = {};
@@ -713,6 +716,9 @@ export class NavalWarLayer {
         this.sim = null;
         this.fx = [];
         this.skillVfx = [];
+        this.shipSkillTags.clear();
+        this.skillSeqCounter = 0;
+        for (const sd of ["attacker", "defender"] as const) this.sideSkillSeq[sd] = { gongzhan: 0, shengzhan: 0, hunzhan: 0, paid: {} };
         this.subtitleQueue = [];
         navalHiddenUnitIds.clear();
         document.body.classList.remove('naval-war-active');

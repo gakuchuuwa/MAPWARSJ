@@ -23,6 +23,7 @@
  */
 import { CITIES_V2 } from './cities_v2';
 import { FACTIONS } from './factions';
+import { FACTION_SPAN } from './FactionLifeYears';
 import { FACTION_GENERALS, type FactionGeneral } from './FactionGenerals';
 import { getGameMode, isGeneralOnStage } from './generalOnStage';
 import {
@@ -217,6 +218,8 @@ let overrides = new Map<string, EraNameDef>();
 
 /** 历史模式当前无在场武将的势力集合（全量 `FACTIONS` + `'panshu'`，与 `overrides` 解耦以防无首城势力漏判） */
 let idleFactions = new Set<string>();
+/** 历史模式当前不挂势力色的势力：史实上还没成立或已经灭亡（FACTION_SPAN）；没有存续年份的势力按无在场武将判 */
+let displayIdleFactions = new Set<string>();
 
 /** 历史模式当前时代（`refreshEraFactionDisplays` 写入；null = 未启用 / 非历史模式），供据点级时代名用 */
 let activeEra: DefenseEraAge | null = null;
@@ -225,7 +228,17 @@ let activeEra: DefenseEraAge | null = null;
  * 🔴 [2026-11-13 主人令「当然要显示势力本名，一切按历史」] 该势力此刻在历史模式里有没有在场武将（无 → true）。
  * 只用于「无在场武将不挂势力色、旗面用文化符号」的判断；势力名一律显示本名，不再用时代泛称顶替。
  */
+/**
+ * 🔴 [2026-11-18 主人「阿契美尼德肯定是有武将的，势力也没有灭亡，怎么能改为无色呢」「就算没有武将，势力不是有灭亡时间吗」]
+ * 历史模式该势力此刻**不挂势力色**（旗面用文化符号）：只在史实上还没成立或已灭亡时（FACTION_SPAN）；
+ * 存续期内不管有没有在场武将都照常挂色。没登记存续年份的势力（叛军 panshu 等）仍按「无在场武将」判。
+ */
 export function isFactionIdle(factionId: string | null | undefined): boolean {
+    return !!factionId && getGameMode() === 'centenarian' && displayIdleFactions.has(factionId);
+}
+
+/** 该势力此刻在历史模式里有没有在场武将（无 → true）。编年史军团路过改旗按它判（11-17「军团路过只改没有武将的旗帜」） */
+export function isFactionWithoutOnStageGeneral(factionId: string | null | undefined): boolean {
     return !!factionId && getGameMode() === 'centenarian' && idleFactions.has(factionId);
 }
 
@@ -301,7 +314,24 @@ export function refreshEraFactionDisplays(year: number | null): string[] {
             nextIdle.add('panshu');
         }
     }
+    const nextDisplayIdle = new Set<string>();
+    if (era && year != null) {
+        for (const factionId of nextIdle) {
+            const span = FACTION_SPAN[factionId];
+            if (!span || year < span.start || year > span.end) nextDisplayIdle.add(factionId);
+        }
+        for (const faction of FACTIONS) {
+            const span = FACTION_SPAN[faction.id];
+            if (span && (year < span.start || year > span.end)) nextDisplayIdle.add(faction.id);
+        }
+    }
     const changed = new Set<string>();
+    for (const factionId of nextDisplayIdle) {
+        if (!displayIdleFactions.has(factionId)) changed.add(factionId);
+    }
+    for (const factionId of displayIdleFactions) {
+        if (!nextDisplayIdle.has(factionId)) changed.add(factionId);
+    }
     for (const [factionId, entry] of next) {
         const prev = overrides.get(factionId);
         if (eraChanged || !prev || prev.name !== entry.name || (prev.flagText ?? null) !== (entry.flagText ?? null)) {
@@ -319,5 +349,6 @@ export function refreshEraFactionDisplays(year: number | null): string[] {
     }
     overrides = next;
     idleFactions = nextIdle;
+    displayIdleFactions = nextDisplayIdle;
     return Array.from(changed);
 }

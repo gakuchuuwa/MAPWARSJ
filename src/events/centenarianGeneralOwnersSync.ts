@@ -8,9 +8,7 @@
  * · 开局（或切进历史模式）：还是原主、没被打下过的城，直接归在场武将的势力（前 250 年长安 → 秦）。
  * · 跨年：本地「当家武将」换了人（有人登场）→ 城回到他的势力，不管此前被谁占着；
  *   当家武将没换 → 占领照旧有效（打下来的城不会每年被改回去）。
- * · 🔴 [2026-10-20 主人令「据点平时归泛称，例如长安没有在世武将，就是汉」]
- *   本地武将全部退场 → 城若还在他手里，回到据点原主（原主没有在场武将 → 显示时代泛称，见 eraFactionDisplay）；
- *   城已被别家打下 → 不动。
+ * · 本地武将全部退场 → 归属不动（🔴 2026-11-18 主人令「没有人打，据点就变成无人的了？」，取代 10-20「回到据点原主」）。
  * · 离开历史模式：仍挂着本模块所给势力的城还原成乱斗原主。
  * · 不走占城流程（`skipCaptureLog`）：不播报、不冒烟、不记陷落年份（与剧本史实归属同口径）。
  */
@@ -87,12 +85,9 @@ export function syncCentenarianGeneralOwners(cityManager: CityManager, centenari
         const prev = lastLead.get(city.id);
         lastLead.set(city.id, lead);
         if (!lead) {
-            // 当家武将退场、城还在他手里 → 回原主（泛称）
-            const melee = MELEE_OWNER.get(city.id);
-            if (prev && melee && city.factionId === prev.factionId && city.factionId !== melee) {
-                cityManager.updateCity(city.id, { factionId: melee }, { skipCaptureLog: true });
-                applied.delete(city.id);
-            }
+            // 🔴 [2026-11-18 主人「我军团所到之处都占领了据点，怎么也没有人打，据点就变成无人的了？」]
+            //    取代 10-20「当家武将退场、城还在他手里 → 回原主」：没人来打就不换主，城留在现主手里
+            //    （现主若无在场武将，旗面按 isFactionIdle 不挂势力色，归属不动）。
             continue;
         }
         if (city.factionId === lead.factionId) continue;

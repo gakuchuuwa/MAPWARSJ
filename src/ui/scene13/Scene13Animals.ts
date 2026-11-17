@@ -207,6 +207,9 @@ function pickSideEscapeDir(
     return best;
 }
 
+/** 商贸实体里的船（停泊在水面的那几种），见人不跑 */
+const TRADE_BOAT_RE = /^TRADE:(CANOE|JUNK|MERCHANT_SHIP|TRADE_COG|TRANSPORT_SHIP)(?![A-Z_])/;
+
 /**
  * 动物生态更新（2026-10-13 按 DE 数据驱动）：
  *  · 所有陆地动物见到人就朝锁定的反方向奔逃脱离，停下后原地吃草/小幅踱步；
@@ -319,7 +322,10 @@ export function stepTacticalAnimals(
             }
         }
 
-        const canMove = de.acts.includes('walk');
+        // 🔴 [2026-11-18 主人「有一个船见到人就往陆地上跑了…改为船不用跑，原地呆着就行」]
+        //    商贸船（独木舟/戎克/商船/柯克/运输船）与牛车共用逃跑逻辑，但它的禁行判定是陆地口径、会把船往岸上推 → 船不受惊、原地停泊
+        const isTradeBoat = isTrade && TRADE_BOAT_RE.test(an.species);
+        const canMove = !isTradeBoat && de.acts.includes('walk');
         const prevX = an.x, prevY = an.y;
         let mx = 0, my = 0, spd = 0, fleeing = false;
         let want: AnimalAction = 'idle';

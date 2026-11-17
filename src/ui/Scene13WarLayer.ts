@@ -8775,7 +8775,7 @@ export class Scene13WarLayer {
 
 
 
-    /** 细分地形行军速度系数（2026-10-29 主人定案）：水体减20%（×0.8）、树林减30%（×0.7）、平地 ×1.0 */
+    /** 细分地形行军速度系数（2026-10-29 主人定案；11-18 水体改减40%）：水体 ×0.6、沼泽 ×0.8、树林减30%（×0.7）、平地 ×1.0 */
 
     private terrainSpeedAt(screenX: number, screenY: number): number {
 
@@ -8785,7 +8785,7 @@ export class Scene13WarLayer {
 
         }
 
-        return this.isWaterAt(screenX, screenY) ? 0.8 : 1.0;
+        return this.isWaterAt(screenX, screenY) ? 0.6 : 1.0;   // 2026-11-18 主人令水面减 40%
 
     }
 
