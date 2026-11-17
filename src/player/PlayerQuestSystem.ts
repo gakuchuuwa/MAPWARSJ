@@ -931,10 +931,7 @@ export class PlayerQuestSystem {
                 const ev = currentChronicleEvent();
                 if (ev && ev.kind === 'battle' && ev.leadGeneralId === generalId) {
                     if (ev.battle) {
-                        if (ev.battle.chronicleCity) {
-                            setChronicleCityOwner(ev.battle.chronicleCity.cityId, ev.battle.chronicleCity.after);
-                            this.deps.cityManager.updateCity(ev.battle.chronicleCity.cityId, { factionId: ev.battle.chronicleCity.after }, { skipCaptureLog: true });
-                        }
+                        this.applyChronicleCitiesAfter(ev.battle);
                         markFirstBattleCompleted(ev.leadGeneralId);
                         markClassicBattleCompleted(ev.battle);
                     }
@@ -3421,6 +3418,18 @@ export class PlayerQuestSystem {
         }
     }
 
+    /** 编年史之战收场：被攻打的城、以及史载随这一战易手的其他据点，按史载结果归属（胜负、告辞都走这里） */
+    private applyChronicleCitiesAfter(fb: GeneralFirstBattle): void {
+        const list = [
+            ...(fb.chronicleCity ? [{ cityId: fb.chronicleCity.cityId, after: fb.chronicleCity.after }] : []),
+            ...(fb.chronicleCitiesAfter ?? []),
+        ];
+        for (const c of list) {
+            setChronicleCityOwner(c.cityId, c.after);
+            this.deps.cityManager.updateCity(c.cityId, { factionId: c.after }, { skipCaptureLog: true });
+        }
+    }
+
     /** 一场编年史之战收场（胜负都走这里）：被攻打的城按史载结果归属，再推进主线 */
     private chronicleAfterBattle(
         q: PlayerQuest,
@@ -3430,11 +3439,8 @@ export class PlayerQuestSystem {
         wasFollowing?: boolean,
     ): void {
         this.awaitingPlayerLegionId = null;
-        const city = getClassicBattleById(battleId)?.chronicleCity;
-        if (city) {
-            setChronicleCityOwner(city.cityId, city.after);
-            this.deps.cityManager.updateCity(city.cityId, { factionId: city.after }, { skipCaptureLog: true });
-        }
+        const fb = getClassicBattleById(battleId);
+        if (fb) this.applyChronicleCitiesAfter(fb);
         const validHost = host && !host.isDestroyed ? host : null;
         const lastPos = validHost
             ? { ...validHost.getPosition() }

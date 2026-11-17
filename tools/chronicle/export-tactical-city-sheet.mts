@@ -3,16 +3,17 @@
  * 主人原话：「让GG收集历史资料，把战术播报也优化下，战术播报主要描述战争经过」
  *          「两份资料请一起收集，改写战术播报，是战术内容，不是战略内容。还有战后据点获得的资料。」
  * 每场带：现有两段播报、现有战后据点易手、战场 80km 内的游戏据点（含按主线推算的战前归属）。
- * 跑法：npx tsx --import ./tools/sim-preload.mjs tools/chronicle/export-tactical-city-sheet.mts <幕> <起章> <止章> <输出文件>
+ * 跑法：npx tsx --import ./tools/sim-preload.mjs tools/chronicle/export-tactical-city-sheet.mts <幕> <起章> <止章> <输出文件> [--split <单场文件夹>]
  */
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { CHRONICLE_MAINLINE } from '../../src/data/chronicle/ChronicleMainline.generated';
 import { FACTION_GENERALS } from '../../src/data/FactionGenerals';
 import { BATTLEFIELD_CHARACTERS } from '../../src/data/BattlefieldCharacters';
 import { FACTIONS } from '../../src/data/factions';
 import { CITIES_V2 } from '../../src/data/cities_v2';
+import { CHRONICLE_CITY_OWNERSHIP } from '../../src/data/chronicle/ChronicleCityOwnership';
 
-const [actArg, fromArg, toArg, out] = process.argv.slice(2);
+const [actArg, fromArg, toArg, out] = process.argv.slice(2).filter((a, i, all) => a !== '--split' && all[i - 1] !== '--split');
 if (!out) { console.error('用法：<幕> <起章> <止章> <输出文件>'); process.exit(1); }
 const ACT = Number(actArg), FROM = Number(fromArg), TO = Number(toArg);
 const RADIUS_KM = 80;
@@ -32,7 +33,15 @@ const km = (a: number, b: number, c: number, d: number) => {
     return 2 * R * Math.asin(Math.sqrt(x));
 };
 
-const owner = new Map<string, string>(); // 按主线推算的当前归属（只记被主线改过的）
+// 战前归属＝游戏历史模式实际用的口径（ChronicleDirector.chronicleOwnershipAt）：历年归属表 ＋ 主线战事改写（改写年份不早于表项才生效）
+const owner = new Map<string, { f: string; year: number }>();
+const ownerAt = (cityId: string, year: number, fallback: string): string => {
+    let hit: readonly [number, string] | undefined;
+    for (const row of CHRONICLE_CITY_OWNERSHIP[cityId] ?? []) if (row[0] <= year) hit = row;
+    const o = owner.get(cityId);
+    if (o && (!hit || o.year >= hit[0])) return o.f;
+    return hit ? hit[1] : fallback;
+};
 const rows: unknown[] = [];
 for (const ev of CHRONICLE_MAINLINE) {
     const b = ev.battle!;
@@ -46,7 +55,7 @@ for (const ev of CHRONICLE_MAINLINE) {
             .filter((x) => x.d <= RADIUS_KM)
             .sort((x, y) => x.d - y.d)
             .slice(0, 12)
-            .map(({ c, d }) => ({ cityId: c.id, 名称: c.name, 距战场km: Math.round(d), 战前归属: facLabel(owner.get(c.id) ?? c.factionId) }));
+            .map(({ c, d }) => ({ cityId: c.id, 名称: c.name, 距战场km: Math.round(d), 战前归属: facLabel(ownerAt(c.id, ev.year, c.factionId)) }));
         rows.push({
             eventId: ev.id,
             章: `第${ev.chapter!.no}章 ${ev.chapter!.title}`,
@@ -67,10 +76,21 @@ for (const ev of CHRONICLE_MAINLINE) {
             战场附近据点: near,
         });
     }
-    if (b.chronicleCity) owner.set(b.chronicleCity.cityId, b.chronicleCity.after);
+    for (const c of [...(b.chronicleCity ? [b.chronicleCity] : []), ...(b.chronicleCitiesAfter ?? [])]) owner.set(c.cityId, { f: c.after, year: ev.year });
+}
+// --split <文件夹>：另外每场单独写一个小文件（AA 一次读整份会被截断，2026-11-18）
+const splitIdx = process.argv.indexOf('--split');
+if (splitIdx > 0) {
+    const dir = process.argv[splitIdx + 1];
+    mkdirSync(dir, { recursive: true });
+    rows.forEach((r: any, i) => {
+        const safe = String(r.title).replace(/[\\/:*?"<>|\s]/g, '');
+        writeFileSync(`${dir}/${String(i + 1).padStart(2, '0')}_${r.eventId}_${safe}.json`, JSON.stringify(r, null, 2) + '\n', 'utf8');
+    });
+    console.log(`拆出 ${rows.length} 个单场文件 → ${dir}`);
 }
 writeFileSync(out, JSON.stringify({
-    说明: `第${ACT}幕第${FROM}至${TO}章，共 ${rows.length} 场。战场附近据点＝战场 ${RADIUS_KM}km 内的游戏据点（最多 12 个），战前归属按主线前面各场推算。`,
+    说明: `第${ACT}幕第${FROM}至${TO}章，共 ${rows.length} 场。战场附近据点＝战场 ${RADIUS_KM}km 内的游戏据点（最多 12 个），战前归属＝游戏历史模式里这一年实际显示的归属（据点历年归属表＋主线前面各场的战后易手）。`,
     total: rows.length,
     events: rows,
 }, null, 2) + '\n', 'utf8');

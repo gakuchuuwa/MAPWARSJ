@@ -5,7 +5,7 @@
  * 校验失败（事件 / 武将 / 势力不存在）直接退出，不写文件。
  */
 import { CHRONICLE_ROUTE_LEGS as ROUTE_LEGS } from '../../src/data/chronicle/ChronicleRouteLegs.generated';
-import { readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { CHRONICLE_SCRIPT } from '../../src/data/chronicle/ChronicleDirectorScript';
 import type { ChronicleMainlineEvent } from '../../src/data/chronicle/ChronicleTypes';
 import { FACTION_GENERALS } from '../../src/data/FactionGenerals';
@@ -80,6 +80,14 @@ for (const c of split.chapters) {
 }
 const orderedScript = split.order.map((id) => scriptById.get(id)).filter((s): s is NonNullable<typeof s> => !!s);
 
+// 🔴 [2026-11-18] 战后据点修正（GG/AA 史料核查 → CC 定案）：after＝改原有被攻城的战后归属；extra＝战后另外易手的据点
+type CityFix = { after?: string; extra?: { cityId: string; after: string }[] };
+const cityFixes = new Map<string, CityFix>();
+for (const f of readdirSync('tools/chronicle').filter((n) => /^fix-gg-tactical-city-\d+\.json$/.test(n)).sort()) {
+    const j = JSON.parse(readFileSync(`tools/chronicle/${f}`, 'utf-8')) as { city?: Record<string, CityFix> };
+    for (const [id, fx] of Object.entries(j.city ?? {})) cityFixes.set(id, fx);
+}
+
 const out: ChronicleMainlineEvent[] = [];
 for (const s of orderedScript) {
     const e = events.get(s.eventId);
@@ -122,8 +130,13 @@ for (const s of orderedScript) {
         if (!s.winner) errors.push(`${s.eventId} 缺史载胜方`);
         if (e['胜方阵营'] && s.winner && e['胜方阵营'] !== s.winner) errors.push(`${s.eventId} 胜方阵营不一致：脚本=${s.winner} vs json=${e['胜方阵营']}`);
         if (isSiege && !s.city) errors.push(`${s.eventId} 攻城战缺被攻据点`);
-        for (const c of [s.city?.cityId]) if (c && !cityIds.has(c)) errors.push(`${s.eventId} 据点 ${c} 不在库`);
-        for (const f of [s.city?.before, s.city?.after]) if (f && !factionName.has(f)) errors.push(`${s.eventId} 归属势力 ${f} 不在库`);
+        const fx = cityFixes.get(s.eventId);
+        if (fx?.after && !s.city) errors.push(`${s.eventId} 战后据点修正改 after，但这一场没有被攻城`);
+        const city = s.city && fx?.after ? { ...s.city, after: fx.after } : s.city;
+        const extra = fx?.extra ?? [];
+        for (const c of [city?.cityId, ...extra.map((x) => x.cityId)]) if (c && !cityIds.has(c)) errors.push(`${s.eventId} 据点 ${c} 不在库`);
+        for (const f of [city?.before, city?.after, ...extra.map((x) => x.after)]) if (f && !factionName.has(f)) errors.push(`${s.eventId} 归属势力 ${f} 不在库`);
+        if (city && extra.some((x) => x.cityId === city.cityId)) errors.push(`${s.eventId} 另外易手的据点和被攻城重复`);
         // 🔴 [2026-11-18 主人定] 兵力：每方封顶 2 万、保底 1000；胜方比败方多 → 各按史实；胜方不比败方多（以少胜多）→ 双方都取败方兵力
         const clampTroops = (n: number) => Math.min(TROOPS, Math.max(1000, Math.round(n)));
         const winnerTroopsRaw = s.troops ?? TROOPS;
@@ -145,8 +158,9 @@ for (const s of orderedScript) {
             battleType: isSiege ? 'siege' : 'field',
             role: s.role ?? 'attacker',
             targetName: e['战场地点'],
-            ...(isSiege && s.city ? { targetCityId: s.city.cityId } : {}),
-            ...(s.city ? { chronicleCity: s.city } : {}),
+            ...(isSiege && city ? { targetCityId: city.cityId } : {}),
+            ...(city ? { chronicleCity: city } : {}),
+            ...(extra.length ? { chronicleCitiesAfter: extra } : {}),
             // 就地守城不行军：守方守城时途经点一律不写
             // 🔴 [2026-11-17] GG 分段核校过的场次：途经点与每段走法（陆/海、停靠港）以核校为准（tools/chronicle/import-route-legs.mts）
             ...(!defendsCity && ROUTE_LEGS[s.eventId]
