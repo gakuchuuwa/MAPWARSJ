@@ -81,7 +81,7 @@ for (const c of split.chapters) {
 const orderedScript = split.order.map((id) => scriptById.get(id)).filter((s): s is NonNullable<typeof s> => !!s);
 
 // 🔴 [2026-11-18] 战后据点修正（GG/AA 史料核查 → CC 定案）：after＝改原有被攻城的战后归属；extra＝战后另外易手的据点
-type CityFix = { before?: string; after?: string; extra?: { cityId: string; after: string }[] };
+type CityFix = { cityId?: string; before?: string; after?: string; extra?: { cityId: string; after: string }[] };
 const cityFixes = new Map<string, CityFix>();
 for (const f of readdirSync('tools/chronicle').filter((n) => /^fix-gg-tactical-city-\d+[a-z]?\.json$/.test(n)).sort()) {
     const j = JSON.parse(readFileSync(`tools/chronicle/${f}`, 'utf-8')) as { city?: Record<string, CityFix> };
@@ -115,9 +115,15 @@ for (const s of orderedScript) {
         // 按史：战斗类型照 json 原文（攻城战／守城战／标有据点的关隘战按攻城管线走），攻城战必须写明被攻的城
         // 守方援军（relief）：自城外赶来，在城下与围城之敌野战（按野战开拔行军），被围城的归属仍照 city 记
         const isSiege = !s.relief && (e['战斗类型'] === '攻城战' || e['战斗类型'] === '守城战' || (e['战斗类型'] === '关隘战' && Boolean(s.city)));
+        // 🔴 [2026-11-18] 战后据点修正（GG 史料核查 → CC 定案）：cityId＝换成离战场更近的据点；before/after＝改开战前/战后归属；extra＝战后另外易手
+        const fx = cityFixes.get(s.eventId);
+        if ((fx?.cityId || fx?.after || fx?.before) && !s.city) errors.push(`${s.eventId} 战后据点修正改 cityId/before/after，但这一场没有被攻城`);
+        const city = s.city && (fx?.cityId || fx?.after || fx?.before)
+            ? { ...s.city, ...(fx.cityId ? { cityId: fx.cityId } : {}), ...(fx.before ? { before: fx.before } : {}), ...(fx.after ? { after: fx.after } : {}) }
+            : s.city;
         // 主人定：跟守方武将守城 → 直接从被守的据点出发（就地守城，不行军）
-        const defendsCity = isSiege && s.role === 'defender' && s.city;
-        let from = defendsCity ? s.city!.cityId : (s.from ?? generals.get(s.leadGeneralId));
+        const defendsCity = isSiege && s.role === 'defender' && city;
+        let from = defendsCity ? city!.cityId : (s.from ?? generals.get(s.leadGeneralId));
         // 🔴 [2026-11-17] GG 分段核校改了出发点：换将首战直接改出发据点；同将连战军团人在上一战场，
         //    就从上一战场按 GG 的途经点走——插回 GG 出发点实测反而走回头路（瓦尔纳→尼什→贝尔格莱德→尼什）
         const lg = ROUTE_LEGS[s.eventId];
@@ -130,11 +136,6 @@ for (const s of orderedScript) {
         if (!s.winner) errors.push(`${s.eventId} 缺史载胜方`);
         if (e['胜方阵营'] && s.winner && e['胜方阵营'] !== s.winner) errors.push(`${s.eventId} 胜方阵营不一致：脚本=${s.winner} vs json=${e['胜方阵营']}`);
         if (isSiege && !s.city) errors.push(`${s.eventId} 攻城战缺被攻据点`);
-        const fx = cityFixes.get(s.eventId);
-        if ((fx?.after || fx?.before) && !s.city) errors.push(`${s.eventId} 战后据点修正改 before/after，但这一场没有被攻城`);
-        const city = s.city && (fx?.after || fx?.before)
-            ? { ...s.city, ...(fx.before ? { before: fx.before } : {}), ...(fx.after ? { after: fx.after } : {}) }
-            : s.city;
         const extra = fx?.extra ?? [];
         for (const c of [city?.cityId, ...extra.map((x) => x.cityId)]) if (c && !cityIds.has(c)) errors.push(`${s.eventId} 据点 ${c} 不在库`);
         for (const f of [city?.before, city?.after, ...extra.map((x) => x.after)]) if (f && !factionName.has(f)) errors.push(`${s.eventId} 归属势力 ${f} 不在库`);

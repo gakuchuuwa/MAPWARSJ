@@ -71,7 +71,10 @@ for (const ev of CHRONICLE_MAINLINE) {
             现在的战术播报: ev.tactical.join(''),
             现在的战术播报字数: [...ev.tactical.join('').replace(/\s/g, '')].length,
             现在的战后据点易手: b.chronicleCity
-                ? [{ cityId: b.chronicleCity.cityId, 名称: cities.find((c) => c.id === b.chronicleCity!.cityId)?.name, 战前: facLabel(b.chronicleCity.before), 战后: facLabel(b.chronicleCity.after) }]
+                ? [(() => {
+                    const c0 = cities.find((c) => c.id === b.chronicleCity!.cityId);
+                    return { cityId: b.chronicleCity!.cityId, 名称: c0?.name, 距战场km: c0 ? Math.round(km(ev.place.lat, ev.place.lng, c0.lat, c0.lng)) : null, 战前: facLabel(b.chronicleCity!.before), 战后: facLabel(b.chronicleCity!.after) };
+                })()]
                 : [],
             战场附近据点: near,
         });
