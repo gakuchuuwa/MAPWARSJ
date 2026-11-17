@@ -56,7 +56,16 @@ const write = (file, raw, obj, indent) => {
   const eol = raw.includes('\r\n') ? '\r\n' : '\n';
   let s = JSON.stringify(obj, null, indent);
   if (eol === '\r\n') s = s.replace(/\n/g, '\r\n');
-  fs.writeFileSync(file, s + (raw.endsWith('\n') ? eol : ''), 'utf8');
+  const text = s + (raw.endsWith('\n') ? eol : '');
+  try { fs.writeFileSync(file, text, 'utf8'); }
+  catch (err) {
+    // 剧本模式/ 在云盘同步目录里，云盘客户端偶尔让 Node 直接写失败（UNKNOWN -4094）：改为写临时文件再覆盖
+    const tmp = `${process.env.TEMP ?? '.'}/merge-full-review-${Date.now()}.json`;
+    fs.writeFileSync(tmp, text, 'utf8');
+    fs.copyFileSync(tmp, file);
+    fs.unlinkSync(tmp);
+    console.log(`（直接写失败：${err.code}，已改用临时文件覆盖）`);
+  }
 };
 write(LIB, libRaw, lib, 2);
 write(FINAL, finRaw, fin, 1);

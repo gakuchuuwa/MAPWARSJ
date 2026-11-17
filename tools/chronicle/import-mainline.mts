@@ -12,6 +12,7 @@ import { FACTION_GENERALS } from '../../src/data/FactionGenerals';
 import { BATTLEFIELD_CHARACTERS } from '../../src/data/BattlefieldCharacters';
 import { FACTIONS } from '../../src/data/factions';
 import { CITIES_V2 } from '../../src/data/cities_v2';
+import { NAVAL_BATTLE_PARAMS } from '../../src/data/NavalBattleParams.generated';
 
 const SRC = '剧本模式/01_事件与故事/战争事件编年史_全二十四卷_前550至1870年_2526场纯史实引擎全库.json';
 const OUT = 'src/data/chronicle/ChronicleMainline.generated.ts';
@@ -150,6 +151,18 @@ for (const s of orderedScript) {
             enemyTroops: troops,
             introLines: [],
         };
+    }
+    // 🔴 [2026-11-17 主人口径「项目只有纯陆战和纯海战，两栖作战算陆战」]
+    //    游戏只在开打时双方都在海上才进海战场面（GameAppCombatHooks.isNavalFleetBattle），对手是在我方到达时于身边生成的。
+    //    核定真海战表（NavalBattleParams）里的野战：战场取表里的水面坐标、最后一段走海路；否则军团到岸上，海战全打成陆战
+    //    （审计 tools/chronicle/audit-naval-arrival.mts：改前主线 32 场海战的战场点全在陆上）。
+    const naval = NAVAL_BATTLE_PARAMS.find((p) => p.eventId === s.eventId);
+    if (naval && ev.battle && ev.battle.battleType === 'field') {
+        ev.battle.targetLat = naval.waterLat;
+        ev.battle.targetLng = naval.waterLng;
+        ev.place = { ...ev.place, lat: naval.waterLat, lng: naval.waterLng };
+        const f = ev.battle.routeFinalLeg;
+        ev.battle.routeFinalLeg = { mode: 'sea', hops: f?.mode === 'sea' ? f.hops : [] };
     }
     out.push(ev);
 }

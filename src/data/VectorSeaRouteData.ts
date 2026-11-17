@@ -8821,6 +8821,37 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
+                name: "拉塔基亚-罗得城",
+                type: "sea",
+                id: "sea_city_latajiya_city_rhodes_1793850826048",
+                startConnection: "city_latajiya",
+                endConnection: "city_rhodes"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [35.79, 35.52],
+                    [34.99157, 35.87376],
+                    [34.80612, 35.86689],
+                    [34.67849, 35.86217],
+                    [34.40477, 35.85203],
+                    [33.79933, 35.82961],
+                    [33.61787, 35.82288],
+                    [33, 35.8],
+                    [31.53935, 35.89738],
+                    [30.90509, 35.93966],
+                    [30, 36],
+                    [30.16667, 35.91667],
+                    [30, 35.75],
+                    [29, 35.75],
+                    [28.66667, 36.08333],
+                    [28.22, 36.44],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
                 name: "莱姆诺斯-特洛伊",
                 type: "sea",
                 id: "sea_city_lemnos_city_teluoyi_1794826077199",
@@ -13454,39 +13485,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [26.80425, 36.06149],
                     [25.82673, 35.71936],
                     [25.13, 35.33],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "罗得城-萨索斯",
-                type: "sea",
-                id: "sea_city_rhodes_city_thasos_20261117",
-                startConnection: "city_rhodes",
-                endConnection: "city_thasos"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [28.22, 36.44],
-                    [27.40186, 36.52023],
-                    [27.00278, 36.54711],
-                    [26.63587, 37.00899],
-                    [26.17701, 37.2784],
-                    [25.94945, 37.4041],
-                    [25.76963, 37.90562],
-                    [25.76482, 38.11541],
-                    [25.76444, 38.13215],
-                    [25.753, 38.63658],
-                    [25.74604, 38.70373],
-                    [25.71185, 39.00888],
-                    [25.73717, 39.28142],
-                    [25.76431, 39.57357],
-                    [25.76672, 39.66672],
-                    [25.63637, 40.07455],
-                    [25.25892, 40.23204],
-                    [24.711, 40.779],
                 ]
             }
         },
