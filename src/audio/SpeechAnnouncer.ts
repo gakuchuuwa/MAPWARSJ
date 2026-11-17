@@ -200,10 +200,13 @@ export class SpeechAnnouncer {
   /**
    * 🔴 [2026-11-14 主人定「开局播报／衔接播报／战略播报／战术播报 一律同声同速同调，全是默认」]
    *    这四类播报全走 `announceBriefing`，参数只在这里写一次，任何一类都不许再单独改：
-   *    音色＝云健、语速＝1.0（SSML +0%）、音高＝0（SSML +0Hz）、句间气口＝0ms。
-   *    「略慢语速」「战略 -2Hz／战术 -4Hz」「战略 450ms／战术 280ms」等旧变奏自 2026-11-14 起全部作废。
+   *    音色＝云健、语速＝0.92（SSML -8%）、音高＝0（SSML +0Hz）、句间气口＝0ms。
+   *    「战略 -2Hz／战术 -4Hz」「战略 450ms／战术 280ms」等旧变奏自 2026-11-14 起全部作废。
+   * 🔴 [2026-11-17 主人定「0.92」] 默认 1.0 偏快，云健旁白统一放慢到 0.92；
+   *    不只这四类，凡是云健开口（各处直接 speak、直连失败后的网页语音兜底）都用这个语速，见 narratorRate()。
+   *    观众互动层（晓晓）不受影响。
    */
-  private static readonly NARRATION_RATE = 1;
+  private static readonly NARRATION_RATE = 0.92;
   private static readonly NARRATION_PITCH_HZ = 0;
   private static readonly NARRATION_BREAK_MS = 0;
   /** S 级播报占用截止时间戳：期间常规播报直接丢弃（S 级大事不被小事打断） */
@@ -1091,6 +1094,12 @@ export class SpeechAnnouncer {
     return SpeechAnnouncer.NARRATOR_VOICE;
   }
 
+  /** 实际语速：调用方显式给了就用；否则云健旁白一律 NARRATION_RATE，观众互动层（晓晓）保持默认 */
+  private narratorRate(opts: SpeakOptions | undefined): number | undefined {
+    if (opts?.rate !== undefined) return opts.rate;
+    return opts?.voice === SpeechAnnouncer.VIEWER_LIVE_VOICE ? undefined : SpeechAnnouncer.NARRATION_RATE;
+  }
+
   private stopActiveEdgeAudio(): void {
     if (!this.activeEdgeAudio) return;
     try { this.activeEdgeAudio.pause(); this.activeEdgeAudio.src = ""; } catch { /* ignore */ }
@@ -1111,7 +1120,7 @@ export class SpeechAnnouncer {
     edgeTtsClient
       .synthesize(text, {
         voice: opts?.voice ?? this.currentEdgeVoice(),
-        rate: opts?.rate,
+        rate: this.narratorRate(opts),
         pitchHz: opts?.pitchHz,
         breakMs: opts?.breakMs,
       })
@@ -1336,7 +1345,8 @@ export class SpeechAnnouncer {
           if (settled) return;
           const utterance = new SpeechSynthesisUtterance(speechText);
           utterance.lang = "zh-CN";
-          if (opts?.rate !== undefined) utterance.rate = opts.rate;
+          const rate = this.narratorRate(opts);
+          if (rate !== undefined) utterance.rate = rate;
           utterance.volume = Math.max(0.05, audioManager.getSpeechVolume());
 
           const picked = candidates[idx];
