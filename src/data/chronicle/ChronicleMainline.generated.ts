@@ -3693,25 +3693,30 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             }
                         ]
                     }
+                },
+                {
+                    "name": "米利都",
+                    "lat": 37.5303,
+                    "lng": 27.2783,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_chios",
+                                "name": "希俄斯",
+                                "lat": 38.37,
+                                "lng": 26.14
+                            },
+                            {
+                                "id": "city_miletus",
+                                "name": "米利都",
+                                "lat": 37.5303,
+                                "lng": 27.2783
+                            }
+                        ]
+                    }
                 }
             ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [
-                    {
-                        "id": "city_chios",
-                        "name": "希俄斯",
-                        "lat": 38.37,
-                        "lng": 26.14
-                    },
-                    {
-                        "id": "city_miletus",
-                        "name": "米利都",
-                        "lat": 37.5303,
-                        "lng": 27.2783
-                    }
-                ]
-            },
             "chronicleFrom": "city_yadian",
             "targetLat": 37.6,
             "targetLng": 26.95,
@@ -3719,7 +3724,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionId": "aiaoniya",
             "enemyFactionName": "爱奥尼亚",
             "enemyTroops": 16000,
-            "introLines": []
+            "introLines": [],
+            "routeFinalLeg": {
+                "mode": "sea",
+                "hops": []
+            }
         }
     },
     {
@@ -3881,25 +3890,30 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": []
                     }
+                },
+                {
+                    "name": "科孚",
+                    "lat": 39.62,
+                    "lng": 19.92,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_kefalonia",
+                                "name": "凯法利尼亚",
+                                "lat": 38.25,
+                                "lng": 20.65
+                            },
+                            {
+                                "id": "city_kefu",
+                                "name": "科孚",
+                                "lat": 39.62,
+                                "lng": 19.92
+                            }
+                        ]
+                    }
                 }
             ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [
-                    {
-                        "id": "city_kefalonia",
-                        "name": "凯法利尼亚",
-                        "lat": 38.25,
-                        "lng": 20.65
-                    },
-                    {
-                        "id": "city_kefu",
-                        "name": "科孚",
-                        "lat": 39.62,
-                        "lng": 19.92
-                    }
-                ]
-            },
             "chronicleFrom": "city_corinth",
             "targetLat": 39.38,
             "targetLng": 20.14,
@@ -3908,7 +3922,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "科西拉",
             "enemyGeneralId": "corcyra_meiciades",
             "enemyTroops": 15000,
-            "introLines": []
+            "introLines": [],
+            "routeFinalLeg": {
+                "mode": "sea",
+                "hops": []
+            }
         }
     },
     {
@@ -3964,31 +3982,36 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             }
                         ]
                     }
+                },
+                {
+                    "name": "科孚",
+                    "lat": 39.62,
+                    "lng": 19.92,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_zakynthos",
+                                "name": "扎金索斯",
+                                "lat": 37.78,
+                                "lng": 20.9
+                            },
+                            {
+                                "id": "city_kefalonia",
+                                "name": "凯法利尼亚",
+                                "lat": 38.25,
+                                "lng": 20.65
+                            },
+                            {
+                                "id": "city_kefu",
+                                "name": "科孚",
+                                "lat": 39.62,
+                                "lng": 19.92
+                            }
+                        ]
+                    }
                 }
             ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [
-                    {
-                        "id": "city_zakynthos",
-                        "name": "扎金索斯",
-                        "lat": 37.78,
-                        "lng": 20.9
-                    },
-                    {
-                        "id": "city_kefalonia",
-                        "name": "凯法利尼亚",
-                        "lat": 38.25,
-                        "lng": 20.65
-                    },
-                    {
-                        "id": "city_kefu",
-                        "name": "科孚",
-                        "lat": 39.62,
-                        "lng": 19.92
-                    }
-                ]
-            },
             "chronicleFrom": "city_corinth",
             "targetLat": 39.41,
             "targetLng": 20.15,
@@ -3997,7 +4020,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "科西拉",
             "enemyGeneralId": "corcyra_meiciades",
             "enemyTroops": 20000,
-            "introLines": []
+            "introLines": [],
+            "routeFinalLeg": {
+                "mode": "sea",
+                "hops": []
+            }
         }
     },
     {
@@ -5320,25 +5347,30 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             }
                         ]
                     }
+                },
+                {
+                    "name": "羊河",
+                    "lat": 40.332,
+                    "lng": 26.6,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_teluoyi",
+                                "name": "特洛伊",
+                                "lat": 39.9575,
+                                "lng": 26.2389
+                            },
+                            {
+                                "id": "city_yanghe",
+                                "name": "羊河",
+                                "lat": 40.332,
+                                "lng": 26.6
+                            }
+                        ]
+                    }
                 }
             ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [
-                    {
-                        "id": "city_teluoyi",
-                        "name": "特洛伊",
-                        "lat": 39.9575,
-                        "lng": 26.2389
-                    },
-                    {
-                        "id": "city_yanghe",
-                        "name": "羊河",
-                        "lat": 40.332,
-                        "lng": 26.6
-                    }
-                ]
-            },
             "chronicleFrom": "city_miletus",
             "targetLat": 40.195,
             "targetLng": 26.385,
@@ -5346,7 +5378,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
             "enemyTroops": 18000,
-            "introLines": []
+            "introLines": [],
+            "routeFinalLeg": {
+                "mode": "sea",
+                "hops": []
+            }
         }
     },
     {
@@ -6228,17 +6264,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "卡里亚西南端克尼多斯外海",
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [
-                    {
-                        "id": "city_halikanasu",
-                        "name": "哈利卡纳苏斯",
-                        "lat": 37.03,
-                        "lng": 27.43
+            "routeVia": [
+                {
+                    "name": "哈利卡纳苏斯",
+                    "lat": 37.03,
+                    "lng": 27.43,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_halikanasu",
+                                "name": "哈利卡纳苏斯",
+                                "lat": 37.03,
+                                "lng": 27.43
+                            }
+                        ]
                     }
-                ]
-            },
+                }
+            ],
             "chronicleFrom": "city_rhodes",
             "targetLat": 36.65,
             "targetLng": 27.32,
@@ -6246,7 +6289,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
             "enemyTroops": 18000,
-            "introLines": []
+            "introLines": [],
+            "routeFinalLeg": {
+                "mode": "sea",
+                "hops": []
+            }
         }
     },
     {
@@ -6941,31 +6988,36 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             }
                         ]
                     }
+                },
+                {
+                    "name": "希马鲁塔",
+                    "lat": 36.965,
+                    "lng": 25.53,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_kythnos",
+                                "name": "基斯诺斯",
+                                "lat": 37.39,
+                                "lng": 24.42
+                            },
+                            {
+                                "id": "city_tiluo",
+                                "name": "提洛",
+                                "lat": 37.39,
+                                "lng": 25.27
+                            },
+                            {
+                                "id": "city_chimarros",
+                                "name": "希马鲁塔",
+                                "lat": 36.965,
+                                "lng": 25.53
+                            }
+                        ]
+                    }
                 }
             ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [
-                    {
-                        "id": "city_kythnos",
-                        "name": "基斯诺斯",
-                        "lat": 37.39,
-                        "lng": 24.42
-                    },
-                    {
-                        "id": "city_tiluo",
-                        "name": "提洛",
-                        "lat": 37.39,
-                        "lng": 25.27
-                    },
-                    {
-                        "id": "city_chimarros",
-                        "name": "希马鲁塔",
-                        "lat": 36.965,
-                        "lng": 25.53
-                    }
-                ]
-            },
             "chronicleFrom": "city_yadian",
             "targetLat": 37.08,
             "targetLng": 25.31,
@@ -6974,7 +7026,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "斯巴达",
             "enemyGeneralId": "bfe2_pollis",
             "enemyTroops": 15000,
-            "introLines": []
+            "introLines": [],
+            "routeFinalLeg": {
+                "mode": "sea",
+                "hops": []
+            }
         }
     },
     {
@@ -22141,19 +22197,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             }
                         ]
                     }
+                },
+                {
+                    "name": "安布拉基亚",
+                    "lat": 39.16,
+                    "lng": 20.98,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_anbulajiya",
+                                "name": "安布拉基亚",
+                                "lat": 39.16,
+                                "lng": 20.98
+                            }
+                        ]
+                    }
                 }
             ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [
-                    {
-                        "id": "city_anbulajiya",
-                        "name": "安布拉基亚",
-                        "lat": 39.16,
-                        "lng": 20.98
-                    }
-                ]
-            },
             "chronicleFrom": "city_brundisium",
             "targetLat": 38.945,
             "targetLng": 20.62,
@@ -22162,7 +22223,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "安东尼军团",
             "enemyGeneralId": "antonians_gen_5",
             "enemyTroops": 20000,
-            "introLines": []
+            "introLines": [],
+            "routeFinalLeg": {
+                "mode": "sea",
+                "hops": []
+            }
         }
     },
     {
@@ -22906,12 +22971,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": []
                     }
+                },
+                {
+                    "name": "bf_aimusi_hewan",
+                    "lat": 53.367,
+                    "lng": 7.206,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": []
+                    }
                 }
             ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
-            },
             "chronicleFrom": "city_vetera",
             "targetLat": 53.52,
             "targetLng": 6.85,
@@ -22920,7 +22990,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "切鲁西",
             "enemyGeneralId": "cherusci_shouling",
             "enemyTroops": 20000,
-            "introLines": []
+            "introLines": [],
+            "routeFinalLeg": {
+                "mode": "sea",
+                "hops": []
+            }
         }
     },
     {
@@ -56922,17 +56996,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "kelite",
                 "after": "kelite"
             },
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [
-                    {
-                        "id": "city_venice",
-                        "name": "威尼斯",
-                        "lat": 45.44,
-                        "lng": 12.31
+            "routeVia": [
+                {
+                    "name": "威尼斯",
+                    "lat": 45.44,
+                    "lng": 12.31,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_venice",
+                                "name": "威尼斯",
+                                "lat": 45.44,
+                                "lng": 12.31
+                            }
+                        ]
                     }
-                ]
-            },
+                }
+            ],
             "chronicleFrom": "city_ravenna",
             "targetLat": 45.32,
             "targetLng": 12.48,
@@ -56941,7 +57022,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "威尼斯共和国",
             "enemyGeneralId": "kelite_gen_513",
             "enemyTroops": 12000,
-            "introLines": []
+            "introLines": [],
+            "routeFinalLeg": {
+                "mode": "sea",
+                "hops": []
+            }
         }
     },
     {
@@ -73789,7 +73874,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "yinggelan_gen_641",
         "strategic": [
-            "克雷西坡下法军惨败，英王转循海岸北进谋夺海峡门户。公元一三四七年夏，英军筑木城长围加来，法王腓力六世统解围大军抵近城外高地对峙。"
+            "克雷西大胜后英王北进谋夺海峡门户。公元一三四七年夏，英军长围加来，法王腓力六世率解围大军抵近城外对峙。"
         ],
         "tactical": [
             "加来四周泥沼壕垒密布，英军已于港湾入口筑起火炮木堡彻底掐断海上粮船。腓力六世见英佛联军阵地坚不可摧竟在夜间焚营撤退，绝望的加来市民代表赤足系绳出城献钥匙，经英王后求情免屠，加来便成英军长期驻守的大陆桥头堡。"
@@ -83158,10 +83243,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "朝鲜庆尚道统营闲山岛开阔洋面",
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
-            },
+            "routeVia": [
+                {
+                    "name": "bf_xianshandao",
+                    "lat": 34.783,
+                    "lng": 128.481,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_suncheon_k",
             "targetLat": 34.62,
             "targetLng": 128.55,
@@ -83170,7 +83262,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "丰臣家",
             "enemyGeneralId": "toyotomi_gen_704",
             "enemyTroops": 4000,
-            "introLines": []
+            "introLines": [],
+            "routeFinalLeg": {
+                "mode": "sea",
+                "hops": []
+            }
         }
     },
     {
@@ -83513,17 +83609,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "defender",
             "targetName": "朝鲜全罗道珍岛与海南郡间鸣梁海峡",
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [
-                    {
-                        "id": "city_jindo",
-                        "name": "鸣梁",
-                        "lat": 34.487,
-                        "lng": 126.263
+            "routeVia": [
+                {
+                    "name": "鸣梁",
+                    "lat": 34.487,
+                    "lng": 126.263,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_jindo",
+                                "name": "鸣梁",
+                                "lat": 34.487,
+                                "lng": 126.263
+                            }
+                        ]
                     }
-                ]
-            },
+                }
+            ],
             "chronicleFrom": "city_suncheon_k",
             "targetLat": 34.35,
             "targetLng": 126.05,
@@ -83532,7 +83635,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "丰臣家",
             "enemyGeneralId": "bfe_todo_takakage",
             "enemyTroops": 6000,
-            "introLines": []
+            "introLines": [],
+            "routeFinalLeg": {
+                "mode": "sea",
+                "hops": []
+            }
         }
     },
     {
@@ -83578,8 +83685,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lat": 34.42,
                     "lng": 126.85,
                     "leg": {
-                        "mode": "land",
-                        "hops": []
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_jindo",
+                                "name": "鸣梁",
+                                "lat": 34.487,
+                                "lng": 126.263
+                            },
+                            {
+                                "id": "city_gogeumdo",
+                                "name": "古今岛",
+                                "lat": 34.42,
+                                "lng": 126.85
+                            }
+                        ]
                     }
                 },
                 {
@@ -83587,15 +83707,33 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lat": 34.9652,
                     "lng": 127.4991,
                     "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_gogeumdo",
+                                "name": "古今岛",
+                                "lat": 34.42,
+                                "lng": 126.85
+                            },
+                            {
+                                "id": "city_suncheon_k",
+                                "name": "顺天",
+                                "lat": 34.9652,
+                                "lng": 127.4991
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "bf_fcam7_8",
+                    "lat": 34.9458,
+                    "lng": 127.8569,
+                    "leg": {
                         "mode": "land",
                         "hops": []
                     }
                 }
             ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
-            },
             "chronicleFrom": "city_jindo",
             "targetLat": 34.62,
             "targetLng": 127.95,
@@ -83604,7 +83742,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "岛津家",
             "enemyGeneralId": "shimazu_gen_707",
             "enemyTroops": 20000,
-            "introLines": []
+            "introLines": [],
+            "routeFinalLeg": {
+                "mode": "sea",
+                "hops": []
+            }
         }
     },
     {
@@ -87595,12 +87737,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "lng": 118.5833
                             },
                             {
-                                "id": "city_penghu",
-                                "name": "澎湖",
-                                "lat": 23.5,
-                                "lng": 119.5
-                            },
-                            {
                                 "id": "city_tainan",
                                 "name": "承天",
                                 "lat": 22.99,
@@ -87608,26 +87744,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             }
                         ]
                     }
-                },
-                {
-                    "name": "诸罗",
-                    "lat": 23.48,
-                    "lng": 120.45,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "彰化",
-                    "lat": 24.08,
-                    "lng": 120.56,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
                 }
             ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
             "chronicleFrom": "city_qingjingsi",
             "targetLat": 23.48,
             "targetLng": 120.449,
@@ -88049,12 +88171,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             }
                         ]
                     }
+                },
+                {
+                    "name": "富春",
+                    "lat": 16.4667,
+                    "lng": 107.5833,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_myson",
+                                "name": "美山",
+                                "lat": 15.5,
+                                "lng": 108.5
+                            }
+                        ]
+                    }
                 }
             ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
-            },
             "chronicleFrom": "city_giadinh",
             "targetLat": 16.65,
             "targetLng": 107.75,
@@ -88063,7 +88197,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "西山",
             "enemyGeneralId": "yuenan_ruanguangzuan",
             "enemyTroops": 20000,
-            "introLines": []
+            "introLines": [],
+            "routeFinalLeg": {
+                "mode": "sea",
+                "hops": []
+            }
         }
     },
     {

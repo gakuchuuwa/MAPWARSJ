@@ -52,7 +52,7 @@ if (process.argv[1]?.replace(/\\/g, '/').endsWith('check-gg-full-review.mjs')) {
     if (f.strategic) {
       const tot = s.reduce((a, p) => a + len(p), 0);
       // 导入新路线后行军变短、按新时长压缩过的场次，只查上限（新时长下的上下限由 check-briefing-fits-march 管）
-      const SHORTENED = ['evt_0122', 'evt_1307', 'evt_1708', 'evt_0095', 'evt_0166', 'evt_0148', 'evt_2281'];
+      const SHORTENED = ['evt_0122', 'evt_1307', 'evt_1708', 'evt_0095', 'evt_0166', 'evt_0148', 'evt_2281', 'evt_2012'];
       if ((tot < b.strategicMinChars && !SHORTENED.includes(id)) || tot > b.strategicMaxChars) E(id, `战略 ${tot} 字，应在 ${b.strategicMinChars}–${b.strategicMaxChars}`);
       s.forEach((p, i) => { if (len(p) > 144) E(id, `战略第${i + 1}屏 ${len(p)} 字 >144`); });
       const ms = [...s.join('').matchAll(/公元(前)?([〇零一二三四五六七八九十百]+)年(春|夏|秋|冬)?/g)];

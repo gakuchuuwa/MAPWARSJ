@@ -13128,6 +13128,26 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
+                name: "刺桐-承天",
+                type: "sea",
+                id: "sea_city_qingjingsi_city_tainan_20261117",
+                startConnection: "city_qingjingsi",
+                endConnection: "city_tainan"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [118.5833, 24.9],
+                    [119.33882, 24.44886],
+                    [120, 23.91253],
+                    [119.87732, 23.01402],
+                    [120.2, 22.99],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
                 name: "宁波-上海",
                 type: "sea",
                 id: "sea_city_qingyuan_zj_city_shanghai_20261117",
@@ -14728,34 +14748,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [120.95123, 25.10974],
                     [121.27533, 25.24394],
                     [121.5, 25.03],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "承天-首里",
-                type: "sea",
-                id: "sea_city_tainan_city_shuri_1793854952400",
-                startConnection: "city_tainan",
-                endConnection: "city_shuri"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [120.2, 22.99],
-                    [120.14099, 22.70211],
-                    [120.28931, 22.33685],
-                    [120.5157, 21.99976],
-                    [120.71228, 21.84011],
-                    [121.00874, 21.90386],
-                    [122.11899, 23.09087],
-                    [123.41819, 24.57221],
-                    [123.97797, 24.46965],
-                    [124.58889, 24.80933],
-                    [125.18921, 25.02588],
-                    [127.37571, 25.98507],
-                    [127.72, 26.22],
                 ]
             }
         },
