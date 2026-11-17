@@ -39,6 +39,24 @@ HISTORIC = [
     ('雅典', '干地亚要塞'), ('干地亚要塞', '亚历山大'),
 ]
 
+# 🔴 [2026-11-17 主人「规则第一是符合历史；远洋孤岛的线长不重要，重要的是符合历史；下限 2 条，不能只有 1 条」]
+# 补下限按「最近」补出来的远洋线逐条过史实：没有史实往来的判否，换成史上真有的航线（按据点名配对）。
+HISTORIC_NO = {
+    frozenset(('南马都尔', '镰仓')),          # 波纳佩与日本前近代无往来
+    frozenset(('复活节岛', '康塞普西翁')),    # 智利吞并复活节岛自瓦尔帕莱索出发（1888），留瓦尔帕莱索
+    frozenset(('基尔瓦', '毛里求斯')),        # 毛里求斯 1598 年前无人居住，与斯瓦希里海岸无往来
+    frozenset(('埃尔米纳', '特尔德')),        # 米纳商站直航里斯本，不经加那利
+    frozenset(('新阿姆斯特丹', '哈瓦那')),    # 荷兰只在哈瓦那外海劫宝藏船队（1628），不是航线
+    frozenset(('圣奥古斯丁', '新阿姆斯特丹')),  # 西属佛罗里达靠哈瓦那补给，与新阿姆斯特丹无航线
+}
+HISTORIC_ADD = [
+    ('南马都尔', '马尼拉', '1886 年西班牙自马尼拉出兵占领波纳佩（西属加罗林群岛）'),
+    ('开普敦', '毛里求斯', '1638 年起荷兰东印度公司经营毛里求斯，补给自开普与巴达维亚'),
+    ('里斯本', '埃尔米纳', '1482 年起葡萄牙圣若热·达米纳商站，米纳船队直航里斯本（米纳商馆）'),
+    ('新阿姆斯特丹', '奥林达', '1630–1654 年荷属巴西（伯南布哥），荷兰西印度公司大西洋航线'),
+    ('新阿姆斯特丹', '埃尔米纳', '荷兰西印度公司 1637 年夺米纳，自几内亚湾运人到新阿姆斯特丹'),
+]
+
 D = json.load(open(INP, encoding='utf-8'))
 ports = {p['id']: p for p in D['ports']}
 name2ids = {}
@@ -85,14 +103,29 @@ for p in ports:
             row[q] = bestr
     sea_km[p] = row
 km = lambda a, b: min(sea_km[a].get(b, math.inf), sea_km[b].get(a, math.inf))
-# 近处的港口对按「拉直后」的真实航线计（与最终生成航线同一函数 g.route）：
+graph_km = {p: dict(r) for p, r in sea_km.items()}   # 只走真实水路的航程（海图已删运河）；下面的旧线覆盖不改它
+PORT_EXIT_KM = 80.0     # 与规则 §二.2 感潮河口大港特许 ≤ 80km 一致
+
+
 def mid_land_km(c):
-    """航线中段穿陆（离两端各 100km 以外）：河港/感潮港自己出海那段（占卑、巨港、伦敦）不算假穿陆"""
-    ends = (c[0], c[-1])
-    mid = [p for p in c if all(core.haversine(p[1], p[0], e[1], e[0]) > 100 for e in ends)]
-    return core.route_land_km(mid) if len(mid) >= 2 else 0.0
+    """穿陆公里：两端出城那段连续陆地 ≤ PORT_EXIT_KM 免算（河港/感潮港自己出海，如占卑、巨港、伦敦），
+    见水之后再压上的陆地、中间每一段的陆地照算（core.route_land_km 只免 25km，会把河港近线全部误杀）"""
+    if len(c) < 2:
+        return 0.0
+
+    def exit_part(city, node):
+        first, later = core.link_land_km(city, node)
+        return max(0.0, first - PORT_EXIT_KM) + later
+
+    if len(c) == 2:
+        return exit_part(c[0], c[1])
+    tot = exit_part(c[0], c[1]) + exit_part(c[-1], c[-2])
+    for i in range(1, len(c) - 2):
+        tot += core.land_km(c[i], c[i + 1])
+    return tot
 
 
+# 近处的港口对按「拉直后」的真实航线计（与最终生成航线同一函数 g.route）：
 # 逐港最短路用的是未拉直的海图折线，群岛一带海图粗，会把 89km 的伊卡里亚—纳克索斯算成数百公里而误杀
 route_cache = {}
 for a_ in ports:
@@ -137,6 +170,27 @@ OLD_LAND_LIMIT = 100.0   # 旧线穿陆上限（挪威峡湾、感潮河口港�
 CANAL_BOX = [(29.6, 31.3, 31.9, 32.7), (8.6, 9.5, -80.1, -79.4)]
 
 
+# 地峡两侧的港：海图删运河时把苏伊士湾北段也删了，苏伊士港在海图上会就近接到塞得港一侧，
+# 必须明确规定它只连红海／印度洋一侧；巴拿马同理只连太平洋一侧
+def _red_sea_side(q):
+    return q['lat'] < 29.9 and 32.2 <= q['lng'] <= 80
+
+
+def _pacific_side(q):
+    return q['lng'] < -80 or q['lat'] < 8.5 or q['lng'] > 100
+
+
+ISTHMUS_SIDE = {'苏伊士': _red_sea_side, '巴拿马': _pacific_side}
+
+
+def wrong_side(a, b):
+    for x, y in ((a, b), (b, a)):
+        f = ISTHMUS_SIDE.get(ports[x]['name'])
+        if f and not f(ports[y]):
+            return True
+    return False
+
+
 def crosses_canal(c):
     # 只看离两端 20km 以外的中段：苏伊士港、巴拿马港本身就在框里，从它们出港南下是合法的
     ends = (c[0], c[-1])
@@ -146,7 +200,8 @@ def crosses_canal(c):
 
 def add(a, b, reason, force=False):
     k = frozenset((a, b))
-    if a == b or k in edges or k in land_pairs:
+    if a == b or k in edges or k in land_pairs or wrong_side(a, b) \
+            or frozenset((ports[a]['name'], ports[b]['name'])) in HISTORIC_NO:
         return False
     if not force and (len(adj[a]) >= hi(a) or len(adj[b]) >= hi(b)):
         return False
@@ -156,8 +211,13 @@ def add(a, b, reason, force=False):
     ml = mid_land_km(c)
     if oe is None and ml > LAND_LIMIT and not force:
         return False
-    if oe is not None and ml > OLD_LAND_LIMIT and reason not in ('商路', '史实台账'):
-        return False
+    if oe is not None and reason not in ('商路', '史实台账'):
+        if ml > OLD_LAND_LIMIT:
+            return False
+        # 旧线比真实水路短一截 = 在陆上抄近道（苏伊士—亚历山大走尼罗河三角洲、地峡、半岛）
+        gk = min(graph_km[a].get(b, math.inf), graph_km[b].get(a, math.inf))
+        if gk < math.inf and k_km < 0.6 * gk:
+            return False
     edges[k] = {'a': a, 'b': b, 'coords': c, 'km': k_km, 'land': land, 'reason': reason, 'old': oe}
     adj[a].add(b); adj[b].add(a)
     return True
@@ -190,6 +250,13 @@ for na, nb in HISTORIC:
         for b in name2ids.get(nb, []):
             if frozenset((a, b)) in old and add(a, b, '史实台账', force=True):
                 hist_hits.append(f'{na}—{nb}')
+for na, nb, _why in HISTORIC_ADD:
+    for a in name2ids.get(na, []):
+        for b in name2ids.get(nb, []):
+            if add(a, b, '史实台账', force=True):
+                hist_hits.append(f'{na}—{nb}（补）')
+            else:
+                print(f'🔴 史实补线没加上：{na}—{nb}')
 print(f'硬保留：商路 {tour_hits} 条，史实台账 {len(hist_hits)} 条')
 
 # 2. 近线

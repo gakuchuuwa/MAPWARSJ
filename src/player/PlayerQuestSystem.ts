@@ -27,7 +27,7 @@ import { markSpawnTierConsumed, setReservedGeneralIdsProvider } from '../legion/
 import { getEuclideanDistance, joinStartToRoadPolyline } from '../core/DistanceUtils';
 import { roadRegistry } from '../roads/RoadRegistry';
 import { clampCityTroops } from '../config/CityConfig';
-import { findPathFromPoint, prefetchEntrySea, battlefieldRoadNode, findPathToBattlefield, cutPathBeforeEnd, BATTLE_STAND_KM } from '../events/scriptMarchPath';
+import { findPathFromPoint, prefetchEntrySea, battlefieldRoadNode, findPathToBattlefield, cutPathBeforeEnd, BATTLE_STAND_KM, pruneRouteStopsOnTheWay } from '../events/scriptMarchPath';
 import { gameLog } from '../utils/GameLogger';
 import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 import type { PlayerHero } from './PlayerHero';
@@ -2572,6 +2572,12 @@ export class PlayerQuestSystem {
             if (via?.length) routed.__routeRest = via.map((p) => ({ ...p }));
         }
         this.consumeReachedRouteStops(host);
+        // 🔴 [2026-11-17] 顺路已过的途经点（经它走会走回头路、且直走本就从它 50km 内经过）不再拐进去（见 pruneRouteStopsOnTheWay）
+        if (routed.__routeRest?.length) {
+            const { kept, passed } = pruneRouteStopsOnTheWay(from, routed.__routeRest, targetPos);
+            for (const p of passed) gameLog('expedition', `[编年史] ${host.name} 顺路经过【${p.name}】`);
+            routed.__routeRest = kept;
+        }
         const waypoints = [...(routed.__routeRest ?? []), targetPos];
         let legStart: { lat: number; lng: number } = from;
         const fullPath: Array<{ lat: number; lng: number; sea?: boolean }> = [];

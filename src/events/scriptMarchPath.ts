@@ -333,3 +333,67 @@ export function cutPathBeforeEnd<T extends P>(path: readonly T[], standKm: numbe
     const s0 = path[0];
     return { path: [s0], stand: { lat: s0.lat, lng: s0.lng } };
 }
+
+/** 史载途经点「顺路已过」半径：主人 2026-11-17 定「50KM 以内算一个点」 */
+export const ROUTE_STOP_ON_WAY_KM = 50;
+
+function pointToPolylineKm(p: P, line: readonly P[]): number {
+    const kx = 111 * Math.cos((p.lat * Math.PI) / 180), ky = 111;
+    let best = Infinity;
+    for (let i = 1; i < line.length; i++) {
+        const ax = (line[i - 1].lng - p.lng) * kx, ay = (line[i - 1].lat - p.lat) * ky;
+        const bx = (line[i].lng - p.lng) * kx, by = (line[i].lat - p.lat) * ky;
+        const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
+        const t = len2 > 0 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / len2)) : 0;
+        best = Math.min(best, Math.hypot(ax + dx * t, ay + dy * t));
+    }
+    return line.length === 1 ? Math.hypot((line[0].lng - p.lng) * kx, (line[0].lat - p.lat) * ky) : best;
+}
+
+/**
+ * 🔴 [2026-11-17 主人「军团在历史剧本中走真实的行军道路，是不是应该较少走回头路」] 史载途经点顺路判定。
+ *
+ * 途经点由 GG 按史料给出，游戏把它当路标逐站走。可史料里的点常是岬角、海域、战场或某港，
+ * 军团照单「到此一游」就会拐进去再原路退回（实测主线 1022 场里 108 场是这种回头路）。
+ * 按主人「50KM 以内算一个点」，两条同时成立才免掉这个途经点：
+ *   ① 经它走（当前位置→它→下一站）会走回头路（同一段路来回走）；
+ *   ② 从当前位置直接走向下一站的路，本身就从它 50km 内经过。
+ * 不会造成回头路的途经点一律照走——只看 ② 会让最短路整个改道（石亭之战免掉柴桑后不走长江改走潜山陆路）。
+ * 顺序不变、不加点、不改路网，只免掉绕进去再退出来的那一截。
+ *
+ * 游戏（PlayerQuestSystem.marchHostToFirstBattle）与念稿测算（tools/chronicle/calc-march-times.mts）共用，两边路程一致。
+ */
+function hasBacktrack(line: readonly P[]): boolean {
+    const seen = new Set<string>();
+    for (let i = 0; i < line.length; i++) {
+        const k = `${line[i].lat.toFixed(4)},${line[i].lng.toFixed(4)}`;
+        if (i > 0 && k === `${line[i - 1].lat.toFixed(4)},${line[i - 1].lng.toFixed(4)}`) continue;
+        if (seen.has(k)) return true;
+        seen.add(k);
+    }
+    return false;
+}
+
+export function pruneRouteStopsOnTheWay<T extends P>(from: P, stops: readonly T[], target: P): { kept: T[]; passed: T[] } {
+    const kept: T[] = [], passed: T[] = [];
+    let cur: P = from;
+    for (let i = 0; i < stops.length; i++) {
+        const w = stops[i];
+        const next: P = stops[i + 1] ?? target;
+        const legA = findPathFromPoint(cur, w) ?? [cur, w];
+        const legB = findPathFromPoint(w, next) ?? [w, next];
+        if (!hasBacktrack([...legA, ...legB.slice(1)])) {
+            kept.push(w);
+            cur = w;
+            continue;
+        }
+        const direct = findPathFromPoint(cur, next) ?? [cur, next];
+        if (pointToPolylineKm(w, direct) <= ROUTE_STOP_ON_WAY_KM) {
+            passed.push(w);
+            continue;
+        }
+        kept.push(w);
+        cur = w;
+    }
+    return { kept, passed };
+}
