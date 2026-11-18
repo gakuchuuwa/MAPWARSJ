@@ -78,7 +78,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         slots: [
             { type: 'elite_hippeus', count: 3 },
             { type: 'polemarch', count: 4 },
-            { type: 'rhodian_slinger', count: 2 },
+            { type: 'cretan_archer', count: 2 },
         ],
     },
     {

@@ -5055,12 +5055,14 @@ export class CombatUI {
             cutIn.textContent = displayName;
         }
         const isAtt = side === 'attacker';
+        const isVisualLeft = frame === this.leftPortraitFrame;
+        const cutInLeft = viewer ? (isVisualLeft ? '28%' : '72%') : '50%';
         const coreGlow = isAtt ? 'rgba(255, 100, 0, 1)' : 'rgba(0, 150, 255, 1)';
         const wideGlow = isAtt ? 'rgba(255, 50, 0, 0.8)' : 'rgba(0, 100, 255, 0.8)';
         cutIn.style.cssText = `
             position: ${viewer ? 'fixed' : 'absolute'};
             top: ${viewer ? '34%' : '70%'};
-            left: 50%;
+            left: ${cutInLeft};
             transform: translate(-50%, -50%) scale(0.5);
             text-align: center;
             color: ${viewer ? '#ffd700' : '#ffffff'};

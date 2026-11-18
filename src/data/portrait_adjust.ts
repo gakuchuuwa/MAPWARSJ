@@ -11399,7 +11399,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         },
         "/assets/ATHENIANS/xila_feiluokelisi.png": {
             "scale": 1,
-            "offsetX": 13,
+            "offsetX": 22,
             "offsetY": 0
         },
         "/assets/ROMA/luoma_gongheguo_gen_63.png": {
@@ -11716,6 +11716,81 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -12
+        },
+        "/assets/ATHENIANS/xila_nixiyasi.png": {
+            "scale": 0.94,
+            "offsetX": 0,
+            "offsetY": 10
+        },
+        "/assets/SICILIANS/syracuse_gylippus.png": {
+            "scale": 0.96,
+            "offsetX": 0,
+            "offsetY": 9
+        },
+        "/assets/SPARTANS/lagoniya_mindarus.png": {
+            "scale": 0.92,
+            "offsetX": 15,
+            "offsetY": -2
+        },
+        "/assets/ATHENIANS/xila_alcibiades.png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": -20
+        },
+        "/assets/SPARTANS/lagoniya_helixus.png": {
+            "scale": 1.22,
+            "offsetX": 0,
+            "offsetY": -43
+        },
+        "/assets/GREECE/lagoniya_callicratidas.png": {
+            "scale": 1.24,
+            "offsetX": 0,
+            "offsetY": -14
+        },
+        "/assets/ATHENIANS/xila_thrasyllus.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -6
+        },
+        "/assets/ATHENIANS/xila_theramenes.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 25
+        },
+        "/assets/GREECE/xila_thrasybulus.png": {
+            "scale": 1.24,
+            "offsetX": 0,
+            "offsetY": 16
+        },
+        "/assets/SPARTANS/lagoniya_critias.png": {
+            "scale": 1.06,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/GREECE/yilisi_thrasydaeus.png": {
+            "scale": 1.26,
+            "offsetX": 22,
+            "offsetY": 12
+        },
+        "/assets/SPARTANS/lagoniya_agis_ii.png": {
+            "scale": 1.24,
+            "offsetX": 0,
+            "offsetY": 1
+        },
+        "/assets/ATHENIANS/xila_xenophon.png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/PERSIAN/aqimeinide_artaxerxes_ii.png": {
+            "scale": 1.16,
+            "offsetX": 12,
+            "offsetY": 4
+        },
+        "/assets/PERSIAN/aqimeinide_orontes.png": {
+            "scale": 1.2,
+            "offsetX": 30,
+            "offsetY": -21
         }
     },
     "folderGuides": {

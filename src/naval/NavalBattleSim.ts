@@ -1364,8 +1364,8 @@ export class NavalBattleSim {
         }
         const ms = this.mult[s.side].dmg * (this.skillFrenzyTimer[s.side] > 0 ? FRENZY_DMG : 1);
         const mo = this.mult[o.side].dmg * (this.skillFrenzyTimer[o.side] > 0 ? FRENZY_DMG : 1);
-        const lossS = (o.crew * 0.045 * mo * (0.6 + this.rng() * 0.8) + 0.6) * dt * this.takenMul(s) * COMBAT_PACE;
-        const lossO = (s.crew * 0.045 * ms * (0.6 + this.rng() * 0.8) + 0.6) * dt * this.takenMul(o) * COMBAT_PACE;
+        const lossS = (o.crew * 0.11 * mo * (0.6 + this.rng() * 0.8) + 1.5) * dt * this.takenMul(s) * COMBAT_PACE;
+        const lossO = (s.crew * 0.11 * ms * (0.6 + this.rng() * 0.8) + 1.5) * dt * this.takenMul(o) * COMBAT_PACE;
         s.crew = Math.max(0, s.crew - lossS);
         o.crew = Math.max(0, o.crew - lossO);
         s.lastHitAt = o.lastHitAt = this.time;

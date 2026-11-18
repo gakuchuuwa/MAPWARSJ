@@ -7693,8 +7693,8 @@ export class AudioManager {
 
 
 
-        // 游戏暂停时屏蔽所有非 bgm 音效（13 战术模式自身跑独立时钟，战略层暂停不屏蔽 13 战术音效/六计音效）
-        const inScene13 = (window as { game?: { scene13War?: { isActive?: () => boolean } } }).game?.scene13War?.isActive?.() === true;
+        // 游戏暂停时屏蔽所有非 bgm 音效（13 战术模式/海战场面自身跑独立时钟，战略层暂停不屏蔽其音效）
+        const inScene13 = this.isTacticalSceneActive();
         if (this.gamePaused && !inScene13 && definition.category !== 'bgm') return false;
 
 
@@ -8327,6 +8327,12 @@ export class AudioManager {
 
 
 
+    /** 陆战 13 或海战场面激活中：两者均跑独立时钟，进场后停战略循环战斗音 */
+    private isTacticalSceneActive(): boolean {
+        const g = (window as { game?: { scene13War?: { isActive?: () => boolean }; navalWar?: { isActive?: () => boolean } } }).game;
+        return g?.scene13War?.isActive?.() === true || g?.navalWar?.isActive?.() === true;
+    }
+
     public syncFollowedLegionAudio(state: {
 
 
@@ -8463,7 +8469,7 @@ export class AudioManager {
 
 
 
-        const inScene13 = (window as any).game?.scene13War?.isActive?.() === true;
+        const inScene13 = this.isTacticalSceneActive();
 
         // 🔴 [2026-11-08 主人令「这些是马叫，可以用在骑兵行军中」] 跟拍骑兵军团行军时，偶发一声马叫。
         //    必须放在下面「状态没变就 return」之前：否则只在开始行军那一帧跑一次，行军途中不会再叫。
