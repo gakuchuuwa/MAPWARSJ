@@ -7,7 +7,8 @@
  *     看该段起点生效的势力是否还是那个已亡势力。补行落在段起点前一年（接手年）是常态，
  *     按行所在的年份卡窗口只会误报——第 4 批 3 个、第 5 批 1 个假错都是这么来的。
  *   · 新增「该段不会无色」：对记了「无对应势力」的段，同样并表后取段起点生效的势力；
- *     若该势力在起点仍在存续期，这段不会因「势力已亡」而无色，而是错挂势力色。
+ *     若该势力在起点仍在存续期，这段不会因「势力已亡」而无色，而是错挂势力色
+ *     （2026-11-18 主人定：存续期内不管有没有在场武将都照常挂色，只看 FACTION_SPAN）。
  *     上一版机检完全看不见这一类。
  *   · 交付行的窗口校验保留导入工具的「原因年 + 1」口径（行落在接手年或更早的整段起笔都合法），
  *     只作提醒、不判错。
@@ -16,8 +17,6 @@ import { readFileSync } from 'node:fs';
 import { FACTION_SPAN } from '../../src/data/FactionLifeYears';
 import { FACTIONS } from '../../src/data/factions';
 import { CHRONICLE_CITY_OWNERSHIP as T } from '../../src/data/chronicle/ChronicleCityOwnership';
-import { getFactionGenerals } from '../../src/data/FactionGenerals';
-import { GENERAL_LIFE_YEARS, getGeneralDebutYear } from '../../src/data/GeneralLifeYears';
 
 const [sheetPath, delPath] = process.argv.slice(2);
 const sheet = JSON.parse(readFileSync(sheetPath, 'utf8')).cities as any[];
@@ -26,30 +25,14 @@ const S = new Map(sheet.map((c) => [c.cityId, c]));
 const fid = new Set(FACTIONS.map((f) => f.id));
 const NOVEL = /演义|小说|传说|相传|据记载|一般认为|杨家将|说岳|隋唐|英烈传|评书|戏曲/;
 const err: string[] = [], warn: string[] = [], noColor: string[] = [];
-let rows = 0, outSeg = 0;
+let rows = 0, outSeg = 0, fullSeg = 0, fullYears = 0;
+const fullCities = new Set<string>();
 
 const parseSeg = (s: unknown): [number, number] | null => {
   const m = String(s ?? '').match(/^(-?\d+) 至 (-?\d+)/);
   return m ? [Number(m[1]), Number(m[2])] : null;
 };
 const alive = (f: string, y: number) => { const sp = FACTION_SPAN[f]; return !!sp && y >= sp.start && y <= sp.end; };
-/** 该势力某年在场武将集合（与游戏 isFactionIdle 同口径：任一武将在场即会挂色） */
-const stageCache = new Map<string, Set<number>>();
-function onStageYears(f: string): Set<number> {
-  const hit = stageCache.get(f);
-  if (hit) return hit;
-  const set = new Set<number>();
-  for (const g of getFactionGenerals(f)) {
-    const id = (g as any).generalId ?? (g as any).id;
-    const life = (GENERAL_LIFE_YEARS as any)[id];
-    // 游戏口径：生卒年表里没有的武将一律算在场（generalOnStage 同判）
-    if (!life) { for (let y = -550; y <= 1900; y++) set.add(y); break; }
-    const from = getGeneralDebutYear(id) ?? life.birth;
-    for (let y = from; y <= life.death; y++) set.add(y);
-  }
-  stageCache.set(f, set);
-  return set;
-}
 /** 把交付补行并进现表（同年：现表那行势力当年已亡 → 用交付行替换，与导入工具一致） */
 function proposedRows(cityId: string, d: any): [number, string][] {
   const out = [...(T[cityId] ?? [])];
@@ -109,20 +92,23 @@ for (const d of del) {
     const [from, to] = a;
     const hit = ownerAt(merged, from);
     if (!hit) continue;
+    if (hit[1] === 'panshu') continue;   // panshu＝无主据点：无字旗、不挂势力色，本就是「无色」
     const sp = FACTION_SPAN[hit[1]];
     if (!sp || !alive(hit[1], from)) continue;
     if (hit[1] === 'habusibao' && String(x.史实 ?? '').includes('奥地利帝国')) continue;
-    // 只有「势力还在 + 当年有在场武将」才会真挂色；两样缺一就是无色
-    const stage = onStageYears(hit[1]);
+    // 2026-11-18 主人定：存续期内不管有没有在场武将都照常挂色（eraFactionDisplay 只按 FACTION_SPAN 判）
     const nextRow = merged.find((r) => r[0] > from);
     const segEnd = Math.min(to, nextRow ? nextRow[0] - 1 : to);
     const painted: number[] = [];
-    for (let y = from; y <= segEnd; y++) if (alive(hit[1], y) && stage.has(y)) painted.push(y);
+    for (let y = from; y <= segEnd; y++) if (alive(hit[1], y)) painted.push(y);
     if (!painted.length) continue;
-    noColor.push(`${d.cityId} ${d.名称} ${from}–${to}（${x.史实}）现挂 ${hit[1]}（存续 ${sp.start}–${sp.end}），会真上色 ${painted[0]}${painted[painted.length - 1] > painted[0] ? '–' + painted[painted.length - 1] : ''}`);
+    if (painted[0] === from && painted[painted.length - 1] === segEnd && segEnd === to) {
+      fullSeg++; fullYears += to - from + 1; fullCities.add(d.cityId);
+    }
+    noColor.push(`${d.cityId} ${d.名称} ${from}–${to}（${x.史实}）现挂 ${hit[1]}（存续 ${sp.start}–${sp.end}），会真上色 ${painted[0]}${painted[painted.length - 1] > painted[0] ? '–' + painted[painted.length - 1] : ''}${segEnd !== to ? '（下一行截断）' : ''}`);
   }
 }
-console.log(`交付 ${del.length} 城，补行 ${rows}；错 ${err.length}，提醒 ${warn.length}（其中不在要补时段内 ${outSeg}），不会无色 ${noColor.length}`);
+console.log(`交付 ${del.length} 城，补行 ${rows}；错 ${err.length}，提醒 ${warn.length}（其中不在要补时段内 ${outSeg}），不会无色 ${noColor.length}（整段上色 ${fullSeg} 段 / ${fullCities.size} 城 / ${fullYears} 年）`);
 console.log('── 错 ──\n' + err.join('\n'));
 console.log('── 提醒 ──\n' + warn.join('\n'));
 console.log('── 无对应段但不会无色 ──\n' + noColor.join('\n'));
