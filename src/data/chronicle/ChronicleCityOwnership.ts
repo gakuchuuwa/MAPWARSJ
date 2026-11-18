@@ -41,16 +41,16 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     // 雅典：前 480 年薛西斯焚卫城（希罗多德 VIII.53）；前 403 年民主复辟（色诺芬《希腊史》II.4）；前 322 年克兰农战后马其顿驻军穆尼基亚（狄奥多罗斯 XVIII.18）
     // 前 480 年波斯占雅典在温泉关（夏）之后、萨拉米斯（秋）之前（希罗多德 VIII.50–55），整年粒度表达不了，
     // 改由萨拉米斯一场的 city 按史切换（ChronicleDirectorScript evt_0082），本表不再写 [-480, 波斯]
-    city_yadian: [[-550, 'xila'], [-403, 'xila'], [-322, 'maqidun'], [-146, 'luoma_gongheguo'], [-88, 'bendou_d'], [-86, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting']],
+    city_yadian: [[-550, 'xila'], [-403, 'xila'], [-322, 'maqidun'], [-167, 'luoma_gongheguo'], [-146, 'luoma_gongheguo'], [-88, 'bendou_d'], [-86, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1456, 'osman'], [1821, 'xilawangguo']],   // GG第5批补
     // 底比斯：据点内卡尔基斯前 446 年为雅典所平，底比斯本城仍属维奥蒂亚（前 447 科罗尼亚后独立，修昔底德 I.113）；
     // 前 382 年福比达斯袭占卡德米亚（色诺芬《希腊史》V.2.25–31）
-    city_thebes: [[-550, 'boootiya'], [-445, 'boootiya'], [-382, 'lagoniya'], [-146, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1205, 'kelite'], [1470, 'osman']],
+    city_thebes: [[-550, 'boootiya'], [-445, 'boootiya'], [-382, 'lagoniya'], [-167, 'luoma_gongheguo'], [-146, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1205, 'kelite'], [1470, 'osman']],   // GG第5批补
     // 叙拉古
-    city_syracuse: [[-550, 'syracuse']],
+    city_syracuse: [[-550, 'syracuse'], [-212, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'heruli'], [493, 'donggete'], [535, 'baizanting'], [878, 'aguelabu'], [909, 'fatimids'], [948, 'kalbids'], [1086, 'xixiliwangguo'], [1282, 'alagong'], [1479, 'xibanya'], [1713, 'safuyi'], [1720, 'habusibao'], [1816, 'liangxixili'], [1860, 'yidali_wangguo']],   // GG第5批补
     // 曼丁尼亚：前 385 年斯巴达析城为村；前 370 年复建，入阿卡迪亚同盟（色诺芬《希腊史》VI.5.3–6）
-    city_mantinea: [[-700, 'mantinea'], [-370, 'arcadia']],
+    city_mantinea: [[-700, 'mantinea'], [-370, 'arcadia'], [-234, 'achaea'], [-146, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1460, 'osman'], [1821, 'xilawangguo']],   // GG第5批补
     // 科林斯：据点内埃皮道鲁斯前 419 年遭围（修昔底德 V.53–56），科林斯本城属科林斯
-    city_corinth: [[-750, 'corinth'], [-418, 'corinth'], [-146, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1210, 'achaea'], [1395, 'baizanting'], [1458, 'osman']],
+    city_corinth: [[-750, 'corinth'], [-418, 'corinth'], [-146, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1210, 'latin_empire'], [1267, 'anjou'], [1395, 'baizanting'], [1458, 'osman']],   // GG第5批补
     // 奥林索斯：前 479 年波斯将其城予卡尔基季基人（希罗多德 VIII.127）；据点内斯基奥内（前 421）、托罗尼与波提狄亚（前 363）入雅典，
     // 奥林索斯本城仍属卡尔基季基同盟（修昔底德 V.18；狄奥多罗斯 XV.81）
     city_aolinsuosi: [[-479, 'chalkidike'], [-420, 'chalkidike'], [-362, 'chalkidike'], [-348, 'maqidun'], [-168, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1204, 'latin_empire'], [1224, 'epirus_despotate'], [1246, 'baizanting'], [1383, 'osman']],
@@ -87,23 +87,23 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_ailiwen: [[-550, 'aqimeinide'], [-200, 'sailiugu'], [-66, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [54, 'armenia_arsacid'], [58, 'luoma_diguo'], [63, 'armenia_arsacid'], [114, 'luoma_diguo'], [117, 'armenia_arsacid'], [428, 'sashan'], [645, 'maidina'], [661, 'womaya'], [750, 'abasi'], [885, 'wulaertu'], [1045, 'baizanting'], [1064, 'seljuq'], [1201, 'gelujiya'], [1236, 'menggu_d'], [1256, 'yilihanguo_d'], [1386, 'tiemuer'], [1467, 'aq_qoyunlu'], [1501, 'safawei_d'], [1796, 'qiajia'], [1827, 'eluosi_diguo']],   // GG第4批补
     city_alepo: [[637, 'maidina'], [661, 'womaya'], [750, 'abasi'], [944, 'hamdanid'], [1015, 'fatimids'], [1086, 'seljuq'], [1128, 'antiaokegongguo'], [1183, 'ayoubu'], [1260, 'mamuluke'], [1516, 'osman']],   // GG第4批补
     city_amaxiya: [[-550, 'ldiya'], [-546, 'aqimeinide'], [-333, 'maqidun'], [-281, 'bendou_d'], [-63, 'luoma_gongheguo'], [-48, 'bosi_puluosi'], [-47, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1393, 'osman']],   // GG第4批补
-    city_anbulajiya: [[-550, 'corinth'], [-338, 'maqidun'], [-295, 'yipilusi'], [-230, 'aitolia'], [-189, 'luoma_gongheguo'], [-27, 'luoma_diguo']],
+    city_anbulajiya: [[-550, 'corinth'], [-338, 'maqidun'], [-295, 'yipilusi'], [-230, 'aitolia'], [-189, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1449, 'osman']],   // GG第5批补
     city_anding: [[-114, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [316, 'han_zhao'], [329, 'hou_zhao'], [351, 'fushi'], [386, 'hou_qin'], [417, 'helian'], [428, 'tuoba'], [534, 'yuwen'], [581, 'sui'], [617, 'xue_qin'], [618, 'tang'], [763, 'tubo'], [764, 'tang'], [887, 'qi_li'], [924, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1130, 'dajin'], [1227, 'menggu_d'], [1260, 'yuan_d'], [1369, 'ming_d'], [1643, 'dashun'], [1645, 'manzhou_d']],   // GG第1批补
     city_ani: [[387, 'sashan'], [645, 'maidina'], [661, 'womaya'], [750, 'abasi'], [885, 'wulaertu'], [1045, 'baizanting'], [1064, 'seljuq'], [1199, 'gelujiya'], [1236, 'menggu_d'], [1256, 'yilihanguo_d'], [1386, 'tiemuer'], [1467, 'aq_qoyunlu'], [1501, 'safawei_d'], [1534, 'osman']],   // GG第4批补
     city_anshicheng: [[-108, 'han_d'], [190, 'gongsun_d'], [238, 'caowei'], [265, 'dongjin'], [319, 'murong'], [404, 'gaogouli'], [668, 'tang'], [818, 'bohai'], [926, 'liao_d'], [1116, 'dajin'], [1216, 'menggu_d'], [1260, 'yuan_d'], [1371, 'ming_d'], [1621, 'houjin'], [1636, 'manzhou_d']],   // GG第2批补
     city_antiejiya: [[-550, 'jialedi'], [-539, 'aqimeinide'], [-333, 'maqidun'], [-300, 'sailiugu'], [-64, 'luoma_gongheguo'], [-40, 'ansxi'], [-39, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [637, 'maidina'], [661, 'womaya'], [750, 'abasi'], [969, 'baizanting'], [1084, 'luomu'], [1098, 'antioch_principality'], [1268, 'mamuluke'], [1516, 'osman']],   // GG第4批补
-    city_antiwali: [[-168, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1185, 'saierweiya'], [1396, 'kelite'], [1479, 'osman']],
+    city_antiwali: [[-168, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1185, 'saierweiya'], [1396, 'kelite'], [1479, 'osman'], [1571, 'osman']],   // GG第5批补
     city_anyang: [[-550, 'jin'], [-403, 'wei'], [-236, 'qin'], [-209, 'zhao'], [-204, 'han_d'], [9, 'dixiang'], [24, 'han_d'], [191, 'yuan_shao'], [204, 'caowei'], [265, 'dongjin'], [313, 'han_zhao'], [319, 'hou_zhao'], [350, 'ranwei_d'], [352, 'murong'], [370, 'fushi'], [385, 'murong'], [398, 'tuoba'], [534, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [618, 'douxia'], [621, 'tang'], [755, 'da_yan'], [762, 'tang'], [775, 'tianxiong'], [915, 'shatuo'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1126, 'dajin'], [1220, 'menggu_d'], [1260, 'yuan_d'], [1368, 'ming_d'], [1644, 'manzhou_d']],   // GG第2批补
     city_aoshen: [[-170, 'dayuan'], [460, 'yada'], [500, 'fergana_aleda'], [756, 'geluolu'], [819, 'saman'], [992, 'kala'], [1141, 'xiliao'], [1210, 'huarazim'], [1218, 'menggu_d'], [1269, 'ogedei'], [1347, 'dongchahatai'], [1370, 'tiemuer'], [1504, 'an'], [1599, 'kazakh'], [1630, 'khoja'], [1709, 'kokand']],   // GG第3批补
     city_chios: [[-546, 'aqimeinide'], [-479, 'xila'], [-332, 'maqidun'], [-314, 'antigonid'], [-301, 'seleisi'], [-281, 'sailiugu'], [-188, 'pajiama'], [-133, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1346, 'kelimiya'], [1566, 'osman']],   // GG第4批补
     // 莱姆诺斯：拉米亚战争后归马其顿势力；前 166 年罗马还给雅典（波利比乌斯 XXX.20）；1456 年奥斯曼取之；1464 年威尼斯；1479 年和约归奥斯曼
     city_lemnos: [[-512, 'aqimeinide'], [-479, 'xila'], [-322, 'maqidun'], [-166, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1456, 'osman'], [1464, 'kelite'], [1479, 'osman']],
-    city_kefalonia: [[-189, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting']],
+    city_kefalonia: [[-189, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1357, 'epirus_despotate'], [1479, 'osman'], [1500, 'kelite'], [1797, 'gaolu'], [1864, 'xilawangguo']],   // GG第5批补
     city_apollonia_illyria: [[-229, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1417, 'osman']],
     city_colossae: [[-546, 'aqimeinide'], [-334, 'maqidun'], [-188, 'pajiama'], [-133, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1429, 'osman']],   // GG第4批补
-    city_skiathos: [[-479, 'xila'], [-338, 'maqidun'], [-146, 'luoma_gongheguo'], [395, 'baizanting']],
-    city_patras: [[-146, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting']],
-    city_zakynthos: [[-191, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting']],
+    city_skiathos: [[-479, 'xila'], [-338, 'maqidun'], [-167, 'luoma_gongheguo'], [-146, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1207, 'kelite'], [1538, 'osman'], [1821, 'xilawangguo']],   // GG第5批补
+    city_patras: [[-146, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1458, 'osman'], [1821, 'xilawangguo']],   // GG第5批补
+    city_zakynthos: [[-191, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1357, 'epirus_despotate'], [1479, 'osman'], [1484, 'kelite'], [1797, 'gaolu'], [1864, 'xilawangguo']],   // GG第5批补
     city_kabyle: [[-341, 'maqidun'], [-280, 'seleisi'], [46, 'luoma_diguo'], [395, 'baizanting'], [681, 'baojialiya'], [971, 'baizanting'], [1195, 'baojialiya2'], [1373, 'osman']],
     city_al_arish: [[-332, 'maqidun'], [-305, 'tuolemi'], [-30, 'luoma_diguo'], [395, 'baizanting'], [640, 'maidina'], [661, 'womaya'], [750, 'abasi'], [969, 'fatimids'], [1171, 'ayoubu'], [1250, 'mamuluke'], [1517, 'osman']],   // GG第4批补
     city_magnesia_sipylum: [[-546, 'aqimeinide'], [-334, 'maqidun'], [-190, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1410, 'osman']],   // GG第4批补
@@ -112,7 +112,7 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_perinthus: [[-513, 'aqimeinide'], [-478, 'xila'], [-338, 'maqidun'], [-196, 'luoma_gongheguo'], [-46, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1204, 'latin_empire'], [1235, 'baizanting'], [1361, 'osman']],
     city_phaselis: [[-546, 'aqimeinide'], [-469, 'xila'], [-334, 'maqidun'], [-167, 'lycia'], [-77, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1423, 'osman']],   // GG第4批补
     city_ikaria: [[-546, 'aqimeinide'], [-478, 'xila'], [-332, 'maqidun'], [-314, 'antigonid'], [-281, 'tuolemi'], [-188, 'pajiama'], [-133, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1346, 'kelimiya'], [1481, 'maerta_qishi'], [1522, 'osman']],   // GG第4批补
-    city_kythnos: [[-478, 'xila'], [-146, 'luoma_gongheguo'], [395, 'baizanting']],
+    city_kythnos: [[-478, 'xila'], [-322, 'maqidun'], [-314, 'antigonid'], [-286, 'tuolemi'], [-200, 'rhodes'], [-146, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1207, 'kelite'], [1537, 'osman'], [1821, 'xilawangguo']],   // GG第5批补
     // 皮洛斯：前 425 年雅典据之（修昔底德 IV.3–41）；前 409 年斯巴达收复（狄奥多罗斯 XIII.64）；前 369 年伊巴密浓达复建美塞尼亚（狄奥多罗斯 XV.66）；
     // 1423 年威尼斯据纳瓦里诺；1500 年奥斯曼取之；1686 年莫罗西尼复取；1715 年奥斯曼收回；1828 年法军入摩里亚后归希腊
     city_pylos: [[-425, 'xila'], [-409, 'lagoniya'], [-369, 'messenia'], [-146, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1423, 'kelite'], [1500, 'osman'], [1686, 'kelite'], [1715, 'osman'], [1828, 'xilawangguo']],
@@ -124,83 +124,83 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_baalbek: [[-64, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [637, 'maidina'], [661, 'womaya'], [750, 'abasi'], [970, 'fatimids'], [1076, 'seljuq'], [1104, 'bulidi'], [1139, 'antiaokegongguo'], [1174, 'ayoubu'], [1260, 'mamuluke'], [1516, 'osman']],   // GG第4批补
     city_apamea: [[-300, 'sailiugu'], [-221, 'sailiugu'], [-64, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [638, 'maidina'], [661, 'womaya'], [750, 'abasi'], [944, 'hamdanid'], [1004, 'fatimids'], [1086, 'seljuq'], [1106, 'antioch_principality'], [1149, 'antiaokegongguo'], [1176, 'ayoubu'], [1260, 'mamuluke'], [1516, 'osman']],   // GG第4批补
     city_maras: [[-64, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [638, 'maidina'], [661, 'womaya'], [750, 'abasi'], [944, 'hamdanid'], [962, 'baizanting'], [1298, 'mamuluke'], [1515, 'osman']],   // GG第4批补
-    city_baja: [[1308, 'mazhaer'], [1526, 'mazhaer'], [1687, 'habusibao']],
-    city_contrebia: [[-181, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [1118, 'alagong']],
-    city_detmold: [[783, 'falanji'], [1500, 'habusibao']],
-    city_autun: [[-15, 'luoma_diguo'], [486, 'falanji']],
-    city_wurzburg: [[704, 'falanji'], [1806, 'habusibao']],
-    city_lincoln: [[60, 'luoma_diguo'], [877, 'danmai'], [918, 'yinggelan']],
+    city_baja: [[1308, 'mazhaer'], [1526, 'mazhaer'], [1687, 'habusibao']],   // GG第5批补
+    city_contrebia: [[-181, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [714, 'womaya'], [756, 'hou_womaya'], [1110, 'mulabite'], [1118, 'alagong'], [1479, 'xibanya']],   // GG第5批补
+    city_detmold: [[783, 'falanji'], [889, 'wende'], [1500, 'habusibao']],   // GG第5批补
+    city_autun: [[-15, 'luoma_diguo'], [457, 'bogendi_wangguo'], [486, 'falanji'], [987, 'gaolu'], [1032, 'bogendigongguo'], [1477, 'gaolu']],   // GG第5批补
+    city_wurzburg: [[704, 'falanji'], [919, 'wende'], [1803, 'bafaliya']],   // GG第5批补
+    city_lincoln: [[60, 'luoma_diguo'], [477, 'subroman_britain'], [585, 'northumbria'], [679, 'maixiya'], [866, 'weijing_york'], [877, 'danmai'], [918, 'wessex'], [927, 'yinggelan'], [1707, 'buliedian']],   // GG第5批补
     city_cherbourg: [[933, 'gaolu'], [1418, 'yinggelan'], [1450, 'gaolu']],
-    city_amiens: [[-50, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [486, 'falanji']],
-    city_catania: [[-729, 'xila'], [-263, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [535, 'baizanting'], [1071, 'xixiliwangguo']],
-    city_certima: [[-179, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [1120, 'alagong']],
-    city_ocilis: [[-153, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [1124, 'kasidiliya']],
-    city_talavera: [[-181, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [712, 'hou_womaya'], [1085, 'kasidiliya']],
+    city_amiens: [[-50, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [457, 'soissons'], [486, 'falanji'], [987, 'gaolu']],   // GG第5批补
+    city_catania: [[-700, 'chalcis'], [-338, 'syracuse'], [-263, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'heruli'], [493, 'donggete'], [535, 'baizanting'], [1071, 'xixiliwangguo'], [1282, 'alagong'], [1479, 'xibanya'], [1713, 'safuyi'], [1720, 'habusibao'], [1816, 'liangxixili'], [1860, 'yidali_wangguo']],   // GG第5批补
+    city_certima: [[-179, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [714, 'womaya'], [756, 'hou_womaya'], [1110, 'mulabite'], [1120, 'alagong'], [1479, 'xibanya']],   // GG第5批补
+    city_ocilis: [[-153, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [712, 'womaya'], [756, 'hou_womaya'], [1031, 'taifa_toledo'], [1086, 'mulabite'], [1124, 'kasidiliya'], [1479, 'xibanya']],   // GG第5批补
+    city_talavera: [[-181, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [712, 'womaya'], [756, 'hou_womaya'], [1031, 'taifa_toledo'], [1085, 'kasidiliya'], [1479, 'xibanya']],   // GG第5批补
     city_sicca: [[-201, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [439, 'wangdaer'], [534, 'baizanting'], [698, 'womaya'], [761, 'abasi'], [800, 'aguelabu'], [909, 'fatimids'], [972, 'zirids'], [1159, 'muwaxide'], [1229, 'hafsids'], [1574, 'osman']],   // GG第4批补
     city_ruspina: [[-146, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [439, 'wangdaer'], [534, 'baizanting'], [698, 'womaya'], [761, 'abasi'], [800, 'aguelabu'], [909, 'fatimids'], [972, 'zirids'], [1148, 'xixiliwangguo'], [1160, 'muwaxide'], [1229, 'hafsids'], [1574, 'osman']],   // GG第4批补
-    city_obulco: [[-206, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [711, 'hou_womaya'], [1236, 'kasidiliya']],
-    city_brescia: [[-196, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [568, 'lunbadi'], [774, 'falanji']],
-    city_trento: [[-27, 'luoma_diguo'], [568, 'lunbadi'], [774, 'falanji'], [1815, 'habusibao']],
-    city_bolzano: [[-15, 'luoma_diguo'], [568, 'lunbadi'], [1363, 'habusibao']],
-    city_ilerda: [[-27, 'luoma_diguo']],   // 2026-11-18 凯撒内战据点：战事改写归罗马共和国，前 27 年转帝国
-    city_tarraco: [[-27, 'luoma_diguo']],   // 2026-11-18 凯撒内战据点：战事改写归罗马共和国，前 27 年转帝国
+    city_obulco: [[-206, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [711, 'womaya'], [756, 'hou_womaya'], [1091, 'mulabite'], [1148, 'muwaxide'], [1236, 'kasidiliya'], [1479, 'xibanya']],   // GG第5批补
+    city_brescia: [[-196, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'heruli'], [493, 'donggete'], [553, 'baizanting'], [568, 'lunbadi'], [774, 'falanji'], [962, 'wende'], [1167, 'lombard_league'], [1395, 'milan_duchy'], [1426, 'kelite'], [1797, 'gaolu'], [1815, 'habusibao'], [1859, 'yidali_wangguo']],   // GG第5批补
+    city_trento: [[-27, 'luoma_diguo'], [476, 'heruli'], [493, 'donggete'], [553, 'baizanting'], [568, 'lunbadi'], [774, 'falanji'], [952, 'bafaliya'], [1363, 'habusibao'], [1805, 'bafaliya'], [1810, 'gaolu'], [1815, 'habusibao']],   // GG第5批补
+    city_bolzano: [[-15, 'luoma_diguo'], [476, 'heruli'], [493, 'donggete'], [553, 'baizanting'], [568, 'lunbadi'], [774, 'falanji'], [952, 'bafaliya'], [1363, 'habusibao'], [1805, 'bafaliya'], [1810, 'gaolu'], [1814, 'habusibao']],   // GG第5批补
+    city_ilerda: [[-27, 'luoma_diguo'], [476, 'xigete'], [714, 'womaya'], [756, 'hou_womaya'], [1110, 'mulabite'], [1149, 'alagong'], [1479, 'xibanya']], // 2026-11-18 凯撒内战据点：战事改写归罗马共和国，前 27 年转帝国｜GG第5批补
+    city_tarraco: [[-27, 'luoma_diguo'], [476, 'xigete'], [714, 'womaya'], [756, 'hou_womaya'], [1031, 'jiatailuoniya'], [1137, 'alagong'], [1479, 'xibanya']], // 2026-11-18 凯撒内战据点：战事改写归罗马共和国，前 27 年转帝国｜GG第5批补
     // 迪拉基乌姆：前 48 年法萨卢斯后凯撒收之（凯撒《内战记》III.102）；1205 年威尼斯；1213 年伊庇鲁斯；1272 年安茹阿尔巴尼亚王国；1392 年威尼斯（1467 年主线写成莱什同盟，1468 年斯坎德培死后仍归威尼斯）；1501 年奥斯曼
     city_dyrrachium: [[-47, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1205, 'kelite'], [1213, 'epirus_despotate'], [1272, 'anjou'], [1392, 'kelite'], [1468, 'kelite'], [1501, 'osman']],   // 2026-11-18 凯撒内战据点：战事改写归罗马共和国，前 27 年转帝国
-    city_salona: [[-78, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [535, 'baizanting']],
-    city_ancona: [[-268, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [552, 'baizanting'], [1532, 'jiaohuangguo']],
-    city_bologna: [[-189, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [728, 'lunbadi'], [1506, 'jiaohuangguo']],
-    city_piacenza: [[-218, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [568, 'lunbadi'], [774, 'falanji']],
-    city_emona: [[14, 'luoma_diguo'], [568, 'lunbadi'], [1335, 'habusibao']],
-    city_segusio: [[-15, 'luoma_diguo'], [568, 'lunbadi'], [773, 'falanji']],
+    city_salona: [[-78, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [480, 'heruli'], [493, 'donggete'], [535, 'baizanting'], [1420, 'kelite'], [1797, 'habusibao'], [1806, 'gaolu'], [1814, 'habusibao']],   // GG第5批补
+    city_ancona: [[-268, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'heruli'], [493, 'donggete'], [552, 'baizanting'], [774, 'jiaohuangguo'], [1532, 'jiaohuangguo']],   // GG第5批补
+    city_bologna: [[-189, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'heruli'], [493, 'donggete'], [553, 'baizanting'], [728, 'lunbadi'], [774, 'falanji'], [962, 'wende'], [1167, 'lombard_league'], [1278, 'jiaohuangguo'], [1506, 'jiaohuangguo']],   // GG第5批补
+    city_piacenza: [[-218, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'heruli'], [493, 'donggete'], [553, 'baizanting'], [568, 'lunbadi'], [774, 'falanji'], [962, 'wende'], [1167, 'lombard_league'], [1395, 'milan_duchy'], [1512, 'jiaohuangguo'], [1859, 'yidali_wangguo']],   // GG第5批补
+    city_emona: [[14, 'luoma_diguo'], [476, 'heruli'], [493, 'donggete'], [553, 'baizanting'], [568, 'lunbadi'], [774, 'falanji'], [952, 'bafaliya'], [1270, 'boximiya'], [1276, 'habusibao'], [1335, 'habusibao'], [1809, 'gaolu'], [1814, 'habusibao']],   // GG第5批补
+    city_segusio: [[-15, 'luoma_diguo'], [476, 'heruli'], [493, 'donggete'], [553, 'baizanting'], [568, 'lunbadi'], [773, 'falanji'], [1046, 'safuyi'], [1860, 'yidali_wangguo']],   // GG第5批补
     city_havelberg: [[948, 'hansa'], [1500, 'hansa']],
-    city_passau: [[100, 'luoma_diguo'], [739, 'falanji'], [1803, 'habusibao']],
-    city_lorch: [[190, 'luoma_diguo'], [791, 'falanji'], [1278, 'habusibao']],
-    city_girona: [[-79, 'luoma_gongheguo'], [476, 'xigete'], [785, 'falanji'], [1137, 'alagong']],
+    city_passau: [[100, 'luoma_diguo'], [476, 'heruli'], [493, 'donggete'], [555, 'bafaliya'], [739, 'falanji'], [889, 'bafaliya'], [1803, 'habusibao'], [1805, 'bafaliya']],   // GG第5批补
+    city_lorch: [[190, 'luoma_diguo'], [476, 'heruli'], [555, 'bafaliya'], [791, 'falanji'], [889, 'bafaliya'], [1251, 'boximiya'], [1278, 'habusibao']],   // GG第5批补
+    city_girona: [[-79, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [714, 'womaya'], [756, 'hou_womaya'], [785, 'falanji'], [878, 'jiatailuoniya'], [1137, 'alagong'], [1479, 'xibanya']],   // GG第5批补
     city_cheb: [[1061, 'boximiya'], [1322, 'boximiya']],
     city_ribe: [[705, 'danmai']],
-    city_ulm: [[854, 'falanji'], [1805, 'habusibao']],
-    city_troia: [[1019, 'baizanting'], [1073, 'xixiliwangguo']],
-    city_mileto: [[1059, 'xixiliwangguo']],
-    city_oslo: [[1040, 'nuowei'], [1397, 'danmai']],
-    city_pevensey: [[290, 'luoma_diguo'], [491, 'yinggelan']],
-    city_stamford: [[877, 'danmai'], [918, 'yinggelan']],
-    city_ipswich: [[620, 'yinggelan']],
-    city_carhaix: [[14, 'luoma_diguo'], [500, 'gaolu']],
+    city_ulm: [[854, 'falanji'], [909, 'shiwaben'], [1273, 'habusibao'], [1803, 'bafaliya']],   // GG第5批补
+    city_troia: [[1019, 'baizanting'], [1073, 'xixiliwangguo'], [1266, 'anjou'], [1442, 'alagong'], [1504, 'xibanya'], [1707, 'habusibao'], [1806, 'gaolu'], [1816, 'liangxixili'], [1860, 'yidali_wangguo']],   // GG第5批补
+    city_mileto: [[1059, 'xixiliwangguo'], [1266, 'anjou'], [1442, 'alagong'], [1504, 'xibanya'], [1707, 'habusibao'], [1806, 'gaolu'], [1816, 'liangxixili'], [1860, 'yidali_wangguo']],   // GG第5批补
+    city_oslo: [[1040, 'nuowei'], [1319, 'ruidian_si'], [1397, 'danmai']],   // GG第5批补
+    city_pevensey: [[290, 'luoma_diguo'], [477, 'subroman_britain'], [491, 'yinggelan'], [685, 'wessex'], [927, 'yinggelan'], [1707, 'buliedian']],   // GG第5批补
+    city_stamford: [[877, 'danmai'], [918, 'wessex'], [927, 'yinggelan'], [1707, 'buliedian']],   // GG第5批补
+    city_ipswich: [[620, 'east_anglia'], [917, 'wessex'], [927, 'yinggelan'], [1707, 'buliedian']],   // GG第5批补
+    city_carhaix: [[14, 'luoma_diguo'], [477, 'keernuwaye'], [500, 'falanji'], [851, 'bulietani'], [1532, 'gaolu']],   // GG第5批补
     city_bergerac: [[1080, 'gaolu'], [1345, 'yinggelan'], [1450, 'gaolu']],
-    city_saint_jean_dangely: [[817, 'falanji'], [1351, 'gaolu']],
-    city_limoges: [[-10, 'luoma_diguo'], [500, 'falanji']],
-    city_avranches: [[-50, 'luoma_gongheguo'], [933, 'gaolu']],
+    city_saint_jean_dangely: [[817, 'falanji'], [888, 'aquidan'], [1351, 'gaolu']],   // GG第5批补
+    city_limoges: [[-10, 'luoma_diguo'], [476, 'xigete'], [500, 'falanji'], [602, 'aquidan'], [1371, 'gaolu']],   // GG第5批补
+    city_avranches: [[-50, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [457, 'soissons'], [486, 'falanji'], [867, 'bulietani'], [933, 'normandy'], [1204, 'gaolu']],   // GG第5批补
     city_argentan: [[1000, 'gaolu'], [1417, 'yinggelan'], [1449, 'gaolu']],
-    city_namur: [[900, 'bulabante'], [1429, 'bogendigongguo'], [1482, 'habusibao']],
-    city_lausanne: [[-15, 'luoma_diguo'], [443, 'bogendi_wangguo'], [1536, 'bogendigongguo']],
-    city_langres: [[-50, 'luoma_gongheguo'], [486, 'falanji']],
+    city_namur: [[900, 'bulabante'], [959, 'lorraine'], [1183, 'bulabante'], [1429, 'bogendigongguo'], [1482, 'habusibao'], [1795, 'gaolu']],   // GG第5批补
+    city_lausanne: [[-15, 'luoma_diguo'], [443, 'bogendi_wangguo'], [534, 'falanji'], [888, 'arelat'], [1032, 'wende'], [1260, 'safuyi'], [1536, 'ruishi']],   // GG第5批补
+    city_langres: [[-50, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [457, 'bogendi_wangguo'], [486, 'falanji'], [987, 'gaolu']],   // GG第5批补
     city_neufchateau: [[1094, 'gaolu']],
     city_cuneo: [[1198, 'safuyi']],
-    city_vercelli: [[-101, 'luoma_gongheguo'], [568, 'lunbadi'], [1427, 'safuyi']],
-    city_osijek: [[131, 'luoma_diguo'], [1102, 'mazhaer'], [1526, 'mazhaer'], [1687, 'habusibao']],
-    city_gyor: [[100, 'luoma_diguo'], [1009, 'mazhaer']],
-    city_sopron: [[100, 'luoma_diguo'], [1000, 'mazhaer']],
+    city_vercelli: [[-101, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'heruli'], [493, 'donggete'], [553, 'baizanting'], [568, 'lunbadi'], [774, 'falanji'], [962, 'wende'], [1167, 'lombard_league'], [1395, 'milan_duchy'], [1427, 'safuyi']],   // GG第5批补
+    city_osijek: [[131, 'luoma_diguo'], [473, 'gepids'], [488, 'donggete'], [536, 'gepids'], [567, 'awaer'], [796, 'falanji'], [827, 'baojialiya'], [896, 'mazhaer'], [1102, 'mazhaer'], [1526, 'mazhaer'], [1687, 'habusibao']],   // GG第5批补
+    city_gyor: [[100, 'luoma_diguo'], [476, 'donggete'], [526, 'lunbadi'], [568, 'awaer'], [791, 'falanji'], [889, 'damolaweiya'], [900, 'mazhaer'], [1009, 'mazhaer']],   // GG第5批补
+    city_sopron: [[100, 'luoma_diguo'], [476, 'donggete'], [526, 'lunbadi'], [568, 'awaer'], [796, 'falanji'], [889, 'bafaliya'], [900, 'mazhaer'], [1000, 'mazhaer']],   // GG第5批补
     city_kormend: [[1244, 'mazhaer']],
-    city_szekesfehervar: [[972, 'mazhaer'], [1543, 'mazhaer'], [1688, 'habusibao']],
-    city_szigetvar: [[1420, 'mazhaer'], [1566, 'mazhaer'], [1689, 'habusibao']],
+    city_szekesfehervar: [[972, 'mazhaer'], [1543, 'mazhaer'], [1688, 'habusibao']],   // GG第5批补
+    city_szigetvar: [[1420, 'mazhaer'], [1566, 'mazhaer'], [1689, 'habusibao']],   // GG第5批补
     city_sirmium: [[-27, 'luoma_diguo'], [395, 'baizanting'], [1180, 'mazhaer'], [1526, 'mazhaer']],
-    city_krusevac: [[1371, 'saierweiya']],
-    city_nikopolis: [[629, 'baizanting'], [681, 'baojialiya'], [1396, 'baojialiya']],
-    city_drobeta: [[103, 'luoma_diguo'], [1330, 'baojialiya']],
-    city_viminacium: [[86, 'luoma_diguo'], [395, 'baizanting']],
+    city_krusevac: [[1371, 'saierweiya'], [1455, 'osman']],   // GG第5批补
+    city_nikopolis: [[629, 'baizanting'], [681, 'baojialiya'], [1018, 'baizanting'], [1185, 'baojialiya2'], [1396, 'osman']],   // GG第5批补
+    city_drobeta: [[103, 'luoma_diguo'], [473, 'gepids'], [567, 'awaer'], [681, 'baojialiya'], [1018, 'baizanting'], [1233, 'mazhaer'], [1330, 'walajiyia']],   // GG第5批补
+    city_viminacium: [[86, 'luoma_diguo'], [395, 'baizanting'], [1459, 'osman']],   // GG第5批补
     city_madjar: [[1250, 'jinzhang'], [1502, 'salai'], [1634, 'tuerhute'], [1771, 'eluosi_diguo']],   // GG第4批补
     city_kolomna: [[1177, 'eluosi_diguo']],
     city_bolghar: [[900, 'baojiaer'], [1236, 'jinzhang'], [1552, 'eluosi_diguo']],   // GG第4批补
-    city_czerwinsk: [[1155, 'bolan']],
-    city_lidzbark: [[1301, 'bolan']],
+    city_czerwinsk: [[1155, 'bolan'], [1815, 'eluosi_diguo']],   // GG第5批补
+    city_lidzbark: [[1301, 'bolan']],   // GG第5批补
     city_buzau: [[1091, 'kuman_oleshky'], [1241, 'jinzhang'], [1290, 'walajiyia'], [1431, 'walajiyia']],   // GG第4批补
     city_barlad: [[1091, 'kuman_oleshky'], [1134, 'jialixiya'], [1160, 'kuman_oleshky'], [1241, 'jinzhang'], [1359, 'moerdaweiya']],   // GG第4批补
-    city_lugoj: [[1334, 'mazhaer'], [1552, 'mazhaer'], [1718, 'habusibao']],
+    city_lugoj: [[1334, 'mazhaer'], [1552, 'mazhaer'], [1718, 'habusibao']],   // GG第5批补
     city_kolomyia: [[1241, 'bolan'], [1772, 'habusibao']],   // GG第4批补
     city_mikytin_rih: [[1639, 'bolan'], [1648, 'gesake'], [1775, 'eluosi_diguo']],   // GG第4批补
     city_bila_tserkva: [[1032, 'bolan'], [1362, 'litaowan'], [1569, 'bolan'], [1793, 'eluosi_diguo']],
     city_khmilnyk: [[1362, 'litaowan'], [1569, 'bolan'], [1793, 'eluosi_diguo']],
-    city_zbarazh: [[1211, 'bolan'], [1349, 'litaowan'], [1569, 'bolan'], [1772, 'habusibao'], [1809, 'eluosi_diguo']],   // GG第4批补
+    city_zbarazh: [[1211, 'bolan'], [1349, 'litaowan'], [1569, 'bolan'], [1772, 'habusibao'], [1809, 'eluosi_diguo'], [1815, 'habusibao']],   // GG第4批补
     city_brody: [[1084, 'bolan'], [1569, 'bolan'], [1772, 'habusibao']],   // GG第4批补
     city_uralsk: [[1584, 'eluosi_diguo']],
     city_nakhshab: [[-329, 'maqidun'], [-312, 'sailiugu'], [-250, 'bactria'], [-130, 'sogdian'], [710, 'womaya'], [750, 'abasi'], [875, 'saman'], [999, 'kala'], [1207, 'huarazim'], [1220, 'menggu_d'], [1269, 'ogedei'], [1360, 'tiemuer'], [1370, 'tiemuer'], [1500, 'an'], [1785, 'buhala']],   // GG第3批补
@@ -310,44 +310,44 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_turgay: [[1771, 'tuerhute'], [1772, 'kazakh'], [1845, 'eluosi_diguo']],   // GG第3批补
     city_nhatrang: [[1653, 'yuenan']],
     city_phuyen: [[1611, 'yuenan']],
-    city_champoton: [[1200, 'mayapan'], [1537, 'xibanya']],
+    city_champoton: [[1200, 'mayapan'], [1537, 'xibanya']],   // GG第5批补
     city_tlaxcala: [[1350, 'aztec'], [1521, 'xibanya']],
     city_piura: [[1470, 'inca'], [1532, 'xibanya']],
     city_ubatuba: [[1554, 'tamoyue'], [1567, 'putaoya']],
     city_angra_dos_reis: [[1502, 'putaoya']],
-    city_avignon: [[-121, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete']],
-    city_masailiya: [[-49, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [536, 'falanji'], [879, 'puluowangsi']],
+    city_avignon: [[-121, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [536, 'falanji'], [933, 'arelat'], [972, 'puluowangsi'], [1309, 'jiaohuangguo'], [1791, 'gaolu']],   // GG第5批补
+    city_masailiya: [[-49, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [536, 'falanji'], [879, 'puluowangsi'], [933, 'arelat'], [972, 'puluowangsi'], [1481, 'gaolu']],   // GG第5批补
     city_ayutthaya: [[1351, 'siam'], [1767, 'thonburi']],   // GG第1批补
     city_bago: [[1287, 'hantawadi'], [1539, 'dongxu'], [1740, 'restored_hanthawaddy'], [1757, 'konbaung']],
     city_baidicheng2: [[280, 'dongjin'], [304, 'chenghan'], [347, 'dongjin'], [420, 'liusong'], [479, 'nanqi'], [502, 'nan_liang'], [553, 'yuwen'], [581, 'sui'], [618, 'liang_shuofang'], [621, 'tang'], [907, 'qianshu'], [925, 'hou_tang'], [934, 'hou_shu'], [964, 'song'], [1278, 'yuan_d'], [1371, 'ming_d'], [1644, 'daxi_ming'], [1646, 'manzhou_d']],   // GG第1批补
     city_bailangshan: [[-550, 'wuhuan'], [-206, 'xiongnu'], [-119, 'wuhuan'], [207, 'caowei'], [265, 'dongjin'], [294, 'murong'], [370, 'fushi'], [384, 'murong'], [407, 'beiyan'], [436, 'tuoba'], [534, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [618, 'tang'], [696, 'qidan_tang'], [717, 'tang'], [761, 'qidan_tang'], [882, 'liao_d'], [1122, 'dajin'], [1214, 'menggu_d'], [1260, 'yuan_d'], [1387, 'ming_d'], [1449, 'dada_ming'], [1550, 'tumed'], [1628, 'houjin'], [1636, 'manzhou_d']],   // GG第2批补
     city_baishawa: [[-180, 'yinduxila'], [60, 'guishuang'], [376, 'sashan'], [460, 'yanda'], [822, 'shahi'], [870, 'shahi'], [1001, 'jiazini'], [1186, 'huluo'], [1206, 'deli'], [1526, 'mowoer'], [1747, 'dulan_d'], [1818, 'xike'], [1823, 'xike'], [1849, 'buliedian']],   // GG第3批补
-    city_bali: [[-52, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [486, 'falanji'], [987, 'gaolu'], [1420, 'yinggelan'], [1436, 'gaolu']],
+    city_bali: [[-52, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [457, 'soissons'], [486, 'falanji'], [987, 'gaolu'], [1420, 'yinggelan'], [1436, 'gaolu']],   // GG第5批补
     city_baoding: [[-222, 'qin'], [-202, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [314, 'hou_zhao'], [350, 'ranwei_d'], [352, 'murong'], [370, 'fushi'], [384, 'murong'], [386, 'tuoba'], [534, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [618, 'tang'], [879, 'yiwu_jun'], [923, 'hou_tang'], [936, 'hou_jin'], [951, 'hou_zhou'], [960, 'song'], [1126, 'dajin'], [1213, 'menggu_d'], [1260, 'yuan_d'], [1368, 'ming_d'], [1644, 'manzhou_d']],   // GG第2批补
-    city_barcelona: [[-218, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [415, 'xigete'], [714, 'womaya'], [756, 'hou_womaya'], [801, 'falanji']],
+    city_barcelona: [[-218, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [415, 'luoma_diguo'], [472, 'xigete'], [714, 'womaya'], [756, 'hou_womaya'], [801, 'falanji'], [878, 'jiatailuoniya'], [1137, 'alagong'], [1479, 'xibanya']],   // GG第5批补
     city_beishacheng: [[-108, 'han_d'], [190, 'gongsun_d'], [238, 'caowei'], [265, 'dongjin'], [319, 'murong'], [404, 'gaogouli'], [668, 'tang'], [818, 'bohai'], [926, 'liao_d'], [1116, 'dajin'], [1216, 'menggu_d'], [1260, 'yuan_d'], [1371, 'ming_d'], [1621, 'houjin'], [1636, 'manzhou_d']],   // GG第2批补
-    city_belgrade: [[-29, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [827, 'baojialiya'], [1018, 'baizanting'], [1284, 'saierweiya'], [1427, 'mazhaer'], [1521, 'osman'], [1688, 'habusibao']],
+    city_belgrade: [[-29, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [827, 'baojialiya'], [1018, 'baizanting'], [1284, 'saierweiya'], [1427, 'mazhaer'], [1521, 'osman'], [1688, 'habusibao'], [1739, 'osman']],   // GG第5批补
     city_bengbu: [[-223, 'qin'], [-202, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [420, 'liusong'], [479, 'nanqi'], [502, 'nan_liang'], [549, 'gaoqi_d'], [573, 'chen'], [579, 'yuwen'], [581, 'sui'], [619, 'tang'], [690, 'wuzhou_d'], [705, 'tang'], [892, 'yangwu'], [937, 'nantang'], [957, 'hou_zhou'], [960, 'song'], [1276, 'yuan_d'], [1352, 'hansong'], [1366, 'ming_d'], [1645, 'manzhou_d']],   // GG第2批补
     city_bieshibali: [[-550, 'chagatai'], [74, 'han_d'], [76, 'chagatai'], [450, 'rouran'], [460, 'rouran'], [552, 'tujue'], [640, 'tang'], [790, 'tubo'], [791, 'huihu'], [866, 'gaochang_huihu'], [1130, 'xiliao'], [1209, 'menggu_d'], [1260, 'yuan_d'], [1347, 'dongchahatai'], [1418, 'oirat_ming'], [1635, 'zhunge'], [1755, 'manzhou_d']],   // GG第3批补
     city_binzhou2: [[-550, 'yiqu'], [-272, 'qin'], [-205, 'han_d'], [9, 'dixiang'], [23, 'gengshi'], [27, 'han_d'], [211, 'caowei'], [265, 'dongjin'], [315, 'han_zhao'], [329, 'hou_zhao'], [351, 'fushi'], [385, 'hou_qin'], [417, 'helian'], [427, 'tuoba'], [534, 'yuwen'], [581, 'sui'], [618, 'tang'], [887, 'qi_li'], [914, 'hou_liang'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1129, 'dajin'], [1227, 'menggu_d'], [1260, 'yuan_d'], [1369, 'ming_d'], [1643, 'dashun'], [1645, 'manzhou_d']],   // GG第1批补
-    city_bordeaux: [[-56, 'luoma_gongheguo'], [-27, 'luoma_diguo']],
-    city_budapeisi: [[-9, 'luoma_diguo'], [433, 'xiongren'], [568, 'awaer'], [896, 'mazhaer'], [1541, 'osman']],
+    city_bordeaux: [[-56, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [507, 'falanji'], [602, 'aquidan'], [1453, 'gaolu']],   // GG第5批补
+    city_budapeisi: [[-9, 'luoma_diguo'], [433, 'xiongren'], [470, 'donggete'], [526, 'lunbadi'], [568, 'awaer'], [823, 'falanji'], [827, 'baojialiya'], [896, 'mazhaer'], [1541, 'osman']],   // GG第5批补
     city_bukhara: [[-530, 'aqimeinide'], [-329, 'maqidun'], [-250, 'bactria'], [-130, 'sogdian'], [460, 'yada'], [563, 'tujue'], [659, 'sogdian'], [709, 'womaya'], [750, 'abasi'], [875, 'saman'], [999, 'kala'], [1207, 'huarazim'], [1220, 'menggu_d'], [1269, 'ogedei'], [1360, 'tiemuer'], [1500, 'an'], [1785, 'buhala']],   // GG第3批补
-    city_bulage: [[870, 'boximiya'], [1419, 'hussites']],
+    city_bulage: [[870, 'bohemia_duchy'], [1198, 'boximiya'], [1419, 'hussites'], [1435, 'boximiya'], [1526, 'habusibao']],   // GG第5批补
     city_burhan: [[-550, 'xiongnu'], [217, 'xianbei'], [330, 'rouran'], [552, 'tujue'], [630, 'xueyantuo'], [646, 'tang'], [682, 'tujue'], [744, 'huihu'], [840, 'menggu_d'], [1260, 'helin_hanting'], [1264, 'yuan_d'], [1388, 'dada_ming'], [1500, 'kaerka'], [1691, 'manzhou_d']],   // GG第1批补
-    city_calais: [[843, 'gaolu'], [1347, 'yinggelan'], [1558, 'gaolu'], [1652, 'xibanya'], [1658, 'yinggelan']],
+    city_calais: [[843, 'falanji'], [862, 'didi'], [1347, 'yinggelan'], [1558, 'gaolu'], [1652, 'xibanya'], [1658, 'yinggelan'], [1662, 'gaolu']],   // GG第5批补
     city_changzhou: [[-550, 'wu'], [-473, 'yue'], [-306, 'chuguo'], [-222, 'qin'], [-206, 'chuguo'], [-202, 'han_d'], [-195, 'wu_han'], [-154, 'han_d'], [9, 'dixiang'], [25, 'han_d'], [195, 'sunwu_d'], [280, 'dongjin'], [420, 'liusong'], [479, 'nanqi'], [502, 'nan_liang'], [557, 'chen'], [589, 'sui'], [620, 'tang'], [690, 'wuzhou_d'], [705, 'tang'], [892, 'yangwu'], [937, 'nantang'], [975, 'song'], [1275, 'yuan_d'], [1356, 'zhangshicheng'], [1357, 'ming_d'], [1645, 'manzhou_d'], [1860, 'taiping'], [1864, 'manzhou_d']],   // GG第2批补
     city_chaoyang: [[-300, 'yan'], [-222, 'qin'], [-202, 'han_d'], [9, 'dixiang'], [25, 'wuhuan'], [207, 'caowei'], [265, 'dongjin'], [294, 'murong'], [370, 'fushi'], [384, 'murong'], [407, 'beiyan'], [436, 'tuoba'], [534, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [618, 'tang'], [696, 'qidan_tang'], [717, 'tang'], [755, 'da_yan'], [761, 'qidan_tang'], [882, 'liao_d'], [1122, 'dajin'], [1214, 'menggu_d'], [1260, 'yuan_d'], [1387, 'ming_d'], [1449, 'dada_ming'], [1550, 'tumed'], [1629, 'manzhou_d']],   // GG第2批补
     city_chengdu: [[-550, 'gushu'], [-316, 'qin'], [-206, 'han_d'], [9, 'dixiang'], [24, 'chengjia'], [36, 'han_d'], [214, 'shu'], [263, 'caowei'], [265, 'dongjin'], [280, 'dongjin'], [304, 'chenghan'], [347, 'dongjin'], [373, 'fushi'], [385, 'dongjin'], [405, 'qiaoshu'], [413, 'dongjin'], [420, 'liusong'], [479, 'nanqi'], [502, 'nan_liang'], [553, 'yuwen'], [581, 'sui'], [618, 'tang'], [907, 'qianshu'], [925, 'hou_tang'], [934, 'hou_shu'], [965, 'song'], [1275, 'yuan_d'], [1371, 'ming_d'], [1644, 'daxi_ming'], [1646, 'manzhou_d']],   // GG第1批补
     city_chigucheng: [[-176, 'dayueshi'], [-161, 'wusun'], [438, 'rouran'], [552, 'tujue'], [657, 'tang'], [704, 'tujishi'], [766, 'geluolu'], [840, 'kala'], [1134, 'xiliao'], [1218, 'menggu_d'], [1269, 'ogedei'], [1347, 'dongchahatai'], [1680, 'zhunge'], [1755, 'manzhou_d'], [1855, 'eluosi_diguo']],   // GG第3批补
-    city_cordoba: [[-237, 'buni'], [-206, 'luoma_gongheguo'], [-27, 'luoma_diguo']],
+    city_cordoba: [[-237, 'buni'], [-206, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [711, 'womaya'], [756, 'hou_womaya'], [1091, 'mulabite'], [1148, 'muwaxide'], [1236, 'kasidiliya'], [1479, 'xibanya']],   // GG第5批补
     city_cusco: [[1200, 'inca'], [1533, 'xibanya']],
     city_daerban: [[450, 'sashan'], [643, 'maidina'], [661, 'womaya'], [750, 'abasi'], [1067, 'seljuq'], [1239, 'jinzhang'], [1509, 'safawei_d'], [1806, 'eluosi_diguo']],   // GG第4批补
     city_dali_city: [[738, 'nanzhao'], [937, 'dali'], [1253, 'yuan_d'], [1382, 'ming_d'], [1646, 'daxi_ming'], [1659, 'manzhou_d']],   // GG第1批补
     city_dasanguan: [[-206, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [351, 'fushi'], [394, 'hou_qin'], [417, 'dongjin'], [418, 'helian'], [430, 'tuoba'], [534, 'yuwen'], [581, 'sui'], [618, 'tang'], [907, 'qi_li'], [924, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_shu'], [955, 'hou_zhou'], [960, 'song'], [1141, 'dajin'], [1231, 'menggu_d'], [1260, 'yuan_d'], [1369, 'ming_d'], [1643, 'dashun'], [1645, 'manzhou_d']],   // GG第1批补
     city_datong: [[-550, 'baidi'], [-458, 'zhao'], [-222, 'qin'], [-204, 'han_d'], [-201, 'xiongnu'], [-196, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [310, 'daiguo'], [376, 'fushi'], [386, 'tuoba'], [524, 'liuzhen'], [528, 'erzhu'], [532, 'tuoba'], [534, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [617, 'dingyang'], [620, 'tujue'], [630, 'tang'], [878, 'shatuo'], [923, 'hou_tang'], [936, 'liao_d'], [1122, 'dajin'], [1212, 'menggu_d'], [1260, 'yuan_d'], [1369, 'ming_d'], [1644, 'manzhou_d']],   // GG第1批补
     city_dayan: [[-109, 'han_d'], [221, 'shu'], [263, 'caowei'], [265, 'dongjin'], [304, 'chenghan'], [339, 'cuanshi'], [649, 'nanzhao'], [703, 'tubo'], [794, 'nanzhao'], [937, 'dali'], [1253, 'menggu_d'], [1260, 'yuan_d'], [1382, 'ming_d'], [1659, 'manzhou_d']],   // GG第1批补
-    city_deerfei: [[-550, 'phokis'], [-346, 'maqidun'], [-279, 'aitolia'], [-191, 'luoma_gongheguo'], [-27, 'luoma_diguo']],
+    city_deerfei: [[-550, 'phokis'], [-346, 'maqidun'], [-279, 'aitolia'], [-191, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1458, 'osman'], [1821, 'xilawangguo']],   // GG第5批补
     city_delusitaer: [[29, 'luoma_diguo'], [395, 'baizanting'], [681, 'baojialiya'], [969, 'luosi'], [971, 'baizanting'], [1185, 'baojialiya2'], [1388, 'osman']],   // GG第4批补
     city_diaoyucheng: [[-316, 'qin'], [-202, 'han_d'], [221, 'shu'], [263, 'caowei'], [265, 'dongjin'], [304, 'chenghan'], [347, 'dongjin'], [373, 'fushi'], [385, 'dongjin'], [405, 'qiaoshu'], [413, 'dongjin'], [420, 'liusong'], [479, 'nanqi'], [502, 'nan_liang'], [556, 'yuwen'], [581, 'sui'], [618, 'tang'], [907, 'qianshu'], [925, 'hou_tang'], [934, 'hou_shu'], [965, 'song'], [1279, 'yuan_d'], [1371, 'ming_d'], [1644, 'daxi_ming'], [1646, 'manzhou_d']],   // GG第1批补
     city_dibilisi: [[458, 'yibiluliya'], [580, 'sashan'], [645, 'maidina'], [661, 'womaya'], [736, 'tbilisi_emirate'], [1122, 'gelujiya'], [1801, 'eluosi_diguo']],   // GG第4批补
@@ -367,8 +367,8 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_gaochangcheng: [[-550, 'chagatai'], [74, 'han_d'], [76, 'chagatai'], [91, 'han_d'], [107, 'chagatai'], [120, 'xiongnu'], [123, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [327, 'qianliang'], [376, 'fushi'], [386, 'hou_liang_lv'], [400, 'yangguan'], [421, 'juqu_d'], [442, 'juqu_d'], [460, 'rouran'], [501, 'gaochang'], [640, 'tang'], [791, 'tubo'], [803, 'huihu'], [866, 'gaochang_huihu'], [1130, 'xiliao'], [1209, 'menggu_d'], [1260, 'yuan_d'], [1347, 'dongchahatai'], [1680, 'zhunge'], [1755, 'manzhou_d']],   // GG第3批补
     city_gaoque: [[-550, 'xiongnu'], [-300, 'zhao'], [-215, 'qin'], [-206, 'xiongnu'], [-127, 'han_d'], [221, 'xianbei'], [359, 'helian'], [427, 'tuoba'], [524, 'liuzhen'], [528, 'rouran'], [552, 'tujue'], [581, 'sui'], [617, 'liangshidu'], [628, 'tang'], [911, 'shatuo'], [916, 'liao_d'], [1038, 'dangxiang'], [1226, 'menggu_d'], [1260, 'yuan_d'], [1388, 'dada_ming'], [1510, 'tumed'], [1635, 'manzhou_d']],   // GG第1批补
     city_geerdiweng: [[-550, 'ldiya'], [-546, 'aqimeinide'], [-333, 'maqidun'], [-281, 'sailiugu'], [-275, 'jialatai'], [-189, 'pajiama'], [-166, 'jialatai'], [-25, 'luoma_diguo'], [395, 'baizanting'], [1354, 'osman']],   // GG第4批补
-    city_geluosite: [[43, 'luoma_diguo'], [577, 'wessex'], [679, 'maixiya'], [927, 'yinggelan']],
-    city_gradeci: [[-550, 'yili'], [-35, 'luoma_diguo']],
+    city_geluosite: [[43, 'luoma_diguo'], [477, 'subroman_britain'], [577, 'wessex'], [679, 'maixiya'], [918, 'wessex'], [927, 'yinggelan'], [1707, 'buliedian']],   // GG第5批补
+    city_gradeci: [[-550, 'yili'], [-35, 'luoma_diguo'], [476, 'heruli'], [493, 'donggete'], [548, 'lunbadi'], [568, 'awaer'], [796, 'falanji'], [1094, 'mazhaer']],   // GG第5批补
     city_guanabara: [[1500, 'tamoyue'], [1567, 'putaoya']],
     city_guihua: [[-550, 'linhu'], [-300, 'zhao'], [-228, 'qin'], [-202, 'han_d'], [221, 'xianbei'], [315, 'daiguo'], [376, 'fushi'], [386, 'tuoba'], [534, 'gaoqi_d'], [552, 'tujue'], [584, 'sui'], [617, 'tujue'], [630, 'tang'], [682, 'tujue'], [708, 'tang'], [911, 'shatuo'], [916, 'liao_d'], [1123, 'dajin'], [1212, 'menggu_d'], [1260, 'yuan_d'], [1370, 'ming_d'], [1449, 'dada_ming'], [1510, 'tumed'], [1632, 'manzhou_d']],   // GG第1批补
     city_guishancheng: [[-329, 'maqidun'], [-312, 'sailiugu'], [-250, 'bactria'], [-170, 'dayuan'], [460, 'yada'], [500, 'fergana_aleda'], [756, 'geluolu'], [819, 'saman'], [992, 'kala'], [1141, 'xiliao'], [1210, 'huarazim'], [1218, 'menggu_d'], [1269, 'ogedei'], [1360, 'tiemuer'], [1504, 'an'], [1599, 'kazakh'], [1630, 'khoja'], [1709, 'kokand']],   // GG第3批补
@@ -385,7 +385,7 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_honolulu: [[1400, 'maoyi'], [1795, 'xiaweiyi']],
     city_huixian: [[-111, 'han_d'], [220, 'caowei'], [229, 'shu'], [263, 'caowei'], [265, 'dongjin'], [296, 'qiuchi'], [443, 'tuoba'], [477, 'tuoba'], [534, 'yuwen'], [581, 'sui'], [618, 'tang'], [907, 'qianshu'], [925, 'hou_tang'], [934, 'hou_shu'], [955, 'hou_zhou'], [960, 'song'], [1236, 'menggu_d'], [1260, 'yuan_d'], [1371, 'ming_d'], [1644, 'dashun'], [1645, 'manzhou_d']],   // GG第1批补
     city_hulaoguan: [[-203, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [384, 'dongjin'], [420, 'liusong'], [423, 'tuoba'], [534, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [617, 'wagang'], [618, 'wang_zheng'], [621, 'tang'], [907, 'hou_liang'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1126, 'dajin'], [1130, 'liu_qi'], [1137, 'dajin'], [1233, 'menggu_d'], [1260, 'yuan_d'], [1358, 'hansong'], [1359, 'yuan_d'], [1368, 'ming_d'], [1641, 'dashun'], [1644, 'manzhou_d']],   // GG第1批补
-    city_huneiduolala: [[-82, 'daqiya'], [106, 'luoma_diguo']],
+    city_huneiduolala: [[-82, 'daqiya'], [106, 'luoma_diguo'], [473, 'gepids'], [567, 'awaer'], [803, 'baojialiya'], [1003, 'mazhaer']],   // GG第5批补
     city_huojia: [[-550, 'jin'], [-403, 'wei'], [-240, 'qin'], [-205, 'han_d'], [9, 'dixiang'], [24, 'han_d'], [190, 'caowei'], [265, 'dongjin'], [310, 'han_zhao'], [319, 'hou_zhao'], [352, 'murong'], [370, 'fushi'], [385, 'murong'], [398, 'tuoba'], [534, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [619, 'wang_zheng'], [621, 'tang'], [690, 'wuzhou_d'], [705, 'tang'], [755, 'da_yan'], [759, 'tang'], [907, 'hou_liang'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1126, 'dajin'], [1232, 'menggu_d'], [1260, 'yuan_d'], [1368, 'ming_d'], [1644, 'manzhou_d']],   // GG第2批补
     city_jiamachikang: [[633, 'tubo'], [1244, 'khon'], [1260, 'yuan_d'], [1354, 'lang_clan'], [1618, 'tsangpa'], [1642, 'khoshut'], [1717, 'zhunge'], [1720, 'manzhou_d']],   // GG第3批补
     city_jianmenguan: [[-550, 'gushu'], [-316, 'qin'], [-206, 'han_d'], [9, 'dixiang'], [25, 'chengjia'], [36, 'han_d'], [212, 'shu'], [263, 'caowei'], [265, 'dongjin'], [306, 'chenghan'], [347, 'dongjin'], [373, 'fushi'], [385, 'dongjin'], [420, 'liusong'], [479, 'nanqi'], [502, 'nan_liang'], [553, 'yuwen'], [581, 'sui'], [618, 'tang'], [907, 'qianshu'], [925, 'hou_tang'], [934, 'hou_shu'], [965, 'song'], [1258, 'menggu_d'], [1260, 'yuan_d'], [1371, 'ming_d'], [1644, 'daxi_ming'], [1646, 'manzhou_d']],   // GG第1批补
@@ -408,14 +408,14 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_kungang: [[50, 'shache'], [61, 'qiuci'], [648, 'tang'], [790, 'tubo'], [866, 'gaochang_huihu'], [1000, 'kala'], [1134, 'xiliao'], [1218, 'menggu_d'], [1269, 'ogedei'], [1347, 'dongchahatai'], [1514, 'yarkand'], [1680, 'zhunge'], [1755, 'khoja'], [1758, 'manzhou_d']],   // GG第3批补
     city_kunyang: [[-550, 'chuguo'], [-301, 'han'], [-291, 'wei'], [-230, 'qin'], [-206, 'han'], [-205, 'han_d'], [9, 'dixiang'], [23, 'gengshi'], [26, 'han_d'], [196, 'caowei'], [265, 'dongjin'], [311, 'han_zhao'], [319, 'hou_zhao'], [352, 'murong'], [370, 'fushi'], [384, 'dongjin'], [394, 'hou_qin'], [416, 'dongjin'], [420, 'liusong'], [423, 'tuoba'], [534, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [619, 'wang_zheng'], [621, 'tang'], [690, 'wuzhou_d'], [705, 'tang'], [907, 'hou_liang'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1127, 'dajin'], [1130, 'liu_qi'], [1137, 'dajin'], [1232, 'menggu_d'], [1260, 'yuan_d'], [1368, 'ming_d'], [1641, 'dashun'], [1645, 'manzhou_d']],   // GG第1批补
     city_kyoto: [[794, 'yamato'], [1185, 'genji'], [1333, 'nanchou'], [1336, 'ashikaga'], [1568, 'oda'], [1582, 'toyotomi'], [1615, 'tokugawa']],   // GG第2批补
-    city_lansi: [[-57, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [260, 'gallic_empire'], [274, 'luoma_diguo']],
+    city_lansi: [[-57, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [260, 'gallic_empire'], [274, 'luoma_diguo'], [457, 'soissons'], [486, 'falanji'], [987, 'gaolu']],   // GG第5批补
     city_lanzhou: [[-550, 'xianlingqiang'], [-214, 'qin'], [-202, 'han_d'], [9, 'dixiang'], [23, 'gengshi'], [25, 'shuoning'], [32, 'han_d'], [185, 'liangzhou'], [190, 'xiliangjun'], [199, 'han_d'], [214, 'caowei'], [265, 'dongjin'], [301, 'qianliang'], [346, 'hou_zhao'], [350, 'qianliang'], [376, 'fushi'], [385, 'qifu_d'], [400, 'hou_qin'], [409, 'qifu_d'], [430, 'xihai_d'], [439, 'tuoba'], [534, 'yuwen'], [581, 'sui'], [617, 'xue_qin'], [618, 'tang'], [763, 'tubo'], [1008, 'gusiluo'], [1041, 'dangxiang'], [1081, 'song'], [1131, 'dajin'], [1226, 'menggu_d'], [1260, 'yuan_d'], [1369, 'ming_d'], [1643, 'dashun'], [1645, 'manzhou_d']],   // GG第1批补
     city_latajiya: [[-300, 'sailiugu'], [-64, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [638, 'maidina'], [661, 'womaya'], [750, 'abasi'], [944, 'hamdanid'], [970, 'baizanting'], [1108, 'antioch_principality'], [1188, 'ayoubu'], [1260, 'antioch_principality'], [1268, 'mamuluke'], [1516, 'osman']],   // GG第4批补
     city_ledou: [[-121, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [301, 'qianliang'], [376, 'fushi'], [386, 'hou_liang_lv'], [397, 'tufa_d'], [414, 'qifu_d'], [431, 'juqu_d'], [439, 'xihai_d'], [445, 'tuoba'], [534, 'yuwen'], [581, 'sui'], [619, 'tang'], [761, 'tubo'], [960, 'liugubu'], [1008, 'gusiluo'], [1103, 'song'], [1136, 'dangxiang'], [1227, 'menggu_d'], [1260, 'yuan_d'], [1370, 'ming_d'], [1644, 'dashun'], [1645, 'manzhou_d']],   // GG第1批补
     city_ledu: [[-60, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [301, 'qianliang'], [376, 'fushi'], [386, 'hou_liang_lv'], [398, 'tufa_d'], [414, 'qifu_d'], [431, 'xihai_d'], [450, 'tuoba'], [534, 'yuwen'], [581, 'sui'], [619, 'tang'], [710, 'tubo'], [1008, 'gusiluo'], [1104, 'song'], [1131, 'dajin'], [1227, 'menggu_d'], [1260, 'yuan_d'], [1370, 'ming_d'], [1645, 'manzhou_d']],   // GG第1批补
     city_leweizhai: [[638, 'tubo'], [1253, 'yuan_d'], [1372, 'ming_d'], [1407, 'jinchuan_g'], [1776, 'manzhou_d']],   // GG第1批补
     city_liaocheng: [[-221, 'qin'], [-202, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [313, 'hou_zhao'], [350, 'ranwei_d'], [352, 'murong'], [370, 'fushi'], [385, 'murong'], [398, 'tuoba'], [534, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [618, 'yuwen_xu'], [619, 'douxia'], [621, 'tang'], [763, 'tianxiong'], [915, 'shatuo'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1127, 'dajin'], [1214, 'menggu_d'], [1260, 'yuan_d'], [1271, 'yuan_d'], [1368, 'ming_d'], [1399, 'jianwen'], [1402, 'ming_d'], [1644, 'manzhou_d']],   // GG第2批补
-    city_lier: [[-57, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [486, 'falanji'], [843, 'gaolu'], [1384, 'bogendigongguo'], [1477, 'habusibao'], [1640, 'gaolu']],
+    city_lier: [[-57, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [457, 'soissons'], [486, 'falanji'], [843, 'falanji'], [862, 'didi'], [1384, 'bogendigongguo'], [1477, 'habusibao'], [1640, 'gaolu']],   // GG第5批补
     city_linfen: [[-550, 'jin'], [-403, 'han'], [-230, 'qin'], [-205, 'han_d'], [9, 'dixiang'], [25, 'han_d'], [202, 'caowei'], [265, 'dongjin'], [309, 'han_zhao'], [319, 'hou_zhao'], [351, 'fushi'], [386, 'murong'], [396, 'tuoba'], [534, 'gaoqi_d'], [576, 'yuwen'], [581, 'sui'], [617, 'tang'], [620, 'tang'], [690, 'wuzhou_d'], [705, 'tang'], [901, 'hou_liang'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1126, 'dajin'], [1218, 'menggu_d'], [1260, 'yuan_d'], [1368, 'ming_d'], [1644, 'manzhou_d']],   // GG第1批补
     city_lingju: [[-550, 'xianlingqiang'], [-176, 'xiongnu'], [-121, 'han_d'], [9, 'dixiang'], [23, 'dou_hexi'], [36, 'han_d'], [184, 'liangzhou'], [190, 'xiliangjun'], [199, 'caowei'], [215, 'caowei'], [265, 'dongjin'], [301, 'qianliang'], [376, 'fushi'], [386, 'hou_liang_lv'], [397, 'tufa_d'], [414, 'qifu_d'], [429, 'juqu_d'], [439, 'tuoba'], [534, 'yuwen'], [581, 'sui'], [617, 'xue_qin'], [618, 'tang'], [763, 'tubo'], [861, 'guiyi'], [960, 'liugubu'], [1008, 'gusiluo'], [1038, 'dangxiang'], [1226, 'menggu_d'], [1260, 'yuan_d'], [1372, 'ming_d'], [1644, 'dashun'], [1645, 'manzhou_d']],   // GG第1批补
     city_lingqu: [[-214, 'qin'], [-206, 'nanyue'], [-111, 'han_d'], [221, 'sunwu_d'], [265, 'sunwu_d'], [280, 'dongjin'], [420, 'liusong'], [479, 'nanqi'], [502, 'nan_liang'], [557, 'chen'], [589, 'sui'], [621, 'tang'], [900, 'machu'], [951, 'nanhan'], [971, 'song'], [1277, 'yuan_d'], [1368, 'ming_d'], [1646, 'longwu'], [1650, 'manzhou_d'], [1652, 'longwu'], [1653, 'manzhou_d']],   // GG第1批补
@@ -430,15 +430,15 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_luntai: [[-101, 'han_d'], [220, 'qiuci'], [648, 'tang'], [790, 'tubo'], [866, 'gaochang_huihu'], [1130, 'xiliao'], [1209, 'menggu_d'], [1269, 'ogedei'], [1347, 'dongchahatai'], [1514, 'yarkand'], [1680, 'zhunge'], [1758, 'manzhou_d']],   // GG第3批补
     city_luoxie: [[633, 'tubo'], [1244, 'khon'], [1247, 'menggu_d'], [1260, 'yuan_d'], [1354, 'lang_clan'], [1618, 'tsangpa'], [1642, 'khoshut'], [1717, 'zhunge'], [1720, 'manzhou_d']],   // GG第3批补
     city_luxiweng: [[-550, 'seleisi'], [-512, 'aqimeinide'], [-479, 'seleisi'], [-341, 'maqidun'], [-280, 'seleisi'], [-168, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1361, 'osman']],
-    city_magedebao: [[-550, 'marcomanni']],
+    city_magedebao: [[-550, 'marcomanni'], [477, 'old_saxons'], [805, 'falanji'], [889, 'wende'], [1680, 'asikanani']],   // GG第5批补
     city_malacca: [[1400, 'malacca'], [1511, 'putaoya'], [1641, 'nidelan'], [1795, 'buliedian']],   // GG第1批补
     city_malisi: [[-326, 'maqidun'], [-322, 'kongque'], [-180, 'yinduxila'], [60, 'guishuang'], [240, 'sashan'], [460, 'yanda'], [712, 'womaya'], [750, 'abasi'], [1006, 'jiazini'], [1186, 'huluo'], [1206, 'deli'], [1528, 'mowoer'], [1752, 'dulan_d'], [1818, 'xike'], [1849, 'buliedian']],   // GG第3批补
     city_mengcheng: [[-223, 'qin'], [-202, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [420, 'liusong'], [467, 'tuoba'], [527, 'nan_liang'], [548, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [619, 'wang_zheng'], [621, 'tang'], [690, 'wuzhou_d'], [705, 'tang'], [907, 'hou_liang'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1129, 'dajin'], [1130, 'liu_qi'], [1137, 'dajin'], [1234, 'menggu_d'], [1260, 'yuan_d'], [1351, 'hansong'], [1366, 'ming_d'], [1645, 'manzhou_d']],   // GG第2批补
     city_mengmao: [[762, 'nanzhao'], [937, 'dali'], [1254, 'menggu_d'], [1260, 'yuan_d'], [1276, 'yuan_d'], [1340, 'luchuan'], [1441, 'ming_d'], [1659, 'manzhou_d']],   // GG第1批补
     city_merv: [[-530, 'aqimeinide'], [-329, 'maqidun'], [-321, 'sailiugu'], [-312, 'sailiugu'], [-115, 'ansxi'], [226, 'sashan'], [651, 'maidina'], [661, 'womaya'], [748, 'abasi'], [821, 'tahirid'], [873, 'xisi'], [900, 'saman'], [999, 'jiazini'], [1037, 'seljuq'], [1194, 'huarazim'], [1221, 'menggu_d'], [1256, 'yilihanguo_d'], [1381, 'tiemuer'], [1507, 'an'], [1510, 'safawei_d'], [1785, 'buhala']],   // GG第3批补
-    city_messina: [[-264, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [535, 'baizanting'], [843, 'aguelabu'], [948, 'kalbids'], [1060, 'xixiliwangguo'], [1061, 'xixiliwangguo']],
+    city_messina: [[-264, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'heruli'], [493, 'donggete'], [535, 'baizanting'], [843, 'aguelabu'], [909, 'fatimids'], [948, 'kalbids'], [1060, 'xixiliwangguo'], [1061, 'xixiliwangguo'], [1282, 'alagong'], [1479, 'xibanya'], [1713, 'safuyi'], [1720, 'habusibao'], [1816, 'liangxixili'], [1860, 'yidali_wangguo']],   // GG第5批补
     city_mianyang: [[-550, 'gushu'], [-316, 'qin'], [-206, 'han_d'], [9, 'dixiang'], [24, 'chengjia'], [35, 'han_d'], [212, 'shu'], [263, 'caowei'], [265, 'dongjin'], [304, 'chenghan'], [347, 'dongjin'], [373, 'fushi'], [384, 'dongjin'], [405, 'qiaoshu'], [413, 'dongjin'], [420, 'liusong'], [479, 'nanqi'], [502, 'nan_liang'], [553, 'yuwen'], [581, 'sui'], [618, 'tang'], [907, 'qianshu'], [925, 'hou_tang'], [934, 'hou_shu'], [965, 'song'], [1258, 'menggu_d'], [1260, 'yuan_d'], [1371, 'ming_d'], [1644, 'daxi_ming'], [1646, 'manzhou_d']],   // GG第1批补
-    city_milan: [[-222, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [493, 'donggete'], [569, 'lunbadi'], [774, 'falanji'], [962, 'wende'], [1117, 'lombard_league'], [1162, 'shiwaben'], [1167, 'lombard_league'], [1395, 'milan_duchy'], [1515, 'gaolu'], [1521, 'habusibao']],
+    city_milan: [[-222, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'heruli'], [493, 'donggete'], [553, 'baizanting'], [569, 'lunbadi'], [774, 'falanji'], [962, 'wende'], [1155, 'lombard_league'], [1162, 'shiwaben'], [1167, 'lombard_league'], [1395, 'milan_duchy'], [1515, 'gaolu'], [1521, 'habusibao'], [1805, 'gaolu'], [1815, 'habusibao'], [1859, 'yidali_wangguo']],   // GG第5批补
     city_mosike: [[1147, 'suzidaer'], [1283, 'eluosi_diguo']],
     city_mulingguan: [[-203, 'han_d'], [9, 'dixiang'], [23, 'qi_zhangbu'], [29, 'han_d'], [193, 'yuan_shao'], [205, 'caowei'], [265, 'dongjin'], [323, 'hou_zhao'], [350, 'duanqi'], [356, 'murong'], [370, 'fushi'], [384, 'dongjin'], [399, 'murong'], [409, 'dongjin'], [420, 'liusong'], [469, 'tuoba'], [534, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [619, 'douxia'], [621, 'tang'], [690, 'wuzhou_d'], [705, 'tang'], [765, 'ziqing'], [819, 'tang'], [889, 'pinglu_wang'], [903, 'hou_liang'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1128, 'dajin'], [1130, 'liu_qi'], [1137, 'dajin'], [1213, 'menggu_d'], [1260, 'yuan_d'], [1367, 'ming_d'], [1644, 'manzhou_d']],   // GG第2批补
     city_nanjing: [[-550, 'wu'], [-473, 'yue'], [-333, 'chuguo'], [-223, 'qin'], [-202, 'han_d'], [9, 'dixiang'], [25, 'han_d'], [195, 'sunwu_d'], [280, 'dongjin'], [403, 'huanchu'], [404, 'dongjin'], [420, 'liusong'], [479, 'nanqi'], [502, 'nan_liang'], [557, 'chen'], [589, 'sui'], [620, 'tang'], [623, 'fusong'], [624, 'tang'], [902, 'yangwu'], [937, 'nantang'], [975, 'song'], [1275, 'yuan_d'], [1356, 'ming_d'], [1399, 'jianwen'], [1402, 'ming_d'], [1645, 'manzhou_d'], [1853, 'taiping'], [1864, 'manzhou_d']],
@@ -448,7 +448,7 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_ningyuan: [[-222, 'qin'], [-202, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [294, 'murong'], [370, 'fushi'], [384, 'murong'], [407, 'beiyan'], [436, 'tuoba'], [534, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [618, 'tang'], [763, 'lulong'], [911, 'jieyan'], [913, 'shatuo'], [916, 'liao_d'], [1123, 'dajin'], [1215, 'menggu_d'], [1260, 'yuan_d'], [1371, 'ming_d'], [1381, 'ming_d'], [1644, 'manzhou_d']],   // GG第2批补
     city_nis: [[-29, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [809, 'baojialiya'], [1018, 'baizanting'], [1185, 'saierweiya'], [1386, 'osman']],
     city_nixibisi: [[-550, 'aqimeinide'], [-331, 'maqidun'], [-301, 'sailiugu'], [-129, 'ansxi'], [115, 'luoma_diguo'], [117, 'ansxi'], [195, 'luoma_diguo'], [238, 'sashan'], [243, 'luoma_diguo'], [363, 'sashan'], [640, 'maidina'], [661, 'womaya'], [750, 'abasi'], [1085, 'seljuq'], [1127, 'antiaokegongguo'], [1198, 'ayoubu'], [1260, 'yilihanguo_d'], [1404, 'aq_qoyunlu'], [1507, 'safawei_d'], [1516, 'osman']],   // GG第4批补
-    city_numantia: [[-550, 'arevaci'], [-133, 'luoma_gongheguo'], [-27, 'luoma_diguo']],
+    city_numantia: [[-550, 'arevaci'], [-133, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [714, 'womaya'], [756, 'hou_womaya'], [1086, 'mulabite'], [1119, 'alagong'], [1135, 'kasidiliya'], [1479, 'xibanya']],   // GG第5批补
     city_osaka: [[645, 'yamato'], [1185, 'genji'], [1333, 'ashikaga'], [1496, 'kaga_d'], [1580, 'oda'], [1583, 'toyotomi'], [1615, 'tokugawa']],   // GG第2批补
     city_pelina: [[-550, 'sesali'], [-352, 'maqidun'], [-196, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1393, 'osman']],
     city_pengcheng: [[-202, 'han_d'], [198, 'caowei'], [265, 'dongjin'], [420, 'liusong'], [466, 'tuoba'], [534, 'gaoqi_d'], [575, 'chen'], [577, 'yuwen'], [581, 'sui'], [621, 'tang'], [898, 'hou_liang'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1129, 'dajin'], [1233, 'menggu_d'], [1260, 'yuan_d'], [1271, 'yuan_d'], [1351, 'hansong'], [1352, 'yuan_d'], [1366, 'ming_d'], [1645, 'manzhou_d']],   // GG第2批补
@@ -463,10 +463,10 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_qufu: [[-249, 'chuguo'], [-223, 'qin'], [-202, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [319, 'hou_zhao'], [351, 'dongjin'], [365, 'murong'], [370, 'fushi'], [384, 'dongjin'], [399, 'murong'], [410, 'dongjin'], [420, 'liusong'], [469, 'tuoba'], [534, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [621, 'tang'], [897, 'hou_liang'], [923, 'shatuo'], [924, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [952, 'hou_zhou'], [960, 'song'], [1128, 'dajin'], [1130, 'liu_qi'], [1137, 'dajin'], [1214, 'menggu_d'], [1260, 'yuan_d'], [1367, 'ming_d'], [1644, 'manzhou_d']],   // GG第2批补
     city_qunvcheng: [[606, 'jieri'], [770, 'boluo'], [816, 'gurjara'], [1018, 'jiazini'], [1194, 'huluo'], [1206, 'deli'], [1526, 'mowoer'], [1801, 'buliedian']],   // GG第3批补
     city_quwo: [[-550, 'jin'], [-403, 'wei'], [-224, 'qin'], [-205, 'han_d'], [-202, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [304, 'han_zhao'], [318, 'jinzhun_jun'], [319, 'hou_zhao'], [351, 'fushi'], [386, 'murong'], [396, 'tuoba'], [534, 'gaoqi_d'], [576, 'yuwen'], [581, 'sui'], [617, 'tang'], [690, 'wuzhou_d'], [705, 'tang'], [901, 'hou_liang'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1126, 'dajin'], [1218, 'menggu_d'], [1260, 'yuan_d'], [1368, 'ming_d'], [1644, 'manzhou_d']],   // GG第1批补
-    city_rennes: [[-56, 'luoma_gongheguo'], [851, 'bulietani'], [1341, 'gaolu']],
+    city_rennes: [[-56, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [477, 'subroman_britain'], [509, 'falanji'], [851, 'bulietani'], [1341, 'gaolu']],   // GG第5批补
     city_rhodes: [[-164, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1310, 'maerta_qishi'], [1522, 'osman']],   // GG第4批补
     city_sabi: [[-18, 'baiji'], [660, 'tang'], [671, 'xinluo'], [900, 'later_baekje'], [936, 'goryeo'], [1392, 'joseon']],   // GG第2批补
-    city_saigede: [[375, 'xiongren'], [454, 'gepids'], [567, 'awaer'], [795, 'falanji']],
+    city_saigede: [[375, 'xiongren'], [454, 'gepids'], [567, 'awaer'], [795, 'falanji'], [803, 'baojialiya'], [896, 'mazhaer']],   // GG第5批补
     city_salahesi: [[226, 'sashan'], [651, 'maidina'], [661, 'womaya'], [748, 'abasi'], [821, 'tahirid'], [873, 'xisi'], [900, 'saman'], [999, 'jiazini'], [1038, 'seljuq'], [1194, 'huarazim'], [1221, 'menggu_d'], [1256, 'yilihanguo_d'], [1381, 'tiemuer'], [1507, 'an'], [1510, 'safawei_d']],   // GG第3批补
     city_salhu: [[-108, 'han_d'], [190, 'gongsun_d'], [238, 'caowei'], [265, 'dongjin'], [319, 'murong'], [339, 'gaogouli'], [667, 'tang'], [818, 'bohai'], [926, 'liao_d'], [1116, 'dajin'], [1216, 'menggu_d'], [1260, 'yuan_d'], [1387, 'ming_d'], [1619, 'houjin'], [1636, 'manzhou_d']],   // GG第2批补
     city_salonica: [[-550, 'maqidun'], [-168, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1204, 'latin_empire'], [1224, 'epirus_despotate'], [1246, 'baizanting'], [1383, 'osman']],
@@ -484,7 +484,7 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_suiye: [[552, 'tujue'], [679, 'tang'], [719, 'tujishi'], [739, 'tang'], [766, 'geluolu'], [840, 'kala'], [1134, 'xiliao'], [1218, 'menggu_d'], [1269, 'ogedei'], [1347, 'dongchahatai'], [1465, 'kazakh'], [1680, 'zhunge'], [1755, 'manzhou_d'], [1825, 'kokand'], [1862, 'eluosi_diguo']],   // GG第3批补
     city_tainan: [[1624, 'nidelan'], [1662, 'ming_zheng'], [1683, 'manzhou_d']],   // GG第2批补
     city_talas: [[-160, 'kangju'], [-44, 'xiongnu'], [-36, 'kangju'], [450, 'yada'], [552, 'tujue'], [657, 'tang'], [704, 'tujishi'], [766, 'geluolu'], [840, 'kala'], [1134, 'xiliao'], [1218, 'menggu_d'], [1269, 'ogedei'], [1347, 'dongchahatai'], [1465, 'kazakh'], [1826, 'kokand'], [1864, 'eluosi_diguo']],   // GG第3批补
-    city_teerier: [[-53, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [260, 'gallic_empire'], [274, 'luoma_diguo'], [275, 'alamanni'], [277, 'luoma_diguo']],
+    city_teerier: [[-53, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [260, 'gallic_empire'], [274, 'luoma_diguo'], [275, 'alamanni'], [277, 'luoma_diguo'], [481, 'falanji'], [925, 'wende'], [1794, 'gaolu']],   // GG第5批补
     city_tenochtitlan: [[1325, 'aztec'], [1521, 'xibanya']],
     city_tianjinguan: [[-260, 'qin'], [-202, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [304, 'han_zhao'], [319, 'hou_zhao'], [352, 'murong'], [370, 'fushi'], [386, 'murong'], [396, 'tuoba'], [534, 'gaoqi_d'], [576, 'yuwen'], [581, 'sui'], [618, 'tang'], [908, 'shatuo'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1126, 'dajin'], [1220, 'menggu_d'], [1260, 'yuan_d'], [1368, 'ming_d'], [1644, 'manzhou_d']],   // GG第1批补
     city_tianshui: [[-550, 'qin'], [-205, 'han_d'], [9, 'dixiang'], [23, 'shuoning'], [34, 'han_d'], [187, 'liangzhou'], [189, 'han_d'], [213, 'caowei'], [265, 'dongjin'], [317, 'han_zhao'], [329, 'hou_zhao'], [351, 'fushi'], [386, 'hou_qin'], [418, 'helian'], [422, 'qifu_d'], [428, 'helian'], [430, 'tuoba'], [534, 'yuwen'], [581, 'sui'], [617, 'xue_qin'], [618, 'tang'], [763, 'tubo'], [849, 'tang'], [902, 'qi_li'], [915, 'qianshu'], [925, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_shu'], [955, 'hou_zhou'], [960, 'song'], [1128, 'dajin'], [1235, 'menggu_d'], [1260, 'yuan_d'], [1369, 'ming_d'], [1643, 'dashun'], [1645, 'manzhou_d']],   // GG第1批补
@@ -493,11 +493,11 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_tuodongcheng: [[-550, 'dianguo'], [-109, 'han_d'], [9, 'dixiang'], [25, 'han_d'], [214, 'shu'], [223, 'sou'], [225, 'shu'], [263, 'caowei'], [265, 'dongjin'], [333, 'chenghan'], [339, 'dongjin'], [420, 'cuanshi'], [748, 'nanzhao'], [937, 'dali'], [1254, 'menggu_d'], [1260, 'yuan_d'], [1381, 'ming_d'], [1659, 'manzhou_d']],   // GG第1批补
     city_tuokexun: [[-550, 'chagatai'], [-67, 'han_d'], [9, 'dixiang'], [13, 'xiongnu'], [74, 'chagatai'], [91, 'chagatai'], [120, 'xiongnu'], [124, 'chagatai'], [450, 'rouran'], [501, 'gaochang'], [640, 'tang'], [791, 'tubo'], [803, 'huihu'], [866, 'gaochang_huihu'], [1130, 'xiliao'], [1209, 'menggu_d'], [1260, 'yuan_d'], [1347, 'dongchahatai'], [1514, 'yarkand'], [1680, 'zhunge'], [1756, 'manzhou_d']],   // GG第3批补
     city_turkestan: [[552, 'tujue'], [745, 'tujishi'], [751, 'geluolu'], [840, 'kala'], [999, 'kala'], [1210, 'huarazim'], [1220, 'menggu_d'], [1260, 'jinzhang'], [1379, 'tiemuer'], [1500, 'an'], [1598, 'kazakh'], [1814, 'kokand'], [1864, 'eluosi_diguo']],   // GG第3批补
-    city_uxmal: [[987, 'yicha'], [1242, 'mayapan'], [1542, 'xibanya']],
-    city_venice: [[584, 'baizanting'], [697, 'kelite']],
+    city_uxmal: [[987, 'yicha'], [1242, 'mayapan'], [1441, 'tutul_xiu'], [1542, 'xibanya']],   // GG第5批补
+    city_venice: [[584, 'baizanting'], [697, 'kelite'], [1798, 'habusibao'], [1805, 'gaolu'], [1815, 'habusibao']],   // GG第5批补
     city_wancheng: [[-106, 'han_d'], [199, 'sunwu_d'], [280, 'dongjin'], [420, 'liusong'], [479, 'nanqi'], [502, 'nan_liang'], [555, 'gaoqi_d'], [573, 'chen'], [579, 'yuwen'], [581, 'sui'], [589, 'sui'], [621, 'tang'], [902, 'yangwu'], [937, 'nantang'], [958, 'hou_zhou'], [960, 'song'], [1275, 'yuan_d'], [1361, 'ming_d'], [1645, 'manzhou_d'], [1853, 'taiping'], [1861, 'manzhou_d']],   // GG第2批补
     city_weixian2: [[-109, 'han_d'], [225, 'shu'], [263, 'caowei'], [265, 'dongjin'], [303, 'chenghan'], [339, 'cuanshi'], [748, 'nanzhao'], [937, 'dali'], [1253, 'menggu_d'], [1260, 'yuan_d'], [1271, 'yuan_d'], [1381, 'ming_d'], [1646, 'daxi_ming'], [1658, 'manzhou_d']],   // GG第1批补
-    city_weiyeena: [[-15, 'luoma_diguo'], [791, 'falanji'], [976, 'bafaliya'], [1278, 'habusibao'], [1485, 'mazhaer'], [1490, 'habusibao']],
+    city_weiyeena: [[-15, 'luoma_diguo'], [476, 'heruli'], [508, 'lunbadi'], [568, 'awaer'], [791, 'falanji'], [889, 'damolaweiya'], [907, 'mazhaer'], [976, 'bafaliya'], [1278, 'habusibao'], [1485, 'mazhaer'], [1490, 'habusibao']],   // GG第5批补
     city_woluduocheng: [[-550, 'xiongnu'], [30, 'xiongnu'], [217, 'xianbei'], [330, 'rouran'], [402, 'rouran'], [552, 'tujue'], [630, 'xueyantuo'], [647, 'tang'], [682, 'tujue'], [744, 'huihu'], [840, 'keerkezi'], [924, 'liao_d'], [1125, 'kereyid'], [1203, 'menggu_d'], [1260, 'helin_hanting'], [1264, 'yuan_d'], [1388, 'dada_ming'], [1500, 'kaerka'], [1691, 'manzhou_d']],   // GG第1批补
     city_wuchang: [[-550, 'chuguo'], [-223, 'qin'], [-201, 'han_d'], [9, 'dixiang'], [25, 'han_d'], [190, 'jingzhou'], [208, 'sunwu_d'], [221, 'sunwu_d'], [280, 'dongjin'], [420, 'liusong'], [479, 'nanqi'], [502, 'nan_liang'], [557, 'chen'], [589, 'sui'], [621, 'tang'], [905, 'yangwu'], [937, 'nantang'], [975, 'song'], [1274, 'yuan_d'], [1364, 'ming_d'], [1645, 'manzhou_d']],   // GG第2批补
     city_wuchuanzhen: [[-127, 'han_d'], [221, 'xianbei'], [315, 'daiguo'], [376, 'fushi'], [386, 'tuoba'], [524, 'liuzhen'], [528, 'rouran'], [552, 'tujue'], [630, 'tang'], [682, 'tujue'], [708, 'tang'], [911, 'shatuo'], [916, 'liao_d'], [1123, 'dajin'], [1204, 'menggu_d'], [1260, 'yuan_d'], [1370, 'ming_d'], [1449, 'dada_ming'], [1510, 'tumed'], [1632, 'manzhou_d']],   // GG第1批补
@@ -518,7 +518,7 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_xuanhu: [[-202, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [420, 'liusong'], [467, 'tuoba'], [508, 'nan_liang'], [509, 'tuoba'], [534, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [621, 'tang'], [817, 'tang'], [907, 'hou_liang'], [923, 'shatuo'], [924, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1127, 'dajin'], [1234, 'menggu_d'], [1260, 'yuan_d'], [1351, 'hansong'], [1352, 'yuan_d'], [1368, 'ming_d'], [1642, 'dashun'], [1645, 'manzhou_d']],   // GG第2批补
     city_xuchang: [[-202, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [311, 'han_zhao'], [319, 'hou_zhao'], [351, 'dongjin'], [365, 'murong'], [370, 'fushi'], [384, 'dongjin'], [385, 'murong'], [398, 'tuoba'], [534, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [621, 'tang'], [907, 'hou_liang'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1127, 'dajin'], [1140, 'song'], [1141, 'dajin'], [1232, 'menggu_d'], [1260, 'yuan_d'], [1358, 'hansong'], [1359, 'yuan_d'], [1368, 'ming_d'], [1644, 'manzhou_d']],   // GG第2批补
     city_xucheng: [[-286, 'chuguo'], [-223, 'qin'], [-209, 'zhangchu'], [-206, 'chuguo'], [-202, 'han_d'], [-196, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [319, 'hou_zhao'], [351, 'dongjin'], [370, 'fushi'], [384, 'dongjin'], [420, 'liusong'], [466, 'tuoba'], [534, 'gaoqi_d'], [575, 'chen'], [578, 'yuwen'], [581, 'sui'], [621, 'tang'], [907, 'hou_liang'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1129, 'dajin'], [1163, 'dajin'], [1233, 'menggu_d'], [1260, 'yuan_d'], [1351, 'hansong'], [1353, 'yuan_d'], [1366, 'ming_d'], [1645, 'manzhou_d']],   // GG第2批补
-    city_yachen: [[12, 'luoma_diguo'], [486, 'falanji'], [962, 'wende'], [980, 'liege'], [1468, 'bogendigongguo'], [1477, 'habusibao']],
+    city_yachen: [[12, 'luoma_diguo'], [481, 'falanji'], [486, 'falanji'], [919, 'wende'], [962, 'wende'], [985, 'liege'], [1468, 'bogendigongguo'], [1477, 'habusibao'], [1794, 'gaolu']],   // GG第5批补
     city_yakesa: [[1616, 'suolun'], [1640, 'manzhou_d'], [1665, 'eluosi_diguo'], [1689, 'manzhou_d']],
     city_yalishanda: [[-550, 'aiji'], [-525, 'aqimeinide'], [-331, 'maqidun'], [-323, 'tuolemi'], [-30, 'luoma_diguo'], [270, 'paermila'], [272, 'luoma_diguo'], [395, 'baizanting'], [642, 'maidina'], [661, 'womaya'], [750, 'abasi'], [969, 'fatimids'], [1167, 'fatimids'], [1171, 'ayoubu'], [1250, 'mamuluke'], [1517, 'osman']],   // GG第4批补
     city_yancheng2: [[-202, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [311, 'han_zhao'], [319, 'hou_zhao'], [351, 'dongjin'], [365, 'murong'], [370, 'fushi'], [384, 'dongjin'], [394, 'murong'], [399, 'hou_qin'], [416, 'dongjin'], [420, 'liusong'], [423, 'tuoba'], [534, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [621, 'tang'], [786, 'huaixi'], [815, 'tang'], [907, 'hou_liang'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1127, 'dajin'], [1130, 'liu_qi'], [1137, 'dajin'], [1232, 'menggu_d'], [1260, 'yuan_d'], [1368, 'ming_d'], [1644, 'manzhou_d']],   // GG第2批补
@@ -533,11 +533,11 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_yisifahan: [[-550, 'aqimeinide'], [-329, 'maqidun'], [-312, 'sailiugu'], [-148, 'ansxi'], [224, 'sashan'], [226, 'sashan'], [642, 'maidina'], [661, 'womaya'], [750, 'abasi'], [935, 'buyid'], [1008, 'kakuyids'], [1051, 'seljuq'], [1194, 'huarazim'], [1231, 'menggu_d'], [1256, 'yilihanguo_d'], [1387, 'tiemuer'], [1469, 'aq_qoyunlu'], [1503, 'safawei_d'], [1751, 'zand_dynasty'], [1794, 'qiajia']],   // GG第4批补
     city_yongqiu: [[-403, 'wei'], [-242, 'qin'], [-205, 'han_d'], [9, 'dixiang'], [23, 'han_d'], [195, 'caowei'], [265, 'dongjin'], [319, 'hou_zhao'], [320, 'dongjin'], [322, 'hou_zhao'], [351, 'dongjin'], [365, 'murong'], [370, 'fushi'], [384, 'dongjin'], [420, 'liusong'], [423, 'tuoba'], [534, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [617, 'wagang'], [619, 'wang_zheng'], [621, 'tang'], [690, 'wuzhou_d'], [705, 'tang'], [883, 'hou_liang'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1127, 'dajin'], [1130, 'liu_qi'], [1137, 'dajin'], [1233, 'menggu_d'], [1260, 'yuan_d'], [1358, 'hansong'], [1359, 'yuan_d'], [1368, 'ming_d'], [1644, 'manzhou_d']],   // GG第2批补
     city_yongzhou: [[-214, 'qin'], [-206, 'nanyue'], [-111, 'han_d'], [9, 'dixiang'], [29, 'han_d'], [210, 'sunwu_d'], [280, 'dongjin'], [318, 'dongjin'], [420, 'liusong'], [479, 'nanqi'], [502, 'nan_liang'], [557, 'chen'], [589, 'sui'], [621, 'tang'], [917, 'nanhan'], [971, 'song'], [1052, 'nongzhigao'], [1053, 'song'], [1277, 'yuan_d'], [1368, 'ming_d'], [1646, 'longwu'], [1651, 'manzhou_d']],   // GG第1批补
-    city_york: [[71, 'luoma_diguo'], [500, 'subroman_britain'], [604, 'northumbria'], [866, 'weijing_york'], [954, 'yinggelan'], [1069, 'yinggelan']],
+    city_york: [[71, 'luoma_diguo'], [477, 'subroman_britain'], [500, 'subroman_britain'], [604, 'northumbria'], [866, 'weijing_york'], [954, 'yinggelan'], [1069, 'yinggelan'], [1707, 'buliedian']],   // GG第5批补
     city_yunzhongcheng: [[-300, 'zhao'], [-202, 'han_d'], [220, 'caowei'], [265, 'xianbei'], [315, 'daiguo'], [341, 'helian'], [391, 'tuoba'], [534, 'gaoqi_d'], [552, 'tujue'], [584, 'sui'], [617, 'liangshidu'], [628, 'tang'], [911, 'shatuo'], [916, 'liao_d'], [1123, 'dajin'], [1212, 'menggu_d'], [1260, 'yuan_d'], [1371, 'ming_d'], [1449, 'dada_ming'], [1510, 'tumed'], [1632, 'manzhou_d']],   // GG第1批补
     city_yutian2: [[-550, 'yuchi'], [50, 'shache'], [60, 'yuchi'], [61, 'yuchi'], [1006, 'kala'], [1134, 'xiliao'], [1218, 'menggu_d'], [1260, 'yuan_d'], [1288, 'ogedei'], [1347, 'dongchahatai'], [1514, 'yarkand'], [1680, 'zhunge'], [1755, 'khoja'], [1759, 'manzhou_d']],   // GG第3批补
     city_zaoyang: [[-202, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [330, 'hou_zhao'], [332, 'dongjin'], [379, 'fushi'], [384, 'dongjin'], [420, 'liusong'], [479, 'nanqi'], [502, 'nan_liang'], [535, 'yuwen'], [581, 'sui'], [621, 'tang'], [906, 'hou_liang'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1273, 'yuan_d'], [1365, 'ming_d'], [1642, 'dashun'], [1645, 'manzhou_d']],   // GG第1批补
-    city_zaragoza: [[-550, 'arevaci'], [-179, 'luoma_gongheguo'], [-27, 'luoma_diguo']],
+    city_zaragoza: [[-550, 'arevaci'], [-179, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [714, 'womaya'], [756, 'hou_womaya'], [1110, 'mulabite'], [1118, 'alagong'], [1479, 'xibanya']],   // GG第5批补
     city_zhangye: [[-550, 'dayueshi'], [-176, 'xiongnu'], [-121, 'han_d'], [-111, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [301, 'qianliang'], [376, 'fushi'], [386, 'hou_liang_lv'], [397, 'juqu_d'], [439, 'tuoba'], [534, 'yuwen'], [581, 'sui'], [619, 'tang'], [766, 'tubo'], [850, 'guiyi'], [894, 'ganzhou_huihu'], [1028, 'dangxiang'], [1226, 'menggu_d'], [1260, 'yuan_d'], [1372, 'ming_d'], [1644, 'dashun'], [1645, 'manzhou_d']],   // GG第1批补
     city_zhaoge: [[-403, 'wei'], [-241, 'qin'], [-205, 'han_d'], [9, 'dixiang'], [24, 'han_d'], [191, 'yuan_shao'], [200, 'caowei'], [265, 'dongjin'], [310, 'han_zhao'], [319, 'hou_zhao'], [351, 'dongjin'], [358, 'murong'], [370, 'fushi'], [384, 'dongjin'], [388, 'zhaiwei'], [392, 'murong'], [398, 'tuoba'], [399, 'murong'], [400, 'tuoba'], [416, 'dongjin'], [420, 'liusong'], [422, 'tuoba'], [534, 'gaoqi_d'], [577, 'yuwen'], [581, 'sui'], [617, 'wagang'], [619, 'douxia'], [621, 'tang'], [690, 'wuzhou_d'], [705, 'tang'], [755, 'da_yan'], [763, 'tianxiong'], [915, 'shatuo'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1126, 'dajin'], [1232, 'menggu_d'], [1260, 'yuan_d'], [1368, 'ming_d'], [1644, 'manzhou_d']],   // GG第2批补
     city_zhedi: [[-114, 'han_d'], [220, 'caowei'], [265, 'dongjin'], [315, 'han_zhao'], [329, 'hou_zhao'], [351, 'fushi'], [386, 'hou_qin'], [417, 'helian'], [430, 'tuoba'], [534, 'yuwen'], [581, 'sui'], [617, 'xue_qin'], [618, 'tang'], [902, 'qi_li'], [914, 'hou_liang'], [923, 'hou_tang'], [936, 'hou_jin'], [947, 'hou_han'], [951, 'hou_zhou'], [960, 'song'], [1129, 'dajin'], [1227, 'menggu_d'], [1260, 'yuan_d'], [1369, 'ming_d'], [1643, 'dashun'], [1645, 'manzhou_d']],   // GG第1批补
@@ -551,8 +551,8 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_tanggu: [[221, 'shu'], [263, 'caowei'], [265, 'dongjin'], [302, 'chenghan'], [347, 'dongjin'], [373, 'fushi'], [384, 'dongjin'], [405, 'qiaoshu'], [413, 'dongjin'], [420, 'liusong'], [479, 'nanqi'], [502, 'nan_liang'], [504, 'tuoba'], [535, 'nan_liang'], [552, 'yuwen'], [581, 'sui'], [618, 'tang'], [902, 'qianshu'], [925, 'hou_tang'], [934, 'hou_shu'], [965, 'song'], [1236, 'menggu_d'], [1260, 'yuan_d'], [1370, 'ming_d'], [1643, 'dashun'], [1645, 'manzhou_d']],   // GG第1批补
     city_liugu: [[640, 'tang'], [791, 'tubo'], [803, 'huihu'], [866, 'gaochang_huihu'], [1130, 'xiliao'], [1209, 'menggu_d'], [1260, 'yuan_d'], [1347, 'dongchahatai'], [1680, 'zhunge'], [1755, 'manzhou_d']],   // GG第3批补
     city_fankou: [[208, 'sunwu_d'], [280, 'dongjin'], [420, 'liusong'], [479, 'nanqi'], [502, 'nan_liang'], [557, 'chen'], [589, 'sui'], [618, 'liang_shuofang'], [621, 'tang'], [690, 'wuzhou_d'], [705, 'tang'], [905, 'yangwu'], [937, 'nantang'], [975, 'song'], [1274, 'yuan_d'], [1352, 'xushouhui'], [1364, 'ming_d'], [1645, 'manzhou_d'], [1853, 'taiping'], [1856, 'manzhou_d']],   // GG第2批补
-    city_biliniusi_pass: [[-71, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete']],
-    city_brenner_pass: [[-15, 'luoma_diguo']],
+    city_biliniusi_pass: [[-71, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [719, 'womaya'], [759, 'falanji'], [878, 'jiatailuoniya'], [1172, 'alagong'], [1479, 'xibanya'], [1659, 'gaolu']],   // GG第5批补
+    city_brenner_pass: [[-15, 'luoma_diguo'], [476, 'heruli'], [493, 'donggete'], [555, 'bafaliya'], [1363, 'habusibao'], [1805, 'bafaliya'], [1814, 'habusibao']],   // GG第5批补
     // 2026-11-18 补马其顿、色雷斯、达达尼尔两岸罗马以后各代。马其顿诸城：前 168 年皮德纳后归罗马（李维 XLV.29）；前 42 年腓立比后东方归安东尼（阿庇安《内战史》V.3），前 30 年归屋大维；1204 年塞萨洛尼基王国（拉丁）；1224 年伊庇鲁斯取塞萨洛尼基；1246 年尼西亚收复；1383–1393 年奥斯曼陆续取塞雷斯、塞萨洛尼基、色萨利。色雷斯诸城：1354 年加里波利、1361–1363 年西色雷斯与阿德里安堡一带、1373 年扬博尔、1382 年索非亚归奥斯曼。阿波罗尼亚 1417 年随发罗拉归奥斯曼；莱姆诺斯 1464 年威尼斯、1479 年和约归奥斯曼
     // 普罗夫迪夫（菲利波波利斯）：前 341 年腓力二世取之（狄奥多罗斯 XVI.71）；约前 280 年复归色雷斯人；46 年色雷斯设行省；约 834 年保加利亚取之；971 年约翰一世收复；
     // 1204 年拉丁帝国菲利波波利斯公国；1230 年克洛科特尼察后归保加利亚第二帝国；1246 年尼西亚收复；1344 年拜占庭割让保加利亚；1363 年奥斯曼拉拉·沙辛取之
@@ -610,4 +610,21 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_hatra: [[641, 'maidina'], [661, 'womaya'], [750, 'abasi'], [1096, 'seljuq'], [1127, 'antiaokegongguo'], [1258, 'yilihanguo_d'], [1393, 'tiemuer'], [1469, 'aq_qoyunlu'], [1508, 'safawei_d'], [1516, 'osman']],
     city_malagai: [[224, 'sashan'], [642, 'maidina'], [661, 'womaya'], [750, 'abasi'], [1054, 'seljuq'], [1225, 'huarazim'], [1231, 'menggu_d'], [1256, 'yilihanguo_d'], [1386, 'tiemuer'], [1467, 'aq_qoyunlu'], [1501, 'safawei_d'], [1763, 'zand_dynasty'], [1791, 'qiajia']],
     city_alamut: [[1393, 'tiemuer'], [1469, 'aq_qoyunlu'], [1503, 'safawei_d'], [1751, 'zand_dynasty'], [1785, 'qiajia']],
+    // 2026-11-18 GG第5批补：原先只有主线战事改写、表里没有的据点（出处见 剧本模式/99_GG任务与交付/GG交付_据点历年归属补全_*）
+    city_chichenitza: [[1542, 'xibanya']],
+    city_la_mota: [[-29, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [476, 'xigete'], [712, 'womaya'], [939, 'leangongguo'], [1072, 'kasidiliya'], [1479, 'xibanya']],
+    city_vellica: [[476, 'xigete'], [714, 'womaya'], [910, 'leangongguo'], [931, 'kasidiliya'], [1479, 'xibanya']],
+    city_toledo: [[-27, 'luoma_diguo'], [476, 'xigete'], [711, 'womaya'], [756, 'hou_womaya'], [1018, 'taifa_toledo'], [1085, 'kasidiliya'], [1479, 'xibanya']],
+    city_caen: [[1450, 'gaolu']],
+    city_rouen: [[1449, 'gaolu']],
+    city_nancy: [[1766, 'gaolu']],
+    city_hericourt: [[1678, 'gaolu']],
+    city_eresburg: [[889, 'wende'], [1180, 'koln']],
+    city_tortona: [[1395, 'milan_duchy'], [1535, 'habusibao'], [1738, 'safuyi'], [1860, 'yidali_wangguo']],
+    city_perusia: [[476, 'heruli'], [493, 'donggete'], [552, 'baizanting'], [756, 'jiaohuangguo']],
+    city_aquileia: [[476, 'heruli'], [493, 'donggete'], [553, 'baizanting'], [568, 'friuli'], [776, 'falanji'], [952, 'bafaliya'], [1420, 'kelite'], [1509, 'habusibao']],
+    city_wolgast: [[1121, 'pomeilaniya'], [1637, 'ruidian_si']],
+    city_kamba: [[889, 'damolaweiya'], [907, 'mazhaer'], [955, 'bafaliya'], [1251, 'boximiya'], [1276, 'habusibao']],
+    city_sparta: [[-192, 'achaea'], [-146, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1460, 'osman'], [1821, 'xilawangguo']],
+    city_skyros: [[-322, 'maqidun'], [-196, 'luoma_gongheguo'], [-27, 'luoma_diguo'], [395, 'baizanting'], [1207, 'kelite'], [1538, 'osman'], [1821, 'xilawangguo']],
 };

@@ -165,7 +165,7 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     xiongren: { start: 370, end: 469, source: 'Wikipedia「匈人帝国」：370年代灭阿兰与东哥特而兴，469年邓吉兹克败死后帝国解体。', note: '453年阿提拉死后诸子内讧。' },
     awaer: { start: 567, end: 822, source: 'Wikipedia「阿瓦尔人／阿瓦尔汗国」：567年据潘诺尼亚立汗国，822年后汗国解体。', note: '790年代起为查理曼所破。' },
     putaoya: { start: 1096, end: 1900, source: 'Wikipedia「葡萄牙王国」：1096年勃艮第的亨利受封葡萄牙伯国，1139年阿方索一世称王（已并入中世纪葡萄牙），延续至1910年按规则于1900截断｜确证', note: '2026-11-11 GG第五轮核定：原 1139–1910' },
-    habusibao: { start: 1273, end: 1804, source: 'Wikipedia「哈布斯堡君主国」：1273年鲁道夫一世当选罗马人民的国王起家，1804年改称奥地利帝国。', note: '1526年后称哈布斯堡君主国，1867年后为奥匈。' },
+    habusibao: { start: 1273, end: 1900, source: 'Wikipedia「哈布斯堡君主国」：1273年鲁道夫一世当选罗马人民的国王起家，1804年称奥地利帝国、1867年改奥匈帝国，延续至1918年按规则于1900截断。', note: '2026-11-18 主人定：原止于1804改号，按史实延续至1918（依表例于1900截断）。' },
     boximiya: { start: 1198, end: 1900, source: 'Wikipedia「Kingdom of Bohemia」：1198年普热米斯尔·奥托卡一世正式获封世袭波希米亚国王，延续至1918年按规则于1900截断｜确证', note: '2026-11-11 GG第五轮核定：原 1198–1918' },
     yidali_wangguo: { start: 1848, end: 1900, source: 'Wikipedia「Italian unification」「Kingdom of Italy」：1848年第一次意大利独立战争开启民族统一运动（1861撒丁王国正式改号意大利王国），延至1946按1900截断｜确证；开国/起事将领年逾20岁（加里波第 生1807 登1827，起事时41岁），按规则维持信史起兵/立国年1848，建议历史模式出场年取 max(登场年,势力起始年)', note: '2026-11-11 GG第五轮核定：原 1861–1946' },
     luxitaniya: { start: -194, end: -139, source: '李维《建城以来史》XXXV.1、Wikipedia「Lusitanian War」：前194年卢西塔尼亚部落联盟始抗罗马，前155年维里亚图斯领导大战，前139年遇刺瓦解｜确证', note: '2026-11-11 GG第五轮核定：原 -155–-139' },

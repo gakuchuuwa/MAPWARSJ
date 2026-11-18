@@ -1,0 +1,8 @@
+{
+  "说明": "2026-11-18 据点归属补全第5批欧洲：修正主线两场欧洲战事的据点归属（789 易北河：文德 meikelunbao 1131 年才起→维莱蒂 veleti；805 卡努尔格：波西米亚 boximiya 1198 年才起→波希米亚诸部 bohemia_duchy）",
+  "tactical": {},
+  "city": {
+    "evt_1426": { "before": "veleti", "after": "veleti", "依据": "《法兰克王室年鉴》789年条：查理曼渡易北河征维莱蒂（veleti，700–983）；文德（meikelunbao）1131年方起" },
+    "evt_1441": { "before": "bohemia_duchy", "after": "bohemia_duchy", "依据": "《莫瓦萨克编年史》805年条：法兰克军围卡努尔格堡征波希米亚诸部（bohemia_duchy，750–1198）；波西米亚王国（boximiya）1198年方立" }
+  }
+}

@@ -56496,8 +56496,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_wolgast",
             "chronicleCity": {
                 "cityId": "city_wolgast",
-                "before": "meikelunbao",
-                "after": "meikelunbao"
+                "before": "veleti",
+                "after": "veleti"
             },
             "routeVia": [
                 {
@@ -56987,8 +56987,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_canburg",
             "chronicleCity": {
                 "cityId": "city_canburg",
-                "before": "boximiya",
-                "after": "boximiya"
+                "before": "bohemia_duchy",
+                "after": "bohemia_duchy"
             },
             "routeVia": [
                 {
@@ -60412,7 +60412,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLng": 116.271,
             "myTroops": 1000,
             "enemyFactionId": "shatuo",
-            "enemyFactionName": "沙陀",
+            "enemyFactionName": "沙陀部",
             "enemyGeneralId": "shatuo_gen_542",
             "enemyTroops": 1000,
             "introLines": []
