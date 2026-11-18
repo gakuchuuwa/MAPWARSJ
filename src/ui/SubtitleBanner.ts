@@ -93,13 +93,15 @@ export class SubtitleBanner {
                     background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.22) 16%, rgba(212, 175, 55, 0.62) 50%, rgba(212, 175, 55, 0.22) 84%, transparent 100%);
                     pointer-events: none;
                 }
-                /* 战役背景播报流式呈现：宽屏电影对称双行字幕带，140 字内稳控两行，避开左下/右下角 HUD */
+                /* 战役背景播报流式呈现：宽屏电影对称双行字幕带，144 字内稳控两行，避开左下/右下角 HUD
+                   🔴 [2026-11-18 主人定「一幕、两行、放 144 个字」] 盒宽 1400 → 1500（1080p/1600 屏每行 74 字、两行 148），
+                   字号随屏宽微缩（1440 屏 16.3px、1366 屏 15.4px、1280 屏 15px），1280~2560 全档 144 字都排两行。 */
                 #${BANNER_ID}.multiline {
-                    max-width: min(1400px, calc(100vw - 48px));
+                    max-width: min(1500px, calc(100vw - 48px));
                     white-space: normal;
                     letter-spacing: 0.45px;
                     line-height: 1.65;
-                    font-size: 18px;
+                    font-size: clamp(15px, 1.13vw, 18px);
                     font-weight: 600;
                     padding: 11px clamp(36px, 4vw, 60px) 10px;
                     text-align: center;

@@ -11611,6 +11611,26 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.1,
             "offsetX": 23,
             "offsetY": 20
+        },
+        "/assets/ORIE/feilisidin_gaza_shouling.png": {
+            "scale": 0.88,
+            "offsetX": 3,
+            "offsetY": -7
+        },
+        "/assets/ETHIOPIANS/kushi_border_shouling.png": {
+            "scale": 1,
+            "offsetX": 19,
+            "offsetY": -10
+        },
+        "/assets/GREECE/naxos_shouling.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -27
+        },
+        "/assets/THRACIAN/seleisi_brygi_shouling.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -19
         }
     },
     "folderGuides": {
