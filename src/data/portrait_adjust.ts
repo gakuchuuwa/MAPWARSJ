@@ -11666,6 +11666,56 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -5
+        },
+        "/assets/GREECE/boootiya_sparton.png": {
+            "scale": 1.16,
+            "offsetX": 10,
+            "offsetY": -11
+        },
+        "/assets/ATHENIANS/xila_hagenong.png": {
+            "scale": 0.92,
+            "offsetX": 0,
+            "offsetY": 8
+        },
+        "/assets/THRACIAN/seleisi_edoni_shouling.png": {
+            "scale": 0.98,
+            "offsetX": 16,
+            "offsetY": 0
+        },
+        "/assets/LATIN/corcyra_meiciades.png": {
+            "scale": 1.04,
+            "offsetX": -6,
+            "offsetY": -19
+        },
+        "/assets/GREECE/corinth_timanor.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -6
+        },
+        "/assets/GREECE/chalkidike_aristeus.png": {
+            "scale": 1.08,
+            "offsetX": 0,
+            "offsetY": 10
+        },
+        "/assets/ATHENIANS/xila_callias.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 39
+        },
+        "/assets/ATHENIANS/xila_phormio.png": {
+            "scale": 0.98,
+            "offsetX": 0,
+            "offsetY": -18
+        },
+        "/assets/ATHENIANS/xila_paches.png": {
+            "scale": 1.06,
+            "offsetX": 2,
+            "offsetY": 12
+        },
+        "/assets/GREECE/mytilene_shouling.png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": -12
         }
     },
     "folderGuides": {

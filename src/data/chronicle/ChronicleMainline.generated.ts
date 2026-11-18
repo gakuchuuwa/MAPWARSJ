@@ -1945,9 +1945,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "托罗尼",
-                    "lat": 39.977,
-                    "lng": 23.888,
+                    "name": "羊河",
+                    "lat": 40.332,
+                    "lng": 26.6,
                     "leg": {
                         "mode": "sea",
                         "hops": [
@@ -1969,6 +1969,22 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "lat": 39.9575,
                                 "lng": 26.2389
                             },
+                            {
+                                "id": "city_yanghe",
+                                "name": "羊河",
+                                "lat": 40.332,
+                                "lng": 26.6
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "托罗尼",
+                    "lat": 39.977,
+                    "lng": 23.888,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
                             {
                                 "id": "city_lemnos",
                                 "name": "莱姆诺斯",

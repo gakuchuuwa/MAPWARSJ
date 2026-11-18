@@ -128,9 +128,6 @@ for (const id of DROP_POINTS) out[id] = { ...(out[id] ?? {}), points: null };
 const POINTS = {
   evt_0122: [{ role: '出发', name: '科林斯' }, { role: '途经', name: '帕特雷', mode: '陆' }, { role: '目的地', name: '科孚', mode: '海', seaHops: ['凯法利尼亚', '科孚'] }],
   evt_2277: [{ role: '出发', name: '顺天' }, { role: '目的地', name: '鸣梁', mode: '海', seaHops: ['鸣梁'] }],
-  // 11-18 主人令：马尔多尼乌斯色雷斯远征「不用去羊河」，把羊河这个途径点（及其停靠）删掉；
-  // 水师自安提俄基亚出海经法塞利斯、罗得城、哈利卡纳苏斯到米利都，再由米利都跨爱琴海直抵托罗尼，托罗尼登陆走到阿索斯海角战场
-  evt_0070: [{ role: '出发', name: '苏萨' }, { role: '途经', name: '巴比伦', mode: '陆', landVia: ['巴格达'] }, { role: '途经', name: '安提俄基亚', mode: '陆', landVia: ['安巴尔', '希特', '阿纳特', '拉赫巴', '塔普萨库斯', '阿勒颇'] }, { role: '途经', name: '米利都', mode: '海', seaHops: ['法塞利斯', '罗得城', '哈利卡纳苏斯', '米利都'] }, { role: '途经', name: '托罗尼', mode: '海', seaHops: ['希俄斯', '米蒂利尼', '特洛伊', '莱姆诺斯', '萨索斯', '托罗尼'] }, { role: '目的地', name: 'bf_asuosi_haijiao', mode: '陆' }],
 };
 for (const [id, p] of Object.entries(POINTS)) out[id] = { ...(out[id] ?? {}), points: p };
 // evt_2517：底表战术栏把全书收官播报拼在后面才显得 256 字，本场战术原文没超；GG 改稿又把收官语意思写进战术，与收官播报重复，保留原文

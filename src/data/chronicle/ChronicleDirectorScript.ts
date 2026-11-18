@@ -81,7 +81,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0059', '3', 'gen_artaphernes', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_charopinus', from: 'city_sifaerde', troops: 12000 }),
     B('evt_0066', '3', 'gen_artaphernes', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_dionysius', from: 'city_yifusuo', route: [p('米利都', 37.5303, 27.2783)], troops: 20000 }),
     B('evt_0067', '3', 'gen_artaphernes', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_miletus_shouling', from: 'city_miletus', city: at('city_miletus', 'aiaoniya', 'aqimeinide'), troops: 20000 }),
-    B('evt_0070', '3', 'bfe2_mardonius', 'attacker', 'seleisi', 'attacker', { enemyGeneralId: 'seleisi_brygi_shouling', from: 'city_susa', route: [p('巴比伦', 32.5425, 44.4211), p('安提俄基亚', 36.2, 36.16), p('米利都', 37.5303, 27.2783), p('托罗尼', 39.977, 23.888)], troops: 15000 }),
+    B('evt_0070', '3', 'bfe2_mardonius', 'attacker', 'seleisi', 'attacker', { enemyGeneralId: 'seleisi_brygi_shouling', from: 'city_susa', route: [p('巴比伦', 32.5425, 44.4211), p('阿达纳', 37, 35.3213), p('米利都', 37.5303, 27.2783), p('羊河', 40.332, 26.6)], troops: 15000 }),
     B('evt_0072', '3', 'gen_datis', 'attacker', 'xila', 'defender', { enemyGeneralId: 'gen_miltiades', from: 'city_adana', route: [p('米利都', 37.5303, 27.2783), p('希马鲁塔', 36.965, 25.53), p('提洛', 37.39, 25.27), p('卡里斯托斯', 38.01, 24.42), p('底比斯', 38.32, 23.31)], troops: 10500 }),
     // ── 第 4 棒 · 薛西斯入侵 ──
     B('evt_0081', '4', 'gen_leonidas', 'defender', 'aqimeinide', 'attacker', { enemyGeneralId: 'bfe2_xerxes_i', from: 'city_sparta', route: [p('科林斯', 37.906, 22.88), p('底比斯', 38.32, 23.31)], troops: 30000, loserTroops: 7000 }),
