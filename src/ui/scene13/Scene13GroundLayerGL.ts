@@ -1892,8 +1892,8 @@ export class Scene13GroundLayerGL {
     const p1 = ((seed * 1.73) % 6.28318);
     const p2 = ((seed * 2.91 + 1.1) % 6.28318);
     const curCenterElev = this.elevationLevelAt(screenX, screenY, W, H);
-    const summitH = Math.max(curCenterElev, 4.2 + ((Math.abs(seed) % 3) * 0.3));
-    const benchH = Math.max(2.8, Math.min(3.5, summitH - 1.2));
+    const summitH = Math.min(7.0, Math.max(curCenterElev + 2.0, 5.2 + ((Math.abs(seed) % 3) * 0.7)));
+    const benchH = Math.max(4.0, summitH - 1.2);
 
     const x0 = Math.max(1, Math.floor(c.gx - maxR - 1));
     const x1 = Math.min(N - 1, Math.ceil(c.gx + maxR + 1));

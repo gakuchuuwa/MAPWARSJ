@@ -20,6 +20,7 @@ const OPENING_OUT = 'src/data/chronicle/ChronicleOpening.ts';
 /** 默认兜底兵力（未填 troops 时按 30000，双方 1:1 对等）
  *  🔴 [2026-11-18 主人令「改为分三批，兵力上限改为 3 万」] 封顶 2 万 → 3 万（3 批 × 每批 1 万） */
 const TROOPS = 30000;
+const NAVAL_TROOPS_MAX = 20000;
 const SEASON: Record<string, 0 | 1 | 2 | 3> = { 春: 0, 夏: 1, 秋: 2, 冬: 3 };
 
 const rawMaster = JSON.parse(readFileSync(SRC, 'utf-8')) as {
@@ -141,12 +142,15 @@ for (const s of orderedScript) {
         for (const c of [city?.cityId, ...extra.map((x) => x.cityId)]) if (c && !cityIds.has(c)) errors.push(`${s.eventId} 据点 ${c} 不在库`);
         for (const f of [city?.before, city?.after, ...extra.map((x) => x.after)]) if (f && !factionName.has(f)) errors.push(`${s.eventId} 归属势力 ${f} 不在库`);
         if (city && extra.some((x) => x.cityId === city.cityId)) errors.push(`${s.eventId} 另外易手的据点和被攻城重复`);
-        // 🔴 [2026-11-18 主人定] 兵力：每方封顶 3 万、保底 1000；
+        const naval = NAVAL_BATTLE_PARAMS.find((p) => p.eventId === s.eventId);
+        const isNavalField = Boolean(naval && !isSiege);
+        // 🔴 [2026-11-18 主人定] 兵力：海战封顶 2 万、陆战封顶 3 万，保底 1000；
         //    胜方史实兵力 > 败方 → 各按史实（温泉关：波斯 3 万 对 希腊 7 千）；
         //    胜方 ≤ 败方（以少胜多／相等）→ 双方都取胜方兵力（桶狭间：双方 3 千）。
         //    🔴 [2026-11-18 主人令「这是新规则，和以前规则冲突的话把以前的规则删除」] 旧「以少胜多取胜方败方兵力」口径已删。
-        const clampTroops = (n: number) => Math.min(TROOPS, Math.max(1000, Math.round(n)));
-        const winnerTroopsRaw = s.troops ?? TROOPS;
+        const maxCap = isNavalField ? NAVAL_TROOPS_MAX : TROOPS;
+        const clampTroops = (n: number) => Math.min(maxCap, Math.max(1000, Math.round(n)));
+        const winnerTroopsRaw = s.troops ?? maxCap;
         const winnerTroops = clampTroops(winnerTroopsRaw);
         let loserTroops = winnerTroops;
         if (s.loserTroops != null && s.winner && s.winner !== 'draw') {

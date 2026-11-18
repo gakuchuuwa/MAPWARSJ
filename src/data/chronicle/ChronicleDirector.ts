@@ -110,6 +110,29 @@ export function advanceChronicle(): ChronicleMainlineEvent | null {
     return currentChronicleEvent();
 }
 
+/**
+ * 🔴 [2026-11-18 主人「跳年时主线跟着跳，跳过的场次按史实结算」] 玩家跳年：主线挪到该年（含）以后的第一场，
+ * 战事改写按史实重放到那一场之前（往前跳、往后跳同一口径；路过改旗的临时归属随之作废）。
+ * 返回 true＝主线进度确实变了；目标年还在当前场之前或就在当前场，不动。
+ */
+export function seekChronicleToYear(year: number): boolean {
+    if (!isChronicleActive() && !(active && getGameMode() === 'centenarian')) return false;
+    let k = CHRONICLE_MAINLINE.findIndex((e) => e.year >= year);
+    if (k < 0) k = CHRONICLE_MAINLINE.length;
+    if (k === index) return false;
+    index = k;
+    cityOwners.clear();
+    for (let i = 0; i < k; i++) {
+        const ev = CHRONICLE_MAINLINE[i];
+        const b = ev.battle;
+        if (!b) continue;
+        for (const c of [...(b.chronicleCity ? [b.chronicleCity] : []), ...(b.chronicleCitiesAfter ?? [])]) {
+            cityOwners.set(c.cityId, { factionId: c.after, year: ev.year });
+        }
+    }
+    return true;
+}
+
 /** 这位武将眼下该打的编年史之战（只认当前场的随行主将） */
 export function chronicleBattleFor(generalId: string | null | undefined): GeneralFirstBattle | null {
     const ev = currentChronicleEvent();

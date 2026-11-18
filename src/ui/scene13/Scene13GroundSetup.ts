@@ -1298,7 +1298,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                     }
                 }
                 const plateauElev = sumE / 9;
-                if (el >= 1.8 && plateauElev >= 1.6) {
+                if (el >= 4.0 && plateauElev >= 3.5) {
                     hillCands.push({ x: pt.x, y: pt.y });
                 } else {
                     fallbackCands.push({ x: pt.x, y: pt.y });

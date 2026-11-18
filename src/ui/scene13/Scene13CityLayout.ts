@@ -2647,7 +2647,7 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
                     plateauElev,
                     tie: mRnd(),
                 };
-                if (elev >= 2.2 && plateauElev >= 1.8) {
+                if (elev >= 3.5 && plateauElev >= 3.0) {
                     hillCandidates.push(candItem);
                 } else {
                     fallbackCandidates.push(candItem);
@@ -2656,8 +2656,8 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
         }
         // 优先选取平顶丘陵高地中心（按高地层级从高到低排，同层级随机打散）；若原图高地不足，从远翼安全点补足并隆起丘陵山台基
         hillCandidates.sort((a, b) => {
-            const tierA = (a.elev >= 3.0 && a.plateauElev >= 2.5) ? 2 : 1;
-            const tierB = (b.elev >= 3.0 && b.plateauElev >= 2.5) ? 2 : 1;
+            const tierA = (a.elev >= 4.0 && a.plateauElev >= 3.8) ? 2 : 1;
+            const tierB = (b.elev >= 4.0 && b.plateauElev >= 3.8) ? 2 : 1;
             if (tierA !== tierB) return tierB - tierA;
             return a.tie - b.tie;
         });

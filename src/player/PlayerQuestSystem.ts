@@ -52,7 +52,7 @@ import {
     getClassicBattleById,
     type GeneralFirstBattle,
 } from '../data/GeneralFirstBattles';
-import { advanceChronicle, chronicleBattleFor, currentChronicleEvent, isChronicleActive, isChronicleBattleId, setChronicleCityOwner, startChronicle, stopChronicle } from '../data/chronicle/ChronicleDirector';
+import { advanceChronicle, chronicleBattleFor, currentChronicleEvent, isChronicleActive, isChronicleBattleId, seekChronicleToYear, setChronicleCityOwner, startChronicle, stopChronicle } from '../data/chronicle/ChronicleDirector';
 import { cancelChronicleOpening, consumeChronicleOpeningPrologue, isChronicleOpeningBlocking } from '../data/chronicle/ChronicleOpening';
 import { toChineseNumeral, type ChronicleMainlineEvent } from '../data/chronicle/ChronicleTypes';
 import { getFirstBattleStrategicParagraphs } from '../data/GeneralFirstBattleStrategicBackgrounds';
@@ -5186,6 +5186,38 @@ export class PlayerQuestSystem {
     }
 
     /** 玩家主动离队：任务作废（军团照旧由 AI 打完） */
+    /**
+     * 🔴 [2026-11-18 主人「跳年时主线跟着跳，跳过的场次按史实结算」] 玩家在面板上跳年（游戏内部推进时的跳年不走这里）：
+     * 主线挪到该年以后的第一场，跳过的场次按史实结算据点；手上这一场（行军、会合、播报）作废，去找新一场的随行主将。
+     * 战斗场面进行中不挪主线，只照旧改年份。返回最终年份（新一场的年份晚于目标年时会直接拨到那一年）。
+     */
+    public onUserYearJump(year: number): number {
+        if (this.deps.hero.autoPlan !== 'centenarian') return year;
+        if (this.deps.isScene13Active?.()) {
+            this.deps.notify('战斗进行中，主线进度不变');
+            return year;
+        }
+        if (!seekChronicleToYear(year)) return year;
+        this.leaveHost();
+        this.pendingFrontGeneralId = null;
+        this.clearJourneyBriefing();
+        this.classicBriefing.reset();
+        marchTimeRecorder.reset();
+        cancelChronicleOpening();
+        this.chronicleNarrativeSeq++;
+        this.chronicleNarrating = false;
+        this.chronicleLast = null;
+        this.chronicleMeetCityId = null;
+        this.awaitingPlayerLegionId = null;
+        this.pendingClassicChain = null;
+        this.deps.jumpToYear?.(year);   // 按新的主线进度重套据点归属
+        const ev = currentChronicleEvent();
+        gameLog('expedition', `[编年史] 玩家跳年 ${year}：主线挪到【${ev?.title ?? '演完'}】`);
+        this.chronicleProceed();
+        this.emitChange();
+        return this.deps.getYear?.() ?? year;
+    }
+
     public leaveHost(): void {
         const hero = this.deps.hero;
         if (!hero.isAttached() && !this.quest && !this.awaitingPlayerLegionId) return;

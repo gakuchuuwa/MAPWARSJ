@@ -17,7 +17,7 @@ const args = process.argv.slice(2).filter((a) => a !== '--dry');
 const DRY = process.argv.includes('--dry');
 const [sheetPath, delPath, fixPath, batch] = args;
 const FILE = 'src/data/chronicle/ChronicleCityOwnership.ts';
-type Fix = { allowOutside?: Record<string, number[]>; drop?: Record<string, number[]>; removeExisting?: Record<string, number[]> };
+type Fix = { replaceExisting?: Record<string, Record<string, string>>; allowOutside?: Record<string, number[]>; drop?: Record<string, number[]>; removeExisting?: Record<string, number[]> };
 const fix: Fix = JSON.parse(readFileSync(fixPath, 'utf8'));
 const sheet = new Map((JSON.parse(readFileSync(sheetPath, 'utf8')).cities as any[]).map((c) => [c.cityId, c]));
 const del = JSON.parse(readFileSync(delPath, 'utf8')) as any[];
@@ -42,8 +42,16 @@ for (const d of del) {
     }
     const rmv = new Set(fix.removeExisting?.[d.cityId] ?? []);
     const rows: [number, string][] = [];
+    const doubt = String(d.存疑 ?? '');
     for (const [y, f] of T[d.cityId] ?? []) {
         if (rmv.has(y)) { removed++; log.push(`删原表行 ${d.cityId} ${d.名称} ${y} ${f}`); continue; }
+        // 修正表点名替换的原表行
+        const rf = fix.replaceExisting?.[d.cityId]?.[String(y)];
+        if (rf) { if (!fid.has(rf) || !alive(rf, y)) errs.push(`${d.cityId} ${y} 替换代号 ${rf} 不合格`); rep++; log.push(`替换原表行（修正表）${d.cityId} ${d.名称} ${y} ${f} → ${rf}`); rows.push([y, rf]); continue; }
+        // 原表这一行的势力当年已不存在、GG 在存疑里点名了这一年 → 原表写错，删。
+        // 不删：前 550 年开局占位行；GG 记为「无对应势力」的时段（如秦末复立的燕、齐，留着正好无色）；同年 GG 有替代行的（下面替换）
+        const noMatch = (d.无对应势力 ?? []).some((x: any) => { const m = String(x.时段).match(/^(-?\d+) 至 (-?\d+)/); return !!m && y >= Number(m[1]) - 15 && y <= Number(m[2]); });
+        if (y !== -550 && !noMatch && !alive(f, y) && doubt.includes(`${y} `) && !byYear.has(y)) { removed++; log.push(`删原表错行（GG存疑点名）${d.cityId} ${d.名称} ${y} ${f}`); continue; }
         rows.push([y, f]);
     }
     for (const [y, f] of byYear) {

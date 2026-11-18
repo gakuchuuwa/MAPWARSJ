@@ -287,16 +287,30 @@ function tacticalTroops(
     return { attacker: Math.max(1, Math.round(a * k)), defender: Math.max(1, Math.round(d * k)) };
 }
 
-/** 核定海战的进场兵力：胜方史实兵力（平局取少的一方），夹在 1000–20000；史料缺数时退回表里的游戏兵力 */
-function cappedNavalTroops(p: NavalBattleParam): number | undefined {
-    const hist = p.winner === 'attacker' ? p.attTroops
-        : p.winner === 'defender' ? p.defTroops
-            : Math.min(p.attTroops || Infinity, p.defTroops || Infinity);
+/**
+ * 核定海战的进场兵力（🔴 [2026-11-18 主人定] 海战上限 2 万）：
+ *   · 胜方史实兵力 > 败方 → 双方各按史实，各自夹在 1000–20000；
+ *   · 胜方 ≤ 败方（以少胜多／相等）→ 双方都取胜方兵力；
+ *   · 平局取少的一方 1:1。史料缺数时退回表里的游戏兵力 1:1。
+ */
+function cappedNavalTroops(p: NavalBattleParam): { attacker: number; defender: number } | undefined {
+    const c = (n: number) => Math.max(NAVAL_TROOPS_MIN, Math.min(NAVAL_TROOPS_MAX, Math.round(n)));
+    const att = p.attTroops > 0 ? p.attTroops : 0;
+    const def = p.defTroops > 0 ? p.defTroops : 0;
+    if ((p.winner === 'attacker' || p.winner === 'defender') && att > 0 && def > 0) {
+        const win = p.winner === 'attacker' ? att : def;
+        const lose = p.winner === 'attacker' ? def : att;
+        if (win > lose) return { attacker: c(att), defender: c(def) };
+        return { attacker: c(win), defender: c(win) };
+    }
+    const hist = p.winner === 'attacker' ? att
+        : p.winner === 'defender' ? def
+            : Math.min(att || Infinity, def || Infinity);
     const base = Number.isFinite(hist) && hist > 0
         ? hist
         : Math.max(p.gameAttTroops || 0, p.gameDefTroops || 0);
     if (!(base > 0)) return undefined;
-    return Math.max(NAVAL_TROOPS_MIN, Math.min(NAVAL_TROOPS_MAX, Math.round(base)));
+    return { attacker: c(base), defender: c(base) };
 }
 
 /** 海战上限固定 2 万（NAVAL_TROOPS_MAX）：没有核定参数的海战也照此夹取，不吃陆战的 3 万口径 */
@@ -376,13 +390,12 @@ function startNavalWar(
     const classicNavalYear = getClassicBattleById(classicNavalId)?.battleYear ?? null;
     const battleYear = param?.year ?? classicNavalYear ?? null;
     const effectiveCenter = param ? { lat: param.waterLat, lng: param.waterLng } : center;
-    // 🔴 [2026-11-17 主人问「海战为什么兵超2万了」] 海战进场兵力：双方 1:1、取胜方史实兵力，保底 1000、封顶 2 万；
-    //    史实数字只在字幕「史实编制」里念。🔴 [2026-11-18 主人「海战以 2 万设计上限」] 海战不吃陆战的 3 万口径。
+    // 🔴 [2026-11-18 主人定] 海战进场兵力：封顶 2 万、保底 1000；胜方兵多双方各按史实，败方兵多双方取胜方兵力（见 cappedNavalTroops）；
+    //    史实数字只在字幕「史实编制」里念。海战不吃陆战的 3 万口径。
     //    没有核定参数的海战：先按陆战口径取数，再用 capNavalPair 夹回 2 万。
     const navalGameTroops = param ? cappedNavalTroops(param) : undefined;
     const navalTac = navalGameTroops
-        ? { attacker: navalGameTroops, defender: navalGameTroops }
-        : capNavalPair(tacticalTroops(attacker.troops, defender.troops, historicalWinner));
+        ?? capNavalPair(tacticalTroops(attacker.troops, defender.troops, historicalWinner));
     const attTroopsOverride = navalTac.attacker;
     const defTroopsOverride = navalTac.defender;
     // 推算出来的船数不当史实念：shipsEstimated 的场次只报兵力

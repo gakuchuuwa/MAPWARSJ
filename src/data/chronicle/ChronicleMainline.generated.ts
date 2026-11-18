@@ -45999,7 +45999,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_ying",
                 "before": "nan_liang",
-                "after": "hou_liang"
+                "after": "yuwen"
             },
             "routeVia": [
                 {
@@ -59441,8 +59441,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_beijing",
             "chronicleCity": {
                 "cityId": "city_beijing",
-                "before": "you",
-                "after": "you"
+                "before": "lulong",
+                "after": "lulong"
             },
             "routeVia": [
                 {
@@ -59648,7 +59648,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_qingchi",
                 "before": "yichang",
-                "after": "you"
+                "after": "lulong"
             },
             "chronicleFrom": "city_qingchi",
             "targetLat": 38.303,
@@ -59989,8 +59989,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_qingchi",
             "chronicleCity": {
                 "cityId": "city_qingchi",
-                "before": "you",
-                "after": "you"
+                "before": "lulong",
+                "after": "lulong"
             },
             "routeVia": [
                 {
@@ -61269,7 +61269,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_zhongshan",
                 "before": "yiwu_jun",
-                "after": "shatuo"
+                "after": "hou_tang"
             },
             "chronicleFrom": "city_zhongshan",
             "targetLat": 38.513,
@@ -83096,7 +83096,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_hetuala",
                 "before": "nikan_wailan",
-                "after": "manzhou_d"
+                "after": "houjin"
             },
             "routeVia": [
                 {
@@ -86352,7 +86352,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_luoxie",
                 "before": "khoshut",
-                "after": "oirat_ming"
+                "after": "zhunge"
             },
             "routeVia": [
                 {

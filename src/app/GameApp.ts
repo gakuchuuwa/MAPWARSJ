@@ -1298,7 +1298,11 @@ export class GameApp {
             getSpeed: () => this.timeSystem.getSpeed(),
             setSpeed: (mult: number) => this.timeSystem.setSpeed(mult),
             getYear: () => this.timeSystem.getYear(),
-            jumpToYear: (year: number) => this.jumpToYear(year),
+            // 🔴 [2026-11-18 主人「跳年时主线跟着跳，跳过的场次按史实结算」] 面板跳年：先改年份，再让编年史主线挪到那一年
+            jumpToYear: (year: number) => {
+                const got = this.jumpToYear(year);
+                return got === null ? null : quests.onUserYearJump(got);
+            },
             hasViewerRename: () => this.live?.hasActiveViewerRename() ?? false,
             onVetoViewerRename: () => this.live?.vetoPlayerName() ?? '',
             setCompanionPanelsExpanded: (expanded) => {
