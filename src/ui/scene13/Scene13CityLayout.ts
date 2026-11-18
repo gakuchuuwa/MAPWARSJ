@@ -2175,6 +2175,7 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
         // ── (E) 城郊要塞/前哨军营组合（主堡/木堡/哨岗 + 驻军兵营/军帐 + 附属哨塔/军械铁匠铺 + 拒马防线 + 军需木桶 + 战旗，绝不单摆） ──
         outpostCandidates.sort(() => mRnd() - 0.5);
         const targetOutposts = (this.defenderCityType === 'big_city' || this.defenderCityType === 'pass') ? 2 : 1;
+        const allowOutskirtsCastle = this.defenderCityType !== 'stockade' && this.defenderCityType !== 'small_city';
         const outpostPool = isTibetOutskirts
             ? ['BUILDING:PURU_TOWER_AGE3', 'BUILDING:PURU_SIEGE_WORKSHOP_AGE3', 'BUILDING:PURU_TOWER_AGE2']
             : isNomadOutskirts
@@ -2184,7 +2185,10 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
                     : (this.defenderCityType === 'stockade')
                         ? [`BUILDING:${deStyle}_TOWER_AGE2`, 'BUILDING:OUTPOST']
                         : (deStyle === 'SLAV' || deStyle === 'EAST')
-                            ? ['BUILDING:POENARI_CASTLE', 'BUILDING:WOODEN_FORT', 'BUILDING:FORTIFIED_OUTPOST', `BUILDING:${deStyle}_TOWER_AGE3`]
+                            ? [
+                                ...(allowOutskirtsCastle ? ['BUILDING:POENARI_CASTLE'] : []),
+                                'BUILDING:WOODEN_FORT', 'BUILDING:FORTIFIED_OUTPOST', `BUILDING:${deStyle}_TOWER_AGE3`,
+                              ]
                             : [`BUILDING:${deStyle}_TOWER_AGE3`, `BUILDING:${deStyle}_SIEGE_WORKSHOP_AGE3`, `BUILDING:${deStyle}_BARRACKS_AGE3`];
         const campTentOutskirts = isTibetOutskirts
             ? 'BUILDING:PURU_BARRACKS_AGE2'
@@ -2283,7 +2287,11 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
                         'BUILDING:SCEN_BUDDHA_STATUE',
                         'BUILDING:SCEN_PAGODA_A', 'BUILDING:SCEN_PAGODA_B', 'BUILDING:SCEN_PAGODA_C',
                         'BUILDING:SCEN_PAGODA_D', 'BUILDING:SCEN_PAGODA_E',
-                        ...(isHexiOutskirts ? ['BUILDING:SCEN_CHINESE_RUINS', 'BUILDING:KHIT_CASTLE_AGE3', 'BUILDING:ASIA_MONASTERY_AGE3'] : []),
+                        ...(isHexiOutskirts ? [
+                            'BUILDING:SCEN_CHINESE_RUINS',
+                            ...(allowOutskirtsCastle ? ['BUILDING:KHIT_CASTLE_AGE3'] : []),
+                            'BUILDING:ASIA_MONASTERY_AGE3',
+                        ] : []),
                     ]
                 : isEastAsiaOutskirts
                     ? [
@@ -2426,6 +2434,11 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
                         const tmScale = /CATHEDRAL|COLOSSEUM|AMPHITHEATRE|GREAT_PYRAMID|DOME_OF_THE_ROCK|SANCHI_STUPA|GOL_GUMBAZ/.test(tmAsset)
                             ? 0.68
                             : 0.78;
+                        if (tmAsset.includes('CASTLE') && !tmAsset.includes('RUINS')) {
+                            const targetCastleLevel = 3.2 + Math.floor(mRnd() * 3) * 0.9;
+                            gl.raiseCastleHillPlateau(sx, sy, W, H, Math.round(sx + sy), targetCastleLevel);
+                            gl.flushFoundation();
+                        }
                         if (!pushOutskirtsSprite(tmAsset, sx, sy, tmScale, 0, mRnd() < 0.5, 0)) continue;
                         placedCenters.push({ x: sx, y: sy });
                         suburbanRoadTargets.push({ kind: 'shrine', x: sx, y: sy });

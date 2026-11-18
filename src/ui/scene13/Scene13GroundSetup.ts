@@ -1799,7 +1799,8 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                 } else if (cKind === 'military_outpost_compound') {
                     // DE 要塞/城堡军营配套组合：主堡（本文明专属城堡/塔楼/攻城器厂；木堡 WOODEN_FORT 严格仅限斯拉夫/东欧/北欧林地）+ 本文化驻军兵营/靶场 + 军械铁匠铺/箭塔 + 弧形木栅拒马防线 + 军需木桶/辎重车 + 战旗与火把
                     const civCastleAsset = `BUILDING:${this.castleAssetFor(deStyle, defRec?.id ?? null)}`;
-                    const fortPool = isTibet
+                    const allowFieldCastle = this.defenderCityType !== 'stockade' && this.defenderCityType !== 'small_city';
+                    const rawFortPool = isTibet
                         ? ['BUILDING:TIBET_CASTLE_AGE3', 'BUILDING:PURU_TOWER_AGE3', 'BUILDING:PURU_SIEGE_WORKSHOP_AGE3']
                         : isNomad
                             ? ['BUILDING:YURT_A', 'BUILDING:YURT_E', 'BUILDING:OUTPOST']
@@ -1808,6 +1809,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                                 : (deStyle === 'SLAV' || deStyle === 'EAST' || isPaganNorth)
                                     ? [civCastleAsset, 'BUILDING:POENARI_CASTLE', 'BUILDING:WOODEN_FORT', 'BUILDING:FORTIFIED_OUTPOST', `BUILDING:${deStyle}_TOWER_AGE3`]
                                     : [civCastleAsset, `BUILDING:${deStyle}_TOWER_AGE3`, `BUILDING:${deStyle}_SIEGE_WORKSHOP_AGE3`, `BUILDING:${deStyle}_BARRACKS_AGE3`];
+                    const fortPool = allowFieldCastle ? rawFortPool : rawFortPool.filter((a) => !a.includes('CASTLE'));
                     const garrisonBarracksAsset = isTibet
                         ? (rnd() < 0.5 ? 'BUILDING:PURU_BARRACKS_AGE2' : 'BUILDING:PURU_ARCHERY_RANGE_AGE2')
                         : isNomad

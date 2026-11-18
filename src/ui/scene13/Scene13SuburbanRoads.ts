@@ -458,7 +458,7 @@ export function buildCurvedGateTrunkRoads(opts: {
     baseBrokenness: number;
 }): RoadCurve[] {
     const { gates, cityType, moatOn, ringLm, hash, cx, cy, atkCen, gl, inMoat, W, H, baseBrokenness } = opts;
-    if (gates.length === 0) return [];
+    if (gates.length === 0 || cityType === 'stockade') return [];
 
     const unitGroundPx = Math.hypot(TAC_TILE_W / 2, TAC_TILE_H); // 1 格对应地平面像素 (≈67.88px)
     const postBridgeTiles = cityType === 'big_city'

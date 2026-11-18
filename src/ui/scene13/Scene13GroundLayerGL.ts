@@ -1967,16 +1967,18 @@ export class Scene13GroundLayerGL {
     if (!c) return;
     const N = this.N;
     const V = N + 1;
-    const rCore = 3.0;    // 城堡主平顶半径（格）
-    const rBench = 5.4;   // 配套营房/拒马所在二级台地半径（格）
-    const slopeW = 3.8;   // 外围缓坡宽度（格）
-    const maxR = rBench + slopeW + 1.5;
+    const rCore = 1.85;       // 城堡专属山头平顶半径（紧贴城堡底座）
+    const innerSlopeW = 1.75; // 山头到山腰台地的清晰斜坡宽度
+    const rBench = 4.6;       // 配套营房/哨塔/拒马所在的山腰台地半径
+    const outerSlopeW = 3.2;  // 最外围缓坡落回平地
+    const maxR = rBench + outerSlopeW + 1.5;
 
     const p1 = (Math.abs(seed) * 1.37) % 6.28318;
     const p2 = (Math.abs(seed) * 2.63 + 0.9) % 6.28318;
     const curCenterElev = this.elevationLevelAt(screenX, screenY, W, H);
-    const summitH = Math.min(7.0, Math.max(curCenterElev, targetLevel));
-    const benchH = Math.max(1.5, Math.min(summitH - 1.0, summitH * 0.62));
+    // 即使本来就在大片高地上，也在城堡脚下再抬高 ≥2.2 级（上限 7.0 级），形成“高地上的高地”
+    const summitH = Math.min(7.0, Math.max(curCenterElev + 2.2, targetLevel));
+    const benchH = Math.max(curCenterElev, Math.min(summitH - 1.8, Math.max(2.0, targetLevel - 1.8)));
 
     const x0 = Math.max(1, Math.floor(c.gx - maxR - 1));
     const x1 = Math.min(N - 1, Math.ceil(c.gx + maxR + 1));
@@ -2012,14 +2014,14 @@ export class Scene13GroundLayerGL {
         let targetH = 0;
         if (d <= rCore) {
           targetH = summitH;
-        } else if (d <= rCore + 1.4) {
-          const t = (d - rCore) / 1.4;
+        } else if (d <= rCore + innerSlopeW) {
+          const t = (d - rCore) / innerSlopeW;
           const s = t * t * (3 - 2 * t);
           targetH = summitH + (benchH - summitH) * s;
         } else if (d <= rBench) {
           targetH = benchH;
-        } else if (d <= rBench + slopeW) {
-          const t = (d - rBench) / slopeW;
+        } else if (d <= rBench + outerSlopeW) {
+          const t = (d - rBench) / outerSlopeW;
           const s = t * t * (3 - 2 * t);
           targetH = benchH * (1 - s);
         }

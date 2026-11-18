@@ -703,9 +703,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -16
         },
         "/assets/CENTRAL/xin_baiqi.png": {
-            "scale": 1.11,
-            "offsetX": 0,
-            "offsetY": 16
+            "scale": 1.05,
+            "offsetX": 4,
+            "offsetY": 13
         },
         "/assets/BASHU/ba_bamanzi.png": {
             "scale": 0.96,
@@ -1378,7 +1378,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -16
         },
         "/assets/CENTRAL/suzhou_huoqubing.png": {
-            "scale": 1.02,
+            "scale": 1,
             "offsetX": 1,
             "offsetY": -11
         },
@@ -2758,9 +2758,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -27
         },
         "/assets/JIANGNAN/wang_d_liuyu.png": {
-            "scale": 0.9,
+            "scale": 0.86,
             "offsetX": 0,
-            "offsetY": 13
+            "offsetY": 10
         },
         "/assets/JIANGNAN/shaozhou_d_mayin.png": {
             "scale": 1.05,
@@ -11566,6 +11566,51 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.2,
             "offsetX": 15,
             "offsetY": -3
+        },
+        "/assets/XIANBEI/yuan_d_gen_660.png": {
+            "scale": 1.16,
+            "offsetX": -3,
+            "offsetY": 7
+        },
+        "/assets/XIANBEI/liao_d_gen_28.png": {
+            "scale": 1.18,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/WEI/hou_jin_gen_549.png": {
+            "scale": 1.28,
+            "offsetX": 2,
+            "offsetY": 0
+        },
+        "/assets/CENTRAL/chengdu_ying_gen_327.png": {
+            "scale": 1.25,
+            "offsetX": 0,
+            "offsetY": 13
+        },
+        "/assets/JIANGNAN/dongjin_gen_328.png": {
+            "scale": 1.22,
+            "offsetX": 0,
+            "offsetY": 5
+        },
+        "/assets/BRITONS/buliedian_gen_731.png": {
+            "scale": 1.06,
+            "offsetX": 6,
+            "offsetY": -14
+        },
+        "/assets/PURU/xike_gen_732.png": {
+            "scale": 1.2,
+            "offsetX": 0,
+            "offsetY": 12
+        },
+        "/assets/MONGOL/xiongnu_shouling.png": {
+            "scale": 1.14,
+            "offsetX": 5,
+            "offsetY": -7
+        },
+        "/assets/XIANBEI/bfe3_90.png": {
+            "scale": 1.1,
+            "offsetX": 23,
+            "offsetY": 20
         }
     },
     "folderGuides": {
