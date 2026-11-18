@@ -11388,7 +11388,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/ATHENIANS/xila_myronides.png": {
-            "scale": 1.22,
+            "scale": 1.26,
             "offsetX": 12,
             "offsetY": 6
         },
@@ -11631,6 +11631,41 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -19
+        },
+        "/assets/PERSIAN/aqimeinide_tigranes.png": {
+            "scale": 0.88,
+            "offsetX": 0,
+            "offsetY": 6
+        },
+        "/assets/PERSIAN/aqimeinide_byzantium_shouling.png": {
+            "scale": 1.32,
+            "offsetX": 25,
+            "offsetY": -17
+        },
+        "/assets/PERSIAN/aqimeinide_tithraustes.png": {
+            "scale": 1.14,
+            "offsetX": 0,
+            "offsetY": -4
+        },
+        "/assets/SPARTANS/lagoniya_nicomedes.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 10
+        },
+        "/assets/GREECE/boootiya_shouling.png": {
+            "scale": 1.62,
+            "offsetX": 3,
+            "offsetY": 47
+        },
+        "/assets/SPARTANS/lagoniya_gythium_shouling.png": {
+            "scale": 1.08,
+            "offsetX": 0,
+            "offsetY": 11
+        },
+        "/assets/PERSIAN/aqimeinide_artabazus.png": {
+            "scale": 0.88,
+            "offsetX": 0,
+            "offsetY": -5
         }
     },
     "folderGuides": {
