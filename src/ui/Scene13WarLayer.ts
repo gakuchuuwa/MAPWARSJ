@@ -208,7 +208,7 @@ import {
 
     BATTLEFIELD_BASE_URL, ANIMAL_BASE_URL,
 
-    SIDE_CAP, TRIGGER, SPRITE_TROOPS, corpseKeepChance, FLEE_CONTAGION_R, FLEE_CONTAGION_SEC, FLEE_CONTAGION_STEP, FLEE_CONTAGION_MAX, FLEE_SPD, FLEE_DUR, FLAG_EVERY,
+    SIDE_CAP, TRIGGER, SPRITE_TROOPS, resolveTroopsPerSprite, resolveSideCap, corpseKeepChance, FLEE_CONTAGION_R, FLEE_CONTAGION_SEC, FLEE_CONTAGION_STEP, FLEE_CONTAGION_MAX, FLEE_SPD, FLEE_DUR, FLAG_EVERY,
 
     FLAG_SCALE, FLAG_FALL, FLAG_POLE_RATIO, FLAG_POLE_LIFT, BATCH_COOLDOWN, FADE_IN,
 
@@ -1109,9 +1109,15 @@ export class Scene13WarLayer {
 
     private skirmish: Scene13SkirmishSpec | null = null;
 
-    /** 1 个精灵代表几个兵：军团战＝SPRITE_TROOPS，小队模式＝1 */
+    /** 1 个精灵代表几个兵：军团战＝本场动态比（按兵多方），小队模式＝1 */
 
     private troopsPerSprite = SPRITE_TROOPS;
+
+    /** 本场场上人口上限 / 补兵触发线（随 troopsPerSprite 缩放，保持一波≈1 万兵） */
+
+    private sideCap = SIDE_CAP;
+
+    private trigger = TRIGGER;
 
     /** 尸体保留累加器（每方一个，攒够 1 留一具）：确定性均匀，不随机斑驳。见 corpseKeepChance */
 
@@ -5169,7 +5175,7 @@ export class Scene13WarLayer {
 
     /**
 
-     * 演出的实时兵力（人，不是精灵）：场上活着的 + 出兵口没出的，1 精灵 = SPRITE_TROOPS 兵。
+     * 演出的实时兵力（人，不是精灵）：场上活着的 + 出兵口没出的，1 精灵 = 本场 troopsPerSprite 兵。
 
      * 供战斗面板显示用 —— 13 期间引擎被冻结，`unit.troops` 是不动的，
 
@@ -5774,7 +5780,17 @@ export class Scene13WarLayer {
 
         this.skirmish = init.skirmish ?? null;
 
-        this.troopsPerSprite = this.skirmish ? 1 : SPRITE_TROOPS;
+        // 🔴 [2026-11-19 主人定] 军团战一场一比：按 max(攻,守) 定每模人数（1000→20，10000→200），双方共用；小队仍 1:1
+        if (this.skirmish) {
+            this.troopsPerSprite = 1;
+            this.sideCap = SIDE_CAP;
+            this.trigger = TRIGGER;
+        } else {
+            const maxTroops = Math.max(init.attackerTroops ?? 0, init.defenderTroops ?? 0);
+            this.troopsPerSprite = resolveTroopsPerSprite(maxTroops);
+            this.sideCap = resolveSideCap(this.troopsPerSprite);
+            this.trigger = Math.max(1, Math.floor(this.sideCap / 2));
+        }
 
         // 🔴 [2026-10-22 主人「玩家剧情小战役，可以放大些到120%」] 小队模式人少，开场镜头放大到 120%（滚轮照样能缩放）
 
@@ -6158,9 +6174,9 @@ export class Scene13WarLayer {
 
                 const lanes2 = lanes;
 
-                // 兵力按总量平分到各口（1 精灵 = SPRITE_TROOPS 兵；口少的一边每口出得快）
+                // 兵力按总量平分到各口（1 精灵 = 本场 troopsPerSprite 兵；口少的一边每口出得快）
 
-                const poolPer = Math.max(1, Math.round(side.troops / SPRITE_TROOPS / n));
+                const poolPer = Math.max(1, Math.round(side.troops / this.troopsPerSprite / n));
 
                 // 每一排里最宽那一队的横宽（px）：列数 × 本兵种列距 + 体宽；队距按它拉开（见下 colSpacing）
 
@@ -10642,7 +10658,7 @@ export class Scene13WarLayer {
 
         for (let f = 0; f < 2; f++) {
 
-            if (onField[f] >= TRIGGER) continue;   // 场上 >= 250 不补
+            if (onField[f] >= this.trigger) continue;   // 场上达到本场触发线不补
 
 
 
@@ -10652,13 +10668,15 @@ export class Scene13WarLayer {
 
             // 🔴 [2026-10-20 主人令「每队50人，正好5*10」→ 选方案一「按人口分兵」]
 
-            //    每队每批固定 SIDE_CAP ÷ SIDE_LANES = 50 **人口**（战车/战象占 2 ⇒ 25 辆，炮占 3 ⇒ 16 门）；
+            //    每队每批固定 sideCap ÷ SIDE_LANES 人口（默认 500÷10=50；战车/战象占 2 ⇒ 25 辆，炮占 3 ⇒ 16 门）；
 
             //    某队兵源用完就停，**不把剩余名额挪给别队**（原按精灵数轮流发满 500：大体型队只出半数，
 
             //    余额分给别队 ⇒ 别队 52~53 人、多出一排不满的第 6 排，方阵参差）。
 
-            const laneQuota = SIDE_CAP / SIDE_LANES;
+            // 🔴 [2026-11-19] sideCap 随本场每模人数缩放（1 万兵一批）
+
+            const laneQuota = this.sideCap / SIDE_LANES;
 
             const batchPop = new Map<WarSpawn, number>();
 
@@ -15067,7 +15085,7 @@ export class Scene13WarLayer {
 
             if (s.f !== 1 || s.outFwd === undefined) continue;
 
-            const ranks = Math.max(1, Math.ceil((SIDE_CAP / SIDE_LANES) / this.filesOfSide(s.key, 1)));
+            const ranks = Math.max(1, Math.ceil((this.sideCap / SIDE_LANES) / this.filesOfSide(s.key, 1)));
 
             const depMax = (ranks - 1) * marchDepthSpacingOf(s.key);
 
@@ -15835,11 +15853,11 @@ export class Scene13WarLayer {
 
      *      注意此处必须只看「当前场上存活的常规分队」（onFieldRegular），不能加后备池 s.pool！
 
-     *      因为 spawnTick 只有在场上总人口 onField[ef] < TRIGGER(250) 时才会从 s.pool 刷下一波，
+     *      因为 spawnTick 只有在场上总人口 onField[ef] < 本场 trigger 时才会从 s.pool 刷下一波，
 
-     *      当敌方用【敌】增兵在己方营地刷出 ≥250 人口的伏兵（lane=-1）且场上常规敌军被打光时，
+     *      当敌方用【敌】增兵在己方营地刷出 ≥trigger 人口的伏兵（lane=-1）且场上常规敌军被打光时，
 
-     *      s.pool 虽有余兵却因 onField[ef] ≥ 250 卡住不刷，必须立即让全军转入全图清剿回头消灭伏兵。
+     *      s.pool 虽有余兵却因 onField[ef] ≥ trigger 卡住不刷，必须立即让全军转入全图清剿回头消灭伏兵。
 
      */
 
@@ -16669,13 +16687,13 @@ export class Scene13WarLayer {
 
             // 阵列几何：出生槽位 = 第 rank 排（间距 spDep）× 第 file 列（间距 sp），
 
-            // 每批每口 50 个精灵（SIDE_CAP ÷ SIDE_LANES = 500 ÷ 10）→ 排数 = 50 ÷ 列数
+            // 每批每口 sideCap÷SIDE_LANES 人口（默认 500÷10=50）→ 排数 = 配额 ÷ 列数
 
             const sp = marchSpacingOf(m.key);
 
             const spDep = marchDepthSpacingOf(m.key);   // 与出兵排阵同一式（行距＝列距）
 
-            const ranks = Math.max(1, Math.ceil((SIDE_CAP / SIDE_LANES) / this.filesOfSide(m.key, m.f as 0 | 1)));
+            const ranks = Math.max(1, Math.ceil((this.sideCap / SIDE_LANES) / this.filesOfSide(m.key, m.f as 0 | 1)));
 
             const depC = ((ranks - 1) / 2) * spDep;
 

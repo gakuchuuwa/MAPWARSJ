@@ -52,6 +52,8 @@ import { getFactionGeneral } from '../data/FactionGenerals';
 import { CITIES_V2 } from '../data/cities_v2';
 import type { RegionType } from '../systems/RegionSystem';
 import { getGeneralEliteConfig, getFactionEliteConfig, getEliteTierDisplayName } from '../data/ExpeditionLegions';
+import { getGeneralEra, getFactionEraAt } from '../data/FactionEra';
+import type { NavalFleetEra } from './NavalBattleSim';
 
 const SIX_NAME_BY_KEY: Readonly<Record<TacticalSixSet, string>> = {
     gongzhan: '攻战计',
@@ -669,6 +671,12 @@ export class NavalWarLayer {
             return cfg ? cfg.tier : null;
         };
         const hasGenOf = (s: NavalWarSideInit) => !!(s.generalId || s.generalName || s.isFamous);
+        /** 交战阵时代：武将落段 → 势力按战役年落段；缺省不传（模拟层按横队） */
+        const eraOf = (s: NavalWarSideInit): NavalFleetEra | null => {
+            const byGen = getGeneralEra(s.generalId ?? null, s.factionId);
+            if (byGen) return byGen;
+            return getFactionEraAt(s.factionId, init.battleYear ?? null) ?? null;
+        };
         return new NavalBattleSim({
             attacker: {
                 factionId: init.attacker.factionId,
@@ -681,6 +689,7 @@ export class NavalWarLayer {
                 eliteTier: tierOf(init.attacker),
                 hasGeneral: hasGenOf(init.attacker),
                 techs: this.techsOf(init, 'attacker').map((t) => t.de),
+                era: eraOf(init.attacker),
             },
             defender: {
                 factionId: init.defender.factionId,
@@ -693,6 +702,7 @@ export class NavalWarLayer {
                 eliteTier: tierOf(init.defender),
                 hasGeneral: hasGenOf(init.defender),
                 techs: this.techsOf(init, 'defender').map((t) => t.de),
+                era: eraOf(init.defender),
             },
             seed: init.seed,
             favored: init.favored ?? null,

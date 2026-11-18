@@ -11791,6 +11791,96 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.2,
             "offsetX": 30,
             "offsetY": -21
+        },
+        "/assets/SPARTANS/lagoniya_dercylidas.png": {
+            "scale": 1.26,
+            "offsetX": 30,
+            "offsetY": 23
+        },
+        "/assets/GREECE/boootiya_ismenias.png": {
+            "scale": 1.14,
+            "offsetX": 17,
+            "offsetY": 15
+        },
+        "/assets/SPARTANS/lagoniya_peisander.png": {
+            "scale": 0.92,
+            "offsetX": 0,
+            "offsetY": -19
+        },
+        "/assets/SPARTANS/lagoniya_cythera_shouling.png": {
+            "scale": 1.18,
+            "offsetX": 0,
+            "offsetY": -26
+        },
+        "/assets/SPARTANS/lagoniya_lechaeum_shouling.png": {
+            "scale": 0.96,
+            "offsetX": 6,
+            "offsetY": -29
+        },
+        "/assets/ATHENIANS/xila_iphicrates.png": {
+            "scale": 1.1,
+            "offsetX": 16,
+            "offsetY": 6
+        },
+        "/assets/SPARTANS/lagoniya_gorgopas.png": {
+            "scale": 1,
+            "offsetX": 2,
+            "offsetY": 3
+        },
+        "/assets/GREECE/mantinea_shouling.png": {
+            "scale": 1.08,
+            "offsetX": 0,
+            "offsetY": -25
+        },
+        "/assets/SPARTANS/lagoniya_agesipolis_i.png": {
+            "scale": 1.26,
+            "offsetX": 0,
+            "offsetY": -4
+        },
+        "/assets/SPARTANS/lagoniya_phoebidas.png": {
+            "scale": 1.22,
+            "offsetX": 23,
+            "offsetY": -7
+        },
+        "/assets/SPARTANS/lagoniya_teleutias.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": -10
+        },
+        "/assets/GREECE/chalkidike_torone_shouling.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 14
+        },
+        "/assets/SPARTANS/lagoniya_lysanoridas.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 4
+        },
+        "/assets/GREECE/boootiya_pelopidas.png": {
+            "scale": 1.14,
+            "offsetX": 34,
+            "offsetY": 34
+        },
+        "/assets/SPARTANS/bfe2_pollis.png": {
+            "scale": 1.14,
+            "offsetX": 0,
+            "offsetY": 34
+        },
+        "/assets/SPARTANS/lagoniya_gorgoleon.png": {
+            "scale": 1.18,
+            "offsetX": 7,
+            "offsetY": -16
+        },
+        "/assets/SPARTANS/lagoniya_nicolochus.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/ATHENIANS/xila_timotheus.png": {
+            "scale": 1.12,
+            "offsetX": 7,
+            "offsetY": -8
         }
     },
     "folderGuides": {

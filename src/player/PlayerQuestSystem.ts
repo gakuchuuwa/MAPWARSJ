@@ -57,7 +57,6 @@ import { cancelChronicleOpening, consumeChronicleOpeningPrologue, isChronicleOpe
 import { toChineseNumeral, type ChronicleMainlineEvent } from '../data/chronicle/ChronicleTypes';
 import { getFirstBattleStrategicParagraphs } from '../data/GeneralFirstBattleStrategicBackgrounds';
 import { ClassicBattleBriefingRunner } from './ClassicBattleBriefingRunner';
-import { isFactionWithoutOnStageGeneral } from '../data/eraFactionDisplay';
 import { marchTimeRecorder } from '../debug/MarchTimeRecorder';
 
 /** 编年史随行军团「途经据点」判定半径（度，约 9 km；与环游经过据点同口径） */
@@ -3400,9 +3399,10 @@ export class PlayerQuestSystem {
     }
 
     /**
-     * 编年史随行军团沿途改旗：只改路过的空白据点（其势力此刻无在场武将）归本方；
-     * 🔴 [2026-11-17 主人定「军团路过只改没有武将的旗帜」] 有在场武将的势力一律不动
-     *    （原先多出一条「本场对手势力的据点也改旗」，已删：温泉关斯巴达路过雅典就因此把雅典收了）。
+     * 编年史随行军团沿途改旗：只改路过的空白据点（该据点此刻无在场武将）归本方；
+     * 🔴 [2026-11-19 主人定「看据点不看势力」] 据点无在场武将 → 路过改旗；有在场武将挂在该据点 → 不动
+     *    （2026-11-17 曾按「整势力无在场武将」判，阿契美尼德有将在场时途经塔普萨库斯也不改；改为据点级）。
+     *    本场对手势力据点不因「敌方」特判改旗（温泉关斯巴达路过雅典曾因此收城，已删）。
      * 本场被攻打的城由 chronicleCity 按史载前后归属，不在此列。记入编年史归属改写，跳年不回滚。
      */
     private claimRouteCities(q: PlayerQuest, host: Army): void {
@@ -3414,7 +3414,8 @@ export class PlayerQuestSystem {
         for (const c of this.deps.cityManager.getCities()) {
             if (!c.factionId || c.factionId === mine || c.id === skip || c.id === fbState.targetCityId) continue;
             if (getEuclideanDistance(pos, { lat: c.latitude, lng: c.longitude }) > ROUTE_CLAIM_RADIUS_DEG) continue;
-            if (!isFactionWithoutOnStageGeneral(c.factionId)) continue;
+            // 据点级：挂在该城的在场武将视为「守着」，有则不动
+            if (getCityAnchoredGenerals(c.id).some((g) => isGeneralOnStage(g.generalId))) continue;
             setChronicleCityOwner(c.id, mine);
             this.deps.cityManager.updateCity(c.id, { factionId: mine }, { skipCaptureLog: true });
             gameLog('expedition', `[编年史] ${host.name} 途经【${c.name}】→ 归 ${q.factionName}`);

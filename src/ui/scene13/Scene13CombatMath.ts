@@ -157,7 +157,31 @@ export const FALLBACK_MAPDATA_URL = '/scratch/rms-out/mapdata_vienna_danube_120.
 
 export const SIDE_CAP = 500;
 export const TRIGGER = 250;
+/**
+ * 1 精灵代表兵力的下限（亦为旧默认）：小仗 / 参考兵力 ≤1000 时用。
+ * 🔴 [2026-11-19] 军团战改为按本场较大方兵力动态定比，见 resolveTroopsPerSprite。
+ */
 export const SPRITE_TROOPS = 20;
+/** 1 精灵代表兵力的上限：参考兵力 ≥10000 时用（10000→200） */
+export const SPRITE_TROOPS_MAX = 200;
+/** 每模人数 = clamp(较大方开战兵力 / 此数, SPRITE_TROOPS, SPRITE_TROOPS_MAX) */
+export const SPRITE_TROOPS_DIVISOR = 50;
+/** 一波对应兵力（与「1 万一批、3 万 3 批」对齐）；本场 SIDE_CAP = WAVE_TROOPS / 每模人数 */
+export const WAVE_TROOPS = 10000;
+
+/**
+ * 🔴 [2026-11-19 主人定] 一场一比：按兵多一方定「1 精灵 = 几兵」，双方共用。
+ * 1000→20，10000→200，中间 R/50；防止少的一方单独放大导致场上过密，悬殊按真实兵力比体现。
+ */
+export function resolveTroopsPerSprite(maxSideTroops: number): number {
+    const raw = Math.max(0, maxSideTroops) / SPRITE_TROOPS_DIVISOR;
+    return Math.max(SPRITE_TROOPS, Math.min(SPRITE_TROOPS_MAX, raw));
+}
+
+/** 本场场上人口上限（精灵/人口额）：保持「一波 ≈ WAVE_TROOPS 兵」 */
+export function resolveSideCap(troopsPerSprite: number): number {
+    return Math.max(1, Math.round(WAVE_TROOPS / Math.max(1, troopsPerSprite)));
+}
 /**
  * 🔴 [2026-11-11 主人定「前期大部分是尸体，后期大部分是逃跑」「应该看比例」] 取代 08-22 的固定 40% 留尸。
  * 🔴 [2026-11-16 调整] 避免中后期叠传染后几乎全逃无尸（原 10%-40% 压到 5%），按真实战场溃败与追杀比例调为：

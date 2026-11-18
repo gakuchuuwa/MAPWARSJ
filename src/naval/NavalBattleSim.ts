@@ -2,8 +2,10 @@
  * 海战场面 · 模拟层（纯逻辑，不碰 DOM / 画布，离线可验算：tools/naval-sim-check.mts）
  *
  * 🔴 [2026-11-16 主人定「按这个方向做」] 舰队对舰队的海战单独进海战场面：
- *   · 每方 10 艘 ＝ 九格三排（前排 3 / 中排 3 / 后排 3）＋ 主将旗舰 1；
- *   · 船型取该舰队在战略地图上用的那条船（军团绑定 → 势力 → 文化），武器照 NavalShipTiers.getNavalWeapons；
+ *   · 每方约 10 艘（护航 + 旗舰）；船型取战略地图同款，武器照 NavalShipTiers.getNavalWeapons；
+ *   · 🔴 [2026-11-19 主人定] 交战阵按军团时代双轨（只改开局摆船，AI 暂不动）：
+ *       古典/封建/城堡 → 横队（line abreast，船头对敌）；
+ *       帝国 → 双列纵队（line ahead / DE Column，舷侧可射）；
  *   · 打法按帝国时代 DE 的船：弓箭（所有船）、火炮、投石、喷火（点燃）、撞角（冲撞后接舷）；
  *   · 胜负变数都要在画面上看得见：风向（顺风快、上风射得远、火往下风烧，中途可能转风）、
  *     火势蔓延、接舷夺船（打赢换旗）、旗舰被击沉或被夺即全军溃散、逐舰沉没。
@@ -231,13 +233,16 @@ const WEATHER_EFFECTS: Record<NavalWeatherKind, WeatherEffect> = {
 };
 const NO_WEATHER: WeatherEffect = { speed: 1, range: 1, acc: 1, ignite: 1, burnOut: 1, wind: 0 };
 
+/** 海战交战阵判定用的四时代（与 GeneralEra / 军团 age 同口径） */
+export type NavalFleetEra = 'antiquity' | 'feudal' | 'castle' | 'imperial';
+
 export interface NavalFleetInit {
     factionId: string;
     troops: number;
     shipKey: string;
     /** 旗舰船型（缺省同 shipKey） */
     flagShipKey?: string;
-    /** 前/中/后三排混编船型（266 支军团史实舰队组合；缺省同 shipKey） */
+    /** 前/中/后角色混编船型（缺省同 shipKey；横队一线≈前、预备≈后；纵队按列段分） */
     rowShipKeys?: { front?: string; main?: string; back?: string };
     /** 是否名将（乱斗模式电脑放计 1.5 / 0.5 倍率判据） */
     isFamous?: boolean;
@@ -246,6 +251,11 @@ export interface NavalFleetInit {
     hasGeneral?: boolean;
     /** 本方军团科技（MilitaryTech.de 原名；与陆战同一个 selectLegionTechs 挑出来的） */
     techs?: readonly string[];
+    /**
+     * 本方军团时代：imperial → 双列纵队；其余（或缺省）→ 横队。
+     * 由画面层按 getGeneralEra / getFactionEraAt 传入。
+     */
+    era?: NavalFleetEra | null;
 }
 
 export interface NavalSimInit {
@@ -433,35 +443,106 @@ export class NavalBattleSim {
     private spawnFleet(side: NavalSide, fleet: NavalFleetInit, n: number): void {
         const onLeft = (side === 'attacker') !== this.attackerRight;
         const dirX = onLeft ? 1 : -1;
+        // 本方「右翼」：面向敌方时顺时针一侧（heading=0 → +y；heading=π → −y）
+        const rightY = onLeft ? 1 : -1;
         const baseX = onLeft ? 560 : NAVAL_WORLD_W - 560;
         const cy = NAVAL_WORLD_H / 2;
-        // 九格三排：前排最靠近敌方，后排其后，旗舰居中压阵
-        const rows: { role: 'front' | 'main' | 'back'; dx: number }[] = [
-            { role: 'front', dx: 210 },
-            { role: 'main', dx: 0 },
-            { role: 'back', dx: -210 },
-        ];
-        const escorts = n - 1;
-        const perRow = [0, 0, 0];
-        for (let i = 0; i < escorts; i++) perRow[i % 3]++;
         const heading = onLeft ? 0 : Math.PI;
+        const jx = () => (this.rng() - 0.5) * 28;
+        const jy = () => (this.rng() - 0.5) * 28;
+        const keyOf = (role: 'front' | 'main' | 'back') => fleet.rowShipKeys?.[role] ?? fleet.shipKey;
         const mk = (role: NavalRole, x0: number, y0: number, key: string): void => {
             this.makeShip(side, role, x0, y0, key, heading, 1);
         };
-        rows.forEach((row, ri) => {
-            const cnt = perRow[ri];
-            const rowKey = fleet.rowShipKeys?.[row.role] ?? fleet.shipKey;
-            for (let k = 0; k < cnt; k++) {
-                const off = (k - (cnt - 1) / 2) * 230;
-                mk(row.role, baseX + row.dx * dirX + (this.rng() - 0.5) * 30, cy + off + (this.rng() - 0.5) * 40, rowKey);
-            }
-        });
-        mk('flag', baseX - 360 * dirX, cy, fleet.flagShipKey ?? fleet.shipKey);
+        // 帝国 → 双列纵队；古典/封建/城堡/缺省 → 横队
+        if (fleet.era === 'imperial') {
+            this.spawnColumnFleet(n, fleet, baseX, cy, dirX, rightY, jx, jy, keyOf, mk);
+        } else {
+            this.spawnAbreastFleet(n, fleet, baseX, cy, dirX, rightY, jx, jy, keyOf, mk);
+        }
         let hpSum = 0;
         for (const s of this.ships) if (s.side === side) hpSum += s.maxHp;
         this.initHp[side] = hpSum;
         this.initCount[side] = n;
         this.assignRepShip(side);
+    }
+
+    /**
+     * 横队（line abreast）：一线船头对敌 + 少量预备 + 旗舰中军略后偏右翼。
+     * 桨帆撞角/接舷主战期标准交战阵。
+     */
+    private spawnAbreastFleet(
+        n: number,
+        fleet: NavalFleetInit,
+        baseX: number,
+        cy: number,
+        dirX: number,
+        rightY: number,
+        jx: () => number,
+        jy: () => number,
+        keyOf: (role: 'front' | 'main' | 'back') => string,
+        mk: (role: NavalRole, x0: number, y0: number, key: string) => void,
+    ): void {
+        const escorts = n - 1;
+        const reserveN = escorts >= 8 ? 2 : escorts >= 5 ? 1 : 0;
+        const lineN = Math.max(0, escorts - reserveN);
+        const LINE_GAP = 210;
+        const LINE_DX = 210;
+        const RESERVE_BACK = 200;
+        const FLAG_BACK = 320;
+        for (let k = 0; k < lineN; k++) {
+            const t = k - (lineN - 1) / 2;
+            // 两翼偏前排角色（撞角优先），中段标 main，便于现有 AI 射程偏好仍有区分
+            const role: NavalRole = Math.abs(t) <= 0.55 && lineN >= 5 ? 'main' : 'front';
+            mk(role, baseX + LINE_DX * dirX + jx(), cy + t * LINE_GAP + jy(), keyOf(role === 'main' ? 'main' : 'front'));
+        }
+        for (let k = 0; k < reserveN; k++) {
+            const t = reserveN === 1 ? 0 : k - (reserveN - 1) / 2;
+            mk('back', baseX + (LINE_DX - RESERVE_BACK) * dirX + jx(), cy + t * LINE_GAP * 0.85 + jy(), keyOf('back'));
+        }
+        // 旗舰：一线中军略后，并略偏右翼（史籍统帅常居右/中）
+        mk('flag', baseX + (LINE_DX - FLAG_BACK) * dirX, cy + LINE_GAP * 0.55 * rightY, fleet.flagShipKey ?? fleet.shipKey);
+    }
+
+    /**
+     * 双列纵队（line ahead / DE Column）：两船宽、沿进军轴列开，旗舰居中段右列。
+     * 帝国舷炮/风帆战列交战阵；双列控制纵深，避免与对方舰队开局重叠。
+     */
+    private spawnColumnFleet(
+        n: number,
+        fleet: NavalFleetInit,
+        baseX: number,
+        cy: number,
+        dirX: number,
+        rightY: number,
+        jx: () => number,
+        jy: () => number,
+        keyOf: (role: 'front' | 'main' | 'back') => string,
+        mk: (role: NavalRole, x0: number, y0: number, key: string) => void,
+    ): void {
+        const FILE_GAP = 200;
+        const RANK_GAP = 175;
+        const VAN_DX = 210;
+        const ranks = Math.ceil(n / 2);
+        const flagRank = Math.floor((ranks - 1) / 2);
+        let placed = 0;
+        for (let r = 0; r < ranks; r++) {
+            const inRank = Math.min(2, n - placed);
+            for (let f = 0; f < inRank; f++) {
+                // f=0 左列、f=1 右列（相对本方朝向：右列 = +rightY）
+                const y = cy + (f === 0 ? -0.5 : 0.5) * FILE_GAP * rightY + jy() * 0.4;
+                const x = baseX + (VAN_DX - r * RANK_GAP) * dirX + jx();
+                const isFlag = r === flagRank && f === 1;
+                if (isFlag) {
+                    mk('flag', x, cy + 0.5 * FILE_GAP * rightY, fleet.flagShipKey ?? fleet.shipKey);
+                } else {
+                    const frac = ranks <= 1 ? 0 : r / (ranks - 1);
+                    const role: NavalRole = frac < 0.34 ? 'front' : frac < 0.67 ? 'main' : 'back';
+                    mk(role, x, y, keyOf(role));
+                }
+                placed++;
+            }
+        }
     }
 
     /** 这种船吃到本方哪些科技：DE 原表点名加给它的部分连乘（见 NavalShipTechs.generated） */

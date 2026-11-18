@@ -237,7 +237,7 @@ export function isFactionIdle(factionId: string | null | undefined): boolean {
     return !!factionId && getGameMode() === 'centenarian' && displayIdleFactions.has(factionId);
 }
 
-/** 该势力此刻在历史模式里有没有在场武将（无 → true）。编年史军团路过改旗按它判（11-17「军团路过只改没有武将的旗帜」） */
+/** 该势力此刻在历史模式里有没有在场武将（无 → true）。路过改旗已改据点级（见 PlayerQuestSystem.claimRouteCities） */
 export function isFactionWithoutOnStageGeneral(factionId: string | null | undefined): boolean {
     return !!factionId && getGameMode() === 'centenarian' && idleFactions.has(factionId);
 }
