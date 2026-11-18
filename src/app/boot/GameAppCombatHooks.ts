@@ -26,7 +26,7 @@ import { getCultureLegionName, getLegionNameOfGeneral } from '../../types/Cultur
 import { FACTION_COMPOSITIONS } from '../../data/FactionCompositions';
 import { getGeneralRecordByGeneralId } from '../../data/FactionGenerals';
 import { isBattlefieldCharacter } from '../../data/BattlefieldCharacters';
-import { isGeneralOnStage, getGameMode } from '../../data/generalOnStage';
+import { isGeneralOnStage } from '../../data/generalOnStage';
 
 /** [2026-08-09 镜头定稿] 取攻击方将领编队实时位置作镜头落点（渲染中心 + 推进偏移），查不到退回逻辑坐标。
  * 🔴 [2026-08-10 主人铁律] 镜头永远跟随军团（跟拍军团将领编队）——禁止改成跟战场中点/中心点。 */
@@ -413,9 +413,10 @@ function startNavalWar(
         seed,
         followedOnDefenderSide,
         favored: historicalWinner === 'attacker' || historicalWinner === 'defender' ? historicalWinner : null,
-        // 历史模式（centenarian）才向史实胜方倾斜（六计 1.8/0.2、充槽 1.8/0.2、绝地反击）；
-        // 不能用 isScriptPeriod()：剧本模式已删、它恒 false。即时战斗经典战有观众下注，不倾斜。
-        isScriptMode: getGameMode() === 'centenarian',
+        // 有史实胜方就向它倾斜（六计 1.8/0.2、充槽 1.8/0.2、绝地反击），与陆战 Scene13WarLayer.historyTilt 同一口径：
+        // 🔴 [2026-11-19 主人令「请和历史模式同步」] 即时战斗经典战也走这组数，不再用 gameMode 闸门。
+        // 不能用 isScriptPeriod()：剧本模式已删、它恒 false。平局（draw）没有胜方，不倾斜。
+        isScriptMode: historicalWinner === 'attacker' || historicalWinner === 'defender',
         scriptedWinner: scriptedWinner ?? null,
         title,
         battleYear,

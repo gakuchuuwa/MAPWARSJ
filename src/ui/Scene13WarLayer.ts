@@ -120,8 +120,6 @@ import { CITY_ELITE_LEGIONS, getFactionEliteConfig, getCityEliteConfig, getGener
 
 import { TACTICAL_SKILL_ENTRIES_V1, EFFECT_TO_SIX_SET, thirtySixStratagemSetOf, THIRTY_SIX_BY_SET, type TacticalSixSet } from '../data/TacticalSkillCatalog';
 
-import { getGameMode } from '../data/generalOnStage';
-
 
 
 import {
@@ -1530,8 +1528,10 @@ export class Scene13WarLayer {
         this.rallyCd = 0;
         this.rallyCheckT = 0;
         // ⚠️ 不能再用 isScriptPeriod()：剧本模式 11-12 已删、它恒 false ⇒ 原「剧本期 1.8/0.2」一直没生效。
-        //    改按「历史模式（centenarian）且本场有史实胜方」判；即时战斗经典战有观众下注，不倾斜。
-        this.historyTilt = getGameMode() === 'centenarian' && this.historicalWinnerSide !== null;
+        //    🔴 [2026-11-19 主人令「请和历史模式同步」] 改按「本场有史实胜方」判，不再看 gameMode：
+        //    即时战斗（?quickbattle=1）的经典战与历史模式用同一组 1.8/0.2（六计效果 + 充槽 + 绝地反击）。
+        //    随机/自由战斗、乱斗、平局没有史实胜方（historicalWinnerSide = null），照旧不倾斜。
+        this.historyTilt = this.historicalWinnerSide !== null;
         if (this.historyTilt && this.historicalWinnerSide !== null) {
             const w = this.historicalWinnerSide, l: 0 | 1 = w === 0 ? 1 : 0;
             this.skillRatePerSec[w] *= HIST_WIN_MULT;

@@ -211,7 +211,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "1",
         "year": -547,
         "season": 3,
-        "title": "提姆布拉会战与撒狄破城",
+        "title": "提姆布拉战役",
         "kind": "battle",
         "place": {
             "name": "撒狄提姆布拉平原",
@@ -239,7 +239,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "ailan_julushi",
             "battleId": "chron:evt_0006",
-            "battleName": "提姆布拉会战与撒狄破城",
+            "battleName": "提姆布拉战役",
             "battleYear": -547,
             "battleType": "field",
             "role": "attacker",
@@ -296,7 +296,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "1",
         "year": -546,
         "season": 1,
-        "title": "撒狄平叛与普里埃内攻城战",
+        "title": "撒狄卫城战役",
         "kind": "battle",
         "place": {
             "name": "撒狄卫城与普里埃内",
@@ -323,7 +323,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "aqimeinide_mazares",
             "battleId": "chron:evt_0007",
-            "battleName": "撒狄平叛与普里埃内攻城战",
+            "battleName": "撒狄卫城战役",
             "battleYear": -546,
             "battleType": "siege",
             "role": "attacker",
@@ -387,7 +387,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "1",
         "year": -545,
         "season": 1,
-        "title": "福西亚筑山攻城战",
+        "title": "福西亚战役",
         "kind": "battle",
         "place": {
             "name": "福西亚港城",
@@ -414,7 +414,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "aqimeinide_harpagus",
             "battleId": "chron:evt_0008",
-            "battleName": "福西亚筑山攻城战",
+            "battleName": "福西亚战役",
             "battleYear": -545,
             "battleType": "siege",
             "role": "attacker",
@@ -456,7 +456,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "1",
         "year": -544,
         "season": 0,
-        "title": "克桑托斯卫城决死战",
+        "title": "克桑托斯战役",
         "kind": "battle",
         "place": {
             "name": "克桑托斯城",
@@ -483,7 +483,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "aqimeinide_harpagus",
             "battleId": "chron:evt_0009",
-            "battleName": "克桑托斯卫城决死战",
+            "battleName": "克桑托斯战役",
             "battleYear": -544,
             "battleType": "siege",
             "role": "attacker",
@@ -616,7 +616,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "1",
         "year": -539,
         "season": 2,
-        "title": "巴比伦导河夺城战",
+        "title": "巴比伦战役",
         "kind": "battle",
         "place": {
             "name": "巴比伦都城",
@@ -643,7 +643,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "ailan_julushi",
             "battleId": "chron:evt_0014",
-            "battleName": "巴比伦导河夺城战",
+            "battleName": "巴比伦战役",
             "battleYear": -539,
             "battleType": "siege",
             "role": "attacker",
@@ -674,7 +674,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "1",
         "year": -530,
         "season": 1,
-        "title": "药杀水马萨革泰决战",
+        "title": "药杀水战役",
         "kind": "battle",
         "place": {
             "name": "药杀水北岸草原",
@@ -704,7 +704,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "ailan_julushi",
             "battleId": "chron:evt_0021",
-            "battleName": "药杀水马萨革泰决战",
+            "battleName": "药杀水战役",
             "battleYear": -530,
             "battleType": "field",
             "role": "attacker",
@@ -914,7 +914,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "2",
         "year": -526,
         "season": 2,
-        "title": "加沙要塞攻坚战",
+        "title": "加沙战役",
         "kind": "battle",
         "place": {
             "name": "加沙要塞",
@@ -943,7 +943,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_cambyses",
             "battleId": "chron:evt_0025",
-            "battleName": "加沙要塞攻坚战",
+            "battleName": "加沙战役",
             "battleYear": -526,
             "battleType": "siege",
             "role": "attacker",
@@ -1054,7 +1054,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "2",
         "year": -525,
         "season": 0,
-        "title": "佩卢西姆决战与孟菲斯破城",
+        "title": "佩鲁西姆战役",
         "kind": "battle",
         "place": {
             "name": "佩卢西姆至孟菲斯",
@@ -1081,7 +1081,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_cambyses",
             "battleId": "chron:evt_0026",
-            "battleName": "佩卢西姆决战与孟菲斯破城",
+            "battleName": "佩鲁西姆战役",
             "battleYear": -525,
             "battleType": "field",
             "role": "attacker",
@@ -1193,7 +1193,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "3",
         "year": -522,
         "season": 3,
-        "title": "扎扎纳会战与首克巴比伦",
+        "title": "扎扎纳战役",
         "kind": "battle",
         "place": {
             "name": "幼发拉底河畔扎扎纳与巴比伦",
@@ -1221,7 +1221,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "aqimeinide_daliushi",
             "battleId": "chron:evt_0031",
-            "battleName": "扎扎纳会战与首克巴比伦",
+            "battleName": "扎扎纳战役",
             "battleYear": -522,
             "battleType": "field",
             "role": "attacker",
@@ -1287,7 +1287,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "3",
         "year": -521,
         "season": 0,
-        "title": "昆杜鲁什平定米底决战",
+        "title": "昆杜鲁什战役",
         "kind": "battle",
         "place": {
             "name": "米底昆杜鲁什与埃克巴坦那",
@@ -1314,7 +1314,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "aqimeinide_daliushi",
             "battleId": "chron:evt_0032",
-            "battleName": "昆杜鲁什平定米底决战",
+            "battleName": "昆杜鲁什战役",
             "battleYear": -521,
             "battleType": "field",
             "role": "attacker",
@@ -1378,7 +1378,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "3",
         "year": -512,
         "season": 1,
-        "title": "斯特鲁马河征服佩奥尼亚之战",
+        "title": "斯特鲁马河战役",
         "kind": "battle",
         "place": {
             "name": "斯特鲁马河下游山口",
@@ -1406,7 +1406,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "aqimeinide_megabazus",
             "battleId": "chron:evt_0041",
-            "battleName": "斯特鲁马河征服佩奥尼亚之战",
+            "battleName": "斯特鲁马河战役",
             "battleYear": -512,
             "battleType": "field",
             "role": "attacker",
@@ -1558,7 +1558,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "3",
         "year": -498,
         "season": 1,
-        "title": "撒狄奇袭战",
+        "title": "撒狄战役",
         "kind": "battle",
         "place": {
             "name": "吕底亚首府撒狄",
@@ -1585,7 +1585,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_artaphernes",
             "battleId": "chron:evt_0058",
-            "battleName": "撒狄奇袭战",
+            "battleName": "撒狄战役",
             "battleYear": -498,
             "battleType": "siege",
             "role": "defender",
@@ -1754,7 +1754,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "3",
         "year": -494,
         "season": 2,
-        "title": "米利都攻城战",
+        "title": "米利都围城战",
         "kind": "battle",
         "place": {
             "name": "伊奥尼亚首府米利都",
@@ -1781,7 +1781,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_artaphernes",
             "battleId": "chron:evt_0067",
-            "battleName": "米利都攻城战",
+            "battleName": "米利都围城战",
             "battleYear": -494,
             "battleType": "siege",
             "role": "attacker",
@@ -1812,7 +1812,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "3",
         "year": -492,
         "season": 1,
-        "title": "马尔多尼乌斯色雷斯远征战",
+        "title": "阿索斯战役",
         "kind": "battle",
         "place": {
             "name": "马其顿东境与阿索斯海角",
@@ -1842,7 +1842,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe2_mardonius",
             "battleId": "chron:evt_0070",
-            "battleName": "马尔多尼乌斯色雷斯远征战",
+            "battleName": "阿索斯战役",
             "battleYear": -492,
             "battleType": "field",
             "role": "attacker",
@@ -2405,7 +2405,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "4",
         "year": -478,
         "season": 1,
-        "title": "拜占庭攻城战",
+        "title": "拜占庭战役",
         "kind": "battle",
         "place": {
             "name": "博斯普鲁斯海峡要塞拜占庭",
@@ -2432,7 +2432,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_aristides",
             "battleId": "chron:evt_0085",
-            "battleName": "拜占庭攻城战",
+            "battleName": "拜占庭战役",
             "battleYear": -478,
             "battleType": "siege",
             "role": "attacker",
@@ -2639,7 +2639,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "5",
         "year": -475,
         "season": 1,
-        "title": "斯库罗斯岛讨伐战",
+        "title": "斯库罗斯战役",
         "kind": "battle",
         "place": {
             "name": "北斯波拉泽斯群岛斯库罗斯岛",
@@ -2666,7 +2666,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_cimon",
             "battleId": "chron:evt_0088",
-            "battleName": "斯库罗斯岛讨伐战",
+            "battleName": "斯库罗斯战役",
             "battleYear": -475,
             "battleType": "siege",
             "role": "attacker",
@@ -3023,7 +3023,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "5",
         "year": -464,
         "season": 1,
-        "title": "伊托美山黑劳士起义战",
+        "title": "伊托美山战役",
         "kind": "battle",
         "place": {
             "name": "拉科尼亚斯巴达至伊托美山",
@@ -3050,7 +3050,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "lagoniya_archidamus_ii",
             "battleId": "chron:evt_0096",
-            "battleName": "伊托美山黑劳士起义战",
+            "battleName": "伊托美山战役",
             "battleYear": -464,
             "battleType": "siege",
             "role": "defender",
@@ -3077,7 +3077,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "5",
         "year": -463,
         "season": 1,
-        "title": "萨索斯破城降服战",
+        "title": "萨索斯围城战",
         "kind": "battle",
         "place": {
             "name": "北爱琴海萨索斯岛主城",
@@ -3104,7 +3104,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_cimon",
             "battleId": "chron:evt_0097",
-            "battleName": "萨索斯破城降服战",
+            "battleName": "萨索斯围城战",
             "battleYear": -463,
             "battleType": "siege",
             "role": "attacker",
@@ -3293,7 +3293,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "6A",
         "year": -455,
         "season": 1,
-        "title": "吉雄港奇袭焚舰战",
+        "title": "吉雄战役",
         "kind": "battle",
         "place": {
             "name": "拉科尼亚海湾吉雄军港",
@@ -3320,7 +3320,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_tolmides",
             "battleId": "chron:evt_0105",
-            "battleName": "吉雄港奇袭焚舰战",
+            "battleName": "吉雄战役",
             "battleYear": -455,
             "battleType": "field",
             "role": "attacker",
@@ -3579,7 +3579,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "6A",
         "year": -446,
         "season": 2,
-        "title": "优卑亚平叛战",
+        "title": "优卑亚战役",
         "kind": "battle",
         "place": {
             "name": "优卑亚岛卡尔基斯至希斯提亚亚",
@@ -3606,7 +3606,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_pericles",
             "battleId": "chron:evt_0112",
-            "battleName": "优卑亚平叛战",
+            "battleName": "优卑亚战役",
             "battleYear": -446,
             "battleType": "siege",
             "role": "attacker",
@@ -3764,7 +3764,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "6A",
         "year": -439,
         "season": 0,
-        "title": "萨摩斯围城受降战",
+        "title": "萨摩斯围城战",
         "kind": "battle",
         "place": {
             "name": "爱琴海东岸萨摩斯城",
@@ -3791,7 +3791,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_pericles",
             "battleId": "chron:evt_0118",
-            "battleName": "萨摩斯围城受降战",
+            "battleName": "萨摩斯围城战",
             "battleYear": -439,
             "battleType": "siege",
             "role": "attacker",
@@ -3822,7 +3822,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "6B",
         "year": -436,
         "season": 0,
-        "title": "安菲波利斯拓殖破敌战",
+        "title": "九道口战役",
         "kind": "battle",
         "place": {
             "name": "斯特里蒙河湾九道口",
@@ -3849,7 +3849,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_hagenong",
             "battleId": "chron:evt_0121",
-            "battleName": "安菲波利斯拓殖破敌战",
+            "battleName": "九道口战役",
             "battleYear": -436,
             "battleType": "field",
             "role": "attacker",
@@ -3879,7 +3879,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "6B",
         "year": -435,
         "season": 1,
-        "title": "琉喀墨海角破敌战",
+        "title": "琉喀墨战役",
         "kind": "battle",
         "place": {
             "name": "科孚岛南端琉喀墨海域",
@@ -3906,7 +3906,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "corinth_timanor",
             "battleId": "chron:evt_0122",
-            "battleName": "琉喀墨海角破敌战",
+            "battleName": "琉喀墨战役",
             "battleYear": -435,
             "battleType": "field",
             "role": "attacker",
@@ -3964,7 +3964,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "6B",
         "year": -433,
         "season": 2,
-        "title": "科孚叙博塔大海战",
+        "title": "叙博塔海战",
         "kind": "battle",
         "place": {
             "name": "科孚东南叙博塔群岛水道",
@@ -3991,7 +3991,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "corinth_xenocleides",
             "battleId": "chron:evt_0123",
-            "battleName": "科孚叙博塔大海战",
+            "battleName": "叙博塔海战",
             "battleYear": -433,
             "battleType": "field",
             "role": "attacker",
@@ -4062,7 +4062,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "6B",
         "year": -432,
         "season": 2,
-        "title": "波提狄亚地峡会战与合围",
+        "title": "波提狄亚战役",
         "kind": "battle",
         "place": {
             "name": "帕勒涅地峡波提狄亚城北",
@@ -4089,7 +4089,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_callias",
             "battleId": "chron:evt_0124",
-            "battleName": "波提狄亚地峡会战与合围",
+            "battleName": "波提狄亚战役",
             "battleYear": -432,
             "battleType": "field",
             "role": "attacker",
@@ -4151,7 +4151,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "6B",
         "year": -429,
         "season": 2,
-        "title": "诺帕克都海峡反击战",
+        "title": "诺帕克都海战",
         "kind": "battle",
         "place": {
             "name": "科林斯湾口诺帕克都外海",
@@ -4178,7 +4178,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_brasidas",
             "battleId": "chron:evt_0126",
-            "battleName": "诺帕克都海峡反击战",
+            "battleName": "诺帕克都海战",
             "battleYear": -429,
             "battleType": "field",
             "role": "attacker",
@@ -4221,7 +4221,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "6B",
         "year": -428,
         "season": 2,
-        "title": "米蒂利尼叛乱与筑墙封锁战",
+        "title": "米蒂利尼围城战",
         "kind": "battle",
         "place": {
             "name": "莱斯博斯岛米蒂利尼港",
@@ -4248,7 +4248,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_paches",
             "battleId": "chron:evt_0127",
-            "battleName": "米蒂利尼叛乱与筑墙封锁战",
+            "battleName": "米蒂利尼围城战",
             "battleYear": -428,
             "battleType": "siege",
             "role": "attacker",
@@ -4320,7 +4320,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "6B",
         "year": -427,
         "season": 1,
-        "title": "普拉提亚绝粮陷落战",
+        "title": "普拉提亚围城战",
         "kind": "battle",
         "place": {
             "name": "基泰龙山麓普拉提亚",
@@ -4347,7 +4347,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "lagoniya_archidamus_ii",
             "battleId": "chron:evt_0128",
-            "battleName": "普拉提亚绝粮陷落战",
+            "battleName": "普拉提亚围城战",
             "battleYear": -427,
             "battleType": "siege",
             "role": "attacker",
@@ -4457,7 +4457,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7A",
         "year": -425,
         "season": 0,
-        "title": "派洛斯海岬抢滩阻击战",
+        "title": "派洛斯战役",
         "kind": "battle",
         "place": {
             "name": "美塞尼亚西岸派洛斯海岬",
@@ -4484,7 +4484,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_demosthenes",
             "battleId": "chron:evt_0130",
-            "battleName": "派洛斯海岬抢滩阻击战",
+            "battleName": "派洛斯战役",
             "battleYear": -425,
             "battleType": "field",
             "role": "defender",
@@ -4556,7 +4556,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7A",
         "year": -425,
         "season": 1,
-        "title": "斯法克特里亚岛围歼战",
+        "title": "斯法克特里亚战役",
         "kind": "battle",
         "place": {
             "name": "派洛斯湾口斯法克特里亚岛",
@@ -4583,7 +4583,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe2_cleon",
             "battleId": "chron:evt_0131",
-            "battleName": "斯法克特里亚岛围歼战",
+            "battleName": "斯法克特里亚战役",
             "battleYear": -425,
             "battleType": "field",
             "role": "attacker",
@@ -4633,7 +4633,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7A",
         "year": -424,
         "season": 2,
-        "title": "德利乌姆深阵破敌战",
+        "title": "德利乌姆战役",
         "kind": "battle",
         "place": {
             "name": "维奥蒂亚东岸德利乌姆",
@@ -4660,7 +4660,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "boootiya_pagondas",
             "battleId": "chron:evt_0132",
-            "battleName": "德利乌姆深阵破敌战",
+            "battleName": "德利乌姆战役",
             "battleYear": -424,
             "battleType": "field",
             "role": "attacker",
@@ -4685,7 +4685,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7A",
         "year": -422,
         "season": 2,
-        "title": "安菲波利斯突袭双陨战",
+        "title": "安菲波利斯战役",
         "kind": "battle",
         "place": {
             "name": "斯特里蒙河东岸安菲波利斯",
@@ -4712,7 +4712,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe2_cleon",
             "battleId": "chron:evt_0134",
-            "battleName": "安菲波利斯突袭双陨战",
+            "battleName": "安菲波利斯战役",
             "battleYear": -422,
             "battleType": "field",
             "role": "attacker",
@@ -4790,7 +4790,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7A",
         "year": -421,
         "season": 1,
-        "title": "斯基奥内破城惩戒战",
+        "title": "斯基奥内围城战",
         "kind": "battle",
         "place": {
             "name": "帕勒涅半岛南岸斯基奥内",
@@ -4817,7 +4817,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_nixiyasi",
             "battleId": "chron:evt_0135",
-            "battleName": "斯基奥内破城惩戒战",
+            "battleName": "斯基奥内围城战",
             "battleYear": -421,
             "battleType": "siege",
             "role": "attacker",
@@ -4885,7 +4885,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7A",
         "year": -419,
         "season": 1,
-        "title": "埃皮道鲁斯侵掠破约战",
+        "title": "埃皮道鲁斯战役",
         "kind": "battle",
         "place": {
             "name": "阿尔戈利斯东岸埃皮道鲁斯",
@@ -4912,7 +4912,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_alcibiades",
             "battleId": "chron:evt_0136",
-            "battleName": "埃皮道鲁斯侵掠破约战",
+            "battleName": "埃皮道鲁斯战役",
             "battleYear": -419,
             "battleType": "siege",
             "role": "attacker",
@@ -4950,7 +4950,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7A",
         "year": -418,
         "season": 1,
-        "title": "第一次曼丁尼亚主力决战",
+        "title": "曼丁尼亚平原战役",
         "kind": "battle",
         "place": {
             "name": "阿卡迪亚曼丁尼亚平原",
@@ -4977,7 +4977,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "lagoniya_agis_ii",
             "battleId": "chron:evt_0137",
-            "battleName": "第一次曼丁尼亚主力决战",
+            "battleName": "曼丁尼亚平原战役",
             "battleYear": -418,
             "battleType": "field",
             "role": "attacker",
@@ -5013,7 +5013,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7A",
         "year": -416,
         "season": 3,
-        "title": "米洛斯岛筑垒围灭战",
+        "title": "米洛斯围城战",
         "kind": "battle",
         "place": {
             "name": "基克拉泽斯群岛米洛斯城",
@@ -5040,7 +5040,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_cleomedes",
             "battleId": "chron:evt_0139",
-            "battleName": "米洛斯岛筑垒围灭战",
+            "battleName": "米洛斯围城战",
             "battleYear": -416,
             "battleType": "siege",
             "role": "attacker",
@@ -5102,7 +5102,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7A",
         "year": -415,
         "season": 2,
-        "title": "叙拉古大港抢滩首战",
+        "title": "安纳普斯河战役",
         "kind": "battle",
         "place": {
             "name": "叙拉古大港南岸安纳普斯河",
@@ -5130,7 +5130,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_nixiyasi",
             "battleId": "chron:evt_0140",
-            "battleName": "叙拉古大港抢滩首战",
+            "battleName": "安纳普斯河战役",
             "battleYear": -415,
             "battleType": "field",
             "role": "attacker",
@@ -5212,7 +5212,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7A",
         "year": -414,
         "season": 1,
-        "title": "叙拉古埃皮波莱高地筑墙战",
+        "title": "埃皮波莱战役",
         "kind": "battle",
         "place": {
             "name": "叙拉古西北埃皮波莱台地",
@@ -5239,7 +5239,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_nixiyasi",
             "battleId": "chron:evt_0141",
-            "battleName": "叙拉古埃皮波莱高地筑墙战",
+            "battleName": "埃皮波莱战役",
             "battleYear": -414,
             "battleType": "siege",
             "role": "attacker",
@@ -5270,7 +5270,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7A",
         "year": -413,
         "season": 2,
-        "title": "叙拉古大港决战与远征覆没",
+        "title": "叙拉古大港海战",
         "kind": "battle",
         "place": {
             "name": "叙拉古大港与阿西纳罗斯河",
@@ -5297,7 +5297,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_nixiyasi",
             "battleId": "chron:evt_0142",
-            "battleName": "叙拉古大港决战与远征覆没",
+            "battleName": "叙拉古大港海战",
             "battleYear": -413,
             "battleType": "field",
             "role": "defender",
@@ -5322,7 +5322,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7B",
         "year": -411,
         "season": 2,
-        "title": "阿比多斯海峡激战",
+        "title": "阿比多斯战役",
         "kind": "battle",
         "place": {
             "name": "赫勒斯滂海峡阿比多斯水域",
@@ -5349,7 +5349,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_alcibiades",
             "battleId": "chron:evt_0144",
-            "battleName": "阿比多斯海峡激战",
+            "battleName": "阿比多斯战役",
             "battleYear": -411,
             "battleType": "field",
             "role": "attacker",
@@ -5430,7 +5430,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7B",
         "year": -410,
         "season": 0,
-        "title": "库梓库斯海陆全歼战",
+        "title": "库梓库斯战役",
         "kind": "battle",
         "place": {
             "name": "普罗滂提斯海库梓库斯湾",
@@ -5457,7 +5457,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_alcibiades",
             "battleId": "chron:evt_0145",
-            "battleName": "库梓库斯海陆全歼战",
+            "battleName": "库梓库斯战役",
             "battleYear": -410,
             "battleType": "field",
             "role": "attacker",
@@ -5482,7 +5482,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7B",
         "year": -408,
         "season": 3,
-        "title": "拜占庭里应外合夺城战",
+        "title": "拜占庭围城战",
         "kind": "battle",
         "place": {
             "name": "博斯普鲁斯海峡拜占庭",
@@ -5509,7 +5509,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_alcibiades",
             "battleId": "chron:evt_0148",
-            "battleName": "拜占庭里应外合夺城战",
+            "battleName": "拜占庭围城战",
             "battleYear": -408,
             "battleType": "siege",
             "role": "attacker",
@@ -5540,7 +5540,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7B",
         "year": -406,
         "season": 2,
-        "title": "阿吉努萨伊群岛大海战",
+        "title": "阿吉努萨伊海战",
         "kind": "battle",
         "place": {
             "name": "莱斯博斯东南阿吉努萨伊海域",
@@ -5567,7 +5567,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "lagoniya_callicratidas",
             "battleId": "chron:evt_0150",
-            "battleName": "阿吉努萨伊群岛大海战",
+            "battleName": "阿吉努萨伊海战",
             "battleYear": -406,
             "battleType": "field",
             "role": "defender",
@@ -5592,7 +5592,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7B",
         "year": -405,
         "season": 2,
-        "title": "羊河口突袭覆舰决战",
+        "title": "羊河口海战",
         "kind": "battle",
         "place": {
             "name": "赫勒斯滂海峡羊河口滩头",
@@ -5619,7 +5619,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_lysander",
             "battleId": "chron:evt_0152",
-            "battleName": "羊河口突袭覆舰决战",
+            "battleName": "羊河口海战",
             "battleYear": -405,
             "battleType": "field",
             "role": "attacker",
@@ -5715,7 +5715,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7B",
         "year": -404,
         "season": 0,
-        "title": "雅典海陆封锁投降终战",
+        "title": "雅典围城战",
         "kind": "battle",
         "place": {
             "name": "雅典长墙与比雷埃夫斯港",
@@ -5742,7 +5742,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_lysander",
             "battleId": "chron:evt_0153",
-            "battleName": "雅典海陆封锁投降终战",
+            "battleName": "雅典围城战",
             "battleYear": -404,
             "battleType": "siege",
             "role": "attacker",
@@ -5816,7 +5816,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "7B",
         "year": -403,
         "season": 0,
-        "title": "穆尼基亚山复辟民主之战",
+        "title": "穆尼基亚山战役",
         "kind": "battle",
         "place": {
             "name": "比雷埃夫斯港穆尼基亚山",
@@ -5843,7 +5843,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_thrasybulus",
             "battleId": "chron:evt_0155",
-            "battleName": "穆尼基亚山复辟民主之战",
+            "battleName": "穆尼基亚山战役",
             "battleYear": -403,
             "battleType": "field",
             "role": "attacker",
@@ -5942,7 +5942,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "8A",
         "year": -401,
         "season": 2,
-        "title": "库纳克萨王位决战",
+        "title": "库纳克萨战役",
         "kind": "battle",
         "place": {
             "name": "幼发拉底河左岸库纳克萨",
@@ -5971,7 +5971,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_xenophon",
             "battleId": "chron:evt_0157",
-            "battleName": "库纳克萨王位决战",
+            "battleName": "库纳克萨战役",
             "battleYear": -401,
             "battleType": "field",
             "role": "attacker",
@@ -6043,7 +6043,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "8A",
         "year": -400,
         "season": 0,
-        "title": "卡尔杜奇山地突围抵海战",
+        "title": "亚美尼亚高原战役",
         "kind": "battle",
         "place": {
             "name": "亚美尼亚高原至特拉佩祖斯山隘",
@@ -6071,7 +6071,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_xenophon",
             "battleId": "chron:evt_0158",
-            "battleName": "卡尔杜奇山地突围抵海战",
+            "battleName": "亚美尼亚高原战役",
             "battleYear": -400,
             "battleType": "field",
             "role": "attacker",
@@ -6176,7 +6176,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "8A",
         "year": -399,
         "season": 1,
-        "title": "特罗阿德诸要塞收服战",
+        "title": "特罗阿德战役",
         "kind": "battle",
         "place": {
             "name": "特罗阿德凯布伦与斯凯普西斯",
@@ -6203,7 +6203,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe2_pharnabazus",
             "battleId": "chron:evt_0159",
-            "battleName": "特罗阿德诸要塞收服战",
+            "battleName": "特罗阿德战役",
             "battleYear": -399,
             "battleType": "siege",
             "role": "defender",
@@ -6230,7 +6230,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "8B",
         "year": -395,
         "season": 2,
-        "title": "哈利亚托斯城下吕山德阵亡战",
+        "title": "哈利亚托斯战役",
         "kind": "battle",
         "place": {
             "name": "维奥蒂亚哈利亚托斯城下",
@@ -6257,7 +6257,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_lysander",
             "battleId": "chron:evt_0164",
-            "battleName": "哈利亚托斯城下吕山德阵亡战",
+            "battleName": "哈利亚托斯战役",
             "battleYear": -395,
             "battleType": "siege",
             "role": "attacker",
@@ -6288,7 +6288,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "8B",
         "year": -394,
         "season": 1,
-        "title": "克尼多斯海角覆舰决战",
+        "title": "克尼多斯海战",
         "kind": "battle",
         "place": {
             "name": "卡里亚西南端克尼多斯外海",
@@ -6315,7 +6315,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe2_conon",
             "battleId": "chron:evt_0165",
-            "battleName": "克尼多斯海角覆舰决战",
+            "battleName": "克尼多斯海战",
             "battleYear": -394,
             "battleType": "field",
             "role": "attacker",
@@ -6358,7 +6358,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "8B",
         "year": -393,
         "season": 0,
-        "title": "基西拉岛跨海夺取战",
+        "title": "基西拉岛战役",
         "kind": "battle",
         "place": {
             "name": "拉科尼亚南海外基西拉岛",
@@ -6386,7 +6386,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe2_conon",
             "battleId": "chron:evt_0166",
-            "battleName": "基西拉岛跨海夺取战",
+            "battleName": "基西拉岛战役",
             "battleYear": -393,
             "battleType": "field",
             "role": "attacker",
@@ -6445,7 +6445,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "8B",
         "year": -391,
         "season": 1,
-        "title": "勒卡乌姆轻盾兵歼灭重步兵战",
+        "title": "勒卡乌姆战役",
         "kind": "battle",
         "place": {
             "name": "科林斯西港勒卡乌姆平原",
@@ -6472,7 +6472,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_iphicrates",
             "battleId": "chron:evt_0168",
-            "battleName": "勒卡乌姆轻盾兵歼灭重步兵战",
+            "battleName": "勒卡乌姆战役",
             "battleYear": -391,
             "battleType": "field",
             "role": "attacker",
@@ -6497,7 +6497,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "8B",
         "year": -388,
         "season": 0,
-        "title": "埃吉纳岛夜间设伏战",
+        "title": "埃吉纳岛战役",
         "kind": "battle",
         "place": {
             "name": "萨罗尼克湾埃吉纳岛山道",
@@ -6524,7 +6524,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_chabrias",
             "battleId": "chron:evt_0171",
-            "battleName": "埃吉纳岛夜间设伏战",
+            "battleName": "埃吉纳岛战役",
             "battleYear": -388,
             "battleType": "field",
             "role": "attacker",
@@ -6614,7 +6614,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "9",
         "year": -382,
         "season": 1,
-        "title": "底比斯卫城卡德米亚奇袭战",
+        "title": "卡德米亚战役",
         "kind": "battle",
         "place": {
             "name": "底比斯卫城卡德米亚",
@@ -6641,7 +6641,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "lagoniya_phoebidas",
             "battleId": "chron:evt_0176",
-            "battleName": "底比斯卫城卡德米亚奇袭战",
+            "battleName": "卡德米亚战役",
             "battleYear": -382,
             "battleType": "siege",
             "role": "attacker",
@@ -6699,7 +6699,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "9",
         "year": -381,
         "season": 0,
-        "title": "奥林索斯城下反冲锋歼敌战",
+        "title": "奥林索斯战役",
         "kind": "battle",
         "place": {
             "name": "卡尔基季基奥林索斯城外",
@@ -6726,7 +6726,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "lagoniya_teleutias",
             "battleId": "chron:evt_0177",
-            "battleName": "奥林索斯城下反冲锋歼敌战",
+            "battleName": "奥林索斯战役",
             "battleYear": -381,
             "battleType": "field",
             "role": "attacker",
@@ -6813,7 +6813,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "9",
         "year": -380,
         "season": 0,
-        "title": "托罗尼强攻夺城战",
+        "title": "托罗尼战役",
         "kind": "battle",
         "place": {
             "name": "西托尼亚半岛托罗尼港城",
@@ -6841,7 +6841,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "lagoniya_agesipolis_i",
             "battleId": "chron:evt_0179",
-            "battleName": "托罗尼强攻夺城战",
+            "battleName": "托罗尼战役",
             "battleYear": -380,
             "battleType": "siege",
             "role": "attacker",
@@ -7154,7 +7154,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "9",
         "year": -374,
         "season": 1,
-        "title": "科孚岛收复与阿吕齐亚海战",
+        "title": "阿吕齐亚战役",
         "kind": "battle",
         "place": {
             "name": "伊奥尼亚海阿卡纳尼亚阿吕齐亚外海",
@@ -7181,7 +7181,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_timotheus",
             "battleId": "chron:evt_0184",
-            "battleName": "科孚岛收复与阿吕齐亚海战",
+            "battleName": "阿吕齐亚战役",
             "battleYear": -374,
             "battleType": "field",
             "role": "defender",
@@ -7264,7 +7264,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "9",
         "year": -372,
         "season": 1,
-        "title": "科孚岛解围与截击叙拉古舰队战",
+        "title": "科孚岛战役",
         "kind": "battle",
         "place": {
             "name": "科孚岛滩头及北侧外海",
@@ -7291,7 +7291,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_iphicrates",
             "battleId": "chron:evt_0186",
-            "battleName": "科孚岛解围与截击叙拉古舰队战",
+            "battleName": "科孚岛战役",
             "battleYear": -372,
             "battleType": "field",
             "role": "attacker",
@@ -7479,7 +7479,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "9",
         "year": -365,
         "season": 0,
-        "title": "萨摩斯围城攻坚战",
+        "title": "萨摩斯战役",
         "kind": "battle",
         "place": {
             "name": "爱琴海东岸萨摩斯城",
@@ -7506,7 +7506,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_timotheus",
             "battleId": "chron:evt_0192",
-            "battleName": "萨摩斯围城攻坚战",
+            "battleName": "萨摩斯战役",
             "battleYear": -365,
             "battleType": "siege",
             "role": "attacker",
@@ -7650,7 +7650,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "9",
         "year": -363,
         "season": 1,
-        "title": "波提狄亚与托罗尼攻城战",
+        "title": "波提狄亚围城战",
         "kind": "battle",
         "place": {
             "name": "卡尔基斯半岛波提狄亚与托罗尼",
@@ -7677,7 +7677,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xila_timotheus",
             "battleId": "chron:evt_0195",
-            "battleName": "波提狄亚与托罗尼攻城战",
+            "battleName": "波提狄亚围城战",
             "battleYear": -363,
             "battleType": "siege",
             "role": "attacker",
@@ -7880,7 +7880,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "10",
         "year": -359,
         "season": 0,
-        "title": "梅托涅原野截击战",
+        "title": "梅托涅战役",
         "kind": "battle",
         "place": {
             "name": "皮埃里亚埃盖至梅托涅大道",
@@ -7907,7 +7907,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_philip_ii",
             "battleId": "chron:evt_0199",
-            "battleName": "梅托涅原野截击战",
+            "battleName": "梅托涅战役",
             "battleYear": -359,
             "battleType": "field",
             "role": "defender",
@@ -8052,7 +8052,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "10",
         "year": -354,
         "season": 1,
-        "title": "梅托涅攻城战",
+        "title": "梅托涅围城战",
         "kind": "battle",
         "place": {
             "name": "塞尔迈湾西岸梅托涅城",
@@ -8079,7 +8079,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_philip_ii",
             "battleId": "chron:evt_0204",
-            "battleName": "梅托涅攻城战",
+            "battleName": "梅托涅围城战",
             "battleYear": -354,
             "battleType": "siege",
             "role": "attacker",
@@ -8182,7 +8182,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "10",
         "year": -349,
         "season": 1,
-        "title": "斯塔吉拉攻城战",
+        "title": "斯塔吉拉战役",
         "kind": "battle",
         "place": {
             "name": "卡尔基斯半岛东岸斯塔吉拉城",
@@ -8209,7 +8209,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_philip_ii",
             "battleId": "chron:evt_0209",
-            "battleName": "斯塔吉拉攻城战",
+            "battleName": "斯塔吉拉战役",
             "battleYear": -349,
             "battleType": "siege",
             "role": "attacker",
@@ -8258,7 +8258,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "10",
         "year": -348,
         "season": 1,
-        "title": "奥林索斯攻城战",
+        "title": "奥林索斯围城战",
         "kind": "battle",
         "place": {
             "name": "卡尔基斯半岛首府奥林索斯",
@@ -8285,7 +8285,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_philip_ii",
             "battleId": "chron:evt_0210",
-            "battleName": "奥林索斯攻城战",
+            "battleName": "奥林索斯围城战",
             "battleYear": -348,
             "battleType": "siege",
             "role": "attacker",
@@ -8316,7 +8316,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "10",
         "year": -345,
         "season": 1,
-        "title": "阿尔迪亚伊山地征讨战",
+        "title": "阿尔迪亚伊战役",
         "kind": "battle",
         "place": {
             "name": "伊利里亚南部阿尔迪亚伊山地",
@@ -8343,7 +8343,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_philip_ii",
             "battleId": "chron:evt_0212",
-            "battleName": "阿尔迪亚伊山地征讨战",
+            "battleName": "阿尔迪亚伊战役",
             "battleYear": -345,
             "battleType": "field",
             "role": "attacker",
@@ -8388,7 +8388,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "10",
         "year": -341,
         "season": 1,
-        "title": "色雷斯奥德里西亚征服战",
+        "title": "色雷斯战役",
         "kind": "battle",
         "place": {
             "name": "色雷斯赫布鲁斯河谷至菲利波波利斯",
@@ -8415,7 +8415,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_philip_ii",
             "battleId": "chron:evt_0216",
-            "battleName": "色雷斯奥德里西亚征服战",
+            "battleName": "色雷斯战役",
             "battleYear": -341,
             "battleType": "field",
             "role": "attacker",
@@ -8473,7 +8473,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "10",
         "year": -339,
         "season": 1,
-        "title": "多瑙河破斯基泰王阿泰阿斯之战",
+        "title": "多瑙河战役",
         "kind": "battle",
         "place": {
             "name": "多瑙河下游南岸多布罗加草原",
@@ -8500,7 +8500,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_philip_ii",
             "battleId": "chron:evt_0219",
-            "battleName": "多瑙河破斯基泰王阿泰阿斯之战",
+            "battleName": "多瑙河战役",
             "battleYear": -339,
             "battleType": "field",
             "role": "attacker",
@@ -8689,7 +8689,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "10",
         "year": -337,
         "season": 1,
-        "title": "巴尔干征讨奥塔里亚泰王普莱乌里亚斯之战",
+        "title": "奥塔里亚泰战役",
         "kind": "battle",
         "place": {
             "name": "伊利里亚东北部奥塔里亚泰山谷",
@@ -8716,7 +8716,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_philip_ii",
             "battleId": "chron:evt_0221",
-            "battleName": "巴尔干征讨奥塔里亚泰王普莱乌里亚斯之战",
+            "battleName": "奥塔里亚泰战役",
             "battleYear": -337,
             "battleType": "field",
             "role": "attacker",
@@ -8793,7 +8793,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "10",
         "year": -336,
         "season": 2,
-        "title": "小亚细亚马格尼西亚先遣交锋战",
+        "title": "马格尼西亚城郊战役",
         "kind": "battle",
         "place": {
             "name": "吕底亚西境马格尼西亚城郊",
@@ -8820,7 +8820,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_parmenion",
             "battleId": "chron:evt_0222",
-            "battleName": "小亚细亚马格尼西亚先遣交锋战",
+            "battleName": "马格尼西亚城郊战役",
             "battleYear": -336,
             "battleType": "field",
             "role": "defender",
@@ -8856,7 +8856,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "11A",
         "year": -335,
         "season": 2,
-        "title": "底比斯攻城战",
+        "title": "底比斯战役",
         "kind": "battle",
         "place": {
             "name": "维奥蒂亚底比斯城外及城区",
@@ -8883,7 +8883,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_alexander_great",
             "battleId": "chron:evt_0223",
-            "battleName": "底比斯攻城战",
+            "battleName": "底比斯战役",
             "battleYear": -335,
             "battleType": "siege",
             "role": "attacker",
@@ -9363,7 +9363,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "11B",
         "year": -332,
         "season": 2,
-        "title": "加沙攻城战",
+        "title": "加沙围城战",
         "kind": "battle",
         "place": {
             "name": "巴勒斯坦南端沙漠门户加沙城",
@@ -9390,7 +9390,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_alexander_great",
             "battleId": "chron:evt_0228",
-            "battleName": "加沙攻城战",
+            "battleName": "加沙围城战",
             "battleYear": -332,
             "battleType": "siege",
             "role": "attacker",
@@ -9814,7 +9814,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "11C",
         "year": -327,
         "season": 0,
-        "title": "粟特岩攻城战",
+        "title": "粟特岩战役",
         "kind": "battle",
         "place": {
             "name": "索格狄亚那天险粟特岩堡",
@@ -9841,7 +9841,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_alexander_great",
             "battleId": "chron:evt_0234",
-            "battleName": "粟特岩攻城战",
+            "battleName": "粟特岩战役",
             "battleYear": -327,
             "battleType": "siege",
             "role": "attacker",
@@ -9872,7 +9872,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "11D",
         "year": -326,
         "season": 1,
-        "title": "希达斯皮斯河会战",
+        "title": "海达斯佩斯河战役",
         "kind": "battle",
         "place": {
             "name": "旁遮普希达斯皮斯河东岸泥原",
@@ -9900,7 +9900,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_alexander_great",
             "battleId": "chron:evt_0235",
-            "battleName": "希达斯皮斯河会战",
+            "battleName": "海达斯佩斯河战役",
             "battleYear": -326,
             "battleType": "field",
             "role": "attacker",
@@ -9984,7 +9984,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "11D",
         "year": -325,
         "season": 3,
-        "title": "木尔坦马利亚人城攻城战",
+        "title": "木尔坦围城战",
         "kind": "battle",
         "place": {
             "name": "旁遮普南部马利亚人主城木尔坦",
@@ -10011,7 +10011,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_alexander_great",
             "battleId": "chron:evt_0236",
-            "battleName": "木尔坦马利亚人城攻城战",
+            "battleName": "木尔坦围城战",
             "battleYear": -325,
             "battleType": "siege",
             "role": "attacker",
@@ -10072,7 +10072,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "11E",
         "year": -324,
         "season": 3,
-        "title": "扎格罗斯山讨平科赛亚人之战",
+        "title": "扎格罗斯山战役",
         "kind": "battle",
         "place": {
             "name": "扎格罗斯山脉科赛亚险谷",
@@ -10103,7 +10103,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_alexander_great",
             "battleId": "chron:evt_0237",
-            "battleName": "扎格罗斯山讨平科赛亚人之战",
+            "battleName": "扎格罗斯山战役",
             "battleYear": -324,
             "battleType": "field",
             "role": "attacker",
@@ -10446,7 +10446,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "12B",
         "year": -320,
         "season": 0,
-        "title": "尼罗河骆驼堡与孟菲斯渡河之战",
+        "title": "骆驼堡战役",
         "kind": "battle",
         "place": {
             "name": "尼罗河东支骆驼堡至孟菲斯河洲",
@@ -10474,7 +10474,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_perdiccas",
             "battleId": "chron:evt_0242",
-            "battleName": "尼罗河骆驼堡与孟菲斯渡河之战",
+            "battleName": "骆驼堡战役",
             "battleYear": -320,
             "battleType": "siege",
             "role": "attacker",
@@ -10915,7 +10915,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "13A",
         "year": -309,
         "season": 1,
-        "title": "巴比伦黎明决战",
+        "title": "巴比伦城郊战役",
         "kind": "battle",
         "place": {
             "name": "美索不达米亚巴比伦城郊",
@@ -10942,7 +10942,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_seleucus_i",
             "battleId": "chron:evt_0256",
-            "battleName": "巴比伦黎明决战",
+            "battleName": "巴比伦城郊战役",
             "battleYear": -309,
             "battleType": "field",
             "role": "attacker",
@@ -10967,7 +10967,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "13A",
         "year": -306,
         "season": 0,
-        "title": "萨拉米斯海战",
+        "title": "塞岛萨拉米斯海战",
         "kind": "battle",
         "place": {
             "name": "塞浦路斯东岸萨拉米斯外海",
@@ -10994,7 +10994,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tuolemi_tuolemi",
             "battleId": "chron:evt_0259",
-            "battleName": "萨拉米斯海战",
+            "battleName": "塞岛萨拉米斯海战",
             "battleYear": -306,
             "battleType": "field",
             "role": "defender",
@@ -11117,7 +11117,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "14",
         "year": -305,
         "season": 2,
-        "title": "中山丹丘攻城战",
+        "title": "丹丘之战",
         "kind": "battle",
         "place": {
             "name": "太行东麓中山丹丘与鸱之塞",
@@ -11148,7 +11148,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "lingqiu_zhaowuling",
             "battleId": "chron:evt_0262",
-            "battleName": "中山丹丘攻城战",
+            "battleName": "丹丘之战",
             "battleYear": -305,
             "battleType": "siege",
             "role": "attacker",
@@ -11308,7 +11308,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "14",
         "year": -300,
         "season": 2,
-        "title": "云中破林胡拓边战",
+        "title": "云中之战",
         "kind": "battle",
         "place": {
             "name": "阴山南麓与河套东缘云中原野",
@@ -11337,7 +11337,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "lingqiu_zhaowuling",
             "battleId": "chron:evt_0266",
-            "battleName": "云中破林胡拓边战",
+            "battleName": "云中之战",
             "battleYear": -300,
             "battleType": "field",
             "role": "attacker",
@@ -12262,7 +12262,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "15A",
         "year": -259,
         "season": 2,
-        "title": "邯郸初围战",
+        "title": "邯郸围城战",
         "kind": "battle",
         "place": {
             "name": "赵都邯郸",
@@ -12289,7 +12289,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "zhao_lianpo",
             "battleId": "chron:evt_0309",
-            "battleName": "邯郸初围战",
+            "battleName": "邯郸围城战",
             "battleYear": -259,
             "battleType": "siege",
             "role": "defender",
@@ -12316,7 +12316,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "15A",
         "year": -257,
         "season": 3,
-        "title": "邯郸保卫战",
+        "title": "邯郸之战",
         "kind": "battle",
         "place": {
             "name": "赵都邯郸城外",
@@ -12343,7 +12343,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shang_weiwuji",
             "battleId": "chron:evt_0311",
-            "battleName": "邯郸保卫战",
+            "battleName": "邯郸之战",
             "battleYear": -257,
             "battleType": "field",
             "role": "attacker",
@@ -12924,7 +12924,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "15B",
         "year": -236,
         "season": 1,
-        "title": "秦攻赵拔邺与阏与之战",
+        "title": "邺之战",
         "kind": "battle",
         "place": {
             "name": "赵境邺城与太行阏与",
@@ -12951,7 +12951,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "qin_hengyi",
             "battleId": "chron:evt_0333",
-            "battleName": "秦攻赵拔邺与阏与之战",
+            "battleName": "邺之战",
             "battleYear": -236,
             "battleType": "siege",
             "role": "attacker",
@@ -13312,7 +13312,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "16",
         "year": -228,
         "season": 3,
-        "title": "秦灭赵邯郸决战",
+        "title": "东阳之战",
         "kind": "battle",
         "place": {
             "name": "赵都邯郸与东阳",
@@ -13340,7 +13340,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "ruo_wangjian",
             "battleId": "chron:evt_0340",
-            "battleName": "秦灭赵邯郸决战",
+            "battleName": "东阳之战",
             "battleYear": -228,
             "battleType": "siege",
             "role": "attacker",
@@ -13441,7 +13441,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "16",
         "year": -226,
         "season": 3,
-        "title": "易水破燕与拔蓟之战",
+        "title": "易水之战",
         "kind": "battle",
         "place": {
             "name": "易水西岸至燕都蓟城",
@@ -13468,7 +13468,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "ruo_wangjian",
             "battleId": "chron:evt_0342",
-            "battleName": "易水破燕与拔蓟之战",
+            "battleName": "易水之战",
             "battleYear": -226,
             "battleType": "siege",
             "role": "attacker",
@@ -13545,7 +13545,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "16",
         "year": -225,
         "season": 0,
-        "title": "秦灭魏大梁水攻战",
+        "title": "大梁之战",
         "kind": "battle",
         "place": {
             "name": "魏都大梁",
@@ -13572,7 +13572,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "qin_wangben",
             "battleId": "chron:evt_0343",
-            "battleName": "秦灭魏大梁水攻战",
+            "battleName": "大梁之战",
             "battleYear": -225,
             "battleType": "siege",
             "role": "attacker",
@@ -14146,7 +14146,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "17",
         "year": -218,
         "season": 1,
-        "title": "西瓯丛林夜袭战",
+        "title": "越城岭之战",
         "kind": "battle",
         "place": {
             "name": "岭南越城岭与桂北山林",
@@ -14173,7 +14173,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe3_14",
             "battleId": "chron:evt_0352",
-            "battleName": "西瓯丛林夜袭战",
+            "battleName": "越城岭之战",
             "battleYear": -218,
             "battleType": "field",
             "role": "defender",
@@ -14418,7 +14418,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "17",
         "year": -209,
         "season": 2,
-        "title": "大泽乡起义与攻陈之战",
+        "title": "大泽乡之战",
         "kind": "battle",
         "place": {
             "name": "蕲县大泽乡至淮阳陈县",
@@ -14445,7 +14445,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "zhangchu_chensheng",
             "battleId": "chron:evt_0365",
-            "battleName": "大泽乡起义与攻陈之战",
+            "battleName": "大泽乡之战",
             "battleYear": -209,
             "battleType": "siege",
             "role": "attacker",
@@ -15416,7 +15416,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "18",
         "year": -200,
         "season": 3,
-        "title": "白登之围",
+        "title": "白登之战",
         "kind": "battle",
         "place": {
             "name": "山西大同东北平城白登山",
@@ -15443,7 +15443,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_liubang",
             "battleId": "chron:evt_0380",
-            "battleName": "白登之围",
+            "battleName": "白登之战",
             "battleYear": -200,
             "battleType": "field",
             "role": "defender",
@@ -15595,7 +15595,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "19",
         "year": -197,
         "season": 2,
-        "title": "邯郸曲逆讨平陈豨之战",
+        "title": "曲逆之战",
         "kind": "battle",
         "place": {
             "name": "邯郸北境与曲逆原野",
@@ -15622,7 +15622,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_liubang",
             "battleId": "chron:evt_0384",
-            "battleName": "邯郸曲逆讨平陈豨之战",
+            "battleName": "曲逆之战",
             "battleYear": -197,
             "battleType": "field",
             "role": "attacker",
@@ -15815,7 +15815,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "19",
         "year": -196,
         "season": 3,
-        "title": "蕲西会甄讨平英布之战",
+        "title": "蕲西之战",
         "kind": "battle",
         "place": {
             "name": "淮北蕲西会甄原野",
@@ -15842,7 +15842,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_liubang",
             "battleId": "chron:evt_0386",
-            "battleName": "蕲西会甄讨平英布之战",
+            "battleName": "蕲西之战",
             "battleYear": -196,
             "battleType": "field",
             "role": "attacker",
@@ -15943,7 +15943,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "19",
         "year": -195,
         "season": 0,
-        "title": "上兰沮阳讨平卢绾之战",
+        "title": "上兰之战",
         "kind": "battle",
         "place": {
             "name": "燕北上兰与沮阳",
@@ -15971,7 +15971,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yangshao_zhoubo",
             "battleId": "chron:evt_0387",
-            "battleName": "上兰沮阳讨平卢绾之战",
+            "battleName": "上兰之战",
             "battleYear": -195,
             "battleType": "siege",
             "role": "attacker",
@@ -16382,7 +16382,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "21A",
         "year": -188,
         "season": 2,
-        "title": "色雷斯库普塞拉峡谷伏击战",
+        "title": "库普塞拉战役",
         "kind": "battle",
         "place": {
             "name": "色雷斯库普塞拉林谷隘道",
@@ -16410,7 +16410,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_gongheguo_gen_1",
             "battleId": "chron:evt_0395",
-            "battleName": "色雷斯库普塞拉峡谷伏击战",
+            "battleName": "库普塞拉战役",
             "battleYear": -188,
             "battleType": "field",
             "role": "defender",
@@ -16503,7 +16503,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "21A",
         "year": -181,
         "season": 1,
-        "title": "埃布拉围城与诱敌会战",
+        "title": "埃布拉战役",
         "kind": "battle",
         "place": {
             "name": "卡尔佩塔尼亚埃布拉城郊",
@@ -16531,7 +16531,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_gongheguo_gen_59",
             "battleId": "chron:evt_0402",
-            "battleName": "埃布拉围城与诱敌会战",
+            "battleName": "埃布拉战役",
             "battleYear": -181,
             "battleType": "field",
             "role": "defender",
@@ -16581,7 +16581,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "21A",
         "year": -180,
         "season": 2,
-        "title": "曼利亚努斯山隘伏击战",
+        "title": "曼利亚努斯战役",
         "kind": "battle",
         "place": {
             "name": "近西班牙曼利亚努斯山隘",
@@ -16608,7 +16608,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_gongheguo_gen_59",
             "battleId": "chron:evt_0403",
-            "battleName": "曼利亚努斯山隘伏击战",
+            "battleName": "曼利亚努斯战役",
             "battleYear": -180,
             "battleType": "field",
             "role": "defender",
@@ -16653,7 +16653,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "21A",
         "year": -179,
         "season": 1,
-        "title": "孔普莱加攻降与格拉古平西战",
+        "title": "孔普莱加战役",
         "kind": "battle",
         "place": {
             "name": "埃布罗高原孔普莱加城",
@@ -16680,7 +16680,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_gongheguo_shouling",
             "battleId": "chron:evt_0404",
-            "battleName": "孔普莱加攻降与格拉古平西战",
+            "battleName": "孔普莱加战役",
             "battleYear": -179,
             "battleType": "siege",
             "role": "attacker",
@@ -16816,7 +16816,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "21A",
         "year": -169,
         "season": 3,
-        "title": "乌斯卡纳冬袭夺城战",
+        "title": "乌斯卡纳战役",
         "kind": "battle",
         "place": {
             "name": "伊利里亚东境乌斯卡纳要塞",
@@ -16843,7 +16843,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_gongheguo_shouling",
             "battleId": "chron:evt_0413",
-            "battleName": "乌斯卡纳冬袭夺城战",
+            "battleName": "乌斯卡纳战役",
             "battleYear": -169,
             "battleType": "siege",
             "role": "defender",
@@ -16870,7 +16870,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "21A",
         "year": -168,
         "season": 1,
-        "title": "皮德纳决战",
+        "title": "皮德纳战役",
         "kind": "battle",
         "place": {
             "name": "马其顿南境皮德纳平原",
@@ -16898,7 +16898,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_gongheguo_gen_64",
             "battleId": "chron:evt_0414",
-            "battleName": "皮德纳决战",
+            "battleName": "皮德纳战役",
             "battleYear": -168,
             "battleType": "field",
             "role": "attacker",
@@ -16998,7 +16998,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "21B",
         "year": -153,
         "season": 1,
-        "title": "努曼提亚火神节伏击与战象惊营战",
+        "title": "努曼提亚战役",
         "kind": "battle",
         "place": {
             "name": "杜罗河上游森林与努曼提亚城外",
@@ -17026,7 +17026,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_gongheguo_gen_65",
             "battleId": "chron:evt_0431",
-            "battleName": "努曼提亚火神节伏击与战象惊营战",
+            "battleName": "努曼提亚战役",
             "battleYear": -153,
             "battleType": "field",
             "role": "defender",
@@ -17076,7 +17076,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "21B",
         "year": -152,
         "season": 1,
-        "title": "奥基利斯与内尔托布里加攻围战",
+        "title": "奥基利斯战役",
         "kind": "battle",
         "place": {
             "name": "近西班牙哈隆河谷奥基利斯与内尔托布里加",
@@ -17103,7 +17103,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_gongheguo_gen_67",
             "battleId": "chron:evt_0432",
-            "battleName": "奥基利斯与内尔托布里加攻围战",
+            "battleName": "奥基利斯战役",
             "battleYear": -152,
             "battleType": "siege",
             "role": "attacker",
@@ -17157,7 +17157,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "21B",
         "year": -151,
         "season": 2,
-        "title": "因泰尔卡蒂亚单挑先登攻城战",
+        "title": "因泰尔卡蒂亚战役",
         "kind": "battle",
         "place": {
             "name": "杜罗河平原因泰尔卡蒂亚城",
@@ -17184,7 +17184,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_gongheguo_gen_3",
             "battleId": "chron:evt_0433",
-            "battleName": "因泰尔卡蒂亚单挑先登攻城战",
+            "battleName": "因泰尔卡蒂亚战役",
             "battleYear": -151,
             "battleType": "siege",
             "role": "attacker",
@@ -17256,7 +17256,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "21B",
         "year": -150,
         "season": 1,
-        "title": "奥罗斯科帕围歼战",
+        "title": "奥罗斯科帕战役",
         "kind": "battle",
         "place": {
             "name": "北非突尼斯西北奥罗斯科帕丘陵",
@@ -17283,7 +17283,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "numidia_gen_69",
             "battleId": "chron:evt_0434",
-            "battleName": "奥罗斯科帕围歼战",
+            "battleName": "奥罗斯科帕战役",
             "battleYear": -150,
             "battleType": "field",
             "role": "attacker",
@@ -17319,7 +17319,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "22",
         "year": -148,
         "season": 2,
-        "title": "征服米底与埃克巴坦那之战",
+        "title": "埃克巴坦那战役",
         "kind": "battle",
         "place": {
             "name": "伊朗高原米底夏都埃克巴坦那",
@@ -17348,7 +17348,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "ansxi_gen_4",
             "battleId": "chron:evt_0436",
-            "battleName": "征服米底与埃克巴坦那之战",
+            "battleName": "埃克巴坦那战役",
             "battleYear": -148,
             "battleType": "siege",
             "role": "attacker",
@@ -17419,7 +17419,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "21B",
         "year": -147,
         "season": 1,
-        "title": "特里博拉山谷诱敌歼灭战",
+        "title": "特里博拉战役",
         "kind": "battle",
         "place": {
             "name": "远西班牙南部特里博拉峡谷",
@@ -17448,7 +17448,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe_vetilius",
             "battleId": "chron:evt_0437",
-            "battleName": "特里博拉山谷诱敌歼灭战",
+            "battleName": "特里博拉战役",
             "battleYear": -147,
             "battleType": "field",
             "role": "defender",
@@ -17497,7 +17497,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "21B",
         "year": -146,
         "season": 0,
-        "title": "迦太基破城与比尔萨巷战",
+        "title": "迦太基围城战",
         "kind": "battle",
         "place": {
             "name": "迦太基军港与比尔萨卫城",
@@ -17524,7 +17524,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_gongheguo_gen_3",
             "battleId": "chron:evt_0438",
-            "battleName": "迦太基破城与比尔萨巷战",
+            "battleName": "迦太基围城战",
             "battleYear": -146,
             "battleType": "siege",
             "role": "attacker",
@@ -17596,7 +17596,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "22",
         "year": -141,
         "season": 1,
-        "title": "攻占巴比伦与塞琉西亚之战",
+        "title": "塞琉西亚战役",
         "kind": "battle",
         "place": {
             "name": "两河流域塞琉西亚与巴比伦",
@@ -17624,7 +17624,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "ansxi_gen_4",
             "battleId": "chron:evt_0443",
-            "battleName": "攻占巴比伦与塞琉西亚之战",
+            "battleName": "塞琉西亚战役",
             "battleYear": -141,
             "battleType": "siege",
             "role": "attacker",
@@ -17686,7 +17686,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "22",
         "year": -140,
         "season": 2,
-        "title": "两河迎击德米特里二世东征战",
+        "title": "苏萨西原战役",
         "kind": "battle",
         "place": {
             "name": "美索不达米亚与埃兰苏萨西原",
@@ -17713,7 +17713,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "ansxi_gen_4",
             "battleId": "chron:evt_0444",
-            "battleName": "两河迎击德米特里二世东征战",
+            "battleName": "苏萨西原战役",
             "battleYear": -140,
             "battleType": "field",
             "role": "defender",
@@ -17754,7 +17754,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "23",
         "year": -129,
         "season": 2,
-        "title": "龙城奇袭战",
+        "title": "龙城之战",
         "kind": "battle",
         "place": {
             "name": "漠南塞北龙城祭所",
@@ -17784,7 +17784,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shuofang_weiqing",
             "battleId": "chron:evt_0456",
-            "battleName": "龙城奇袭战",
+            "battleName": "龙城之战",
             "battleYear": -129,
             "battleType": "field",
             "role": "attacker",
@@ -17870,7 +17870,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "23",
         "year": -128,
         "season": 2,
-        "title": "雁门塞外反击战",
+        "title": "雁门之战",
         "kind": "battle",
         "place": {
             "name": "雁门郡善无塞外草原",
@@ -17898,7 +17898,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shuofang_weiqing",
             "battleId": "chron:evt_0457",
-            "battleName": "雁门塞外反击战",
+            "battleName": "雁门之战",
             "battleYear": -128,
             "battleType": "field",
             "role": "attacker",
@@ -17982,7 +17982,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "23",
         "year": -127,
         "season": 0,
-        "title": "河南收复战",
+        "title": "河南之战",
         "kind": "battle",
         "place": {
             "name": "河套高阙至陇西河南地",
@@ -18009,7 +18009,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shuofang_weiqing",
             "battleId": "chron:evt_0458",
-            "battleName": "河南收复战",
+            "battleName": "河南之战",
             "battleYear": -127,
             "battleType": "field",
             "role": "attacker",
@@ -18079,7 +18079,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "23",
         "year": -126,
         "season": 3,
-        "title": "匈奴伊稚斜夺位内战",
+        "title": "单于王庭之战",
         "kind": "battle",
         "place": {
             "name": "漠北单于王庭草场",
@@ -18107,7 +18107,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xiongnu_yizhixie",
             "battleId": "chron:evt_0459",
-            "battleName": "匈奴伊稚斜夺位内战",
+            "battleName": "单于王庭之战",
             "battleYear": -126,
             "battleType": "field",
             "role": "attacker",
@@ -18240,7 +18240,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "23",
         "year": -123,
         "season": 1,
-        "title": "定襄漠南大战",
+        "title": "漠南之战",
         "kind": "battle",
         "place": {
             "name": "定襄塞北漠南草原",
@@ -18267,7 +18267,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shuofang_weiqing",
             "battleId": "chron:evt_0462",
-            "battleName": "定襄漠南大战",
+            "battleName": "漠南之战",
             "battleYear": -123,
             "battleType": "field",
             "role": "attacker",
@@ -18526,7 +18526,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "23",
         "year": -120,
         "season": 2,
-        "title": "右北平定襄塞下阻击战",
+        "title": "右北平之战",
         "kind": "battle",
         "place": {
             "name": "右北平与定襄长城边塞",
@@ -18554,7 +18554,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "li_lx_d_liguang",
             "battleId": "chron:evt_0466",
-            "battleName": "右北平定襄塞下阻击战",
+            "battleName": "右北平之战",
             "battleYear": -120,
             "battleType": "field",
             "role": "defender",
@@ -18597,7 +18597,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "23",
         "year": -119,
         "season": 1,
-        "title": "漠北西路决战",
+        "title": "漠北之战",
         "kind": "battle",
         "place": {
             "name": "漠北阗颜山赵信城原野",
@@ -18625,7 +18625,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shuofang_weiqing",
             "battleId": "chron:evt_0467",
-            "battleName": "漠北西路决战",
+            "battleName": "漠北之战",
             "battleYear": -119,
             "battleType": "field",
             "role": "attacker",
@@ -18925,7 +18925,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "24A",
         "year": -110,
         "season": 3,
-        "title": "东越武林梅岭平灭战",
+        "title": "东冶之战",
         "kind": "battle",
         "place": {
             "name": "武夷山隘与东冶港城",
@@ -18952,7 +18952,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_78",
             "battleId": "chron:evt_0477",
-            "battleName": "东越武林梅岭平灭战",
+            "battleName": "东冶之战",
             "battleYear": -110,
             "battleType": "siege",
             "role": "attacker",
@@ -19196,7 +19196,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "24B",
         "year": -104,
         "season": 2,
-        "title": "郁成城首征大宛受挫战",
+        "title": "郁成城战役",
         "kind": "battle",
         "place": {
             "name": "费尔干纳东口郁成城",
@@ -19225,7 +19225,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe3_36",
             "battleId": "chron:evt_0484",
-            "battleName": "郁成城首征大宛受挫战",
+            "battleName": "郁成城战役",
             "battleYear": -104,
             "battleType": "siege",
             "role": "attacker",
@@ -19620,7 +19620,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "24B",
         "year": -99,
         "season": 2,
-        "title": "浚稽山步骑血战",
+        "title": "浚稽山之战",
         "kind": "battle",
         "place": {
             "name": "居延北境浚稽山至鞮汗山",
@@ -19648,7 +19648,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "ningkou_liling",
             "battleId": "chron:evt_0491",
-            "battleName": "浚稽山步骑血战",
+            "battleName": "浚稽山之战",
             "battleYear": -99,
             "battleType": "field",
             "role": "defender",
@@ -19868,7 +19868,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "25",
         "year": -71,
         "season": 0,
-        "title": "右谷蠡王庭奇袭战",
+        "title": "天山北麓之战",
         "kind": "battle",
         "place": {
             "name": "天山北麓匈奴右谷蠡王庭",
@@ -19897,7 +19897,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_84",
             "battleId": "chron:evt_0520",
-            "battleName": "右谷蠡王庭奇袭战",
+            "battleName": "天山北麓之战",
             "battleYear": -71,
             "battleType": "field",
             "role": "attacker",
@@ -20487,7 +20487,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "27A",
         "year": -48,
         "season": 1,
-        "title": "迪拉基乌姆筑垒战",
+        "title": "迪拉基乌姆战役",
         "kind": "battle",
         "place": {
             "name": "伊利里亚海岸迪拉基乌姆",
@@ -20516,7 +20516,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_julius_caesar",
             "battleId": "chron:evt_0544",
-            "battleName": "迪拉基乌姆筑垒战",
+            "battleName": "迪拉基乌姆战役",
             "battleYear": -48,
             "battleType": "siege",
             "role": "attacker",
@@ -20652,7 +20652,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "27A",
         "year": -48,
         "season": 1,
-        "title": "法萨卢斯决战",
+        "title": "法萨卢斯战役",
         "kind": "battle",
         "place": {
             "name": "色萨利埃尼佩乌斯河法萨卢斯平原",
@@ -20679,7 +20679,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_julius_caesar",
             "battleId": "chron:evt_0545",
-            "battleName": "法萨卢斯决战",
+            "battleName": "法萨卢斯战役",
             "battleYear": -48,
             "battleType": "field",
             "role": "attacker",
@@ -20733,7 +20733,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "27A",
         "year": -47,
         "season": 0,
-        "title": "亚历山大里亚港城攻防战",
+        "title": "亚历山大港战役",
         "kind": "battle",
         "place": {
             "name": "埃及都城亚历山大里亚港湾",
@@ -20761,7 +20761,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_julius_caesar",
             "battleId": "chron:evt_0546",
-            "battleName": "亚历山大里亚港城攻防战",
+            "battleName": "亚历山大港战役",
             "battleYear": -47,
             "battleType": "field",
             "role": "defender",
@@ -20878,7 +20878,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "27A",
         "year": -47,
         "season": 1,
-        "title": "第二次泽拉闪电战",
+        "title": "泽拉战役",
         "kind": "battle",
         "place": {
             "name": "本都腹地泽拉古战场丘陵",
@@ -20906,7 +20906,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_julius_caesar",
             "battleId": "chron:evt_0547",
-            "battleName": "第二次泽拉闪电战",
+            "battleName": "泽拉战役",
             "battleYear": -47,
             "battleType": "field",
             "role": "defender",
@@ -21380,7 +21380,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "27A",
         "year": -44,
         "season": 2,
-        "title": "远西班牙贝提卡反扑战",
+        "title": "贝提斯河谷战役",
         "kind": "battle",
         "place": {
             "name": "远西班牙贝提斯河谷",
@@ -21407,7 +21407,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_gongheguo_gen_101",
             "battleId": "chron:evt_0550",
-            "battleName": "远西班牙贝提卡反扑战",
+            "battleName": "贝提斯河谷战役",
             "battleYear": -44,
             "battleType": "field",
             "role": "defender",
@@ -21919,7 +21919,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "27B",
         "year": -37,
         "season": 1,
-        "title": "希律与索西乌斯攻克耶路撒冷之战",
+        "title": "耶路撒冷北城战役",
         "kind": "battle",
         "place": {
             "name": "耶路撒冷北城双墙与圣殿山",
@@ -21946,7 +21946,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_gongheguo_gen_110",
             "battleId": "chron:evt_0557",
-            "battleName": "希律与索西乌斯攻克耶路撒冷之战",
+            "battleName": "耶路撒冷北城战役",
             "battleYear": -37,
             "battleType": "siege",
             "role": "attacker",
@@ -22011,7 +22011,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "27B",
         "year": -36,
         "season": 1,
-        "title": "普拉斯帕围城与撤退战",
+        "title": "普拉斯帕围城战",
         "kind": "battle",
         "place": {
             "name": "米底阿特罗帕特尼都城普拉斯帕",
@@ -22040,7 +22040,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "antonians_gen_5",
             "battleId": "chron:evt_0558",
-            "battleName": "普拉斯帕围城与撤退战",
+            "battleName": "普拉斯帕围城战",
             "battleYear": -36,
             "battleType": "siege",
             "role": "attacker",
@@ -22387,7 +22387,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "29A",
         "year": -30,
         "season": 1,
-        "title": "亚历山大里亚覆灭战",
+        "title": "亚历山大里亚战役",
         "kind": "battle",
         "place": {
             "name": "埃及王都亚历山大里亚东郊赛马场",
@@ -22416,7 +22416,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_8",
             "battleId": "chron:evt_0566",
-            "battleName": "亚历山大里亚覆灭战",
+            "battleName": "亚历山大里亚战役",
             "battleYear": -30,
             "battleType": "siege",
             "role": "attacker",
@@ -22660,7 +22660,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "29A",
         "year": -28,
         "season": 1,
-        "title": "高卢阿基坦平叛战",
+        "title": "加龙河战役",
         "kind": "battle",
         "place": {
             "name": "西南高卢加龙河与阿杜尔河谷",
@@ -22688,7 +22688,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_gongheguo_gen_118",
             "battleId": "chron:evt_0568",
-            "battleName": "高卢阿基坦平叛战",
+            "battleName": "加龙河战役",
             "battleYear": -28,
             "battleType": "field",
             "role": "attacker",
@@ -22736,7 +22736,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "29A",
         "year": -19,
         "season": 1,
-        "title": "坎塔布里亚山地平叛终战",
+        "title": "坎塔布里亚战役",
         "kind": "battle",
         "place": {
             "name": "伊比利亚坎塔布里亚山脉",
@@ -22763,7 +22763,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_9",
             "battleId": "chron:evt_0576",
-            "battleName": "坎塔布里亚山地平叛终战",
+            "battleName": "坎塔布里亚战役",
             "battleYear": -19,
             "battleType": "siege",
             "role": "attacker",
@@ -22821,7 +22821,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "29A",
         "year": -16,
         "season": 1,
-        "title": "卡莫尼卡河谷平叛战",
+        "title": "卡莫尼卡河谷战役",
         "kind": "battle",
         "place": {
             "name": "中阿尔卑斯南麓卡莫尼卡河谷",
@@ -22848,7 +22848,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_119",
             "battleId": "chron:evt_0575",
-            "battleName": "卡莫尼卡河谷平叛战",
+            "battleName": "卡莫尼卡河谷战役",
             "battleYear": -16,
             "battleType": "field",
             "role": "attacker",
@@ -22884,7 +22884,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "29A",
         "year": -16,
         "season": 1,
-        "title": "洛利乌斯莱茵惨败战",
+        "title": "莱茵河下游战役",
         "kind": "battle",
         "place": {
             "name": "莱茵河下游西岸原野",
@@ -22911,7 +22911,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_121",
             "battleId": "chron:evt_0579",
-            "battleName": "洛利乌斯莱茵惨败战",
+            "battleName": "莱茵河下游战役",
             "battleYear": -16,
             "battleType": "field",
             "role": "defender",
@@ -22943,7 +22943,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "29A",
         "year": -15,
         "season": 1,
-        "title": "阿尔卑斯雷蒂亚征服战",
+        "title": "雷蒂亚战役",
         "kind": "battle",
         "place": {
             "name": "雷蒂亚与博登湖畔",
@@ -22970,7 +22970,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_122",
             "battleId": "chron:evt_0580",
-            "battleName": "阿尔卑斯雷蒂亚征服战",
+            "battleName": "雷蒂亚战役",
             "battleYear": -15,
             "battleType": "field",
             "role": "attacker",
@@ -23022,7 +23022,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "29A",
         "year": -13,
         "season": 2,
-        "title": "萨瓦河谷潘诺尼亚初战",
+        "title": "萨瓦河战役",
         "kind": "battle",
         "place": {
             "name": "萨瓦河与德拉瓦河间平原",
@@ -23049,7 +23049,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_9",
             "battleId": "chron:evt_0582",
-            "battleName": "萨瓦河谷潘诺尼亚初战",
+            "battleName": "萨瓦河战役",
             "battleYear": -13,
             "battleType": "field",
             "role": "attacker",
@@ -23081,7 +23081,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "29B",
         "year": -12,
         "season": 1,
-        "title": "德鲁苏斯首渡莱茵与北海远征战",
+        "title": "莱茵河口战役",
         "kind": "battle",
         "place": {
             "name": "莱茵河口与埃姆斯河湾",
@@ -23109,7 +23109,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_122",
             "battleId": "chron:evt_0583",
-            "battleName": "德鲁苏斯首渡莱茵与北海远征战",
+            "battleName": "莱茵河口战役",
             "battleYear": -12,
             "battleType": "field",
             "role": "attacker",
@@ -23154,7 +23154,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "29B",
         "year": -11,
         "season": 2,
-        "title": "阿尔巴洛峡谷突围战",
+        "title": "阿尔巴洛战役",
         "kind": "battle",
         "place": {
             "name": "利珀河畔阿尔巴洛山隘",
@@ -23181,7 +23181,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_122",
             "battleId": "chron:evt_0584",
-            "battleName": "阿尔巴洛峡谷突围战",
+            "battleName": "阿尔巴洛战役",
             "battleYear": -11,
             "battleType": "field",
             "role": "attacker",
@@ -23308,7 +23308,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "29B",
         "year": 1,
         "season": 1,
-        "title": "维尼基乌斯日耳曼平叛大战",
+        "title": "利珀河战役",
         "kind": "battle",
         "place": {
             "name": "利珀河与威悉河间原野",
@@ -23335,7 +23335,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_123",
             "battleId": "chron:evt_0592",
-            "battleName": "维尼基乌斯日耳曼平叛大战",
+            "battleName": "利珀河战役",
             "battleYear": 1,
             "battleType": "field",
             "role": "attacker",
@@ -23376,7 +23376,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "29B",
         "year": 6,
         "season": 1,
-        "title": "潘诺尼亚大起义爆发与西尔米乌姆保卫战",
+        "title": "西尔米乌姆围城战",
         "kind": "battle",
         "place": {
             "name": "萨瓦河畔西尔米乌姆",
@@ -23403,7 +23403,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_124",
             "battleId": "chron:evt_0596",
-            "battleName": "潘诺尼亚大起义爆发与西尔米乌姆保卫战",
+            "battleName": "西尔米乌姆围城战",
             "battleYear": 6,
             "battleType": "siege",
             "role": "defender",
@@ -23493,7 +23493,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "29B",
         "year": 9,
         "season": 1,
-        "title": "安德特里乌姆围城终战",
+        "title": "安德特里乌姆战役",
         "kind": "battle",
         "place": {
             "name": "达尔马提亚安德特里乌姆山城",
@@ -23521,7 +23521,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_10",
             "battleId": "chron:evt_0599",
-            "battleName": "安德特里乌姆围城终战",
+            "battleName": "安德特里乌姆战役",
             "battleYear": 9,
             "battleType": "siege",
             "role": "attacker",
@@ -23575,7 +23575,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "29B",
         "year": 9,
         "season": 2,
-        "title": "条顿堡森林伏击战",
+        "title": "条顿堡森林战役",
         "kind": "battle",
         "place": {
             "name": "条顿堡森林卡尔克里泽隘道",
@@ -23602,7 +23602,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_127",
             "battleId": "chron:evt_0600",
-            "battleName": "条顿堡森林伏击战",
+            "battleName": "条顿堡森林战役",
             "battleYear": 9,
             "battleType": "field",
             "role": "defender",
@@ -23717,7 +23717,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "30",
         "year": 18,
         "season": 2,
-        "title": "樊崇莒县起兵据泰山破新军之战",
+        "title": "莒县之战",
         "kind": "battle",
         "place": {
             "name": "琅邪莒县至泰山南麓",
@@ -23749,7 +23749,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "chimei_fanchong",
             "battleId": "chron:evt_0610",
-            "battleName": "樊崇莒县起兵据泰山破新军之战",
+            "battleName": "莒县之战",
             "battleYear": 18,
             "battleType": "field",
             "role": "attacker",
@@ -23779,7 +23779,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "30",
         "year": 21,
         "season": 0,
-        "title": "绿林军云杜大捷",
+        "title": "云杜之战",
         "kind": "battle",
         "place": {
             "name": "江夏郡云杜原野",
@@ -23806,7 +23806,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "lvlin_gen_128",
             "battleId": "chron:evt_0613",
-            "battleName": "绿林军云杜大捷",
+            "battleName": "云杜之战",
             "battleYear": 21,
             "battleType": "field",
             "role": "attacker",
@@ -23847,7 +23847,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "30",
         "year": 22,
         "season": 3,
-        "title": "赤眉军无盐成昌大捷",
+        "title": "成昌之战",
         "kind": "battle",
         "place": {
             "name": "东平郡无盐与成昌",
@@ -23874,7 +23874,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "chimei_fanchong",
             "battleId": "chron:evt_0614",
-            "battleName": "赤眉军无盐成昌大捷",
+            "battleName": "成昌之战",
             "battleYear": 22,
             "battleType": "field",
             "role": "attacker",
@@ -23924,7 +23924,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "30",
         "year": 23,
         "season": 1,
-        "title": "昆阳决战",
+        "title": "昆阳之战",
         "kind": "battle",
         "place": {
             "name": "颍川昆阳城与昆水畔",
@@ -23951,7 +23951,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "lulin_liuxiu",
             "battleId": "chron:evt_0615",
-            "battleName": "昆阳决战",
+            "battleName": "昆阳之战",
             "battleYear": 23,
             "battleType": "field",
             "role": "attacker",
@@ -24240,7 +24240,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "31A",
         "year": 26,
         "season": 2,
-        "title": "盖延睢阳合围攻拔梁王刘永之战",
+        "title": "睢阳之战",
         "kind": "battle",
         "place": {
             "name": "梁郡都城睢阳",
@@ -24267,7 +24267,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_142",
             "battleId": "chron:evt_0620",
-            "battleName": "盖延睢阳合围攻拔梁王刘永之战",
+            "battleName": "睢阳之战",
             "battleYear": 26,
             "battleType": "siege",
             "role": "attacker",
@@ -24388,7 +24388,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "31A",
         "year": 27,
         "season": 0,
-        "title": "崤底设伏与宜阳迫降赤眉终战",
+        "title": "崤底之战",
         "kind": "battle",
         "place": {
             "name": "弘农渑池崤底至宜阳",
@@ -24415,7 +24415,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_144",
             "battleId": "chron:evt_0622",
-            "battleName": "崤底设伏与宜阳迫降赤眉终战",
+            "battleName": "崤底之战",
             "battleYear": 27,
             "battleType": "field",
             "role": "attacker",
@@ -24440,7 +24440,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "31A",
         "year": 28,
         "season": 1,
-        "title": "祭遵耿舒破匈奴援骑与进围渔阳战",
+        "title": "雍奴之战",
         "kind": "battle",
         "place": {
             "name": "渔阳郡雍奴与泉州原野",
@@ -24468,7 +24468,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_145",
             "battleId": "chron:evt_0623",
-            "battleName": "祭遵耿舒破匈奴援骑与进围渔阳战",
+            "battleName": "雍奴之战",
             "battleYear": 28,
             "battleType": "field",
             "role": "attacker",
@@ -24705,7 +24705,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "31A",
         "year": 30,
         "season": 1,
-        "title": "陇坻阻击与冯异栒邑破隗嚣之战",
+        "title": "陇坻之战",
         "kind": "battle",
         "place": {
             "name": "陇山陇坻至右扶风栒邑",
@@ -24732,7 +24732,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_144",
             "battleId": "chron:evt_0625",
-            "battleName": "陇坻阻击与冯异栒邑破隗嚣之战",
+            "battleName": "陇坻之战",
             "battleYear": 30,
             "battleType": "siege",
             "role": "attacker",
@@ -24774,7 +24774,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "31A",
         "year": 32,
         "season": 0,
-        "title": "来歙回中道奇袭略阳坚守战",
+        "title": "略阳之战",
         "kind": "battle",
         "place": {
             "name": "天水郡略阳城",
@@ -24801,7 +24801,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_150",
             "battleId": "chron:evt_0627",
-            "battleName": "来歙回中道奇袭略阳坚守战",
+            "battleName": "略阳之战",
             "battleYear": 32,
             "battleType": "siege",
             "role": "attacker",
@@ -24850,7 +24850,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "31A",
         "year": 34,
         "season": 3,
-        "title": "耿弇来歙攻拔落门平定陇西终战",
+        "title": "落门之战",
         "kind": "battle",
         "place": {
             "name": "天水冀县落门聚",
@@ -24877,7 +24877,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "you_gengyan",
             "battleId": "chron:evt_0629",
-            "battleName": "耿弇来歙攻拔落门平定陇西终战",
+            "battleName": "落门之战",
             "battleYear": 34,
             "battleType": "siege",
             "role": "attacker",
@@ -24955,7 +24955,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "31A",
         "year": 35,
         "season": 0,
-        "title": "岑彭火烧荆门浮桥破蜀江关之战",
+        "title": "荆门之战",
         "kind": "battle",
         "place": {
             "name": "南郡夷陵荆门虎牙江面",
@@ -24982,7 +24982,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_153",
             "battleId": "chron:evt_0630",
-            "battleName": "岑彭火烧荆门浮桥破蜀江关之战",
+            "battleName": "荆门之战",
             "battleYear": 35,
             "battleType": "field",
             "role": "attacker",
@@ -25012,7 +25012,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "31A",
         "year": 36,
         "season": 3,
-        "title": "吴汉臧宫成都决战灭亡成家之战",
+        "title": "成都之战",
         "kind": "battle",
         "place": {
             "name": "蜀郡都城成都",
@@ -25039,7 +25039,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_156",
             "battleId": "chron:evt_0631",
-            "battleName": "吴汉臧宫成都决战灭亡成家之战",
+            "battleName": "成都之战",
             "battleYear": 36,
             "battleType": "siege",
             "role": "attacker",
@@ -25126,7 +25126,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "31B",
         "year": 37,
         "season": 2,
-        "title": "陇西太守马援武都平定参狼羌之战",
+        "title": "氐道之战",
         "kind": "battle",
         "place": {
             "name": "武都郡氐道山谷",
@@ -25153,7 +25153,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "li_s_mayuan",
             "battleId": "chron:evt_0632",
-            "battleName": "陇西太守马援武都平定参狼羌之战",
+            "battleName": "氐道之战",
             "battleYear": 37,
             "battleType": "siege",
             "role": "attacker",
@@ -25208,7 +25208,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "31B",
         "year": 39,
         "season": 0,
-        "title": "张堪杜茂高柳大破匈奴骑兵之战",
+        "title": "高柳之战",
         "kind": "battle",
         "place": {
             "name": "代郡高柳城北原野",
@@ -25235,7 +25235,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_158",
             "battleId": "chron:evt_0634",
-            "battleName": "张堪杜茂高柳大破匈奴骑兵之战",
+            "battleName": "高柳之战",
             "battleYear": 39,
             "battleType": "field",
             "role": "attacker",
@@ -25515,7 +25515,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "31B",
         "year": 48,
         "season": 2,
-        "title": "临沅解围战",
+        "title": "临沅之战",
         "kind": "battle",
         "place": {
             "name": "武陵郡治临沅城",
@@ -25542,7 +25542,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_162",
             "battleId": "chron:evt_0644",
-            "battleName": "临沅解围战",
+            "battleName": "临沅之战",
             "battleYear": 48,
             "battleType": "siege",
             "role": "defender",
@@ -25647,7 +25647,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "31B",
         "year": 49,
         "season": 1,
-        "title": "壶头山攻坚与受降战",
+        "title": "壶头山之战",
         "kind": "battle",
         "place": {
             "name": "沅陵东北壶头山",
@@ -25675,7 +25675,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "li_s_mayuan",
             "battleId": "chron:evt_0646",
-            "battleName": "壶头山攻坚与受降战",
+            "battleName": "壶头山之战",
             "battleYear": 49,
             "battleType": "siege",
             "role": "attacker",
@@ -25781,7 +25781,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "32B",
         "year": 58,
         "season": 1,
-        "title": "阿尔塔克萨塔攻陷战",
+        "title": "阿尔塔克萨塔战役",
         "kind": "battle",
         "place": {
             "name": "亚美尼亚王都阿尔塔克萨塔",
@@ -25812,7 +25812,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_12",
             "battleId": "chron:evt_0655",
-            "battleName": "阿尔塔克萨塔攻陷战",
+            "battleName": "阿尔塔克萨塔战役",
             "battleYear": 58,
             "battleType": "siege",
             "role": "attacker",
@@ -25854,7 +25854,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "32B",
         "year": 59,
         "season": 2,
-        "title": "提格拉诺塞塔攻占战",
+        "title": "提格拉诺塞塔战役",
         "kind": "battle",
         "place": {
             "name": "亚美尼亚南都提格拉诺塞塔",
@@ -25881,7 +25881,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_12",
             "battleId": "chron:evt_0657",
-            "battleName": "提格拉诺塞塔攻占战",
+            "battleName": "提格拉诺塞塔战役",
             "battleYear": 59,
             "battleType": "siege",
             "role": "attacker",
@@ -25948,7 +25948,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "32B",
         "year": 62,
         "season": 2,
-        "title": "兰德亚围困战",
+        "title": "兰德亚战役",
         "kind": "battle",
         "place": {
             "name": "阿尔萨尼亚斯河畔兰德亚",
@@ -25975,7 +25975,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_168",
             "battleId": "chron:evt_0660",
-            "battleName": "兰德亚围困战",
+            "battleName": "兰德亚战役",
             "battleYear": 62,
             "battleType": "siege",
             "role": "defender",
@@ -26102,7 +26102,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "33A",
         "year": 73,
         "season": 2,
-        "title": "鄯善扜泥城夜袭战",
+        "title": "扜泥城之战",
         "kind": "battle",
         "place": {
             "name": "鄯善都城扜泥城外虏营",
@@ -26130,7 +26130,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xiyuduhu_banchao",
             "battleId": "chron:evt_0674",
-            "battleName": "鄯善扜泥城夜袭战",
+            "battleName": "扜泥城之战",
             "battleYear": 73,
             "battleType": "siege",
             "role": "attacker",
@@ -26181,7 +26181,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "33A",
         "year": 73,
         "season": 3,
-        "title": "于阗攻杀匈奴监使战",
+        "title": "于阗之战",
         "kind": "battle",
         "place": {
             "name": "于阗都城西城",
@@ -26210,7 +26210,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xiyuduhu_banchao",
             "battleId": "chron:evt_0675",
-            "battleName": "于阗攻杀匈奴监使战",
+            "battleName": "于阗之战",
             "battleYear": 73,
             "battleType": "siege",
             "role": "attacker",
@@ -26315,7 +26315,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "33A",
         "year": 75,
         "season": 3,
-        "title": "车师疏勒城绝境保卫战",
+        "title": "疏勒城之战",
         "kind": "battle",
         "place": {
             "name": "天山北麓车师后部疏勒城",
@@ -26342,7 +26342,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "chagatai_genggong",
             "battleId": "chron:evt_0678",
-            "battleName": "车师疏勒城绝境保卫战",
+            "battleName": "疏勒城之战",
             "battleYear": 75,
             "battleType": "siege",
             "role": "defender",
@@ -26369,7 +26369,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "33A",
         "year": 76,
         "season": 0,
-        "title": "交河破车师与天山迎归耿恭",
+        "title": "交河之战",
         "kind": "battle",
         "place": {
             "name": "交河城至东天山雪岭",
@@ -26397,7 +26397,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_170",
             "battleId": "chron:evt_0679",
-            "battleName": "交河破车师与天山迎归耿恭",
+            "battleName": "交河之战",
             "battleYear": 76,
             "battleType": "siege",
             "role": "attacker",
@@ -26490,7 +26490,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "33A",
         "year": 78,
         "season": 1,
-        "title": "姑墨石城攻破战",
+        "title": "姑墨之战",
         "kind": "battle",
         "place": {
             "name": "姑墨国石城",
@@ -26517,7 +26517,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xiyuduhu_banchao",
             "battleId": "chron:evt_0681",
-            "battleName": "姑墨石城攻破战",
+            "battleName": "姑墨之战",
             "battleYear": 78,
             "battleType": "siege",
             "role": "attacker",
@@ -26668,7 +26668,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "33A",
         "year": 86,
         "season": 2,
-        "title": "损中设伏诱斩疏勒叛王忠",
+        "title": "损中之战",
         "kind": "battle",
         "place": {
             "name": "疏勒西境损中城",
@@ -26695,7 +26695,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xiyuduhu_banchao",
             "battleId": "chron:evt_0687",
-            "battleName": "损中设伏诱斩疏勒叛王忠",
+            "battleName": "损中之战",
             "battleYear": 86,
             "battleType": "siege",
             "role": "attacker",
@@ -26726,7 +26726,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "33A",
         "year": 87,
         "season": 2,
-        "title": "莎车鸡鸣奇袭降城战",
+        "title": "莎车之战",
         "kind": "battle",
         "place": {
             "name": "莎车渠莎城外荒原",
@@ -26753,7 +26753,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xiyuduhu_banchao",
             "battleId": "chron:evt_0689",
-            "battleName": "莎车鸡鸣奇袭降城战",
+            "battleName": "莎车之战",
             "battleYear": 87,
             "battleType": "field",
             "role": "attacker",
@@ -26801,7 +26801,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "33B",
         "year": 89,
         "season": 1,
-        "title": "稽落山决战与燕然山纪功",
+        "title": "稽落山之战",
         "kind": "battle",
         "place": {
             "name": "漠北稽落山与燕然山",
@@ -26829,7 +26829,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "jiluo_d_douxian",
             "battleId": "chron:evt_0691",
-            "battleName": "稽落山决战与燕然山纪功",
+            "battleName": "稽落山之战",
             "battleYear": 89,
             "battleType": "field",
             "role": "attacker",
@@ -26881,7 +26881,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "33B",
         "year": 91,
         "season": 0,
-        "title": "金微山远袭灭北匈奴主力之战",
+        "title": "金微山之战",
         "kind": "battle",
         "place": {
             "name": "西北塞外金微山王庭",
@@ -26910,7 +26910,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gengkui",
             "battleId": "chron:evt_0693",
-            "battleName": "金微山远袭灭北匈奴主力之战",
+            "battleName": "金微山之战",
             "battleYear": 91,
             "battleType": "field",
             "role": "attacker",
@@ -27012,7 +27012,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "33B",
         "year": 93,
         "season": 2,
-        "title": "塞北追斩自立北单于於除鞬之战",
+        "title": "蒲类海北之战",
         "kind": "battle",
         "place": {
             "name": "蒲类海北塞荒原",
@@ -27040,7 +27040,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_175",
             "battleId": "chron:evt_0694",
-            "battleName": "塞北追斩自立北单于於除鞬之战",
+            "battleName": "蒲类海北之战",
             "battleYear": 93,
             "battleType": "field",
             "role": "attacker",
@@ -27238,7 +27238,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "33B",
         "year": 96,
         "season": 2,
-        "title": "塞北追斩右温禺犊王乌居战",
+        "title": "固阳之战",
         "kind": "battle",
         "place": {
             "name": "五原固阳塞外荒原",
@@ -27265,7 +27265,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_181",
             "battleId": "chron:evt_0697",
-            "battleName": "塞北追斩右温禺犊王乌居战",
+            "battleName": "固阳之战",
             "battleYear": 96,
             "battleType": "field",
             "role": "attacker",
@@ -27381,7 +27381,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "34A",
         "year": 106,
         "season": 1,
-        "title": "萨尔米泽杰图萨围城灭国战",
+        "title": "萨尔米泽围城战",
         "kind": "battle",
         "place": {
             "name": "达契亚王都萨尔米泽杰图萨",
@@ -27413,7 +27413,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_13",
             "battleId": "chron:evt_0707",
-            "battleName": "萨尔米泽杰图萨围城灭国战",
+            "battleName": "萨尔米泽围城战",
             "battleYear": 106,
             "battleType": "siege",
             "role": "attacker",
@@ -27629,7 +27629,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "34B",
         "year": 116,
         "season": 1,
-        "title": "泰西封攻克与两河平叛战",
+        "title": "泰西封战役",
         "kind": "battle",
         "place": {
             "name": "底格里斯河畔安息都城泰西封",
@@ -27657,7 +27657,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_13",
             "battleId": "chron:evt_0717",
-            "battleName": "泰西封攻克与两河平叛战",
+            "battleName": "泰西封战役",
             "battleYear": 116,
             "battleType": "siege",
             "role": "attacker",
@@ -27772,7 +27772,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "34B",
         "year": 117,
         "season": 0,
-        "title": "哈特拉沙漠坚城围攻受挫战",
+        "title": "哈特拉围城战",
         "kind": "battle",
         "place": {
             "name": "美索不达米亚荒漠哈特拉城",
@@ -27799,7 +27799,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_13",
             "battleId": "chron:evt_0719",
-            "battleName": "哈特拉沙漠坚城围攻受挫战",
+            "battleName": "哈特拉围城战",
             "battleYear": 117,
             "battleType": "siege",
             "role": "attacker",
@@ -27848,7 +27848,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35A",
         "year": 120,
         "season": 0,
-        "title": "伊吾北匈奴呼衍王覆灭索班之战",
+        "title": "伊吾之战",
         "kind": "battle",
         "place": {
             "name": "天山东麓伊吾卢屯城",
@@ -27877,7 +27877,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yumen_suoban",
             "battleId": "chron:evt_0722",
-            "battleName": "伊吾北匈奴呼衍王覆灭索班之战",
+            "battleName": "伊吾之战",
             "battleYear": 120,
             "battleType": "siege",
             "role": "defender",
@@ -27904,7 +27904,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35A",
         "year": 124,
         "season": 0,
-        "title": "伊尔王谷击走北匈奴伊蠡王之战",
+        "title": "伊尔王谷之战",
         "kind": "battle",
         "place": {
             "name": "龟兹北山伊尔王谷",
@@ -27932,7 +27932,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_14",
             "battleId": "chron:evt_0726",
-            "battleName": "伊尔王谷击走北匈奴伊蠡王之战",
+            "battleName": "伊尔王谷之战",
             "battleYear": 124,
             "battleType": "field",
             "role": "attacker",
@@ -28135,7 +28135,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35A",
         "year": 126,
         "season": 2,
-        "title": "蒲类海西击溃北匈奴呼衍王之战",
+        "title": "蒲类海西之战",
         "kind": "battle",
         "place": {
             "name": "蒲类海西岸戈壁牧原",
@@ -28162,7 +28162,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_14",
             "battleId": "chron:evt_0728",
-            "battleName": "蒲类海西击溃北匈奴呼衍王之战",
+            "battleName": "蒲类海西之战",
             "battleYear": 126,
             "battleType": "field",
             "role": "attacker",
@@ -28198,7 +28198,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35A",
         "year": 127,
         "season": 1,
-        "title": "爵离关攻破焉耆降王元孟之战",
+        "title": "爵离关之战",
         "kind": "battle",
         "place": {
             "name": "焉耆铁门爵离关至员渠城",
@@ -28226,7 +28226,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_14",
             "battleId": "chron:evt_0730",
-            "battleName": "爵离关攻破焉耆降王元孟之战",
+            "battleName": "爵离关之战",
             "battleYear": 127,
             "battleType": "siege",
             "role": "attacker",
@@ -28303,7 +28303,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35B",
         "year": 134,
         "season": 3,
-        "title": "闾吾谷马续大破钟羌良封之战",
+        "title": "闾吾谷之战",
         "kind": "battle",
         "place": {
             "name": "陇西郡临洮闾吾谷",
@@ -28331,7 +28331,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_15",
             "battleId": "chron:evt_0739",
-            "battleName": "闾吾谷马续大破钟羌良封之战",
+            "battleName": "闾吾谷之战",
             "battleYear": 134,
             "battleType": "field",
             "role": "attacker",
@@ -28369,7 +28369,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35B",
         "year": 138,
         "season": 3,
-        "title": "金城烧当羌那离破塞掳掠之战",
+        "title": "令居之战",
         "kind": "battle",
         "place": {
             "name": "金城郡浩亹与令居塞垣",
@@ -28396,7 +28396,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_195",
             "battleId": "chron:evt_0744",
-            "battleName": "金城烧当羌那离破塞掳掠之战",
+            "battleName": "令居之战",
             "battleYear": 138,
             "battleType": "siege",
             "role": "defender",
@@ -28423,7 +28423,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35B",
         "year": 139,
         "season": 1,
-        "title": "湟中斩烧当羌那离与塞外追剿战",
+        "title": "湟中之战",
         "kind": "battle",
         "place": {
             "name": "金城湟中河谷",
@@ -28450,7 +28450,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_15",
             "battleId": "chron:evt_0745",
-            "battleName": "湟中斩烧当羌那离与塞外追剿战",
+            "battleName": "湟中之战",
             "battleYear": 139,
             "battleType": "field",
             "role": "attacker",
@@ -28475,7 +28475,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35B",
         "year": 140,
         "season": 1,
-        "title": "美稷句龙王吾斯反汉破塞之战",
+        "title": "美稷之战",
         "kind": "battle",
         "place": {
             "name": "西河美稷与朔方云中诸城",
@@ -28503,7 +28503,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_15",
             "battleId": "chron:evt_0746",
-            "battleName": "美稷句龙王吾斯反汉破塞之战",
+            "battleName": "美稷之战",
             "battleYear": 140,
             "battleType": "siege",
             "role": "defender",
@@ -28530,7 +28530,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35B",
         "year": 141,
         "season": 0,
-        "title": "射姑山且冻羌全歼征西将军马贤战",
+        "title": "射姑山之战",
         "kind": "battle",
         "place": {
             "name": "北地郡射姑山险谷",
@@ -28557,7 +28557,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_195",
             "battleId": "chron:evt_0747",
-            "battleName": "射姑山且冻羌全歼征西将军马贤战",
+            "battleName": "射姑山之战",
             "battleYear": 141,
             "battleType": "field",
             "role": "defender",
@@ -28628,7 +28628,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35B",
         "year": 143,
         "season": 3,
-        "title": "马邑塞外刺杀叛王吾斯与平定漠南战",
+        "title": "马邑塞外之战",
         "kind": "battle",
         "place": {
             "name": "雁门郡马邑塞外原野",
@@ -28655,7 +28655,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_201",
             "battleId": "chron:evt_0748",
-            "battleName": "马邑塞外刺杀叛王吾斯与平定漠南战",
+            "battleName": "马邑塞外之战",
             "battleYear": 143,
             "battleType": "field",
             "role": "attacker",
@@ -28696,7 +28696,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35B",
         "year": 144,
         "season": 0,
-        "title": "参狼河谷护羌校尉赵冲追羌殉国战",
+        "title": "阿阳之战",
         "kind": "battle",
         "place": {
             "name": "安定与北地交界阿阳山谷",
@@ -28723,7 +28723,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_202",
             "battleId": "chron:evt_0749",
-            "battleName": "参狼河谷护羌校尉赵冲追羌殉国战",
+            "battleName": "阿阳之战",
             "battleYear": 144,
             "battleType": "field",
             "role": "attacker",
@@ -28787,7 +28787,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35B",
         "year": 155,
         "season": 2,
-        "title": "美稷张奂破降南匈奴左薁鞬台耆之战",
+        "title": "西河美稷之战",
         "kind": "battle",
         "place": {
             "name": "西河美稷外围长城要冲",
@@ -28814,7 +28814,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_16",
             "battleId": "chron:evt_0757",
-            "battleName": "美稷张奂破降南匈奴左薁鞬台耆之战",
+            "battleName": "西河美稷之战",
             "battleYear": 155,
             "battleType": "field",
             "role": "attacker",
@@ -28871,7 +28871,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35B",
         "year": 158,
         "season": 3,
-        "title": "美稷塞外张奂联合东羌痛击鲜卑匈奴战",
+        "title": "美稷荒原之战",
         "kind": "battle",
         "place": {
             "name": "并州北塞与美稷荒原",
@@ -28898,7 +28898,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_16",
             "battleId": "chron:evt_0760",
-            "battleName": "美稷塞外张奂联合东羌痛击鲜卑匈奴战",
+            "battleName": "美稷荒原之战",
             "battleYear": 158,
             "battleType": "field",
             "role": "attacker",
@@ -28934,7 +28934,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35B",
         "year": 159,
         "season": 3,
-        "title": "罗亭谷段颎迎头痛击烧当八种羌战",
+        "title": "罗亭之战",
         "kind": "battle",
         "place": {
             "name": "陇西塞外罗亭山谷",
@@ -28961,7 +28961,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_17",
             "battleId": "chron:evt_0761",
-            "battleName": "罗亭谷段颎迎头痛击烧当八种羌战",
+            "battleName": "罗亭之战",
             "battleYear": 159,
             "battleType": "field",
             "role": "attacker",
@@ -29000,7 +29000,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35B",
         "year": 160,
         "season": 0,
-        "title": "积石山段颎雪谷追歼烧何当煎羌战",
+        "title": "积石山之战",
         "kind": "battle",
         "place": {
             "name": "金城西南积石山雪岭",
@@ -29027,7 +29027,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_17",
             "battleId": "chron:evt_0762",
-            "battleName": "积石山段颎雪谷追歼烧何当煎羌战",
+            "battleName": "积石山之战",
             "battleYear": 160,
             "battleType": "field",
             "role": "attacker",
@@ -29059,7 +29059,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35B",
         "year": 167,
         "season": 1,
-        "title": "鸾鸟当煎羌平定与先零东羌讨伐序战",
+        "title": "鸾鸟之战",
         "kind": "battle",
         "place": {
             "name": "武威郡鸾鸟原野",
@@ -29086,7 +29086,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_17",
             "battleId": "chron:evt_0769",
-            "battleName": "鸾鸟当煎羌平定与先零东羌讨伐序战",
+            "battleName": "鸾鸟之战",
             "battleYear": 167,
             "battleType": "field",
             "role": "attacker",
@@ -29138,7 +29138,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35B",
         "year": 168,
         "season": 0,
-        "title": "逢义山段颎血战大破先零东羌之战",
+        "title": "逢义山之战",
         "kind": "battle",
         "place": {
             "name": "安定郡高平逢义山",
@@ -29165,7 +29165,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_17",
             "battleId": "chron:evt_0770",
-            "battleName": "逢义山段颎血战大破先零东羌之战",
+            "battleName": "逢义山之战",
             "battleYear": 168,
             "battleType": "field",
             "role": "attacker",
@@ -29237,7 +29237,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35B",
         "year": 169,
         "season": 2,
-        "title": "射虎谷与凡亭山荡平东羌收官战",
+        "title": "射虎谷之战",
         "kind": "battle",
         "place": {
             "name": "安定泾阳凡亭山至射虎谷",
@@ -29264,7 +29264,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_17",
             "battleId": "chron:evt_0771",
-            "battleName": "射虎谷与凡亭山荡平东羌收官战",
+            "battleName": "射虎谷之战",
             "battleYear": 169,
             "battleType": "field",
             "role": "attacker",
@@ -29296,7 +29296,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35C",
         "year": 174,
         "season": 3,
-        "title": "北地塞外夏育休屠各击退鲜卑战",
+        "title": "北地之战",
         "kind": "battle",
         "place": {
             "name": "北地郡塞外河套南缘",
@@ -29323,7 +29323,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_206",
             "battleId": "chron:evt_0778",
-            "battleName": "北地塞外夏育休屠各击退鲜卑战",
+            "battleName": "北地之战",
             "battleYear": 174,
             "battleType": "field",
             "role": "defender",
@@ -29384,7 +29384,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35C",
         "year": 177,
         "season": 2,
-        "title": "塞外三路征鲜卑檀石槐全军覆没战",
+        "title": "弹汗山之战",
         "kind": "battle",
         "place": {
             "name": "高柳塞外弹汗山南大漠",
@@ -29412,7 +29412,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_206",
             "battleId": "chron:evt_0781",
-            "battleName": "塞外三路征鲜卑檀石槐全军覆没战",
+            "battleName": "弹汗山之战",
             "battleYear": 177,
             "battleType": "field",
             "role": "defender",
@@ -29490,7 +29490,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35C",
         "year": 184,
         "season": 1,
-        "title": "长社火攻与广宗曲阳讨灭黄巾大战",
+        "title": "长社之战",
         "kind": "battle",
         "place": {
             "name": "颍川长社至巨鹿广宗下曲阳",
@@ -29517,7 +29517,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "jingzhou_gs_huangfusong",
             "battleId": "chron:evt_0785",
-            "battleName": "长社火攻与广宗曲阳讨灭黄巾大战",
+            "battleName": "长社之战",
             "battleYear": 184,
             "battleType": "field",
             "role": "attacker",
@@ -29563,7 +29563,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35C",
         "year": 184,
         "season": 3,
-        "title": "宛城朱儁孙坚刘备攻拔南阳黄巾战",
+        "title": "宛城围城战",
         "kind": "battle",
         "place": {
             "name": "南阳郡治宛城",
@@ -29590,7 +29590,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_212",
             "battleId": "chron:evt_0786",
-            "battleName": "宛城朱儁孙坚刘备攻拔南阳黄巾战",
+            "battleName": "宛城围城战",
             "battleYear": 184,
             "battleType": "siege",
             "role": "attacker",
@@ -29654,7 +29654,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35C",
         "year": 185,
         "season": 3,
-        "title": "美阳皇甫嵩董卓击退北宫伯玉韩遂之战",
+        "title": "美阳之战",
         "kind": "battle",
         "place": {
             "name": "右扶风美阳渭北原野",
@@ -29681,7 +29681,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "lushui_dongzhuo",
             "battleId": "chron:evt_0787",
-            "battleName": "美阳皇甫嵩董卓击退北宫伯玉韩遂之战",
+            "battleName": "美阳之战",
             "battleYear": 185,
             "battleType": "field",
             "role": "attacker",
@@ -29713,7 +29713,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35C",
         "year": 186,
         "season": 3,
-        "title": "北地鲜卑和连攻塞中弩毙命之战",
+        "title": "廉县之战",
         "kind": "battle",
         "place": {
             "name": "北地郡廉县黄河边塞",
@@ -29741,7 +29741,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xianbei_gen_217",
             "battleId": "chron:evt_0788",
-            "battleName": "北地鲜卑和连攻塞中弩毙命之战",
+            "battleName": "廉县之战",
             "battleYear": 186,
             "battleType": "siege",
             "role": "attacker",
@@ -29836,7 +29836,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35C",
         "year": 187,
         "season": 1,
-        "title": "狄道汉阳王国马腾韩遂合兵破城战",
+        "title": "狄道之战",
         "kind": "battle",
         "place": {
             "name": "陇西狄道至汉阳冀城",
@@ -29863,7 +29863,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_d_gen_219",
             "battleId": "chron:evt_0789",
-            "battleName": "狄道汉阳王国马腾韩遂合兵破城战",
+            "battleName": "狄道之战",
             "battleYear": 187,
             "battleType": "siege",
             "role": "defender",
@@ -29890,7 +29890,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35C",
         "year": 189,
         "season": 0,
-        "title": "陈仓皇甫嵩董卓大破凉州王国之战",
+        "title": "陈仓之战",
         "kind": "battle",
         "place": {
             "name": "右扶风陈仓城外渭水谷口",
@@ -29917,7 +29917,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "jingzhou_gs_huangfusong",
             "battleId": "chron:evt_0790",
-            "battleName": "陈仓皇甫嵩董卓大破凉州王国之战",
+            "battleName": "陈仓之战",
             "battleYear": 189,
             "battleType": "siege",
             "role": "attacker",
@@ -29955,7 +29955,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35C",
         "year": 189,
         "season": 3,
-        "title": "河东白波谷董卓牛辅讨白波军受挫战",
+        "title": "白波谷之战",
         "kind": "battle",
         "place": {
             "name": "河东郡襄陵与白波谷",
@@ -29982,7 +29982,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xiliangjun_gen_220",
             "battleId": "chron:evt_0791",
-            "battleName": "河东白波谷董卓牛辅讨白波军受挫战",
+            "battleName": "白波谷之战",
             "battleYear": 189,
             "battleType": "field",
             "role": "defender",
@@ -30046,7 +30046,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "35C",
         "year": 190,
         "season": 0,
-        "title": "汴水荥阳徐荣伏击曹操讨董军之战",
+        "title": "汴水之战",
         "kind": "battle",
         "place": {
             "name": "河南尹荥阳汴水原野",
@@ -30073,7 +30073,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xiliangjun_gen_221",
             "battleId": "chron:evt_0792",
-            "battleName": "汴水荥阳徐荣伏击曹操讨董军之战",
+            "battleName": "汴水之战",
             "battleYear": 190,
             "battleType": "field",
             "role": "attacker",
@@ -30105,7 +30105,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36A",
         "year": 191,
         "season": 0,
-        "title": "阳人聚孙坚大破董卓斩华雄之战",
+        "title": "阳人聚之战",
         "kind": "battle",
         "place": {
             "name": "河南尹梁县阳人聚",
@@ -30132,7 +30132,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xiliangjun_gen_222",
             "battleId": "chron:evt_0793",
-            "battleName": "阳人聚孙坚大破董卓斩华雄之战",
+            "battleName": "阳人聚之战",
             "battleYear": 191,
             "battleType": "field",
             "role": "defender",
@@ -30157,7 +30157,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36A",
         "year": 191,
         "season": 3,
-        "title": "界桥麴义强弩击破公孙瓒白马义从战",
+        "title": "界桥之战",
         "kind": "battle",
         "place": {
             "name": "巨鹿郡广宗南界桥清河岸",
@@ -30184,7 +30184,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "hejian_gongsunzan",
             "battleId": "chron:evt_0794",
-            "battleName": "界桥麴义强弩击破公孙瓒白马义从战",
+            "battleName": "界桥之战",
             "battleYear": 191,
             "battleType": "field",
             "role": "defender",
@@ -30256,7 +30256,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36A",
         "year": 192,
         "season": 1,
-        "title": "长安李傕郭汜反攻破城逐吕布之战",
+        "title": "长安之战",
         "kind": "battle",
         "place": {
             "name": "京师长安城垣与平朔门",
@@ -30283,7 +30283,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xiliangjun_gen_223",
             "battleId": "chron:evt_0795",
-            "battleName": "长安李傕郭汜反攻破城逐吕布之战",
+            "battleName": "长安之战",
             "battleYear": 192,
             "battleType": "siege",
             "role": "attacker",
@@ -30332,7 +30332,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36A",
         "year": 192,
         "season": 3,
-        "title": "寿张济北曹操击破青州黄巾主力受降战",
+        "title": "寿张之战",
         "kind": "battle",
         "place": {
             "name": "东平寿张至济北原野",
@@ -30359,7 +30359,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0796",
-            "battleName": "寿张济北曹操击破青州黄巾主力受降战",
+            "battleName": "寿张之战",
             "battleYear": 192,
             "battleType": "field",
             "role": "attacker",
@@ -30398,7 +30398,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36A",
         "year": 193,
         "season": 0,
-        "title": "封丘匡亭曹操大破袁术奔淮南之战",
+        "title": "匡亭之战",
         "kind": "battle",
         "place": {
             "name": "陈留封丘至匡亭原野",
@@ -30425,7 +30425,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0797",
-            "battleName": "封丘匡亭曹操大破袁术奔淮南之战",
+            "battleName": "匡亭之战",
             "battleYear": 193,
             "battleType": "field",
             "role": "attacker",
@@ -30482,7 +30482,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36A",
         "year": 194,
         "season": 1,
-        "title": "濮阳曹操吕布兖州反复争夺战",
+        "title": "濮阳之战",
         "kind": "battle",
         "place": {
             "name": "东郡濮阳城内外",
@@ -30509,7 +30509,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0799",
-            "battleName": "濮阳曹操吕布兖州反复争夺战",
+            "battleName": "濮阳之战",
             "battleYear": 194,
             "battleType": "siege",
             "role": "attacker",
@@ -30547,7 +30547,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36A",
         "year": 195,
         "season": 1,
-        "title": "定陶巨野曹操击破吕布收复兖州战",
+        "title": "定陶之战",
         "kind": "battle",
         "place": {
             "name": "济阴定陶与巨野城郊",
@@ -30574,7 +30574,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0800",
-            "battleName": "定陶巨野曹操击破吕布收复兖州战",
+            "battleName": "定陶之战",
             "battleYear": 195,
             "battleType": "field",
             "role": "attacker",
@@ -30618,7 +30618,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36A",
         "year": 195,
         "season": 3,
-        "title": "曲阿牛渚孙策渡江大破刘繇创业战",
+        "title": "曲阿之战",
         "kind": "battle",
         "place": {
             "name": "历阳牛渚矶至丹阳曲阿",
@@ -30645,7 +30645,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shanyue_sunce",
             "battleId": "chron:evt_0801",
-            "battleName": "曲阿牛渚孙策渡江大破刘繇创业战",
+            "battleName": "曲阿之战",
             "battleYear": 195,
             "battleType": "field",
             "role": "attacker",
@@ -30714,7 +30714,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36A",
         "year": 197,
         "season": 0,
-        "title": "宛城张绣夜袭曹营典韦死战之役",
+        "title": "宛城之战",
         "kind": "battle",
         "place": {
             "name": "南阳郡宛城淯水大营",
@@ -30741,7 +30741,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0804",
-            "battleName": "宛城张绣夜袭曹营典韦死战之役",
+            "battleName": "宛城之战",
             "battleYear": 197,
             "battleType": "siege",
             "role": "defender",
@@ -30768,7 +30768,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36A",
         "year": 198,
         "season": 3,
-        "title": "下邳决水灌城曹操刘备擒斩吕布战",
+        "title": "下邳之战",
         "kind": "battle",
         "place": {
             "name": "下邳国治下邳城泗沂交汇处",
@@ -30795,7 +30795,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0806",
-            "battleName": "下邳决水灌城曹操刘备擒斩吕布战",
+            "battleName": "下邳之战",
             "battleYear": 198,
             "battleType": "field",
             "role": "attacker",
@@ -30871,7 +30871,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36A",
         "year": 199,
         "season": 0,
-        "title": "易京楼火攻袁绍覆灭公孙瓒统一河北战",
+        "title": "易京之战",
         "kind": "battle",
         "place": {
             "name": "河间国易县易京重楼",
@@ -30898,7 +30898,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "hejian_gongsunzan",
             "battleId": "chron:evt_0807",
-            "battleName": "易京楼火攻袁绍覆灭公孙瓒统一河北战",
+            "battleName": "易京之战",
             "battleYear": 199,
             "battleType": "siege",
             "role": "defender",
@@ -30925,7 +30925,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36A",
         "year": 199,
         "season": 3,
-        "title": "沙羡黄射江夏水陆战孙策破黄祖之役",
+        "title": "沙羡之战",
         "kind": "battle",
         "place": {
             "name": "江夏郡沙羡长江水寨",
@@ -30952,7 +30952,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shanyue_sunce",
             "battleId": "chron:evt_0808",
-            "battleName": "沙羡黄射江夏水陆战孙策破黄祖之役",
+            "battleName": "沙羡之战",
             "battleYear": 199,
             "battleType": "field",
             "role": "attacker",
@@ -31022,7 +31022,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36A",
         "year": 200,
         "season": 1,
-        "title": "白马延津曹操关羽斩颜良诛文丑之战",
+        "title": "白马之战",
         "kind": "battle",
         "place": {
             "name": "东郡白马城至延津河南岸",
@@ -31049,7 +31049,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0809",
-            "battleName": "白马延津曹操关羽斩颜良诛文丑之战",
+            "battleName": "白马之战",
             "battleYear": 200,
             "battleType": "field",
             "role": "defender",
@@ -31090,7 +31090,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36A",
         "year": 200,
         "season": 3,
-        "title": "官渡乌巢奇袭烧粮决战定北方",
+        "title": "官渡之战",
         "kind": "battle",
         "place": {
             "name": "河南尹中牟官渡至酸枣乌巢",
@@ -31117,7 +31117,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe3_71",
             "battleId": "chron:evt_0810",
-            "battleName": "官渡乌巢奇袭烧粮决战定北方",
+            "battleName": "官渡之战",
             "battleYear": 200,
             "battleType": "field",
             "role": "defender",
@@ -31149,7 +31149,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36B",
         "year": 201,
         "season": 1,
-        "title": "仓亭曹操击破袁绍河北再战之役",
+        "title": "仓亭之战",
         "kind": "battle",
         "place": {
             "name": "东郡平丘仓亭河津",
@@ -31176,7 +31176,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0811",
-            "battleName": "仓亭曹操击破袁绍河北再战之役",
+            "battleName": "仓亭之战",
             "battleYear": 201,
             "battleType": "field",
             "role": "attacker",
@@ -31235,7 +31235,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36B",
         "year": 202,
         "season": 2,
-        "title": "博望坡刘备设伏火烧夏侯惇之战",
+        "title": "博望坡之战",
         "kind": "battle",
         "place": {
             "name": "南阳郡博望坡林隘",
@@ -31262,7 +31262,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shu_liubei",
             "battleId": "chron:evt_0812",
-            "battleName": "博望坡刘备设伏火烧夏侯惇之战",
+            "battleName": "博望坡之战",
             "battleYear": 202,
             "battleType": "field",
             "role": "attacker",
@@ -31310,7 +31310,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36B",
         "year": 204,
         "season": 2,
-        "title": "邺城决漳水围困曹操破审配定冀州战",
+        "title": "邺城之战",
         "kind": "battle",
         "place": {
             "name": "冀州治所魏郡邺城",
@@ -31337,7 +31337,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0814",
-            "battleName": "邺城决漳水围困曹操破审配定冀州战",
+            "battleName": "邺城之战",
             "battleYear": 204,
             "battleType": "siege",
             "role": "attacker",
@@ -31384,7 +31384,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36B",
         "year": 205,
         "season": 0,
-        "title": "南皮血战曹操曹纯虎豹骑斩袁谭平青州战",
+        "title": "南皮之战",
         "kind": "battle",
         "place": {
             "name": "勃海郡治南皮城郊",
@@ -31411,7 +31411,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0815",
-            "battleName": "南皮血战曹操曹纯虎豹骑斩袁谭平青州战",
+            "battleName": "南皮之战",
             "battleYear": 205,
             "battleType": "siege",
             "role": "attacker",
@@ -31481,7 +31481,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36B",
         "year": 206,
         "season": 0,
-        "title": "壶关围攻曹操拔除高干平定并州之战",
+        "title": "壶关之战",
         "kind": "battle",
         "place": {
             "name": "上党郡太行山巅壶关城",
@@ -31508,7 +31508,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0816",
-            "battleName": "壶关围攻曹操拔除高干平定并州之战",
+            "battleName": "壶关之战",
             "battleYear": 206,
             "battleType": "siege",
             "role": "attacker",
@@ -31598,7 +31598,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36B",
         "year": 207,
         "season": 2,
-        "title": "白狼山张辽曹操神兵突袭斩乌桓蹋顿战",
+        "title": "白狼山之战",
         "kind": "battle",
         "place": {
             "name": "辽西柳城西白狼山隘",
@@ -31626,7 +31626,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0817",
-            "battleName": "白狼山张辽曹操神兵突袭斩乌桓蹋顿战",
+            "battleName": "白狼山之战",
             "battleYear": 207,
             "battleType": "field",
             "role": "attacker",
@@ -31699,7 +31699,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36B",
         "year": 208,
         "season": 0,
-        "title": "夏口水陆突袭孙权甘宁凌统斩黄祖战",
+        "title": "夏口之战",
         "kind": "battle",
         "place": {
             "name": "江夏郡夏口与沔口水寨",
@@ -31726,7 +31726,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "jiujiang_zhouyu",
             "battleId": "chron:evt_0818",
-            "battleName": "夏口水陆突袭孙权甘宁凌统斩黄祖战",
+            "battleName": "夏口之战",
             "battleYear": 208,
             "battleType": "field",
             "role": "attacker",
@@ -31821,7 +31821,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36B",
         "year": 208,
         "season": 2,
-        "title": "当阳长坂坡曹操虎豹骑追袭刘备之战",
+        "title": "长坂坡之战",
         "kind": "battle",
         "place": {
             "name": "南郡当阳长坂坡与长坂桥",
@@ -31848,7 +31848,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0819",
-            "battleName": "当阳长坂坡曹操虎豹骑追袭刘备之战",
+            "battleName": "长坂坡之战",
             "battleYear": 208,
             "battleType": "field",
             "role": "attacker",
@@ -31880,7 +31880,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36B",
         "year": 208,
         "season": 3,
-        "title": "赤壁乌林黄盖火烧连营孙刘破曹决战",
+        "title": "赤壁之战",
         "kind": "battle",
         "place": {
             "name": "江夏赤壁与长江北岸乌林水营",
@@ -31907,7 +31907,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0820",
-            "battleName": "赤壁乌林黄盖火烧连营孙刘破曹决战",
+            "battleName": "赤壁之战",
             "battleYear": 208,
             "battleType": "field",
             "role": "defender",
@@ -31959,7 +31959,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36B",
         "year": 209,
         "season": 3,
-        "title": "江陵周瑜血战经年逼退曹仁拔城之役",
+        "title": "江陵之战",
         "kind": "battle",
         "place": {
             "name": "南郡治所江陵城与夷陵",
@@ -31986,7 +31986,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "jiujiang_zhouyu",
             "battleId": "chron:evt_0821",
-            "battleName": "江陵周瑜血战经年逼退曹仁拔城之役",
+            "battleName": "江陵之战",
             "battleYear": 209,
             "battleType": "siege",
             "role": "attacker",
@@ -32041,7 +32041,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36C",
         "year": 211,
         "season": 2,
-        "title": "潼关渭南曹操泼水筑冰城大破马超韩遂战",
+        "title": "潼关之战",
         "kind": "battle",
         "place": {
             "name": "弘农潼关与渭水南岸沙原",
@@ -32068,7 +32068,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0822",
-            "battleName": "潼关渭南曹操泼水筑冰城大破马超韩遂战",
+            "battleName": "潼关之战",
             "battleYear": 211,
             "battleType": "siege",
             "role": "attacker",
@@ -32128,7 +32128,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36C",
         "year": 212,
         "season": 3,
-        "title": "白水关葭萌刘备反击刘璋夺涪城之战",
+        "title": "白水关之战",
         "kind": "battle",
         "place": {
             "name": "广汉白水关至涪城水陆道",
@@ -32155,7 +32155,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shu_liubei",
             "battleId": "chron:evt_0823",
-            "battleName": "白水关葭萌刘备反击刘璋夺涪城之战",
+            "battleName": "白水关之战",
             "battleYear": 212,
             "battleType": "siege",
             "role": "attacker",
@@ -32186,7 +32186,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36C",
         "year": 214,
         "season": 1,
-        "title": "雒城雁桥斩张任与成都合围降刘璋战",
+        "title": "雒城之战",
         "kind": "battle",
         "place": {
             "name": "广汉雒城雁桥至蜀郡成都",
@@ -32213,7 +32213,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shu_liubei",
             "battleId": "chron:evt_0825",
-            "battleName": "雒城雁桥斩张任与成都合围降刘璋战",
+            "battleName": "雒城之战",
             "battleYear": 214,
             "battleType": "siege",
             "role": "attacker",
@@ -32255,7 +32255,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36C",
         "year": 215,
         "season": 2,
-        "title": "阳平关曹操平定张鲁取汉中之战",
+        "title": "阳平关之战",
         "kind": "battle",
         "place": {
             "name": "汉中郡阳平关横山险寨",
@@ -32282,7 +32282,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0826",
-            "battleName": "阳平关曹操平定张鲁取汉中之战",
+            "battleName": "阳平关之战",
             "battleYear": 215,
             "battleType": "siege",
             "role": "attacker",
@@ -32347,7 +32347,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36C",
         "year": 215,
         "season": 2,
-        "title": "合肥逍遥津张辽先登冲阵威震江东战",
+        "title": "逍遥津之战",
         "kind": "battle",
         "place": {
             "name": "庐江合肥城外与肥水逍遥津",
@@ -32374,7 +32374,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "lu_zhangliao",
             "battleId": "chron:evt_0827",
-            "battleName": "合肥逍遥津张辽先登冲阵威震江东战",
+            "battleName": "逍遥津之战",
             "battleYear": 215,
             "battleType": "field",
             "role": "defender",
@@ -32399,7 +32399,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36C",
         "year": 219,
         "season": 0,
-        "title": "定军山法正献策黄忠斩夏侯渊夺汉中战",
+        "title": "定军山之战",
         "kind": "battle",
         "place": {
             "name": "汉中郡沔阳南定军山",
@@ -32426,7 +32426,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shu_liubei",
             "battleId": "chron:evt_0831",
-            "battleName": "定军山法正献策黄忠斩夏侯渊夺汉中战",
+            "battleName": "定军山之战",
             "battleYear": 219,
             "battleType": "siege",
             "role": "attacker",
@@ -32534,7 +32534,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "36C",
         "year": 220,
         "season": 2,
-        "title": "上庸孟达申耽合魏夏侯尚袭逐刘封之战",
+        "title": "上庸之战",
         "kind": "battle",
         "place": {
             "name": "汉中东境房陵与上庸城",
@@ -32561,7 +32561,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "caowei_gen_254",
             "battleId": "chron:evt_0834",
-            "battleName": "上庸孟达申耽合魏夏侯尚袭逐刘封之战",
+            "battleName": "上庸之战",
             "battleYear": 220,
             "battleType": "siege",
             "role": "attacker",
@@ -32608,7 +32608,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37A",
         "year": 222,
         "season": 1,
-        "title": "夷陵猇亭陆逊火烧连营大破蜀汉决战",
+        "title": "夷陵之战",
         "kind": "battle",
         "place": {
             "name": "宜都夷陵至猇亭绵延山谷",
@@ -32635,7 +32635,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yidou_luxun",
             "battleId": "chron:evt_0836",
-            "battleName": "夷陵猇亭陆逊火烧连营大破蜀汉决战",
+            "battleName": "夷陵之战",
             "battleYear": 222,
             "battleType": "field",
             "role": "attacker",
@@ -32665,7 +32665,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37A",
         "year": 223,
         "season": 0,
-        "title": "江陵濡须洞口孙吴三线抗魏保卫战",
+        "title": "江陵围城战",
         "kind": "battle",
         "place": {
             "name": "南郡江陵中洲与濡须口洞口",
@@ -32692,7 +32692,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "caoren",
             "battleId": "chron:evt_0837",
-            "battleName": "江陵濡须洞口孙吴三线抗魏保卫战",
+            "battleName": "江陵围城战",
             "battleYear": 223,
             "battleType": "siege",
             "role": "attacker",
@@ -32754,7 +32754,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37A",
         "year": 225,
         "season": 1,
-        "title": "滇池盘江诸葛亮平定南中收服孟获战",
+        "title": "滇池之战",
         "kind": "battle",
         "place": {
             "name": "越嶲卑水至益州滇池盘江",
@@ -32782,7 +32782,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "huizhou_zhugeliang",
             "battleId": "chron:evt_0839",
-            "battleName": "滇池盘江诸葛亮平定南中收服孟获战",
+            "battleName": "滇池之战",
             "battleYear": 225,
             "battleType": "field",
             "role": "attacker",
@@ -32887,7 +32887,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37A",
         "year": 226,
         "season": 2,
-        "title": "襄阳石阳孙权乘曹丕驾崩北攻失利战",
+        "title": "石阳之战",
         "kind": "battle",
         "place": {
             "name": "江夏石阳城与襄阳外围",
@@ -32914,7 +32914,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "sima_d_simayi",
             "battleId": "chron:evt_0840",
-            "battleName": "襄阳石阳孙权乘曹丕驾崩北攻失利战",
+            "battleName": "石阳之战",
             "battleYear": 226,
             "battleType": "field",
             "role": "defender",
@@ -32975,7 +32975,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37A",
         "year": 228,
         "season": 0,
-        "title": "新城司马懿倍道奇袭连日擒斩孟达战",
+        "title": "新城之战",
         "kind": "battle",
         "place": {
             "name": "上庸新城郡治房陵西城",
@@ -33002,7 +33002,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "sima_d_simayi",
             "battleId": "chron:evt_0841",
-            "battleName": "新城司马懿倍道奇袭连日擒斩孟达战",
+            "battleName": "新城之战",
             "battleYear": 228,
             "battleType": "siege",
             "role": "attacker",
@@ -33136,7 +33136,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37A",
         "year": 228,
         "season": 2,
-        "title": "石亭周鲂诈降陆逊设伏大破曹休战",
+        "title": "石亭之战",
         "kind": "battle",
         "place": {
             "name": "庐江郡皖城北石亭夹道",
@@ -33163,7 +33163,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yidou_luxun",
             "battleId": "chron:evt_0843",
-            "battleName": "石亭周鲂诈降陆逊设伏大破曹休战",
+            "battleName": "石亭之战",
             "battleYear": 228,
             "battleType": "field",
             "role": "attacker",
@@ -33230,7 +33230,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37A",
         "year": 229,
         "season": 0,
-        "title": "武都阴平陈式诸葛亮拔二郡逼走郭淮战",
+        "title": "武都之战",
         "kind": "battle",
         "place": {
             "name": "武都郡沮水至建威山原",
@@ -33257,7 +33257,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "huizhou_zhugeliang",
             "battleId": "chron:evt_0844",
-            "battleName": "武都阴平陈式诸葛亮拔二郡逼走郭淮战",
+            "battleName": "武都之战",
             "battleYear": 229,
             "battleType": "siege",
             "role": "attacker",
@@ -33308,7 +33308,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37A",
         "year": 230,
         "season": 2,
-        "title": "阳溪魏延吴壹西入羌中大破费曜郭淮战",
+        "title": "阳溪之战",
         "kind": "battle",
         "place": {
             "name": "陇西南安阳溪河谷",
@@ -33335,7 +33335,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shu_gen_273",
             "battleId": "chron:evt_0845",
-            "battleName": "阳溪魏延吴壹西入羌中大破费曜郭淮战",
+            "battleName": "阳溪之战",
             "battleYear": 230,
             "battleType": "field",
             "role": "attacker",
@@ -33393,7 +33393,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37A",
         "year": 231,
         "season": 1,
-        "title": "卤城大破司马懿与木门道射杀张郃之战",
+        "title": "卤城之战",
         "kind": "battle",
         "place": {
             "name": "天水卤城麦田与木门道狭谷",
@@ -33420,7 +33420,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "huizhou_zhugeliang",
             "battleId": "chron:evt_0846",
-            "battleName": "卤城大破司马懿与木门道射杀张郃之战",
+            "battleName": "卤城之战",
             "battleYear": 231,
             "battleType": "siege",
             "role": "attacker",
@@ -33485,7 +33485,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37A",
         "year": 233,
         "season": 2,
-        "title": "马城田豫设伏诱破鲜卑轲比能之战",
+        "title": "马城之战",
         "kind": "battle",
         "place": {
             "name": "代郡马城至雁门平城塞",
@@ -33512,7 +33512,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "guzhu_tianyu",
             "battleId": "chron:evt_0848",
-            "battleName": "马城田豫设伏诱破鲜卑轲比能之战",
+            "battleName": "马城之战",
             "battleYear": 233,
             "battleType": "siege",
             "role": "defender",
@@ -33539,7 +33539,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37B",
         "year": 237,
         "season": 2,
-        "title": "肥水毌丘俭退走辽东公孙渊自立燕王之战",
+        "title": "辽隧之战",
         "kind": "battle",
         "place": {
             "name": "辽东郡辽隧辽水西岸",
@@ -33566,7 +33566,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "caowei_gen_18",
             "battleId": "chron:evt_0850",
-            "battleName": "肥水毌丘俭退走辽东公孙渊自立燕王之战",
+            "battleName": "辽隧之战",
             "battleYear": 237,
             "battleType": "field",
             "role": "defender",
@@ -33638,7 +33638,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37B",
         "year": 238,
         "season": 2,
-        "title": "辽隧襄平司马懿声东击西灭亡公孙渊战",
+        "title": "襄平之战",
         "kind": "battle",
         "place": {
             "name": "辽东辽隧至都城襄平",
@@ -33666,7 +33666,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "sima_d_simayi",
             "battleId": "chron:evt_0852",
-            "battleName": "辽隧襄平司马懿声东击西灭亡公孙渊战",
+            "battleName": "襄平之战",
             "battleYear": 238,
             "battleType": "siege",
             "role": "attacker",
@@ -33900,7 +33900,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37B",
         "year": 241,
         "season": 1,
-        "title": "芍陂樊城孙吴四路北伐司马懿王凌反击战",
+        "title": "芍陂之战",
         "kind": "battle",
         "place": {
             "name": "荆北樊城汉水北岸与淮南芍陂",
@@ -33931,7 +33931,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "sima_d_simayi",
             "battleId": "chron:evt_0855",
-            "battleName": "芍陂樊城孙吴四路北伐司马懿王凌反击战",
+            "battleName": "芍陂之战",
             "battleYear": 241,
             "battleType": "field",
             "role": "defender",
@@ -33981,7 +33981,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37B",
         "year": 242,
         "season": 2,
-        "title": "高句丽东川王寇西安平引爆幽州战端",
+        "title": "西安平之战",
         "kind": "battle",
         "place": {
             "name": "辽东郡鸭绿江口西安平城",
@@ -34008,7 +34008,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gaogouli_gen_284",
             "battleId": "chron:evt_0856",
-            "battleName": "高句丽东川王寇西安平引爆幽州战端",
+            "battleName": "西安平之战",
             "battleYear": 242,
             "battleType": "siege",
             "role": "attacker",
@@ -34053,7 +34053,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "38",
         "year": 243,
         "season": 1,
-        "title": "雷萨伊纳罗马泰姆西修斯大破萨珊沙普尔战",
+        "title": "雷萨伊纳战役",
         "kind": "battle",
         "place": {
             "name": "美索不达米亚哈布尔河源雷萨伊纳",
@@ -34084,7 +34084,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "aba_shapuer",
             "battleId": "chron:evt_0857",
-            "battleName": "雷萨伊纳罗马泰姆西修斯大破萨珊沙普尔战",
+            "battleName": "雷萨伊纳战役",
             "battleYear": 243,
             "battleType": "field",
             "role": "defender",
@@ -34206,7 +34206,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37B",
         "year": 244,
         "season": 2,
-        "title": "沸流水梁口毌丘俭破阵覆高句丽主力战",
+        "title": "沸流水之战",
         "kind": "battle",
         "place": {
             "name": "浑江沸流水至鸭绿江梁口",
@@ -34234,7 +34234,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "caowei_gen_18",
             "battleId": "chron:evt_0859",
-            "battleName": "沸流水梁口毌丘俭破阵覆高句丽主力战",
+            "battleName": "沸流水之战",
             "battleYear": 244,
             "battleType": "field",
             "role": "attacker",
@@ -34286,7 +34286,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37B",
         "year": 245,
         "season": 1,
-        "title": "丸都山城攻陷刻石纪功与王颀追至肃慎战",
+        "title": "丸都山城之战",
         "kind": "battle",
         "place": {
             "name": "高句丽王都丸都山城至沃沮东海",
@@ -34313,7 +34313,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "caowei_gen_18",
             "battleId": "chron:evt_0860",
-            "battleName": "丸都山城攻陷刻石纪功与王颀追至肃慎战",
+            "battleName": "丸都山城之战",
             "battleYear": 245,
             "battleType": "siege",
             "role": "attacker",
@@ -34344,7 +34344,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37B",
         "year": 247,
         "season": 0,
-        "title": "陇西洮西姜维越境破郭淮夏侯霸接应治无戴战",
+        "title": "洮西之战",
         "kind": "battle",
         "place": {
             "name": "陇西郡枹罕与洮西为翅",
@@ -34372,7 +34372,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "caowei_gen_272",
             "battleId": "chron:evt_0861",
-            "battleName": "陇西洮西姜维越境破郭淮夏侯霸接应治无戴战",
+            "battleName": "洮西之战",
             "battleYear": 247,
             "battleType": "field",
             "role": "defender",
@@ -34446,7 +34446,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "37B",
         "year": 249,
         "season": 2,
-        "title": "曲城与牛头山之战",
+        "title": "曲城之战",
         "kind": "battle",
         "place": {
             "name": "陇西郡洮水曲城与牛头山",
@@ -34473,7 +34473,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "wudu_dengai",
             "battleId": "chron:evt_0863",
-            "battleName": "曲城与牛头山之战",
+            "battleName": "曲城之战",
             "battleYear": 249,
             "battleType": "siege",
             "role": "attacker",
@@ -34511,7 +34511,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "38",
         "year": 260,
         "season": 1,
-        "title": "埃德萨萨珊沙普尔合围生俘罗马皇帝瓦勒良战",
+        "title": "埃德萨战役",
         "kind": "battle",
         "place": {
             "name": "奥斯若恩卡莱与埃德萨之间荒原",
@@ -34541,7 +34541,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "aba_shapuer",
             "battleId": "chron:evt_0875",
-            "battleName": "埃德萨萨珊沙普尔合围生俘罗马皇帝瓦勒良战",
+            "battleName": "埃德萨战役",
             "battleYear": 260,
             "battleType": "field",
             "role": "attacker",
@@ -34571,7 +34571,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "38",
         "year": 261,
         "season": 2,
-        "title": "幼发拉底渡口帕尔米拉奥登纳图斯奇袭沙普尔战",
+        "title": "幼发拉底河战役",
         "kind": "battle",
         "place": {
             "name": "幼发拉底河中游渡津",
@@ -34598,7 +34598,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "aba_shapuer",
             "battleId": "chron:evt_0876",
-            "battleName": "幼发拉底渡口帕尔米拉奥登纳图斯奇袭沙普尔战",
+            "battleName": "幼发拉底河战役",
             "battleYear": 261,
             "battleType": "field",
             "role": "defender",
@@ -34630,7 +34630,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "39A",
         "year": 267,
         "season": 2,
-        "title": "雅典赫卢利跨海破城与德克西普斯山地反击战",
+        "title": "雅典战役",
         "kind": "battle",
         "place": {
             "name": "希腊名城雅典卫城与阿提卡北山",
@@ -34657,7 +34657,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_298",
             "battleId": "chron:evt_0881",
-            "battleName": "雅典赫卢利跨海破城与德克西普斯山地反击战",
+            "battleName": "雅典战役",
             "battleYear": 267,
             "battleType": "siege",
             "role": "defender",
@@ -34743,7 +34743,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "39A",
         "year": 269,
         "season": 1,
-        "title": "奈苏斯决战克劳狄二世与奥勒良粉碎哥特大军战",
+        "title": "奈苏斯战役",
         "kind": "battle",
         "place": {
             "name": "上莫伊西亚摩拉瓦河谷奈苏斯",
@@ -34771,7 +34771,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe3_79",
             "battleId": "chron:evt_0883",
-            "battleName": "奈苏斯决战克劳狄二世与奥勒良粉碎哥特大军战",
+            "battleName": "奈苏斯战役",
             "battleYear": 269,
             "battleType": "field",
             "role": "attacker",
@@ -34861,7 +34861,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "40A",
         "year": 270,
         "season": 1,
-        "title": "万斛堆鲜卑秃发树机能击斩秦州刺史胡烈战",
+        "title": "万斛堆之战",
         "kind": "battle",
         "place": {
             "name": "高平川北万斛堆沙梁",
@@ -34892,7 +34892,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "dongjin_gen_308",
             "battleId": "chron:evt_0884",
-            "battleName": "万斛堆鲜卑秃发树机能击斩秦州刺史胡烈战",
+            "battleName": "万斛堆之战",
             "battleYear": 270,
             "battleType": "field",
             "role": "defender",
@@ -34942,7 +34942,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "39A",
         "year": 271,
         "season": 0,
-        "title": "法诺与帕维亚会战",
+        "title": "法诺战役",
         "kind": "battle",
         "place": {
             "name": "意大利梅陶罗河法诺至帕维亚原野",
@@ -34974,7 +34974,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe3_79",
             "battleId": "chron:evt_0885",
-            "battleName": "法诺与帕维亚会战",
+            "battleName": "法诺战役",
             "battleYear": 271,
             "battleType": "field",
             "role": "attacker",
@@ -35071,7 +35071,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "39B",
         "year": 272,
         "season": 1,
-        "title": "伊苏斯与埃梅萨奥勒良大破帕尔米拉擒女王泽诺比娅战",
+        "title": "埃梅萨战役",
         "kind": "battle",
         "place": {
             "name": "安条克伊姆迈至埃梅萨原野",
@@ -35101,7 +35101,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe3_79",
             "battleId": "chron:evt_0886",
-            "battleName": "伊苏斯与埃梅萨奥勒良大破帕尔米拉擒女王泽诺比娅战",
+            "battleName": "埃梅萨战役",
             "battleYear": 272,
             "battleType": "field",
             "role": "attacker",
@@ -35281,7 +35281,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "39B",
         "year": 273,
         "season": 1,
-        "title": "帕尔米拉复叛平毁与亚历山大港菲尔穆斯平叛战",
+        "title": "帕尔米拉战役",
         "kind": "battle",
         "place": {
             "name": "叙利亚绿洲帕尔米拉至埃及亚历山大港",
@@ -35309,7 +35309,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe3_79",
             "battleId": "chron:evt_0888",
-            "battleName": "帕尔米拉复叛平毁与亚历山大港菲尔穆斯平叛战",
+            "battleName": "帕尔米拉战役",
             "battleYear": 273,
             "battleType": "siege",
             "role": "attacker",
@@ -35402,7 +35402,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "39C",
         "year": 274,
         "season": 0,
-        "title": "沙隆决战奥勒良收复高卢帝国重归罗马大一统战",
+        "title": "沙隆战役",
         "kind": "battle",
         "place": {
             "name": "高卢马恩河畔沙隆原野",
@@ -35432,7 +35432,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe3_79",
             "battleId": "chron:evt_0889",
-            "battleName": "沙隆决战奥勒良收复高卢帝国重归罗马大一统战",
+            "battleName": "沙隆战役",
             "battleYear": 274,
             "battleType": "field",
             "role": "attacker",
@@ -35607,7 +35607,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "40A",
         "year": 275,
         "season": 2,
-        "title": "金城武威西晋司马骏讨破树机能斩大批战",
+        "title": "金城之战",
         "kind": "battle",
         "place": {
             "name": "金城与武威塞外草滩",
@@ -35639,7 +35639,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "dongjin_gen_310",
             "battleId": "chron:evt_0890",
-            "battleName": "金城武威西晋司马骏讨破树机能斩大批战",
+            "battleName": "金城之战",
             "battleYear": 275,
             "battleType": "field",
             "role": "attacker",
@@ -35717,7 +35717,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "39C",
         "year": 277,
         "season": 2,
-        "title": "高卢莱茵防线普罗布斯横扫法兰克与阿勒曼尼收复名城战",
+        "title": "摩泽尔河战役",
         "kind": "battle",
         "place": {
             "name": "高卢摩泽尔河与内卡河谷",
@@ -35749,7 +35749,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_304",
             "battleId": "chron:evt_0891",
-            "battleName": "高卢莱茵防线普罗布斯横扫法兰克与阿勒曼尼收复名城战",
+            "battleName": "摩泽尔河战役",
             "battleYear": 277,
             "battleType": "field",
             "role": "attacker",
@@ -35806,7 +35806,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "39C",
         "year": 278,
         "season": 1,
-        "title": "雷蒂亚莱希河普罗布斯破勃艮第汪达尔生擒伊吉卢斯战",
+        "title": "莱希河战役",
         "kind": "battle",
         "place": {
             "name": "雷蒂亚行省莱希河两岸",
@@ -35833,7 +35833,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "luoma_diguo_gen_304",
             "battleId": "chron:evt_0892",
-            "battleName": "雷蒂亚莱希河普罗布斯破勃艮第汪达尔生擒伊吉卢斯战",
+            "battleName": "莱希河战役",
             "battleYear": 278,
             "battleType": "field",
             "role": "attacker",
@@ -36033,7 +36033,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "40A",
         "year": 280,
         "season": 0,
-        "title": "西陵江陵建业杜预王濬熔断横江铁锁灭亡孙吴一统战",
+        "title": "西陵之战",
         "kind": "battle",
         "place": {
             "name": "三峡西陵铁锁江面至都城建业",
@@ -36062,7 +36062,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "dongjin_gen_314",
             "battleId": "chron:evt_0894",
-            "battleName": "西陵江陵建业杜预王濬熔断横江铁锁灭亡孙吴一统战",
+            "battleName": "西陵之战",
             "battleYear": 280,
             "battleType": "field",
             "role": "attacker",
@@ -36215,7 +36215,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "40A",
         "year": 297,
         "season": 0,
-        "title": "六陌山周处孤军力斩氐羌至弦绝矢尽殉国战",
+        "title": "六陌山之战",
         "kind": "battle",
         "place": {
             "name": "新平郡东南梁山六陌山谷",
@@ -36242,7 +36242,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "dongjin_gen_321",
             "battleId": "chron:evt_0907",
-            "battleName": "六陌山周处孤军力斩氐羌至弦绝矢尽殉国战",
+            "battleName": "六陌山之战",
             "battleYear": 297,
             "battleType": "field",
             "role": "defender",
@@ -36753,7 +36753,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "40B",
         "year": 307,
         "season": 1,
-        "title": "邺城汲桑石勒袭破战",
+        "title": "魏郡邺城之战",
         "kind": "battle",
         "place": {
             "name": "司州魏郡邺城",
@@ -36780,7 +36780,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cai_lishuo",
             "battleId": "chron:evt_0920",
-            "battleName": "邺城汲桑石勒袭破战",
+            "battleName": "魏郡邺城之战",
             "battleYear": 307,
             "battleType": "siege",
             "role": "attacker",
@@ -36838,7 +36838,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "40B",
         "year": 310,
         "season": 3,
-        "title": "河内怀城攻坚战",
+        "title": "怀城之战",
         "kind": "battle",
         "place": {
             "name": "司州河内怀城",
@@ -36865,7 +36865,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "cai_lishuo",
             "battleId": "chron:evt_0923",
-            "battleName": "河内怀城攻坚战",
+            "battleName": "怀城之战",
             "battleYear": 310,
             "battleType": "siege",
             "role": "attacker",
@@ -37002,7 +37002,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "40B",
         "year": 311,
         "season": 1,
-        "title": "洛阳永嘉陷落之战",
+        "title": "洛阳之战",
         "kind": "battle",
         "place": {
             "name": "司州河南洛阳",
@@ -37029,7 +37029,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "han_zhao_liuyao",
             "battleId": "chron:evt_0925",
-            "battleName": "洛阳永嘉陷落之战",
+            "battleName": "洛阳之战",
             "battleYear": 311,
             "battleType": "siege",
             "role": "attacker",
@@ -37743,7 +37743,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "40C",
         "year": 326,
         "season": 3,
-        "title": "寿春逡遒攻防战",
+        "title": "寿春之战",
         "kind": "battle",
         "place": {
             "name": "扬州淮南寿春",
@@ -37770,7 +37770,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "hou_zhao_gen_341",
             "battleId": "chron:evt_0940",
-            "battleName": "寿春逡遒攻防战",
+            "battleName": "寿春之战",
             "battleYear": 326,
             "battleType": "siege",
             "role": "attacker",
@@ -38899,7 +38899,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "42A",
         "year": 360,
         "season": 1,
-        "title": "辛加拉攻陷战",
+        "title": "辛加拉围城战",
         "kind": "battle",
         "place": {
             "name": "美索不达米亚辛加拉要塞",
@@ -38926,7 +38926,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe_cb_sashan_2",
             "battleId": "chron:evt_0975",
-            "battleName": "辛加拉攻陷战",
+            "battleName": "辛加拉围城战",
             "battleYear": 360,
             "battleType": "siege",
             "role": "attacker",
@@ -39631,7 +39631,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "42C",
         "year": 379,
         "season": 0,
-        "title": "襄阳前秦攻拔战",
+        "title": "襄阳之战",
         "kind": "battle",
         "place": {
             "name": "荆州襄阳城",
@@ -39662,7 +39662,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe_cb_fushi_2",
             "battleId": "chron:evt_0994",
-            "battleName": "襄阳前秦攻拔战",
+            "battleName": "襄阳之战",
             "battleYear": 379,
             "battleType": "siege",
             "role": "attacker",
@@ -39896,7 +39896,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "42C",
         "year": 384,
         "season": 0,
-        "title": "邺城慕容垂复燕围攻战",
+        "title": "邺城围城战",
         "kind": "battle",
         "place": {
             "name": "冀州魏郡邺城",
@@ -39923,7 +39923,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "dingzhou_d_murongchui",
             "battleId": "chron:evt_0999",
-            "battleName": "邺城慕容垂复燕围攻战",
+            "battleName": "邺城围城战",
             "battleYear": 384,
             "battleType": "siege",
             "role": "attacker",
@@ -39965,7 +39965,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "42C",
         "year": 385,
         "season": 1,
-        "title": "长安西燕慕容冲攻陷战",
+        "title": "长安围城战",
         "kind": "battle",
         "place": {
             "name": "雍州京兆长安",
@@ -39992,7 +39992,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "murong_gen_360",
             "battleId": "chron:evt_1000",
-            "battleName": "长安西燕慕容冲攻陷战",
+            "battleName": "长安围城战",
             "battleYear": 385,
             "battleType": "siege",
             "role": "attacker",
@@ -40711,7 +40711,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "44",
         "year": 399,
         "season": 3,
-        "title": "会稽孙恩跨海起兵战",
+        "title": "会稽之战",
         "kind": "battle",
         "place": {
             "name": "扬州会稽山阴",
@@ -40738,7 +40738,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "sunen_jun_gen_366",
             "battleId": "chron:evt_1014",
-            "battleName": "会稽孙恩跨海起兵战",
+            "battleName": "会稽之战",
             "battleYear": 399,
             "battleType": "siege",
             "role": "attacker",
@@ -41142,7 +41142,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "44",
         "year": 411,
         "season": 0,
-        "title": "左里平卢循水战",
+        "title": "左里之战",
         "kind": "battle",
         "place": {
             "name": "江州寻阳彭蠡湖口左里",
@@ -41170,7 +41170,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "wang_d_liuyu",
             "battleId": "chron:evt_1027",
-            "battleName": "左里平卢循水战",
+            "battleName": "左里之战",
             "battleYear": 411,
             "battleType": "field",
             "role": "attacker",
@@ -41638,7 +41638,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "44",
         "year": 416,
         "season": 3,
-        "title": "洛阳檀道济北伐克复战",
+        "title": "金墉城之战",
         "kind": "battle",
         "place": {
             "name": "司州河南洛阳金墉城",
@@ -41665,7 +41665,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "jinling_tandaoji",
             "battleId": "chron:evt_1032",
-            "battleName": "洛阳檀道济北伐克复战",
+            "battleName": "金墉城之战",
             "battleYear": 416,
             "battleType": "siege",
             "role": "attacker",
@@ -41894,7 +41894,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "44",
         "year": 422,
         "season": 3,
-        "title": "滑台北魏南侵攻拔战",
+        "title": "滑台之战",
         "kind": "battle",
         "place": {
             "name": "兖州东郡滑台",
@@ -41921,7 +41921,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "liusong_gen_377",
             "battleId": "chron:evt_1038",
-            "battleName": "滑台北魏南侵攻拔战",
+            "battleName": "滑台之战",
             "battleYear": 422,
             "battleType": "siege",
             "role": "defender",
@@ -41948,7 +41948,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "44",
         "year": 423,
         "season": 1,
-        "title": "虎牢毛德祖孤城浴血战",
+        "title": "虎牢之战",
         "kind": "battle",
         "place": {
             "name": "司州荥阳虎牢关城",
@@ -41975,7 +41975,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "liusong_gen_378",
             "battleId": "chron:evt_1039",
-            "battleName": "虎牢毛德祖孤城浴血战",
+            "battleName": "虎牢之战",
             "battleYear": 423,
             "battleType": "siege",
             "role": "defender",
@@ -42002,7 +42002,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "45",
         "year": 424,
         "season": 2,
-        "title": "云中拓跋焘突围破柔然战",
+        "title": "盛乐之战",
         "kind": "battle",
         "place": {
             "name": "代北云中盛乐原野",
@@ -42029,7 +42029,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tuoba_gen_22",
             "battleId": "chron:evt_1040",
-            "battleName": "云中拓跋焘突围破柔然战",
+            "battleName": "盛乐之战",
             "battleYear": 424,
             "battleType": "field",
             "role": "defender",
@@ -42065,7 +42065,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "45",
         "year": 427,
         "season": 1,
-        "title": "统万城奇袭攻克战",
+        "title": "统万城之战",
         "kind": "battle",
         "place": {
             "name": "朔方奢延水北统万城",
@@ -42092,7 +42092,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tuoba_gen_22",
             "battleId": "chron:evt_1043",
-            "battleName": "统万城奇袭攻克战",
+            "battleName": "统万城之战",
             "battleYear": 427,
             "battleType": "siege",
             "role": "attacker",
@@ -42346,7 +42346,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "45",
         "year": 430,
         "season": 3,
-        "title": "洛阳虎牢元嘉首次北伐战",
+        "title": "洛阳金墉城之战",
         "kind": "battle",
         "place": {
             "name": "司州洛阳金墉城与虎牢",
@@ -42374,7 +42374,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tuoba_gen_380",
             "battleId": "chron:evt_1046",
-            "battleName": "洛阳虎牢元嘉首次北伐战",
+            "battleName": "洛阳金墉城之战",
             "battleYear": 430,
             "battleType": "siege",
             "role": "attacker",
@@ -42634,7 +42634,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "45",
         "year": 439,
         "season": 2,
-        "title": "姑臧灭北凉统一北方战",
+        "title": "姑臧之战",
         "kind": "battle",
         "place": {
             "name": "凉州武威姑臧城",
@@ -42662,7 +42662,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tuoba_gen_22",
             "battleId": "chron:evt_1055",
-            "battleName": "姑臧灭北凉统一北方战",
+            "battleName": "姑臧之战",
             "battleYear": 439,
             "battleType": "siege",
             "role": "attacker",
@@ -42786,7 +42786,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "45",
         "year": 441,
         "season": 3,
-        "title": "酒泉北魏讨克沮渠天周战",
+        "title": "酒泉之战",
         "kind": "battle",
         "place": {
             "name": "凉州酒泉城",
@@ -42813,7 +42813,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tuoba_gen_386",
             "battleId": "chron:evt_1058",
-            "battleName": "酒泉北魏讨克沮渠天周战",
+            "battleName": "酒泉之战",
             "battleYear": 441,
             "battleType": "siege",
             "role": "attacker",
@@ -42876,7 +42876,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "46",
         "year": 443,
         "season": 1,
-        "title": "奈苏斯攻陷战",
+        "title": "奈苏斯围城战",
         "kind": "battle",
         "place": {
             "name": "达契亚地中海行省奈苏斯",
@@ -42907,7 +42907,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xiongren_atila",
             "battleId": "chron:evt_1060",
-            "battleName": "奈苏斯攻陷战",
+            "battleName": "奈苏斯围城战",
             "battleYear": 443,
             "battleType": "siege",
             "role": "attacker",
@@ -42958,7 +42958,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "45",
         "year": 445,
         "season": 3,
-        "title": "杏城盖吴起事破魏军战",
+        "title": "杏城之战",
         "kind": "battle",
         "place": {
             "name": "雍州北地杏城",
@@ -42989,7 +42989,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tuoba_gen_389",
             "battleId": "chron:evt_1062",
-            "battleName": "杏城盖吴起事破魏军战",
+            "battleName": "杏城之战",
             "battleYear": 445,
             "battleType": "field",
             "role": "defender",
@@ -43177,7 +43177,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "45",
         "year": 449,
         "season": 2,
-        "title": "涿邪山拓跋焘再破柔然战",
+        "title": "涿邪山之战",
         "kind": "battle",
         "place": {
             "name": "漠北地弗池至涿邪山",
@@ -43209,7 +43209,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tuoba_gen_22",
             "battleId": "chron:evt_1066",
-            "battleName": "涿邪山拓跋焘再破柔然战",
+            "battleName": "涿邪山之战",
             "battleYear": 449,
             "battleType": "field",
             "role": "attacker",
@@ -43286,7 +43286,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "45",
         "year": 450,
         "season": 3,
-        "title": "滑台瓜步元嘉二次北伐战",
+        "title": "滑台围城战",
         "kind": "battle",
         "place": {
             "name": "兖州滑台至南兖州长江北岸瓜步",
@@ -43315,7 +43315,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tuoba_gen_22",
             "battleId": "chron:evt_1067",
-            "battleName": "滑台瓜步元嘉二次北伐战",
+            "battleName": "滑台围城战",
             "battleYear": 450,
             "battleType": "siege",
             "role": "attacker",
@@ -43585,7 +43585,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "46",
         "year": 452,
         "season": 1,
-        "title": "阿奎莱亚攻陷战",
+        "title": "阿奎莱亚围城战",
         "kind": "battle",
         "place": {
             "name": "北意大利威尼托首府阿奎莱亚",
@@ -43613,7 +43613,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xiongren_atila",
             "battleId": "chron:evt_1071",
-            "battleName": "阿奎莱亚攻陷战",
+            "battleName": "阿奎莱亚围城战",
             "battleYear": 452,
             "battleType": "siege",
             "role": "attacker",
@@ -43747,7 +43747,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "46",
         "year": 458,
         "season": 3,
-        "title": "阿尔勒解围战",
+        "title": "阿尔勒战役",
         "kind": "battle",
         "place": {
             "name": "高卢南部阿尔勒城郊",
@@ -43775,7 +43775,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "mayuelian",
             "battleId": "chron:evt_1076",
-            "battleName": "阿尔勒解围战",
+            "battleName": "阿尔勒战役",
             "battleYear": 458,
             "battleType": "field",
             "role": "attacker",
@@ -43854,7 +43854,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "46",
         "year": 461,
         "season": 1,
-        "title": "托尔托纳截击废弑战",
+        "title": "托尔托纳战役",
         "kind": "battle",
         "place": {
             "name": "北意大利托尔托纳河谷",
@@ -43881,7 +43881,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "mayuelian",
             "battleId": "chron:evt_1079",
-            "battleName": "托尔托纳截击废弑战",
+            "battleName": "托尔托纳战役",
             "battleYear": 461,
             "battleType": "field",
             "role": "defender",
@@ -44001,7 +44001,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "46",
         "year": 464,
         "season": 3,
-        "title": "贝尔加莫讨平阿兰之战",
+        "title": "贝尔加莫战役",
         "kind": "battle",
         "place": {
             "name": "北意大利贝尔加莫山麓",
@@ -44028,7 +44028,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "alans_gen_401",
             "battleId": "chron:evt_1082",
-            "battleName": "贝尔加莫讨平阿兰之战",
+            "battleName": "贝尔加莫战役",
             "battleYear": 464,
             "battleType": "field",
             "role": "attacker",
@@ -44073,7 +44073,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "47A",
         "year": 484,
         "season": 1,
-        "title": "赫拉特陷马长壕决战",
+        "title": "赫拉特战役",
         "kind": "battle",
         "place": {
             "name": "呼罗珊东疆赫拉特荒原",
@@ -44102,7 +44102,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "sashan_beilusi",
             "battleId": "chron:evt_1103",
-            "battleName": "赫拉特陷马长壕决战",
+            "battleName": "赫拉特战役",
             "battleYear": 484,
             "battleType": "field",
             "role": "attacker",
@@ -44296,7 +44296,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "48",
         "year": 504,
         "season": 2,
-        "title": "义阳三关合围攻拔战",
+        "title": "义阳三关之战",
         "kind": "battle",
         "place": {
             "name": "大别山西端义阳三关与义阳城",
@@ -44326,7 +44326,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "nan_liang_gen_402",
             "battleId": "chron:evt_1123",
-            "battleName": "义阳三关合围攻拔战",
+            "battleName": "义阳三关之战",
             "battleYear": 504,
             "battleType": "siege",
             "role": "defender",
@@ -44353,7 +44353,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "48",
         "year": 507,
         "season": 0,
-        "title": "钟离邵阳洲火攻大捷",
+        "title": "钟离之战",
         "kind": "battle",
         "place": {
             "name": "淮水邵阳洲与钟离城下",
@@ -44380,7 +44380,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "hao_d_weirui",
             "battleId": "chron:evt_1125",
-            "battleName": "钟离邵阳洲火攻大捷",
+            "battleName": "钟离之战",
             "battleYear": 507,
             "battleType": "field",
             "role": "defender",
@@ -44430,7 +44430,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "48",
         "year": 509,
         "season": 3,
-        "title": "悬瓠白早生平叛夺城战",
+        "title": "悬瓠之战",
         "kind": "battle",
         "place": {
             "name": "汝水之滨豫州治所悬瓠城",
@@ -44457,7 +44457,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "nan_liang_gen_404",
             "battleId": "chron:evt_1128",
-            "battleName": "悬瓠白早生平叛夺城战",
+            "battleName": "悬瓠之战",
             "battleYear": 509,
             "battleType": "siege",
             "role": "defender",
@@ -44484,7 +44484,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "48",
         "year": 511,
         "season": 3,
-        "title": "朐山风雪反击夺城战",
+        "title": "朐山之战",
         "kind": "battle",
         "place": {
             "name": "黄海之滨青冀治所朐山城",
@@ -44511,7 +44511,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "nan_liang_gen_405",
             "battleId": "chron:evt_1130",
-            "battleName": "朐山风雪反击夺城战",
+            "battleName": "朐山之战",
             "battleYear": 511,
             "battleType": "siege",
             "role": "attacker",
@@ -44542,7 +44542,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "48",
         "year": 516,
         "season": 0,
-        "title": "硖石攻拔与淮堰水防战",
+        "title": "硖石之战",
         "kind": "battle",
         "place": {
             "name": "寿阳西北淮水咽喉硖石城",
@@ -44569,7 +44569,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "nan_liang_gen_408",
             "battleId": "chron:evt_1135",
-            "battleName": "硖石攻拔与淮堰水防战",
+            "battleName": "硖石之战",
             "battleYear": 516,
             "battleType": "siege",
             "role": "defender",
@@ -44596,7 +44596,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "48",
         "year": 520,
         "season": 2,
-        "title": "怀朔塞外迎复阿那瓌战",
+        "title": "怀朔之战",
         "kind": "battle",
         "place": {
             "name": "怀朔镇北漠南草原",
@@ -44623,7 +44623,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "rouran_anagui",
             "battleId": "chron:evt_1139",
-            "battleName": "怀朔塞外迎复阿那瓌战",
+            "battleName": "怀朔之战",
             "battleYear": 520,
             "battleType": "field",
             "role": "defender",
@@ -44648,7 +44648,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "48",
         "year": 524,
         "season": 2,
-        "title": "白道败绩与武川失陷战",
+        "title": "白道之战",
         "kind": "battle",
         "place": {
             "name": "阴山南口要冲白道原野",
@@ -44675,7 +44675,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "liuzhen_gen_409",
             "battleId": "chron:evt_1143",
-            "battleName": "白道败绩与武川失陷战",
+            "battleName": "白道之战",
             "battleYear": 524,
             "battleType": "field",
             "role": "attacker",
@@ -44705,7 +44705,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "48",
         "year": 525,
         "season": 1,
-        "title": "五原柔然助魏破拔陵战",
+        "title": "五原之战",
         "kind": "battle",
         "place": {
             "name": "黄河河套北岸五原塞下",
@@ -44733,7 +44733,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "rouran_anagui",
             "battleId": "chron:evt_1144",
-            "battleName": "五原柔然助魏破拔陵战",
+            "battleName": "五原之战",
             "battleYear": 525,
             "battleType": "field",
             "role": "attacker",
@@ -44785,7 +44785,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "48",
         "year": 526,
         "season": 2,
-        "title": "博野白牛逻斩章武王战",
+        "title": "博野白牛逻之战",
         "kind": "battle",
         "place": {
             "name": "河北平原博野白牛逻",
@@ -44812,7 +44812,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tuoba_gen_411",
             "battleId": "chron:evt_1145",
-            "battleName": "博野白牛逻斩章武王战",
+            "battleName": "博野白牛逻之战",
             "battleYear": 526,
             "battleType": "field",
             "role": "defender",
@@ -44899,7 +44899,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "48",
         "year": 527,
         "season": 3,
-        "title": "涡阳冒雨连破十三垒战",
+        "title": "涡阳之战",
         "kind": "battle",
         "place": {
             "name": "淮北涡水要塞涡阳城",
@@ -44926,7 +44926,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "zhengzhou_chenqingzhi",
             "battleId": "chron:evt_1146",
-            "battleName": "涡阳冒雨连破十三垒战",
+            "battleName": "涡阳之战",
             "battleYear": 527,
             "battleType": "siege",
             "role": "attacker",
@@ -44984,7 +44984,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "48",
         "year": 528,
         "season": 2,
-        "title": "滏口奇兵破阵擒葛荣战",
+        "title": "滏口之战",
         "kind": "battle",
         "place": {
             "name": "太行东麓邺城西北滏口山隘",
@@ -45011,7 +45011,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "erzhu_erzhurong",
             "battleId": "chron:evt_1147",
-            "battleName": "滏口奇兵破阵擒葛荣战",
+            "battleName": "滏口之战",
             "battleYear": 528,
             "battleType": "field",
             "role": "attacker",
@@ -45070,7 +45070,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "48",
         "year": 529,
         "season": 1,
-        "title": "荥阳拔城与白袍军入洛战",
+        "title": "荥阳之战",
         "kind": "battle",
         "place": {
             "name": "洛阳东翼咽喉荥阳坚城",
@@ -45097,7 +45097,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "zhengzhou_chenqingzhi",
             "battleId": "chron:evt_1148",
-            "battleName": "荥阳拔城与白袍军入洛战",
+            "battleName": "荥阳之战",
             "battleYear": 529,
             "battleType": "siege",
             "role": "attacker",
@@ -45193,7 +45193,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "48",
         "year": 532,
         "season": 0,
-        "title": "韩陵山圆阵破尔朱氏决战",
+        "title": "韩陵之战",
         "kind": "battle",
         "place": {
             "name": "相州邺城东北韩陵山麓",
@@ -45220,7 +45220,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gaoqi_d_gaohuan",
             "battleId": "chron:evt_1151",
-            "battleName": "韩陵山圆阵破尔朱氏决战",
+            "battleName": "韩陵之战",
             "battleYear": 532,
             "battleType": "field",
             "role": "defender",
@@ -45270,7 +45270,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "49",
         "year": 534,
         "season": 1,
-        "title": "水洛城平叛与东西魏分立战",
+        "title": "水洛城之战",
         "kind": "battle",
         "place": {
             "name": "陇山以西略阳水洛城",
@@ -45297,7 +45297,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuwen_yuwentai",
             "battleId": "chron:evt_1153",
-            "battleName": "水洛城平叛与东西魏分立战",
+            "battleName": "水洛城之战",
             "battleYear": 534,
             "battleType": "siege",
             "role": "attacker",
@@ -45342,7 +45342,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "49",
         "year": 537,
         "season": 0,
-        "title": "潼关小关声东击西破窦泰战",
+        "title": "小关之战",
         "kind": "battle",
         "place": {
             "name": "黄河风陵渡与潼关南侧小关",
@@ -45369,7 +45369,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuwen_yuwentai",
             "battleId": "chron:evt_1156",
-            "battleName": "潼关小关声东击西破窦泰战",
+            "battleName": "小关之战",
             "battleYear": 537,
             "battleType": "field",
             "role": "defender",
@@ -45424,7 +45424,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "49",
         "year": 537,
         "season": 3,
-        "title": "沙苑渭曲芦苇伏兵大捷",
+        "title": "沙苑之战",
         "kind": "battle",
         "place": {
             "name": "渭水北岸大荔沙苑芦苇滩",
@@ -45451,7 +45451,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuwen_yuwentai",
             "battleId": "chron:evt_1157",
-            "battleName": "沙苑渭曲芦苇伏兵大捷",
+            "battleName": "沙苑之战",
             "battleYear": 537,
             "battleType": "field",
             "role": "defender",
@@ -45483,7 +45483,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "49",
         "year": 543,
         "season": 0,
-        "title": "邙山铁骑穿阵鏖战",
+        "title": "邙山之战",
         "kind": "battle",
         "place": {
             "name": "洛阳城北邙山高原",
@@ -45510,7 +45510,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuwen_yuwentai",
             "battleId": "chron:evt_1164",
-            "battleName": "邙山铁骑穿阵鏖战",
+            "battleName": "邙山之战",
             "battleYear": 543,
             "battleType": "field",
             "role": "attacker",
@@ -45571,7 +45571,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "49",
         "year": 546,
         "season": 3,
-        "title": "玉壁十术死守挫高欢战",
+        "title": "玉壁之战",
         "kind": "battle",
         "place": {
             "name": "河东汾水曲流咽喉玉壁城",
@@ -45598,7 +45598,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gaoqi_d_gaohuan",
             "battleId": "chron:evt_1167",
-            "battleName": "玉壁十术死守挫高欢战",
+            "battleName": "玉壁之战",
             "battleYear": 546,
             "battleType": "siege",
             "role": "attacker",
@@ -45665,7 +45665,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "49",
         "year": 547,
         "season": 3,
-        "title": "寒山堰破梁俘萧渊明战",
+        "title": "寒山堰之战",
         "kind": "battle",
         "place": {
             "name": "彭城东南泗水寒山堰",
@@ -45692,7 +45692,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gaoqi_d_gen_415",
             "battleId": "chron:evt_1168",
-            "battleName": "寒山堰破梁俘萧渊明战",
+            "battleName": "寒山堰之战",
             "battleYear": 547,
             "battleType": "field",
             "role": "attacker",
@@ -45764,7 +45764,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "49",
         "year": 552,
         "season": 0,
-        "title": "怀荒塞北突厥覆灭柔然战",
+        "title": "怀荒之战",
         "kind": "battle",
         "place": {
             "name": "张家口怀荒镇北漠南草原",
@@ -45794,7 +45794,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tujue_ashinatumen",
             "battleId": "chron:evt_1173",
-            "battleName": "怀荒塞北突厥覆灭柔然战",
+            "battleName": "怀荒之战",
             "battleYear": 552,
             "battleType": "field",
             "role": "attacker",
@@ -45926,7 +45926,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "49",
         "year": 553,
         "season": 2,
-        "title": "成都长围平蜀取益州战",
+        "title": "成都围城战",
         "kind": "battle",
         "place": {
             "name": "川蜀核心重镇益州治所成都",
@@ -45954,7 +45954,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xiangzhou_jun_gen_417",
             "battleId": "chron:evt_1176",
-            "battleName": "成都长围平蜀取益州战",
+            "battleName": "成都围城战",
             "battleYear": 553,
             "battleType": "siege",
             "role": "attacker",
@@ -46050,7 +46050,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "49",
         "year": 554,
         "season": 3,
-        "title": "江陵合围覆灭梁元帝战",
+        "title": "江陵城之战",
         "kind": "battle",
         "place": {
             "name": "荆州大江北岸帝都江陵城",
@@ -46077,7 +46077,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuwen_gen_419",
             "battleId": "chron:evt_1177",
-            "battleName": "江陵合围覆灭梁元帝战",
+            "battleName": "江陵城之战",
             "battleYear": 554,
             "battleType": "siege",
             "role": "attacker",
@@ -46161,7 +46161,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "49",
         "year": 561,
         "season": 3,
-        "title": "宜阳蠢川北周北齐争锋战",
+        "title": "宜阳之战",
         "kind": "battle",
         "place": {
             "name": "河东勋州南翼汾川与宜阳防线",
@@ -46188,7 +46188,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "long2_weixiaokuan",
             "battleId": "chron:evt_1184",
-            "battleName": "宜阳蠢川北周北齐争锋战",
+            "battleName": "宜阳之战",
             "battleYear": 561,
             "battleType": "siege",
             "role": "attacker",
@@ -46242,7 +46242,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "50A",
         "year": 563,
         "season": 2,
-        "title": "布哈拉突厥波斯联灭嚈哒战",
+        "title": "布哈拉战役",
         "kind": "battle",
         "place": {
             "name": "中亚河中绿洲重镇布哈拉原野",
@@ -46271,7 +46271,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "sashan_khosrow",
             "battleId": "chron:evt_1186",
-            "battleName": "布哈拉突厥波斯联灭嚈哒战",
+            "battleName": "布哈拉战役",
             "battleYear": 563,
             "battleType": "field",
             "role": "attacker",
@@ -46334,7 +46334,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "50B",
         "year": 564,
         "season": 3,
-        "title": "洛阳邙山兰陵王与斛律光破周战",
+        "title": "北邙山之战",
         "kind": "battle",
         "place": {
             "name": "东都洛阳金墉城与北邙山",
@@ -46363,7 +46363,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuwen_yuwenxian",
             "battleId": "chron:evt_1187",
-            "battleName": "洛阳邙山兰陵王与斛律光破周战",
+            "battleName": "北邙山之战",
             "battleYear": 564,
             "battleType": "siege",
             "role": "attacker",
@@ -46486,7 +46486,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "50B",
         "year": 571,
         "season": 1,
-        "title": "宜阳定陇截击大捷",
+        "title": "定陇之战",
         "kind": "battle",
         "place": {
             "name": "崤山南道宜阳与汾州定陇原野",
@@ -46513,7 +46513,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuwen_yuwenxian",
             "battleId": "chron:evt_1194",
-            "battleName": "宜阳定陇截击大捷",
+            "battleName": "定陇之战",
             "battleYear": 571,
             "battleType": "field",
             "role": "attacker",
@@ -46572,7 +46572,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "50B",
         "year": 573,
         "season": 3,
-        "title": "寿阳肥水灌城擒王琳北伐战",
+        "title": "寿阳之战",
         "kind": "battle",
         "place": {
             "name": "淮南中枢重镇寿阳城",
@@ -46599,7 +46599,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "chen_gen_422",
             "battleId": "chron:evt_1196",
-            "battleName": "寿阳肥水灌城擒王琳北伐战",
+            "battleName": "寿阳之战",
             "battleYear": 573,
             "battleType": "siege",
             "role": "attacker",
@@ -46649,7 +46649,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "50B",
         "year": 574,
         "season": 0,
-        "title": "广陵牙城拔塞尽复江北战",
+        "title": "广陵之战",
         "kind": "battle",
         "place": {
             "name": "江淮东路重镇广陵城",
@@ -46676,7 +46676,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "chen_gen_423",
             "battleId": "chron:evt_1197",
-            "battleName": "广陵牙城拔塞尽复江北战",
+            "battleName": "广陵之战",
             "battleYear": 574,
             "battleType": "siege",
             "role": "attacker",
@@ -46707,7 +46707,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "50B",
         "year": 576,
         "season": 3,
-        "title": "平阳晋州破高纬拔晋阳战",
+        "title": "平阳之战",
         "kind": "battle",
         "place": {
             "name": "河东晋州平阳城南高梁桥",
@@ -46734,7 +46734,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuwen_gen_24",
             "battleId": "chron:evt_1199",
-            "battleName": "平阳晋州破高纬拔晋阳战",
+            "battleName": "平阳之战",
             "battleYear": 576,
             "battleType": "field",
             "role": "attacker",
@@ -46793,7 +46793,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "50B",
         "year": 577,
         "season": 0,
-        "title": "邺城合围擒高纬覆灭北齐战",
+        "title": "相州之战",
         "kind": "battle",
         "place": {
             "name": "河北相州北齐帝都邺城",
@@ -46820,7 +46820,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuwen_gen_24",
             "battleId": "chron:evt_1200",
-            "battleName": "邺城合围擒高纬覆灭北齐战",
+            "battleName": "相州之战",
             "battleYear": 577,
             "battleType": "siege",
             "role": "attacker",
@@ -46887,7 +46887,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "50B",
         "year": 578,
         "season": 0,
-        "title": "吕梁清口锁河生擒吴明彻战",
+        "title": "吕梁之战",
         "kind": "battle",
         "place": {
             "name": "彭城东南泗水吕梁至淮口清口",
@@ -46914,7 +46914,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuwen_gen_426",
             "battleId": "chron:evt_1201",
-            "battleName": "吕梁清口锁河生擒吴明彻战",
+            "battleName": "吕梁之战",
             "battleYear": 578,
             "battleType": "field",
             "role": "attacker",
@@ -47194,7 +47194,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "50B",
         "year": 583,
         "season": 1,
-        "title": "白道浓雾奇袭破沙钵略牙帐战",
+        "title": "白道塞外之战",
         "kind": "battle",
         "place": {
             "name": "阴山北麓白道塞外草原",
@@ -47221,7 +47221,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "sui_yangjian",
             "battleId": "chron:evt_1206",
-            "battleName": "白道浓雾奇袭破沙钵略牙帐战",
+            "battleName": "白道塞外之战",
             "battleYear": 583,
             "battleType": "field",
             "role": "attacker",
@@ -47286,7 +47286,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "50B",
         "year": 588,
         "season": 3,
-        "title": "狼尾滩夜袭破三峡水塞战",
+        "title": "狼尾滩之战",
         "kind": "battle",
         "place": {
             "name": "长江三峡西陵峡狼尾滩",
@@ -47313,7 +47313,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "hongnong_jun_yangsu",
             "battleId": "chron:evt_1211",
-            "battleName": "狼尾滩夜袭破三峡水塞战",
+            "battleName": "狼尾滩之战",
             "battleYear": 588,
             "battleType": "field",
             "role": "attacker",
@@ -47354,7 +47354,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "50B",
         "year": 589,
         "season": 0,
-        "title": "建康白土岗与采石灭陈一统战",
+        "title": "白土岗之战",
         "kind": "battle",
         "place": {
             "name": "建康钟山白土岗与台城朱雀门",
@@ -47381,7 +47381,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "sui_gen_429",
             "battleId": "chron:evt_1212",
-            "battleName": "建康白土岗与采石灭陈一统战",
+            "battleName": "白土岗之战",
             "battleYear": 589,
             "battleType": "siege",
             "role": "attacker",
@@ -47412,7 +47412,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "50B",
         "year": 590,
         "season": 3,
-        "title": "浙江会稽平定江南高智慧叛乱战",
+        "title": "浙江之战",
         "kind": "battle",
         "place": {
             "name": "钱塘江口浙江东岸与会稽山城",
@@ -47439,7 +47439,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "hongnong_jun_yangsu",
             "battleId": "chron:evt_1213",
-            "battleName": "浙江会稽平定江南高智慧叛乱战",
+            "battleName": "浙江之战",
             "battleYear": 590,
             "battleType": "field",
             "role": "attacker",
@@ -47512,7 +47512,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "51",
         "year": 599,
         "season": 1,
-        "title": "灵州纯骑纵深突阵破达头战",
+        "title": "灵州之战",
         "kind": "battle",
         "place": {
             "name": "河套西南灵州塞外草原",
@@ -47541,7 +47541,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "hongnong_jun_yangsu",
             "battleId": "chron:evt_1222",
-            "battleName": "灵州纯骑纵深突阵破达头战",
+            "battleName": "灵州之战",
             "battleYear": 599,
             "battleType": "field",
             "role": "defender",
@@ -47606,7 +47606,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "51",
         "year": 600,
         "season": 1,
-        "title": "大斤山出塞追击破突厥战",
+        "title": "大斤山之战",
         "kind": "battle",
         "place": {
             "name": "马邑塞北大漠大斤山",
@@ -47633,7 +47633,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "sui_gen_433",
             "battleId": "chron:evt_1223",
-            "battleName": "大斤山出塞追击破突厥战",
+            "battleName": "大斤山之战",
             "battleYear": 600,
             "battleType": "field",
             "role": "defender",
@@ -47809,7 +47809,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "51",
         "year": 609,
         "season": 1,
-        "title": "覆袁川四面合围灭吐谷浑战",
+        "title": "覆袁川之战",
         "kind": "battle",
         "place": {
             "name": "青海湖西北覆袁川与仙海草原",
@@ -47836,7 +47836,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "sui_yuwenshu",
             "battleId": "chron:evt_1232",
-            "battleName": "覆袁川四面合围灭吐谷浑战",
+            "battleName": "覆袁川之战",
             "battleYear": 609,
             "battleType": "field",
             "role": "attacker",
@@ -47896,7 +47896,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "51",
         "year": 612,
         "season": 1,
-        "title": "辽东城久攻受诏掣肘消耗战",
+        "title": "辽东城之战",
         "kind": "battle",
         "place": {
             "name": "辽水东岸要塞辽东城",
@@ -47924,7 +47924,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "sui_gen_435",
             "battleId": "chron:evt_1235",
-            "battleName": "辽东城久攻受诏掣肘消耗战",
+            "battleName": "辽东城之战",
             "battleYear": 612,
             "battleType": "siege",
             "role": "attacker",
@@ -48011,7 +48011,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "51",
         "year": 612,
         "season": 2,
-        "title": "萨水半渡截击大破隋师战",
+        "title": "萨水之战",
         "kind": "battle",
         "place": {
             "name": "朝鲜半岛北部清川江萨水渡口",
@@ -48038,7 +48038,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "sui_yuwenshu",
             "battleId": "chron:evt_1236",
-            "battleName": "萨水半渡截击大破隋师战",
+            "battleName": "萨水之战",
             "battleYear": 612,
             "battleType": "field",
             "role": "attacker",
@@ -48090,7 +48090,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "51",
         "year": 613,
         "season": 2,
-        "title": "黎阳起兵与洛阳平杨玄感战",
+        "title": "黎阳之战",
         "kind": "battle",
         "place": {
             "name": "黎阳大仓与东都洛阳上春门",
@@ -48119,7 +48119,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "sui_yuwenshu",
             "battleId": "chron:evt_1237",
-            "battleName": "黎阳起兵与洛阳平杨玄感战",
+            "battleName": "黎阳之战",
             "battleYear": 613,
             "battleType": "field",
             "role": "defender",
@@ -48268,7 +48268,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "51",
         "year": 614,
         "season": 2,
-        "title": "卑奢城破敌与怀远受降罢征战",
+        "title": "卑奢城之战",
         "kind": "battle",
         "place": {
             "name": "辽东半岛南端海港卑奢城与怀远镇",
@@ -48295,7 +48295,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "pinghai_laihuer",
             "battleId": "chron:evt_1240",
-            "battleName": "卑奢城破敌与怀远受降罢征战",
+            "battleName": "卑奢城之战",
             "battleYear": 614,
             "battleType": "field",
             "role": "attacker",
@@ -48345,7 +48345,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "51",
         "year": 615,
         "season": 2,
-        "title": "雁门之围",
+        "title": "雁门围城战",
         "kind": "battle",
         "place": {
             "name": "雁门郡城",
@@ -48372,7 +48372,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "sui_gen_435",
             "battleId": "chron:evt_1241",
-            "battleName": "雁门之围",
+            "battleName": "雁门围城战",
             "battleYear": 615,
             "battleType": "siege",
             "role": "defender",
@@ -49660,7 +49660,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "53",
         "year": 640,
         "season": 2,
-        "title": "高昌攻灭战",
+        "title": "高昌之战",
         "kind": "battle",
         "place": {
             "name": "吐鲁番高昌都城",
@@ -49690,7 +49690,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "song2_houjunji",
             "battleId": "chron:evt_1269",
-            "battleName": "高昌攻灭战",
+            "battleName": "高昌之战",
             "battleYear": 640,
             "battleType": "siege",
             "role": "attacker",
@@ -49859,7 +49859,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "53",
         "year": 644,
         "season": 2,
-        "title": "焉耆突袭战",
+        "title": "焉耆之战",
         "kind": "battle",
         "place": {
             "name": "焉耆员渠城",
@@ -49886,7 +49886,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xingxingxia_guoxiaoke",
             "battleId": "chron:evt_1273",
-            "battleName": "焉耆突袭战",
+            "battleName": "焉耆之战",
             "battleYear": 644,
             "battleType": "siege",
             "role": "attacker",
@@ -49935,7 +49935,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "53",
         "year": 645,
         "season": 2,
-        "title": "安市城攻防战",
+        "title": "安市城之战",
         "kind": "battle",
         "place": {
             "name": "辽东安市城",
@@ -49964,7 +49964,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tang_lishimin",
             "battleId": "chron:evt_1275",
-            "battleName": "安市城攻防战",
+            "battleName": "安市城之战",
             "battleYear": 645,
             "battleType": "siege",
             "role": "attacker",
@@ -50599,7 +50599,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "54A",
         "year": 665,
         "season": 0,
-        "title": "于阗保卫战",
+        "title": "于阗城之战",
         "kind": "battle",
         "place": {
             "name": "塔里木南缘于阗城",
@@ -50628,7 +50628,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "keliya_fuduxin",
             "battleId": "chron:evt_1296",
-            "battleName": "于阗保卫战",
+            "battleName": "于阗城之战",
             "battleYear": 665,
             "battleType": "siege",
             "role": "defender",
@@ -50655,7 +50655,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "54B",
         "year": 667,
         "season": 2,
-        "title": "辽东新城攻拔战",
+        "title": "新城围城战",
         "kind": "battle",
         "place": {
             "name": "抚顺浑河北岸新城",
@@ -50684,7 +50684,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bing_liji",
             "battleId": "chron:evt_1298",
-            "battleName": "辽东新城攻拔战",
+            "battleName": "新城围城战",
             "battleYear": 667,
             "battleType": "siege",
             "role": "attacker",
@@ -52037,7 +52037,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "56B",
         "year": 704,
         "season": 3,
-        "title": "怛蜜拔城战",
+        "title": "怛蜜战役",
         "kind": "battle",
         "place": {
             "name": "阿姆河北岸怛蜜要塞",
@@ -52066,7 +52066,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "womaya_gen_472",
             "battleId": "chron:evt_1337",
-            "battleName": "怛蜜拔城战",
+            "battleName": "怛蜜战役",
             "battleYear": 704,
             "battleType": "siege",
             "role": "attacker",
@@ -52204,7 +52204,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "56B",
         "year": 709,
         "season": 1,
-        "title": "布哈拉攻克战",
+        "title": "布哈拉围城战",
         "kind": "battle",
         "place": {
             "name": "泽拉夫善河下游布哈拉",
@@ -52233,7 +52233,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "womaya_gen_474",
             "battleId": "chron:evt_1342",
-            "battleName": "布哈拉攻克战",
+            "battleName": "布哈拉围城战",
             "battleYear": 709,
             "battleType": "siege",
             "role": "attacker",
@@ -52916,7 +52916,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "56A",
         "year": 726,
         "season": 3,
-        "title": "大斗拔谷追击战",
+        "title": "大斗拔谷之战",
         "kind": "battle",
         "place": {
             "name": "祁连山大斗拔谷与青海",
@@ -52944,7 +52944,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tang_gen_471",
             "battleId": "chron:evt_1360",
-            "battleName": "大斗拔谷追击战",
+            "battleName": "大斗拔谷之战",
             "battleYear": 726,
             "battleType": "field",
             "role": "attacker",
@@ -53287,7 +53287,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "57B",
         "year": 735,
         "season": 3,
-        "title": "北庭保卫战",
+        "title": "北庭之战",
         "kind": "battle",
         "place": {
             "name": "天山北麓北庭与瀚海军",
@@ -53315,7 +53315,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "sai_gaijiayun",
             "battleId": "chron:evt_1369",
-            "battleName": "北庭保卫战",
+            "battleName": "北庭之战",
             "battleYear": 735,
             "battleType": "siege",
             "role": "defender",
@@ -53454,7 +53454,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "57B",
         "year": 737,
         "season": 3,
-        "title": "哈里斯坦决战",
+        "title": "哈里斯坦战役",
         "kind": "battle",
         "place": {
             "name": "朱兹詹哈里斯坦原野",
@@ -53482,7 +53482,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "womaya_gen_490",
             "battleId": "chron:evt_1371",
-            "battleName": "哈里斯坦决战",
+            "battleName": "哈里斯坦战役",
             "battleYear": 737,
             "battleType": "field",
             "role": "attacker",
@@ -53878,7 +53878,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "57A",
         "year": 743,
         "season": 1,
-        "title": "洪济城攻克战",
+        "title": "洪济城之战",
         "kind": "battle",
         "place": {
             "name": "青海贵南西境洪济城",
@@ -53905,7 +53905,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tang_gen_485",
             "battleId": "chron:evt_1377",
-            "battleName": "洪济城攻克战",
+            "battleName": "洪济城之战",
             "battleYear": 743,
             "battleType": "siege",
             "role": "attacker",
@@ -54343,7 +54343,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "57A",
         "year": 749,
         "season": 1,
-        "title": "石堡城血战",
+        "title": "石堡城之战",
         "kind": "battle",
         "place": {
             "name": "青海日月山石堡城",
@@ -54371,7 +54371,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gaoliang_geshuhan",
             "battleId": "chron:evt_1383",
-            "battleName": "石堡城血战",
+            "battleName": "石堡城之战",
             "battleYear": 749,
             "battleType": "siege",
             "role": "attacker",
@@ -54711,7 +54711,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "58",
         "year": 756,
         "season": 0,
-        "title": "常山保卫战",
+        "title": "常山之战",
         "kind": "battle",
         "place": {
             "name": "河北常山郡城",
@@ -54740,7 +54740,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "zhuozhou_shisiming",
             "battleId": "chron:evt_1390",
-            "battleName": "常山保卫战",
+            "battleName": "常山之战",
             "battleYear": 756,
             "battleType": "siege",
             "role": "attacker",
@@ -54865,7 +54865,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "58",
         "year": 757,
         "season": 0,
-        "title": "太原保卫战",
+        "title": "太原晋阳围城战",
         "kind": "battle",
         "place": {
             "name": "北都太原晋阳城",
@@ -54892,7 +54892,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "liwang_liguangbi",
             "battleId": "chron:evt_1392",
-            "battleName": "太原保卫战",
+            "battleName": "太原晋阳围城战",
             "battleYear": 757,
             "battleType": "siege",
             "role": "defender",
@@ -54987,7 +54987,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "58",
         "year": 757,
         "season": 3,
-        "title": "睢阳保卫战",
+        "title": "睢阳围城战",
         "kind": "battle",
         "place": {
             "name": "河南睢阳郡城",
@@ -55014,7 +55014,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe_yin_ziqi",
             "battleId": "chron:evt_1394",
-            "battleName": "睢阳保卫战",
+            "battleName": "睢阳围城战",
             "battleYear": 757,
             "battleType": "siege",
             "role": "attacker",
@@ -55284,7 +55284,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "59",
         "year": 767,
         "season": 2,
-        "title": "灵州解围战",
+        "title": "灵州围城战",
         "kind": "battle",
         "place": {
             "name": "朔方军镇治所灵州",
@@ -55311,7 +55311,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "lingwu_guoziyi",
             "battleId": "chron:evt_1403",
-            "battleName": "灵州解围战",
+            "battleName": "灵州围城战",
             "battleYear": 767,
             "battleType": "field",
             "role": "defender",
@@ -55437,7 +55437,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "60A",
         "year": 772,
         "season": 1,
-        "title": "埃雷斯堡攻城战",
+        "title": "埃雷斯堡战役",
         "kind": "battle",
         "place": {
             "name": "萨克森埃雷斯堡",
@@ -55469,7 +55469,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_charlemagne",
             "battleId": "chron:evt_1408",
-            "battleName": "埃雷斯堡攻城战",
+            "battleName": "埃雷斯堡战役",
             "battleYear": 772,
             "battleType": "siege",
             "role": "attacker",
@@ -55634,7 +55634,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "59",
         "year": 775,
         "season": 0,
-        "title": "相州攻夺战",
+        "title": "安阳之战",
         "kind": "battle",
         "place": {
             "name": "河北道相州安阳城",
@@ -55666,7 +55666,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tang_gen_495",
             "battleId": "chron:evt_1411",
-            "battleName": "相州攻夺战",
+            "battleName": "安阳之战",
             "battleYear": 775,
             "battleType": "siege",
             "role": "defender",
@@ -55693,7 +55693,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "60A",
         "year": 776,
         "season": 0,
-        "title": "弗留利平叛战",
+        "title": "皮亚韦河战役",
         "kind": "battle",
         "place": {
             "name": "东北意大利皮亚韦河畔",
@@ -55725,7 +55725,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_charlemagne",
             "battleId": "chron:evt_1412",
-            "battleName": "弗留利平叛战",
+            "battleName": "皮亚韦河战役",
             "battleYear": 776,
             "battleType": "field",
             "role": "attacker",
@@ -55773,7 +55773,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "59",
         "year": 777,
         "season": 2,
-        "title": "原州潘原拒蕃战",
+        "title": "潘原之战",
         "kind": "battle",
         "place": {
             "name": "关内道潘原险地",
@@ -55805,7 +55805,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "lingwu_guoziyi",
             "battleId": "chron:evt_1413",
-            "battleName": "原州潘原拒蕃战",
+            "battleName": "潘原之战",
             "battleYear": 777,
             "battleType": "field",
             "role": "defender",
@@ -55846,7 +55846,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "59",
         "year": 779,
         "season": 3,
-        "title": "剑南破吐蕃南诏联军战",
+        "title": "剑南之战",
         "kind": "battle",
         "place": {
             "name": "剑南道茂州文川山谷",
@@ -55873,7 +55873,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tang_xianyushuming",
             "battleId": "chron:evt_1416",
-            "battleName": "剑南破吐蕃南诏联军战",
+            "battleName": "剑南之战",
             "battleYear": 779,
             "battleType": "field",
             "role": "attacker",
@@ -55934,7 +55934,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "59",
         "year": 781,
         "season": 2,
-        "title": "临洺解围战",
+        "title": "临洺之战",
         "kind": "battle",
         "place": {
             "name": "河北道洺州临洺城郊",
@@ -55961,7 +55961,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tang_gen_496",
             "battleId": "chron:evt_1418",
-            "battleName": "临洺解围战",
+            "battleName": "临洺之战",
             "battleYear": 781,
             "battleType": "field",
             "role": "attacker",
@@ -55998,7 +55998,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "60A",
         "year": 783,
         "season": 1,
-        "title": "哈泽河决战",
+        "title": "哈泽河战役",
         "kind": "battle",
         "place": {
             "name": "威斯特法伦奥斯纳布吕克哈泽河畔",
@@ -56030,7 +56030,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_charlemagne",
             "battleId": "chron:evt_1420",
-            "battleName": "哈泽河决战",
+            "battleName": "哈泽河战役",
             "battleYear": 783,
             "battleType": "field",
             "role": "attacker",
@@ -56124,7 +56124,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "59",
         "year": 783,
         "season": 3,
-        "title": "奉天保卫战",
+        "title": "奉天围城战",
         "kind": "battle",
         "place": {
             "name": "关内道京畿奉天城",
@@ -56156,7 +56156,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "wei2_hunjian",
             "battleId": "chron:evt_1421",
-            "battleName": "奉天保卫战",
+            "battleName": "奉天围城战",
             "battleYear": 783,
             "battleType": "siege",
             "role": "defender",
@@ -56183,7 +56183,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "59",
         "year": 784,
         "season": 1,
-        "title": "光泰门收复长安战",
+        "title": "光泰门之战",
         "kind": "battle",
         "place": {
             "name": "关内道长安城东北光泰门",
@@ -56210,7 +56210,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "qianzhou_lisheng",
             "battleId": "chron:evt_1422",
-            "battleName": "光泰门收复长安战",
+            "battleName": "光泰门之战",
             "battleYear": 784,
             "battleType": "siege",
             "role": "attacker",
@@ -56241,7 +56241,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "59",
         "year": 785,
         "season": 2,
-        "title": "河中平定李怀光战",
+        "title": "河中之战",
         "kind": "battle",
         "place": {
             "name": "河东道蒲州河中城",
@@ -56268,7 +56268,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "wei2_hunjian",
             "battleId": "chron:evt_1423",
-            "battleName": "河中平定李怀光战",
+            "battleName": "河中之战",
             "battleYear": 785,
             "battleType": "siege",
             "role": "attacker",
@@ -56344,7 +56344,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "59",
         "year": 786,
         "season": 2,
-        "title": "汧城破吐蕃战",
+        "title": "汧阳之战",
         "kind": "battle",
         "place": {
             "name": "关内道陇州汧阳城郊",
@@ -56371,7 +56371,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "qianzhou_lisheng",
             "battleId": "chron:evt_1424",
-            "battleName": "汧城破吐蕃战",
+            "battleName": "汧阳之战",
             "battleYear": 786,
             "battleType": "field",
             "role": "attacker",
@@ -56403,7 +56403,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "59",
         "year": 787,
         "season": 2,
-        "title": "沙州敦煌陷落战",
+        "title": "敦煌之战",
         "kind": "battle",
         "place": {
             "name": "陇右道沙州敦煌城",
@@ -56430,7 +56430,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tang_gen_501",
             "battleId": "chron:evt_1425",
-            "battleName": "沙州敦煌陷落战",
+            "battleName": "敦煌之战",
             "battleYear": 787,
             "battleType": "siege",
             "role": "defender",
@@ -56457,7 +56457,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "60A",
         "year": 789,
         "season": 1,
-        "title": "易北河征维尔齐战",
+        "title": "沃尔加斯特战役",
         "kind": "battle",
         "place": {
             "name": "波拉比亚佩内河畔沃尔加斯特要塞",
@@ -56488,7 +56488,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_charlemagne",
             "battleId": "chron:evt_1426",
-            "battleName": "易北河征维尔齐战",
+            "battleName": "沃尔加斯特战役",
             "battleYear": 789,
             "battleType": "siege",
             "role": "attacker",
@@ -56572,7 +56572,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "60A",
         "year": 791,
         "season": 2,
-        "title": "多瑙河东征阿瓦尔战",
+        "title": "坎普河战役",
         "kind": "battle",
         "place": {
             "name": "潘诺尼亚维也纳森林坎普河防线",
@@ -56600,7 +56600,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_charlemagne",
             "battleId": "chron:evt_1428",
-            "battleName": "多瑙河东征阿瓦尔战",
+            "battleName": "坎普河战役",
             "battleYear": 791,
             "battleType": "siege",
             "role": "attacker",
@@ -56682,7 +56682,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "59",
         "year": 794,
         "season": 0,
-        "title": "神川铁桥破蕃战",
+        "title": "神川铁桥之战",
         "kind": "battle",
         "place": {
             "name": "滇西北金沙江神川铁桥城",
@@ -56714,7 +56714,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "nanzhao_gen_502",
             "battleId": "chron:evt_1431",
-            "battleName": "神川铁桥破蕃战",
+            "battleName": "神川铁桥之战",
             "battleYear": 794,
             "battleType": "siege",
             "role": "attacker",
@@ -56752,7 +56752,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "60A",
         "year": 795,
         "season": 2,
-        "title": "阿瓦尔王庭环城突袭战",
+        "title": "阿瓦尔环城战役",
         "kind": "battle",
         "place": {
             "name": "潘诺尼亚多瑙蒂萨河间阿瓦尔环城",
@@ -56783,7 +56783,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "falanji_shouling",
             "battleId": "chron:evt_1432",
-            "battleName": "阿瓦尔王庭环城突袭战",
+            "battleName": "阿瓦尔环城战役",
             "battleYear": 795,
             "battleType": "siege",
             "role": "attacker",
@@ -56866,7 +56866,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "60A",
         "year": 801,
         "season": 0,
-        "title": "巴塞罗那合围战",
+        "title": "巴塞罗那围城战",
         "kind": "battle",
         "place": {
             "name": "加泰罗尼亚海岸巴塞罗那城",
@@ -56894,7 +56894,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "falanji_gen_508",
             "battleId": "chron:evt_1437",
-            "battleName": "巴塞罗那合围战",
+            "battleName": "巴塞罗那围城战",
             "battleYear": 801,
             "battleType": "siege",
             "role": "attacker",
@@ -56952,7 +56952,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "60A",
         "year": 805,
         "season": 1,
-        "title": "卡努尔格堡征捷克战",
+        "title": "卡努尔格堡战役",
         "kind": "battle",
         "place": {
             "name": "波希米亚奥赫热河畔卡努尔格堡",
@@ -56979,7 +56979,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "falanji_gen_510",
             "battleId": "chron:evt_1441",
-            "battleName": "卡努尔格堡征捷克战",
+            "battleName": "卡努尔格堡战役",
             "battleYear": 805,
             "battleType": "siege",
             "role": "attacker",
@@ -57057,7 +57057,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "60B",
         "year": 809,
         "season": 0,
-        "title": "塞尔迪卡夺城战",
+        "title": "塞尔迪卡战役",
         "kind": "battle",
         "place": {
             "name": "巴尔干交通枢纽塞尔迪卡索非亚城",
@@ -57084,7 +57084,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "baizanting_nikephoros_i",
             "battleId": "chron:evt_1446",
-            "battleName": "塞尔迪卡夺城战",
+            "battleName": "塞尔迪卡战役",
             "battleYear": 809,
             "battleType": "siege",
             "role": "defender",
@@ -57111,7 +57111,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "60A",
         "year": 810,
         "season": 1,
-        "title": "威尼斯泻湖海陆战",
+        "title": "威尼斯泻湖战役",
         "kind": "battle",
         "place": {
             "name": "亚得里亚海北端威尼斯泻湖马拉莫科",
@@ -57138,7 +57138,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "falanji_gen_512",
             "battleId": "chron:evt_1447",
-            "battleName": "威尼斯泻湖海陆战",
+            "battleName": "威尼斯泻湖战役",
             "battleYear": 810,
             "battleType": "field",
             "role": "attacker",
@@ -57186,7 +57186,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "60B",
         "year": 811,
         "season": 1,
-        "title": "普利斯卡山口伏击战",
+        "title": "弗尔比察山口战役",
         "kind": "battle",
         "place": {
             "name": "巴尔干山脉弗尔比察山口",
@@ -57213,7 +57213,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "baizanting_nikephoros_i",
             "battleId": "chron:evt_1449",
-            "battleName": "普利斯卡山口伏击战",
+            "battleName": "弗尔比察山口战役",
             "battleYear": 811,
             "battleType": "field",
             "role": "defender",
@@ -57268,7 +57268,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "60B",
         "year": 814,
         "season": 0,
-        "title": "布尔图迪佐斯阻击战",
+        "title": "巴巴埃斯基战役",
         "kind": "battle",
         "place": {
             "name": "色雷斯巴巴埃斯基郊野",
@@ -57295,7 +57295,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "baizanting_gen_514",
             "battleId": "chron:evt_1452",
-            "battleName": "布尔图迪佐斯阻击战",
+            "battleName": "巴巴埃斯基战役",
             "battleYear": 814,
             "battleType": "field",
             "role": "attacker",
@@ -57331,7 +57331,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "61A",
         "year": 815,
         "season": 2,
-        "title": "淮西铁城攻坚战",
+        "title": "小溵水之战",
         "kind": "battle",
         "place": {
             "name": "河南道蔡州小溵水南岸",
@@ -57362,7 +57362,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tang_gen_516",
             "battleId": "chron:evt_1453",
-            "battleName": "淮西铁城攻坚战",
+            "battleName": "小溵水之战",
             "battleYear": 815,
             "battleType": "siege",
             "role": "attacker",
@@ -57393,7 +57393,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "60C",
         "year": 816,
         "season": 1,
-        "title": "曲女城恒河争霸战",
+        "title": "曲女城战役",
         "kind": "battle",
         "place": {
             "name": "北印度恒河中游曲女城",
@@ -57422,7 +57422,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gurjara_nagabhata_ii",
             "battleId": "chron:evt_1454",
-            "battleName": "曲女城恒河争霸战",
+            "battleName": "曲女城战役",
             "battleYear": 816,
             "battleType": "siege",
             "role": "attacker",
@@ -57576,7 +57576,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "61A",
         "year": 819,
         "season": 0,
-        "title": "郓州平定李师道战",
+        "title": "郓州之战",
         "kind": "battle",
         "place": {
             "name": "河南道郓州东平城",
@@ -57603,7 +57603,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tang_gen_517",
             "battleId": "chron:evt_1457",
-            "battleName": "郓州平定李师道战",
+            "battleName": "郓州之战",
             "battleYear": 819,
             "battleType": "siege",
             "role": "attacker",
@@ -57645,7 +57645,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "61A",
         "year": 822,
         "season": 0,
-        "title": "深州重围突击战",
+        "title": "深州之战",
         "kind": "battle",
         "place": {
             "name": "河北道深州陆泽城",
@@ -57672,7 +57672,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tang_gen_520",
             "battleId": "chron:evt_1460",
-            "battleName": "深州重围突击战",
+            "battleName": "深州之战",
             "battleYear": 822,
             "battleType": "siege",
             "role": "defender",
@@ -57699,7 +57699,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "61A",
         "year": 829,
         "season": 1,
-        "title": "沧州平定李同捷战",
+        "title": "沧州之战",
         "kind": "battle",
         "place": {
             "name": "河北道沧州清池城",
@@ -57726,7 +57726,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tang_gen_521",
             "battleId": "chron:evt_1467",
-            "battleName": "沧州平定李同捷战",
+            "battleName": "沧州之战",
             "battleYear": 829,
             "battleType": "siege",
             "role": "attacker",
@@ -57775,7 +57775,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "61A",
         "year": 840,
         "season": 2,
-        "title": "鄂尔浑牙帐灭回鹘战",
+        "title": "窝鲁朵八里之战",
         "kind": "battle",
         "place": {
             "name": "漠北鄂尔浑河畔回鹘窝鲁朵八里",
@@ -57803,7 +57803,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xiajiasi_are",
             "battleId": "chron:evt_1477",
-            "battleName": "鄂尔浑牙帐灭回鹘战",
+            "battleName": "窝鲁朵八里之战",
             "battleYear": 840,
             "battleType": "siege",
             "role": "attacker",
@@ -57877,7 +57877,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "61B",
         "year": 842,
         "season": 3,
-        "title": "鄯州河湟争锋战",
+        "title": "鄯州之战",
         "kind": "battle",
         "place": {
             "name": "陇右道鄯州湟水河谷",
@@ -57905,7 +57905,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tubo_gen_525",
             "battleId": "chron:evt_1479",
-            "battleName": "鄯州河湟争锋战",
+            "battleName": "鄯州之战",
             "battleYear": 842,
             "battleType": "field",
             "role": "defender",
@@ -57930,7 +57930,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "61A",
         "year": 843,
         "season": 0,
-        "title": "杀胡山破回鹘战",
+        "title": "杀胡山之战",
         "kind": "battle",
         "place": {
             "name": "关内道振武塞北黑山杀胡山",
@@ -57957,7 +57957,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tang_gen_522",
             "battleId": "chron:evt_1480",
-            "battleName": "杀胡山破回鹘战",
+            "battleName": "杀胡山之战",
             "battleYear": 843,
             "battleType": "field",
             "role": "attacker",
@@ -58011,7 +58011,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "61A",
         "year": 844,
         "season": 2,
-        "title": "泽潞会昌平叛战",
+        "title": "潞州之战",
         "kind": "battle",
         "place": {
             "name": "河东道潞州上党城",
@@ -58038,7 +58038,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tang_gen_522",
             "battleId": "chron:evt_1481",
-            "battleName": "泽潞会昌平叛战",
+            "battleName": "潞州之战",
             "battleYear": 844,
             "battleType": "siege",
             "role": "attacker",
@@ -58136,7 +58136,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "61B",
         "year": 848,
         "season": 1,
-        "title": "沙州归义起义战",
+        "title": "沙州之战",
         "kind": "battle",
         "place": {
             "name": "陇右道沙州敦煌城",
@@ -58164,7 +58164,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shazhou_zhangyichao",
             "battleId": "chron:evt_1485",
-            "battleName": "沙州归义起义战",
+            "battleName": "沙州之战",
             "battleYear": 848,
             "battleType": "siege",
             "role": "attacker",
@@ -58195,7 +58195,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "61B",
         "year": 849,
         "season": 2,
-        "title": "三州七关收复战",
+        "title": "萧关之战",
         "kind": "battle",
         "place": {
             "name": "关内道原州与萧关石门七关",
@@ -58222,7 +58222,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tang_gen_527",
             "battleId": "chron:evt_1486",
-            "battleName": "三州七关收复战",
+            "battleName": "萧关之战",
             "battleYear": 849,
             "battleType": "siege",
             "role": "attacker",
@@ -58269,7 +58269,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "61B",
         "year": 850,
         "season": 1,
-        "title": "伊州纳职收复战",
+        "title": "伊州之战",
         "kind": "battle",
         "place": {
             "name": "陇右道伊州伊吾纳职城",
@@ -58296,7 +58296,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shazhou_zhangyichao",
             "battleId": "chron:evt_1487",
-            "battleName": "伊州纳职收复战",
+            "battleName": "伊州之战",
             "battleYear": 850,
             "battleType": "siege",
             "role": "attacker",
@@ -58347,7 +58347,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "62A",
         "year": 855,
         "season": 2,
-        "title": "特夫里克远征破敌战",
+        "title": "特夫里克战役",
         "kind": "battle",
         "place": {
             "name": "东安纳托利亚幼发拉底河上游特夫里克",
@@ -58377,7 +58377,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "baizanting_peiteluonasi",
             "battleId": "chron:evt_1492",
-            "battleName": "特夫里克远征破敌战",
+            "battleName": "特夫里克战役",
             "battleYear": 855,
             "battleType": "siege",
             "role": "attacker",
@@ -58457,7 +58457,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "61B",
         "year": 857,
         "season": 1,
-        "title": "渭州黑水堡拒蕃战",
+        "title": "渭州之战",
         "kind": "battle",
         "place": {
             "name": "陇右道渭州襄武城郊",
@@ -58487,7 +58487,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tang_gen_528",
             "battleId": "chron:evt_1494",
-            "battleName": "渭州黑水堡拒蕃战",
+            "battleName": "渭州之战",
             "battleYear": 857,
             "battleType": "field",
             "role": "defender",
@@ -58542,7 +58542,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "61B",
         "year": 861,
         "season": 0,
-        "title": "凉州光复战",
+        "title": "凉州之战",
         "kind": "battle",
         "place": {
             "name": "陇右道凉州姑臧城",
@@ -58570,7 +58570,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shazhou_zhangyichao",
             "battleId": "chron:evt_1498",
-            "battleName": "凉州光复战",
+            "battleName": "凉州之战",
             "battleYear": 861,
             "battleType": "siege",
             "role": "attacker",
@@ -58658,7 +58658,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "62A",
         "year": 863,
         "season": 2,
-        "title": "拉拉卡翁河谷歼灭战",
+        "title": "拉拉卡翁战役",
         "kind": "battle",
         "place": {
             "name": "小亚细亚帕夫拉戈尼亚拉拉卡翁河谷",
@@ -58688,7 +58688,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "baizanting_peiteluonasi",
             "battleId": "chron:evt_1500",
-            "battleName": "拉拉卡翁河谷歼灭战",
+            "battleName": "拉拉卡翁战役",
             "battleYear": 863,
             "battleType": "field",
             "role": "attacker",
@@ -58729,7 +58729,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "62B",
         "year": 865,
         "season": 2,
-        "title": "东盎格利亚异教大军登陆战",
+        "title": "东盎格利亚战役",
         "kind": "battle",
         "place": {
             "name": "英格兰东海岸东盎格利亚塞特福德",
@@ -58758,7 +58758,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "danmai_gen_531",
             "battleId": "chron:evt_1501",
-            "battleName": "东盎格利亚异教大军登陆战",
+            "battleName": "东盎格利亚战役",
             "battleYear": 865,
             "battleType": "field",
             "role": "attacker",
@@ -58809,7 +58809,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "62B",
         "year": 867,
         "season": 0,
-        "title": "约克城垣困兽决战",
+        "title": "约维克战役",
         "kind": "battle",
         "place": {
             "name": "英格兰北部约维克约克城内",
@@ -58836,7 +58836,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "danmai_gen_531",
             "battleId": "chron:evt_1504",
-            "battleName": "约克城垣困兽决战",
+            "battleName": "约维克战役",
             "battleYear": 867,
             "battleType": "siege",
             "role": "attacker",
@@ -58880,7 +58880,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "62B",
         "year": 871,
         "season": 3,
-        "title": "阿什当山脊盾墙决战",
+        "title": "阿什当战役",
         "kind": "battle",
         "place": {
             "name": "英格兰伯克郡阿什当白垩山脊",
@@ -58907,7 +58907,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_alfred_great",
             "battleId": "chron:evt_1508",
-            "battleName": "阿什当山脊盾墙决战",
+            "battleName": "阿什当战役",
             "battleYear": 871,
             "battleType": "field",
             "role": "attacker",
@@ -58939,7 +58939,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "62B",
         "year": 878,
         "season": 0,
-        "title": "埃丁顿盾墙大捷",
+        "title": "埃丁顿战役",
         "kind": "battle",
         "place": {
             "name": "英格兰威尔特郡埃丁顿高地",
@@ -58966,7 +58966,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_alfred_great",
             "battleId": "chron:evt_1516",
-            "battleName": "埃丁顿盾墙大捷",
+            "battleName": "埃丁顿战役",
             "battleYear": 878,
             "battleType": "field",
             "role": "attacker",
@@ -58991,7 +58991,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63A",
         "year": 880,
         "season": 3,
-        "title": "潼关长安攻克战",
+        "title": "潼关禁沟之战",
         "kind": "battle",
         "place": {
             "name": "关内道潼关禁沟与长安城",
@@ -59023,7 +59023,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "huangwang_huangchao",
             "battleId": "chron:evt_1518",
-            "battleName": "潼关长安攻克战",
+            "battleName": "潼关禁沟之战",
             "battleYear": 880,
             "battleType": "siege",
             "role": "attacker",
@@ -59074,7 +59074,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "62B",
         "year": 881,
         "season": 1,
-        "title": "索库尔昂维默大捷",
+        "title": "索库尔昂维默战役",
         "kind": "battle",
         "place": {
             "name": "西法兰克皮卡第索库尔昂维默原野",
@@ -59106,7 +59106,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "danmai_gen_536",
             "battleId": "chron:evt_1519",
-            "battleName": "索库尔昂维默大捷",
+            "battleName": "索库尔昂维默战役",
             "battleYear": 881,
             "battleType": "field",
             "role": "defender",
@@ -59151,7 +59151,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63A",
         "year": 883,
         "season": 0,
-        "title": "梁田陂收复长安战",
+        "title": "梁田陂之战",
         "kind": "battle",
         "place": {
             "name": "关内道华州渭南梁田陂",
@@ -59183,7 +59183,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shatuo_likeyong",
             "battleId": "chron:evt_1521",
-            "battleName": "梁田陂收复长安战",
+            "battleName": "梁田陂之战",
             "battleYear": 883,
             "battleType": "field",
             "role": "attacker",
@@ -59237,7 +59237,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63A",
         "year": 884,
         "season": 1,
-        "title": "陈州解围王满渡战",
+        "title": "王满渡之战",
         "kind": "battle",
         "place": {
             "name": "河南道陈州宛丘至中牟王满渡",
@@ -59264,7 +59264,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shatuo_likeyong",
             "battleId": "chron:evt_1522",
-            "battleName": "陈州解围王满渡战",
+            "battleName": "王满渡之战",
             "battleYear": 884,
             "battleType": "field",
             "role": "attacker",
@@ -59350,7 +59350,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63A",
         "year": 884,
         "season": 1,
-        "title": "汴州上源驿夜袭战",
+        "title": "上源驿之战",
         "kind": "battle",
         "place": {
             "name": "河南道汴州开封城内上源驿",
@@ -59377,7 +59377,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shatuo_likeyong",
             "battleId": "chron:evt_1523",
-            "battleName": "汴州上源驿夜袭战",
+            "battleName": "上源驿之战",
             "battleYear": 884,
             "battleType": "siege",
             "role": "defender",
@@ -59404,7 +59404,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63A",
         "year": 890,
         "season": 2,
-        "title": "阴地关河东反击战",
+        "title": "阴地关之战",
         "kind": "battle",
         "place": {
             "name": "河东道汾州灵石阴地关与晋州",
@@ -59431,7 +59431,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shatuo_likeyong",
             "battleId": "chron:evt_1529",
-            "battleName": "阴地关河东反击战",
+            "battleName": "阴地关之战",
             "battleYear": 890,
             "battleType": "siege",
             "role": "attacker",
@@ -59493,7 +59493,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63A",
         "year": 894,
         "season": 3,
-        "title": "幽州破李匡筹立帅战",
+        "title": "幽州之战",
         "kind": "battle",
         "place": {
             "name": "河北道居庸关至幽州蓟城",
@@ -59520,7 +59520,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "shatuo_likeyong",
             "battleId": "chron:evt_1533",
-            "battleName": "幽州破李匡筹立帅战",
+            "battleName": "幽州之战",
             "battleYear": 894,
             "battleType": "siege",
             "role": "attacker",
@@ -59613,7 +59613,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63A",
         "year": 897,
         "season": 3,
-        "title": "清口决淮破梁军战",
+        "title": "清口之战",
         "kind": "battle",
         "place": {
             "name": "淮南道楚州泗口清口淮水营盘",
@@ -59640,7 +59640,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "dang_d_pangshigu",
             "battleId": "chron:evt_1536",
-            "battleName": "清口决淮破梁军战",
+            "battleName": "清口之战",
             "battleYear": 897,
             "battleType": "field",
             "role": "defender",
@@ -59699,7 +59699,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63A",
         "year": 898,
         "season": 0,
-        "title": "沧州义昌兼并战",
+        "title": "清池之战",
         "kind": "battle",
         "place": {
             "name": "河北道沧州清池城",
@@ -59726,7 +59726,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yichang_gen_539",
             "battleId": "chron:evt_1537",
-            "battleName": "沧州义昌兼并战",
+            "battleName": "清池之战",
             "battleYear": 898,
             "battleType": "siege",
             "role": "defender",
@@ -59807,7 +59807,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63A",
         "year": 903,
         "season": 0,
-        "title": "凤翔重围夺天子战",
+        "title": "凤翔围城战",
         "kind": "battle",
         "place": {
             "name": "关内道凤翔府天兴城",
@@ -59834,7 +59834,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "dang_d_zhuwen",
             "battleId": "chron:evt_1541",
-            "battleName": "凤翔重围夺天子战",
+            "battleName": "凤翔围城战",
             "battleYear": 903,
             "battleType": "siege",
             "role": "attacker",
@@ -59876,7 +59876,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63A",
         "year": 903,
         "season": 1,
-        "title": "博昌临淄青州讨梁战",
+        "title": "博昌之战",
         "kind": "battle",
         "place": {
             "name": "河南道青州临淄与博昌马岭",
@@ -59904,7 +59904,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "dang_d_zhuwen",
             "battleId": "chron:evt_1542",
-            "battleName": "博昌临淄青州讨梁战",
+            "battleName": "博昌之战",
             "battleYear": 903,
             "battleType": "field",
             "role": "attacker",
@@ -60041,7 +60041,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63B",
         "year": 906,
         "season": 3,
-        "title": "沧州长芦困城战",
+        "title": "沧州围城战",
         "kind": "battle",
         "place": {
             "name": "河北道沧州清池与长芦粮仓",
@@ -60068,7 +60068,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "dang_d_zhuwen",
             "battleId": "chron:evt_1545",
-            "battleName": "沧州长芦困城战",
+            "battleName": "沧州围城战",
             "battleYear": 906,
             "battleType": "siege",
             "role": "attacker",
@@ -60110,7 +60110,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63B",
         "year": 908,
         "season": 1,
-        "title": "潞州三垂冈破夹寨战",
+        "title": "三垂冈之战",
         "kind": "battle",
         "place": {
             "name": "河东道潞州上党三垂冈夹寨",
@@ -60137,7 +60137,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yingzhou_d2_licunxu",
             "battleId": "chron:evt_1548",
-            "battleName": "潞州三垂冈破夹寨战",
+            "battleName": "三垂冈之战",
             "battleYear": 908,
             "battleType": "siege",
             "role": "attacker",
@@ -60179,7 +60179,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63B",
         "year": 909,
         "season": 1,
-        "title": "高平定边破岐蜀战",
+        "title": "定边之战",
         "kind": "battle",
         "place": {
             "name": "关内道鄜州坊州至庆州定边原野",
@@ -60206,7 +60206,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "hou_liang_liuzhijun",
             "battleId": "chron:evt_1549",
-            "battleName": "高平定边破岐蜀战",
+            "battleName": "定边之战",
             "battleYear": 909,
             "battleType": "field",
             "role": "attacker",
@@ -60251,7 +60251,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63B",
         "year": 911,
         "season": 0,
-        "title": "柏乡决战大捷",
+        "title": "柏乡之战",
         "kind": "battle",
         "place": {
             "name": "河北道赵州柏乡南野河平原",
@@ -60278,7 +60278,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yingzhou_d2_licunxu",
             "battleId": "chron:evt_1551",
-            "battleName": "柏乡决战大捷",
+            "battleName": "柏乡之战",
             "battleYear": 911,
             "battleType": "field",
             "role": "attacker",
@@ -60319,7 +60319,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63B",
         "year": 912,
         "season": 0,
-        "title": "蓨县夜袭溃梁帝战",
+        "title": "蓨县之战",
         "kind": "battle",
         "place": {
             "name": "河北道冀州蓨县景城原野",
@@ -60346,7 +60346,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "dang_d_zhuwen",
             "battleId": "chron:evt_1552",
-            "battleName": "蓨县夜袭溃梁帝战",
+            "battleName": "蓨县之战",
             "battleYear": 912,
             "battleType": "field",
             "role": "defender",
@@ -60423,7 +60423,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63B",
         "year": 913,
         "season": 3,
-        "title": "幽州灭燕擒刘父子战",
+        "title": "幽州围城战",
         "kind": "battle",
         "place": {
             "name": "河北道幽州蓟城与檀州山北",
@@ -60450,7 +60450,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yingzhou_d2_licunxu",
             "battleId": "chron:evt_1553",
-            "battleName": "幽州灭燕擒刘父子战",
+            "battleName": "幽州围城战",
             "battleYear": 913,
             "battleType": "siege",
             "role": "attacker",
@@ -60529,7 +60529,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63B",
         "year": 916,
         "season": 0,
-        "title": "故元城歼灭刘鄩战",
+        "title": "故元城之战",
         "kind": "battle",
         "place": {
             "name": "河北道魏州大名东郊故元城",
@@ -60556,7 +60556,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yingzhou_d2_licunxu",
             "battleId": "chron:evt_1556",
-            "battleName": "故元城歼灭刘鄩战",
+            "battleName": "故元城之战",
             "battleYear": 916,
             "battleType": "field",
             "role": "attacker",
@@ -60639,7 +60639,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63B",
         "year": 918,
         "season": 3,
-        "title": "胡柳陂惨烈争霸战",
+        "title": "胡柳陂之战",
         "kind": "battle",
         "place": {
             "name": "河南道濮州濮阳东郊胡柳陂土山",
@@ -60666,7 +60666,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yingzhou_d2_licunxu",
             "battleId": "chron:evt_1558",
-            "battleName": "胡柳陂惨烈争霸战",
+            "battleName": "胡柳陂之战",
             "battleYear": 918,
             "battleType": "field",
             "role": "attacker",
@@ -60704,7 +60704,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63B",
         "year": 922,
         "season": 0,
-        "title": "望都定州破契丹战",
+        "title": "望都之战",
         "kind": "battle",
         "place": {
             "name": "河北道定州新乐沙河至望都原野",
@@ -60731,7 +60731,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yingzhou_d2_licunxu",
             "battleId": "chron:evt_1561",
-            "battleName": "望都定州破契丹战",
+            "battleName": "望都之战",
             "battleYear": 922,
             "battleType": "field",
             "role": "attacker",
@@ -60808,7 +60808,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "63B",
         "year": 923,
         "season": 3,
-        "title": "中都奇袭灭后梁战",
+        "title": "中都之战",
         "kind": "battle",
         "place": {
             "name": "河南道郓州中都至大梁开封城",
@@ -60835,7 +60835,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yingzhou_d2_licunxu",
             "battleId": "chron:evt_1563",
-            "battleName": "中都奇袭灭后梁战",
+            "battleName": "中都之战",
             "battleYear": 923,
             "battleType": "siege",
             "role": "attacker",
@@ -60916,7 +60916,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "64",
         "year": 924,
         "season": 2,
-        "title": "鄂尔浑西征漠北战",
+        "title": "鄂尔浑之战",
         "kind": "battle",
         "place": {
             "name": "漠北鄂尔浑河故回鹘窝鲁朵城",
@@ -60946,7 +60946,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "liao_d_yelvabaoji",
             "battleId": "chron:evt_1564",
-            "battleName": "鄂尔浑西征漠北战",
+            "battleName": "鄂尔浑之战",
             "battleYear": 924,
             "battleType": "field",
             "role": "attacker",
@@ -61071,7 +61071,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "64",
         "year": 926,
         "season": 0,
-        "title": "忽汗城灭渤海国战",
+        "title": "龙泉府之战",
         "kind": "battle",
         "place": {
             "name": "东北忽汗河畔渤海上京龙泉府",
@@ -61102,7 +61102,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "liao_d_yelvabaoji",
             "battleId": "chron:evt_1566",
-            "battleName": "忽汗城灭渤海国战",
+            "battleName": "龙泉府之战",
             "battleYear": 926,
             "battleType": "siege",
             "role": "attacker",
@@ -61194,7 +61194,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "64",
         "year": 928,
         "season": 2,
-        "title": "曲阳嘉山破契丹援军战",
+        "title": "嘉山之战",
         "kind": "battle",
         "place": {
             "name": "河北道定州曲阳嘉山脚下",
@@ -61222,7 +61222,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "liao_d_gen_546",
             "battleId": "chron:evt_1568",
-            "battleName": "曲阳嘉山破契丹援军战",
+            "battleName": "嘉山之战",
             "battleYear": 928,
             "battleType": "field",
             "role": "defender",
@@ -61320,7 +61320,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "64",
         "year": 929,
         "season": 0,
-        "title": "定州平叛战",
+        "title": "定州之战",
         "kind": "battle",
         "place": {
             "name": "河北定州城",
@@ -61347,7 +61347,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yiwu_jun_gen_547",
             "battleId": "chron:evt_1569",
-            "battleName": "定州平叛战",
+            "battleName": "定州之战",
             "battleYear": 929,
             "battleType": "siege",
             "role": "defender",
@@ -61431,7 +61431,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "65B",
         "year": 936,
         "season": 2,
-        "title": "晋安寨解围战",
+        "title": "晋安寨之战",
         "kind": "battle",
         "place": {
             "name": "山西太原城北虎北口及晋安寨",
@@ -61463,7 +61463,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "dai_d_shijingtang",
             "battleId": "chron:evt_1576",
-            "battleName": "晋安寨解围战",
+            "battleName": "晋安寨之战",
             "battleYear": 936,
             "battleType": "field",
             "role": "attacker",
@@ -61493,7 +61493,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "65B",
         "year": 942,
         "season": 0,
-        "title": "镇州平叛战",
+        "title": "镇州之战",
         "kind": "battle",
         "place": {
             "name": "河北正定成德军牙城镇州城",
@@ -61520,7 +61520,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "hou_jin_gen_549",
             "battleId": "chron:evt_1583",
-            "battleName": "镇州平叛战",
+            "battleName": "镇州之战",
             "battleYear": 942,
             "battleType": "siege",
             "role": "attacker",
@@ -62104,7 +62104,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "66",
         "year": 952,
         "season": 1,
-        "title": "兖州平叛战",
+        "title": "兖州之战",
         "kind": "battle",
         "place": {
             "name": "山东济宁兖州城",
@@ -62131,7 +62131,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "hou_zhou_guowei",
             "battleId": "chron:evt_1593",
-            "battleName": "兖州平叛战",
+            "battleName": "兖州之战",
             "battleYear": 952,
             "battleType": "siege",
             "role": "attacker",
@@ -62533,7 +62533,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "66",
         "year": 958,
         "season": 0,
-        "title": "迎銮镇水战",
+        "title": "迎銮镇之战",
         "kind": "battle",
         "place": {
             "name": "江苏扬州仪征迎銮镇长江水面",
@@ -62560,7 +62560,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "chanzhou_chairong",
             "battleId": "chron:evt_1599",
-            "battleName": "迎銮镇水战",
+            "battleName": "迎銮镇之战",
             "battleYear": 958,
             "battleType": "field",
             "role": "attacker",
@@ -63712,7 +63712,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "67",
         "year": 984,
         "season": 2,
-        "title": "地斤泽奇袭战",
+        "title": "地斤泽之战",
         "kind": "battle",
         "place": {
             "name": "陕西榆林靖边北毛乌素沙漠地斤泽",
@@ -63739,7 +63739,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "song_gen_569",
             "battleId": "chron:evt_1628",
-            "battleName": "地斤泽奇袭战",
+            "battleName": "地斤泽之战",
             "battleYear": 984,
             "battleType": "field",
             "role": "attacker",
@@ -64106,7 +64106,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "68",
         "year": 999,
         "season": 3,
-        "title": "遂城冰城保卫战",
+        "title": "遂城之战",
         "kind": "battle",
         "place": {
             "name": "河北保定徐水西遂城",
@@ -64133,7 +64133,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe_cb_liao_d_1",
             "battleId": "chron:evt_1643",
-            "battleName": "遂城冰城保卫战",
+            "battleName": "遂城之战",
             "battleYear": 999,
             "battleType": "siege",
             "role": "attacker",
@@ -64180,7 +64180,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "68",
         "year": 1002,
         "season": 0,
-        "title": "灵州攻防战",
+        "title": "灵州城之战",
         "kind": "battle",
         "place": {
             "name": "宁夏灵武西南古灵州城",
@@ -64207,7 +64207,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xiazhou_lijiqian",
             "battleId": "chron:evt_1646",
-            "battleName": "灵州攻防战",
+            "battleName": "灵州城之战",
             "battleYear": 1002,
             "battleType": "siege",
             "role": "attacker",
@@ -64654,7 +64654,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "68B",
         "year": 1025,
         "season": 1,
-        "title": "三佛齐巨港远征海战",
+        "title": "巨港战役",
         "kind": "battle",
         "place": {
             "name": "苏门答腊南部穆西河口巨港水域",
@@ -64685,7 +64685,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "zhuluo_lajindela",
             "battleId": "chron:evt_1669",
-            "battleName": "三佛齐巨港远征海战",
+            "battleName": "巨港战役",
             "battleYear": 1025,
             "battleType": "field",
             "role": "attacker",
@@ -64770,7 +64770,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "68",
         "year": 1028,
         "season": 1,
-        "title": "甘州张掖攻城战",
+        "title": "甘州之战",
         "kind": "battle",
         "place": {
             "name": "甘肃张掖甘州回鹘王城",
@@ -64799,7 +64799,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "ganzhou_huihu_gen_574",
             "battleId": "chron:evt_1672",
-            "battleName": "甘州张掖攻城战",
+            "battleName": "甘州之战",
             "battleYear": 1028,
             "battleType": "siege",
             "role": "defender",
@@ -65247,7 +65247,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "69",
         "year": 1042,
         "season": 2,
-        "title": "彭阳山麓阻击战",
+        "title": "彭阳之战",
         "kind": "battle",
         "place": {
             "name": "甘肃平凉潘原外彭阳西山麓",
@@ -65274,7 +65274,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "dangxiang_liyuanhao",
             "battleId": "chron:evt_1688",
-            "battleName": "彭阳山麓阻击战",
+            "battleName": "彭阳之战",
             "battleYear": 1042,
             "battleType": "field",
             "role": "attacker",
@@ -65672,7 +65672,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "70",
         "year": 1052,
         "season": 1,
-        "title": "邕州攻陷战",
+        "title": "邕州之战",
         "kind": "battle",
         "place": {
             "name": "广西南宁邕江北岸邕州城",
@@ -65702,7 +65702,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe_chengong",
             "battleId": "chron:evt_1698",
-            "battleName": "邕州攻陷战",
+            "battleName": "邕州之战",
             "battleYear": 1052,
             "battleType": "siege",
             "role": "defender",
@@ -65871,7 +65871,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "71C",
         "year": 1055,
         "season": 2,
-        "title": "赫里福德攻袭战",
+        "title": "赫里福德战役",
         "kind": "battle",
         "place": {
             "name": "英格兰西部威尔士边区怀河畔赫里福德城",
@@ -65899,7 +65899,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gwynedd_gen_587",
             "battleId": "chron:evt_1703",
-            "battleName": "赫里福德攻袭战",
+            "battleName": "赫里福德战役",
             "battleYear": 1055,
             "battleType": "siege",
             "role": "attacker",
@@ -65937,7 +65937,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "71A",
         "year": 1058,
         "season": 3,
-        "title": "巴格达夺城战",
+        "title": "巴格达战役",
         "kind": "battle",
         "place": {
             "name": "美索不达米亚底格里斯河东岸哈里发宫城巴格达",
@@ -65966,7 +65966,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "basasiri_jun_gen_582",
             "battleId": "chron:evt_1705",
-            "battleName": "巴格达夺城战",
+            "battleName": "巴格达战役",
             "battleYear": 1058,
             "battleType": "siege",
             "role": "attacker",
@@ -66024,7 +66024,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "71A",
         "year": 1059,
         "season": 1,
-        "title": "雷伊平叛战",
+        "title": "雷伊战役",
         "kind": "battle",
         "place": {
             "name": "雷伊城外原野",
@@ -66051,7 +66051,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "kumisi_aerpu",
             "battleId": "chron:evt_1706",
-            "battleName": "雷伊平叛战",
+            "battleName": "雷伊战役",
             "battleYear": 1059,
             "battleType": "field",
             "role": "attacker",
@@ -66119,7 +66119,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "71B",
         "year": 1060,
         "season": 1,
-        "title": "雷焦攻城战",
+        "title": "雷焦战役",
         "kind": "battle",
         "place": {
             "name": "南意大利墨西拿海峡东岸重镇雷焦卡拉布里亚",
@@ -66147,7 +66147,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_robert_guiscard",
             "battleId": "chron:evt_1707",
-            "battleName": "雷焦攻城战",
+            "battleName": "雷焦战役",
             "battleYear": 1060,
             "battleType": "siege",
             "role": "attacker",
@@ -66198,7 +66198,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "71B",
         "year": 1061,
         "season": 0,
-        "title": "墨西拿渡海奇袭战",
+        "title": "墨西拿战役",
         "kind": "battle",
         "place": {
             "name": "西西里岛东北角墨西拿海峡港口要塞",
@@ -66225,7 +66225,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_roger_i",
             "battleId": "chron:evt_1708",
-            "battleName": "墨西拿渡海奇袭战",
+            "battleName": "墨西拿战役",
             "battleYear": 1061,
             "battleType": "field",
             "role": "attacker",
@@ -66273,7 +66273,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "71C",
         "year": 1062,
         "season": 1,
-        "title": "尼萨河口海战",
+        "title": "尼萨河海战",
         "kind": "battle",
         "place": {
             "name": "卡特加特海峡哈兰海岸尼萨河入海口",
@@ -66301,7 +66301,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "nuowei_hardrada",
             "battleId": "chron:evt_1709",
-            "battleName": "尼萨河口海战",
+            "battleName": "尼萨河海战",
             "battleYear": 1062,
             "battleType": "field",
             "role": "attacker",
@@ -66422,7 +66422,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "72A",
         "year": 1064,
         "season": 1,
-        "title": "安尼攻城战",
+        "title": "安尼围城战",
         "kind": "battle",
         "place": {
             "name": "亚美尼亚高原阿胡良河峡谷坚城安尼",
@@ -66450,7 +66450,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "kumisi_aerpu",
             "battleId": "chron:evt_1711",
-            "battleName": "安尼攻城战",
+            "battleName": "安尼围城战",
             "battleYear": 1064,
             "battleType": "siege",
             "role": "attacker",
@@ -66598,7 +66598,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "71C",
         "year": 1069,
         "season": 3,
-        "title": "约克北方征讨战",
+        "title": "约克战役",
         "kind": "battle",
         "place": {
             "name": "英格兰北部乌斯河畔重镇约克城",
@@ -66625,7 +66625,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gaolu_conqueror",
             "battleId": "chron:evt_1716",
-            "battleName": "约克北方征讨战",
+            "battleName": "约克战役",
             "battleYear": 1069,
             "battleType": "siege",
             "role": "attacker",
@@ -67013,7 +67013,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "72B",
         "year": 1074,
         "season": 1,
-        "title": "宁河寨解围战",
+        "title": "宁河寨之战",
         "kind": "battle",
         "place": {
             "name": "甘肃广河定羌城至临夏河州宁河寨",
@@ -67040,7 +67040,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "didao_wangshao",
             "battleId": "chron:evt_1721",
-            "battleName": "宁河寨解围战",
+            "battleName": "宁河寨之战",
             "battleYear": 1074,
             "battleType": "field",
             "role": "defender",
@@ -67195,7 +67195,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "73A",
         "year": 1103,
         "season": 1,
-        "title": "湟州收复战",
+        "title": "湟州之战",
         "kind": "battle",
         "place": {
             "name": "河湟谷地湟水畔湟州城",
@@ -67222,7 +67222,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "song_gen_33",
             "battleId": "chron:evt_1752",
-            "battleName": "湟州收复战",
+            "battleName": "湟州之战",
             "battleYear": 1103,
             "battleType": "siege",
             "role": "attacker",
@@ -67503,7 +67503,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "74",
         "year": 1120,
         "season": 3,
-        "title": "杭州攻城战",
+        "title": "杭州之战",
         "kind": "battle",
         "place": {
             "name": "钱塘江北岸杭州城",
@@ -67531,7 +67531,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "song_gen_604",
             "battleId": "chron:evt_1770",
-            "battleName": "杭州攻城战",
+            "battleName": "杭州之战",
             "battleYear": 1120,
             "battleType": "siege",
             "role": "defender",
@@ -67558,7 +67558,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "74",
         "year": 1121,
         "season": 1,
-        "title": "海州伏击战",
+        "title": "海州之战",
         "kind": "battle",
         "place": {
             "name": "淮南海滨海州城外滩涂水道",
@@ -67585,7 +67585,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "song_gen_605",
             "battleId": "chron:evt_1771",
-            "battleName": "海州伏击战",
+            "battleName": "海州之战",
             "battleYear": 1121,
             "battleType": "field",
             "role": "attacker",
@@ -67675,7 +67675,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "74",
         "year": 1126,
         "season": 2,
-        "title": "太原保卫战",
+        "title": "太原府围城战",
         "kind": "battle",
         "place": {
             "name": "河东太原府城",
@@ -67702,7 +67702,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "mohe_wanyanzonghan",
             "battleId": "chron:evt_1776",
-            "battleName": "太原保卫战",
+            "battleName": "太原府围城战",
             "battleYear": 1126,
             "battleType": "siege",
             "role": "attacker",
@@ -67760,7 +67760,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "74",
         "year": 1127,
         "season": 3,
-        "title": "汴京靖康攻城战",
+        "title": "汴梁围城战",
         "kind": "battle",
         "place": {
             "name": "中原东京汴梁城",
@@ -67787,7 +67787,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "mohe_wanyanzonghan",
             "battleId": "chron:evt_1777",
-            "battleName": "汴京靖康攻城战",
+            "battleName": "汴梁围城战",
             "battleYear": 1127,
             "battleType": "siege",
             "role": "attacker",
@@ -67855,7 +67855,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "75",
         "year": 1130,
         "season": 0,
-        "title": "黄天荡水战",
+        "title": "黄天荡之战",
         "kind": "battle",
         "place": {
             "name": "镇江东北长江黄天荡水域",
@@ -67882,7 +67882,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "sizhou_hanshizhong",
             "battleId": "chron:evt_1780",
-            "battleName": "黄天荡水战",
+            "battleName": "黄天荡之战",
             "battleYear": 1130,
             "battleType": "field",
             "role": "attacker",
@@ -68177,7 +68177,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "75",
         "year": 1134,
         "season": 1,
-        "title": "襄阳收复战",
+        "title": "襄阳府之战",
         "kind": "battle",
         "place": {
             "name": "汉水南岸襄阳府城",
@@ -68204,7 +68204,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yanchuan_d_yuefei",
             "battleId": "chron:evt_1786",
-            "battleName": "襄阳收复战",
+            "battleName": "襄阳府之战",
             "battleYear": 1134,
             "battleType": "siege",
             "role": "attacker",
@@ -68255,7 +68255,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "75",
         "year": 1135,
         "season": 1,
-        "title": "洞庭湖平杨幺水战",
+        "title": "洞庭湖之战",
         "kind": "battle",
         "place": {
             "name": "鼎州洞庭湖水寨港汊",
@@ -68282,7 +68282,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yanchuan_d_yuefei",
             "battleId": "chron:evt_1787",
-            "battleName": "洞庭湖平杨幺水战",
+            "battleName": "洞庭湖之战",
             "battleYear": 1135,
             "battleType": "field",
             "role": "attacker",
@@ -68357,7 +68357,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "75",
         "year": 1140,
         "season": 1,
-        "title": "顺昌保卫战",
+        "title": "顺昌之战",
         "kind": "battle",
         "place": {
             "name": "淮西颍水畔顺昌府城",
@@ -68384,7 +68384,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yingzhou_d_liuqi",
             "battleId": "chron:evt_1792",
-            "battleName": "顺昌保卫战",
+            "battleName": "顺昌之战",
             "battleYear": 1140,
             "battleType": "siege",
             "role": "defender",
@@ -68866,7 +68866,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "76",
         "year": 1162,
         "season": 0,
-        "title": "济州灵山突袭战",
+        "title": "济州灵山之战",
         "kind": "battle",
         "place": {
             "name": "山东济州灵山大营",
@@ -68893,7 +68893,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "changshaguo_xinqiji",
             "battleId": "chron:evt_1816",
-            "battleName": "济州灵山突袭战",
+            "battleName": "济州灵山之战",
             "battleYear": 1162,
             "battleType": "field",
             "role": "attacker",
@@ -69404,7 +69404,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "79",
         "year": 1178,
         "season": 2,
-        "title": "哈马阻击战",
+        "title": "哈马战役",
         "kind": "battle",
         "place": {
             "name": "叙利亚奥龙特斯河畔哈马城郊",
@@ -69431,7 +69431,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "ayoubu_gen_619",
             "battleId": "chron:evt_1833",
-            "battleName": "哈马阻击战",
+            "battleName": "哈马战役",
             "battleYear": 1178,
             "battleType": "field",
             "role": "defender",
@@ -69644,7 +69644,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "79",
         "year": 1188,
         "season": 1,
-        "title": "老底嘉攻城战",
+        "title": "拉塔基亚战役",
         "kind": "battle",
         "place": {
             "name": "叙利亚地中海岸拉塔基亚港城",
@@ -69671,7 +69671,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "ayoubu_salaheding",
             "battleId": "chron:evt_1844",
-            "battleName": "老底嘉攻城战",
+            "battleName": "拉塔基亚战役",
             "battleYear": 1188,
             "battleType": "siege",
             "role": "attacker",
@@ -70377,7 +70377,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "81A",
         "year": 1215,
         "season": 1,
-        "title": "中都攻城战",
+        "title": "中都围城战",
         "kind": "battle",
         "place": {
             "name": "燕山大金中都析津城",
@@ -70404,7 +70404,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "menggu_d_gen_620",
             "battleId": "chron:evt_1871",
-            "battleName": "中都攻城战",
+            "battleName": "中都围城战",
             "battleYear": 1215,
             "battleType": "siege",
             "role": "attacker",
@@ -70455,7 +70455,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "82",
         "year": 1217,
         "season": 3,
-        "title": "枣阳保卫战",
+        "title": "枣阳之战",
         "kind": "battle",
         "place": {
             "name": "京西随枣走廊枣阳城",
@@ -70482,7 +70482,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yiyang_d_mengzongzheng",
             "battleId": "chron:evt_1873",
-            "battleName": "枣阳保卫战",
+            "battleName": "枣阳之战",
             "battleYear": 1217,
             "battleType": "siege",
             "role": "defender",
@@ -70509,7 +70509,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "81B",
         "year": 1219,
         "season": 3,
-        "title": "讹答剌攻城战",
+        "title": "讹答剌围城战",
         "kind": "battle",
         "place": {
             "name": "锡尔河中游讹答剌边防坚城",
@@ -70539,7 +70539,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe_chagatai",
             "battleId": "chron:evt_1875",
-            "battleName": "讹答剌攻城战",
+            "battleName": "讹答剌围城战",
             "battleYear": 1219,
             "battleType": "siege",
             "role": "attacker",
@@ -70604,7 +70604,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "81B",
         "year": 1220,
         "season": 0,
-        "title": "布哈拉攻城战",
+        "title": "布哈拉城战役",
         "kind": "battle",
         "place": {
             "name": "河中泽拉夫善河下游布哈拉城",
@@ -70632,7 +70632,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "menggu_d_chengjisihan",
             "battleId": "chron:evt_1876",
-            "battleName": "布哈拉攻城战",
+            "battleName": "布哈拉城战役",
             "battleYear": 1220,
             "battleType": "siege",
             "role": "attacker",
@@ -71585,7 +71585,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "82",
         "year": 1239,
         "season": 0,
-        "title": "京襄收复战",
+        "title": "荆襄之战",
         "kind": "battle",
         "place": {
             "name": "荆襄汉水南岸襄阳坚城",
@@ -71617,7 +71617,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "zaoyang_d_menggong",
             "battleId": "chron:evt_1896",
-            "battleName": "京襄收复战",
+            "battleName": "荆襄之战",
             "battleYear": 1239,
             "battleType": "siege",
             "role": "attacker",
@@ -71668,7 +71668,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "82C",
         "year": 1242,
         "season": 0,
-        "title": "奇琴伊察攻灭战",
+        "title": "奇琴伊察战役",
         "kind": "battle",
         "place": {
             "name": "尤卡坦半岛北部重镇奇琴伊察",
@@ -71700,7 +71700,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "mayapan_hunac_ceel",
             "battleId": "chron:evt_2534",
-            "battleName": "奇琴伊察攻灭战",
+            "battleName": "奇琴伊察战役",
             "battleYear": 1242,
             "battleType": "siege",
             "role": "attacker",
@@ -71831,7 +71831,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "83",
         "year": 1250,
         "season": 3,
-        "title": "曼苏拉巷战",
+        "title": "曼苏拉战役",
         "kind": "battle",
         "place": {
             "name": "尼罗河支流曼苏拉城",
@@ -71858,7 +71858,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "mamuluke_baibaisi",
             "battleId": "chron:evt_1908",
-            "battleName": "曼苏拉巷战",
+            "battleName": "曼苏拉战役",
             "battleYear": 1250,
             "battleType": "siege",
             "role": "defender",
@@ -71944,7 +71944,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "84",
         "year": 1253,
         "season": 3,
-        "title": "忽必烈革囊渡江灭大理战",
+        "title": "大理之战",
         "kind": "battle",
         "place": {
             "name": "云南点苍山麓大理阳苴咩城",
@@ -71975,7 +71975,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuan_d_hubilie",
             "battleId": "chron:evt_1912",
-            "battleName": "忽必烈革囊渡江灭大理战",
+            "battleName": "大理之战",
             "battleYear": 1253,
             "battleType": "siege",
             "role": "attacker",
@@ -72112,7 +72112,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "83",
         "year": 1256,
         "season": 3,
-        "title": "阿剌模忒堡攻灭木剌夷战",
+        "title": "阿剌模忒战役",
         "kind": "battle",
         "place": {
             "name": "厄尔布尔士山脉阿剌模忒鹰巢堡",
@@ -72142,7 +72142,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "asaibaijiang_xuliewu",
             "battleId": "chron:evt_1915",
-            "battleName": "阿剌模忒堡攻灭木剌夷战",
+            "battleName": "阿剌模忒战役",
             "battleYear": 1256,
             "battleType": "siege",
             "role": "attacker",
@@ -72231,7 +72231,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "83",
         "year": 1258,
         "season": 3,
-        "title": "巴格达攻城战",
+        "title": "巴格达围城战",
         "kind": "battle",
         "place": {
             "name": "美索不达米亚底格里斯河畔巴格达城",
@@ -72259,7 +72259,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "asaibaijiang_xuliewu",
             "battleId": "chron:evt_1917",
-            "battleName": "巴格达攻城战",
+            "battleName": "巴格达围城战",
             "battleYear": 1258,
             "battleType": "siege",
             "role": "attacker",
@@ -72319,7 +72319,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "84",
         "year": 1259,
         "season": 2,
-        "title": "合州钓鱼城保卫战",
+        "title": "钓鱼城之战",
         "kind": "battle",
         "place": {
             "name": "合州嘉陵江畔钓鱼山城",
@@ -72349,7 +72349,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "menggu_d_mongke",
             "battleId": "chron:evt_1918",
-            "battleName": "合州钓鱼城保卫战",
+            "battleName": "钓鱼城之战",
             "battleYear": 1259,
             "battleType": "siege",
             "role": "attacker",
@@ -72699,7 +72699,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "84",
         "year": 1261,
         "season": 3,
-        "title": "昔木土脑儿争位战",
+        "title": "昔木土脑儿之战",
         "kind": "battle",
         "place": {
             "name": "漠南草原昔木土脑儿湖畔",
@@ -72730,7 +72730,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuan_d_hubilie",
             "battleId": "chron:evt_1922",
-            "battleName": "昔木土脑儿争位战",
+            "battleName": "昔木土脑儿之战",
             "battleYear": 1261,
             "battleType": "field",
             "role": "attacker",
@@ -72893,7 +72893,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "83",
         "year": 1268,
         "season": 0,
-        "title": "安条克陷落之战",
+        "title": "安条克围城战",
         "kind": "battle",
         "place": {
             "name": "北叙利亚奥龙特斯河畔安条克城",
@@ -72921,7 +72921,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "mamuluke_baibaisi",
             "battleId": "chron:evt_1929",
-            "battleName": "安条克陷落之战",
+            "battleName": "安条克围城战",
             "battleYear": 1268,
             "battleType": "siege",
             "role": "attacker",
@@ -72972,7 +72972,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "83",
         "year": 1271,
         "season": 2,
-        "title": "卡昆奇袭战",
+        "title": "卡昆战役",
         "kind": "battle",
         "place": {
             "name": "巴勒斯坦沙仑平原卡昆堡郊",
@@ -72999,7 +72999,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "mamuluke_baibaisi",
             "battleId": "chron:evt_1932",
-            "battleName": "卡昆奇袭战",
+            "battleName": "卡昆战役",
             "battleYear": 1271,
             "battleType": "field",
             "role": "defender",
@@ -73048,7 +73048,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "84",
         "year": 1273,
         "season": 0,
-        "title": "回回炮破樊城与襄阳受降战",
+        "title": "襄阳围城战",
         "kind": "battle",
         "place": {
             "name": "湖北汉水南北岸襄阳与樊城",
@@ -73079,7 +73079,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuan_d_gen_636",
             "battleId": "chron:evt_1934",
-            "battleName": "回回炮破樊城与襄阳受降战",
+            "battleName": "襄阳围城战",
             "battleYear": 1273,
             "battleType": "siege",
             "role": "attacker",
@@ -73254,7 +73254,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "84",
         "year": 1275,
         "season": 2,
-        "title": "焦山铁锁水战",
+        "title": "焦山之战",
         "kind": "battle",
         "place": {
             "name": "镇江东侧长江焦山江面",
@@ -73281,7 +73281,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuan_d_gen_637",
             "battleId": "chron:evt_1937",
-            "battleName": "焦山铁锁水战",
+            "battleName": "焦山之战",
             "battleYear": 1275,
             "battleType": "field",
             "role": "attacker",
@@ -73472,7 +73472,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "84B",
         "year": 1293,
         "season": 1,
-        "title": "爪哇特罗武兰反戈战",
+        "title": "特罗武兰战役",
         "kind": "battle",
         "place": {
             "name": "东爪哇布兰塔斯河谷特罗武兰林地",
@@ -73502,7 +73502,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "manzheboyi_radenwijaya",
             "battleId": "chron:evt_1956",
-            "battleName": "爪哇特罗武兰反戈战",
+            "battleName": "特罗武兰战役",
             "battleYear": 1293,
             "battleType": "field",
             "role": "attacker",
@@ -73538,7 +73538,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "85",
         "year": 1301,
         "season": 2,
-        "title": "铁坚古山漠北决战",
+        "title": "铁坚古山之战",
         "kind": "battle",
         "place": {
             "name": "漠北哈拉和林以西铁坚古山与合剌合塔",
@@ -73568,7 +73568,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuan_d_gen_37",
             "battleId": "chron:evt_1964",
-            "battleName": "铁坚古山漠北决战",
+            "battleName": "铁坚古山之战",
             "battleYear": 1301,
             "battleType": "field",
             "role": "defender",
@@ -73609,7 +73609,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "85",
         "year": 1328,
         "season": 2,
-        "title": "两都之战居庸关攻防战",
+        "title": "居庸关之战",
         "kind": "battle",
         "place": {
             "name": "大都西北太行咽喉居庸关与榆林",
@@ -73636,7 +73636,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "chahar_yantiemuer",
             "battleId": "chron:evt_1991",
-            "battleName": "两都之战居庸关攻防战",
+            "battleName": "居庸关之战",
             "battleYear": 1328,
             "battleType": "siege",
             "role": "defender",
@@ -73823,7 +73823,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "86",
         "year": 1345,
         "season": 2,
-        "title": "奥贝罗什解围战",
+        "title": "奥贝罗什战役",
         "kind": "battle",
         "place": {
             "name": "法国西南部佩里格近郊奥贝罗什河谷",
@@ -73850,7 +73850,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yinggelan_gen_645",
             "battleId": "chron:evt_2010",
-            "battleName": "奥贝罗什解围战",
+            "battleName": "奥贝罗什战役",
             "battleYear": 1345,
             "battleType": "field",
             "role": "attacker",
@@ -74160,7 +74160,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "87",
         "year": 1351,
         "season": 1,
-        "title": "颍州红巾军首义破城战",
+        "title": "颍州之战",
         "kind": "battle",
         "place": {
             "name": "河南江北行省颍州与汝宁府",
@@ -74192,7 +74192,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuan_d_gen_655",
             "battleId": "chron:evt_2016",
-            "battleName": "颍州红巾军首义破城战",
+            "battleName": "颍州之战",
             "battleYear": 1351,
             "battleType": "siege",
             "role": "defender",
@@ -74219,7 +74219,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "87",
         "year": 1352,
         "season": 2,
-        "title": "脱脱亲征攻拔徐州战",
+        "title": "徐州之战",
         "kind": "battle",
         "place": {
             "name": "河南江北行省南北漕运枢纽徐州城",
@@ -74246,7 +74246,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuan_d_tuotuo",
             "battleId": "chron:evt_2017",
-            "battleName": "脱脱亲征攻拔徐州战",
+            "battleName": "徐州之战",
             "battleYear": 1352,
             "battleType": "siege",
             "role": "attacker",
@@ -74346,7 +74346,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "87",
         "year": 1354,
         "season": 3,
-        "title": "高邮围城与脱脱罢兵战",
+        "title": "高邮围城战",
         "kind": "battle",
         "place": {
             "name": "扬州路大运河畔高邮城",
@@ -74373,7 +74373,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yuan_d_tuotuo",
             "battleId": "chron:evt_2019",
-            "battleName": "高邮围城与脱脱罢兵战",
+            "battleName": "高邮围城战",
             "battleYear": 1354,
             "battleType": "siege",
             "role": "attacker",
@@ -74588,7 +74588,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "86",
         "year": 1357,
         "season": 1,
-        "title": "雷恩城防突袭战",
+        "title": "雷恩围城战",
         "kind": "battle",
         "place": {
             "name": "法国布列塔尼东部首府雷恩城",
@@ -74615,7 +74615,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yinggelan_gen_645",
             "battleId": "chron:evt_2022",
-            "battleName": "雷恩城防突袭战",
+            "battleName": "雷恩围城战",
             "battleYear": 1357,
             "battleType": "siege",
             "role": "attacker",
@@ -74762,7 +74762,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "87",
         "year": 1360,
         "season": 1,
-        "title": "龙湾设伏破陈汉战",
+        "title": "龙湾之战",
         "kind": "battle",
         "place": {
             "name": "应天府西郊秦淮河口龙湾与石灰山",
@@ -74794,7 +74794,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "huai_zhuyuanzhang",
             "battleId": "chron:evt_2025",
-            "battleName": "龙湾设伏破陈汉战",
+            "battleName": "龙湾之战",
             "battleYear": 1360,
             "battleType": "field",
             "role": "defender",
@@ -74824,7 +74824,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "87",
         "year": 1363,
         "season": 2,
-        "title": "洪都保卫战",
+        "title": "洪都之战",
         "kind": "battle",
         "place": {
             "name": "江西行省赣江咽喉洪都坚城",
@@ -74851,7 +74851,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "hongzhou_zhuwenzheng",
             "battleId": "chron:evt_2028",
-            "battleName": "洪都保卫战",
+            "battleName": "洪都之战",
             "battleYear": 1363,
             "battleType": "siege",
             "role": "defender",
@@ -74878,7 +74878,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "87",
         "year": 1363,
         "season": 2,
-        "title": "鄱阳湖康郎山水战",
+        "title": "鄱阳湖之战",
         "kind": "battle",
         "place": {
             "name": "江西鄱阳湖康郎山至湖口水域",
@@ -74905,7 +74905,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "huai_zhuyuanzhang",
             "battleId": "chron:evt_2029",
-            "battleName": "鄱阳湖康郎山水战",
+            "battleName": "鄱阳湖之战",
             "battleYear": 1363,
             "battleType": "field",
             "role": "attacker",
@@ -75047,7 +75047,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "87",
         "year": 1368,
         "season": 2,
-        "title": "徐达常遇春北伐克大都战",
+        "title": "大都之战",
         "kind": "battle",
         "place": {
             "name": "大元国都大都齐化门与健德门",
@@ -75075,7 +75075,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xuan_xuda",
             "battleId": "chron:evt_2034",
-            "battleName": "徐达常遇春北伐克大都战",
+            "battleName": "大都之战",
             "battleYear": 1368,
             "battleType": "siege",
             "role": "attacker",
@@ -75244,7 +75244,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "87",
         "year": 1368,
         "season": 3,
-        "title": "太原夜袭破扩廓帖木儿战",
+        "title": "太原之战",
         "kind": "battle",
         "place": {
             "name": "山西行省太原府城西原野",
@@ -75271,7 +75271,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "da_yuan_kuokuotiemuer",
             "battleId": "chron:evt_2035",
-            "battleName": "太原夜袭破扩廓帖木儿战",
+            "battleName": "太原之战",
             "battleYear": 1368,
             "battleType": "field",
             "role": "defender",
@@ -75440,7 +75440,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "89",
         "year": 1380,
         "season": 2,
-        "title": "库利科沃大捷",
+        "title": "库利科沃战役",
         "kind": "battle",
         "place": {
             "name": "顿河与涅普里亚德瓦河交汇库利科沃原野",
@@ -75467,7 +75467,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_dmitry_donskoy",
             "battleId": "chron:evt_2047",
-            "battleName": "库利科沃大捷",
+            "battleName": "库利科沃战役",
             "battleYear": 1380,
             "battleType": "field",
             "role": "attacker",
@@ -75672,7 +75672,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "89",
         "year": 1382,
         "season": 1,
-        "title": "脱脱迷失攻陷莫斯科战",
+        "title": "莫斯科围城战",
         "kind": "battle",
         "place": {
             "name": "莫斯科河畔克里姆林白石城堡",
@@ -75703,7 +75703,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "jinzhang_tokhtamysh",
             "battleId": "chron:evt_2049",
-            "battleName": "脱脱迷失攻陷莫斯科战",
+            "battleName": "莫斯科围城战",
             "battleYear": 1382,
             "battleType": "siege",
             "role": "attacker",
@@ -77298,7 +77298,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "92B",
         "year": 1438,
         "season": 1,
-        "title": "库斯科保卫战",
+        "title": "库斯科战役",
         "kind": "battle",
         "place": {
             "name": "安第斯高原库斯科城郊查查潘帕",
@@ -77330,7 +77330,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_pachacuti",
             "battleId": "chron:evt_2109",
-            "battleName": "库斯科保卫战",
+            "battleName": "库斯科战役",
             "battleYear": 1438,
             "battleType": "siege",
             "role": "defender",
@@ -77981,7 +77981,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "93A",
         "year": 1449,
         "season": 3,
-        "title": "北京保卫战",
+        "title": "北京之战",
         "kind": "battle",
         "place": {
             "name": "大明京师北京德胜门与西直门外",
@@ -78008,7 +78008,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "wala_yexian",
             "battleId": "chron:evt_2123",
-            "battleName": "北京保卫战",
+            "battleName": "北京之战",
             "battleYear": 1449,
             "battleType": "siege",
             "role": "attacker",
@@ -78039,7 +78039,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "93B",
         "year": 1453,
         "season": 0,
-        "title": "君士坦丁堡攻陷战",
+        "title": "君士坦丁堡围城战",
         "kind": "battle",
         "place": {
             "name": "博斯普鲁斯海峡君士坦丁堡狄奥多西墙",
@@ -78070,7 +78070,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "osman_mehmed_ii",
             "battleId": "chron:evt_2127",
-            "battleName": "君士坦丁堡攻陷战",
+            "battleName": "君士坦丁堡围城战",
             "battleYear": 1453,
             "battleType": "siege",
             "role": "attacker",
@@ -78121,7 +78121,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "93B",
         "year": 1456,
         "season": 1,
-        "title": "贝尔格莱德保卫战",
+        "title": "贝尔格莱德围城战",
         "kind": "battle",
         "place": {
             "name": "多瑙河与萨瓦河交汇贝尔格莱德要塞",
@@ -78149,7 +78149,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "osman_mehmed_ii",
             "battleId": "chron:evt_2131",
-            "battleName": "贝尔格莱德保卫战",
+            "battleName": "贝尔格莱德围城战",
             "battleYear": 1456,
             "battleType": "siege",
             "role": "attacker",
@@ -78230,7 +78230,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "93B",
         "year": 1458,
         "season": 1,
-        "title": "科林斯攻城战",
+        "title": "科林斯战役",
         "kind": "battle",
         "place": {
             "name": "伯罗奔尼撒半岛地峡卫城阿克罗科林斯",
@@ -78258,7 +78258,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "osman_mehmed_ii",
             "battleId": "chron:evt_2133",
-            "battleName": "科林斯攻城战",
+            "battleName": "科林斯战役",
             "battleYear": 1458,
             "battleType": "siege",
             "role": "attacker",
@@ -78348,7 +78348,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "93B",
         "year": 1462,
         "season": 1,
-        "title": "特尔戈维什泰夜袭战",
+        "title": "特尔戈维什泰战役",
         "kind": "battle",
         "place": {
             "name": "瓦拉几亚都城特尔戈维什泰近郊军营",
@@ -78376,7 +78376,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "osman_mehmed_ii",
             "battleId": "chron:evt_2137",
-            "battleName": "特尔戈维什泰夜袭战",
+            "battleName": "特尔戈维什泰战役",
             "battleYear": 1462,
             "battleType": "field",
             "role": "defender",
@@ -78679,7 +78679,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "93B",
         "year": 1467,
         "season": 0,
-        "title": "第二次克鲁亚保卫战",
+        "title": "克鲁亚围城战",
         "kind": "battle",
         "place": {
             "name": "阿尔巴尼亚中部群山之巅克鲁亚要塞",
@@ -78707,7 +78707,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "osman_mehmed_ii",
             "battleId": "chron:evt_2141",
-            "battleName": "第二次克鲁亚保卫战",
+            "battleName": "克鲁亚围城战",
             "battleYear": 1467,
             "battleType": "siege",
             "role": "attacker",
@@ -78763,7 +78763,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "94B",
         "year": 1468,
         "season": 2,
-        "title": "列日攻陷战",
+        "title": "列日战役",
         "kind": "battle",
         "place": {
             "name": "尼德兰默兹河畔列日坚城圣瓦尔堡高地",
@@ -78791,7 +78791,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bogendi_chali",
             "battleId": "chron:evt_2143",
-            "battleName": "列日攻陷战",
+            "battleName": "列日战役",
             "battleYear": 1468,
             "battleType": "siege",
             "role": "attacker",
@@ -79054,7 +79054,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "94B",
         "year": 1472,
         "season": 1,
-        "title": "博韦保卫战",
+        "title": "博韦围城战",
         "kind": "battle",
         "place": {
             "name": "法兰西皮卡第南部重镇博韦城垣",
@@ -79082,7 +79082,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bogendi_chali",
             "battleId": "chron:evt_2147",
-            "battleName": "博韦保卫战",
+            "battleName": "博韦围城战",
             "battleYear": 1472,
             "battleType": "siege",
             "role": "attacker",
@@ -79980,7 +79980,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "95",
         "year": 1510,
         "season": 1,
-        "title": "达兰特哩衮决战",
+        "title": "达兰特哩衮之战",
         "kind": "battle",
         "place": {
             "name": "漠南河套达兰特哩衮原野",
@@ -80010,7 +80010,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "dada_ming_dayanhan",
             "battleId": "chron:evt_2529",
-            "battleName": "达兰特哩衮决战",
+            "battleName": "达兰特哩衮之战",
             "battleYear": 1510,
             "battleType": "field",
             "role": "attacker",
@@ -80179,7 +80179,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "97B",
         "year": 1511,
         "season": 1,
-        "title": "马六甲攻占战",
+        "title": "马六甲战役",
         "kind": "battle",
         "place": {
             "name": "马来半岛咽喉马六甲河口跨河大桥",
@@ -80209,7 +80209,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "puxiangyindu_albukeerke",
             "battleId": "chron:evt_2185",
-            "battleName": "马六甲攻占战",
+            "battleName": "马六甲战役",
             "battleYear": 1511,
             "battleType": "siege",
             "role": "attacker",
@@ -81670,7 +81670,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "99",
         "year": 1535,
         "season": 1,
-        "title": "突尼斯攻占战",
+        "title": "突尼斯战役",
         "kind": "battle",
         "place": {
             "name": "北非突尼斯海口拉古莱特要塞至突尼斯城",
@@ -81702,7 +81702,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_barbarossa",
             "battleId": "chron:evt_2210",
-            "battleName": "突尼斯攻占战",
+            "battleName": "突尼斯战役",
             "battleYear": 1535,
             "battleType": "siege",
             "role": "defender",
@@ -81856,7 +81856,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "98D",
         "year": 1540,
         "season": 0,
-        "title": "邦萨沼泽抗西战",
+        "title": "邦萨沼泽战役",
         "kind": "battle",
         "place": {
             "name": "新格拉纳达索加莫索西郊邦萨沼泽高地",
@@ -81888,7 +81888,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "yilaka_tundama",
             "battleId": "chron:evt_2535",
-            "battleName": "邦萨沼泽抗西战",
+            "battleName": "邦萨沼泽战役",
             "battleYear": 1540,
             "battleType": "field",
             "role": "defender",
@@ -82395,7 +82395,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "101",
         "year": 1560,
         "season": 1,
-        "title": "桶狭间合战",
+        "title": "桶狭间之战",
         "kind": "battle",
         "place": {
             "name": "尾张国桶狭间田乐狭间山谷",
@@ -82425,7 +82425,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "owari_zhitianxinchang",
             "battleId": "chron:evt_2236",
-            "battleName": "桶狭间合战",
+            "battleName": "桶狭间之战",
             "battleYear": 1560,
             "battleType": "field",
             "role": "attacker",
@@ -82450,7 +82450,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "100",
         "year": 1561,
         "season": 1,
-        "title": "台州新河抗倭战",
+        "title": "台州之战",
         "kind": "battle",
         "place": {
             "name": "浙江台州府新河与花街平野",
@@ -82477,7 +82477,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "qi_d_qijiguang",
             "battleId": "chron:evt_2237",
-            "battleName": "台州新河抗倭战",
+            "battleName": "台州之战",
             "battleYear": 1561,
             "battleType": "field",
             "role": "attacker",
@@ -82516,7 +82516,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "101",
         "year": 1561,
         "season": 2,
-        "title": "第四次川中岛合战",
+        "title": "川中岛之战",
         "kind": "battle",
         "place": {
             "name": "信浓国川中岛八幡原平原",
@@ -82543,7 +82543,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "kai_wutianxinxuan",
             "battleId": "chron:evt_2238",
-            "battleName": "第四次川中岛合战",
+            "battleName": "川中岛之战",
             "battleYear": 1561,
             "battleType": "field",
             "role": "defender",
@@ -82584,7 +82584,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "100",
         "year": 1563,
         "season": 1,
-        "title": "平海卫收复战",
+        "title": "平海卫之战",
         "kind": "battle",
         "place": {
             "name": "福建兴化府莆田平海卫海滨",
@@ -82612,7 +82612,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "qi_d_qijiguang",
             "battleId": "chron:evt_2240",
-            "battleName": "平海卫收复战",
+            "battleName": "平海卫之战",
             "battleYear": 1563,
             "battleType": "siege",
             "role": "attacker",
@@ -82663,7 +82663,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "99D",
         "year": 1567,
         "season": 3,
-        "title": "瓜纳巴拉湾乌鲁苏米林破寨战",
+        "title": "瓜纳巴拉湾战役",
         "kind": "battle",
         "place": {
             "name": "巴西东南瓜纳巴拉湾西岸乌鲁苏米林木栅高岗",
@@ -82695,7 +82695,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_arariboia",
             "battleId": "chron:evt_2536",
-            "battleName": "瓜纳巴拉湾乌鲁苏米林破寨战",
+            "battleName": "瓜纳巴拉湾战役",
             "battleYear": 1567,
             "battleType": "siege",
             "role": "attacker",
@@ -82773,7 +82773,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "101",
         "year": 1570,
         "season": 1,
-        "title": "姊川合战",
+        "title": "姊川之战",
         "kind": "battle",
         "place": {
             "name": "近江国琵琶湖畔姊川河滩",
@@ -82805,7 +82805,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "owari_zhitianxinchang",
             "battleId": "chron:evt_2248",
-            "battleName": "姊川合战",
+            "battleName": "姊川之战",
             "battleYear": 1570,
             "battleType": "field",
             "role": "attacker",
@@ -82830,7 +82830,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "101",
         "year": 1573,
         "season": 3,
-        "title": "三方原合战",
+        "title": "三方原之战",
         "kind": "battle",
         "place": {
             "name": "远江国滨松城北三方原台地",
@@ -82857,7 +82857,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "kai_wutianxinxuan",
             "battleId": "chron:evt_2251",
-            "battleName": "三方原合战",
+            "battleName": "三方原之战",
             "battleYear": 1573,
             "battleType": "field",
             "role": "attacker",
@@ -82905,7 +82905,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "101",
         "year": 1575,
         "season": 1,
-        "title": "长筱设乐原决战",
+        "title": "长筱之战",
         "kind": "battle",
         "place": {
             "name": "三河国长筱城西设乐原连吾川",
@@ -82932,7 +82932,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "owari_zhitianxinchang",
             "battleId": "chron:evt_2253",
-            "battleName": "长筱设乐原决战",
+            "battleName": "长筱之战",
             "battleYear": 1575,
             "battleType": "field",
             "role": "defender",
@@ -82973,7 +82973,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "101",
         "year": 1577,
         "season": 2,
-        "title": "手取川合战",
+        "title": "手取川之战",
         "kind": "battle",
         "place": {
             "name": "加贺国手取川渡口平原",
@@ -83000,7 +83000,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "oda_gen_701",
             "battleId": "chron:evt_2255",
-            "battleName": "手取川合战",
+            "battleName": "手取川之战",
             "battleYear": 1577,
             "battleType": "field",
             "role": "defender",
@@ -83025,7 +83025,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "101",
         "year": 1582,
         "season": 1,
-        "title": "本能寺之变",
+        "title": "本能寺之战",
         "kind": "battle",
         "place": {
             "name": "山城国京都本能寺与二条新御所",
@@ -83052,7 +83052,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "owari_zhitianxinchang",
             "battleId": "chron:evt_2260",
-            "battleName": "本能寺之变",
+            "battleName": "本能寺之战",
             "battleYear": 1582,
             "battleType": "siege",
             "role": "defender",
@@ -83079,7 +83079,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "101",
         "year": 1582,
         "season": 1,
-        "title": "山崎天王山合战",
+        "title": "山崎之战",
         "kind": "battle",
         "place": {
             "name": "山城与摄津交界山崎天王山隘口",
@@ -83106,7 +83106,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "hashiba_fengchenxiuji",
             "battleId": "chron:evt_2261",
-            "battleName": "山崎天王山合战",
+            "battleName": "山崎之战",
             "battleYear": 1582,
             "battleType": "field",
             "role": "attacker",
@@ -83147,7 +83147,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "102",
         "year": 1583,
         "season": 1,
-        "title": "图伦城起兵战",
+        "title": "图伦城之战",
         "kind": "battle",
         "place": {
             "name": "辽东建州苏克苏浒河畔图伦城",
@@ -83174,7 +83174,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "manzhou_nuerhachi",
             "battleId": "chron:evt_2262",
-            "battleName": "图伦城起兵战",
+            "battleName": "图伦城之战",
             "battleYear": 1583,
             "battleType": "siege",
             "role": "attacker",
@@ -83212,7 +83212,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "101",
         "year": 1584,
         "season": 1,
-        "title": "小牧长久手合战",
+        "title": "长久手之战",
         "kind": "battle",
         "place": {
             "name": "尾张国小牧山与长久手丘陵",
@@ -83239,7 +83239,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "hashiba_fengchenxiuji",
             "battleId": "chron:evt_2263",
-            "battleName": "小牧长久手合战",
+            "battleName": "长久手之战",
             "battleYear": 1584,
             "battleType": "field",
             "role": "attacker",
@@ -83282,7 +83282,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "101",
         "year": 1590,
         "season": 2,
-        "title": "小田原征伐战",
+        "title": "小田原之战",
         "kind": "battle",
         "place": {
             "name": "相模国酒匂川西岸小田原巨城",
@@ -83309,7 +83309,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "hashiba_fengchenxiuji",
             "battleId": "chron:evt_2269",
-            "battleName": "小田原征伐战",
+            "battleName": "小田原之战",
             "battleYear": 1590,
             "battleType": "siege",
             "role": "attacker",
@@ -83426,7 +83426,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "102",
         "year": 1592,
         "season": 2,
-        "title": "宁夏镇平叛战",
+        "title": "宁夏之战",
         "kind": "battle",
         "place": {
             "name": "陕西宁夏卫镇城与黄河护堤",
@@ -83454,7 +83454,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "ming_d_gen_39",
             "battleId": "chron:evt_2272",
-            "battleName": "宁夏镇平叛战",
+            "battleName": "宁夏之战",
             "battleYear": 1592,
             "battleType": "siege",
             "role": "attacker",
@@ -83521,7 +83521,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "102",
         "year": 1593,
         "season": 0,
-        "title": "平壤收复战",
+        "title": "平壤之战",
         "kind": "battle",
         "place": {
             "name": "朝鲜平安道大同江畔平壤城",
@@ -83550,7 +83550,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "ming_d_gen_39",
             "battleId": "chron:evt_2273",
-            "battleName": "平壤收复战",
+            "battleName": "平壤之战",
             "battleYear": 1593,
             "battleType": "siege",
             "role": "attacker",
@@ -83906,7 +83906,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "103",
         "year": 1600,
         "season": 2,
-        "title": "关原合战",
+        "title": "关原之战",
         "kind": "battle",
         "place": {
             "name": "美浓国不破郡关原盆地",
@@ -83933,7 +83933,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "edo_dechuanjiakang",
             "battleId": "chron:evt_2281",
-            "battleName": "关原合战",
+            "battleName": "关原之战",
             "battleYear": 1600,
             "battleType": "field",
             "role": "attacker",
@@ -83985,7 +83985,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "103",
         "year": 1615,
         "season": 1,
-        "title": "大坂夏之阵天王寺决战",
+        "title": "天王寺之战",
         "kind": "battle",
         "place": {
             "name": "摄津国大坂城南天王寺与冈山口原野",
@@ -84012,7 +84012,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "edo_dechuanjiakang",
             "battleId": "chron:evt_2296",
-            "battleName": "大坂夏之阵天王寺决战",
+            "battleName": "天王寺之战",
             "battleYear": 1615,
             "battleType": "field",
             "role": "attacker",
@@ -84042,7 +84042,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "104",
         "year": 1619,
         "season": 0,
-        "title": "萨尔浒大战",
+        "title": "萨尔浒之战",
         "kind": "battle",
         "place": {
             "name": "辽东浑河畔萨尔浒山与阿布达里冈",
@@ -84069,7 +84069,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "manzhou_nuerhachi",
             "battleId": "chron:evt_2300",
-            "battleName": "萨尔浒大战",
+            "battleName": "萨尔浒之战",
             "battleYear": 1619,
             "battleType": "field",
             "role": "defender",
@@ -84101,7 +84101,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "104",
         "year": 1626,
         "season": 0,
-        "title": "宁远保卫战",
+        "title": "宁远之战",
         "kind": "battle",
         "place": {
             "name": "辽西走廊宁远卫城与觉华岛",
@@ -84128,7 +84128,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "manzhou_nuerhachi",
             "battleId": "chron:evt_2307",
-            "battleName": "宁远保卫战",
+            "battleName": "宁远之战",
             "battleYear": 1626,
             "battleType": "siege",
             "role": "attacker",
@@ -84186,7 +84186,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "105",
         "year": 1629,
         "season": 3,
-        "title": "北京广渠门保卫战",
+        "title": "广渠门之战",
         "kind": "battle",
         "place": {
             "name": "顺天府北京外城广渠门与左安门外",
@@ -84214,7 +84214,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "aisin_d_huangtaiji",
             "battleId": "chron:evt_2310",
-            "battleName": "北京广渠门保卫战",
+            "battleName": "广渠门之战",
             "battleYear": 1629,
             "battleType": "siege",
             "role": "attacker",
@@ -84300,7 +84300,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "105",
         "year": 1641,
         "season": 2,
-        "title": "松山锦州决战",
+        "title": "松山之战",
         "kind": "battle",
         "place": {
             "name": "辽西走廊锦州南侧松山与乳峰山及笔架山",
@@ -84327,7 +84327,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "aisin_d_huangtaiji",
             "battleId": "chron:evt_2322",
-            "battleName": "松山锦州决战",
+            "battleName": "松山之战",
             "battleYear": 1641,
             "battleType": "field",
             "role": "attacker",
@@ -84385,7 +84385,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "105",
         "year": 1643,
         "season": 3,
-        "title": "潼关决战",
+        "title": "潼关会战",
         "kind": "battle",
         "place": {
             "name": "陕西华阴黄河与秦岭间潼关雄隘",
@@ -84412,7 +84412,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "dashun_lizicheng",
             "battleId": "chron:evt_2325",
-            "battleName": "潼关决战",
+            "battleName": "潼关会战",
             "battleYear": 1643,
             "battleType": "siege",
             "role": "attacker",
@@ -84486,7 +84486,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "105",
         "year": 1644,
         "season": 0,
-        "title": "北京京师破城战",
+        "title": "北京围城战",
         "kind": "battle",
         "place": {
             "name": "顺天府北京外城彰义门与煤山皇城",
@@ -84514,7 +84514,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "dashun_lizicheng",
             "battleId": "chron:evt_2326",
-            "battleName": "北京京师破城战",
+            "battleName": "北京围城战",
             "battleYear": 1644,
             "battleType": "siege",
             "role": "attacker",
@@ -84640,7 +84640,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "105",
         "year": 1644,
         "season": 1,
-        "title": "山海关一片石大战",
+        "title": "山海关之战",
         "kind": "battle",
         "place": {
             "name": "直隶山海关石河西岸与北翼一片石关口",
@@ -84667,7 +84667,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "dashun_lizicheng",
             "battleId": "chron:evt_2327",
-            "battleName": "山海关一片石大战",
+            "battleName": "山海关之战",
             "battleYear": 1644,
             "battleType": "siege",
             "role": "attacker",
@@ -84718,7 +84718,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "105",
         "year": 1645,
         "season": 1,
-        "title": "扬州保卫战",
+        "title": "扬州之战",
         "kind": "battle",
         "place": {
             "name": "南直隶江北重镇扬州府城钞关门与西门",
@@ -84745,7 +84745,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "manzhou_d_gen_709",
             "battleId": "chron:evt_2329",
-            "battleName": "扬州保卫战",
+            "battleName": "扬州之战",
             "battleYear": 1645,
             "battleType": "siege",
             "role": "attacker",
@@ -85111,7 +85111,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "105",
         "year": 1652,
         "season": 2,
-        "title": "桂林攻坚战",
+        "title": "桂林之战",
         "kind": "battle",
         "place": {
             "name": "广西桂林府严关与桂林府城武胜门",
@@ -85143,7 +85143,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "manzhou_d_gen_710",
             "battleId": "chron:evt_2337",
-            "battleName": "桂林攻坚战",
+            "battleName": "桂林之战",
             "battleYear": 1652,
             "battleType": "siege",
             "role": "defender",
@@ -85170,7 +85170,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "105",
         "year": 1652,
         "season": 3,
-        "title": "衡州敬谨王伏击战",
+        "title": "衡州之战",
         "kind": "battle",
         "place": {
             "name": "湖广衡州府城北蒸水演武亭密林",
@@ -85199,7 +85199,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_nikan",
             "battleId": "chron:evt_2338",
-            "battleName": "衡州敬谨王伏击战",
+            "battleName": "衡州之战",
             "battleYear": 1652,
             "battleType": "field",
             "role": "attacker",
@@ -85387,7 +85387,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "105",
         "year": 1662,
         "season": 3,
-        "title": "热兰遮城收复战",
+        "title": "热兰遮围城战",
         "kind": "battle",
         "place": {
             "name": "台湾安平鲲身沙洲热兰遮棱堡与乌特勒支碉堡",
@@ -85414,7 +85414,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "ming_zheng_zhengchenggong",
             "battleId": "chron:evt_2348",
-            "battleName": "热兰遮城收复战",
+            "battleName": "热兰遮围城战",
             "battleYear": 1662,
             "battleType": "siege",
             "role": "attacker",
@@ -85549,7 +85549,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "108B",
         "year": 1671,
         "season": 0,
-        "title": "萨莱哈特水战",
+        "title": "萨莱哈特战役",
         "kind": "battle",
         "place": {
             "name": "阿萨姆布拉马普特拉河古瓦哈提萨莱哈特峡江",
@@ -85580,7 +85580,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "ahaomu_laqite",
             "battleId": "chron:evt_2357",
-            "battleName": "萨莱哈特水战",
+            "battleName": "萨莱哈特战役",
             "battleYear": 1671,
             "battleType": "field",
             "role": "defender",
@@ -85616,7 +85616,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "108",
         "year": 1673,
         "season": 2,
-        "title": "霍京突袭战",
+        "title": "霍京战役",
         "kind": "battle",
         "place": {
             "name": "摩尔达维亚德涅斯特河曲霍京古垒营",
@@ -85647,7 +85647,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bolan_suobiesiji",
             "battleId": "chron:evt_2359",
-            "battleName": "霍京突袭战",
+            "battleName": "霍京战役",
             "battleYear": 1673,
             "battleType": "siege",
             "role": "attacker",
@@ -85689,7 +85689,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "108",
         "year": 1683,
         "season": 2,
-        "title": "维也纳解围战",
+        "title": "维也纳战役",
         "kind": "battle",
         "place": {
             "name": "奥地利维也纳西郊卡伦贝格山麓与多瑙河平原",
@@ -85717,7 +85717,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bolan_suobiesiji",
             "battleId": "chron:evt_2369",
-            "battleName": "维也纳解围战",
+            "battleName": "维也纳战役",
             "battleYear": 1683,
             "battleType": "field",
             "role": "attacker",
@@ -85932,7 +85932,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "108",
         "year": 1688,
         "season": 2,
-        "title": "贝尔格莱德攻城战",
+        "title": "贝尔格莱德战役",
         "kind": "battle",
         "place": {
             "name": "塞尔维亚多瑙河与萨瓦河交汇贝尔格莱德卡莱梅格丹堡",
@@ -85959,7 +85959,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bafaliya_gen_719",
             "battleId": "chron:evt_2374",
-            "battleName": "贝尔格莱德攻城战",
+            "battleName": "贝尔格莱德战役",
             "battleYear": 1688,
             "battleType": "siege",
             "role": "attacker",
@@ -86340,7 +86340,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "108",
         "year": 1698,
         "season": 2,
-        "title": "波德盖齐防御战",
+        "title": "波德盖齐战役",
         "kind": "battle",
         "place": {
             "name": "鲁塞尼亚省波德盖齐科罗佩茨河谷古堡",
@@ -86367,7 +86367,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bolan_gen_724",
             "battleId": "chron:evt_2384",
-            "battleName": "波德盖齐防御战",
+            "battleName": "波德盖齐战役",
             "battleYear": 1698,
             "battleType": "field",
             "role": "defender",
@@ -86697,7 +86697,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "110",
         "year": 1724,
         "season": 0,
-        "title": "青海柴达木与桌子山平叛战",
+        "title": "柴达木之战",
         "kind": "battle",
         "place": {
             "name": "青海柴达木盆地乌兰木呼儿荒原大帐",
@@ -86727,7 +86727,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "qinghai_yuezhongqi",
             "battleId": "chron:evt_2410",
-            "battleName": "青海柴达木与桌子山平叛战",
+            "battleName": "柴达木之战",
             "battleYear": 1724,
             "battleType": "field",
             "role": "attacker",
@@ -86853,7 +86853,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "111",
         "year": 1732,
         "season": 2,
-        "title": "光显寺大捷",
+        "title": "光显寺之战",
         "kind": "battle",
         "place": {
             "name": "漠北杭爱山南麓鄂尔浑河畔额尔德尼召即光显寺山谷",
@@ -86881,7 +86881,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "wuli_d_celeng",
             "battleId": "chron:evt_2413",
-            "battleName": "光显寺大捷",
+            "battleName": "光显寺之战",
             "battleYear": 1732,
             "battleType": "field",
             "role": "defender",
@@ -86945,7 +86945,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "112",
         "year": 1755,
         "season": 1,
-        "title": "伊犁格登山夜袭平准战",
+        "title": "格登山之战",
         "kind": "battle",
         "place": {
             "name": "新疆伊犁昭苏西境苏木拜河畔格登山沼泽大营",
@@ -86974,7 +86974,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "huite_amuersana",
             "battleId": "chron:evt_2431",
-            "battleName": "伊犁格登山夜袭平准战",
+            "battleName": "格登山之战",
             "battleYear": 1755,
             "battleType": "field",
             "role": "attacker",
@@ -87072,7 +87072,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "113",
         "year": 1757,
         "season": 0,
-        "title": "勃固攻灭战",
+        "title": "勃固战役",
         "kind": "battle",
         "place": {
             "name": "下缅甸勃固河畔汉达瓦底王都勃固棱垣",
@@ -87102,7 +87102,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "konbaung_yongjiya",
             "battleId": "chron:evt_2433",
-            "battleName": "勃固攻灭战",
+            "battleName": "勃固战役",
             "battleYear": 1757,
             "battleType": "siege",
             "role": "attacker",
@@ -87160,7 +87160,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "112",
         "year": 1759,
         "season": 0,
-        "title": "叶尔羌黑水营解围与平定大小和卓战",
+        "title": "黑水营之战",
         "kind": "battle",
         "place": {
             "name": "新疆天山南路叶尔羌城外喀喇乌苏河即黑水营林地",
@@ -87189,7 +87189,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "agui",
             "battleId": "chron:evt_2437",
-            "battleName": "叶尔羌黑水营解围与平定大小和卓战",
+            "battleName": "黑水营之战",
             "battleYear": 1759,
             "battleType": "field",
             "role": "attacker",
@@ -87368,7 +87368,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "113",
         "year": 1767,
         "season": 2,
-        "title": "吞武里驱缅复国战",
+        "title": "吞武里战役",
         "kind": "battle",
         "place": {
             "name": "暹罗昭披耶河下游吞武里城与阿瑜陀耶三菩提树水陆大营",
@@ -87396,7 +87396,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "siam_zhengxin",
             "battleId": "chron:evt_2443",
-            "battleName": "吞武里驱缅复国战",
+            "battleName": "吞武里战役",
             "battleYear": 1767,
             "battleType": "field",
             "role": "attacker",
@@ -87482,7 +87482,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "113",
         "year": 1768,
         "season": 0,
-        "title": "清缅战争蛮结与小猛育突围战",
+        "title": "蛮结之战",
         "kind": "battle",
         "place": {
             "name": "缅甸掸邦木邦西南蛮结至小猛育山林隘口",
@@ -87509,7 +87509,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "gen_mingrui",
             "battleId": "chron:evt_2444",
-            "battleName": "清缅战争蛮结与小猛育突围战",
+            "battleName": "蛮结之战",
             "battleYear": 1768,
             "battleType": "field",
             "role": "defender",
@@ -87561,7 +87561,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "113",
         "year": 1769,
         "season": 3,
-        "title": "老官屯水陆攻坚战",
+        "title": "老官屯之战",
         "kind": "battle",
         "place": {
             "name": "缅甸北部伊洛瓦底江东岸八莫以南老官屯双水栅要塞",
@@ -87588,7 +87588,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "agui",
             "battleId": "chron:evt_2446",
-            "battleName": "老官屯水陆攻坚战",
+            "battleName": "老官屯之战",
             "battleYear": 1769,
             "battleType": "siege",
             "role": "attacker",
@@ -87637,7 +87637,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "114A",
         "year": 1771,
         "season": 1,
-        "title": "土尔扈特东归突围战",
+        "title": "巴尔喀什湖战役",
         "kind": "battle",
         "place": {
             "name": "中亚哈萨克荒原琴吉斯山至巴尔喀什湖畔戈壁",
@@ -87668,7 +87668,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "tuerhute_wobaxi",
             "battleId": "chron:evt_2448",
-            "battleName": "土尔扈特东归突围战",
+            "battleName": "巴尔喀什湖战役",
             "battleYear": 1771,
             "battleType": "field",
             "role": "attacker",
@@ -87741,7 +87741,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "114B",
         "year": 1776,
         "season": 0,
-        "title": "噶尔崖平定大小金川终战",
+        "title": "噶尔崖之战",
         "kind": "battle",
         "place": {
             "name": "四川阿坝大金川河东岸噶尔崖即刮耳崖石碉王寨",
@@ -87770,7 +87770,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "agui",
             "battleId": "chron:evt_2451",
-            "battleName": "噶尔崖平定大小金川终战",
+            "battleName": "噶尔崖之战",
             "battleYear": 1776,
             "battleType": "siege",
             "role": "attacker",
@@ -87835,7 +87835,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "114B",
         "year": 1787,
         "season": 3,
-        "title": "诸罗解围与大里杙平林爽文战",
+        "title": "诸罗之战",
         "kind": "battle",
         "place": {
             "name": "台湾中部诸罗县城即嘉义至彰化大里杙山寨",
@@ -87863,7 +87863,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xingan_hailancha",
             "battleId": "chron:evt_2456",
-            "battleName": "诸罗解围与大里杙平林爽文战",
+            "battleName": "诸罗之战",
             "battleYear": 1787,
             "battleType": "siege",
             "role": "attacker",
@@ -87918,7 +87918,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "114B",
         "year": 1792,
         "season": 2,
-        "title": "廓尔喀之役擦木与堆补木决战",
+        "title": "堆补木之战",
         "kind": "battle",
         "place": {
             "name": "尼泊尔加德满都北郊帕朗古堆补木吊桥高山峡谷",
@@ -87950,7 +87950,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xingan_hailancha",
             "battleId": "chron:evt_2459",
-            "battleName": "廓尔喀之役擦木与堆补木决战",
+            "battleName": "堆补木之战",
             "battleYear": 1792,
             "battleType": "siege",
             "role": "attacker",
@@ -88110,7 +88110,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "115B",
         "year": 1795,
         "season": 0,
-        "title": "努阿努悬崖统一决战",
+        "title": "努阿努战役",
         "kind": "battle",
         "place": {
             "name": "太平洋夏威夷瓦胡岛火奴鲁鲁北侧努阿努帕利火山悬崖口",
@@ -88142,7 +88142,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bolinixiya_kameihameiha",
             "battleId": "chron:evt_2463",
-            "battleName": "努阿努悬崖统一决战",
+            "battleName": "努阿努战役",
             "battleYear": 1795,
             "battleType": "siege",
             "role": "attacker",
@@ -88248,7 +88248,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "115B",
         "year": 1801,
         "season": 1,
-        "title": "施耐海口与富春攻克战",
+        "title": "施耐海口之战",
         "kind": "battle",
         "place": {
             "name": "越南中部归仁施耐海口至顺安海口与都城富春即顺化",
@@ -88279,7 +88279,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "nguyen_guangnan_ruanfuying",
             "battleId": "chron:evt_2471",
-            "battleName": "施耐海口与富春攻克战",
+            "battleName": "施耐海口之战",
             "battleYear": 1801,
             "battleType": "field",
             "role": "attacker",
@@ -88361,7 +88361,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "116",
         "year": 1818,
         "season": 1,
-        "title": "木尔坦攻城破塞战",
+        "title": "木尔坦战役",
         "kind": "battle",
         "place": {
             "name": "旁遮普南部陈纳布河东岸木尔坦红砖高墙内堡",
@@ -88390,7 +88390,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xike_lanjite",
             "battleId": "chron:evt_2487",
-            "battleName": "木尔坦攻城破塞战",
+            "battleName": "木尔坦战役",
             "battleYear": 1818,
             "battleType": "siege",
             "role": "attacker",
@@ -88523,7 +88523,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "116",
         "year": 1846,
         "season": 3,
-        "title": "索布拉昂桥头决战",
+        "title": "索布拉昂战役",
         "kind": "battle",
         "place": {
             "name": "旁遮普萨特莱杰河南岸索布拉昂半圆形桥头棱堡",
@@ -88550,7 +88550,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "xike_gen_732",
             "battleId": "chron:evt_2499",
-            "battleName": "索布拉昂桥头决战",
+            "battleName": "索布拉昂战役",
             "battleYear": 1846,
             "battleType": "field",
             "role": "defender",
@@ -88582,7 +88582,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "117",
         "year": 1853,
         "season": 0,
-        "title": "太平军攻克武昌与江南建都战",
+        "title": "武昌之战",
         "kind": "battle",
         "place": {
             "name": "湖北长江与汉水交汇武昌省城文昌门及江宁仪凤门",
@@ -88611,7 +88611,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "taiping_yangxiuqing",
             "battleId": "chron:evt_2502",
-            "battleName": "太平军攻克武昌与江南建都战",
+            "battleName": "武昌之战",
             "battleYear": 1853,
             "battleType": "siege",
             "role": "attacker",
@@ -88671,7 +88671,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "117",
         "year": 1855,
         "season": 3,
-        "title": "鄱阳湖口与九江水战",
+        "title": "湖口之战",
         "kind": "battle",
         "place": {
             "name": "江西九江长江段与鄱阳湖入江咽喉湖口石钟山梅家洲",
@@ -88698,7 +88698,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "taiping_shidakai",
             "battleId": "chron:evt_2505",
-            "battleName": "鄱阳湖口与九江水战",
+            "battleName": "湖口之战",
             "battleYear": 1855,
             "battleType": "field",
             "role": "attacker",
@@ -88730,7 +88730,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "117",
         "year": 1858,
         "season": 3,
-        "title": "三河全歼湘军精锐大捷",
+        "title": "三河之战",
         "kind": "battle",
         "place": {
             "name": "安徽庐州肥西巢湖西岸三河镇砖垒浓雾圩田",
@@ -88757,7 +88757,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "taiping_gen_734",
             "battleId": "chron:evt_2509",
-            "battleName": "三河全歼湘军精锐大捷",
+            "battleName": "三河之战",
             "battleYear": 1858,
             "battleType": "field",
             "role": "attacker",
@@ -88796,7 +88796,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "117",
         "year": 1861,
         "season": 2,
-        "title": "安庆合围破城决战",
+        "title": "安庆之战",
         "kind": "battle",
         "place": {
             "name": "安徽长江北岸省会安庆城垣与集贤关菱湖壕垒",
@@ -88823,7 +88823,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe_zengguoquan",
             "battleId": "chron:evt_2513",
-            "battleName": "安庆合围破城决战",
+            "battleName": "安庆之战",
             "battleYear": 1861,
             "battleType": "siege",
             "role": "attacker",
@@ -88865,7 +88865,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "117",
         "year": 1864,
         "season": 1,
-        "title": "天京龙脖子穴地破城终战",
+        "title": "天京之战",
         "kind": "battle",
         "place": {
             "name": "江苏江宁即天京紫金山麓富贵山炮台与太平门龙脖子城垣",
@@ -88893,7 +88893,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "bfe_zengguoquan",
             "battleId": "chron:evt_2517",
-            "battleName": "天京龙脖子穴地破城终战",
+            "battleName": "天京之战",
             "battleYear": 1864,
             "battleType": "siege",
             "role": "attacker",
