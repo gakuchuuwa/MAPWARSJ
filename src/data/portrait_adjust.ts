@@ -11906,6 +11906,31 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.2,
             "offsetX": 7,
             "offsetY": 7
+        },
+        "/assets/GREECE/aiaoniya_phocaea_shouling.png": {
+            "scale": 1.18,
+            "offsetX": 23,
+            "offsetY": -11
+        },
+        "/assets/MACEDONIAN/antigonid_demetrius.png": {
+            "scale": 1.3,
+            "offsetX": 10,
+            "offsetY": 0
+        },
+        "/assets/CENTRAL/bfe_dou_jiande.png": {
+            "scale": 1.03,
+            "offsetX": 13,
+            "offsetY": 10
+        },
+        "/assets/CENTRAL/yuwen_xu_gen_443.png": {
+            "scale": 1.05,
+            "offsetX": 0,
+            "offsetY": 4
+        },
+        "/assets/JIANGNAN/sunwu_d_gen_256.png": {
+            "scale": 1.2,
+            "offsetX": 9,
+            "offsetY": 4
         }
     },
     "folderGuides": {

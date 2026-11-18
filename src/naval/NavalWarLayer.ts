@@ -1219,23 +1219,11 @@ export class NavalWarLayer {
                         if (e.six === 'hunzhan') { this.sideSkillSeq[tgt].gongzhan = 0; this.sideSkillSeq[tgt].shengzhan = 0; }
                     }
                     const onLeft = (e.side === 'attacker') !== !!this.init?.followedOnDefenderSide;
-                    // 大图标：敌战伏兵落点贴坐标；其余全军侧放贴本侧开局阵位（左 560 / 右 W-560），不贴对战中心
-                    let iconX = e.x;
-                    let iconY = e.y;
-                    if (e.six === 'dizhan' && points.length > 0) {
-                        iconX = points.reduce((a, p) => a + p.x, 0) / points.length;
-                        iconY = points.reduce((a, p) => a + p.y, 0) / points.length;
-                    } else {
-                        iconX = onLeft ? 560 : NAVAL_WORLD_W - 560;
-                        iconY = NAVAL_WORLD_H / 2;
-                    }
                     this.skillVfx.push({
                         six: e.six,
                         side: sideIdx,
                         x: e.x,
                         y: e.y,
-                        iconX,
-                        iconY,
                         angle: onLeft ? 0 : Math.PI,
                         startMs: performance.now(),
                         dur: 3.4,

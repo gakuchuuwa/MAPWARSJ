@@ -162,7 +162,7 @@ import {
 
     FACTION_BUILDING_STYLE,
 
-    marchFilesOf, marchFilesForSide, MARCH_SP, MARCH_SP_DEPTH_MAX, ROW_DEPTH, ROW_PITCH, COL_SPACING, marchSpacingOf, marchDepthSpacingOf,
+    marchFilesOf, marchFilesForSide, MARCH_FILES_DEFAULT, MARCH_SP, MARCH_SP_DEPTH_MAX, ROW_DEPTH, ROW_PITCH, COL_SPACING, marchSpacingOf, marchDepthSpacingOf,
 
     UNIT_RADIUS, LOOP_WINDOW_IDLE_SEC,
 
@@ -208,7 +208,7 @@ import {
 
     BATTLEFIELD_BASE_URL, ANIMAL_BASE_URL,
 
-    SIDE_CAP, TRIGGER, SPRITE_TROOPS, resolveTroopsPerSprite, resolveSideCap, corpseKeepChance, FLEE_CONTAGION_R, FLEE_CONTAGION_SEC, FLEE_CONTAGION_STEP, FLEE_CONTAGION_MAX, FLEE_SPD, FLEE_DUR, FLAG_EVERY,
+    SIDE_CAP, TRIGGER, SPRITE_TROOPS, corpseKeepChance, FLEE_CONTAGION_R, FLEE_CONTAGION_SEC, FLEE_CONTAGION_STEP, FLEE_CONTAGION_MAX, FLEE_SPD, FLEE_DUR, FLAG_EVERY,
 
     FLAG_SCALE, FLAG_FALL, FLAG_POLE_RATIO, FLAG_POLE_LIFT, BATCH_COOLDOWN, FADE_IN,
 
@@ -1818,10 +1818,6 @@ export class Scene13WarLayer {
 
         points: Scene13SkillVfxPoint[],
 
-        iconX?: number,
-
-        iconY?: number,
-
     ): void {
 
         const dur = SKILL_CAM_SEC;
@@ -1831,8 +1827,6 @@ export class Scene13WarLayer {
         this.skillVfx.push({
 
             six, side: f, x, y,
-
-            iconX, iconY,
 
             angle: Math.atan2(dir.y, dir.x),
 
@@ -3380,19 +3374,6 @@ export class Scene13WarLayer {
 
         }
 
-        // 大图标锚点：有明确战场坐标（局部放计 / 敌战伏兵落点）→ 贴该坐标；
-        // 全军侧放 → 贴放计方出生阵位（左军左、右军右）。交战时兵团挤在中央，不能用己方重心，否则图标仍会落中间。
-        let iconX = vfxX;
-        let iconY = vfxY;
-        const coordCast = scopedControl !== null || (six === 'dizhan' && vfxPoints.length > 0);
-        if (!coordCast) {
-            const base = this.spawnBases[f];
-            if (base) {
-                iconX = base.x;
-                iconY = base.y;
-            }
-        }
-
         if (this.useGroundGL && this.userInteractingTimer <= 0) {
 
             const hm = this.heroMan;
@@ -3415,7 +3396,7 @@ export class Scene13WarLayer {
 
         }
 
-        this.spawnSkillVfx(f, six, vfxX, vfxY, viewer !== null, vfxTargets, vfxPoints, iconX, iconY);
+        this.spawnSkillVfx(f, six, vfxX, vfxY, viewer !== null, vfxTargets, vfxPoints);
 
 
 
@@ -5799,16 +5780,15 @@ export class Scene13WarLayer {
 
         this.skirmish = init.skirmish ?? null;
 
-        // 🔴 [2026-11-19 主人定] 军团战一场一比：按 max(攻,守) 定每模人数（1000→20，10000→200），双方共用；小队仍 1:1
+        // 🔴 [2026-11-19 主人定] 军团战：1 模=10 兵，单方同屏 1000；小队仍 1:1
         if (this.skirmish) {
             this.troopsPerSprite = 1;
             this.sideCap = SIDE_CAP;
             this.trigger = TRIGGER;
         } else {
-            const maxTroops = Math.max(init.attackerTroops ?? 0, init.defenderTroops ?? 0);
-            this.troopsPerSprite = resolveTroopsPerSprite(maxTroops);
-            this.sideCap = resolveSideCap(this.troopsPerSprite);
-            this.trigger = Math.max(1, Math.floor(this.sideCap / 2));
+            this.troopsPerSprite = SPRITE_TROOPS;
+            this.sideCap = SIDE_CAP;
+            this.trigger = TRIGGER;
         }
 
         // 🔴 [2026-10-22 主人「玩家剧情小战役，可以放大些到120%」] 小队模式人少，开场镜头放大到 120%（滚轮照样能缩放）
@@ -5843,17 +5823,19 @@ export class Scene13WarLayer {
 
             // 🔴 [2026-10-11 主人令「我要方阵，不要一条线」] 三排排距收紧（原 200~240 让全军摊得太开，像一条线）
 
-            // 🔴 [2026-11-06 主人令「前中后三排前后间距可以再加大一点」→「我是说3档和4档的上下间距可以再减少一点」
+            // 🔴 [2026-11-19] 满编每队 100：攻方 5×20 纵深大，排距 = max(ROW_PITCH, 方阵纵深+净空)，三排不咬合
+            // 仅保证方阵外缘不咬合，净空宜小；过大三排会像三条孤立长带
+            const ROW_CLEAR = 80;
+            const rowPitchOf = (f: 0 | 1): number => {
+                const files = f === 0
+                    ? Math.max(1, Math.round(MARCH_FILES_DEFAULT / 2))
+                    : MARCH_FILES_DEFAULT;
+                const ranks = Math.max(1, Math.ceil((this.sideCap / SIDE_LANES) / files));
+                const formDepth = Math.max(0, ranks - 1) * MARCH_SP;
+                return Math.max(ROW_DEPTH, ROW_PITCH, formDepth + ROW_CLEAR);
+            };
 
-            //    →「要一样，都用一个数，用大的」→「可能是我看错了，有点大了，都改为313试试」]
-
-            //    三排**等距、固定排距 313**（`ROW_PITCH`），不再写死 280、也不再按「本队纵深 ＋ 净空」现算。
-
-            /** 三排等距的排距（固定 313；ROW_DEPTH 只作下限兜底） */
-
-            const rowPitchOf = (_f: 0 | 1): number => Math.max(ROW_DEPTH, ROW_PITCH);
-
-            // `depth` 只给「攻城距／攻城器械前移」这类整体估算用
+            // `depth` 只给「攻城距／攻城器械前移」这类整体估算用（取攻方更大的排距）
 
             const depth = rowPitchOf(0);
 
@@ -10685,15 +10667,7 @@ export class Scene13WarLayer {
 
             if (!ports.length) continue;
 
-            // 🔴 [2026-10-20 主人令「每队50人，正好5*10」→ 选方案一「按人口分兵」]
-
-            //    每队每批固定 sideCap ÷ SIDE_LANES 人口（默认 500÷10=50；战车/战象占 2 ⇒ 25 辆，炮占 3 ⇒ 16 门）；
-
-            //    某队兵源用完就停，**不把剩余名额挪给别队**（原按精灵数轮流发满 500：大体型队只出半数，
-
-            //    余额分给别队 ⇒ 别队 52~53 人、多出一排不满的第 6 排，方阵参差）。
-
-            // 🔴 [2026-11-19] sideCap 随本场每模人数缩放（1 万兵一批）
+            // 🔴 [2026-11-19] 满编每队 100 模（SIDE_CAP 1000 ÷ 10 队）；按人口分兵，某队兵源用完就停，不挪给别队
 
             const laneQuota = this.sideCap / SIDE_LANES;
 

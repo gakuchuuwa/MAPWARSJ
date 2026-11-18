@@ -26,6 +26,11 @@ export interface Scene13PlayerApi {
         command: 'attack' | 'hold';
         kills: number;
     } | null;
+    /** 战术地图缩放（顶栏滑条 / ±）；未接线时面板缩放无效 */
+    getTacticalZoom?(): number;
+    setTacticalZoomKeepCenter?(z: number): void;
+    getZoomBounds?(): { min: number; max: number };
+    syncDeCityGround?(): void;
 }
 
 const FONT = "'Noto Serif SC', 'SimSun', 'Songti SC', serif";
@@ -65,22 +70,22 @@ export class PlayerScene13Control {
     }
 
     private getZoomBounds(): { min: number; max: number } {
-        const s = this.scene as any;
-        return { min: s?.useGroundGL ? 0.45 : 0.5, max: 2.5 };
+        const b = this.scene.getZoomBounds?.();
+        if (b && Number.isFinite(b.min) && Number.isFinite(b.max)) return b;
+        return { min: 1.0, max: 2.5 };
     }
 
     private getTacticalZoom(): number {
-        const s = this.scene as any;
-        return typeof s?.tacticalZoom === 'number' ? s.tacticalZoom : 1.0;
+        const z = this.scene.getTacticalZoom?.();
+        return typeof z === 'number' && Number.isFinite(z) ? z : 1.0;
     }
 
     private setTacticalZoom(nextZoom: number): void {
-        const s = this.scene as any;
-        if (!s) return;
+        if (typeof this.scene.setTacticalZoomKeepCenter !== 'function') return;
         const { min, max } = this.getZoomBounds();
         const clamped = Math.max(min, Math.min(max, nextZoom));
-        s.setTacticalZoomKeepCenter(clamped);
-        if (typeof s.syncDeCityGround === 'function') s.syncDeCityGround();
+        this.scene.setTacticalZoomKeepCenter(clamped);
+        this.scene.syncDeCityGround?.();
         this.syncZoomUI();
     }
 

@@ -103,7 +103,8 @@ const CITY_TYPE_LABEL: Record<string, string> = {
     big_city: '大城', medium_city: '中城', small_city: '小城', pass: '险要', stockade: '城寨',
 };
 
-/** 🔴 [2026-11-10 主人令] 即时战术模式攻守双方一律同兵力：野战 2 万 vs 2 万，攻城/守城 1.5 万 vs 1.5 万 */
+/** 仅用于「随机/自由战斗」：野战 2 万 vs 2 万，攻城/守城 1.5 万 vs 1.5 万。
+ *  🔴 [2026-11-19 主人令] 名将经典战役（1022 场）兵力必须与历史模式同一场一致，改用编年史 myTroops/enemyTroops。 */
 const QUICK_BATTLE_FIELD_TROOPS = 20_000;
 const QUICK_BATTLE_SIEGE_TROOPS = 15_000;
 
@@ -472,20 +473,22 @@ class QuickBattle {
             const navalParam = findNavalBattleParam(ev.id, fb.battleName) ?? undefined;
             const kind: FirstBattleKind | 'naval' = navalParam ? 'naval' : firstBattleKindOf(fb);
             const kindLabel = navalParam ? '海战' : FIRST_BATTLE_KIND_LABEL[firstBattleKindOf(fb)];
-            const equalTroops = (kind === 'field' || kind === 'naval') ? QUICK_BATTLE_FIELD_TROOPS : QUICK_BATTLE_SIEGE_TROOPS;
+            // 与历史模式 PlayerQuestSystem 编年史战同一口径：导入时已按史实规则算好的 myTroops / enemyTroops
+            const myTroops = Math.max(1, Math.round(fb.myTroops));
+            const enemyTroops = Math.max(1, Math.round(fb.enemyTroops));
             const role = fb.role ?? 'attacker';
             const heroSide: Side = {
                 factionId: myFactionId,
                 displayFactionName: myFactionName,
                 general: hero,
-                troops: equalTroops,
+                troops: myTroops,
                 isClassicHero: true,
             };
             const enemySide: Side = {
                 factionId: enemyEngineFactionId,
                 displayFactionName: enemyFactionName,
                 general: enemy,
-                troops: equalTroops,
+                troops: enemyTroops,
                 isClassicHero: false,
             };
 

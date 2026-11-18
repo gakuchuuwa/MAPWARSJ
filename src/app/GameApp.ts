@@ -1373,6 +1373,15 @@ export class GameApp {
             getPlayerBattleState: () => (
                 this.navalWar?.isActive?.() ? null : this.scene13War.getPlayerBattleState()
             ),
+            // 🔴 [2026-11-19] 顶栏缩放条此前只包了 Scene13PlayerApi，没接到 scene13War，滑条/+/- 无效
+            getTacticalZoom: () => this.scene13War.tacticalZoom,
+            setTacticalZoomKeepCenter: (z: number) => { this.scene13War.setTacticalZoomKeepCenter(z); },
+            getZoomBounds: () => {
+                const w = this.scene13War;
+                const min = w.deCampaignMapId ? 0.15 : (w.useGroundGL ? 0.45 : 1.0);
+                return { min, max: 2.5 };
+            },
+            syncDeCityGround: () => { this.scene13War.syncDeCityGround?.(); },
         };
         this.playerScene13Control = new PlayerScene13Control(hero, tacticalPlayerApi, {
             hasViewerRename: () => this.live?.hasActiveViewerRename() ?? false,

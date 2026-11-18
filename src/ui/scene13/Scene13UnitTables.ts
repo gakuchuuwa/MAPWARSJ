@@ -758,7 +758,7 @@ export function siegeBuildingScale(building: string): number {
 /** ZOOM 13 名城世界奇观地标缩放：🔴 [2026-10-10 主人令「全部恢复为 DE 原版的 100%（scale = 1.0）」] */
 export const SIEGE_WONDER_SCALE = 1.0;
 
-export const MARCH_FILES_DEFAULT = 10;   // 普通兵种 10 列（每队 50 人 = 10 列 × 5 排，左右长）
+export const MARCH_FILES_DEFAULT = 10;   // 普通兵种 10 列（满编每队 100：守 10 列×10 排；攻见 marchFilesForSide）
 export const MARCH_FILES_WAGON = 9;   // 大体型兵种 9 列（左右长）
 function isElephantOrChariotUnitKey(key: string): boolean {
     return key.includes('elephant')
@@ -775,9 +775,9 @@ export function marchFilesOf(key: string): number {
  * 🔴 [2026-11-07 主人定唯一标准「我就是希望攻击方和防守方的阵型不要完全一样」]
  *
  * **参照系是「进军方向」，不是屏幕方向**（`uSide` = `sideVec[f]`、`uFwd` = `advanceVec[f]`）：
- *   · 攻方（sideF === 0）列数减半：5 列 × 10 排 ⇒ 垂直进军方向只铺 5 列、顺进军方向排 10 排 = **纵向长矩形**；
- *   · 守方（sideF === 1）列数照旧：10 列 × 5 排 ⇒ 垂直进军方向铺 10 列、纵深 5 排 = **横向宽矩形**。
- *   8 个方向恒定成立（不随世界坐标翻转）：攻守任何一战都是一长一宽，永远不会同形。
+ *   · 攻方（sideF === 0）列数减半：满编每队 100 ⇒ 5 列 × 20 排 = **纵向长矩形**；
+ *   · 守方（sideF === 1）列数照旧：满编每队 100 ⇒ 10 列 × 10 排；兵少只减排数。
+ *   8 个方向恒定成立（不随世界坐标翻转）：攻守列数不同，永远不会同形。
  *
  * 🔴 **不许改回「按屏幕方向判」**（2026-11-07 撤掉的旧写法 `|fwdX| >= |sideX| ? base/2 : base`）：
  *   南北向进攻时 `|fwdX| < |sideX|`，攻方会拿回 `base` = 10 列 × 5 排，与守方**完全同形**，
