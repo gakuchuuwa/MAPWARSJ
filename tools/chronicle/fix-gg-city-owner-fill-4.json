@@ -1,0 +1,16 @@
+{
+  "说明": "第4批西亚北非 CC 修正：收 GG 补的早期整段（布泽乌、伯尔拉德的库曼—金帐—瓦拉几亚，耶路撒冷前 586 新巴比伦，胡达费林阿拉伯时期，阿里什前 332 马其顿，迦太基 1574 奥斯曼）；按 GG 存疑替换原表：阿帕梅亚、泽乌格马前 300 年马其顿→塞琉古（斯特拉波第十六卷、普林尼第五卷：塞琉古一世所建），米基廷角 1648 立陶宛→哥萨克（赫梅利尼茨基在米基廷塞契起兵）",
+  "allowOutside": {
+    "city_buzau": [1091, 1241, 1290],
+    "city_barlad": [1091],
+    "city_yelusaleng": [-586],
+    "city_khudafarin": [645, 661, 750],
+    "city_al_arish": [-332],
+    "city_jiataji": [1574]
+  },
+  "replaceExisting": {
+    "city_apamea": { "-300": "sailiugu" },
+    "city_zeugma": { "-300": "sailiugu" },
+    "city_mikytin_rih": { "1648": "gesake" }
+  }
+}

@@ -2038,7 +2038,6 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     tang_tianjun: { birth: 850, death: 903, kaoju: '推定' },  // 田頵
     tang_qinyan: { birth: 840, death: 890, kaoju: '推定' },  // 秦彦
     chalkidike_lasiteniesi: { birth: -400, death: -346, kaoju: '推定' },  // 拉斯特涅斯
-    bfe_cb_zhao_2: { birth: -275, death: -228, kaoju: '推定' },  // 赵葱（战国末赵将，代李牧为帅，前228东阳之战战死）
     chalkidike_outikelatesi: { birth: -400, death: -340, kaoju: '推定' },  // 欧提克拉特斯
     naxos_lgedamisi: { birth: -580, death: -520, kaoju: '推定' },  // 吕格达米斯
     phokis_feiluomoluosi: { birth: -400, death: -354, kaoju: '推定' },  // 菲洛墨洛斯
@@ -2945,6 +2944,88 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     hengshan_wuxian: { birth: 1180, death: 1234, kaoju: '推定' },
     khokhar_jasrat: { birth: 1385, death: 1442, kaoju: '推定' },
     suiones_king: { birth: 60, death: 115, kaoju: '推定' },
+    // ── [2026-11-18] 编年史缺敌帅补将 ──
+    chuguo_qingxiangwang: { birth: -315, death: -263, kaoju: '推定' },  // 楚顷襄王
+    chuguo_longju: { birth: -240, death: -204, kaoju: '推定' },  // 龙且
+    zhao_huzhe: { birth: -275, death: -234, kaoju: '推定' },  // 扈辄
+    zhao_zhaocong: { birth: -270, death: -228, kaoju: '推定' },  // 赵葱
+    boootiya_ismenias: { birth: -440, death: -382, kaoju: '推定' },  // 伊斯梅尼亚斯
+    zhongshan_wangshang: { birth: -335, death: -295, kaoju: '推定' },  // 中山王尚
+    han_xincheng_shoujiang: { birth: -334, death: -289, kaoju: '推定' },  // 韩新城守将
+    wei_yuanyi_shoujiang: { birth: -332, death: -287, kaoju: '推定' },  // 魏垣邑守将
+    wei_mangmao: { birth: -325, death: -268, kaoju: '推定' },  // 芒卯
+    zhao_jiayan: { birth: -320, death: -273, kaoju: '推定' },  // 贾偃
+    han_nanyang_shoujiang: { birth: -303, death: -258, kaoju: '推定' },  // 韩南阳守将
+    qin_wangling: { birth: -300, death: -255, kaoju: '推定' },  // 秦王陵
+    zhou_xizhouwengong: { birth: -305, death: -255, kaoju: '推定' },  // 西周文公
+    zhou_dongzhoujun: { birth: -295, death: -249, kaoju: '推定' },  // 东周君
+    zhao_taiyuan_shoujiang: { birth: -288, death: -243, kaoju: '推定' },  // 赵太原守将
+    xiongnu_early_chanyu: { birth: -284, death: -239, kaoju: '推定' },  // 匈奴单于
+    qin_lvbuwei: { birth: -292, death: -235 },  // 吕不韦
+    zhao_zhangshui_shoujiang: { birth: -276, death: -231, kaoju: '推定' },  // 赵漳水守将
+    han_wangan: { birth: -265, death: -226, kaoju: '推定' },  // 韩王安
+    yan_taizidan: { birth: -255, death: -226, kaoju: '推定' },  // 燕太子丹
+    wei_wangjia: { birth: -265, death: -225, kaoju: '推定' },  // 魏王假
+    yan_wangxi: { birth: -270, death: -222, kaoju: '推定' },  // 燕王喜
+    qi_wangjian: { birth: -280, death: -221, kaoju: '推定' },  // 齐王建
+    xiou_qushuai: { birth: -254, death: -209, kaoju: '推定' },  // 百越渠帅
+    qin_chenjun_shoucheng: { birth: -249, death: -209, kaoju: '推定' },  // 陈郡守丞
+    zhangchu_zhouwen: { birth: -250, death: -208, kaoju: '推定' },  // 周文
+    chuguo_caojiu: { birth: -245, death: -203, kaoju: '推定' },  // 曹咎
+    aiaoniya_phocaea_shouling: { birth: -585, death: -540, kaoju: '推定' },  // 福西亚公民军统领
+    feilisidin_gaza_shouling: { birth: -566, death: -521, kaoju: '推定' },  // 加沙卫戍统领
+    kushi_border_shouling: { birth: -564, death: -519, kaoju: '推定' },  // 库施边帅
+    naxos_shouling: { birth: -539, death: -470, kaoju: '推定' },  // 纳克索斯守将
+    aiaoniya_miletus_shouling: { birth: -534, death: -494, kaoju: '推定' },  // 米利都公民军统领
+    seleisi_brygi_shouling: { birth: -532, death: -487, kaoju: '推定' },  // 布里吉部族首领
+    aqimeinide_tigranes: { birth: -525, death: -479, kaoju: '推定' },  // 提格拉涅斯
+    aqimeinide_byzantium_shouling: { birth: -518, death: -473, kaoju: '推定' },  // 波斯拜占庭守将
+    aqimeinide_boges: { birth: -520, death: -476, kaoju: '推定' },  // 博格斯
+    aqimeinide_tithraustes: { birth: -510, death: -460, kaoju: '推定' },  // 提托劳斯特斯
+    lagoniya_nicomedes: { birth: -495, death: -450, kaoju: '推定' },  // 尼科美德斯
+    boootiya_shouling: { birth: -497, death: -452, kaoju: '推定' },  // 维奥蒂亚统帅
+    lagoniya_gythium_shouling: { birth: -495, death: -450, kaoju: '推定' },  // 吉雄军港守将
+    aqimeinide_artabazus: { birth: -510, death: -445, kaoju: '推定' },  // 阿尔塔巴左斯
+    boootiya_sparton: { birth: -487, death: -442, kaoju: '推定' },  // 斯帕尔顿
+    aiaoniya_melissus: { birth: -485, death: -430, kaoju: '推定' },  // 梅利苏斯
+    seleisi_edoni_shouling: { birth: -476, death: -431, kaoju: '推定' },  // 埃多尼部族首领
+    chalkidike_aristeus: { birth: -475, death: -430, kaoju: '推定' },  // 阿里斯泰乌斯
+    xila_phormio: { birth: -475, death: -425, kaoju: '推定' },  // 福尔米奥
+    lagoniya_eurylochus: { birth: -468, death: -426, kaoju: '推定' },  // 欧律洛库斯
+    lagoniya_epitadas: { birth: -465, death: -425, kaoju: '推定' },  // 埃皮塔达斯
+    xila_hippocrates: { birth: -460, death: -424, kaoju: '推定' },  // 希波克拉底
+    lagoniya_scione_shouling: { birth: -461, death: -421, kaoju: '推定' },  // 斯基奥内守城统领
+    syracuse_hermocrates: { birth: -455, death: -407, kaoju: '推定' },  // 赫尔莫克拉特斯
+    syracuse_gylippus: { birth: -455, death: -405, kaoju: '推定' },  // 吉利普斯
+    lagoniya_mindarus: { birth: -455, death: -410, kaoju: '推定' },  // 明达罗斯
+    lagoniya_helixus: { birth: -450, death: -405, kaoju: '推定' },  // 赫利克苏斯
+    xila_thrasyllus: { birth: -450, death: -406, kaoju: '推定' },  // 色拉绪卢斯
+    xila_theramenes: { birth: -455, death: -404, kaoju: '推定' },  // 塞拉梅尼
+    lagoniya_critias: { birth: -460, death: -403, kaoju: '推定' },  // 克里提亚斯
+    yilisi_thrasydaeus: { birth: -445, death: -398, kaoju: '推定' },  // 色拉绪代乌斯
+    aqimeinide_artaxerxes_ii: { birth: -445, death: -358 },  // 阿尔塔薛西斯二世
+    aqimeinide_orontes: { birth: -440, death: -344, kaoju: '推定' },  // 奥龙特斯
+    lagoniya_dercylidas: { birth: -445, death: -385, kaoju: '推定' },  // 德基利达斯
+    lagoniya_peisander: { birth: -435, death: -394, kaoju: '推定' },  // 佩桑德
+    lagoniya_cythera_shouling: { birth: -433, death: -388, kaoju: '推定' },  // 基西拉岛督帅
+    lagoniya_lechaeum_shouling: { birth: -431, death: -386, kaoju: '推定' },  // 勒卡乌姆营团统领
+    lagoniya_gorgopas: { birth: -430, death: -388, kaoju: '推定' },  // 戈尔戈帕斯
+    chalkidike_olynthus_shouling: { birth: -421, death: -376, kaoju: '推定' },  // 奥林索斯统帅
+    chalkidike_torone_shouling: { birth: -420, death: -375, kaoju: '推定' },  // 托罗尼城防统领
+    lagoniya_lysanoridas: { birth: -420, death: -375, kaoju: '推定' },  // 吕萨诺里达斯
+    lagoniya_gorgoleon: { birth: -420, death: -375, kaoju: '推定' },  // 戈尔戈莱昂
+    lagoniya_nicolochus: { birth: -415, death: -370, kaoju: '推定' },  // 尼科洛库斯
+    lagoniya_mnasippus: { birth: -415, death: -372, kaoju: '推定' },  // 姆纳西普斯
+    aqimeinide_kyprothemis: { birth: -405, death: -360, kaoju: '推定' },  // 库普罗忒弥斯
+    sesali_alexander_pherae: { birth: -400, death: -358, kaoju: '推定' },  // 费莱的亚历山大
+    chalkidike_potidaea_shouling: { birth: -403, death: -358, kaoju: '推定' },  // 托罗尼与波提狄亚守帅
+    maqidun_perdiccas_iii: { birth: -395, death: -359, kaoju: '推定' },  // 佩尔迪卡斯三世
+    xila_argaeus_ii: { birth: -400, death: -359, kaoju: '推定' },  // 阿尔盖乌斯
+    boootiya_pammenes: { birth: -400, death: -350, kaoju: '推定' },  // 帕梅内斯
+    yili_pleuratus_i: { birth: -385, death: -340, kaoju: '推定' },  // 普莱乌拉图斯一世
+    seleisi_kersobleptes: { birth: -390, death: -335, kaoju: '推定' },  // 凯尔索布莱普特斯
+    yili_pleurias: { birth: -380, death: -335, kaoju: '推定' },  // 普莱乌里亚斯
+
 };
 
 /** 生年（未收录返回 null） */

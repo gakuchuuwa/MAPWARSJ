@@ -205,15 +205,11 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'bfe_cb_baibo_2': 'WEI',   // 战场人物｜赵弘
     'bfe_cb_barakzai_afghan_1': 'PERSIAN',   // 巴拉克宰｜阿克巴尔汗｜据点 喀布尔
     'bfe_cb_bendou_d_1': 'BYZANTINE',   // 博斯普鲁斯｜法尔纳克二世｜据点 阿马西亚
-    'bfe_cb_boootiya_1': 'GREECE',   // 战场人物｜伊斯梅尼亚斯
     'bfe_cb_caowei_1': 'WEI',   // 曹魏｜夏侯惇｜据点 许昌
     'bfe_cb_caowei_2': 'WEI',   // 战场人物｜朱光
     'bfe_cb_caowei_3': 'WEI',   // 曹魏｜曹休｜据点 寿春
     'bfe_cb_caowei_4': 'WEI',   // 战场人物｜钟会
     'bfe_cb_chagatai_1': 'WESTERN',   // 战场人物｜安得
-    'bfe_cb_chuguo_1': 'HUGUANG',   // 战场人物｜楚顷襄王
-    'bfe_cb_chuguo_2': 'HUGUANG',   // 战场人物｜周章
-    'bfe_cb_chuguo_3': 'HUGUANG',   // 战场人物｜龙且
     'bfe_cb_crete_emirate_1': 'ORIE',   // 克里特埃米尔国｜阿布·哈夫斯｜据点 干地亚要塞
     'bfe_cb_dalriada_1': 'CELTS',   // 战场人物｜敦加尔
     'bfe_cb_dianguo_1': 'BASHU',   // 越嶲夷｜孟获｜据点 滇池
@@ -289,13 +285,10 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'bfe_cb_xila_1': 'ATHENIANS',   // 战场人物｜安提奥库斯
     'bfe_cb_xiongnu_1': 'MONGOL',   // 战场人物｜军臣单于
     'bfe_cb_yalan_1': 'ORIE',   // 战场人物｜伊卢比迪
-    'bfe_cb_yan_1': 'WEI',   // 战场人物｜太子丹
     'bfe_cb_yangguan_1': 'HEXI',   // 战场人物｜李歆
     'bfe_cb_yanqi_1': 'WESTERN',   // 焉耆｜元孟｜据点 员渠城
     'bfe_cb_yuan_shao_1': 'WEI',   // 冀州｜颜良｜据点 朝歌
     'bfe_cb_zand_dynasty_1': 'PERSIAN',   // 赞德｜卢特夫阿里汗｜据点 伊斯法罕
-    'bfe_cb_zhao_1': 'WEI',   // 战场人物｜扈辄
-    'bfe_cb_zhao_2': 'WEI',   // 战场人物｜赵葱
     'bfe_cb_zhao_3': 'WEI',   // 赵汉｜王郎｜据点 邯郸
     'bfe_chagatai': 'MONGOL',   // 蒙古｜察合台｜据点 弓月城
     'bfe_chanca_chief': 'INCA',   // 昌卡｜阿斯塔瓦兰卡｜据点 安达瓦伊拉斯
@@ -2951,6 +2944,88 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'zubu_shouling': 'MONGOL',   // 阻卜｜阻卜鞑靼首领｜据点 特尔浑
     'zuo_d_wufu': 'WEI',   // 大明｜吴复｜据点 清溪关
     'zuraid_yasir': 'ORIE',   // 祖拉伊德｜亚西尔｜据点 亚丁
+    'zhongshan_wangshang': 'WEI',   // zhongshan｜中山王尚｜据点 city_zhending
+    'han_xincheng_shoujiang': 'CENTRAL',   // han｜韩新城守将｜据点 city_luoyang
+    'wei_yuanyi_shoujiang': 'WEI',   // wei｜魏垣邑守将｜据点 city_zhiguan
+    'wei_mangmao': 'WEI',   // wei｜芒卯｜据点 city_bianliang
+    'zhao_jiayan': 'WEI',   // zhao｜贾偃｜据点 city_handan
+    'han_nanyang_shoujiang': 'CENTRAL',   // han｜韩南阳守将｜据点 city_xinzheng
+    'qin_wangling': 'CENTRAL',   // qin｜秦王陵｜据点 city_changan
+    'zhou_xizhouwengong': 'CENTRAL',   // zhou｜西周文公｜据点 city_luoyang
+    'zhou_dongzhoujun': 'CENTRAL',   // zhou｜东周君｜据点 city_hulaoguan
+    'zhao_taiyuan_shoujiang': 'WEI',   // zhao｜赵太原守将｜据点 city_taiyuan
+    'xiongnu_early_chanyu': 'MONGOL',   // xiongnu｜匈奴单于｜据点 city_toumancheng
+    'qin_lvbuwei': 'CENTRAL',   // qin｜吕不韦｜据点 city_changan
+    'zhao_zhangshui_shoujiang': 'WEI',   // zhao｜赵漳水守将｜据点 city_anyang
+    'han_wangan': 'CENTRAL',   // han｜韩王安｜据点 city_xinzheng
+    'yan_taizidan': 'WEI',   // yan｜燕太子丹｜据点 city_beijing
+    'wei_wangjia': 'WEI',   // wei｜魏王假｜据点 city_bianliang
+    'yan_wangxi': 'WEI',   // yan｜燕王喜｜据点 city_liaoyang
+    'qi_wangjian': 'CENTRAL',   // qi｜齐王建｜据点 city_linzi
+    'xiou_qushuai': 'HUGUANG',   // xiou｜百越渠帅｜据点 city_panyu
+    'qin_chenjun_shoucheng': 'CENTRAL',   // qin｜陈郡守丞｜据点 city_huaiyang
+    'zhangchu_zhouwen': 'CENTRAL',   // zhangchu｜周文｜据点 city_huaiyang
+    'chuguo_caojiu': 'HUGUANG',   // chuguo｜曹咎｜据点 city_hulaoguan
+    'aiaoniya_phocaea_shouling': 'GREECE',   // aiaoniya｜福西亚公民军统领｜据点 city_kelazuomeinai
+    'feilisidin_gaza_shouling': 'ORIE',   // feilisidin｜加沙卫戍统领｜据点 city_jiasa
+    'kushi_border_shouling': 'ETHIOPIANS',   // kushi｜库施边帅｜据点 city_mailuoe
+    'naxos_shouling': 'GREECE',   // naxos｜纳克索斯守将｜据点 city_chimarros
+    'aiaoniya_miletus_shouling': 'GREECE',   // aiaoniya｜米利都公民军统领｜据点 city_miletus
+    'seleisi_brygi_shouling': 'THRACIAN',   // seleisi｜布里吉部族首领｜据点 city_plovdiv
+    'aqimeinide_tigranes': 'PERSIAN',   // aqimeinide｜提格拉涅斯｜据点 city_bosibolisi
+    'aqimeinide_byzantium_shouling': 'PERSIAN',   // aqimeinide｜波斯拜占庭守将｜据点 city_junshitandingbao
+    'aqimeinide_boges': 'PERSIAN',   // aqimeinide｜博格斯｜据点 city_anfeibolisi
+    'aqimeinide_tithraustes': 'PERSIAN',   // aqimeinide｜提托劳斯特斯｜据点 city_bosibolisi
+    'lagoniya_nicomedes': 'SPARTANS',   // lagoniya｜尼科美德斯｜据点 city_sparta
+    'boootiya_shouling': 'GREECE',   // boootiya｜维奥蒂亚统帅｜据点 city_thebes
+    'lagoniya_gythium_shouling': 'SPARTANS',   // lagoniya｜吉雄军港守将｜据点 city_sparta
+    'aqimeinide_artabazus': 'PERSIAN',   // aqimeinide｜阿尔塔巴左斯｜据点 city_bosibolisi
+    'boootiya_sparton': 'GREECE',   // boootiya｜斯帕尔顿｜据点 city_thebes
+    'aiaoniya_melissus': 'GREECE',   // aiaoniya｜梅利苏斯｜据点 city_yifusuo
+    'seleisi_edoni_shouling': 'THRACIAN',   // seleisi｜埃多尼部族首领｜据点 city_plovdiv
+    'chalkidike_aristeus': 'GREECE',   // chalkidike｜阿里斯泰乌斯｜据点 city_aolinsuosi
+    'xila_phormio': 'ATHENIANS',   // xila｜福尔米奥｜据点 city_yadian
+    'lagoniya_eurylochus': 'SPARTANS',   // lagoniya｜欧律洛库斯｜据点 city_sparta
+    'lagoniya_epitadas': 'SPARTANS',   // lagoniya｜埃皮塔达斯｜据点 city_sparta
+    'xila_hippocrates': 'ATHENIANS',   // xila｜希波克拉底｜据点 city_yadian
+    'lagoniya_scione_shouling': 'SPARTANS',   // lagoniya｜斯基奥内守城统领｜据点 city_aolinsuosi
+    'syracuse_hermocrates': 'SICILIANS',   // syracuse｜赫尔莫克拉特斯｜据点 city_syracuse
+    'syracuse_gylippus': 'SICILIANS',   // syracuse｜吉利普斯｜据点 city_syracuse
+    'lagoniya_mindarus': 'SPARTANS',   // lagoniya｜明达罗斯｜据点 city_sparta
+    'lagoniya_helixus': 'SPARTANS',   // lagoniya｜赫利克苏斯｜据点 city_junshitandingbao
+    'xila_thrasyllus': 'ATHENIANS',   // xila｜色拉绪卢斯｜据点 city_yadian
+    'xila_theramenes': 'ATHENIANS',   // xila｜塞拉梅尼｜据点 city_yadian
+    'lagoniya_critias': 'SPARTANS',   // lagoniya｜克里提亚斯｜据点 city_sparta
+    'yilisi_thrasydaeus': 'GREECE',   // yilisi｜色拉绪代乌斯｜据点 city_aolinpiya
+    'aqimeinide_artaxerxes_ii': 'PERSIAN',   // aqimeinide｜阿尔塔薛西斯二世｜据点 city_bosibolisi
+    'aqimeinide_orontes': 'PERSIAN',   // aqimeinide｜奥龙特斯｜据点 city_bosibolisi
+    'lagoniya_dercylidas': 'SPARTANS',   // lagoniya｜德基利达斯｜据点 city_teluoyi
+    'lagoniya_peisander': 'SPARTANS',   // lagoniya｜佩桑德｜据点 city_sparta
+    'lagoniya_cythera_shouling': 'SPARTANS',   // lagoniya｜基西拉岛督帅｜据点 city_sparta
+    'lagoniya_lechaeum_shouling': 'SPARTANS',   // lagoniya｜勒卡乌姆营团统领｜据点 city_sparta
+    'lagoniya_gorgopas': 'SPARTANS',   // lagoniya｜戈尔戈帕斯｜据点 city_sparta
+    'chalkidike_olynthus_shouling': 'GREECE',   // chalkidike｜奥林索斯统帅｜据点 city_aolinsuosi
+    'chalkidike_torone_shouling': 'GREECE',   // chalkidike｜托罗尼城防统领｜据点 city_torone
+    'lagoniya_lysanoridas': 'SPARTANS',   // lagoniya｜吕萨诺里达斯｜据点 city_thebes
+    'lagoniya_gorgoleon': 'SPARTANS',   // lagoniya｜戈尔戈莱昂｜据点 city_sparta
+    'lagoniya_nicolochus': 'SPARTANS',   // lagoniya｜尼科洛库斯｜据点 city_sparta
+    'lagoniya_mnasippus': 'SPARTANS',   // lagoniya｜姆纳西普斯｜据点 city_sparta
+    'aqimeinide_kyprothemis': 'PERSIAN',   // aqimeinide｜库普罗忒弥斯｜据点 city_miletus
+    'sesali_alexander_pherae': 'GREECE',   // sesali｜费莱的亚历山大｜据点 city_pelina
+    'chalkidike_potidaea_shouling': 'GREECE',   // chalkidike｜托罗尼与波提狄亚守帅｜据点 city_aolinsuosi
+    'maqidun_perdiccas_iii': 'MACEDONIAN',   // maqidun｜佩尔迪卡斯三世｜据点 city_salonica
+    'xila_argaeus_ii': 'ATHENIANS',   // xila｜阿尔盖乌斯｜据点 city_yadian
+    'boootiya_pammenes': 'GREECE',   // boootiya｜帕梅内斯｜据点 city_thebes
+    'yili_pleuratus_i': 'THRACIAN',   // yili｜普莱乌拉图斯一世｜据点 city_budapeisi
+    'seleisi_kersobleptes': 'THRACIAN',   // seleisi｜凯尔索布莱普特斯｜据点 city_plovdiv
+    'yili_pleurias': 'THRACIAN',   // yili｜普莱乌里亚斯｜据点 city_budapeisi
+
+    'chuguo_qingxiangwang': 'HUGUANG',   // chuguo｜楚顷襄王｜据点 city_ying
+    'chuguo_longju': 'HUGUANG',   // chuguo｜龙且｜据点 city_shouxian
+    'zhao_huzhe': 'WEI',   // zhao｜扈辄｜据点 city_handan
+    'zhao_zhaocong': 'WEI',   // zhao｜赵葱｜据点 city_handan
+    'boootiya_ismenias': 'GREECE',   // boootiya｜伊斯梅尼亚斯｜据点 city_thebes
+
 };
 
 /** 武将所属势力的文化（由 FactionEra 注入，避免与武将名单循环引用） */

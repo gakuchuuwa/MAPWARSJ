@@ -446,6 +446,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 6000,
             "enemyFactionId": "aiaoniya",
             "enemyFactionName": "爱奥尼亚",
+            "enemyGeneralId": "aiaoniya_phocaea_shouling",
             "enemyTroops": 6000,
             "introLines": []
         }
@@ -1043,6 +1044,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 10000,
             "enemyFactionId": "feilisidin",
             "enemyFactionName": "非利士",
+            "enemyGeneralId": "feilisidin_gaza_shouling",
             "enemyTroops": 10000,
             "introLines": []
         }
@@ -1181,6 +1183,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 10000,
             "enemyFactionId": "kushi",
             "enemyFactionName": "库施",
+            "enemyGeneralId": "kushi_border_shouling",
             "enemyTroops": 10000,
             "introLines": []
         }
@@ -1545,6 +1548,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "naxos",
             "enemyFactionName": "纳克索斯",
+            "enemyGeneralId": "naxos_shouling",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -1798,6 +1802,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "aiaoniya",
             "enemyFactionName": "爱奥尼亚",
+            "enemyGeneralId": "aiaoniya_miletus_shouling",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -2012,6 +2017,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 15000,
             "enemyFactionId": "seleisi",
             "enemyFactionName": "色雷斯",
+            "enemyGeneralId": "seleisi_brygi_shouling",
             "enemyTroops": 15000,
             "introLines": []
         }
@@ -2389,6 +2395,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "aqimeinide",
             "enemyFactionName": "阿契美尼德",
+            "enemyGeneralId": "aqimeinide_tigranes",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -2511,6 +2518,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 15000,
             "enemyFactionId": "aqimeinide",
             "enemyFactionName": "阿契美尼德",
+            "enemyGeneralId": "aqimeinide_byzantium_shouling",
             "enemyTroops": 15000,
             "introLines": []
         }
@@ -2621,6 +2629,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 7000,
             "enemyFactionId": "aqimeinide",
             "enemyFactionName": "阿契美尼德",
+            "enemyGeneralId": "aqimeinide_boges",
             "enemyTroops": 7000,
             "introLines": []
         }
@@ -2808,6 +2817,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 9000,
             "enemyFactionId": "naxos",
             "enemyFactionName": "纳克索斯",
+            "enemyGeneralId": "naxos_shouling",
             "enemyTroops": 9000,
             "introLines": []
         }
@@ -2916,6 +2926,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "aqimeinide",
             "enemyFactionName": "阿契美尼德",
+            "enemyGeneralId": "aqimeinide_tithraustes",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -3203,6 +3214,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 13000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_nicomedes",
             "enemyTroops": 13000,
             "introLines": []
         }
@@ -3271,6 +3283,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 11000,
             "enemyFactionId": "boootiya",
             "enemyFactionName": "底比斯",
+            "enemyGeneralId": "boootiya_shouling",
             "enemyTroops": 11000,
             "introLines": []
         }
@@ -3347,6 +3360,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 6000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_gythium_shouling",
             "enemyTroops": 6000,
             "introLines": []
         }
@@ -3486,6 +3500,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "aqimeinide",
             "enemyFactionName": "阿契美尼德",
+            "enemyGeneralId": "aqimeinide_artabazus",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -3554,6 +3569,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 3500,
             "enemyFactionId": "boootiya",
             "enemyFactionName": "底比斯",
+            "enemyGeneralId": "boootiya_sparton",
             "enemyTroops": 3500,
             "introLines": []
         }
@@ -3734,6 +3750,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 16000,
             "enemyFactionId": "aiaoniya",
             "enemyFactionName": "爱奥尼亚",
+            "enemyGeneralId": "aiaoniya_melissus",
             "enemyTroops": 16000,
             "introLines": [],
             "routeFinalLeg": {
@@ -3795,6 +3812,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 18000,
             "enemyFactionId": "aiaoniya",
             "enemyFactionName": "爱奥尼亚",
+            "enemyGeneralId": "aiaoniya_melissus",
             "enemyTroops": 18000,
             "introLines": []
         }
@@ -3851,6 +3869,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 5000,
             "enemyFactionId": "seleisi",
             "enemyFactionName": "色雷斯",
+            "enemyGeneralId": "seleisi_edoni_shouling",
             "enemyTroops": 5000,
             "introLines": []
         }
@@ -4122,6 +4141,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 5000,
             "enemyFactionId": "chalkidike",
             "enemyFactionName": "卡尔基季基同盟",
+            "enemyGeneralId": "chalkidike_aristeus",
             "enemyTroops": 5000,
             "introLines": []
         }
@@ -4191,6 +4211,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 4000,
             "enemyFactionId": "xila",
             "enemyFactionName": "雅典",
+            "enemyGeneralId": "xila_phormio",
             "enemyTroops": 4000,
             "introLines": []
         }
@@ -4426,6 +4447,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 6000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_eurylochus",
             "enemyTroops": 6000,
             "introLines": []
         }
@@ -4601,6 +4623,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 3000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_epitadas",
             "enemyTroops": 1000,
             "introLines": []
         }
@@ -4652,6 +4675,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 17000,
             "enemyFactionId": "xila",
             "enemyFactionName": "雅典",
+            "enemyGeneralId": "xila_hippocrates",
             "enemyTroops": 17000,
             "introLines": []
         }
@@ -4851,6 +4875,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 4500,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_scione_shouling",
             "enemyTroops": 4500,
             "introLines": []
         }
@@ -5177,6 +5202,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 7000,
             "enemyFactionId": "syracuse",
             "enemyFactionName": "叙拉古",
+            "enemyGeneralId": "syracuse_hermocrates",
             "enemyTroops": 7000,
             "introLines": []
         }
@@ -5234,6 +5260,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 10000,
             "enemyFactionId": "syracuse",
             "enemyFactionName": "叙拉古",
+            "enemyGeneralId": "syracuse_gylippus",
             "enemyTroops": 10000,
             "introLines": []
         }
@@ -5285,6 +5312,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "syracuse",
             "enemyFactionName": "叙拉古",
+            "enemyGeneralId": "syracuse_gylippus",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -5388,6 +5416,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 18000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_mindarus",
             "enemyTroops": 18000,
             "introLines": [],
             "routeFinalLeg": {
@@ -5443,6 +5472,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 16000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_mindarus",
             "enemyTroops": 16000,
             "introLines": []
         }
@@ -5500,6 +5530,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 9000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_helixus",
             "enemyTroops": 9000,
             "introLines": []
         }
@@ -5551,6 +5582,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "xila",
             "enemyFactionName": "雅典",
+            "enemyGeneralId": "xila_thrasyllus",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -5774,6 +5806,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "xila",
             "enemyFactionName": "雅典",
+            "enemyGeneralId": "xila_theramenes",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -5836,6 +5869,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 1000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_critias",
             "enemyTroops": 1000,
             "introLines": []
         }
@@ -5898,6 +5932,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 9000,
             "enemyFactionId": "yilisi",
             "enemyFactionName": "埃利斯",
+            "enemyGeneralId": "yilisi_thrasydaeus",
             "enemyTroops": 9000,
             "introLines": []
         }
@@ -5998,6 +6033,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "aqimeinide",
             "enemyFactionName": "阿契美尼德",
+            "enemyGeneralId": "aqimeinide_artaxerxes_ii",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -6130,6 +6166,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 10000,
             "enemyFactionId": "aqimeinide",
             "enemyFactionName": "阿契美尼德",
+            "enemyGeneralId": "aqimeinide_orontes",
             "enemyTroops": 10000,
             "introLines": []
         }
@@ -6183,6 +6220,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 7000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_dercylidas",
             "enemyTroops": 7000,
             "introLines": []
         }
@@ -6240,6 +6278,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 7000,
             "enemyFactionId": "boootiya",
             "enemyFactionName": "底比斯",
+            "enemyGeneralId": "boootiya_ismenias",
             "enemyTroops": 7000,
             "introLines": []
         }
@@ -6305,6 +6344,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 18000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_peisander",
             "enemyTroops": 18000,
             "introLines": [],
             "routeFinalLeg": {
@@ -6395,6 +6435,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 6000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_cythera_shouling",
             "enemyTroops": 6000,
             "introLines": []
         }
@@ -6446,6 +6487,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 1500,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_lechaeum_shouling",
             "enemyTroops": 1500,
             "introLines": []
         }
@@ -6504,6 +6546,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 2000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_gorgopas",
             "enemyTroops": 2000,
             "introLines": []
         }
@@ -6646,6 +6689,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 2000,
             "enemyFactionId": "boootiya",
             "enemyFactionName": "底比斯",
+            "enemyGeneralId": "boootiya_ismenias",
             "enemyTroops": 2000,
             "introLines": []
         }
@@ -6759,6 +6803,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 8000,
             "enemyFactionId": "chalkidike",
             "enemyFactionName": "卡尔基季基同盟",
+            "enemyGeneralId": "chalkidike_olynthus_shouling",
             "enemyTroops": 8000,
             "introLines": []
         }
@@ -6891,6 +6936,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 7000,
             "enemyFactionId": "chalkidike",
             "enemyFactionName": "卡尔基季基同盟",
+            "enemyGeneralId": "chalkidike_torone_shouling",
             "enemyTroops": 7000,
             "introLines": []
         }
@@ -6948,6 +6994,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 3000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_lysanoridas",
             "enemyTroops": 3000,
             "introLines": []
         }
@@ -7097,6 +7144,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 1000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_gorgoleon",
             "enemyTroops": 1000,
             "introLines": []
         }
@@ -7206,6 +7254,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 12000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_nicolochus",
             "enemyTroops": 12000,
             "introLines": []
         }
@@ -7316,6 +7365,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 8000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_mnasippus",
             "enemyTroops": 8000,
             "introLines": []
         }
@@ -7518,6 +7568,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 10000,
             "enemyFactionId": "aqimeinide",
             "enemyFactionName": "阿契美尼德",
+            "enemyGeneralId": "aqimeinide_kyprothemis",
             "enemyTroops": 10000,
             "introLines": []
         }
@@ -7589,6 +7640,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 6000,
             "enemyFactionId": "sesali",
             "enemyFactionName": "色萨利",
+            "enemyGeneralId": "sesali_alexander_pherae",
             "enemyTroops": 6000,
             "introLines": []
         }
@@ -7689,6 +7741,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 7000,
             "enemyFactionId": "chalkidike",
             "enemyFactionName": "卡尔基季基同盟",
+            "enemyGeneralId": "chalkidike_potidaea_shouling",
             "enemyTroops": 7000,
             "introLines": []
         }
@@ -7817,6 +7870,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 12000,
             "enemyFactionId": "maqidun",
             "enemyFactionName": "马其顿",
+            "enemyGeneralId": "maqidun_perdiccas_iii",
             "enemyTroops": 12000,
             "introLines": []
         }
@@ -7868,6 +7922,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 4000,
             "enemyFactionId": "xila",
             "enemyFactionName": "雅典",
+            "enemyGeneralId": "xila_argaeus_ii",
             "enemyTroops": 4000,
             "introLines": []
         }
@@ -7935,6 +7990,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 10500,
             "enemyFactionId": "yili",
             "enemyFactionName": "伊利里亚",
+            "enemyGeneralId": "yili_bardylis",
             "enemyTroops": 10500,
             "introLines": []
         }
@@ -7986,6 +8042,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 12000,
             "enemyFactionId": "boootiya",
             "enemyFactionName": "底比斯",
+            "enemyGeneralId": "boootiya_pammenes",
             "enemyTroops": 12000,
             "introLines": []
         }
@@ -8321,6 +8378,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 15000,
             "enemyFactionId": "yili",
             "enemyFactionName": "伊利里亚",
+            "enemyGeneralId": "yili_pleuratus_i",
             "enemyTroops": 15000,
             "introLines": []
         }
@@ -8405,6 +8463,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "seleisi",
             "enemyFactionName": "色雷斯",
+            "enemyGeneralId": "seleisi_kersobleptes",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -8724,6 +8783,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 15000,
             "enemyFactionId": "yili",
             "enemyFactionName": "伊利里亚",
+            "enemyGeneralId": "yili_pleurias",
             "enemyTroops": 15000,
             "introLines": []
         }
@@ -11455,6 +11515,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "zhongshan",
             "enemyFactionName": "中山国",
+            "enemyGeneralId": "zhongshan_wangshang",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -11543,6 +11604,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 18000,
             "enemyFactionId": "han",
             "enemyFactionName": "韩国",
+            "enemyGeneralId": "han_xincheng_shoujiang",
             "enemyTroops": 18000,
             "introLines": []
         }
@@ -11652,6 +11714,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "wei",
             "enemyFactionName": "魏国",
+            "enemyGeneralId": "wei_yuanyi_shoujiang",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -11860,6 +11923,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "chuguo",
             "enemyFactionName": "楚国",
+            "enemyGeneralId": "chuguo_qingxiangwang",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -11975,6 +12039,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "wei",
             "enemyFactionName": "魏国",
+            "enemyGeneralId": "wei_mangmao",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -12124,6 +12189,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "han",
             "enemyFactionName": "韩国",
+            "enemyGeneralId": "han_nanyang_shoujiang",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -12240,6 +12306,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "qin",
             "enemyFactionName": "秦国",
+            "enemyGeneralId": "qin_wangling",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -12398,6 +12465,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 10000,
             "enemyFactionId": "zhou",
             "enemyFactionName": "姬周",
+            "enemyGeneralId": "zhou_xizhouwengong",
             "enemyTroops": 10000,
             "introLines": []
         }
@@ -12495,6 +12563,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 10000,
             "enemyFactionId": "zhou",
             "enemyFactionName": "姬周",
+            "enemyGeneralId": "zhou_dongzhoujun",
             "enemyTroops": 10000,
             "introLines": []
         }
@@ -12586,6 +12655,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "zhao",
             "enemyFactionName": "赵国",
+            "enemyGeneralId": "zhao_taiyuan_shoujiang",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -12716,6 +12786,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "xiongnu",
             "enemyFactionName": "匈奴",
+            "enemyGeneralId": "xiongnu_early_chanyu",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -12843,6 +12914,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "qin",
             "enemyFactionName": "秦国",
+            "enemyGeneralId": "qin_lvbuwei",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -12959,6 +13031,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "zhao",
             "enemyFactionName": "赵国",
+            "enemyGeneralId": "zhao_zhangshui_shoujiang",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -13010,6 +13083,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "zhao",
             "enemyFactionName": "赵国",
+            "enemyGeneralId": "zhao_huzhe",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -13159,6 +13233,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "qin",
             "enemyFactionName": "秦国",
+            "enemyGeneralId": "qin_hengyi",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -13227,6 +13302,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "han",
             "enemyFactionName": "韩国",
+            "enemyGeneralId": "han_wangan",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -13355,6 +13431,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "zhao",
             "enemyFactionName": "赵国",
+            "enemyGeneralId": "zhao_zhaocong",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -13458,6 +13535,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "yan",
             "enemyFactionName": "燕国",
+            "enemyGeneralId": "yan_taizidan",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -13561,6 +13639,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "wei",
             "enemyFactionName": "魏国",
+            "enemyGeneralId": "wei_wangjia",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -13972,6 +14051,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "yan",
             "enemyFactionName": "燕国",
+            "enemyGeneralId": "yan_wangxi",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -14056,6 +14136,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "qi",
             "enemyFactionName": "田齐",
+            "enemyGeneralId": "qi_wangjian",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -14327,6 +14408,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "xiou",
             "enemyFactionName": "西瓯",
+            "enemyGeneralId": "xiou_qushuai",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -14402,6 +14484,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "qin",
             "enemyFactionName": "秦国",
+            "enemyGeneralId": "qin_chenjun_shoucheng",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -14453,6 +14536,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "zhangchu",
             "enemyFactionName": "张楚",
+            "enemyGeneralId": "zhangchu_zhouwen",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -15058,6 +15142,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "chuguo",
             "enemyFactionName": "楚国",
+            "enemyGeneralId": "chuguo_longju",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -15109,6 +15194,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "chuguo",
             "enemyFactionName": "楚国",
+            "enemyGeneralId": "chuguo_caojiu",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -15320,6 +15406,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "han_d",
             "enemyFactionName": "刘汉",
+            "enemyGeneralId": "xiongnu_gen_42",
             "enemyTroops": 20000,
             "introLines": []
         }

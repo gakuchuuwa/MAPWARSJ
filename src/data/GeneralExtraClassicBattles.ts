@@ -1271,7 +1271,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "myTroops": 15000,
             "enemyFactionId": "yan",
             "enemyFactionName": "燕国",
-            "enemyGeneralId": "bfe_cb_yan_1",
+            "enemyGeneralId": "yan_taizidan",
             "enemyTroops": 15000,
             "introLines": [
                 {
@@ -1325,7 +1325,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "myTroops": 15000,
             "enemyFactionId": "boootiya",
             "enemyFactionName": "底比斯",
-            "enemyGeneralId": "bfe_cb_boootiya_1",
+            "enemyGeneralId": "boootiya_ismenias",
             "enemyTroops": 15000,
             "introLines": [
                 {
@@ -2269,7 +2269,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "myTroops": 15000,
             "enemyFactionId": "zhao",
             "enemyFactionName": "赵国",
-            "enemyGeneralId": "bfe_cb_zhao_1",
+            "enemyGeneralId": "zhao_huzhe",
             "enemyTroops": 15000,
             "introLines": [
                 {
@@ -2297,7 +2297,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "myTroops": 15000,
             "enemyFactionId": "chuguo",
             "enemyFactionName": "楚国",
-            "enemyGeneralId": "bfe_cb_chuguo_1",
+            "enemyGeneralId": "chuguo_qingxiangwang",
             "enemyTroops": 15000,
             "introLines": [
                 {
@@ -2462,7 +2462,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "myTroops": 15000,
             "enemyFactionId": "zhao",
             "enemyFactionName": "赵国",
-            "enemyGeneralId": "bfe_cb_zhao_2",
+            "enemyGeneralId": "zhao_zhaocong",
             "enemyTroops": 15000,
             "introLines": [
                 {
@@ -2488,7 +2488,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "myTroops": 15000,
             "enemyFactionId": "yan",
             "enemyFactionName": "燕国",
-            "enemyGeneralId": "bfe_cb_yan_1",
+            "enemyGeneralId": "yan_taizidan",
             "enemyTroops": 15000,
             "introLines": [
                 {
@@ -3095,7 +3095,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "myTroops": 15000,
             "enemyFactionId": "chuguo",
             "enemyFactionName": "楚国",
-            "enemyGeneralId": "bfe_cb_chuguo_2",
+            "enemyGeneralId": "zhangchu_zhouwen",
             "enemyTroops": 15000,
             "introLines": [
                 {
@@ -3371,7 +3371,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "myTroops": 15000,
             "enemyFactionId": "chuguo",
             "enemyFactionName": "楚国",
-            "enemyGeneralId": "bfe_cb_chuguo_3",
+            "enemyGeneralId": "chuguo_longju",
             "enemyTroops": 15000,
             "introLines": [
                 {
@@ -3617,7 +3617,7 @@ export const GENERAL_EXTRA_CLASSIC_BATTLES: Readonly<Record<string, readonly Gen
             "myTroops": 15000,
             "enemyFactionId": "chuguo",
             "enemyFactionName": "楚国",
-            "enemyGeneralId": "bfe_cb_chuguo_1",
+            "enemyGeneralId": "chuguo_qingxiangwang",
             "enemyTroops": 15000,
             "introLines": [
                 {
