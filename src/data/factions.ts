@@ -1563,7 +1563,7 @@ export const FACTIONS: Faction[] = [
 
     { id: 'gaochang', name: '麴氏高昌' },
 
-    { id: 'chuyue', name: '处月' },
+    { id: 'chuyue', name: '处月部' },   // 🔴 [2026-11-18 主人令「与据点处月同名，改为处月部」] 唐西突厥处月部（沙陀先祖），据点 city_chuyue 归属唐，势力名加「部」字与据点区分；旗号仍用双字「处月」
 
 
     { id: 'baidi', name: '白狄' },
