@@ -958,7 +958,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 9
         },
         "/assets/WEI/ming_d_zhudi.png": {
-            "scale": 1.01,
+            "scale": 0.97,
             "offsetX": 0,
             "offsetY": -27
         },
@@ -11881,6 +11881,31 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.12,
             "offsetX": 7,
             "offsetY": -8
+        },
+        "/assets/VIKINGS/nuowei_hardrada.png": {
+            "scale": 0.98,
+            "offsetX": 15,
+            "offsetY": 0
+        },
+        "/assets/DANES/danmai_gen_589.png": {
+            "scale": 1.02,
+            "offsetX": 2,
+            "offsetY": 10
+        },
+        "/assets/JIANGNAN/jianwen_gen_662.png": {
+            "scale": 1.22,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/WEI/ming_d_gen_663.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -7
+        },
+        "/assets/VIETNAMESE/dayu_ho_gen_664.png": {
+            "scale": 1.2,
+            "offsetX": 7,
+            "offsetY": 7
         }
     },
     "folderGuides": {

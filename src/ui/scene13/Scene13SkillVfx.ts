@@ -7,8 +7,15 @@ export interface Scene13SkillVfxPoint { x: number; y: number }
 export interface Scene13SkillVfx {
     six: TacticalSixSet;
     side: 0 | 1;
+    /** 技效落点（受击/伏兵/阵心等） */
     x: number;
     y: number;
+    /**
+     * 大图标锚点。未设则跟 x/y。
+     * 约定：有明确战场坐标的放计 → 贴该坐标；全军侧放 → 贴放计方阵位（左军左、右军右），不贴对战中心。
+     */
+    iconX?: number;
+    iconY?: number;
     angle: number;
     startMs: number;
     dur: number;
@@ -23,6 +30,14 @@ export interface Scene13SkillVfx {
     kills?: number;
     targets: WarMan[];
     points: Scene13SkillVfxPoint[];
+}
+
+/** 大图标绘制锚点（缺省回落到技效落点） */
+function bigIconXY(v: Scene13SkillVfx): { x: number; y: number } {
+    return {
+        x: v.iconX ?? v.x,
+        y: v.iconY ?? v.y,
+    };
 }
 
 export interface Scene13SkillVisualState {
@@ -754,13 +769,15 @@ function drawAttack(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number
     }
     ctx.restore();
 
-    // 3. 阵心上方浮现「攻战·宝剑」专属手绘图标
+    // 3. 大图标：跟 icon 锚点（坐标放计贴坐标；侧放贴放计方）
     const badge = getSixSkillIconBadge('gongzhan', v.paid);
     if (badge) {
+        const ic = bigIconXY(v);
+        const iy = ic.y - lift(ic.x, ic.y) - 12;
         ctx.save();
         const pulse = 1 + 0.06 * Math.sin(p * Math.PI * 6);
         ctx.globalAlpha = (p < 0.72 ? 1 : (1 - p) / 0.28);
-        drawStamp(ctx, badge, cx, cy - 36 - e * 12 * scale, SIX_BIG_ICON_BASE_R * scale * pulse);
+        drawStamp(ctx, badge, ic.x, iy - 36 - e * 12 * scale, SIX_BIG_ICON_BASE_R * scale * pulse);
         ctx.restore();
     }
 }
@@ -830,13 +847,15 @@ function drawReinforce(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: num
     }
     ctx.restore();
 
-    // 3. 阵心上方浮现「敌战·战号」专属手绘图标
+    // 3. 大图标：跟 icon 锚点（伏兵坐标放计贴落点；否则贴放计方）
     const badge = getSixSkillIconBadge('dizhan', v.paid);
     if (badge) {
+        const ic = bigIconXY(v);
+        const iy = ic.y - lift(ic.x, ic.y);
         ctx.save();
         const dropOffset = (1 - easeOut(Math.min(1, p * 3.2))) * 32 * scale;
         ctx.globalAlpha = (p < 0.72 ? 1 : (1 - p) / 0.28);
-        drawStamp(ctx, badge, cx, cy - 48 * scale - dropOffset, SIX_BIG_ICON_BASE_R * scale);
+        drawStamp(ctx, badge, ic.x, iy - 48 * scale - dropOffset, SIX_BIG_ICON_BASE_R * scale);
         ctx.restore();
     }
 }
@@ -889,14 +908,16 @@ function drawShield(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number
     drawStamp(ctx, flare, x, y - r * 0.65, 24 * scale);
     ctx.restore();
 
-    // 2. 穹顶中心上方浮现「胜战·重盾」专属手绘图标
+    // 2. 大图标：跟 icon 锚点（侧放贴放计方阵位）
     const badge = getSixSkillIconBadge('shengzhan', v.paid);
     if (badge) {
+        const ic = bigIconXY(v);
+        const iy = ic.y - lift(ic.x, ic.y) + 28;
         ctx.save();
         const slamDrop = (1 - easeOut(Math.min(1, p * 3.5))) * 32 * scale;
         const pulse = 1 + 0.06 * Math.sin(p * Math.PI * 6);
         ctx.globalAlpha = (p < 0.72 ? 1 : (1 - p) / 0.28);
-        drawStamp(ctx, badge, x, y - 76 * scale - slamDrop, SIX_BIG_ICON_BASE_R * scale * pulse);
+        drawStamp(ctx, badge, ic.x, iy - 76 * scale - slamDrop, SIX_BIG_ICON_BASE_R * scale * pulse);
         ctx.restore();
     }
 }
@@ -934,11 +955,13 @@ function drawPanic(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number,
     }
     ctx.restore();
 
-    // 阵心旋转「混战·眩晕双螺旋涡流」专属手绘图标
+    // 大图标：跟 icon 锚点（侧放贴放计方，不贴对战中心）
     const badge = getSixSkillIconBadge('hunzhan', v.paid);
     if (badge) {
+        const ic = bigIconXY(v);
+        const iy = ic.y - lift(ic.x, ic.y) - 12;
         ctx.save();
-        ctx.translate(x, y - 30 * scale);
+        ctx.translate(ic.x, iy - 30 * scale);
         ctx.rotate(p * TAU * 1.15);
         ctx.globalAlpha = (p < 0.72 ? 1 : (1 - p) / 0.28);
         drawStamp(ctx, badge, 0, 0, SIX_BIG_ICON_BASE_R * scale);
@@ -950,30 +973,16 @@ function drawConvert(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: numbe
     const e = easeOut(p);
     const fade = 1 - p;
     const scale = tierScale(v);
-    const x = v.x, y = v.y - lift(v.x, v.y) - 14;
     const pal = getCastPalette(v);
     const goldFlare = getFlareStamp('#ffd76a');
     const mainGlow = getGlowStamp(pal.main);
 
-    // 将并战计大特效与大图标偏置到倒戈目标旁边，避免大图标遮挡正在换旗倒戈的士兵/战船
+    // 大图标跟 icon 锚点：侧放贴放计方；坐标放计贴落点。避免再锚在对战中心盖住倒戈士兵
     const useTargets = v.targets.length > 0;
     const srcLen = useTargets ? v.targets.length : v.points.length;
-    let minDx = 0;
-    let maxDx = 0;
-    for (let i = 0; i < srcLen; i++) {
-        const pt = useTargets ? v.targets[i] : v.points[i];
-        if (useTargets && (pt as WarMan).hp <= 0) continue;
-        const dx = pt.x - x;
-        const dy = pt.y - v.y;
-        if (Math.abs(dx) < 160 && Math.abs(dy) < 160) {
-            if (dx < minDx) minDx = dx;
-            if (dx > maxDx) maxDx = dx;
-        }
-    }
-    const sideSign = Math.cos(v.angle) >= 0 ? -1 : 1;
-    const edgeSpan = Math.min(85, Math.max(28, sideSign < 0 ? -minDx : maxDx));
-    const iconX = x + sideSign * (edgeSpan + 148 * scale);
-    const iconY = y - 18 * scale;
+    const ic = bigIconXY(v);
+    const iconX = ic.x;
+    const iconY = ic.y - lift(ic.x, ic.y) - 18 * scale;
 
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
@@ -1176,24 +1185,12 @@ function drawDefeat(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number
         ctx.restore();
     }
 
-    // 3. 大特效图标：使用原图「三支箭」作为大特效图标（置于受创士兵队列旁侧上方，不遮挡中箭士兵）
+    // 3. 大图标：跟 icon 锚点（侧放贴放计方；坐标放计贴落点），不遮挡中箭士兵
     const badge = getSixSkillIconBadge('baizhan', v.paid);
     if (badge) {
-        let minDx = 0;
-        let maxDx = 0;
-        for (let i = 0; i < srcLen; i++) {
-            const pt = usePoints ? v.points[i] : v.targets[i];
-            const dx = pt.x - cx;
-            const dy = pt.y - v.y;
-            if (Math.abs(dx) < 160 && Math.abs(dy) < 160) {
-                if (dx < minDx) minDx = dx;
-                if (dx > maxDx) maxDx = dx;
-            }
-        }
-        const sideSign = fromLeft ? -1 : 1;
-        const edgeSpan = Math.min(85, Math.max(28, sideSign < 0 ? -minDx : maxDx));
-        const iconX = cx + sideSign * (edgeSpan + 148 * scale);
-        const iconY = cy - 32 * scale;
+        const ic = bigIconXY(v);
+        const iconX = ic.x;
+        const iconY = ic.y - lift(ic.x, ic.y) - 32 * scale;
 
         const iconAlpha = p < 0.72 ? 1 : (1 - p) / 0.28;
         const dropOffset = (1 - easeOut(Math.min(1, p * 3.8))) * 36;

@@ -1818,6 +1818,10 @@ export class Scene13WarLayer {
 
         points: Scene13SkillVfxPoint[],
 
+        iconX?: number,
+
+        iconY?: number,
+
     ): void {
 
         const dur = SKILL_CAM_SEC;
@@ -1827,6 +1831,8 @@ export class Scene13WarLayer {
         this.skillVfx.push({
 
             six, side: f, x, y,
+
+            iconX, iconY,
 
             angle: Math.atan2(dir.y, dir.x),
 
@@ -3374,6 +3380,19 @@ export class Scene13WarLayer {
 
         }
 
+        // 大图标锚点：有明确战场坐标（局部放计 / 敌战伏兵落点）→ 贴该坐标；
+        // 全军侧放 → 贴放计方出生阵位（左军左、右军右）。交战时兵团挤在中央，不能用己方重心，否则图标仍会落中间。
+        let iconX = vfxX;
+        let iconY = vfxY;
+        const coordCast = scopedControl !== null || (six === 'dizhan' && vfxPoints.length > 0);
+        if (!coordCast) {
+            const base = this.spawnBases[f];
+            if (base) {
+                iconX = base.x;
+                iconY = base.y;
+            }
+        }
+
         if (this.useGroundGL && this.userInteractingTimer <= 0) {
 
             const hm = this.heroMan;
@@ -3396,7 +3415,7 @@ export class Scene13WarLayer {
 
         }
 
-        this.spawnSkillVfx(f, six, vfxX, vfxY, viewer !== null, vfxTargets, vfxPoints);
+        this.spawnSkillVfx(f, six, vfxX, vfxY, viewer !== null, vfxTargets, vfxPoints, iconX, iconY);
 
 
 

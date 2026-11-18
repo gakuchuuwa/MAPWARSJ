@@ -3,17 +3,25 @@
  *
  * 🔴 [2026-11-16 主人定「按这个方向做」] 舰队对舰队的海战单独进海战场面：
  *   · 每方约 10 艘（护航 + 旗舰）；船型取战略地图同款，武器照 NavalShipTiers.getNavalWeapons；
- *   · 🔴 [2026-11-19 主人定] 交战阵按军团时代双轨（只改开局摆船，AI 暂不动）：
- *       古典/封建/城堡 → 横队（line abreast，船头对敌）；
- *       帝国 → 双列纵队（line ahead / DE Column，舷侧可射）；
- *   · 打法按帝国时代 DE 的船：弓箭（所有船）、火炮、投石、喷火（点燃）、撞角（冲撞后接舷）；
+ *   · 🔴 [2026-11-19 主人定] 交战阵按军团时代双轨：
+ *       古典/封建/城堡 → 横队（line abreast，船头对敌；AI 偏撞角/接舷）；
+ *       帝国 → 双列纵队（line ahead / DE Column；AI 偏舷侧射击、不船头冲锋）；
+ *   · 打法按帝国时代 DE 的船：弓箭/弩箭（所有船甲板）、标枪（古典撞角船）、火炮、投石、喷火（点燃）、撞角（冲撞后接舷）；
+ *   · 🔴 [2026-11-19] 抛射物外观史实优先对照 DE：默认普通箭；加莱系弩箭；火箭非默认；
  *   · 胜负变数都要在画面上看得见：风向（顺风快、上风射得远、火往下风烧，中途可能转风）、
  *     火势蔓延、接舷夺船（打赢换旗）、旗舰被击沉或被夺即全军溃散、逐舰沉没。
  *
  * 坐标：世界平面 = 屏幕平面（与战略地图海战同一规矩），x 向右、y 向下；航向用屏幕数学角（弧度）。
  */
 
-import { getNavalDeStats, getNavalShipMass, getNavalWeapons, type NavalWeapon } from '../types/NavalShipTiers';
+import {
+    getNavalArrowVisual,
+    getNavalDeStats,
+    getNavalShipMass,
+    getNavalWeapons,
+    type NavalArrowVisual,
+    type NavalWeapon,
+} from '../types/NavalShipTiers';
 import type { NavalWindCode } from '../data/NavalBattleParams.generated';
 import { TACTICAL_SKILL_ENTRIES_V1, EFFECT_TO_SIX_SET, type TacticalSixSet } from '../data/TacticalSkillCatalog';
 import { getGeneralProfile } from '../data/general-skills/profiles';
@@ -115,6 +123,7 @@ interface WeaponSpec {
 
 const WEAPON_SPECS: Record<Exclude<NavalWeapon, 'ram'>, WeaponSpec> = {
     arrow: { range: 300, minRange: 0, cooldown: 1.9, damage: 3.4, crewDamage: 2.2, accuracy: 0.82, speed: 520, arc: 0.18, splash: 0, igniteChance: 0.03 },
+    javelin: { range: 210, minRange: 0, cooldown: 2.4, damage: 4.2, crewDamage: 2.8, accuracy: 0.78, speed: 430, arc: 0.22, splash: 0, igniteChance: 0 },
     cannon: { range: 430, minRange: 60, cooldown: 4.2, damage: 10.5, crewDamage: 3.5, accuracy: 0.68, speed: 760, arc: 0.05, splash: 0, igniteChance: 0.06 },
     trebuchet: { range: 540, minRange: 150, cooldown: 6.2, damage: 15, crewDamage: 4, accuracy: 0.52, speed: 330, arc: 0.42, splash: 70, igniteChance: 0.02 },
     greekfire: { range: 165, minRange: 0, cooldown: 2.3, damage: 4, crewDamage: 2.5, accuracy: 0.9, speed: 300, arc: 0.08, splash: 0, igniteChance: 0.75 },
@@ -179,6 +188,9 @@ export interface NavalShip {
     /** 【混】乱驶航向与下次换向倒计时 */
     panicAng: number;
     panicTurnT: number;
+    /** 开局相对本方质心的阵位偏移（接敌前保队形；伏兵船为 0） */
+    formOx: number;
+    formOy: number;
 }
 
 export interface NavalProjectile {
@@ -195,12 +207,12 @@ export interface NavalProjectile {
     crewDamage: number;
     splash: number;
     ignite: boolean;
-    /** 中国楼船专属：火箭齐射特效标记 */
-    fireArrow?: boolean;
+    /** 甲板箭层外观（仅 kind=arrow 时有意义） */
+    arrowVisual?: NavalArrowVisual;
 }
 
 export type NavalEvent =
-    | { type: 'fire'; weapon: Exclude<NavalWeapon, 'ram'>; side: NavalSide; x: number; y: number; shipId: number; tx: number; ty: number; dur: number; fireArrow?: boolean }
+    | { type: 'fire'; weapon: Exclude<NavalWeapon, 'ram'>; side: NavalSide; x: number; y: number; shipId: number; tx: number; ty: number; dur: number; arrowVisual?: NavalArrowVisual }
     | { type: 'impact'; weapon: Exclude<NavalWeapon, 'ram'>; hit: boolean; x: number; y: number }
     | { type: 'ignite'; side: NavalSide; x: number; y: number; shipId: number; isFlag: boolean }
     | { type: 'ram'; side: NavalSide; x: number; y: number }
@@ -464,7 +476,24 @@ export class NavalBattleSim {
         for (const s of this.ships) if (s.side === side) hpSum += s.maxHp;
         this.initHp[side] = hpSum;
         this.initCount[side] = n;
+        this.captureFormOffsets(side);
         this.assignRepShip(side);
+    }
+
+    /** 本方交战阵：imperial → 纵队，其余 → 横队 */
+    private formOf(side: NavalSide): 'abreast' | 'column' {
+        return this.fleets[side].era === 'imperial' ? 'column' : 'abreast';
+    }
+
+    /** 记下开局相对质心的阵位，接敌前用来拉回队形 */
+    private captureFormOffsets(side: NavalSide): void {
+        const c = this.centroid(side);
+        if (!c) return;
+        for (const s of this.ships) {
+            if (s.side !== side || s.state !== 'alive') continue;
+            s.formOx = s.x - c.x;
+            s.formOy = s.y - c.y;
+        }
     }
 
     /**
@@ -584,6 +613,7 @@ export class NavalBattleSim {
             trail: [], trailAcc: 0,
             tech: { arrow: tech.arrow, heavy: tech.heavy, range: tech.range },
             healPerSec: 0, healTo: 0, defectInvulnT: 0, panicAng: heading, panicTurnT: 0,
+            formOx: 0, formOy: 0,
         };
         // 错开冷却，别全队同一帧齐射
         for (const w of ship.weapons) if (w !== 'ram') ship.cooldowns[w] = this.rng() * WEAPON_SPECS[w].cooldown;
@@ -1099,13 +1129,20 @@ export class NavalBattleSim {
             // 正在打的目标太远了才换
             if (Math.hypot(cur.x - s.x, cur.y - s.y) < 700) return;
         }
+        const column = this.formOf(s.side) === 'column';
+        const hx = Math.cos(s.heading), hy = Math.sin(s.heading);
         let best: NavalShip | null = null;
         let bestScore = Infinity;
         for (const o of this.ships) {
             if (o.side === s.side || o.state !== 'alive') continue;
             let d = Math.hypot(o.x - s.x, o.y - s.y);
-            // 前排找最近的扑上去；后排盯着敌旗舰与带火的船（集火）
-            if (s.role === 'back' && o.role === 'flag') d *= 0.8;
+            // 横队：后排盯敌旗舰与带火船；纵队：略偏舷侧目标（点积≈0 更宜舷炮）
+            if (!column && s.role === 'back' && o.role === 'flag') d *= 0.8;
+            if (column && d > 1) {
+                const ux = (o.x - s.x) / d, uy = (o.y - s.y) / d;
+                const beam = 1 - Math.abs(hx * ux + hy * uy); // 0=正前方，1=正横
+                d *= 1 - 0.22 * beam;
+            }
             if (o.routing) d *= 1.15;
             if (o.burnT > 0) d *= 0.9;
             if (d < bestScore) { bestScore = d; best = o; }
@@ -1122,11 +1159,15 @@ export class NavalBattleSim {
 
     private isMelee(s: NavalShip): boolean {
         if (s.routing) return false;
+        // 纵队：舷侧射击为主，不船头冲撞（帝国战列线）
+        if (this.formOf(s.side) === 'column') return false;
+        // 横队：一线 / 带撞角的中军船头对敌（桨帆撞角·接舷）
         return s.role === 'front' || (s.weapons.includes('ram') && s.role === 'main');
     }
 
     private steer(s: NavalShip, dt: number): void {
         const t = this.getShip(s.targetId);
+        const column = this.formOf(s.side) === 'column';
         let desired = s.heading;
         let throttle = 1;
         if (this.isPanicked(s)) {
@@ -1148,15 +1189,31 @@ export class NavalBattleSim {
             const d = Math.hypot(dx, dy);
             const toT = Math.atan2(dy, dx);
             if (this.isMelee(s)) {
-                desired = toT;
+                // 横队接敌前：先跟阵推进，进入近距再船头对冲
+                if (this.phase === 'approach' && d > 420) {
+                    const enemy = this.centroid(s.side === 'attacker' ? 'defender' : 'attacker');
+                    desired = enemy ? Math.atan2(enemy.y - s.y, enemy.x - s.x) : toT;
+                    throttle = 0.95;
+                } else {
+                    desired = toT;
+                }
             } else {
-                const pref = this.maxRange(s) * (s.role === 'back' || s.role === 'flag' ? 0.85 : 0.7);
+                const pref = this.maxRange(s) * (column
+                    ? (s.role === 'flag' ? 0.9 : 0.8)
+                    : (s.role === 'back' || s.role === 'flag' ? 0.85 : 0.7));
                 const tangent = toT + s.orbitSign * Math.PI / 2;
-                if (d > pref * 1.15) desired = toT + s.orbitSign * 0.25;
-                else if (d < pref * 0.75) desired = toT + Math.PI - s.orbitSign * 0.7;
+                if (d > pref * 1.15) desired = toT + s.orbitSign * (column ? 0.12 : 0.25);
+                else if (d < pref * 0.75) desired = toT + Math.PI - s.orbitSign * (column ? 0.45 : 0.7);
                 else desired = tangent;   // 进入射程：横过船身绕着打（舷侧对敌）
-                // 旗舰：护航还多时压在后面
-                if (s.role === 'flag' && this.countAlive(s.side) > 5 && d < pref) throttle = 0.6;
+                // 纵队在射程带内更坚持舷侧航向与战列航速
+                if (column && d <= pref * 1.15 && d >= pref * 0.7) {
+                    desired = tangent;
+                    throttle = 0.85;
+                }
+                // 旗舰：护航还多时压速（纵队略松，免得掉出战列）
+                if (s.role === 'flag' && this.countAlive(s.side) > 5 && d < pref) {
+                    throttle = column ? 0.78 : 0.6;
+                }
             }
         } else {
             throttle = 0.3;
@@ -1164,6 +1221,19 @@ export class NavalBattleSim {
         throttle *= this.skillFrenzyTimer[s.side] > 0 ? FRENZY_MOVE : 1;
         // 避碰：别和友船叠在一起；不是自己目标的敌船也绕开
         let ax = Math.cos(desired), ay = Math.sin(desired);
+        // 接敌前：拉回开局阵位（横队保横线、纵队保双列），接战/混战减弱
+        if (!s.routing && !this.isPanicked(s) && (this.phase === 'approach' || this.phase === 'exchange')) {
+            const c = this.centroid(s.side);
+            if (c && (s.formOx !== 0 || s.formOy !== 0)) {
+                const sx = c.x + s.formOx, sy = c.y + s.formOy;
+                const sd = Math.hypot(sx - s.x, sy - s.y);
+                if (sd > 36) {
+                    const w = (this.phase === 'approach' ? 1.15 : 0.55) * Math.min(1.4, sd / 160);
+                    ax += ((sx - s.x) / sd) * w;
+                    ay += ((sy - s.y) / sd) * w;
+                }
+            }
+        }
         for (const o of this.ships) {
             if (o === s || o.state !== 'alive') continue;
             if (o.id === s.targetId && this.isMelee(s)) continue;
@@ -1206,7 +1276,10 @@ export class NavalBattleSim {
         // 顺风快、顶风慢；急转弯降速
         const windMul = 1 + 0.24 * this.windStrength * Math.cos(s.heading - this.windAng);
         const turnMul = 1 - Math.min(0.45, Math.abs(diff) / Math.PI * 0.6);
-        const roleMul = s.role === 'front' ? 1.12 : s.role === 'flag' ? 0.88 : 1;
+        // 横队前排略快冲锋；纵队全员同速保战列线
+        const roleMul = this.formOf(s.side) === 'column'
+            ? (s.role === 'flag' ? 0.92 : 1)
+            : (s.role === 'front' ? 1.12 : s.role === 'flag' ? 0.88 : 1);
         const target = BASE_SPEED * s.speedMul * windMul * turnMul * roleMul * throttle * this.wx.speed;
         s.speed += (target - s.speed) * Math.min(1, dt * 0.8);
         const nx = s.x + Math.cos(s.heading) * s.speed * dt;
@@ -1291,10 +1364,10 @@ export class NavalBattleSim {
                 }
             }
             if (!tgt) continue;
-            const isArrow = w === 'arrow';
+            const isDeckLight = w === 'arrow' || w === 'javelin';
             const archers = s.role === 'flag' ? 4 : 3;
             const frenzy = this.skillFrenzyTimer[s.side] > 0;
-            const cdMul = (isArrow
+            const cdMul = (isDeckLight
                 ? (0.45 + this.rng() * 1.10) / archers
                 : (0.85 + this.rng() * 0.30)) / (frenzy ? FRENZY_ATKSPD : 1);
             s.cooldowns[w] = spec.cooldown * cdMul * (s.crew / s.maxCrew < 0.35 ? 1.6 : 1);
@@ -1302,28 +1375,28 @@ export class NavalBattleSim {
             const d = Math.hypot(tgt.x - s.x, tgt.y - s.y);
             const acc = spec.accuracy * (1 - d / (spec.range * 2.2)) * (windward === s.side ? 1.08 : 1) * this.wx.acc;
             const hit = this.rng() < acc;
-            // 起射点沿甲板纵向散布，落点落在船身不同部位或船边水里（学陆战箭塔真实单支火箭连射）
-            const deckShift = isArrow ? (this.rng() - 0.5) * s.radius * 1.15 : 0;
+            // 起射点沿甲板纵向散布，落点落在船身不同部位或船边水里
+            const deckShift = isDeckLight ? (this.rng() - 0.5) * s.radius * 1.15 : 0;
             const x0 = s.x + Math.cos(s.heading) * deckShift;
             const y0 = s.y + Math.sin(s.heading) * deckShift;
             const ang = this.rng() * Math.PI * 2;
-            const miss = hit ? (isArrow ? this.rng() * tgt.radius * 0.45 : 0) : 50 + this.rng() * 70;
+            const miss = hit ? (isDeckLight ? this.rng() * tgt.radius * 0.45 : 0) : 50 + this.rng() * 70;
             const lead = tgt.speed * (d / spec.speed) * 0.8;
             const x1 = tgt.x + Math.cos(tgt.heading) * lead + Math.cos(ang) * miss;
             const y1 = tgt.y + Math.sin(tgt.heading) * lead + Math.sin(ang) * miss;
-            const m = this.mult[s.side].dmg * (isArrow ? s.tech.arrow / 3 : s.tech.heavy) * (frenzy ? FRENZY_DMG : 1);
-            const igniteBoost = isArrow && windward === s.side ? 1.6 : 1;
-            const igniteBase = isArrow ? spec.igniteChance * 0.65 : spec.igniteChance;
+            const m = this.mult[s.side].dmg * (isDeckLight ? s.tech.arrow / 3 : s.tech.heavy) * (frenzy ? FRENZY_DMG : 1);
+            const igniteBoost = w === 'arrow' && windward === s.side ? 1.6 : 1;
+            const igniteBase = w === 'arrow' ? spec.igniteChance * 0.65 : spec.igniteChance;
             const dur = Math.max(0.15, Math.hypot(x1 - x0, y1 - y0) / spec.speed);
-            const fireArrow = isArrow && !s.weapons.includes('cannon');
+            const arrowVisual = w === 'arrow' ? getNavalArrowVisual(s.shipKey) : undefined;
             this.projectiles.push({
                 kind: w, side: s.side, x0, y0, x1, y1, t: 0, dur,
                 arc: spec.arc, targetId: tgt.id, hit,
                 damage: spec.damage * m, crewDamage: spec.crewDamage * m, splash: spec.splash,
                 ignite: this.rng() < igniteBase * igniteBoost * this.wx.ignite,
-                fireArrow,
+                arrowVisual,
             });
-            this.events.push({ type: 'fire', weapon: w, side: s.side, x: x0, y: y0, shipId: s.id, tx: x1, ty: y1, dur, fireArrow });
+            this.events.push({ type: 'fire', weapon: w, side: s.side, x: x0, y: y0, shipId: s.id, tx: x1, ty: y1, dur, arrowVisual });
         }
     }
 

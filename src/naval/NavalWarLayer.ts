@@ -208,6 +208,8 @@ interface DeFxSprite {
 const DE_EXTRA_BASE: Record<string, string> = {
     PROJ_ARROW: '/SUCAI/PROJ_ARROW/',
     PROJ_ARROW_FIRE: '/SUCAI/PROJ_ARROW_FIRE/',
+    PROJ_BOLT: '/SUCAI/PROJ_BOLT/',
+    PROJ_SPEAR: '/SUCAI/PROJ_SPEAR/',
     PROJ_BALL: '/SUCAI/PROJ_BALL/',
     PROJ_ROCK: '/SUCAI/PROJ_ROCK/',
     FLAMETHROWER_FLAME: '/SUCAI_FX/FLAMETHROWER_FLAME/',
@@ -216,7 +218,7 @@ const DE_EXTRA_BASE: Record<string, string> = {
 const DE_FX_KEYS = [
     'FX_FIRE_SMALL', 'FX_FIRE_MEDIUM', 'FX_FIRE_LARGE',
     'FX_EXPLOSION', 'FX_PETARD', 'FX_TREBUCHET_SMOKE', 'FX_WALL_DUST',
-    'PROJ_ARROW', 'PROJ_ARROW_FIRE', 'PROJ_BALL', 'PROJ_ROCK', 'FLAMETHROWER_FLAME',
+    'PROJ_ARROW', 'PROJ_ARROW_FIRE', 'PROJ_BOLT', 'PROJ_SPEAR', 'PROJ_BALL', 'PROJ_ROCK', 'FLAMETHROWER_FLAME',
 ] as const;
 const deFxCache = new Map<string, DeFxSprite>();
 const DE_SEA_URLS = ['/SUCAI_TERRAIN/wt2.png', '/SUCAI_TERRAIN/wt4.png', '/SUCAI_TERRAIN/wt3.png'] as const;
@@ -1110,7 +1112,7 @@ export class NavalWarLayer {
                     if (e.weapon === 'cannon') {
                         this.fx.push({ k: 'muzzle', x: e.x, y: e.y, tx: e.tx, ty: e.ty, t: 0 });
                         this.sfx('naval_cannon_fire', 0.35);
-                    } else if (e.weapon === 'arrow') this.sfx('naval_arrow_fire', 0.45);
+                    } else if (e.weapon === 'arrow' || e.weapon === 'javelin') this.sfx('naval_arrow_fire', 0.45);
                     else if (e.weapon === 'trebuchet') this.sfx('naval_cannon_fire', 0.9);
                     break;
                 }
@@ -1122,7 +1124,7 @@ export class NavalWarLayer {
                         else this.fx.push({ k: 'spark', x: e.x, y: e.y, t: 0 });
                     } else {
                         this.fx.push({ k: 'splash', x: e.x, y: e.y, t: 0, big: e.weapon === 'cannon' || e.weapon === 'trebuchet' });
-                        if (e.weapon !== 'arrow') this.sfx('naval_cannon_splash', 0.4);
+                        if (e.weapon !== 'arrow' && e.weapon !== 'javelin') this.sfx('naval_cannon_splash', 0.4);
                     }
                     break;
                 case 'ignite':
@@ -1217,11 +1219,23 @@ export class NavalWarLayer {
                         if (e.six === 'hunzhan') { this.sideSkillSeq[tgt].gongzhan = 0; this.sideSkillSeq[tgt].shengzhan = 0; }
                     }
                     const onLeft = (e.side === 'attacker') !== !!this.init?.followedOnDefenderSide;
+                    // 大图标：敌战伏兵落点贴坐标；其余全军侧放贴本侧开局阵位（左 560 / 右 W-560），不贴对战中心
+                    let iconX = e.x;
+                    let iconY = e.y;
+                    if (e.six === 'dizhan' && points.length > 0) {
+                        iconX = points.reduce((a, p) => a + p.x, 0) / points.length;
+                        iconY = points.reduce((a, p) => a + p.y, 0) / points.length;
+                    } else {
+                        iconX = onLeft ? 560 : NAVAL_WORLD_W - 560;
+                        iconY = NAVAL_WORLD_H / 2;
+                    }
                     this.skillVfx.push({
                         six: e.six,
                         side: sideIdx,
                         x: e.x,
                         y: e.y,
+                        iconX,
+                        iconY,
                         angle: onLeft ? 0 : Math.PI,
                         startMs: performance.now(),
                         dur: 3.4,
@@ -1804,7 +1818,10 @@ export class NavalWarLayer {
         ctx.restore();
     }
 
-    /** 全部弹丸使用与陆战（Scene13）同一套 DE 抛射物精灵（PROJ_ARROW / PROJ_BALL / PROJ_ROCK / FLAMETHROWER_FLAME） */
+    /**
+     * 弹丸用与陆战同一套 DE 抛射物精灵。
+     * 🔴 [2026-11-19] 甲板箭层按船型：普通箭 / 弩箭（加莱系）；火箭非默认；古典撞角船另有标枪。
+     */
     private drawProjectiles(
         ctx: CanvasRenderingContext2D,
         toS: (x: number, y: number) => { x: number; y: number },
@@ -1828,13 +1845,19 @@ export class NavalWarLayer {
             const angle = Math.atan2(vy, dx);
 
             if (pr.kind === 'arrow') {
-                // 使用 DE 原版 PROJ_ARROW_FIRE 第 0 帧（完整火箭朝上，+π/2 对齐飞行切线）＋ 陆战同款 0.625 比例（baseScale * 1.9）
-                const hasFire = !!getDeFx('PROJ_ARROW_FIRE');
-                const key = hasFire ? 'PROJ_ARROW_FIRE' : 'PROJ_ARROW';
-                const fx = getDeFx(key);
-                const fr = hasFire ? 0 : (fx ? Math.floor(fx.frames / 2) : 5);
-                const rot = hasFire ? angle + Math.PI / 2 : angle;
-                drawDeFxFrame(ctx, key, x, y, p, baseScale * 1.9, 1, rot, fr);
+                const vis = pr.arrowVisual ?? 'arrow';
+                if (vis === 'fire' && getDeFx('PROJ_ARROW_FIRE')) {
+                    drawDeFxFrame(ctx, 'PROJ_ARROW_FIRE', x, y, p, baseScale * 1.9, 1, angle + Math.PI / 2, 0);
+                } else if (vis === 'bolt' && getDeFx('PROJ_BOLT')) {
+                    drawDeFxFrame(ctx, 'PROJ_BOLT', x, y, p, baseScale * 1.55, 1, angle, 0);
+                } else {
+                    const fx = getDeFx('PROJ_ARROW');
+                    const fr = fx ? Math.floor(fx.frames / 2) : 5;
+                    drawDeFxFrame(ctx, 'PROJ_ARROW', x, y, p, baseScale * 1.9, 1, angle, fr);
+                }
+            } else if (pr.kind === 'javelin') {
+                const key = getDeFx('PROJ_SPEAR') ? 'PROJ_SPEAR' : 'PROJ_ARROW';
+                drawDeFxFrame(ctx, key, x, y, p, baseScale * 1.35, 1, angle);
             } else if (pr.kind === 'cannon') {
                 drawDeFxFrame(ctx, 'PROJ_BALL', x, y, (p * 2) % 1, baseScale * 1.1, 1, angle);
             } else if (pr.kind === 'trebuchet') {

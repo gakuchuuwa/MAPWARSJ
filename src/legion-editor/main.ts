@@ -1277,7 +1277,7 @@ const assetDirOf = (u: DeUnitDef): string =>
     u.pathPrefix.split('/').filter(Boolean).pop()?.toUpperCase() ?? '';
 
 const NAVAL_WEAPON_LABEL: Record<NavalWeapon, string> = {
-    cannon: '火炮', greekfire: '希腊火', trebuchet: '抛石', arrow: '弓弩', ram: '撞角',
+    cannon: '火炮', greekfire: '希腊火', trebuchet: '抛石', arrow: '弓弩', javelin: '标枪', ram: '撞角',
 };
 
 /** 船只属性：武器（含 DE 依据）+ 哪些文化在用。战船不进 WAR_TYPES，属性从这两张表来。 */

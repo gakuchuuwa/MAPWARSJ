@@ -449,8 +449,31 @@ export type NavalWeapon =
     | 'trebuchet'
     /** 弓弩箭雨：所有战船的基础火力（甲板上永远有弓手） */
     | 'arrow'
+    /** 标枪：古典地中海撞角船甲板近距投掷（史实增强；DE 船载几乎不用） */
+    | 'javelin'
     /** 撞角冲撞 / 接舷 / 自爆：近战，不产生投射物 */
     | 'ram';
+
+/**
+ * 甲板「箭」层的画面弹种（史实优先，DE 抛射物作参考）。
+ * 🔴 [2026-11-19] 火箭不是默认；仅日后有明确史地/科技依据再开 `fire`。
+ */
+export type NavalArrowVisual = 'arrow' | 'bolt' | 'fire';
+
+/** DE 加莱/大战舰/孟加拉楼船主弹 = Light/Heavy Ballista → 弩箭 */
+const DECK_BOLT_SHIPS = new Set<string>([
+    'GALLEY',
+    'WAR_GALLEY',
+    'THIRISADAI',
+]);
+
+/**
+ * 取甲板箭层抛射物外观。炮舰/楼船/长船等默认普通箭；加莱系跟 DE 用弩箭。
+ */
+export function getNavalArrowVisual(shipAssetId?: string | null): NavalArrowVisual {
+    if (shipAssetId && DECK_BOLT_SHIPS.has(shipAssetId)) return 'bolt';
+    return 'arrow';
+}
 
 /**
  * 船号 → 除箭之外的武器。箭是所有船的基础层，不写进表里。
@@ -462,7 +485,7 @@ const SHIP_EXTRA_WEAPONS: Record<string, { weapons: NavalWeapon[]; why: string }
     ELITE_CANNON_GALLEON: { weapons: ['cannon'], why: '同上（精锐级）' },
     CARAVEL: { weapons: ['cannon'], why: '史实 15-16 世纪卡拉维尔/大帆船装舷炮；DE 原文 "ranged pass through attack"' },
     ELITE_CARAVEL: { weapons: ['cannon'], why: '同上（精锐级）' },
-    TURTLE_SHIP: { weapons: ['cannon'], why: '史实 1592 李舜臣龟船装天/地/玄/黄字铳筒；DE 原文 "Siege Warship"' },
+    TURTLE_SHIP: { weapons: ['cannon'], why: '史实 1592 李舜臣龟船装天/地/玄/黄字铳筒；DE 原文 "Siege Warship"（DE 弹种是火箭车，本作按史实用炮）' },
     ELITE_TURTLE_SHIP: { weapons: ['cannon'], why: '同上（精锐级）' },
 
     // ── 希腊火 / 喷火 ────────────────────────────────────────
@@ -478,14 +501,14 @@ const SHIP_EXTRA_WEAPONS: Record<string, { weapons: NavalWeapon[]; why: string }
     CATAPULT_SHIP: { weapons: ['trebuchet'], why: '同抛石舰一类' },
     ONAGER_SHIP: { weapons: ['trebuchet'], why: 'DE 原文 "Siege Warship with ranged blast attack"' },
 
-    // ── 撞角 / 接舷 / 自爆（近战，甲板弓手仍照常放箭）──────────
-    TRIREME: { weapons: ['ram'], why: 'DE 原文 "Melee Warship powerful charged attack"：古典三列桨靠撞角' },
+    // ── 撞角 / 接舷 / 自爆（近战；古典地中海另加甲板标枪）──────────
+    TRIREME: { weapons: ['javelin', 'ram'], why: 'DE 近战撞角；史实甲板投矛/标枪' },
     /** 马其顿军团旗舰：与 TRIREME 同型（同一套 16 向图）→ 同样靠撞角 */
-    HERO_ARTEMISIA: { weapons: ['ram'], why: '与 HERO_THEMISTOCLES 同型（同一套 16 向旗舰图、同尺寸）：DE 原文近战战船，靠撞角' },
-    HERO_THEMISTOCLES: { weapons: ['ram'], why: '与 TRIREME 同型：DE 原文 "Melee Warship powerful charged attack"——古典三列桨靠撞角' },
-    HERO_DIONYSUS: { weapons: ['ram'], why: '与 HERO_THEMISTOCLES 同型（16 向旗舰图）：古典三列桨，靠撞角' },
-    HERO_AEGINETAN: { weapons: ['ram'], why: '与 HERO_THEMISTOCLES 同型：古典三列桨，靠撞角' },
-    DREKI: { weapons: ['ram'], why: '维京英雄龙船：接舷冲撞与弓箭齐发' },
+    HERO_ARTEMISIA: { weapons: ['javelin', 'ram'], why: '古典旗舰：撞角 + 甲板标枪' },
+    HERO_THEMISTOCLES: { weapons: ['javelin', 'ram'], why: '古典三列桨：撞角 + 甲板标枪' },
+    HERO_DIONYSUS: { weapons: ['javelin', 'ram'], why: '古典三列桨：撞角 + 甲板标枪' },
+    HERO_AEGINETAN: { weapons: ['javelin', 'ram'], why: '古典三列桨：撞角 + 甲板标枪' },
+    DREKI: { weapons: ['ram'], why: '维京英雄龙船：接舷冲撞与弓箭齐发（不用标枪）' },
     HERO_DREKI: { weapons: ['ram'], why: '维京英雄龙船：接舷冲撞与弓箭齐发' },
     HERO_LEIFERIKSON: { weapons: ['ram'], why: '维京英雄龙船：与 DREKI 同型，接舷冲撞与弓箭齐发' },
     THE_MIDDLEBROOK: { weapons: ['ram'], why: '维京英雄龙船：与 DREKI 同型，接舷冲撞与弓箭齐发' },
@@ -493,15 +516,15 @@ const SHIP_EXTRA_WEAPONS: Record<string, { weapons: NavalWeapon[]; why: string }
     // 2026-10-19 主人令：英雄舰船登记为舰队模型（武器照所借船型）
     HERO_VASCODAGAMA: { weapons: ['cannon'], why: '与 ELITE_CARAVEL 同型（卡拉维尔帆船高级 16 向图）：远洋火炮帆船' },
     HERO_ADMIRALYISUNSHIN: { weapons: ['cannon'], why: '与 ELITE_TURTLE_SHIP 同型（龟船高级 16 向图）：龟船火炮' },
-    SHP_FLAGSHIP: { weapons: ['ram'], why: 'DE「Flagship of Nearchos」古典马其顿巨型旗舰：撞角与冲撞' },
-    HERO_FLAGSHIPOFNEARCHOS: { weapons: ['ram'], why: 'DE「Flagship of Nearchos」古典马其顿巨型旗舰：撞角与冲撞' },
-    BOARDING_GALLEY: { weapons: ['ram'], why: 'DE 接舷战船：乌鸦吊桥接舷近战' },
-    BIREME: { weapons: ['ram'], why: '同上（双列桨）' },
-    MONOREME: { weapons: ['ram'], why: '同上（单列桨）' },
+    SHP_FLAGSHIP: { weapons: ['javelin', 'ram'], why: '古典马其顿巨型旗舰：撞角 + 甲板标枪' },
+    HERO_FLAGSHIPOFNEARCHOS: { weapons: ['javelin', 'ram'], why: '古典马其顿巨型旗舰：撞角 + 甲板标枪' },
+    BOARDING_GALLEY: { weapons: ['javelin', 'ram'], why: '接舷战船：乌鸦吊桥 + 甲板标枪' },
+    BIREME: { weapons: ['javelin', 'ram'], why: '双列桨：撞角 + 甲板标枪' },
+    MONOREME: { weapons: ['javelin', 'ram'], why: '单列桨：撞角 + 甲板标枪' },
     // 古典（antiquity）桨帆船：古代桨帆战船靠撞角冲撞，与三列桨同类
-    ANT_GALLEY: { weapons: ['ram'], why: '古典桨帆船：古代桨帆战船靠撞角（与三列桨同类）' },
-    ANT_WAR_GALLEY: { weapons: ['ram'], why: '古典大战舰：大型古代桨帆战船，靠撞角' },
-    ANT_ELITE_GALLEY: { weapons: ['ram'], why: '古典桨帆船高级：同上，靠撞角' },
+    ANT_GALLEY: { weapons: ['javelin', 'ram'], why: '古典桨帆船：撞角 + 甲板标枪' },
+    ANT_WAR_GALLEY: { weapons: ['javelin', 'ram'], why: '古典大战舰：撞角 + 甲板标枪' },
+    ANT_ELITE_GALLEY: { weapons: ['javelin', 'ram'], why: '古典桨帆船高级：撞角 + 甲板标枪' },
     LEMBOS: { weapons: ['ram'], why: 'DE 原文 "Light scouting Warship with weak melee attack"' },
     WAR_LEMBOS: { weapons: ['ram'], why: '同上' },
     HEAVY_LEMBOS: { weapons: ['ram'], why: '同上' },
@@ -527,7 +550,7 @@ const FACTION_NAVAL_WEAPON_OVERRIDE: Record<string, NavalWeapon[]> = {
 };
 
 /**
- * 取一艘船的全部武器。箭是基础层，永远包含 —— 甲板上永远有弓手/标枪手，
+ * 取一艘船的全部武器。箭是基础层，永远包含 —— 甲板上永远有弓手，
  * 纯自爆船也一样（否则内陆势力的海战会一声不响，本作是观赏向直播）。
  */
 export function getNavalWeapons(shipAssetId?: string | null, factionId?: string | null): NavalWeapon[] {

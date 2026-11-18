@@ -21,6 +21,7 @@ interface EditableRoster {
 const WEAPON_ZH: Record<NavalWeapon, string> = {
     ram: '撞角',
     arrow: '弓箭',
+    javelin: '标枪',
     cannon: '火炮',
     trebuchet: '投石',
     greekfire: '希腊火',
