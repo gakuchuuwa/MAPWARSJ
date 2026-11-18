@@ -11931,6 +11931,16 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.2,
             "offsetX": 9,
             "offsetY": 4
+        },
+        "/assets/JIANGNAN/sunwu_d_gen_263.png": {
+            "scale": 1.04,
+            "offsetX": 2,
+            "offsetY": -6
+        },
+        "/assets/WEI/gaoqi_d_gen_414.png": {
+            "scale": 1.06,
+            "offsetX": 8,
+            "offsetY": -5
         }
     },
     "folderGuides": {

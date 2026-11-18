@@ -215,6 +215,16 @@ export const GANG_K = 0.15;
 export const GANG_CAP = 3;
 export const SPREAD_CAP = GANG_CAP + 1;
 export const SEP_DIST = 17;
+/**
+ * 🔴 [2026-11-19 主人定] 推挤最小间距 = 两兵半径之和 + PAD（碰撞半径仍按 DE 不动，只给观感余量减叠模）：
+ *   · 步骑互推 PAD=6（步兵中心距 16→22，贴近列阵 MARCH_SP=24）
+ *   · 任一方为大体型（象/车/攻城，pop≥2 或半径≥14）→ PAD=2（避免战线被撑稀）
+ * 交战仍乘 SEP_FIGHT；混乱时仍乘 1.85。
+ */
+export const SEP_PAD_FOOT = 6;
+export const SEP_PAD_LARGE = 2;
+/** 判定推挤用「大体型」的半径门槛（骑兵档 10 以下走步骑 PAD） */
+export const SEP_LARGE_RADIUS = 14;
 export const ZORDER_EPS = 4;
 export const SEP_SMOOTH = 0.15;
 export const SEP_SPD = 120;

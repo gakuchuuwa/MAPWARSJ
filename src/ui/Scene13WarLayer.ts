@@ -216,7 +216,7 @@ import {
 
     LANE_REGROUP_MAX_DIST,
 
-    LANE_W, MARCH_R, SPREAD_CAP, SEP_DIST,
+    LANE_W, MARCH_R, SPREAD_CAP, SEP_DIST, SEP_PAD_FOOT, SEP_PAD_LARGE, SEP_LARGE_RADIUS,
 
     SEP_SMOOTH, SEP_SPD, SEP_FIGHT, LEASH_LAT, CELL_S, STUCK_IDLE_SEC, NET_STUCK_WINDOW,
 
@@ -11197,9 +11197,8 @@ export class Scene13WarLayer {
 
             const cx = (m.x / CELL_S) | 0, cy = (m.y / CELL_S) | 0;
 
-            // 两个兵的最小间距 = 各自占地半径之和（DE 同款）。象兵/攻城器械因此真的占地方，
-
-            // 挤不进去的兵沿接触面铺开 —— 弧形阵面就是这么长出来的。
+            // 两个兵的最小间距 = 各自占地半径之和（DE）+ 观感 PAD（2026-11-19）。
+            // 象兵/攻城器械仍按大半径占地方；挤不进去的兵沿接触面铺开 → 弧形阵面。
 
             const rm = this.radiusOf(m.key);
 
@@ -11241,7 +11240,12 @@ export class Scene13WarLayer {
 
                         const dd = dx * dx + dy * dy;
 
-                        const gap = (rm + this.radiusOf(o.key)) * (mPanic ? 1.85 : 1.0);      // 混乱时排斥间距放大，让士兵散得更开
+                        const ro = this.radiusOf(o.key);
+                        // 步骑 +6；任一方大体型（pop≥2 或半径≥14）只 +2
+                        const pad = (popCostOf(m.key) >= 2 || popCostOf(o.key) >= 2
+                            || rm >= SEP_LARGE_RADIUS || ro >= SEP_LARGE_RADIUS)
+                            ? SEP_PAD_LARGE : SEP_PAD_FOOT;
+                        const gap = (rm + ro + pad) * (mPanic ? 1.85 : 1.0);      // 混乱时排斥间距放大，让士兵散得更开
 
                         if (dd >= gap * gap) continue;
 
