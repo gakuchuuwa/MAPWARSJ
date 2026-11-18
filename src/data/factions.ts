@@ -538,7 +538,7 @@ export const FACTIONS: Faction[] = [
     //    原并入 tang 导致奉天保卫战、收复长安战出现「唐打唐」，现单独立势力。
     { id: 'da_qin', name: '大秦' },
     { id: 'min', name: '闽国' },
-    { id: 'shatuo', name: '沙陀' },
+    { id: 'shatuo', name: '沙陀部' },   // 🔴 [2026-11-18 主人令「沙陀也加部字」] 沙陀为西突厥别部（处月之后），势力名与「处月部」统一写作「部」；旗号仍用双字「沙陀」
 
 
     { id: 'bohai', name: '渤海' },
