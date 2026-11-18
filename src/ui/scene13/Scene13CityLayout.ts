@@ -2221,6 +2221,11 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
 
             const chosenOp = pickUniqueOutskirts(outpostPool);
             const opScale = chosenOp.includes('CASTLE') ? 0.72 : 0.78;
+            if (chosenOp.includes('CASTLE')) {
+                const targetCastleLevel = 3.2 + Math.floor(mRnd() * 3) * 0.9; // 3.2 ~ 5.0 级高地平顶
+                gl.raiseCastleHillPlateau(oc.x, oc.y, W, H, Math.round(oc.x + oc.y), targetCastleLevel);
+                gl.flushFoundation();
+            }
             if (!pushOutskirtsSprite(chosenOp, oc.x, oc.y, opScale, 0, mRnd() < 0.5, 0)) continue;
             placedCenters.push({ x: oc.x, y: oc.y });
             suburbanRoadTargets.push({ kind: 'outpost', x: oc.x, y: oc.y });

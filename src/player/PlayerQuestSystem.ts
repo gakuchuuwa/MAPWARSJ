@@ -245,6 +245,7 @@ export const ENLIST_OPTION_LABEL = '⚔ 入伍随军';
  *   ② 比例太极端（如凑川 800 : 30000，整体缩放任一边都会破区间）时退化为**各自夹取**，
  *      宁可丢强弱比，也绝不出现几百人的「经典战」、也不会超过上限拖时间。
  * 🔴 [2026-10-29 主人令「为了开局不那么逆天，所有成名战兵力都改为最多 2 万」] 上限现为 2 万（见 GameConfig）。
+ * 🔴 [2026-11-18 主人令「改为分三批，兵力上限改为 3 万」] 上限现为 3 万（见 GameConfig）：3 批，每批 1 万。
  */
 export function clampFirstBattleTroops(my: number, enemy: number): { myTroops: number; enemyTroops: number } {
     const MIN = GameConfig.COMBAT.FIRST_BATTLE_MIN_TROOPS;
@@ -2289,8 +2290,8 @@ export class PlayerQuestSystem {
         this.pendingClassicChain = null;   // 手上已经开打一场了，之前排的连战作废
 
         const myFactionId = getFactionIdOfGeneral(g.generalId) || existingArmy?.getFactionId() || this.initialFaction.get(city.id) || city.factionId;
-        // 🔴 [2026-10-27 主人令] 经典战双方兵力必须上万；🔴 [2026-10-29] 上限改 2 万（见 clampFirstBattleTroops 头注）
-        // 🔴 [2026-11-18 主人定「兵力请按史实，超过2万按2万上限，2万以下按史实」] 编年史之战兵力已在导入时按规则定好，
+        // 🔴 [2026-10-27 主人令] 经典战双方兵力必须上万；🔴 [2026-10-29] 上限改 2 万；🔴 [2026-11-18] 上限改 3 万（见 clampFirstBattleTroops 头注）
+        // 🔴 [2026-11-18 主人定「3 万以上按 3 万，3 万以下按史实」] 编年史之战兵力已在导入时按规则定好，
         //    不再套经典战「至少 1 万」的夹取
         const { myTroops, enemyTroops } = isChronicleBattleId(battleIdOf(fb))
             ? { myTroops: Math.max(1, Math.round(fb.myTroops)), enemyTroops: Math.max(1, Math.round(fb.enemyTroops)) }
@@ -2926,9 +2927,11 @@ export class PlayerQuestSystem {
         // 确保经典战后出征军团兵力充足（至少 10,000 人），绝不因战损低于 5,000 而在本城解散
         // 🔴 [2026-11-18 主人「很多战斗后军团兵力成了 3 万」] 编年史之战（历史模式）不发兵力奖励，战后只补回本场史实兵力
         const isChronicle = isChronicleBattleId(fbState?.battleId);
+        // 🔴 [2026-11-18 主人令「兵力上限改为 3 万」] 战后补回的上限跟 GameConfig 走（原写死 20000）
+        const fbMaxTroops = GameConfig.COMBAT.FIRST_BATTLE_MAX_TROOPS;
         const minContinueTroops = isChronicle
-            ? Math.max(1000, Math.min(fbState?.myTroops ?? 20000, 20000))
-            : Math.max(10000, Math.min(fbState?.myTroops ?? 20000, 20000));
+            ? Math.max(1000, Math.min(fbState?.myTroops ?? fbMaxTroops, fbMaxTroops))
+            : Math.max(10000, Math.min(fbState?.myTroops ?? fbMaxTroops, fbMaxTroops));
         if (host.getTroops() < minContinueTroops) {
             host.setTroops(minContinueTroops);
         }

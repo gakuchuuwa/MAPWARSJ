@@ -604,7 +604,7 @@ function tierScale(v: Scene13SkillVfx): number {
 }
 
 // ── 4. 释放瞬间地面层（Ground Layer） ──
-function drawGroundOne(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number, lift: Lift): void {
+function drawGroundOne(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number, lift: Lift, isNaval = false): void {
     const e = easeOut(p);
     const fade = (1 - p) ** 1.3;
     const scale = tierScale(v);
@@ -655,32 +655,34 @@ function drawGroundOne(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: num
             ellipse(ctx, pt.x, py, (16 + e * 28) * scale, (8 + e * 14) * scale);
             ctx.stroke();
         }
-        // 各伏兵集结锚点持续翻涌的多波次无缝 DE 扬尘（加大尘土连续性）
-        ctx.save();
-        ctx.globalCompositeOperation = 'source-over';
-        const dustClusters = Math.min(pn, 12);
-        for (let i = 0; i < dustClusters; i++) {
-            const pt = v.points[Math.floor((i + 0.5) * pn / dustClusters)];
-            const py = pt.y - lift(pt.x, pt.y);
-            for (let w = 0; w < 4; w++) {
-                const wp = (p * 2.2 + i * 0.19 + w * 0.25) % 1;
-                const bell = Math.sin(wp * Math.PI);
-                const ox = Math.cos(i * 1.7 + w * 2.1) * (10 + wp * 26) * scale;
-                const oy = Math.sin(i * 1.7 + w * 2.1) * (5 + wp * 13) * scale;
-                drawDeDustFrame(
-                    ctx,
-                    w % 2 === 0 ? 'IMPACT_DUST' : 'UNIT_DUST',
-                    wp,
-                    pt.x + ox,
-                    py + oy + 4,
-                    (w % 2 === 0 ? 1.15 : 1.55) * scale,
-                    (w % 2 === 0 ? 1.05 : 1.40) * scale,
-                    fade * bell * 0.85,
-                    (i + w) % 2 === 1,
-                );
+        // 各伏兵集结锚点持续翻涌的多波次无缝 DE 扬尘（海上只留水花与发光环，不画陆地黄土灰尘）
+        if (!isNaval) {
+            ctx.save();
+            ctx.globalCompositeOperation = 'source-over';
+            const dustClusters = Math.min(pn, 12);
+            for (let i = 0; i < dustClusters; i++) {
+                const pt = v.points[Math.floor((i + 0.5) * pn / dustClusters)];
+                const py = pt.y - lift(pt.x, pt.y);
+                for (let w = 0; w < 4; w++) {
+                    const wp = (p * 2.2 + i * 0.19 + w * 0.25) % 1;
+                    const bell = Math.sin(wp * Math.PI);
+                    const ox = Math.cos(i * 1.7 + w * 2.1) * (10 + wp * 26) * scale;
+                    const oy = Math.sin(i * 1.7 + w * 2.1) * (5 + wp * 13) * scale;
+                    drawDeDustFrame(
+                        ctx,
+                        w % 2 === 0 ? 'IMPACT_DUST' : 'UNIT_DUST',
+                        wp,
+                        pt.x + ox,
+                        py + oy + 4,
+                        (w % 2 === 0 ? 1.15 : 1.55) * scale,
+                        (w % 2 === 0 ? 1.05 : 1.40) * scale,
+                        fade * bell * 0.85,
+                        (i + w) % 2 === 1,
+                    );
+                }
             }
+            ctx.restore();
         }
-        ctx.restore();
     } else if (v.six === 'baizhan') {
         const useTargets = v.targets.length > 0;
         const srcLen = useTargets ? v.targets.length : v.points.length;
@@ -953,13 +955,16 @@ function drawConvert(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: numbe
     const goldFlare = getFlareStamp('#ffd76a');
     const mainGlow = getGlowStamp(pal.main);
 
-    // 将并战计大特效与大图标偏置到倒戈士兵队列旁边，避免大图标遮挡正在换旗倒戈的士兵
+    // 将并战计大特效与大图标偏置到倒戈目标旁边，避免大图标遮挡正在换旗倒戈的士兵/战船
+    const useTargets = v.targets.length > 0;
+    const srcLen = useTargets ? v.targets.length : v.points.length;
     let minDx = 0;
     let maxDx = 0;
-    for (const m of v.targets) {
-        if (m.hp <= 0) continue;
-        const dx = m.x - x;
-        const dy = m.y - v.y;
+    for (let i = 0; i < srcLen; i++) {
+        const pt = useTargets ? v.targets[i] : v.points[i];
+        if (useTargets && (pt as WarMan).hp <= 0) continue;
+        const dx = pt.x - x;
+        const dy = pt.y - v.y;
         if (Math.abs(dx) < 160 && Math.abs(dy) < 160) {
             if (dx < minDx) minDx = dx;
             if (dx > maxDx) maxDx = dx;
@@ -1000,26 +1005,26 @@ function drawConvert(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: numbe
     }
     ctx.restore();
 
-    // 2. 从旁侧虎符大图标射向每一名倒戈士兵的高亮招降弧光锁链＋彗星星芒节点
-    const n = Math.min(v.targets.length, 96);
+    // 2. 从旁侧虎符大图标射向每一名倒戈士兵/战船的高亮招降弧光锁链＋彗星星芒节点
+    const n = Math.min(srcLen, 96);
     ctx.lineCap = 'round';
     for (let i = 0; i < n; i++) {
-        const m = v.targets[Math.floor(i * v.targets.length / n)];
-        if (m.hp <= 0) continue;
-        const my = m.y - lift(m.x, m.y);
-        const cpx = (iconX + m.x) * 0.5;
+        const pt = useTargets ? v.targets[Math.floor(i * srcLen / n)] : v.points[Math.floor(i * srcLen / n)];
+        if (useTargets && (pt as WarMan).hp <= 0) continue;
+        const my = pt.y - lift(pt.x, pt.y);
+        const cpx = (iconX + pt.x) * 0.5;
         const cpy = Math.min(iconY, my) - 52 - (i % 3) * 14;
         ctx.globalAlpha = fade * 0.72;
         ctx.strokeStyle = i % 2 ? '#ffd76a' : pal.main;
         ctx.lineWidth = 2.6;
         ctx.beginPath();
         ctx.moveTo(iconX, iconY);
-        ctx.quadraticCurveTo(cpx, cpy, m.x, my - 14);
+        ctx.quadraticCurveTo(cpx, cpy, pt.x, my - 14);
         ctx.stroke();
 
         const t = clamp01(p * 1.35);
         const u = 1 - t;
-        const px = u * u * iconX + 2 * u * t * cpx + t * t * m.x;
+        const px = u * u * iconX + 2 * u * t * cpx + t * t * pt.x;
         const py = u * u * iconY + 2 * u * t * cpy + t * t * (my - 14);
         ctx.globalAlpha = fade * 0.95;
         drawStamp(ctx, goldFlare, px, py, 9);
@@ -1443,6 +1448,7 @@ export function drawScene13SkillCastVfx(
     layer: SkillVfxLayer,
     lift: Lift,
     nowMs: number,
+    isNaval = false,
 ): void {
     if (!effects.length) return;
     const nowSec = nowMs * 0.001;
@@ -1456,7 +1462,7 @@ export function drawScene13SkillCastVfx(
             if (layer === 'ground') drawHundredKillGround(ctx, v, p, lift);
             else drawHundredKillTop(ctx, v, p, lift);
         } else {
-            if (layer === 'ground') drawGroundOne(ctx, v, p, lift);
+            if (layer === 'ground') drawGroundOne(ctx, v, p, lift, isNaval);
             else drawTopOne(ctx, v, p, lift);
         }
         ctx.restore();

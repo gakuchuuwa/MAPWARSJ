@@ -43,7 +43,8 @@ import {
     type NavalSide, type NavalShip, type NavalEvent, type NavalPhase, type NavalWeatherKind,
 } from './NavalBattleSim';
 import type { NavalWindCode } from '../data/NavalBattleParams.generated';
-import type { TacticalSixSet } from '../data/TacticalSkillCatalog';
+import { TACTICAL_SKILL_ENTRIES_V1, THIRTY_SIX_BY_SET, thirtySixStratagemSetOf, type TacticalSixSet } from '../data/TacticalSkillCatalog';
+import { getGeneralProfile } from '../data/general-skills/profiles';
 import type { MilitaryTech } from '../data/MilitaryTechs';
 import { selectLegionTechs, normalizeTechCulture66 } from '../systems/MilitaryTechState';
 import { getGeneralCulture } from '../data/GeneralCulture';
@@ -334,8 +335,8 @@ export class NavalWarLayer {
         defender: { gongzhan: 0, shengzhan: 0, hunzhan: 0, paid: {} },
     };
     private skillSeqCounter = 0;
-    /** 观众这一计是否付费（castViewerSkill 写、sixSkill 事件读） */
-    private viewerPaidNext: [boolean, boolean] = [false, false];
+    /** 观众这一计的名号与是否付费（castViewerSkill 写、sixSkill 事件读） */
+    private viewerNext: [{ name: string; paid: boolean } | null, { name: string; paid: boolean } | null] = [null, null];
     private focus: { x: number; y: number; until: number } | null = null;
     private colors: Record<NavalSide, string> = { ...DEFAULT_COLOR };
     private wallT = 0;
@@ -448,12 +449,9 @@ export class NavalWarLayer {
         if (!this.sim.ships.some((s) => s.repRole && s.side === navalSide && s.state === 'alive')) return 'wait';
         // 同陆战 SKILL_CAST_GAP_SEC：两计之间隔 3.4 秒
         this.skillCastWallUntil = now + 3400;
-        this.lastSkillBySide[side] = SIX_NAME_BY_KEY[six] || '奇谋';
-        this.viewerPaidNext[side] = _paid === true;
+        this.viewerNext[side] = { name: viewerName, paid: _paid === true };
         this.sim.castSixSkill(navalSide, six, true);
-        if (viewerName) {
-            this.say(`${viewerName} 助${this.sideName(navalSide)}施放「${this.lastSkillBySide[side]}」`);
-        }
+        this.handleEvents(this.sim.drainEvents());
         return 'cast';
     }
 
@@ -543,6 +541,7 @@ export class NavalWarLayer {
         if (!this.isActive() || !this.sim || !this.init) return null;
         const sim = this.sim;
         const buildSide = (side: NavalSide) => {
+            const sideIdx: 0 | 1 = side === 'attacker' ? 0 : 1;
             const sInit = this.init![side];
             const opp: NavalSide = side === 'attacker' ? 'defender' : 'attacker';
             const cfg = getGeneralEliteConfig(sInit.generalId ?? undefined) ?? getFactionEliteConfig(sInit.factionId);
@@ -558,7 +557,7 @@ export class NavalWarLayer {
                 gauge: sim.skillGauge[side],
                 ratePerSec: sim.skillRatePerSec[side],
                 lastCastSkill: last,
-                lastCastSkillName: last ? SIX_NAME_BY_KEY[last] : null,
+                lastCastSkillName: last ? (this.lastSkillBySide[sideIdx] || SIX_NAME_BY_KEY[last]) : null,
                 queuedSkill: sim.queuedSkill[side],
                 autoNextSkill: sim.getAutoNextSkill(side),
                 oppLastCast: sim.lastCastSkill[opp],
@@ -622,6 +621,9 @@ export class NavalWarLayer {
         this.skillVfx = [];
         this.shipSkillTags.clear();
         this.skillSeqCounter = 0;
+        this.lastSkillBySide = ['', ''];
+        this.viewerNext = [null, null];
+        this.skillCastWallUntil = 0;
         for (const sd of ["attacker", "defender"] as const) this.sideSkillSeq[sd] = { gongzhan: 0, shengzhan: 0, hunzhan: 0, paid: {} };
         this.focus = null;
         this.wallT = 0;
@@ -718,6 +720,9 @@ export class NavalWarLayer {
         this.skillVfx = [];
         this.shipSkillTags.clear();
         this.skillSeqCounter = 0;
+        this.lastSkillBySide = ['', ''];
+        this.viewerNext = [null, null];
+        this.skillCastWallUntil = 0;
         for (const sd of ["attacker", "defender"] as const) this.sideSkillSeq[sd] = { gongzhan: 0, shengzhan: 0, hunzhan: 0, paid: {} };
         this.subtitleQueue = [];
         navalHiddenUnitIds.clear();
@@ -801,6 +806,12 @@ export class NavalWarLayer {
                 if (this.sim.result) break;
             }
             if (this.sim.result) this.decide();
+        } else if (this.decided || this.lingering) {
+            // 残局停留期继续推进沉船计时，让最后一艘被击沉的旗舰/战船完整播完下沉动画与气泡
+            this.sim.time += realDt;
+            for (const s of this.sim.ships) {
+                if (s.state === 'sinking' && this.sim.time - s.sinkAt > 6) s.state = 'sunk';
+            }
         }
         if (this.active && !this.decided && this.wallT >= this.weatherCheckAt) {
             this.weatherCheckAt = this.wallT + 1;
@@ -1114,16 +1125,13 @@ export class NavalWarLayer {
                     this.fx.push({ k: 'splash', x: e.x, y: e.y, t: 0, big: true });
                     this.fx.push({ k: 'deImpact', key: 'FX_WALL_DUST', x: e.x, y: e.y, t: 0, dur: 0.5, scale: 0.72 });
                     this.fx.push({ k: 'boom', x: e.x, y: e.y, t: 0, big: false });
-                    this.fx.push({ k: 'text', x: e.x, y: e.y, t: 0, text: '冲撞', color: '#ffffff' });
                     this.sfx('naval_explode', 0.6);
                     break;
                 case 'boardStart':
                     this.fx.push({ k: 'deImpact', key: 'FX_WALL_DUST', x: e.x, y: e.y, t: 0, dur: 0.45, scale: 0.55 });
-                    this.fx.push({ k: 'text', x: e.x, y: e.y, t: 0, text: '接舷', color: '#ffe9b0' });
                     break;
                 case 'capture':
                     this.fx.push({ k: 'ring', x: e.x, y: e.y, t: 0, color: this.colors[e.side] });
-                    this.fx.push({ k: 'text', x: e.x, y: e.y, t: 0, text: e.defect ? (e.isFlag ? '敌旗舰倒戈' : '倒戈') : e.isFlag ? '夺下敌旗舰' : '夺船', color: this.colors[e.side] });
                     if (e.defect) {
                         this.say(e.isFlag ? `敌方旗舰阵前倒戈，改挂${this.sideName(e.side)}旗号` : `一艘敌船阵前倒戈，改挂${this.sideName(e.side)}旗号`, e.isFlag);
                         this.focusOn(e.x, e.y, e.isFlag ? 4 : 2);
@@ -1142,8 +1150,6 @@ export class NavalWarLayer {
                     if (e.isFlag) {
                         this.say(`${this.sideName(e.side)} 旗舰沉没`, true);
                         this.focusOn(e.x, e.y, 4);
-                    } else if (e.explode) {
-                        this.fx.push({ k: 'text', x: e.x, y: e.y, t: 0, text: '殉爆', color: '#ffb060' });
                     }
                     break;
                 case 'rally':
@@ -1167,12 +1173,14 @@ export class NavalWarLayer {
                     }
                     break;
                 case 'sixSkill': {
-                    const name = SIX_NAME_BY_KEY[e.six];
                     const sideIdx: 0 | 1 = e.side === 'attacker' ? 0 : 1;
-                    this.lastSkillBySide[sideIdx] = name;
+                    const { skillName, skillId } = this.pickSkillNameAndId(e.side, e.six);
+                    this.lastSkillBySide[sideIdx] = skillName;
+                    const viewer = e.isViewerCast ? this.viewerNext[sideIdx] : null;
+                    if (e.isViewerCast) this.viewerNext[sideIdx] = null;
+                    const paid = viewer?.paid === true;
+                    this.skillCastWallUntil = performance.now() + 3400;
                     const isSelfBuff = e.six === 'gongzhan' || e.six === 'shengzhan' || e.six === 'dizhan';
-                    const paid = e.isViewerCast && this.viewerPaidNext[sideIdx];
-                    if (e.isViewerCast) this.viewerPaidNext[sideIdx] = false;
                     // 即时三计（敌 / 并 / 败）动画落在实际被这一计处理的船上；持续三计落在受影响的一方全队
                     const hitShips = e.hitShipIds.map((id) => sim.getShip(id)).filter((s): s is NavalShip => !!s);
                     const points = (e.six === 'dizhan' || e.six === 'bingzhan' || e.six === 'baizhan') && hitShips.length
@@ -1183,7 +1191,9 @@ export class NavalWarLayer {
                     const seq = ++this.skillSeqCounter;
                     if (e.six === 'dizhan' || e.six === 'bingzhan') {
                         const untilMs = performance.now() + 12000;
-                        for (const s of hitShips) this.shipSkillTags.set(s.id, { six: e.six, untilMs, seq, paid });
+                        for (const s of hitShips) {
+                            if (s.side === e.side) this.shipSkillTags.set(s.id, { six: e.six, untilMs, seq, paid });
+                        }
                     }
                     if (e.six === 'dizhan') {
                         // 伏兵船驶入：落点水花（陆战落点扬尘的海上对应）
@@ -1205,16 +1215,82 @@ export class NavalWarLayer {
                         angle: onLeft ? 0 : Math.PI,
                         startMs: performance.now(),
                         dur: 3.4,
-                        playerCast: false,
+                        playerCast: e.isViewerCast,
                         paid,
                         targets: [],
                         points,
                     });
                     if (this.skillVfx.length > 12) this.skillVfx.splice(0, this.skillVfx.length - 12);
+                    const gid = this.init?.[e.side].generalId ?? undefined;
+                    (window as any).game?.combatUI?.onScene13SkillCast?.(
+                        e.side,
+                        e.six,
+                        skillName,
+                        gid,
+                        skillId,
+                        viewer ?? undefined,
+                    );
                     break;
                 }
             }
         }
+    }
+
+    /** 与陆战 Scene13WarLayer.triggerScene13Skill 同一套规则挑选四字技能名（本将专属技优先，三十六计原书六计保底） */
+    private pickSkillNameAndId(side: NavalSide, six: TacticalSixSet): { skillName: string; skillId: string } {
+        const sideIdx: 0 | 1 = side === 'attacker' ? 0 : 1;
+        const gid = this.init?.[side].generalId ?? null;
+        const holdOrRetreatNames = new Set([
+            '步步为营', '固若金汤', '壁垒森严', '金城汤池', '据险持重',
+            '先据山险', '持重待疲', '休养生息', '据垒固守', '缓攻懈敌', '三舍避锋',
+        ]);
+        const strikeNames = new Set(['迎头痛击', '肉薄骨并']);
+        const matchesEffect = (name: string, baseEffect: string, targetSix: TacticalSixSet): boolean => {
+            const histSix = thirtySixStratagemSetOf(name);
+            if (histSix) return histSix === targetSix;
+            switch (targetSix) {
+                case 'gongzhan':
+                    if (holdOrRetreatNames.has(name)) return false;
+                    return baseEffect === '破军' || baseEffect === '死战' || baseEffect === '压制' || baseEffect === '穿透';
+                case 'shengzhan':
+                    if (strikeNames.has(name)) return false;
+                    return holdOrRetreatNames.has(name) || baseEffect === '镇定' || baseEffect === '壁垒' || baseEffect === '减损';
+                case 'dizhan':
+                    return baseEffect === '奇袭';
+                case 'hunzhan':
+                    if (holdOrRetreatNames.has(name)) return false;
+                    return baseEffect === '混乱' || baseEffect === '挫锐';
+                case 'bingzhan':
+                    if (holdOrRetreatNames.has(name)) return false;
+                    return baseEffect === '可夺';
+                case 'baizhan':
+                    if (holdOrRetreatNames.has(name) || name === '隔岸观火') return false;
+                    return strikeNames.has(name) || baseEffect === '歼敌';
+            }
+        };
+        let pickedEntry = gid ? (() => {
+            const p = getGeneralProfile(gid);
+            const sigIds = side === 'attacker'
+                ? [p?.atkAdvantageSkillId, p?.atkBalanceSkillId, p?.atkDisadvantageSkillId, p?.advantageSkillId, p?.balanceSkillId, p?.disadvantageSkillId, p?.tacticalSkillId]
+                : [p?.defAdvantageSkillId, p?.defBalanceSkillId, p?.defDisadvantageSkillId, p?.advantageSkillId, p?.balanceSkillId, p?.disadvantageSkillId, p?.tacticalSkillId];
+            for (const sid of sigIds) {
+                if (!sid) continue;
+                const e = TACTICAL_SKILL_ENTRIES_V1.find((x) => x.id === sid);
+                if (e && matchesEffect(e.displayName, e.baseEffect, six)) return e;
+            }
+            return undefined;
+        })() : undefined;
+        let skillName: string;
+        if (pickedEntry) {
+            skillName = pickedEntry.displayName;
+        } else {
+            const six6 = THIRTY_SIX_BY_SET[six];
+            const fresh = six6.filter((n) => n !== this.lastSkillBySide[sideIdx]);
+            const pool = fresh.length > 0 ? fresh : six6;
+            skillName = pool[Math.floor(Math.random() * pool.length)];
+            pickedEntry = TACTICAL_SKILL_ENTRIES_V1.find((e) => e.displayName === skillName && !e.ownerGeneralId);
+        }
+        return { skillName, skillId: pickedEntry?.id ?? `tac13_${six}` };
     }
 
     private sfx(key: string, minGap: number): void {
@@ -1453,7 +1529,7 @@ export class NavalWarLayer {
             ctx.save();
             ctx.translate(worldOrigin.x, worldOrigin.y);
             ctx.scale(xf.u, xf.u);
-            drawScene13SkillCastVfx(ctx, this.skillVfx, 'ground', () => 0, vfxNow);
+            drawScene13SkillCastVfx(ctx, this.skillVfx, 'ground', () => 0, vfxNow, true);
             ctx.restore();
         }
         while (si < order.length && di < decor.length) {
@@ -1469,7 +1545,7 @@ export class NavalWarLayer {
             ctx.save();
             ctx.translate(worldOrigin.x, worldOrigin.y);
             ctx.scale(xf.u, xf.u);
-            drawScene13SkillCastVfx(ctx, this.skillVfx, 'top', () => 0, vfxNow);
+            drawScene13SkillCastVfx(ctx, this.skillVfx, 'top', () => 0, vfxNow, true);
             ctx.restore();
         }
         for (const s of order) this.drawShipBadge(ctx, s, poses.get(s.id)!, mapScale);
@@ -1784,24 +1860,6 @@ export class NavalWarLayer {
         const hitFlash = s.boardingWith === null && s.burnT <= 0 && hitAgo >= 0 && hitAgo < 0.22 && s.state === 'alive' ? 1 - hitAgo / 0.22 : 0;
         const jx = (hitFlash > 0 ? Math.sin(this.wallT * 65 + s.id) * 2.2 * hitFlash * u : 0) - Math.cos(s.heading) * recoil;
         const jy = (hitFlash > 0 ? Math.cos(this.wallT * 58 + s.id) * 1.6 * hitFlash * u : 0) - Math.sin(s.heading) * recoil;
-
-        if (s.state === 'alive') {
-            const hasFrenzy = sim.skillFrenzyTimer[s.side] > 0;
-            const hasShield = sim.skillShieldTimer[s.side] > 0;
-            const hasPanic = sim.skillPanicTimer[s.side] > 0;
-            if (hasFrenzy || hasShield || hasPanic) {
-                const auraCol = hasPanic ? 'rgba(181,114,255,0.58)' : (hasShield ? 'rgba(38,240,101,0.58)' : 'rgba(255,106,36,0.58)');
-                ctx.save();
-                ctx.translate(p.x + jx, p.y + jy + bob + 8 * p.hs);
-                ctx.rotate(s.heading);
-                ctx.strokeStyle = auraCol;
-                ctx.lineWidth = Math.max(1.5, 2.4 * u);
-                ctx.beginPath();
-                ctx.ellipse(0, 0, p.len * 0.52, p.len * 0.22, 0, 0, Math.PI * 2);
-                ctx.stroke();
-                ctx.restore();
-            }
-        }
 
         const set: any = LegionPhalanxDrawer.getUnitAssets(s.shipKey);
         let drawn = false;

@@ -1950,6 +1950,89 @@ export class Scene13GroundLayerGL {
   }
 
   /**
+   * 为城外/野战城堡隆起自然平顶高地台基（1–7 级 DE 丘陵标准）：
+   * 顶部平顶（默认 3~5 级）承载主城堡，二级台地承载配套营房/哨塔/拒马，外围缓坡平滑落回地面。
+   * 调用后需调 flushFoundation() 生效。
+   */
+  public raiseCastleHillPlateau(
+    screenX: number,
+    screenY: number,
+    W: number,
+    H: number,
+    seed = 1,
+    targetLevel = 3.5,
+    isForbiddenScreen?: (sx: number, sy: number) => boolean,
+  ): void {
+    const c = this.screenToCell(screenX, screenY, W, H);
+    if (!c) return;
+    const N = this.N;
+    const V = N + 1;
+    const rCore = 3.0;    // 城堡主平顶半径（格）
+    const rBench = 5.4;   // 配套营房/拒马所在二级台地半径（格）
+    const slopeW = 3.8;   // 外围缓坡宽度（格）
+    const maxR = rBench + slopeW + 1.5;
+
+    const p1 = (Math.abs(seed) * 1.37) % 6.28318;
+    const p2 = (Math.abs(seed) * 2.63 + 0.9) % 6.28318;
+    const curCenterElev = this.elevationLevelAt(screenX, screenY, W, H);
+    const summitH = Math.min(7.0, Math.max(curCenterElev, targetLevel));
+    const benchH = Math.max(1.5, Math.min(summitH - 1.0, summitH * 0.62));
+
+    const x0 = Math.max(1, Math.floor(c.gx - maxR - 1));
+    const x1 = Math.min(N - 1, Math.ceil(c.gx + maxR + 1));
+    const y0 = Math.max(1, Math.floor(c.gy - maxR - 1));
+    const y1 = Math.min(N - 1, Math.ceil(c.gy + maxR + 1));
+
+    const isWetNear = (gx: number, gy: number): boolean => {
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const nx = Math.max(0, Math.min(N - 1, gx + dx));
+          const ny = Math.max(0, Math.min(N - 1, gy + dy));
+          if ((this.smoothWater[ny * N + nx] ?? 0) >= 0.14) return true;
+        }
+      }
+      return false;
+    };
+
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) {
+        if (isWetNear(x, y)) continue;
+        const dx = x - c.gx;
+        const dy = y - c.gy;
+        const dRaw = Math.hypot(dx, dy);
+        if (dRaw > maxR) continue;
+        if (isForbiddenScreen) {
+          const sp = this.cellToScreen(x, y, W, H);
+          if (isForbiddenScreen(sp.x, sp.y)) continue;
+        }
+        const ang = Math.atan2(dy, dx);
+        const wobble = 1.0 + 0.14 * Math.sin(3 * ang + p1) + 0.10 * Math.cos(2 * ang + p2);
+        const d = dRaw / wobble;
+
+        let targetH = 0;
+        if (d <= rCore) {
+          targetH = summitH;
+        } else if (d <= rCore + 1.4) {
+          const t = (d - rCore) / 1.4;
+          const s = t * t * (3 - 2 * t);
+          targetH = summitH + (benchH - summitH) * s;
+        } else if (d <= rBench) {
+          targetH = benchH;
+        } else if (d <= rBench + slopeW) {
+          const t = (d - rBench) / slopeW;
+          const s = t * t * (3 - 2 * t);
+          targetH = benchH * (1 - s);
+        }
+        const idx = y * V + x;
+        if (targetH > this.cornerElev[idx]) {
+          this.cornerElev[idx] = targetH;
+        }
+      }
+    }
+    this.elevDirty = true;
+  }
+
+  /**
    * 🔴 [2026-10-12 主人令「大城（Big City）：主城坐落开阔平原，周边远景散落 1~3 级开阔缓坡与远山」]
    * 大城都城宏伟开阔地势生成：
    * 1. 广袤平原主城基底：城池与宽幅护城河整平在 0 级开阔平坦地基上，保障大军排兵布阵与城防完整；
@@ -1981,8 +2064,8 @@ export class Scene13GroundLayerGL {
     // 🔴 [彻底根除固定底图残留] 大城坐落开阔平原，全图基底高程统一重置为 0 级！
     this.cornerElev.fill(0);
 
-    // 2. 城防与护城河外缓冲带（rFlat 已含护城河 + 2.8 格平地缓冲）保持 0 级平地，外围生成 DE 平顶丘陵
-    this.generateDeElevationGrid(cx, cy, rFlat, 5.0, rnd, 'big_city');
+    // 2. 城防与护城河外缓冲带（rFlat 已含护城河 + 2.8 格平地缓冲）保持 0 级平地，外围生成 DE 平顶丘陵（1–7 级）
+    this.generateDeElevationGrid(cx, cy, rFlat, 7.0, rnd, 'big_city');
 
     this.updateCornerLight();
     this.elevDirty = true;
@@ -2369,7 +2452,7 @@ export class Scene13GroundLayerGL {
     const isBig = category === 'big_city';
     const isPass = category === 'pass';
     const isStockade = category === 'stockade';
-    const maxIntLevel = Math.max(3, Math.min(5, Math.floor(maxLevel)));
+    const maxIntLevel = Math.max(3, Math.min(7, Math.floor(maxLevel)));
 
     const D4: ReadonlyArray<[number, number]> = [[-1, 0], [1, 0], [0, -1], [0, 1]];
     const D8: ReadonlyArray<[number, number]> = [
@@ -2678,11 +2761,11 @@ export class Scene13GroundLayerGL {
 
       const demH = this.origElev ? (this.origElev[seedY * N + seedX] ?? 0) : 0;
       const hRoll = rnd();
-      let peakH = 4;
-      if (maxIntLevel >= 3 && (hRoll < 0.65 || demH >= 2)) {
-        peakH = 5;
+      let peakH = 2 + Math.floor(hRoll * 3);
+      if (maxIntLevel >= 5 && (hRoll >= 0.45 || demH >= 2)) {
+        peakH = 4 + Math.floor(rnd() * (maxIntLevel - 3));
       }
-      peakH = Math.max(3, Math.min(maxIntLevel, peakH));
+      peakH = Math.max(2, Math.min(maxIntLevel, peakH));
 
       const styleRoll = rnd();
       const axisAngle = rnd() * Math.PI;
@@ -2868,9 +2951,9 @@ export class Scene13GroundLayerGL {
     // 1. 城池及护城河周围统一整平为 0 级平地
     this.cornerElev.fill(0);
 
-    // 2. rFlat 已含护城河及河外 2.8 格平地缓冲；在 rFlat - 0.4 以外生成 DE 平顶丘陵，100% 视野外围即可看见明显高地
+    // 2. rFlat 已含护城河及河外 2.8 格平地缓冲；在 rFlat - 0.4 以外生成 DE 平顶丘陵（1–7 级）
     const rProt = Math.max(8.5, rFlat - 0.4);
-    const maxH = isMedium ? 5.0 : 4.5;
+    const maxH = isMedium ? 7.0 : 6.0;
     this.generateDeElevationGrid(cx, cy, rProt, maxH, rnd, cityType);
 
     this.updateCornerLight();

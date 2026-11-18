@@ -1826,6 +1826,11 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                                 : (rnd() < 0.5 ? `BUILDING:${deStyle}_BLACKSMITH_AGE2` : (rnd() < 0.5 ? `BUILDING:${deStyle}_TOWER_AGE2` : `BUILDING:${deStyle}_STABLE_AGE2`));
                     const mainFort = pickUniqueFromPool(fortPool);
                     const mainScale = mainFort.includes('CASTLE') ? 0.72 : 0.78;
+                    if (mainFort.includes('CASTLE')) {
+                        const targetCastleLevel = 3.2 + Math.floor(rnd() * 3) * 0.9; // 3.2 ~ 5.0 级高地平顶
+                        glLayer.raiseCastleHillPlateau(sx, sy, VW, VH, Math.round(sx + sy), targetCastleLevel);
+                        glLayer.flushFoundation();
+                    }
                     pushRelic('DECAL_PATH_2', sx, sy + 24, false, 0.95, -6, 0, false);
                     pushRelic(mainFort, sx, sy, rnd() < 0.5, mainScale, 0, 0, true);
 

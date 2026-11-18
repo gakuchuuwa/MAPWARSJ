@@ -26,7 +26,9 @@ for (const s of sheet) {
   const e = L.get(s.eventId), g = F.get(s.eventId);
   if (!e || !g) { errs.push(`${s.eventId} 全库或定稿里没有`); continue; }
   for (const [name, cur] of [['全库', e['战术播报']], ['定稿', g.战术播报]]) {
-    if (cur !== s.现在的战术播报 && cur !== want) errs.push(`${s.eventId} ${name}战术播报已与底表不同，拒绝覆盖`);
+    // 已合过一次、之后 CC 又补了修正：现有文字等于交付原文也允许覆盖
+    // 最后一场底表＝战术播报＋导入时接上的收官播报，定稿里只有前半段：以底表开头也算原文
+    if (cur !== s.现在的战术播报 && !(cur && s.现在的战术播报.startsWith(cur)) && cur !== want && cur !== String(del.get(s.eventId)?.战术播报 ?? '').trim()) errs.push(`${s.eventId} ${name}战术播报已与底表不同，拒绝覆盖`);
   }
   if (e['战术播报'] !== want || g.战术播报 !== want) n++;
   e['战术播报'] = want;
@@ -45,8 +47,13 @@ const write = (file, raw, obj, indent) => {
     // 剧本模式/ 在云盘同步目录里，Node 偶尔直接写失败（UNKNOWN -4094）：改写临时文件再覆盖
     const tmp = `${process.env.TEMP ?? '.'}/merge-tactical-${Date.now()}.json`;
     fs.writeFileSync(tmp, text, 'utf8');
-    try { fs.copyFileSync(tmp, file); }
-    catch { execFileSync('py', ['-c', 'import shutil,sys; shutil.copyfile(sys.argv[1], sys.argv[2])', tmp, file]); }
+    // 云盘锁住时等几秒重试，最后用 PowerShell 复制
+    let ok = false;
+    for (let i = 0; i < 8 && !ok; i++) {
+      try { fs.copyFileSync(tmp, file); ok = true; }
+      catch { execFileSync('powershell', ['-NoProfile', '-Command', 'Start-Sleep -Seconds 4']); }
+    }
+    if (!ok) execFileSync('powershell', ['-NoProfile', '-Command', `Copy-Item -LiteralPath '${tmp}' -Destination '${file}' -Force`]);
     fs.unlinkSync(tmp);
     console.log(`（直接写失败：${err.code}，已改用临时文件覆盖）`);
   }

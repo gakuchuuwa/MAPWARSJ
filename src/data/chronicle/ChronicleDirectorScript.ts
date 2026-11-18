@@ -39,11 +39,12 @@ export interface ChronicleScriptEntry {
     relief?: true;
     /** 史载行军途经地（按先后，不含出发据点与战场本身）；每站须有史料出处（写在注释） */
     route?: { name: string; lat: number; lng: number }[];
-    /** 史载胜方兵力（按局部史实折算，保底 1000、封顶 20000；不填则默认 20000）。未填 loserTroops 时双方都按它 1:1 */
+    /** 史载胜方兵力（按局部史实折算，保底 1000、封顶 30000；不填则默认 30000）。未填 loserTroops 时双方都按它 1:1 */
     troops?: number;
     /**
-     * 史载败方兵力（原始史实数字，导入时封顶 20000、保底 1000）。
-     * 🔴 [2026-11-18 主人定] 填了就按：胜方比败方多 → 双方各按史实；胜方不比败方多（以少胜多）→ 双方都取败方兵力 1:1。
+     * 史载败方兵力（原始史实数字，导入时封顶 30000、保底 1000）。
+     * 🔴 [2026-11-18 主人定] 填了就按：胜方史实兵力 > 败方 → 双方各按史实（温泉关 波斯 3 万 对 希腊 7 千）；
+     *    胜方 ≤ 败方（以少胜多／相等）→ 双方都取胜方兵力（桶狭间 双方 3 千）。
      * 平局场不套此规则，仍按 troops 1:1。
      */
     loserTroops?: number;
@@ -83,8 +84,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0070', '3', 'bfe2_mardonius', 'attacker', 'seleisi', 'attacker', { from: 'city_susa', route: [p('巴比伦', 32.5425, 44.4211), p('阿达纳', 37, 35.3213), p('米利都', 37.5303, 27.2783), p('羊河', 40.332, 26.6)], troops: 15000 }),
     B('evt_0072', '3', 'gen_datis', 'attacker', 'xila', 'defender', { enemyGeneralId: 'gen_miltiades', from: 'city_adana', route: [p('米利都', 37.5303, 27.2783), p('希马鲁塔', 36.965, 25.53), p('提洛', 37.39, 25.27), p('卡里斯托斯', 38.01, 24.42), p('底比斯', 38.32, 23.31)], troops: 11000 }),
     // ── 第 4 棒 · 薛西斯入侵 ──
-    B('evt_0081', '4', 'gen_leonidas', 'defender', 'aqimeinide', 'attacker', { enemyGeneralId: 'bfe2_xerxes_i', from: 'city_sparta', route: [p('科林斯', 37.906, 22.88), p('底比斯', 38.32, 23.31)], troops: 20000, loserTroops: 7000 }),
-    // ↑ 兵力：波斯军今人估计 7 万以上（封顶记 2 万）；希腊联军希罗多德 VII.202–203 列伯罗奔尼撒约 3,100 人＋中希腊诸邦，今人合计约 7,000
+    B('evt_0081', '4', 'gen_leonidas', 'defender', 'aqimeinide', 'attacker', { enemyGeneralId: 'bfe2_xerxes_i', from: 'city_sparta', route: [p('科林斯', 37.906, 22.88), p('底比斯', 38.32, 23.31)], troops: 30000, loserTroops: 7000 }),
+    // ↑ 兵力：波斯军今人估计 7 万以上（封顶记 3 万）；希腊联军希罗多德 VII.202–203 列伯罗奔尼撒约 3,100 人＋中希腊诸邦，今人合计约 7,000
     // 温泉关破后波斯入雅典焚卫城（希罗多德 VIII.50–55），萨拉米斯开战时雅典在波斯手里；战后薛西斯退兵，雅典人回城（VIII.97–117、IX.3）
     B('evt_0082', '4', 'gen_themistocles', 'defender', 'aqimeinide', 'defender', { enemyGeneralId: 'bfe2_xerxes_i', from: 'city_yadian', city: at('city_yadian', 'aqimeinide', 'xila'), troops: 20000 }),
     B('evt_0083', '4', 'gen_aristides', 'defender', 'aqimeinide', 'defender', { enemyGeneralId: 'bfe2_mardonius', from: 'city_yadian', troops: 20000 }),
@@ -118,7 +119,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0129', '6B', 'xila_demosthenes', 'defender', 'lagoniya', 'defender', { from: 'city_deerfei', route: [p('帕特雷', 38.25, 21.73), p('安布拉基亚', 39.16, 20.98)], troops: 6000 }),
     // ── 第 7A 棒 · 克里昂与尼西亚斯 ──
     B('evt_0130', '7A', 'xila_demosthenes', 'defender', 'lagoniya', 'defender', { enemyGeneralId: 'gen_brasidas', from: 'city_anbulajiya', route: [p('凯法利尼亚', 38.25, 20.65), p('扎金索斯', 37.78, 20.9)], troops: 1000 }),
-    B('evt_0131', '7A', 'bfe2_cleon', 'attacker', 'lagoniya', 'attacker', { from: 'city_yadian', route: [p('马利亚角', 36.44, 23.2), p('泰纳龙角', 36.39, 22.48)], troops: 3000 }),
+    // 兵力：雅典 3000 攻，岛上斯巴达守军修昔底德记约 420 人（阵亡 128、被俘 292）→ 败方 420（保底 1000）
+    B('evt_0131', '7A', 'bfe2_cleon', 'attacker', 'lagoniya', 'attacker', { from: 'city_yadian', route: [p('马利亚角', 36.44, 23.2), p('泰纳龙角', 36.39, 22.48)], troops: 3000, loserTroops: 420 }),
     B('evt_0132', '7A', 'boootiya_pagondas', 'attacker', 'xila', 'attacker', { from: 'city_thebes', troops: 17000 }),
     B('evt_0134', '7A', 'bfe2_cleon', 'attacker', 'lagoniya', 'defender', { enemyGeneralId: 'gen_brasidas', from: 'city_yadian', route: [p('斯库罗斯', 38.904, 24.563), p('托罗尼', 39.977, 23.888)], troops: 5000 }),
     B('evt_0135', '7A', 'xila_nixiyasi', 'attacker', 'lagoniya', 'attacker', { from: 'city_yadian', city: at('city_aolinsuosi', 'lagoniya', 'xila'), route: [p('底比斯', 38.32, 23.31)], troops: 4500 }),
@@ -764,7 +766,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_1391', '58', 'dayan_cuiqianyou', 'attacker', 'tang', 'attacker', { enemyGeneralId: 'gaoliang_geshuhan', from: 'city_luoyang', city: at('city_tongguan', 'tang', 'da_yan'), route: [p('渑池', 34.76, 111.76), p('函谷关', 34.615131, 110.915222)], troops: 20000 }),
     B('evt_1392', '58', 'liwang_liguangbi', 'defender', 'da_yan', 'defender', { enemyGeneralId: 'zhuozhou_shisiming', from: 'city_taiyuan', city: at('city_taiyuan', 'tang', 'tang'), troops: 20000 }),
     B('evt_1393', '58', 'lingwu_guoziyi', 'attacker', 'da_yan', 'attacker', { enemyGeneralId: 'zhuozhou_anshouzhong', from: 'city_qishan', city: at('city_changan', 'da_yan', 'tang'), route: [p('奉天', 34.53, 108.24)], troops: 20000 }),
-    B('evt_1394', '58', 'bfe_yin_ziqi', 'attacker', 'tang', 'attacker', { enemyGeneralId: 'liang_d_zhangxun', from: 'city_bianliang', city: at('city_shangqiu', 'tang', 'da_yan'), route: [p('雍丘', 34.55, 114.78)], troops: 20000 }),
+    // 兵力：旧唐书张巡、许远以六千八百守军死守睢阳 → 攻方 20000，败方 6800
+    B('evt_1394', '58', 'bfe_yin_ziqi', 'attacker', 'tang', 'attacker', { enemyGeneralId: 'liang_d_zhangxun', from: 'city_bianliang', city: at('city_shangqiu', 'tang', 'da_yan'), route: [p('雍丘', 34.55, 114.78)], troops: 20000, loserTroops: 6800 }),
     B('evt_1396', '58', 'lingwu_guoziyi', 'defender', 'da_yan', 'attacker', { enemyGeneralId: 'zhuozhou_shisiming', from: 'city_luoyang', city: at('city_anyang', 'da_yan', 'da_yan'), route: [p('朝歌', 35.6, 114.18)], troops: 20000 }),
     B('evt_1399', '58', 'pugu_puguhuaien', 'attacker', 'da_yan', 'attacker', { enemyGeneralId: 'gen_shi_chaoyi', from: 'city_xiayangdu', city: at('city_luoyang', 'da_yan', 'tang'), route: [p('函谷关', 34.615131, 110.915222), p('渑池', 34.76, 111.76)], troops: 20000 }),
     // ── 第 59 棒 ──
@@ -1021,7 +1024,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_1910', '83', 'mamuluke_gen_630', 'defender', 'ayoubu', 'defender', { enemyGeneralId: 'ayoubu_gen_629', from: 'city_mengfeisi', route: [p('阿瓦里斯', 30.79, 31.83)], troops: 8000 }),
     B('evt_1915', '83', 'asaibaijiang_xuliewu', 'attacker', 'nizari', 'attacker', { enemyGeneralId: 'nizari_gen_631', from: 'city_nishabuer', city: at('city_alamut', 'nizari', 'yilihanguo_d'), route: [p('达姆甘', 36.17, 54.35), p('塞姆南', 35.57, 53.39), p('雷伊', 35.6, 51.44)], troops: 20000 }),
     B('evt_1917', '83', 'asaibaijiang_xuliewu', 'attacker', 'abasi', 'attacker', { enemyGeneralId: 'abasi_mustasim', from: 'city_alamut', city: at('city_bageda', 'abasi', 'yilihanguo_d'), route: [p('坎加瓦尔', 34.5, 47.96), p('克尔曼沙赫', 34.31, 47.07), p('呼勒万', 34.35, 45.9)], troops: 20000 }),
-    B('evt_1920', '83', 'mamuluke_baibaisi', 'attacker', 'yilihanguo_d', 'attacker', { enemyGeneralId: 'yilihanguo_kitbuqa', from: 'city_mengfeisi', route: [p('阿瓦里斯', 30.79, 31.83), p('加沙', 31.5017, 34.4668), p('阿卡', 32.92139, 35.06889)], troops: 18000 }),
+    // 兵力：马穆鲁克 18000 攻，蒙古怯的不花留守军团史载约 1 万至 2 万（取中值 15000）→ 败方 15000
+    B('evt_1920', '83', 'mamuluke_baibaisi', 'attacker', 'yilihanguo_d', 'attacker', { enemyGeneralId: 'yilihanguo_kitbuqa', from: 'city_mengfeisi', route: [p('阿瓦里斯', 30.79, 31.83), p('加沙', 31.5017, 34.4668), p('阿卡', 32.92139, 35.06889)], troops: 18000, loserTroops: 15000 }),
     B('evt_1923', '83', 'asaibaijiang_xuliewu', 'attacker', 'jinzhang', 'attacker', { enemyGeneralId: 'jinzhang_nogai', from: 'city_malagai', city: at('city_daerban', 'jinzhang', 'jinzhang'), route: [p('大不里士', 38.08, 46.29), p('巴尔达', 40.38, 47.12), p('沙马基', 40.63, 48.64)], troops: 20000 }),
     B('evt_1929', '83', 'mamuluke_baibaisi', 'attacker', 'antioch_principality', 'attacker', { enemyGeneralId: 'antioch_principality_gen_632', from: 'city_damasikusi', city: at('city_antiejiya', 'antioch_principality', 'mamuluke'), route: [p('埃梅萨', 34.73, 36.71), p('阿帕梅亚', 35.42, 36.4)], troops: 20000 }),
     B('evt_1932', '83', 'mamuluke_baibaisi', 'defender', 'yinggelan', 'draw', { enemyGeneralId: 'gen_edward_longshanks', from: 'city_antiejiya', route: [p('阿卡', 32.92139, 35.06889), p('卡昆', 32.36, 35)], troops: 8000 }),
@@ -1200,7 +1204,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_2329', '105', 'manzhou_d_gen_709', 'attacker', 'ming_d', 'attacker', { enemyGeneralId: 'suzhou_d_shikefa', from: 'city_bianliang', city: at('city_yangzhou', 'ming_d', 'manzhou_d'), route: [p('商丘', 34.41, 115.66), p('符离', 33.65, 116.97), p('盱眙', 33.011, 118.497)], troops: 20000 }),
     B('evt_2337', '105', 'manzhou_d_gen_710', 'defender', 'longwu', 'attacker', { enemyGeneralId: 'guizhou_lidingguo', from: 'city_lingqu', city: at('city_lingqu', 'manzhou_d', 'longwu'), troops: 20000 }),
     B('evt_2338', '105', 'gen_nikan', 'attacker', 'longwu', 'defender', { enemyGeneralId: 'guizhou_lidingguo', from: 'city_beijing', city: at('city_linzheng', 'longwu', 'longwu'), route: [p('襄阳', 32.01, 112.12), p('巴陵', 29.35, 113.13), p('长沙', 28.19, 112.97)], troops: 20000 }),
-    B('evt_2348', '105', 'ming_zheng_zhengchenggong', 'attacker', 'nidelan', 'attacker', { enemyGeneralId: 'bfe_coyett', from: 'city_zhangzhou', city: at('city_tainan', 'nidelan', 'ming_zheng'), route: [p('料罗湾', 24.42, 118.42), p('澎湖', 23.5, 119.5)], troops: 20000 }),
+    // 兵力：郑成功 20000 攻，荷兰揆一守军史载约 2000 人（含爪哇等增援）→ 败方 2000
+    B('evt_2348', '105', 'ming_zheng_zhengchenggong', 'attacker', 'nidelan', 'attacker', { enemyGeneralId: 'bfe_coyett', from: 'city_zhangzhou', city: at('city_tainan', 'nidelan', 'ming_zheng'), route: [p('料罗湾', 24.42, 118.42), p('澎湖', 23.5, 119.5)], troops: 20000, loserTroops: 2000 }),
     // ── 第 106 棒 ──
     B('evt_2530', '106', 'gesake_khmelnytsky', 'attacker', 'bolan', 'attacker', { enemyGeneralId: 'bfe_potocki', from: 'city_zhapoluore', route: [p('米基廷角', 47.55, 34.4)], troops: 10000 }),
     B('evt_2531', '106', 'gesake_khmelnytsky', 'attacker', 'bolan', 'attacker', { enemyGeneralId: 'bolan_gen_135', from: 'city_zhapoluore', route: [p('切尔卡瑟', 49.44, 32.06)], troops: 18000 }),

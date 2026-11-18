@@ -680,8 +680,6 @@ export class NavalBattleSim {
         const allies = this.ships.filter((s) => s.side === side && s.state === 'alive');
         const enemies = this.ships.filter((s) => s.side === opp && s.state === 'alive');
         const rep = allies.find((s) => s.repRole) ?? allies.find((s) => s.role === 'flag') ?? allies[0];
-        const x = rep ? rep.x : NAVAL_WORLD_W / 2;
-        const y = rep ? rep.y : NAVAL_WORLD_H / 2;
         /** 即时三计实际落到的船（敌＝新驶入的伏兵船、并＝倒戈船、败＝被打的船），画面层按它出动画和头顶小图标 */
         let hitShipIds: number[] = [];
 
@@ -720,6 +718,19 @@ export class NavalBattleSim {
             hitShipIds = this.defectShips(side, opp, this.initHp[opp] * SIX_FRAC * mult);
         } else if (six === 'baizhan') {
             hitShipIds = this.strikeShips(opp, this.initHp[opp] * SIX_FRAC * mult);
+        }
+        // 大特效落点与陆战一致：敌/并/败落在受计目标船中心，混落在敌舰重心，攻/胜落在本舰重心
+        const hitShips = hitShipIds.map((id) => this.getShip(id)).filter((s): s is NavalShip => !!s);
+        const focusList = (six === 'dizhan' || six === 'bingzhan' || six === 'baizhan') && hitShips.length
+            ? hitShips
+            : (six === 'hunzhan' || six === 'bingzhan' || six === 'baizhan')
+                ? enemies
+                : allies;
+        let x = rep ? rep.x : NAVAL_WORLD_W / 2;
+        let y = rep ? rep.y : NAVAL_WORLD_H / 2;
+        if (focusList.length > 0) {
+            x = focusList.reduce((acc, s) => acc + s.x, 0) / focusList.length;
+            y = focusList.reduce((acc, s) => acc + s.y, 0) / focusList.length;
         }
         // 两计不许同时放（观众放计同样占这道间隔，同陆战）
         this.skillCastCooldown = SKILL_CAST_GAP_SEC;
@@ -815,8 +826,8 @@ export class NavalBattleSim {
             .sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0];
         if (mine) {
             mine.hp = Math.min(mine.maxHp, mine.hp + take);
-            ids.push(mine.id);
         }
+        if (ids.length === 0) ids.push(v.id);
         return ids;
     }
 

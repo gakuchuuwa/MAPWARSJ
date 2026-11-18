@@ -255,13 +255,19 @@ function findNavalParamForBattle(units: { getEntity?(): any }[], title: string |
 
 const NAVAL_TROOPS_MIN = 1000;
 const NAVAL_TROOPS_MAX = 20000;
-/** 🔴 [2026-11-17 主人令「海战，陆战，一律上限2万」「2万以下，兵力1：1，跟胜利方走」] 进战术/海战场面的兵力上限 */
-const TACTICAL_TROOPS_MAX = 20000;
+/** 🔴 [2026-11-17 主人令「海战，陆战，一律上限2万」「2万以下，兵力1：1，跟胜利方走」] 进战术/海战场面的兵力上限
+ *  🔴 [2026-11-18 主人令「改为分三批，兵力上限改为 3 万」] 陆战（剧本战、经典战、区域战）上限 2 万 → 3 万：
+ *     一波 500 精灵＝1 万兵，3 万＝3 批。核定海战（NAVAL_TROOPS_MAX）仍 2 万，海战不走 500 人口分批。 */
+const TACTICAL_TROOPS_MAX = 30000;
 
 /**
- * 进战术模式（陆战、海战）的双方兵力：
- *   · 有史载胜方 → 双方 1:1，都取胜方兵力，封顶 2 万；
- *   · 没有史载胜方 → 保持双方比例，大的一方压到 2 万以内。
+ * 进战术模式（陆战）的双方兵力：**只夹取、不改比值**。
+ *   · 🔴 [2026-11-18 主人令「3 万以上按 3 万，3 万以下按史实；胜方兵多各按史实、胜方兵少双方取胜方」]
+ *     兵力的折算在数据层就算好了（`tools/chronicle/import-mainline.mts`、经典战表、剧本战表），
+ *     运行期不得再改双方比值 —— 否则数据写「3 万 对 7 千」，进场又被压成「3 万 对 3 万」。
+ *     🔴 旧口径「有史载胜方 → 双方 1:1 取胜方」（2026-11-17）已按主人令删除。
+ *   · 有史载胜方（含平局）＝史实场次：每侧各自封顶 TACTICAL_TROOPS_MAX（3 万），比值原样。
+ *   · 无史载胜方（乱斗、区域战）＝游戏内生兵力：保持双方比例，整体压到上限以内。
  * 战略地图上的真实兵力不动，战后残兵按「剩下几成」折回（见调用处）。
  */
 function tacticalTroops(
@@ -271,9 +277,11 @@ function tacticalTroops(
 ): { attacker: number; defender: number } {
     const a = Math.max(1, Math.round(att || 0));
     const d = Math.max(1, Math.round(def || 0));
-    if (historicalWinner === 'attacker' || historicalWinner === 'defender') {
-        const w = Math.min(TACTICAL_TROOPS_MAX, historicalWinner === 'attacker' ? a : d);
-        return { attacker: w, defender: w };
+    if (historicalWinner === 'attacker' || historicalWinner === 'defender' || historicalWinner === 'draw') {
+        return {
+            attacker: Math.min(TACTICAL_TROOPS_MAX, a),
+            defender: Math.min(TACTICAL_TROOPS_MAX, d),
+        };
     }
     const k = Math.min(1, TACTICAL_TROOPS_MAX / Math.max(a, d));
     return { attacker: Math.max(1, Math.round(a * k)), defender: Math.max(1, Math.round(d * k)) };
@@ -289,6 +297,12 @@ function cappedNavalTroops(p: NavalBattleParam): number | undefined {
         : Math.max(p.gameAttTroops || 0, p.gameDefTroops || 0);
     if (!(base > 0)) return undefined;
     return Math.max(NAVAL_TROOPS_MIN, Math.min(NAVAL_TROOPS_MAX, Math.round(base)));
+}
+
+/** 海战上限固定 2 万（NAVAL_TROOPS_MAX）：没有核定参数的海战也照此夹取，不吃陆战的 3 万口径 */
+function capNavalPair(t: { attacker: number; defender: number }): { attacker: number; defender: number } {
+    const c = (n: number) => Math.max(NAVAL_TROOPS_MIN, Math.min(NAVAL_TROOPS_MAX, Math.round(n)));
+    return { attacker: c(t.attacker), defender: c(t.defender) };
 }
 
 type NavalSideUnit = { factionId: string | null; troops: number; generalId?: string | null; name?: string; getEntity?(): any };
@@ -362,13 +376,13 @@ function startNavalWar(
     const classicNavalYear = getClassicBattleById(classicNavalId)?.battleYear ?? null;
     const battleYear = param?.year ?? classicNavalYear ?? null;
     const effectiveCenter = param ? { lat: param.waterLat, lng: param.waterLng } : center;
-    // 🔴 [2026-11-17 主人问「海战为什么兵超2万了」] 海战进场兵力同陆战口径（主人 11-15 原话「不要超过2万」）：
-    //    双方 1:1、一律取胜方史实兵力，保底 1000、封顶 20000；史实数字只在字幕「史实编制」里念。
-    //    没有核定参数的海战同陆战：tacticalTroops（有史载胜方 1:1 跟胜方，封顶 2 万）。
+    // 🔴 [2026-11-17 主人问「海战为什么兵超2万了」] 海战进场兵力：双方 1:1、取胜方史实兵力，保底 1000、封顶 2 万；
+    //    史实数字只在字幕「史实编制」里念。🔴 [2026-11-18 主人「海战以 2 万设计上限」] 海战不吃陆战的 3 万口径。
+    //    没有核定参数的海战：先按陆战口径取数，再用 capNavalPair 夹回 2 万。
     const navalGameTroops = param ? cappedNavalTroops(param) : undefined;
     const navalTac = navalGameTroops
         ? { attacker: navalGameTroops, defender: navalGameTroops }
-        : tacticalTroops(attacker.troops, defender.troops, historicalWinner);
+        : capNavalPair(tacticalTroops(attacker.troops, defender.troops, historicalWinner));
     const attTroopsOverride = navalTac.attacker;
     const defTroopsOverride = navalTac.defender;
     // 推算出来的船数不当史实念：shipsEstimated 的场次只报兵力
@@ -560,8 +574,9 @@ function startScene13War(
             : (followedOnDefenderSide ? '守城' : '攻城'))
         : '野战';
     const resolvedBattleBriefing = battleBriefing || classicBackground || resolveHistoricalBattleBriefing(title, null);
-    // 🔴 [2026-11-17 主人令「海战，陆战，一律上限2万」「2万以下，兵力1：1，跟胜利方走」] 战术场面用 tac 兵力；
+    // 🔴 [2026-11-18 主人令] 陆战进场兵力＝数据层史实兵力原样夹到 3 万以内（不再 1:1 取胜方）；
     //    战后残兵按「剩下几成」折回战略地图上的真实兵力
+    // 🔴 [2026-11-18 主人令「改为分三批，兵力上限改为 3 万」] 陆战上限现为 3 万（TACTICAL_TROOPS_MAX）。
     const tac = tacticalTroops(attacker.troops, defender.troops, historicalWinner);
     const backToReal = (sv: number, tacN: number, real: number) =>
         Math.max(0, Math.round(real * Math.max(0, Math.min(1, sv / Math.max(1, tacN)))));

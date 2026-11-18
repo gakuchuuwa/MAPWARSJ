@@ -2109,7 +2109,7 @@ const SOUND_DEFINITIONS: Record<SoundKey, SoundDefinition> = {
 
 
 
-    bgm_main: { category: 'bgm', sources: ['/bgm/CENTRAL_bgm.aud'], volume: 0.9, cooldownMs: 0 },
+    bgm_main: { category: 'bgm', sources: ['/bgm/china/CENTRAL_bgm.aud'], volume: 0.9, cooldownMs: 0 },
 
 
 
@@ -5236,6 +5236,28 @@ const POOL_INDIA: string[] = ['INDIA', 'india_a', 'CC_INDIAN_TENSE', 'CC_RELICS_
 const POOL_SEAS: string[] = ['pugan', 'burmese_a', 'CC_MILLION_ELEPHANTS', 'de_KHMER', 'khmer_a', 'khmer_b', 'de_MALAY', 'malay_b', 'CC_EPIC_JUNGLE', 'vietnamese_b'];
 const POOL_AFRICA: string[] = ['AFRICA', 'africa_a', 'CC_TRIBAL_DRUMS', 'CC_KRAKATOA_DRUMS', 'ethiopians_a', 'ethiopians_b'];
 const POOL_AMERICA: string[] = ['de_AMERICA', 'aztec_war_drums', 'mexica_ritual', 'eagle_warrior', 'mohicans', 'mayans_b', 'de_INCA', 'ANDE', 'inca_a', 'mapuche_a', 'mapuche_b', 'muisca_a', 'muisca_b', 'tupi_b'];
+
+const BGM_POOL_SUBDIR: Record<string, string> = Object.fromEntries(
+    ([
+        ['china', POOL_CHINA],
+        ['hexi_tibet_western', POOL_HEXI_TIBET_WESTERN],
+        ['japan_korea', POOL_JAPAN_KOREA],
+        ['steppe', POOL_STEPPE],
+        ['persian', POOL_PERSIAN],
+        ['west_asia', POOL_WEST_ASIA],
+        ['greece', POOL_GREECE],
+        ['roma_latin', POOL_ROMA_LATIN],
+        ['byzantine_caucasus', POOL_BYZANTINE_CAUCASUS],
+        ['iberia', POOL_IBERIA],
+        ['west_europe', POOL_WEST_EUROPE],
+        ['nordic', POOL_NORDIC],
+        ['east_europe', POOL_EAST_EUROPE],
+        ['india', POOL_INDIA],
+        ['seas', POOL_SEAS],
+        ['africa', POOL_AFRICA],
+        ['america', POOL_AMERICA],
+    ] as const).flatMap(([dir, list]) => list.map(k => [k, dir] as const)),
+);
 
 const BGM_POOL_MAP: Record<string, string[]> = {
     // 1. 中华池（中原 + 江南 + 湖广）
@@ -12069,7 +12091,8 @@ export class AudioManager {
 
 
 
-        const src = `/bgm/${folder}_bgm.aud`;
+        const subdir = BGM_POOL_SUBDIR[folder];
+        const src = subdir ? `/bgm/${subdir}/${folder}_bgm.aud` : `/bgm/_paused/${folder}_bgm.aud`;
 
 
 
