@@ -63,6 +63,7 @@ import { BGM_TITLES } from './bgmTitles';
 
 
 import { BGM_DURATIONS } from './bgmDurations';
+import bgmManifest from 'virtual:bgm-manifest';
 
 
 
@@ -2669,7 +2670,10 @@ const PAUSED_BGM_FOLDERS = new Set<string>([
 
 
 
-    'manqing']);
+    'manqing',
+    'portuguese_a',
+    'portuguese_b',
+]);
 
 
 
@@ -4970,22 +4974,15 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-const MIN_ROTATION_BGM_SEC = 120;
-
 const AVAILABLE_BGM_FOLDERS = new Set<string>(
-
-    Object.keys(BGM_REGION_GAIN).filter((folder) => {
-        if (PAUSED_BGM_FOLDERS.has(folder)) return false;
-        if (folder.startsWith('de_')) return true;
-        const dur = BGM_DURATIONS[folder];
-        return dur === undefined || dur >= MIN_ROTATION_BGM_SEC;
-    }),
-
+    Object.keys(bgmManifest.srcMap).filter((folder) => !PAUSED_BGM_FOLDERS.has(folder)),
 );
 
 const BGM_ROTATION_FOLDERS: readonly string[] = Object.freeze([...AVAILABLE_BGM_FOLDERS]);
 
-const GENERIC_BGM_FALLBACK = 'fallen_army';
+const GENERIC_BGM_FALLBACK = AVAILABLE_BGM_FOLDERS.has('fallen_army')
+    ? 'fallen_army'
+    : (BGM_ROTATION_FOLDERS[0] ?? 'fallen_army');
 
 
 
@@ -5202,48 +5199,30 @@ function resolveAvailableBgmFolder(folder: string): string {
 
 
 /**
- * 🔴 [2026-11-16 主人定「17 套通用文化曲池 + 全量覆盖」；2026-11-19 主人令「移除 2 分钟（120 秒）以内非 DE 短曲，de_ 帝国时代2主题曲保留」]
- * 游戏保留 67 个文化分支，音乐上按风格归并为 17 套通用曲池（0 跨池重复）。
+ * 🔴 [2026-11-19 主人令「直接按文件夹自动读取」]
+ * 17 套通用文化曲池不再手写歌名：由 vite.config.ts 的 bgm-manifest 插件自动扫描
+ * public/bgm/<文化子目录>/*.aud 生成（跳过 _ 开头目录如 _paused / _short），增删文件自动生效。
  */
-const POOL_CHINA: string[] = ['CENTRAL', 'NORTH', 'daming', 'litang', 'liuhan', 'de_WEI', 'wuzhou', 'zhaosong', 'de_BASHU', 'BASHU', 'bashu_a', 'JIANGNAN', 'LINGNAN'];
-const POOL_HEXI_TIBET_WESTERN: string[] = ['de_KHITAN', 'HEXI', 'khitan_a', 'STEPPE', 'CC_DESERT_PLAINS', 'TIBET', 'tibet_b', 'WESTERN', 'western_a', 'western_b'];
-const POOL_JAPAN_KOREA: string[] = ['JAPAN', 'nobunaga', 'shogun_shinobue', 'shogun_daimyo', 'KOREA', 'korea_a', 'CC_ASIAN_ORIENTAL'];
-const POOL_STEPPE: string[] = ['xianbei_a', 'XIANBEI', 'xianbei_b', 'huns_a', 'huns_b', 'CC_THOR_VICTORY', 'de_CUMAN', 'cuman_a', 'CENTRAL_ASIA', 'de_CENTRAL_ASIA', 'central_asia_a'];
-const POOL_PERSIAN: string[] = ['de_PERSIAN', 'de_SASANIAN', 'sasanian_b', 'achaemenid_01', 'achaemenid_02', 'achaemenid_03', 'achaemenid_04', 'achaemenid_05']; // 2026-11-19：自制阿契美尼德5首 + DE/萨珊名片
-const POOL_WEST_ASIA: string[] = ['holy_land_battle', 'desert_war', 'ottoman_drums', 'turks_a', 'turks_b', 'berber_a'];
-const POOL_GREECE: string[] = ['GREECE', 'fallen_army', 'de_ATHENIANS', 'athenians_a', 'athenians_b', 'de_SPARTANS', 'spartans_a', 'spartans_b', 'de_MACEDONIAN', 'macedonian_a', 'macedonian_b'];
-const POOL_ROMA_LATIN: string[] = ['de_ROMA', 'roma_b', 'CC_WAR_THEME', 'LATIN', 'ezios_family', 'latin_a', 'sicilians_a', 'sicilians_b'];
-const POOL_BYZANTINE_CAUCASUS: string[] = ['de_BYZANTINE', 'byzantine_a', 'byzantine_b', 'CC_FINAL_BATTLE', 'de_ARMENIANS', 'armenians_a', 'georgians_a', 'georgians_b'];
-const POOL_IBERIA: string[] = ['de_SPANISH', 'spanish_a', 'spanish_b', 'CC_QAZI_BATTLE', 'de_PORTUGUESE', 'portuguese_a', 'portuguese_b'];
-const POOL_WEST_EUROPE: string[] = ['franks_a', 'burgundians_a', 'burgundians_b', 'drakkar_drums', 'germanic_a', 'de_GOTHS', 'goths_a', 'goths_b', 'de_SAXONS', 'saxons_a', 'celts_b'];
-const POOL_NORDIC: string[] = ['de_VIKINGS', 'viking_war_drums', 'vikings_a', 'furious_march', 'danes_a', 'danes_b', 'de_VARANGIANS', 'varangians_a', 'varangians_b', 'CC_FIRE_DRAGON'];
-const POOL_EAST_EUROPE: string[] = ['SLAVIC', 'slavic_a', 'poles_a', 'poles_b', 'bohemians_a', 'de_LITHUANIANS', 'lithuanians_a', 'magyar_a', 'magyar_b', 'de_BULGARIANS', 'bulgarians_a', 'bulgarian_war', 'de_THRACIAN', 'gaida_echoes', 'thraco_dacian'];
-const POOL_INDIA: string[] = ['INDIA', 'de_PURU', 'puru_b', 'bengalis_a', 'bengalis_b', 'gurjaras_a', 'de_MUGHAL', 'mughal_a', 'mughal_b'];
-const POOL_SEAS: string[] = ['pugan', 'burmese_a', 'de_KHMER', 'khmer_a', 'khmer_b', 'de_MALAY', 'malay_b', 'CC_EPIC_JUNGLE', 'vietnamese_b'];
-const POOL_AFRICA: string[] = ['AFRICA', 'africa_a', 'CC_TRIBAL_DRUMS', 'ethiopians_a', 'ethiopians_b'];
-const POOL_AMERICA: string[] = ['de_AMERICA', 'aztec_war_drums', 'mexica_ritual', 'eagle_warrior', 'mohicans', 'de_INCA', 'ANDE', 'inca_a', 'mapuche_a', 'mapuche_b', 'muisca_a', 'muisca_b', 'tupi_b'];
+const poolOf = (subdir: string): string[] =>
+    (bgmManifest.pools[subdir] ?? []).filter((f) => !PAUSED_BGM_FOLDERS.has(f));
 
-const BGM_POOL_SUBDIR: Record<string, string> = Object.fromEntries(
-    ([
-        ['china', POOL_CHINA],
-        ['hexi_tibet_western', POOL_HEXI_TIBET_WESTERN],
-        ['japan_korea', POOL_JAPAN_KOREA],
-        ['steppe', POOL_STEPPE],
-        ['persian', POOL_PERSIAN],
-        ['west_asia', POOL_WEST_ASIA],
-        ['greece', POOL_GREECE],
-        ['roma_latin', POOL_ROMA_LATIN],
-        ['byzantine_caucasus', POOL_BYZANTINE_CAUCASUS],
-        ['iberia', POOL_IBERIA],
-        ['west_europe', POOL_WEST_EUROPE],
-        ['nordic', POOL_NORDIC],
-        ['east_europe', POOL_EAST_EUROPE],
-        ['india', POOL_INDIA],
-        ['seas', POOL_SEAS],
-        ['africa', POOL_AFRICA],
-        ['america', POOL_AMERICA],
-    ] as const).flatMap(([dir, list]) => list.map(k => [k, dir] as const)),
-);
+const POOL_CHINA: string[] = poolOf('china');
+const POOL_HEXI_TIBET_WESTERN: string[] = poolOf('hexi_tibet_western');
+const POOL_JAPAN_KOREA: string[] = poolOf('japan_korea');
+const POOL_STEPPE: string[] = poolOf('steppe');
+const POOL_PERSIAN: string[] = poolOf('persian');
+const POOL_WEST_ASIA: string[] = poolOf('west_asia');
+const POOL_GREECE: string[] = poolOf('greece');
+const POOL_ROMA_LATIN: string[] = poolOf('roma_latin');
+const POOL_BYZANTINE_CAUCASUS: string[] = poolOf('byzantine_caucasus');
+const POOL_IBERIA: string[] = poolOf('iberia');
+const POOL_WEST_EUROPE: string[] = poolOf('west_europe');
+const POOL_NORDIC: string[] = poolOf('nordic');
+const POOL_EAST_EUROPE: string[] = poolOf('east_europe');
+const POOL_INDIA: string[] = poolOf('india');
+const POOL_SEAS: string[] = poolOf('seas');
+const POOL_AFRICA: string[] = poolOf('africa');
+const POOL_AMERICA: string[] = poolOf('america');
 
 const BGM_POOL_MAP: Record<string, string[]> = {
     // 1. 中华池（中原 + 江南 + 湖广）
@@ -5427,10 +5406,7 @@ function resolveBranch(region: string | null | undefined): string | null {
 
 
 function isEligibleBgmFolder(folder: string): boolean {
-    if (!AVAILABLE_BGM_FOLDERS.has(folder) || PAUSED_BGM_FOLDERS.has(folder)) return false;
-    if (folder.startsWith('de_')) return true;
-    const dur = BGM_DURATIONS[folder];
-    return dur === undefined || dur >= MIN_ROTATION_BGM_SEC;
+    return AVAILABLE_BGM_FOLDERS.has(folder) && !PAUSED_BGM_FOLDERS.has(folder);
 }
 
 function branchPool(branch: string | null): string[] {
@@ -12088,8 +12064,7 @@ export class AudioManager {
 
 
 
-        const subdir = BGM_POOL_SUBDIR[folder];
-        const src = subdir ? `/bgm/${subdir}/${folder}_bgm.aud` : `/bgm/_paused/${folder}_bgm.aud`;
+        const src = bgmManifest.srcMap[folder] ?? `/bgm/_paused/${folder}_bgm.aud`;
 
 
 

@@ -368,6 +368,65 @@ export default defineConfig({
             },
         },
         {
+            name: 'bgm-manifest',
+            configureServer(server) {
+                const bgmRoot = path.resolve(__dirname, 'public/bgm');
+                const virtualId = '\0virtual:bgm-manifest';
+                let reloadTimer: ReturnType<typeof setTimeout> | null = null;
+                const scheduleManifestReload = (file: string): void => {
+                    const relative = path.relative(bgmRoot, path.resolve(file));
+                    if (
+                        !relative
+                        || relative.startsWith('..')
+                        || path.isAbsolute(relative)
+                        || path.extname(relative).toLowerCase() !== '.aud'
+                    ) {
+                        return;
+                    }
+                    const manifestModule = server.moduleGraph.getModuleById(virtualId);
+                    if (manifestModule) server.moduleGraph.invalidateModule(manifestModule);
+                    if (reloadTimer) clearTimeout(reloadTimer);
+                    reloadTimer = setTimeout(() => {
+                        reloadTimer = null;
+                        server.ws.send({ type: 'full-reload' });
+                    }, 120);
+                };
+                server.watcher.on('add', scheduleManifestReload);
+                server.watcher.on('unlink', scheduleManifestReload);
+            },
+            resolveId(id) {
+                if (id === 'virtual:bgm-manifest') return '\0virtual:bgm-manifest';
+                return null;
+            },
+            load(id) {
+                if (id !== '\0virtual:bgm-manifest') return null;
+                const root = path.resolve(__dirname, 'public/bgm');
+                const pools: Record<string, string[]> = {};
+                const srcMap: Record<string, string> = {};
+                if (fs.existsSync(root)) {
+                    for (const ent of fs.readdirSync(root, { withFileTypes: true })) {
+                        if (!ent.isDirectory() || ent.name.startsWith('_')) continue;
+                        const subdir = ent.name;
+                        const dirPath = path.join(root, subdir);
+                        const keys: string[] = [];
+                        const files = fs.readdirSync(dirPath, { withFileTypes: true })
+                            .filter((f) => f.isFile() && f.name.toLowerCase().endsWith('.aud'))
+                            .map((f) => f.name)
+                            .sort((a, b) => a.localeCompare(b));
+                        for (const fileName of files) {
+                            const key = /_bgm\.aud$/i.test(fileName)
+                                ? fileName.replace(/_bgm\.aud$/i, '')
+                                : fileName.replace(/\.aud$/i, '');
+                            keys.push(key);
+                            srcMap[key] = `/bgm/${subdir}/${fileName}`;
+                        }
+                        pools[subdir] = keys;
+                    }
+                }
+                return `export default ${JSON.stringify({ pools, srcMap })};`;
+            },
+        },
+        {
             // 给音频/OGG 文件设置正确 MIME，防止 IDM 等下载器拦截
             name: 'audio-mime-fix',
             configureServer(server) {
