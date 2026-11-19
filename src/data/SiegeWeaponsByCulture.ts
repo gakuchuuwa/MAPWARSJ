@@ -53,6 +53,7 @@ export const SIEGE_UNITS: Record<string, { name: string; age: SiegeAge; isRam?: 
     antiquity_scorpion: { name: '古典弩炮', age: 'antiquity' },
     antiquity_heavy_scorpion: { name: '古典重型弩炮高级', age: 'antiquity' },
     siege_ballista: { name: '阿契美尼德攻城弩炮重装', age: 'antiquity' },
+    ballista: { name: '华夏元戎弩高级', age: 'antiquity' }, // 已挂古典若干军团；与 DE scorpion 系素材共用
     antiquity_siege_tower: { name: '古典攻城塔', age: 'antiquity' },
     helepolis: { name: '希腊赫勒波利斯攻城塔重装', age: 'antiquity' },
 
@@ -81,14 +82,18 @@ export const SIEGE_UNITS: Record<string, { name: string; age: SiegeAge; isRam?: 
     houfnice: { name: '手推榴弹炮', age: 'castle' },
     grenadier: { name: '掷弹兵', age: 'castle' },
 
-    // 🔴 [2026-10-19 主人令「按你的四个放法执行，每个换掉一件同类投石机」] 以下 3 件是 DE 里有名字的城堡时代投石机，借用「欧洲重型投石车」同款兵模
+    // 🔴 [2026-10-19] DE 专名投石机（拆包／打包态）—— 自动模式无法执行打包流程，禁止挂军团发放（见 UNUSED_EXEMPT）
     warwolf_trebuchet: { name: '战狼号巨型投石机', age: 'castle' },
     bad_neighbor: { name: '坏邻居', age: 'castle' },
     gods_own_sling: { name: '神之弓', age: 'castle' },
+    // 法兰西专属借用件（已在法兰西骑士／法兰西军团发放；无需打包，可留）
+    saboteur: { name: '破坏者', age: 'castle' },
+    hero_jeanbureau: { name: '英雄 让 彼罗 法兰克', age: 'imperial' },
+    hero_jeandelorrain: { name: '英雄 让 德 洛兰 法兰克', age: 'imperial' },
 
-    // ── 帝国时代 3 种 ──
+    // ── 帝国时代 ──
     bombard_cannon: { name: '手推攻城火炮', age: 'imperial' },
-    trebuchet_packed: { name: '巨型投石机（打包）', age: 'imperial' },
+    trebuchet_packed: { name: '巨型投石机（打包）', age: 'imperial' }, // 打包态；同禁挂军团
     organ_gun: { name: '葡萄牙风琴炮', age: 'imperial' },
     elite_organ_gun: { name: '葡萄牙风琴炮精锐', age: 'imperial' },
 };
@@ -243,7 +248,8 @@ export const LEGION_78_SIEGE_MAP: Record<string, { age: SiegeAge; weapons: strin
     },
     '古典时代华夏军团': {
         age: 'antiquity',
-        weapons: ['antiquity_siege_ram', 'antiquity_siege_ram', 'antiquity_siege_ram', 'traction_trebuchet', 'traction_trebuchet', 'antiquity_heavy_scorpion', 'antiquity_heavy_scorpion', 'antiquity_siege_tower', 'antiquity_siege_tower'],
+        // ballista＝华夏元戎弩，与古典重弩并列
+        weapons: ['antiquity_siege_ram', 'antiquity_siege_ram', 'antiquity_siege_ram', 'traction_trebuchet', 'traction_trebuchet', 'ballista', 'antiquity_heavy_scorpion', 'antiquity_siege_tower', 'antiquity_siege_tower'],
     },
     '封建时代中原军团': {
         age: 'feudal',
@@ -807,7 +813,7 @@ export const LEGION_78_SIEGE_MAP: Record<string, { age: SiegeAge; weapons: strin
     },
     '封建时代塞萨洛尼基军团': {
         age: 'feudal',
-        weapons: ['battering_ram', 'battering_ram', 'mangonel', 'mangonel', 'heavy_scorpion', 'heavy_scorpion'],
+        weapons: ['battering_ram', 'battering_ram', 'battering_ram', 'mangonel', 'mangonel', 'scorpion', 'scorpion', 'siege_tower', 'siege_tower'],
     },
     '城堡时代瓦尔达尔军团': {
         age: 'castle',
@@ -819,7 +825,7 @@ export const LEGION_78_SIEGE_MAP: Record<string, { age: SiegeAge; weapons: strin
     },
     '封建时代阿德里安堡军团': {
         age: 'feudal',
-        weapons: ['battering_ram', 'battering_ram', 'mangonel', 'mangonel', 'heavy_scorpion', 'heavy_scorpion'],
+        weapons: ['battering_ram', 'battering_ram', 'battering_ram', 'mangonel', 'mangonel', 'scorpion', 'scorpion', 'siege_tower', 'siege_tower'],
     },
     '城堡时代罗多彼军团': {
         age: 'castle',
@@ -835,7 +841,7 @@ export const LEGION_78_SIEGE_MAP: Record<string, { age: SiegeAge; weapons: strin
     },
     '封建时代爱琴军团': {
         age: 'feudal',
-        weapons: ['battering_ram', 'battering_ram', 'mangonel', 'mangonel', 'heavy_scorpion', 'heavy_scorpion'],
+        weapons: ['battering_ram', 'battering_ram', 'battering_ram', 'mangonel', 'mangonel', 'scorpion', 'scorpion', 'siege_tower', 'siege_tower'],
     },
     '帝国时代伊斯坦布尔军团': {
         age: 'imperial',
@@ -843,15 +849,16 @@ export const LEGION_78_SIEGE_MAP: Record<string, { age: SiegeAge; weapons: strin
     },
     '古典时代马科曼尼军团': {
         age: 'antiquity',
-        weapons: ['battering_ram', 'battering_ram', 'catapult', 'catapult', 'ballista', 'ballista'],
+        // 原 catapult 为幽灵键（无数值／素材）→ 改为古典投石＋弩炮＋攻城塔，凑满 9 件
+        weapons: ['antiquity_battering_ram', 'antiquity_battering_ram', 'antiquity_battering_ram', 'antiquity_mangonel', 'antiquity_mangonel', 'antiquity_scorpion', 'antiquity_scorpion', 'antiquity_siege_tower', 'antiquity_siege_tower'],
     },
     '封建时代埃米尔军团': {
         age: 'feudal',
-        weapons: ['battering_ram', 'battering_ram', 'mangonel', 'mangonel', 'heavy_scorpion', 'heavy_scorpion'],
+        weapons: ['battering_ram', 'battering_ram', 'battering_ram', 'mangonel', 'mangonel', 'scorpion', 'scorpion', 'siege_tower', 'siege_tower'],
     },
     '古典时代凯尔特伊比利亚军团': {
         age: 'antiquity',
-        weapons: ['battering_ram', 'battering_ram', 'catapult', 'catapult', 'ballista', 'ballista'],
+        weapons: ['antiquity_battering_ram', 'antiquity_battering_ram', 'antiquity_battering_ram', 'antiquity_mangonel', 'antiquity_mangonel', 'antiquity_scorpion', 'antiquity_scorpion', 'antiquity_siege_tower', 'antiquity_siege_tower'],
     },
     '城堡时代匈牙利军团': {
         age: 'castle',
@@ -859,11 +866,11 @@ export const LEGION_78_SIEGE_MAP: Record<string, { age: SiegeAge; weapons: strin
     },
     '古典时代巽他军团': {
         age: 'antiquity',
-        weapons: ['battering_ram', 'battering_ram', 'catapult', 'catapult', 'ballista', 'ballista'],
+        weapons: ['antiquity_battering_ram', 'antiquity_battering_ram', 'antiquity_battering_ram', 'antiquity_mangonel', 'antiquity_mangonel', 'antiquity_scorpion', 'antiquity_scorpion', 'antiquity_siege_tower', 'antiquity_siege_tower'],
     },
     '古典时代安纳托利亚军团': {
         age: 'antiquity',
-        weapons: ['battering_ram', 'battering_ram', 'catapult', 'catapult', 'ballista', 'ballista'],
+        weapons: ['antiquity_battering_ram', 'antiquity_battering_ram', 'antiquity_battering_ram', 'antiquity_mangonel', 'antiquity_mangonel', 'antiquity_scorpion', 'antiquity_scorpion', 'antiquity_siege_tower', 'antiquity_siege_tower'],
     },
     '古典时代佩滕军团': {
         age: 'antiquity',
@@ -871,7 +878,7 @@ export const LEGION_78_SIEGE_MAP: Record<string, { age: SiegeAge; weapons: strin
     },
     '封建时代拉科尼亚军团': {
         age: 'feudal',
-        weapons: ['battering_ram', 'battering_ram', 'mangonel', 'mangonel', 'heavy_scorpion', 'heavy_scorpion'],
+        weapons: ['battering_ram', 'battering_ram', 'battering_ram', 'mangonel', 'mangonel', 'scorpion', 'scorpion', 'siege_tower', 'siege_tower'],
     },
     '城堡时代鲁姆塞尔柱军团': {
         age: 'castle',

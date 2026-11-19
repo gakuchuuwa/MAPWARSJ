@@ -755,7 +755,7 @@ export class Scene13WarLayer {
 
     private natureCache: Record<string, NatureAsset> = {};
 
-    /** M3 WebGL 地面层渲染器与底层画布（默认关，realGeography 开关开启时启用） */
+    /** M3 WebGL 地面层渲染器与底层画布（开战由 requestGroundLayerGL 启用；真实地理＝site 烘焙，非 Scene13RealGeography） */
 
     glCanvas: HTMLCanvasElement | null = null;
 

@@ -40,8 +40,9 @@ const BIRD_FLOCK_SPACING_PX = 14;
 const BIRD_FLOCK_MERGE_PX = 320;
 
 /**
- * M3 WebGL 地面层接入：在 realGeography 开关开启时初始化底层 WebGL 视口，
- * 并加载新地图物件，替换旧 13 随机树木与岩石。
+ * M3 WebGL 地面层接入：开战加载战场地图（site / theme / 兜底）并初始化底层 WebGL 视口。
+ * 🔴 [2026-11-19] 真实地理现行真源＝下方 site_*.json 烘焙链；闲置的战时现拉试验见
+ *    `Scene13RealGeography.ts` 文件头定案（勿再当未接线缺口去启用）。
  */
 export function requestGroundLayerGL(this: Scene13WarLayer): void {
     if (!this.glCanvas) return;
