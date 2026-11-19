@@ -2656,17 +2656,27 @@ export class PlayerQuestSystem {
         const fbState = q.firstBattle;
         if (fbState.engaged) return;
         if (this.awaitingPlayerLegionId === host.id) {
-            // 军团还在行军途中（未到站）→ 保持移动形态；到站停稳后再等玩家会合
+            // 军团还在行军途中（未到站）→ 保持移动形态；到站停稳后再切战斗形态等玩家会合
             if (host.isMarching()) return;
-            // 🔴 [2026-11-19 主人定] 必须自己骑到才会合，宁等不瞬移：到站后原地等玩家追上入伍，禁止自动 attach
+            // 🔴 [2026-11-18 主人「只有己方军团，没有敌方军团」] 野战敌军按旧口径「攻方抵达战场才生成」——
+            //    先到战场等玩家也算抵达，此刻就生成，双方一起摆战斗形态对峙（真实＝战场上已对阵，不是空等）
+            if (fbState.battleType === 'field' && fbState.enemySpawnPending) {
+                this.spawnFirstBattleFieldEnemy(q, host);
+                const spawnedEnemy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
+                if (spawnedEnemy) spawnedEnemy.scriptMarchExempt = true;
+            }
+            const waitEnemy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
+            host.scriptMarchExempt = true;
+            host.stopMovement(false);
+            this.applyFirstBattleStandbyCombatPose(host, waitEnemy, fbState);
+            if (fbState.battleId) marchTimeRecorder.onLegionWaitAtBattlefield(fbState.battleId, host.getPosition());
+            // 🔴 [2026-11-19 主人定] 必须自己骑到才会合，宁等不瞬移：禁止自动 attach；形态已按上面对峙
             const hero = this.deps.hero;
             if (!hero.isAttached()) {
-                host.scriptMarchExempt = true;
-                host.stopMovement(false);
                 if (!this.awaitingArriveNotified) {
                     this.awaitingArriveNotified = true;
                     this.deps.notify(`🐎 军团已抵【${q.targetCityName}】，等候你前来会合${q.generalName}`);
-                    gameLog('expedition', `[编年史] 军团已抵战场，原地等候玩家骑行会合（不自动入伍）`);
+                    gameLog('expedition', `[编年史] 军团已抵战场，列阵等候玩家骑行会合（不自动入伍）`);
                     this.emitChange();
                 }
                 if (hero.autoMode && !hero.getChaseArmyId() && !hero.isHeld?.()) {
@@ -2676,7 +2686,7 @@ export class PlayerQuestSystem {
             }
             this.awaitingPlayerLegionId = null;
             this.awaitingArriveNotified = false;
-            // 玩家已追上入伍 → 落入下面正常接战（生成敌军 / 听完播报 / 开战）
+            // 玩家已追上入伍 → 落入下面正常接战（听完播报 / 开战；敌军已在等玩家时生成）
         }
         if (fbState.battleId) marchTimeRecorder.arrive(fbState.battleId, host.getPosition());
 
