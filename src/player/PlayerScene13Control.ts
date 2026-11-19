@@ -30,6 +30,7 @@ export interface Scene13PlayerApi {
     getTacticalZoom?(): number;
     setTacticalZoomKeepCenter?(z: number): void;
     getZoomBounds?(): { min: number; max: number };
+    /** 缩放后重绘 DE 城地面（可选钩子；Scene13WarLayer 目前没有实现——地面/装饰按 zoom 每帧重绘，缩放本身不需要它） */
     syncDeCityGround?(): void;
 }
 

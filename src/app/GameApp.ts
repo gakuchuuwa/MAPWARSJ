@@ -1381,7 +1381,6 @@ export class GameApp {
                 const min = w.deCampaignMapId ? 0.15 : (w.useGroundGL ? 0.45 : 1.0);
                 return { min, max: 2.5 };
             },
-            syncDeCityGround: () => { this.scene13War.syncDeCityGround?.(); },
         };
         this.playerScene13Control = new PlayerScene13Control(hero, tacticalPlayerApi, {
             hasViewerRename: () => this.live?.hasActiveViewerRename() ?? false,

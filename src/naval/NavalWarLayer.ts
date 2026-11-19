@@ -39,7 +39,7 @@ import { drawScene13SkillCastVfx, drawShipSkillStatusVfx, type Scene13SkillVfx, 
 import { ensureCleanImage } from '../ui/scene13/Scene13SpriteCache';
 import { buildNavalGroundData, type NavalDecorItem } from './NavalGroundBuilder';
 import {
-    NavalBattleSim, NAVAL_WORLD_W, NAVAL_WORLD_H, windName,
+    NavalBattleSim, NAVAL_WORLD_W, NAVAL_WORLD_H, windName, HIST_WIN_MULT, HIST_LOSE_MULT,
     type NavalSide, type NavalShip, type NavalEvent, type NavalPhase, type NavalWeatherKind,
 } from './NavalBattleSim';
 import type { NavalWindCode } from '../data/NavalBattleParams.generated';
@@ -520,7 +520,9 @@ export class NavalWarLayer {
      */
     private techsOf(init: NavalWarInit, side: NavalSide): MilitaryTech[] {
         const s = init[side];
-        const year = init.getYear?.() ?? 0;
+        // 🔴 [2026-11-19 主人令「和历史模式同步」] 科技年按本场战斗年（与陆战 Scene13WarLayer 同一口径）：
+        //    即时战斗的日历停在开局年，原来会拿 -550 年的船科技算公元后的海战。
+        const year = init.battleYear ?? init.getYear?.() ?? 0;
         const culture = (() => {
             const g = getGeneralCulture(s.generalId ?? undefined);
             if (g) return normalizeTechCulture66(String(g));
@@ -558,6 +560,11 @@ export class NavalWarLayer {
                 isFamous: !!sInit.isFamous,
                 eliteTier,
                 rateMult: sim.skillRateMult[side],
+                // 🔴 [2026-11-19 主人令「和历史模式同步」] 与陆战同一口径：史实倾斜（胜方 ×1.8 / 败方 ×0.2）已含在 rateMult 里，
+                //    单列给 CombatUI 的集气倍率说明（缺了它算式对不上总倍率）。
+                tiltMult: (this.init!.isScriptMode && this.init!.favored)
+                    ? (this.init!.favored === side ? HIST_WIN_MULT : HIST_LOSE_MULT)
+                    : 1,
                 gauge: sim.skillGauge[side],
                 ratePerSec: sim.skillRatePerSec[side],
                 lastCastSkill: last,

@@ -43,6 +43,8 @@ import { CHRONICLE_MAINLINE } from '../data/chronicle/ChronicleMainline.generate
 import { findNavalBattleParam, type NavalBattleParam } from '../data/NavalBattleParams.generated';
 import { applyLegionCultureComposition } from '../types/CultureFormations';
 import { CULTURE_NAMES, getCityRegion, type RegionType } from '../systems/RegionSystem';
+import { setEraTimeGateProvider } from '../systems/MilitaryTechState';
+import { setStrategicSkillsOffProvider } from '../combat/GeneralSkillCombat';
 import { TerrainSpeedSystem } from '../core/TerrainSpeedSystem';
 import { GameConfig } from '../config/GameConfig';
 import { releaseDeploy } from '../legion/DeployGate';
@@ -1503,7 +1505,20 @@ class QuickBattle {
         return army;
     }
 
+    /**
+     * 🔴 [2026-11-19 主人令「和历史模式同步」] 经典战照历史模式办，随机/自由战斗保持原来的全放开：
+     *   · 军事科技按年代门控（MilitaryTechState）：经典战只算史实年代已解锁的科技，随机战全开；
+     *   · 武将战略技总闸（GeneralSkillCombat）：经典战不带战略技（行军/视野类全消失），随机战照旧。
+     * 每场开战前设一次，免得上一场（经典/随机）的判定残留。
+     */
+    private applyHistoricalMatchRules(classic?: ClassicBattleEntry): void {
+        const on = !!classic;
+        setEraTimeGateProvider(() => on);
+        setStrategicSkillsOffProvider(() => on);
+    }
+
     private startSiege(att: Side, def: Side, city: City, classic?: ClassicBattleEntry): void {
+        this.applyHistoricalMatchRules(classic);
         const cm = this.app.cityManager;
         const lm = this.app.historicalEventManager.getLegionManager();
         const saved = { id: city.id, factionId: city.factionId, troops: city.troops };
@@ -1561,6 +1576,7 @@ class QuickBattle {
         /** 海战：双方舰队都放在海上（→ 海战场面） */
         naval = false,
     ): void {
+        this.applyHistoricalMatchRules(classic);
         const regionKey = (this.regionSel.get() as RegionType | null) ?? null;
         const spot = fixedSpot ?? (classic
             ? this.resolveClassicFieldSpot(classic)

@@ -2648,8 +2648,12 @@ export class CombatUI {
                 const genLabel = s.isFamous ? '名将' : '普将';
                 const eliteLabel = s.eliteTier ? `·${s.eliteTier}` : '';
                 const multVal = typeof s.rateMult === 'number' ? s.rateMult : (s.ratePerSec / (100 / SCENE13_SKILL_FILL_SEC));
+                // 🔴 [2026-11-19 主人令「和历史模式同步」] 史实倾斜（胜方 ×1.8 / 败方 ×0.2）已经含在 rateMult 里，
+                //    说明必须把它单列一段，否则「名将×1.25 × 精锐」的算式和总倍率对不上（历史模式、即时战斗经典战都会遇到）。
+                const tiltMult = typeof s.tiltMult === 'number' ? s.tiltMult : 1;
+                const tiltNote = tiltMult === 1 ? '' : ` × 史实${tiltMult > 1 ? '胜方' : '败方'} ${tiltMult}`;
                 tierEl.textContent = `${genLabel}${eliteLabel} ×${multVal.toFixed(2).replace(/\.?0+$/, '')}`;
-                tierEl.title = `集气倍率：${genLabel}(×${s.isFamous ? '1.25' : '1.0'})${s.eliteTier ? ` × 精锐${s.eliteTier}` : ''} = ×${multVal.toFixed(2)}（每秒 +${s.ratePerSec.toFixed(1)}%）`;
+                tierEl.title = `集气倍率：${genLabel}(×${s.isFamous ? '1.25' : '1.0'})${s.eliteTier ? ` × 精锐${s.eliteTier}` : ''}${tiltNote} = ×${multVal.toFixed(2)}（每秒 +${s.ratePerSec.toFixed(1)}%）`;
             }
 
             const statusEl = bar.querySelector('.s13-skill-status') as HTMLSpanElement | null;

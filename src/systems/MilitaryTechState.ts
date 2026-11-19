@@ -160,8 +160,21 @@ export function yearToTechEra(year: number): TechEra {
 }
 
 /** 当前是否处于按历史时代门控科技的模式（历史模式 centenarian / 剧本模式 script） */
+/**
+ * 门控的外部覆盖（null = 按下面原有规则判）。
+ * 🔴 [2026-11-19 主人令「和历史模式同步」] 即时战斗（?quickbattle=1）的经典战要按史实年代解锁科技，
+ *    但它的 autoPlan 是 'melee'（下面原有规则会全放开），由 QuickBattle 逐场设成 true；随机/自由战斗设 false。
+ */
+let eraTimeGateOverride: (() => boolean | null) | null = null;
+
+export function setEraTimeGateProvider(fn: (() => boolean | null) | null): void {
+    eraTimeGateOverride = fn;
+}
+
 function isEraTimeGatedMode(): boolean {
     if (GameConfig.SYSTEM.ENABLE_HISTORICAL_EVENTS) return true;
+    const override = eraTimeGateOverride?.();
+    if (typeof override === 'boolean') return override;
     const g = (globalThis as { window?: { game?: { playerHero?: { autoPlan?: string } } } }).window?.game;
     const mode = g?.playerHero?.autoPlan;
     // 历史模式（centenarian，现行开局默认）与剧本模式（script）开启历史四时代科技门控；乱斗模式（melee）全放开

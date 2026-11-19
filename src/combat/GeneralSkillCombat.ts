@@ -195,9 +195,17 @@ import { getGameMode } from '../data/generalOnStage';
 /**
  * 🔴 [2026-11-18 主人令「历史模式请关闭武将战略技能」] 战略技总闸：剧本期、历史模式（centenarian）一律无战略技
  * ——效果、脉冲、技名显示全部随之消失；乱斗模式照旧。
+ * 🔴 [2026-11-19 主人令「和历史模式同步」] 加一道外部闸：即时战斗（?quickbattle=1）的经典战也按史实走、
+ *    军团不带战略技（由 QuickBattle 逐场设置；随机/自由战斗仍照旧放开，返回 false）。
  */
+let strategicSkillsOffOverride: (() => boolean) | null = null;
+
+export function setStrategicSkillsOffProvider(fn: (() => boolean) | null): void {
+    strategicSkillsOffOverride = fn;
+}
+
 function strategicSkillsOff(): boolean {
-    return isScriptPeriod() || getGameMode() === 'centenarian';
+    return isScriptPeriod() || getGameMode() === 'centenarian' || strategicSkillsOffOverride?.() === true;
 }
 
 // 开局脉冲按本场目标时长比例后移；慢直播：短战略提早亮相留错开窗，长战对齐第一幕末。

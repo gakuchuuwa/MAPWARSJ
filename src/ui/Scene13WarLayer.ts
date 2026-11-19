@@ -83,7 +83,7 @@ import { getSiegeWeaponsForCulture } from '../data/SiegeWeaponsByCulture';
 import { destrFamilyOf, destrCandidatesOf, rubbleCandidatesOf, DE_DESTR_FALLBACK, DE_RUBBLE_FALLBACK } from '../data/buildingDestructionAssets';
 import { needsSail, getSailDeltas, getSailPartDir, loadSailPartAsync, DE_STYLE_TO_SAIL_GROUP } from '../data/NavalSails';
 
-import { isScriptPeriod } from '../events/scriptPeriod';
+import { getGameMode } from '../data/generalOnStage';
 import { HIST_WIN_MULT, HIST_LOSE_MULT, RALLY_RATIO, RALLY_GAP_SEC } from '../naval/NavalBattleSim';
 
 import { audioManager } from '../audio/AudioManager';
@@ -1883,6 +1883,11 @@ export class Scene13WarLayer {
                 eliteTier: this.sideEliteTier[f] !== null ? (getEliteTierDisplayName(this.sideEliteTier[f]!) || null) : null,
 
                 rateMult: this.skillRateMult[f],
+
+                /** 本场史实倾斜倍率（1.8 胜方 / 0.2 败方，无倾斜 = 1）：CombatUI 的集气倍率说明据此拆出基础倍率 */
+                tiltMult: (this.historyTilt && this.historicalWinnerSide !== null)
+                    ? (this.historicalWinnerSide === f ? HIST_WIN_MULT : HIST_LOSE_MULT)
+                    : 1,
 
                 gauge: this.skillGauge[f],
 
@@ -5746,7 +5751,12 @@ export class Scene13WarLayer {
 
         this.sideCulture = [init.attackerRegion || 'CENTRAL', init.defenderRegion || 'CENTRAL'];
 
-        this.techYearGetter = init.getYear ?? null;
+        // 🔴 [2026-11-19 主人令「和历史模式同步」] 科技年份按**本场战斗年**（历史模式＝编年史当年；即时战斗经典战＝史实战役年）：
+        //    即时战斗的日历一直停在开局年（QuickBattle 只暂停时间系统、不拨年份），原来会拿 -550 年的古典科技算公元后的仗。
+        //    没给战斗年（随机/自由战斗、无史实的对局）才退回时间系统年份。
+        this.techYearGetter = (typeof init.battleYear === 'number' && Number.isFinite(init.battleYear))
+            ? () => init.battleYear as number
+            : (init.getYear ?? null);
 
         this.techYear = this.techYearGetter?.() ?? GameConfig.TIME.TIMELINE_START_YEAR;
 
@@ -6535,15 +6545,16 @@ export class Scene13WarLayer {
 
                     // 🔴 [2026-10-05 主人令「佩利昂的战术，只有在剧本中才套用夜晚滤镜，乱斗和夜晚滤镜没有关系」]
 
-                    //    夜晚滤镜（2026-10-03「21 场中有夜战」）**只属于剧本**：同一座城在乱斗里被攻，
+                    //    夜晚滤镜（2026-10-03「21 场中有夜战」）只属于**按史实演的那一仗**：历史模式（centenarian）
+                    //    与史实战（编年史 / 经典战，init.classicBattle）才开；乱斗与随机对战一律不开（照旧 DE 原色）。
 
-                    //    那一仗是现打的遭遇战，不是史书上那一场夜袭，故乱斗一律不开（乱斗照旧 DE 原色）。
+                    //    ⚠️ 原写 `isScriptPeriod() && isNightBattle(init)`：剧本模式 11-12 删除后 isScriptPeriod() 恒 false，
+                    //       21 场史实夜战一场都没黑过（2026-11-19 修）。
 
-                    //    `isNightBattle(init)` 只认守方据点 id（佩利昂=city_peiliang），它不知道现在是不是剧本，
+                    //    `isNightBattle(init)` 只认守方据点 id（佩利昂=city_peiliang），它不知道现在是不是史实战，
+                    //    所以这道闸必须加在这里，不能写在 Scene13TimeOfDay 里（那边没有模式概念）。
 
-                    //    所以剧本期这道闸必须加在这里，不能写在 Scene13TimeOfDay 里（那边没有剧本概念）。
-
-                    forceNight: isScriptPeriod() && isNightBattle(init),
+                    forceNight: isNightBattle(init) && (init.classicBattle === true || getGameMode() === 'centenarian'),
 
                 });
 
