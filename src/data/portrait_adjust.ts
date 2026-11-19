@@ -11342,11 +11342,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 11,
             "offsetY": 10
         },
-        "/assets/PERSIAN/bfe2_xerxes_i.png": {
-            "scale": 1.18,
-            "offsetX": 22,
-            "offsetY": 4
-        },
         "/assets/GREECE/lagoniya_leotychidas.png": {
             "scale": 1.24,
             "offsetX": 15,
@@ -11996,6 +11991,21 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -31
+        },
+        "/assets/PERSIAN/1795090587302-2dab7cac-5a34-485d-a901-8b742d141b55-01a1f3bc-2466-7b23-bca9-9e768c14f29f.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 18
+        },
+        "/assets/PERSIAN/__闲置__PERSIAN_06.png": {
+            "scale": 1.18,
+            "offsetX": 22,
+            "offsetY": 4
+        },
+        "/assets/PERSIAN/bfe2_xerxes_i.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 18
         }
     },
     "folderGuides": {

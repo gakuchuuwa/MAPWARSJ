@@ -13714,7 +13714,7 @@ export class AudioManager {
 
 
 
-            // 战术六计释放音效：响度略高于播报与陆战接触底噪（默认主音量 0.5 时 0.60），随主音量比例缩放
+            // 战术六计释放音效：与播报同量级（默认主音量 0.5 时 0.50）；原 ×1.2（0.60）偏响，2026-11-19 略降
 
 
 
@@ -13722,7 +13722,7 @@ export class AudioManager {
 
 
 
-            return clamp01(this.getSpeechVolume() * 1.2);
+            return clamp01(this.getSpeechVolume() * 1.0);
 
 
 

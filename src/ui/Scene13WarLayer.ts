@@ -18585,11 +18585,17 @@ export class Scene13WarLayer {
 
                 const keyStr = m.key.toLowerCase();
 
+                // 冲车/象/战车：重械无刀光，命中播 siege_impact
                 const isHeavyNonBlade = keyStr.includes('elephant') || keyStr.includes('ram') || keyStr.includes('wagon');
+                // 🔴 [2026-11-19 主人定] 全部攻城塔（含赫勒波利斯）近战砸墙，白刃战特效（刀光+火花）
+                const isMeleeSiegeTower = keyStr.includes('siege_tower') || keyStr === 'helepolis';
 
                 const isSiegeMachine = m.siegeW || minR > 0;
 
-                const isMeleeAttacking = !isHeavyNonBlade && !isSiegeMachine && (stats.rng <= 65 || m.st === 2 || close);
+                const inMeleeReach = stats.rng <= 65 || m.st === 2 || close;
+                const isMeleeAttacking = isMeleeSiegeTower
+                    ? inMeleeReach
+                    : (!isHeavyNonBlade && !isSiegeMachine && inMeleeReach);
 
                 // 🔴 [2026-08-24 主人：「战斗开始前 30 秒是攻城武器攻击，但是没有音效」]
 

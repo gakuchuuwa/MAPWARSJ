@@ -366,8 +366,10 @@ export const WAR_TYPES: Record<string, WarType> = {
     jian_swordman_unshielded: {name:"华夏双手步兵",cls:"melee",sz:1,hp:70,atk:11,meleeArmor:0,pierceArmor:2,rng:0,reload:2.0,spd: 38,dmgType:"melee",bonus:{21:2,15:4},armorTags:[1,19,29,31]},
     cavalier: {name:"骑士高级",cls:"cav",sz:1,hp:120,atk:12,meleeArmor:2,pierceArmor:2,rng:0,reload:1.8,spd: 54,dmgType:"melee",armorTags:[8,31]},
     flamethrower: { name: '华夏喷火车特殊',cls:"ranged",sz:1,aoe:true,hp:160,atk:4,meleeArmor:2,pierceArmor:2,rng:200,reload:0.25,spd: 24,dmgType:"melee",bonus:{11:4,13:10},armorTags:[20,31]},
-    helepolis: { name: '希腊破城塔特殊',cls:"ranged",sz:1,hp:350,atk:20,meleeArmor:-2,pierceArmor:100,rng:440,reload:5,spd:30,dmgType:"pierce",bonus:{16:50},armorTags:[20,17,31]},
-    siege_tower: { name: '攻城塔', cls: 'ranged', sz: 1, hp: 220, atk: 6, meleeArmor: -2, pierceArmor: 100, rng: 240, reload: 4.0, spd: 24, dmgType: 'pierce', bonus: { 11: 6 }, armorTags: [20, 17, 31] },
+    // 🔴 [2026-11-19 主人定] 赫勒波利斯亦改近战砸墙（全部攻城塔统一近战）
+    helepolis: { name: '希腊破城塔特殊', cls: 'melee', sz: 1, hp: 350, atk: 4, meleeArmor: -2, pierceArmor: 100, rng: 0, reload: 5.0, spd: 30, dmgType: 'melee', bonus: { 11: 200, 20: 65 }, armorTags: [17, 20, 31] },
+    // 🔴 [2026-11-19 主人定] 攻城塔＝近战攻城武器，贴城打墙（同冲车口径）；非 DE 运输塔/非远程射弩
+    siege_tower: { name: '攻城塔', cls: 'melee', sz: 1, hp: 220, atk: 3, meleeArmor: -2, pierceArmor: 100, rng: 0, reload: 5.0, spd: 24, dmgType: 'melee', bonus: { 11: 160, 20: 50 }, armorTags: [17, 20, 31] },
     halberdier: { name: '长戟兵', cls: 'melee', sz: 1, hp: 60, atk: 6, meleeArmor: 0, pierceArmor: 0, rng: 0, reload: 3.0, spd: 40, dmgType: 'melee', bonus: { 5: 28, 8: 32, 16: 17, 21: 1, 29: 1, 30: 26, 35: 7 }, armorTags: [27, 1, 31] },
     norse_warrior: { name: '维京北欧战士特殊', cls: 'melee', sz: 1, hp: 60, atk: 9, meleeArmor: 0, pierceArmor: 1, rng: 0, reload: 2.0, spd: 36, dmgType: 'melee', bonus: { 29: 6 }, armorTags: [1, 31] },
     sosso_guard: { name: '西非索索禁卫高级', cls: 'melee', sz: 1, hp: 95, atk: 15, meleeArmor: 1, pierceArmor: 2, rng: 0, reload: 2.0, spd: 42, dmgType: 'melee', bonus: { 21: 1, 29: 2 }, armorTags: [1, 19, 31, 36] },
@@ -400,7 +402,8 @@ export const WAR_TYPES: Record<string, WarType> = {
     antiquity_onager: { name: '古典中型投石车高级', cls: 'ranged', sz: 1, aoe: true, hp: 60, atk: 50, meleeArmor: 0, pierceArmor: 7, rng: 320, reload: 6.0, spd: 24, dmgType: 'melee', bonus: { 11: 45, 20: 12, 37: 50 }, armorTags: [20, 31] },
     antiquity_siege_onager: { name: '古典重型投石车高级', cls: 'ranged', sz: 1, aoe: true, hp: 70, atk: 75, meleeArmor: 0, pierceArmor: 8, rng: 320, reload: 6.0, spd: 24, dmgType: 'melee', bonus: { 11: 60, 20: 12, 37: 50 }, armorTags: [20, 31] },
     antiquity_siege_ram: { name: '古典重型攻城槌高级', cls: 'melee', sz: 1, hp: 270, atk: 4, meleeArmor: -1, pierceArmor: 195, rng: 0, reload: 5.0, spd: 24, dmgType: 'melee', bonus: { 11: 200, 20: 65 }, armorTags: [17, 20, 31] },
-    antiquity_siege_tower: { name: '古典攻城塔', cls: 'ranged', sz: 1, hp: 220, atk: 6, meleeArmor: -2, pierceArmor: 100, rng: 240, reload: 4.0, spd: 24, dmgType: 'pierce', bonus: { 11: 6 }, armorTags: [20, 17, 31] },
+    // 🔴 [2026-11-19 主人定] 古典攻城塔＝近战攻城武器，贴城打墙（同冲车口径）
+    antiquity_siege_tower: { name: '古典攻城塔', cls: 'melee', sz: 1, hp: 220, atk: 3, meleeArmor: -2, pierceArmor: 100, rng: 0, reload: 5.0, spd: 24, dmgType: 'melee', bonus: { 11: 160, 20: 50 }, armorTags: [17, 20, 31] },
     // ── 英雄单位（2026-09-06 补）──
     // 数值 = DE 本体 empires2_x2_p1.dat 实测抽取（血/攻/近防/远防/射程/装填/加成/护甲类）。
     // 只有一处按本表既有口径改写：射程不足 2 格的记 0（贴身白刃）。移速见文件头（DE speed × 40）。

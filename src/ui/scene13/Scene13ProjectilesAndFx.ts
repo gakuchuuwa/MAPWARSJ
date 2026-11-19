@@ -17,17 +17,14 @@ export const SHOOT_PHASE_BY_TYPE: Record<string, number> = {
     antiquity_onager: 0.5,
     antiquity_scorpion: 1.6,
     antiquity_siege_onager: 0.5,
-    antiquity_siege_tower: 3.73,
     antiquity_skirmisher: 3.38,
     bowman: 3.73,
     elite_antiquity_skirmisher: 3.38,
     elite_peltast: 3.73,
     flamethrower: 3.73,
     gastraphetes: 3.73,
-    helepolis: 3.73,
     laminated_bowman: 3.73,
     recurve_bowman: 3.73,
-    siege_tower: 3.73,
     tarantine_cavalry: 3.2,
     varangian_jarl: 3.2,
     elite_varangian_jarl: 3.2,
@@ -168,9 +165,7 @@ export const DEFAULT_SHOOT_PHASE = 4;
  *   不在表里的兵种（含象兵/战车等）**一律维持原值**，不动。
  */
 export const MUZZLE_LIFT_BY_TYPE: Record<string, number> = {
-    siege_tower: 110,
-    antiquity_siege_tower: 110,
-    helepolis: 138,
+    // siege_tower / antiquity_siege_tower / helepolis：2026-11-19 全部改近战砸墙，不再射弩
 };
 /** DE 抛射物缩放 = 士兵同款（UNIT_PX / 64）。DE 素材像素已反映真实比例（标枪 56px 是箭 28px 的 2 倍），统一缩放即可。 */
 export const PROJ_SCALE = UNIT_PX / 64;
@@ -219,9 +214,7 @@ export const PROJ_TYPE: Record<string, string> = {
     antiquity_siege_onager: 'PROJ_MANGONEL',
     antiquity_scorpion: 'PROJ_BOLT',
     antiquity_heavy_scorpion: 'PROJ_BOLT',
-    antiquity_siege_tower: 'PROJ_HELEPOLIS',   // DE: SIEGTWR → Projectile Helepolis → p_bolt（塔上弩机）
     flamethrower: 'PROJ_FIRE',         // 猛火油柜喷火：用火焰抛射物（30 帧火舌，非弹丸）
-    helepolis: 'PROJ_HELEPOLIS',           // 攻城塔射弩箭
     // 🔴 [2026-08-18 修·主人报「车的攻击效果还是射箭」] 胡斯战车是**火铳车**，不射箭：
     //    DE 里它有专属弹丸 `Projectile Hussite Wagon`(id 1733)，我们没登记 → 落回默认 PROJ_ARROW。
     //    改用火器弹丸 PROJ_SHOT。
@@ -245,8 +238,6 @@ export const PROJ_TYPE: Record<string, string> = {
     //   = **小标枪**，不是箭。此前没映射、落回 PROJ_ARROW。
     // 🔴 [2026-09-17 主人定] 先秦战车改配精锐连弩的武器：投射物由小掷矛换成弩矢，与 elite_chukonu 同一件
     war_chariot_ranged: 'PROJ_CROSSBOW',
-    // 攻城塔：DE `SIEGTWR` → `Projectile Helepolis` → p_bolt（塔上弩机，非弓手羽箭）
-    siege_tower: 'PROJ_HELEPOLIS',
     fire_archer: 'PROJ_ARROW_FIRE',
     elite_fire_archer: 'PROJ_ARROW_FIRE',
     rocket_cart: 'PROJ_ARROW_FIRE',
@@ -388,9 +379,6 @@ export const ACCURACY_BY_TYPE: Record<string, number> = {
     thracian_peltast: 95,
     traction_trebuchet: 30,
     flamethrower: 75,
-    helepolis: 100,
-    siege_tower: 100,
-    antiquity_siege_tower: 100,
     immortal_ranged: 70,
     elite_immortal_ranged: 80,
     grenadier: 100,
@@ -423,7 +411,7 @@ export function accuracyOf(key: string, wt: WarType): number {
     if (key === 'longbowman' || key === 'longbowman_elite' || key === 'pattiyoda_longbowman' || key === 'elite_pattiyoda_longbowman') return 70;
     // 弩（弩兵/劲弩/热那亚弩/连弩/腹弩/弩炮/弩炮战象/高丽战车/攻城塔）
     // 🔴 [2026-09-17 主人定] 先秦战车改用连弩武器 → 准确率随之归入弩档 85（原在下面掷矛档 90）
-    if (key.includes('crossbow') || key.includes('arbalest') || key.includes('ballista') || key.includes('scorpion') || key.includes('gastraphetes') || key.includes('chukonu') || key.includes('war_wagon') || key === 'siege_tower' || key === 'helepolis' || key === 'war_chariot_ranged') return 85;
+    if (key.includes('crossbow') || key.includes('arbalest') || key.includes('ballista') || key.includes('scorpion') || key.includes('gastraphetes') || key.includes('chukonu') || key.includes('war_wagon') || key === 'war_chariot_ranged') return 85;
     // 掷矛/标枪/投石（掷矛手/标枪骑兵/色雷斯标枪/格查勇士/投石兵/套索骑兵）
     if (key.includes('skirmisher') || key.includes('peltast') || key.includes('genitour') || key.includes('slinger') || key.includes('bolas') || key.includes('guecha')) return 90;
     // 骑射（cls=cav 且默认箭，DE 骑射手 50%，移动中射击）
