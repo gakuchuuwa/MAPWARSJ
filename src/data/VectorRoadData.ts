@@ -69517,29 +69517,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "特洛伊-羊河",
-                type: "road",
-                id: "road_city_teluoyi_city_yanghe_1794727270061",
-                startConnection: "city_teluoyi",
-                endConnection: "city_yanghe"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [26.2389, 39.9575],
-                    [26.318464, 40.009311],
-                    [26.388296, 40.072482],
-                    [26.398161, 40.084516],
-                    [26.417026, 40.131452],
-                    [26.429545, 40.139701],
-                    [26.515006, 40.145532],
-                    [26.6, 40.332],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "羊河-格拉尼库斯",
                 type: "road",
                 id: "road_city_yanghe_city_gelanikusi_1794727277601",
@@ -83181,27 +83158,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [27.18292236328125, 38.63189092902837],
                     [27.284545898437504, 38.655488159953],
                     [27.43, 38.61],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "克拉佐美奈-希俄斯",
-                type: "road",
-                id: "road_city_kelazuomeinai_city_chios_1794814671712",
-                startConnection: "city_kelazuomeinai",
-                endConnection: "city_chios"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [26.77, 38.36],
-                    [26.420608, 38.248686],
-                    [26.347503, 38.255984],
-                    [26.314158, 38.270287],
-                    [26.286834, 38.294806],
-                    [26.14, 38.37],
                 ]
             }
         },
