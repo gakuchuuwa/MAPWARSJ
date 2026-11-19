@@ -4966,39 +4966,21 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
+const MIN_ROTATION_BGM_SEC = 120;
+
 const AVAILABLE_BGM_FOLDERS = new Set<string>(
 
-
-
-
-
-
-
-    Object.keys(BGM_REGION_GAIN).filter((folder) => !PAUSED_BGM_FOLDERS.has(folder)),
-
-
-
-
-
-
+    Object.keys(BGM_REGION_GAIN).filter((folder) => {
+        if (PAUSED_BGM_FOLDERS.has(folder)) return false;
+        const dur = BGM_DURATIONS[folder];
+        return dur === undefined || dur >= MIN_ROTATION_BGM_SEC;
+    }),
 
 );
 
-
-
-
-
-
-
 const BGM_ROTATION_FOLDERS: readonly string[] = Object.freeze([...AVAILABLE_BGM_FOLDERS]);
 
-
-
-
-
-
-
-const GENERIC_BGM_FALLBACK = 'age_of_kings';
+const GENERIC_BGM_FALLBACK = 'fallen_army';
 
 
 
@@ -5215,27 +5197,26 @@ function resolveAvailableBgmFolder(folder: string): string {
 
 
 /**
- * 🔴 [2026-11-16 主人定「17 套通用文化曲池 + 全量覆盖」]
- * 游戏保留 67 个文化分支，音乐上按风格归并为 17 套通用曲池（每池 6–18 首，≥60 秒，0 跨池重复）；
- * 原有 188 首可用曲目（除 PAUSED_BGM_FOLDERS 暂停曲外）100% 全部合入对应池中，一首不漏。
+ * 🔴 [2026-11-16 主人定「17 套通用文化曲池 + 全量覆盖」；2026-11-19 主人令「移除 2 分钟（120 秒）以内短曲，不再使用」]
+ * 游戏保留 67 个文化分支，音乐上按风格归并为 17 套通用曲池（每池 5–12 首，≥120 秒，0 跨池重复）。
  */
-const POOL_CHINA: string[] = ['CENTRAL', 'NORTH', 'daming', 'litang', 'liuhan', 'shadow_assassin', 'de_WEI', 'wuzhou', 'zhaosong', 'de_BASHU', 'BASHU', 'bashu_a', 'NORTHEAST', 'xianqin', 'JIANGNAN', 'LINGNAN'];
-const POOL_HEXI_TIBET_WESTERN: string[] = ['de_KHITAN', 'HEXI', 'khitan_a', 'STEPPE', 'CC_DESERT_PLAINS', 'TIBET', 'tibet_b', 'CC_MYSTICAL_EAST', 'CC_DESERT_CARAVAN', 'WESTERN', 'western_a', 'western_b'];
-const POOL_JAPAN_KOREA: string[] = ['JAPAN', 'nobunaga', 'shogun_tsunami', 'shogun_shinobue', 'shogun_daimyo', 'KOREA', 'korea_a', 'CC_PREPARE_SWORDS', 'CC_ASIAN_ORIENTAL'];
-const POOL_STEPPE: string[] = ['xianbei_a', 'XIANBEI', 'xianbei_b', 'huns_a', 'huns_b', 'CC_THOR_VICTORY', 'de_CUMAN', 'cuman_a', 'CENTRAL_ASIA', 'de_CENTRAL_ASIA', 'central_asia_a'];
-const POOL_PERSIAN: string[] = ['de_PERSIAN', 'de_SASANIAN', 'sasanian_a', 'sasanian_b', 'CC_DARBUKA_CHASE', 'CC_ARABIAN_HYOSHI'];
-const POOL_WEST_ASIA: string[] = ['holy_land_battle', 'desert_war', 'ottoman_drums', 'turks_a', 'turks_b', 'berber_a', 'berber_b'];
-const POOL_GREECE: string[] = ['GREECE', 'fallen_army', 'de_ATHENIANS', 'athenians_a', 'athenians_b', 'CC_ROCKY_CLIFFS', 'de_SPARTANS', 'spartans_a', 'spartans_b', 'de_MACEDONIAN', 'macedonian_a', 'macedonian_b'];
-const POOL_ROMA_LATIN: string[] = ['de_ROMA', 'roma_b', 'CC_CALL_TO_WAR', 'CC_WAR_THEME', 'LATIN', 'ezios_family', 'latin_a', 'sicilians_a', 'sicilians_b'];
-const POOL_BYZANTINE_CAUCASUS: string[] = ['de_BYZANTINE', 'age_of_kings', 'byzantine_a', 'byzantine_b', 'CC_FINAL_BATTLE', 'de_ARMENIANS', 'armenians_a', 'georgians_a', 'georgians_b'];
-const POOL_IBERIA: string[] = ['de_SPANISH', 'spanish_a', 'spanish_b', 'CC_QAZI_BATTLE', 'CC_HOPE_BATTLE', 'de_PORTUGUESE', 'portuguese_a', 'portuguese_b'];
-const POOL_WEST_EUROPE: string[] = ['franks_a', 'franks_b', 'CC_MEDIEVAL_BATTLE', 'britons_b', 'burgundians_a', 'burgundians_b', 'drakkar_drums', 'germanic_a', 'CC_BATTLE_THEME', 'de_GOTHS', 'goths_a', 'goths_b', 'de_SAXONS', 'saxons_a', 'saxons_b', 'celts_a', 'celts_b', 'CC_GREYARMS_CELTIC'];
-const POOL_NORDIC: string[] = ['de_VIKINGS', 'viking_war_drums', 'vikings_a', 'CC_TO_BATTLE', 'furious_march', 'danes_a', 'danes_b', 'de_VARANGIANS', 'varangians_a', 'varangians_b', 'CC_FIRE_DRAGON'];
-const POOL_EAST_EUROPE: string[] = ['SLAVIC', 'slavic_a', 'CC_EYE_OF_STORM', 'poles_a', 'poles_b', 'bohemians_a', 'CC_KNIGHTS_CHALLENGE', 'de_LITHUANIANS', 'lithuanians_a', 'magyar_a', 'magyar_b', 'de_BULGARIANS', 'bulgarians_a', 'bulgarians_b', 'bulgarian_war', 'de_THRACIAN', 'gaida_echoes', 'thraco_dacian'];
-const POOL_INDIA: string[] = ['INDIA', 'india_a', 'CC_INDIAN_TENSE', 'CC_RELICS_OF_PAST', 'de_PURU', 'puru_b', 'bengalis_a', 'bengalis_b', 'gurjaras_a', 'de_MUGHAL', 'mughal_a', 'mughal_b'];
-const POOL_SEAS: string[] = ['pugan', 'burmese_a', 'CC_MILLION_ELEPHANTS', 'de_KHMER', 'khmer_a', 'khmer_b', 'de_MALAY', 'malay_b', 'CC_EPIC_JUNGLE', 'vietnamese_b'];
-const POOL_AFRICA: string[] = ['AFRICA', 'africa_a', 'CC_TRIBAL_DRUMS', 'CC_KRAKATOA_DRUMS', 'ethiopians_a', 'ethiopians_b'];
-const POOL_AMERICA: string[] = ['de_AMERICA', 'aztec_war_drums', 'mexica_ritual', 'eagle_warrior', 'mohicans', 'mayans_b', 'de_INCA', 'ANDE', 'inca_a', 'mapuche_a', 'mapuche_b', 'muisca_a', 'muisca_b', 'tupi_b'];
+const POOL_CHINA: string[] = ['CENTRAL', 'NORTH', 'daming', 'litang', 'liuhan', 'wuzhou', 'zhaosong', 'BASHU', 'bashu_a', 'JIANGNAN', 'LINGNAN'];
+const POOL_HEXI_TIBET_WESTERN: string[] = ['HEXI', 'khitan_a', 'STEPPE', 'CC_DESERT_PLAINS', 'TIBET', 'tibet_b', 'WESTERN', 'western_a', 'western_b'];
+const POOL_JAPAN_KOREA: string[] = ['JAPAN', 'nobunaga', 'shogun_shinobue', 'shogun_daimyo', 'KOREA', 'korea_a', 'CC_ASIAN_ORIENTAL'];
+const POOL_STEPPE: string[] = ['xianbei_a', 'XIANBEI', 'xianbei_b', 'huns_a', 'huns_b', 'CC_THOR_VICTORY', 'cuman_a', 'CENTRAL_ASIA', 'central_asia_a'];
+const POOL_PERSIAN: string[] = ['de_PERSIAN', 'sasanian_a', 'sasanian_b', 'CC_DARBUKA_CHASE', 'CC_ARABIAN_HYOSHI'];
+const POOL_WEST_ASIA: string[] = ['holy_land_battle', 'desert_war', 'ottoman_drums', 'turks_a', 'turks_b', 'berber_a'];
+const POOL_GREECE: string[] = ['GREECE', 'fallen_army', 'athenians_a', 'athenians_b', 'spartans_a', 'spartans_b', 'de_MACEDONIAN', 'macedonian_a', 'macedonian_b'];
+const POOL_ROMA_LATIN: string[] = ['roma_b', 'CC_WAR_THEME', 'LATIN', 'ezios_family', 'latin_a', 'sicilians_a', 'sicilians_b'];
+const POOL_BYZANTINE_CAUCASUS: string[] = ['byzantine_a', 'byzantine_b', 'CC_FINAL_BATTLE', 'armenians_a', 'georgians_a', 'georgians_b'];
+const POOL_IBERIA: string[] = ['spanish_a', 'spanish_b', 'CC_QAZI_BATTLE', 'portuguese_a', 'portuguese_b'];
+const POOL_WEST_EUROPE: string[] = ['franks_a', 'burgundians_a', 'burgundians_b', 'drakkar_drums', 'germanic_a', 'goths_a', 'goths_b', 'saxons_a', 'celts_b'];
+const POOL_NORDIC: string[] = ['viking_war_drums', 'vikings_a', 'furious_march', 'danes_a', 'danes_b', 'varangians_a', 'varangians_b', 'CC_FIRE_DRAGON'];
+const POOL_EAST_EUROPE: string[] = ['SLAVIC', 'slavic_a', 'poles_a', 'poles_b', 'bohemians_a', 'lithuanians_a', 'magyar_a', 'magyar_b', 'bulgarians_a', 'bulgarian_war', 'gaida_echoes', 'thraco_dacian'];
+const POOL_INDIA: string[] = ['INDIA', 'puru_b', 'bengalis_a', 'bengalis_b', 'gurjaras_a', 'mughal_a', 'mughal_b'];
+const POOL_SEAS: string[] = ['pugan', 'burmese_a', 'khmer_a', 'khmer_b', 'malay_b', 'CC_EPIC_JUNGLE', 'vietnamese_b'];
+const POOL_AFRICA: string[] = ['AFRICA', 'africa_a', 'CC_TRIBAL_DRUMS', 'ethiopians_a', 'ethiopians_b'];
+const POOL_AMERICA: string[] = ['aztec_war_drums', 'mexica_ritual', 'eagle_warrior', 'mohicans', 'ANDE', 'inca_a', 'mapuche_a', 'mapuche_b', 'muisca_a', 'muisca_b', 'tupi_b'];
 
 const BGM_POOL_SUBDIR: Record<string, string> = Object.fromEntries(
     ([
@@ -5439,8 +5420,6 @@ function resolveBranch(region: string | null | undefined): string | null {
 
 
 
-
-const MIN_ROTATION_BGM_SEC = 60;
 
 function isEligibleBgmFolder(folder: string): boolean {
     if (!AVAILABLE_BGM_FOLDERS.has(folder) || PAUSED_BGM_FOLDERS.has(folder)) return false;
