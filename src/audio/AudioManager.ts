@@ -3541,7 +3541,7 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    //    DE 主题曲统一 `de_{分支}`；4 定制分支 TIBET/WESTERN 复用已有曲、GREECE/XIANBEI 新下载。
+    //    DE 主题曲统一 `de_{分支}`；4 定制分支 TIBET/WESTERN 复用已有曲、GREECE/XIANBEI 新下载。
 
 
 
@@ -3572,21 +3572,21 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    de_BASHU: 1.012,  // -21.1 LUFS · DE 主题曲
+    de_BASHU: 1.012,  // -21.1 LUFS · DE 主题曲
 
 
 
 
 
 
-    de_BULGARIANS: 1.122,  // -22.0 LUFS · DE 主题曲
+    de_BULGARIANS: 1.122,  // -22.0 LUFS · DE 主题曲
 
 
 
 
 
 
-    de_BYZANTINE: 1.135,  // -22.1 LUFS · DE 主题曲
+    de_BYZANTINE: 1.135,  // -22.1 LUFS · DE 主题曲
 
 
 
@@ -3601,21 +3601,21 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    de_CUMAN: 1.122,  // -22.0 LUFS · DE 主题曲
+    de_CUMAN: 1.122,  // -22.0 LUFS · DE 主题曲
 
 
 
 
 
 
-    de_GOTHS: 1.175,  // -22.4 LUFS · DE 主题曲
+    de_GOTHS: 1.175,  // -22.4 LUFS · DE 主题曲
 
 
 
 
 
 
-    de_INCA: 1.135,  // -22.1 LUFS · DE 主题曲
+    de_INCA: 1.135,  // -22.1 LUFS · DE 主题曲
 
 
 
@@ -3630,7 +3630,7 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    de_KHMER: 1.148,  // -22.2 LUFS · DE 主题曲
+    de_KHMER: 1.148,  // -22.2 LUFS · DE 主题曲
 
 
 
@@ -3645,28 +3645,28 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    de_MACEDONIAN: 0.442,  // -13.9 LUFS · DE 主题曲
+    de_MACEDONIAN: 0.442,  // -13.9 LUFS · DE 主题曲
 
 
 
 
 
 
-    de_MALAY: 1.135,  // -22.1 LUFS · DE 主题曲
+    de_MALAY: 1.135,  // -22.1 LUFS · DE 主题曲
 
 
 
 
 
 
-    de_MUGHAL: 1.122,  // -22.0 LUFS · DE 主题曲
+    de_MUGHAL: 1.122,  // -22.0 LUFS · DE 主题曲
 
 
 
 
 
 
-    de_PERSIAN: 0.668,  // -17.5 LUFS · DE 主题曲
+    de_PERSIAN: 0.668,  // -17.5 LUFS · DE 主题曲
 
 
 
@@ -3705,7 +3705,7 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    de_SAXONS: 0.363,  // -12.2 LUFS · DE 主题曲
+    de_SAXONS: 0.363,  // -12.2 LUFS · DE 主题曲
 
 
 
@@ -3728,14 +3728,14 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    de_THRACIAN: 0.543,  // -15.7 LUFS · DE 主题曲
+    de_THRACIAN: 0.543,  // -15.7 LUFS · DE 主题曲
 
 
 
 
 
 
-    de_VARANGIANS: 0.407,  // -13.2 LUFS · DE 主题曲
+    de_VARANGIANS: 0.407,  // -13.2 LUFS · DE 主题曲
 
 
 
@@ -11221,7 +11221,10 @@ export class AudioManager {
         const branch = resolveBranch(cultureRegion);
         this.currentBgmPool = branchPool(branch);
         if (this.tacticalBgmPool.length > 0) return;
-        this.bgmShuffleQueue = []; // 池变了，下次接力按新池重新洗牌
+        // 仅曲池真变才清洗牌袋；同池换将保留未抽完的洗牌顺序
+        if (!this.sameBgmPool(prevPool, this.currentBgmPool)) {
+            this.bgmShuffleQueue = [];
+        }
 
         // F3 手动选了曲 → 曲池照记（选回自动时生效），歌不换
         if (this.manualBgmFolder) {
@@ -11248,6 +11251,8 @@ export class AudioManager {
             return;
         }
 
+        // 已有歌在播 → 不预取下一首（避免白占 recent 历史）；停播时才按洗牌袋补播
+        if (this.isBgmPlaying()) return;
         this.applyCameraFolder(this.nextRotationFolder(this.currentBgmFolder));
 
 
@@ -11518,10 +11523,14 @@ export class AudioManager {
 
 
 
+        const prevActive = this.tacticalBgmPool.length > 0 ? this.tacticalBgmPool : this.currentBgmPool;
         const branch = resolveBranch(cultureRegion);
         const pool = branchPool(branch);
         this.tacticalBgmPool = pool;
-        this.bgmShuffleQueue = [];
+        // 仅曲池真变才清洗牌袋（同文化进出战术不打断洗牌顺序）
+        if (!this.sameBgmPool(prevActive, pool)) {
+            this.bgmShuffleQueue = [];
+        }
 
 
 
@@ -11593,15 +11602,12 @@ export class AudioManager {
 
 
 
+        const prevTactical = this.tacticalBgmPool;
         this.tacticalBgmPool = [];
-
-
-
-
-
-
-
-        this.bgmShuffleQueue = [];
+        // 退出后战略曲池与战术池相同 → 保留洗牌袋；否则重洗
+        if (this.currentBgmPool.length === 0 || !this.sameBgmPool(prevTactical, this.currentBgmPool)) {
+            this.bgmShuffleQueue = [];
+        }
 
 
 
@@ -12594,20 +12600,58 @@ export class AudioManager {
 
 
 
+    /** 两曲池是否同成员（顺序无关）；用于判断要不要清洗牌袋 */
+    private sameBgmPool(a: readonly string[], b: readonly string[]): boolean {
+        if (a === b) return true;
+        if (a.length !== b.length) return false;
+        if (a.length === 0) return true;
+        const set = new Set(a);
+        for (const x of b) {
+            if (!set.has(x)) return false;
+        }
+        return true;
+    }
+
+    /** 当前轮播所用曲池的完整大小（非洗牌袋剩余数） */
+    private rotationPoolSize(): number {
+        if (this.tacticalBgmPool.length > 0) return this.tacticalBgmPool.length;
+        if (this.currentBgmPool.length > 0) return this.currentBgmPool.length;
+        if (isScriptPeriod()) return SCRIPT_WESTERN_BGM_FOLDERS.length;
+        return BGM_ROTATION_FOLDERS.length;
+    }
+
     /**
      * 洗牌袋取下一首 BGM folder：
-     * - 只按当前文化专属曲池 `BGM_POOL_MAP` 洗牌轮播（各池已融合至 ≥4 首），避开最近 5 首历史。
+     * - 按当前文化专属曲池洗牌轮播；
+     * - 防重窗口按池大小自适应：最多避开 min(5, 池大小-1) 首最近历史；
+     * - 池 ≥2 时保底绝不连播刚播完的那首。
      */
     private nextRotationFolder(exclude: string): string {
         if (this.bgmShuffleQueue.length === 0) {
             this.bgmShuffleQueue = this.shuffledBgmFolders();
         }
+        const poolSize = this.rotationPoolSize();
+        const avoidN = Math.max(0, Math.min(5, poolSize - 1));
+        const avoidRecent = new Set(this.recentBgmFolders.slice(-avoidN));
+
         let next = this.bgmShuffleQueue.shift()!;
         let guard = this.bgmShuffleQueue.length;
-        while ((next === exclude || this.recentBgmFolders.includes(next)) && guard > 0) {
+        while ((next === exclude || avoidRecent.has(next)) && guard > 0) {
             this.bgmShuffleQueue.push(next);
             next = this.bgmShuffleQueue.shift()!;
             guard--;
+        }
+        // 保底：池里至少还有别的歌时，绝不连播刚播完的那首
+        if (next === exclude && poolSize > 1) {
+            for (let i = 0; i < this.bgmShuffleQueue.length; i++) {
+                const cand = this.bgmShuffleQueue.shift()!;
+                if (cand !== exclude) {
+                    this.bgmShuffleQueue.push(next);
+                    next = cand;
+                    break;
+                }
+                this.bgmShuffleQueue.push(cand);
+            }
         }
         this.recordRecentBgm(next);
         return next;
