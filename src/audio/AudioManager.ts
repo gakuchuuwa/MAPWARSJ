@@ -4984,6 +4984,9 @@ const GENERIC_BGM_FALLBACK = AVAILABLE_BGM_FOLDERS.has('fallen_army')
     ? 'fallen_army'
     : (BGM_ROTATION_FOLDERS[0] ?? 'fallen_army');
 
+/** 开局优先播放的主题曲（public/bgm/age_of_kings_bgm.aud） */
+const OPENING_BGM_FOLDER = 'age_of_kings';
+
 
 
 
@@ -5833,6 +5836,9 @@ export class AudioManager {
 
 
     private currentBgmSrc: string = '';
+
+    /** 开局尚未播过主题曲标记：首次解锁/开播时优先播 OPENING_BGM_FOLDER */
+    private openingBgmPending: boolean = true;
 
 
 
@@ -7314,6 +7320,7 @@ export class AudioManager {
 
 
         if (!req) {
+            if (!this.isBgmPlaying() && this.tryPlayOpeningBgm()) return;
             if (this.tacticalBgmPool.length > 0 && !this.isBgmPlaying()) {
                 this.playBgmFolder(this.nextRotationFolder(this.currentBgmFolder));
             }
@@ -11193,6 +11200,9 @@ export class AudioManager {
             return;
         }
 
+        // 开局优先播放主题曲（age_of_kings_bgm.aud），播完后由 ended 自动切入当前势力曲池
+        if (this.tryPlayOpeningBgm() || this.isOpeningBgmActive()) return;
+
         // 玩家离开势力（由文化曲池切回无势力全局随机）：立即换一首其他文化的曲子，避免耳朵一直听旧势力的曲子
         if (prevPool.length > 0 && this.currentBgmPool.length === 0) {
             let nextFolder = this.nextRotationFolder(this.currentBgmFolder);
@@ -11500,6 +11510,8 @@ export class AudioManager {
 
 
         if (!this.settings.enabled || !this.unlocked || this.manualBgmFolder) return;
+
+        if (this.tryPlayOpeningBgm() || this.isOpeningBgmActive()) return;
 
 
 
@@ -12031,6 +12043,27 @@ export class AudioManager {
 
 
 
+
+    /** 开局首播优先播放 age_of_kings_bgm.aud；已播过或文件缺失时返回 false */
+    private tryPlayOpeningBgm(): boolean {
+        if (!this.openingBgmPending) return false;
+        this.openingBgmPending = false;
+        if (!AVAILABLE_BGM_FOLDERS.has(OPENING_BGM_FOLDER) || this.failedBgmFolders.has(OPENING_BGM_FOLDER)) {
+            return false;
+        }
+        this.recordRecentBgm(OPENING_BGM_FOLDER);
+        this.playBgmFolder(OPENING_BGM_FOLDER);
+        return true;
+    }
+
+    /** 开局主题曲正在加载或播放中时返回 true，避免开局紧随其后的势力同步立刻将其掐断 */
+    private isOpeningBgmActive(): boolean {
+        return (
+            this.currentBgmFolder === OPENING_BGM_FOLDER &&
+            this.currentBgmSrc !== '' &&
+            (!this.bgmAudio || !this.bgmAudio.paused)
+        );
+    }
 
     /** 播放某文化区/势力夹 BGM；单曲不循环，放完在全部有效曲目中洗牌轮播。
 
@@ -13681,7 +13714,7 @@ export class AudioManager {
 
 
 
-            // 战术六计释放音效：响度高于陆战接触底噪（land_contact），避免被战场厮杀背景声掩盖
+            // 战术六计释放音效：响度略高于播报与陆战接触底噪（默认主音量 0.5 时 0.60），随主音量比例缩放
 
 
 
@@ -13689,7 +13722,7 @@ export class AudioManager {
 
 
 
-            return clamp01(Math.max(0.85, this.getSpeechVolume() * 1.5));
+            return clamp01(this.getSpeechVolume() * 1.2);
 
 
 

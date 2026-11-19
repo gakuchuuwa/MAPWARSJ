@@ -405,6 +405,13 @@ export default defineConfig({
                 const srcMap: Record<string, string> = {};
                 if (fs.existsSync(root)) {
                     for (const ent of fs.readdirSync(root, { withFileTypes: true })) {
+                        if (ent.isFile() && ent.name.toLowerCase().endsWith('.aud')) {
+                            const key = /_bgm\.aud$/i.test(ent.name)
+                                ? ent.name.replace(/_bgm\.aud$/i, '')
+                                : ent.name.replace(/\.aud$/i, '');
+                            srcMap[key] = `/bgm/${ent.name}`;
+                            continue;
+                        }
                         if (!ent.isDirectory() || ent.name.startsWith('_')) continue;
                         const subdir = ent.name;
                         const dirPath = path.join(root, subdir);

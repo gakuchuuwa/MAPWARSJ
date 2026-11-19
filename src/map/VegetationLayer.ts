@@ -647,6 +647,8 @@ const RESAMPLE_CHUNK_PX = TREE_GRID_STEP * 4;
 //    期间整层 3000+ 棵树每秒重画 30 次、每次约 10ms（Edge 欧洲林区 30 秒内 248 次重画里 159 次来自这里）。
 //    每帧算出的透明度不变，只是刷新密度减半：5 秒淡变每步约 2% 透明度。嫌不顺改回 33 即可（画面由主人判）。
 const BLEND_PAINT_MIN_INTERVAL_MS = 66;
+/** 镜头停稳多久后才允许换季渐变重画（ms）。移动中暂停淡化，避免跟拍时整层 paint 抢帧。 */
+const BLEND_PAINT_SETTLE_MS = 200;
 /** 单次重建最多保留的树数（兼顾密林连冠咬合与大视口 60FPS 拖动流畅度） */
 const MAX_TREES_PER_RENDER = 5000;
 /** 采样格缓存上限（格数）：一屏 2560×1440 约 3000~6000 格，留几屏余量 */
@@ -730,6 +732,8 @@ export class VegetationLayer {
     private readonly onZoomChanged = () => { this.lastRenderKey = ''; this.paint(); this.scheduleRender(0); };
     private readonly onResize = () => { this.resize(); this.lastRenderKey = ''; this.scheduleRender(); };
     private readonly onCanvasFollow = () => {
+        // 🔴 [2026-11-19] 记录最近一次镜头移动；换季渐变只在停稳后重画（见 rafLoop）。
+        this.lastCameraMoveAt = performance.now();
         // 平移期间画布已在 mapPane 内随 GPU translate3d 与底图严丝合缝同步移动；
         // 仅当累计平移超出安全余量或缩放改变时才重锚定重绘，避免每帧 60FPS 重采样导致竹林/树木闪烁。
         const panePos = this.getMapPanePos();
@@ -821,8 +825,9 @@ export class VegetationLayer {
     /**
      * 季节渐变驱动：
      * - 低频轮询（200ms）检测换季与进入渐变窗口；
-     * - 一旦进入渐变期，无缝唤醒 requestAnimationFrame 进行 60 FPS 极度丝滑重绘；
-     * - 渐变结束或非过渡期自动平稳休眠，零多余性能开销。
+     * - 渐变期用 rAF 按 BLEND_PAINT_MIN_INTERVAL_MS 重画；
+     * - 🔴 [2026-11-19] 镜头移动中不重画换季淡化，停稳 BLEND_PAINT_SETTLE_MS 后再淡；
+     * - 渐变结束或非过渡期自动休眠。
      */
     private startSeasonBlendWatch(): void {
         if (this.seasonTimer !== null || this.rafId !== null) return;
@@ -846,9 +851,13 @@ export class VegetationLayer {
             }
             const blend = seasonBlend();
             if (blend > 0) {
-                // 5 秒渐变不需要 60fps 整层重画：≈30fps 足够平滑，paint 次数减半
                 const now = performance.now();
-                if (now - lastBlendPaintAt >= BLEND_PAINT_MIN_INTERVAL_MS) {
+                const cameraSettled = now - this.lastCameraMoveAt >= BLEND_PAINT_SETTLE_MS;
+                // 移动中暂停换季整层重画；停稳后按间隔补画当前淡化进度
+                if (
+                    cameraSettled
+                    && now - lastBlendPaintAt >= BLEND_PAINT_MIN_INTERVAL_MS
+                ) {
                     lastBlendPaintAt = now;
                     // 视野里没有一棵树这次换季会换样（如全是常绿针叶林）→ 渐变画出来与上一帧逐像素相同，不必重画
                     if (this.treesHaveSeasonalChange()) this.paint();
@@ -880,6 +889,8 @@ export class VegetationLayer {
     private rafId: number | null = null;
     private sampledGameSeason = -1;
     private paintDeferred = false;
+    /** 最近一次镜头 move 的时刻；换季渐变据此判断是否已停稳 */
+    private lastCameraMoveAt = 0;
 
     private isCoveredByTactical(): boolean {
         return (
