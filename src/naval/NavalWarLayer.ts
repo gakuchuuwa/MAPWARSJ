@@ -1955,11 +1955,11 @@ export class NavalWarLayer {
             if (raw && raw.complete && raw.naturalWidth > 0) {
                 const img = (SpriteTinter.getTintedSprite(raw, s.factionId) ?? raw) as CanvasImageSource;
                 const dyn = set.dyn?.[anim] ?? set.dyn?.IDLE;
-                // 战船是 16 向素材：帧框键就是 16 向下标（同 LegionPhalanxDrawer.metaDirFor(…, true)）
-                const meta = dyn?.dirs ? dyn.dirs[String(p.dir)] : undefined;
+                // 战船是 16 向素材：帧框键就是 16 向下标；通用沉船动画（SHIP_SINK_*）为单向，兜底取 '0'
+                const meta = dyn?.dirs ? (dyn.dirs[String(p.dir)] ?? dyn.dirs['0']) : undefined;
                 const frames = dyn?.frames ?? Math.max(1, Math.round(raw.naturalWidth / raw.naturalHeight));
                 let fi: number;
-                if (useDeath) fi = Math.min(frames - 1, Math.floor(sinkT / 0.15));
+                if (useDeath) fi = Math.min(frames - 1, Math.floor(sinkT / (frames <= 12 ? 0.25 : 0.15)));
                 else fi = Math.floor((this.wallT + s.id * 0.13) * frames / 1.5) % frames;
                 ctx.save();
                 ctx.globalAlpha = useDeath ? Math.min(1, alpha + 0.4) : alpha;

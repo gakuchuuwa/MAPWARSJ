@@ -8848,9 +8848,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 10
         },
         "/assets/ATHENIANS/bfe2_cleon.png": {
-            "scale": 1.14,
+            "scale": 1.16,
             "offsetX": -14,
-            "offsetY": 28
+            "offsetY": 29
         },
         "/assets/SAXONS/wende_heinrich_loewe.png": {
             "scale": 0.96,
@@ -11383,7 +11383,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 31
         },
         "/assets/GREECE/boootiya_pagondas.png": {
-            "scale": 1.1,
+            "scale": 1.14,
             "offsetX": 3,
             "offsetY": 0
         },
@@ -11941,6 +11941,61 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.06,
             "offsetX": 8,
             "offsetY": -5
+        },
+        "/assets/GREECE/plataea_eupompides.png": {
+            "scale": 1.18,
+            "offsetX": 0,
+            "offsetY": -15
+        },
+        "/assets/SPARTANS/lagoniya_eurylochus.png": {
+            "scale": 0.94,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/ATHENIANS/xila_demosthenes.png": {
+            "scale": 1.16,
+            "offsetX": 22,
+            "offsetY": 5
+        },
+        "/assets/SPARTANS/lagoniya_epitadas.png": {
+            "scale": 1.16,
+            "offsetX": 0,
+            "offsetY": 13
+        },
+        "/assets/ATHENIANS/xila_hippocrates.png": {
+            "scale": 1.08,
+            "offsetX": 0,
+            "offsetY": -2
+        },
+        "/assets/SPARTANS/lagoniya_scione_shouling.png": {
+            "scale": 1.02,
+            "offsetX": 6,
+            "offsetY": 0
+        },
+        "/assets/GREECE/epidaurus_shouling.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -17
+        },
+        "/assets/GREECE/argos_thrasyllus.png": {
+            "scale": 1.26,
+            "offsetX": 0,
+            "offsetY": -20
+        },
+        "/assets/GREECE/melos_shouling.png": {
+            "scale": 1.22,
+            "offsetX": 0,
+            "offsetY": -32
+        },
+        "/assets/ATHENIANS/xila_cleomedes.png": {
+            "scale": 1.3,
+            "offsetX": 0,
+            "offsetY": -1
+        },
+        "/assets/SICILIANS/syracuse_hermocrates.png": {
+            "scale": 0.9,
+            "offsetX": 0,
+            "offsetY": -31
         }
     },
     "folderGuides": {

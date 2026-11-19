@@ -969,7 +969,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/BIREME/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/BIREME/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/BIREME/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_MEDIUM/move_0.png'],
         },
         'DEMO_RAFT': {
             // 内陆渡河木筏（DE 素材无 death 动作）
@@ -977,7 +977,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/DEMO_RAFT/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/DEMO_RAFT/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/DEMO_RAFT/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_SMALL/move_0.png'],
         },
         'DREKI': {
             // 【龙船 Dreki】DE 英雄船（HLNGS）。完整 16 向（/SUCAI/DREKI/，dirs16 meta），2026-10-05 主人令登记。
@@ -1025,7 +1025,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/FIRE_GALLEY/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/FIRE_GALLEY/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/FIRE_GALLEY/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_MEDIUM/move_0.png'],
         },
         'GALLEON': {
             // 威尼斯/热那亚大帆船（DE 素材无 death 动作）
@@ -1033,7 +1033,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/GALLEON/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/GALLEON/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/GALLEON/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_LARGE/move_0.png'],
         },
         'GALLEY': {
             // 金人水军小型战船（东北）（DE 素材无 death 动作）
@@ -1041,7 +1041,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/GALLEY/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/GALLEY/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/GALLEY/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_SMALL/move_0.png'],
         },
         'HEAVY_INCENDIARY_SHIP': {
             // 伊洛瓦底江重型内河战船（DE 素材无 death 动作）
@@ -1049,7 +1049,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/HEAVY_INCENDIARY_SHIP/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/HEAVY_INCENDIARY_SHIP/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/HEAVY_INCENDIARY_SHIP/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_MEDIUM/move_0.png'],
         },
         'HEAVY_LEMBOS': {
             // 哥特/汪达尔重型伦博斯（DE 素材无 death 动作）
@@ -1065,7 +1065,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/HULK/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/HULK/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/HULK/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_SMALL/move_0.png'],
         },
         'INCENDIARY_SHIP': {
             // 火攻艨艟（DE 素材无 death 动作）
@@ -1073,7 +1073,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/INCENDIARY_SHIP/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/INCENDIARY_SHIP/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/INCENDIARY_SHIP/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_MEDIUM/move_0.png'],
         },
         'LEMBOS': {
             // 黑海-多瑙河轻型伦博斯（DE 素材无 death 动作）
@@ -1081,7 +1081,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/LEMBOS/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/LEMBOS/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/LEMBOS/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_SMALL/move_0.png'],
         },
         'LONGBOAT': {
             // 维京龙首长船
@@ -1097,7 +1097,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/MONOREME/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/MONOREME/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/MONOREME/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_SMALL/move_0.png'],
         },
         'WAR_GALLEY': {
             // 地中海桨帆战船（DE 素材无 death 动作）
@@ -1105,7 +1105,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/WAR_GALLEY/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/WAR_GALLEY/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/WAR_GALLEY/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_MEDIUM/move_0.png'],
         },
         'WAR_HULK': {
             // 英王柯克战船（不列颠）（DE 素材无 death 动作）
@@ -1113,7 +1113,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/WAR_HULK/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/WAR_HULK/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/WAR_HULK/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_MEDIUM/move_0.png'],
         },
         'WAR_LEMBOS': {
             // 马其顿伦博斯突击舰（DE 素材无 death 动作）
@@ -1121,7 +1121,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/WAR_LEMBOS/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/WAR_LEMBOS/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/WAR_LEMBOS/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_SMALL/move_0.png'],
         },
         'LOU_CHUAN': {
             // 中国古代大型楼船（中华各区）
@@ -1161,7 +1161,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/TRIREME/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/TRIREME/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/TRIREME/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_MEDIUM/move_0.png'],
         },
         'HERO_THEMISTOCLES': {
             // 英雄·地米斯托克利（**旗舰**）：🔴 [2026-10-02 主人令「给马其顿军团套上」]
@@ -1181,7 +1181,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/HERO_ARTEMISIA/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/HERO_ARTEMISIA/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/HERO_ARTEMISIA/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_MEDIUM/move_0.png'],
         },
         'HERO_DIONYSUS': {
             // 英雄·狄奥尼索斯（旗舰）：福凯亚人狄奥尼索斯的旗舰（拉德海战，爱奥尼亚希腊一方）。完整 16 向（/SUCAI/HERO_DIONYSUS/，dirs16 meta），2026-10-05 主人令登记为舰队模型，供军团 shipId 使用。
@@ -1269,7 +1269,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/CARRACK/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/CARRACK/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/CARRACK/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_MEDIUM/move_0.png'],
         },
         'FIRE_SHIP': {
             // 重型突击喷火船（中东/阿拉伯/波斯/北非）
@@ -1277,7 +1277,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/FIRE_SHIP/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/FIRE_SHIP/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/FIRE_SHIP/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_MEDIUM/move_0.png'],
         },
         'CANOE': {
             // 美洲原住民武装独木战舟（美洲）
@@ -1333,7 +1333,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/FAST_FIRE_SHIP/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/FAST_FIRE_SHIP/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/FAST_FIRE_SHIP/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_MEDIUM/move_0.png'],
         },
         // ────────────────────────────────────────────────────────────────
         // 🔴 [2026-09-18 主人「全面修复」] 以下 13 种船原先**漏登记**在本表里。
@@ -1357,7 +1357,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/ANT_ELITE_GALLEY/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/ANT_ELITE_GALLEY/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/ANT_ELITE_GALLEY/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_LARGE/move_0.png'],
         },
         'CANNON_GALLEON': {
             // 炮舰（加农炮舰，DE 本体唯一有炮口焰素材的战船）（DE 素材无 death 动作）
@@ -1365,7 +1365,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/CANNON_GALLEON/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/CANNON_GALLEON/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/CANNON_GALLEON/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_MEDIUM/move_0.png'],
         },
         'ELITE_CANNON_GALLEON': {
             // 炮舰高级（精锐加农炮舰）（DE 素材无 death 动作）
@@ -1373,7 +1373,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/ELITE_CANNON_GALLEON/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/ELITE_CANNON_GALLEON/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/ELITE_CANNON_GALLEON/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_MEDIUM/move_0.png'],
         },
         'DEMO_SHIP': {
             // 爆破舰（自爆火船）（DE 素材无 death 动作）
@@ -1389,7 +1389,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/HEAVY_DEMO_SHIP/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/HEAVY_DEMO_SHIP/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/HEAVY_DEMO_SHIP/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_MEDIUM/move_0.png'],
         },
         'ELITE_TURTLE_SHIP': {
             // 龟船高级（朝鲜龟甲船精锐档）
@@ -1413,7 +1413,7 @@ export const SPRITE_PATHS = {
             ATTACK: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/ONAGER_SHIP/attack_${d}.png`),
             IDLE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/ONAGER_SHIP/idle_${d}.png`),
             DAMAGE: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map(d => `/SUCAI/ONAGER_SHIP/idle_${d}.png`),
-            DEATH: [],
+            DEATH: ['/SUCAI/SHIP_SINK_LARGE/move_0.png'],
         },
         'ELITE_LEMBOS': {
             // 希腊旗舰伦博斯重装（亚得里亚-伊利里亚精锐快船）（DE 素材无 death 动作）

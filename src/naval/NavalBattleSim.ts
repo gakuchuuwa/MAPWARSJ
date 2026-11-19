@@ -73,7 +73,7 @@ const ROUT_END_DELAY = 22;
  * 🔴 [2026-11-16 主人令「海战六计效果与陆战一致」] 下列数值逐条照搬陆战 Scene13WarLayer 的六计常量，只把对象从士兵换成船：
  *   攻（振己威）10 秒：伤害 / 攻速 / 移速各 ×1.2
  *   胜（固己防）10 秒无敌，持续回血：本方开战船力 10% 摊到在场船上（每船至少 15%、至多 150%），10 秒内回完；解除本方混乱
- *   敌（伏兵袭）补开战船力 10% 的伏兵船，从敌阵斜后方驶入（挑本舰队最快的船型）
+ *   敌（伏兵袭）补开战船力 10% 的伏兵船，从敌阵斜后方驶入（挑本舰队 HP 最高的主力重舰）
  *   混（乱敌阵）敌方 10 秒：不出手、不接舷、乱驶（航速 ×1.1）、受伤 ×2.5、持续掉血（10 秒共掉开战船力 10%，掉血本身不致死）；并解除敌方攻、胜
  *   并（夺敌兵）敌方开战船力 10% 当场倒戈换旗（整艘船倒戈，倒戈后无敌 3 秒）；凑不满一艘的零头从敌船身上转到本方船上
  *   败（减敌兵）直接歼灭敌方开战船力 10%，随机挑一排集中打，不够再打下一排，旗舰排最后
@@ -873,13 +873,13 @@ export class NavalBattleSim {
         s.boardingWith = null;
     }
 
-    /** 【敌】伏兵船：补 quota 船力，从敌阵斜后方驶入，挑本舰队最快的船型 */
+    /** 【敌】伏兵船：补 quota 船力，从敌阵斜后方驶入，挑本舰队 HP 最高的主力重舰（不复制唯一旗舰模） */
     private spawnAmbush(side: NavalSide, quota: number): number[] {
         const opp: NavalSide = side === 'attacker' ? 'defender' : 'attacker';
         const fleet = this.fleets[side];
-        const keys = [fleet.rowShipKeys?.front, fleet.rowShipKeys?.main, fleet.rowShipKeys?.back, fleet.shipKey]
+        const keys = [fleet.rowShipKeys?.main, fleet.rowShipKeys?.front, fleet.rowShipKeys?.back, fleet.shipKey]
             .filter((k): k is string => !!k);
-        const key = keys.reduce((a, b) => (getNavalDeStats(b).speed > getNavalDeStats(a).speed ? b : a), keys[0]);
+        const key = keys.reduce((a, b) => (getNavalDeStats(b).hp > getNavalDeStats(a).hp ? b : a), keys[0]);
         const fullHp = getNavalDeStats(key).hp * 1.15 * this.mult[side].hp * this.techMulOf(side, key).hp;
         const k = Math.max(1, Math.min(4, Math.ceil(quota / Math.max(1, fullHp))));
         const scale = Math.min(1, quota / k / Math.max(1, fullHp));

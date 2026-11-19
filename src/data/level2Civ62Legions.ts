@@ -4651,7 +4651,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         slots: [
             { type: 'ekdromos', count: 3 },
             { type: 'elite_hoplite', count: 4 },
-            { type: 'cretan_archer', count: 2 },
+            { type: 'gastraphetes', count: 2 },
         ],
     },
     // ── 爱奥尼亚 · 帝国时代 · 帝国时代爱琴要塞军团　（本次新建）────────────────

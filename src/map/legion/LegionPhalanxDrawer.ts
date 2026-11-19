@@ -660,7 +660,7 @@ export class LegionPhalanxDrawer {
     ): { fw: number; fh: number; hx: number; hy: number } | undefined {
         if (!dynEntry?.dirs) return undefined;
         const idx = dynEntry.dirs16 ? (is16 ? direction : direction * 2) : direction;
-        return dynEntry.dirs[String(idx)];
+        return dynEntry.dirs[String(idx)] ?? (Object.keys(dynEntry.dirs).length === 1 ? dynEntry.dirs['0'] : undefined);
     }
 
     // [RTS INTERFACE] Expose assets for RTS renderer
@@ -836,7 +836,19 @@ export class LegionPhalanxDrawer {
                 const _dir = _firstUrl.substring(0, _firstUrl.lastIndexOf('/') + 1);
                 const dyn = await LegionPhalanxDrawer.loadDynMeta(_dir);
                 if (dyn) {
-                    (cacheEntry as any).dyn = dyn;
+                    const mergedDyn: Record<string, any> = { ...dyn };
+                    // 若 DEATH 借用了外部目录的通用沉船动画（如 /SUCAI/SHIP_SINK_MEDIUM/move_0.png），独立读取该目录 _meta.json 挂到 dyn.DEATH
+                    const _deathUrl = config.DEATH?.[0] as string | undefined;
+                    if (typeof _deathUrl === 'string' && _deathUrl.includes('/SUCAI/')) {
+                        const _deathDir = _deathUrl.substring(0, _deathUrl.lastIndexOf('/') + 1);
+                        if (_deathDir !== _dir) {
+                            const deathDyn = await LegionPhalanxDrawer.loadDynMeta(_deathDir);
+                            const actionPrefix = _deathUrl.substring(_deathUrl.lastIndexOf('/') + 1).split('_')[0].toUpperCase();
+                            const borrowed = deathDyn?.[actionPrefix] ?? deathDyn?.DEATH ?? deathDyn?.MOVE ?? deathDyn?.IDLE;
+                            if (borrowed) mergedDyn.DEATH = borrowed;
+                        }
+                    }
+                    (cacheEntry as any).dyn = mergedDyn;
                     LegionPhalanxDrawer.aliasBorrowedCombatActionDyn(config, cacheEntry);
                 }
             }

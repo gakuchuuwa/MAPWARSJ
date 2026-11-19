@@ -939,6 +939,7 @@ function drawPanic(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number,
     if (badge) {
         ctx.save();
         ctx.translate(x, y - 30 * scale);
+        ctx.scale(1, 0.75);
         ctx.rotate(p * TAU * 1.15);
         ctx.globalAlpha = (p < 0.72 ? 1 : (1 - p) / 0.28);
         drawStamp(ctx, badge, 0, 0, SIX_BIG_ICON_BASE_R * scale);
