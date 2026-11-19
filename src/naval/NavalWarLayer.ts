@@ -127,6 +127,8 @@ export interface NavalWarInit {
     scriptedWinner?: NavalSide | null;
     /** 开场附加字幕（如真实史料船数与总兵力） */
     subtitleExtra?: string | null;
+    /** 战役战术过程播报（与陆战 Scene13WarLayer 口径一致：等战略播报念完后开口） */
+    battleBriefing?: string | null;
     /** 战略地图上要藏起来的军团（参战舰队 + 随军玩家），免得同一支舰队画两份 */
     hiddenUnitIds?: string[];
     /** 年份读取（跨年刷新科技用） */
@@ -322,6 +324,10 @@ export class NavalWarLayer {
     /** 海战接触交战循环音景（naval_battle_loop）的开关与静音缓冲计时（对齐陆战 Scene13WarLayer.tickContactSfx） */
     private contactSfxOn = false;
     private contactQuietSec = 0;
+    /** 战术播报状态（与陆战 Scene13WarLayer 对齐） */
+    private battleBriefingSpeaking = false;
+    private battleBriefingTimer: ReturnType<typeof setInterval> | null = null;
+    private tacticalIntroSeq = 0;
     private lastPhase: NavalPhase = 'approach';
     private finalTroops: { attacker: number; defender: number } | null = null;
     private errorLogged = false;
@@ -621,6 +627,9 @@ export class NavalWarLayer {
         this.say(init.title || `${init.attacker.name} 迎战 ${init.defender.name}`);
         this.say(`海上${wind}，${getNavalShipChineseName(init.attacker.shipKey)} 对 ${getNavalShipChineseName(init.defender.shipKey)}`);
         if (init.subtitleExtra) this.say(init.subtitleExtra);
+        this.cancelBattleBriefing();
+        const briefingText = init.battleBriefing?.trim();
+        if (briefingText) this.startBattleBriefing(briefingText);
         this.render(0);
     }
 
@@ -682,6 +691,7 @@ export class NavalWarLayer {
     }
 
     public stop(): void {
+        this.cancelBattleBriefing();
         this.stopContactSfx();
         if (!this.active && !this.lingering && !this.sim) return;
         this.active = false;
@@ -1191,6 +1201,55 @@ export class NavalWarLayer {
         return { skillName, skillId: pickedEntry?.id ?? `tac13_${six}` };
     }
 
+    private cancelBattleBriefing(): void {
+        this.tacticalIntroSeq++;
+        this.battleBriefingSpeaking = false;
+        if (this.battleBriefingTimer) {
+            clearInterval(this.battleBriefingTimer);
+            this.battleBriefingTimer = null;
+        }
+    }
+
+    /** 播放海战战术过程播报（与陆战 Scene13WarLayer 口径一致：等 S 级战略播报念完后开口，空行分段逐段播报） */
+    private startBattleBriefing(briefingText: string): void {
+        const introSeq = ++this.tacticalIntroSeq;
+        this.battleBriefingSpeaking = true;
+        const trigger = () => {
+            if (!this.active || this.decided || introSeq !== this.tacticalIntroSeq) {
+                this.battleBriefingSpeaking = false;
+                return;
+            }
+            const paras = briefingText.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+            let idx = 0;
+            const speakNext = () => {
+                if (!this.active || this.decided || introSeq !== this.tacticalIntroSeq || idx >= paras.length) {
+                    this.battleBriefingSpeaking = false;
+                    return;
+                }
+                speechAnnouncer.announceBriefing(paras[idx++], speakNext, undefined, undefined, 'tactical');
+            };
+            speakNext();
+        };
+        if (speechAnnouncer.isSTierBusy()) {
+            if (this.battleBriefingTimer) clearInterval(this.battleBriefingTimer);
+            this.battleBriefingTimer = setInterval(() => {
+                if (!this.active || this.decided || introSeq !== this.tacticalIntroSeq) {
+                    if (this.battleBriefingTimer) clearInterval(this.battleBriefingTimer);
+                    this.battleBriefingTimer = null;
+                    this.battleBriefingSpeaking = false;
+                    return;
+                }
+                if (!speechAnnouncer.isSTierBusy()) {
+                    if (this.battleBriefingTimer) clearInterval(this.battleBriefingTimer);
+                    this.battleBriefingTimer = null;
+                    trigger();
+                }
+            }, 100);
+        } else {
+            trigger();
+        }
+    }
+
     private stopContactSfx(): void {
         if (!this.contactSfxOn) return;
         this.contactSfxOn = false;
@@ -1204,7 +1263,7 @@ export class NavalWarLayer {
             this.stopContactSfx();
             return;
         }
-        if (audioManager.isSpeechDucking() || speechAnnouncer.isSpeaking()) {
+        if (this.battleBriefingSpeaking || audioManager.isSpeechDucking() || speechAnnouncer.isSpeaking()) {
             this.stopContactSfx();
             return;
         }

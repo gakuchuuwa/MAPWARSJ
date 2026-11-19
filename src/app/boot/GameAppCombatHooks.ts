@@ -344,6 +344,7 @@ function startNavalWar(
     participantIds: string[],
     navalParam?: NavalBattleParam | null,
     scriptedWinner?: 'attacker' | 'defender' | null,
+    battleBriefing?: string | null,
 ): void {
     // 战略地图上要藏起来的：参战舰队 + 随军玩家（船由海战场面画，免得画两份）
     const hidden = [...participantIds];
@@ -407,6 +408,17 @@ function startNavalWar(
         (app as any).live?.onTacticalBattleDecision?.(winner);
         onDecision(winner, survivors);
     };
+    const classicHeroUnit = [attacker, defender]
+        .find((u) => {
+            const ent = u.getEntity?.();
+            return ent && !ent.__quickBattleRandom && (ent.isFirstBattleHero === true || !!ent.classicBattleGeneralId);
+        });
+    const classicHeroGeneralId = (classicHeroUnit?.getEntity?.()?.classicBattleGeneralId as string | undefined)
+        ?? classicHeroUnit?.generalId
+        ?? null;
+    const classicBattleId = (classicHeroUnit?.getEntity?.()?.classicBattleId as string | undefined) ?? classicHeroGeneralId;
+    const classicBackground = classicBattleId ? (getFirstBattleBackground(classicBattleId) || null) : null;
+    const resolvedBattleBriefing = battleBriefing || classicBackground || resolveHistoricalBattleBriefing(title, null);
     app.navalWar.start({
         attacker: side(attacker, attTroopsOverride),
         defender: side(defender, defTroopsOverride),
@@ -424,6 +436,7 @@ function startNavalWar(
         windCode: param?.windCode ?? null,
         weatherKind: param?.weatherKind ?? null,
         subtitleExtra,
+        battleBriefing: resolvedBattleBriefing,
         hiddenUnitIds: hidden,
         getYear: () => app.timeSystem.getYear(),
     });
@@ -740,7 +753,8 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
                     battle.defender.id === followedId,
                     (battle as any).title ?? (battle as any).customTitle ?? navalParam1?.name ?? `${battle.attacker.factionId ? app.cityManager.getFactionName(battle.attacker.factionId) : battle.attacker.name} 大战 ${battle.defender.factionId ? app.cityManager.getFactionName(battle.defender.factionId) : battle.defender.name}`,
                     resolveScene13HistoricalWinner([battle.attacker], [battle.defender], battle.getScriptedWinner()),
-                    t.center, [battle.attacker.id, battle.defender.id], navalParam1, battle.getScriptedWinner());
+                    t.center, [battle.attacker.id, battle.defender.id], navalParam1, battle.getScriptedWinner(),
+                    (battle as any).battleBriefing ?? (battle as any).siegeData?.battleBriefing ?? (battle as any).fieldBattleData?.battleBriefing ?? null);
                 app.battleScene?.enter(t.id);
             }
             return;
@@ -910,6 +924,7 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
                         allIds,
                         navalParam2,
                         battleField.getScriptedWinner(),
+                        (battleField as any)?.battleBriefing ?? null,
                     );
                 } else if (att && def) {
                     startScene13War(
