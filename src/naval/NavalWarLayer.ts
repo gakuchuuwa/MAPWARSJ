@@ -28,6 +28,7 @@ import { TerrainSpeedSystem } from '../core/TerrainSpeedSystem';
 import { buildSailLayers } from '../data/NavalSails';
 import { getNavalShipChineseName, getNavalShipDrawScale } from '../types/NavalShipTiers';
 import { audioManager } from '../audio/AudioManager';
+import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 import { NavalFxSprites } from '../map/NavalFxSprites';
 import { FX_CFG } from '../ui/scene13/Scene13ProjectilesAndFx';
 import { navalHiddenUnitIds, navalSceneFlags } from './navalSceneState';
@@ -345,6 +346,9 @@ export class NavalWarLayer {
     private colors: Record<NavalSide, string> = { ...DEFAULT_COLOR };
     private wallT = 0;
     private sfxAt: Record<string, number> = {};
+    /** 海战接触交战循环音景（naval_battle_loop）的开关与静音缓冲计时（对齐陆战 Scene13WarLayer.tickContactSfx） */
+    private contactSfxOn = false;
+    private contactQuietSec = 0;
     private lastPhase: NavalPhase = 'approach';
     private finalTroops: { attacker: number; defender: number } | null = null;
     private errorLogged = false;
@@ -639,6 +643,9 @@ export class NavalWarLayer {
         this.focus = null;
         this.wallT = 0;
         this.sfxAt = {};
+        this.contactSfxOn = false;
+        this.contactQuietSec = 0;
+        audioManager.stopSceneLoop('naval_battle_loop');
         this.lastPhase = 'approach';
         this.finalTroops = null;
         this.errorLogged = false;
@@ -728,9 +735,11 @@ export class NavalWarLayer {
         if (!this.active) return;
         this.active = false;
         this.lingering = true;
+        this.stopContactSfx();
     }
 
     public stop(): void {
+        this.stopContactSfx();
         if (!this.active && !this.lingering && !this.sim) return;
         this.active = false;
         this.lingering = false;
@@ -836,6 +845,7 @@ export class NavalWarLayer {
             this.weatherCheckAt = this.wallT + 1;
             this.applyWeather(true);
         }
+        this.tickContactSfx(realDt);
         this.updateFx(realDt);
         this.pumpSubtitles();
         this.updateCamera(realDt);
@@ -1310,6 +1320,48 @@ export class NavalWarLayer {
             pickedEntry = TACTICAL_SKILL_ENTRIES_V1.find((e) => e.displayName === skillName && !e.ownerGeneralId);
         }
         return { skillName, skillId: pickedEntry?.id ?? `tac13_${six}` };
+    }
+
+    private stopContactSfx(): void {
+        if (!this.contactSfxOn) return;
+        this.contactSfxOn = false;
+        this.contactQuietSec = 0;
+        audioManager.stopSceneLoop('naval_battle_loop');
+    }
+
+    /** 海战接触交战循环音景（naval_battle_loop）：舰队进入近距交战/接舷时开启，播报期间或脱离/停战时淡出 */
+    private tickContactSfx(dt: number): void {
+        if (!this.active || this.decided || this.lingering || !this.sim) {
+            this.stopContactSfx();
+            return;
+        }
+        if (audioManager.isSpeechDucking() || speechAnnouncer.isSpeaking()) {
+            this.stopContactSfx();
+            return;
+        }
+        let attAlive = false;
+        let defAlive = false;
+        let hasBoarding = false;
+        for (const s of this.sim.ships) {
+            if (s.state !== 'alive') continue;
+            if (s.side === 'attacker') attAlive = true;
+            else defAlive = true;
+            if (s.boardingWith !== null) hasBoarding = true;
+        }
+        const inContact = attAlive && defAlive && (this.sim.phase === 'melee' || hasBoarding);
+        if (inContact) {
+            this.contactQuietSec = 0;
+            if (!this.contactSfxOn) {
+                this.contactSfxOn = true;
+                audioManager.startSceneLoop('naval_battle_loop');
+            }
+            return;
+        }
+        if (!this.contactSfxOn) return;
+        this.contactQuietSec += dt;
+        if (this.contactQuietSec >= 1.5) {
+            this.stopContactSfx();
+        }
     }
 
     private sfx(key: string, minGap: number): void {

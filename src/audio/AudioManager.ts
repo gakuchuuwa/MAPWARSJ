@@ -10241,7 +10241,7 @@ export class AudioManager {
 
 
 
-        if (this.gamePaused && definition.category !== 'bgm') return;
+        if (this.gamePaused && !this.isTacticalSceneActive() && definition.category !== 'bgm') return;
 
 
 
@@ -10305,7 +10305,7 @@ export class AudioManager {
 
 
 
-            if (this.gamePaused && definition.category !== 'bgm') return;
+            if (this.gamePaused && !this.isTacticalSceneActive() && definition.category !== 'bgm') return;
 
 
 
@@ -14132,7 +14132,7 @@ export class AudioManager {
 
 
 
-        if (key === 'land_contact' && this.speechDucking) return 0;
+        if ((key === 'land_contact' || key === 'naval_battle_loop') && this.speechDucking) return 0;
 
 
 
