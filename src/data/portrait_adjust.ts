@@ -12006,6 +12006,31 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 18
+        },
+        "/assets/PERSIAN/aliya_satibazanishi.png": {
+            "scale": 1.05,
+            "offsetX": 0,
+            "offsetY": 4
+        },
+        "/assets/PERSIAN/aqimeinide_boges.png": {
+            "scale": 0.92,
+            "offsetX": 0,
+            "offsetY": 11
+        },
+        "/assets/PERSIAN/aqimeinide_kyprothemis.png": {
+            "scale": 0.92,
+            "offsetX": 0,
+            "offsetY": 12
+        },
+        "/assets/PERSIAN/atropatene_gen_114.png": {
+            "scale": 1.17,
+            "offsetX": 0,
+            "offsetY": 5
+        },
+        "/assets/PERSIAN/bfe_cb_zand_dynasty_1.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 28
         }
     },
     "folderGuides": {
