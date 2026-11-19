@@ -11758,18 +11758,18 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 25
         },
         "/assets/GREECE/xila_thrasybulus.png": {
-            "scale": 1.24,
+            "scale": 1.3,
             "offsetX": 0,
             "offsetY": 16
         },
         "/assets/SPARTANS/lagoniya_critias.png": {
-            "scale": 1.06,
+            "scale": 1.1,
             "offsetX": 0,
             "offsetY": 0
         },
         "/assets/GREECE/yilisi_thrasydaeus.png": {
-            "scale": 1.26,
-            "offsetX": 22,
+            "scale": 1.28,
+            "offsetX": 30,
             "offsetY": 12
         },
         "/assets/SPARTANS/lagoniya_agis_ii.png": {
@@ -11783,8 +11783,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/PERSIAN/aqimeinide_artaxerxes_ii.png": {
-            "scale": 1.16,
-            "offsetX": 12,
+            "scale": 1.12,
+            "offsetX": 21,
             "offsetY": 4
         },
         "/assets/PERSIAN/aqimeinide_orontes.png": {

@@ -32,7 +32,6 @@ import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 import { NavalFxSprites } from '../map/NavalFxSprites';
 import { FX_CFG } from '../ui/scene13/Scene13ProjectilesAndFx';
 import { navalHiddenUnitIds, navalSceneFlags } from './navalSceneState';
-import { LandSeaSystem } from '../world/land-sea/LandSeaSystem';
 import { syncTacticalWeatherAt, renderTacticalWeather, queryWeatherAt, getSeaStormWaveBoostAt, type TacticalWeatherContext } from '../map/WeatherLayer';
 import { Scene13GroundLayerGL, resolveNatureSprite, TAC_MAP_HALF_W, TAC_MAP_HALF_H } from '../ui/scene13/Scene13GroundLayerGL';
 import { drawMeleeSlashEffect } from '../ui/scene13/Scene13Render';
@@ -156,32 +155,6 @@ const U_REF = HULL_BASE * strategicArmyScale(NAVAL_SCENE_ZOOM) * getNavalShipDra
 /** 海陆采样格（世界单位）与外扩边（溃逃船会驶出战场矩形） */
 const LAND_CELL = 50;
 const LAND_MARGIN = 500;
-/**
- * 开场准备：海陆掩膜 / 海拔瓦片没加载到的地方 isSeaAt 先答「陆地」并去拉瓦片，
- * 所以开场先停一小会儿（字幕报战名与风向），分几次重采样海岸线、重摆船，拿到可靠的海陆再开船。
- */
-const PREP_RESAMPLE_AT = [0.7, 1.6, 2.6];
-/** zoom 15 时海陆数据要现拉（zoom 13 的掩膜与高程），多给一次重采样 */
-const PREP_RESAMPLE_AT_Z15 = [0.7, 1.6, 2.6, 4.0];
-
-/**
- * 🔴 [2026-11-16 主人令「先做个 zoom15 海战试验版给我看」] 海战把战略地图本身放大到 zoom 15 来打：
- *   船仍是战略地图 zoom 9 的大小，地理放大 64 倍（一屏约 10 公里），海峡、小岛、江河都按真实海岸绕。
- *   默认开；localStorage `mapwar.navalZoom15` 设成 '0' 退回 zoom 9 的旧打法。
- */
-const NAVAL_ZOOM15_KEY = 'mapwar.navalZoom15';
-const NAVAL_ZOOM15 = 15;
-/** zoom 15 时海陆判定用的细数据级别（ESRI 掩膜最细 13；高程同级） */
-const FINE_LANDSEA_Z = 13;
-function readNavalSceneZoom(): number {
-    try { return localStorage.getItem(NAVAL_ZOOM15_KEY) === '0' ? NAVAL_SCENE_ZOOM : NAVAL_ZOOM15; } catch { return NAVAL_ZOOM15; }
-}
-/** zoom 15 期间（学习陆战战术模式）隐藏战略底图与各类战略图层，改由海战画布 1:1 原生绘制 DE 海面与动态波纹 */
-const NAVAL_Z15_STYLE = `
-    body.naval-z15 .leaflet-map-pane > .leaflet-pane:not(.leaflet-coastalWave-pane):not(.leaflet-marineLife-pane):not(.leaflet-units-pane):not(.leaflet-unitsLow-pane) {
-        visibility: hidden !important;
-    }
-`;
 /** 天气中文名与它对海战的影响（播报用；数值见 NavalBattleSim.WEATHER_EFFECTS） */
 const WEATHER_TEXT: Record<string, { name: string; effect: string }> = {
     SEA_STORM: { name: '暴风雨', effect: '海上起了暴风雨，船难操控，弓弩失准，火攻难成' },
@@ -359,7 +332,9 @@ export class NavalWarLayer {
     private landGrid: Uint8Array | null = null;
     private landCols = 0;
     private landRows = 0;
-    private panRem = { x: 0, y: 0 };
+    /** 独立海战镜头中心（世界坐标；与陆战 Scene13 一致，全程不动战略地图 ZOOM 与视野） */
+    private camWorldX = NAVAL_WORLD_W / 2;
+    private camWorldY = NAVAL_WORLD_H / 2;
     /** 镜头：平滑后的目标点（世界坐标）、当前平移速度（CSS px/s）、是否处在「追」的状态（死区迟滞） */
     private camTgt: { x: number; y: number } | null = null;
     private camVel = { x: 0, y: 0 };
@@ -370,23 +345,15 @@ export class NavalWarLayer {
     private subtitleQueue: string[] = [];
     private subtitleAt = -99;
     private shipLenCache = new Map<string, number>();
-    private prepStep = 0;
-    /** 本场海战用的地图缩放（9 = 旧打法；15 = 试验版） */
-    private sceneZoom = NAVAL_SCENE_ZOOM;
-    /** 进场前的地图视野，退场原样还回去 */
-    private prevView: { center: L.LatLng; zoom: number; maxZoom: number } | null = null;
     private weatherKind: string | null = null;
     private weatherCheckAt = 0;
 
-    /**
-     * @param panMap 平移地图：传 GameAppLoop.panByThrottledMoveEnd（与战略跟拍同一个）——
-     *   亚像素平移 + moveend 节流、停稳补发。不能每帧 panBy：panBy 每帧都发 moveend，
-     *   「等地图停稳才补画」的图层就永远等不到，镜头一动，新露出来的地图就不刷新（主人 11-16 报障）。
-     */
     constructor(
         private readonly getMap: () => L.Map | null,
-        private readonly panMap?: (map: L.Map, pt: L.Point) => void,
-    ) {}
+        _panMap?: (map: L.Map, pt: L.Point) => void,
+    ) {
+        void _panMap;
+    }
 
     public attach(): void {
         if (this.canvas) return;
@@ -433,13 +400,9 @@ export class NavalWarLayer {
         return side === 0 ? this.init.attacker.factionId : this.init.defender.factionId;
     }
 
-    /** 准备期尚未结束时返回剩余秒数，已开战返回 0（供 ViewerLive 封盘用） */
+    /** 准备期尚未结束时返回剩余秒数，已开战返回 0（供 ViewerLive 封盘用；海战不动 zoom 无需重采样等待） */
     public getDeployRemainingSec(): number {
-        if (!this.active) return 0;
-        const prepTimes = this.sceneZoom > NAVAL_SCENE_ZOOM ? PREP_RESAMPLE_AT_Z15 : PREP_RESAMPLE_AT;
-        if (this.prepStep >= prepTimes.length) return 0;
-        const endT = prepTimes[prepTimes.length - 1];
-        return Math.max(0, endT - this.wallT);
+        return 0;
     }
 
     public lastSkillNameOf(side: 0 | 1): string {
@@ -591,32 +554,11 @@ export class NavalWarLayer {
         this.init = init;
         this.runId++;
         const map0 = this.getMap();
-        this.sceneZoom = readNavalSceneZoom();
-        if (map0) {
-            this.prevView = { center: map0.getCenter(), zoom: map0.getZoom(), maxZoom: map0.getMaxZoom() };
-            if (map0.getMaxZoom() < this.sceneZoom) map0.setMaxZoom(this.sceneZoom);
-        }
-        const z15 = this.sceneZoom > NAVAL_SCENE_ZOOM;
-        navalSceneFlags.hideAllUnits = z15;
-        navalSceneFlags.unitScaleOverride = z15 ? strategicArmyScale(NAVAL_SCENE_ZOOM) : null;
-        if (z15 && !document.getElementById('naval-z15-style')) {
-            const st = document.createElement('style');
-            st.id = 'naval-z15-style';
-            st.textContent = NAVAL_Z15_STYLE;
-            document.head.appendChild(st);
-        }
-        document.body.classList.toggle('naval-z15', z15);
-        if (z15) {
-            this.centerPx = map0 ? map0.project(L.latLng(init.center?.lat ?? 35, init.center?.lng ?? 20), this.sceneZoom) : null;
-            this.centerLL = init.center ? L.latLng(init.center.lat, init.center.lng) : (map0 ? map0.getCenter() : null);
-            if (map0 && this.centerLL) map0.setView(this.centerLL, this.sceneZoom, { animate: false });
-            if (this.centerLL) this.prefetchFineLandSea(this.centerLL);
-            this.landGrid = null;
-        } else {
-            this.setupGeography(map0, init.center ?? null);
-        }
+        // 🔴 [2026-11-19 主人令「拉到 zoom 15 这个逻辑是错的，全部删除。不要动 ZOOM」]
+        //    海战在独立全屏画布（glCanvas + canvas）上演出，全程不改战略地图 zoom 与视野，退场无需重读底图。
+        navalSceneFlags.hideAllUnits = true;
+        this.setupGeography(map0, init.center ?? null);
         this.sim = this.makeSim(init);
-        this.prepStep = 0;
         // 与陆战进战术模式同一步：接上战场所在地此刻的天气（没有就按当地气候与季节补一团）
         this.weatherKind = null;
         this.weatherCheckAt = 0;
@@ -649,7 +591,8 @@ export class NavalWarLayer {
         this.lastPhase = 'approach';
         this.finalTroops = null;
         this.errorLogged = false;
-        this.panRem = { x: 0, y: 0 };
+        this.camWorldX = NAVAL_WORLD_W / 2;
+        this.camWorldY = NAVAL_WORLD_H / 2;
         this.camTgt = null;
         this.camVel = { x: 0, y: 0 };
         this.camMoving = false;
@@ -755,18 +698,8 @@ export class NavalWarLayer {
         this.subtitleQueue = [];
         navalHiddenUnitIds.clear();
         document.body.classList.remove('naval-war-active');
-        // 还原地图：视野先回去，再把缩放上限收回（Leaflet 收上限时若还在 15 会自己硬跳）
-        const map = this.getMap();
-        if (map && this.prevView) {
-            try {
-                map.setView(this.prevView.center, this.prevView.zoom, { animate: false });
-                map.setMaxZoom(this.prevView.maxZoom);
-            } catch { /* 地图还原失败不影响收场 */ }
-        }
-        this.prevView = null;
         navalSceneFlags.hideAllUnits = false;
         navalSceneFlags.unitScaleOverride = null;
-        document.body.classList.remove('naval-z15');
         this.groundGen++;
         this.useGroundGL = false;
         this.decorItems = [];
@@ -782,6 +715,10 @@ export class NavalWarLayer {
             this.canvas.style.display = 'none';
             this.ctx?.clearRect(0, 0, this.canvas.width, this.canvas.height);
         }
+        const game = (window as any).game;
+        game?.combatUI?.applyScene13Layout?.(false);
+        game?.cameraFollowUI?.onExitBattleScene13?.();
+        game?.brawlFeedPanel?.onExitBattleScene13?.();
     }
 
     public tick(dt: number): void {
@@ -807,23 +744,7 @@ export class NavalWarLayer {
         if (!this.sim) return;
         const realDt = Math.max(0, Math.min(0.1, dt));
         this.wallT += realDt;
-        const prepTimes = this.sceneZoom > NAVAL_SCENE_ZOOM ? PREP_RESAMPLE_AT_Z15 : PREP_RESAMPLE_AT;
-        if (this.active && !this.decided && this.prepStep < prepTimes.length) {
-            // 开场准备：重采样海岸线、重摆船（船还没开动，换中心与重摆都看不出来）
-            if (this.wallT >= prepTimes[this.prepStep]) {
-                this.prepStep++;
-                if (this.init) {
-                    this.setupGeography(this.getMap(), this.init.center ?? null, true);
-                    this.camTgt = null;
-                    this.camVel = { x: 0, y: 0 };
-                    this.camMoving = false;
-                    if (this.prepStep === 2 || this.prepStep === 3) this.requestNavalGroundGL();
-                    this.sim = this.makeSim(this.init);
-                    this.weatherKind = null;
-                    this.applyWeather(false);
-                }
-            }
-        } else if (this.active && !this.decided) {
+        if (this.active && !this.decided) {
             // 🔴 [2026-11-16 主人令「海战与陆战一致」] 与陆战同一个场景时间（主循环 dt 已乘 SCENE13_TIME_SCALE），
             //    技能槽充满、六计持续秒数才和陆战一样；一局的长短改由 NavalBattleSim.COMBAT_PACE 调
             this.acc += realDt;
@@ -928,19 +849,18 @@ export class NavalWarLayer {
      * 选战场中心 + 采样海陆：在开战点附近找一处「战场矩形里陆地最少」的水面（近的优先），
      * 然后按格采样海陆给模拟绕岸用。陆地太多（找不到像样的水面）就不绕岸，免得船卡死。
      */
-    private setupGeography(map: L.Map | null, center: { lat: number; lng: number } | null, moveView = true): void {
+    private setupGeography(map: L.Map | null, center: { lat: number; lng: number } | null): void {
         this.landGrid = null;
         this.centerLL = null;
         this.centerPx = null;
         if (!map) return;
         const c0 = center ? L.latLng(center.lat, center.lng) : map.getCenter();
-        const Z = this.sceneZoom;
+        const Z = NAVAL_SCENE_ZOOM;
         const p0 = map.project(c0, Z);
-        const fine = Z > NAVAL_SCENE_ZOOM;
         const seaAt = (p: L.Point): boolean => {
             try {
                 const ll = map.unproject(p, Z);
-                return fine ? this.fineWaterAt(ll.lat, ll.lng) : TerrainSpeedSystem.isSeaAt({ lat: ll.lat, lng: ll.lng });
+                return TerrainSpeedSystem.isSeaAt({ lat: ll.lat, lng: ll.lng });
             } catch { return true; }
         };
         const landFrac = (base: L.Point): number => {
@@ -971,8 +891,6 @@ export class NavalWarLayer {
         }
         this.centerPx = best;
         this.centerLL = map.unproject(best, Z);
-        // 只在开场摆一次视野；准备期重采样换了中心也不跳地图，交给镜头平滑平移过去
-        if (moveView) map.setView(this.centerLL, Z, { animate: false });
         if (bestFrac > 0.55) return;   // 四面是陆：不绕岸
         const cols = Math.ceil((NAVAL_WORLD_W + LAND_MARGIN * 2) / LAND_CELL) + 1;
         const rows = Math.ceil((NAVAL_WORLD_H + LAND_MARGIN * 2) / LAND_CELL) + 1;
@@ -988,42 +906,9 @@ export class NavalWarLayer {
         this.landRows = rows;
     }
 
-    /**
-     * zoom 15 用的细海陆判定：ESRI zoom 13 掩膜说是水就是水（江河湖泊也算，船能进），说不是就不是；
-     * 掩膜没到先看 zoom 13 高程（≤0 算水），都没到才退回 zoom 9 的粗判定，并去拉细数据。
-     */
-    private fineWaterAt(lat: number, lng: number): boolean {
-        const ws = LandSeaSystem.getWaterSampler();
-        const es = LandSeaSystem.getSampler();
-        const m = ws.isWaterSync(lat, lng, FINE_LANDSEA_Z);
-        if (m === true) return true;
-        if (m === false) return false;
-        ws.scheduleFetch(lat, lng, FINE_LANDSEA_Z);
-        const e = es.getElevationSync(lat, lng, FINE_LANDSEA_Z);
-        if (e === null) {
-            es.scheduleFetch(lat, lng, FINE_LANDSEA_Z);
-            return TerrainSpeedSystem.isSeaAt({ lat, lng });
-        }
-        return e <= 0;
-    }
-
-    /** 开场先把战场一带的 zoom 13 海陆数据拉起来（找水面的搜索范围约 ±2 个战场宽） */
-    private prefetchFineLandSea(center: { lat: number; lng: number }): void {
-        const map = this.getMap();
-        if (!map) return;
-        try {
-            const p = map.project(L.latLng(center.lat, center.lng), this.sceneZoom);
-            const half = NAVAL_WORLD_W * U_REF * 2.2;
-            const nw = map.unproject(L.point(p.x - half, p.y - half), this.sceneZoom);
-            const se = map.unproject(L.point(p.x + half, p.y + half), this.sceneZoom);
-            LandSeaSystem.getWaterSampler().prefetchBounds(nw.lat, se.lat, nw.lng, se.lng, FINE_LANDSEA_Z);
-            LandSeaSystem.getSampler().prefetchBounds(nw.lat, se.lat, nw.lng, se.lng, FINE_LANDSEA_Z);
-        } catch { /* 预取失败就靠重采样时按需拉 */ }
-    }
-
-    /** 船、旗、标签、浪花的缩放：船始终是战略地图 zoom 9 的大小，只有玩家手动缩放时跟着变 */
-    private mapScaleAt(zoom: number): number {
-        return strategicArmyScale(NAVAL_SCENE_ZOOM) * Math.pow(2, zoom - this.sceneZoom);
+    /** 船、旗、标签、浪花的固定缩放（恒为战略 zoom 9 同大，不随战略地图 zoom 变动） */
+    private mapScaleAt(): number {
+        return strategicArmyScale(NAVAL_SCENE_ZOOM);
     }
 
     private isWaterAt(x: number, y: number): boolean {
@@ -1051,16 +936,15 @@ export class NavalWarLayer {
         const lat = this.centerLL?.lat ?? this.init.center?.lat ?? 35;
         const lng = this.centerLL?.lng ?? this.init.center?.lng ?? 20;
         const map = this.getMap();
-        const centerPx = this.centerPx ?? (map && this.centerLL ? map.project(this.centerLL, this.sceneZoom) : null);
-        const fine = this.sceneZoom > NAVAL_SCENE_ZOOM;
+        const centerPx = this.centerPx ?? (map && this.centerLL ? map.project(this.centerLL, NAVAL_SCENE_ZOOM) : null);
         const built = buildNavalGroundData({
             lat,
             lng,
             seed: this.init.seed,
             isRealWaterAt: (map && centerPx) ? (wx, wy) => {
                 try {
-                    const ll = map.unproject(this.worldToRefPx(wx, wy, centerPx), this.sceneZoom);
-                    return fine ? this.fineWaterAt(ll.lat, ll.lng) : TerrainSpeedSystem.isSeaAt({ lat: ll.lat, lng: ll.lng });
+                    const ll = map.unproject(this.worldToRefPx(wx, wy, centerPx), NAVAL_SCENE_ZOOM);
+                    return TerrainSpeedSystem.isSeaAt({ lat: ll.lat, lng: ll.lng });
                 } catch {
                     return true;
                 }
@@ -1091,28 +975,13 @@ export class NavalWarLayer {
         });
     }
 
-    /** 当前缩放下 1 世界单位 = 多少 CSS 像素 */
-    private unitPx(map: L.Map): number {
-        return U_REF * Math.pow(2, map.getZoom() - this.sceneZoom);
-    }
-
-    /** 经纬度 → 容器 CSS 像素（亚像素，与 GlobalUnitRenderer.latLngToContainerPointSubpixel 同法） */
-    private llToScreen(map: L.Map, ll: L.LatLngExpression): L.Point {
-        const zoom = map.getZoom();
-        const projected = map.project(ll, zoom);
-        const origin = map.getPixelOrigin();
-        const pane = (map as unknown as { _getMapPanePos?: () => L.Point })._getMapPanePos?.() ?? L.point(0, 0);
-        return L.point(projected.x - origin.x + pane.x, projected.y - origin.y + pane.y);
-    }
-
-    private worldToLatLng(map: L.Map, x: number, y: number): L.LatLng {
-        return map.unproject(this.worldToRefPx(x, y, this.centerPx!), this.sceneZoom);
-    }
-
-    /** 本帧的世界 → 屏幕换算（每帧取一次锚点，之后都是线性） */
-    private frameXf(map: L.Map): { ax: number; ay: number; u: number } {
-        const a = this.llToScreen(map, this.centerLL!);
-        return { ax: a.x, ay: a.y, u: this.unitPx(map) };
+    /** 本帧的世界 → 屏幕换算（独立海战镜头，全程不读/不改 Leaflet zoom 与视野） */
+    private frameXf(vw: number, vh: number): { ax: number; ay: number; u: number } {
+        return {
+            ax: vw / 2 + (NAVAL_WORLD_W / 2 - this.camWorldX) * U_REF,
+            ay: vh / 2 + (NAVAL_WORLD_H / 2 - this.camWorldY) * U_REF,
+            u: U_REF,
+        };
     }
 
     // ─────────────────────────── 事件 → 特效 / 播报 / 音效 ───────────────────────────
@@ -1465,9 +1334,8 @@ export class NavalWarLayer {
      *   · 交战后按四顺位平滑跟随（2.0 秒低通 + 16% 启动 / 3% 停稳大死区 + 柔和限速）。
      */
     private updateCamera(dt: number): void {
-        const map = this.getMap();
         const sim = this.sim;
-        if (!map || !sim || !this.centerLL || dt <= 0) return;
+        if (!sim || dt <= 0) return;
         const target = this.pickCamShip(sim);
         const rawX = target ? target.x : NAVAL_WORLD_W / 2;
         const rawY = (target ? target.y : NAVAL_WORLD_H / 2) + 45;
@@ -1476,13 +1344,13 @@ export class NavalWarLayer {
         this.camTgt.x += (rawX - this.camTgt.x) * a;
         this.camTgt.y += (rawY - this.camTgt.y) * a;
         // ② 目标在屏幕上离中心多远
-        const xf = this.frameXf(map);
-        const size = map.getSize();
-        const offX = xf.ax + (this.camTgt.x - NAVAL_WORLD_W / 2) * xf.u - size.x / 2;
-        const offY = xf.ay + (this.camTgt.y - NAVAL_WORLD_H / 2) * xf.u - size.y / 2;
+        const vw = window.innerWidth, vh = window.innerHeight;
+        const xf = this.frameXf(vw, vh);
+        const offX = xf.ax + (this.camTgt.x - NAVAL_WORLD_W / 2) * xf.u - vw / 2;
+        const offY = xf.ay + (this.camTgt.y - NAVAL_WORLD_H / 2) * xf.u - vh / 2;
         // ③ 死区迟滞（16% 启动、3% 停稳，绝不来回晃）
-        if (!this.camMoving && (Math.abs(offX) > size.x * 0.16 || Math.abs(offY) > size.y * 0.16)) this.camMoving = true;
-        if (this.camMoving && Math.hypot(offX, offY) < Math.min(size.x, size.y) * 0.03) this.camMoving = false;
+        if (!this.camMoving && (Math.abs(offX) > vw * 0.16 || Math.abs(offY) > vh * 0.16)) this.camMoving = true;
+        if (this.camMoving && Math.hypot(offX, offY) < Math.min(vw, vh) * 0.03) this.camMoving = false;
         // ④ 限速 + 限加速度
         const MAX_V = 110, MAX_A = 90;
         let wantX = 0, wantY = 0;
@@ -1504,51 +1372,31 @@ export class NavalWarLayer {
         }
         const px = this.camVel.x * dt, py = this.camVel.y * dt;
         if (Math.abs(px) + Math.abs(py) < 0.01) return;
-        const pt = L.point(px, py);
-        if (this.panMap) {
-            this.panMap(map, pt);
-            return;
-        }
-        // 兜底（无头测试等没注入平移函数时）：整像素 panBy
-        this.panRem.x += pt.x;
-        this.panRem.y += pt.y;
-        const ix = Math.round(this.panRem.x), iy = Math.round(this.panRem.y);
-        if (ix === 0 && iy === 0) return;
-        this.panRem.x -= ix;
-        this.panRem.y -= iy;
-        map.panBy(L.point(ix, iy), { animate: false });
+        this.camWorldX += px / U_REF;
+        this.camWorldY += py / U_REF;
     }
 
     // ─────────────────────────── 绘制 ───────────────────────────
 
     private render(_dt: number): void {
         const cv = this.canvas, ctx = this.ctx, sim = this.sim;
-        const map = this.getMap();
         if (!cv || !ctx || !sim) return;
         const dpr = Math.min(2, window.devicePixelRatio || 1);
         const vw = window.innerWidth, vh = window.innerHeight;
         const cw = Math.round(vw * dpr), ch = Math.round(vh * dpr);
         if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.clearRect(0, 0, cw, ch);
-        if (!map || !this.centerLL) return;
-        // 画布铺满视口，地图容器不一定从 (0,0) 开始：按容器偏移对齐
-        const rect = map.getContainer().getBoundingClientRect();
-        ctx.setTransform(dpr, 0, 0, dpr, rect.left * dpr, rect.top * dpr);
-        const xf = this.frameXf(map);
-        const zoom = map.getZoom();
-        const mapScale = this.mapScaleAt(zoom);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, vw, vh);
+        const xf = this.frameXf(vw, vh);
+        const mapScale = this.mapScaleAt();
         const toS = (x: number, y: number) => ({ x: xf.ax + (x - NAVAL_WORLD_W / 2) * xf.u, y: xf.ay + (y - NAVAL_WORLD_H / 2) * xf.u });
         const projection: WakeProjection = {
-            toWorld: (p) => {
-                const ll = map.containerPointToLatLng(L.point(p.x, p.y));
-                return { x: ll.lng, y: ll.lat };
-            },
-            toScreen: (p) => this.llToScreen(map, [p.y, p.x]),
+            toWorld: (p) => ({ x: this.camWorldX + (p.x - vw / 2) / U_REF, y: this.camWorldY + (p.y - vh / 2) / U_REF }),
+            toScreen: (p) => ({ x: vw / 2 + (p.x - this.camWorldX) * U_REF, y: vh / 2 + (p.y - this.camWorldY) * U_REF }),
         };
         const order = sim.ships.filter((s) => s.state !== 'sunk' && s.state !== 'fled').sort((a, b) => a.y - b.y);
         const poses = new Map<number, ShipPose>();
-        for (const s of order) poses.set(s.id, this.shipPose(s, toS(s.x, s.y), zoom));
+        for (const s of order) poses.set(s.id, this.shipPose(s, toS(s.x, s.y)));
         // ① 海面与 DE 海岸：优先使用与陆战 Scene13 一致的 WebGL 地面层（Scene13GroundLayerGL）
         const tick = performance.now();
         if (this.useGroundGL && this.groundLayerGL && this.glCanvas) {
@@ -1557,11 +1405,11 @@ export class NavalWarLayer {
                 this.glCanvas.height = ch;
             }
             const camZoom = xf.u * dpr;
-            const camX = (xf.ax + rect.left) * dpr - TAC_MAP_HALF_W * camZoom;
-            const camY = (xf.ay + rect.top) * dpr - TAC_MAP_HALF_H * camZoom;
+            const camX = xf.ax * dpr - TAC_MAP_HALF_W * camZoom;
+            const camY = xf.ay * dpr - TAC_MAP_HALF_H * camZoom;
             this.groundLayerGL.setCamera({ x: camX, y: camY, zoom: camZoom });
             this.groundLayerGL.render();
-        } else if (zoom > 12) {
+        } else {
             this.drawDeSeaBackground(ctx, toS, vw, vh);
             this.drawSeaRipples(ctx, toS, xf.u, vw, vh, tick, sim.windAng);
         }
@@ -1633,7 +1481,7 @@ export class NavalWarLayer {
     }
 
     /** 屏幕位置 + 16 向帧 + 残差角 + 船长（与 LegionPhalanxDrawer.drawNaval 同一套换算） */
-    private shipPose(s: NavalShip, at: { x: number; y: number }, zoom: number): ShipPose {
+    private shipPose(s: NavalShip, at: { x: number; y: number }): ShipPose {
         const h = s.heading;
         let shipDeg = (Math.atan2(Math.cos(h), -Math.sin(h)) * 180 / Math.PI);
         shipDeg = ((shipDeg % 360) + 360) % 360;
@@ -1644,7 +1492,7 @@ export class NavalWarLayer {
         let resDeg = shipDeg - Math.atan2(Math.sin(frameRad), 0.5 * Math.cos(frameRad)) * 180 / Math.PI;
         while (resDeg > 180) resDeg -= 360;
         while (resDeg < -180) resDeg += 360;
-        const hs = HULL_BASE * this.mapScaleAt(zoom) * getNavalShipDrawScale(s.shipKey);
+        const hs = HULL_BASE * this.mapScaleAt() * getNavalShipDrawScale(s.shipKey);
         return { x: at.x, y: at.y, dir, rot: resDeg * Math.PI / 180, deg: shipDeg, hs, len: this.refLen(s.shipKey) * hs };
     }
 
