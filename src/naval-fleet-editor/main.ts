@@ -8,7 +8,7 @@ import {
     type NavalWeapon,
 } from '../types/NavalShipTiers';
 import { LegionPhalanxDrawer } from '../map/legion/LegionPhalanxDrawer';
-import { buildSailLayers } from '../data/NavalSails';
+import { buildSailLayers, needsSail } from '../data/NavalSails';
 
 interface EditableRoster {
     flagShipKey: string;
@@ -85,6 +85,34 @@ function shipSummary(key: string): string {
     return `${getNavalShipChineseName(key)}（血${st.hp} · 速${st.speed.toFixed(2)} · ${w}）`;
 }
 
+/** 满编 10 舰一字纵队（旗舰1 + 前卫3 + 中段3 + 后卫3）；分段口径同 LegionPhalanxDrawer.pickShip */
+const PREVIEW_SHIP_COUNT = 10;
+
+function pickShipForColumn(r: EditableRoster, idx: number, shipCount: number = PREVIEW_SHIP_COUNT): string {
+    if (idx === 0) return r.flagShipKey;
+    const escorts = Math.max(1, shipCount - 1);
+    const band = Math.floor(((idx - 1) * 3) / escorts);
+    if (band === 0) return r.frontShipKey;
+    if (band === 1) return r.mainShipKey;
+    return r.backShipKey;
+}
+
+function columnShipKeys(r: EditableRoster, shipCount: number = PREVIEW_SHIP_COUNT): string[] {
+    return Array.from({ length: shipCount }, (_, i) => pickShipForColumn(r, i, shipCount));
+}
+
+function bandCounts(shipCount: number = PREVIEW_SHIP_COUNT): { front: number; main: number; back: number } {
+    const escorts = Math.max(0, shipCount - 1);
+    let front = 0, main = 0, back = 0;
+    for (let i = 1; i < shipCount; i++) {
+        const band = Math.floor(((i - 1) * 3) / Math.max(1, escorts));
+        if (band === 0) front++;
+        else if (band === 1) main++;
+        else back++;
+    }
+    return { front, main, back };
+}
+
 function drawShipSprite(ctx: CanvasRenderingContext2D, shipKey: string, cx: number, cy: number, targetH: number): boolean {
     LegionPhalanxDrawer.ensureUnitTypeLoading(shipKey);
     const set: any = LegionPhalanxDrawer.getUnitAssets(shipKey);
@@ -100,15 +128,21 @@ function drawShipSprite(ctx: CanvasRenderingContext2D, shipKey: string, cx: numb
     const fw = meta?.fw ?? (raw.naturalWidth / frames);
     const fh = meta?.fh ?? raw.naturalHeight;
     const hs = (targetH / Math.max(1, fh)) * getNavalShipDrawScale(shipKey);
+    // 需叠帆的船：帆层未齐时返回 false，触发重试（否则只见光桅）
+    let sails: ReturnType<typeof buildSailLayers> = undefined;
+    if (meta && needsSail(shipKey)) {
+        sails = buildSailLayers(shipKey, dir, hs);
+        if (!sails || sails.length === 0) return false;
+        for (const sl of sails) {
+            if (!sl.img.complete || sl.img.naturalWidth <= 0) return false;
+        }
+    }
     ctx.save();
     ctx.translate(cx, cy);
     if (meta) {
         ctx.drawImage(raw, 0, 0, meta.fw, meta.fh, -meta.hx * hs, -meta.hy * hs, meta.fw * hs, meta.fh * hs);
-        const sails = buildSailLayers(shipKey, dir, hs);
         if (sails) {
-            for (const sl of sails) {
-                if (sl.img.complete && sl.img.naturalWidth > 0) ctx.drawImage(sl.img, sl.ox, sl.oy, sl.w, sl.h);
-            }
+            for (const sl of sails) ctx.drawImage(sl.img, sl.ox, sl.oy, sl.w, sl.h);
         }
     } else {
         ctx.drawImage(raw, 0, 0, fw, fh, (-fw * hs) / 2, (-fh * hs) / 2, fw * hs, fh * hs);
@@ -141,12 +175,12 @@ function injectStyles(): void {
         .nf-btn.primary { background: #70531c; border-color: #d4af37; color: #fff; }
         .nf-btn:disabled { opacity: 0.45; cursor: default; }
         .nf-stats { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: #cfc2aa; background: #171411; padding: 8px 12px; border: 1px solid #2d2720; border-radius: 6px; }
-        .nf-canvas-box { background: radial-gradient(circle at 50% 45%, #163b57 0%, #0b2236 70%, #071624 100%); border: 1px solid #35526b; border-radius: 8px; padding: 8px; display: flex; flex-direction: column; align-items: center; }
-        .nf-canvas { width: 100%; max-width: 1120px; height: 400px; display: block; }
+        .nf-canvas-box { background: radial-gradient(circle at 50% 45%, #163b57 0%, #0b2236 70%, #071624 100%); border: 1px solid #35526b; border-radius: 8px; padding: 8px; overflow-x: auto; }
+        .nf-canvas { height: 480px; display: block; }
         .nf-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
         .nf-slot { background: #171411; border: 1px solid #322c24; border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
         .nf-slot-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; color: #e8cf8a; }
-        .nf-slot-preview { height: 150px; background: #0d2233; border: 1px solid #29465e; border-radius: 5px; display: flex; align-items: center; justify-content: center; }
+        .nf-slot-preview { height: 240px; background: #0d2233; border: 1px solid #29465e; border-radius: 5px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
         .nf-slot-meta { font-size: 11px; color: #b8ab92; line-height: 1.5; }
     `;
     document.head.appendChild(st);
@@ -281,37 +315,64 @@ function drawFormationCanvas(cv: HTMLCanvasElement, r: EditableRoster): void {
     const ctx = cv.getContext('2d');
     if (!ctx) return;
     const dpr = window.devicePixelRatio || 1;
-    const w = cv.clientWidth || 1100;
-    const h = cv.clientHeight || 400;
+    const h = 480;
+    const keys = columnShipKeys(r, PREVIEW_SHIP_COUNT);
+    const escorts = Math.max(1, keys.length - 1);
+    const flagH = 180;
+    const escortH = 150;
+    // 中心距 ≥ 船框宽，避免船身叠画；画布不够宽则横向滚动
+    const step = Math.max(flagH * 1.05, escortH * 1.15);
+    const padX = 70;
+    const w = Math.max(cv.parentElement?.clientWidth || 1100, padX * 2 + step * Math.max(0, keys.length - 1));
+    cv.style.width = `${w}px`;
+    cv.style.height = `${h}px`;
     cv.width = Math.round(w * dpr);
     cv.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
-    // 海战 10 舰标准阵位（左：后排 → 中排 → 前排 → 旗舰压阵或前突，清楚标出每排）
-    const cols: { label: string; key: string; ys: number[]; x: number }[] = [
-        { label: '后排（3艘）', key: r.backShipKey, x: w * 0.14, ys: [h * 0.25, h * 0.53, h * 0.81] },
-        { label: '中排（3艘）', key: r.mainShipKey, x: w * 0.38, ys: [h * 0.25, h * 0.53, h * 0.81] },
-        { label: '前排（3艘）', key: r.frontShipKey, x: w * 0.62, ys: [h * 0.25, h * 0.53, h * 0.81] },
-        { label: '旗舰（1艘）', key: r.flagShipKey, x: w * 0.86, ys: [h * 0.53] },
-    ];
+    // 满编 10 舰一字纵队，旗舰领航（右＝队首，左＝队尾）；船身偏下给多桅帆留空
+    const y = h * 0.62;
+    const left = padX;
+    const right = padX + step * Math.max(0, keys.length - 1);
+
+    ctx.font = '14px "Noto Serif SC", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#d9c592';
+    ctx.fillText(`满编 ${PREVIEW_SHIP_COUNT} 舰一字纵队（旗舰领航）`, w / 2, 24);
 
     let needRetry = false;
-    ctx.font = '13px "Noto Serif SC", sans-serif';
-    ctx.textAlign = 'center';
-    for (const col of cols) {
-        ctx.fillStyle = '#d9c592';
-        ctx.fillText(`${col.label} · ${getNavalShipChineseName(col.key)}`, col.x, 22);
-        for (const y of col.ys) {
-            ctx.strokeStyle = 'rgba(212, 175, 55, 0.25)';
-            ctx.beginPath();
-            ctx.ellipse(col.x, y + 10, 58, 18, 0, 0, Math.PI * 2);
-            ctx.stroke();
-            if (!drawShipSprite(ctx, col.key, col.x, y, 96)) {
-                needRetry = true;
-            }
+    let lastBand = -99;
+    // 从队尾画到旗舰，旗舰盖在最上层（与 LegionPhalanxDrawer 同序）
+    for (let drawOrd = keys.length - 1; drawOrd >= 0; drawOrd--) {
+        const idx = drawOrd; // 0=旗舰（队首/右侧）
+        const x = right - idx * step;
+        const key = keys[idx];
+        const isFlag = idx === 0;
+        const band = isFlag ? -1 : Math.floor(((idx - 1) * 3) / escorts);
+        const tag = isFlag ? '旗舰' : band === 0 ? '前卫' : band === 1 ? '中段' : '后卫';
+        const th = isFlag ? flagH : escortH;
+        ctx.strokeStyle = isFlag ? 'rgba(212, 175, 55, 0.55)' : 'rgba(212, 175, 55, 0.18)';
+        ctx.beginPath();
+        ctx.ellipse(x, y + 28, isFlag ? 72 : 58, isFlag ? 22 : 17, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        if (!drawShipSprite(ctx, key, x, y, th)) {
+            needRetry = true;
+        }
+        // 每段只标一次名，避免 10 舰标签挤成一团
+        if (band !== lastBand) {
+            lastBand = band;
+            ctx.fillStyle = isFlag ? '#f6df9d' : '#cfc2aa';
+            ctx.font = `${isFlag ? 14 : 12}px "Noto Serif SC", sans-serif`;
+            ctx.fillText(`${tag} · ${getNavalShipChineseName(key)}`, x, y - (isFlag ? 92 : 76));
         }
     }
+
+    ctx.fillStyle = '#7a9bb8';
+    ctx.font = '12px "Noto Serif SC", sans-serif';
+    ctx.fillText('← 队尾', left, h - 16);
+    ctx.fillText('队首（航向）→', right, h - 16);
+
     if (needRetry) {
         setTimeout(() => {
             if (document.body.contains(cv)) drawFormationCanvas(cv, r);
@@ -402,12 +463,12 @@ function renderMain(): void {
         mainEl.appendChild(msg);
     }
 
-    // 10 舰总战力汇总
-    const allTen = [r.flagShipKey, r.frontShipKey, r.frontShipKey, r.frontShipKey, r.mainShipKey, r.mainShipKey, r.mainShipKey, r.backShipKey, r.backShipKey, r.backShipKey];
+    // 满编 10 舰总战力
+    const allShips = columnShipKeys(r, PREVIEW_SHIP_COUNT);
     let totalHp = 0;
     let sumSpd = 0;
     const weaponCount: Partial<Record<NavalWeapon, number>> = {};
-    for (const k of allTen) {
+    for (const k of allShips) {
         const st = getNavalDeStats(k);
         totalHp += st.hp;
         sumSpd += st.speed;
@@ -417,13 +478,14 @@ function renderMain(): void {
     const statsEl = document.createElement('div');
     statsEl.className = 'nf-stats';
     statsEl.innerHTML = `
-        <span><b>10 舰总血量：</b>${totalHp}</span>
-        <span><b>平均航速：</b>${(sumSpd / 10).toFixed(2)}</span>
+        <span><b>满编 ${PREVIEW_SHIP_COUNT} 舰总血量：</b>${totalHp}</span>
+        <span><b>平均航速：</b>${(sumSpd / PREVIEW_SHIP_COUNT).toFixed(2)}</span>
         <span><b>舰队武装：</b>${wText || '无'}</span>
+        <span><b>队形：</b>一字纵队（旗舰领航）</span>
     `;
     mainEl.appendChild(statsEl);
 
-    // 10 舰阵型预览画布
+    // 一字纵队预览画布（与大地图一致）
     const cvBox = document.createElement('div');
     cvBox.className = 'nf-canvas-box';
     const cv = document.createElement('canvas');
@@ -432,14 +494,15 @@ function renderMain(): void {
     mainEl.appendChild(cvBox);
     requestAnimationFrame(() => drawFormationCanvas(cv, r));
 
-    // 4 槽位编辑卡片
+    // 4 槽位编辑卡片（满编 10 舰分段：旗舰1 + 前卫3 + 中段3 + 后卫3）
     const slotsWrap = document.createElement('div');
     slotsWrap.className = 'nf-slots';
+    const bands = bandCounts(PREVIEW_SHIP_COUNT);
     const slotDefs: { field: keyof Omit<EditableRoster, 'navalTier'>; label: string; count: number }[] = [
         { field: 'flagShipKey', label: '旗舰', count: 1 },
-        { field: 'frontShipKey', label: '前排战船', count: 3 },
-        { field: 'mainShipKey', label: '中排主力', count: 3 },
-        { field: 'backShipKey', label: '后排支援', count: 3 },
+        { field: 'frontShipKey', label: '前卫僚舰', count: bands.front },
+        { field: 'mainShipKey', label: '中段僚舰', count: bands.main },
+        { field: 'backShipKey', label: '后卫僚舰', count: bands.back },
     ];
     for (const sd of slotDefs) {
         const card = document.createElement('div');
@@ -455,14 +518,15 @@ function renderMain(): void {
         const prevBox = document.createElement('div');
         prevBox.className = 'nf-slot-preview';
         const scv = document.createElement('canvas');
-        scv.width = 280;
-        scv.height = 140;
+        scv.width = 300;
+        scv.height = 230;
         prevBox.appendChild(scv);
         const drawSlot = () => {
             const c = scv.getContext('2d');
             if (!c) return;
             c.clearRect(0, 0, scv.width, scv.height);
-            if (!drawShipSprite(c, curKey, scv.width / 2, scv.height / 2 + 8, 110)) {
+            // 船身偏下，给大战舰/运输船多桅帆留头顶空间
+            if (!drawShipSprite(c, curKey, scv.width / 2, scv.height * 0.68, 130)) {
                 setTimeout(() => { if (document.body.contains(scv)) drawSlot(); }, 160);
             }
         };

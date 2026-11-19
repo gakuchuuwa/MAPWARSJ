@@ -33,19 +33,16 @@ export interface NavalUnitState {
 }
 
 /**
- * 船数档位（非线性，8 艘封顶）——2026-08-19 主人定。
- * 出兵 = 城池兵 × 0.9，开局 922 城统一 3 万 → 首发军团一律 27000 = 3 艘；
- * 10 艘要 9 万兵几乎见不到，故非线性：常见段（2~5 万）每 1 万加 1，中后段每 1.5 万加 1。
+ * 战略地图行军船数（按兵力）——2026-11-19 主人定：历史模式满编约 3 万，封顶 **4 艘**，
+ * 正好对应军团 4 个船模槽（旗舰 / 前排 / 中排 / 后排各 1）。
+ * 海战战术满编仍是 10 艘（另表）；舰队对战画面仍收成旗舰 1 艘。
+ * 出兵常见 = 城池兵 × 0.9（3 万 → 27000）→ 满编 4 艘。
  */
 export function shipCountForTroops(troops: number): number {
     if (troops < 10000) return 1;
-    if (troops < 20000) return 2;
-    if (troops < 30000) return 3;
-    if (troops < 45000) return 4;
-    if (troops < 60000) return 5;
-    if (troops < 75000) return 6;
-    if (troops < 90000) return 7;
-    return 8;
+    if (troops < 18000) return 2;
+    if (troops < 27000) return 3;
+    return 4;
 }
 
 export class NavalPhalanxStateManager {
@@ -166,7 +163,7 @@ export class NavalPhalanxStateManager {
         //   淡完（DEAD）再重建；沉没期间不重建，编队长度保持不变。
         state.justSank = 0;
         // 🔴 [2026-10-31] 海战期间（inCombat）一律不重建：以「旗舰一艘」为准，
-        //   否则每帧会被 shipCountForTroops 拉回 2~8 艘，海战画面又变回船队。
+        //   否则每帧会被 shipCountForTroops 拉回 2~4 艘，海战画面又变回船队。
         if (!inCombat && troops > 0) {
             const want = shipCountForTroops(troops);
             const hasSunk = state.ships.some((sh) => sh.state !== 'ALIVE');

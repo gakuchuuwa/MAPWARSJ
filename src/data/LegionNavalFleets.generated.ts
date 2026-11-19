@@ -280,3 +280,8 @@ export const LEGION_NAVAL_FLEET_ROSTERS: Readonly<Record<string, LegionNavalFlee
     "城堡时代易洛魁军团": { flagShipKey: 'TRANSPORT_SHIP', frontShipKey: 'CANOE', mainShipKey: 'CANOE', backShipKey: 'CANOE', navalTier: "沿岸渔猎渡河" },
     "海贼倭寇军团": { flagShipKey: 'LOU_CHUAN', frontShipKey: 'FAST_FIRE_SHIP', mainShipKey: 'JUNK', backShipKey: 'CANNON_GALLEON', navalTier: "远洋强权" },
 };
+
+export function getLegionNavalFleetRoster(legionName?: string | null): LegionNavalFleetRoster | null {
+    if (!legionName) return null;
+    return LEGION_NAVAL_FLEET_ROSTERS[legionName] ?? null;
+}

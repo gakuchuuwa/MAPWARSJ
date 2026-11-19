@@ -2960,7 +2960,7 @@ function renderNavalPanel(row: FactionLegionRow): void {
     <div class="le-form-section">
       <div class="le-section-title">
         <span>舰队队形</span>
-        <span style="font-size:11px;color:#a89f8f;font-weight:normal;">船数随兵力自动定（1~8 艘），旗舰领航</span>
+        <span style="font-size:11px;color:#a89f8f;font-weight:normal;">战略地图船数随兵力（1~4 艘＝旗/前/中/后），旗舰领航；海战满编仍 10 艘</span>
       </div>
       <div class="le-mode-grid" style="grid-template-columns: repeat(2, 1fr);">
         ${(['auto', 'column', 'double', 'line', 'wedge'] as NavalFormationMode[]).map(nm => `
