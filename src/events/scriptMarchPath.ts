@@ -466,6 +466,15 @@ export function buildChronicleLeg(from: P, to: P, leg: ChronicleLeg): Array<P & 
         append(r ? roadRegistry.pathToLatLngs(r) : null, pos(a), pos(b));
     }
     const last = chain[chain.length - 1];
-    if (!toId || toId !== last) append(findPathFromPoint(pos(last), to), pos(last), to);
+    if (!toId || toId !== last) {
+        // 海路段终点常是开阔海面战场（无路网节点，如纳克索斯海峡）：findPathFromPoint
+        // 只会吐出不带 sea 的直线，船队在末港上岸后当陆军「走」过海面，或海军段标记丢失而卡死。
+        // 海路模式下这段补标 sea:true，与港间海路同一口径。
+        const before = out.length;
+        append(findPathFromPoint(pos(last), to), pos(last), to);
+        if (want) {
+            for (let i = Math.max(0, before - 1); i < out.length; i++) out[i] = { ...out[i], sea: true };
+        }
+    }
     return out.length >= 2 ? out : null;
 }

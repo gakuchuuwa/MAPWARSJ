@@ -2656,17 +2656,20 @@ export class PlayerQuestSystem {
         if (this.awaitingPlayerLegionId === host.id) {
             // 军团还在行军途中（未到站）→ 保持移动形态；到站停稳后再切战斗形态等玩家会合
             if (host.isMarching()) return;
-            // 🔴 [2026-11-18 主人「只有己方军团，没有敌方军团」] 野战敌军按旧口径「攻方抵达战场才生成」——
-            //    先到战场等玩家也算抵达，此刻就生成，双方一起摆战斗形态对峙
-            if (fbState.battleType === 'field' && fbState.enemySpawnPending) {
-                this.spawnFirstBattleFieldEnemy(q, host);
-                const spawnedEnemy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
-                if (spawnedEnemy) spawnedEnemy.scriptMarchExempt = true;
+            // 🔴 [2026-11-19] 舰队已到站、玩家还在追（海路追不上／追击断了）：自动拉入伍，避免永远干等
+            const hero = this.deps.hero;
+            if (!hero.isAttached()) {
+                this.chaseCityId = null;
+                hero.cancelChase();
+                hero.cancelTravel();
+                this.recordJoinAndAttach(q.factionId, host, q.generalId, this.deps.cityManager.getCity(q.cityId) ?? null);
+                marchTimeRecorder.onPlayerJoin(fbState.battleId, host.getPosition(), hero.getPosition());
+                this.deps.notify(`🐎 军团已抵【${q.targetCityName}】，于军中会合${q.generalName}`);
+                gameLog('expedition', `[编年史] 军团已抵战场，玩家自动入伍随军`);
+                this.emitChange();
             }
-            const enemyArmy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
-            this.applyFirstBattleStandbyCombatPose(host, enemyArmy, fbState);
-            if (fbState.battleId) marchTimeRecorder.onLegionWaitAtBattlefield(fbState.battleId, host.getPosition());
-            return;
+            this.awaitingPlayerLegionId = null;
+            // 落入下面正常接战（生成敌军 / 听完播报 / 开战）
         }
         if (fbState.battleId) marchTimeRecorder.arrive(fbState.battleId, host.getPosition());
 
@@ -2703,19 +2706,23 @@ export class PlayerQuestSystem {
                 enemyArmy.scriptMarchExempt = false;
                 const hPos = host.getPosition();
                 const ePos = enemyArmy.getPosition();
+                // 海上接战的直线收拢也带 sea，避免末段丢海标变成陆军「走」海
+                const sea = !!(host.isOnSea || enemyArmy.isOnSea);
+                const toHost = [{ lat: hPos.lat, lng: hPos.lng, sea }];
+                const toEnemy = [{ lat: ePos.lat, lng: ePos.lng, sea }];
                 if (fbState.role === 'defender') {
                     // 本地防守战：我方据守原地，敌军作为进攻方主动扑向我军
                     if (getEuclideanDistance(hPos, ePos) > 0.04) {
-                        enemyArmy.moveAlongPath([{ lat: hPos.lat, lng: hPos.lng }]);
+                        enemyArmy.moveAlongPath(toHost);
                     } else {
-                        host.moveAlongPath([{ lat: ePos.lat, lng: ePos.lng }]);
+                        host.moveAlongPath(toEnemy);
                     }
                 } else {
                     // 进攻战：我军主动扑向敌军
                     if (getEuclideanDistance(hPos, ePos) > 0.04) {
-                        host.moveAlongPath([{ lat: ePos.lat, lng: ePos.lng }]);
+                        host.moveAlongPath(toEnemy);
                     } else {
-                        enemyArmy.moveAlongPath([{ lat: hPos.lat, lng: hPos.lng }]);
+                        enemyArmy.moveAlongPath(toHost);
                     }
                 }
             } else {
@@ -4642,9 +4649,11 @@ export class PlayerQuestSystem {
         // 已经追上了 → 「赶去与武将碰头」这一轮作废
         this.headingToEventGeneralId = null;
         const hero = this.deps.hero;
-        // 编年史先行开拔的军团：追上即入伍，随军走完剩下的路
+        // 编年史／经典战已开拔的军团：追上即入伍，随军走完剩下的路
+        // 🔴 [2026-11-19] 不单认 awaitingPlayerLegionId：只要本场 first_battle 任务军团就是这支，
+        //    追上就入伍。否则 awaiting 被清掉后会落到下面「停军弹窗」分支，对话暂停 → 船队卡死。
         const aq = this.quest;
-        if (aq && army.id === this.awaitingPlayerLegionId && !hero.isAttached()) {
+        if (aq && aq.kind === 'first_battle' && army.id === aq.legionId && !hero.isAttached()) {
             const joinPlayerPos = hero.getPosition();
             this.awaitingPlayerLegionId = null;
             this.chaseCityId = null;

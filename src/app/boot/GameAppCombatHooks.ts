@@ -737,8 +737,11 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
         const navalParam1 = findNavalParamForBattle([battle.attacker, battle.defender] as any[], (battle as any).title ?? (battle as any).customTitle ?? null);
         const navalFleet = (!isNavalVsFortress && !!navalParam1) || isNavalFleetBattle([battle.attacker], [battle.defender]);
         if (navalFleet) {
+            // 🔴 [2026-11-19] 编年史／经典战／核定海战：必进海战场面，不再因战术开关关着而 `return` 空转
+            //    （纳克索斯等场会卡在战略图 CombatUI、船队不动）。
             const navalEligible = isQuickBattleUnit(battle.attacker) || isQuickBattleUnit(battle.defender)
-                || (tacticalModeOn(app) && (isBattlefieldEvent || (bothSidesHaveRealGenerals([battle.attacker], [battle.defender]) && bigEnough)));
+                || isBattlefieldEvent || !!navalParam1
+                || (tacticalModeOn(app) && bothSidesHaveRealGenerals([battle.attacker], [battle.defender]) && bigEnough);
             if (navalEligible && !battle.scene13Frozen) {
                 const centerUnit = battle.attacker.id === followedId ? battle.attacker : battle.defender;
                 const t = battleSceneTarget(centerUnit);
@@ -756,8 +759,10 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
                     t.center, [battle.attacker.id, battle.defender.id], navalParam1, battle.getScriptedWinner(),
                     (battle as any).battleBriefing ?? (battle as any).siegeData?.battleBriefing ?? (battle as any).fieldBattleData?.battleBriefing ?? null);
                 app.battleScene?.enter(t.id);
+                return;
             }
-            return;
+            if (navalEligible) return;
+            // 非剧情且未达门槛：不要空 return，落到下面大地图／陆战逻辑
         }
         const eligible = isQuickBattleUnit(battle.attacker) || isQuickBattleUnit(battle.defender)
             // 🔴 [2026-11-13 主人令] 剧本战不再要求双方实名武将（原规则为乱斗经典战所设，已删）
