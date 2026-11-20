@@ -18,6 +18,7 @@
 
 import { hashString } from './Random';
 import type { Biome } from '../Scene13Biome';
+import type { WeatherKind } from '../../world/environment/weatherCatalog';
 
 export type DayPhase = 'dawn' | 'morning' | 'noon' | 'afternoon' | 'dusk' | 'night';
 
@@ -48,6 +49,8 @@ interface ResolveInput {
      * 为真时返回夜晚滤镜；为假时照旧什么滤镜都没有（2026-09-17 主人已删除其余全部时段滤镜，恢复 DE 原色）。
      */
     forceNight?: boolean;
+    /** 史载特殊天气（用于夜战 × 雨/雪/严寒复合叠加时微调亮度，防止过暗看不清兵） */
+    weatherKind?: WeatherKind | null;
     seed: string;
     /** TimeSystem 枚举：春0 夏1 秋2 冬3 */
     calendarSeason: number;
@@ -165,6 +168,19 @@ export function isNightBattle(init: { defenderCityId?: string | null; title?: st
 
 export function resolveTimeOfDay(input: ResolveInput): TimeOfDayGrade {
     if (input.forceNight || forcedPhase() === 'night') {
+        const w = input.weatherKind ?? null;
+        // 夜战与雨/雷雨/雪/严寒叠加时微抬亮度与冷月提亮，防止压暗后看不清兵模与旗帜
+        const isDarkWeather =
+            w === 'SEA_STORM' || w === 'MONSOON_SQUALL' || w === 'DRIZZLE_MIST' ||
+            w === 'SNOW' || w === 'BLIZZARD' || w === 'FREEZE';
+        if (isDarkWeather) {
+            return {
+                phase: 'night',
+                multiply: [156, 174, 218],
+                screen: { rgb: [96, 118, 192], top: 0.13, fadeTo: 0 },
+                driftTo: null,
+            };
+        }
         return { phase: 'night', multiply: BASE_MULTIPLY.night, screen: BASE_SCREEN.night, driftTo: null };
     }
     const phase = forcedPhase() ?? pickPhase(input.seed, input);

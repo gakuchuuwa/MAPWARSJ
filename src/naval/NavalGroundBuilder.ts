@@ -3,8 +3,10 @@
  *
  * 设计口径：
  *   1. 完全依据战略地图真实海陆绘制：外海/大洋开战为 100% 纯大海，绝不凭空造岛；
- *   2. 仅当战略地图该海域确有海岸或岛屿时才绘制陆地，且陆地最多保留 20%（保证水域 ≥ 80%，中心交战区净空）；
- *   3. 海岸按 DE 原版层次塑形：平滑岸线 → 1~2 格 Beach(2)/碎石滩(108) 高程 0 平缓入海
+ *   2. 仅当战略地图该海域确有海岸或岛屿时才绘制陆地，且陆地最多保留 10%（保证水域 ≥ 90%，中心交战区净空）；
+ *      删陆时优先留「真实岸侧」一带，禁止围椭圆一圈成封闭池塘；
+ *   3. 形态学平滑只腐蚀毛刺、只在原真实陆格上补洞，禁止把通外海的水缝填死；
+ *   4. 海岸按 DE 原版层次塑形：平滑岸线 → 1~2 格 Beach(2)/碎石滩(108) 高程 0 平缓入海
  *      → 浅水(1) → 中水(23) → 深海(22)，配合 Scene13GroundLayerGL 的浅滩折射与拍岸碎浪泡沫。
  */
 
@@ -23,8 +25,9 @@ const TID_LAND_BASE = 12;
 const TID_DIRT_PATCH = 3;
 const TID_FOREST_FLOOR = 10;
 
-const TARGET_LAND_RATIO = 0.20;
-const MAX_LAND_RATIO = 0.20;
+/** 海湾/近岸场可见岸带上限；外海场 realLandCount=0 仍走纯海 */
+const TARGET_LAND_RATIO = 0.10;
+const MAX_LAND_RATIO = 0.10;
 
 export interface NavalDecorItem {
     /** DE 精灵键（如 PALM / PINE / OLIVE / ROCK_SEA1） */
@@ -150,7 +153,10 @@ export function buildNavalGroundData(input: NavalGroundBuildInput): NavalGroundB
     const landMask = new Uint8Array(N * N);
     const canBeLand = new Uint8Array(N * N);
     const landScore = new Float32Array(N * N);
+    const clearDist = new Float32Array(N * N);
     let realLandCount = 0;
+    let landSumGx = 0;
+    let landSumGy = 0;
 
     if (input.isRealWaterAt) {
         for (let gy = 0; gy < N; gy++) {
@@ -158,16 +164,16 @@ export function buildNavalGroundData(input: NavalGroundBuildInput): NavalGroundB
                 const idx = gy * N + gx;
                 const { x: wx, y: wy } = cellToNavalWorld(gx + 0.5, gy + 0.5);
                 const clearD = coreWaterClearance(wx, wy);
+                clearDist[idx] = clearD;
                 if (clearD < 1.0) {
                     canBeLand[idx] = 0;
                     continue;
                 }
                 canBeLand[idx] = 1;
                 if (!input.isRealWaterAt(wx, wy)) {
-                    const n = fbm2D(gx * 0.16, gy * 0.16, seedNum);
-                    // 优先保留可视区近岸带（clearD 接近 1.0 处），避免退缩时只剩屏幕外的远端陆地
-                    landScore[idx] = -clearD + n * 0.25;
                     landMask[idx] = 1;
+                    landSumGx += gx + 0.5;
+                    landSumGy += gy + 0.5;
                     realLandCount++;
                 }
             }
@@ -197,21 +203,48 @@ export function buildNavalGroundData(input: NavalGroundBuildInput): NavalGroundB
         };
     }
 
-    // 若战略地图此处真实陆地超过 20%，按离战场中心远近退缩，最多保留 20% 陆地（确保水域 ≥ 80%）
-    const maxLandCells = Math.floor(N * N * TARGET_LAND_RATIO);
-    if (realLandCount > maxLandCells) {
-        const candidates: Array<{ idx: number; score: number }> = [];
-        for (let i = 0; i < N * N; i++) {
-            if (landMask[i] === 1) candidates.push({ idx: i, score: landScore[i] });
-        }
-        candidates.sort((a, b) => b.score - a.score);
-        landMask.fill(0);
-        for (let k = 0; k < maxLandCells; k++) {
-            landMask[candidates[k].idx] = 1;
+    // 真实陆地质心相对战场中心的方向 =「岸侧」；删陆时优先留这一侧，避免围椭圆成池塘
+    const mid = N * 0.5;
+    let shoreDirX = landSumGx / realLandCount - mid;
+    let shoreDirY = landSumGy / realLandCount - mid;
+    const shoreDirLen = Math.hypot(shoreDirX, shoreDirY) || 1;
+    shoreDirX /= shoreDirLen;
+    shoreDirY /= shoreDirLen;
+
+    for (let gy = 0; gy < N; gy++) {
+        for (let gx = 0; gx < N; gx++) {
+            const idx = gy * N + gx;
+            if (landMask[idx] !== 1) continue;
+            const vx = gx + 0.5 - mid;
+            const vy = gy + 0.5 - mid;
+            const vLen = Math.hypot(vx, vy) || 1;
+            const alignment = (vx * shoreDirX + vy * shoreDirY) / vLen; // 1=岸侧，-1=外海侧
+            const n = fbm2D(gx * 0.16, gy * 0.16, seedNum);
+            // 岸侧对齐权重大；略偏好贴近交战净空外沿的可视岸带；外海侧大额扣分
+            landScore[idx] = alignment * 3.2 - Math.max(0, clearDist[idx] - 1.0) * 0.4 + n * 0.15;
         }
     }
 
-    // 2. 形态学平滑（去除孤立 1 格毛刺与单格水坑，保证海岸圆滑，同时严守 ≤ MAX_LAND_RATIO）
+    // 删陆前快照：形态学补洞只许落在原真实陆格，禁止把通外海的水缝填成陆
+    const originalRealLand = new Uint8Array(landMask);
+
+    // 真实陆地超过 10% 时按岸侧分数退缩，最多保留 10%（确保水域 ≥ 90%）
+    const maxLandCells = Math.floor(N * N * TARGET_LAND_RATIO);
+    const trimLandToBudget = (mask: Uint8Array): void => {
+        const candidates: Array<{ idx: number; score: number }> = [];
+        for (let i = 0; i < N * N; i++) {
+            if (mask[i] === 1) candidates.push({ idx: i, score: landScore[i] });
+        }
+        if (candidates.length <= maxLandCells) return;
+        candidates.sort((a, b) => b.score - a.score);
+        mask.fill(0);
+        for (let k = 0; k < maxLandCells; k++) {
+            mask[candidates[k].idx] = 1;
+        }
+    };
+    trimLandToBudget(landMask);
+
+    // 2. 形态学平滑：只去孤立毛刺；补洞仅限原真实陆格，且仍须 canBeLand / 预算
     const smoothed = new Uint8Array(landMask);
     for (let pass = 0; pass < 2; pass++) {
         const src = pass === 0 ? landMask : smoothed;
@@ -228,11 +261,13 @@ export function buildNavalGroundData(input: NavalGroundBuildInput): NavalGroundB
                     }
                 }
                 if (src[idx] === 1 && nb <= 2) dst[idx] = 0;
-                else if (src[idx] === 0 && nb >= 6) dst[idx] = 1;
+                else if (src[idx] === 0 && nb >= 6 && originalRealLand[idx] === 1) dst[idx] = 1;
             }
         }
         smoothed.set(dst);
     }
+    // 平滑可能略增陆格，再按岸侧分数压回 10%
+    trimLandToBudget(smoothed);
 
     // 3. 计算水格到最近陆地的距离 & 陆格到最近水体的距离（用于 DE 浅水/中水/深海分层与沙滩带）
     const distToLand = new Float32Array(N * N).fill(99);

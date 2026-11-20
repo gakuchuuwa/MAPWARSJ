@@ -51,6 +51,8 @@ interface WeatherCell {
     lightningSeed: number;
     lightningOffsetX: number;
     lightningOffsetY: number;
+    /** 史载锁定天气：不被当地气候/季节纠偏改写（如春初/深秋降雪、大风/严寒/酷暑） */
+    lockedKind?: boolean;
 }
 
 interface Particle {
@@ -78,8 +80,10 @@ export interface TacticalWeatherContext {
     elevM?: number | null;
     isSea?: boolean;
     isSnowGround?: boolean;
-    /** 史载天气：强制战场就是这种天气（核定海战用），不按当地气候随机，也不守晴期节奏 */
+    /** 史载天气：强制战场就是这种天气（编年史 / 核定海战用），不按当地气候随机，也不守晴期节奏 */
     forceKind?: WeatherKind | null;
+    /** 史载无特殊天气（编年史常规晴朗战）：不随机刷出与史实不符的风暴/雨雪 */
+    forceClear?: boolean;
 }
 
 let activeWeatherLayer: WeatherLayer | null = null;
@@ -455,6 +459,7 @@ export class WeatherLayer extends L.Layer {
             lightningSeed: Math.floor(Math.random() * 10000),
             lightningOffsetX: 0,
             lightningOffsetY: 0,
+            lockedKind: Boolean(opts?.forceKind),
         };
         this.cells.push(cell);
         this.nextSpawnAllowedAt = cell.expiresAt + WEATHER_GAP_MS + (Math.random() * 2 - 1) * WEATHER_GAP_JITTER_MS;   // 这团下完再晴约 5 分钟
@@ -465,6 +470,7 @@ export class WeatherLayer extends L.Layer {
      * 进场战术战场时：确保 (lat, lng) 处存在与战略地图同源且符合当地气候/季节的天气气团
      */
     public ensureTacticalWeatherAt(q: TacticalWeatherContext, now = performance.now()): void {
+        if (q.forceClear && !q.forceKind) return;
         const isSea = q.isSea ?? LandSeaSystem.isSeaAt(L.latLng(q.lat, q.lng));
         const elevM =
             q.elevM !== undefined && q.elevM !== null
@@ -476,14 +482,16 @@ export class WeatherLayer extends L.Layer {
         let bestS = 0;
         for (const c of this.cells) {
             if (now >= c.expiresAt) continue;
-            c.kind = coerceWeatherKindForLocation(c.kind, {
-                lat: q.lat,
-                lng: q.lng,
-                isSea,
-                elevM,
-                calendarSeason,
-                isSnowGround: q.isSnowGround,
-            });
+            if (!c.lockedKind) {
+                c.kind = coerceWeatherKindForLocation(c.kind, {
+                    lat: q.lat,
+                    lng: q.lng,
+                    isSea,
+                    elevM,
+                    calendarSeason,
+                    isSnowGround: q.isSnowGround,
+                });
+            }
             const s = this.cellStrengthAt(c, q.lat, q.lng, now, elevM, q.isSnowGround);
             if (s > bestS) {
                 bestS = s;
@@ -494,8 +502,13 @@ export class WeatherLayer extends L.Layer {
         // 🔴 [2026-11-04 主人令「一次按一分钟，然后停5分钟」] 战场上正下着 ⇒ 接着下完，不再续到 34 秒；
         //    没在下 ⇒ 守同一个「下完晴 5 分钟」的节奏，晴期内不为开战硬造一场天气（原来每场仗进场都必有天气）
         if (q.forceKind) {
-            // 史载天气：正下着的那团改成史载种类；没有就立刻在战场上起一团
-            if (matched && bestS > 0.12) { matched.kind = q.forceKind; return; }
+            // 史载天气：正下着的那团改成史载种类并锁定；没有就立刻在战场上起一团
+            if (matched && bestS > 0.12) {
+                matched.kind = q.forceKind;
+                matched.lockedKind = true;
+                matched.expiresAt = Math.max(matched.expiresAt, now + 60_000);
+                return;
+            }
             this.spawnWeatherCellForView(now, q.lat, q.lng, {
                 isSea, elevM, isSnowGround: q.isSnowGround, warmStart: true, forceKind: q.forceKind,
             });
@@ -513,6 +526,7 @@ export class WeatherLayer extends L.Layer {
     }
 
     public queryAt(q: TacticalWeatherContext, now = performance.now()): { kind: WeatherKind; strength: number; windAngle: number } | null {
+        if (q.forceClear && !q.forceKind) return null;
         const isSea = q.isSea ?? LandSeaSystem.isSeaAt(L.latLng(q.lat, q.lng));
         const elevM = q.elevM ?? LandSeaSystem.getSampler().getElevationSync(q.lat, q.lng);
         const calendarSeason = this.getCalendarSeason();
@@ -524,9 +538,9 @@ export class WeatherLayer extends L.Layer {
             if (s > bestS) { bestS = s; best = c; }
         }
         if (!best || bestS <= 0.05) return null;
-        const kind = coerceWeatherKindForLocation(best.kind, {
+        const kind = (q.forceKind ?? (best.lockedKind ? best.kind : coerceWeatherKindForLocation(best.kind, {
             lat: q.lat, lng: q.lng, isSea, elevM, calendarSeason, isSnowGround: q.isSnowGround,
-        });
+        })));
         return { kind, strength: Math.min(1, bestS), windAngle: best.windAngle };
     }
 
@@ -541,6 +555,10 @@ export class WeatherLayer extends L.Layer {
         now = performance.now(),
     ): void {
         if (!this.visible) return;
+        if (q.forceClear && !q.forceKind) {
+            audioManager.syncWeatherAudio(null, 0);
+            return;
+        }
         const isSea = q.isSea ?? LandSeaSystem.isSeaAt(L.latLng(q.lat, q.lng));
         const elevM =
             q.elevM !== undefined && q.elevM !== null
@@ -556,14 +574,16 @@ export class WeatherLayer extends L.Layer {
             if (now >= c.expiresAt) return false;
             c.lat += c.vLat * dt;
             c.lng += c.vLng * dt;
-            c.kind = coerceWeatherKindForLocation(c.kind, {
-                lat: q.lat,
-                lng: q.lng,
-                isSea,
-                elevM,
-                calendarSeason,
-                isSnowGround: q.isSnowGround,
-            });
+            if (!c.lockedKind) {
+                c.kind = coerceWeatherKindForLocation(c.kind, {
+                    lat: q.lat,
+                    lng: q.lng,
+                    isSea,
+                    elevM,
+                    calendarSeason,
+                    isSnowGround: q.isSnowGround,
+                });
+            }
             if (c.kind === 'SEA_STORM' && now >= c.nextLightningAt) {
                 c.lightningEndAt = now + 220 + Math.random() * 160;
                 c.nextLightningAt = now + 3_800 + Math.random() * 5_200;
@@ -588,7 +608,22 @@ export class WeatherLayer extends L.Layer {
             }
         }
 
-        if (!bestCell || bestStrength <= 0.08) {
+        if (q.forceKind) {
+            if (!bestCell || bestStrength <= 0.12 || bestCell.kind !== q.forceKind) {
+                bestCell = this.spawnWeatherCellForView(now, q.lat, q.lng, {
+                    isSea,
+                    elevM,
+                    isSnowGround: q.isSnowGround,
+                    warmStart: true,
+                    forceKind: q.forceKind,
+                });
+                bestStrength = Math.max(0.75, this.cellStrengthAt(bestCell, q.lat, q.lng, now, elevM, q.isSnowGround));
+            } else {
+                bestCell.lockedKind = true;
+                // 史载天气在战斗持续期间不中途散去
+                if (bestCell.expiresAt - now < 15_000) bestCell.expiresAt = now + 45_000;
+            }
+        } else if (!bestCell || bestStrength <= 0.08) {
             if (now >= this.nextSpawnAllowedAt) {
                 bestCell = this.spawnWeatherCellForView(now, q.lat, q.lng, {
                     isSea,
@@ -697,6 +732,20 @@ export class WeatherLayer extends L.Layer {
             case 'SANDSTORM':
                 loopKey = 'weather_sandstorm_loop';
                 this.drawSandstorm(g, bestCell, bestStrength, cx, cy, radiusPx, cw, ch, t);
+                break;
+            case 'GALE':
+                loopKey = 'weather_wind_loop';
+                audioStrength = bestStrength * 0.9;
+                this.drawGale(g, bestCell, bestStrength, cw, ch, t);
+                break;
+            case 'FREEZE':
+                loopKey = 'weather_wind_loop';
+                audioStrength = bestStrength * 0.55;
+                this.drawFreeze(g, bestStrength, cx, cy, radiusPx, cw, ch, t);
+                break;
+            case 'HEATWAVE':
+                loopKey = null;
+                this.drawHeatwave(g, bestStrength, cw, ch, t);
                 break;
         }
         audioManager.syncWeatherAudio(loopKey, audioStrength);
@@ -1062,6 +1111,110 @@ export class WeatherLayer extends L.Layer {
         g.fillStyle = `rgba(225, 188, 122, ${(0.55 * strength).toFixed(3)})`;
         g.fill(grainPath);
 
+        g.restore();
+    }
+
+    /** 史载大风 / 顺风 / 火攻风势：高速风切流线 + 暖尘薄烟 + 零星飘掠火星/干叶 */
+    private drawGale(
+        g: CanvasRenderingContext2D,
+        cell: WeatherCell,
+        strength: number,
+        cw: number,
+        ch: number,
+        t: number,
+    ): void {
+        g.save();
+        // 1. 极轻暖烟薄气（不脏画面，烘托疾风/火攻氛围）
+        this.drawFogWeather(g, strength * 0.32, cw, ch, t * 2.4, 'rgba(218, 194, 162,');
+
+        // 2. 疾风弧形流线
+        const dir = cell.windAngle >= 0 ? 1 : -1;
+        g.strokeStyle = `rgba(242, 236, 224, ${(0.28 * strength).toFixed(3)})`;
+        g.lineWidth = 1.3;
+        g.beginPath();
+        for (let i = 0; i < 65; i++) {
+            const p = this.particles[i];
+            const spd = 620 * p.speed * dir;
+            const x = ((p.u * (cw + 240) + t * spd) % (cw + 240) + (cw + 240)) % (cw + 240) - 120;
+            const y = ((p.v * ch + Math.sin(t * 3.0 + p.phase) * 22) % ch + ch) % ch;
+            const len = (36 + p.size * 38) * dir;
+            g.moveTo(x, y);
+            g.quadraticCurveTo(x + len * 0.5, y - 4, x + len, y + 3);
+        }
+        g.stroke();
+
+        // 3. 随风疾掠的细碎尘粒与微暖火星
+        const dustPath = new Path2D();
+        for (let i = 65; i < 125; i++) {
+            const p = this.particles[i];
+            const spd = 520 * p.speed * dir;
+            const x = ((p.u * (cw + 140) + t * spd) % (cw + 140) + (cw + 140)) % (cw + 140) - 70;
+            const y = ((p.v * ch + Math.cos(t * 2.7 + p.phase) * 16) % ch + ch) % ch;
+            const r = 1.15 * p.size;
+            dustPath.moveTo(x + r, y);
+            dustPath.arc(x, y, r, 0, Math.PI * 2);
+        }
+        g.fillStyle = `rgba(245, 206, 146, ${(0.42 * strength).toFixed(3)})`;
+        g.fill(dustPath);
+        g.restore();
+    }
+
+    /** 史载严寒 / 冰冻（无降雪）：冷蓝低饱和寒霜滤镜 + 贴地薄寒雾 + 零星寒霜微晶 */
+    private drawFreeze(
+        g: CanvasRenderingContext2D,
+        strength: number,
+        cx: number,
+        cy: number,
+        radiusPx: number,
+        cw: number,
+        ch: number,
+        t: number,
+    ): void {
+        g.save();
+        // 1. 冷蓝寒霜氛围压色（轻微，不遮小兵）
+        const grad = g.createRadialGradient(cx, cy, radiusPx * 0.15, cx, cy, radiusPx * 1.2);
+        grad.addColorStop(0, `rgba(176, 208, 240, ${(0.14 * strength).toFixed(3)})`);
+        grad.addColorStop(0.75, `rgba(148, 186, 228, ${(0.20 * strength).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(130, 172, 218, ${(0.24 * strength).toFixed(3)})`);
+        g.fillStyle = grad;
+        g.fillRect(0, 0, cw, ch);
+
+        // 2. 缓慢流淌的贴地寒气薄雾
+        this.drawFogWeather(g, strength * 0.45, cw, ch, t * 0.55, 'rgba(216, 234, 250,');
+
+        // 3. 零星悬浮冰晶微光（非降雪）
+        const frostPath = new Path2D();
+        for (let i = 0; i < 42; i++) {
+            const p = this.particles[i];
+            const x = ((p.u * cw + Math.sin(t * 0.8 + p.phase) * 16) % cw + cw) % cw;
+            const y = ((p.v * ch + Math.cos(t * 0.6 + p.phase) * 10) % ch + ch) % ch;
+            const r = 1.0 + p.size * 0.5;
+            frostPath.moveTo(x + r, y);
+            frostPath.arc(x, y, r, 0, Math.PI * 2);
+        }
+        g.fillStyle = `rgba(235, 248, 255, ${(0.35 * strength).toFixed(3)})`;
+        g.fill(frostPath);
+        g.restore();
+    }
+
+    /** 史载烈日 / 酷暑（仅夏季）：顶部灼阳暖光渐变 + 轻度暖燥色温 */
+    private drawHeatwave(
+        g: CanvasRenderingContext2D,
+        strength: number,
+        cw: number,
+        ch: number,
+        t: number,
+    ): void {
+        g.save();
+        const shimmer = 0.92 + 0.08 * Math.sin(t * 1.7);
+        const topAlpha = 0.22 * strength * shimmer;
+        const midAlpha = 0.09 * strength * shimmer;
+        const grad = g.createLinearGradient(0, 0, 0, ch);
+        grad.addColorStop(0, `rgba(255, 216, 132, ${topAlpha.toFixed(3)})`);
+        grad.addColorStop(0.55, `rgba(255, 198, 108, ${midAlpha.toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(255, 184, 92, 0.03)');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, cw, ch);
         g.restore();
     }
 }

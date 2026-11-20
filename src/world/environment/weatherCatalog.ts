@@ -17,7 +17,10 @@ export type WeatherKind =
     | 'SEA_FOG'         // 海雾 / 浓雾（多层半透明云雾团缓缓流淌）
     | 'SNOW'            // 漫天飘雪（摇曳柔光雪花）
     | 'BLIZZARD'        // 塞外暴风雪（狂风斜吹密集雪粒 + 寒霜雾幕）
-    | 'SANDSTORM';      // 大漠风沙（昏黄沙幕 + 高速跃移沙粒）
+    | 'SANDSTORM'       // 大漠风沙（昏黄沙幕 + 高速跃移沙粒）
+    | 'GALE'            // 史载大风 / 顺风 / 火攻风势（狂风流线 + 暖烟尘粒）
+    | 'FREEZE'          // 史载严寒 / 冰冻无雪（冷冽寒霜低饱和滤镜 + 贴地寒雾）
+    | 'HEATWAVE';       // 史载烈日 / 酷暑（夏季高光暖燥光晕）
 
 export interface WeatherSpec {
     kind: WeatherKind;
@@ -91,6 +94,30 @@ export const WEATHER_SPECS: Readonly<Record<WeatherKind, WeatherSpec>> = {
         driftDegPerSec: 0.020,
         windAngleRad: 0.12,
         waveBoost: 0.20,
+    },
+    GALE: {
+        kind: 'GALE',
+        durationMs: [52_000, 68_000],
+        radiusDeg: [2.4, 4.2],
+        driftDegPerSec: 0.022,
+        windAngleRad: 0.42,
+        waveBoost: 0.65,
+    },
+    FREEZE: {
+        kind: 'FREEZE',
+        durationMs: [52_000, 68_000],
+        radiusDeg: [2.4, 4.2],
+        driftDegPerSec: 0.008,
+        windAngleRad: 0.14,
+        waveBoost: 0.10,
+    },
+    HEATWAVE: {
+        kind: 'HEATWAVE',
+        durationMs: [52_000, 68_000],
+        radiusDeg: [2.4, 4.2],
+        driftDegPerSec: 0.006,
+        windAngleRad: 0.06,
+        waveBoost: 0.0,
     },
 };
 

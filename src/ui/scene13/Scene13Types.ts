@@ -669,6 +669,12 @@ export interface Scene13SkirmishSpec {
     defenderName?: string;
     /** 玩家本人在哪一方（0 攻 / 1 守）；不填＝玩家不上场。玩家不在军中也能上场 */
     playerSide?: 0 | 1;
+    /** 史实战场特殊天气（锁定天气粒子/氛围，不被当地季节气候改写） */
+    weatherKind?: import('../../world/environment/weatherCatalog').WeatherKind | null;
+    /** 编年史常规无特殊天气战：强制晴朗，不随机刷出风暴雨雪 */
+    forceClearWeather?: boolean;
+    /** 史实夜战：开启夜晚滤镜（与特殊天气叠加时自动防过暗） */
+    isNightBattle?: boolean;
 }
 
 export type PassValleyDir = 'e' | 'se' | 's' | 'sw' | 'w' | 'nw' | 'n' | 'ne' | 'ew' | 'ns';

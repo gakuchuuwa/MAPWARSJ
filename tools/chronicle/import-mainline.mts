@@ -5,9 +5,10 @@
  * 校验失败（事件 / 武将 / 势力不存在）直接退出，不写文件。
  */
 import { CHRONICLE_ROUTE_LEGS as ROUTE_LEGS } from '../../src/data/chronicle/ChronicleRouteLegs.generated';
-import { readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { CHRONICLE_SCRIPT } from '../../src/data/chronicle/ChronicleDirectorScript';
 import type { ChronicleMainlineEvent } from '../../src/data/chronicle/ChronicleTypes';
+import type { WeatherKind } from '../../src/world/environment/weatherCatalog';
 import { FACTION_GENERALS } from '../../src/data/FactionGenerals';
 import { BATTLEFIELD_CHARACTERS } from '../../src/data/BattlefieldCharacters';
 import { FACTIONS } from '../../src/data/factions';
@@ -90,6 +91,34 @@ for (const f of readdirSync('tools/chronicle').filter((n) => /^fix-gg-tactical-c
     for (const [id, fx] of Object.entries(j.city ?? {})) cityFixes.set(id, fx);
 }
 
+// 史实战场天气与夜战标注（GG 交付表，存在即合入，未交付时静默跳过）
+const VALID_WEATHERS = new Set<WeatherKind>([
+    'SEA_STORM', 'MONSOON_SQUALL', 'DRIZZLE_MIST', 'SEA_FOG',
+    'SNOW', 'BLIZZARD', 'SANDSTORM', 'GALE', 'FREEZE', 'HEATWAVE',
+]);
+type WeatherTag = { weather?: WeatherKind | null; isNight?: boolean };
+const weatherTags = new Map<string, WeatherTag>();
+const WEATHER_TAG_PATH = '剧本模式/99_GG任务与交付/主线1022场_战场天气与夜战标注.json';
+if (existsSync(WEATHER_TAG_PATH)) {
+    const raw = JSON.parse(readFileSync(WEATHER_TAG_PATH, 'utf-8')) as
+        | { events?: Record<string, WeatherTag> | Array<WeatherTag & { eventId?: string; id?: string }> }
+        | Array<WeatherTag & { eventId?: string; id?: string }>;
+    const list = Array.isArray(raw) ? raw : Array.isArray(raw.events) ? raw.events : null;
+    if (list) {
+        for (const item of list) {
+            const id = item.eventId ?? item.id;
+            if (!id) continue;
+            if (item.weather && !VALID_WEATHERS.has(item.weather)) errors.push(`${id} 非法天气枚举：${item.weather}`);
+            weatherTags.set(id, { weather: item.weather ?? null, isNight: item.isNight === true });
+        }
+    } else if (raw && !Array.isArray(raw) && raw.events && typeof raw.events === 'object') {
+        for (const [id, item] of Object.entries(raw.events)) {
+            if (item.weather && !VALID_WEATHERS.has(item.weather)) errors.push(`${id} 非法天气枚举：${item.weather}`);
+            weatherTags.set(id, { weather: item.weather ?? null, isNight: item.isNight === true });
+        }
+    }
+}
+
 const out: ChronicleMainlineEvent[] = [];
 for (const s of orderedScript) {
     const e = events.get(s.eventId);
@@ -98,6 +127,7 @@ for (const s of orderedScript) {
     const year = Number(e['年份year']);
     const lat = Number(e['纬度lat']);
     const lng = Number(e['经度lng']);
+    const wtag = weatherTags.get(s.eventId);
     const ev: ChronicleMainlineEvent = {
         id: s.eventId,
         baton: s.baton,
@@ -111,6 +141,8 @@ for (const s of orderedScript) {
         tactical: [e['战术播报']].filter(Boolean),
         source: e['一手史料出处'],
         ...(chapterById.get(s.eventId) ? { chapter: chapterById.get(s.eventId) } : {}),
+        ...(wtag?.weather ? { weatherKind: wtag.weather } : {}),
+        ...(wtag?.isNight ? { isNightBattle: true } : {}),
     };
     if (s.kind !== 'battle') errors.push(`${s.eventId} 主线每场都要开战（不收只播报的场）`);
     if (s.kind === 'battle') {
@@ -184,6 +216,8 @@ for (const s of orderedScript) {
             enemyFactionName: factionName.get(s.enemyFactionId ?? '') ?? '',
             ...(s.enemyGeneralId ? { enemyGeneralId: s.enemyGeneralId } : {}),
             enemyTroops,
+            ...(wtag?.weather ? { weatherKind: wtag.weather } : {}),
+            ...(wtag?.isNight ? { isNightBattle: true } : {}),
             introLines: [],
         };
     }

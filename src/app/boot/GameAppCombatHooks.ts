@@ -417,6 +417,9 @@ function startNavalWar(
         ?? classicHeroUnit?.generalId
         ?? null;
     const classicBattleId = (classicHeroUnit?.getEntity?.()?.classicBattleId as string | undefined) ?? classicHeroGeneralId;
+    const classicNavalFb = getClassicBattleById(classicBattleId) ?? undefined;
+    const resolvedNavalWeather = classicNavalFb?.weatherKind ?? param?.weatherKind ?? null;
+    const isChronicleNaval = Boolean(classicBattleId?.startsWith('chron:'));
     const classicBackground = classicBattleId ? (getFirstBattleBackground(classicBattleId) || null) : null;
     const resolvedBattleBriefing = battleBriefing || classicBackground || resolveHistoricalBattleBriefing(title, null);
     app.navalWar.start({
@@ -434,7 +437,9 @@ function startNavalWar(
         battleYear,
         center: effectiveCenter,
         windCode: param?.windCode ?? null,
-        weatherKind: param?.weatherKind ?? null,
+        weatherKind: resolvedNavalWeather,
+        forceClearWeather: isChronicleNaval && !resolvedNavalWeather,
+        isNightBattle: classicNavalFb?.isNightBattle === true,
         subtitleExtra,
         battleBriefing: resolvedBattleBriefing,
         hiddenUnitIds: hidden,
@@ -658,6 +663,9 @@ function startScene13War(
         battleBriefing: resolvedBattleBriefing,
         classicBattle: !!classicHeroGeneralId,
         historicalWinner,
+        weatherKind: classicFb?.weatherKind ?? null,
+        forceClearWeather: Boolean(classicBattleId?.startsWith('chron:') && !classicFb?.weatherKind),
+        isNightBattle: classicFb?.isNightBattle === true,
         // [军事科技] 年份 getter：战斗跨年时演出层据此刷新科技分表 + 播报新解锁
         getYear: () => app.timeSystem.getYear(),
     });

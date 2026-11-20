@@ -122,7 +122,11 @@ export interface NavalWarInit {
     battleYear?: number | null;
     /** 史实风向与天气 */
     windCode?: NavalWindCode | null;
-    weatherKind?: NavalWeatherKind | null;
+    weatherKind?: import('../world/environment/weatherCatalog').WeatherKind | null;
+    /** 编年史常规无特殊天气战：强制晴朗，不随机刷出风暴 */
+    forceClearWeather?: boolean;
+    /** 史实夜战：开启海战夜幕滤镜 */
+    isNightBattle?: boolean;
     /** 剧本写死的胜方：结算一定按它，播报与残兵也跟它走（免得字幕喊甲胜、结算乙胜） */
     scriptedWinner?: NavalSide | null;
     /** 开场附加字幕（如真实史料船数与总兵力） */
@@ -166,6 +170,9 @@ const WEATHER_TEXT: Record<string, { name: string; effect: string }> = {
     SNOW: { name: '大雪', effect: '天降大雪，弓弩失准，火势难起' },
     BLIZZARD: { name: '暴风雪', effect: '暴风雪压海，船行艰难，弓弩难中' },
     SANDSTORM: { name: '风沙', effect: '风沙蔽日，弓弩难中' },
+    GALE: { name: '大风', effect: '海上疾风劲吹，借风破浪，火船势猛' },
+    FREEZE: { name: '严寒', effect: '海风凛冽刺骨，寒气逼人' },
+    HEATWAVE: { name: '酷暑', effect: '烈日当空，海面闷热燥灼' },
 };
 /** 天气强度低于这个就当晴天（气团边缘只是飘几滴） */
 const WEATHER_MIN_STRENGTH = 0.15;
@@ -299,6 +306,7 @@ export class NavalWarLayer {
     private useGroundGL = false;
     private decorItems: NavalDecorItem[] = [];
     private groundGen = 0;
+    private coveredMap: { element: HTMLElement; visibility: string; priority: string } | null = null;
     private active = false;
     private lingering = false;
     private sim: NavalBattleSim | null = null;
@@ -377,16 +385,35 @@ export class NavalWarLayer {
         }
         const glCv = document.createElement('canvas');
         glCv.id = 'naval-gl-canvas';
-        glCv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:399;pointer-events:none;display:none;';
+        glCv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:400;pointer-events:none;display:none;';
         document.body.appendChild(glCv);
         this.glCanvas = glCv;
 
         const cv = document.createElement('canvas');
         cv.id = 'naval-war-canvas';
-        cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:400;pointer-events:none;display:none;';
+        cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:401;pointer-events:none;display:none;';
         document.body.appendChild(cv);
         this.canvas = cv;
         this.ctx = cv.getContext('2d');
+    }
+
+    private coverStrategyMap(): void {
+        if (this.coveredMap || !this.isActive()) return;
+        const element = document.getElementById('map');
+        if (!element) return;
+        this.coveredMap = {
+            element,
+            visibility: element.style.getPropertyValue('visibility'),
+            priority: element.style.getPropertyPriority('visibility'),
+        };
+        element.style.setProperty('visibility', 'hidden');
+    }
+
+    private restoreStrategyMap(): void {
+        const saved = this.coveredMap;
+        if (!saved) return;
+        saved.element.style.setProperty('visibility', saved.visibility, saved.priority);
+        this.coveredMap = null;
     }
 
     private lastSkillBySide: [string, string] = ['', ''];
@@ -617,6 +644,7 @@ export class NavalWarLayer {
         getDeSeaImg(0); getDeSeaImg(1); getDeSeaImg(2);
         if (this.canvas) this.canvas.style.display = 'block';
         this.requestNavalGroundGL();
+        this.coverStrategyMap();
         document.body.classList.add('naval-war-active');
         (window as any).game?.combatUI?.applyScene13Layout?.(true);
         (window as any).game?.combatUI?.syncNavalWarStart?.(
@@ -678,7 +706,7 @@ export class NavalWarLayer {
             attackerRight: !!init.followedOnDefenderSide,
             isWater: (x, y) => this.isWaterAt(x, y),
             windCode: init.windCode ?? null,
-            weatherKind: init.weatherKind ?? null,
+            weatherKind: (init.weatherKind as NavalWeatherKind | null | undefined) ?? null,
         });
     }
 
@@ -693,6 +721,7 @@ export class NavalWarLayer {
     public stop(): void {
         this.cancelBattleBriefing();
         this.stopContactSfx();
+        this.restoreStrategyMap();
         if (!this.active && !this.lingering && !this.sim) return;
         this.active = false;
         this.lingering = false;
@@ -785,9 +814,10 @@ export class NavalWarLayer {
 
     private weatherQuery(): TacticalWeatherContext | null {
         const forceKind = this.init?.weatherKind ?? null;
-        if (this.centerLL) return { lat: this.centerLL.lat, lng: this.centerLL.lng, isSea: true, forceKind };
+        const forceClear = this.init?.forceClearWeather === true && !forceKind;
+        if (this.centerLL) return { lat: this.centerLL.lat, lng: this.centerLL.lng, isSea: true, forceKind, forceClear };
         const c = this.init?.center;
-        return c ? { lat: c.lat, lng: c.lng, isSea: true, forceKind } : null;
+        return c ? { lat: c.lat, lng: c.lng, isSea: true, forceKind, forceClear } : null;
     }
 
     /**
@@ -938,7 +968,7 @@ export class NavalWarLayer {
         return g[j * this.landCols + i] === 1;
     }
 
-    /** 初始化/重建海战 WebGL 地面层（与陆战 Scene13 共用 Scene13GroundLayerGL，水域 ~80% / 陆地 ~20%） */
+    /** 初始化/重建海战 WebGL 地面层（与陆战 Scene13 共用 Scene13GroundLayerGL，水域 ≥90% / 陆地 ≤10%） */
     private requestNavalGroundGL(): void {
         if (!this.glCanvas || !this.init) return;
         const gen = ++this.groundGen;
@@ -1528,6 +1558,20 @@ export class NavalWarLayer {
         }
         for (const s of order) this.drawShipBadge(ctx, s, poses.get(s.id)!, mapScale);
         drawShipSkillStatusVfx(ctx, this.collectShipSkillStatus(order, poses), vfxNow * 0.001);
+        // ②.5 夜战滤镜（半透明冷蓝夜幕，连同下层 glCanvas 海面与本层战船一并压暗；叠暗色天气时略浅防黑成一团）
+        if (this.init?.isNightBattle === true) {
+            const w = this.init?.weatherKind ?? null;
+            const isDarkWeather =
+                w === 'SEA_STORM' || w === 'MONSOON_SQUALL' || w === 'DRIZZLE_MIST' ||
+                w === 'SNOW' || w === 'BLIZZARD' || w === 'FREEZE';
+            const fade = Math.min(1, Math.max(0, this.wallT / 1.5));
+            const alpha = (isDarkWeather ? 0.28 : 0.36) * fade;
+            ctx.save();
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.fillStyle = `rgba(12, 24, 58, ${alpha.toFixed(3)})`;
+            ctx.fillRect(0, 0, cw, ch);
+            ctx.restore();
+        }
         // ③ 天气：与陆战战术模式同一套整屏雨雪雾（WeatherLayer.renderTactical），盖在船上面
         const wq = this.weatherQuery();
         if (wq) {

@@ -127,6 +127,10 @@ export interface ChronicleMainlineEvent {
     source: string;
     /** 所属章幕（2026-11-16 起主线 7 幕 63 章）；first＝本章第一场，actFirst＝本幕第一场 */
     chapter?: { no: number; title: string; act: number; actTitle: string; first: boolean; actFirst: boolean };
+    /** 史实战场特殊天气（常规晴朗省略；143 场特殊天气由 GG 标注导入） */
+    weatherKind?: import('../../world/environment/weatherCatalog').WeatherKind | null;
+    /** 史实明确夜战 / 夜袭 / 夜渡突袭（125 场） */
+    isNightBattle?: boolean;
 }
 
 /** 章幕序号转中文数字（1–99）：1→一、10→十、21→二十一 */

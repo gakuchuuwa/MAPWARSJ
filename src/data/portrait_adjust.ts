@@ -1963,9 +1963,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -39
         },
         "/assets/JIANGNAN/luoping_zhangshijie.png": {
-            "scale": 1.09,
-            "offsetX": 6,
-            "offsetY": 22
+            "scale": 1.15,
+            "offsetX": 7,
+            "offsetY": 24
         },
         "/assets/KHITAN/chagatai_genggong.png": {
             "scale": 0.82,
@@ -11308,7 +11308,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -34
         },
         "/assets/GREECE/aqimeinide_megabazus.png": {
-            "scale": 0.96,
+            "scale": 0.98,
             "offsetX": 7,
             "offsetY": 15
         },
@@ -12076,6 +12076,31 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 25
+        },
+        "/assets/XIANBEI/yuan_d_gen_638.png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": -6
+        },
+        "/assets/FRANKS/gaolu_gen_642.png": {
+            "scale": 1.22,
+            "offsetX": 0,
+            "offsetY": 14
+        },
+        "/assets/BRITONS/yinggelan_gen_641.png": {
+            "scale": 1.2,
+            "offsetX": 0,
+            "offsetY": -35
+        },
+        "/assets/CENTRAL/tang_gen_452.png": {
+            "scale": 1.27,
+            "offsetX": 5,
+            "offsetY": 4
+        },
+        "/assets/JAPAN/yamato_gen_453.png": {
+            "scale": 1.14,
+            "offsetX": 0,
+            "offsetY": 5
         }
     },
     "folderGuides": {
