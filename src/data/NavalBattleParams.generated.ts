@@ -1,5 +1,5 @@
 /**
- * 全库核定真海战参数表（96 场，2026-11-16 生成；2026-11-20 校订 B1/B3/头注）
+ * 全库核定真海战参数表（102 场，2026-11-16 生成；2026-11-20 校订）
  * 依据：GG 第 1-5 批水战核定 ＋ 海战兵力配比交付
  *
  * 兵力铁律（主人定）：海战进场上限 2 万、保底 1000；胜方兵多各按史实后夹取；败方兵多双方取胜方兵力。
@@ -8,8 +8,9 @@
  * gameAttTroops / gameDefTroops：已与 cappedNavalTroops 口径对齐的进场存档值；运行期有胜方+双方兵力时不读这两字段，
  * 仅缺胜方/缺兵力时作兜底。勿再把未封顶的史实万人级数字写进这两列。
  *
- * 覆盖：主线按 eventId 命中约 32 场；其余供经典战/快战按名命中（#018/#268 等非 evt_ 号主线接不到）。
- * 🔴 内河／湖泊水战（赤壁、鄱阳湖、黄天荡等）不进本表，编年史里按陆战打（3 万口径、无海战场面）；本表只收外海／近海／海峡／河口型海战。
+ * 覆盖：主线按 eventId 命中约 38 场；其余供经典战/快战按名命中（#018/#268 等非 evt_ 号主线接不到）。
+ * 🔴 内河／湖泊水战（赤壁、鄱阳湖、黄天荡、巨港等）不进本表，编年史里按陆战打（3 万口径、无海战场面）；本表只收外海／近海／海峡／河口型海战。
+ * 🔴 [2026-11-20] 外海漏表 6 场并入（吉雄/派洛斯/基西拉/科孚/双屿港/严岛）；巨港（穆西河口内约 60km）按内河剔除。
  * 平局：表内仅 #018 winner=draw；NavalBattleSim 只产出攻/守，平局须剧本写死，模拟层不判平。
  *
  * 🔴 [2026-11-16 去重] 原 103 行里 7 场是同一场仗写了两行（编年史编号一行 + GG `#` 编号或同编号再写一行）：
@@ -152,6 +153,13 @@ export const NAVAL_BATTLE_PARAMS: readonly NavalBattleParam[] = [
     { eventId: "#420", year: 1683, name: "澎湖之战", waterType: "近海", waterName: "澎湖列岛娘妈宫外海", waterLat: 23.35, waterLng: 119.25, windZh: "南风", windCode: 'S', weatherZh: "晴", weatherKind: null, attShips: 238, defShips: 200, attTroops: 21000, defTroops: 20000, gameAttTroops: 20000, gameDefTroops: 20000, troopRule: "按史实比例", winner: 'attacker', tactics: ["火炮", "火攻", "借风", "借潮", "接舷跳帮"] },
     { eventId: "\u65e0", year: -406, name: "诺提姆之战", waterType: "近海", waterName: "诺提姆与以弗所海湾", waterLat: 37.6, waterLng: 26.95, windZh: "不详", windCode: null, weatherZh: "晴", weatherKind: null, attShips: 80, defShips: 90, attTroops: 16000, defTroops: 18000, gameAttTroops: 16000, gameDefTroops: 18000, troopRule: "按史实比例", winner: 'defender', tactics: ["诱敌伏击", "撞角冲撞", "接舷跳帮"] },
     { eventId: "\u65e0", year: 1576, name: "木津川口之战", waterType: "海湾", waterName: "大阪湾木津川口海域", waterLat: 34.55, waterLng: 135.22, windZh: "不详", windCode: null, weatherZh: "晴", weatherKind: null, attShips: 600, defShips: 300, attTroops: 15000, defTroops: 8000, gameAttTroops: 15000, gameDefTroops: 8000, troopRule: "按史实比例", winner: 'attacker', tactics: ["火攻", "火炮", "弓弩", "接舷跳帮"] },
+    // 2026-11-20：外海漏表并入；坐标取 PNG∧运行时双过点
+    { eventId: "evt_0105", year: -455, name: "吉雄战役", aliases: ["吉雄港战役"], waterType: "海湾", waterName: "拉科尼亚湾吉雄军港外海", waterLat: 36.76, waterLng: 22.605, windZh: "不详", windCode: null, weatherZh: "不详", weatherKind: null, shipsEstimated: true, attShips: 50, defShips: 30, attTroops: 4000, defTroops: 3000, gameAttTroops: 4000, gameDefTroops: 3000, troopRule: "按史实比例", winner: 'attacker', tactics: ["撞角冲撞","接舷跳帮","封锁"] },
+    { eventId: "evt_0130", year: -425, name: "派洛斯战役", aliases: ["皮洛斯海战"], waterType: "近海", waterName: "美塞尼亚西岸派洛斯海岬", waterLat: 36.915, waterLng: 21.655, windZh: "不详", windCode: null, weatherZh: "不详", weatherKind: null, shipsEstimated: true, attShips: 40, defShips: 60, attTroops: 1000, defTroops: 4200, gameAttTroops: 1000, gameDefTroops: 4200, troopRule: "按史实比例", winner: 'defender', tactics: ["封锁","撞角冲撞","接舷跳帮"] },
+    { eventId: "evt_0166", year: -393, name: "基西拉岛战役", waterType: "近海", waterName: "拉科尼亚南海外基西拉岛海域", waterLat: 36.13, waterLng: 22.96, windZh: "不详", windCode: null, weatherZh: "不详", weatherKind: null, shipsEstimated: true, attShips: 80, defShips: 40, attTroops: 16000, defTroops: 8000, gameAttTroops: 16000, gameDefTroops: 8000, troopRule: "按史实比例", winner: 'attacker', tactics: ["撞角冲撞","接舷跳帮"] },
+    { eventId: "evt_0186", year: -372, name: "科孚岛战役", waterType: "近海", waterName: "科孚岛北侧外海", waterLat: 39.71, waterLng: 19.87, windZh: "不详", windCode: null, weatherZh: "不详", weatherKind: null, shipsEstimated: true, attShips: 70, defShips: 60, attTroops: 14000, defTroops: 12000, gameAttTroops: 14000, gameDefTroops: 12000, troopRule: "按史实比例", winner: 'attacker', tactics: ["撞角冲撞","接舷跳帮"] },
+    { eventId: "evt_2223", year: 1548, name: "双屿港破巢之战", aliases: ["双屿港之战"], waterType: "近海", waterName: "舟山六横岛双屿深水港", waterLat: 29.72, waterLng: 122.25, windZh: "不详", windCode: null, weatherZh: "不详", weatherKind: null, shipsEstimated: true, attShips: 40, defShips: 60, attTroops: 2000, defTroops: 3000, gameAttTroops: 2000, gameDefTroops: 2000, troopRule: "以少胜多按1比1", winner: 'attacker', tactics: ["火攻","接舷跳帮","封锁"] },
+    { eventId: "evt_2231", year: 1555, name: "严岛之战", aliases: ["严岛合战"], waterType: "海峡", waterName: "濑户内海严岛宫尾城海域", waterLat: 34.295, waterLng: 132.36, windZh: "不详", windCode: null, weatherZh: "骤雨", weatherKind: 'MONSOON_SQUALL', shipsEstimated: true, attShips: 100, defShips: 80, attTroops: 7000, defTroops: 20000, gameAttTroops: 7000, gameDefTroops: 7000, troopRule: "以少胜多按1比1", winner: 'attacker', tactics: ["诱敌伏击","接舷跳帮","借潮"] }
 ];
 
 /** 「无」= 编年史里没有对应事件，不进编号索引（否则几行共用一个键） */
