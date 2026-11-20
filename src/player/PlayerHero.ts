@@ -1962,13 +1962,47 @@ export class PlayerHero {
             this.deps.notify(`无路可达【${label}】`);
             return false;
         }
+        return this.travelAlongPath(path, label, onArrive);
+    }
+
+    /**
+     * 🔴 [2026-11-20] 沿已拼好的折线行军（编年史同路跟进：与军团同一条史载 via→战场）。
+     *    不重算路网、不追活靶，避免 stepChase 锚点乱跳折返。
+     */
+    public travelAlongPath(
+        path: Array<{ lat: number; lng: number; sea?: boolean }>,
+        label: string,
+        onArrive?: () => void,
+    ): boolean {
+        this.cancelChase();
+        if (this.hostLegionId) {
+            this.deps.notify('你正在军中，随军出征，军团解散前不可离开');
+            return false;
+        }
+        if (!path || path.length < 2) {
+            this.travelPointLabel = null;
+            this.deps.notify(`无路可达【${label}】`);
+            return false;
+        }
+        const pos = this.army.getPosition();
+        const end = path[path.length - 1];
+        if (!this.isHeld() && getEuclideanDistance(pos, end) * 111 <= 2) {
+            this.travelPointLabel = null;
+            onArrive?.();
+            return true;
+        }
         const marchPath = joinStartToRoadPolyline(pos, path, GameConfig.ROAD.JOIN_EPS);
+        if (!marchPath || marchPath.length < 2) {
+            this.travelPointLabel = null;
+            this.deps.notify(`无路可达【${label}】`);
+            return false;
+        }
         this.travelCityId = null;
         this.travelPointLabel = label;
         this.army.setTargetCity(null);
         let fired = false;
         this.army.setOnArriveCallback(() => {
-            if (fired) return;   // 到达回调只认一次，避免停步抖动重复触发
+            if (fired) return;
             fired = true;
             this.travelPointLabel = null;
             this.deps.releaseCamera();
