@@ -11329,7 +11329,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         },
         "/assets/ATHENIANS/xila_feiluokelisi.png": {
             "scale": 1,
-            "offsetX": 22,
+            "offsetX": 29,
             "offsetY": 0
         },
         "/assets/ROMA/luoma_gongheguo_gen_63.png": {

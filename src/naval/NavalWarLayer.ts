@@ -1262,19 +1262,28 @@ export class NavalWarLayer {
         }
     }
 
-    /** 播放海战战术过程播报（与陆战 Scene13WarLayer 口径一致：等 S 级战略播报念完后开口，空行分段逐段播报） */
+    /** 战术播报是否仍在念／排队（退场前须等它完；见 BattleSceneLayer） */
+    public isBattleBriefingSpeaking(): boolean {
+        return this.battleBriefingSpeaking;
+    }
+
+    /**
+     * 播放海战战术过程播报（与陆战 Scene13WarLayer 口径一致：等 S 级战略播报念完后开口，空行分段逐段播报）。
+     * 🔴 [2026-11-20 主人令] 仗打完了也要念完战术播报，才准退出战术模式——判负／残局不得掐断。
+     */
     private startBattleBriefing(briefingText: string): void {
         const introSeq = ++this.tacticalIntroSeq;
         this.battleBriefingSpeaking = true;
+        const stillThisBattle = () => introSeq === this.tacticalIntroSeq;
         const trigger = () => {
-            if (!this.active || this.decided || introSeq !== this.tacticalIntroSeq) {
+            if (!stillThisBattle()) {
                 this.battleBriefingSpeaking = false;
                 return;
             }
             const paras = briefingText.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
             let idx = 0;
             const speakNext = () => {
-                if (!this.active || this.decided || introSeq !== this.tacticalIntroSeq || idx >= paras.length) {
+                if (!stillThisBattle() || idx >= paras.length) {
                     this.battleBriefingSpeaking = false;
                     return;
                 }
@@ -1285,7 +1294,7 @@ export class NavalWarLayer {
         if (speechAnnouncer.isSTierBusy()) {
             if (this.battleBriefingTimer) clearInterval(this.battleBriefingTimer);
             this.battleBriefingTimer = setInterval(() => {
-                if (!this.active || this.decided || introSeq !== this.tacticalIntroSeq) {
+                if (!stillThisBattle()) {
                     if (this.battleBriefingTimer) clearInterval(this.battleBriefingTimer);
                     this.battleBriefingTimer = null;
                     this.battleBriefingSpeaking = false;

@@ -83,13 +83,21 @@ export class BattleSceneLayer {
         this.lingerUntil = performance.now() + Math.max(0, delayMs);
     }
 
+    /** 陆战／海战战术播报是否还在念（念不完不准 exit） */
+    private isTacticalBriefingPending(): boolean {
+        const game = (window as any).game;
+        return !!(game?.scene13War?.isBattleBriefingSpeaking?.() || game?.navalWar?.isBattleBriefingSpeaking?.());
+    }
+
     /** 每帧镜头跟随：追将领编队实际渲染中心（含攻城外推） */
     public tick(): void {
         if (!this.active) return;
 
         // 战场停留倒计时：未到期则保持战术残局画面，到期统一 exit()
+        // 🔴 [2026-11-20 主人令] 战术播报未念完 → 不退出战术模式（残局画面继续留着）
         if (this.lingerUntil > 0) {
             if (performance.now() >= this.lingerUntil) {
+                if (this.isTacticalBriefingPending()) return;
                 this.lingerUntil = 0;
                 this.exit();
             }
@@ -130,6 +138,11 @@ export class BattleSceneLayer {
     /** 战斗结束 → 解除冻结并恢复大战略；战略地图镜头始终未被本场景改动。 */
     public exit(): void {
         if (!this.active) return;
+        // 🔴 [2026-11-20 主人令] 战术播报未念完 → 不退出战术模式（改挂残局轮询，念完再退）
+        if (this.isTacticalBriefingPending()) {
+            if (this.lingerUntil <= 0) this.lingerUntil = performance.now();
+            return;
+        }
         this.active = false;
         this.lingerUntil = 0;
         this.followUnitId = null;

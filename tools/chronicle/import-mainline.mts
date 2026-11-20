@@ -1,6 +1,12 @@
 /**
- * 编年史主线导入器（2026-11-13）：编年史 json（唯一真源）＋ 导演编排表 → src/data/chronicle/ChronicleMainline.generated.ts
- * 2026-11-17：播放顺序与章幕改按 剧本模式/99_GG任务与交付/主线61章切分表_按史实日期重排_2026-11-16.json；播报文字与核定年份季节先由 merge-61-chapters.mjs 回写进 json
+ * 编年史主线导入器（2026-11-13）：编年史 json（唯一正文真源）＋ 导演编排表
+ *   → src/data/chronicle/ChronicleMainline.generated.ts（禁手改）
+ *   → 剧本模式/02_播报文案/战争编年史_主线61章_定稿_*.json（B2 只读审读快照，禁手改）
+ *
+ * 🔴 2026-11-20 主人拍板 A1·B2·C1：
+ *   - 正文只改引擎全库（经 CC 由 GG 增量补丁写入）；废止七幕全量交付经 merge-61 回写正文。
+ *   - 61 章定稿改由本脚本自动导出，禁止人工手改定稿。
+ * 播放顺序与章幕：剧本模式/99_GG任务与交付/主线61章切分表_按史实日期重排_2026-11-16.json
  * 跑法：npx tsx --import ./tools/sim-preload.mjs tools/chronicle/import-mainline.mts
  * 校验失败（事件 / 武将 / 势力不存在）直接退出，不写文件。
  */
@@ -18,11 +24,15 @@ import { NAVAL_BATTLE_PARAMS } from '../../src/data/NavalBattleParams.generated'
 const SRC = '剧本模式/01_事件与故事/战争事件编年史_全二十四卷_前550至1870年_2526场纯史实引擎全库.json';
 const OUT = 'src/data/chronicle/ChronicleMainline.generated.ts';
 const OPENING_OUT = 'src/data/chronicle/ChronicleOpening.ts';
+/** B2 只读审读快照（与 generated 同源，禁手改） */
+const SNAPSHOT_OUT = '剧本模式/02_播报文案/战争编年史_主线61章_定稿_2026-11-17.json';
+const QUOTA_SRC = '剧本模式/02_播报文案/编年史主线1022场_战略播报字数设计表_按史实日期重排_2026-11-16.json';
 /** 默认兜底兵力（未填 troops 时按 30000，双方 1:1 对等）
  *  🔴 [2026-11-18 主人令「改为分三批，兵力上限改为 3 万」] 封顶 2 万 → 3 万（3 批 × 每批 1 万） */
 const TROOPS = 30000;
 const NAVAL_TROOPS_MAX = 20000;
 const SEASON: Record<string, 0 | 1 | 2 | 3> = { 春: 0, 夏: 1, 秋: 2, 冬: 3 };
+const SEASON_NAME: Record<number, string> = { 0: '春', 1: '夏', 2: '秋', 3: '冬' };
 
 const rawMaster = JSON.parse(readFileSync(SRC, 'utf-8')) as {
     开卷导语?: string;
@@ -67,7 +77,7 @@ const SPLIT = '剧本模式/99_GG任务与交付/主线61章切分表_按史实�
 const split = JSON.parse(readFileSync(SPLIT, 'utf-8')) as {
     幕: Record<string, string>;
     order: string[];
-    chapters: { 章: number; 幕: number; 标题: string; events: string[] }[];
+    chapters: { 章: number; 幕: number; 标题: string; 场数?: number; 起年?: number; 止年?: number; events: string[] }[];
 };
 const scriptById = new Map(CHRONICLE_SCRIPT.map((s) => [s.eventId, s]));
 for (const id of split.order) if (!scriptById.has(id)) errors.push(`${id} 在切分表里但不在导演编排表`);
@@ -260,3 +270,50 @@ const tmpOut = `${OUT}.tmp`;
 writeFileSync(tmpOut, header + JSON.stringify(out, null, 4) + ';\n', 'utf-8');
 renameSync(tmpOut, OUT);
 console.log(`已生成 ${OUT}：${out.length} 场（单段战略 ${out.filter((x) => x.strategic.length === 1).length}、双段战略 ${out.filter((x) => x.strategic.length === 2).length}）`);
+
+// ── B2：61 章定稿只读快照（与全库同文；末场收官仍单独在顶栏，不并进战术正文）──
+const quotaRows = existsSync(QUOTA_SRC)
+    ? (JSON.parse(readFileSync(QUOTA_SRC, 'utf-8')) as { id: string; 公历决战日?: string }[])
+    : [];
+const quotaById = new Map(quotaRows.map((r) => [r.id, r]));
+const today = new Date();
+const ymd = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+const snapshot = {
+    说明: `主线 ${out.length} 场 · 7 幕 61 章审读快照（自动生成，勿手改）。正文真源＝引擎全库；本文件由 tools/chronicle/import-mainline.mts 导出，与 ChronicleMainline.generated.ts 同源。禁止手改；改播报只改全库后重跑 import。`,
+    日期: ymd,
+    生成器: 'tools/chronicle/import-mainline.mts',
+    禁手改: true,
+    幕: split.幕,
+    章: split.chapters.map((c) => ({
+        章: c.章,
+        幕: c.幕,
+        标题: c.标题,
+        场数: c.events.length,
+        起年: c.起年,
+        止年: c.止年,
+    })),
+    全书收官播报: epilogue || undefined,
+    events: out.map((ev, k) => {
+        const raw = events.get(ev.id);
+        const ch = ev.chapter;
+        const q = quotaById.get(ev.id);
+        return {
+            新序号: k + 1,
+            id: ev.id,
+            章: ch?.no,
+            章名: ch?.title,
+            幕: ch?.act,
+            幕名: ch?.actTitle,
+            公历决战日: q?.公历决战日 ?? '',
+            年份: ev.year,
+            季节: SEASON_NAME[ev.season] ?? raw?.['季节'] ?? '',
+            战略播报: [...ev.strategic],
+            // 战术正文取全库原文；收官播报只在顶栏，不塞进末场战术（避免审读稿与全库「战术」字段表象差）
+            战术播报: raw?.['战术播报'] ?? ev.tactical[0] ?? '',
+        };
+    }),
+};
+const snapTmp = `${SNAPSHOT_OUT}.tmp`;
+writeFileSync(snapTmp, JSON.stringify(snapshot, null, 2) + '\n', 'utf-8');
+renameSync(snapTmp, SNAPSHOT_OUT);
+console.log(`已生成只读审读快照 ${SNAPSHOT_OUT}：${snapshot.events.length} 场（禁手改）`);

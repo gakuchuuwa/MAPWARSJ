@@ -116,7 +116,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0126', '6B', 'xila_phormio', 'defender', 'lagoniya', 'defender', { enemyGeneralId: 'gen_brasidas', from: 'city_yadian', troops: 4000 }),
     B('evt_0127', '6B', 'xila_paches', 'attacker', 'mytilene', 'attacker', { enemyGeneralId: 'mytilene_shouling', from: 'city_yadian', city: at('city_mytilene', 'mytilene', 'xila'), route: [p('希俄斯', 38.37, 26.14)], troops: 1000 }),
     B('evt_0128', '6B', 'lagoniya_archidamus_ii', 'attacker', 'plataea', 'attacker', { enemyGeneralId: 'plataea_eupompides', from: 'city_sparta', city: at('city_thebes', 'plataea', 'boootiya'), route: [p('科林斯', 37.906, 22.88)], troops: 5000, loserTroops: 1000 }),
-    B('evt_0129', '6B', 'lagoniya_eurylochus', 'attacker', 'xila', 'defender', { enemyGeneralId: 'xila_demosthenes', from: 'city_deerfei', route: [p('诺帕克都', 38.39, 21.83), p('普罗希翁', 38.52, 21.25)], troops: 10000, loserTroops: 5000 }),
+    // 兵力：修昔底德 3.107 明载伯罗奔尼撒联军战线更长（攻方人多）；雅典以伏击胜 → 以少胜多，双方取胜方
+    B('evt_0129', '6B', 'lagoniya_eurylochus', 'attacker', 'xila', 'defender', { enemyGeneralId: 'xila_demosthenes', from: 'city_deerfei', route: [p('诺帕克都', 38.39, 21.83), p('普罗希翁', 38.52, 21.25)], troops: 5000, loserTroops: 10000 }),
     // ── 第 7A 棒 · 克里昂与尼西亚斯 ──
     // 胜方守军 4200 > 败方攻军 1000 → 各按史实（与海战表 att/def 一致）；勿写成单边 1000 导致 1:1
     B('evt_0130', '7A', 'xila_demosthenes', 'defender', 'lagoniya', 'defender', { enemyGeneralId: 'gen_brasidas', from: 'city_anbulajiya', route: [p('扎金索斯', 37.78, 20.9)], troops: 4200, loserTroops: 1000 }),

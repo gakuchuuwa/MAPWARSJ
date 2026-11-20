@@ -31,7 +31,7 @@ import { findPathFromPoint, prefetchEntrySea, battlefieldRoadNode, findPathToBat
 import { gameLog } from '../utils/GameLogger';
 import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 import type { PlayerHero } from './PlayerHero';
-import { PLAYER_QUEST_TARGET_MAX_HOPS } from './PlayerConfig';
+import { PLAYER_CITY_ARRIVE_DIST, PLAYER_QUEST_TARGET_MAX_HOPS } from './PlayerConfig';
 import { BATTLEFIELDS, battlefieldBattleName, type BattlefieldData } from '../data/Battlefields';
 import { EVENT_SITES, findEventSite } from '../data/eventSites';
 import { HISTORICAL_EVENT_SCRIPT, findHistoricalEventsOfGeneral, findGeneralOfBattlefield, resolveEventBattlefieldId } from '../data/HistoricalEventScript';
@@ -457,6 +457,8 @@ export class PlayerQuestSystem {
                     this.chronicleMeetCityId = null;
                     this.awaitingPlayerLegionId = null;
                     this.awaitingArriveNotified = false;
+                    this.awaitingBattlefieldNotified = false;
+                    this.chronicleHeadingBattlefield = false;
                     marchTimeRecorder.reset();
                 } else if (plan === 'centenarian' && !isChronicleActive()) {
                     startChronicle();
@@ -496,6 +498,8 @@ export class PlayerQuestSystem {
         this.chronicleNarrating = false;
         this.awaitingPlayerLegionId = null;
         this.awaitingArriveNotified = false;
+        this.awaitingBattlefieldNotified = false;
+        this.chronicleHeadingBattlefield = false;
         marchTimeRecorder.reset();
         const q = this.quest;
         if (q?.kind === 'general_event' || (q?.kind === 'first_battle' && !this.deps.hero.isAttached())) {
@@ -714,6 +718,14 @@ export class PlayerQuestSystem {
         this.headingToEventGeneralId = null;
         const hero = this.deps.hero;
         if (hero.isAttached()) return;
+        // 🔴 [2026-11-20 编年史] 直赴攻城战场：到了被攻之城 → 够近入伍／否则等军团（勿弹城中对话）
+        if (this.awaitingPlayerLegionId && this.quest?.kind === 'first_battle' && this.quest.firstBattle) {
+            const fb = this.quest.firstBattle;
+            if (fb.battleType === 'siege' && fb.targetCityId === city.id) {
+                this.onArriveChronicleBattlefield();
+                return;
+            }
+        }
         // 🔴 [2026-11-13 编年史] 到了这一场的出发据点：与随行主将会面（他不一定常驻此城）
         const lead = isChronicleActive() && !this.quest ? this.chronicleLeadTarget() : null;
         const leadFb = lead && lead.city.id === city.id ? this.hasPendingFirstBattle(lead.general.generalId) : null;
@@ -2670,23 +2682,32 @@ export class PlayerQuestSystem {
             host.stopMovement(false);
             this.applyFirstBattleStandbyCombatPose(host, waitEnemy, fbState);
             if (fbState.battleId) marchTimeRecorder.onLegionWaitAtBattlefield(fbState.battleId, host.getPosition());
-            // 🔴 [2026-11-19 主人定] 必须自己骑到才会合，宁等不瞬移：禁止自动 attach；形态已按上面对峙
+            // 🔴 [2026-11-20 主人定] 玩家直赴战场；够近则入伍，未到则继续奔战场（禁止追军团／禁止瞬移）
             const hero = this.deps.hero;
             if (!hero.isAttached()) {
-                if (!this.awaitingArriveNotified) {
-                    this.awaitingArriveNotified = true;
-                    this.deps.notify(`🐎 军团已抵【${q.targetCityName}】，等候你前来会合${q.generalName}`);
-                    gameLog('expedition', `[编年史] 军团已抵战场，列阵等候玩家骑行会合（不自动入伍）`);
-                    this.emitChange();
+                if (getEuclideanDistance(hero.getPosition(), host.getPosition()) <= PLAYER_CITY_ARRIVE_DIST) {
+                    this.onMeetArmy(host);
                 }
-                if (hero.autoMode && !hero.getChaseArmyId() && !hero.isHeld?.()) {
-                    hero.travelToArmy(host.id, q.generalName);
+                if (!hero.isAttached()) {
+                    if (!this.awaitingArriveNotified) {
+                        this.awaitingArriveNotified = true;
+                        this.deps.notify(`🐎 军团已抵【${q.targetCityName}】，等候你前来会合${q.generalName}`);
+                        gameLog('expedition', `[编年史] 军团已抵战场，列阵等候玩家直赴会合（不自动入伍）`);
+                        this.emitChange();
+                    }
+                    if (!hero.isHeld?.() && q.firstBattle
+                        && !this.isHeadingChronicleBattlefield(q.firstBattle)
+                        && !this.isAtChronicleBattlefield(q.firstBattle)) {
+                        this.sendPlayerToChronicleBattlefield(q.firstBattle);
+                    }
+                    return;
                 }
-                return;
             }
             this.awaitingPlayerLegionId = null;
             this.awaitingArriveNotified = false;
-            // 玩家已追上入伍 → 落入下面正常接战（听完播报 / 开战；敌军已在等玩家时生成）
+            this.awaitingBattlefieldNotified = false;
+            this.chronicleHeadingBattlefield = false;
+            // 玩家已入伍 → 落入下面正常接战（听完播报 / 开战；敌军已在等玩家时生成）
         }
         if (fbState.battleId) marchTimeRecorder.arrive(fbState.battleId, host.getPosition());
 
@@ -3429,12 +3450,97 @@ export class PlayerQuestSystem {
         return { city, general: { generalId: ev.leadGeneralId, generalName: rec.generalName, portrait: rec.portrait ?? '' } };
     }
 
-    /** 已先行开拔、等玩家追来会合的编年史军团（会合前不开战） */
+    /** 已先行开拔、等玩家于战场会合的编年史军团（会合前不开战） */
     private awaitingPlayerLegionId: string | null = null;
     /** 军团已到站、正在等玩家骑来：提示只弹一次 */
     private awaitingArriveNotified = false;
+    /** 玩家已抵战场、正在等军团：提示只弹一次 */
+    private awaitingBattlefieldNotified = false;
+    /**
+     * 玩家已发出「直赴战场」行程（不能单凭 travelPointLabel：
+     * startFirstBattle 会提前 setTravelPointLabel，会误判已上路）。
+     */
+    private chronicleHeadingBattlefield = false;
 
-    /** 编年史攻城战／野战：随行主将先从出发据点起兵按史载路线开拔，玩家直接追去军中；守城战返回 false */
+    /** 编年史攻城／野战的战场目的地（攻城＝被攻之城，野战＝战场坐标） */
+    private chronicleBattlefieldSpot(fb: GeneralFirstBattle | NonNullable<PlayerQuest['firstBattle']>): FirstBattleFrontSpot | null {
+        if (fb.battleType === 'field') {
+            return { kind: 'point', lat: fb.targetLat, lng: fb.targetLng, label: fb.battleName };
+        }
+        const cityId = fb.targetCityId;
+        const city = cityId ? this.deps.cityManager.getCity(cityId) : null;
+        return city ? { kind: 'city', cityId: city.id, label: city.name } : null;
+    }
+
+    /** 是否已在奔赴该战场途中（攻城看 travelCityId；野战看本标志＋标签） */
+    private isHeadingChronicleBattlefield(fb: GeneralFirstBattle | NonNullable<PlayerQuest['firstBattle']>): boolean {
+        const hero = this.deps.hero;
+        const spot = this.chronicleBattlefieldSpot(fb);
+        if (!spot) return false;
+        if (spot.kind === 'city') return hero.getTravelCityId() === spot.cityId;
+        return this.chronicleHeadingBattlefield && hero.getTravelPointLabel() === spot.label;
+    }
+
+    /** 玩家是否已站在战场旁（到了就别每拍重下行程） */
+    private isAtChronicleBattlefield(fb: GeneralFirstBattle | NonNullable<PlayerQuest['firstBattle']>): boolean {
+        const spot = this.chronicleBattlefieldSpot(fb);
+        if (!spot) return false;
+        const me = this.deps.hero.getPosition();
+        if (spot.kind === 'city') {
+            const city = this.deps.cityManager.getCity(spot.cityId);
+            return !!city && getEuclideanDistance(me, { lat: city.latitude, lng: city.longitude }) <= PLAYER_CITY_ARRIVE_DIST;
+        }
+        return getEuclideanDistance(me, { lat: spot.lat, lng: spot.lng }) <= PLAYER_CITY_ARRIVE_DIST;
+    }
+
+    /**
+     * 🔴 [2026-11-20 主人令] 历史模式编年史：玩家直奔战场，不追军团；
+     *    路上靠近军团则入伍（见 tryJoinAwaitingChronicleLegion）。
+     */
+    private sendPlayerToChronicleBattlefield(fb: GeneralFirstBattle | NonNullable<PlayerQuest['firstBattle']>): boolean {
+        const hero = this.deps.hero;
+        if (hero.isAttached() || hero.isHeld?.()) return false;
+        if (this.isHeadingChronicleBattlefield(fb)) return true;
+        const spot = this.chronicleBattlefieldSpot(fb);
+        if (!spot) return false;
+        const ok = spot.kind === 'city'
+            ? hero.travelToCity(spot.cityId, false, { allowNoGeneral: true })
+            : hero.travelToPoint(
+                { lat: spot.lat, lng: spot.lng },
+                spot.label,
+                () => this.onArriveChronicleBattlefield(),
+            );
+        this.chronicleHeadingBattlefield = ok;
+        return ok;
+    }
+
+    /** 路上／战场旁已够近 → 入伍；成功返回 true */
+    private tryJoinAwaitingChronicleLegion(): boolean {
+        const q = this.quest;
+        if (!q || q.kind !== 'first_battle' || !this.awaitingPlayerLegionId) return false;
+        const hero = this.deps.hero;
+        if (hero.isAttached()) return false;
+        const host = this.deps.legionManager.getLegionById(this.awaitingPlayerLegionId);
+        if (!host || host.isDestroyed || host.id !== q.legionId) return false;
+        if (getEuclideanDistance(hero.getPosition(), host.getPosition()) > PLAYER_CITY_ARRIVE_DIST) return false;
+        this.onMeetArmy(host);
+        return hero.isAttached();
+    }
+
+    /** 玩家已抵编年史战场：够近则入伍，否则原地等军团 */
+    private onArriveChronicleBattlefield(): void {
+        this.chronicleHeadingBattlefield = false;
+        if (this.tryJoinAwaitingChronicleLegion()) return;
+        const q = this.quest;
+        if (q?.kind === 'first_battle' && this.awaitingPlayerLegionId && !this.awaitingBattlefieldNotified) {
+            this.awaitingBattlefieldNotified = true;
+            this.deps.notify(`⚔ 已抵【${q.targetCityName}】，等候军团会合`);
+            gameLog('expedition', `[编年史] 玩家已抵战场【${q.targetCityName}】，等候军团`);
+            this.emitChange();
+        }
+    }
+
+    /** 编年史攻城战／野战：随行主将先从出发据点起兵按史载路线开拔，玩家直赴战场；守城战返回 false */
     private launchChronicleLegion(city: City, g: { generalId: string; generalName: string; portrait: string }): boolean {
         const fb = this.hasPendingFirstBattle(g.generalId);
         if (!fb || (fb.battleType === 'siege' && fb.role === 'defender')) return false;
@@ -3443,9 +3549,11 @@ export class PlayerQuestSystem {
         if (!q || q.kind !== 'first_battle') return false;
         this.awaitingPlayerLegionId = q.legionId;
         this.awaitingArriveNotified = false;
-        this.deps.hero.travelToArmy(q.legionId, g.generalName);
-        this.deps.notify(`🐎 ${g.generalName}已率军开拔，前往其军中会合`);
-        gameLog('expedition', `[编年史] ${g.generalName} 自【${city.name}】先行开拔【${fb.battleName}】，玩家追往军中`);
+        this.awaitingBattlefieldNotified = false;
+        this.chronicleHeadingBattlefield = false;
+        this.sendPlayerToChronicleBattlefield(fb);
+        this.deps.notify(`🐎 ${g.generalName}已率军开拔，直赴战场；路上遇军即入伍`);
+        gameLog('expedition', `[编年史] ${g.generalName} 自【${city.name}】先行开拔【${fb.battleName}】，玩家直赴战场`);
         this.emitChange();
         return true;
     }
@@ -3496,6 +3604,8 @@ export class PlayerQuestSystem {
     ): void {
         this.awaitingPlayerLegionId = null;
         this.awaitingArriveNotified = false;
+        this.awaitingBattlefieldNotified = false;
+        this.chronicleHeadingBattlefield = false;
         const fb = getClassicBattleById(battleId);
         if (fb) this.applyChronicleCitiesAfter(fb);
         const validHost = host && !host.isDestroyed ? host : null;
@@ -4383,8 +4493,14 @@ export class PlayerQuestSystem {
 
         if (q.kind === 'first_battle') {
             const hero = this.deps.hero;
-            if (hero.autoMode && this.awaitingPlayerLegionId === q.legionId && !hero.isAttached() && !hero.getChaseArmyId() && !hero.isHeld?.()) {
-                hero.travelToArmy(q.legionId, q.generalName);
+            // 🔴 [2026-11-20 主人定] 直赴战场途中遇军即入伍；未入伍则确保继续奔战场（不追军团）
+            if (this.awaitingPlayerLegionId === q.legionId && !hero.isAttached() && q.firstBattle) {
+                if (!this.tryJoinAwaitingChronicleLegion()
+                    && !hero.isHeld?.()
+                    && !this.isHeadingChronicleBattlefield(q.firstBattle)
+                    && !this.isAtChronicleBattlefield(q.firstBattle)) {
+                    this.sendPlayerToChronicleBattlefield(q.firstBattle);
+                }
             }
             this.tickFirstBattle(q);
             return;
@@ -4428,7 +4544,7 @@ export class PlayerQuestSystem {
         const g = queued?.general ?? this.pickCityGeneralForPlayer(city.id, { requireInCity: false, preferUnvisited: true });
         this.headingTargetGeneralId = g?.generalId ?? null;
         this.rememberVisit(city, g?.generalId);
-        // 🔴 [2026-11-13 编年史] 攻城战、野战：军团先从出发据点开拔，玩家直接追去军中会合；守城战去被守之城
+        // 🔴 [2026-11-20 编年史] 攻城战、野战：军团先从出发据点开拔，玩家直赴战场（路上遇军即入伍）；守城战去被守之城
         if (isChronicleActive() && queued) {
             if (this.chronicleMeetCityId === city.id) return;
             this.chaseCityId = null;
@@ -4703,11 +4819,13 @@ export class PlayerQuestSystem {
             const joinPlayerPos = hero.getPosition();
             this.awaitingPlayerLegionId = null;
             this.awaitingArriveNotified = false;
+            this.awaitingBattlefieldNotified = false;
+            this.chronicleHeadingBattlefield = false;
             this.chaseCityId = null;
             this.recordJoinAndAttach(aq.factionId, army, aq.generalId, this.deps.cityManager.getCity(aq.cityId) ?? null);
             marchTimeRecorder.onPlayerJoin(aq.firstBattle?.battleId, army.getPosition(), joinPlayerPos);
             this.deps.notify(`🐎 于军中会合${aq.generalName}，随军奔赴【${aq.targetCityName}】`);
-            gameLog('expedition', `[编年史] 玩家追上 ${army.name}，入伍随军`);
+            gameLog('expedition', `[编年史] 玩家与 ${army.name} 会合入伍`);
             this.emitChange();
             return;
         }
@@ -5267,6 +5385,8 @@ export class PlayerQuestSystem {
         this.chronicleMeetCityId = null;
         this.awaitingPlayerLegionId = null;
         this.awaitingArriveNotified = false;
+        this.awaitingBattlefieldNotified = false;
+        this.chronicleHeadingBattlefield = false;
         this.pendingClassicChain = null;
         this.deps.jumpToYear?.(year);   // 按新的主线进度重套据点归属
         const ev = currentChronicleEvent();
@@ -5282,6 +5402,8 @@ export class PlayerQuestSystem {
         const q = this.quest;
         this.awaitingPlayerLegionId = null;
         this.awaitingArriveNotified = false;
+        this.awaitingBattlefieldNotified = false;
+        this.chronicleHeadingBattlefield = false;
         this.cleanupFirstBattleState(q);
         if (q) {
             const host = this.deps.legionManager.getLegionById(q.legionId);
@@ -5762,6 +5884,8 @@ export class PlayerQuestSystem {
         this.chronicleMeetCityId = null;
         this.awaitingPlayerLegionId = null;
         this.awaitingArriveNotified = false;
+        this.awaitingBattlefieldNotified = false;
+        this.chronicleHeadingBattlefield = false;
         this.pendingClassicChain = null;     // 排了期的连战也一并清掉（读档／换局）
         this.emitChange();
     }

@@ -2612,6 +2612,11 @@ export class Scene13WarLayer {
         return this.active;
     }
 
+    /** 战术播报是否仍在念／排队（退场前须等它完；见 BattleSceneLayer） */
+    public isBattleBriefingSpeaking(): boolean {
+        return this.battleBriefingSpeaking;
+    }
+
     /**
      * 演出的实时兵力（人，不是精灵）：场上活着的 + 出兵口没出的，1 精灵 = 本场 troopsPerSprite 兵。
      * 供战斗面板显示用 —— 13 期间引擎被冻结，`unit.troops` 是不动的，
@@ -3340,12 +3345,14 @@ export class Scene13WarLayer {
             requestGroundLayerGL.call(this);
 
             // 🔴 [2026-10-02 主人定] 战役战斗过程播报（进入战术模式后，等行军播报结束完毕才能播放；只描述战斗过程、不说结果）
+            // 🔴 [2026-11-20 主人令] 仗打完了也要念完战术播报，才准退出战术模式——判负／残局不得掐断。
             if (init.battleBriefing) {
                 const briefingText = init.battleBriefing;
                 const introSeq = ++this.tacticalIntroSeq;
                 this.battleBriefingSpeaking = true;
+                const stillThisBattle = () => introSeq === this.tacticalIntroSeq;
                 const triggerBattleBriefing = () => {
-                    if (!this.active || this.over || introSeq !== this.tacticalIntroSeq) {
+                    if (!stillThisBattle()) {
                         this.battleBriefingSpeaking = false;
                         return;
                     }
@@ -3354,7 +3361,7 @@ export class Scene13WarLayer {
                     const briefingParas = briefingText.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
                     let paraIdx = 0;
                     const speakNextPara = () => {
-                        if (!this.active || this.over || introSeq !== this.tacticalIntroSeq || paraIdx >= briefingParas.length) {
+                        if (!stillThisBattle() || paraIdx >= briefingParas.length) {
                             this.battleBriefingSpeaking = false;
                             return;
                         }
@@ -3367,7 +3374,7 @@ export class Scene13WarLayer {
                     console.log('[Scene13WarLayer] 🎙️ 行军播报正在进行，等待结束后播放战役播报...');
                     if (this.battleBriefingTimer) clearInterval(this.battleBriefingTimer);
                     this.battleBriefingTimer = setInterval(() => {
-                        if (!this.active || this.over || introSeq !== this.tacticalIntroSeq) {
+                        if (!stillThisBattle()) {
                             clearInterval(this.battleBriefingTimer);
                             this.battleBriefingTimer = null;
                             this.battleBriefingSpeaking = false;
@@ -9853,11 +9860,7 @@ export class Scene13WarLayer {
         const noTroopDecision = !(centerRule && centerKilled) && (alive[0] <= 0 || alive[1] <= 0);
         if (noTroopDecision || (!waitCollapse && (centerDown || timeUp))) {
             this.over = true;
-            if (this.battleBriefingTimer) {
-                clearInterval(this.battleBriefingTimer);
-                this.battleBriefingTimer = null;
-            }
-            this.battleBriefingSpeaking = false;
+            // 🔴 [2026-11-20 主人令] 判负不掐战术播报；退场由 BattleSceneLayer 等 isBattleBriefingSpeaking 变假后再 exit
             if (this.contactSfxOn) {
                 this.contactSfxOn = false;
                 audioManager.stopSceneLoop('land_contact');

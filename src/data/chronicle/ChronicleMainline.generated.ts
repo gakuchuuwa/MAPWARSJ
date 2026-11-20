@@ -3207,15 +3207,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "安布拉基亚湾奥尔派山岗",
-            "lat": 39.16,
-            "lng": 20.98
+            "lat": 38.951,
+            "lng": 21.144
         },
         "leadGeneralId": "lagoniya_eurylochus",
         "strategic": [
-            "普拉提亚陷落后，斯巴达声威大振。公元前四二六年冬，欧律洛库斯自德尔斐北上，会师安布拉基亚，迎战雅典援帅德摩斯梯尼。"
+            "公元前四二六年冬，安布拉基亚夺占奥尔派，欧律洛库斯自德尔斐会师，阿卡纳尼亚迎德摩斯梯尼驰援。"
         ],
         "tactical": [
-            "欧律洛库斯统斯巴达军居左翼对德摩斯梯尼，安布拉基亚人居右翼对阿卡纳尼亚军。他见己方阵线较宽，率左翼延伸包抄雅典右翼，不料德摩斯梯尼早把重步兵与标枪手隐伏在侧翼灌木洼地。伏兵自斯巴达左翼背后跃出夹击，阵斩欧律洛库斯，斯巴达与盟军遂溃。"
+            "奥尔派背海面山，两军营垒间横亘深涧，侧翼荒坡灌木丛生。德摩斯梯尼深知兵力不及敌军宽大正面，预先精选重步兵与轻装标枪手暗伏于洼地草莽之中。待欧律洛库斯亲统精锐左翼向前延伸包抄之际，伏兵自敌背呐喊杀出，阵斩欧律洛库斯，一举击溃敌军主力并重创回撤的安布拉基亚部队。"
         ],
         "source": "修昔底德·伯罗奔尼撒战争史·第三卷",
         "chapter": {
@@ -3260,13 +3260,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_deerfei",
-            "targetLat": 39.16,
-            "targetLng": 20.98,
+            "targetLat": 38.951,
+            "targetLng": 21.144,
             "myTroops": 5000,
             "enemyFactionId": "xila",
             "enemyFactionName": "雅典",
             "enemyGeneralId": "xila_demosthenes",
-            "enemyTroops": 10000,
+            "enemyTroops": 5000,
             "introLines": []
         }
     },
