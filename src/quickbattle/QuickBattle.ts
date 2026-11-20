@@ -15,6 +15,7 @@
  * 本模式下：AI 寻敌、募兵、玩家乱入者全部停掉，地图上只有这一仗的两支军团。
  */
 import type { GameApp } from '../app/GameApp';
+import { Season } from '../app/TimeSystem';
 import type { Army } from '../legion/Army';
 import type { City } from '../types/core';
 import { FACTIONS } from '../data/factions';
@@ -305,6 +306,7 @@ interface ClassicBattleEntry {
     background: string;
     att: Side;
     def: Side;
+    season?: number;
 }
 
 interface ActiveBattle {

@@ -75,7 +75,7 @@ const BASE_SCREEN: Record<DayPhase, ScreenGlow> = {
     noon:      { rgb: [255, 255, 235], top: 0.05, fadeTo: 0 },
     afternoon: { rgb: [255, 225, 170], top: 0.10, fadeTo: 0.65 },
     dusk:      { rgb: [255, 120, 55],  top: 0.24, fadeTo: 0.70 },
-    night:     { rgb: [80, 100, 175],  top: 0.08, fadeTo: 0 },   // ⚠️ 同上，已停用
+    night:     { rgb: [0, 0, 0],       top: 0,    fadeTo: 0 },   // 🔴 [2026-11-20] 彻底去除 screen 浮白膜，保证夜间暗部深沉纯正
 };
 
 /** 各时段抽取权重（战斗多在白天；夜战存在但少） */
@@ -177,7 +177,7 @@ export function resolveTimeOfDay(input: ResolveInput): TimeOfDayGrade {
             return {
                 phase: 'night',
                 multiply: [156, 174, 218],
-                screen: { rgb: [96, 118, 192], top: 0.13, fadeTo: 0 },
+                screen: { rgb: [0, 0, 0], top: 0, fadeTo: 0 },
                 driftTo: null,
             };
         }
@@ -233,12 +233,12 @@ export class Scene13TimeOfDayGrader {
     }
 
     /**
-     * 当前夜战月光冷色提亮（0~1 RGBA，含进场淡入与顶部强度）；非夜战返回 null。
-     * 供 WebGL 地面层与 2D 精灵同步 screen。
+     * 当前夜战月光冷色提亮（0~1 RGBA，含进场淡入与顶部强度）；非夜战或关闭 screen 返回 null。
+     * 🔴 [2026-11-20 主人令「请去掉」士兵身上的膜儿] 停用 screen，地面与精灵暗部都不再被抬成青灰浮雾。
      */
     getNightScreen01(now: number): [number, number, number, number] | null {
         const g = this.grade;
-        if (!g || g.phase !== 'night' || g.multiply[0] >= 255) return null;
+        if (!g || g.phase !== 'night' || g.multiply[0] >= 255 || g.screen.top <= 0) return null;
         const k = Math.min(1, Math.max(0, (now - this.t0) / Scene13TimeOfDayGrader.FADE_MS));
         const s = g.screen;
         return [s.rgb[0] / 255, s.rgb[1] / 255, s.rgb[2] / 255, s.top * k];
@@ -264,23 +264,26 @@ export class Scene13TimeOfDayGrader {
         // 随机抽到「night」时段但没开夜战的场次，multiply 是纯白（恒等）——也不许画；只认真有压色的夜晚滤镜
         if (!g || g.phase !== 'night' || g.multiply[0] >= 255) return;
         const k = Math.min(1, Math.max(0, (now - this.t0) / Scene13TimeOfDayGrader.FADE_MS));   // 进场 1.5 秒渐入
-        const m = round(mix([255, 255, 255], g.multiply, k));
-        // 🔴 [2026-11-20] WebGL 地面拆到下层画布后：2D 画布大量透明像素。
-        //    multiply/screen 的 fillRect 源 alpha=1，会把透明像素写成不透明蓝幕，整屏盖住地面（巴比伦等夜战蓝虚空）。
-        //    先记下原 alpha 遮罩，压色后再 destination-in 裁回，只让有精灵的像素留在上层。
+        const m = mix([255, 255, 255], g.multiply, k);
+
+        // 🔴 [2026-11-20 主人令「请去掉」士兵身上的膜儿]
+        //    旧方案用 multiply/screen fillRect + destination-in：
+        //    ① screen 会把纯黑暗部抬成青灰浮雾（吃掉 DE 像素画的高对比和厚重感）；
+        //    ② 2D 画布透明背景下，Porter-Duff multiply 会向所有半透明边缘像素（0 < ad < 1）和阴影注
+        //       入 (1 - ad)*cs 亮蓝实体色，裁剪后在士兵、马匹、兵刃轮廓形成刺眼青白光圈，密集士兵叠
+        //       加后变成一层厚重蓝塑料薄膜。
+        //    现行：用 ctx.filter（brightness + saturate）直接压暗并微降饱和度（夜间视觉感光特性），
+        //    原像素 alpha 严格 1:1 保留，暗部不被抬亮，边缘无白边，阴影纯黑无青光，彻底去除「膜儿」。
+        const bri = (m[0] * 0.299 + m[1] * 0.587 + m[2] * 0.114) / 255;
+        const sat = 1.0 - 0.15 * k;
+
         const maskCtx = this.ensureAlphaMask(w, h);
         maskCtx.clearRect(0, 0, w, h);
         maskCtx.drawImage(ctx.canvas, 0, 0);
+
+        ctx.clearRect(0, 0, w, h);
         ctx.save();
-        ctx.globalCompositeOperation = 'multiply';          // ① 压色：整画布 1 次
-        ctx.fillStyle = `rgb(${m[0]},${m[1]},${m[2]})`;
-        ctx.fillRect(0, 0, w, h);
-        ctx.globalCompositeOperation = 'screen';            // ② 月光冷色微亮：整画布 1 次（固定 2 次，与精灵数量无关）
-        ctx.globalAlpha = k;
-        ctx.fillStyle = this.screenFill(ctx, g.screen, w, h);
-        ctx.fillRect(0, 0, w, h);
-        ctx.globalAlpha = 1;
-        ctx.globalCompositeOperation = 'destination-in';
+        ctx.filter = `brightness(${bri.toFixed(3)}) saturate(${sat.toFixed(3)})`;
         ctx.drawImage(this.alphaMaskCv!, 0, 0);
         ctx.restore();
     }
