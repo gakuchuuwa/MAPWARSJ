@@ -5710,7 +5710,7 @@ function renderUnitStatsSection(u: DeUnitDef): string {
         <div>武器：<span style="color:#e0c060;font-weight:bold;">${ship.weapons}</span></div>
         <div style="color:#7a7266;font-size:11px;">依据：${ship.why}</div>
         <div style="margin-top:6px;">使用文化：<span style="color:#c8bda8;">${regions}</span></div>
-        <div style="color:#7a7266;font-size:11px;margin-top:6px;">海战只在战略地图，13 不结算船，所以战船没有血/攻/防五维。</div>
+        <div style="color:#7a7266;font-size:11px;margin-top:6px;">海战场面（NavalWarLayer）自有船体战斗；本表五维供鉴赏／DE 对照，不驱动海战数值。</div>
       </div>
     </div>`;
     }

@@ -507,7 +507,7 @@ export const WAR_TYPES: Record<string, WarType> = {
 
     // ── 战船与旗舰英雄（2026-09-06 补）──
     // 数值 = DE 本体 empires2_x2_p1.dat 的 class 22 战船实测抽取。
-    // ⚠️ 海战只在战略地图结算，13 不会生成船；这些条目是给「兵种鉴赏」查阅用的，对 13 惰性（WAR_TYPES 只按 id 点查，无全表遍历）。
+    // ⚠️ 2026-11-16 起已有海战场面（NavalWarLayer）；此处战船条目仍供兵种鉴赏／DE 数值查阅，对 Scene13 陆战惰性（WAR_TYPES 只按 id 点查）。
     // 移速换算：与全表同口径 —— DE speed（格/秒）× 40。
     incendiary_ship: { name: '燃烧战船', cls: 'melee', sz: 1, hp: 60, atk: 80, meleeArmor: 0, pierceArmor: 3, rng: 0, reload: 2.0, spd: 64, dmgType: 'melee', bonus: { 11: 220, 16: 0, 17: 0 }, armorTags: [16, 31] },
     heavy_incendiary_ship: { name: '重型燃烧战船', cls: 'melee', sz: 1, hp: 70, atk: 100, meleeArmor: 0, pierceArmor: 5, rng: 0, reload: 2.0, spd: 64, dmgType: 'melee', bonus: { 11: 280, 16: 0, 17: 0 }, armorTags: [16, 31] },

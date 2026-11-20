@@ -202,12 +202,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/KHITAN/heyuan_d_heichichangzhi.png": {
+        "/assets/CENTRAL/heyuan_d_heichichangzhi.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/JIANGNAN/chunshen_huangxie.png": {
+        "/assets/HUGUANG/chunshen_huangxie.png": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 7
@@ -237,7 +237,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -32
         },
-        "/assets/CENTRAL/lingqiu_zhaowuling.png": {
+        "/assets/WEI/lingqiu_zhaowuling.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 0
@@ -247,7 +247,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 12,
             "offsetY": 20
         },
-        "/assets/JIANGNAN/dacheng_chenkai.png": {
+        "/assets/HUGUANG/dacheng_chenkai.png": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": -49
@@ -262,7 +262,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 4,
             "offsetY": -8
         },
-        "/assets/KHITAN/shazhou_zhangyichao.png": {
+        "/assets/HEXI/shazhou_zhangyichao.png": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": 6
@@ -282,7 +282,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 11,
             "offsetY": -6
         },
-        "/assets/BASHU/jingdong_taohong.png": {
+        "/assets/WEI/jingdong_taohong.png": {
             "scale": 0.98,
             "offsetX": 1,
             "offsetY": -27
@@ -292,7 +292,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/JIANGNAN/chu_guanyu.png": {
+        "/assets/BASHU/chu_guanyu.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 13
@@ -317,7 +317,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/BASHU/dangzhou_qiangduan.png": {
+        "/assets/WEI/dangzhou_qiangduan.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -12
@@ -352,17 +352,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -51
         },
-        "/assets/CENTRAL/zhong_xiexuan.png": {
+        "/assets/JIANGNAN/zhong_xiexuan.png": {
             "scale": 1.02,
             "offsetX": 14,
             "offsetY": 16
         },
-        "/assets/JIANGNAN/huang_d_sunshuao.png": {
+        "/assets/WEI/huang_d_sunshuao.png": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/JIANGNAN/yanchuan_d_yuefei.png": {
+        "/assets/CENTRAL/yanchuan_d_yuefei.png": {
             "scale": 1.14,
             "offsetX": 6,
             "offsetY": -30
@@ -397,7 +397,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/KHITAN/liangzhou_zhanggui.png": {
+        "/assets/HEXI/liangzhou_zhanggui.png": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 5
@@ -427,7 +427,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/JIANGNAN/chendiaoyan_chendiaoyan.png": {
+        "/assets/HUGUANG/chendiaoyan_chendiaoyan.png": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": -15
@@ -442,12 +442,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 11,
             "offsetY": 14
         },
-        "/assets/KHITAN/chijin_qiewangshijia.png": {
+        "/assets/WEI/chijin_qiewangshijia.png": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/CENTRAL/cao_d_caocao.png": {
+        "/assets/WEI/cao_d_caocao.png": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -5
@@ -467,7 +467,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/JIANGNAN/heng_hetengjiao.png": {
+        "/assets/HUGUANG/heng_hetengjiao.png": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 32
@@ -502,22 +502,22 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/JIANGNAN/bailian_wangconger.png": {
+        "/assets/HUGUANG/bailian_wangconger.png": {
             "scale": 1.41,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/CENTRAL_ASIA/keerkezi_manasi.png": {
+        "/assets/MONGOL/keerkezi_manasi.png": {
             "scale": 1,
             "offsetX": 17,
             "offsetY": -20
         },
-        "/assets/CENTRAL/yangzhou_wangping.png": {
+        "/assets/BASHU/yangzhou_wangping.png": {
             "scale": 0.91,
             "offsetX": 7,
             "offsetY": 5
         },
-        "/assets/JIANGNAN/hongzhou_zhuwenzheng.png": {
+        "/assets/WEI/hongzhou_zhuwenzheng.png": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -17
@@ -542,7 +542,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/BASHU/pingnan_muying.png": {
+        "/assets/WEI/pingnan_muying.png": {
             "scale": 0.91,
             "offsetX": 9,
             "offsetY": -6
@@ -557,7 +557,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 5,
             "offsetY": -83
         },
-        "/assets/JIANGNAN/fang_guozhen_fangguozhen.png": {
+        "/assets/WEI/fang_guozhen_fangguozhen.png": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -10
@@ -572,12 +572,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/CENTRAL/huizhou_zhugeliang.png": {
+        "/assets/BASHU/huizhou_zhugeliang.png": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 20
         },
-        "/assets/JIANGNAN/xiangzhou_lvwenhuan.png": {
+        "/assets/CENTRAL/xiangzhou_lvwenhuan.png": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 6
@@ -592,12 +592,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/CENTRAL/tianxiong_tianchengsi.png": {
+        "/assets/WEI/tianxiong_tianchengsi.png": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/CENTRAL/zhao_lianpo.png": {
+        "/assets/WEI/zhao_lianpo.png": {
             "scale": 0.85,
             "offsetX": 8,
             "offsetY": 5
@@ -607,7 +607,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -4,
             "offsetY": -41
         },
-        "/assets/PERSIAN/hali_gedaerzi.png": {
+        "/assets/SASANIAN/hali_gedaerzi.png": {
             "scale": 0.85,
             "offsetX": 13,
             "offsetY": 26
@@ -627,7 +627,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 1,
             "offsetY": -23
         },
-        "/assets/CENTRAL/sima_d_simayi.png": {
+        "/assets/WEI/sima_d_simayi.png": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -8
@@ -682,7 +682,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -2,
             "offsetY": -35
         },
-        "/assets/JIANGNAN/lu_zhangliao.png": {
+        "/assets/WEI/lu_zhangliao.png": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 14
@@ -712,7 +712,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/BASHU/baishui_yanghuai.png": {
+        "/assets/CENTRAL/baishui_yanghuai.png": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -15
@@ -722,7 +722,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/JIANGNAN/jingjiang_qushisi.png": {
+        "/assets/HUGUANG/jingjiang_qushisi.png": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -6
@@ -752,7 +752,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/BASHU/ran_d_ranshouzhong.png": {
+        "/assets/WEI/ran_d_ranshouzhong.png": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 23
@@ -762,12 +762,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/JIANGNAN/chaozhou_d_mafa.png": {
+        "/assets/CENTRAL/chaozhou_d_mafa.png": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/CENTRAL/qu_d_quyi.png": {
+        "/assets/WEI/qu_d_quyi.png": {
             "scale": 0.84,
             "offsetX": 5,
             "offsetY": -40
@@ -782,7 +782,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 25,
             "offsetY": 4
         },
-        "/assets/JIANGNAN/chen2_zhaofan.png": {
+        "/assets/BASHU/chen2_zhaofan.png": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -33
@@ -792,12 +792,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/CENTRAL/yuzhou_zuti.png": {
+        "/assets/JIANGNAN/yuzhou_zuti.png": {
             "scale": 0.84,
             "offsetX": 1,
             "offsetY": 4
         },
-        "/assets/JIANGNAN/xiang_d_xiangdakun.png": {
+        "/assets/WEI/xiang_d_xiangdakun.png": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": -21
@@ -807,7 +807,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/BASHU/zuo_d_wufu.png": {
+        "/assets/WEI/zuo_d_wufu.png": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 43
@@ -832,7 +832,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/WESTERN/shi_clan_moheduotutun.png": {
+        "/assets/CENTRAL_ASIA/shi_clan_moheduotutun.png": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": -7
@@ -852,12 +852,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 30
         },
-        "/assets/WESTERN/shule_aersilan.png": {
+        "/assets/CENTRAL_ASIA/shule_aersilan.png": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/PERSIAN/kalan_suhela.png": {
+        "/assets/SASANIAN/kalan_suhela.png": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": 1
@@ -877,7 +877,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/PERSIAN/baha_gaiwamu.png": {
+        "/assets/MUGHAL/baha_gaiwamu.png": {
             "scale": 1.21,
             "offsetX": 0,
             "offsetY": -6
@@ -887,7 +887,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/JIANGNAN/duanzhou_d_caojin.png": {
+        "/assets/CENTRAL/duanzhou_d_caojin.png": {
             "scale": 0.89,
             "offsetX": 16,
             "offsetY": 6
@@ -902,7 +902,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 3,
             "offsetY": 7
         },
-        "/assets/XIANBEI/shatuo_likeyong.png": {
+        "/assets/WEI/shatuo_likeyong.png": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 15
@@ -927,12 +927,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/WEI/zhe_d_zheyuqing.png": {
+        "/assets/CENTRAL/zhe_d_zheyuqing.png": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/BASHU/wanzhou_shangguankui.png": {
+        "/assets/CENTRAL/wanzhou_shangguankui.png": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -5
@@ -947,12 +947,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/CENTRAL/sunqin_sunchuanting.png": {
+        "/assets/WEI/sunqin_sunchuanting.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/CENTRAL/suzhou_d_shikefa.png": {
+        "/assets/WEI/suzhou_d_shikefa.png": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 9
@@ -962,7 +962,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -27
         },
-        "/assets/CENTRAL/jinan_tiexuan.png": {
+        "/assets/JIANGNAN/jinan_tiexuan.png": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -55
@@ -987,7 +987,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -43
         },
-        "/assets/BASHU/kunming_yi_lucheng.png": {
+        "/assets/CENTRAL/kunming_yi_lucheng.png": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -17
@@ -997,7 +997,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/BASHU/mu_lijiang_muzeng.png": {
+        "/assets/WEI/mu_lijiang_muzeng.png": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": -1
@@ -1007,7 +1007,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/KHMER/shuizhen_qudaren.png": {
+        "/assets/WEI/shuizhen_qudaren.png": {
             "scale": 0.81,
             "offsetX": 0,
             "offsetY": -7
@@ -1017,7 +1017,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/TIBET/humi_zhentan.png": {
+        "/assets/WESTERN/humi_zhentan.png": {
             "scale": 1.06,
             "offsetX": 4,
             "offsetY": -4
@@ -1047,17 +1047,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/WESTERN/xingxingxia_guoxiaoke.png": {
+        "/assets/CENTRAL/xingxingxia_guoxiaoke.png": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/MONGOL/da_yuan_kuokuotiemuer.png": {
+        "/assets/XIANBEI/da_yuan_kuokuotiemuer.png": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/KHITAN/yingli_jilasiyi.png": {
+        "/assets/HEXI/yingli_jilasiyi.png": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 24
@@ -1182,7 +1182,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/KHITAN/hu_d_husansheng.png": {
+        "/assets/WEI/hu_d_husansheng.png": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -6
@@ -1202,7 +1202,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/JIANGNAN/qian_d_yudayou.png": {
+        "/assets/WEI/qian_d_yudayou.png": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -17
@@ -1212,27 +1212,27 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 3,
             "offsetY": -26
         },
-        "/assets/JIANGNAN/wan_liuyuan.png": {
+        "/assets/CENTRAL/wan_liuyuan.png": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/JIANGNAN/wan_lukang.png": {
+        "/assets/CENTRAL/wan_lukang.png": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -29
         },
-        "/assets/JIANGNAN/wang_s_wanghua.png": {
+        "/assets/CENTRAL/wang_s_wanghua.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/JIANGNAN/wenling_shilang.png": {
+        "/assets/NORTHEAST/wenling_shilang.png": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/JIANGNAN/xie_xiefangde.png": {
+        "/assets/CENTRAL/xie_xiefangde.png": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": -21
@@ -1282,7 +1282,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/KOREA/lelang_wangqi.png": {
+        "/assets/WEI/lelang_wangqi.png": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -20
@@ -1317,12 +1317,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -33
         },
-        "/assets/JIANGNAN/cen_d_cenmeng.png": {
+        "/assets/HUGUANG/cen_d_cenmeng.png": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/CENTRAL/yangshe_yangshezhi.png": {
+        "/assets/WEI/yangshe_yangshezhi.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 20
@@ -1332,22 +1332,22 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/JIANGNAN/guangzhou_liuyin.png": {
+        "/assets/HUGUANG/guangzhou_liuyin.png": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/VIETNAMESE/linyi_fanyangmai.png": {
+        "/assets/KHMER/linyi_fanyangmai.png": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/JIANGNAN/longwu_huangdaozhou.png": {
+        "/assets/HUGUANG/longwu_huangdaozhou.png": {
             "scale": 0.8,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/JIANGNAN/miao_qing_yangwanzhe.png": {
+        "/assets/XIANBEI/miao_qing_yangwanzhe.png": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 16
@@ -1357,7 +1357,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL/yan_leyi.png": {
+        "/assets/WEI/yan_leyi.png": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -6
@@ -1367,7 +1367,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/JIANGNAN/yingzhou_liuyan.png": {
+        "/assets/HUGUANG/yingzhou_liuyan.png": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": -18
@@ -1382,12 +1382,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 1,
             "offsetY": -11
         },
-        "/assets/KHITAN/ningkou_liling.png": {
+        "/assets/CENTRAL/ningkou_liling.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/WEI/dongsheng_weishang.png": {
+        "/assets/CENTRAL/dongsheng_weishang.png": {
             "scale": 1.3,
             "offsetX": 0,
             "offsetY": -74
@@ -1397,12 +1397,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/KHITAN/quli_chentang.png": {
+        "/assets/CENTRAL/quli_chentang.png": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": -29
         },
-        "/assets/BASHU/qinghai_yuezhongqi.png": {
+        "/assets/NORTHEAST/qinghai_yuezhongqi.png": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -13
@@ -1422,7 +1422,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -27
         },
-        "/assets/WEI/pinghai_laihuer.png": {
+        "/assets/CENTRAL/pinghai_laihuer.png": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 0
@@ -1467,7 +1467,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/KOREA/mao_wenlong_maowenlong.png": {
+        "/assets/WEI/mao_wenlong_maowenlong.png": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 32
@@ -1477,7 +1477,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/NORTHEAST/nuergan_kangwang.png": {
+        "/assets/WEI/nuergan_kangwang.png": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": 11
@@ -1522,7 +1522,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/CENTRAL/baibo_guotai.png": {
+        "/assets/WEI/baibo_guotai.png": {
             "scale": 1,
             "offsetX": 11,
             "offsetY": 20
@@ -1582,7 +1582,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 8,
             "offsetY": 2
         },
-        "/assets/CENTRAL_ASIA/huyan_peicen.png": {
+        "/assets/MONGOL/huyan_peicen.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -28
@@ -1617,7 +1617,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/CENTRAL_ASIA/naiman_taiyanghan.png": {
+        "/assets/MONGOL/naiman_taiyanghan.png": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -2
@@ -1682,7 +1682,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/MONGOL/wuli_d_celeng.png": {
+        "/assets/NORTHEAST/wuli_d_celeng.png": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -7
@@ -1697,7 +1697,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/XIANBEI/xihai_d_fulianchou.png": {
+        "/assets/TIBET/xihai_d_fulianchou.png": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 30
@@ -1717,7 +1717,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 18,
             "offsetY": -3
         },
-        "/assets/XIANBEI/tuyu_d_kualv.png": {
+        "/assets/TIBET/tuyu_d_kualv.png": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": 0
@@ -1752,7 +1752,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/TIBET/dulan_dashibatuer.png": {
+        "/assets/MONGOL/dulan_dashibatuer.png": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -4
@@ -1807,7 +1807,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/WESTERN/bailong_suomai.png": {
+        "/assets/JIANGNAN/bailong_suomai.png": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -5
@@ -1817,7 +1817,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/WESTERN/kala_satuke.png": {
+        "/assets/CENTRAL_ASIA/kala_satuke.png": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 33
@@ -1942,12 +1942,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/JIANGNAN/tingzhou_d_chenmin.png": {
+        "/assets/CENTRAL/tingzhou_d_chenmin.png": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/JIANGNAN/zaoyang_d_menggong.png": {
+        "/assets/CENTRAL/zaoyang_d_menggong.png": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 15
@@ -1957,17 +1957,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 10,
             "offsetY": 24
         },
-        "/assets/JIANGNAN/changshaguo_xinqiji.png": {
+        "/assets/CENTRAL/changshaguo_xinqiji.png": {
             "scale": 0.9,
             "offsetX": 3,
             "offsetY": -39
         },
-        "/assets/JIANGNAN/luoping_zhangshijie.png": {
+        "/assets/CENTRAL/luoping_zhangshijie.png": {
             "scale": 1.15,
             "offsetX": 7,
             "offsetY": 24
         },
-        "/assets/KHITAN/chagatai_genggong.png": {
+        "/assets/CENTRAL/chagatai_genggong.png": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": 15
@@ -1977,7 +1977,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/CENTRAL/liguo_zhaoshe.png": {
+        "/assets/WEI/liguo_zhaoshe.png": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 1
@@ -1987,27 +1987,27 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 15,
             "offsetY": 18
         },
-        "/assets/KHITAN/weiyuan_d_niangengyao.png": {
+        "/assets/NORTHEAST/weiyuan_d_niangengyao.png": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/CENTRAL/lushui_dongzhuo.png": {
+        "/assets/HEXI/lushui_dongzhuo.png": {
             "scale": 1.13,
             "offsetX": 12,
             "offsetY": -31
         },
-        "/assets/JIANGNAN/bozhou_d_yujin.png": {
+        "/assets/WEI/bozhou_d_yujin.png": {
             "scale": 1.03,
             "offsetX": 7,
             "offsetY": 27
         },
-        "/assets/KHITAN/shanzhou_wangzhongsi.png": {
+        "/assets/CENTRAL/shanzhou_wangzhongsi.png": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/BASHU/tujia_d_qinliangyu.png": {
+        "/assets/WEI/tujia_d_qinliangyu.png": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -20
@@ -2022,7 +2022,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/CENTRAL/xichu_xiangyu.png": {
+        "/assets/HUGUANG/xichu_xiangyu.png": {
             "scale": 1.26,
             "offsetX": -29,
             "offsetY": -30
@@ -2037,7 +2037,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -1,
             "offsetY": 21
         },
-        "/assets/BASHU/zhuoshi_gaopian.png": {
+        "/assets/CENTRAL/zhuoshi_gaopian.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 4
@@ -2052,7 +2052,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/JIANGNAN/sui_yangjian.png": {
+        "/assets/CENTRAL/sui_yangjian.png": {
             "scale": 1.05,
             "offsetX": 13,
             "offsetY": -12
@@ -2067,7 +2067,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/WEI/heng1_yangye.png": {
+        "/assets/CENTRAL/heng1_yangye.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -22
@@ -2077,12 +2077,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -34
         },
-        "/assets/JIANGNAN/yiyang_d_mengzongzheng.png": {
+        "/assets/CENTRAL/yiyang_d_mengzongzheng.png": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/XIANBEI/yuezhi_xihou.png": {
+        "/assets/HEXI/yuezhi_xihou.png": {
             "scale": 1.16,
             "offsetX": -10,
             "offsetY": -7
@@ -2097,12 +2097,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/JIANGNAN/liuzhou_shenxiyi.png": {
+        "/assets/WEI/liuzhou_shenxiyi.png": {
             "scale": 1.19,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/JIANGNAN/minyue_wuzhu.png": {
+        "/assets/HUGUANG/minyue_wuzhu.png": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 7
@@ -2127,7 +2127,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/BASHU/wazu_banhongwang.png": {
+        "/assets/NORTHEAST/wazu_banhongwang.png": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": -13
@@ -2147,7 +2147,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/JIANGNAN/xushouhui_zhaopusheng.png": {
+        "/assets/HUGUANG/xushouhui_zhaopusheng.png": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 0
@@ -2157,7 +2157,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -34
         },
-        "/assets/KHITAN/xining_yangyingju.png": {
+        "/assets/NORTHEAST/xining_yangyingju.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -10
@@ -2187,7 +2187,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -13,
             "offsetY": 26
         },
-        "/assets/VIETNAMESE/nong2_nongzhigao.png": {
+        "/assets/HUGUANG/nong2_nongzhigao.png": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 21
@@ -2197,7 +2197,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/WEI/li_lx_d_liguang.png": {
+        "/assets/CENTRAL/li_lx_d_liguang.png": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 1
@@ -2212,7 +2212,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/JIANGNAN/mi_chu_xionglv.png": {
+        "/assets/HUGUANG/mi_chu_xionglv.png": {
             "scale": 0.9,
             "offsetX": 15,
             "offsetY": -13
@@ -2227,12 +2227,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 10,
             "offsetY": 0
         },
-        "/assets/JIANGNAN/shaozhou_zhangzhensun.png": {
+        "/assets/CENTRAL/shaozhou_zhangzhensun.png": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/JIANGNAN/li_s_mayuan.png": {
+        "/assets/CENTRAL/li_s_mayuan.png": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 3
@@ -2247,12 +2247,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -30
         },
-        "/assets/VIETNAMESE/monong_anong.png": {
+        "/assets/HUGUANG/monong_anong.png": {
             "scale": 0.79,
             "offsetX": 0,
             "offsetY": -32
         },
-        "/assets/SASANIAN/seljuq_sangjiaer.png": {
+        "/assets/CENTRAL_ASIA/seljuq_sangjiaer.png": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -2
@@ -2272,7 +2272,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 37
         },
-        "/assets/CENTRAL/luming_luxiangsheng.png": {
+        "/assets/WEI/luming_luxiangsheng.png": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 0
@@ -2282,7 +2282,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/JIANGNAN/huai_zhuyuanzhang.png": {
+        "/assets/WEI/huai_zhuyuanzhang.png": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -18
@@ -2292,22 +2292,22 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/KHITAN/xiazhou_lijiqian.png": {
+        "/assets/HEXI/xiazhou_lijiqian.png": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/KHITAN/guazhou_zhangshougui.png": {
+        "/assets/CENTRAL/guazhou_zhangshougui.png": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/KHITAN/dangxiang_liyuanhao.png": {
+        "/assets/HEXI/dangxiang_liyuanhao.png": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/WEI/pingyuan_yanzhenqing.png": {
+        "/assets/CENTRAL/pingyuan_yanzhenqing.png": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -10
@@ -2327,7 +2327,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/JIANGNAN/wuling_xiangdancheng.png": {
+        "/assets/HUGUANG/wuling_xiangdancheng.png": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -22
@@ -2337,7 +2337,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 10,
             "offsetY": 9
         },
-        "/assets/WEI/bing_liji.png": {
+        "/assets/CENTRAL/bing_liji.png": {
             "scale": 0.88,
             "offsetX": 1,
             "offsetY": -40
@@ -2347,12 +2347,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 9,
             "offsetY": 3
         },
-        "/assets/WEI/loufan_xuerengui.png": {
+        "/assets/CENTRAL/loufan_xuerengui.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/WEI/cangzhou_liurengong.png": {
+        "/assets/CENTRAL/cangzhou_liurengong.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -18
@@ -2367,7 +2367,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/KHITAN/woye_huangfugui.png": {
+        "/assets/CENTRAL/woye_huangfugui.png": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -10
@@ -2407,7 +2407,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/TIBET/xianlingqiang_dianling.png": {
+        "/assets/HEXI/xianlingqiang_dianling.png": {
             "scale": 1.09,
             "offsetX": 8,
             "offsetY": -2
@@ -2437,7 +2437,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/XIANBEI/yuwen_yuwentai.png": {
+        "/assets/CENTRAL/yuwen_yuwentai.png": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 20
@@ -2457,7 +2457,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/CENTRAL_ASIA/huite_amuersana.png": {
+        "/assets/MONGOL/huite_amuersana.png": {
             "scale": 1.15,
             "offsetX": 10,
             "offsetY": 3
@@ -2502,7 +2502,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 3,
             "offsetY": 0
         },
-        "/assets/BASHU/wudu_dengai.png": {
+        "/assets/WEI/wudu_dengai.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -8
@@ -2517,7 +2517,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/CENTRAL/mushi_muchong.png": {
+        "/assets/XIANBEI/mushi_muchong.png": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": -52
@@ -2527,12 +2527,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 4,
             "offsetY": -30
         },
-        "/assets/BASHU/song2_houjunji.png": {
+        "/assets/CENTRAL/song2_houjunji.png": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/WEI/liwang_liguangbi.png": {
+        "/assets/CENTRAL/liwang_liguangbi.png": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -37
@@ -2542,7 +2542,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/XIANBEI/tuoba_tuobagui.png": {
+        "/assets/WEI/tuoba_tuobagui.png": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -7
@@ -2552,7 +2552,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -22,
             "offsetY": 28
         },
-        "/assets/NORTHEAST/xianbei_tuobamao.png": {
+        "/assets/XIANBEI/xianbei_tuobamao.png": {
             "scale": 1.23,
             "offsetX": 0,
             "offsetY": 36
@@ -2562,7 +2562,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/KHITAN/pugu_puguhuaien.png": {
+        "/assets/CENTRAL/pugu_puguhuaien.png": {
             "scale": 1.03,
             "offsetX": 3,
             "offsetY": -21
@@ -2572,7 +2572,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/BASHU/zangke_xielongyu.png": {
+        "/assets/CENTRAL/zangke_xielongyu.png": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": -31
@@ -2582,7 +2582,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -36
         },
-        "/assets/CENTRAL_ASIA/xiliao_yelvdashi.png": {
+        "/assets/WESTERN/xiliao_yelvdashi.png": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 19
@@ -2642,7 +2642,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/WEI/shuofang_weiqing.png": {
+        "/assets/CENTRAL/shuofang_weiqing.png": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": 6
@@ -2657,7 +2657,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/CENTRAL_ASIA/tuerhute_wobaxi.png": {
+        "/assets/MONGOL/tuerhute_wobaxi.png": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -25
@@ -2682,17 +2682,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/KHITAN/pulei_dougu.png": {
+        "/assets/CENTRAL/pulei_dougu.png": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/MONGOL/merkit_boyan.png": {
+        "/assets/XIANBEI/merkit_boyan.png": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/WEI/zhongshan_yangaoqing.png": {
+        "/assets/CENTRAL/zhongshan_yangaoqing.png": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 12
@@ -2712,12 +2712,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/XIANBEI/xijue_ganyanshou.png": {
+        "/assets/MONGOL/xijue_ganyanshou.png": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/BASHU/hezhou_wangjian.png": {
+        "/assets/CENTRAL/hezhou_wangjian.png": {
             "scale": 1,
             "offsetX": 14,
             "offsetY": 7
@@ -2742,12 +2742,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/JIANGNAN/shenshi_wentianxiang.png": {
+        "/assets/CENTRAL/shenshi_wentianxiang.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/JIANGNAN/zhuang_d_washifuren.png": {
+        "/assets/HUGUANG/zhuang_d_washifuren.png": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": -11
@@ -2762,7 +2762,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/JIANGNAN/shaozhou_d_mayin.png": {
+        "/assets/HUGUANG/shaozhou_d_mayin.png": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -6
@@ -2777,7 +2777,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/JIANGNAN/gumie_liuyu.png": {
+        "/assets/NORTHEAST/gumie_liuyu.png": {
             "scale": 1.1,
             "offsetX": 14,
             "offsetY": -8
@@ -2812,12 +2812,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 12,
             "offsetY": -6
         },
-        "/assets/BASHU/guizhou_lidingguo.png": {
+        "/assets/HUGUANG/guizhou_lidingguo.png": {
             "scale": 0.85,
             "offsetX": 4,
             "offsetY": -1
         },
-        "/assets/WESTERN/juandu_peixingjian.png": {
+        "/assets/CENTRAL/juandu_peixingjian.png": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -10
@@ -2827,12 +2827,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/WESTERN/hepan_gaoxianzhi.png": {
+        "/assets/CENTRAL/hepan_gaoxianzhi.png": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/JIANGNAN/chizhou_changyuchun.png": {
+        "/assets/WEI/chizhou_changyuchun.png": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -45
@@ -2857,7 +2857,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/PERSIAN/guzgan_abuhalisi.png": {
+        "/assets/SASANIAN/guzgan_abuhalisi.png": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 3
@@ -2872,12 +2872,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/PERSIAN/jiazini_mahamaode.png": {
+        "/assets/CENTRAL_ASIA/jiazini_mahamaode.png": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/JIANGNAN/nongzhigao_huangshimi.png": {
+        "/assets/HUGUANG/nongzhigao_huangshimi.png": {
             "scale": 1.03,
             "offsetX": 14,
             "offsetY": 24
@@ -2947,12 +2947,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/BASHU/mingzheng_jianzandechang.png": {
+        "/assets/NORTHEAST/mingzheng_jianzandechang.png": {
             "scale": 0.78,
             "offsetX": 6,
             "offsetY": 8
         },
-        "/assets/BASHU/hani_d_zhebi.png": {
+        "/assets/WEI/hani_d_zhebi.png": {
             "scale": 0.8,
             "offsetX": 0,
             "offsetY": -33
@@ -3007,7 +3007,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/NORTHEAST/houliao_yelvliuge.png": {
+        "/assets/XIANBEI/houliao_yelvliuge.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -17
@@ -3037,7 +3037,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -32
         },
-        "/assets/PURU/jibin_jianisejia.png": {
+        "/assets/CENTRAL_ASIA/jibin_jianisejia.png": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -6
@@ -3062,7 +3062,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/JIANGNAN/ketagalan_huangqingyun.png": {
+        "/assets/MALAY/ketagalan_huangqingyun.png": {
             "scale": 0.94,
             "offsetX": 7,
             "offsetY": 28
@@ -3082,17 +3082,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/JIANGNAN/liren_funanshe.png": {
+        "/assets/HUGUANG/liren_funanshe.png": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/JIANGNAN/leizhou_limao.png": {
+        "/assets/CENTRAL/leizhou_limao.png": {
             "scale": 1.02,
             "offsetX": 30,
             "offsetY": -9
         },
-        "/assets/JIANGNAN/xinjiang_maji.png": {
+        "/assets/CENTRAL/xinjiang_maji.png": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -15
@@ -3112,12 +3112,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -30
         },
-        "/assets/VIETNAMESE/zhancheng_zhimin.png": {
+        "/assets/KHMER/zhancheng_zhimin.png": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/KHITAN/gaoliang_geshuhan.png": {
+        "/assets/CENTRAL/gaoliang_geshuhan.png": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": 20
@@ -3127,7 +3127,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 27
         },
-        "/assets/JIANGNAN/yuan_cj_d_lishuo.png": {
+        "/assets/CENTRAL/yuan_cj_d_lishuo.png": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 6
@@ -3137,12 +3137,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/BASHU/weizhou_weigao.png": {
+        "/assets/CENTRAL/weizhou_weigao.png": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/JIANGNAN/dayu_wangshouren.png": {
+        "/assets/WEI/dayu_wangshouren.png": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": 6
@@ -3152,7 +3152,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -62
         },
-        "/assets/KOREA/jilizhou_chengmingzhen.png": {
+        "/assets/CENTRAL/jilizhou_chengmingzhen.png": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 8
@@ -3167,7 +3167,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/JIANGNAN/qi_d_qijiguang.png": {
+        "/assets/WEI/qi_d_qijiguang.png": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -56
@@ -3177,7 +3177,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/WEI/yang_aner_yangan.png": {
+        "/assets/CENTRAL/yang_aner_yangan.png": {
             "scale": 1.21,
             "offsetX": 10,
             "offsetY": -18
@@ -3187,12 +3187,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/JIANGNAN/nanyue_zhaotuo.png": {
+        "/assets/HUGUANG/nanyue_zhaotuo.png": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -42
         },
-        "/assets/JIANGNAN/yong_lujili.png": {
+        "/assets/HUGUANG/yong_lujili.png": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": -42
@@ -3202,7 +3202,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/CENTRAL_ASIA/dzungar_galedanceling.png": {
+        "/assets/MONGOL/dzungar_galedanceling.png": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -28
@@ -3237,12 +3237,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 10,
             "offsetY": -2
         },
-        "/assets/CENTRAL/wei_wuqi.png": {
+        "/assets/WEI/wei_wuqi.png": {
             "scale": 1.25,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/CENTRAL/jin_xianzhen.png": {
+        "/assets/WEI/jin_xianzhen.png": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -16
@@ -3267,12 +3267,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/CENTRAL_ASIA/choros_tuohuan.png": {
+        "/assets/MONGOL/choros_tuohuan.png": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/VIETNAMESE/guangxin_shixie.png": {
+        "/assets/CENTRAL/guangxin_shixie.png": {
             "scale": 0.82,
             "offsetX": 1,
             "offsetY": -12
@@ -3317,12 +3317,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/JIANGNAN/chenli_d_zuoxianwang.png": {
+        "/assets/HUGUANG/chenli_d_zuoxianwang.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 32
         },
-        "/assets/KHITAN/weiming_weiminglinggong.png": {
+        "/assets/HEXI/weiming_weiminglinggong.png": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": 4
@@ -3362,7 +3362,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/JIANGNAN/ruochu_doulian.png": {
+        "/assets/HUGUANG/ruochu_doulian.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 4
@@ -3382,7 +3382,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/CENTRAL/quanrong_yiquhai.png": {
+        "/assets/HEXI/quanrong_yiquhai.png": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -40
@@ -3452,7 +3452,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/WESTERN/adao_d_mafushou.png": {
+        "/assets/NORTHEAST/adao_d_mafushou.png": {
             "scale": 1.11,
             "offsetX": 1,
             "offsetY": -23
@@ -3467,7 +3467,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 5,
             "offsetY": -2
         },
-        "/assets/KHITAN/yangguan_lihao.png": {
+        "/assets/HEXI/yangguan_lihao.png": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 1
@@ -3547,7 +3547,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/ORIE/xierwan_farukusha.png": {
+        "/assets/SASANIAN/xierwan_farukusha.png": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 0
@@ -3557,7 +3557,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/ORIE/beileinisi_tuolemiershi.png": {
+        "/assets/MACEDONIAN/beileinisi_tuolemiershi.png": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": 10
@@ -3567,7 +3567,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/CENTRAL_ASIA/ansxi_aershake.png": {
+        "/assets/SASANIAN/ansxi_aershake.png": {
             "scale": 1.1,
             "offsetX": 2,
             "offsetY": 26
@@ -3577,7 +3577,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/ORIE/jialatai_deaota.png": {
+        "/assets/FRANKS/jialatai_deaota.png": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 0
@@ -3587,7 +3587,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/PERSIAN/kesa_bulan.png": {
+        "/assets/CUMAN/kesa_bulan.png": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 4
@@ -3617,7 +3617,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/PERSIAN/saerbadaer_lazhake.png": {
+        "/assets/SASANIAN/saerbadaer_lazhake.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 13
@@ -3632,7 +3632,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/PERSIAN/safawei_d_abasi.png": {
+        "/assets/SASANIAN/safawei_d_abasi.png": {
             "scale": 1.04,
             "offsetX": 13,
             "offsetY": -8
@@ -3652,12 +3652,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/ORIE/fulijiya_maidasi.png": {
+        "/assets/TURKS/fulijiya_maidasi.png": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/GREECE/ldiya_keluoyisi.png": {
+        "/assets/TURKS/ldiya_keluoyisi.png": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": 9
@@ -3682,7 +3682,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 22
         },
-        "/assets/ORIE/sailiugu_antiaoke.png": {
+        "/assets/MACEDONIAN/sailiugu_antiaoke.png": {
             "scale": 1.21,
             "offsetX": 0,
             "offsetY": -12
@@ -3702,7 +3702,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/ORIE/tuolemi_tuolemi.png": {
+        "/assets/MACEDONIAN/tuolemi_tuolemi.png": {
             "scale": 1.55,
             "offsetX": 0,
             "offsetY": 34
@@ -4087,12 +4087,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/PERSIAN/delan_sulun.png": {
+        "/assets/SASANIAN/delan_sulun.png": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/PURU/najie_minande.png": {
+        "/assets/MACEDONIAN/najie_minande.png": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 1
@@ -4107,7 +4107,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/PERSIAN/kumisi_aerpu.png": {
+        "/assets/CENTRAL_ASIA/kumisi_aerpu.png": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 7
@@ -4162,7 +4162,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -2,
             "offsetY": 18
         },
-        "/assets/WEI/wuyuan_d_chengui.png": {
+        "/assets/CENTRAL/wuyuan_d_chengui.png": {
             "scale": 0.99,
             "offsetX": 1,
             "offsetY": -7
@@ -4172,7 +4172,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -43
         },
-        "/assets/JIANGNAN/wuxi_shamoke.png": {
+        "/assets/HUGUANG/wuxi_shamoke.png": {
             "scale": 1.07,
             "offsetX": 16,
             "offsetY": 13
@@ -4207,7 +4207,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/XIANBEI/xiongnu_maodun.png": {
+        "/assets/MONGOL/xiongnu_maodun.png": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -4
@@ -4237,7 +4237,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/WESTERN/loulan_suojie.png": {
+        "/assets/HEXI/loulan_suojie.png": {
             "scale": 1,
             "offsetX": -1,
             "offsetY": -12
@@ -4282,17 +4282,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/JIANGNAN/qianzhong_wubayue.png": {
+        "/assets/HUGUANG/qianzhong_wubayue.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/JIANGNAN/kuai_kuaiyue.png": {
+        "/assets/CENTRAL/kuai_kuaiyue.png": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/JIANGNAN/xiou_yixusong.png": {
+        "/assets/HUGUANG/xiou_yixusong.png": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -17
@@ -4317,7 +4317,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/TIBET/khoshut_gushihan.png": {
+        "/assets/MONGOL/khoshut_gushihan.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -5
@@ -4332,12 +4332,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/JIANGNAN/miaomin_shiliudeng.png": {
+        "/assets/HUGUANG/miaomin_shiliudeng.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 22
         },
-        "/assets/BASHU/tian_sizhou_tianyougong.png": {
+        "/assets/CENTRAL/tian_sizhou_tianyougong.png": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 3
@@ -4347,7 +4347,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/JIANGNAN/paiyao_huangguasi.png": {
+        "/assets/HUGUANG/paiyao_huangguasi.png": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -19
@@ -4362,7 +4362,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/JIANGNAN/geng_gengjingzhong.png": {
+        "/assets/NORTHEAST/geng_gengjingzhong.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -3
@@ -4377,7 +4377,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/JIANGNAN/dengmaoqi_dengmaoqi.png": {
+        "/assets/HUGUANG/dengmaoqi_dengmaoqi.png": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -1
@@ -4417,12 +4417,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/KHITAN/yeli_yeliwangrong.png": {
+        "/assets/HEXI/yeli_yeliwangrong.png": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/CENTRAL/yun_wuli.png": {
+        "/assets/HEXI/yun_wuli.png": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": -31
@@ -4437,7 +4437,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/CENTRAL_ASIA/qiepantuo_luozhentan.png": {
+        "/assets/WESTERN/qiepantuo_luozhentan.png": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -9
@@ -4477,7 +4477,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/CENTRAL_ASIA/wusun_liejiaomi.png": {
+        "/assets/WESTERN/wusun_liejiaomi.png": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 3
@@ -4492,7 +4492,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 2,
             "offsetY": 42
         },
-        "/assets/XIANBEI/juqu_d_juqumengxun.png": {
+        "/assets/HEXI/juqu_d_juqumengxun.png": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -5
@@ -4527,7 +4527,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -2,
             "offsetY": -6
         },
-        "/assets/PERSIAN/muer_mujier.png": {
+        "/assets/CENTRAL_ASIA/muer_mujier.png": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": -6
@@ -4537,7 +4537,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/JIANGNAN/xian_d_xianfuren.png": {
+        "/assets/HUGUANG/xian_d_xianfuren.png": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": -9
@@ -4587,7 +4587,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/XIANBEI/zhuxie_zhuxiechixin.png": {
+        "/assets/WEI/zhuxie_zhuxiechixin.png": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -21
@@ -4597,7 +4597,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/WESTERN/tajikezu_kuerban.png": {
+        "/assets/CENTRAL_ASIA/tajikezu_kuerban.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 9
@@ -4612,7 +4612,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 11,
             "offsetY": -12
         },
-        "/assets/WESTERN/tujishi_sulu.png": {
+        "/assets/CENTRAL_ASIA/tujishi_sulu.png": {
             "scale": 1.06,
             "offsetX": 11,
             "offsetY": 1
@@ -4662,7 +4662,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/GREECE/gen_aspurgus.png": {
+        "/assets/BYZANTINE/gen_aspurgus.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 32
@@ -4682,7 +4682,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 16,
             "offsetY": -2
         },
-        "/assets/SLAVIC/lagusa_delagan.png": {
+        "/assets/LATIN/lagusa_delagan.png": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 14
@@ -4702,7 +4702,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 4,
             "offsetY": 2
         },
-        "/assets/GERMANIC/meikelunbao_hengliboluo.png": {
+        "/assets/POLES/meikelunbao_hengliboluo.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 26
@@ -4752,7 +4752,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/SLAVIC/qiekase_weishenniao.png": {
+        "/assets/CUMAN/qiekase_weishenniao.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 10
@@ -4782,7 +4782,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/BERBER/babali_babaluosa.png": {
+        "/assets/TURKS/babali_babaluosa.png": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -1
@@ -4797,12 +4797,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/BERBER/aguelabu_aokeba.png": {
+        "/assets/ORIE/aguelabu_aokeba.png": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/BERBER/telibolisi_delagute.png": {
+        "/assets/TURKS/telibolisi_delagute.png": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -6
@@ -4827,7 +4827,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 6,
             "offsetY": 15
         },
-        "/assets/FRANKS/gen_robert_ii.png": {
+        "/assets/BURGUNDIANS/gen_robert_ii.png": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 12
@@ -4867,7 +4867,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/FRANKS/gen_gilles_de_rais.png": {
+        "/assets/CELTS/gen_gilles_de_rais.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 9
@@ -4887,12 +4887,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/LATIN/kanpaniya_kaluo.png": {
+        "/assets/FRANKS/kanpaniya_kaluo.png": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/LATIN/jiatailuoniya_weifuleide.png": {
+        "/assets/SPANISH/jiatailuoniya_weifuleide.png": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 8
@@ -4912,7 +4912,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/MACEDONIAN/gen_stefan_dusan.png": {
+        "/assets/SLAVIC/gen_stefan_dusan.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 33
@@ -4947,7 +4947,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/GERMANIC/hansa_kelaosi.png": {
+        "/assets/SAXONS/hansa_kelaosi.png": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 21
@@ -4957,7 +4957,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/DANES/gen_eric_bloodaxe.png": {
+        "/assets/VIKINGS/gen_eric_bloodaxe.png": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 8
@@ -5052,7 +5052,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/GOTHS/gen_alfonso_vi.png": {
+        "/assets/SPANISH/gen_alfonso_vi.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 12
@@ -5067,7 +5067,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/BRITONS/gen_alain_i.png": {
+        "/assets/CELTS/gen_alain_i.png": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": 10
@@ -5097,7 +5097,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/SLAVIC/pusikefu_gongheguo_daomantasi.png": {
+        "/assets/VARANGIANS/pusikefu_gongheguo_daomantasi.png": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -26
@@ -5127,12 +5127,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -19,
             "offsetY": 11
         },
-        "/assets/SLAVIC/luosi_yaluosilafu.png": {
+        "/assets/VARANGIANS/luosi_yaluosilafu.png": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/SLAVIC/liulike_niefusiji.png": {
+        "/assets/VARANGIANS/liulike_niefusiji.png": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -6
@@ -5207,7 +5207,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 7,
             "offsetY": 17
         },
-        "/assets/LITHUANIANS/gen_vyacheslav_tartu.png": {
+        "/assets/VARANGIANS/gen_vyacheslav_tartu.png": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": 9
@@ -5417,7 +5417,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/FRANKS/gen_villaret.png": {
+        "/assets/LATIN/gen_villaret.png": {
             "scale": 0.94,
             "offsetX": 4,
             "offsetY": 0
@@ -5457,7 +5457,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -5,
             "offsetY": 0
         },
-        "/assets/KHITAN/lanzhou_zhaochongguo.png": {
+        "/assets/CENTRAL/lanzhou_zhaochongguo.png": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -5
@@ -5467,7 +5467,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/KHITAN/xiyuduhu_banchao.png": {
+        "/assets/CENTRAL/xiyuduhu_banchao.png": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -5
@@ -5482,7 +5482,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/XIANBEI/dafeichuan_nuohebo.png": {
+        "/assets/TIBET/dafeichuan_nuohebo.png": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -7
@@ -5497,7 +5497,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/KOREA/xingliao_dayanlin.png": {
+        "/assets/NORTHEAST/xingliao_dayanlin.png": {
             "scale": 1.23,
             "offsetX": 0,
             "offsetY": -21
@@ -5512,7 +5512,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/WESTERN/kangju_chebishi.png": {
+        "/assets/CENTRAL_ASIA/kangju_chebishi.png": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 7
@@ -5582,7 +5582,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/ORIE/teluoyi_heketuoer.png": {
+        "/assets/TURKS/teluoyi_heketuoer.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -10
@@ -5707,7 +5707,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/WEI/dingxiang_d_lijing.png": {
+        "/assets/CENTRAL/dingxiang_d_lijing.png": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -3
@@ -5727,7 +5727,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/WESTERN/dayuzi_yinalechihei.png": {
+        "/assets/CENTRAL_ASIA/dayuzi_yinalechihei.png": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -20
@@ -5827,17 +5827,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -33
         },
-        "/assets/JIANGNAN/tan_d_qinhou.png": {
+        "/assets/HUGUANG/tan_d_qinhou.png": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/SLAVIC/gen_nikola_zrinski.png": {
+        "/assets/GERMANIC/gen_nikola_zrinski.png": {
             "scale": 1.08,
             "offsetX": 6,
             "offsetY": 3
         },
-        "/assets/SLAVIC/dunhe_tatalinuofu.png": {
+        "/assets/CUMAN/dunhe_tatalinuofu.png": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 31
@@ -5867,7 +5867,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/CENTRAL_ASIA/ashina_ashinayandou.png": {
+        "/assets/MONGOL/ashina_ashinayandou.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 3
@@ -5937,7 +5937,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 33
         },
-        "/assets/JIANGNAN/panyao_pandaxiao.png": {
+        "/assets/HUGUANG/panyao_pandaxiao.png": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 5
@@ -5957,12 +5957,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/LATIN/safuyi_ameidi.png": {
+        "/assets/BURGUNDIANS/safuyi_ameidi.png": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/GREECE/bosi_puluosi_liukong.png": {
+        "/assets/BYZANTINE/bosi_puluosi_liukong.png": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 16
@@ -5987,7 +5987,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/KHITAN/guiyi_caoyijin.png": {
+        "/assets/HEXI/guiyi_caoyijin.png": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -15
@@ -6017,7 +6017,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/BASHU/qian_songjingyang.png": {
+        "/assets/CENTRAL/qian_songjingyang.png": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 10
@@ -6087,7 +6087,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -46
         },
-        "/assets/KHITAN/guangwu_xinwuxian.png": {
+        "/assets/CENTRAL/guangwu_xinwuxian.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -30
@@ -6097,7 +6097,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 9,
             "offsetY": -30
         },
-        "/assets/KHITAN/ganzhou_dourong.png": {
+        "/assets/CENTRAL/ganzhou_dourong.png": {
             "scale": 0.94,
             "offsetX": 2,
             "offsetY": -29
@@ -6107,7 +6107,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/CENTRAL_ASIA/xibo_d_tubote.png": {
+        "/assets/NORTHEAST/xibo_d_tubote.png": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 5
@@ -6202,7 +6202,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/BENGALIS/meitai_hagenba.png": {
+        "/assets/BURMESE/meitai_hagenba.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 17
@@ -6252,7 +6252,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/GERMANIC/pomeilaniya_bojisilafu.png": {
+        "/assets/POLES/pomeilaniya_bojisilafu.png": {
             "scale": 1.25,
             "offsetX": 12,
             "offsetY": 29
@@ -6297,7 +6297,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/BERBER/talike_talike.png": {
+        "/assets/ORIE/talike_talike.png": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 4
@@ -6452,7 +6452,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -17,
             "offsetY": 53
         },
-        "/assets/INDIA/adile_adilesha.png": {
+        "/assets/MUGHAL/adile_adilesha.png": {
             "scale": 1.01,
             "offsetX": -7,
             "offsetY": 12
@@ -6572,7 +6572,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/GERMANIC/pelianci_hengliershi.png": {
+        "/assets/SAXONS/pelianci_hengliershi.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 3
@@ -6602,7 +6602,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/ETHIOPIANS/adal_ghazi.png": {
+        "/assets/ORIE/adal_ghazi.png": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -2
@@ -6652,7 +6652,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/WEI/changshan_yangyanzhao.png": {
+        "/assets/CENTRAL/changshan_yangyanzhao.png": {
             "scale": 1.06,
             "offsetX": 12,
             "offsetY": -19
@@ -6742,7 +6742,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -7,
             "offsetY": 30
         },
-        "/assets/BRITONS/keernuwaye_geladelong.png": {
+        "/assets/CELTS/keernuwaye_geladelong.png": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": 26
@@ -6977,7 +6977,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/PERSIAN/yisatisi_falukezhade.png": {
+        "/assets/SASANIAN/yisatisi_falukezhade.png": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 4
@@ -7067,7 +7067,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -30
         },
-        "/assets/INDIA/gen_ibrahim_qutb.png": {
+        "/assets/MUGHAL/gen_ibrahim_qutb.png": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 8
@@ -7167,7 +7167,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/BENGALIS/chatigangren_wumeide.png": {
+        "/assets/MUGHAL/chatigangren_wumeide.png": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": -6
@@ -7177,7 +7177,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/CENTRAL/ranwei_d_ranmin.png": {
+        "/assets/WEI/ranwei_d_ranmin.png": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -6
@@ -7257,7 +7257,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 28
         },
-        "/assets/JIANGNAN/min_wangshenzhi.png": {
+        "/assets/HUGUANG/min_wangshenzhi.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -48
@@ -7287,7 +7287,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/GREECE/sijitai_ateas.png": {
+        "/assets/CUMAN/sijitai_ateas.png": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -26
@@ -7342,7 +7342,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/LATIN/zeta_bolangjiabin.png": {
+        "/assets/ROMA/zeta_bolangjiabin.png": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 17
@@ -7397,7 +7397,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/INCA/gen_cuchacique.png": {
+        "/assets/MUISCA/gen_cuchacique.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -26
@@ -7442,7 +7442,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 1,
             "offsetY": 4
         },
-        "/assets/CENTRAL_ASIA/gen_kuchlug.png": {
+        "/assets/MONGOL/gen_kuchlug.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -11
@@ -7522,7 +7522,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/ORIE/feilisidin_batisi.png": {
+        "/assets/PERSIAN/feilisidin_batisi.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 0
@@ -7571,11 +7571,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -12
-        },
-        "/assets/WESTERN/zhaowu_timuermieli.png": {
-            "scale": 0.96,
-            "offsetX": 11,
-            "offsetY": -10
         },
         "/assets/CENTRAL_ASIA/zhaowu_timuermieli.png": {
             "scale": 0.94,
@@ -7627,7 +7622,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/GREECE/sijitai_satraces.png": {
+        "/assets/CUMAN/sijitai_satraces.png": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -23
@@ -7677,12 +7672,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/PERSIAN/maer_d_bahelamuchubin.png": {
+        "/assets/SASANIAN/maer_d_bahelamuchubin.png": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/SASANIAN/zhageluosi_guanjiang.png": {
+        "/assets/PERSIAN/zhageluosi_guanjiang.png": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -15
@@ -7707,12 +7702,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/GREECE/yiaoniya_hegesistratus.png": {
+        "/assets/PERSIAN/yiaoniya_hegesistratus.png": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/GREECE/halikanasu_memnon.png": {
+        "/assets/PERSIAN/halikanasu_memnon.png": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": -5
@@ -7737,7 +7732,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -3,
             "offsetY": 16
         },
-        "/assets/CENTRAL/caoren.png": {
+        "/assets/WEI/caoren.png": {
             "scale": 1.25,
             "offsetX": -9,
             "offsetY": 2
@@ -7752,7 +7747,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/SASANIAN/lulisitan_shoujiang.png": {
+        "/assets/PERSIAN/lulisitan_shoujiang.png": {
             "scale": 1.16,
             "offsetX": 1,
             "offsetY": -17
@@ -7762,7 +7757,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/PURU/muertan_naxierding.png": {
+        "/assets/MUGHAL/muertan_naxierding.png": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 4
@@ -7782,7 +7777,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/PURU/shiyuzu_aolaqiuzhang.png": {
+        "/assets/MACEDONIAN/shiyuzu_aolaqiuzhang.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 0
@@ -7792,7 +7787,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/PURU/xindu_bahelamuhan.png": {
+        "/assets/MUGHAL/xindu_bahelamuhan.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -4
@@ -7852,7 +7847,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/ORIE/kapaduoxiya_sabiktas.png": {
+        "/assets/TURKS/kapaduoxiya_sabiktas.png": {
             "scale": 1.14,
             "offsetX": -9,
             "offsetY": -5
@@ -7927,12 +7922,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/ORIE/teluoyi_maniya.png": {
+        "/assets/PERSIAN/teluoyi_maniya.png": {
             "scale": 1.14,
             "offsetX": -2,
             "offsetY": 28
         },
-        "/assets/ORIE/meisuobudamiya_shoujiang.png": {
+        "/assets/PERSIAN/meisuobudamiya_shoujiang.png": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 0
@@ -7942,17 +7937,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/ORIE/xuliya_shoujiang.png": {
+        "/assets/PERSIAN/xuliya_shoujiang.png": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/CENTRAL/bfe3_76.png": {
+        "/assets/WEI/bfe3_76.png": {
             "scale": 1.19,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/CENTRAL/gen_wang_qiaonian.png": {
+        "/assets/WEI/gen_wang_qiaonian.png": {
             "scale": 1.27,
             "offsetX": 0,
             "offsetY": -21
@@ -7962,12 +7957,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/ORIE/gen_seleucus_i.png": {
+        "/assets/MACEDONIAN/gen_seleucus_i.png": {
             "scale": 1.1,
             "offsetX": 8,
             "offsetY": 7
         },
-        "/assets/BASHU/tang_limi.png": {
+        "/assets/CENTRAL/tang_limi.png": {
             "scale": 1.41,
             "offsetX": -11,
             "offsetY": 15
@@ -7977,12 +7972,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/MUGHAL/gen_sadashivrao.png": {
+        "/assets/INDIA/gen_sadashivrao.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/BASHU/gen_wang_ji.png": {
+        "/assets/WEI/gen_wang_ji.png": {
             "scale": 1.32,
             "offsetX": 0,
             "offsetY": 15
@@ -7997,7 +7992,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 33,
             "offsetY": 34
         },
-        "/assets/BERBER/wangdaer_gaisalike.png": {
+        "/assets/GOTHS/wangdaer_gaisalike.png": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 43
@@ -8007,7 +8002,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -31,
             "offsetY": 42
         },
-        "/assets/BRITONS/danmai_guthrum.png": {
+        "/assets/DANES/danmai_guthrum.png": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 19
@@ -8017,7 +8012,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 30
         },
-        "/assets/SASANIAN/womaya_muslim.png": {
+        "/assets/ORIE/womaya_muslim.png": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": -3
@@ -8047,7 +8042,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/BASHU/song_zhangjun.png": {
+        "/assets/CENTRAL/song_zhangjun.png": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 14
@@ -8077,7 +8072,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 14,
             "offsetY": -39
         },
-        "/assets/KHITAN/shuofang_sujian.png": {
+        "/assets/CENTRAL/shuofang_sujian.png": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 11
@@ -8087,32 +8082,32 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/KHITAN/han_d_lixi.png": {
+        "/assets/CENTRAL/han_d_lixi.png": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/KHITAN/bfe3_67.png": {
+        "/assets/HEXI/bfe3_67.png": {
             "scale": 1.14,
             "offsetX": 15,
             "offsetY": 22
         },
-        "/assets/XIANBEI/bfe_huyan_wang.png": {
+        "/assets/MONGOL/bfe_huyan_wang.png": {
             "scale": 1.04,
             "offsetX": 5,
             "offsetY": 5
         },
-        "/assets/WESTERN/tang_guoyuanzhen.png": {
+        "/assets/CENTRAL/tang_guoyuanzhen.png": {
             "scale": 1.2,
             "offsetX": 13,
             "offsetY": 14
         },
-        "/assets/JIANGNAN/bfe3_16.png": {
+        "/assets/HUGUANG/bfe3_16.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/WEI/gen_zhang_rou.png": {
+        "/assets/XIANBEI/gen_zhang_rou.png": {
             "scale": 1.18,
             "offsetX": 1,
             "offsetY": 1
@@ -8132,17 +8127,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 6,
             "offsetY": -16
         },
-        "/assets/CENTRAL/bfe3_69.png": {
+        "/assets/HEXI/bfe3_69.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/CENTRAL/gen_wang_tong.png": {
+        "/assets/WEI/gen_wang_tong.png": {
             "scale": 1.44,
             "offsetX": -22,
             "offsetY": 40
         },
-        "/assets/JIANGNAN/bfe_umar.png": {
+        "/assets/XIANBEI/bfe_umar.png": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -3
@@ -8152,7 +8147,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 4,
             "offsetY": 3
         },
-        "/assets/PERSIAN/jiazini_masud.png": {
+        "/assets/CENTRAL_ASIA/jiazini_masud.png": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 9
@@ -8177,7 +8172,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/PERSIAN/shahelude_weisitamu.png": {
+        "/assets/SASANIAN/shahelude_weisitamu.png": {
             "scale": 1,
             "offsetX": -11,
             "offsetY": -21
@@ -8237,7 +8232,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/CENTRAL_ASIA/bfe3_73.png": {
+        "/assets/SASANIAN/bfe3_73.png": {
             "scale": 1.04,
             "offsetX": 25,
             "offsetY": -5
@@ -8257,12 +8252,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/MUGHAL/gurjara_vatsaraja.png": {
+        "/assets/GURJARAS/gurjara_vatsaraja.png": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/PERSIAN/bfe_arslan_shah.png": {
+        "/assets/CENTRAL_ASIA/bfe_arslan_shah.png": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -24
@@ -8277,7 +8272,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/WEI/you_gengyan.png": {
+        "/assets/CENTRAL/you_gengyan.png": {
             "scale": 1.36,
             "offsetX": 0,
             "offsetY": -4
@@ -8297,7 +8292,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/JIANGNAN/bfe_youxian.png": {
+        "/assets/MONGOL/bfe_youxian.png": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 14
@@ -8322,7 +8317,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/MAGYAR/gepids_cunimund.png": {
+        "/assets/GOTHS/gepids_cunimund.png": {
             "scale": 0.86,
             "offsetX": 8,
             "offsetY": -13
@@ -8342,7 +8337,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/CENTRAL/bfe2_pang_juan.png": {
+        "/assets/WEI/bfe2_pang_juan.png": {
             "scale": 1.14,
             "offsetX": 16,
             "offsetY": 21
@@ -8357,7 +8352,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 8,
             "offsetY": 19
         },
-        "/assets/CENTRAL/gaoqi_d_xiaogui.png": {
+        "/assets/WEI/gaoqi_d_xiaogui.png": {
             "scale": 1.26,
             "offsetX": 24,
             "offsetY": 8
@@ -8387,12 +8382,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -18,
             "offsetY": -22
         },
-        "/assets/JIANGNAN/bfe_chengong.png": {
+        "/assets/CENTRAL/bfe_chengong.png": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/KHITAN/gen_feng_sheng.png": {
+        "/assets/WEI/gen_feng_sheng.png": {
             "scale": 1.18,
             "offsetX": 31,
             "offsetY": 5
@@ -8432,7 +8427,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -34
         },
-        "/assets/SLAVIC/luosi_dmitry_aleksandrovich.png": {
+        "/assets/VARANGIANS/luosi_dmitry_aleksandrovich.png": {
             "scale": 0.98,
             "offsetX": 5,
             "offsetY": -8
@@ -8472,7 +8467,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/JIANGNAN/bfe_sun_ru.png": {
+        "/assets/CENTRAL/bfe_sun_ru.png": {
             "scale": 0.96,
             "offsetX": 3,
             "offsetY": -6
@@ -8492,12 +8487,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/FRANKS/luoma_xiageliwusi.png": {
+        "/assets/ROMA/luoma_xiageliwusi.png": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/CELTS/gaer_sigtrygg.png": {
+        "/assets/VIKINGS/gaer_sigtrygg.png": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": 37
@@ -8517,17 +8512,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/JIANGNAN/gen_chen_youliang.png": {
+        "/assets/HUGUANG/gen_chen_youliang.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/JIANGNAN/bfe_zengguoquan.png": {
+        "/assets/NORTHEAST/bfe_zengguoquan.png": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/TIBET/gen_lobsang_danjin.png": {
+        "/assets/MONGOL/gen_lobsang_danjin.png": {
             "scale": 1.17,
             "offsetX": 23,
             "offsetY": 21
@@ -8552,7 +8547,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 16,
             "offsetY": 0
         },
-        "/assets/XIANBEI/yuwen_yuwenxian.png": {
+        "/assets/CENTRAL/yuwen_yuwenxian.png": {
             "scale": 1.02,
             "offsetX": 9,
             "offsetY": 18
@@ -8572,7 +8567,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 2,
             "offsetY": 29
         },
-        "/assets/CENTRAL/bfe3_13.png": {
+        "/assets/HUGUANG/bfe3_13.png": {
             "scale": 1.2,
             "offsetX": 23,
             "offsetY": -4
@@ -8607,12 +8602,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 11,
             "offsetY": -1
         },
-        "/assets/ORIE/bfe3_6.png": {
+        "/assets/MACEDONIAN/bfe3_6.png": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/JIANGNAN/gen_xiao_xian.png": {
+        "/assets/HUGUANG/gen_xiao_xian.png": {
             "scale": 1.16,
             "offsetX": -3,
             "offsetY": 14
@@ -8717,12 +8712,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/MAGYAR/yili_bato.png": {
+        "/assets/THRACIAN/yili_bato.png": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/GERMANIC/falanji_kalman.png": {
+        "/assets/FRANKS/falanji_kalman.png": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 41
@@ -8737,7 +8732,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/GREECE/bfe2_pharnabazus.png": {
+        "/assets/PERSIAN/bfe2_pharnabazus.png": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 48
@@ -8747,7 +8742,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 25,
             "offsetY": -9
         },
-        "/assets/FRANKS/hre_siegfried.png": {
+        "/assets/GERMANIC/hre_siegfried.png": {
             "scale": 1.18,
             "offsetX": 19,
             "offsetY": 32
@@ -8757,12 +8752,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/CENTRAL/bfe_wangjing.png": {
+        "/assets/WEI/bfe_wangjing.png": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/GERMANIC/bfe_bogislaw_i.png": {
+        "/assets/POLES/bfe_bogislaw_i.png": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -6
@@ -8792,17 +8787,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/JIANGNAN/bfe3_75.png": {
+        "/assets/BASHU/bfe3_75.png": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/JIANGNAN/longwu_zhengcai.png": {
+        "/assets/HUGUANG/longwu_zhengcai.png": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/JIANGNAN/bfe2_zi_chang.png": {
+        "/assets/HUGUANG/bfe2_zi_chang.png": {
             "scale": 1.3,
             "offsetX": 16,
             "offsetY": 4
@@ -8822,12 +8817,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 29
         },
-        "/assets/PURU/dulan_muzaffarkhan.png": {
+        "/assets/PERSIAN/dulan_muzaffarkhan.png": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/VARANGIANS/eluosi_diguo_apraksin.png": {
+        "/assets/SLAVIC/eluosi_diguo_apraksin.png": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 17
@@ -8872,7 +8867,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 49
         },
-        "/assets/ORIE/womaya_yahya.png": {
+        "/assets/BERBER/womaya_yahya.png": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 31
@@ -8897,7 +8892,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/SLAVIC/luosi_svyatopolk.png": {
+        "/assets/VARANGIANS/luosi_svyatopolk.png": {
             "scale": 0.9,
             "offsetX": 5,
             "offsetY": -23
@@ -8992,7 +8987,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 36
         },
-        "/assets/ORIE/bfe_achaemenes.png": {
+        "/assets/PERSIAN/bfe_achaemenes.png": {
             "scale": 0.88,
             "offsetX": 8,
             "offsetY": -2
@@ -9007,12 +9002,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 5,
             "offsetY": 13
         },
-        "/assets/TIBET/bfe3_44.png": {
+        "/assets/HEXI/bfe3_44.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/TIBET/bfe3_43.png": {
+        "/assets/HEXI/bfe3_43.png": {
             "scale": 1.18,
             "offsetX": 10,
             "offsetY": 18
@@ -9027,7 +9022,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/WESTERN/sai_gaijiayun.png": {
+        "/assets/CENTRAL/sai_gaijiayun.png": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": 13
@@ -9062,7 +9057,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/XIANBEI/xihai_d_fuyun.png": {
+        "/assets/TIBET/xihai_d_fuyun.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 5
@@ -9092,7 +9087,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/WEI/bfe_murongbao.png": {
+        "/assets/XIANBEI/bfe_murongbao.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 25
@@ -9107,12 +9102,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/JIANGNAN/longwu_jiaolian.png": {
+        "/assets/HUGUANG/longwu_jiaolian.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/JIANGNAN/zhongxiang_zhongxiang.png": {
+        "/assets/HUGUANG/zhongxiang_zhongxiang.png": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 13
@@ -9147,7 +9142,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 51
         },
-        "/assets/CENTRAL/bfe_wangyan.png": {
+        "/assets/JIANGNAN/bfe_wangyan.png": {
             "scale": 1.15,
             "offsetX": -16,
             "offsetY": 6
@@ -9177,12 +9172,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/TURKS/baizanting_nikephoros_phokas.png": {
+        "/assets/BYZANTINE/baizanting_nikephoros_phokas.png": {
             "scale": 1.36,
             "offsetX": -6,
             "offsetY": 39
         },
-        "/assets/GREECE/xilawangguo_kolokotronis.png": {
+        "/assets/ATHENIANS/xilawangguo_kolokotronis.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 19
@@ -9192,7 +9187,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/HUNS/habusibao_eugene.png": {
+        "/assets/GERMANIC/habusibao_eugene.png": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 38
@@ -9207,12 +9202,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 20,
             "offsetY": 46
         },
-        "/assets/CENTRAL/bfe3_71.png": {
+        "/assets/WEI/bfe3_71.png": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/CENTRAL/houhan_lishouzhen.png": {
+        "/assets/WEI/houhan_lishouzhen.png": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": -3
@@ -9222,7 +9217,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/CENTRAL_ASIA/xijue_ashina_funian.png": {
+        "/assets/MONGOL/xijue_ashina_funian.png": {
             "scale": 1.17,
             "offsetX": 5,
             "offsetY": 16
@@ -9262,12 +9257,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -17,
             "offsetY": 29
         },
-        "/assets/WESTERN/kokand_alimukuli.png": {
+        "/assets/CENTRAL_ASIA/kokand_alimukuli.png": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -33
         },
-        "/assets/CENTRAL/bfe2_xun_linfu.png": {
+        "/assets/WEI/bfe2_xun_linfu.png": {
             "scale": 1.19,
             "offsetX": 21,
             "offsetY": 9
@@ -9287,7 +9282,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/JIANGNAN/yin_yuejin.png": {
+        "/assets/WEI/yin_yuejin.png": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -6
@@ -9387,7 +9382,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -2,
             "offsetY": -10
         },
-        "/assets/JIANGNAN/bfe3_70.png": {
+        "/assets/CENTRAL/bfe3_70.png": {
             "scale": 1.22,
             "offsetX": 12,
             "offsetY": 20
@@ -9397,12 +9392,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/JIANGNAN/ming_shenyourong.png": {
+        "/assets/WEI/ming_shenyourong.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/JIANGNAN/longwu_zhengzhilong.png": {
+        "/assets/HUGUANG/longwu_zhengzhilong.png": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -25
@@ -9417,7 +9412,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/BYZANTINE/bfe_ypsilantis.png": {
+        "/assets/GREECE/bfe_ypsilantis.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 14
@@ -9442,7 +9437,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/JIANGNAN/gen_zengguofan.png": {
+        "/assets/NORTHEAST/gen_zengguofan.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 18
@@ -9457,7 +9452,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/MALAY/taiyuan_menglai.png": {
+        "/assets/KHMER/taiyuan_menglai.png": {
             "scale": 1.17,
             "offsetX": -5,
             "offsetY": -19
@@ -9492,22 +9487,22 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -5,
             "offsetY": -3
         },
-        "/assets/MONGOL/tiele_qibiheli.png": {
+        "/assets/CENTRAL/tiele_qibiheli.png": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/KHITAN/ganzhou_huihu_yeluohu.png": {
+        "/assets/HEXI/ganzhou_huihu_yeluohu.png": {
             "scale": 1.24,
             "offsetX": 11,
             "offsetY": 24
         },
-        "/assets/BASHU/tang_zhangchengjian.png": {
+        "/assets/CENTRAL/tang_zhangchengjian.png": {
             "scale": 1.02,
             "offsetX": 19,
             "offsetY": -31
         },
-        "/assets/BASHU/han_d_wangji.png": {
+        "/assets/CENTRAL/han_d_wangji.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -9
@@ -9527,7 +9522,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 24,
             "offsetY": 0
         },
-        "/assets/CENTRAL/bfe_xiangliang.png": {
+        "/assets/HUGUANG/bfe_xiangliang.png": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -3
@@ -9547,7 +9542,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -35
         },
-        "/assets/JIANGNAN/qingyuan_yijun_ounanxi.png": {
+        "/assets/XIANBEI/qingyuan_yijun_ounanxi.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -15
@@ -9587,7 +9582,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/ORIE/bfe3_23.png": {
+        "/assets/MACEDONIAN/bfe3_23.png": {
             "scale": 1.1,
             "offsetX": 9,
             "offsetY": 19
@@ -9597,7 +9592,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 31,
             "offsetY": 45
         },
-        "/assets/SLAVIC/luosi_siweinieerde.png": {
+        "/assets/VARANGIANS/luosi_siweinieerde.png": {
             "scale": 0.94,
             "offsetX": 8,
             "offsetY": -8
@@ -9607,7 +9602,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/SLAVIC/bfe_smolensk_voivode.png": {
+        "/assets/LITHUANIANS/bfe_smolensk_voivode.png": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 23
@@ -9942,7 +9937,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/GURJARAS/mowoer_mukelabuhan.png": {
+        "/assets/MUGHAL/mowoer_mukelabuhan.png": {
             "scale": 0.83,
             "offsetX": -1,
             "offsetY": 2
@@ -10347,12 +10342,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 22,
             "offsetY": -29
         },
-        "/assets/KHITAN/bfe3_45.png": {
+        "/assets/CENTRAL/bfe3_45.png": {
             "scale": 1.22,
             "offsetX": 26,
             "offsetY": 17
         },
-        "/assets/TIBET/khoshut_lhasang.png": {
+        "/assets/MONGOL/khoshut_lhasang.png": {
             "scale": 0.97,
             "offsetX": -3,
             "offsetY": 0
@@ -10367,7 +10362,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/POLES/gen_jogaila.png": {
+        "/assets/LITHUANIANS/gen_jogaila.png": {
             "scale": 1.18,
             "offsetX": 45,
             "offsetY": 18
@@ -10422,12 +10417,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 47
         },
-        "/assets/BRITONS/weiershi_arthur.png": {
+        "/assets/CELTS/weiershi_arthur.png": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/BRITONS/weiershi_mordred.png": {
+        "/assets/CELTS/weiershi_mordred.png": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -17
@@ -10442,7 +10437,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/BRITONS/yinggelan_gawain.png": {
+        "/assets/CELTS/yinggelan_gawain.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -6
@@ -10467,7 +10462,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/BRITONS/yinggelan_lancelot.png": {
+        "/assets/CELTS/yinggelan_lancelot.png": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 3
@@ -10492,7 +10487,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/BRITONS/yinggelan_tristan.png": {
+        "/assets/CELTS/yinggelan_tristan.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -2
@@ -10517,7 +10512,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 14,
             "offsetY": -30
         },
-        "/assets/CENTRAL/wei_xuchu.png": {
+        "/assets/WEI/wei_xuchu.png": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": -9
@@ -10592,7 +10587,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 41
         },
-        "/assets/JIANGNAN/han_liubiao.png": {
+        "/assets/HUGUANG/han_liubiao.png": {
             "scale": 1.26,
             "offsetX": 26,
             "offsetY": 9
@@ -10602,12 +10597,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/CENTRAL/liusong_tanshao.png": {
+        "/assets/JIANGNAN/liusong_tanshao.png": {
             "scale": 1.31,
             "offsetX": 33,
             "offsetY": -8
         },
-        "/assets/CENTRAL/tuoba_weijingxin.png": {
+        "/assets/WEI/tuoba_weijingxin.png": {
             "scale": 1.23,
             "offsetX": 0,
             "offsetY": -9
@@ -10622,7 +10617,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 9,
             "offsetY": -4
         },
-        "/assets/PERSIAN/safawei_d_tahmasp.png": {
+        "/assets/SASANIAN/safawei_d_tahmasp.png": {
             "scale": 0.86,
             "offsetX": 13,
             "offsetY": -35
@@ -10632,7 +10627,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/JIANGNAN/song_dongxian.png": {
+        "/assets/CENTRAL/song_dongxian.png": {
             "scale": 1.2,
             "offsetX": 1,
             "offsetY": 4
@@ -10642,7 +10637,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/XIANBEI/han_d_wangbiao.png": {
+        "/assets/CENTRAL/han_d_wangbiao.png": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -12
@@ -10652,7 +10647,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/CENTRAL/qianhui_baiyanhu.png": {
+        "/assets/HEXI/qianhui_baiyanhu.png": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -28
@@ -10667,7 +10662,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 3,
             "offsetY": 48
         },
-        "/assets/MAGYAR/saierweiya_xingeliqi.png": {
+        "/assets/SLAVIC/saierweiya_xingeliqi.png": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": 3
@@ -10727,7 +10722,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 20,
             "offsetY": -6
         },
-        "/assets/MONGOL/gen_furdan.png": {
+        "/assets/NORTHEAST/gen_furdan.png": {
             "scale": 1.02,
             "offsetX": 10,
             "offsetY": -37
@@ -10737,7 +10732,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/JIANGNAN/bfe_coyett.png": {
+        "/assets/GERMANIC/bfe_coyett.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -6
@@ -10757,12 +10752,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/MONGOL/yuan_d_tuotuo.png": {
+        "/assets/XIANBEI/yuan_d_tuotuo.png": {
             "scale": 1.04,
             "offsetX": 2,
             "offsetY": 0
         },
-        "/assets/PERSIAN/jiazini_khusrau_malik.png": {
+        "/assets/CENTRAL_ASIA/jiazini_khusrau_malik.png": {
             "scale": 1.07,
             "offsetX": 5,
             "offsetY": 4
@@ -10777,7 +10772,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 4,
             "offsetY": -25
         },
-        "/assets/CENTRAL/bfe_zhanghe.png": {
+        "/assets/WEI/bfe_zhanghe.png": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 4
@@ -10802,7 +10797,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 26
         },
-        "/assets/ROMA/yidali_wangguo_garibaldi.png": {
+        "/assets/LATIN/yidali_wangguo_garibaldi.png": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 11
@@ -10857,7 +10852,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/JIANGNAN/bfe2_ziyu.png": {
+        "/assets/HUGUANG/bfe2_ziyu.png": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 0
@@ -10872,7 +10867,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/JIANGNAN/song_xielin.png": {
+        "/assets/CENTRAL/song_xielin.png": {
             "scale": 1.2,
             "offsetX": 29,
             "offsetY": 8
@@ -10887,12 +10882,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 6,
             "offsetY": 1
         },
-        "/assets/JIANGNAN/ming_d_wuweizhong.png": {
+        "/assets/WEI/ming_d_wuweizhong.png": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/JIANGNAN/kejia_wentianxiang.png": {
+        "/assets/CENTRAL/kejia_wentianxiang.png": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": -21
@@ -10942,12 +10937,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/JIANGNAN/chuguo_yangyouji.png": {
+        "/assets/HUGUANG/chuguo_yangyouji.png": {
             "scale": 1.02,
             "offsetX": -9,
             "offsetY": -47
         },
-        "/assets/CENTRAL/zhuozhou_anshouzhong.png": {
+        "/assets/WEI/zhuozhou_anshouzhong.png": {
             "scale": 0.99,
             "offsetX": 12,
             "offsetY": 4
@@ -10982,7 +10977,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/JIANGNAN/haikou_maohaifeng.png": {
+        "/assets/JAPAN/haikou_maohaifeng.png": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": -12
@@ -10992,12 +10987,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 11,
             "offsetY": 24
         },
-        "/assets/JIANGNAN/song_zhangru.png": {
+        "/assets/CENTRAL/song_zhangru.png": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/JIANGNAN/tang_tianjun.png": {
+        "/assets/CENTRAL/tang_tianjun.png": {
             "scale": 1.02,
             "offsetX": 16,
             "offsetY": -19
@@ -11012,7 +11007,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 12,
             "offsetY": 16
         },
-        "/assets/XIANBEI/bfe3_38.png": {
+        "/assets/MONGOL/bfe3_38.png": {
             "scale": 1.3,
             "offsetX": 42,
             "offsetY": -17
@@ -11152,7 +11147,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 7,
             "offsetY": -5
         },
-        "/assets/XIANBEI/han_d_jiazong.png": {
+        "/assets/CENTRAL/han_d_jiazong.png": {
             "scale": 1.04,
             "offsetX": 3,
             "offsetY": -16
@@ -11167,7 +11162,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 15,
             "offsetY": 0
         },
-        "/assets/CENTRAL/dongjin_simachi.png": {
+        "/assets/JIANGNAN/dongjin_simachi.png": {
             "scale": 1.15,
             "offsetX": 4,
             "offsetY": -2
@@ -11227,7 +11222,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/PERSIAN/yisatisi_yisatisi.png": {
+        "/assets/SASANIAN/yisatisi_yisatisi.png": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 3
@@ -11247,17 +11242,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/GREECE/aqimeinide_mazares.png": {
+        "/assets/PERSIAN/aqimeinide_mazares.png": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/GREECE/ldiya_pactyes.png": {
+        "/assets/TURKS/ldiya_pactyes.png": {
             "scale": 1.08,
             "offsetX": 3,
             "offsetY": -15
         },
-        "/assets/GREECE/aqimeinide_harpagus.png": {
+        "/assets/PERSIAN/aqimeinide_harpagus.png": {
             "scale": 1.24,
             "offsetX": 0,
             "offsetY": 0
@@ -11277,7 +11272,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -7,
             "offsetY": -2
         },
-        "/assets/CENTRAL_ASIA/sijitai_tomyris.png": {
+        "/assets/CUMAN/sijitai_tomyris.png": {
             "scale": 1.25,
             "offsetX": 12,
             "offsetY": 13
@@ -11302,17 +11297,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -17,
             "offsetY": -27
         },
-        "/assets/ATHENIANS/paeonia_shouling.png": {
+        "/assets/THRACIAN/paeonia_shouling.png": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": -34
         },
-        "/assets/GREECE/aqimeinide_megabazus.png": {
+        "/assets/PERSIAN/aqimeinide_megabazus.png": {
             "scale": 0.98,
             "offsetX": 7,
             "offsetY": 15
         },
-        "/assets/GREECE/aqimeinide_megabates.png": {
+        "/assets/PERSIAN/aqimeinide_megabates.png": {
             "scale": 1.18,
             "offsetX": 13,
             "offsetY": 1
@@ -11322,7 +11317,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 4,
             "offsetY": 15
         },
-        "/assets/LATIN/bfe_abdulaziz_crete.png": {
+        "/assets/ORIE/bfe_abdulaziz_crete.png": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 4
@@ -11342,12 +11337,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 11,
             "offsetY": 10
         },
-        "/assets/GREECE/lagoniya_leotychidas.png": {
+        "/assets/SPARTANS/lagoniya_leotychidas.png": {
             "scale": 1.24,
             "offsetX": 15,
             "offsetY": -6
         },
-        "/assets/TURKS/aqimeinide_artaphernes_younger.png": {
+        "/assets/PERSIAN/aqimeinide_artaphernes_younger.png": {
             "scale": 1.18,
             "offsetX": 13,
             "offsetY": -3
@@ -11367,7 +11362,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 22,
             "offsetY": -25
         },
-        "/assets/SPARTANS/messenia_shouling.png": {
+        "/assets/GREECE/messenia_shouling.png": {
             "scale": 1.24,
             "offsetX": 0,
             "offsetY": -23
@@ -11417,7 +11412,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 9,
             "offsetY": -16
         },
-        "/assets/CENTRAL/bfe_cb_dongjin_3.png": {
+        "/assets/JIANGNAN/bfe_cb_dongjin_3.png": {
             "scale": 1.49,
             "offsetX": 69,
             "offsetY": -1
@@ -11437,7 +11432,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/CENTRAL_ASIA/bfe_xiaoceling.png": {
+        "/assets/MONGOL/bfe_xiaoceling.png": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 7
@@ -11452,7 +11447,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 5,
             "offsetY": -5
         },
-        "/assets/CENTRAL/bfe_cb_jingzhou_1.png": {
+        "/assets/HUGUANG/bfe_cb_jingzhou_1.png": {
             "scale": 1.32,
             "offsetX": 17,
             "offsetY": -17
@@ -11677,7 +11672,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 16,
             "offsetY": 0
         },
-        "/assets/LATIN/corcyra_meiciades.png": {
+        "/assets/GREECE/corcyra_meiciades.png": {
             "scale": 1.04,
             "offsetX": -6,
             "offsetY": -19
@@ -11737,7 +11732,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -43
         },
-        "/assets/GREECE/lagoniya_callicratidas.png": {
+        "/assets/SPARTANS/lagoniya_callicratidas.png": {
             "scale": 1.24,
             "offsetX": 0,
             "offsetY": -14
@@ -11752,7 +11747,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/GREECE/xila_thrasybulus.png": {
+        "/assets/ATHENIANS/xila_thrasybulus.png": {
             "scale": 1.3,
             "offsetX": 0,
             "offsetY": 16
@@ -11912,7 +11907,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 10,
             "offsetY": 0
         },
-        "/assets/CENTRAL/bfe_dou_jiande.png": {
+        "/assets/WEI/bfe_dou_jiande.png": {
             "scale": 1.03,
             "offsetX": 13,
             "offsetY": 10
@@ -12003,9 +11998,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 4
         },
         "/assets/PERSIAN/bfe2_xerxes_i.png": {
-            "scale": 1,
-            "offsetX": 0,
-            "offsetY": 18
+            "scale": 1.04,
+            "offsetX": 24,
+            "offsetY": 16
         },
         "/assets/PERSIAN/aliya_satibazanishi.png": {
             "scale": 1.05,
@@ -12042,12 +12037,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/PERSIAN/jiduoluoxiya_xibiertiwusi.png": {
+        "/assets/MACEDONIAN/jiduoluoxiya_xibiertiwusi.png": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/PERSIAN/maikelan_punong.png": {
+        "/assets/CENTRAL_ASIA/maikelan_punong.png": {
             "scale": 1.01,
             "offsetX": -7,
             "offsetY": 3

@@ -4,7 +4,7 @@
  * 生成时间：2026/11/20 11:57:02（共 5 条）
  */
 export const PORTRAIT_CANONICAL_MAP: Readonly<Record<string, string>> = {
-    "/assets/LATIN/bfe_abdulaziz_crete.png": "/assets/CENTRAL_ASIA/__多余__CENTRAL_ASIA_01.png",
+    "/assets/ORIE/bfe_abdulaziz_crete.png": "/assets/CENTRAL_ASIA/__多余__CENTRAL_ASIA_01.png",
     "/assets/JAPAN/toyotomi_asai_chacha.png": "/assets/JAPAN/__多余__JAPAN_01.png",
     "/assets/NORTHEAST/xingan_hailancha.png": "/assets/NORTHEAST/__多余__NORTHEAST_01.png",
     "/assets/PORTUGUESE/putaoya_raposo.png": "/assets/PORTUGUESE/__多余__PORTUGUESE_01.png",

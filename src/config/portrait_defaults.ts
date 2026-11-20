@@ -160,6 +160,22 @@ const SOUTHEAST_ASIA_PORTRAIT_REGIONS: ReadonlySet<RegionType> = new Set([
     'BURMESE',
 ]);
 
+/**
+ * 🔴 [2026-11-20 主人报障「立绘显示错误」→ 拉德海战守方狄奥尼修斯画成 panjun 保底图]
+ *    14 区夹名与磁盘实际夹名对不上的，在这里显式转发。名字对不上 = 该区池为空 =
+ *    希腊/东南亚整片走到 `pickFactionThenCulturePath` 的「专用池为空只显示统一保底图」闸
+ *    → 军团/守军一律画 `/assets/panjun/baodi.png`（中原女将），势力专属立绘全被吞掉。
+ *    实测量（2026-11-20）：希腊系 37 家、东南亚系 48 家的军团级立绘全是 baodi。
+ *    只写「名字确实不一样」的区；磁盘真有 `/assets/{RegionType}/` 的不要加进来。
+ */
+const REGION_PORTRAIT_FOLDER_OVERRIDES: Partial<Record<RegionType, string>> = {
+    GREEK: '/assets/GREECE/',        // 磁盘夹是 GREECE（67 文化夹名），不是 GREEK
+    VIETNAMESE: '/assets/VIETNAMESE/',
+    KHMER: '/assets/KHMER/',
+    MALAY: '/assets/MALAY/',
+    BURMESE: '/assets/BURMESE/',
+};
+
 function collectRegionPortraitPool(region: RegionType): string[] {
     // Windows 文件系统不区分大小写，Vite glob 返回的路径大小写不确定
     // 例：HEXI 文件夹可能返回 /assets/hexi/ 或 /assets/HEXI/，用小写比较兜底
@@ -172,13 +188,15 @@ function collectRegionPortraitPool(region: RegionType): string[] {
         pool = _allPortraitPaths.filter((p) => p.toLowerCase().startsWith(aliasPrefix));
     }
     if (pool.length === 0) {
-        console.warn(`[Portrait] ⚠️ 文化区 ${region} 立绘池为空！检查 public/assets/${region}/ 文件夹及 Vite glob 大小写`);
+        console.warn(`[Portrait] ⚠️ 文化区 ${region} 立绘池为空！检查 ${cultureCircleFolderPrefix(region)} 文件夹及 Vite glob 大小写`);
     }
     return pool;
 }
 
-/** 14 文化区 ↔ 唯一物理夹（与 RegionType 同名，禁止多夹并池） */
+/** 14 文化区 ↔ 唯一物理夹（与 RegionType 同名，禁止多夹并池；夹名不一致的见 REGION_PORTRAIT_FOLDER_OVERRIDES） */
 export function cultureCircleFolderPrefix(region: RegionType): string {
+    const override = REGION_PORTRAIT_FOLDER_OVERRIDES[region];
+    if (override) return override;
     if (SOUTHEAST_ASIA_PORTRAIT_REGIONS.has(region)) return '/assets/SOUTHEAST_ASIA/';
     return `/assets/${region}/`;
 }
@@ -212,8 +230,12 @@ export const CULTURE66_PORTRAIT_POOLS: Record<string, string[]> = Object.fromEnt
         _allPortraitPaths.filter((p) => p.toLowerCase().startsWith(`/assets/${key.toLowerCase()}/`)),
     ]),
 );
-// 湖广为新增三级文化，不另造立绘素材；按主人授权沿用原江南立绘池。
-CULTURE66_PORTRAIT_POOLS.HUGUANG = CULTURE66_PORTRAIT_POOLS.JIANGNAN;
+// 湖广为新增三级文化，原不另造立绘素材，按主人授权沿用原江南立绘池。
+// 🔴 [2026-11-20] 归位后 /assets/HUGUANG/ 已自成一夹（湖广武将专图全部搬回本夹），
+//   只有该夹为空时才回落到江南池——否则自己夹里的图取不到。
+if ((CULTURE66_PORTRAIT_POOLS.HUGUANG?.length ?? 0) === 0) {
+    CULTURE66_PORTRAIT_POOLS.HUGUANG = CULTURE66_PORTRAIT_POOLS.JIANGNAN;
+}
 
 // Windows 大小写不敏感：统一转小写存储，查找时也转小写
 const KNOWN_PORTRAIT_PATHS = new Set(
@@ -714,7 +736,23 @@ function getFactionPortraitPool(factionId: string | null | undefined): string[] 
     return pool;
 }
 
-/** 政权专夹 → 文化区单夹 → 中原单夹 → panjun 单夹 → 常量兜底（禁止全库乱抽） */
+/**
+ * 🔴 [2026-11-20 主人定「应该是 67 个文化、67 个文件夹，+ 一个 panjun」]
+ *    立绘分配的主干改成 **67 文化夹**：政权专夹 → 势力所属 67 文化夹 → panjun → 常量兜底。
+ *    旧的 14 区夹（REGION_PORTRAIT_POOLS）降为「势力文化查不到时」的遗留回落，不再是主干。
+ *    依据：67 个文化键与 public/assets 下的 67 个文件夹一一对应（实测量 2026-11-20：
+ *    仅 HEXI 无文件夹；KHITAN / STORY 两个夹不对应文化键），而 14 区里有 111 个区没有同名夹，
+ *    走区池必然掉进中原/panjun——「军团换了势力却还是中原脸」就是这么来的。
+ */
+function getFactionCulturePortraitPool(factionId: string | null | undefined): string[] | undefined {
+    if (!factionId) return undefined;
+    const fc = getFactionCultureAt(factionId, undefined);
+    if (!fc) return undefined;
+    const pool = CULTURE66_PORTRAIT_POOLS[toCulture66(fc)];
+    return pool?.length ? pool : undefined;
+}
+
+/** 政权专夹 → 势力 67 文化夹 → 14 区单夹（遗留） → 中原单夹 → panjun 单夹 → 常量兜底（禁止全库乱抽） */
 function pickFactionThenCulturePath(
     factionId: string | null | undefined,
     cultureRegion: RegionType,
@@ -731,6 +769,13 @@ function pickFactionThenCulturePath(
     if (factionPool?.length) {
         const fromFaction = pickExisting(factionPool, exclude, stableKey);
         if (fromFaction) return normalizePortraitWebPath(fromFaction);
+    }
+
+    // 67 文化夹（主人定稿的主干）：势力文化 → 该文化夹
+    const culturePool = getFactionCulturePortraitPool(factionId);
+    if (culturePool?.length) {
+        const fromCulture = pickExisting(culturePool, exclude, stableKey);
+        if (fromCulture) return normalizePortraitWebPath(fromCulture);
     }
 
     const regionPool = REGION_PORTRAIT_POOLS[cultureRegion];

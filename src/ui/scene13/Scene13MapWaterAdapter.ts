@@ -132,13 +132,13 @@ export function relocateTemplateWater(
 }
 
 /**
- * 🔴 [2026-10-27 主人令「战术模式中的地图……有的因为在港口附近，导致水域太多，我觉得一张地图水域不应该超过40%」]
- * 将战术地图水域占比硬性限制在不超过 40%（0.40）：
- *   若水域占比 > 40%，通过多源 BFS 计算水域到陆地的距离，将最靠近陆地/城心的超额水域（浅水/内湾/近岸水格）
+ * 🔴 [2026-10-27 主人令「水域不应超过40%」；2026-11-20 主人确认收紧为 25%]
+ * 将战术地图水域占比硬性限制在不超过 25%（0.25）：
+ *   若水域占比 > 上限，通过多源 BFS 计算水域到陆地的距离，将最靠近陆地/城心的超额水域（浅水/内湾/近岸水格）
  *   平滑转化为陆地（主导陆地地形），并将新陆地与剩余水域的接触面重置为沙岸（Beach 2），
- *   使水域有机退潮至 40% 以下，保留大洋深海轮廓同时为港口战役提供宽阔陆地机动战场。
+ *   使水域有机退潮至上限以下，保留大洋深海轮廓同时为港口战役提供宽阔陆地机动战场。
  */
-export function clampMapWaterRatio(mapData: any, maxRatio: number = 0.40): any {
+export function clampMapWaterRatio(mapData: any, maxRatio: number = 0.25): any {
     if (!mapData?.terrain?.length || !mapData.width || !mapData.height) return mapData;
     const w = mapData.width, h = mapData.height;
     const total = w * h;
@@ -313,7 +313,7 @@ export function clampMapWaterRatio(mapData: any, maxRatio: number = 0.40): any {
     });
 
     const newWater = terrain.filter(isWaterId).length;
-    console.info(`[Scene13WarLayer] 🌊 港口/滨水地图水域占比超额 (${(waterCount / total * 100).toFixed(1)}%)，已自动收拢退潮至 ${(newWater / total * 100).toFixed(1)}% (≤40%)`);
+    console.info(`[Scene13WarLayer] 🌊 港口/滨水地图水域占比超额 (${(waterCount / total * 100).toFixed(1)}%)，已自动收拢退潮至 ${(newWater / total * 100).toFixed(1)}% (≤25%)`);
     return { ...mapData, terrain, passable, speed, objects };
 }
 

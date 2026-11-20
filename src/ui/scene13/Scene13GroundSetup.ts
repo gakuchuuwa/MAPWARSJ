@@ -120,7 +120,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer): void {
                     this.environmentPlan.waterKind = skelHmin > 10 ? 'river' : 'sea';
                 }
                 // 🔴 修复大非川（龙羊峡水库 100% 水）、萨尔克尔（齐姆良斯克水库 100% 水）等极端水体（水面 > 80% 几乎无陆地），
-                //    此类淹没图退回当前气候带的 _river / _sea 主题模板；一般港口/水系（≤ 80%）则保留并在后续由 clampMapWaterRatio 收拢至 ≤ 40%
+                //    此类淹没图退回当前气候带的 _river / _sea 主题模板；一般港口/水系（≤ 80%）则保留并在后续由 clampMapWaterRatio 收拢至 ≤ 25%
                 if (wRatio <= 0.80) {
                     return site;
                 }
@@ -189,8 +189,8 @@ export function requestGroundLayerGL(this: Scene13WarLayer): void {
         const mapDataRaw = (rawMapData?.isDeCampaign || (rawMapData?.header?.skeleton && !isInlandReservoirFlood))
             ? oriented
             : this.relocateTemplateWater(oriented);
-        // 🔴 [2026-10-27 主人令「战术模式中的地图……有的因为在港口附近，导致水域太多，我觉得一张地图水域不应该超过40%」]
-        const mapDataClamped = clampMapWaterRatio(mapDataRaw, 0.40);
+        // 🔴 [2026-10-27 主人令「水域不应超过40%」；2026-11-20 主人确认收紧为 25%]
+        const mapDataClamped = clampMapWaterRatio(mapDataRaw, 0.25);
         const groundBaseTerrain = this.environmentPlan?.baseTerrain ?? DEFAULT_TERRAIN_TILE;
         const preCityRec = this.defenderCityRecord();
         const preLat = preCityRec?.lat ?? this.centerLat ?? 30;

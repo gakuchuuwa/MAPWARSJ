@@ -10,8 +10,8 @@ export const SPRITE_PATHS = {
         // ── 04 大明将领 ──
         'ming_d_zhudi': '/assets/WEI/ming_d_zhudi.png',       // 朱棣（generalId 已更新）
         'jinling_tandaoji': '/assets/JIANGNAN/jinling_tandaoji.png',
-        'yingzhou_liuyan': '/assets/JIANGNAN/yingzhou_liuyan.png', // 刘龑（generalId 已更新）
-        'yangzhou_wangping': '/assets/CENTRAL/yangzhou_wangping.png',
+        'yingzhou_liuyan': '/assets/HUGUANG/yingzhou_liuyan.png', // 刘龑（generalId 已更新）
+        'yangzhou_wangping': '/assets/BASHU/yangzhou_wangping.png',
         'pagan_anulvtuo': '/assets/BURMESE/pagan_anulvtuo.png',   // 文件名少个 v，以磁盘/FactionGenerals 为准
         'qiuci_baiba': '/assets/WESTERN/qiuci_baiba.png',
         'gar_lunqinling': '/assets/TIBET/gar_lunqinling.png',
@@ -24,11 +24,11 @@ export const SPRITE_PATHS = {
         'shang_fuhao': '/assets/CENTRAL/shang_fuhao.png',
         'pizhou_lvbu': '/assets/CENTRAL/pizhou_lvbu.png',
         'xianyu_hanxin': '/assets/CENTRAL/xianyu_hanxin.png',    // 韩信（generalId 已更新）
-        'wei_wuqi': '/assets/CENTRAL/wei_wuqi.png',
+        'wei_wuqi': '/assets/WEI/wei_wuqi.png',
         'manzhou_nuerhachi': '/assets/NORTHEAST/manzhou_nuerhachi.png',
         'xinluo_jinyuxin': '/assets/KOREA/xinluo_jinyuxin.png',
-        'seljuq_sangjiaer': '/assets/SASANIAN/seljuq_sangjiaer.png',
-        'zaoyang_d_menggong': '/assets/JIANGNAN/zaoyang_d_menggong.png',
+        'seljuq_sangjiaer': '/assets/CENTRAL_ASIA/seljuq_sangjiaer.png',
+        'zaoyang_d_menggong': '/assets/CENTRAL/zaoyang_d_menggong.png',
     },
     PHALANX: {
         FLAG: {

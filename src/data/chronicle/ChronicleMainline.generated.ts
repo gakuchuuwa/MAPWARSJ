@@ -1557,8 +1557,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "雅典西侧萨拉米斯海峡",
-            "lat": 37.955,
-            "lng": 23.555
+            "lat": 37.943,
+            "lng": 23.574
         },
         "leadGeneralId": "bfe2_xerxes_i",
         "strategic": [
@@ -1595,8 +1595,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_yadian",
-            "targetLat": 37.955,
-            "targetLng": 23.555,
+            "targetLat": 37.943,
+            "targetLng": 23.574,
             "myTroops": 20000,
             "enemyFactionId": "xila",
             "enemyFactionName": "雅典",
@@ -2086,8 +2086,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "北爱琴海萨索斯岛海域",
-            "lat": 40.85,
-            "lng": 24.65
+            "lat": 40.852,
+            "lng": 24.667
         },
         "leadGeneralId": "xila_cimon",
         "strategic": [
@@ -2131,8 +2131,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_peierge",
-            "targetLat": 40.85,
-            "targetLng": 24.65,
+            "targetLat": 40.852,
+            "targetLng": 24.667,
             "myTroops": 20000,
             "enemyFactionId": "thasos",
             "enemyFactionName": "萨索斯",
@@ -3017,7 +3017,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "place": {
             "name": "科林斯湾口诺帕克都外海",
             "lat": 38.35,
-            "lng": 21.86
+            "lng": 21.875
         },
         "leadGeneralId": "xila_phormio",
         "strategic": [
@@ -3050,7 +3050,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "chronicleFrom": "city_yadian",
             "targetLat": 38.35,
-            "targetLng": 21.86,
+            "targetLng": 21.875,
             "myTroops": 4000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
@@ -3911,8 +3911,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "叙拉古大港与阿西纳罗斯河",
-            "lat": 37.045,
-            "lng": 15.32
+            "lat": 37.043,
+            "lng": 15.33
         },
         "leadGeneralId": "syracuse_gylippus",
         "strategic": [
@@ -3944,8 +3944,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_syracuse",
-            "targetLat": 37.045,
-            "targetLng": 15.32,
+            "targetLat": 37.043,
+            "targetLng": 15.33,
             "myTroops": 15200,
             "enemyFactionId": "xila",
             "enemyFactionName": "雅典",
@@ -3963,8 +3963,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "赫勒斯滂海峡阿比多斯水域",
-            "lat": 40.195,
-            "lng": 26.385
+            "lat": 40.207,
+            "lng": 26.433
         },
         "leadGeneralId": "xila_alcibiades",
         "strategic": [
@@ -4016,8 +4016,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_miletus",
-            "targetLat": 40.195,
-            "targetLng": 26.385,
+            "targetLat": 40.207,
+            "targetLng": 26.433,
             "myTroops": 18400,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
@@ -4212,8 +4212,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "赫勒斯滂海峡羊河口滩头",
-            "lat": 40.245,
-            "lng": 26.54
+            "lat": 40.247,
+            "lng": 26.518
         },
         "leadGeneralId": "xila_feiluokelisi",
         "strategic": [
@@ -4251,8 +4251,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_yanghe",
-            "targetLat": 40.245,
-            "targetLng": 26.54,
+            "targetLat": 40.247,
+            "targetLng": 26.518,
             "myTroops": 20000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
