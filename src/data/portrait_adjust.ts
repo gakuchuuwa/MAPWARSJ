@@ -11868,8 +11868,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -5
         },
         "/assets/GREECE/plataea_eupompides.png": {
-            "scale": 1.18,
-            "offsetX": 0,
+            "scale": 1.22,
+            "offsetX": 13,
             "offsetY": -15
         },
         "/assets/SPARTANS/lagoniya_eurylochus.png": {

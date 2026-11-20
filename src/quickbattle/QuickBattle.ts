@@ -513,6 +513,7 @@ class QuickBattle {
                     background,
                     att,
                     def,
+                    season: ev.season,
                 },
             });
         }
@@ -1500,13 +1501,37 @@ class QuickBattle {
     /**
      * 🔴 [2026-11-19 主人令「和历史模式同步」] 经典战照历史模式办，随机/自由战斗保持原来的全放开：
      *   · 军事科技按年代门控（MilitaryTechState）：经典战只算史实年代已解锁的科技，随机战全开；
-     *   · 武将战略技总闸（GeneralSkillCombat）：经典战不带战略技（行军/视野类全消失），随机战照旧。
+     *   · 武将战略技总闸（GeneralSkillCombat）：经典战不带战略技（行军/视野类全消失），随机战照旧；
+     *   · 🔴 [2026-11-20 主人令] 同步史实年份与季节（jumpToYear + setSeason）：
+     *     还原战役当年的据点形制、奇观与科技，以及当季战术地表草木、积雪与气候。
      * 每场开战前设一次，免得上一场（经典/随机）的判定残留。
      */
     private applyHistoricalMatchRules(classic?: ClassicBattleEntry): void {
         const on = !!classic;
         setEraTimeGateProvider(() => on);
         setStrategicSkillsOffProvider(() => on);
+        if (classic) {
+            this.syncBattleTime(classic.fb.battleYear, classic.season ?? 0);
+        } else {
+            this.app.timeSystem.setSeason(Season.春);
+        }
+    }
+
+    /** 同步历史战役发生当年的据点形制与历法年份，以及发生当季的战术地表草木与气候 */
+    private syncBattleTime(year: number, season: number): void {
+        const hero = this.app.playerHero;
+        const prevPlan = hero?.autoPlan;
+        if (hero) {
+            (hero as unknown as Record<string, unknown>).autoPlan = 'centenarian';
+        }
+        try {
+            this.app.jumpToYear(year);
+        } finally {
+            if (hero && prevPlan !== undefined) {
+                (hero as unknown as Record<string, unknown>).autoPlan = prevPlan;
+            }
+        }
+        this.app.timeSystem.setSeason(season as Season);
     }
 
     private startSiege(att: Side, def: Side, city: City, classic?: ClassicBattleEntry): void {
