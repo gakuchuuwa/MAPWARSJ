@@ -595,7 +595,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（武威、敦煌；嘉峪关汉代烽燧、悬泉置泥土驿置遗址；汉匈西域争霸、西凉铁骑重铠标枪、敦煌长城内线控弦骑射）
     //    英雄队（第 10 队·主将队）：hero_girgenkhan / hero_qutlugh　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '古典时代凉州军团', civ: '河西', age: 'antiquity', deStyle: 'ASIA', region: 'KHITAN' as RegionType,
+        name: '古典时代凉州军团', civ: '河西', age: 'antiquity', deStyle: 'ASIA', region: 'HEXI' as RegionType,
         buildingStyle: 'HEXI',
         castleId: 'KHIT_CASTLE_AGE3', castleName: '河西 辽阳八角木石塔楼',
         formationMode: 'crane_wing',
@@ -612,7 +612,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（敦煌、酒泉；莫高窟张议潮统军出行图、锁阳城夯土古城墙；起义光复河西、唐蕃交锋孤胆守丝路、驼铃商道轻重装步骑大阵）
     //    英雄队（第 10 队·主将队）：hero_girgenkhan / hero_qutlugh　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '封建时代河西军团', civ: '河西', age: 'feudal', deStyle: 'ASIA', region: 'KHITAN' as RegionType,
+        name: '封建时代河西军团', civ: '河西', age: 'feudal', deStyle: 'ASIA', region: 'HEXI' as RegionType,
         buildingStyle: 'HEXI',
         castleId: 'KHIT_CASTLE_AGE3', castleName: '河西 辽阳八角木石塔楼',
         formationMode: 'balance_yoke',
@@ -629,7 +629,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（张掖、黑水城；张掖大佛寺西夏木石大殿、黑水城覆钵式佛塔土要塞；党项西夏经略、铁鹞子冷锻重甲铁骑、沙漠城堡堡垒防务）
     //    英雄队（第 10 队·主将队）：hero_girgenkhan / hero_qutlugh　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '城堡时代大夏军团', civ: '河西', age: 'castle', deStyle: 'ASIA', region: 'KHITAN' as RegionType,
+        name: '城堡时代大夏军团', civ: '河西', age: 'castle', deStyle: 'ASIA', region: 'HEXI' as RegionType,
         buildingStyle: 'HEXI',
         castleId: 'KHIT_CASTLE_AGE3', castleName: '河西 辽阳八角木石塔楼',
         formationMode: 'triangle',
@@ -646,7 +646,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（肃州/酒泉、嘉峪关；嘉峪关明代砖石雄关城楼、悬壁长城石垒；明九边肃州卫防线长枪手、塞外巡边骑兵、大航海早期丝路边陲烽燧冷兵器卫垒大阵）
     //    英雄队（第 10 队·主将队）：hero_girgenkhan / hero_qutlugh　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '帝国时代陕甘军团', civ: '河西', age: 'imperial', deStyle: 'ASIA', region: 'KHITAN' as RegionType,
+        name: '帝国时代陕甘军团', civ: '河西', age: 'imperial', deStyle: 'ASIA', region: 'HEXI' as RegionType,
         buildingStyle: 'HEXI',
         castleId: 'KHIT_CASTLE_AGE3', castleName: '河西 辽阳八角木石塔楼',
         formationMode: 'balance_yoke',

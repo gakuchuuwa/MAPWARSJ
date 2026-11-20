@@ -138,7 +138,6 @@ const LEGACY_TO_66_CULTURE: Record<string, TechCulture> = {
     CELTS_FEUDAL: 'CELTS',
     GREEK: 'SPARTANS',
     NORTH: 'WEI',
-    KHITAN: 'HEXI',
     TIMURID: 'CENTRAL_ASIA',
     OTTOMAN: 'TURKS',
 };

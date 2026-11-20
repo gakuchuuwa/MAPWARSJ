@@ -623,7 +623,6 @@ export const REGION_BUILDING_STYLE: Record<RegionType, string> = {
     SRIVIJAYA: 'SEAS',
     KUSHAN: 'CEAS',
     KUSH: 'AFRI',
-    KHITAN: 'ASIA',
     UIGHUR: 'CEAS',
     MOHE: 'ASIA',
     ANGLO_SAXON: 'WEST',

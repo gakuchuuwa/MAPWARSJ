@@ -105,7 +105,6 @@ export type RegionType =
     | 'SRIVIJAYA'    // 三佛齐（室利佛逝、马六甲海峡海上佛教贸易帝国）
     | 'KUSHAN'       // 月氏（大月氏、犍陀罗佛法与欧亚商路文明）
     | 'KUSH'         // 努比亚（黑法老与麦罗埃黑金字塔文明）
-    | 'KHITAN'       // 契丹（大辽皮室军具装铁骑与铁骨朵）
     | 'UIGHUR'       // 回鹘（漠北回鹘汗国金镞角弓与耐力突骑）
     | 'MOHE'         // 靺鞨（海东盛国渤海鹿角硬弓与雪原山城）
     | 'ANGLO_SAXON'  // 盎格鲁-撒克逊（双手大斧长矛步兵盾墙）
@@ -251,7 +250,6 @@ export const REGION_ORDER: RegionType[] = [
     'SRIVIJAYA',
     'KUSHAN',
     'KUSH',
-    'KHITAN',
     'UIGHUR',
     'MOHE',
     'ANGLO_SAXON',
@@ -455,7 +453,6 @@ export const REGION_LABELS: Record<RegionType, string> = {
     SRIVIJAYA: '封建三佛齐',
     KUSHAN: '古典月氏',
     KUSH: '古典努比亚',
-    KHITAN: '封建河西',
     UIGHUR: '封建回鹘',
     MOHE: '封建靺鞨',
     ANGLO_SAXON: '封建盎格鲁-撒克逊',
@@ -639,7 +636,6 @@ export const CULTURE_NAMES: Record<RegionType, string> = {
     SRIVIJAYA: '封建三佛齐',
     KUSHAN: '古典月氏',
     KUSH: '古典努比亚',
-    KHITAN: '封建河西',
     UIGHUR: '封建回鹘',
     MOHE: '封建靺鞨',
     ANGLO_SAXON: '封建盎格鲁-撒克逊',
@@ -971,7 +967,6 @@ export const REGION_BOUNDARY_COLORS: Record<RegionType, string> = {
     SRIVIJAYA: '#00695c',  // 三佛齐（南洋海洋碧青）
     KUSHAN: '#d97706',     // 贵霜（犍陀罗佛陀金赭）
     KUSH: '#78350f',       // 库施（努比亚黑金赤檀）
-    KHITAN: '#5c4033',
     UIGHUR: '#b8860b',
     MOHE: '#2e8b57',
     ANGLO_SAXON: '#4682b4',
@@ -1824,12 +1819,6 @@ const STYLE_MAP: Record<RegionType, { small: string, medium: string, big: string
         big: resolvePath('/cities/west_asia_big.png'),
         pass: resolvePath('/cities/west_asia_pass.png')
     },
-    KHITAN: {
-        small: resolvePath('/cities/north_small.png'),
-        medium: resolvePath('/cities/north_medium.png'),
-        big: resolvePath('/cities/north_big.png'),
-        pass: resolvePath('/cities/north_pass.png')
-    },
     UIGHUR: {
         small: resolvePath('/cities/central_asia_small.png'),
         medium: resolvePath('/cities/central_asia_medium.png'),
@@ -2344,7 +2333,6 @@ export const REGION_CENTERS: Record<RegionType, string[]> = {
     SRIVIJAYA: ['city_sanfoqi'],        // 室利佛逝/三佛齐（巨港都城）
     KUSHAN: ['city_baishawa', 'city_lanshi'], // 贵霜（白沙瓦帝都、蓝氏城故都）
     KUSH: ['city_mailuoe'],             // 库施（麦罗埃黑金字塔都城）
-    KHITAN:      ['city_linhuang'],
     UIGHUR:      ['city_woluduocheng'],
     MOHE:        ['city_lahasusu'],
     ANGLO_SAXON: ['city_lundun'],  // 伦敦 [2026-09-07] 本区据点(盎格鲁势力所据)；⚠️见 BRITONS 条的史实倒置说明

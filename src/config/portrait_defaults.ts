@@ -740,8 +740,8 @@ function getFactionPortraitPool(factionId: string | null | undefined): string[] 
  * 🔴 [2026-11-20 主人定「应该是 67 个文化、67 个文件夹，+ 一个 panjun」]
  *    立绘分配的主干改成 **67 文化夹**：政权专夹 → 势力所属 67 文化夹 → panjun → 常量兜底。
  *    旧的 14 区夹（REGION_PORTRAIT_POOLS）降为「势力文化查不到时」的遗留回落，不再是主干。
- *    依据：67 个文化键与 public/assets 下的 67 个文件夹一一对应（实测量 2026-11-20：
- *    仅 HEXI 无文件夹；KHITAN / STORY 两个夹不对应文化键），而 14 区里有 111 个区没有同名夹，
+ *    依据：67 个文化键与 public/assets 下的 67 个文件夹一一对应（2026-11-20 实测补齐后全齐；
+ *    只剩 STORY 一个夹不对应文化键，里面全是 `__闲置__` 旧图），而 14 区里有 111 个区没有同名夹，
  *    走区池必然掉进中原/panjun——「军团换了势力却还是中原脸」就是这么来的。
  */
 function getFactionCulturePortraitPool(factionId: string | null | undefined): string[] | undefined {
@@ -760,8 +760,11 @@ function pickFactionThenCulturePath(
     stableKey?: string,
 ): string {
     if (factionId === 'panjun') {
-        const fromPanjun = pickExisting(_panjunPortraitPool, exclude, stableKey);
+        // 叛军：自己的素材夹在就用（`/assets/panjun/`），不在就按中原夹随机，绝不返回空图。
+        const fromPanjun = _panjunPortraitPool.length ? pickExisting(_panjunPortraitPool, exclude, stableKey) : undefined;
         if (fromPanjun) return normalizePortraitWebPath(fromPanjun);
+        const fromCentral = pickExisting(REGION_PORTRAIT_POOLS.CENTRAL, exclude, stableKey);
+        if (fromCentral) return normalizePortraitWebPath(fromCentral);
         return BATTLE_PORTRAIT_FALLBACK;
     }
 
@@ -782,17 +785,15 @@ function pickFactionThenCulturePath(
     const fromRegion = regionPool ? pickExisting(regionPool, exclude, stableKey) : undefined;
     if (fromRegion) return normalizePortraitWebPath(fromRegion);
 
-    // 主人亲自维护希腊立绘：希腊专用夹为空时只显示统一保底图，不得跨到中原/拉丁池乱抽。
-    if (GREEK_PORTRAIT_REGIONS.has(cultureRegion)) return BATTLE_PORTRAIT_FALLBACK;
-    if (SPANISH_PORTRAIT_REGIONS.has(cultureRegion)) return BATTLE_PORTRAIT_FALLBACK;
-    if (PERSIAN_PORTRAIT_REGIONS.has(cultureRegion)) return BATTLE_PORTRAIT_FALLBACK;
-    if (SOUTHEAST_ASIA_PORTRAIT_REGIONS.has(cultureRegion)) return BATTLE_PORTRAIT_FALLBACK;
+    // 🔴 [2026-11-20 主人令「保底采用对应文化的文件夹随机」]
+    //    走到这里说明：政权专夹、该势力 67 文化夹、遗留区夹都取不到图。
+    //    不再返回固定保底图，改为：叛军素材夹（存在才用）→ 中原夹随机 → 才算彻底没图（常量只在极端情况下兜一下）。
+    //    这样即使某个文化夹暂时为空，也不会出现「空白立绘」。
+    const fromPanjun = _panjunPortraitPool.length ? pickExisting(_panjunPortraitPool, exclude, stableKey) : undefined;
+    if (fromPanjun) return normalizePortraitWebPath(fromPanjun);
 
     const fromCentral = pickExisting(REGION_PORTRAIT_POOLS.CENTRAL, exclude, stableKey);
     if (fromCentral) return normalizePortraitWebPath(fromCentral);
-
-    const fromPanjun = pickExisting(_panjunPortraitPool, exclude, stableKey);
-    if (fromPanjun) return normalizePortraitWebPath(fromPanjun);
 
     return BATTLE_PORTRAIT_FALLBACK;
 }
@@ -987,8 +988,12 @@ export function getRandomRegionPortraitPath(
  * naturalWidth=0）。守方城池驻军偶发无立绘即由此而来。
  * 换成主人指定的专用保底图 baodi.png；此路径被代码引用后，
  * 闲置改名工具会自动跳过它，不会再被改名或误判为闲置。
+ *
+ * 🔴 [2026-11-20] panjun 夹已并入 CENTRAL（磁盘上 /assets/panjun/ 不存在），
+ *    保底图实际位置是 /assets/CENTRAL/baodi.png —— 常量跟着真实位置走，避免 404 出空白。
+ *    正常战斗早已不靠它：立绘一律先取「该势力/该据点所属 67 文化夹」的随机图，见 pickFactionThenCulturePath。
  */
-export const BATTLE_PORTRAIT_FALLBACK = '/assets/panjun/baodi.png';
+export const BATTLE_PORTRAIT_FALLBACK = '/assets/CENTRAL/baodi.png';
 
 export function portraitAssetExists(path: string | undefined): boolean {
     if (!path) return false;

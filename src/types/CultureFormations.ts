@@ -194,7 +194,6 @@ export const CULTURE_MOVEMENT_CLASS: Record<RegionType, MovementClass> = {
     SRIVIJAYA: 'MIXED',
     KUSHAN: 'CAVALRY',
     KUSH: 'INFANTRY',
-    KHITAN: 'CAVALRY',
     UIGHUR: 'CAVALRY',
     MOHE: 'INFANTRY',
     ANGLO_SAXON: 'INFANTRY',
@@ -1681,7 +1680,6 @@ export const CULTURE_LEGION_NAMES: Partial<Record<RegionType, string>> = {
     TURKS: '封建时代突厥军团',
     SRIVIJAYA: '封建时代三佛齐军团',
     KUSHAN: '古典时代旁遮普军团',
-    KHITAN: "封建时代河西军团",
     MOHE: '封建时代渤海军团',
     ANGLO_SAXON: '封建时代盎格鲁撒克逊军团',   // 🔴 [2026-10-16] 原指「封建时代盎格鲁-撒克逊军团」→ 查无此军（幽灵指针）；不列颠文明封建节点正名＝撒克森军团
     GHANA: '封建时代加纳军团',
@@ -2078,7 +2076,6 @@ export const REGION_TO_BUILDING_STYLE: Record<string, string> = {
     JURCHEN: 'NORTHEAST',
     KARA_KHITAN: 'CEAS',
     KHAZARS: 'CEAS',
-    KHITAN: 'HEXI',
     KHMER: 'KHMER',
     KOREA: 'KOREA',
     KUSH: 'AFRI',

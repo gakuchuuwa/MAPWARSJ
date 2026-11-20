@@ -10002,61 +10002,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/KHITAN/__闲置__HEXI_05.png": {
-            "scale": 1.01,
-            "offsetX": 0,
-            "offsetY": -9
-        },
-        "/assets/KHITAN/__闲置__HEXI_07.png": {
-            "scale": 0.97,
-            "offsetX": 0,
-            "offsetY": -6
-        },
-        "/assets/KHITAN/__闲置__HEXI_09.png": {
-            "scale": 1,
-            "offsetX": 0,
-            "offsetY": 10
-        },
-        "/assets/KHITAN/__闲置__HEXI_10.png": {
-            "scale": 1.06,
-            "offsetX": 0,
-            "offsetY": -28
-        },
-        "/assets/KHITAN/__闲置__HEXI_14.png": {
-            "scale": 0.97,
-            "offsetX": 0,
-            "offsetY": -45
-        },
-        "/assets/KHITAN/__闲置__HEXI_15.png": {
-            "scale": 0.93,
-            "offsetX": 0,
-            "offsetY": -3
-        },
-        "/assets/KHITAN/__闲置__HEXI_16.png": {
-            "scale": 0.9,
-            "offsetX": 0,
-            "offsetY": 2
-        },
-        "/assets/KHITAN/__闲置__HEXI_17.png": {
-            "scale": 1.24,
-            "offsetX": 0,
-            "offsetY": -1
-        },
-        "/assets/KHITAN/__闲置__HEXI_18.png": {
-            "scale": 0.83,
-            "offsetX": 0,
-            "offsetY": -29
-        },
-        "/assets/KHITAN/__闲置__HEXI_19.png": {
-            "scale": 0.97,
-            "offsetX": 0,
-            "offsetY": -13
-        },
-        "/assets/KHITAN/__闲置__HEXI_20.png": {
-            "scale": 0.86,
-            "offsetX": 0,
-            "offsetY": 0
-        },
         "/assets/LATIN/__闲置__WEST_ASIA_06.png": {
             "scale": 0.94,
             "offsetX": 0,

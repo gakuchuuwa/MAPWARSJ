@@ -129,7 +129,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0139', '7A', 'xila_cleomedes', 'attacker', 'melos', 'attacker', { enemyGeneralId: 'melos_shouling', from: 'city_yadian', city: at('city_melos', 'melos', 'xila'), route: [p('基斯诺斯', 37.39, 24.42)], troops: 3420 }),
     B('evt_0140', '7A', 'xila_nixiyasi', 'attacker', 'syracuse', 'attacker', { enemyGeneralId: 'syracuse_hermocrates', from: 'city_yadian', route: [p('科孚', 39.62, 19.92), p('卡塔纳', 37.5, 15.09)], troops: 6430 }),
     B('evt_0141', '7A', 'xila_nixiyasi', 'attacker', 'syracuse', 'defender', { enemyGeneralId: 'syracuse_gylippus', from: 'city_syracuse', city: at('city_syracuse', 'syracuse', 'syracuse'), troops: 9700, loserTroops: 7110 }),
-    B('evt_0142', '7A', 'syracuse_gylippus', 'attacker', 'xila', 'attacker', { enemyGeneralId: 'xila_nixiyasi', from: 'city_syracuse', troops: 15200 }),
+    B('evt_0142', '7A', 'syracuse_gylippus', 'defender', 'xila', 'defender', { enemyGeneralId: 'xila_nixiyasi', from: 'city_syracuse', troops: 15200, loserTroops: 22000 }),
     // ── 第 7B 棒 · 亚西比德与吕山德 ──
     B('evt_0144', '7B', 'xila_alcibiades', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_mindarus', from: 'city_miletus', route: [p('希俄斯', 38.37, 26.14), p('米蒂利尼', 39.11, 26.555)], troops: 18400 }),
     B('evt_0145', '7B', 'xila_alcibiades', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_mindarus', from: 'city_yanghe', route: [], troops: 17200, loserTroops: 12000 }),
@@ -1156,7 +1156,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_2204', '99', 'gen_suleiman', 'attacker', 'habusibao', 'defender', { enemyGeneralId: 'habusibao_gen_694', from: 'city_saigede', city: at('city_weiyeena', 'habusibao', 'habusibao'), route: [p('布达佩斯', 47.49, 19.04), p('杰尔', 47.68, 17.63)], troops: 19000 }),
     B('evt_2206', '99', 'bolan_gen_696', 'defender', 'moerdaweiya', 'defender', { enemyGeneralId: 'moerdaweiya_gen_695', from: 'city_liweifu', troops: 5651 }),
     B('evt_2210', '99', 'gen_andrea_doria', 'attacker', 'osman', 'attacker', { enemyGeneralId: 'gen_barbarossa', from: 'city_genoa', city: at('city_jiataji', 'osman', 'xibanya'), route: [p('巴勒莫', 38.11, 13.36)], troops: 30000 }),
-    B('evt_2213', '99', 'gen_andrea_doria', 'defender', 'osman', 'attacker', { enemyGeneralId: 'gen_barbarossa', from: 'city_genoa', route: [p('梅西纳', 38.19, 15.55), p('科孚', 39.62, 19.92)], troops: 20000 }),
+    B('evt_2213', '99', 'gen_andrea_doria', 'attacker', 'osman', 'defender', { enemyGeneralId: 'gen_barbarossa', from: 'city_genoa', route: [p('梅西纳', 38.19, 15.55), p('科孚', 39.62, 19.92)], troops: 20000, loserTroops: 60000 }),
     B('evt_2216', '99', 'gen_suleiman', 'attacker', 'habusibao', 'attacker', { enemyGeneralId: 'habusibao_gen_697', from: 'city_aidiernei', city: at('city_budapeisi', 'mazhaer', 'osman'), route: [p('普罗夫迪夫', 42.14, 24.74), p('索非亚', 42.7, 23.32), p('尼什', 43.32, 21.9), p('贝尔格莱德', 44.78, 20.45), p('奥西耶克', 45.56, 18.7)], troops: 20000 }),
     // ── 第 99B 棒 ──
     B('evt_2200', '99B', 'babuer_babuer', 'attacker', 'deli', 'attacker', { enemyGeneralId: 'gen_ibrahim_lodi', from: 'city_gaofu', route: [p('白沙瓦', 34.01, 71.52), p('阿托克', 33.7666, 72.3608), p('拉合尔', 31.55, 74.35), p('安巴拉', 30.38, 76.78)], troops: 12000 }),

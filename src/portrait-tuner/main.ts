@@ -917,11 +917,7 @@ async function loadGenerals(): Promise<void> {
                     ? 'HUGUANG'
                     : (city?.buildingStyle || city?.region || 'CENTRAL');
                 const cultureKey = toCulture66(rawStyle);
-                const portraitFolder = cultureKey === 'HEXI'
-                    ? 'KHITAN'
-                    : cultureKey === 'HUGUANG'
-                        ? 'JIANGNAN'
-                        : cultureKey;
+                const portraitFolder = cultureKey;
                 const branch = ALL_BRANCHES_MAP[cultureKey];
                 const cultureLabel = branch
                     ? branch.label.replace(/^[^\s]+\s+/, '').replace(/（.*$/, '').trim()

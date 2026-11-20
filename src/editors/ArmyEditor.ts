@@ -149,7 +149,6 @@ const DEFAULT_FACTIONS_BY_CULTURE: Record<RegionType, string> = {
     SRIVIJAYA: 'sanfoqi',
     KUSHAN: 'guishuang',
     KUSH: 'kushi',
-    KHITAN: 'liao',
     UIGHUR: 'huihu',
     MOHE: 'bohai',
     ANGLO_SAXON: 'falanji',

@@ -329,7 +329,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_aerbeila: -2000,     // 阿尔贝拉（亚述古城）
     city_babilun: -2300,      // 巴比伦（阿卡德—巴比伦古都）
     city_susa: -4000,         // 苏萨（埃兰古都）
-    city_bosibolisi: -515,    // 波斯波利斯（大流士一世所建王都）
+    city_bosibolisi: -700, // 据点代表法尔斯腹地50km（含安善／帕萨尔加德）；埃兰安善故地远早于大流士宫台（前515）
     city_yisifahan: -1000,    // 伊斯法罕／阿斯帕达纳（米底—阿契美尼德旧城）
     city_hamadan: -1100,      // 埃克巴坦那（米底古都）
     city_leiyi: -1200,        // 拉盖／雷伊（米底古道重镇）
@@ -551,7 +551,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_xiongben: 1601, // 1601加藤清正筑熊本城
     city_yanaginogosho: 1094, // 约1094藤原清衡迁居平泉筑柳之御所
     city_asuka: 1332, // 1332楠木正成筑千早城
-    city_asu: 1332, // 1332楠木正成筑千早城
+    city_asu: -290, // 前3世纪首叶博斯普鲁斯希腊人建顿河口塔纳伊斯（斯特拉波 XI.2.3）
     city_chijianguan: 1200, // 约13世纪长门赤间关渡关所（下关）
     city_atsuta: 1200, // 约13世纪尾张热田神宫门前町
     city_gugudao: 1400, // 约15世纪宫古岛平良聚落
@@ -579,7 +579,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_guoneicheng: 37, // 约37年高句丽立国定都国内城（集安）
     city_jinju: 680, // 约7世纪末新罗晋州
     city_hetuala: 1603, // 1603努尔哈赤筑赫图阿拉
-    city_julunbo: 1603, // 1603赫图阿拉（辽东后金都城）
+    city_julunbo: 630, // 约唐太宗时《旧唐书·室韦传》载俱轮泊室韦
     city_yeren_base: 1683, // 1683清筑瑷珲城
     city_qiji: 450, // 约5世纪库页岛普禄肃慎聚落
     city_moergen: 1689, // 1689清置墨尔根城
@@ -637,14 +637,14 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_dzungar_basin: 1640, // 约17世纪中叶准噶尔和博克赛尔
     city_porbazhyn: 760, // 约8世纪中叶回鹘博尔巴任湖中城（图瓦）
     city_guyanshan: -119, // 前119霍去病禅姑衍（漠北首见于汉史）
-    city_xinghe: 1300, // 约1300元置兴和路（张北）
+    city_xinghe: 1178, // 约金大定十八年置抚州（野狐岭通道；《金史·地理志》）；元兴和路为后名
     city_teerhunjuntai: 1200, // 约13世纪初漠北特尔浑河牧地
     city_douweihunhe: -100, // 约前2世纪末汉史记都尉溷河（蒙古中）
     city_qudiaoalan: 1229, // 1229窝阔台曲雕阿兰忽里勒台
     city_kuoyitian: 1202, // 1202阔亦田之战（首见于蒙古纪事）
     city_sangguer: 1650, // 约17世纪中叶清车臣部温都尔汗（克鲁伦岸）
     city_xianping: 970, // 约10世纪末辽置咸平府（开原）
-    city_saiyinshanda: 1650, // 约17世纪中叶喀尔喀东戈壁赛音山达牧地
+    city_saiyinshanda: 1200, // 约元岭北行省薛灵哥水驿道（《元史·地理志》）
     city_yangjigan: 1000, // 约11世纪突厥—花剌子模养吉干要塞（锡尔河口）
     city_zhande: 900, // 约10世纪花剌子模毡的城（锡尔河下游）
     city_wulihong: 1200, // 约13世纪初漠北乌利洪牧地
@@ -661,7 +661,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_jiluoshan: -89, // 前89窦宪破北匈奴于稽落山
     city_wubusabo: 1200, // 约13世纪初坚昆故地乌布苏湖
     city_shilekahe: 1689, // 1689尼布楚条约外贝加尔石勒喀堡
-    city_qihe: 1000, // 约11世纪乌古斯—克普恰克毡的故址（锡尔河下游）
+    city_qihe: 950, // 约10世纪乌古斯哲德冬牧营邑（巴托尔德《突厥斯坦史》）
     city_biaoshi: -111, // 前111汉武帝置张掖郡表氏县（高台）
     city_shandan: -111, // 前111汉置删丹县（山丹）
     city_mangshilake: 1000, // 约11世纪乌古斯曼格什拉克港名初见（里海东岸）
@@ -724,11 +724,11 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_weili: -100, // 约前2世纪末尉犁国君城（今库尔勒）见于汉史
     city_xiye: -126, // 前126《史记》首见西夜（叶城）
     city_dabancheng: 1750, // 约1750清置达坂城
-    city_hepancheng: 650, // 约650唐安西都护府拨换城（阿克苏）
+    city_hepancheng: -60, // 约西汉西域蒲犁／朅盘陀故地，帕米尔石头城（《汉书·西域传》）
     city_sanlongsha: 200, // 约2世纪汉敦煌西三陇沙障（见于汉代地理志）
     city_wutucheng: 1755, // 约1755清筑迪化城（乌鲁木齐前身）
     city_bieshibali: -126, // 前126《汉书》首载车师后国务涂谷城
-    city_balikun: 1750, // 约1750清筑巴里坤汉、满两城
+    city_balikun: -100, // 两汉蒲类国故地（《汉书·西域传》）；清城为后筑
     city_dawushenkate: 1750, // 约1750清置乌什（大乌什）
     city_yumi: -126, // 前126《史记》首见扜弥国（于田阿赫雅尔）
     city_keliyashankou: -100, // 约前2世纪末克里雅山口戍（见于汉设西域戍所）
@@ -861,7 +861,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_wenan: -202, // 汉置文安县（河间郡）
     city_wudingzhou: -202, // 汉置乐安县（惠民）
     city_fuzhou_fugu: 900, // 宋代置府州（府谷）
-    city_ningwuguan: 1470, // 明成化年间置宁武关
+    city_ningwuguan: -200, // 汉楼烦县／管涔山隘地；明成化筑关为名字层（《汉书·地理志》）
     city_yanmenguan: -300, // 战国赵置雁门郡（勾注山雁门关）
     city_gubeikou: 900, // 五代辽金时期已成古北口关塞
     city_wendeng: 568, // 北齐天统年间置文登县
@@ -877,7 +877,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_tuhe: -202, // 汉置徒河县（锦州）
     city_wuzhong: -600, // 春秋无终国（天津蓟州）
     city_ningyuan: 1426, // 明宣宗年间置宁远卫（兴城）
-    city_xuanhu: 1390, // 明洪武年间置宣府周六卫（宣化）
+    city_xuanhu: -202, // 两汉汝南郡治平舆／安城一带，后北魏悬瓠（《汉书·地理志》《魏书》）
     city_yulin: 1471, // 明成化年间置榆林卫
     city_tongguan: 211, // 211潼关之战首见于史（汉末置关）
     city_piantouguan: 1470, // 明成化年间置偏头关
@@ -938,7 +938,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_shaxian: 540, // 六朝置沙戍堡（沙县）
     city_yanping: -202, // 汉置南平县（南平）
     city_chuzhou_zj: 600, // 隋置丽水县（处州）
-    city_yili: -278, // 前278秦拔郢置夷陵县（宜昌）
+    city_yili: 1762, // 乾隆二十七年设伊犁将军筑惠远／固尔札等伊犁九城（《西陲总统事略》）
     city_haiyang: -111, // 前111汉置海阳县（潮州）
     city_changhua_tw: 1624, // 1624台湾西传基督教小型教堂（荷据彰化前身）
     city_pinglong: 1500, // 明代乾州平陇苗民关寨
@@ -969,7 +969,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_wancheng: 1200, // 约南宋置安庆府皖口（1200年代）
     city_jiuzi: -202, // 汉置姑孰（当涂）
     city_datong2: 600, // 唐置大通镇（铜陵）
-    city_yiyang: 500, // 南朝梁置弋阳郡（潢川）
+    city_yiyang: 758, // 唐乾元置信州（连结弋阳葛溪；《元和郡县图志》）
     city_linchuan: 280, // 280吴置临川郡（抚州）
     city_mengjia: 1700, // 清代艋舺（台北）
     city_diaoyudao: 1400, // 明初已见钓鱼屿（约1400）
@@ -1115,26 +1115,26 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_atuoke: -325, // 前325年涅阿尔科斯经印度河阿托克渡(阿托则è)
     city_piyetuo: 1000, // 约10世纪高棉毗耶陀前吴哥城
     city_khorat: 1300, // 约13世纪罗斛故地呵叻城
-    city_jingling: 1500, // 1500年前后北大年苏丹国都城
-    city_yunmeng: 1500, // 1500年前后北大年苏丹国都城
-    city_tianyang: 1500, // 1500年前后北大年苏丹国都城
-    city_chenzhou2: 1500, // 1500年前后北大年苏丹国都城
-    city_yuanzhou: 1500, // 1500年前后北大年苏丹国都城
-    city_longchuan: 1500, // 1500年前后北大年苏丹国都城
-    city_shicheng: 1500, // 1500年前后北大年苏丹国都城
-    city_baling: 1500, // 1500年前后北大年苏丹国都城
-    city_linzheng: 1500, // 1500年前后北大年苏丹国都城
-    city_guiyang: 1500, // 1500年前后北大年苏丹国都城
-    city_qujiang: 1500, // 1500年前后北大年苏丹国都城
-    city_qichun: 1500, // 1500年前后北大年苏丹国都城
-    city_shaozhou: 1500, // 1500年前后北大年苏丹国都城
-    city_chongan: 1500, // 1500年前后北大年苏丹国都城
-    city_tanzhong: 1500, // 1500年前后北大年苏丹国都城
-    city_yunyang: 1500, // 1500年前后北大年苏丹国都城
+    city_jingling: -400, // 战国楚竟陵邑（白起拔郢前先拔竟陵；《史记·白起传》）
+    city_yunmeng: -600, // 春秋战国楚云梦泽畔邑聚（《左传·宣公四年》）
+    city_tianyang: 1000, // 约北宋田州土司治所（右江田州；《明史·广西土司传》溯北宋）
+    city_chenzhou2: -221, // 秦置黔中、两汉武陵沅陵（《汉书·地理志》）
+    city_yuanzhou: 700, // 约唐巫州／叙州治所（后沅州；《新唐书·地理志》）
+    city_longchuan: -214, // 秦始皇三十三年赵佗为龙川令筑佗城（《史记·南越列传》）
+    city_shicheng: -500, // 约战国楚别都郊郢（《左传》楚郢旁邑）
+    city_baling: 210, // 约建安末鲁肃屯巴丘筑城（《三国志·鲁肃传》）
+    city_linzheng: 257, // 约三国吴太平二年置衡阳郡临烝（《三国志·吴书》）
+    city_guiyang: -202, // 西汉高祖置桂阳郡治郴县（《汉书·地理志》）
+    city_qujiang: 200, // 约东汉始兴郡曲江（《后汉书·郡国志》）
+    city_qichun: -202, // 西汉置蕲春县（《汉书·地理志》）
+    city_shaozhou: 257, // 约三国吴置昭陵郡（后邵州／宝庆；《宝庆府志》溯吴）
+    city_chongan: -100, // 约西汉闽越王城（武夷山城村汉城；《史记·东越列传》）
+    city_tanzhong: -202, // 西汉置潭中县（《汉书·地理志》）
+    city_yunyang: -100, // 约汉钖县故地（后郧阳；《汉书·地理志》）
     city_dupan: 200, // 约2世纪扶南属国阇槃
     city_bangdun: 1300, // 约14世纪归仁邦敦
     city_sanpu: 500, // 约6世纪水真陆真三菩
-    city_hengyu: 1500, // 1500年前后北大年苏丹国都城
+    city_hengyu: 1560, // 约明嘉靖间横屿倭巢见于记载（戚继光横屿之战 1562；《明史·戚继光传》）
     city_shangding: 1400, // 约15世纪湄公河上丁
     city_dongxu_old: 500, // 约6世纪缅甸凯图玛蒂
     city_fuchun: 1600, // 约1600阮主定都富春（顺化）

@@ -115,7 +115,6 @@ export const REGION_TO_DE_STYLE: Record<RegionType, string> & Record<string, str
     SRIVIJAYA: 'SEAS',
     KUSHAN: 'CEAS',
     KUSH: 'AFRI',
-    KHITAN: 'ASIA',
     UIGHUR: 'CEAS',
     MOHE: 'ASIA',
     ANGLO_SAXON: 'WEST',

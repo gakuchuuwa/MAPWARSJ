@@ -545,7 +545,7 @@ buildingStyle: 'WESTERN', tier: 1,
         factionId: 'guiyi',
         lat: 40.14, lng: 94.66,
         type: 'small_city',
-        region: 'KHITAN',
+        region: 'HEXI',
         buildingStyle: 'HEXI',
         troops: 10000,
         note: '[两汉河西敦煌郡治至晚唐五代张议潮曹氏归义军节度首府沙州·党河夯土大州城] 丝路总咽喉敦煌，吐蕃与张议潮归义军时期敦煌文书《沙州诸乡户口帐》及寺院僧尼工匠名籍可考，沙州子城罗城内常住军民僧俗峰值约1.5–2.5万（冻国栋《唐代人口问题研究》），>1万定小城。',
@@ -596,7 +596,7 @@ buildingStyle: 'BASHU', troops: 10000,
         note: '[东汉建安十二年曹操张辽北征三郡乌桓决战地·大凌河上游白狼山麓乌桓游牧聚落] 曹操自卢龙塞出奇兵登白狼山卒与蹋顿数万骑遇、张辽斩蹋顿（《三国志·武帝纪》《张辽传》），系辽西山地乌桓部族驻牧营聚（名不带关且无城墙），常住<1万，定城寨。',
     },
 
-    { id: 'city_chifeng', name: '木叶山', factionId: 'liao_d', lat: 42.718800, lng: 120.726013, type: 'stockade', region: 'KHITAN', buildingStyle: 'XIANBEI', troops: 10000, note: '[契丹发祥圣山木叶山与辽太祖阿保机陵寝奉陵邑祖州·西拉木伦河汇口夯土小陵州城] 契丹青牛白马始祖庙所在，耶律德光筑祖州天成军夯土城奉太祖陵（巴林左旗石房子祖州城遗址周仅约1.9公里夯土墙，《辽史·地理志》），奉陵小邑常住侍陵户数千人<1万，定城寨。' },
+    { id: 'city_chifeng', name: '木叶山', factionId: 'liao_d', lat: 42.718800, lng: 120.726013, type: 'stockade', region: 'NORTHEAST', buildingStyle: 'XIANBEI', troops: 10000, note: '[契丹发祥圣山木叶山与辽太祖阿保机陵寝奉陵邑祖州·西拉木伦河汇口夯土小陵州城] 契丹青牛白马始祖庙所在，耶律德光筑祖州天成军夯土城奉太祖陵（巴林左旗石房子祖州城遗址周仅约1.9公里夯土墙，《辽史·地理志》），奉陵小邑常住侍陵户数千人<1万，定城寨。' },
     {
         id: 'city_jiangsheng',
         name: '降圣',
@@ -604,12 +604,12 @@ buildingStyle: 'BASHU', troops: 10000,
         lat: 42.5610,
         lng: 119.4818,
         type: 'stockade',
-        region: 'KHITAN',
+        region: 'NORTHEAST',
         buildingStyle: 'XIANBEI',
         troops: 10000,
         note: '[辽太宗诞生地置头下奉圣/降圣州（永州木叶山南境）·潢水土河交汇契丹斡鲁朵小邑] 契丹皇室斡鲁朵宫卫小州城（《辽史·地理志》上京道头下与陵寝诸小州户仅数千），夯土城垣狭小且常住契丹汉户不足5000人，定城寨。',
     },
-    { id: 'city_linhuang', name: '临潢府', factionId: 'liao_d', lat: 43.96, lng: 119.38, type: 'medium_city', troops: 10000, region: 'KHITAN', buildingStyle: 'XIANBEI' , note: '[辽上京临潢府盛期·夯土皇城与汉城双郭] 辽兴宗至道宗时期上京临潢府皇城与南侧汉城（周二十七里）城居峰值约8–12万（《辽史·地理志》上京临潢县及内果园、诸宫卫斡鲁朵在京户3.65万户折算），≥8万定中城。' },
+    { id: 'city_linhuang', name: '临潢府', factionId: 'liao_d', lat: 43.96, lng: 119.38, type: 'medium_city', troops: 10000, region: 'NORTHEAST', buildingStyle: 'XIANBEI' , note: '[辽上京临潢府盛期·夯土皇城与汉城双郭] 辽兴宗至道宗时期上京临潢府皇城与南侧汉城（周二十七里）城居峰值约8–12万（《辽史·地理志》上京临潢县及内果园、诸宫卫斡鲁朵在京户3.65万户折算），≥8万定中城。' },
 
 
 
@@ -1107,7 +1107,7 @@ buildingStyle: 'KOREA', troops: 10000, tier: 0,
 buildingStyle: 'CENTRAL', troops: 10000,
         note: '[西周岐邑王都至晚唐五代李茂贞岐国都凤翔府·周原5.2平方公里大城与夯土包砖凤翔城] 先周至西周王都周原岐邑（考古探明外城垣5.2平方公里），唐至德升西京凤翔府、晚唐岐王李茂贞建都（《新唐书·地理志》凤翔府户58,486，《旧五代史·李茂贞传》天复围城军民数万），城居达3–5万，>1万定小城。',
     },
-    { id: 'city_tongwancheng', name: '统万城', factionId: 'helian', lat: 38.024286, lng: 109.14917, type: 'small_city', troops: 10000, region: 'KHITAN', buildingStyle: 'XIANBEI' , note: '[东晋义熙九年赫连勃勃大夏国都统万城·无定河北白垩石英砂蒸土夯筑铁壁三城] 赫连勃勃发十万众以白灰石英糯米汁蒸土筑东西二城及外郭（「锥入一寸即杀筑者」，《晋书·赫连勃勃载记》），北魏夏州治，大夏国都极盛期迁关中河西工匠豪族实京城居达3–5万，>1万定小城。' },
+    { id: 'city_tongwancheng', name: '统万城', factionId: 'helian', lat: 38.024286, lng: 109.14917, type: 'small_city', troops: 10000, region: 'HEXI', buildingStyle: 'XIANBEI' , note: '[东晋义熙九年赫连勃勃大夏国都统万城·无定河北白垩石英砂蒸土夯筑铁壁三城] 赫连勃勃发十万众以白灰石英糯米汁蒸土筑东西二城及外郭（「锥入一寸即杀筑者」，《晋书·赫连勃勃载记》），北魏夏州治，大夏国都极盛期迁关中河西工匠豪族实京城居达3–5万，>1万定小城。' },
 
 
     { id: 'city_qiuchi', name: '上禄', factionId: 'qiuchi', lat: 33.86, lng: 105.3, type: 'stockade', troops: 10000, region: 'BASHU', buildingStyle: 'BASHU', note: '[两汉武都郡上禄县至魏晋南北朝氐王杨氏百顷仇池山上国都·西和洛峪四面峭壁夯土山顶氏都] 氐人杨驹、杨难当世据仇池山顶平地二十余里天然绝壁立国抗衡南北朝（《宋书·氐胡传》《水经注·漾水》），非守道关门而系山地小王邑，山顶田庐常住数千人<1万且无砖石外郭，定城寨。' },
@@ -2998,7 +2998,7 @@ buildingStyle: 'TIBET', troops: 10000,
 
     { id: 'city_sanlongsha', name: '三陇沙', factionId: 'dongjin', lat: 40.4, lng: 92.5, type: 'stockade', troops: 10000, region: 'WESTERN', buildingStyle: 'WESTERN', note: '[汉魏晋敦煌玉门关西出楼兰白龙堆险途三陇沙·库姆塔格流沙戈壁雅丹行军水泉驿点] 曹魏仓慈、西晋索劢及前凉张骏西征焉耆龟兹必经之三道大沙垄险途（《三国志》注引《魏略·西戎传》《晋书·张骏传》），流沙边缘苦泉歇驼点无城垣且无常住民，定城寨。' },
 
-    { id: 'city_jianshuijinguan', name: '肩水金关', factionId: 'han_d', lat: 40.413414, lng: 99.434509, type: 'pass', region: 'KHITAN',
+    { id: 'city_jianshuijinguan', name: '肩水金关', factionId: 'han_d', lat: 40.413414, lng: 99.434509, type: 'pass', region: 'HEXI',
 buildingStyle: 'HEXI', troops: 10000, mirror: true,
         note: '[西汉太初至东汉·弱水肩水道夯土关城障燧] 汉张掖郡肩水都尉南端出入验传大关，考古发掘出土万余枚《肩水金关汉简》及完整夯土关门坞壁（《汉书·地理志》及甘肃简牍博物馆发掘报告），带「关」字且具夯土墙，未成万人城，定险要。',
     },//镜像
@@ -3136,7 +3136,7 @@ buildingStyle: 'WESTERN', troops: 10000,
     },
 
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「CEAS」推出的二级与史实不符 → 归 CENTRAL_ASIA：轮台：汉轮台屯田、西域都护地，塔里木
-    { id: 'city_luntai', name: '轮台', factionId: 'han_d', lat: 41.77, lng: 84.25, type: 'stockade', troops: 10000, region: 'KHITAN', buildingStyle: 'WESTERN' , note: '[西汉贰师破仑头至轮台屯田·天山南麓夯土军屯小城] 《汉书·西域传》载原仑头国全境仅户六百八十、口四千八百，汉置使者校尉领士卒数百人屯田轮台（奎玉克协海尔夯土遗址），夯土小城不足5000人，定城寨。' },
+    { id: 'city_luntai', name: '轮台', factionId: 'han_d', lat: 41.77, lng: 84.25, type: 'stockade', troops: 10000, region: 'WESTERN', buildingStyle: 'WESTERN' , note: '[西汉贰师破仑头至轮台屯田·天山南麓夯土军屯小城] 《汉书·西域传》载原仑头国全境仅户六百八十、口四千八百，汉置使者校尉领士卒数百人屯田轮台（奎玉克协海尔夯土遗址），夯土小城不足5000人，定城寨。' },
 
     { id: 'city_duluohe', name: '推河堡', factionId: 'kaerka', lat: 45.826868, lng: 101.878967, type: 'pass', region: 'STEPPE_IMPERIAL',
 buildingStyle: 'MONGOL', troops: 10000,
@@ -3152,7 +3152,7 @@ buildingStyle: 'MONGOL', troops: 10000,
 
     { id: 'city_jiluoshan', name: '稽落山', factionId: 'bayegu', lat: 44.97439, lng: 99.113159, type: 'stockade', troops: 10000, region: 'STEPPE_FEUDAL', buildingStyle: 'MONGOL', note: '[东汉永元元年（89）窦宪耿秉出塞与北单于决战地稽落山·蒙古高原额布根山脉游牧山地] 窦宪率汉与南匈奴三万骑战于稽落山大破北单于，斩名王以下万三千级（《后汉书·窦宪传》），漠北游牧山地驻帐点无城垣且常住<1万，定城寨。' },
 
-    { id: 'city_aodongcheng', name: '敖东城', factionId: 'liao_d', lat: 43.37, lng: 128.22, type: 'small_city', region: 'KHITAN', buildingStyle: 'NORTHEAST', troops: 10000, note: '[698至742年渤海国震国公高王大祚荣开国四十四年古都旧国·牡丹江上游敦化城山子山城与平原敖东城] 圣历元年大祚荣东保东牟山筑城立国（《旧唐书·渤海靺鞨传》「筑城以居，靺鞨之众及高丽余烬稍归之，地方五千里户十余万」），迁中京显德府前开国王都聚居军民贵族约1.5–2.5万，>1万定小城。' },
+    { id: 'city_aodongcheng', name: '敖东城', factionId: 'liao_d', lat: 43.37, lng: 128.22, type: 'small_city', region: 'NORTHEAST', buildingStyle: 'NORTHEAST', troops: 10000, note: '[698至742年渤海国震国公高王大祚荣开国四十四年古都旧国·牡丹江上游敦化城山子山城与平原敖东城] 圣历元年大祚荣东保东牟山筑城立国（《旧唐书·渤海靺鞨传》「筑城以居，靺鞨之众及高丽余烬稍归之，地方五千里户十余万」），迁中京显德府前开国王都聚居军民贵族约1.5–2.5万，>1万定小城。' },
     { id: 'city_longtanshancheng', name: '龙潭山', factionId: 'dongxia', lat: 43.834536, lng: 126.589966, type: 'pass', region: 'JURCHEN', buildingStyle: 'NORTHEAST', troops: 10000, note: '[高句丽北境至金末东夏国·松花江畔块石夯土山城要塞] 高句丽始筑、金末蒲鲜万奴东夏国据守之吉林龙潭山城，现存周2.4公里块石夹筑夯土山城高垣及水牢兵库（《元史·太祖纪》及全国重点文保考古报告），纯军事山城具石土墙且<1万，定险要。' },
     { id: 'city_bamiancheng', name: '八面关', factionId: 'yehe', lat: 43.189189, lng: 124.354248, type: 'stockade', troops: 10000, region: 'MANCHU', buildingStyle: 'NORTHEAST', note: '[辽金韩州故址至明末叶赫南境·辽北平原夯土故城聚落] 实为辽金韩州柳河县八面城夯土四门县城遗址，明末为叶赫部金台吉南境边地（《辽史·地理志》《明神宗实录》，史名八面城而非关隘），系荒废夯土县邑聚落且人口<1万，定城寨。' },
 
@@ -3877,7 +3877,7 @@ buildingStyle: 'TIBET', troops: 10000,
 
     { id: 'city_fengtian', name: '奉天', factionId: 'tang', lat: 34.53, lng: 108.24, type: 'small_city', region: 'CENTRAL', buildingStyle: 'CENTRAL', troops: 10000, note: '[唐光宅置奉天县拱护乾陵、建中四年唐德宗奉天之难浑瑊死守行在至后唐乾州·梁山南麓夯土包砖子母双城] 建中四年（783）泾原兵变德宗奔奉天，浑瑊率神策军与城民拒朱泚十万大军围攻月余，战后扩筑罗城升赤县（《旧唐书·浑瑊传》《奉天录》），唐行在赤县及宋明乾州城居约1.5–2.5万，>1万定小城。' },
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「CEAS」推出的二级与史实不符 → 归 CENTRAL_ASIA：它乾城：东汉西域都护治所，塔里木
-    { id: 'city_taqian', name: '它乾城', factionId: 'han_d', lat: 41.875, lng: 83.59, type: 'stockade', troops: 10000, region: 'KHITAN', buildingStyle: 'WESTERN', mirror: true , note: '[东汉永元西域都护班超驻治·龟兹境夯土驻戍屯城] 《后汉书·西域传》《班超传》载永元三年复置西域都护居龟兹它乾城（新和通古斯巴什夯土古城周仅约1公里），系汉军驻防夯土小城且人口不足5000，定城寨。' },
+    { id: 'city_taqian', name: '它乾城', factionId: 'han_d', lat: 41.875, lng: 83.59, type: 'stockade', troops: 10000, region: 'WESTERN', buildingStyle: 'WESTERN', mirror: true , note: '[东汉永元西域都护班超驻治·龟兹境夯土驻戍屯城] 《后汉书·西域传》《班超传》载永元三年复置西域都护居龟兹它乾城（新和通古斯巴什夯土古城周仅约1公里），系汉军驻防夯土小城且人口不足5000，定城寨。' },
 
     { id: 'city_shaozhou', name: '邵州', factionId: 'machu', lat: 27.24, lng: 111.47, type: 'small_city', troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN' , note: '[三国吴昭陵郡、五代马楚敏州至南宋理宗潜邸升宝庆府及明宝庆府·资水邵水汇口青石条砌包砖铁打宝庆城] 素有「铁打宝庆」之誉，南宋绍定升府，明洪武六年指挥黄荣临资水采巨青条石包砖修筑周九里宝庆府坚城（顺治间屡经腾蛟与清军拉锯，《宝庆府志》），湘中水陆重镇城居达2.5–3.5万，>1万定小城。' },
 

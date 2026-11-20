@@ -1557,8 +1557,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "雅典西侧萨拉米斯海峡",
-            "lat": 37.943,
-            "lng": 23.574
+            "lat": 38.015,
+            "lng": 23.55
         },
         "leadGeneralId": "bfe2_xerxes_i",
         "strategic": [
@@ -1595,8 +1595,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_yadian",
-            "targetLat": 37.943,
-            "targetLng": 23.574,
+            "targetLat": 38.015,
+            "targetLng": 23.55,
             "myTroops": 20000,
             "enemyFactionId": "xila",
             "enemyFactionName": "雅典",
@@ -3930,14 +3930,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "winner": "attacker",
+        "winner": "defender",
         "battle": {
             "generalId": "syracuse_gylippus",
             "battleId": "chron:evt_0142",
             "battleName": "叙拉古大港海战",
             "battleYear": -413,
             "battleType": "field",
-            "role": "attacker",
+            "role": "defender",
             "targetName": "叙拉古大港与阿西纳罗斯河",
             "routeFinalLeg": {
                 "mode": "sea",
@@ -67476,14 +67476,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "winner": "attacker",
+        "winner": "defender",
         "battle": {
             "generalId": "gen_andrea_doria",
             "battleId": "chron:evt_2213",
             "battleName": "普雷韦扎海战",
             "battleYear": 1538,
             "battleType": "field",
-            "role": "defender",
+            "role": "attacker",
             "targetName": "希腊西北部伊奥尼亚海阿克提乌姆普雷韦扎湾",
             "routeVia": [
                 {

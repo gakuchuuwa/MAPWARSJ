@@ -125,7 +125,7 @@ const CULTURE_SHIP: Array<{ ship: string; why: string; regions: string[] }> = [
     { ship: 'DRAGON_SHIP', why: '龙首战船：岭南珠江/南海龙舟形制', regions: ['LINGNAN'] },
     { ship: 'INCENDIARY_SHIP', why: '火攻艨艟：西南内河（澜沧江/怒江）快船', regions: ['DALI'] },
     { ship: 'GALLEY', why: '金人水军小型战船：松花江/黑龙江水系', regions: ['NORTHEAST'] },
-    { ship: 'GALLEY', why: '辽东-渤海湾小型战船：辽据辽东半岛，圣宗东征高丽须渡鸭绿江与辽东近海', regions: ['KHITAN'] },
+    { ship: 'GALLEY', why: '辽东-渤海湾小型战船：辽据辽东半岛，圣宗东征高丽须渡鸭绿江与辽东近海', regions: ['NORTHEAST'] },
     { ship: 'GALLEY', why: '渤海国「日本道」渡海船：靺鞨自图们江出海通日本，三十四次遣日使皆走海路', regions: ['MOHE'] },
     { ship: 'GALLEY', why: '黑龙江水师战船：清初为雅克萨之战在吉林乌拉设船厂，八旗水师沿松花江-黑龙江作战', regions: ['MANCHU'] },
     { ship: 'LOU_CHUAN', why: '金军楼船：完颜亮南侵所用宋式大舰，一一六一年陈家岛海战为李宝火攻所破', regions: ['JURCHEN'] },
