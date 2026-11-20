@@ -9373,9 +9373,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 1
         },
         "/assets/CENTRAL/sui_yuwenshu.png": {
-            "scale": 1.37,
-            "offsetX": 0,
-            "offsetY": 46
+            "scale": 1.47,
+            "offsetX": -25,
+            "offsetY": 50
         },
         "/assets/XIANBEI/bfe_yibula.png": {
             "scale": 1.18,
@@ -10041,11 +10041,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -4
-        },
-        "/assets/MONGOL/__闲置__STEPPE_50.png": {
-            "scale": 0.96,
-            "offsetX": 0,
-            "offsetY": -26
         },
         "/assets/MONGOL/__闲置__STEPPE_63.png": {
             "scale": 1,
@@ -11497,11 +11492,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 5,
             "offsetY": 16
         },
-        "/assets/MONGOL/xiongnu_gen_83.png": {
-            "scale": 1.2,
-            "offsetX": 15,
-            "offsetY": -3
-        },
         "/assets/XIANBEI/yuan_d_gen_660.png": {
             "scale": 1.16,
             "offsetX": -3,
@@ -11653,7 +11643,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -12
         },
         "/assets/ATHENIANS/xila_nixiyasi.png": {
-            "scale": 0.94,
+            "scale": 0.92,
             "offsetX": 0,
             "offsetY": 10
         },
@@ -11903,9 +11893,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -2
         },
         "/assets/SPARTANS/lagoniya_scione_shouling.png": {
-            "scale": 1.02,
+            "scale": 1.04,
             "offsetX": 6,
-            "offsetY": 0
+            "offsetY": -2
         },
         "/assets/GREECE/epidaurus_shouling.png": {
             "scale": 1,
@@ -12101,6 +12091,31 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.23,
             "offsetX": 19,
             "offsetY": -15
+        },
+        "/assets/SPARTANS/lagoniya_archidamus_iii.png": {
+            "scale": 1.26,
+            "offsetX": 13,
+            "offsetY": -13
+        },
+        "/assets/GREECE/arcadia_lycomedes.png": {
+            "scale": 1,
+            "offsetX": 13,
+            "offsetY": -31
+        },
+        "/assets/CENTRAL/bfe3_36.png": {
+            "scale": 1.21,
+            "offsetX": 34,
+            "offsetY": 25
+        },
+        "/assets/MONGOL/__闲置__MONGOL_08.png": {
+            "scale": 1.18,
+            "offsetX": 15,
+            "offsetY": -3
+        },
+        "/assets/MONGOL/xiongnu_gen_83.png": {
+            "scale": 0.96,
+            "offsetX": 0,
+            "offsetY": -26
         }
     },
     "folderGuides": {

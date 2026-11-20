@@ -285,8 +285,9 @@ export class WeatherLayer extends L.Layer {
     ): number {
         const timeA = this.cellTimeAlpha(cell, now);
         if (timeA <= 0.001) return 0;
-        // 🔴 [2026-11-02 优化] 雨雪分界线阻断：降雪与暴风雪气团绝不侵入亚热带/南方温暖视口
+        // 🔴 [2026-11-02 优化] 雨雪分界线阻断：降雪与暴风雪气团绝不侵入亚热带/南方温暖视口（史载天气 cell.lockedKind 豁免，严格遵循历史第一）
         if (
+            !cell.lockedKind &&
             !isSnowGround &&
             (cell.kind === 'SNOW' || cell.kind === 'BLIZZARD') &&
             !canSustainSnowAt(lat, lng, this.getCalendarSeason(), elevM)
@@ -512,6 +513,7 @@ export class WeatherLayer extends L.Layer {
                 matched.expiresAt = Math.max(matched.expiresAt, now + 60_000);
                 return;
             }
+            this.cells = this.cells.filter((c) => c.kind === q.forceKind);
             this.spawnWeatherCellForView(now, q.lat, q.lng, {
                 isSea, elevM, isSnowGround: q.isSnowGround, warmStart: true, forceKind: q.forceKind,
             });
@@ -613,14 +615,21 @@ export class WeatherLayer extends L.Layer {
 
         if (q.forceKind) {
             if (!bestCell || bestStrength <= 0.12 || bestCell.kind !== q.forceKind) {
-                bestCell = this.spawnWeatherCellForView(now, q.lat, q.lng, {
-                    isSea,
-                    elevM,
-                    isSnowGround: q.isSnowGround,
-                    warmStart: true,
-                    forceKind: q.forceKind,
-                });
-                bestStrength = Math.max(0.75, this.cellStrengthAt(bestCell, q.lat, q.lng, now, elevM, q.isSnowGround));
+                if (bestCell && bestStrength > 0.12) {
+                    bestCell.kind = q.forceKind;
+                    bestCell.lockedKind = true;
+                    bestCell.expiresAt = Math.max(bestCell.expiresAt, now + 45_000);
+                } else {
+                    this.cells = this.cells.filter((c) => c.kind === q.forceKind);
+                    bestCell = this.spawnWeatherCellForView(now, q.lat, q.lng, {
+                        isSea,
+                        elevM,
+                        isSnowGround: q.isSnowGround,
+                        warmStart: true,
+                        forceKind: q.forceKind,
+                    });
+                    bestStrength = Math.max(0.75, this.cellStrengthAt(bestCell, q.lat, q.lng, now, elevM, q.isSnowGround));
+                }
             } else {
                 bestCell.lockedKind = true;
                 // 史载天气在战斗持续期间不中途散去
