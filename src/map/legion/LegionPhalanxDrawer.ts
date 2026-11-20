@@ -731,14 +731,28 @@ export class LegionPhalanxDrawer {
     }
 
     /** 按需加载单个兵种（被淘汰后自动重来的入口，见 ensureUnitTypeLoading） */
-    private static unitLoadInFlight = new Set<string>();
+    private static unitLoadInFlight = new Map<string, Promise<void>>();
     public static ensureUnitTypeLoading(key: string): void {
-        if (!key || this.unitSpriteCache.has(key) || this.unitLoadInFlight.has(key)) return;
-        this.unitLoadInFlight.add(key);
+        void this.ensureUnitTypesReady([key]);
+    }
+
+    /** 等指定兵种贴图集进缓存（已在缓存则立刻返回；在途则并入同一 Promise） */
+    public static async ensureUnitTypesReady(keys: readonly string[]): Promise<void> {
+        const uniq = [...new Set(keys.filter((k): k is string => !!k))];
+        if (uniq.length === 0) return;
+        await Promise.all(uniq.map((key) => this.ensureOneUnitTypeReady(key)));
+    }
+
+    private static ensureOneUnitTypeReady(key: string): Promise<void> {
+        if (!key || this.unitSpriteCache.has(key)) return Promise.resolve();
+        const hit = this.unitLoadInFlight.get(key);
+        if (hit) return hit;
         this.noteUnitLoad(key);   // 抖动计数：这兵种是不是刚被淘汰又要回来
-        void this._loadNavalAssets([key])
+        const p = this._loadNavalAssets([key])
             .catch(() => { /* 失败下次再试 */ })
             .finally(() => this.unitLoadInFlight.delete(key));
+        this.unitLoadInFlight.set(key, p);
+        return p;
     }
 
     private static async _loadNavalAssets(keys: readonly string[]): Promise<void> {

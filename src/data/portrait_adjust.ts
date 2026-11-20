@@ -11574,7 +11574,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         },
         "/assets/SPARTANS/lagoniya_nicomedes.png": {
             "scale": 1,
-            "offsetX": 0,
+            "offsetX": 10,
             "offsetY": 10
         },
         "/assets/GREECE/boootiya_shouling.png": {
@@ -11943,9 +11943,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 4
         },
         "/assets/PERSIAN/aqimeinide_boges.png": {
-            "scale": 0.92,
-            "offsetX": 0,
-            "offsetY": 11
+            "scale": 0.88,
+            "offsetX": 5,
+            "offsetY": 9
         },
         "/assets/PERSIAN/aqimeinide_kyprothemis.png": {
             "scale": 0.92,

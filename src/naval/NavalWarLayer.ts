@@ -26,7 +26,7 @@ import { strategicArmyScale } from '../map/strategicSpriteScale';
 import { SpriteTinter } from '../systems/tinting/SpriteTinter';
 import { FactionTintSystem } from '../systems/tinting/FactionTintSystem';
 import { TerrainSpeedSystem } from '../core/TerrainSpeedSystem';
-import { buildSailLayers } from '../data/NavalSails';
+import { buildSailLayers, getSailDeltas, getSailPartDir, loadSailPartAsync, needsSail } from '../data/NavalSails';
 import { getNavalShipChineseName, getNavalShipDrawScale } from '../types/NavalShipTiers';
 import { audioManager } from '../audio/AudioManager';
 import { speechAnnouncer } from '../audio/SpeechAnnouncer';
@@ -345,6 +345,8 @@ export class NavalWarLayer {
     private finalTroops: { attacker: number; defender: number } | null = null;
     private errorLogged = false;
     private runId = 0;
+    /** 开战船模/船帆未齐前不步进、不画船，避免首帧棕色剪影与秃船体 */
+    private assetsReady = false;
     /** 战场中心（世界 (W/2,H/2) 对应的经纬度）与它在 zoom 9 的投影像素 */
     private centerLL: L.LatLng | null = null;
     private centerPx: L.Point | null = null;
@@ -643,8 +645,8 @@ export class NavalWarLayer {
         navalHiddenUnitIds.clear();
         for (const id of init.hiddenUnitIds ?? []) if (id) navalHiddenUnitIds.add(id);
         // 🔴 [2026-11-20] 混编舰队旗/前/中/后四键都要预载；原先只载 shipKey（中排）→ 其余槽位长期棕色剪影
-        for (const key of this.collectSideShipKeys(init.attacker)) LegionPhalanxDrawer.ensureUnitTypeLoading(key);
-        for (const key of this.collectSideShipKeys(init.defender)) LegionPhalanxDrawer.ensureUnitTypeLoading(key);
+        // 🔴 [2026-11-21] 等船体 + 船帆齐再首帧，避免交战前期剪影/秃船闪一下
+        this.assetsReady = false;
         NavalFxSprites.preload();
         for (const k of DE_FX_KEYS) getDeFx(k);
         getDeSeaImg(0); getDeSeaImg(1); getDeSeaImg(2);
@@ -664,6 +666,38 @@ export class NavalWarLayer {
         this.cancelBattleBriefing();
         const briefingText = init.battleBriefing?.trim();
         if (briefingText) this.startBattleBriefing(briefingText);
+        void this.preloadBattleAssetsThenRender(init);
+    }
+
+    /** 开战前等本场全部船型贴图与对应帆层就绪，再画首帧 */
+    private async preloadBattleAssetsThenRender(init: NavalWarInit): Promise<void> {
+        const runId = this.runId;
+        const attKeys = this.collectSideShipKeys(init.attacker);
+        const defKeys = this.collectSideShipKeys(init.defender);
+        const shipKeys = [...new Set([...attKeys, ...defKeys])];
+        try {
+            await LegionPhalanxDrawer.ensureUnitTypesReady(shipKeys);
+            const sailJobs: Promise<unknown>[] = [];
+            const enqueueSails = (keys: string[], factionId: string) => {
+                const group = LegionPhalanxDrawer.sailGroupOf(factionId);
+                for (const key of keys) {
+                    if (!needsSail(key)) continue;
+                    const deltas = getSailDeltas(key);
+                    if (!deltas) continue;
+                    for (const dl of deltas) {
+                        sailJobs.push(loadSailPartAsync(getSailPartDir(dl.part, group)));
+                        if (group !== 'west') sailJobs.push(loadSailPartAsync(getSailPartDir(dl.part, 'west')));
+                    }
+                }
+            };
+            enqueueSails(attKeys, init.attacker.factionId);
+            enqueueSails(defKeys, init.defender.factionId);
+            if (sailJobs.length > 0) await Promise.all(sailJobs);
+        } catch (e) {
+            console.warn('[NavalWar] 开战船模预载失败，仍进入场面', e);
+        }
+        if (runId !== this.runId || (!this.active && !this.lingering)) return;
+        this.assetsReady = true;
         this.render(0);
     }
 
@@ -743,6 +777,7 @@ export class NavalWarLayer {
         if (!this.active && !this.lingering && !this.sim) return;
         this.active = false;
         this.lingering = false;
+        this.assetsReady = false;
         this.sim = null;
         this.fx = [];
         this.skillVfx = [];
@@ -800,6 +835,8 @@ export class NavalWarLayer {
 
     private tickInner(dt: number): void {
         if (!this.sim) return;
+        // 船模/帆未齐：不推进模拟、不画船（等 preloadBattleAssetsThenRender）
+        if (!this.assetsReady) return;
         const realDt = Math.max(0, Math.min(0.1, dt));
         this.wallT += realDt;
         if (this.active && !this.decided) {

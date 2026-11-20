@@ -8,9 +8,9 @@ import { SCENE13_SKILL_FILL_SEC } from './scene13/Scene13CombatMath';
 import type { Scene13WarInit } from './Scene13WarLayer';
 import {SPRITE_PATHS} from '../config/GameConfig';
 import {
-    BATTLE_PORTRAIT_FALLBACK,
     getCityCulturePortraitPath,
     getCombatPortraitPath,
+    getFactionCultureRegion,
     getRandomRegionPortraitPath,
     normalizePortraitWebPath,
     portraitUrlsEqual,
@@ -7450,7 +7450,8 @@ export class CombatUI {
                 });
             }
             if (!finalUrl?.trim()) {
-                finalUrl = BATTLE_PORTRAIT_FALLBACK;
+                img.style.visibility = '';
+                return;
             }
 
             rememberFacing(finalUrl);
@@ -7480,17 +7481,14 @@ export class CombatUI {
                 img.onerror = () => {
                     img.onload = null;
                     img.onerror = null;
-                    // 主人边玩边删立绘：加载失败即从内存清单剔除，
-                    // 之后所有池子抽签自动跳过它，同一张坏图只会坑一次，无需重启 dev server
-                    if (!portraitUrlsEqual(finalUrl, BATTLE_PORTRAIT_FALLBACK)) {
-                        unregisterPortraitPathRuntime(finalUrl);
-                    }
+                    // 主人边玩边删立绘：加载失败即从内存清单剔除，再抽 67 文化夹
+                    unregisterPortraitPathRuntime(finalUrl);
                     const retryExclude = [effectiveExclude, finalUrl].filter(Boolean).join('|') || finalUrl;
                     const alt = getRandomRegionPortraitPath(cultureRegion, {
                         factionId: portraitOpts.factionId,
                         exclude: retryExclude,
-                    }) || BATTLE_PORTRAIT_FALLBACK;
-                    if (!portraitUrlsEqual(alt, finalUrl)) {
+                    });
+                    if (alt?.trim() && !portraitUrlsEqual(alt, finalUrl)) {
                         setSrc(alt, true);
                     } else {
                         img.style.visibility = '';
@@ -7509,7 +7507,7 @@ export class CombatUI {
         };
 
         const cultureRegion = unit ? resolveUnitCultureRegion(unit) : 'CENTRAL';
-        const portraitOpts = {
+        let portraitOpts = {
             factionId: unit?.factionId ?? factionId ?? undefined,
             region: cultureRegion,
         };
@@ -7522,13 +7520,21 @@ export class CombatUI {
                 return;
             }
         }
-        // ②b 武将：专属立绘 → 政权专夹 → 文化区夹
+        // ②b 武将：专图 →（没有就）67 文化夹；回落按武将自己的势力
         if (generalId) {
             const rec = getGeneralRecordByGeneralId(generalId, { region: cultureRegion });
+            if (rec?.factionId) {
+                portraitOpts = {
+                    factionId: rec.factionId,
+                    region: getFactionCultureRegion(rec.factionId) ?? cultureRegion,
+                };
+            }
             if (rec?.portrait?.trim()) {
                 setSrc(rec.portrait);
                 return;
             }
+            setSrc('');
+            return;
         }
         // ② 事件脚本立绘（无武将专图时；不与对侧及跟随武将相同）
         if (providedDefault?.trim()) {
