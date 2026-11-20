@@ -970,6 +970,9 @@ export class GameApp {
         syncCityFoundedTypes(this.cityManager, mode, year);
     }
 
+    /** 上一次套用旗面口径的玩法模式（切换时重挂无主据点旗面，见 syncEraFactionDisplays） */
+    private lastFlagMode: string | null = null;
+
     /**
      * 🔴 [2026-10-20 主人定] 历史模式：**武将不在世的势力，名字与旗号改用当时代的军团名**
      * （如日本古典时代＝大和、15XX 德川在世＝武藏）。只改显示，不改归属；
@@ -990,11 +993,20 @@ export class GameApp {
         syncMeleeRandomOwners(this.cityManager, mode === 'melee');
         const year = mode === 'centenarian' ? (this.timeSystem?.getYear() ?? null) : null;
         const changed = refreshEraFactionDisplays(year);
+        const changedSet = new Set(changed);
+        const territory = this.cityManager.getTerritorySystem();
+        // 🔴 [2026-11-20 主人「历史模式没有叛军」] 模式切换时无主据点的旗面口径会变
+        //   （乱斗＝叛军随机原素材 `.flag-rebel-*`；历史＝不挂势力色的文化旗帜兜底 `.flag-faction-*`），
+        //   已渲染的 marker 只在换模式时轻量重挂一次 class，跨年不重扫。
+        if (this.lastFlagMode !== mode) {
+            this.lastFlagMode = mode;
+            for (const city of this.cityManager.getCities()) {
+                if (isBlankRebelFaction(city.factionId)) territory.patchCityMarkerFaction(city);
+            }
+        }
         if (changed.length === 0) return;
         // 名字/在场状态变了的势力 → 同步刷新旗面是否挂势力色＋清旗号文字缓存，再**一次扫完**所有据点旗
-        const changedSet = new Set(changed);
         for (const factionId of changed) CityAssetManager.syncFactionIdleState(factionId);
-        const territory = this.cityManager.getTerritorySystem();
         territory.patchFactionFlagTexts(changedSet);
         territory.refreshFactionTerritoryColors(changedSet);
     }

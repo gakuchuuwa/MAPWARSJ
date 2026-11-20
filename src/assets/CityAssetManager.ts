@@ -40,7 +40,13 @@ import { gameLog } from '../utils/GameLogger';
  *   无领土色、军队不染色**；据点 CSS 都走 `.flag-rebel-{index}`（index = getProcessedRebelFlagIndex(cityId)），
  *   即每座城随机绑定 S10QZ 7–58 共 52 张**原素材旗面**之一（chromaKey 时 color=null，
  *   素材本身已带各色图案，不是「随机 hex 染同一模板」）。
- *   🔴 [2026-10-24 主人令「叛军是旗帜上没有字」]
+ *   🔴 [2026-11-20 主人令「把叛军删除，不设置叛军势力」「前550年，所有没有势力的据点，看文化，用文化旗帜」]
+ *     `panshu` 已不是势力（`FACTIONS` 无此条），只剩「无主据点」内部标记：
+ *     · 旗面：不挂势力色的中立旗底（`isCultureFallbackFlag` → `ensureCultureFallbackFlagCss`）；
+ *     · 旗号文字：贴本据点建筑文化的文化符号（`resolveFlagTextSpec` 的 culture fallback 分支）；
+ *     · 势力名统一显示「无主」（`FactionManager.getFactionName`）。
+ *     · 旧的「叛军无字随机旗」（`.flag-rebel-*` / S10QZ 7–58）**不再走**，相关代码与素材留作旧档兼容。
+ *   🔴 [2026-10-24 主人令「叛军是旗帜上没有字」]（已被 2026-11-20「删除叛军」取代）
  *     · `panshu` 叛军＝**无字旗**：`factionFlagMap` 值登记 'RANDOM'，见 `isBlankRebelFlagFaction()`；
  *       旗号文字一律不生成（连「叛军」二字都不许画），军团/战场旗面也用同一套随机原素材。
  *     · 旧占位势力 `panjun`（势力名「起义」）已于 2026-10-25 删除（主人「删除起义势力」）；
@@ -1156,6 +1162,34 @@ export class CityAssetManager {
         return isBlankRebelFaction(factionId) || this.factionFlagMap[factionId] === 'RANDOM';
     }
 
+    /**
+     * 🔴 [2026-11-20 主人令「把叛军删除，不设置叛军势力」「前550年，所有没有势力的据点，看文化，用文化旗帜」]
+     *
+     * 没有势力的据点（`panshu` 只剩「无主」这一层内部标记，FACTIONS 里已无「叛军」这一势力）
+     * 一律走**文化旗帜兜底** —— 不挂势力色的中立旗面 ＋ 该据点建筑文化的文化符号
+     * （文案层见 `resolveFlagTextSpec`，旗面 CSS 见 `ensureCultureFallbackFlagCss`）。
+     * 任何模式都不再插随机叛军原素材、也不画「叛军」二字。
+     */
+    public static isCultureFallbackFlag(factionId: string | null | undefined): boolean {
+        return this.isBlankRebelFlagFaction(factionId);
+    }
+
+    /**
+     * 历史模式无主据点的旗面：写一条 `.flag-faction-panshu` 指向中立旗底（S10QZ/7-1 灰旗），
+     * 让 `TerritoryFlagClass` 用正规旗类（不写 `.flag-rebel-*`），旗面不挂势力色。
+     */
+    public static ensureCultureFallbackFlagCss(factionId: string): void {
+        if (!this.isCultureFallbackFlag(factionId)) return;
+        const idleUrl = this.idleNeutralFlagUrl;
+        if (idleUrl) {
+            setFactionFlagStyleRule(factionId, idleUrl);
+            return;
+        }
+        void this.ensureIdleNeutralFlag().then((url) => {
+            if (this.isCultureFallbackFlag(factionId)) setFactionFlagStyleRule(factionId, url);
+        });
+    }
+
     public static setTerritoryWorkActive(active: boolean): void {
         CityAssetManager.territoryWorkActive = active;
     }
@@ -2035,6 +2069,15 @@ export class CityAssetManager {
         //   军团旗 / 战场旗的旗面直接用随机叛军原素材，与据点旗同一套（S10QZ 7–58）。
         //   素材还没载入时退回「已抠绿未染色」的模板，绝不落回 A 系统（会给叛军一个随机势力色）。
         if (this.isBlankRebelFlagFaction(factionId)) {
+            // 🔴 [2026-11-20 主人「历史模式没有叛军」「看文化，用文化旗帜」]
+            //   历史模式的无主据点不插叛军原素材，用不挂势力色的中立旗底（文化符号由文字层贴）
+            if (this.isCultureFallbackFlag(factionId)) {
+                return (
+                    this.idleNeutralFlagUrl ||
+                    this.chromaNeutralTemplateByPath.get(this.templateFlagPath) ||
+                    this.templateFlagPath
+                );
+            }
             if (this.processedRebelFlags.length > 0) return this.processedRebelFlags[0];
             return this.chromaNeutralTemplateByPath.get(this.templateFlagPath) || this.templateFlagPath;
         }
@@ -2253,6 +2296,32 @@ export class CityAssetManager {
     ): { factionId: string; variantKey: string; text: string; fill: string; stroke: string; emblemPath?: string } {
         // 🔴 [2026-10-24] 无字叛军旗（panshu）：**任何调用者都拿不到文字**（防空规格兜底，见 getProcessedFlagText）
         if (this.isBlankRebelFlagFaction(factionId)) {
+            // 🔴 [2026-11-20 主人「历史模式没有叛军」「前550年，所有没有势力的据点，看文化，用文化旗帜」]
+            //   历史模式无主据点：旗面不挂势力色，贴**本据点建筑文化**的文化符号（口径同 idle 势力）
+            if (this.isCultureFallbackFlag(factionId)) {
+                const culture = buildingStyle ?? getFactionCultureAt(factionId, undefined);
+                const cultureEmblem = culture ? getCultureEmblemFile(culture) : undefined;
+                if (cultureEmblem) {
+                    return {
+                        factionId,
+                        variantKey: `culture_emblem_fallback_${factionId}_${cultureEmblem}`,
+                        text: '',
+                        fill: '',
+                        stroke: '',
+                        emblemPath: `/culture-emblems/sprite/${cultureEmblem}.png`,
+                    };
+                }
+                const cultureChar = culture ? CULTURE_TEXT_FLAG[culture] : undefined;
+                if (cultureChar) {
+                    return {
+                        factionId,
+                        variantKey: `culture_text_fallback_${factionId}_${culture}`,
+                        text: cultureChar,
+                        fill: '#f8f8f4',
+                        stroke: 'rgba(0,0,0,0.95)',
+                    };
+                }
+            }
             return { factionId, variantKey: `blank_${factionId}`, text: '', fill: '', stroke: '' };
         }
         // 🔴 [2026-11-13 主人令「当然要显示势力本名，一切按历史」] 旗面文字一律用势力本名的旗号，不再用时代泛称；
@@ -2349,7 +2418,9 @@ export class CityAssetManager {
     /** 真正生成并入缓存（同步编码，供队列按帧预算调用） */
     private static buildFlagTextSync(factionId: string, buildingStyle?: string): string | null {
         // 🔴 [2026-10-24] 无字叛军旗（panshu）：不生成、不入缓存、永远返回 null
-        if (this.isBlankRebelFlagFaction(factionId)) return null;
+        // 🔴 [2026-11-20] 历史模式无主据点例外：走文化旗帜兜底（贴文化符号）
+        if (!factionId) return null;
+        if (this.isBlankRebelFlagFaction(factionId) && !this.isCultureFallbackFlag(factionId)) return null;
         const spec = this.resolveFlagTextSpec(factionId, buildingStyle);
         const cached = this.processedFlagCache.get(spec.variantKey);
         if (cached) return cached;
@@ -2370,7 +2441,9 @@ export class CityAssetManager {
         // 🔴 [2026-10-24 主人「叛军是旗帜上没有字」] panshu（叛军）**永远不写字**：
         //    值登记 'RANDOM' 的势力直接返回 null，连「叛军」二字都不许画到旗上。
         //    （旧 panjun 起义占位势力已于 2026-10-25 删除，不再有「panjun 旗号要写字」的特例。）
-        if (!factionId || this.isBlankRebelFlagFaction(factionId)) return null;
+        // 🔴 [2026-11-20] 例外：历史模式无主据点走文化旗帜兜底（贴文化符号），见 isCultureFallbackFlag
+        if (!factionId) return null;
+        if (this.isBlankRebelFlagFaction(factionId) && !this.isCultureFallbackFlag(factionId)) return null;
 
         const spec = this.resolveFlagTextSpec(factionId, buildingStyle);
         const cached = this.processedFlagCache.get(spec.variantKey);
@@ -2401,7 +2474,9 @@ export class CityAssetManager {
      */
     public static getProcessedFlagTextSync(factionId: string, buildingStyle?: string): string | null {
         // 🔴 [2026-10-24] 无字叛军旗（panshu）：军团旗 / 战场旗也不许写字（同 getProcessedFlagText）
-        if (!factionId || this.isBlankRebelFlagFaction(factionId)) return null;
+        // 🔴 [2026-11-20] 历史模式无主据点例外：走文化旗帜兜底
+        if (!factionId) return null;
+        if (this.isBlankRebelFlagFaction(factionId) && !this.isCultureFallbackFlag(factionId)) return null;
         const spec = this.resolveFlagTextSpec(factionId, buildingStyle);
         const cached = this.processedFlagCache.get(spec.variantKey);
         if (cached) return cached;

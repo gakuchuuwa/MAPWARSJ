@@ -14,6 +14,7 @@ import {
     RESERVED_FACTION_COLOR_HEXES,
 } from '../data/HistoricalFactionColors';
 import { Faction } from '../types/core';
+import { BLANK_REBEL_FACTION_ID } from '../data/RebelFaction';
 /**
  * ═══════════════════════════════════════════════════════════════════
  * 【正规势力色系统】— 与叛军旗面系统无关，勿混用叛军逻辑
@@ -433,6 +434,8 @@ export class FactionManager {
 
     public getFactionName(id: string): string {
         // 🔴 [2026-11-13 主人令「当然要显示势力本名，一切按历史」] 不再用时代泛称顶替势力名
+        // 🔴 [2026-11-20 主人令「把叛军删除，不设置叛军势力」] 无主据点（panshu）不是势力，只显示「无主」
+        if (id === BLANK_REBEL_FACTION_ID) return '无主';
         const faction = this.factions.get(id);
         return faction ? faction.name : '未知势力';
     }
