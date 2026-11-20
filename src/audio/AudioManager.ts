@@ -2607,72 +2607,7 @@ const BGM_FALLBACK_MAP: Record<string, string> = {
 
 
 const PAUSED_BGM_FOLDERS = new Set<string>([
-
-
-
-
-
-
-
-    'BERBER',
-
-
-
-
-
-
-
-    'hes_a_pirate',
-
-
-
-
-
-
-
-    'WEST_ASIA',
-
-
-
-
-
-
-
-    'victory',
-
-
-
-
-
-
-
-    'GERMANIC',
-
-
-
-
-
-
-
-    'rock_house_jail',
-
-
-
-
-
-
-
-    'helmet_to_helmet',
-
-
-
-
-
-
-
-    'manqing',
-    'portuguese_a',
-    'portuguese_b',
+    // 2026-11-20 清空：停曲方式改为「把 .aud 挪进 public/bgm/_paused/」，扫描天然跳过 _ 开头目录，无需名单
 ]);
 
 
@@ -2905,7 +2840,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    CENTRAL: 0.56,  // -17.9 LUFS · （原 0.70，2026-09-25 主人要求降低一点，-2dB → 0.56）
 
 
 
@@ -3177,7 +3111,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    NORTHEAST: 0.708,  // -18.0 LUFS
 
 
 
@@ -3249,7 +3182,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    wuzhou: 0.7,  // -17.9 LUFS
 
 
 
@@ -3489,7 +3421,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    thraco_dacian: 0.638,     // -17.1 LUFS · Thraco-Dacian Tribal Drums（色雷斯部落鼓）
 
 
 
@@ -3497,7 +3428,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    bulgarian_war: 0.741,     // -18.4 LUFS · Bulgarian War Drums（保加利亚战鼓）
 
 
 
@@ -3793,7 +3723,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    western_b: 0.575,  // -16.2 LUFS
 
 
 
@@ -3809,7 +3738,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    tibet_b: 0.750,  // -18.5 LUFS
 
 
 
@@ -3817,7 +3745,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    puru_b: 0.668,  // -17.5 LUFS
 
 
 
@@ -3890,7 +3817,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    western_a: 0.603,  // -16.6 LUFS
 
 
 
@@ -3938,7 +3864,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    india_a: 0.724,  // -18.2 LUFS
 
 
 
@@ -3962,7 +3887,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    mughal_a: 0.684,  // -17.7 LUFS
 
 
 
@@ -3978,7 +3902,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    bengalis_a: 0.684,  // -17.7 LUFS
 
 
 
@@ -3986,7 +3909,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    bengalis_b: 0.646,  // -17.2 LUFS
 
 
 
@@ -3994,7 +3916,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    gurjaras_a: 0.631,  // -17.0 LUFS
 
 
 
@@ -4050,7 +3971,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    franks_b: 0.716,  // -18.1 LUFS
 
 
 
@@ -4058,7 +3978,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    burgundians_a: 0.631,  // -17.0 LUFS
 
 
 
@@ -4074,7 +3993,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    britons_b: 0.676,  // -17.6 LUFS
 
 
 
@@ -4082,7 +4000,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    celts_a: 0.708,  // -18.0 LUFS
 
 
 
@@ -4122,7 +4039,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    saxons_b: 0.700,  // -17.9 LUFS
 
 
 
@@ -4170,7 +4086,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    poles_a: 0.692,  // -17.8 LUFS
 
 
 
@@ -4186,7 +4101,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    bohemians_a: 0.575,  // -16.2 LUFS
 
 
 
@@ -4210,7 +4124,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    magyar_a: 0.617,  // -16.8 LUFS
 
 
 
@@ -4218,7 +4131,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    magyar_b: 0.661,  // -17.4 LUFS
 
 
 
@@ -4226,7 +4138,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    lithuanians_a: 0.708,  // -18.0 LUFS
 
 
 
@@ -4250,7 +4161,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    bulgarians_a: 0.661,  // -17.4 LUFS
 
 
 
@@ -4258,7 +4168,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    bulgarians_b: 0.653,  // -17.3 LUFS
 
 
 
@@ -4274,7 +4183,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    byzantine_b: 0.676,  // -17.6 LUFS
 
 
 
@@ -4282,7 +4190,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    armenians_a: 0.767,  // -18.7 LUFS
 
 
 
@@ -4306,7 +4213,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    georgians_a: 0.716,  // -18.1 LUFS
 
 
 
@@ -4314,7 +4220,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    georgians_b: 0.716,  // -18.1 LUFS
 
 
 
@@ -4322,7 +4227,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    latin_a: 0.610,  // -16.7 LUFS
 
 
 
@@ -4346,7 +4250,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    sicilians_a: 0.638,  // -17.1 LUFS
 
 
 
@@ -4354,7 +4257,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    sicilians_b: 0.708,  // -18.0 LUFS
 
 
 
@@ -4362,7 +4264,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    spanish_a: 0.692,  // -17.8 LUFS
 
 
 
@@ -4370,7 +4271,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    spanish_b: 0.653,  // -17.3 LUFS
 
 
 
@@ -4378,7 +4278,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    portuguese_a: 0.692,  // -17.8 LUFS
 
 
 
@@ -4386,7 +4285,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    portuguese_b: 0.692,  // -17.8 LUFS
 
 
 
@@ -4409,7 +4307,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    burmese_a: 0.741,  // -18.4 LUFS
 
 
 
@@ -4417,7 +4314,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    africa_a: 0.684,  // -17.7 LUFS
 
 
 
@@ -4425,7 +4321,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    khmer_a: 0.716,  // -18.1 LUFS
 
 
 
@@ -4433,7 +4328,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    khmer_b: 0.700,  // -17.9 LUFS
 
 
 
@@ -4457,7 +4351,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    vietnamese_b: 0.668,  // -17.5 LUFS
 
 
 
@@ -4481,7 +4374,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    malay_b: 0.708,  // -18.0 LUFS
 
 
 
@@ -4497,7 +4389,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    berber_b: 0.700,  // -17.9 LUFS
 
 
 
@@ -4505,7 +4396,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    ethiopians_a: 0.596,  // -16.5 LUFS
 
 
 
@@ -4513,7 +4403,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    ethiopians_b: 0.653,  // -17.3 LUFS
 
 
 
@@ -4521,7 +4410,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    inca_a: 0.676,  // -17.6 LUFS
 
 
 
@@ -4529,7 +4417,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    athenians_a: 0.794,  // -19.0 LUFS
 
 
 
@@ -4537,7 +4424,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    athenians_b: 0.708,  // -18.0 LUFS
 
 
 
@@ -4577,7 +4463,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    mayans_b: 0.638,  // -17.1 LUFS
 
 
 
@@ -4593,7 +4478,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    muisca_b: 0.661,  // -17.4 LUFS
 
 
 
@@ -4601,7 +4485,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    mapuche_a: 0.653,  // -17.3 LUFS
 
 
 
@@ -4609,7 +4492,6 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    mapuche_b: 0.661,  // -17.4 LUFS
 
 
 
@@ -4633,34 +4515,15 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    tupi_b: 0.668,  // -17.5 LUFS
 
     // 2026-11-15 新增 OpenGameArt CC0 无版权战斗曲（YouTube 直播安全）
     CC_FINAL_BATTLE: 0.437,       // -13.8 LUFS
-    CC_HOPE_BATTLE: 0.279,        // -9.9 LUFS
-    CC_WAR_THEME: 0.355,          // -12.0 LUFS
-    CC_MEDIEVAL_BATTLE: 0.422,    // -13.5 LUFS
-    CC_KNIGHTS_CHALLENGE: 0.412,  // -13.3 LUFS
-    CC_CALL_TO_WAR: 0.394,        // -12.9 LUFS
-    CC_TO_BATTLE: 0.452,          // -14.1 LUFS
-    CC_EYE_OF_STORM: 1.135,       // -22.1 LUFS
     CC_FIRE_DRAGON: 0.380,        // -12.6 LUFS
     CC_QAZI_BATTLE: 0.394,        // -12.9 LUFS
-    CC_BATTLE_THEME: 0.355,       // -12.0 LUFS
-    CC_ROCKY_CLIFFS: 0.759,       // -18.6 LUFS
-    CC_PREPARE_SWORDS: 0.473,     // -14.5 LUFS
-    CC_MILLION_ELEPHANTS: 0.309,  // -10.8 LUFS
-    CC_ASIAN_ORIENTAL: 1.109,     // -21.9 LUFS
-    CC_INDIAN_TENSE: 0.447,       // -14.0 LUFS
-    CC_RELICS_OF_PAST: 2.065,     // -27.3 LUFS
-    CC_MYSTICAL_EAST: 1.365,      // -23.7 LUFS
-    CC_DESERT_CARAVAN: 3.090,     // -30.8 LUFS
     CC_DESERT_PLAINS: 4.786,      // -34.6 LUFS
     CC_EPIC_JUNGLE: 0.537,        // -15.6 LUFS
     CC_TRIBAL_DRUMS: 0.380,       // -12.6 LUFS
-    CC_KRAKATOA_DRUMS: 0.556,     // -15.9 LUFS
     CC_THOR_VICTORY: 0.269,       // -9.6 LUFS
-    CC_GREYARMS_CELTIC: 3.273,    // -31.3 LUFS
 
 };
 
@@ -4742,7 +4605,7 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-        'CENTRAL', 'JIANGNAN', 'BASHU', 'LINGNAN', 'HEXI', 'NORTH', 'NORTHEAST',
+        'JIANGNAN', 'BASHU', 'LINGNAN', 'HEXI', 'NORTH',
 
 
 
@@ -4750,7 +4613,7 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-        'JAPAN', 'KOREA', 'nobunaga', 'xianqin', 'liuhan', 'wuzhou',
+        'JAPAN', 'KOREA', 'nobunaga', 'xianqin', 'liuhan',
 
 
 
@@ -4758,7 +4621,7 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-        'zhaosong', 'daming', 'manqing'
+        'zhaosong', 'daming'
 
 
 
@@ -4790,7 +4653,7 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-    GERMANIC: ['GERMANIC', 'helmet_to_helmet', 'drakkar_drums', 'viking_war_drums', 'furious_march'],
+    GERMANIC: ['drakkar_drums', 'viking_war_drums', 'furious_march'],
 
 
 
@@ -4806,7 +4669,7 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-    ORIE: ['WEST_ASIA', 'BERBER', 'holy_land_battle', 'desert_war', 'ottoman_drums'],
+    ORIE: ['holy_land_battle', 'desert_war', 'ottoman_drums'],
 
 
 
@@ -4814,7 +4677,7 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-    LATIN: ['LATIN', 'victory', 'ezios_family'],
+    LATIN: ['LATIN', 'ezios_family'],
 
 
 
@@ -4862,7 +4725,7 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-    THRACIAN: ['rock_house_jail', 'gaida_echoes', 'thraco_dacian', 'bulgarian_war'],
+    THRACIAN: ['gaida_echoes'],
 
 
 
@@ -4878,7 +4741,7 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-    AMERICA: ['hes_a_pirate', 'aztec_war_drums', 'mexica_ritual', 'eagle_warrior'],
+    AMERICA: ['aztec_war_drums', 'mexica_ritual', 'eagle_warrior'],
 
 
 

@@ -1328,8 +1328,8 @@ export function drawShipSkillStatusVfx(
         const topY = it.y - it.size * 0.42;
         if (it.six === 'hunzhan' || it.six === 'shengzhan') {
             const isHeal = it.six === 'shengzhan';
-            const bw = Math.max(36, Math.round(it.size * 0.5));
-            const bh = 6;
+            const bw = Math.max(24, Math.round(it.size * 0.34));
+            const bh = 4;
             const x0 = Math.round(it.x - bw * 0.5);
             const y0 = Math.round(topY - bh * 0.5);
             const fillW = Math.max(1, Math.min(bw, Math.round(bw * clamp01(it.hpRatio))));
@@ -1349,7 +1349,7 @@ export function drawShipSkillStatusVfx(
             ctx.fillRect(x0, y0 + topH, fillW, bh - topH);
             if (fillW > 1 && fillW < bw) {
                 ctx.fillStyle = isHeal ? '#c4ffd6' : '#ffa3ad';
-                ctx.fillRect(x0 + fillW - 2, y0, 2, bh);
+                ctx.fillRect(x0 + fillW - 1, y0, 1, bh);
             }
             continue;
         }
@@ -1583,8 +1583,8 @@ export function drawScene13SkillStatusVfx(
             const isHeal = iconEntry.six === 'shengzhan';
             const maxHp = Math.max(1, unitMaxHpOf ? unitMaxHpOf(m) : (m.skillMaxHp ?? 100));
             const hpRatio = clamp01(m.hp / maxHp);
-            const bw = m.hero ? 36 : 28;
-            const bh = m.hero ? 5 : 4;
+            const bw = m.hero ? 24 : 18;
+            const bh = m.hero ? 4 : 3;
             const x0 = Math.round(m.x - bw * 0.5);
             const y0 = Math.round(y - (m.hero ? 35 : 28) - bh * 0.5);
             const fillW = Math.max(1, Math.min(bw, Math.round(bw * hpRatio)));
@@ -1610,7 +1610,7 @@ export function drawScene13SkillStatusVfx(
             // 涨跌游标亮边（未满格时高亮当前正在掉血/涨血的切口边缘）
             if (fillW > 1 && fillW < bw) {
                 ctx.fillStyle = isHeal ? '#c4ffd6' : '#ffa3ad';
-                ctx.fillRect(x0 + fillW - 2, y0, 2, bh);
+                ctx.fillRect(x0 + fillW - 1, y0, 1, bh);
             }
             continue;
         }
