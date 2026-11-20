@@ -522,6 +522,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "ailan_julushi",
@@ -549,6 +550,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "迦勒底",
             "enemyGeneralId": "wuer_boshasha",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -1355,6 +1357,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "bfe2_mardonius",
@@ -1396,6 +1399,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "色雷斯",
             "enemyGeneralId": "seleisi_brygi_shouling",
             "enemyTroops": 15000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -3722,6 +3726,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "xila_cleomedes",
@@ -3760,6 +3765,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "米洛斯",
             "enemyGeneralId": "melos_shouling",
             "enemyTroops": 3420,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -3792,6 +3798,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_STORM",
         "winner": "attacker",
         "battle": {
             "generalId": "xila_nixiyasi",
@@ -3833,6 +3840,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "叙拉古",
             "enemyGeneralId": "syracuse_hermocrates",
             "enemyTroops": 6430,
+            "weatherKind": "SEA_STORM",
             "introLines": []
         }
     },
@@ -4046,6 +4054,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
         "winner": "attacker",
         "battle": {
             "generalId": "xila_alcibiades",
@@ -4067,6 +4076,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "斯巴达",
             "enemyGeneralId": "lagoniya_mindarus",
             "enemyTroops": 12000,
+            "weatherKind": "MONSOON_SQUALL",
             "introLines": []
         }
     },
@@ -4098,6 +4108,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "xila_alcibiades",
@@ -4125,6 +4136,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "斯巴达",
             "enemyGeneralId": "lagoniya_helixus",
             "enemyTroops": 5000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -5271,6 +5283,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SNOW",
         "winner": "attacker",
         "battle": {
             "generalId": "lagoniya_lysanoridas",
@@ -5294,6 +5307,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "底比斯",
             "enemyGeneralId": "boootiya_pelopidas",
             "enemyTroops": 12000,
+            "weatherKind": "SNOW",
             "introLines": []
         }
     },
@@ -7057,6 +7071,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -7113,6 +7128,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "阿契美尼德",
             "enemyGeneralId": "halikanasu_memnon",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -7253,6 +7269,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -7291,6 +7308,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "推罗",
             "enemyGeneralId": "kanan_azemier",
             "enemyTroops": 20000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -7465,6 +7483,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SNOW",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -7506,6 +7525,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "阿契美尼德",
             "enemyGeneralId": "aqimeinide_aertabazanuosi",
             "enemyTroops": 1350,
+            "weatherKind": "SNOW",
             "introLines": []
         }
     },
@@ -7694,6 +7714,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "weatherKind": "FREEZE",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -7721,6 +7742,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "粟特",
             "enemyGeneralId": "suogediyana_arimazes",
             "enemyTroops": 1000,
+            "weatherKind": "FREEZE",
             "introLines": []
         }
     },
@@ -7753,6 +7775,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_STORM",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -7812,6 +7835,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "波罗婆",
             "enemyGeneralId": "gen_bolusi",
             "enemyTroops": 30000,
+            "weatherKind": "SEA_STORM",
             "introLines": []
         }
     },
@@ -7916,6 +7940,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SNOW",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -7984,6 +8009,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "科塞亚",
             "enemyGeneralId": "kesaiya_shouling",
             "enemyTroops": 10000,
+            "weatherKind": "SNOW",
             "introLines": []
         }
     },
@@ -8658,6 +8684,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "antigonid_demetrius",
@@ -8685,6 +8712,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "罗得",
             "enemyGeneralId": "rhodes_shouling",
             "enemyTroops": 7000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -10156,6 +10184,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "qin_lvbuwei",
@@ -10177,6 +10206,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "楚国",
             "enemyGeneralId": "chunshen_huangxie",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -11193,6 +11223,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": true
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_14",
@@ -11234,6 +11265,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "西瓯",
             "enemyGeneralId": "bfe3_16",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -11531,6 +11563,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
         "winner": "attacker",
         "battle": {
             "generalId": "wazhai_zhanghan",
@@ -11581,6 +11614,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "楚国",
             "enemyGeneralId": "bfe_xiangliang",
             "enemyTroops": 30000,
+            "weatherKind": "MONSOON_SQUALL",
             "introLines": []
         }
     },
@@ -11762,6 +11796,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SANDSTORM",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_liubang",
@@ -11794,6 +11829,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "楚国",
             "enemyGeneralId": "xichu_xiangyu",
             "enemyTroops": 30000,
+            "weatherKind": "SANDSTORM",
             "introLines": []
         }
     },
@@ -12133,6 +12169,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_FOG",
         "winner": "draw",
         "battle": {
             "generalId": "xiongnu_maodun",
@@ -12165,6 +12202,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "刘汉",
             "enemyGeneralId": "han_d_liubang",
             "enemyTroops": 20000,
+            "weatherKind": "SEA_FOG",
             "introLines": []
         }
     },
@@ -13207,6 +13245,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SNOW",
         "winner": "attacker",
         "battle": {
             "generalId": "maqidun_gen_61",
@@ -13245,6 +13284,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "罗马共和国",
             "enemyGeneralId": "luoma_gongheguo_shouling",
             "enemyTroops": 4500,
+            "weatherKind": "SNOW",
             "introLines": []
         }
     },
@@ -14247,6 +14287,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "shuofang_weiqing",
@@ -14279,6 +14320,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "匈奴",
             "enemyGeneralId": "xiongnu_shouling",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -14600,6 +14642,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SANDSTORM",
         "winner": "attacker",
         "battle": {
             "generalId": "shuofang_weiqing",
@@ -14646,6 +14689,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "匈奴",
             "enemyGeneralId": "xiongnu_yizhixie",
             "enemyTroops": 30000,
+            "weatherKind": "SANDSTORM",
             "introLines": []
         }
     },
@@ -14751,6 +14795,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "han_lubode",
@@ -14798,6 +14843,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "南越",
             "enemyGeneralId": "nanyue_gen_76",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -16008,6 +16054,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "gen_julius_caesar",
@@ -16073,6 +16120,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "庞培军团",
             "enemyGeneralId": "pompeians_gen_90",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -16727,6 +16775,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "antonians_gen_105",
@@ -16750,6 +16799,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "罗马帝国",
             "enemyGeneralId": "luoma_diguo_gen_8",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -18309,6 +18359,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_STORM",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_127",
@@ -18350,6 +18401,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "切鲁西",
             "enemyGeneralId": "bfe_arminius",
             "enemyTroops": 24000,
+            "weatherKind": "SEA_STORM",
             "introLines": []
         }
     },
@@ -18649,6 +18701,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_STORM",
         "winner": "attacker",
         "battle": {
             "generalId": "lulin_liuxiu",
@@ -18686,6 +18739,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "新国",
             "enemyGeneralId": "bfe3_56",
             "enemyTroops": 18500,
+            "weatherKind": "SEA_STORM",
             "introLines": []
         }
     },
@@ -18925,6 +18979,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": true
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_142",
@@ -18981,6 +19036,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "睢阳梁国",
             "enemyGeneralId": "liuyong_liang_gen_143",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -19517,6 +19573,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_153",
@@ -19543,6 +19600,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "成家",
             "enemyGeneralId": "chengjia_gen_154",
             "enemyTroops": 30000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -20144,6 +20202,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "HEATWAVE",
         "winner": "attacker",
         "battle": {
             "generalId": "li_s_mayuan",
@@ -20209,6 +20268,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "五溪",
             "enemyGeneralId": "wuling_xiangdancheng",
             "enemyTroops": 30000,
+            "weatherKind": "HEATWAVE",
             "introLines": []
         }
     },
@@ -20497,6 +20557,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "xiyuduhu_banchao",
@@ -20535,6 +20597,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "匈奴",
             "enemyGeneralId": "xiongnu_shouling_3",
             "enemyTroops": 1000,
+            "weatherKind": "GALE",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -20692,6 +20756,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SNOW",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_170",
@@ -20730,6 +20795,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "车师",
             "enemyGeneralId": "chagatai_shouling",
             "enemyTroops": 7000,
+            "weatherKind": "SNOW",
             "introLines": []
         }
     },
@@ -20957,6 +21023,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "xiyuduhu_banchao",
@@ -21003,6 +21070,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "莎车",
             "enemyGeneralId": "shache_shouling",
             "enemyTroops": 25000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -21685,6 +21753,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_STORM",
         "winner": "defender",
         "battle": {
             "generalId": "luoma_diguo_gen_13",
@@ -21732,6 +21801,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "哈特拉王国",
             "enemyGeneralId": "hatra_gen_189",
             "enemyTroops": 20000,
+            "weatherKind": "SEA_STORM",
             "introLines": []
         }
     },
@@ -22776,6 +22846,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SNOW",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_17",
@@ -22797,6 +22868,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "烧当",
             "enemyGeneralId": "shaodang_shouling",
             "enemyTroops": 12000,
+            "weatherKind": "SNOW",
             "introLines": []
         }
     },
@@ -23160,6 +23232,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "jingzhou_gs_huangfusong",
@@ -23197,6 +23271,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "黄巾",
             "enemyGeneralId": "baibo_zhangjue",
             "enemyTroops": 30000,
+            "weatherKind": "GALE",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -23990,6 +24066,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "draw",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -24028,6 +24105,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "徐州",
             "enemyGeneralId": "pizhou_lvbu",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -24193,6 +24271,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "xiliangjun_gen_229",
@@ -24220,6 +24299,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "曹魏",
             "enemyGeneralId": "cao_d_caocao",
             "enemyTroops": 8000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -24550,6 +24630,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -24571,6 +24652,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "冀州",
             "enemyGeneralId": "bfe3_71",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -24755,6 +24837,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -24793,6 +24876,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "冀州",
             "enemyGeneralId": "yuan_shao_gen_238",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -25225,6 +25309,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -25257,6 +25342,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "孙吴",
             "enemyGeneralId": "jiujiang_zhouyu",
             "enemyTroops": 30000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -25357,6 +25443,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "FREEZE",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -25413,6 +25500,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "蜀汉",
             "enemyGeneralId": "cangsong_machao",
             "enemyTroops": 30000,
+            "weatherKind": "FREEZE",
             "introLines": []
         }
     },
@@ -25571,6 +25659,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -25618,6 +25707,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "汉宁",
             "enemyGeneralId": "hanning_gen_250",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -25701,6 +25791,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_zhanghe",
@@ -25724,6 +25815,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "蜀汉",
             "enemyGeneralId": "shu_liubei",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -26682,6 +26774,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "DRIZZLE_MIST",
         "winner": "attacker",
         "battle": {
             "generalId": "caowei_gen_18",
@@ -26723,6 +26816,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "辽东",
             "enemyGeneralId": "bfe_cb_gongsun_d_1",
             "enemyTroops": 20000,
+            "weatherKind": "DRIZZLE_MIST",
             "introLines": []
         }
     },
@@ -26755,6 +26849,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
         "winner": "attacker",
         "battle": {
             "generalId": "sima_d_simayi",
@@ -26829,6 +26924,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "辽东",
             "enemyGeneralId": "bfe_cb_gongsun_d_1",
             "enemyTroops": 30000,
+            "weatherKind": "MONSOON_SQUALL",
             "introLines": []
         }
     },
@@ -26946,6 +27042,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "HEATWAVE",
         "winner": "defender",
         "battle": {
             "generalId": "sima_d_simayi",
@@ -26992,6 +27089,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "孙吴",
             "enemyGeneralId": "sunwu_d_gen_270",
             "enemyTroops": 20000,
+            "weatherKind": "HEATWAVE",
             "introLines": []
         }
     },
@@ -27344,6 +27442,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "caowei_gen_272",
@@ -27385,6 +27484,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "蜀汉",
             "enemyGeneralId": "qingqiang_jiangwei",
             "enemyTroops": 10000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -27488,6 +27588,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "HEATWAVE",
         "winner": "attacker",
         "battle": {
             "generalId": "aba_shapuer",
@@ -27514,6 +27615,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "罗马帝国",
             "enemyGeneralId": "bfe3_77",
             "enemyTroops": 20000,
+            "weatherKind": "HEATWAVE",
             "introLines": []
         }
     },
@@ -27987,6 +28089,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "HEATWAVE",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_79",
@@ -28060,6 +28163,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "帕尔米拉",
             "enemyGeneralId": "paermila_gen_301",
             "enemyTroops": 30000,
+            "weatherKind": "HEATWAVE",
             "introLines": []
         }
     },
@@ -28610,6 +28714,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "dongjin_gen_314",
@@ -28683,6 +28788,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "孙吴",
             "enemyGeneralId": "sunwu_d_gen_317",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -29645,6 +29751,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "yuzhou_zuti",
@@ -29692,6 +29799,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "谯城坞军",
             "enemyGeneralId": "fanya_jun_gen_337",
             "enemyTroops": 2500,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -30279,6 +30387,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "shizhao_d_shihu",
@@ -30353,6 +30462,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "汉赵",
             "enemyGeneralId": "han_zhao_gen_343",
             "enemyTroops": 20000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -30788,6 +30898,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "murong_murongke",
@@ -30820,6 +30931,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "冉魏",
             "enemyGeneralId": "ranwei_d_ranmin",
             "enemyTroops": 20000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -30951,6 +31063,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_cb_sashan_2",
@@ -30989,6 +31102,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "罗马帝国",
             "enemyGeneralId": "luoma_diguo_gen_350",
             "enemyTroops": 5300,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -31107,6 +31221,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": true
         },
+        "weatherKind": "SANDSTORM",
         "winner": "defender",
         "battle": {
             "generalId": "bfe_cb_sashan_2",
@@ -31148,6 +31263,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "罗马帝国",
             "enemyGeneralId": "gen_julian_apostate",
             "enemyTroops": 20000,
+            "weatherKind": "SANDSTORM",
             "introLines": []
         }
     },
@@ -31182,6 +31298,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "fushi_wangmeng",
@@ -31220,6 +31337,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "蒲坂晋公军",
             "enemyGeneralId": "fuliu_jun_gen_354",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -31303,6 +31421,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_87",
@@ -31329,6 +31448,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "苻秦",
             "enemyGeneralId": "fushi_wangmeng",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -31744,6 +31864,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "goths_migration_gen_21",
@@ -31785,6 +31906,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "罗马帝国",
             "enemyGeneralId": "luoma_diguo_gen_353",
             "enemyTroops": 10000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -32354,6 +32476,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "weatherKind": "HEATWAVE",
         "winner": "attacker",
         "battle": {
             "generalId": "dingzhou_d_murongchui",
@@ -32409,6 +32532,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "翟魏",
             "enemyGeneralId": "zhaiwei_gen_363",
             "enemyTroops": 20000,
+            "weatherKind": "HEATWAVE",
             "introLines": []
         }
     },
@@ -32440,6 +32564,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "FREEZE",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_murongbao",
@@ -32499,6 +32624,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "拓跋魏",
             "enemyGeneralId": "tuoba_tuobagui",
             "enemyTroops": 20000,
+            "weatherKind": "FREEZE",
             "introLines": []
         }
     },
@@ -32608,6 +32734,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "tuoba_tuobagui",
@@ -32649,6 +32776,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "慕容燕",
             "enemyGeneralId": "bfe_murongbao",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -32806,6 +32934,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "wang_d_liuyu",
@@ -32861,6 +32990,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "桓楚",
             "enemyGeneralId": "huanchu_gen_368",
             "enemyTroops": 2700,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -32996,6 +33126,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "wang_d_liuyu",
@@ -33023,6 +33154,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "慕容燕",
             "enemyGeneralId": "bfe3_90",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -33685,6 +33817,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_376",
@@ -33712,6 +33845,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "刘宋",
             "enemyGeneralId": "liusong_gen_378",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -33806,6 +33940,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SANDSTORM",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_22",
@@ -33862,6 +33997,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "赫连夏国",
             "enemyGeneralId": "helian_gen_379",
             "enemyTroops": 30000,
+            "weatherKind": "SANDSTORM",
             "introLines": []
         }
     },
@@ -33893,6 +34029,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SANDSTORM",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_380",
@@ -33939,6 +34076,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "赫连夏国",
             "enemyGeneralId": "helian_gen_379",
             "enemyTroops": 20000,
+            "weatherKind": "SANDSTORM",
             "introLines": []
         }
     },
@@ -35682,6 +35820,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "defender",
         "battle": {
             "generalId": "tuoba_yuanying",
@@ -35719,6 +35858,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "萧梁",
             "enemyGeneralId": "hao_d_weirui",
             "enemyTroops": 30000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -35750,6 +35890,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "FREEZE",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_403",
@@ -35777,6 +35918,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "萧梁",
             "enemyGeneralId": "nan_liang_gen_404",
             "enemyTroops": 15000,
+            "weatherKind": "FREEZE",
             "introLines": []
         }
     },
@@ -35808,6 +35950,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SNOW",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_406",
@@ -35834,6 +35977,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "萧梁",
             "enemyGeneralId": "nan_liang_gen_405",
             "enemyTroops": 30000,
+            "weatherKind": "SNOW",
             "introLines": []
         }
     },
@@ -36147,6 +36291,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "zhengzhou_chenqingzhi",
@@ -36203,6 +36349,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "拓跋魏",
             "enemyGeneralId": "tuoba_gen_412",
             "enemyTroops": 5000,
+            "weatherKind": "MONSOON_SQUALL",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -36570,6 +36718,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "yuwen_yuwentai",
@@ -36629,6 +36778,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "高齐",
             "enemyGeneralId": "gaoqi_d_gen_414",
             "enemyTroops": 6000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -37143,6 +37293,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "yuwen_gen_419",
@@ -37199,6 +37350,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "萧梁",
             "enemyGeneralId": "nan_liang_gen_420",
             "enemyTroops": 30000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -37586,6 +37738,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "chen_gen_422",
@@ -37642,6 +37795,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "萧梁",
             "enemyGeneralId": "bfe_wang_lin",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -38208,6 +38362,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_FOG",
         "winner": "attacker",
         "battle": {
             "generalId": "sui_yangjian",
@@ -38249,6 +38404,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "突厥",
             "enemyGeneralId": "tujue_gen_428",
             "enemyTroops": 5000,
+            "weatherKind": "SEA_FOG",
             "introLines": []
         }
     },
@@ -38280,6 +38436,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "hongnong_jun_yangsu",
@@ -38317,6 +38474,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "陈国",
             "enemyGeneralId": "yidou_qixin",
             "enemyTroops": 8000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -38406,6 +38564,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "hongnong_jun_yangsu",
@@ -38461,6 +38620,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "江南义军",
             "enemyGeneralId": "bfe_gao_zhihui",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -39798,6 +39958,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "dingxiang_d_lijing",
@@ -39863,6 +40024,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "辅宋",
             "enemyGeneralId": "fusong_gen_446",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -39973,6 +40135,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "weatherKind": "SEA_FOG",
         "winner": "attacker",
         "battle": {
             "generalId": "dingxiang_d_lijing",
@@ -40014,6 +40177,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "突厥",
             "enemyGeneralId": "tujue_xielikehan",
             "enemyTroops": 10000,
+            "weatherKind": "SEA_FOG",
             "introLines": []
         }
     },
@@ -40142,6 +40306,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "song2_houjunji",
@@ -40165,6 +40330,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "吐蕃",
             "enemyGeneralId": "tubo_songzanganbu",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -40582,6 +40748,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SNOW",
         "winner": "attacker",
         "battle": {
             "generalId": "weihaiwei_sudingfang",
@@ -40623,6 +40790,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "咄陆",
             "enemyGeneralId": "duolu_ashinahelu",
             "enemyTroops": 10000,
+            "weatherKind": "SNOW",
             "introLines": []
         }
     },
@@ -41374,6 +41542,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "gar_lunqinling",
@@ -41395,6 +41564,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "李唐",
             "enemyGeneralId": "heyuan_d_heichichangzhi",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -41624,6 +41794,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "BLIZZARD",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_461",
@@ -41665,6 +41836,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "吐蕃",
             "enemyGeneralId": "gar_lunqinling",
             "enemyTroops": 20000,
+            "weatherKind": "BLIZZARD",
             "introLines": []
         }
     },
@@ -41697,6 +41869,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "FREEZE",
         "winner": "defender",
         "battle": {
             "generalId": "wuzhou_d_gen_463",
@@ -41765,6 +41938,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "突厥",
             "enemyGeneralId": "tujue_gen_462",
             "enemyTroops": 15000,
+            "weatherKind": "FREEZE",
             "introLines": []
         }
     },
@@ -41797,6 +41971,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SNOW",
         "winner": "attacker",
         "battle": {
             "generalId": "wuzhou_d_gen_25",
@@ -41856,6 +42031,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "吐蕃",
             "enemyGeneralId": "tubo_gen_464",
             "enemyTroops": 20000,
+            "weatherKind": "SNOW",
             "introLines": []
         }
     },
@@ -42079,6 +42255,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "womaya_gen_472",
@@ -42117,6 +42294,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "怛蜜割据军",
             "enemyGeneralId": "tirmidh_musa_gen_473",
             "enemyTroops": 15000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -42150,6 +42328,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SANDSTORM",
         "winner": "attacker",
         "battle": {
             "generalId": "tujue_gen_462",
@@ -42182,6 +42361,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "李唐",
             "enemyGeneralId": "tang_gen_467",
             "enemyTroops": 20000,
+            "weatherKind": "SANDSTORM",
             "introLines": []
         }
     },
@@ -42419,6 +42599,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_468",
@@ -42440,6 +42621,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "吐蕃",
             "enemyGeneralId": "tubo_gen_469",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -42643,6 +42825,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "HEATWAVE",
         "winner": "attacker",
         "battle": {
             "generalId": "tujishi_sulukehan",
@@ -42684,6 +42867,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "倭马亚",
             "enemyGeneralId": "womaya_muslim",
             "enemyTroops": 20000,
+            "weatherKind": "HEATWAVE",
             "introLines": []
         }
     },
@@ -42716,6 +42900,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "BLIZZARD",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_471",
@@ -42748,6 +42933,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "吐蕃",
             "enemyGeneralId": "tubo_xinuoluo",
             "enemyTroops": 10000,
+            "weatherKind": "BLIZZARD",
             "introLines": []
         }
     },
@@ -43148,6 +43334,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "BLIZZARD",
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "womaya_gen_490",
@@ -43180,6 +43368,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "突骑施",
             "enemyGeneralId": "tujishi_sulukehan",
             "enemyTroops": 4000,
+            "weatherKind": "BLIZZARD",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -43267,6 +43457,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "sai_gaijiayun",
@@ -43323,6 +43514,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "突骑施",
             "enemyGeneralId": "tujishi_tuhuoxian",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -44128,6 +44320,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "dayan_cuiqianyou",
@@ -44166,6 +44359,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "李唐",
             "enemyGeneralId": "gaoliang_geshuhan",
             "enemyTroops": 7000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -44197,6 +44391,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "zhuozhou_shisiming",
@@ -44244,6 +44439,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "李唐",
             "enemyGeneralId": "liwang_liguangbi",
             "enemyTroops": 9000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -44343,6 +44539,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "liang_d_zhangxun",
@@ -44366,6 +44563,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大燕",
             "enemyGeneralId": "bfe_yin_ziqi",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -44397,6 +44595,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SANDSTORM",
         "winner": "attacker",
         "battle": {
             "generalId": "zhuozhou_shisiming",
@@ -44434,6 +44633,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "李唐",
             "enemyGeneralId": "lingwu_guoziyi",
             "enemyTroops": 30000,
+            "weatherKind": "SANDSTORM",
             "introLines": []
         }
     },
@@ -45010,6 +45210,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
         "winner": "defender",
         "battle": {
             "generalId": "lingwu_guoziyi",
@@ -45042,6 +45243,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "吐蕃",
             "enemyGeneralId": "yangtong_chisongdezan",
             "enemyTroops": 15000,
+            "weatherKind": "MONSOON_SQUALL",
             "introLines": []
         }
     },
@@ -45340,6 +45542,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "defender",
         "battle": {
             "generalId": "wei2_hunjian",
@@ -45363,6 +45566,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大秦",
             "enemyGeneralId": "tang_zhuci",
             "enemyTroops": 30000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -45394,6 +45598,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SANDSTORM",
         "winner": "attacker",
         "battle": {
             "generalId": "qianzhou_lisheng",
@@ -45421,6 +45626,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大秦",
             "enemyGeneralId": "tang_zhuci",
             "enemyTroops": 10000,
+            "weatherKind": "SANDSTORM",
             "introLines": []
         }
     },
@@ -45820,6 +46026,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "nanzhao_gen_502",
@@ -45858,6 +46065,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "吐蕃",
             "enemyGeneralId": "tubo_gen_503",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -46213,6 +46421,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "HEATWAVE",
         "winner": "defender",
         "battle": {
             "generalId": "kelite_gen_513",
@@ -46239,6 +46448,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "法兰克",
             "enemyGeneralId": "falanji_gen_512",
             "enemyTroops": 6000,
+            "weatherKind": "HEATWAVE",
             "introLines": []
         }
     },
@@ -46389,6 +46599,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_516",
@@ -46416,6 +46627,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "淮西",
             "enemyGeneralId": "bfe_wu_yuanji",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -46529,6 +46741,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "BLIZZARD",
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "yuan_cj_d_lishuo",
@@ -46576,6 +46790,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "淮西",
             "enemyGeneralId": "bfe_wu_yuanji",
             "enemyTroops": 9000,
+            "weatherKind": "BLIZZARD",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -46607,6 +46823,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_517",
@@ -46645,6 +46862,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "淄青军",
             "enemyGeneralId": "ziqing_gen_518",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -46676,6 +46894,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_520",
@@ -46699,6 +46919,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "成德军",
             "enemyGeneralId": "chengde_gen_519",
             "enemyTroops": 20000,
+            "weatherKind": "MONSOON_SQUALL",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -46809,6 +47031,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SNOW",
         "winner": "attacker",
         "battle": {
             "generalId": "xiajiasi_are",
@@ -46847,6 +47070,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "回鹘",
             "enemyGeneralId": "huihu_wusa",
             "enemyTroops": 30000,
+            "weatherKind": "SNOW",
             "introLines": []
         }
     },
@@ -47570,6 +47794,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "baizanting_peiteluonasi",
@@ -47602,6 +47827,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "马拉蒂亚埃米尔国",
             "enemyGeneralId": "malatya_gen_530",
             "enemyTroops": 17500,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -48135,6 +48361,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
         "winner": "attacker",
         "battle": {
             "generalId": "shatuo_likeyong",
@@ -48194,6 +48421,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大齐",
             "enemyGeneralId": "huangwang_huangchao",
             "enemyTroops": 30000,
+            "weatherKind": "MONSOON_SQUALL",
             "introLines": []
         }
     },
@@ -48225,6 +48453,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_STORM",
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "shatuo_likeyong",
@@ -48248,6 +48478,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "朱梁",
             "enemyGeneralId": "dang_d_zhuwen",
             "enemyTroops": 1000,
+            "weatherKind": "SEA_STORM",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -48453,6 +48685,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "FREEZE",
         "winner": "attacker",
         "battle": {
             "generalId": "yang_zhou_yangxingmi",
@@ -48474,6 +48707,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "朱梁",
             "enemyGeneralId": "dang_d_pangshigu",
             "enemyTroops": 30000,
+            "weatherKind": "FREEZE",
             "introLines": []
         }
     },
@@ -48563,6 +48797,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "shatuo_likeyong",
@@ -48586,6 +48822,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "朱梁",
             "enemyGeneralId": "hou_liang_gen_540",
             "enemyTroops": 20000,
+            "weatherKind": "MONSOON_SQUALL",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -48617,6 +48855,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SNOW",
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "dang_d_zhuwen",
@@ -48655,6 +48895,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "李唐",
             "enemyGeneralId": "yaozhou_limaozhen",
             "enemyTroops": 30000,
+            "weatherKind": "SNOW",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -48851,6 +49093,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_FOG",
         "winner": "attacker",
         "battle": {
             "generalId": "yingzhou_d2_licunxu",
@@ -48889,6 +49132,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "朱梁",
             "enemyGeneralId": "hou_liang_gen_541",
             "enemyTroops": 20000,
+            "weatherKind": "SEA_FOG",
             "introLines": []
         }
     },
@@ -49338,6 +49582,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "FREEZE",
         "winner": "attacker",
         "battle": {
             "generalId": "yingzhou_d2_licunxu",
@@ -49388,6 +49633,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大辽",
             "enemyGeneralId": "liao_d_yelvabaoji",
             "enemyTroops": 5000,
+            "weatherKind": "FREEZE",
             "introLines": []
         }
     },
@@ -49922,6 +50168,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "FREEZE",
         "winner": "attacker",
         "battle": {
             "generalId": "hou_jin_gen_549",
@@ -49978,6 +50225,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "成德军",
             "enemyGeneralId": "chengde_gen_550",
             "enemyTroops": 20000,
+            "weatherKind": "FREEZE",
             "introLines": []
         }
     },
@@ -50062,6 +50310,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SANDSTORM",
         "winner": "defender",
         "battle": {
             "generalId": "hou_jin_gen_29",
@@ -50103,6 +50352,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大辽",
             "enemyGeneralId": "liao_d_gen_28",
             "enemyTroops": 20000,
+            "weatherKind": "SANDSTORM",
             "introLines": []
         }
     },
@@ -50588,6 +50838,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "song_zhaokuangyin",
@@ -50635,6 +50886,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "南唐",
             "enemyGeneralId": "chuzhou_d_huangfuhui",
             "enemyTroops": 3000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -51012,6 +51264,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_558",
@@ -51058,6 +51311,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "后蜀",
             "enemyGeneralId": "hou_shu_gen_559",
             "enemyTroops": 20000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -51245,6 +51499,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_STORM",
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_564",
@@ -51300,6 +51556,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "南汉",
             "enemyGeneralId": "nanhan_gen_565",
             "enemyTroops": 20000,
+            "weatherKind": "SEA_STORM",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -51336,6 +51594,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SANDSTORM",
         "winner": "attacker",
         "battle": {
             "generalId": "duonaobaojia_tzimiskes",
@@ -51383,6 +51642,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "罗斯",
             "enemyGeneralId": "xiadunhe_sviatoslav",
             "enemyTroops": 29000,
+            "weatherKind": "SANDSTORM",
             "introLines": []
         }
     },
@@ -51500,6 +51760,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_562",
@@ -51527,6 +51788,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "南唐",
             "enemyGeneralId": "nantang_gen_567",
             "enemyTroops": 30000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -51636,6 +51898,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "song_zhaoguangyi",
@@ -51691,6 +51954,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大辽",
             "enemyGeneralId": "yel_yelvxiuge",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -51776,6 +52040,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_569",
@@ -51817,6 +52082,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大夏",
             "enemyGeneralId": "xiazhou_lijiqian",
             "enemyTroops": 3000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -51848,6 +52114,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "HEATWAVE",
         "winner": "defender",
         "battle": {
             "generalId": "song_gen_562",
@@ -51869,6 +52136,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大辽",
             "enemyGeneralId": "yel_yelvxiuge",
             "enemyTroops": 20000,
+            "weatherKind": "HEATWAVE",
             "introLines": []
         }
     },
@@ -52110,6 +52378,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "FREEZE",
         "winner": "defender",
         "battle": {
             "generalId": "changshan_yangyanzhao",
@@ -52133,6 +52402,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大辽",
             "enemyGeneralId": "bfe_cb_liao_d_1",
             "enemyTroops": 3000,
+            "weatherKind": "FREEZE",
             "introLines": []
         }
     },
@@ -52218,6 +52488,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "liugubu_gen_572",
@@ -52255,6 +52526,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大夏",
             "enemyGeneralId": "xiazhou_lijiqian",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -52475,6 +52747,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_STORM",
         "winner": "defender",
         "battle": {
             "generalId": "goryeo_jianghanzan",
@@ -52507,6 +52780,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大辽",
             "enemyGeneralId": "liao_d_xiaopaiya",
             "enemyTroops": 30000,
+            "weatherKind": "SEA_STORM",
             "introLines": []
         }
     },
@@ -52542,6 +52816,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "zhuluo_lajindela",
@@ -52592,6 +52867,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "三佛齐",
             "enemyGeneralId": "gen_sangrama_vijayottungavarman",
             "enemyTroops": 12000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -52625,6 +52901,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "dangxiang_liyuanhao",
@@ -52663,6 +52940,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "甘州回鹘",
             "enemyGeneralId": "ganzhou_huihu_gen_574",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -52696,6 +52974,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "HEATWAVE",
         "winner": "attacker",
         "battle": {
             "generalId": "wugu_d_tugelile",
@@ -52733,6 +53012,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "伽色尼",
             "enemyGeneralId": "jiazini_gen_580",
             "enemyTroops": 13500,
+            "weatherKind": "HEATWAVE",
             "introLines": []
         }
     },
@@ -52823,6 +53103,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SNOW",
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_liuping",
@@ -52844,6 +53126,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大夏",
             "enemyGeneralId": "dangxiang_liyuanhao",
             "enemyTroops": 30000,
+            "weatherKind": "SNOW",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -53003,6 +53287,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "dangxiang_liyuanhao",
@@ -53044,6 +53329,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "赵宋",
             "enemyGeneralId": "song_gen_575",
             "enemyTroops": 10000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -53128,6 +53414,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "weatherKind": "SANDSTORM",
         "winner": "defender",
         "battle": {
             "generalId": "dangxiang_liyuanhao",
@@ -53169,6 +53456,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大辽",
             "enemyGeneralId": "liao_d_gen_577",
             "enemyTroops": 20000,
+            "weatherKind": "SANDSTORM",
             "introLines": []
         }
     },
@@ -53487,6 +53775,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_STORM",
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "nong2_nongzhigao",
@@ -53510,6 +53800,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "赵宋",
             "enemyGeneralId": "zhai_han_diqing",
             "enemyTroops": 30000,
+            "weatherKind": "SEA_STORM",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -53830,6 +54122,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "HEATWAVE",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_robert_guiscard",
@@ -53877,6 +54170,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "拜占庭",
             "enemyGeneralId": "baizanting_shouling",
             "enemyTroops": 5000,
+            "weatherKind": "HEATWAVE",
             "introLines": []
         }
     },
@@ -53908,6 +54202,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_roger_i",
@@ -53934,6 +54229,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "卡尔比德",
             "enemyGeneralId": "kalbids_ibnhawwas",
             "enemyTroops": 1000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -53966,6 +54262,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "nuowei_hardrada",
@@ -54007,6 +54304,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "丹麦",
             "enemyGeneralId": "danmai_gen_589",
             "enemyTroops": 12000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -54762,6 +55060,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "dangxiang_gen_597",
@@ -54800,6 +55100,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "赵宋",
             "enemyGeneralId": "song_gen_598",
             "enemyTroops": 30000,
+            "weatherKind": "MONSOON_SQUALL",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -54831,6 +55133,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_33",
@@ -54878,6 +55181,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "唃厮啰",
             "enemyGeneralId": "gusiluo_gen_599",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -54979,6 +55283,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SANDSTORM",
         "winner": "attacker",
         "battle": {
             "generalId": "dajin_wanyanaguda",
@@ -55011,6 +55316,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大辽",
             "enemyGeneralId": "liao_d_gen_603",
             "enemyTroops": 1200,
+            "weatherKind": "SANDSTORM",
             "introLines": []
         }
     },
@@ -55106,6 +55412,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SANDSTORM",
         "winner": "defender",
         "battle": {
             "generalId": "dangxiang_gen_601",
@@ -55138,6 +55445,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "赵宋",
             "enemyGeneralId": "song_gen_600",
             "enemyTroops": 10000,
+            "weatherKind": "SANDSTORM",
             "introLines": []
         }
     },
@@ -55300,6 +55608,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "BLIZZARD",
         "winner": "attacker",
         "battle": {
             "generalId": "yizhou_wanyanloushi",
@@ -55321,6 +55630,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大辽",
             "enemyGeneralId": "liao_d_tianzuodi",
             "enemyTroops": 20000,
+            "weatherKind": "BLIZZARD",
             "introLines": []
         }
     },
@@ -55439,6 +55749,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "weatherKind": "BLIZZARD",
         "winner": "attacker",
         "battle": {
             "generalId": "mohe_wanyanzonghan",
@@ -55495,6 +55806,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "赵宋",
             "enemyGeneralId": "song_gen_605",
             "enemyTroops": 30000,
+            "weatherKind": "BLIZZARD",
             "introLines": []
         }
     },
@@ -55526,6 +55838,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "draw",
         "battle": {
             "generalId": "jurchen_wanyanzongbi",
@@ -55547,6 +55860,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "赵宋",
             "enemyGeneralId": "sizhou_hanshizhong",
             "enemyTroops": 20000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -55630,6 +55944,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "jurchen_wanyanzongbi",
@@ -55657,6 +55972,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "赵宋",
             "enemyGeneralId": "fengzhou_wujie",
             "enemyTroops": 3000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -55688,6 +56004,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "dajin_gen_607",
@@ -55726,6 +56043,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "赵宋",
             "enemyGeneralId": "fengzhou_wujie",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -55757,6 +56075,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "jurchen_wanyanzongbi",
@@ -55795,6 +56114,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "赵宋",
             "enemyGeneralId": "fengzhou_wujie",
             "enemyTroops": 10000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -55990,6 +56310,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_STORM",
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "yingzhou_d_liuqi",
@@ -56013,6 +56335,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大金",
             "enemyGeneralId": "jurchen_wanyanzongbi",
             "enemyTroops": 17500,
+            "weatherKind": "SEA_STORM",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -56339,6 +56663,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_611",
@@ -56371,6 +56696,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大金",
             "enemyGeneralId": "dajin_gen_612",
             "enemyTroops": 3000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -56454,6 +56780,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "changshaguo_xinqiji",
@@ -56495,6 +56822,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大金",
             "enemyGeneralId": "dajin_gen_614",
             "enemyTroops": 1000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -56598,6 +56926,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "draw",
         "battle": {
             "generalId": "yelusalengwg_amalric",
@@ -56645,6 +56974,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "阿尤布",
             "enemyGeneralId": "ayoubu_salaheding",
             "enemyTroops": 10000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -57061,6 +57391,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "HEATWAVE",
         "winner": "defender",
         "battle": {
             "generalId": "ayoubu_salaheding",
@@ -57093,6 +57424,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "耶路撒冷王国",
             "enemyGeneralId": "gen_baodewen_iv",
             "enemyTroops": 10000,
+            "weatherKind": "HEATWAVE",
             "introLines": []
         }
     },
@@ -57124,6 +57456,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "ayoubu_salaheding",
@@ -57145,6 +57478,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "塞浦路斯",
             "enemyGeneralId": "saipulusi_juyi",
             "enemyTroops": 19000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -57535,6 +57869,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
         "winner": "attacker",
         "battle": {
             "generalId": "menggu_d_chengjisihan",
@@ -57576,6 +57911,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "扎答兰",
             "enemyGeneralId": "zhadalan_zhamuhe",
             "enemyTroops": 20000,
+            "weatherKind": "MONSOON_SQUALL",
             "introLines": []
         }
     },
@@ -57832,6 +58168,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "yiyang_d_mengzongzheng",
@@ -57855,6 +58192,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大金",
             "enemyGeneralId": "dajin_wanyaneke",
             "enemyTroops": 8000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -57968,6 +58306,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "menggu_d_chengjisihan",
@@ -58015,6 +58354,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "花剌子模",
             "enemyGeneralId": "huarazim_mohemo",
             "enemyTroops": 11000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -58267,6 +58607,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "FREEZE",
         "winner": "attacker",
         "battle": {
             "generalId": "menggu_d_chengjisihan",
@@ -58313,6 +58654,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大夏",
             "enemyGeneralId": "weiming_weiminglinggong",
             "enemyTroops": 20000,
+            "weatherKind": "FREEZE",
             "introLines": []
         }
     },
@@ -58455,6 +58797,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "BLIZZARD",
         "winner": "attacker",
         "battle": {
             "generalId": "borjigin_tuolei",
@@ -58519,6 +58862,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大金",
             "enemyGeneralId": "dajin_wanyanheda",
             "enemyTroops": 30000,
+            "weatherKind": "BLIZZARD",
             "introLines": []
         }
     },
@@ -58827,6 +59171,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "zaoyang_d_menggong",
@@ -58874,6 +59219,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "蒙古",
             "enemyGeneralId": "bfe_youxian",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -59175,6 +59521,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "yuan_d_hubilie",
@@ -59231,6 +59578,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大理",
             "enemyGeneralId": "dali_gen_633",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -59434,6 +59782,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "HEATWAVE",
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "hezhou_wangjian",
@@ -59457,6 +59807,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "蒙古",
             "enemyGeneralId": "menggu_d_mongke",
             "enemyTroops": 25000,
+            "weatherKind": "HEATWAVE",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -59632,6 +59984,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "FREEZE",
         "winner": "attacker",
         "battle": {
             "generalId": "yuan_d_hubilie",
@@ -59664,6 +60017,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "和林汗庭",
             "enemyGeneralId": "helin_hanting_gen_635",
             "enemyTroops": 20000,
+            "weatherKind": "FREEZE",
             "introLines": []
         }
     },
@@ -60028,6 +60382,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "merkit_boyan",
@@ -60069,6 +60424,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "赵宋",
             "enemyGeneralId": "song_gen_634",
             "enemyTroops": 30000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -60100,6 +60456,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "yuan_d_gen_637",
@@ -60121,6 +60478,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "赵宋",
             "enemyGeneralId": "luoping_zhangshijie",
             "enemyTroops": 30000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -60221,6 +60579,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "yuan_d_hubilie",
@@ -60262,6 +60621,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "辽东宗王军",
             "enemyGeneralId": "dongdao_zongwang_gen_639",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -60434,6 +60794,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "chahar_yantiemuer",
@@ -60457,6 +60818,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "上都军",
             "enemyGeneralId": "shangdu_wangchan",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -60493,6 +60855,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "yinggelan_gen_641",
@@ -60525,6 +60888,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "法兰西",
             "enemyGeneralId": "gaolu_gen_642",
             "enemyTroops": 15000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -60683,6 +61047,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
         "winner": "defender",
         "battle": {
             "generalId": "gen_black_prince",
@@ -60742,6 +61107,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "法兰西",
             "enemyGeneralId": "gaolu_gen_647",
             "enemyTroops": 11000,
+            "weatherKind": "MONSOON_SQUALL",
             "introLines": []
         }
     },
@@ -61113,6 +61479,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "chizhou_changyuchun",
@@ -61150,6 +61517,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大元",
             "enemyGeneralId": "yuan_d_manzihaiya",
             "enemyTroops": 30000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -61258,6 +61626,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "yinggelan_gen_645",
@@ -61323,6 +61692,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "法兰西",
             "enemyGeneralId": "gaolu_gen_651",
             "enemyTroops": 5000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -61416,6 +61786,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
         "winner": "defender",
         "battle": {
             "generalId": "huai_zhuyuanzhang",
@@ -61442,6 +61813,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "天完",
             "enemyGeneralId": "gen_chen_youliang",
             "enemyTroops": 20000,
+            "weatherKind": "MONSOON_SQUALL",
             "introLines": []
         }
     },
@@ -61527,6 +61899,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "huai_zhuyuanzhang",
@@ -61577,6 +61950,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "天完",
             "enemyGeneralId": "gen_chen_youliang",
             "enemyTroops": 30000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -61801,6 +62175,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "FREEZE",
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "chizhou_changyuchun",
@@ -61847,6 +62223,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大元",
             "enemyGeneralId": "da_yuan_kuokuotiemuer",
             "enemyTroops": 20000,
+            "weatherKind": "FREEZE",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -62009,6 +62387,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_FOG",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_dmitry_donskoy",
@@ -62030,6 +62409,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "金帐",
             "enemyGeneralId": "gen_mamai",
             "enemyTroops": 17500,
+            "weatherKind": "SEA_FOG",
             "introLines": []
         }
     },
@@ -62065,6 +62445,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_FOG",
         "winner": "attacker",
         "battle": {
             "generalId": "pingnan_muying",
@@ -62138,6 +62519,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大元",
             "enemyGeneralId": "yuan_d_gen_660",
             "enemyTroops": 30000,
+            "weatherKind": "SEA_FOG",
             "introLines": []
         }
     },
@@ -62264,6 +62646,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SANDSTORM",
         "winner": "attacker",
         "battle": {
             "generalId": "shanrong_lanyu",
@@ -62314,6 +62697,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大元",
             "enemyGeneralId": "gen_toghus_temur",
             "enemyTroops": 30000,
+            "weatherKind": "SANDSTORM",
             "introLines": []
         }
     },
@@ -62345,6 +62729,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "ming_d_zhudi",
@@ -62366,6 +62751,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "建文",
             "enemyGeneralId": "gen_li_jinglong",
             "enemyTroops": 30000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -62617,6 +63003,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "ming_d_gen_663",
@@ -62655,6 +63042,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大虞国",
             "enemyGeneralId": "dayu_ho_gen_664",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -63022,6 +63410,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_henry_v",
@@ -63063,6 +63452,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "法兰西",
             "enemyGeneralId": "gen_boucicaut",
             "enemyTroops": 7050,
+            "weatherKind": "MONSOON_SQUALL",
             "introLines": []
         }
     },
@@ -63286,6 +63676,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "gen_jan_zizka",
@@ -63307,6 +63698,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "巴伐利亚",
             "enemyGeneralId": "bfe_sigismund",
             "enemyTroops": 15000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -63536,6 +63928,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_wang_ji",
@@ -63592,6 +63985,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "麓川",
             "enemyGeneralId": "luchuan_sirenfa",
             "enemyTroops": 30000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -63679,6 +64073,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "FREEZE",
         "winner": "attacker",
         "battle": {
             "generalId": "xiongyati_yannuoshi",
@@ -63725,6 +64120,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "奥斯曼帝国",
             "enemyGeneralId": "osman_gen_673",
             "enemyTroops": 12000,
+            "weatherKind": "FREEZE",
             "introLines": []
         }
     },
@@ -64369,6 +64765,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "osman_mehmed_ii",
@@ -64428,6 +64825,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "瓦拉几亚",
             "enemyGeneralId": "gen_vlad_impaler",
             "enemyTroops": 8500,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -64610,6 +65008,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "lezhe_gen_676",
@@ -64636,6 +65035,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "奥斯曼帝国",
             "enemyGeneralId": "osman_mehmed_ii",
             "enemyTroops": 17800,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -64668,6 +65068,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "bogendi_chali",
@@ -64724,6 +65125,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "列日公社",
             "enemyGeneralId": "liege_gen_681",
             "enemyTroops": 26000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -64757,6 +65159,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "FREEZE",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_cb_aq_qoyunlu_1",
@@ -64798,6 +65201,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "帖木儿帝国",
             "enemyGeneralId": "tiemuer_gen_680",
             "enemyTroops": 20000,
+            "weatherKind": "FREEZE",
             "introLines": []
         }
     },
@@ -64968,6 +65372,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SANDSTORM",
         "winner": "attacker",
         "battle": {
             "generalId": "dongshengwei_wangyue",
@@ -65000,6 +65405,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "鞑靼",
             "enemyGeneralId": "gen_beg_arslan",
             "enemyTroops": 9200,
+            "weatherKind": "SANDSTORM",
             "introLines": []
         }
     },
@@ -65105,6 +65511,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_FOG",
         "winner": "defender",
         "battle": {
             "generalId": "gen_stephen_great",
@@ -65126,6 +65533,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "奥斯曼帝国",
             "enemyGeneralId": "bfe_suleiman_pasha",
             "enemyTroops": 30000,
+            "weatherKind": "SEA_FOG",
             "introLines": []
         }
     },
@@ -65158,6 +65566,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
         "winner": "attacker",
         "battle": {
             "generalId": "ruishi_gen_684",
@@ -65190,6 +65599,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "勃艮第公国",
             "enemyGeneralId": "bogendi_chali",
             "enemyTroops": 16000,
+            "weatherKind": "MONSOON_SQUALL",
             "introLines": []
         }
     },
@@ -65221,6 +65631,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SNOW",
         "winner": "attacker",
         "battle": {
             "generalId": "lorraine_gen_685",
@@ -65247,6 +65658,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "勃艮第公国",
             "enemyGeneralId": "bogendi_chali",
             "enemyTroops": 5000,
+            "weatherKind": "SNOW",
             "introLines": []
         }
     },
@@ -65992,6 +66404,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "gen_francis_i",
@@ -66047,6 +66460,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "米兰公国",
             "enemyGeneralId": "gen_maximilian_sforza",
             "enemyTroops": 22200,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -66785,6 +67199,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "BLIZZARD",
         "winner": "defender",
         "battle": {
             "generalId": "gen_suleiman",
@@ -66832,6 +67247,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "哈布斯堡",
             "enemyGeneralId": "habusibao_gen_694",
             "enemyTroops": 19000,
+            "weatherKind": "BLIZZARD",
             "introLines": []
         }
     },
@@ -66988,6 +67404,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "HEATWAVE",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_andrea_doria",
@@ -67026,6 +67443,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "奥斯曼帝国",
             "enemyGeneralId": "gen_barbarossa",
             "enemyTroops": 30000,
+            "weatherKind": "HEATWAVE",
             "introLines": []
         }
     },
@@ -67192,6 +67610,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "gen_suleiman",
@@ -67266,6 +67685,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "哈布斯堡",
             "enemyGeneralId": "habusibao_gen_697",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -67302,6 +67722,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_FOG",
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "fang_guozhen_fangguozhen",
@@ -67328,6 +67750,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "海贼倭寇",
             "enemyGeneralId": "haikou_gen_698",
             "enemyTroops": 2000,
+            "weatherKind": "SEA_FOG",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -67493,6 +67917,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_STORM",
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "aki_maoliyuanjiu",
@@ -67514,6 +67940,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大内",
             "enemyGeneralId": "bfe_sue_harutaka",
             "enemyTroops": 7000,
+            "weatherKind": "SEA_STORM",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -67623,6 +68051,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_STORM",
         "winner": "attacker",
         "battle": {
             "generalId": "owari_zhitianxinchang",
@@ -67644,6 +68073,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "今川家",
             "enemyGeneralId": "jinchuan_jinchuanyiyuan",
             "enemyTroops": 3000,
+            "weatherKind": "SEA_STORM",
             "introLines": []
         }
     },
@@ -67738,6 +68168,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_FOG",
         "winner": "draw",
         "battle": {
             "generalId": "echigo_shangshanqianxin",
@@ -67759,6 +68190,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "武田家",
             "enemyGeneralId": "kai_wutianxinxuan",
             "enemyTroops": 16000,
+            "weatherKind": "SEA_FOG",
             "introLines": []
         }
     },
@@ -68000,6 +68432,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SNOW",
         "winner": "attacker",
         "battle": {
             "generalId": "kai_wutianxinxuan",
@@ -68046,6 +68479,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "德川家",
             "enemyGeneralId": "edo_dechuanjiakang",
             "enemyTroops": 12500,
+            "weatherKind": "SNOW",
             "introLines": []
         }
     },
@@ -68077,6 +68511,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "defender",
         "battle": {
             "generalId": "takeda_gen_700",
@@ -68109,6 +68544,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "织田家",
             "enemyGeneralId": "owari_zhitianxinchang",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -68140,6 +68576,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "echigo_shangshanqianxin",
@@ -68172,6 +68610,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "织田家",
             "enemyGeneralId": "oda_gen_701",
             "enemyTroops": 30000,
+            "weatherKind": "MONSOON_SQUALL",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -68318,6 +68758,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "manzhou_nuerhachi",
@@ -68345,6 +68786,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "图伦尼堪部",
             "enemyGeneralId": "haixi_nvzhen_gen_703",
             "enemyTroops": 1000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -68787,6 +69229,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "sambyeol_lishunchen",
@@ -68828,6 +69271,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "岛津家",
             "enemyGeneralId": "shimazu_gen_707",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -68859,6 +69303,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_FOG",
         "winner": "attacker",
         "battle": {
             "generalId": "edo_dechuanjiakang",
@@ -68909,6 +69354,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "丰臣家",
             "enemyGeneralId": "gen_ishida_mitsunari",
             "enemyTroops": 30000,
+            "weatherKind": "SEA_FOG",
             "introLines": []
         }
     },
@@ -68997,6 +69443,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SNOW",
         "winner": "defender",
         "battle": {
             "generalId": "manzhou_nuerhachi",
@@ -69018,6 +69465,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大明",
             "enemyGeneralId": "gen_yang_hao",
             "enemyTroops": 30000,
+            "weatherKind": "SNOW",
             "introLines": []
         }
     },
@@ -69214,6 +69662,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "gen_hong_chengchou",
@@ -69235,6 +69684,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大清",
             "enemyGeneralId": "aisin_d_huangtaiji",
             "enemyTroops": 30000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -69459,6 +69909,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SANDSTORM",
         "winner": "defender",
         "battle": {
             "generalId": "dashun_lizicheng",
@@ -69506,6 +69957,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大清",
             "enemyGeneralId": "manzhou_d_duoergun",
             "enemyTroops": 30000,
+            "weatherKind": "SANDSTORM",
             "introLines": []
         }
     },
@@ -69733,6 +70185,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_FOG",
         "winner": "attacker",
         "battle": {
             "generalId": "gesake_khmelnytsky",
@@ -69774,6 +70227,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "波兰",
             "enemyGeneralId": "bolan_gen_138",
             "enemyTroops": 30000,
+            "weatherKind": "SEA_FOG",
             "introLines": []
         }
     },
@@ -69873,6 +70327,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
         "winner": "attacker",
         "battle": {
             "generalId": "guizhou_lidingguo",
@@ -69911,6 +70366,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大清",
             "enemyGeneralId": "manzhou_d_gen_710",
             "enemyTroops": 30000,
+            "weatherKind": "MONSOON_SQUALL",
             "introLines": []
         }
     },
@@ -70216,6 +70672,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "BLIZZARD",
         "winner": "attacker",
         "battle": {
             "generalId": "bolan_suobiesiji",
@@ -70254,6 +70711,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "奥斯曼帝国",
             "enemyGeneralId": "osman_gen_714",
             "enemyTroops": 29526,
+            "weatherKind": "BLIZZARD",
             "introLines": []
         }
     },
@@ -70523,6 +70981,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "bafaliya_gen_719",
@@ -70579,6 +71038,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "奥斯曼帝国",
             "enemyGeneralId": "osman_gen_720",
             "enemyTroops": 27500,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -70974,6 +71434,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_tsering_dondub",
@@ -71039,6 +71500,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "和硕特",
             "enemyGeneralId": "khoshut_lhasang",
             "enemyTroops": 6000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -71070,6 +71532,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_tsering_dondub",
@@ -71096,6 +71559,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大清",
             "enemyGeneralId": "qinghai_yuezhongqi",
             "enemyTroops": 27500,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -71130,6 +71594,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_FOG",
         "winner": "attacker",
         "battle": {
             "generalId": "qinghai_yuezhongqi",
@@ -71171,6 +71636,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "和硕特",
             "enemyGeneralId": "gen_lobsang_danjin",
             "enemyTroops": 5000,
+            "weatherKind": "SEA_FOG",
             "introLines": []
         }
     },
@@ -71203,6 +71669,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_STORM",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_furdan",
@@ -71235,6 +71702,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "准噶尔",
             "enemyGeneralId": "dzungar_galedanceling",
             "enemyTroops": 25000,
+            "weatherKind": "SEA_STORM",
             "introLines": []
         }
     },
@@ -71341,6 +71809,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "huite_amuersana",
@@ -71391,6 +71860,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "准噶尔",
             "enemyGeneralId": "zhunge_gen_727",
             "enemyTroops": 1000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -71425,6 +71895,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "konbaung_yongjiya",
@@ -71481,6 +71952,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "复兴汉达瓦底",
             "enemyGeneralId": "gen_binnya_dala",
             "enemyTroops": 20000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -71514,6 +71986,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "agui",
@@ -71569,6 +72042,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "和卓",
             "enemyGeneralId": "khoja_gen_728",
             "enemyTroops": 7600,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -71778,6 +72252,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "gen_maha_thiha_thura",
@@ -71799,6 +72274,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大清",
             "enemyGeneralId": "gen_mingrui",
             "enemyTroops": 12000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -72053,6 +72529,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
         "winner": "attacker",
         "battle": {
             "generalId": "xingan_hailancha",
@@ -72091,6 +72568,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "顺天军",
             "enemyGeneralId": "shuntian_linshuangwen",
             "enemyTroops": 14000,
+            "weatherKind": "MONSOON_SQUALL",
             "introLines": []
         }
     },
@@ -72127,6 +72605,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "MONSOON_SQUALL",
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "xingan_hailancha",
@@ -72210,6 +72690,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "廓喀",
             "enemyGeneralId": "gurkha_baduersaye",
             "enemyTroops": 6000,
+            "weatherKind": "MONSOON_SQUALL",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -72381,6 +72863,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "GALE",
         "winner": "attacker",
         "battle": {
             "generalId": "nguyen_guangnan_ruanfuying",
@@ -72418,6 +72901,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "西山",
             "enemyGeneralId": "yuenan_ruanguangzuan",
             "enemyTroops": 20000,
+            "weatherKind": "GALE",
             "introLines": []
         }
     },
@@ -72451,6 +72935,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "HEATWAVE",
         "winner": "attacker",
         "battle": {
             "generalId": "xike_lanjite",
@@ -72498,6 +72983,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "杜兰尼",
             "enemyGeneralId": "dulan_muzaffarkhan",
             "enemyTroops": 20000,
+            "weatherKind": "HEATWAVE",
             "introLines": []
         }
     },
@@ -72767,6 +73253,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "isNightBattle": true,
         "winner": "attacker",
         "battle": {
             "generalId": "taiping_shidakai",
@@ -72799,6 +73286,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大清",
             "enemyGeneralId": "gen_zengguofan",
             "enemyTroops": 25000,
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -72830,6 +73318,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "weatherKind": "SEA_FOG",
         "winner": "attacker",
         "battle": {
             "generalId": "taiping_gen_734",
@@ -72871,6 +73360,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "大清",
             "enemyGeneralId": "manzhou_d_gen_735",
             "enemyTroops": 6000,
+            "weatherKind": "SEA_FOG",
             "introLines": []
         }
     },

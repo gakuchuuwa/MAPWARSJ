@@ -73,7 +73,7 @@ const ROUT_END_DELAY = 22;
  * 🔴 [2026-11-16 主人令「海战六计效果与陆战一致」] 下列数值逐条照搬陆战 Scene13WarLayer 的六计常量，只把对象从士兵换成船：
  *   攻（振己威）10 秒：伤害 / 攻速 / 移速各 ×1.2
  *   胜（固己防）10 秒无敌，持续回血：本方开战船力 10% 摊到在场船上（每船至少 15%、至多 150%），10 秒内回完；解除本方混乱
- *   敌（伏兵袭）补开战船力 10% 的伏兵船，从敌阵斜后方驶入（挑本舰队 HP 最高的主力重舰）
+ *   敌（伏兵袭）补开战船力 10% 的伏兵船，从屏幕边缘（战场外沿）沿敌阵斜后翼杀入（挑本舰队 HP 最高的主力重舰）
  *   混（乱敌阵）敌方 10 秒：不出手、不接舷、乱驶（航速 ×1.1）、受伤 ×2.5、持续掉血（10 秒共掉开战船力 10%，掉血本身不致死）；并解除敌方攻、胜
  *   并（夺敌兵）敌方开战船力 10% 当场倒戈换旗（整艘船倒戈，倒戈后无敌 3 秒）；凑不满一艘的零头从敌船身上转到本方船上
  *   败（减敌兵）直接歼灭敌方开战船力 10%，随机挑一排集中打，不够再打下一排，旗舰排最后
@@ -232,7 +232,10 @@ export type NavalPhase = 'approach' | 'exchange' | 'melee' | 'rout';
  *   speed 航速 · range 射程 · acc 命中 · ignite 引燃概率（含火势蔓延）· burnOut 火灭得多快（>1 更快灭）· wind 风力下限
  * 依据：暴风雨船难操控、弓弦受潮、火点不着；海雾看不远只能贴上去打；雨打湿船板、火势难起。
  */
-export type NavalWeatherKind = 'SEA_STORM' | 'MONSOON_SQUALL' | 'DRIZZLE_MIST' | 'SEA_FOG' | 'SNOW' | 'BLIZZARD' | 'SANDSTORM';
+export type NavalWeatherKind =
+    | 'SEA_STORM' | 'MONSOON_SQUALL' | 'DRIZZLE_MIST' | 'SEA_FOG'
+    | 'SNOW' | 'BLIZZARD' | 'SANDSTORM'
+    | 'GALE' | 'FREEZE' | 'HEATWAVE';
 interface WeatherEffect { speed: number; range: number; acc: number; ignite: number; burnOut: number; wind: number }
 const WEATHER_EFFECTS: Record<NavalWeatherKind, WeatherEffect> = {
     SEA_STORM: { speed: 0.78, range: 0.8, acc: 0.65, ignite: 0.25, burnOut: 2.2, wind: 1.0 },
@@ -242,6 +245,12 @@ const WEATHER_EFFECTS: Record<NavalWeatherKind, WeatherEffect> = {
     SNOW: { speed: 0.92, range: 0.85, acc: 0.85, ignite: 0.6, burnOut: 1.4, wind: 0 },
     BLIZZARD: { speed: 0.8, range: 0.7, acc: 0.7, ignite: 0.3, burnOut: 2.0, wind: 1.0 },
     SANDSTORM: { speed: 0.9, range: 0.75, acc: 0.75, ignite: 1.0, burnOut: 1.0, wind: 0.9 },
+    // 大风/顺风/火攻风势：航速与风力抬高，火势更猛
+    GALE: { speed: 1.08, range: 0.95, acc: 0.9, ignite: 1.35, burnOut: 0.85, wind: 1.0 },
+    // 严寒无雪：操控略钝、弓弦发僵、火势难起
+    FREEZE: { speed: 0.9, range: 0.9, acc: 0.88, ignite: 0.55, burnOut: 1.35, wind: 0.35 },
+    // 酷暑：闷热少风，航速略降，火势偏旺
+    HEATWAVE: { speed: 0.94, range: 1.0, acc: 0.95, ignite: 1.15, burnOut: 0.9, wind: 0 },
 };
 const NO_WEATHER: WeatherEffect = { speed: 1, range: 1, acc: 1, ignite: 1, burnOut: 1, wind: 0 };
 
@@ -873,7 +882,12 @@ export class NavalBattleSim {
         s.boardingWith = null;
     }
 
-    /** 【敌】伏兵船：补 quota 船力，从敌阵斜后方驶入，挑本舰队 HP 最高的主力重舰（不复制唯一旗舰模） */
+    /**
+     * 【敌】伏兵船：补 quota 船力。
+     * 🔴 [2026-11-20 主人令「海战的敌战计，援军要从屏幕边缘杀出」]
+     * 沿敌阵斜后翼把出生点推到战场外沿（屏边观感），再朝敌阵中心冲入；
+     * 不再用旧的「敌阵旁 380/420」近距刷船。不复制唯一旗舰模。
+     */
     private spawnAmbush(side: NavalSide, quota: number): number[] {
         const opp: NavalSide = side === 'attacker' ? 'defender' : 'attacker';
         const fleet = this.fleets[side];
@@ -886,18 +900,57 @@ export class NavalBattleSim {
         const ec = this.centroid(opp) ?? { x: NAVAL_WORLD_W / 2, y: NAVAL_WORLD_H / 2 };
         const oc = this.centroid(side) ?? { x: ec.x - 1, y: ec.y };
         const L = Math.hypot(ec.x - oc.x, ec.y - oc.y) || 1;
-        const dx = (ec.x - oc.x) / L, dy = (ec.y - oc.y) / L;
+        // 本方进攻方向（指向敌阵）与侧向；斜后翼 = 45°/135°（与陆战 ambushFlankAnchors 同口径）
+        const advX = (ec.x - oc.x) / L;
+        const advY = (ec.y - oc.y) / L;
+        const sideX = -advY;
+        const sideY = advX;
+        const R2 = Math.SQRT1_2;
+        const EDGE_INSET = 60;
+        const FLANK_GAP = 140;
+        const edgeDist = (sign: 1 | -1): number => {
+            const dx = (advX + sideX * sign) * R2;
+            const dy = (advY + sideY * sign) * R2;
+            const e = this.pointOnWorldEdge(ec.x, ec.y, dx, dy, EDGE_INSET);
+            return Math.hypot(e.x - ec.x, e.y - ec.y);
+        };
+        const dL = edgeDist(-1);
+        const dR = edgeDist(1);
+        const sign: 1 | -1 = Math.abs(dL - dR) > 80
+            ? (dL > dR ? -1 : 1)
+            : (this.rng() < 0.5 ? -1 : 1);
+        const diagX = (advX + sideX * sign) * R2;
+        const diagY = (advY + sideY * sign) * R2;
+        const colX = (advX - sideX * sign) * R2;
+        const colY = (advY - sideY * sign) * R2;
+        const edge = this.pointOnWorldEdge(ec.x, ec.y, diagX, diagY, EDGE_INSET);
         const ids: number[] = [];
         for (let i = 0; i < k; i++) {
-            const sgn = i % 2 === 0 ? 1 : -1;
-            const px = Math.max(120, Math.min(NAVAL_WORLD_W - 120, ec.x + dx * 380 - dy * sgn * 420));
-            const py = Math.max(120, Math.min(NAVAL_WORLD_H - 120, ec.y + dy * 380 + dx * sgn * 420));
+            const along = (i - (k - 1) / 2) * FLANK_GAP;
+            let px = edge.x + colX * along;
+            let py = edge.y + colY * along;
+            px = Math.max(EDGE_INSET, Math.min(NAVAL_WORLD_W - EDGE_INSET, px));
+            py = Math.max(EDGE_INSET, Math.min(NAVAL_WORLD_H - EDGE_INSET, py));
             const ship = this.makeShip(side, 'main', px, py, key, Math.atan2(ec.y - py, ec.x - px), scale);
             ship.speed = BASE_SPEED * ship.speedMul;
             ship.routing = this.routSide === side;
             ids.push(ship.id);
         }
         return ids;
+    }
+
+    /** 从原点沿方向推到战场矩形外沿内侧（inset 像素），供伏兵从屏边杀入 */
+    private pointOnWorldEdge(ox: number, oy: number, dx: number, dy: number, inset: number): { x: number; y: number } {
+        const len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len;
+        const uy = dy / len;
+        let t = Infinity;
+        if (ux > 1e-8) t = Math.min(t, (NAVAL_WORLD_W - inset - ox) / ux);
+        else if (ux < -1e-8) t = Math.min(t, (inset - ox) / ux);
+        if (uy > 1e-8) t = Math.min(t, (NAVAL_WORLD_H - inset - oy) / uy);
+        else if (uy < -1e-8) t = Math.min(t, (inset - oy) / uy);
+        if (!Number.isFinite(t) || t < 0) t = Math.max(NAVAL_WORLD_W, NAVAL_WORLD_H);
+        return { x: ox + ux * t, y: oy + uy * t };
     }
 
     /** 【并】敌船倒戈：整艘能凑进 quota 的就换旗；凑不满一艘的零头从敌船身上转到本方最伤的船上 */

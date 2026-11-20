@@ -378,7 +378,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -37
         },
         "/assets/KOREA/baiji_jiebo.png": {
-            "scale": 0.94,
+            "scale": 0.96,
             "offsetX": 0,
             "offsetY": -5
         },
@@ -2348,7 +2348,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 3
         },
         "/assets/WEI/loufan_xuerengui.png": {
-            "scale": 1.06,
+            "scale": 1.04,
             "offsetX": 0,
             "offsetY": 11
         },

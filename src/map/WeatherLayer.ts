@@ -360,13 +360,16 @@ export class WeatherLayer extends L.Layer {
             if (!keepBounds.contains([c.lat, c.lng])) return false;
 
             // 季节更替或气团跨气候带漂移时，自动校准为符合当前视口地域与季节的真实天气（如北方入冬转雪、入春化雨）
-            c.kind = coerceWeatherKindForLocation(c.kind, {
-                lat: center.lat,
-                lng: center.lng,
-                isSea: centerIsSea,
-                elevM: centerElevM,
-                calendarSeason,
-            });
+            // 史载锁定气团（编年史强制天气）禁止被气候纠偏改写
+            if (!c.lockedKind) {
+                c.kind = coerceWeatherKindForLocation(c.kind, {
+                    lat: center.lat,
+                    lng: center.lng,
+                    isSea: centerIsSea,
+                    elevM: centerElevM,
+                    calendarSeason,
+                });
+            }
 
             if (c.kind === 'SEA_STORM' && now >= c.nextLightningAt) {
                 c.lightningEndAt = now + 220 + Math.random() * 160;

@@ -637,8 +637,9 @@ export class NavalWarLayer {
         this.lingering = false;
         navalHiddenUnitIds.clear();
         for (const id of init.hiddenUnitIds ?? []) if (id) navalHiddenUnitIds.add(id);
-        LegionPhalanxDrawer.ensureUnitTypeLoading(init.attacker.shipKey);
-        LegionPhalanxDrawer.ensureUnitTypeLoading(init.defender.shipKey);
+        // 🔴 [2026-11-20] 混编舰队旗/前/中/后四键都要预载；原先只载 shipKey（中排）→ 其余槽位长期棕色剪影
+        for (const key of this.collectSideShipKeys(init.attacker)) LegionPhalanxDrawer.ensureUnitTypeLoading(key);
+        for (const key of this.collectSideShipKeys(init.defender)) LegionPhalanxDrawer.ensureUnitTypeLoading(key);
         NavalFxSprites.preload();
         for (const k of DE_FX_KEYS) getDeFx(k);
         getDeSeaImg(0); getDeSeaImg(1); getDeSeaImg(2);
@@ -659,6 +660,18 @@ export class NavalWarLayer {
         const briefingText = init.battleBriefing?.trim();
         if (briefingText) this.startBattleBriefing(briefingText);
         this.render(0);
+    }
+
+    /** 一方混编用到的全部船型键（旗舰 + 前/中/后 + 主键），开战预载与按需补载共用 */
+    private collectSideShipKeys(side: NavalWarSideInit): string[] {
+        const keys = [
+            side.shipKey,
+            side.flagShipKey,
+            side.rowShipKeys?.front,
+            side.rowShipKeys?.main,
+            side.rowShipKeys?.back,
+        ].filter((k): k is string => !!k);
+        return [...new Set(keys)];
     }
 
     private makeSim(init: NavalWarInit): NavalBattleSim {
@@ -1930,6 +1943,9 @@ export class NavalWarLayer {
                 }
                 ctx.restore();
                 drawn = true;
+            } else {
+                // 缓存空壳或帧未就绪：继续催加载，避免只画剪影却不再 ensure
+                LegionPhalanxDrawer.ensureUnitTypeLoading(s.shipKey);
             }
         } else {
             LegionPhalanxDrawer.ensureUnitTypeLoading(s.shipKey);

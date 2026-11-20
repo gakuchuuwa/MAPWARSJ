@@ -582,6 +582,9 @@ export function pickWeightedWeather(pool: readonly WeatherCandidate[], roll01: n
  * - 若当前为 SNOW/BLIZZARD 但该坐标当前季节不具备降雪条件（如转入春季、或进入南方/地中海/热荒漠），自动切换为当地主天气；
  * - 若季节更替导致当前气团 kind 不再属于当地该季节候选池（如北方入冬后原秋雨气团、或入春后原冬雪气团），自动平滑转化为当季主导天气。
  */
+/** 史载专用天气：不进气候候选池，禁止被季节/地域纠偏改写成雨雪雾沙 */
+const CHRONICLE_ONLY_WEATHERS: ReadonlySet<WeatherKind> = new Set(['GALE', 'FREEZE', 'HEATWAVE']);
+
 export function coerceWeatherKindForLocation(
     currentKind: WeatherKind,
     q: {
@@ -593,6 +596,8 @@ export function coerceWeatherKindForLocation(
         isSnowGround?: boolean;
     },
 ): WeatherKind {
+    // 大风/严寒/酷暑只由史载 forceKind 挂载，气候纠偏不得改写
+    if (CHRONICLE_ONLY_WEATHERS.has(currentKind)) return currentKind;
     const pool = resolveWeatherPoolAt(q);
     if (q.isSnowGround) {
         if (currentKind === 'SNOW' || currentKind === 'BLIZZARD' || currentKind === 'SEA_FOG') {

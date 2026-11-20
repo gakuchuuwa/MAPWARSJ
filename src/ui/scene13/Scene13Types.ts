@@ -645,6 +645,12 @@ export interface Scene13WarInit {
     passMountainConfig?: PassMountainConfig;
     /** [2026-10-02 主人定] 战役战斗过程播报（进入战术模式后，等行军播报结束完毕才能播放；只描述战斗过程、不说结果） */
     battleBriefing?: string | null;
+    /** 史实战场特殊天气（锁定天气粒子/氛围，不被当地季节气候改写） */
+    weatherKind?: import('../../world/environment/weatherCatalog').WeatherKind | null;
+    /** 编年史常规无特殊天气战：强制晴朗，不随机刷出风暴雨雪 */
+    forceClearWeather?: boolean;
+    /** 史实夜战：开启夜晚滤镜（与特殊天气叠加时自动防过暗） */
+    isNightBattle?: boolean;
     /**
      * 🔴 [2026-10-22 主人令「动手做战术模式的小队模式，先用盗马贼这一仗做样板」]
      * 小队模式：故事块触发的小仗（几十人）。传了它就不按军团编制排 10 队，
@@ -669,12 +675,6 @@ export interface Scene13SkirmishSpec {
     defenderName?: string;
     /** 玩家本人在哪一方（0 攻 / 1 守）；不填＝玩家不上场。玩家不在军中也能上场 */
     playerSide?: 0 | 1;
-    /** 史实战场特殊天气（锁定天气粒子/氛围，不被当地季节气候改写） */
-    weatherKind?: import('../../world/environment/weatherCatalog').WeatherKind | null;
-    /** 编年史常规无特殊天气战：强制晴朗，不随机刷出风暴雨雪 */
-    forceClearWeather?: boolean;
-    /** 史实夜战：开启夜晚滤镜（与特殊天气叠加时自动防过暗） */
-    isNightBattle?: boolean;
 }
 
 export type PassValleyDir = 'e' | 'se' | 's' | 'sw' | 'w' | 'nw' | 'n' | 'ne' | 'ew' | 'ns';
