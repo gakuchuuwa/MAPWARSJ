@@ -936,6 +936,11 @@ const DUCK = {
 
 
 
+    // 🔴 [2026-11-20 主人定] 陆战 land_contact / 海战 naval_battle_loop：播报重叠时压到 0.35（不停轨）
+    battleAmbienceUnderSpeech: 0.35,
+
+
+
 
 
 
@@ -1609,7 +1614,7 @@ const SOUND_DEFINITIONS: Record<SoundKey, SoundDefinition> = {
 
 
 
-    // 🔴 [2026-10-02 主人定]「战术模式下，有一个我自己做的战斗音效。请提高他的音量和播报一致，但是不要和播报重叠播放。」
+    // 🔴 [2026-10-02 主人定]「战术模式下，有一个我自己做的战斗音效。请提高他的音量和播报一致」；[2026-11-20] 改：可与播报重叠，重叠压到 battleAmbienceUnderSpeech。
 
 
 
@@ -1625,7 +1630,7 @@ const SOUND_DEFINITIONS: Record<SoundKey, SoundDefinition> = {
 
 
 
-    // 音量与播报完全对齐 (getSpeechVolume())，播报期间平滑淡出避让（音量降为 0），杜绝重叠播放。
+    // 音量与播报对齐 (getSpeechVolume()*0.70)；播报重叠时压到 battleAmbienceUnderSpeech（0.35），平滑渐变。
 
 
 
@@ -9105,7 +9110,7 @@ export class AudioManager {
 
 
 
-        // 🔴 [2026-10-02 → 2026-10-18 主人定] 播报时平滑避让战斗音效：开启时 600ms 渐隐，结束时 1000ms 渐显
+        // 🔴 [2026-10-02 → 2026-10-18 → 2026-11-20] 播报时平滑压低战斗音景（非静音）：开启 600ms 渐到 0.35，结束 1000ms 渐回
 
 
 
@@ -13529,7 +13534,8 @@ export class AudioManager {
 
 
 
-            // 🔴 [2026-10-02 主人定] 战术模式陆战接触音效音量提高到与播报一致 (1.0 * masterVolume)，
+            // 🔴 [2026-10-02 主人定] 战术模式陆战接触音效音量提高到与播报一致 (getSpeechVolume()*0.70)
+            // 🔴 [2026-11-20 主人定] 可与播报重叠；重叠时压到 battleAmbienceUnderSpeech（0.35），播报结束平滑恢复
 
 
 
@@ -13537,23 +13543,9 @@ export class AudioManager {
 
 
 
-            //    且不要和播报重叠播放（播报期间完全静音，播报结束后平滑淡入恢复）
-
-
-
-
-
-
-
-            if (this.speechDucking) return 0;
-
-
-
-
-
-
-
-            return clamp01(this.getSpeechVolume() * 0.70);
+            const base = clamp01(this.getSpeechVolume() * 0.70);
+            if (this.speechDucking) return clamp01(base * DUCK.battleAmbienceUnderSpeech);
+            return base;
 
 
 
@@ -13987,7 +13979,7 @@ export class AudioManager {
 
 
 
-        // 🔴 [2026-10-02 主人定] 战术模式陆战接触音效播报期间静音避让，不与播报重叠播放
+        // 🔴 [2026-11-20 主人定] 陆战/海战接触音景播报重叠时压到 0.35（不停轨）
 
 
 
@@ -13995,7 +13987,7 @@ export class AudioManager {
 
 
 
-        if ((key === 'land_contact' || key === 'naval_battle_loop') && this.speechDucking) return 0;
+        if ((key === 'land_contact' || key === 'naval_battle_loop') && this.speechDucking) return DUCK.battleAmbienceUnderSpeech;
 
 
 

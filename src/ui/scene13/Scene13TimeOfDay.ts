@@ -201,6 +201,9 @@ export class Scene13TimeOfDayGrader {
     private grade: TimeOfDayGrade | null = null;
     private t0 = 0;
     private gradCache: { w: number; h: number; key: string; g: CanvasGradient | string } | null = null;
+    /** 夜战压色前的 alpha 遮罩（复用，避免每帧 new canvas） */
+    private alphaMaskCv: HTMLCanvasElement | null = null;
+    private alphaMaskCtx: CanvasRenderingContext2D | null = null;
     private static readonly FADE_MS = 1500;
     private static readonly DRIFT_MS = 60_000;
 
@@ -217,6 +220,30 @@ export class Scene13TimeOfDayGrader {
 
     get active(): boolean { return !!this.grade; }
 
+    /**
+     * 当前夜战压色（0~1 RGB，含进场淡入）；非夜战返回 null。
+     * 供 WebGL 地面层与 2D 精灵同步乘色。
+     */
+    getNightMultiply01(now: number): [number, number, number] | null {
+        const g = this.grade;
+        if (!g || g.phase !== 'night' || g.multiply[0] >= 255) return null;
+        const k = Math.min(1, Math.max(0, (now - this.t0) / Scene13TimeOfDayGrader.FADE_MS));
+        const m = mix([255, 255, 255], g.multiply, k);
+        return [m[0] / 255, m[1] / 255, m[2] / 255];
+    }
+
+    private ensureAlphaMask(w: number, h: number): CanvasRenderingContext2D {
+        if (!this.alphaMaskCv) {
+            this.alphaMaskCv = document.createElement('canvas');
+            this.alphaMaskCtx = this.alphaMaskCv.getContext('2d', { alpha: true });
+        }
+        if (this.alphaMaskCv.width !== w || this.alphaMaskCv.height !== h) {
+            this.alphaMaskCv.width = w;
+            this.alphaMaskCv.height = h;
+        }
+        return this.alphaMaskCtx!;
+    }
+
     /** 在所有精灵画完之后调用（flip 之外：调色对称，翻不翻都一样） */
     paint(ctx: CanvasRenderingContext2D, w: number, h: number, now: number): void {
         // 🔴 [2026-09-17 主人定] 全屏滤镜彻底停用（黄昏 / 黎明 / 季节 / 群系全部不画，恢复 DE 原色）。
@@ -226,6 +253,12 @@ export class Scene13TimeOfDayGrader {
         if (!g || g.phase !== 'night' || g.multiply[0] >= 255) return;
         const k = Math.min(1, Math.max(0, (now - this.t0) / Scene13TimeOfDayGrader.FADE_MS));   // 进场 1.5 秒渐入
         const m = round(mix([255, 255, 255], g.multiply, k));
+        // 🔴 [2026-11-20] WebGL 地面拆到下层画布后：2D 画布大量透明像素。
+        //    multiply/screen 的 fillRect 源 alpha=1，会把透明像素写成不透明蓝幕，整屏盖住地面（巴比伦等夜战蓝虚空）。
+        //    先记下原 alpha 遮罩，压色后再 destination-in 裁回，只让有精灵的像素留在上层。
+        const maskCtx = this.ensureAlphaMask(w, h);
+        maskCtx.clearRect(0, 0, w, h);
+        maskCtx.drawImage(ctx.canvas, 0, 0);
         ctx.save();
         ctx.globalCompositeOperation = 'multiply';          // ① 压色：整画布 1 次
         ctx.fillStyle = `rgb(${m[0]},${m[1]},${m[2]})`;
@@ -234,6 +267,9 @@ export class Scene13TimeOfDayGrader {
         ctx.globalAlpha = k;
         ctx.fillStyle = this.screenFill(ctx, g.screen, w, h);
         ctx.fillRect(0, 0, w, h);
+        ctx.globalAlpha = 1;
+        ctx.globalCompositeOperation = 'destination-in';
+        ctx.drawImage(this.alphaMaskCv!, 0, 0);
         ctx.restore();
     }
 

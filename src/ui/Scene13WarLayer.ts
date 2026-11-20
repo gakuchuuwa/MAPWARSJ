@@ -8296,16 +8296,10 @@ export class Scene13WarLayer {
      * 近战对砍本来就会短暂脱离、换目标、被推开，按「这一帧有没有」直接开关会一秒抽好几次。
      * 淡入淡出由 AudioManager 的 startLoop/stopLoop 自带（FADE.loop），
      * 且两者互相撤销：淡出途中又接上近战，会当场回到正常音量，不会先静音再重来。
+     * 🔴 [2026-11-20 主人定] 播报与接触音景可重叠；重叠时由 AudioManager 把音景压到 0.35，此处不再因播报停轨。
      */
     private tickContactSfx(dt: number): void {
         if (this.skirmish) {
-            if (this.contactSfxOn) {
-                this.contactSfxOn = false;
-                audioManager.stopSceneLoop('land_contact');
-            }
-            return;
-        }
-        if (this.battleBriefingSpeaking || audioManager.isSpeechDucking() || speechAnnouncer.isSpeaking()) {
             if (this.contactSfxOn) {
                 this.contactSfxOn = false;
                 audioManager.stopSceneLoop('land_contact');

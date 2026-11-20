@@ -87,6 +87,10 @@ export function render(this: Scene13WarLayer): void {
         const camX = cv.width / 2 + this.tacticalPanX - TAC_MAP_HALF_W * camZoom;
         const camY = cv.height / 2 + this.tacticalPanY - TAC_MAP_HALF_H * camZoom;
         this.groundLayerGL.setCamera({ x: camX, y: camY, zoom: camZoom });
+        // 夜战压色先写入地面层，再画 GL（与下方 2D 精灵 multiply 同一套 getNightMultiply01）
+        this.groundLayerGL.setNightMultiply(
+            this.timeOfDay.active ? this.timeOfDay.getNightMultiply01(performance.now()) : null,
+        );
         this.groundLayerGL.render();
         _tGL = performance.now() - _tgl0;
         if (!hasTransform) {
@@ -718,6 +722,7 @@ export function render(this: Scene13WarLayer): void {
     this.coverStrategyMap();
 
     // [2026-09-03] 时段色调：所有精灵画完后两次整画布合成；DEV 单独计时进 perf.tint
+    // 🔴 [2026-11-20] 2D 只染精灵且 destination-in 保留透明，不再蓝幕盖住下层 WebGL 地面
     if (this.timeOfDay.active && this.useGroundGL) {   // 地形缺图时画布不是满铺，不能整屏压色
         const _tt0 = import.meta.env.DEV ? performance.now() : 0;
         this.timeOfDay.paint(ctx, cv.width, cv.height, performance.now());

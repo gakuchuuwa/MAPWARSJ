@@ -5,6 +5,7 @@
  * 🔴 [2026-11-16 主人令「尽量还原战略模式的效果，UI 等和陆战差不多；船尾的水花要和战略一致，海面的样式要一致」]
  *   · 海面：不再自己画——画布透明，仗就打在**战略地图的真实海面**上（海岸、海浪层、海洋生物原样），
  *     镜头平移战略地图本身；船按真实海陆绕开陆地（开局就近挑一片够大的水面）。
+ *   · 飞鸟：与陆战 Scene13 同口径（animalCatalog 区系 + 成群 + fly⇄hover），盖在船之上（2026-11-20）。
  *   · 船：与战略地图同一套尺寸（strategicArmyScale × drawNaval 基准）、16 向帧、残差微旋、船帆、势力染色；
  *     船尾/船头浪花直接用 NavalWakeDrawer（DE 原版浪花）。
  *   · 炮弹 / 箭 / 石弹 / 希腊火、落水水花、炮口焰：走战略地图的 ProjectileRenderer（spawnProjectileVolley naval）。
@@ -38,6 +39,8 @@ import { drawMeleeSlashEffect } from '../ui/scene13/Scene13Render';
 import { drawScene13SkillCastVfx, drawShipSkillStatusVfx, type Scene13SkillVfx, type ShipSkillStatusItem } from '../ui/scene13/Scene13SkillVfx';
 import { ensureCleanImage } from '../ui/scene13/Scene13SpriteCache';
 import { buildNavalGroundData, type NavalDecorItem } from './NavalGroundBuilder';
+import { spawnNavalBirds, stepNavalBirds, drawNavalBird } from './NavalBirds';
+import type { TacticalAnimal } from '../ui/scene13/Scene13Types';
 import {
     NavalBattleSim, NAVAL_WORLD_W, NAVAL_WORLD_H, windName, HIST_WIN_MULT, HIST_LOSE_MULT,
     type NavalSide, type NavalShip, type NavalEvent, type NavalPhase, type NavalWeatherKind,
@@ -305,6 +308,8 @@ export class NavalWarLayer {
     private groundLayerGL: Scene13GroundLayerGL | null = null;
     private useGroundGL = false;
     private decorItems: NavalDecorItem[] = [];
+    /** 海战飞鸟（陆战 Scene13 同口径：成群 + fly⇄hover） */
+    private birds: TacticalAnimal[] = [];
     private groundGen = 0;
     private coveredMap: { element: HTMLElement; visibility: string; priority: string } | null = null;
     private active = false;
@@ -755,6 +760,7 @@ export class NavalWarLayer {
         this.groundGen++;
         this.useGroundGL = false;
         this.decorItems = [];
+        this.birds = [];
         if (this.groundLayerGL) {
             try { this.groundLayerGL.destroy(); } catch { /* 上下文已丢失 */ }
             this.groundLayerGL = null;
@@ -820,6 +826,7 @@ export class NavalWarLayer {
         }
         this.tickContactSfx(realDt);
         this.updateFx(realDt);
+        if (this.birds.length) stepNavalBirds(this.birds, realDt);
         this.pumpSubtitles();
         this.updateCamera(realDt);
         this.render(realDt);
@@ -1005,6 +1012,8 @@ export class NavalWarLayer {
         });
         this.decorItems = built.decorItems.slice().sort((a, b) => a.y - b.y);
         for (const it of this.decorItems) ensureNavalNatureLoaded(it.spriteName);
+        // 飞鸟：按战场经纬度取本地鸟种，成群巡航（与陆战 Scene13 同口径）
+        this.birds = spawnNavalBirds(built.lat, built.lng, this.init.seed || 'naval');
 
         const waterTile = built.groundTiles.water || 'wt2';
         glCv.style.backgroundImage = `url(/SUCAI_TERRAIN/${waterTile}.png)`;
@@ -1300,13 +1309,9 @@ export class NavalWarLayer {
         audioManager.stopSceneLoop('naval_battle_loop');
     }
 
-    /** 海战接触交战循环音景（naval_battle_loop）：舰队进入近距交战/接舷时开启，播报期间或脱离/停战时淡出 */
+    /** 海战接触交战循环音景（naval_battle_loop）：舰队进入近距交战/接舷时开启，脱离/停战时淡出。播报重叠时由 AudioManager 压到 0.35（与陆战 land_contact 统一，2026-11-20 主人定） */
     private tickContactSfx(dt: number): void {
         if (!this.active || this.decided || this.lingering || !this.sim) {
-            this.stopContactSfx();
-            return;
-        }
-        if (this.battleBriefingSpeaking || audioManager.isSpeechDucking() || speechAnnouncer.isSpeaking()) {
             this.stopContactSfx();
             return;
         }
@@ -1559,6 +1564,13 @@ export class NavalWarLayer {
         }
         while (di < decor.length) drawOneDecor(decor[di++]);
         while (si < order.length) drawOneShip(order[si++]);
+        // 飞鸟盖在船与海岸装饰之上（空中层，同陆战 lift）
+        const birdScale = Math.max(0.55, Math.min(1.15, xf.u * 0.92));
+        for (const bird of this.birds) {
+            const sp = toS(bird.x, bird.y);
+            if (sp.x < -200 || sp.x > vw + 200 || sp.y < -260 || sp.y > vh + 200) continue;
+            drawNavalBird(ctx, bird, sp.x, sp.y, birdScale, this.wallT);
+        }
         for (const s of order) this.drawBoardingMelee(ctx, s, toS, xf.u, mapScale);
         this.drawProjectiles(ctx, toS, xf.u, mapScale);
         this.drawFx(ctx, toS, xf.u, mapScale);

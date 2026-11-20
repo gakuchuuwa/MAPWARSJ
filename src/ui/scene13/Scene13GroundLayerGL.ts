@@ -736,6 +736,11 @@ export class Scene13GroundLayerGL {
   public setSeasonalGroundProfile(lat: number, lng: number, isSnowGround: boolean): void {
     this.seasonProfile = { lat, lng, isSnowGround };
   }
+  /** 夜战压色（0~1 RGB）；与 2D 精灵 TimeOfDay multiply 同步，null = 不乘 */
+  private nightMultiply01: [number, number, number] | null = null;
+  public setNightMultiply(rgb01: [number, number, number] | null): void {
+    this.nightMultiply01 = rgb01;
+  }
   public static civLightEnabled = false;
   public civLight = false;
   public setCivLight(_on: boolean): void {
@@ -1340,11 +1345,21 @@ export class Scene13GroundLayerGL {
         seasonBlend,
         this.seasonProfile.isSnowGround || this.isIce,
       );
-      gl.uniform3f(this.loc.uSeasonTint as WebGLUniformLocation, su.tint[0], su.tint[1], su.tint[2]);
+      const nm = this.nightMultiply01;
+      const tx = nm ? su.tint[0] * nm[0] : su.tint[0];
+      const ty = nm ? su.tint[1] * nm[1] : su.tint[1];
+      const tz = nm ? su.tint[2] * nm[2] : su.tint[2];
+      gl.uniform3f(this.loc.uSeasonTint as WebGLUniformLocation, tx, ty, tz);
       gl.uniform4f(this.loc.uSeasonGold as WebGLUniformLocation, su.gold[0], su.gold[1], su.gold[2], su.gold[3]);
       gl.uniform1f(this.loc.uSeasonDryBias as WebGLUniformLocation, su.dryBias);
     } else {
-      gl.uniform3f(this.loc.uSeasonTint as WebGLUniformLocation, 1.0, 1.0, 1.0);
+      const nm = this.nightMultiply01;
+      gl.uniform3f(
+        this.loc.uSeasonTint as WebGLUniformLocation,
+        nm ? nm[0] : 1.0,
+        nm ? nm[1] : 1.0,
+        nm ? nm[2] : 1.0,
+      );
       gl.uniform4f(this.loc.uSeasonGold as WebGLUniformLocation, 0.74, 0.59, 0.30, 0.0);
       gl.uniform1f(this.loc.uSeasonDryBias as WebGLUniformLocation, 0.0);
     }
