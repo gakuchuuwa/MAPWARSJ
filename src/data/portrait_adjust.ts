@@ -11608,7 +11608,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 20
         },
         "/assets/ORIE/feilisidin_gaza_shouling.png": {
-            "scale": 0.88,
+            "scale": 0.86,
             "offsetX": 3,
             "offsetY": -7
         },
@@ -11903,7 +11903,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 7
         },
         "/assets/GREECE/aiaoniya_phocaea_shouling.png": {
-            "scale": 1.18,
+            "scale": 1.22,
             "offsetX": 23,
             "offsetY": -11
         },

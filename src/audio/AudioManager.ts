@@ -1304,7 +1304,7 @@ const SOUND_DEFINITIONS: Record<SoundKey, SoundDefinition> = {
 
 
 
-    skill_dizhan: sounds('battle', ['skill_dizhan_1', 'skill_dizhan_2'], 1.0, 0),
+    skill_dizhan: sounds('battle', ['skill_dizhan_1', 'skill_dizhan_2'], 1.0, 600),
 
 
 

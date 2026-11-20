@@ -530,6 +530,7 @@ interface UnitSkillTag {
 
 const unitSkillTags = new WeakMap<WarMan, UnitSkillTag>();
 const taggedCastVfx = new WeakSet<Scene13SkillVfx>();
+const lockedIconEdgeSpan = new WeakMap<Scene13SkillVfx, number>();
 let unitTagActiveUntilSec = 0;
 let globalCastSeq = 0;
 
@@ -934,13 +935,13 @@ function drawPanic(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number,
     }
     ctx.restore();
 
-    // 阵心旋转「混战·眩晕双螺旋涡流」专属手绘图标
+    // 阵心上方慢转「混战·眩晕双螺旋涡流」专属手绘图标（保留扁平透视并抬高不挡兵，放慢转速）
     const badge = getSixSkillIconBadge('hunzhan', v.paid);
     if (badge) {
         ctx.save();
-        ctx.translate(x, y - 30 * scale);
+        ctx.translate(x, y - 58 * scale);
         ctx.scale(1, 0.75);
-        ctx.rotate(p * TAU * 1.15);
+        ctx.rotate(p * TAU * 0.55);
         ctx.globalAlpha = (p < 0.72 ? 1 : (1 - p) / 0.28);
         drawStamp(ctx, badge, 0, 0, SIX_BIG_ICON_BASE_R * scale);
         ctx.restore();
@@ -956,23 +957,27 @@ function drawConvert(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: numbe
     const goldFlare = getFlareStamp('#ffd76a');
     const mainGlow = getGlowStamp(pal.main);
 
-    // 将并战计大特效与大图标偏置到倒戈目标旁边，避免大图标遮挡正在换旗倒戈的士兵/战船
+    // 将并战计大特效与大图标偏置到倒戈目标旁边，首帧锁死 edgeSpan 避免大图标随士兵跑动左右横跳
     const useTargets = v.targets.length > 0;
     const srcLen = useTargets ? v.targets.length : v.points.length;
-    let minDx = 0;
-    let maxDx = 0;
-    for (let i = 0; i < srcLen; i++) {
-        const pt = useTargets ? v.targets[i] : v.points[i];
-        if (useTargets && (pt as WarMan).hp <= 0) continue;
-        const dx = pt.x - x;
-        const dy = pt.y - v.y;
-        if (Math.abs(dx) < 160 && Math.abs(dy) < 160) {
-            if (dx < minDx) minDx = dx;
-            if (dx > maxDx) maxDx = dx;
-        }
-    }
     const sideSign = Math.cos(v.angle) >= 0 ? -1 : 1;
-    const edgeSpan = Math.min(85, Math.max(28, sideSign < 0 ? -minDx : maxDx));
+    let edgeSpan = lockedIconEdgeSpan.get(v);
+    if (edgeSpan === undefined) {
+        let minDx = 0;
+        let maxDx = 0;
+        for (let i = 0; i < srcLen; i++) {
+            const pt = useTargets ? v.targets[i] : v.points[i];
+            if (useTargets && (pt as WarMan).hp <= 0) continue;
+            const dx = pt.x - x;
+            const dy = pt.y - v.y;
+            if (Math.abs(dx) < 160 && Math.abs(dy) < 160) {
+                if (dx < minDx) minDx = dx;
+                if (dx > maxDx) maxDx = dx;
+            }
+        }
+        edgeSpan = Math.min(85, Math.max(28, sideSign < 0 ? -minDx : maxDx));
+        lockedIconEdgeSpan.set(v, edgeSpan);
+    }
     const iconX = x + sideSign * (edgeSpan + 148 * scale);
     const iconY = y - 18 * scale;
 
@@ -1177,22 +1182,26 @@ function drawDefeat(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number
         ctx.restore();
     }
 
-    // 3. 大特效图标：使用原图「三支箭」作为大特效图标（置于受创士兵队列旁侧上方，不遮挡中箭士兵）
+    // 3. 大特效图标：使用原图「三支箭」作为大特效图标（置于受创士兵队列旁侧上方，首帧锁死位置不随士兵横跳）
     const badge = getSixSkillIconBadge('baizhan', v.paid);
     if (badge) {
-        let minDx = 0;
-        let maxDx = 0;
-        for (let i = 0; i < srcLen; i++) {
-            const pt = usePoints ? v.points[i] : v.targets[i];
-            const dx = pt.x - cx;
-            const dy = pt.y - v.y;
-            if (Math.abs(dx) < 160 && Math.abs(dy) < 160) {
-                if (dx < minDx) minDx = dx;
-                if (dx > maxDx) maxDx = dx;
-            }
-        }
         const sideSign = fromLeft ? -1 : 1;
-        const edgeSpan = Math.min(85, Math.max(28, sideSign < 0 ? -minDx : maxDx));
+        let edgeSpan = lockedIconEdgeSpan.get(v);
+        if (edgeSpan === undefined) {
+            let minDx = 0;
+            let maxDx = 0;
+            for (let i = 0; i < srcLen; i++) {
+                const pt = usePoints ? v.points[i] : v.targets[i];
+                const dx = pt.x - cx;
+                const dy = pt.y - v.y;
+                if (Math.abs(dx) < 160 && Math.abs(dy) < 160) {
+                    if (dx < minDx) minDx = dx;
+                    if (dx > maxDx) maxDx = dx;
+                }
+            }
+            edgeSpan = Math.min(85, Math.max(28, sideSign < 0 ? -minDx : maxDx));
+            lockedIconEdgeSpan.set(v, edgeSpan);
+        }
         const iconX = cx + sideSign * (edgeSpan + 148 * scale);
         const iconY = cy - 32 * scale;
 
