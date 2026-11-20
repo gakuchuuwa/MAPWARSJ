@@ -206,6 +206,17 @@ export class UnitRenderer implements IAnimatedUnit {
         this.beginFadeOut(GameConfig.LEGION.DESPAWN_FADE_OUT_MS, true);
     }
 
+    /** 行军中非战死渐隐：保持 MOVE，不销毁；时长结束后由调用方 silent disband */
+    public beginMovingDespawnFade(): void {
+        if (this.fadeOutStart !== undefined || !this.visible) return;
+        this.visible = true;
+        this.beginFadeOut(GameConfig.LEGION.DESPAWN_FADE_OUT_MS, false);
+    }
+
+    public isDespawnFading(): boolean {
+        return this.fadeOutStart !== undefined;
+    }
+
     private beginFadeOut(durationMs: number, unregisterAfter: boolean): void {
         if (this.fadeOutTimer) clearTimeout(this.fadeOutTimer);
         this.fadeOutStart = Date.now();

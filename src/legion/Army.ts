@@ -1485,7 +1485,18 @@ export class Army implements IBattleUnit {
         return newArmy;
     }
 
-    /** 解散：兵力已并入出发城，军团以非战死方式退出（无尸体、无覆没播报）；silent 为 true 时直接收起不渐隐（入城归建 / 离屏） */
+    /** 编年史班师未抵达：边走边渐隐（不置毁，时长结束后再 silent disband） */
+    public beginMovingDespawnFade(): boolean {
+        if (!this.renderer) return false;
+        this.renderer.beginMovingDespawnFade();
+        return true;
+    }
+
+    public isDespawnFading(): boolean {
+        return this.renderer?.isDespawnFading() === true;
+    }
+
+    /** 解散：兵力已并入出发城，军团以非战死方式退出（无尸体、无覆没播报）；silent 为 true 时直接收起不渐隐（入城归建 / 移动渐隐已结束） */
     public disband(opts?: { silent?: boolean }): void {
         this.wasDisbanded = true;
         this.isDestroyed = true;

@@ -308,7 +308,7 @@ export interface PlayerQuestDeps {
      */
     announceBriefing?: (text: string, onDone?: () => void, onStart?: () => void, minBannerMs?: number) => void;
     kickLegionAi: (armyId: string) => void;
-    /** 🔴 [2026-11-14] 某点是否在当前战略地图画面内（编年史旧军团班师「走出屏幕解散」用） */
+    /** 某点是否在当前战略地图画面内（可选；班师解散已改为移动中渐隐，暂未再读） */
     isOnScreen?: (pos: { lat: number; lng: number }) => boolean;
     getArmyTargetInfo?: (armyId: string) => { strategicCityId: string | null; strategicArmyId: string | null };
     ensureUnpaused: () => void;
@@ -3337,12 +3337,14 @@ export class PlayerQuestSystem {
     private chronicleMeetCityId: string | null = null;
     /** 编年史换人后正在班师的旧军团 id 集合 */
     private chronicleDeparting = new Set<string>();
+    /** 未抵达班师军：已启动「移动中渐隐」的 id */
+    private chronicleDepartingFading = new Set<string>();
 
     /**
      * 换人后旧军团班师：
      *   编年史期间 AI 行为树不跑（AIController 剧本期闸），这里直接下行军令朝出发据点走，
      *   途中免战（不被 ZOC 拉去攻城、不野战、不扣兵、行为树不接管）；
-     *   走出画面或抵达出发据点入城时直接收起解散（不渐隐），兵力并回出发据点（同势力才并）。
+     *   未抵达 → 移动中渐隐后收起；已抵达/停下 → 原地渐隐解散。兵力并回出发据点（同势力才并）。
      */
     private departChronicleHost(host: Army): void {
         host.clearPostBattleRest();
@@ -3366,20 +3368,37 @@ export class PlayerQuestSystem {
         }
         host.setTargetCity(null);   // 只走路：到了不触发攻城
         this.chronicleDeparting.add(host.id);
-        gameLog('expedition', `[编年史] ${host.name} 班师，朝出发据点开拔（入城或出屏解散）`);
+        gameLog('expedition', `[编年史] ${host.name} 班师，朝出发据点开拔（未抵达则移动中渐隐解散）`);
     }
 
     private tickChronicleDeparting(): void {
         if (!this.chronicleDeparting.size) return;
-        for (const id of this.chronicleDeparting) {
+        for (const id of [...this.chronicleDeparting]) {
             const a = this.deps.legionManager.getLegionById(id);
             if (!a || a.isDestroyed) {
                 this.chronicleDeparting.delete(id);
+                this.chronicleDepartingFading.delete(id);
                 continue;
             }
-            const onScreen = this.deps.isOnScreen?.(a.getPosition()) ?? false;
-            if (onScreen && !a.isIdle()) continue;
+            const arrived = a.isIdle();
+            if (!arrived) {
+                // 未抵达：边走边渐隐，渐隐结束后再 silent 收起（不再等出屏）
+                if (!this.chronicleDepartingFading.has(id)) {
+                    if (a.beginMovingDespawnFade()) {
+                        this.chronicleDepartingFading.add(id);
+                        continue;
+                    }
+                    // 无 renderer：直接收起
+                } else if (a.isDespawnFading()) {
+                    continue;
+                }
+            } else if (this.chronicleDepartingFading.has(id) && a.isDespawnFading()) {
+                // 渐隐途中刚好抵达：等移动渐隐播完，勿再开原地渐隐
+                continue;
+            }
+            const usedMovingFade = this.chronicleDepartingFading.has(id);
             this.chronicleDeparting.delete(id);
+            this.chronicleDepartingFading.delete(id);
             const homeId = a.homeCityId ?? a.getSourceCityId?.() ?? null;
             const home = homeId ? this.deps.cityManager.getCity(homeId) : undefined;
             if (home && home.factionId === a.getFactionId()) {
@@ -3388,8 +3407,9 @@ export class PlayerQuestSystem {
                 }, { skipCaptureLog: true });
             }
             a.isRetreatingHome = false;
-            a.disband({ silent: !onScreen });
-            gameLog('expedition', `[编年史] ${a.name} 班师解散${home ? `（出发据点【${home.name}】）` : ''}`);
+            // 已抵达且未走过移动渐隐：原地渐隐；其余（移动渐隐已结束 / 无 renderer）：直接收起
+            a.disband({ silent: usedMovingFade || !arrived });
+            gameLog('expedition', `[编年史] ${a.name} 班师解散${home ? `（出发据点【${home.name}】）` : ''}${usedMovingFade || !arrived ? '（移动中渐隐）' : ''}`);
         }
     }
 
@@ -3526,7 +3546,7 @@ export class PlayerQuestSystem {
             this.startClassicChain(last.q, null, ev.battle, city, last.lastPos);
             return;
         }
-        // 换人：辞别离营，旧军团班师（走出画面即解散），去找下一位随行主将
+        // 换人：辞别离营，旧军团班师（未抵达则移动中渐隐解散），去找下一位随行主将
         if (this.deps.hero.isAttached()) this.deps.hero.detach();
         if (host && !host.isDestroyed) this.departChronicleHost(host);
         gameLog('expedition', `[编年史] 下一场【${ev.title}】随行主将 ${ev.leadGeneralId} → 前往会合`);
