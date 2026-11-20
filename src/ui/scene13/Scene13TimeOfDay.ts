@@ -232,6 +232,18 @@ export class Scene13TimeOfDayGrader {
         return [m[0] / 255, m[1] / 255, m[2] / 255];
     }
 
+    /**
+     * 当前夜战月光冷色提亮（0~1 RGBA，含进场淡入与顶部强度）；非夜战返回 null。
+     * 供 WebGL 地面层与 2D 精灵同步 screen。
+     */
+    getNightScreen01(now: number): [number, number, number, number] | null {
+        const g = this.grade;
+        if (!g || g.phase !== 'night' || g.multiply[0] >= 255) return null;
+        const k = Math.min(1, Math.max(0, (now - this.t0) / Scene13TimeOfDayGrader.FADE_MS));
+        const s = g.screen;
+        return [s.rgb[0] / 255, s.rgb[1] / 255, s.rgb[2] / 255, s.top * k];
+    }
+
     private ensureAlphaMask(w: number, h: number): CanvasRenderingContext2D {
         if (!this.alphaMaskCv) {
             this.alphaMaskCv = document.createElement('canvas');

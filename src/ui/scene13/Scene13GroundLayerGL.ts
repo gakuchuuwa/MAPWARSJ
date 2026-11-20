@@ -148,6 +148,8 @@ uniform vec2 uNoiseOff;
 uniform vec3 uSeasonTint;
 uniform vec4 uSeasonGold;
 uniform float uSeasonDryBias;
+uniform vec3 uNightMultiply;
+uniform vec4 uNightScreen;
 
 // 2D Simplex Noise (Ashima Arts)
 vec3 permute(vec3 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
@@ -403,6 +405,9 @@ void main() {
 
   // 最终合成与高程坡度光照（原版 DE 自然地形光照）
   vec3 finalCol = mix(landCol, waterCol, isWater) * vLight;
+  finalCol = finalCol * uNightMultiply;
+  vec3 screenCol = uNightScreen.rgb * uNightScreen.a;
+  finalCol = finalCol + screenCol - finalCol * screenCol;
   gl_FragColor = vec4(clamp(finalCol, 0.0, 1.0), 1.0);
 }`;
 
@@ -738,8 +743,17 @@ export class Scene13GroundLayerGL {
   }
   /** 夜战压色（0~1 RGB）；与 2D 精灵 TimeOfDay multiply 同步，null = 不乘 */
   private nightMultiply01: [number, number, number] | null = null;
+  /** 夜战月光冷色提亮（0~1 RGBA）；与 2D 精灵 TimeOfDay screen 同步，null = 不提亮 */
+  private nightScreen01: [number, number, number, number] | null = null;
   public setNightMultiply(rgb01: [number, number, number] | null): void {
     this.nightMultiply01 = rgb01;
+  }
+  public setNightLighting(
+    mul01: [number, number, number] | null,
+    screen01: [number, number, number, number] | null,
+  ): void {
+    this.nightMultiply01 = mul01;
+    this.nightScreen01 = screen01;
   }
   public static civLightEnabled = false;
   public civLight = false;
@@ -950,6 +964,8 @@ export class Scene13GroundLayerGL {
       uSeasonTint: U('uSeasonTint'),
       uSeasonGold: U('uSeasonGold'),
       uSeasonDryBias: U('uSeasonDryBias'),
+      uNightMultiply: U('uNightMultiply'),
+      uNightScreen: U('uNightScreen'),
       uFieldTex: U('uFieldTex'),
       uGrassTex: U('uGrassTex'),
       uSandTex: U('uSandTex'),
@@ -1345,23 +1361,33 @@ export class Scene13GroundLayerGL {
         seasonBlend,
         this.seasonProfile.isSnowGround || this.isIce,
       );
-      const nm = this.nightMultiply01;
-      const tx = nm ? su.tint[0] * nm[0] : su.tint[0];
-      const ty = nm ? su.tint[1] * nm[1] : su.tint[1];
-      const tz = nm ? su.tint[2] * nm[2] : su.tint[2];
-      gl.uniform3f(this.loc.uSeasonTint as WebGLUniformLocation, tx, ty, tz);
+      gl.uniform3f(this.loc.uSeasonTint as WebGLUniformLocation, su.tint[0], su.tint[1], su.tint[2]);
       gl.uniform4f(this.loc.uSeasonGold as WebGLUniformLocation, su.gold[0], su.gold[1], su.gold[2], su.gold[3]);
       gl.uniform1f(this.loc.uSeasonDryBias as WebGLUniformLocation, su.dryBias);
     } else {
+      gl.uniform3f(this.loc.uSeasonTint as WebGLUniformLocation, 1.0, 1.0, 1.0);
+      gl.uniform4f(this.loc.uSeasonGold as WebGLUniformLocation, 0.74, 0.59, 0.30, 0.0);
+      gl.uniform1f(this.loc.uSeasonDryBias as WebGLUniformLocation, 0.0);
+    }
+
+    if (this.loc.uNightMultiply) {
       const nm = this.nightMultiply01;
       gl.uniform3f(
-        this.loc.uSeasonTint as WebGLUniformLocation,
+        this.loc.uNightMultiply as WebGLUniformLocation,
         nm ? nm[0] : 1.0,
         nm ? nm[1] : 1.0,
         nm ? nm[2] : 1.0,
       );
-      gl.uniform4f(this.loc.uSeasonGold as WebGLUniformLocation, 0.74, 0.59, 0.30, 0.0);
-      gl.uniform1f(this.loc.uSeasonDryBias as WebGLUniformLocation, 0.0);
+    }
+    if (this.loc.uNightScreen) {
+      const ns = this.nightScreen01;
+      gl.uniform4f(
+        this.loc.uNightScreen as WebGLUniformLocation,
+        ns ? ns[0] : 0.0,
+        ns ? ns[1] : 0.0,
+        ns ? ns[2] : 0.0,
+        ns ? ns[3] : 0.0,
+      );
     }
 
     if (this.fieldTex) {

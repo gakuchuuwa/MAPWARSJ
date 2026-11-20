@@ -87,9 +87,11 @@ export function render(this: Scene13WarLayer): void {
         const camX = cv.width / 2 + this.tacticalPanX - TAC_MAP_HALF_W * camZoom;
         const camY = cv.height / 2 + this.tacticalPanY - TAC_MAP_HALF_H * camZoom;
         this.groundLayerGL.setCamera({ x: camX, y: camY, zoom: camZoom });
-        // 夜战压色先写入地面层，再画 GL（与下方 2D 精灵 multiply 同一套 getNightMultiply01）
-        this.groundLayerGL.setNightMultiply(
-            this.timeOfDay.active ? this.timeOfDay.getNightMultiply01(performance.now()) : null,
+        // 夜战压色与冷光月光先写入地面层，再画 GL（与下方 2D 精灵 multiply/screen 同一套参数）
+        const _now = performance.now();
+        this.groundLayerGL.setNightLighting(
+            this.timeOfDay.active ? this.timeOfDay.getNightMultiply01(_now) : null,
+            this.timeOfDay.active ? this.timeOfDay.getNightScreen01(_now) : null,
         );
         this.groundLayerGL.render();
         _tGL = performance.now() - _tgl0;

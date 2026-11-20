@@ -12041,6 +12041,66 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 5
+        },
+        "/assets/CENTRAL/baodi.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 8
+        },
+        "/assets/CENTRAL/__闲置__PANJUN_04.png": {
+            "scale": 0.97,
+            "offsetX": 0,
+            "offsetY": -38
+        },
+        "/assets/CENTRAL/__闲置__PANJUN_12.png": {
+            "scale": 0.99,
+            "offsetX": 0,
+            "offsetY": 33
+        },
+        "/assets/CENTRAL/__闲置__PANJUN_14.png": {
+            "scale": 0.94,
+            "offsetX": 0,
+            "offsetY": 19
+        },
+        "/assets/CENTRAL/__闲置__PANJUN_18.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -6
+        },
+        "/assets/CENTRAL/__闲置__PANJUN_20.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 11
+        },
+        "/assets/CENTRAL/__闲置__PANJUN_22.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": 4
+        },
+        "/assets/CENTRAL/__闲置__PANJUN_23.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -19
+        },
+        "/assets/CENTRAL/__闲置__panjun_24.png": {
+            "scale": 0.88,
+            "offsetX": 0,
+            "offsetY": -14
+        },
+        "/assets/MONGOL/xiongnu_gen_204.png": {
+            "scale": 1.36,
+            "offsetX": -11,
+            "offsetY": 13
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_76.png": {
+            "scale": 1.25,
+            "offsetX": 31,
+            "offsetY": 11
+        },
+        "/assets/CENTRAL/han_d_gen_16.png": {
+            "scale": 1.23,
+            "offsetX": 19,
+            "offsetY": -15
         }
     },
     "folderGuides": {

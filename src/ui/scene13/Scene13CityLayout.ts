@@ -3264,6 +3264,13 @@ export function syncDeCityGround(this: Scene13WarLayer): void {
     const sy = cv.height / 2 + this.tacticalPanY + (this.deCityCenter.y - lift - this.worldCY) * z;
     el.style.display = 'block';
     el.style.opacity = cv.style.opacity;
+    const nm = this.timeOfDay.active ? this.timeOfDay.getNightMultiply01(performance.now()) : null;
+    if (nm) {
+        const bri = ((nm[0] + nm[1] + nm[2]) / 3).toFixed(3);
+        el.style.filter = `brightness(${bri}) saturate(0.85)`;
+    } else {
+        el.style.filter = '';
+    }
     el.style.transform = `translate(${sx - (c.width / 2) * z}px, ${sy - (c.height / 2) * z}px) scale(${z})`;
 }
 
