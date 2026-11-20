@@ -1958,7 +1958,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     ming_d_wanghuazhen: { birth: 1565, death: 1632, kaoju: '推定' },  // 王化贞
     gaogouli_yangwanchun: { birth: 600, death: 650, kaoju: '推定' },  // 杨万春
     gen_fernan_gonzalez: { birth: 910, death: 970 },  // 费尔南·冈萨雷斯
-    safuyi_daen: { birth: 1669, death: 1741 },  // 道恩
+    safuyi_daen: { birth: 1705, death: 1766 },  // 道恩（Leopold Joseph von Daun，1705-09-24 至 1766-02-05；旧值 1669/1741 误）
     gen_geraldo_sem_pavor: { birth: 1130, death: 1173, kaoju: '推定' },  // 无畏者吉拉尔多
     osman_muhtar_pasha: { birth: 1839, death: 1919 },  // 穆赫塔尔帕夏
     gaolu_tuweinuo: { birth: 1757, death: 1817 },  // 图韦诺

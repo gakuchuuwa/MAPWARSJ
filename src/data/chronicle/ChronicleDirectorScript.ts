@@ -142,8 +142,13 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0155', '7B', 'lagoniya_critias', 'defender', 'xila', 'attacker', { enemyGeneralId: 'xila_thrasybulus', from: 'city_yadian', troops: 1000 }),
     B('evt_0156', '7B', 'lagoniya_agis_ii', 'attacker', 'yilisi', 'attacker', { enemyGeneralId: 'yilisi_thrasydaeus', from: 'city_sparta', route: [p('曼丁尼亚', 37.617, 22.395)], troops: 4000 }),
     // ── 第 8A 棒 · 色诺芬与万人军 ──
-    B('evt_0157', '8A', 'aqimeinide_artaxerxes_ii', 'defender', 'xila', 'defender', { enemyGeneralId: 'xila_xenophon', from: 'city_bosibolisi', route: [p('苏萨', 32.1906, 48.2578)], troops: 30000, loserTroops: 25700 }),
-    B('evt_0158', '8A', 'aqimeinide_orontes', 'defender', 'xila', 'attacker', { city: at('city_telabuzong', 'aqimeinide', 'xila'), enemyGeneralId: 'xila_xenophon', from: 'city_tushpa', route: [p('肯特里特斯河渡口', 37.93, 41.88)], troops: 8600 }),
+    // 兵力：本场对手建模为希腊万人军（enemyFactionId=xila／色诺芬），按《长征记》I.7.10 重装 10,400＋轻装约 2,500＝12,900；
+    // 小居鲁士的波斯叛军不属「希腊」势力，不并入（原 25,700 是「小居鲁士全军」口径，与本场对手势力对不上）。
+    B('evt_0157', '8A', 'aqimeinide_artaxerxes_ii', 'defender', 'xila', 'defender', { enemyGeneralId: 'xila_xenophon', from: 'city_bosibolisi', route: [p('苏萨', 32.1906, 48.2578)], troops: 30000, loserTroops: 12900 }),
+    // 关隘战：json 战斗类型为「关隘战」，不写被攻之城 → 按野战／隘口战打。
+    // 特拉布宗当时是锡诺普的希腊殖民城、非波斯属地，色诺芬抵该城为受接济、未攻城（《长征记》IV.8）；
+    // 截击实际发生在肯特里特斯河北岸关隘（《长征记》IV.3），故本场不写 at()。
+    B('evt_0158', '8A', 'aqimeinide_orontes', 'defender', 'xila', 'attacker', { enemyGeneralId: 'xila_xenophon', from: 'city_tushpa', route: [p('肯特里特斯河渡口', 37.93, 41.88)], troops: 8600 }),
     B('evt_0159', '8A', 'lagoniya_dercylidas', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'bfe2_pharnabazus', from: 'city_yifusuo', city: at('city_teluoyi', 'aqimeinide', 'lagoniya'), route: [p('佩尔加蒙', 39.12, 27.18)], troops: 8000 }),
     // ── 第 8B 棒 · 科林斯战争 ──
     B('evt_0164', '8B', 'gen_lysander', 'attacker', 'boootiya', 'defender', { enemyGeneralId: 'boootiya_ismenias', from: 'city_deerfei', city: at('city_thebes', 'boootiya', 'boootiya'), troops: 7000 }),
