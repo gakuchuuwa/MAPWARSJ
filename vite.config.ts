@@ -256,7 +256,14 @@ export default defineConfig({
         },
         // 忽略 DE 战役导出的 1.5 万张静态精灵与拆包目录，以及本机直播账务写盘。
         watch: {
-            ignored: ['**/public/de-maps/**', '**/scratch/de_campaign/**', '**/.local/**'],
+            ignored: [
+                '**/public/de-maps/**', '**/scratch/de_campaign/**', '**/.local/**',
+                // [2026-11-20 修复 5173 打不开] public 下共 9.2 万文件（SUCAI 系列 7.4 万张静态精灵），
+                // chokidar 对每个文件单独建 fs.watch ⇒ 句柄 14 万 + 堆 3GB 且持续上涨，
+                // dev server 主线程被监听器与 GC 占满，浏览器首屏几百个模块请求全部超时。
+                // 这批图是成品静态资源、改图不需要 HMR，退出监听；HTTP 静态服务不受影响。
+                '**/public/SUCAI*/**', '**/public/de-techtree/**',
+            ],
         },
         // 所有文件均由 Vite 监听；F2 写盘期间由 suppress-portrait-dev-hmr 插件短暂拦截全页刷新
         // [PERF] Warm up the most expensive modules on dev server start
