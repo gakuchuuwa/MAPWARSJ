@@ -3633,9 +3633,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 21
         },
         "/assets/PERSIAN/safawei_d_abasi.png": {
-            "scale": 1.11,
+            "scale": 1.04,
             "offsetX": 13,
-            "offsetY": -9
+            "offsetY": -8
         },
         "/assets/BYZANTINE/bendou_alikesai.png": {
             "scale": 1.04,
@@ -8153,9 +8153,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 3
         },
         "/assets/PERSIAN/jiazini_masud.png": {
-            "scale": 1.2,
+            "scale": 1.18,
             "offsetX": 0,
-            "offsetY": 4
+            "offsetY": 9
         },
         "/assets/BYZANTINE/bfe_andronikos_komnenos.png": {
             "scale": 0.94,
@@ -10763,9 +10763,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/PERSIAN/jiazini_khusrau_malik.png": {
-            "scale": 1.04,
-            "offsetX": 6,
-            "offsetY": 1
+            "scale": 1.07,
+            "offsetX": 5,
+            "offsetY": 4
         },
         "/assets/BASHU/shu_zhangyi.png": {
             "scale": 0.88,
@@ -11243,9 +11243,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -17
         },
         "/assets/PERSIAN/midi_astyages.png": {
-            "scale": 1.04,
+            "scale": 1.07,
             "offsetX": 0,
-            "offsetY": 2
+            "offsetY": 5
         },
         "/assets/GREECE/aqimeinide_mazares.png": {
             "scale": 1.16,
@@ -12031,6 +12031,51 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 28
+        },
+        "/assets/PERSIAN/golpayegan_yicheng.png": {
+            "scale": 1.13,
+            "offsetX": -10,
+            "offsetY": -18
+        },
+        "/assets/PERSIAN/kakuyids_gen_581.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -8
+        },
+        "/assets/PERSIAN/jiduoluoxiya_xibiertiwusi.png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/PERSIAN/maikelan_punong.png": {
+            "scale": 1.01,
+            "offsetX": -7,
+            "offsetY": 3
+        },
+        "/assets/PERSIAN/midi_gaumata.png": {
+            "scale": 1.17,
+            "offsetX": 2,
+            "offsetY": -5
+        },
+        "/assets/PERSIAN/nizari_gen_631.png": {
+            "scale": 1.07,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/PERSIAN/tirmidh_musa_gen_473.png": {
+            "scale": 1.11,
+            "offsetX": 0,
+            "offsetY": 6
+        },
+        "/assets/PERSIAN/xisi_yakubusafaer.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 2
+        },
+        "/assets/PERSIAN/zhalange_baersaientesi.png": {
+            "scale": 1.08,
+            "offsetX": 0,
+            "offsetY": 25
         }
     },
     "folderGuides": {
