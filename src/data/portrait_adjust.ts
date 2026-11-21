@@ -12191,6 +12191,36 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 0
+        },
+        "/assets/MACEDONIAN/maqidun_coenus.png": {
+            "scale": 1.16,
+            "offsetX": 16,
+            "offsetY": -12
+        },
+        "/assets/ATHENIANS/xila_leosthenes.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": 28
+        },
+        "/assets/MACEDONIAN/maqidun_antipater.png": {
+            "scale": 1.3,
+            "offsetX": 0,
+            "offsetY": 53
+        },
+        "/assets/ATHENIANS/xila_antiphilus.png": {
+            "scale": 1.22,
+            "offsetX": 0,
+            "offsetY": 45
+        },
+        "/assets/MACEDONIAN/bfe_cb_maqidun_1.png": {
+            "scale": 0.96,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/MACEDONIAN/maqidun_craterus.png": {
+            "scale": 1.16,
+            "offsetX": 0,
+            "offsetY": 41
         }
     },
     "folderGuides": {
