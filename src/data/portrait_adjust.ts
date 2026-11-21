@@ -11683,14 +11683,14 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 25
         },
         "/assets/ATHENIANS/xila_thrasybulus.png": {
-            "scale": 1.3,
+            "scale": 1.34,
             "offsetX": 0,
             "offsetY": 16
         },
         "/assets/SPARTANS/lagoniya_critias.png": {
-            "scale": 1.1,
+            "scale": 1.16,
             "offsetX": 0,
-            "offsetY": 0
+            "offsetY": 2
         },
         "/assets/GREECE/yilisi_thrasydaeus.png": {
             "scale": 1.28,
@@ -11728,9 +11728,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 15
         },
         "/assets/SPARTANS/lagoniya_peisander.png": {
-            "scale": 0.92,
+            "scale": 0.96,
             "offsetX": 0,
-            "offsetY": -19
+            "offsetY": -20
         },
         "/assets/SPARTANS/lagoniya_cythera_shouling.png": {
             "scale": 1.18,
@@ -11763,12 +11763,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -4
         },
         "/assets/SPARTANS/lagoniya_phoebidas.png": {
-            "scale": 1.22,
+            "scale": 1.26,
             "offsetX": 23,
             "offsetY": -7
         },
         "/assets/SPARTANS/lagoniya_teleutias.png": {
-            "scale": 1.04,
+            "scale": 1.06,
             "offsetX": 0,
             "offsetY": -10
         },
@@ -12116,6 +12116,11 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -26
+        },
+        "/assets/GREECE/chalkidike_olynthus_shouling.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0
         }
     },
     "folderGuides": {
