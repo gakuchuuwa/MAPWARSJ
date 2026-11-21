@@ -11313,7 +11313,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 31
         },
         "/assets/GREECE/boootiya_pagondas.png": {
-            "scale": 1.14,
+            "scale": 1.18,
             "offsetX": 3,
             "offsetY": 0
         },
@@ -11638,9 +11638,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 12
         },
         "/assets/GREECE/mytilene_shouling.png": {
-            "scale": 1.12,
+            "scale": 1.18,
             "offsetX": 0,
-            "offsetY": -12
+            "offsetY": -13
         },
         "/assets/ATHENIANS/xila_nixiyasi.png": {
             "scale": 0.92,
@@ -11673,7 +11673,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -14
         },
         "/assets/ATHENIANS/xila_thrasyllus.png": {
-            "scale": 1,
+            "scale": 1.04,
             "offsetX": 0,
             "offsetY": -6
         },
@@ -11868,7 +11868,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -5
         },
         "/assets/GREECE/plataea_eupompides.png": {
-            "scale": 1.22,
+            "scale": 1.26,
             "offsetX": 13,
             "offsetY": -15
         },
