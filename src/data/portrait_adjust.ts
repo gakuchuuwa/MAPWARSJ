@@ -11608,8 +11608,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/GREECE/corcyra_meiciades.png": {
-            "scale": 1.04,
-            "offsetX": -6,
+            "scale": 1.08,
+            "offsetX": -5,
             "offsetY": -19
         },
         "/assets/GREECE/corinth_timanor.png": {
