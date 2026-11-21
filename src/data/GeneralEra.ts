@@ -2947,6 +2947,15 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'yili_pleuratus_i': 'antiquity',
     'seleisi_kersobleptes': 'antiquity',
     'yili_pleurias': 'antiquity',
+
+    // ── 2026-11-21 第5幕补政权配套武将（时代跟势力）──
+    'xifalanji_charles_ii': 'feudal',
+    'dongfalanji_louis_ii': 'feudal',
+    'shensheng_henry_iv': 'castle',
+    'nanping_gao_jixing': 'feudal',
+    'dachanghe_zheng_maisi': 'feudal',
+    'taifa_sevilla_abbad_i': 'castle',
+    'taifa_zaragoza_mutaman': 'castle',
 };
 
 export function getGeneralEra(generalId: string): GeneralEra | undefined {

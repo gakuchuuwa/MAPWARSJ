@@ -3026,6 +3026,17 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     seleisi_kersobleptes: { birth: -390, death: -335, kaoju: '推定' },  // 凯尔索布莱普特斯
     yili_pleurias: { birth: -380, death: -335, kaoju: '推定' },  // 普莱乌里亚斯
 
+    // ── 2026-11-21 第5幕补政权配套武将（7 家）──
+    // 🔴 登场年（debut）＝该政权建立／本人实际掌权之年，不得早于政权存续起点，
+    //    否则按「生年＋20」会让势力在建国前就在历史模式里出现（如 878 年的南平、881 年的大长和）。
+    xifalanji_charles_ii: { birth: 823, death: 877 },  // 秃头查理：823.6.13–877.10.6；登场按生年＋20＝843，恰为其得西法兰克之年，不另写 debut
+    dongfalanji_louis_ii: { birth: 806, death: 876, debut: 843, kaoju: '推定' },  // 日耳曼人路易：843 得东法兰克；生年通行作 806（未确）
+    shensheng_henry_iv: { birth: 1050, death: 1106, debut: 1065 },  // 亨利四世：1065 年亲政（1050.11.11–1106.8.7）
+    nanping_gao_jixing: { birth: 858, death: 929, debut: 907 },  // 高季兴：907 年为荆南节度使据江陵（南平立国）
+    dachanghe_zheng_maisi: { birth: 861, death: 909, debut: 902 },  // 郑买嗣：902 灭蒙氏建大长和
+    taifa_sevilla_abbad_i: { birth: 984, death: 1042, debut: 1023, kaoju: '推定' },  // 阿巴德一世：1023 据塞维利亚自立；生年约 984
+    taifa_zaragoza_mutaman: { birth: 1039, death: 1085, kaoju: '推定' },  // 穆塔曼：生年约 1039，卒 1085（在位 1081–1085，卒于势力存续内）
+
 };
 
 /** 生年（未收录返回 null） */

@@ -2595,6 +2595,15 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'yili_pleuratus_i': -4,
     'seleisi_kersobleptes': -4,
     'yili_pleurias': -4,
+
+    // ── 2026-11-21 第5幕补政权配套武将（成名世纪）──
+    'xifalanji_charles_ii': 9,
+    'dongfalanji_louis_ii': 9,
+    'shensheng_henry_iv': 11,
+    'nanping_gao_jixing': 9,
+    'dachanghe_zheng_maisi': 9,
+    'taifa_sevilla_abbad_i': 11,
+    'taifa_zaragoza_mutaman': 11,
 };
 
 /** 取武将成名世纪；未标注 / 未收录返回 null（0 视为未标） */
