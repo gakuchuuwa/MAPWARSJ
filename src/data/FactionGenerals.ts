@@ -751,7 +751,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'lagoniya_helixus', factionId: 'lagoniya', cityId: 'city_junshitandingbao', generalName: '赫利克苏斯', portrait: '/assets/SPARTANS/lagoniya_helixus.png', eliteName: '斯巴达戍兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 斯巴达驻拜占庭副帅，前408年城破被俘
         { generalId: 'lagoniya_critias', factionId: 'lagoniya', cityId: 'city_sparta', generalName: '克里提亚斯', portrait: '/assets/SPARTANS/lagoniya_critias.png', eliteName: '拉科尼亚戍兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 雅典三十僭主首领（斯巴达扶植），前403年穆尼基亚阵亡
         { generalId: 'lagoniya_dercylidas', factionId: 'lagoniya', cityId: 'city_teluoyi', generalName: '德基利达斯', portrait: '/assets/SPARTANS/lagoniya_dercylidas.png', eliteName: '斯巴达远征军', eliteTier: 3 },   // [2026-11-18 编年史补将] 斯巴达驻亚细亚统帅，前399年连克特罗阿德诸城并迫法那巴佐斯议和
-        { generalId: 'lagoniya_peisander', factionId: 'lagoniya', cityId: 'city_sparta', generalName: '佩桑德', portrait: '/assets/SPARTANS/lagoniya_peisander.png', eliteName: '伯罗奔尼撒舰队', eliteTier: 4 },   // [2026-11-18 编年史补将] 斯巴达海军提督，前394年克尼多斯海战败死于科农
+        { generalId: 'lagoniya_peisander', factionId: 'lagoniya', cityId: 'city_sparta', generalName: '佩桑德', portrait: '/assets/SPARTANS/lagoniya_peisander.png', eliteName: '伯罗奔尼撒舰队', eliteTier: 3 },   // [2026-11-21 同号限一档] 原挂 T4；与卡利克拉提达斯 T3 统一。斯巴达海军提督，前394年克尼多斯海战败死于科农
         { generalId: 'lagoniya_cythera_shouling', factionId: 'lagoniya', cityId: 'city_sparta', generalName: '基西拉岛督帅', portrait: '/assets/SPARTANS/lagoniya_cythera_shouling.png', eliteName: '拉科尼亚戍兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 泛指：前393年基西拉岛斯巴达守将
         { generalId: 'lagoniya_lechaeum_shouling', factionId: 'lagoniya', cityId: 'city_sparta', generalName: '勒卡乌姆营团统领', portrait: '/assets/SPARTANS/lagoniya_lechaeum_shouling.png', eliteName: '拉科尼亚戍兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 泛指：前391年勒卡乌姆被伊菲克拉特斯轻盾兵歼灭的莫拉营长
         { generalId: 'lagoniya_gorgopas', factionId: 'lagoniya', cityId: 'city_sparta', generalName: '戈尔戈帕斯', portrait: '/assets/SPARTANS/lagoniya_gorgopas.png', eliteName: '拉科尼亚戍兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 斯巴达驻埃吉纳岛提督，前388年中查布里亚斯伏击战死
@@ -1080,7 +1080,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // 🔴 [2026-11-12 主人令「9 位缺库主角要补」] 德摩斯梯尼（雅典将军，非演说家；前425 皮洛斯/斯发克特里亚、前413 西西里远征败亡；修昔底德 IV、VII）｜势力 雅典｜据点 雅典（ATHENIANS 文化）｜普将（五表待补）｜精锐「雅典轻步兵」T3｜立绘留空
         { generalId: 'xila_demosthenes', factionId: 'xila', cityId: 'city_yadian', generalName: '德摩斯梯尼', portrait: '/assets/ATHENIANS/xila_demosthenes.png', eliteName: '雅典轻盾奇兵', eliteTier: 2 },
 
-        { generalId: 'xila_phormio', factionId: 'xila', cityId: 'city_yadian', generalName: '福尔米奥', portrait: '/assets/ATHENIANS/xila_phormio.png', eliteName: '雅典三列桨舰队', eliteTier: 2 },   // [2026-11-18 编年史补将] 雅典海军名将，前429年诺帕克都海峡以寡胜众破克涅穆斯
+        { generalId: 'xila_phormio', factionId: 'xila', cityId: 'city_yadian', generalName: '福尔米奥', portrait: '/assets/ATHENIANS/xila_phormio.png', eliteName: '雅典三列桨舰队', eliteTier: 3 },   // [2026-11-21 同号限一档] 原挂 T2；与提莫修斯 T3 统一。雅典海军名将，前429年诺帕克都海峡以寡胜众破克涅穆斯
         { generalId: 'xila_hippocrates', factionId: 'xila', cityId: 'city_yadian', generalName: '希波克拉底', portrait: '/assets/ATHENIANS/xila_hippocrates.png', eliteName: '雅典枭卫', eliteTier: 4 },   // [2026-11-18 编年史补将] 雅典十将军之一（阿利夫龙之子），前424年德利乌姆阵亡
         { generalId: 'xila_thrasyllus', factionId: 'xila', cityId: 'city_yadian', generalName: '色拉绪卢斯', portrait: '/assets/ATHENIANS/xila_thrasyllus.png', eliteName: '赫勒斯滂舰队', eliteTier: 2 },   // [2026-11-18 编年史补将] 雅典十将军，前411破明达罗斯、前406阿吉努萨伊破卡利克拉提达斯
         { generalId: 'xila_theramenes', factionId: 'xila', cityId: 'city_yadian', generalName: '塞拉梅尼', portrait: '/assets/ATHENIANS/xila_theramenes.png', eliteName: '雅典水师', eliteTier: 4 },   // [2026-11-18 编年史补将] 雅典政客与全权议和代表，前404年雅典降斯巴达
@@ -7148,36 +7148,36 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // 厄德（约857–898）：巴黎伯爵，「强者罗贝尔」之子；885–886 年以巴黎守将拒维京人围城（《圣日耳曼德佩编年史》），888 年被西法兰克贵族推为国王。
         // 据点取巴黎：他就是巴黎伯爵、巴黎的守将，城与人强相关；本库 STARTING_CAPITALS 亦登记西法兰克首府＝巴黎。
         // 🔴 不挂开国之主秃头查理：他王廷流动于拉昂／贡比涅（库内无据点），与巴黎无守城、无任职关系，按「武将须与据点相关」不合。
-        { generalId: 'xifalanji_odo', factionId: 'xifalanji', cityId: 'city_bali', generalName: '厄德', portrait: '' },
+        { generalId: 'xifalanji_odo', factionId: 'xifalanji', cityId: 'city_bali', generalName: '厄德', portrait: '/assets/FRANKS/xifalanji_odo.png', eliteName: '法兰克卫队', eliteTier: 3 },
     ],
     dongfalanji: [
         // 日耳曼人路易（806–876）：843 年得东法兰克，870 年《梅尔森条约》取洛林，876 年 8 月卒于法兰克福；同年 10 月安德纳赫败秃头查理的是其子路易三世，不是他本人（Wikipedia「Louis the German」「Battle of Andernach (876)」）。
         // 据点取雷根斯堡（city_leigensibao）：路易自 826 年起为巴伐利亚公爵、以东法兰克王廷常驻雷根斯堡，《贝蒂尼亚编年史》屡记其在该城颁令；
         // 亚琛 843 年属中法兰克洛泰尔一系、870 年方入东法兰克，不是他的驻地，故不挂亚琛。
-        { generalId: 'dongfalanji_louis_ii', factionId: 'dongfalanji', cityId: 'city_leigensibao', generalName: '日耳曼人路易', portrait: '' },
+        { generalId: 'dongfalanji_louis_ii', factionId: 'dongfalanji', cityId: 'city_leigensibao', generalName: '日耳曼人路易', portrait: '/assets/GERMANIC/dongfalanji_louis_ii.png', eliteName: '巴伐中军精骑', eliteTier: 3 },
     ],
     shensheng: [
         // 亨利四世（1050–1106）：1054 年亚琛加冕德意志国王，1077 年卡诺莎悔罪，1106 年卒于列日（Wikipedia「Henry IV, Holy Roman Emperor」）。
         // 据点取亚琛（city_yachen）：史载其 1054 年在此加冕，且为本库 STARTING_CAPITALS 登记的神罗早期加冕城；美因茨是大主教驻地、非其本人驻地，不取。
-        { generalId: 'shensheng_henry_iv', factionId: 'shensheng', cityId: 'city_yachen', generalName: '亨利四世', portrait: '' },
+        { generalId: 'shensheng_henry_iv', factionId: 'shensheng', cityId: 'city_yachen', generalName: '亨利四世', portrait: '/assets/FRANKS/shensheng_henry_iv.png', eliteName: '萨克森重骑', eliteTier: 1 },
     ],
     nanping: [
         // 高季兴（858–929）：开平元年（907）为荆南节度使据江陵，924 年封南平王（《新五代史·南平世家》）
-        { generalId: 'nanping_gao_jixing', factionId: 'nanping', cityId: 'city_ying', generalName: '高季兴', portrait: '' },
+        { generalId: 'nanping_gao_jixing', factionId: 'nanping', cityId: 'city_ying', generalName: '高季兴', portrait: '/assets/JIANGNAN/nanping_gao_jixing.png', eliteName: '荆州劲卒', eliteTier: 3 },
     ],
     dachanghe: [
         // 郑买嗣（861–909）：天复二年（902）灭蒙氏建大长和，都羊苴咩（《新五代史·南诏蛮》《南诏野史》）
-        { generalId: 'dachanghe_zheng_maisi', factionId: 'dachanghe', cityId: 'city_dali_city', generalName: '郑买嗣', portrait: '' },
+        { generalId: 'dachanghe_zheng_maisi', factionId: 'dachanghe', cityId: 'city_dali_city', generalName: '郑买嗣', portrait: '/assets/BASHU/dachanghe_zheng_maisi.png', eliteName: '南诏中军精骑', eliteTier: 3 },
     ],
     taifa_sevilla: [
         // 阿巴德一世（约984–1042）：1023 年据塞维利亚自立，开阿巴德王朝（泰法立国之主），1042 年卒（Wikipedia「Abbad I of Seville」）。
         // 🔴 改挂开国之主、不挂末代穆耳台米德（1040–1095）：势力 1091 年已亡于穆拉比特，末代王却活到 1095，
         //    挂他会在 1091–1095 这四年把「塞维利亚泰法」在历史模式里复活，不合史。
-        { generalId: 'taifa_sevilla_abbad_i', factionId: 'taifa_sevilla', cityId: 'city_seville', generalName: '阿巴德一世', portrait: '' },
+        { generalId: 'taifa_sevilla_abbad_i', factionId: 'taifa_sevilla', cityId: 'city_seville', generalName: '阿巴德一世', portrait: '/assets/SPANISH/taifa_sevilla_abbad_i.png', eliteName: '安达卢斯骑兵', eliteTier: 1 },
     ],
     taifa_zaragoza: [
         // 穆塔曼（约1039–1085）：图吉布王朝萨拉戈萨泰法国王（1081–1085），数学家，与阿拉贡桑乔一世对峙；1085 年卒（Wikipedia「Al-Mu'taman ibn Hud」）
-        { generalId: 'taifa_zaragoza_mutaman', factionId: 'taifa_zaragoza', cityId: 'city_zaragoza', generalName: '穆塔曼', portrait: '' },
+        { generalId: 'taifa_zaragoza_mutaman', factionId: 'taifa_zaragoza', cityId: 'city_zaragoza', generalName: '穆塔曼', portrait: '/assets/SPANISH/taifa_zaragoza_mutaman.png', eliteName: '柏柏尔突骑', eliteTier: 1 },
     ],
 };
 
