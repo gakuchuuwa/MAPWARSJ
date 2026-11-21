@@ -3387,13 +3387,13 @@ export class PlayerQuestSystem {
     /** 未抵达班师军：已启动「移动中渐隐」的 id */
     private chronicleDepartingFading = new Set<string>();
     /** 班师开拔后满此时长仍未抵达，才开始移动渐隐 */
-    private static readonly CHRONICLE_DEPART_FADE_DELAY_MS = 9000;
+    private static readonly CHRONICLE_DEPART_FADE_DELAY_MS = 15000;
 
     /**
      * 换人后旧军团班师：
      *   编年史期间 AI 行为树不跑（AIController 剧本期闸），这里直接下行军令朝出发据点走，
      *   途中免战（不被 ZOC 拉去攻城、不野战、不扣兵、行为树不接管）；
-     *   9 秒内抵达/停下 → 原地渐隐解散；满 9 秒仍未抵达 → 移动中渐隐后收起。兵力并回出发据点（同势力才并）。
+     *   15 秒内抵达/停下 → 原地渐隐解散；满 15 秒仍未抵达 → 移动中渐隐后收起。兵力并回出发据点（同势力才并）。
      */
     private departChronicleHost(host: Army): void {
         host.clearPostBattleRest();
@@ -3417,7 +3417,7 @@ export class PlayerQuestSystem {
         }
         host.setTargetCity(null);   // 只走路：到了不触发攻城
         this.chronicleDeparting.set(host.id, Date.now());
-        gameLog('expedition', `[编年史] ${host.name} 班师，朝出发据点开拔（满 9 秒未抵达则移动中渐隐）`);
+        gameLog('expedition', `[编年史] ${host.name} 班师，朝出发据点开拔（满 15 秒未抵达则移动中渐隐）`);
     }
 
     private tickChronicleDeparting(): void {
@@ -3432,7 +3432,7 @@ export class PlayerQuestSystem {
             }
             const arrived = a.isIdle();
             if (!arrived) {
-                // 未抵达：先走满 9 秒，再边走边渐隐；渐隐结束后 silent 收起
+                // 未抵达：先走满 15 秒，再边走边渐隐；渐隐结束后 silent 收起
                 if (!this.chronicleDepartingFading.has(id)) {
                     const startedAt = this.chronicleDeparting.get(id) ?? now;
                     if (now - startedAt < PlayerQuestSystem.CHRONICLE_DEPART_FADE_DELAY_MS) continue;
@@ -3784,7 +3784,7 @@ export class PlayerQuestSystem {
             this.startClassicChain(last.q, null, ev.battle, city, last.lastPos);
             return;
         }
-        // 换人：辞别离营，旧军团班师（满 9 秒未抵达则移动中渐隐解散），去找下一位随行主将
+        // 换人：辞别离营，旧军团班师（满 15 秒未抵达则移动中渐隐解散），去找下一位随行主将
         if (this.deps.hero.isAttached()) this.deps.hero.detach();
         if (host && !host.isDestroyed) this.departChronicleHost(host);
         gameLog('expedition', `[编年史] 下一场【${ev.title}】随行主将 ${ev.leadGeneralId} → 前往会合`);
