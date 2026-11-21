@@ -738,6 +738,12 @@ export class CityAssetManager {
 'nantang': '唐',
 'machu': '楚',
 'nanhan': '汉',
+'nanping': '南平',  // 2026-11-21 南平（荆南）
+'dachanghe': '和',
+'taifa_sevilla': '塞维',
+'taifa_zaragoza': '萨戈',
+'shensheng': '神罗',
+
 'fangguozhen': '浙东',
 'liang_shuofang': '梁',   // 2026-11-09 同步正表：萧铣国号梁（势力名「鸣凤」是年号）
 'liangshidu': '梁',   // 2026-11-09 同步正表：梁师都国号梁（势力名「永隆」是年号）
@@ -854,6 +860,8 @@ export class CityAssetManager {
         'daniebo': '斯摩',
         'didi': '佛兰',
         'falanji': '弗兰',
+        'xifalanji': '西法',  // 2026-11-21 西法兰克
+        'dongfalanji': '东法', // 2026-11-21 东法兰克
         'koln': '科隆',   // 🔴 [2026-10-28 主人批立] 科隆大主教区（新势力，与 SandboxDisplayNames 同步）
         'gaolu': '法',
         'gesake': '哥萨',

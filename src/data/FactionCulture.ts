@@ -215,6 +215,8 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "taluma": 'MALAY',   // 塔鲁玛迦拉
     "mazhaer": 'MAGYAR',   // 匈牙利
     "falanji": 'FRANKS',   // 法兰克
+    "xifalanji": 'FRANKS',   // 西法兰克
+    "dongfalanji": 'FRANKS',   // 东法兰克
     "koln": 'GERMANIC',   // 科隆大主教区
     "shiwaben": 'GERMANIC',   // 施瓦本
     "asikanani": 'GERMANIC',   // 勃兰登堡藩侯国
@@ -719,6 +721,11 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "nantang": 'JIANGNAN',   // 南唐
     "machu": 'HUGUANG',   // 马楚
     "nanhan": 'HUGUANG',   // 南汉
+    "nanping": 'HUGUANG',   // 南平（荆南·江陵）
+    "dachanghe": 'BASHU',   // 大长和（承南诏·洱海）
+    "taifa_sevilla": 'BERBER',   // 塞维利亚泰法（同 taifa_toledo）
+    "taifa_zaragoza": 'BERBER',  // 萨拉戈萨泰法（同 taifa_toledo）
+    "shensheng": 'GERMANIC',   // 神圣罗马（同 habusibao）
     "fangguozhen": 'JIANGNAN',   // 浙东
     "liang_shuofang": 'HUGUANG',   // 鸣凤
     "liangshidu": 'XIANBEI',   // 永隆

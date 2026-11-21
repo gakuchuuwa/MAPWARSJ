@@ -496,6 +496,14 @@ export const FACTION_ERA: Readonly<Record<string, readonly FactionEraSegment[]>>
     'nantang': [{ from: -9999, era: 'feudal' }], // 南唐
     'nanyue': [{ from: -9999, era: 'antiquity' }], // 南越
     'nanzhao': [{ from: -9999, era: 'feudal' }], // 南诏
+    'dachanghe': [{ from: -9999, era: 'feudal' }], // 大长和｜902–927＝封建
+    'taifa_sevilla': [{ from: -9999, era: 'castle' }], // 塞维利亚泰法｜1023–1091 大部分落城堡
+    'taifa_zaragoza': [{ from: -9999, era: 'castle' }], // 萨拉戈萨泰法｜1013–1110 大部分落城堡
+    // 神圣罗马：存续≥500年按年段切；登记单写「帝国」指晚期主称，不全盘单写帝国
+    'shensheng': [{ from: -9999, era: 'feudal' }, { from: 1050, era: 'castle' }, { from: 1500, era: 'imperial' }],
+    'nanping': [{ from: -9999, era: 'feudal' }], // 南平｜907–963
+    'xifalanji': [{ from: -9999, era: 'feudal' }], // 西法兰克｜843–987
+    'dongfalanji': [{ from: -9999, era: 'feudal' }], // 东法兰克｜843–962
     'nasier': [{ from: -9999, era: 'castle' }], // 纳斯尔
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 'naweierbuta' 已删（并入 mapuche）
     'nidelan': [{ from: -9999, era: 'imperial' }], // 尼德兰

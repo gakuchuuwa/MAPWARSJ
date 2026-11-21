@@ -201,6 +201,8 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'taluma': 'city_batavia',
 'mazhaer': 'city_budapeisi',
   'falanji': 'city_kelong',
+  'xifalanji': 'city_bali',      // 西法兰克·巴黎
+  'dongfalanji': 'city_yachen',  // 东法兰克·亚琛
   'shiwaben': 'city_aogesibao',
   'asikanani': 'city_bolandengbao',
 'wende': 'city_magedebao',
@@ -793,6 +795,11 @@ export const STARTING_CAPITALS: Record<string, string> = {
 'nantang': 'city_nanjing',
 'machu': 'city_changsha',
 'nanhan': 'city_panyu',
+'nanping': 'city_ying',   // 南平都江陵
+'dachanghe': 'city_dali_city',      // 大长和·羊苴咩
+'taifa_sevilla': 'city_seville',
+'taifa_zaragoza': 'city_zaragoza',
+'shensheng': 'city_yachen',         // 神圣罗马早期加冕城亚琛
 'fangguozhen': 'city_wenzhou',
 'liang_shuofang': 'city_ying',   // 鸣凤（萧铣）都江陵（city_ying＝江陵）
 'liangshidu': 'city_changze',    // 永隆（梁师都）据朔方，长泽在夏州境内

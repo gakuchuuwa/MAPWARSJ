@@ -226,6 +226,8 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
     'lugii': '卢吉',
 'mazhaer': '匈',  // [2026-10-24 主人令「哪些单字合适就用单字」] 中文通行国名简称单字
   falanji: '弗兰',
+  xifalanji: '西法',  // 2026-11-21 西法兰克
+  dongfalanji: '东法', // 2026-11-21 东法兰克
   koln: '科隆',   // 🔴 [2026-10-28 主人批立] 科隆大主教区简称（库里无重）
   shiwaben: '施瓦',
   asikanani: '勃兰',
@@ -853,6 +855,11 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'nantang': '唐',
 'machu': '楚',
 'nanhan': '汉',
+'nanping': '南平',  // 2026-11-21 南平（荆南高氏）；「平」「荆」已占用，取完整专名
+'dachanghe': '和',  // 2026-11-21 大长和；剥「大…」取国号字「和」
+'taifa_sevilla': '塞维',
+'taifa_zaragoza': '萨戈',  // 「萨拉」已被萨拉卡那加拉占用；取萨拉戈萨专名「萨戈」
+'shensheng': '神罗',  // 神圣罗马帝国通行二字简称（非汉族区二字；非截「神圣」）
 'fangguozhen': '浙东',
 'liang_shuofang': '梁',  // 🔴 [2026-11-04] 势力改「鸣凤」（萧铣政权，国号梁），旗号仍写国号字「梁」
 'liangshidu': '梁',      // 🔴 [2026-11-04 主人令「按历史修复」] 梁师都政权（国号梁、年号永隆）单立一家，与萧铣同国号，按 10-28「同一国号同字重旗」也写「梁」，靠势力色＋旗形区分

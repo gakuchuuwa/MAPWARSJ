@@ -71,6 +71,15 @@ const errors: string[] = [];
 }
 const factionName = new Map(FACTIONS.map((f) => [f.id, f.name]));
 const cityIds = new Set(CITIES_V2.map((c) => c.id));
+const cityById = new Map(CITIES_V2.map((c) => [c.id, c]));
+/** 段表 from 与编排表不一致 → 只报警、不覆盖（路的规则 §三：事件写死的出发据点优先） */
+const haversineKm = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {
+    const to = (d: number) => (d * Math.PI) / 180;
+    const dLat = to(b.lat - a.lat), dLng = to(b.lng - a.lng);
+    const s = Math.sin(dLat / 2) ** 2 + Math.cos(to(a.lat)) * Math.cos(to(b.lat)) * Math.sin(dLng / 2) ** 2;
+    return 2 * 6371 * Math.asin(Math.sqrt(s));
+};
+const fromMismatchWarnings: string[] = [];
 
 // 播放顺序与章幕：按 61 章按史实日期重排切分表（2026-11-17 起）；编排细节（路线、出发点、胜方等）仍取导演编排表
 const SPLIT = '剧本模式/99_GG任务与交付/主线61章切分表_按史实日期重排_2026-11-16.json';
@@ -167,13 +176,19 @@ for (const s of orderedScript) {
             : s.city;
         // 主人定：跟守方武将守城 → 直接从被守的据点出发（就地守城，不行军）
         const defendsCity = isSiege && s.role === 'defender' && city;
+        // 路的规则 §三：事件写死的「出发据点」优先；段表不得改 from（不一致只报警，供 GG 改表）
         let from = defendsCity ? city!.cityId : (s.from ?? generals.get(s.leadGeneralId));
-        // 🔴 [2026-11-17] GG 分段核校改了出发点：换将首战直接改出发据点；同将连战军团人在上一战场，
-        //    就从上一战场按 GG 的途经点走——插回 GG 出发点实测反而走回头路（瓦尔纳→尼什→贝尔格莱德→尼什）
         const lg = ROUTE_LEGS[s.eventId];
         const chained = out.length > 0 && out[out.length - 1].leadGeneralId === s.leadGeneralId;
         const viaPrefix: { name: string; lat: number; lng: number }[] = [];
-        if (!defendsCity && lg?.from && lg.from.id !== from && !chained && cityIds.has(lg.from.id)) from = lg.from.id;
+        if (!defendsCity && lg?.from && from && lg.from.id !== from && !chained && cityIds.has(lg.from.id)) {
+            const scriptCity = cityById.get(from);
+            const legsCity = cityById.get(lg.from.id);
+            const km = scriptCity && legsCity ? Math.round(haversineKm(scriptCity, legsCity)) : -1;
+            fromMismatchWarnings.push(
+                `${s.eventId} 段表 from 与编排表不一致（不覆盖）：编排=${scriptCity?.name ?? '?'}(${from}) 段表=${legsCity?.name ?? '?'}(${lg.from.id}) ${km >= 0 ? km + ' km' : ''}`,
+            );
+        }
         if (!from || !cityIds.has(from)) errors.push(`${s.eventId} 出发据点 ${from} 不在库`);
         if (!s.enemyFactionId || !factionName.has(s.enemyFactionId)) errors.push(`${s.eventId} 对手势力 ${s.enemyFactionId} 不在库`);
         if (s.enemyGeneralId && !generals.has(s.enemyGeneralId)) errors.push(`${s.eventId} 对手武将 ${s.enemyGeneralId} 不在库`);
@@ -251,6 +266,12 @@ for (let k = 1; k < out.length; k++) {
     if (b.year < a.year) errors.push(`时序倒退：${a.id} ${a.title}（${a.year}）→ ${b.id} ${b.title}（${b.year}）`);
 }
 if (out.length && epilogue) out[out.length - 1].tactical.push(epilogue);
+if (fromMismatchWarnings.length) {
+    console.warn(
+        `⚠ 段表 from 与编排表不一致（不覆盖，共 ${fromMismatchWarnings.length} 场）：\n`
+        + fromMismatchWarnings.map((x) => '  ' + x).join('\n'),
+    );
+}
 if (errors.length) {
     console.error('导入失败：\n' + errors.map((x) => '  ' + x).join('\n'));
     process.exit(1);

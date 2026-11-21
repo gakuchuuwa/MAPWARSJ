@@ -59,9 +59,9 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'HERO_THEMISTOCLES',
         commanderUnit: 'hero_themistocles_hoplite',
         slots: [
-            { type: 'sacred_band', count: 3 },
+            { type: 'elite_hoplite', count: 3 },
             { type: 'elite_strategos', count: 4 },
-            { type: 'priestess', count: 2 },
+            { type: 'cretan_archer', count: 2 },
         ],
     },
     {
@@ -4121,15 +4121,15 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '古典时代法尔斯军团', civ: '阿契美尼德', age: 'antiquity', deStyle: 'PERSIAN', region: 'ACHAEMENIDS' as RegionType,
         buildingStyle: 'PERSIAN',
         castleId: 'PERSIAN_CASTLE_AGE3', castleName: '阿契美尼德 波斯波利斯万国门石台',
-        formationMode: 'triangle',
+        formationMode: 'crane_wing',
         // 旗舰沿用被替换掉的「古典时代阿契美尼德军团」原值：主人 2026-10-05 令登记的
         // 英雄·阿耳忒弥斯旗舰（萨拉米斯海战波斯一方），UnitAssets 'HERO_ARTEMISIA' 完整 16 向战船。
         shipId: 'HERO_ARTEMISIA',
         commanderUnit: 'hero_darius',
         slots: [
             { type: 'war_chariot', count: 2 },
-            { type: 'imperial_cavalry', count: 3 },
-            { type: 'immortal_ranged', count: 4 },
+            { type: 'elite_immortal', count: 4 },
+            { type: 'immortal_ranged', count: 3 },
         ],
     },
     // ── 法尔斯 · 封建时代 · 封建时代德莱木军团　（本次新建）────────────────
@@ -4223,7 +4223,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         slots: [
             { type: 'sacred_band', count: 3 },
             { type: 'strategos', count: 4 },
-            { type: 'cretan_archer', count: 2 },
+            { type: 'priestess', count: 2 },
         ],
     },
     {
