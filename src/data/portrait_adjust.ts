@@ -7128,7 +7128,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 1
         },
         "/assets/GREECE/gen_epaminondas.png": {
-            "scale": 1.1,
+            "scale": 1.12,
             "offsetX": 0,
             "offsetY": 17
         },
@@ -12093,8 +12093,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -15
         },
         "/assets/SPARTANS/lagoniya_archidamus_iii.png": {
-            "scale": 1.26,
-            "offsetX": 13,
+            "scale": 1.28,
+            "offsetX": 25,
             "offsetY": -13
         },
         "/assets/GREECE/arcadia_lycomedes.png": {
@@ -12121,6 +12121,51 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 0
+        },
+        "/assets/GREECE/chalkidike_potidaea_shouling.png": {
+            "scale": 1.28,
+            "offsetX": 10,
+            "offsetY": -18
+        },
+        "/assets/SPARTANS/lagoniya_agesilaus.png": {
+            "scale": 1.28,
+            "offsetX": 16,
+            "offsetY": 8
+        },
+        "/assets/MACEDONIAN/maqidun_perdiccas_iii.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 7
+        },
+        "/assets/THRACIAN/yili_bardylis.png": {
+            "scale": 1.2,
+            "offsetX": 5,
+            "offsetY": -9
+        },
+        "/assets/ATHENIANS/xila_argaeus_ii.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/GREECE/phokis_feiluomoluosi.png": {
+            "scale": 1.22,
+            "offsetX": -8,
+            "offsetY": -4
+        },
+        "/assets/GREECE/methone_shouling.png": {
+            "scale": 1.1,
+            "offsetX": 12,
+            "offsetY": -12
+        },
+        "/assets/GREECE/phokis_aonuomakusi.png": {
+            "scale": 1.08,
+            "offsetX": 0,
+            "offsetY": 28
+        },
+        "/assets/GREECE/chalkidike_outikelatesi.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": 1
         }
     },
     "folderGuides": {
