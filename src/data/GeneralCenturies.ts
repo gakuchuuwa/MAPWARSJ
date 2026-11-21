@@ -2597,7 +2597,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'yili_pleurias': -4,
 
     // ── 2026-11-21 第5幕补政权配套武将（成名世纪）──
-    'xifalanji_charles_ii': 9,
+    'xifalanji_odo': 9,
     'dongfalanji_louis_ii': 9,
     'shensheng_henry_iv': 11,
     'nanping_gao_jixing': 9,

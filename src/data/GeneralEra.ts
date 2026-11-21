@@ -2949,7 +2949,7 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'yili_pleurias': 'antiquity',
 
     // ── 2026-11-21 第5幕补政权配套武将（时代跟势力）──
-    'xifalanji_charles_ii': 'feudal',
+    'xifalanji_odo': 'feudal',
     'dongfalanji_louis_ii': 'feudal',
     'shensheng_henry_iv': 'castle',
     'nanping_gao_jixing': 'feudal',

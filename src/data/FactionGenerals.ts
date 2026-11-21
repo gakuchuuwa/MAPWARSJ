@@ -7145,38 +7145,39 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     // 按 AGENTS 二.1「一个势力至少一个武将、全库武将必有据点」补 1 将／家，据点＝各自治权都城或王城；
     // 立绘取各文化闲置池（__闲置__）复制为专图，不改原图。
     xifalanji: [
-        // 秃头查理（823–877）：843 年《凡尔登条约》得西法兰克；876 年埃塞尔沃姆败于日耳曼人路易，877 年受意大利王冠后卒于莫里耶讷（Wikipedia「Charles the Bald」）。
-        // 据点取巴黎：其王廷实际流动于拉昂／贡比涅（两城库内无据点），巴黎是西法兰克王国境内核心大城，且本库 STARTING_CAPITALS 已登记西法兰克首府＝巴黎。
-        { generalId: 'xifalanji_charles_ii', factionId: 'xifalanji', cityId: 'city_bali', generalName: '秃头查理', portrait: '/assets/FRANKS/xifalanji_charles_ii.png', eliteName: '西法兰克王骑', eliteTier: 3 },
+        // 厄德（约857–898）：巴黎伯爵，「强者罗贝尔」之子；885–886 年以巴黎守将拒维京人围城（《圣日耳曼德佩编年史》），888 年被西法兰克贵族推为国王。
+        // 据点取巴黎：他就是巴黎伯爵、巴黎的守将，城与人强相关；本库 STARTING_CAPITALS 亦登记西法兰克首府＝巴黎。
+        // 🔴 不挂开国之主秃头查理：他王廷流动于拉昂／贡比涅（库内无据点），与巴黎无守城、无任职关系，按「武将须与据点相关」不合。
+        { generalId: 'xifalanji_odo', factionId: 'xifalanji', cityId: 'city_bali', generalName: '厄德', portrait: '' },
     ],
     dongfalanji: [
-        // 日耳曼人路易（806–876）：843 年得东法兰克，870 年《梅尔森条约》取洛林，876 年埃塞尔沃姆胜秃头查理后卒（Wikipedia「Louis the German」）。
+        // 日耳曼人路易（806–876）：843 年得东法兰克，870 年《梅尔森条约》取洛林，876 年 8 月卒于法兰克福；同年 10 月安德纳赫败秃头查理的是其子路易三世，不是他本人（Wikipedia「Louis the German」「Battle of Andernach (876)」）。
         // 据点取雷根斯堡（city_leigensibao）：路易自 826 年起为巴伐利亚公爵、以东法兰克王廷常驻雷根斯堡，《贝蒂尼亚编年史》屡记其在该城颁令；
         // 亚琛 843 年属中法兰克洛泰尔一系、870 年方入东法兰克，不是他的驻地，故不挂亚琛。
-        { generalId: 'dongfalanji_louis_ii', factionId: 'dongfalanji', cityId: 'city_leigensibao', generalName: '日耳曼人路易', portrait: '/assets/GERMANIC/dongfalanji_louis_ii.png', eliteName: '东法兰克王骑', eliteTier: 3 },
+        { generalId: 'dongfalanji_louis_ii', factionId: 'dongfalanji', cityId: 'city_leigensibao', generalName: '日耳曼人路易', portrait: '' },
     ],
     shensheng: [
         // 亨利四世（1050–1106）：1054 年亚琛加冕德意志国王，1077 年卡诺莎悔罪，1106 年卒于列日（Wikipedia「Henry IV, Holy Roman Emperor」）。
         // 据点取亚琛（city_yachen）：史载其 1054 年在此加冕，且为本库 STARTING_CAPITALS 登记的神罗早期加冕城；美因茨是大主教驻地、非其本人驻地，不取。
-        { generalId: 'shensheng_henry_iv', factionId: 'shensheng', cityId: 'city_yachen', generalName: '亨利四世', portrait: '/assets/GERMANIC/shensheng_henry_iv.png', eliteName: '神罗重装骑士', eliteTier: 3 },
+        { generalId: 'shensheng_henry_iv', factionId: 'shensheng', cityId: 'city_yachen', generalName: '亨利四世', portrait: '' },
     ],
     nanping: [
         // 高季兴（858–929）：开平元年（907）为荆南节度使据江陵，924 年封南平王（《新五代史·南平世家》）
-        { generalId: 'nanping_gao_jixing', factionId: 'nanping', cityId: 'city_ying', generalName: '高季兴', portrait: '/assets/WEI/nanping_gao_jixing.png', eliteName: '荆南水军', eliteTier: 3 },
+        { generalId: 'nanping_gao_jixing', factionId: 'nanping', cityId: 'city_ying', generalName: '高季兴', portrait: '' },
     ],
     dachanghe: [
         // 郑买嗣（861–909）：天复二年（902）灭蒙氏建大长和，都羊苴咩（《新五代史·南诏蛮》《南诏野史》）
-        { generalId: 'dachanghe_zheng_maisi', factionId: 'dachanghe', cityId: 'city_dali_city', generalName: '郑买嗣', portrait: '/assets/BASHU/dachanghe_zheng_maisi.png', eliteName: '洱海蛮兵', eliteTier: 3 },
+        { generalId: 'dachanghe_zheng_maisi', factionId: 'dachanghe', cityId: 'city_dali_city', generalName: '郑买嗣', portrait: '' },
     ],
     taifa_sevilla: [
         // 阿巴德一世（约984–1042）：1023 年据塞维利亚自立，开阿巴德王朝（泰法立国之主），1042 年卒（Wikipedia「Abbad I of Seville」）。
         // 🔴 改挂开国之主、不挂末代穆耳台米德（1040–1095）：势力 1091 年已亡于穆拉比特，末代王却活到 1095，
         //    挂他会在 1091–1095 这四年把「塞维利亚泰法」在历史模式里复活，不合史。
-        { generalId: 'taifa_sevilla_abbad_i', factionId: 'taifa_sevilla', cityId: 'city_seville', generalName: '阿巴德一世', portrait: '/assets/BERBER/taifa_sevilla_abbad_i.png', eliteName: '塞维利亚泰法卫', eliteTier: 3 },
+        { generalId: 'taifa_sevilla_abbad_i', factionId: 'taifa_sevilla', cityId: 'city_seville', generalName: '阿巴德一世', portrait: '' },
     ],
     taifa_zaragoza: [
-        // 穆塔曼（约1039–1085）：图吉布王朝萨拉戈萨泰法国王（1081–1085），数学家，1085 年围萨拉戈萨时卒（Wikipedia「Al-Mu'taman ibn Hud」）
-        { generalId: 'taifa_zaragoza_mutaman', factionId: 'taifa_zaragoza', cityId: 'city_zaragoza', generalName: '穆塔曼', portrait: '/assets/SPANISH/taifa_zaragoza_mutaman.png', eliteName: '萨拉戈萨泰法卫', eliteTier: 3 },
+        // 穆塔曼（约1039–1085）：图吉布王朝萨拉戈萨泰法国王（1081–1085），数学家，与阿拉贡桑乔一世对峙；1085 年卒（Wikipedia「Al-Mu'taman ibn Hud」）
+        { generalId: 'taifa_zaragoza_mutaman', factionId: 'taifa_zaragoza', cityId: 'city_zaragoza', generalName: '穆塔曼', portrait: '' },
     ],
 };
 
@@ -7752,3 +7753,7 @@ if (import.meta.hot) {
     });
 
 }
+
+
+
+

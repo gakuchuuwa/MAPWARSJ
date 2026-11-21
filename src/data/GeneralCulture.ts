@@ -3027,13 +3027,13 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'boootiya_ismenias': 'GREECE',   // boootiya｜伊斯梅尼亚斯｜据点 city_thebes
 
     // ── 2026-11-21 第5幕补政权配套武将（文化＝势力文化）──
-    'xifalanji_charles_ii': 'FRANKS',   // xifalanji｜秃头查理｜据点 city_bali
-    'dongfalanji_louis_ii': 'FRANKS',   // dongfalanji｜日耳曼人路易｜据点 city_leigensibao
-    'shensheng_henry_iv': 'GERMANIC',   // shensheng｜亨利四世｜据点 city_yachen
-    'nanping_gao_jixing': 'HUGUANG',   // nanping｜高季兴｜据点 city_ying
+    'xifalanji_odo': 'FRANKS',   // xifalanji｜厄德｜据点 city_bali
+    'dongfalanji_louis_ii': 'GERMANIC',   // dongfalanji｜日耳曼人路易｜据点 city_leigensibao（据点文化 GERMANIC）
+    'shensheng_henry_iv': 'FRANKS',   // shensheng｜亨利四世｜据点 city_yachen（据点文化 FRANKS）
+    'nanping_gao_jixing': 'JIANGNAN',   // nanping｜高季兴｜据点 city_ying（据点文化 JIANGNAN）
     'dachanghe_zheng_maisi': 'BASHU',   // dachanghe｜郑买嗣｜据点 city_dali_city
-    'taifa_sevilla_abbad_i': 'BERBER',   // taifa_sevilla｜阿巴德一世｜据点 city_seville
-    'taifa_zaragoza_mutaman': 'BERBER',   // taifa_zaragoza｜穆塔曼｜据点 city_zaragoza
+    'taifa_sevilla_abbad_i': 'SPANISH',   // taifa_sevilla｜阿巴德一世｜据点 city_seville（据点文化 SPANISH）
+    'taifa_zaragoza_mutaman': 'SPANISH',   // taifa_zaragoza｜穆塔曼｜据点 city_zaragoza（据点文化 SPANISH）
 
 };
 
@@ -3048,3 +3048,4 @@ export function getGeneralCulture(generalId: string | null | undefined): Buildin
     if (!generalId) return undefined;
     return factionCultureOfGeneral?.(generalId) ?? GENERAL_CULTURE[generalId];
 }
+
