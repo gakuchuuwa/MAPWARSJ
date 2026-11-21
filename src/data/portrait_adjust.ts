@@ -7523,9 +7523,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 25
         },
         "/assets/PERSIAN/feilisidin_batisi.png": {
-            "scale": 1,
+            "scale": 1.06,
             "offsetX": 0,
-            "offsetY": 0
+            "offsetY": 2
         },
         "/assets/PERSIAN/aqimeinide_aertabazanuosi.png": {
             "scale": 1.12,
@@ -11928,9 +11928,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 18
         },
         "/assets/PERSIAN/__闲置__PERSIAN_06.png": {
-            "scale": 1.18,
-            "offsetX": 22,
-            "offsetY": 4
+            "scale": 0.88,
+            "offsetX": 0,
+            "offsetY": -4
         },
         "/assets/PERSIAN/bfe2_xerxes_i.png": {
             "scale": 1.04,
@@ -12166,6 +12166,31 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 1
+        },
+        "/assets/THRACIAN/yili_pleuratus_i.png": {
+            "scale": 1.18,
+            "offsetX": 16,
+            "offsetY": -10
+        },
+        "/assets/THRACIAN/seleisi_kersobleptes.png": {
+            "scale": 1.02,
+            "offsetX": 5,
+            "offsetY": -5
+        },
+        "/assets/GREECE/bfe2_theagenes.png": {
+            "scale": 1.18,
+            "offsetX": 8,
+            "offsetY": 42
+        },
+        "/assets/THRACIAN/yili_pleurias.png": {
+            "scale": 0.88,
+            "offsetX": 0,
+            "offsetY": 19
+        },
+        "/assets/PERSIAN/aqimeinide_aerxitesi.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0
         }
     },
     "folderGuides": {
