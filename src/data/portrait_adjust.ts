@@ -11653,7 +11653,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 9
         },
         "/assets/SPARTANS/lagoniya_mindarus.png": {
-            "scale": 0.92,
+            "scale": 0.9,
             "offsetX": 15,
             "offsetY": -2
         },

@@ -143,6 +143,8 @@ export class WeatherLayer extends L.Layer {
     private nextCellId = 1;
     private cells: WeatherCell[] = [];
     private nextSpawnAllowedAt = 0;
+    /** 进晴朗战术/海战覆盖层期间暂扣战略气团计时起点，回战略图后顺延，不白白消耗天气时长 */
+    private strategicClockPausedAt: number | null = null;
 
     private readonly particles: Particle[] = [];
     private readonly splashes: Particle[] = [];
@@ -346,6 +348,22 @@ export class WeatherLayer extends L.Layer {
             return;
         }
 
+        if (this.strategicClockPausedAt !== null) {
+            const pausedMs = Math.max(0, now - this.strategicClockPausedAt);
+            this.strategicClockPausedAt = null;
+            if (pausedMs > 0) {
+                for (const c of this.cells) {
+                    if (c.lockedKind) continue;
+                    c.spawnedAt += pausedMs;
+                    c.expiresAt += pausedMs;
+                    c.nextLightningAt += pausedMs;
+                }
+                if (this.nextSpawnAllowedAt > now - pausedMs) {
+                    this.nextSpawnAllowedAt += pausedMs;
+                }
+            }
+        }
+
         const dt = this.lastTickAt > 0 ? Math.min(0.1, (now - this.lastTickAt) / 1000) : 1 / 30;
         this.lastTickAt = now;
         this.lastRenderAt = now;
@@ -372,11 +390,29 @@ export class WeatherLayer extends L.Layer {
         const calendarSeason = this.getCalendarSeason();
 
         // 1. 推进现有天气气团漂移、季节/地域自适应校准与闪电计时，清理过期或远离视口的气团
+        const viewCosLat = Math.max(0.25, Math.cos((center.lat * Math.PI) / 180));
         this.cells = this.cells.filter((c) => {
             if (now >= c.expiresAt) return false;
             c.lat += c.vLat * dt;
             c.lng += c.vLng * dt;
-            if (!keepBounds.contains([c.lat, c.lng])) return false;
+            const dLat = center.lat - c.lat;
+            const dLng = (center.lng - c.lng) * viewCosLat;
+            const distFromView = Math.hypot(dLat, dLng);
+            if (!c.lockedKind && distFromView <= 12) {
+                // 跟拍军团行军时气团柔和追随视口中心（保持在中心 35% 半径内），避免十几秒被甩出画面提前消失
+                const maxOffset = c.radiusDeg * 0.35;
+                if (distFromView > maxOffset) {
+                    const pull = 1 - Math.exp(-dt * 2.2);
+                    const targetLat = center.lat - (dLat / distFromView) * maxOffset;
+                    const targetLng = center.lng - (dLng / distFromView) * maxOffset / viewCosLat;
+                    c.lat += (targetLat - c.lat) * pull;
+                    c.lng += (targetLng - c.lng) * pull;
+                }
+            } else if (!keepBounds.contains([c.lat, c.lng])) {
+                // 大跨度切镜头导致气团提前离场：缩短下次生成等待，避免刚露面几秒就干等 5 分钟
+                this.nextSpawnAllowedAt = Math.min(this.nextSpawnAllowedAt, now + 45_000);
+                return false;
+            }
 
             // 季节更替或气团跨气候带漂移时，自动校准为符合当前视口地域与季节的真实天气（如北方入冬转雪、入春化雨）
             // 史载锁定气团（编年史强制天气）禁止被气候纠偏改写
@@ -549,7 +585,11 @@ export class WeatherLayer extends L.Layer {
     }
 
     public queryAt(q: TacticalWeatherContext, now = performance.now()): { kind: WeatherKind; strength: number; windAngle: number } | null {
-        if (q.forceClear && !q.forceKind) return null;
+        if (q.forceClear && !q.forceKind) {
+            if (this.strategicClockPausedAt === null) this.strategicClockPausedAt = now;
+            return null;
+        }
+        this.strategicClockPausedAt = null;
         const isSea = q.isSea ?? LandSeaSystem.isSeaAt(L.latLng(q.lat, q.lng));
         const elevM = q.elevM ?? LandSeaSystem.getSampler().getElevationSync(q.lat, q.lng);
         const calendarSeason = this.getCalendarSeason();
@@ -579,9 +619,11 @@ export class WeatherLayer extends L.Layer {
     ): void {
         if (!this.visible) return;
         if (q.forceClear && !q.forceKind) {
+            if (this.strategicClockPausedAt === null) this.strategicClockPausedAt = now;
             audioManager.syncWeatherAudio(null, 0);
             return;
         }
+        this.strategicClockPausedAt = null;
         const isSea = q.isSea ?? LandSeaSystem.isSeaAt(L.latLng(q.lat, q.lng));
         const elevM =
             q.elevM !== undefined && q.elevM !== null
