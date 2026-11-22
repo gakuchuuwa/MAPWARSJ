@@ -5053,9 +5053,13 @@ export class PlayerQuestSystem {
         if (q?.kind === 'first_battle') {
             if (runningFor && (runningFor !== q.firstBattle?.battleId || this.hostInBattle() || this.deps.isScene13Active?.())) {
                 this.classicBriefing.stopAfterCurrent();
-            } else if (runningFor && runningFor === q.firstBattle?.battleId && !this.awaitingPlayerLegionId) {
+            } else if (runningFor && runningFor === q.firstBattle?.battleId && q.firstBattle) {
                 const host = this.journeyMover();
                 if (host && !host.isDestroyed) {
+                    if (!this.classicBriefing.hasRoutePolyline()) {
+                        const poly = this.getChronicleHostFullPath(host, q.firstBattle);
+                        if (poly.length >= 2) this.classicBriefing.setRoutePolyline(poly);
+                    }
                     this.classicBriefing.updatePosition(host.getPosition());
                 }
             }

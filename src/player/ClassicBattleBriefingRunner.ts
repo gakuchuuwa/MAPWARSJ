@@ -4,7 +4,8 @@
  * 🔴 [2026-11-11 主人定] 战略播报从玩家「上一支军团解散、去找下一位武将」那一刻开始念，
  *    一直念到这一仗开打；战术播报从开打（进战术模式）开始念。
  * 🔴 [2026-11-22 主人定] 取消人为 5 秒屏间留白；多屏长行军严格按 `strategicAnchors` 途经据点触发：
- *    起点（开拔）念第 1 屏，后续各屏必须等军团真正进入并走出对应途经据点再开口，做到「走到哪，说到哪」。
+ *    起点（开拔）念第 1 屏，后续各屏等军团真正进入并走出对应途经据点再开口（同时配「沿路累计里程」双保险防漏帧），
+ *    做到「走到哪，说到哪」，绝不漏屏、绝不早播。
  */
 
 import type { ChronicleStrategicAnchor } from '../data/chronicle/ChronicleTypes';
@@ -23,6 +24,8 @@ export const SCREEN_GAP_MS = 0;
 const CITY_ANCHOR_ENTER_KM = 18;
 /** 进据点后开始远离的出城增量（km）：穿过城心刚出据点即触发 */
 const CITY_ANCHOR_EXIT_DELTA_KM = 3;
+/** 沿路累计里程防漏保险偏移（km）：若高速跳帧或绕城外环未擦 18km 圈，沿真实折线超过该城 15km 即补触发 */
+const ROUTE_KM_EXIT_BUFFER_KM = 15;
 /** 兼容幕 2–7 旧数据末屏挂「战场」时的提前开念半径（km，约提前 30 秒） */
 const FIELD_ANCHOR_LEAD_KM = 550;
 
@@ -50,6 +53,12 @@ export class ClassicBattleBriefingRunner {
     /** 严格「进据点 → 出据点」状态跟踪 */
     private enteredAnchorIdx = -1;
     private minDistToAnchorKm = Infinity;
+    /** 真实行军折线与沿路累计里程（防跳帧/绕城漏检的双保险） */
+    private routePoly: Array<{ lat: number; lng: number }> | null = null;
+    private routeCumKm: number[] = [];
+    private anchorRouteKm: Array<number | null> = [];
+    private maxRouteKm = 0;
+    private lastRouteVertex = 0;
     /** 用于兼容旧「等距」挂点：记录起始位置与终点坐标 */
     private departPos: { lat: number; lng: number } | null = null;
     private fieldPos: { lat: number; lng: number } | null = null;
@@ -68,6 +77,8 @@ export class ClassicBattleBriefingRunner {
 
     public hasStarted(generalId: string): boolean { return this.started.has(generalId); }
 
+    public hasRoutePolyline(): boolean { return !!this.routePoly && this.routePoly.length >= 2; }
+
     /** 无挂点模式（单屏 / 非编年史）：依次念完 */
     public start(generalId: string, paragraphs: string[]): void {
         if (this.generalId === generalId || this.started.has(generalId)) return;
@@ -75,12 +86,7 @@ export class ClassicBattleBriefingRunner {
         if (!list.length) return;
         this.started.add(generalId);
         this.generalId = generalId;
-        this.anchoredItems = [];
-        this.nextAnchorIdx = 0;
-        this.enteredAnchorIdx = -1;
-        this.minDistToAnchorKm = Infinity;
-        this.departPos = null;
-        this.fieldPos = null;
+        this.clearAnchorState();
         this.queue = list;
         this.stopRequested = false;
         if (!this.speaking) this.next();
@@ -97,10 +103,8 @@ export class ClassicBattleBriefingRunner {
         if (!clean.length) return;
         this.started.add(generalId);
         this.generalId = generalId;
+        this.clearAnchorState();
         this.anchoredItems = clean;
-        this.nextAnchorIdx = 0;
-        this.enteredAnchorIdx = -1;
-        this.minDistToAnchorKm = Infinity;
         this.queue = [];
         this.stopRequested = false;
 
@@ -124,9 +128,78 @@ export class ClassicBattleBriefingRunner {
         if (!this.speaking) this.next();
     }
 
-    /** 每帧传入随行军团当前位置：严格等军团进入并走出途经据点才播下一屏 */
+    /** 注入本场军团真实行军完整折线，按沿路累计里程单调投影各途经挂点（彻底防漏屏） */
+    public setRoutePolyline(poly: Array<{ lat: number; lng: number }>): void {
+        if (!poly || poly.length < 2 || this.anchoredItems.length === 0) return;
+        this.routePoly = poly;
+        this.routeCumKm = new Array(poly.length);
+        this.routeCumKm[0] = 0;
+        for (let i = 1; i < poly.length; i++) {
+            this.routeCumKm[i] = this.routeCumKm[i - 1] + haversineKm(poly[i - 1], poly[i]);
+        }
+        const totalKm = this.routeCumKm[poly.length - 1];
+        this.anchorRouteKm = new Array(this.anchoredItems.length).fill(null);
+        let searchFrom = 0;
+        for (let idx = 0; idx < this.anchoredItems.length; idx++) {
+            const a = this.anchoredItems[idx].anchor;
+            if (!a || a.kind === 'depart') {
+                this.anchorRouteKm[idx] = 0;
+            } else if (a.kind === 'city' && a.lat != null && a.lng != null) {
+                let bestI = searchFrom;
+                let bestD = Infinity;
+                for (let i = searchFrom; i < poly.length; i++) {
+                    const d = haversineKm(poly[i], { lat: a.lat, lng: a.lng });
+                    if (d < bestD) { bestD = d; bestI = i; }
+                }
+                // 仅当该城确实落在折线 80 km 内才采纳投影里程，防止非路网点误投影
+                if (bestD <= 80) {
+                    this.anchorRouteKm[idx] = this.routeCumKm[bestI];
+                    searchFrom = bestI;
+                }
+            } else if (a.kind === 'field') {
+                this.anchorRouteKm[idx] = totalKm;
+            } else if (a.kind === 'even') {
+                const frac = idx / Math.max(1, this.anchoredItems.length - 1);
+                this.anchorRouteKm[idx] = totalKm * frac;
+            }
+        }
+        this.maxRouteKm = 0;
+        this.lastRouteVertex = 0;
+    }
+
+    /** 将当前坐标沿折线单调向前投影，更新累计行军里程 */
+    private advanceRouteKm(pos: { lat: number; lng: number }): number | null {
+        const poly = this.routePoly;
+        if (!poly || poly.length < 2) return null;
+        // 优先在当前位置前后窗口找最近点；若跳跃太大（如首次同步）则全段向后搜
+        let bestI = this.lastRouteVertex;
+        let bestD = Infinity;
+        const winStart = Math.max(0, this.lastRouteVertex - 10);
+        const winEnd = Math.min(poly.length - 1, this.lastRouteVertex + 80);
+        for (let i = winStart; i <= winEnd; i++) {
+            const d = haversineKm(poly[i], pos);
+            if (d < bestD) { bestD = d; bestI = i; }
+        }
+        if (bestD > 60) {
+            for (let i = this.lastRouteVertex; i < poly.length; i++) {
+                const d = haversineKm(poly[i], pos);
+                if (d < bestD) { bestD = d; bestI = i; }
+            }
+        }
+        if (bestD <= 120) {
+            const km = this.routeCumKm[bestI];
+            if (km > this.maxRouteKm) {
+                this.maxRouteKm = km;
+                this.lastRouteVertex = bestI;
+            }
+        }
+        return this.maxRouteKm;
+    }
+
+    /** 每帧传入随行军团当前位置：出据点即播＋沿路累计里程防漏双保险 */
     public updatePosition(pos: { lat: number; lng: number }): void {
         if (this.stopRequested || this.nextAnchorIdx >= this.anchoredItems.length) return;
+        const curRouteKm = this.advanceRouteKm(pos);
         const cur = this.anchoredItems[this.nextAnchorIdx];
         const a = cur.anchor;
         if (!a) {
@@ -135,28 +208,30 @@ export class ClassicBattleBriefingRunner {
         }
         if (a.kind === 'city' && a.lat != null && a.lng != null) {
             const dist = haversineKm(pos, { lat: a.lat, lng: a.lng });
+            const targetKm = this.anchorRouteKm[this.nextAnchorIdx];
+
+            // 保险判据：沿真实行军折线已实打实走出该据点 > 15 km（彻底防高速跳帧/绕城外环漏检）
+            if (curRouteKm != null && targetKm != null && curRouteKm >= targetKm + ROUTE_KM_EXIT_BUFFER_KM) {
+                // 若一次越过多站，跳到最新已越过的那一站，不连播过时旧站
+                let latestPassed = this.nextAnchorIdx;
+                for (let k = this.nextAnchorIdx + 1; k < this.anchoredItems.length; k++) {
+                    const kmK = this.anchorRouteKm[k];
+                    if (kmK != null && curRouteKm >= kmK + ROUTE_KM_EXIT_BUFFER_KM) {
+                        latestPassed = k;
+                    }
+                }
+                this.nextAnchorIdx = latestPassed;
+                this.enqueueAnchor(latestPassed);
+                return;
+            }
+
+            // 视觉精判：军团进入据点（≤18 km）→ 穿过城心刚出据点即触发
             if (this.enteredAnchorIdx !== this.nextAnchorIdx) {
-                // 尚未进该据点：先等军团真正进入据点（≤18 km），绝不提前乱播
                 if (dist <= CITY_ANCHOR_ENTER_KM) {
                     this.enteredAnchorIdx = this.nextAnchorIdx;
                     this.minDistToAnchorKm = dist;
-                } else {
-                    // 若因极特殊寻路擦过更后面的一座据点，切换到那座据点等待其出城
-                    for (let k = this.nextAnchorIdx + 1; k < this.anchoredItems.length; k++) {
-                        const later = this.anchoredItems[k].anchor;
-                        if (later?.kind === 'city' && later.lat != null && later.lng != null) {
-                            const laterDist = haversineKm(pos, { lat: later.lat, lng: later.lng });
-                            if (laterDist <= CITY_ANCHOR_ENTER_KM) {
-                                this.nextAnchorIdx = k;
-                                this.enteredAnchorIdx = k;
-                                this.minDistToAnchorKm = laterDist;
-                                break;
-                            }
-                        }
-                    }
                 }
             } else {
-                // 已进入该据点：更新最近距；一旦开始远离（走出据点），立刻播这一屏
                 if (dist < this.minDistToAnchorKm) {
                     this.minDistToAnchorKm = dist;
                 } else if (dist >= this.minDistToAnchorKm + CITY_ANCHOR_EXIT_DELTA_KM || dist > CITY_ANCHOR_ENTER_KM) {
@@ -171,17 +246,23 @@ export class ClassicBattleBriefingRunner {
             }
             return;
         }
-        if (a.kind === 'even' && this.departPos && this.fieldPos) {
-            const totalStraight = Math.max(1, haversineKm(this.departPos, this.fieldPos));
-            const frac = this.nextAnchorIdx / Math.max(1, this.anchoredItems.length - 1);
-            const distFromStart = haversineKm(this.departPos, pos);
-            if (distFromStart >= totalStraight * frac) {
+        if (a.kind === 'even') {
+            const targetKm = this.anchorRouteKm[this.nextAnchorIdx];
+            if (curRouteKm != null && targetKm != null && curRouteKm >= targetKm) {
                 this.enqueueAnchor(this.nextAnchorIdx);
+                return;
+            }
+            if (this.departPos && this.fieldPos) {
+                const totalStraight = Math.max(1, haversineKm(this.departPos, this.fieldPos));
+                const frac = this.nextAnchorIdx / Math.max(1, this.anchoredItems.length - 1);
+                if (haversineKm(this.departPos, pos) >= totalStraight * frac) {
+                    this.enqueueAnchor(this.nextAnchorIdx);
+                }
             }
         }
     }
 
-    /** 军团抵达战场时调用：仅当本场末屏（含纪年与开战缘由）尚未触发时补播末屏，不连播过时中段 */
+    /** 军团抵达战场时调用：若本场末屏（含纪年与开战缘由）尚未触发则补播末屏，不连播过时中段 */
     public onReachBattlefield(): void {
         if (this.stopRequested || this.nextAnchorIdx >= this.anchoredItems.length) return;
         const lastIdx = this.anchoredItems.length - 1;
@@ -199,16 +280,27 @@ export class ClassicBattleBriefingRunner {
         if (!this.speaking) this.next();
     }
 
+    private clearAnchorState(): void {
+        this.anchoredItems = [];
+        this.nextAnchorIdx = 0;
+        this.enteredAnchorIdx = -1;
+        this.minDistToAnchorKm = Infinity;
+        this.routePoly = null;
+        this.routeCumKm = [];
+        this.anchorRouteKm = [];
+        this.maxRouteKm = 0;
+        this.lastRouteVertex = 0;
+        this.departPos = null;
+        this.fieldPos = null;
+    }
+
     /** 当前这段念完就停（开打 / 改找没有经典战的人 / 任务作废） */
     public stopAfterCurrent(): void {
         if (this.gapTimer) { clearTimeout(this.gapTimer); this.gapTimer = null; this.speaking = false; }
         this.stopRequested = true;
         this.generalId = null;
         this.queue = [];
-        this.anchoredItems = [];
-        this.nextAnchorIdx = 0;
-        this.enteredAnchorIdx = -1;
-        this.minDistToAnchorKm = Infinity;
+        this.clearAnchorState();
     }
 
     /** 读档 / 换局：全部清空 */
