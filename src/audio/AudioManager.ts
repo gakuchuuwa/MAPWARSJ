@@ -3884,7 +3884,7 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    //    文件 public/bgm/tibet_a_bgm.aud 一并删除，曲池 BGM_POOL_MAP.TIBET 同步移除（3 首 → 2 首，仍满足每文化 ≥2 首）。
+    //    文件 public/bgm/tibet_a_bgm.aud 一并删除，曲池 BGM_POOL_MAP.TIBET 同步移除（3 首 → 2 首）。
 
 
 
@@ -3944,7 +3944,7 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    //    GURJARAS 池由 3 首降为 2 首（de_GURJARAS 主题曲 + gurjaras_a），仍满足每文化 ≥2 首。
+    //    GURJARAS 池由 3 首降为 2 首（de_GURJARAS 主题曲 + gurjaras_a）。
 
 
 
@@ -5073,6 +5073,9 @@ function resolveAvailableBgmFolder(folder: string): string {
  * 🔴 [2026-11-19 主人令「直接按文件夹自动读取」]
  * 17 套通用文化曲池不再手写歌名：由 vite.config.ts 的 bgm-manifest 插件自动扫描
  * public/bgm/<文化子目录>/*.aud 生成（跳过 _ 开头目录如 _paused / _short），增删文件自动生效。
+ *
+ * 🔴 [2026-11-22 主人令「删除规则 ≥2 首」] 取消「每文化曲池至少 2 首」这条约束：
+ * 删曲只看版权主张 / 质量，不再为了把池子凑到 2 首而保留曲子。
  */
 const poolOf = (subdir: string): string[] =>
     (bgmManifest.pools[subdir] ?? []).filter((f) => !PAUSED_BGM_FOLDERS.has(f));
@@ -13540,6 +13543,11 @@ export class AudioManager {
 
 
 
+
+            // 🔴 [2026-11-22 主人令「败战计的音效音量有点大，请降低一点」] 败战计是 4.5s 长乱箭音，
+            //    与另五计同增益时听感更冲，单独降到 ×0.85（约 -1.4 dB）；其余五计仍 ×1.0 不动。
+            //    继续降/回升只改此行系数。
+            if (key === 'skill_baizhan') return clamp01(this.getSpeechVolume() * 0.85);
 
             // 战术六计释放音效：与播报同量级（默认主音量 0.5 时 0.50）；原 ×1.2（0.60）偏响，2026-11-19 略降
 

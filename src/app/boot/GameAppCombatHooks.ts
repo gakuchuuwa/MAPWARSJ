@@ -523,7 +523,22 @@ function startScene13War(
         }
     }
 
-    // 双方战略地图来向解析：距中心不足 2km 时沿 lastPath 倒查历史路点；攻城战守方即据点
+    // 双方战略地图来向解析：距中心过近时沿 lastPath 倒查历史路点；攻城战守方即据点
+    const readLogicalPos = (u: any): { lat: number; lng: number } | null => {
+        const p = (typeof u?.getPosition === 'function' ? u.getPosition() : null)
+            ?? (typeof u?.latitude === 'number' ? { lat: u.latitude, lng: u.longitude } : null)
+            ?? u?.getEntity?.()?.getPosition?.()
+            ?? null;
+        return p && Number.isFinite(p.lat) && Number.isFinite(p.lng) ? { lat: p.lat, lng: p.lng } : null;
+    };
+    const attLogicalPos = readLogicalPos(attacker);
+    const defLogicalPos = readLogicalPos(defender);
+    // 野战：`battleSceneTarget` 含 `fieldPushCache` 战略视觉外推（向背离对手方向推开十余至数十公里），
+    // 直接拿它当中心会让跟拍军团落到中心对侧（战略图攻在下、进战术图瞬移到上）；取双方逻辑中点作真实中心。
+    const effectiveCenter = battleType !== 'siege' && attLogicalPos && defLogicalPos
+        ? { lat: (attLogicalPos.lat + defLogicalPos.lat) / 2, lng: (attLogicalPos.lng + defLogicalPos.lng) / 2 }
+        : center;
+    const minDirectOriginKm = battleType === 'siege' ? 2.0 : 0.5;
     const resolveOrigin = (u: any, isDefenderSiege: boolean, ref?: { lat: number; lng: number }): { lat: number; lng: number } | undefined => {
         if (!ref) return undefined;
         if (isDefenderSiege) {
@@ -532,15 +547,12 @@ function startScene13War(
             }
             return undefined;
         }
-        const pos = (typeof u?.getPosition === 'function' ? u.getPosition() : null)
-            ?? (typeof u?.latitude === 'number' ? { lat: u.latitude, lng: u.longitude } : null)
-            ?? u?.getEntity?.()?.getPosition?.()
-            ?? null;
+        const pos = readLogicalPos(u);
         if (!pos) return undefined;
         const dLat = (pos.lat - ref.lat) * 111.32;
         const dLng = (pos.lng - ref.lng) * 111.32 * Math.cos((ref.lat * Math.PI) / 180);
         const distKm = Math.hypot(dLat, dLng);
-        if (distKm >= 2.0) return pos;
+        if (distKm >= minDirectOriginKm) return pos;
         const entity = u.getEntity?.();
         if (Array.isArray(entity?.lastPath) && entity.lastPath.length > 0) {
             let bestIdx = entity.lastPath.length - 1;
@@ -577,9 +589,9 @@ function startScene13War(
     //    改成「城 → 来处」，与 `spawnPlan.mjs` 头注「方位角由**战场中心**（＝城）→该军来处算出」同一口径。
     const originRef = battleType === 'siege' && typeof defenderCityLat === 'number' && typeof defenderCityLng === 'number'
         ? { lat: defenderCityLat, lng: defenderCityLng }
-        : center;
+        : effectiveCenter;
     const attackerFrom = resolveOrigin(attacker, false, originRef);
-    const defenderFrom = resolveOrigin(defender, battleType === 'siege', center);
+    const defenderFrom = resolveOrigin(defender, battleType === 'siege', originRef);
 
     // 🔴 [2026-11-09 主人令「把经典战的背景介绍改为进入战术模式就播报」]
     //    经典战（带 isFirstBattleHero 的名将军团参战）：进战术模式时念这一战的历史背景，
@@ -631,8 +643,8 @@ function startScene13War(
         attackerEliteName,
         defenderEliteName,
         // 战场中心坐标 → 树/湖季节按真实海拔判定（2026-08-12 主人定「应该根据海拔」）
-        centerLat: center?.lat,
-        centerLng: center?.lng,
+        centerLat: effectiveCenter?.lat,
+        centerLng: effectiveCenter?.lng,
         attackerFromLat: attackerFrom?.lat,
         attackerFromLng: attackerFrom?.lng,
         defenderFromLat: defenderFrom?.lat,
