@@ -22,6 +22,8 @@ import { getGeneralProfile } from '../data/general-skills/profiles';
 import { ALL_BRANCHES_MAP, CULTURE_62_GROUPS, LAYER3_CUSTOM_GROUPS, resolveCityHierarchy } from '../systems/CultureHierarchy';
 import { resolveGeneralPortraitPath } from '../config/portrait_defaults';
 import { getGlobalUnitRenderer } from '../map/UnitRenderer';
+import { LandSeaSystem } from '../world/land-sea/LandSeaSystem';
+import { findNavalBattleParam } from '../data/NavalBattleParams.generated';
 import { getCityRegion } from '../systems/RegionSystem';
 import { applyLegionCultureComposition } from '../types/CultureFormations';
 import { markSpawnTierConsumed, setReservedGeneralIdsProvider } from '../legion/LegionSpawnTier';
@@ -2750,6 +2752,13 @@ export class PlayerQuestSystem {
         }
         if (host.isMarching()) return;
         const hPos = host.getPosition();
+        const evId = fbState.battleId?.replace(/^chron:/, '') ?? null;
+        const isNavalStandby = !!findNavalBattleParam(evId, fbState.battleName)
+            || (host.isOnSea && LandSeaSystem.probeLandSea(hPos.lat, hPos.lng) === 'sea');
+        if (isNavalStandby) {
+            host.isOnSea = true;
+            if (enemyAlive) enemyArmy.isOnSea = true;
+        }
         const hostTarget = enemyAlive
             ? enemyArmy.getPosition()
             : (getEuclideanDistance(hPos, targetPos) >= 0.01 ? targetPos : { lat: hPos.lat, lng: hPos.lng + 0.03 });
@@ -2998,8 +3007,17 @@ export class PlayerQuestSystem {
         if (enemyElite) enemyArmy.eliteOverride = enemyElite;
         if (fbState.enemyGeneralId) enemyArmy.generalId = fbState.enemyGeneralId;
         if (fbState.enemyPortrait) enemyArmy.portraitPath = fbState.enemyPortrait;
+        const evId = fbState.battleId?.replace(/^chron:/, '') ?? null;
+        const isNavalBattle = !!findNavalBattleParam(evId, fbState.battleName)
+            || (host.isOnSea && LandSeaSystem.probeLandSea(hPos.lat, hPos.lng) === 'sea');
+        if (isNavalBattle) {
+            host.isOnSea = true;
+            enemyArmy.isOnSea = true;
+        }
         enemyArmy.setPosition(spawnPos.lat, spawnPos.lng);
-        enemyArmy.lastPath = [{ lat: spawnPos.lat, lng: spawnPos.lng }, { lat: hPos.lat, lng: hPos.lng }];
+        enemyArmy.lastPath = isNavalBattle
+            ? [{ lat: spawnPos.lat, lng: spawnPos.lng, sea: true }, { lat: hPos.lat, lng: hPos.lng, sea: true }]
+            : [{ lat: spawnPos.lat, lng: spawnPos.lng }, { lat: hPos.lat, lng: hPos.lng }];
         (enemyArmy as Army & { __scriptPinned?: boolean }).__scriptPinned = true;
         (enemyArmy as Army & { isFirstBattleMarch?: boolean }).isFirstBattleMarch = true;
         (enemyArmy as Army & { isFirstBattleFieldEnemy?: boolean }).isFirstBattleFieldEnemy = true;

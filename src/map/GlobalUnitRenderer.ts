@@ -1572,14 +1572,21 @@ export class GlobalUnitRenderer {
      */
     private fireNavalProjectile(unit: IAnimatedUnit, currentPos: { lat: number; lng: number }): void {
         // 🔴 [2026-09-04 主人定] 非双将不进入海战模式：对射演出只在攻守双方都有武将（双将战）时启用。
-        if (!this.isDualGeneralBattle(unit)) return;
+        const isStandbyNaval = unit.isAttacking && unit.currentBattleType === 'field' && unit.isOnSea && isValidMapCoord(unit.targetPos);
+        if (!this.isDualGeneralBattle(unit) && !isStandbyNaval) return;
         const maneuver = this.getNavalFieldBattlePose(unit);
-        const enemy = maneuver?.enemyLatLng ?? this.findNavalEnemy(unit, currentPos);
+        let enemy = maneuver?.enemyLatLng ?? null;
+        if (!enemy && isStandbyNaval && unit.id) {
+            const myPt = this.latLngToContainerPointSubpixel(currentPos.lat, currentPos.lng);
+            const opp = this.findStrategicFieldOpponent(unit, myPt, 400);
+            if (opp?.unit.id) enemy = this.getRenderedCenter(opp.unit.id) ?? opp.unit.getPosition();
+        }
+        if (!enemy) enemy = this.findNavalEnemy(unit, currentPos);
         if (!enemy) return;
         const id = unit.id || 'unknown';
         const now = Date.now();
 
-        const startPos = maneuver?.latLng ?? currentPos;
+        const startPos = maneuver?.latLng ?? (unit.id ? this.getRenderedCenter(unit.id) : null) ?? currentPos;
         const start = L.latLng(startPos.lat, startPos.lng);
         const end = L.latLng(enemy.lat, enemy.lng);
 
@@ -1946,7 +1953,9 @@ export class GlobalUnitRenderer {
             if (opp === unit) continue;
             if (opp.isDestroyed || opp.visible === false) continue;
             if ((opp as any).isPlayerHero) continue;
-            if (opp.isOnSea || opp.forceNavalVisual) continue;
+            const unitIsSea = !!(unit.isOnSea || unit.forceNavalVisual);
+            const oppIsSea = !!(opp.isOnSea || opp.forceNavalVisual);
+            if (unitIsSea !== oppIsSea) continue;
             if (!opp.isAttacking || opp.currentBattleType !== 'field') continue;
             if (unit.factionId && opp.factionId && opp.factionId === unit.factionId) continue;
             const oppPos = opp.getPosition();
@@ -1978,7 +1987,7 @@ export class GlobalUnitRenderer {
             && !unit.isDestroyed
             && unit.visible !== false
             && !(unit as any).isPlayerHero
-            && !(unit.isOnSea || unit.forceNavalVisual)
+            && !this.getNavalFieldBattlePose(unit)
             && unit.isAttacking
             && unit.currentBattleType === 'field';
 

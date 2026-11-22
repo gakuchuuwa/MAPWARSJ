@@ -156,6 +156,10 @@ function getSixSmallSkillIconBadge(six: TacticalSixSet, paid = false): HTMLCanva
             img.onload = () => {
                 sixSmallLoading.delete(six);
                 sixSmallRawImages.set(six, img);
+                setTimeout(() => {
+                    getSixSmallSkillIconBadge(six, false);
+                    getSixSmallSkillIconBadge(six, true);
+                }, 0);
             };
             img.onerror = () => {
                 sixSmallLoading.delete(six);
@@ -165,25 +169,27 @@ function getSixSmallSkillIconBadge(six: TacticalSixSet, paid = false): HTMLCanva
         return null;
     }
 
-    const SIZE = 256;
-    const PAD = 10;
+    const SIZE = 64;
+    const PAD = 3;
     const DRAW_S = SIZE - PAD * 2;
     const cv = document.createElement('canvas');
     cv.width = SIZE;
     cv.height = SIZE;
     const g = cv.getContext('2d')!;
+    g.imageSmoothingEnabled = true;
+    g.imageSmoothingQuality = 'high';
 
     g.save();
     g.shadowColor = paid ? 'rgba(255, 212, 72, 0.98)' : 'rgba(0, 0, 0, 0.98)';
-    g.shadowBlur = paid ? 16 : 12;
+    g.shadowBlur = paid ? 4 : 3;
     g.shadowOffsetX = 0;
-    g.shadowOffsetY = paid ? 0 : 3;
+    g.shadowOffsetY = paid ? 0 : 1;
     g.drawImage(rawImg, PAD, PAD, DRAW_S, DRAW_S);
 
     // 紧贴外轮廓的深色描边，确保半透明时外圈依然清晰分明
     g.shadowColor = 'rgba(0, 0, 0, 0.95)';
-    g.shadowBlur = 3;
-    for (const [ox, oy] of [[-2, 0], [2, 0], [0, -2], [0, 2]]) {
+    g.shadowBlur = 1;
+    for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
         g.shadowOffsetX = ox;
         g.shadowOffsetY = oy;
         g.drawImage(rawImg, PAD, PAD, DRAW_S, DRAW_S);
@@ -217,6 +223,10 @@ function getSixSkillIconBadge(six: TacticalSixSet, paid = false): HTMLCanvasElem
             img.onload = () => {
                 sixLoading.delete(six);
                 sixRawImages.set(six, img);
+                setTimeout(() => {
+                    getSixSkillIconBadge(six, false);
+                    getSixSkillIconBadge(six, true);
+                }, 0);
             };
             img.onerror = () => {
                 sixLoading.delete(six);
@@ -226,8 +236,8 @@ function getSixSkillIconBadge(six: TacticalSixSet, paid = false): HTMLCanvasElem
         return null;
     }
 
-    const SIZE = 1024;
-    const PAD = 28;
+    const SIZE = 512;
+    const PAD = 14;
     const DRAW_S = SIZE - PAD * 2;
     const cv = document.createElement('canvas');
     cv.width = SIZE;
@@ -238,14 +248,14 @@ function getSixSkillIconBadge(six: TacticalSixSet, paid = false): HTMLCanvasElem
 
     g.save();
     g.shadowColor = paid ? 'rgba(255, 212, 72, 0.96)' : 'rgba(0, 0, 0, 0.96)';
-    g.shadowBlur = paid ? 56 : 44;
+    g.shadowBlur = paid ? 28 : 22;
     g.shadowOffsetX = 0;
-    g.shadowOffsetY = paid ? 0 : 12;
+    g.shadowOffsetY = paid ? 0 : 6;
     g.drawImage(rawImg, PAD, PAD, DRAW_S, DRAW_S);
 
     g.shadowColor = 'rgba(0, 0, 0, 0.92)';
-    g.shadowBlur = 22;
-    g.shadowOffsetY = 6;
+    g.shadowBlur = 11;
+    g.shadowOffsetY = 3;
     g.drawImage(rawImg, PAD, PAD, DRAW_S, DRAW_S);
     g.restore();
 
@@ -321,7 +331,26 @@ const DE_DUST_SPECS: Record<'UNIT_DUST' | 'UNIT_DUST_LIGHT' | 'IMPACT_DUST', DeD
     },
 };
 const deDustImages = new Map<keyof typeof DE_DUST_SPECS, HTMLImageElement>();
+const deDustFlippedImages = new Map<keyof typeof DE_DUST_SPECS, HTMLCanvasElement>();
 const deDustLoading = new Set<keyof typeof DE_DUST_SPECS>();
+
+function buildDeDustFlippedStrip(key: keyof typeof DE_DUST_SPECS, img: HTMLImageElement): HTMLCanvasElement {
+    const spec = DE_DUST_SPECS[key];
+    const cv = document.createElement('canvas');
+    cv.width = spec.frames * spec.boxW;
+    cv.height = spec.boxH;
+    const g = cv.getContext('2d')!;
+    for (let f = 0; f < spec.frames; f++) {
+        const sx = f * spec.boxW;
+        g.save();
+        g.translate(sx + spec.boxW, 0);
+        g.scale(-1, 1);
+        g.drawImage(img, sx, 0, spec.boxW, spec.boxH, 0, 0, spec.boxW, spec.boxH);
+        g.restore();
+    }
+    deDustFlippedImages.set(key, cv);
+    return cv;
+}
 
 function getDeDustImg(key: keyof typeof DE_DUST_SPECS): HTMLImageElement | null {
     const cached = deDustImages.get(key);
@@ -332,6 +361,7 @@ function getDeDustImg(key: keyof typeof DE_DUST_SPECS): HTMLImageElement | null 
         img.onload = () => {
             deDustLoading.delete(key);
             deDustImages.set(key, img);
+            buildDeDustFlippedStrip(key, img);
         };
         img.onerror = () => {
             deDustLoading.delete(key);
@@ -363,12 +393,19 @@ function drawDeDustFrame(
     if (!spec || !img || alpha <= 0.01) return;
     const frameIdx = Math.max(0, Math.min(spec.frames - 1, Math.floor(clamp01(normProgress) * spec.frames)));
     const sx = frameIdx * spec.boxW;
-    ctx.save();
+    const dw = spec.boxW * scaleX;
+    const dh = spec.boxH * scaleY;
     ctx.globalAlpha = alpha;
-    ctx.translate(x, y);
-    ctx.scale(flipX ? -scaleX : scaleX, scaleY);
-    ctx.drawImage(img, sx, 0, spec.boxW, spec.boxH, -spec.anchorX, -spec.anchorY, spec.boxW, spec.boxH);
-    ctx.restore();
+    if (flipX) {
+        const flipImg = deDustFlippedImages.get(key) ?? buildDeDustFlippedStrip(key, img);
+        const dx = x - (spec.boxW - spec.anchorX) * scaleX;
+        const dy = y - spec.anchorY * scaleY;
+        ctx.drawImage(flipImg, sx, 0, spec.boxW, spec.boxH, dx, dy, dw, dh);
+    } else {
+        const dx = x - spec.anchorX * scaleX;
+        const dy = y - spec.anchorY * scaleY;
+        ctx.drawImage(img, sx, 0, spec.boxW, spec.boxH, dx, dy, dw, dh);
+    }
 }
 
 const glowStampCache = new Map<string, HTMLCanvasElement>();
@@ -425,8 +462,6 @@ function drawStamp(
     rx: number,
     ry = rx,
 ): void {
-    ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(stamp, x - rx, y - ry, rx * 2, ry * 2);
 }
 
@@ -1099,7 +1134,10 @@ function drawDefeat(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number
         const FW = 20, FH = 20, HX = 6, HY = 10, FR = 5;
         const S = 1.35 * scale;
 
+        // 趟1：统一在 lighter 合成模式下绘制所有火箭尾迹与落地火花，避免逐箭切换合成模式打断 GPU 批次
         ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.lineWidth = 1.6 * scale;
         for (let i = 0; i < volleyCount; i++) {
             const h1 = hash01(i * 19 + 5);
             const h2 = hash01(i * 37 + 13);
@@ -1135,47 +1173,79 @@ function drawDefeat(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number
                 const vy = (ty - sy) - 4 * ARC_H * (1 - 2 * fp);
                 const angle = Math.atan2(vy, vx);
 
-                // 火箭尾迹火光流线
-                ctx.save();
-                ctx.globalCompositeOperation = 'lighter';
                 ctx.strokeStyle = i % 2 === 0 ? '#ffae38' : pal.main;
-                ctx.lineWidth = 1.6 * scale;
                 ctx.globalAlpha = Math.min(1, fp * 4) * 0.72 * fade;
                 ctx.beginPath();
                 ctx.moveTo(ax, ay);
                 ctx.lineTo(ax - Math.cos(angle) * 22 * scale, ay - Math.sin(angle) * 22 * scale);
                 ctx.stroke();
-                ctx.restore();
-
-                // 绘制 DE 火焰箭本体
-                ctx.save();
-                ctx.globalAlpha = Math.min(1, fp * 5) * (p < 0.86 ? 1 : (1 - p) / 0.14);
-                ctx.translate(ax, ay);
-                ctx.rotate(angle);
-                ctx.drawImage(fireArrowImg, FR * FW, 0, FW, FH, -HX * S, -HY * S, FW * S, FH * S);
-                ctx.restore();
             } else {
-                // 命中地面：爆出火焰星花 + 火箭插地短暂残留
                 const groundT = localP - 1;
                 if (groundT < 0.32) {
                     const burstFade = 1 - groundT / 0.32;
-                    ctx.save();
-                    ctx.globalCompositeOperation = 'lighter';
                     ctx.globalAlpha = burstFade * 0.88 * fade;
                     drawStamp(ctx, fireFlare, tx, ty, (12 + groundT * 18) * scale);
-                    ctx.restore();
                 }
-                if (groundT < 0.95) {
-                    const stickFade = (1 - groundT / 0.95) * (p < 0.80 ? 1 : (1 - p) / 0.20);
-                    if (stickFade > 0.03) {
-                        const hitAngle = Math.atan2((ty - sy) + 4 * ARC_H, tx - sx);
-                        ctx.save();
-                        ctx.globalAlpha = stickFade * 0.9;
-                        ctx.translate(tx, ty);
-                        ctx.rotate(hitAngle);
-                        ctx.drawImage(fireArrowImg, FR * FW, 0, FW, FH, -HX * S, -HY * S, FW * S, FH * S);
-                        ctx.restore();
-                    }
+            }
+        }
+        ctx.restore();
+
+        // 趟2：统一在 source-over 模式下绘制所有飞行火箭与插地残留火箭（逆变换复位，零内部 save/restore）
+        ctx.save();
+        const flightTailFade = p < 0.86 ? 1 : (1 - p) / 0.14;
+        const stickTailFade = p < 0.80 ? 1 : (1 - p) / 0.20;
+        for (let i = 0; i < volleyCount; i++) {
+            const h1 = hash01(i * 19 + 5);
+            const h2 = hash01(i * 37 + 13);
+            const h3 = hash01(i * 53 + 29);
+
+            const startP = h1 * 0.62;
+            const flightDur = 0.16 + h2 * 0.05;
+            const localP = (p - startP) / flightDur;
+            if (localP < 0 || localP >= 1.95) continue;
+
+            let tx: number;
+            let ty: number;
+            if (srcLen > 0) {
+                const pt = usePoints ? v.points[i % srcLen] : v.targets[i % srcLen];
+                tx = pt.x + (h2 - 0.5) * 32;
+                ty = pt.y - lift(pt.x, pt.y) + (h3 - 0.5) * 20;
+            } else {
+                const ang = h2 * TAU;
+                const rad = Math.sqrt(h3) * 125 * scale;
+                tx = cx + Math.cos(ang) * rad;
+                ty = cy + Math.sin(ang) * rad * 0.55;
+            }
+
+            const sx = tx - dirSign * FLIGHT_DX * (0.88 + h3 * 0.24);
+            const sy = ty - FLIGHT_DY * (0.88 + h2 * 0.24);
+
+            if (localP <= 1) {
+                const fp = localP;
+                const arc = 4 * ARC_H * fp * (1 - fp);
+                const ax = sx + (tx - sx) * fp;
+                const ay = sy + (ty - sy) * fp - arc;
+                const vx = tx - sx;
+                const vy = (ty - sy) - 4 * ARC_H * (1 - 2 * fp);
+                const angle = Math.atan2(vy, vx);
+
+                ctx.globalAlpha = Math.min(1, fp * 5) * flightTailFade;
+                ctx.translate(ax, ay);
+                ctx.rotate(angle);
+                ctx.drawImage(fireArrowImg, FR * FW, 0, FW, FH, -HX * S, -HY * S, FW * S, FH * S);
+                ctx.rotate(-angle);
+                ctx.translate(-ax, -ay);
+            } else {
+                const groundT = localP - 1;
+                const stickFade = (1 - groundT / 0.95) * stickTailFade;
+                if (stickFade > 0.03) {
+                    const hitAngle = Math.atan2((ty - sy) + 4 * ARC_H, tx - sx);
+                    ctx.globalAlpha = stickFade * 0.9;
+                    ctx.translate(tx, ty);
+                    ctx.rotate(hitAngle);
+                    ctx.drawImage(fireArrowImg, FR * FW, 0, FW, FH, -HX * S, -HY * S, FW * S, FH * S);
+                    ctx.rotate(-hitAngle);
+                    ctx.translate(-tx, -ty);
                 }
             }
         }
@@ -1402,13 +1472,15 @@ export function drawDizhanUnitContinuousDust(
     nowSec: number,
     effectAlpha: number,
     layer: 'under' | 'over',
+    dense = false,
 ): void {
     if (effectAlpha <= 0.01) return;
     const sideX = -fwdY;
     const sideY = fwdX;
     if (layer === 'under') {
         const PUFF_COUNT = 9;
-        for (let k = 0; k < PUFF_COUNT; k++) {
+        const step = dense ? 2 : 1;
+        for (let k = dense ? (zid & 1) : 0; k < PUFF_COUNT; k += step) {
             const phase = (nowSec * 3.2 + zid * 0.23 + k / PUFF_COUNT) % 1;
             const bell = Math.sin(phase * Math.PI);
             const backDist = 6 + phase * 172;
@@ -1429,7 +1501,8 @@ export function drawDizhanUnitContinuousDust(
             );
         }
     } else {
-        for (let k = 0; k < 3; k++) {
+        const step = dense ? 2 : 1;
+        for (let k = dense ? (zid & 1) : 0; k < 3; k += step) {
             const phase = (nowSec * 3.6 + zid * 0.31 + k / 3) % 1;
             const bell = Math.sin(phase * Math.PI);
             const backDist = 10 + phase * 135;
@@ -1450,6 +1523,7 @@ export function drawDizhanUnitContinuousDust(
             );
         }
     }
+    ctx.globalAlpha = 1;
 }
 
 export function drawScene13SkillCastVfx(
@@ -1481,50 +1555,67 @@ export function drawScene13SkillCastVfx(
 }
 
 // ── 6. 持续阶段的单兵特效（叠加规则：保留前一个技能的动画色彩，上后一个技能的贴图） ──
-interface ActiveUnitSkillEntry {
-    six: TacticalSixSet;
-    seq: number;
-    rem: number;
-    paid: boolean;
-}
+const _resolvedOut = {
+    six: 'gongzhan' as TacticalSixSet,
+    seq: -1,
+    rem: 0,
+    paid: false,
+};
 
-function resolveUnitSkillLayers(
+function resolveLatestUnitSkill(
     m: WarMan,
     st: Scene13SkillVisualState,
     tier: SideCastState,
     nowSec: number,
     hasUnitTags: boolean,
-): { colorEntry: ActiveUnitSkillEntry; iconEntry: ActiveUnitSkillEntry } | null {
-    const active: ActiveUnitSkillEntry[] = [];
-    if (st.frenzy > 0 && !m.siegeW) {
-        active.push({ six: 'gongzhan', seq: tier.frenzySeq, rem: st.frenzy, paid: tier.frenzyPaid });
-    }
-    if (st.shield > 0 && !m.siegeW) {
-        active.push({ six: 'shengzhan', seq: tier.shieldSeq, rem: st.shield, paid: tier.shieldPaid });
-    }
-    if (st.panic > 0 && !m.hero && !m.siegeW) {
-        active.push({ six: 'hunzhan', seq: tier.panicSeq, rem: st.panic, paid: tier.panicPaid });
+): typeof _resolvedOut | null {
+    let bestSeq = -1;
+    let bestSix: TacticalSixSet = 'gongzhan';
+    let bestRem = 0;
+    let bestPaid = false;
+
+    if (!m.siegeW) {
+        if (st.frenzy > 0 && tier.frenzySeq >= bestSeq) {
+            bestSeq = tier.frenzySeq;
+            bestSix = 'gongzhan';
+            bestRem = st.frenzy;
+            bestPaid = tier.frenzyPaid;
+        }
+        if (st.shield > 0 && tier.shieldSeq >= bestSeq) {
+            bestSeq = tier.shieldSeq;
+            bestSix = 'shengzhan';
+            bestRem = st.shield;
+            bestPaid = tier.shieldPaid;
+        }
+        if (st.panic > 0 && !m.hero && tier.panicSeq >= bestSeq) {
+            bestSeq = tier.panicSeq;
+            bestSix = 'hunzhan';
+            bestRem = st.panic;
+            bestPaid = tier.panicPaid;
+        }
     }
     if (hasUnitTags) {
         const tag = unitSkillTags.get(m);
-        if (tag && nowSec < tag.untilSec) {
-            active.push({ six: tag.six, seq: tag.seq, rem: tag.untilSec - nowSec, paid: tag.paid });
+        if (tag && nowSec < tag.untilSec && tag.seq >= bestSeq) {
+            bestSeq = tag.seq;
+            bestSix = tag.six;
+            bestRem = tag.untilSec - nowSec;
+            bestPaid = tag.paid;
         }
     }
-    if (active.length === 0) return null;
-    if (active.length === 1) {
-        return {
-            colorEntry: active[0],
-            iconEntry: active[0],
-        };
-    }
-    active.sort((a, b) => a.seq - b.seq);
-    const latest = active[active.length - 1];
-    return {
-        colorEntry: latest,
-        iconEntry: latest,
-    };
+    if (bestSeq < 0) return null;
+    _resolvedOut.six = bestSix;
+    _resolvedOut.seq = bestSeq;
+    _resolvedOut.rem = bestRem;
+    _resolvedOut.paid = bestPaid;
+    return _resolvedOut;
 }
+
+const _activeStatusMen: WarMan[] = [];
+const _activeStatusY: number[] = [];
+const _activeStatusSix: TacticalSixSet[] = [];
+const _activeStatusRem: number[] = [];
+const _activeStatusPaid: boolean[] = [];
 
 export function drawScene13SkillStatusVfx(
     ctx: CanvasRenderingContext2D,
@@ -1535,6 +1626,7 @@ export function drawScene13SkillStatusVfx(
     unitStateOf?: (m: WarMan) => Scene13SkillVisualState,
     hasExtraActive = false,
     unitMaxHpOf?: (m: WarMan) => number,
+    viewBounds?: { minX: number; maxX: number; minY: number; maxY: number },
 ): void {
     const hasUnitTags = nowSec < unitTagActiveUntilSec;
     if (!hasUnitTags
@@ -1542,27 +1634,51 @@ export function drawScene13SkillStatusVfx(
         && !states[0].frenzy && !states[0].shield && !states[0].panic
         && !states[1].frenzy && !states[1].shield && !states[1].panic) return;
 
+    const useUnitStateFn = hasExtraActive && !!unitStateOf;
+    const vMinX = viewBounds ? viewBounds.minX - 40 : -Infinity;
+    const vMaxX = viewBounds ? viewBounds.maxX + 40 : Infinity;
+    const vMinY = viewBounds ? viewBounds.minY - 40 : -Infinity;
+    const vMaxY = viewBounds ? viewBounds.maxY + 60 : Infinity;
+
+    let count = 0;
+    for (let i = 0, len = men.length; i < len; i++) {
+        const m = men[i];
+        if (m.hp <= 0) continue;
+        if (m.x < vMinX || m.x > vMaxX) continue;
+        const st = useUnitStateFn ? unitStateOf!(m) : states[m.f];
+        const tier = sideCastTier[m.f];
+        const resolved = resolveLatestUnitSkill(m, st, tier, nowSec, hasUnitTags);
+        if (!resolved) continue;
+        const y = m.y - lift(m.x, m.y);
+        if (y < vMinY || y > vMaxY) continue;
+
+        _activeStatusMen[count] = m;
+        _activeStatusY[count] = y;
+        _activeStatusSix[count] = resolved.six;
+        _activeStatusRem[count] = resolved.rem;
+        _activeStatusPaid[count] = resolved.paid;
+        count++;
+    }
+    if (count === 0) return;
+
     // 1. 先用 lighter 叠加层绘制单兵脚下动画色彩小圈
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     ctx.lineCap = 'round';
+    ctx.lineWidth = 2.4;
 
-    for (const m of men) {
-        if (m.hp <= 0) continue;
-        const st = unitStateOf ? unitStateOf(m) : states[m.f];
-        const tier = sideCastTier[m.f];
-        const resolved = resolveUnitSkillLayers(m, st, tier, nowSec, hasUnitTags);
-        if (!resolved) continue;
-
-        const { colorEntry } = resolved;
-        const pal = PALETTE[colorEntry.six];
-        const fadeOut = clamp01(colorEntry.rem / 1.0);
-        const y = m.y - lift(m.x, m.y);
+    for (let i = 0; i < count; i++) {
+        const m = _activeStatusMen[i];
+        const y = _activeStatusY[i];
+        const six = _activeStatusSix[i];
+        const rem = _activeStatusRem[i];
+        const paid = _activeStatusPaid[i];
+        const pal = PALETTE[six];
+        const fadeOut = clamp01(rem / 1.0);
         const pulse = 0.5 + 0.5 * Math.sin(nowSec * 7 + m.zid * 0.73);
 
         ctx.globalAlpha = (0.36 + pulse * 0.22) * fadeOut;
-        ctx.strokeStyle = colorEntry.paid && pulse > 0.55 ? '#ffd700' : pal.main;
-        ctx.lineWidth = 2.4;
+        ctx.strokeStyle = paid && pulse > 0.55 ? '#ffd700' : pal.main;
         ellipse(ctx, m.x, y, 10.5 + pulse * 2.2, 5.2 + pulse);
         ctx.stroke();
     }
@@ -1575,21 +1691,17 @@ export function drawScene13SkillStatusVfx(
     //    · 其余计策：保留单张六计专属小图标
     ctx.save();
     const ICON_R = 14.5;
-    for (const m of men) {
-        if (m.hp <= 0) continue;
+    for (let i = 0; i < count; i++) {
+        const six = _activeStatusSix[i];
+        if (six === 'dizhan') continue;
 
-        const st = unitStateOf ? unitStateOf(m) : states[m.f];
-        const tier = sideCastTier[m.f];
-        const resolved = resolveUnitSkillLayers(m, st, tier, nowSec, hasUnitTags);
-        if (!resolved) continue;
+        const m = _activeStatusMen[i];
+        const y = _activeStatusY[i];
+        const rem = _activeStatusRem[i];
+        const paid = _activeStatusPaid[i];
 
-        const { iconEntry } = resolved;
-        if (iconEntry.six === 'dizhan') continue;
-
-        const y = m.y - lift(m.x, m.y);
-
-        if (iconEntry.six === 'hunzhan' || iconEntry.six === 'shengzhan') {
-            const isHeal = iconEntry.six === 'shengzhan';
+        if (six === 'hunzhan' || six === 'shengzhan') {
+            const isHeal = six === 'shengzhan';
             const maxHp = Math.max(1, unitMaxHpOf ? unitMaxHpOf(m) : (m.skillMaxHp ?? 100));
             const hpRatio = clamp01(m.hp / maxHp);
             const bw = m.hero ? 24 : 18;
@@ -1598,10 +1710,10 @@ export function drawScene13SkillStatusVfx(
             const y0 = Math.round(y - (m.hero ? 35 : 28) - bh * 0.5);
             const fillW = Math.max(1, Math.min(bw, Math.round(bw * hpRatio)));
             const topH = Math.ceil(bh * 0.5);
-            const fadeOut = clamp01(iconEntry.rem / 0.6);
+            const fadeOut = clamp01(rem / 0.6);
 
             ctx.globalAlpha = 0.96 * fadeOut;
-            if (iconEntry.paid) {
+            if (paid) {
                 ctx.fillStyle = '#ffd700';
                 ctx.fillRect(x0 - 2, y0 - 2, bw + 4, bh + 4);
             }
@@ -1624,10 +1736,10 @@ export function drawScene13SkillStatusVfx(
             continue;
         }
 
-        const badge = getSixSmallSkillIconBadge(iconEntry.six, iconEntry.paid) ?? getSixSkillIconBadge(iconEntry.six, iconEntry.paid);
+        const badge = getSixSmallSkillIconBadge(six, paid) ?? getSixSkillIconBadge(six, paid);
         if (!badge) continue;
 
-        const fadeOut = clamp01(iconEntry.rem / 1.0);
+        const fadeOut = clamp01(rem / 1.0);
         const pulse = 0.5 + 0.5 * Math.sin(nowSec * 7 + m.zid * 0.73);
         const iconR = m.hero ? ICON_R * 1.22 : ICON_R;
         const baseAlpha = m.hero ? 0.85 : 0.74;

@@ -130,7 +130,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0204', '10', 'gen_philip_ii', 'attacker', 'methone', 'attacker', { enemyGeneralId: 'methone_shouling', from: 'city_salonica', city: at('city_salonica', 'methone', 'maqidun'), troops: 9000 }),
     B('evt_0206', '10', 'gen_philip_ii', 'attacker', 'phokis', 'attacker', { enemyGeneralId: 'phokis_aonuomakusi', from: 'city_salonica', route: [p('迪翁', 40.17, 22.49)], troops: 23000, loserTroops: 20500 }),
     B('evt_0210', '10', 'gen_philip_ii', 'attacker', 'chalkidike', 'attacker', { enemyGeneralId: 'chalkidike_lasiteniesi', from: 'city_anfeibolisi', city: at('city_aolinsuosi', 'chalkidike', 'maqidun'), troops: 18000 }),
-    B('evt_0220', '10', 'gen_philip_ii', 'attacker', 'boootiya', 'attacker', { enemyGeneralId: 'bfe2_theagenes', from: 'city_delusitaer', route: [p('安菲波利斯', 40.82, 23.85), p('佩拉', 40.76, 22.5192), p('迪翁', 40.17, 22.49), p('佩利纳', 39.57, 21.93)], troops: 30000 }),
+    B('evt_0220', '10', 'gen_philip_ii', 'attacker', 'boootiya', 'attacker', { enemyGeneralId: 'bfe2_theagenes', from: 'city_salonica', route: [p('佩拉', 40.76, 22.5192), p('迪翁', 40.17, 22.49), p('佩利纳', 39.57, 21.93)], troops: 30000 }),
     // ── 第 11 棒 · 亚历山大 ──
     B('evt_0223', '11A', 'gen_alexander_great', 'attacker', 'boootiya', 'attacker', { enemyGeneralId: 'dibisi_phoinix', from: 'city_peiliang', city: at('city_thebes', 'boootiya', 'maqidun'), route: [p('佩利纳', 39.57, 21.93)], troops: 30000, loserTroops: 15000 }),
     B('evt_0224', '11B', 'gen_alexander_great', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_aerxitesi', from: 'city_thebes', route: [p('安菲波利斯', 40.82, 23.85), p('羊河', 40.332, 26.6)], troops: 18100 }),

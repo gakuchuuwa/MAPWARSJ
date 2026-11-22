@@ -59,7 +59,7 @@ import { getGeneralProfile } from '../data/GeneralSkills';
 import { getFactionGeneral, getFactionIdOfGeneral, getGeneralOwnFactionId } from '../data/FactionGenerals';
 import { isBlankRebelFaction } from '../data/RebelFaction';
 import { CITY_ELITE_LEGIONS, getFactionEliteConfig, getCityEliteConfig, getGeneralEliteConfig, getEliteTierDisplayName } from '../data/ExpeditionLegions';
-import { TACTICAL_SKILL_ENTRIES_V1, EFFECT_TO_SIX_SET, thirtySixStratagemSetOf, THIRTY_SIX_BY_SET, type TacticalSixSet } from '../data/TacticalSkillCatalog';
+import { TACTICAL_SKILL_ENTRIES_V1, getTacticalSkillEntry, EFFECT_TO_SIX_SET, thirtySixStratagemSetOf, THIRTY_SIX_BY_SET, type TacticalSixSet } from '../data/TacticalSkillCatalog';
 
 import {
     PASS_VALLEY_DIRS_8,
@@ -795,19 +795,24 @@ export class Scene13WarLayer {
      *     优势＝攻胜敌混；均势＝六计全有；劣势＝并败敌混 —— 「败」只有均势、劣势时才放得出。
      *   同一局面（形势、对方第几计、我上一计）下结果定死，UI 预告不乱跳。
      */
-    private resolveAutoNextSkill(f: 0 | 1): TacticalSixSet {
+    private resolveAutoNextSkill(f: 0 | 1, precomputedPops?: readonly [number, number]): TacticalSixSet {
         const ef: 0 | 1 = f === 0 ? 1 : 0;
         // 双方当前战力比（场上存活人口 + 后备池人口）
         let myPop = 0, foePop = 0;
-        for (const m of this.men) {
-            if (m.hp <= 0) continue;
-            if (m.f === f) myPop += m.pop || 1;
-            else foePop += m.pop || 1;
-        }
-        for (const sp of this.spawns) {
-            if (sp.pool <= 0) continue;
-            if (sp.f === f) myPop += sp.pool * Math.max(1, sp.pop);
-            else foePop += sp.pool * Math.max(1, sp.pop);
+        if (precomputedPops) {
+            myPop = precomputedPops[f];
+            foePop = precomputedPops[ef];
+        } else {
+            for (const m of this.men) {
+                if (m.hp <= 0) continue;
+                if (m.f === f) myPop += m.pop || 1;
+                else foePop += m.pop || 1;
+            }
+            for (const sp of this.spawns) {
+                if (sp.pool <= 0) continue;
+                if (sp.f === f) myPop += sp.pool * Math.max(1, sp.pop);
+                else foePop += sp.pool * Math.max(1, sp.pop);
+            }
         }
         const ratio = myPop / Math.max(1, foePop);
         const stance: 'adv' | 'bal' | 'dis' = ratio >= 1.15 ? 'adv' : (ratio <= 0.85 ? 'dis' : 'bal');
@@ -832,7 +837,7 @@ export class Scene13WarLayer {
                     : stance === 'dis'
                         ? (f === 0 ? (profile?.atkDisadvantageSkillId ?? profile?.disadvantageSkillId) : (profile?.defDisadvantageSkillId ?? profile?.disadvantageSkillId))
                         : (f === 0 ? (profile?.atkBalanceSkillId ?? profile?.balanceSkillId ?? profile?.tacticalSkillId) : (profile?.defBalanceSkillId ?? profile?.balanceSkillId ?? profile?.tacticalSkillId));
-                const entry = sigId ? TACTICAL_SKILL_ENTRIES_V1.find((e) => e.id === sigId) : undefined;
+                const entry = sigId ? getTacticalSkillEntry(sigId) : null;
                 const sig = entry ? EFFECT_TO_SIX_SET[entry.baseEffect] : undefined;
                 if (usable(sig)) six = sig;
             }
@@ -934,8 +939,20 @@ export class Scene13WarLayer {
 
     public getScene13SkillState() {
         if (!this.active && !this.lingering) return null;
+        let pop0 = 0, pop1 = 0;
+        for (const m of this.men) {
+            if (m.hp <= 0) continue;
+            if (m.f === 0) pop0 += m.pop || 1;
+            else pop1 += m.pop || 1;
+        }
+        for (const sp of this.spawns) {
+            if (sp.pool <= 0) continue;
+            if (sp.f === 0) pop0 += sp.pool * Math.max(1, sp.pop);
+            else pop1 += sp.pool * Math.max(1, sp.pop);
+        }
+        const pops: readonly [number, number] = [pop0, pop1];
         const buildSide = (f: 0 | 1) => {
-            const autoNext = this.resolveAutoNextSkill(f);
+            const autoNext = this.resolveAutoNextSkill(f, pops);
             // 对方「刚放、我还没回应」的那一计（= 自动选计真正会去克的目标）；已回应过就不再算新招
             const oppNew = this.skillCastSeq[1 - f] > this.skillAnsweredSeq[f] ? this.lastCastSkill[1 - f] : null;
             return {
@@ -1280,6 +1297,7 @@ export class Scene13WarLayer {
         const [efx, efy] = ambushOn ? this.sideFrontCentroid(f === 0 ? 1 : 0) : [0, 0];
 
         for (const s of srcSpawns) s.slotN = 0;
+        const ensuredKeys = new Set<string>();
         let idx = 0;
         while (remainingPop > 0) {
             const si = idx % srcSpawns.length;
@@ -1321,7 +1339,10 @@ export class Scene13WarLayer {
             const jy = (Math.random() - 0.5) * 2 * AIM_JITTER;
             // 🔴 [2026-10-24] 【并】夺兵从敌方后备池策反的兵**保留敌方兵种**（见 triggerScene13Skill），
             //    本方的这套兵模从没加载过 ⇒ 渲染取不到图，整队隐形。入列前现补我方阵营素材。
-            this.ensureType(manKey, f);
+            if (!ensuredKeys.has(manKey)) {
+                ensuredKeys.add(manKey);
+                this.ensureType(manKey, f);
+            }
             const man: WarMan = {
                 f: s.f, key: manKey, jx, jy,
                 zid: this.manSeq++,
@@ -1400,7 +1421,7 @@ export class Scene13WarLayer {
                 : [p?.defAdvantageSkillId, p?.defBalanceSkillId, p?.defDisadvantageSkillId, p?.advantageSkillId, p?.balanceSkillId, p?.disadvantageSkillId, p?.tacticalSkillId];
             for (const sid of sigIds) {
                 if (!sid) continue;
-                const e = TACTICAL_SKILL_ENTRIES_V1.find((x) => x.id === sid);
+                const e = getTacticalSkillEntry(sid);
                 if (e && matchesScene13Effect(e.displayName, e.baseEffect, six)) return e;
             }
             return undefined;
@@ -10192,6 +10213,11 @@ export class Scene13WarLayer {
         if (baked > 0) this.corpses = this.corpses.filter(c => c.keep !== true);
     }
 
+    private static readonly corpseBakeStampCache = new WeakMap<
+        CanvasImageSource,
+        [HTMLCanvasElement | undefined, HTMLCanvasElement | undefined]
+    >();
+
     /** 把一具尸体的死亡末帧永久烙进地面图（留不留已由 takeCorpseSlot 裁定） */
     private bakeCorpse(c: WarCorpse): boolean {
         this.lastBakeCorpseAt = performance.now();
@@ -10209,42 +10235,66 @@ export class Scene13WarLayer {
         if (!dm && b.isDE) return false;
 
         const inWater = this.isWaterAt(c.x, c.y);
-        g.save();
-        const drawFrame = () => {
-            if (dm) {
-                // 🔴 AoE2 DE 动态帧框（2026-08-15 修复「尸体一个都留不下」）：
-                //   之前走 S10DB 正方形假设（dieFw = b.fh = 84）切 DE 动态 sheet（fw 40~120 不等），
-                //   末帧切片错位/越界 → 烙进地面是空白或碎片 → 保留的 1/3 尸体视觉上全丢。
-                //   这里与渲染循环同一套 hotspot 对齐 + 动态帧框。
-                // 🔴 [2026-10-11 检查回滚] 上一版把这里改成 `s = 1.0`（顺手删掉 size 乘数），已恢复：
-                //   尸体尺寸必须与兵模同一把尺子（UNIT_PX * sz / 64），否则同一场里尸体会和活人不一样大。
-                const s = UNIT_PX * (wt?.sz ?? 1) / 64;
-                const gx = c.x - (this.worldCX - TAC_MAP_HALF_W), gy = drawY - (this.worldCY - TAC_MAP_HALF_H); g.drawImage(img, (dieN - 1) * dm.fw, 0, dm.fw, dm.fh, gx - dm.hx * s, gy - dm.hy * s, dm.fw * s, dm.fh * s);
-            } else {
-                // S10DB 正方形帧（原逻辑不变）
-                const px = UNIT_PX * (wt?.sz ?? 1) * (b.fh / 64);
-                const dieFw = b.fh;   // 帧宽 = 帧高（每帧正方形）
-                const gx = c.x - (this.worldCX - TAC_MAP_HALF_W), gy = drawY - (this.worldCY - TAC_MAP_HALF_H); g.drawImage(img, (dieN - 1) * dieFw, 0, dieFw, b.fh, gx - px / 2, gy - px * 0.9, px, px);
-            }
-        };
+        const srcW = dm ? dm.fw : b.fh;
+        const srcH = dm ? dm.fh : b.fh;
+        if (srcW <= 0 || srcH <= 0) return false;
+
+        let pair = Scene13WarLayer.corpseBakeStampCache.get(img);
+        if (!pair) {
+            pair = [undefined, undefined];
+            Scene13WarLayer.corpseBakeStampCache.set(img, pair);
+        }
+        const slotIdx = inWater ? 1 : 0;
+        let stamp = pair[slotIdx];
+        if (!stamp) {
+            stamp = document.createElement('canvas');
+            stamp.width = srcW;
+            stamp.height = srcH;
+            const sctx = stamp.getContext('2d')!;
+            sctx.filter = inWater
+                ? 'sepia(35%) hue-rotate(165deg) saturate(160%) brightness(62%) contrast(90%)'
+                : 'brightness(80%) contrast(95%)';
+            sctx.drawImage(img, (dieN - 1) * srcW, 0, srcW, srcH, 0, 0, srcW, srcH);
+            pair[slotIdx] = stamp;
+        }
+
+        const gx = c.x - (this.worldCX - TAC_MAP_HALF_W);
+        const gy = drawY - (this.worldCY - TAC_MAP_HALF_H);
+        let dx: number, dy: number, dw: number, dh: number;
+        if (dm) {
+            // 🔴 AoE2 DE 动态帧框（2026-08-15 修复「尸体一个都留不下」）：
+            //   这里与渲染循环同一套 hotspot 对齐 + 动态帧框。
+            // 🔴 [2026-10-11 检查回滚] 尸体尺寸必须与兵模同一把尺子（UNIT_PX * sz / 64）。
+            const s = UNIT_PX * (wt?.sz ?? 1) / 64;
+            dx = gx - dm.hx * s;
+            dy = gy - dm.hy * s;
+            dw = dm.fw * s;
+            dh = dm.fh * s;
+        } else {
+            // S10DB 正方形帧（原逻辑不变）
+            const px = UNIT_PX * (wt?.sz ?? 1) * (b.fh / 64);
+            dx = gx - px / 2;
+            dy = gy - px * 0.9;
+            dw = px;
+            dh = px;
+        }
+
         if (inWater) {
             // 🔴 [2026-10-15 主人令「尸体能做成在水下吗」] 水域尸体沉入水下：
             //   ① 先用 destination-out 擦除同位置旧尸体的重叠不透明度，防止密集叠死把水面叠成 100% 不透明；
             //   ② 再以水下蓝青滤镜 + 0.38 半透明烙入，让蓝色水体透出，视觉上呈沉入水底效果。
+            g.save();
             g.globalCompositeOperation = 'destination-out';
             g.globalAlpha = 1.0;
-            drawFrame();
+            g.drawImage(stamp, 0, 0, srcW, srcH, dx, dy, dw, dh);
             g.globalCompositeOperation = 'source-over';
-            g.filter = 'sepia(35%) hue-rotate(165deg) saturate(160%) brightness(62%) contrast(90%)';
             g.globalAlpha = 0.38;
-            drawFrame();
+            g.drawImage(stamp, 0, 0, srcW, srcH, dx, dy, dw, dh);
+            g.restore();
         } else {
             // [环境融入] 仅做轻微压暗。去除 sepia（战场底色因地貌多变），保持 100% 不透明
-            g.filter = 'brightness(80%) contrast(95%)';
-            g.globalAlpha = 1.0;
-            drawFrame();
+            g.drawImage(stamp, 0, 0, srcW, srcH, dx, dy, dw, dh);
         }
-        g.restore();
         this.groundHasContent = true;
         return true;
     }

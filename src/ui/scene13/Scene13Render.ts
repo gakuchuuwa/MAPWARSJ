@@ -172,6 +172,7 @@ export function render(this: Scene13WarLayer): void {
     }
     const nowSecForUnits = _tFrameStart * 0.001;
     syncScene13SkillCastMeta(this.skillVfx, nowSecForUnits);
+    let dizhanActiveCount = 0;
     for (const m of this.men) {
         // 有冲锋组的兵种（象兵/弓骑）两处用冲锋帧（主人 2026-08-12 拍板「两者都要」）：
         //   ① 移动时**逐轮交替**：一轮移动、一轮冲锋（见 CHARGE_CYCLE）；
@@ -234,7 +235,10 @@ export function render(this: Scene13WarLayer): void {
         }
         it.y = drawY; it.sortY = m.sortY; it.x = m.x; it.f = m.f; it.key = m.key; it.dir = m.dir; it.set = set; it.fr = m.ph; it.a = fade; it.st = m.st;
         const mPanicked = (((this as any).skillPanicTimer?.[m.f] ?? 0) > 0 || (m.playerPanicTimer ?? 0) > 0) && !m.hero && !m.siegeW;
-        it.dizhan = mPanicked ? 0 : getDizhanUnitEffectRatio(m, nowSecForUnits);
+        const inDizhanView = m.x >= vMinX - 60 && m.x <= vMaxX + 60 && drawY >= vMinY - 60 && drawY <= vMaxY + 60;
+        const dzRatio = (mPanicked || !inDizhanView) ? 0 : getDizhanUnitEffectRatio(m, nowSecForUnits);
+        it.dizhan = dzRatio;
+        if (dzRatio > 0.01) dizhanActiveCount++;
         it.z = 0; it.zid = m.zid; it.sprite = null;
     }
     vis.length = vi;
@@ -396,6 +400,9 @@ export function render(this: Scene13WarLayer): void {
                 ctx.drawImage(img, gFr * b.fh, 0, b.fh, b.fh, gx - px / 2, gy - px * 0.9, px, px);
             }
         };
+        const denseDizhan = dizhanActiveCount > 48;
+        const ghostStep = denseDizhan ? 2 : 1;
+        const ghostStart = denseDizhan ? (v.zid & 1) : 0;
         if (dizhanRatio > 0.01) {
             const rad = faceAngleDeg(v.dir) * (Math.PI / 180);
             dizhanFwdX = Math.cos(rad);
@@ -406,12 +413,12 @@ export function render(this: Scene13WarLayer): void {
 
             // 1. 先铺连续不断的 DE 滚滚扬尘底带（加大尘土连续性）
             if (!dizhanInWater) {
-                drawDizhanUnitContinuousDust(ctx, v.x, v.y, dizhanFwdX, dizhanFwdY, v.zid, nowSecForUnits, dizhanRatio * v.a, 'under');
+                drawDizhanUnitContinuousDust(ctx, v.x, v.y, dizhanFwdX, dizhanFwdY, v.zid, nowSecForUnits, dizhanRatio * v.a, 'under', denseDizhan);
             }
 
             // 2. 向后排开的多排纵深队列残影（当后方在屏幕上方即 dizhanFwdY >= 0 时先画后排再画本体，保证前后遮挡正确）
             if (dizhanFwdY >= 0) {
-                for (let g = 0; g < DIZHAN_GHOSTS.length; g++) {
+                for (let g = ghostStart; g < DIZHAN_GHOSTS.length; g += ghostStep) {
                     drawDizhanGhostRank(g);
                 }
                 ctx.globalAlpha = 1;
@@ -438,13 +445,13 @@ export function render(this: Scene13WarLayer): void {
         if (dizhanRatio > 0.01) {
             // 当后方在屏幕下方（向上冲锋 dizhanFwdY < 0）时，后排 y 更大，在本体之后由近及远绘制以保持正确遮挡
             if (dizhanFwdY < 0) {
-                for (let g = DIZHAN_GHOSTS.length - 1; g >= 0; g--) {
+                for (let g = DIZHAN_GHOSTS.length - 1 - ghostStart; g >= 0; g -= ghostStep) {
                     drawDizhanGhostRank(g);
                 }
                 ctx.globalAlpha = 1;
             }
             if (!dizhanInWater) {
-                drawDizhanUnitContinuousDust(ctx, v.x, v.y, dizhanFwdX, dizhanFwdY, v.zid, nowSecForUnits, dizhanRatio * v.a, 'over');
+                drawDizhanUnitContinuousDust(ctx, v.x, v.y, dizhanFwdX, dizhanFwdY, v.zid, nowSecForUnits, dizhanRatio * v.a, 'over', denseDizhan);
             }
         }
         _tDrawUnits += performance.now() - _tu0;
@@ -717,7 +724,8 @@ export function render(this: Scene13WarLayer): void {
         flagTick * 0.001,
         (m) => this.getUnitSkillVisualState(m),
         this.hasExtraPlayerSkillVisuals(),
-        (m) => Math.max(m.hero ? this.heroMaxHp(m.key, m.f) : this.statsFor(m.key, m.f).hp, m.skillMaxHp ?? 0),
+        (m) => (!m.hero && m.skillMaxHp && m.skillMaxHp > 0) ? m.skillMaxHp : Math.max(m.hero ? this.heroMaxHp(m.key, m.f) : this.statsFor(m.key, m.f).hp, m.skillMaxHp ?? 0),
+        { minX: vMinX, maxX: vMaxX, minY: vMinY, maxY: vMaxY },
     );
     drawScene13SkillCastVfx(ctx, this.skillVfx, 'top', (x, y) => this.elevationLiftAt(x, y), flagTick);
     if (hasTransform) ctx.restore();

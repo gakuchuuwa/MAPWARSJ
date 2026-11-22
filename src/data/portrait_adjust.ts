@@ -10487,11 +10487,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/PERSIAN/__闲置__LATIN_26.png": {
-            "scale": 1.06,
-            "offsetX": 0,
-            "offsetY": -14
-        },
         "/assets/JAPAN/__闲置__JAPAN_36.png": {
             "scale": 1,
             "offsetX": 0,
@@ -12187,11 +12182,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/PERSIAN/aqimeinide_aerxitesi.png": {
-            "scale": 1,
-            "offsetX": 0,
-            "offsetY": 0
-        },
         "/assets/ATHENIANS/xila_leosthenes.png": {
             "scale": 1.04,
             "offsetX": 0,
@@ -12246,6 +12236,16 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 0
+        },
+        "/assets/PERSIAN/__闲置__PERSIAN_07.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/PERSIAN/aqimeinide_aerxitesi.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -14
         }
     },
     "folderGuides": {

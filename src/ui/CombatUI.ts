@@ -2632,10 +2632,10 @@ export class CombatUI {
             const bar = this.ensureScene13SkillBar(visualSide);
 
             if (!s || !s.hasGeneral) {
-                bar.style.display = 'none';
+                if (bar.style.display !== 'none') bar.style.display = 'none';
                 return;
             }
-            bar.style.display = 'flex';
+            if (bar.style.display !== 'flex') bar.style.display = 'flex';
 
             const isAtt = sideKey === 'attacker';
             const nextSix: TacticalSixSet = s.queuedSkill ?? s.autoNextSkill;
@@ -2651,52 +2651,79 @@ export class CombatUI {
                 // 🔴 [2026-11-19 主人令「和历史模式同步」] 史实倾斜（胜方 ×1.8 / 败方 ×0.2）已经含在 rateMult 里，
                 //    说明必须把它单列一段，否则「名将×1.25 × 精锐」的算式和总倍率对不上（历史模式、即时战斗经典战都会遇到）。
                 const tiltMult = typeof s.tiltMult === 'number' ? s.tiltMult : 1;
-                const tiltNote = tiltMult === 1 ? '' : ` × 史实${tiltMult > 1 ? '胜方' : '败方'} ${tiltMult}`;
-                tierEl.textContent = `${genLabel}${eliteLabel} ×${multVal.toFixed(2).replace(/\.?0+$/, '')}`;
-                tierEl.title = `集气倍率：${genLabel}(×${s.isFamous ? '1.25' : '1.0'})${s.eliteTier ? ` × 精锐${s.eliteTier}` : ''}${tiltNote} = ×${multVal.toFixed(2)}（每秒 +${s.ratePerSec.toFixed(1)}%）`;
+                const tierSig = `${genLabel}|${eliteLabel}|${multVal.toFixed(2)}|${tiltMult}|${s.ratePerSec.toFixed(1)}`;
+                if (tierEl.dataset.sig !== tierSig) {
+                    tierEl.dataset.sig = tierSig;
+                    const tiltNote = tiltMult === 1 ? '' : ` × 史实${tiltMult > 1 ? '胜方' : '败方'} ${tiltMult}`;
+                    tierEl.textContent = `${genLabel}${eliteLabel} ×${multVal.toFixed(2).replace(/\.?0+$/, '')}`;
+                    tierEl.title = `集气倍率：${genLabel}(×${s.isFamous ? '1.25' : '1.0'})${s.eliteTier ? ` × 精锐${s.eliteTier}` : ''}${tiltNote} = ×${multVal.toFixed(2)}（每秒 +${s.ratePerSec.toFixed(1)}%）`;
+                }
             }
 
             const statusEl = bar.querySelector('.s13-skill-status') as HTMLSpanElement | null;
             if (statusEl) {
+                let statusText: string;
+                let statusColor: string;
                 if (isManual && s.queuedSkill) {
-                    statusEl.textContent = `钦定：【${CHAR_OF[nextSix]}】${SUB_OF[nextSix]}`;
-                    statusEl.style.color = '#ffd700';
+                    statusText = `钦定：【${CHAR_OF[nextSix]}】${SUB_OF[nextSix]}`;
+                    statusColor = '#ffd700';
                 } else if (oppNew) {
                     // 🔴 [2026-10-27 主人令「不要克制了」] 六计没有克制效果，对方放计后的回应只是武将的放计顺序，不写「拆招 / 破」
-                    statusEl.textContent = `对方【${CHAR_OF[oppNew]}】➔【${CHAR_OF[nextSix]}】`;
-                    statusEl.style.color = '#e8d3a3';
+                    statusText = `对方【${CHAR_OF[oppNew]}】➔【${CHAR_OF[nextSix]}】`;
+                    statusColor = '#e8d3a3';
                 } else {
-                    statusEl.textContent = `首策：【${CHAR_OF[nextSix]}】${SUB_OF[nextSix]}`;
-                    statusEl.style.color = '#e8d3a3';
+                    statusText = `首策：【${CHAR_OF[nextSix]}】${SUB_OF[nextSix]}`;
+                    statusColor = '#e8d3a3';
+                }
+                if (statusEl.dataset.sig !== statusText) {
+                    statusEl.dataset.sig = statusText;
+                    statusEl.textContent = statusText;
+                    statusEl.style.color = statusColor;
                 }
             }
 
             const fillEl = bar.querySelector('.s13-skill-fill') as HTMLDivElement | null;
             if (fillEl) {
                 const pct = Math.max(0, Math.min(100, s.gauge));
-                fillEl.style.width = `${pct.toFixed(1)}%`;
-                fillEl.style.background = isAtt
-                    ? 'linear-gradient(90deg, #9a3412 0%, #ea580c 55%, #fbbf24 100%)'
-                    : 'linear-gradient(90deg, #1e3a8a 0%, #0284c7 55%, #38bdf8 100%)';
-                fillEl.style.boxShadow = pct >= 80
-                    ? (isAtt ? '0 0 9px rgba(251, 191, 36, 0.9)' : '0 0 9px rgba(56, 189, 248, 0.9)')
-                    : 'none';
+                const widthStr = `${pct.toFixed(1)}%`;
+                if (fillEl.dataset.w !== widthStr) {
+                    fillEl.dataset.w = widthStr;
+                    fillEl.style.width = widthStr;
+                }
+                const fillSideSig = `${isAtt ? 'A' : 'D'}|${pct >= 80 ? 1 : 0}`;
+                if (fillEl.dataset.sig !== fillSideSig) {
+                    fillEl.dataset.sig = fillSideSig;
+                    fillEl.style.background = isAtt
+                        ? 'linear-gradient(90deg, #9a3412 0%, #ea580c 55%, #fbbf24 100%)'
+                        : 'linear-gradient(90deg, #1e3a8a 0%, #0284c7 55%, #38bdf8 100%)';
+                    fillEl.style.boxShadow = pct >= 80
+                        ? (isAtt ? '0 0 9px rgba(251, 191, 36, 0.9)' : '0 0 9px rgba(56, 189, 248, 0.9)')
+                        : 'none';
+                }
             }
 
             const pctEl = bar.querySelector('.s13-skill-pct') as HTMLSpanElement | null;
             if (pctEl) {
+                let pctText: string;
+                let pctColor: string;
                 if (s.frenzySec > 0) {
-                    pctEl.textContent = `🔥振威 ${ Math.ceil(s.frenzySec)}s`;
-                    pctEl.style.color = '#fb923c';
+                    pctText = `🔥振威 ${ Math.ceil(s.frenzySec)}s`;
+                    pctColor = '#fb923c';
                 } else if (s.shieldSec > 0) {
-                    pctEl.textContent = `🛡️固防 ${Math.ceil(s.shieldSec)}s`;
-                    pctEl.style.color = '#38bdf8';
+                    pctText = `🛡️固防 ${Math.ceil(s.shieldSec)}s`;
+                    pctColor = '#38bdf8';
                 } else if (s.panicSec > 0) {
-                    pctEl.textContent = `🌀乱阵 ${Math.ceil(s.panicSec)}s`;
-                    pctEl.style.color = '#c084fc';
+                    pctText = `🌀乱阵 ${Math.ceil(s.panicSec)}s`;
+                    pctColor = '#c084fc';
                 } else {
-                    pctEl.textContent = `${Math.floor(s.gauge)}%`;
-                    pctEl.style.color = isAtt ? '#ffd97d' : '#93e2ff';
+                    pctText = `${Math.floor(s.gauge)}%`;
+                    pctColor = isAtt ? '#ffd97d' : '#93e2ff';
+                }
+                const pctSig = `${pctText}|${pctColor}`;
+                if (pctEl.dataset.sig !== pctSig) {
+                    pctEl.dataset.sig = pctSig;
+                    pctEl.textContent = pctText;
+                    pctEl.style.color = pctColor;
                 }
             }
 
@@ -5084,6 +5111,7 @@ export class CombatUI {
                 0 0 40px ${wideGlow},
                 0 10px 20px rgba(0,0,0,0.9);
             animation: skill-cut-in ${durMs}ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            will-change: transform, opacity;
             white-space: nowrap;
         `;
         host.appendChild(cutIn);
