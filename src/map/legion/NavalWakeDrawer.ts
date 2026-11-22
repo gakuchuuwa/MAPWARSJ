@@ -4,6 +4,15 @@ export interface WakeProjection {
     toWorld(point: Point): Point;
     toScreen(point: Point): Point;
 }
+/** 可选发射与渲染参数（缺省保持战略大地图原行为）。 */
+export interface WakeDrawOptions {
+    /** 按屏幕移动距离步进发射（px）：船未走满该距离不发新粒子，避免低速原地叠爆发白 */
+    minStepPx?: number;
+    /** 本次发射粒子的整体透明度系数（如按航速渐变淡出，默认 1） */
+    alphaScale?: number;
+    /** 船头浪花 front 的额外透明度系数（默认 1，调低可使船头破浪更通透） */
+    frontAlphaScale?: number;
+}
 interface Profile {
     AlphaStart: number; AlphaEnd: number; Scale: number;
     Duration1: number; Duration2: number; StartDuration: number; StopDuration: number;
@@ -16,6 +25,7 @@ interface Particle {
     position: Point; direction: number; born: number; duration: number;
     kind: 'back' | 'front'; profile: Profile;
     rot?: number;
+    alphaScale?: number;
 }
 interface FleetWake {
     particles: Particle[]; lastEmission: number; lastSeen: number;
@@ -86,6 +96,7 @@ export class NavalWakeDrawer {
         ships: (Point & { r: number; isAlive: boolean; dir?: number; rot?: number; deg?: number; shipLen?: number })[],
         direction: number, scale: number, tick: number, isMoving: boolean,
         _trail?: Point[], shipLength = 60, unitId = '', projection?: WakeProjection,
+        options?: WakeDrawOptions,
     ): void {
         this.ensureLoaded();
         if (!this.assets || !unitId) return;
@@ -102,9 +113,14 @@ export class NavalWakeDrawer {
         }
         fleet.lastSeen = tick;
         fleet.particles = fleet.particles.filter(p => tick - p.born < p.duration);
+        const minStepPx = options?.minStepPx ?? 0;
+        const baseAlpha = options?.alphaScale ?? 1;
+        const frontAlpha = options?.frontAlphaScale ?? 1;
         // 停船只停止发射，水面上已有的粒子继续完成淡出。
-        if (isMoving && tick - fleet.lastEmission >= this.EMISSION_MS) {
-            fleet.lastEmission = tick;
+        if (!isMoving) {
+            if (minStepPx > 0 && fleet.lastPos.size > 0) fleet.lastPos.clear();
+        } else if (minStepPx > 0 || tick - fleet.lastEmission >= this.EMISSION_MS) {
+            if (minStepPx <= 0) fleet.lastEmission = tick;
             const alive = ships.filter(ship => ship.isAlive);
             const frontRank = Math.max(...alive.map(ship => ship.r));
             for (const ship of alive) {
@@ -113,6 +129,25 @@ export class NavalWakeDrawer {
                 // 船身精确罗盘角（0=北，顺时针）：只用于下面「实际行进方向」的偏差判定
                 const compassDeg = ship.deg !== undefined ? ship.deg : (45 + 22.5 * dir);
                 const rot = ship.rot ?? 0;
+
+                // 实际行进方向（屏幕罗盘角，0=上、顺时针）：上次发射时的位置投影到当前屏幕，与现在的位置比
+                let emitBow = true;
+                const prevWorld = fleet.lastPos.get(shipIdx);
+                if (prevWorld) {
+                    const prev = projection?.toScreen(prevWorld) ?? prevWorld;
+                    const mx = ship.x - prev.x, my = ship.y - prev.y;
+                    const moveDist = Math.hypot(mx, my);
+                    if (minStepPx > 0 && moveDist < minStepPx) continue;
+                    if (moveDist >= this.BOW_ALIGN_MIN_MOVE_PX) {
+                        const travelDeg = Math.atan2(mx, -my) * 180 / Math.PI;
+                        const diff = Math.abs(((travelDeg - compassDeg) % 360 + 540) % 360 - 180);
+                        if (diff > this.BOW_ALIGN_MAX_DEG) emitBow = false;
+                    }
+                } else if (minStepPx > 0) {
+                    fleet.lastPos.set(shipIdx, projection?.toWorld({ x: ship.x, y: ship.y }) ?? { x: ship.x, y: ship.y });
+                    continue;
+                }
+                fleet.lastPos.set(shipIdx, projection?.toWorld({ x: ship.x, y: ship.y }) ?? { x: ship.x, y: ship.y });
 
                 // 🔴 [2026-09-30 主人报「船在行驶的时候，船头浪花和船尾浪花对不齐」] 发射点按**船身的画法**算：
                 //    船身 = 离散 16 向帧（该向罗盘角 45+22.5×dir）绕热点再旋转残差角 rot（LegionPhalanxDrawer.drawNaval）。
@@ -130,22 +165,10 @@ export class NavalWakeDrawer {
                 const axX = axX0 * cosR - axY0 * sinR;   // 与 ctx.rotate(rot) 同向（屏幕坐标 y 向下，顺时针为正）
                 const axY = axX0 * sinR + axY0 * cosR;
 
-                // 实际行进方向（屏幕罗盘角，0=上、顺时针）：上次发射时的位置投影到当前屏幕，与现在的位置比
-                let emitBow = true;
-                const prevWorld = fleet.lastPos.get(shipIdx);
-                if (prevWorld) {
-                    const prev = projection?.toScreen(prevWorld) ?? prevWorld;
-                    const mx = ship.x - prev.x, my = ship.y - prev.y;
-                    if (Math.hypot(mx, my) >= this.BOW_ALIGN_MIN_MOVE_PX) {
-                        const travelDeg = Math.atan2(mx, -my) * 180 / Math.PI;
-                        const diff = Math.abs(((travelDeg - compassDeg) % 360 + 540) % 360 - 180);
-                        if (diff > this.BOW_ALIGN_MAX_DEG) emitBow = false;
-                    }
-                }
-                fleet.lastPos.set(shipIdx, projection?.toWorld({ x: ship.x, y: ship.y }) ?? { x: ship.x, y: ship.y });
-
                 for (const kind of ['back', 'front'] as const) {
                     if (kind === 'front' && !emitBow) continue;
+                    const pAlpha = kind === 'front' ? baseAlpha * frontAlpha : baseAlpha;
+                    if (pAlpha <= 0.01) continue;
                     const profile = this.assets[kind].profiles[ship.r === frontRank ? 'medium' : 'small'];
                     const sign = kind === 'back' ? -1 : 1;
                     const screen = { x: ship.x + axX * sign, y: ship.y + axY * sign };
@@ -159,6 +182,7 @@ export class NavalWakeDrawer {
                         born: tick,
                         duration: 1000 * (profile.Duration1 + Math.random() * (profile.Duration2 - profile.Duration1)),
                         kind, profile,
+                        alphaScale: pAlpha,
                     });
                 }
             }
@@ -171,7 +195,7 @@ export class NavalWakeDrawer {
             const profile = particle.profile;
             const fadeIn = Math.min(1, age / (profile.StartDuration * 1000));
             const fadeOut = Math.min(1, (particle.duration - age) / (profile.StopDuration * 1000));
-            ctx.globalAlpha = opacity * 0.58 * (profile.AlphaStart + (profile.AlphaEnd - profile.AlphaStart) * progress) * fadeIn * fadeOut;
+            ctx.globalAlpha = opacity * 0.58 * (particle.alphaScale ?? 1) * (profile.AlphaStart + (profile.AlphaEnd - profile.AlphaStart) * progress) * fadeIn * fadeOut;
             const asset = this.assets[particle.kind];
             const frame = Math.min(asset.frames - 1, Math.floor(progress * asset.frames));
             const point = projection?.toScreen(particle.position) ?? particle.position;

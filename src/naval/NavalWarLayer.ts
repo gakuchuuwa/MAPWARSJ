@@ -1568,11 +1568,18 @@ export class NavalWarLayer {
         }
         for (const s of order) {
             const p = poses.get(s.id)!;
+            const speedRatio = Math.max(0, Math.min(1, (s.speed - 10) / 36));
+            const wakeMoving = s.state === 'alive' && s.speed > 10 && s.boardingWith === null;
             NavalWakeDrawer.drawNavalWakes(
                 ctx,
                 [{ x: p.x, y: p.y, r: 0, isAlive: s.state === 'alive', dir: p.dir, rot: p.rot, deg: p.deg, shipLen: p.len }],
-                p.dir, mapScale, tick, s.state === 'alive' && s.speed > 6 && s.boardingWith === null,
+                p.dir, mapScale, tick, wakeMoving,
                 undefined, p.len * 1.15, `navalwar-${this.runId}-${s.id}`, projection,
+                {
+                    minStepPx: 3.2,
+                    alphaScale: Math.pow(speedRatio, 0.85),
+                    frontAlphaScale: 0.45,
+                },
             );
         }
         for (const s of order) this.drawBoardingLink(ctx, s, toS, xf.u);

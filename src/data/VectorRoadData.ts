@@ -63171,24 +63171,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "曼丁尼亚-科林斯",
-                type: "road",
-                id: "road_city_mantinea_city_corinth_1794567645409",
-                startConnection: "city_mantinea",
-                endConnection: "city_corinth"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [22.395, 37.617],
-                    [22.67241, 37.78034],
-                    [22.88, 37.906],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "科林斯-雅典",
                 type: "road",
                 id: "road_city_corinth_city_yadian_1794567649871",
@@ -94581,6 +94563,25 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [36.083666, 38.668988],
                     [36.203274, 38.677237],
                     [36.427537, 38.740457],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "科林斯-曼丁尼亚",
+                type: "road",
+                id: "road_city_corinth_city_mantinea_1795309494477",
+                startConnection: "city_corinth",
+                endConnection: "city_mantinea"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [22.88, 37.906],
+                    [22.718333333333334, 37.809666666666665],
+                    [22.556666666666665, 37.71333333333333],
+                    [22.395, 37.617],
                 ]
             }
         },

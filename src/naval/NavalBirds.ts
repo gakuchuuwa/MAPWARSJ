@@ -114,8 +114,10 @@ export function spawnNavalBirds(lat: number, lng: number, seed: string, winter =
     const marginX = 280;
     const marginY = 220;
 
-    for (let f = 0; f < flockN; f++) {
-        const species = pool[Math.floor(hash01(seed, 10 + f) * pool.length) % pool.length];
+    let remaining = pool;
+    for (let f = 0; f < flockN && remaining.length > 0; f++) {
+        const species = remaining[Math.floor(hash01(seed, 10 + f) * remaining.length) % remaining.length];
+        remaining = remaining.filter((sp) => sp !== species);
         const de = animalDeOf(species);
         if (!de.acts.includes('fly')) continue;
         const herdMax = animalHerdSize(species, 1);
