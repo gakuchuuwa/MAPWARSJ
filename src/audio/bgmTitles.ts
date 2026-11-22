@@ -8,17 +8,17 @@ export const BGM_TITLES: Record<string, string> = {
     GERMANIC: 'The Mass(暂停)',
     GREECE: '希腊战鼓 ΜΟΛΩΝ ΛΑΒΕ',
     HEXI: '天地孤影任我行',
-    INDIA: 'Nijamena',
+    // 🔴 [2026-11-22 主人令「怎么还有5个有问题，请移除」] INDIA（Nijamena）已删除
     JAPAN: 'Ona Hei(幕府将军2)',
     JIANGNAN: '英雄的黎明',
     KOREA: '朝鲜 Main Title',
-    LATIN: 'Star Sky',
+    // 🔴 [2026-11-22 主人令「怎么还有5个有问题，请移除」] LATIN（Star Sky）已删除
     LINGNAN: '七剑战歌',
     NORTH: '象王行',
     SLAVIC: 'Hall om mig',
     STEPPE: '草原奋进曲',
     TIBET: '千年的祈祷(姬神)',
-    WESTERN: '伽罗(姬神)',
+    // 🔴 [2026-11-22 主人令「怎么还有5个有问题，请移除」] WESTERN（伽罗 Kyara，S.E.N.S.）已删除
     WEST_ASIA: '出埃及记(暂停)',
     XIANBEI: '草原战曲 Steppe Sky',
     achaemenid_01: '阿契美尼德 主旋律',
@@ -71,7 +71,7 @@ export const BGM_TITLES: Record<string, string> = {
     drakkar_drums: '维京战鼓 Drakkar',
     eagle_warrior: '鹰武士战鼓',
     ezios_family: 'Ezio\'s Family',
-    fallen_army: 'Fallen Army',
+    // 🔴 [2026-11-22 主人令「怎么还有5个有问题，请移除」] fallen_army（Lachrimae No Choir）已删除
     franks_a: '城堡之战 号角 Fanfare',
     furious_march: '维京行军 Furious March',
     gaida_echoes: '保加利亚风笛',
@@ -79,6 +79,8 @@ export const BGM_TITLES: Record<string, string> = {
     goths_a: '条顿堡森林之战',
     goths_b: '战鼓 Horde',
     // gurjaras_b「拉贾斯坦口弦 Morchang」已删除（2026-11-06 主人令：曲中有人说话，不能用）
+    hellenic_epic: '希腊 史诗',
+    hellenic_theme: '希腊 主旋律',
     helmet_to_helmet: 'Helmet To Helmet(暂停)',
     hes_a_pirate: 'He\'s a Pirate(暂停)',
     holy_land_battle: '中东 Holy Land',
@@ -112,8 +114,8 @@ export const BGM_TITLES: Record<string, string> = {
     spartans_a: '斯巴达战乐(无词)',
     spartans_b: '斯巴达战鼓',
     // 🔴 [2026-10-31 主人令] tupi_a（图皮竹笛 Takuapí）已删：曲中有人声，不能作背景音乐
-    turks_a: 'Ceddin Deden 奥斯曼军乐',
-    turks_b: 'Ceddin Deden 土耳其军乐',
+    // 🔴 [2026-11-22 主人令「怎么还有5个有问题，请移除」] turks_a（Ceddin Deden）已删除
+    // 🔴 [2026-11-22 主人令「怎么还有5个有问题，请移除」] turks_b（Ceddin Deden）已删除
     varangians_a: '瓦良格维京乐',
     varangians_b: '维京战鼓 Viðarr',
     victory: 'Victory(暂停)',

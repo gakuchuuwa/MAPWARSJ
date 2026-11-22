@@ -2908,7 +2908,7 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    fallen_army: 0.48,  // -16.6 LUFS · （原 0.603，2026-10-02 主人报音量略大，-2dB → 0.48）
+    // 🔴 [2026-11-22 主人令「怎么还有5个有问题，请移除」] fallen_army（Lachrimae (No Choir)、Audiomachine）已连同 .aud 删除（YouTube 版权主张）
 
 
 
@@ -2964,7 +2964,7 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    INDIA: 0.708,  // -18.0 LUFS · = daming Nijamena（2026-08-04 印度首选）
+    // 🔴 [2026-11-22 主人令「怎么还有5个有问题，请移除」] INDIA（Nijamena、ANURAG KULKARNI）已连同 .aud 删除（YouTube 版权主张）
 
 
 
@@ -2996,7 +2996,7 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    LATIN: 0.631,  // -17.0 LUFS · （2026-08-04 新增 Star Sky）
+    // 🔴 [2026-11-22 主人令「怎么还有5个有问题，请移除」] LATIN（Star Sky、Two Steps From Hell）已连同 .aud 删除（YouTube 版权主张）
 
 
 
@@ -3163,7 +3163,7 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    WESTERN: 0.708,  // -18.0 LUFS
+    // 🔴 [2026-11-22 主人令「怎么还有5个有问题，请移除」] WESTERN（伽罗 Kyara、S.E.N.S.；旧表误标姬神）已连同 .aud 删除（YouTube 版权主张）
 
 
 
@@ -3853,7 +3853,7 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    turks_a: 0.708,  // -18.0 LUFS
+    // 🔴 [2026-11-22 主人令「怎么还有5个有问题，请移除」] turks_a（Ceddin Deden、Mehmet Affan Tarlan）已连同 .aud 删除（YouTube 版权主张）
 
 
 
@@ -3861,7 +3861,7 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
 
 
-    turks_b: 0.724,  // -18.2 LUFS
+    // 🔴 [2026-11-22 主人令「怎么还有5个有问题，请移除」] turks_b（Ceddin Deden、Mehmet Affan Tarlan）已连同 .aud 删除（YouTube 版权主张）
 
 
 
@@ -4642,7 +4642,7 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-    STEPPE: ['STEPPE', 'CENTRAL_ASIA', 'WESTERN'],
+    STEPPE: ['STEPPE', 'CENTRAL_ASIA'],
 
 
 
@@ -4650,7 +4650,7 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-    INDIA: ['INDIA'],
+    INDIA: ['de_MUGHAL', 'de_PURU', 'mughal_b'],  // 🔴 [2026-11-22 主人令「怎么还有5个有问题，请移除」] 原 INDIA 曲删除，改用同池其余三首
 
 
 
@@ -4682,7 +4682,7 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-    LATIN: ['LATIN', 'ezios_family'],
+    LATIN: ['ezios_family'],
 
 
 
@@ -4722,7 +4722,7 @@ export const BASE16_BGM_MAP: Record<Base16Culture, readonly string[]> = {
 
 
 
-    GREEK: ['fallen_army'],
+    GREEK: ['hellenic_theme', 'hellenic_epic'],
 
 
 
@@ -4901,7 +4901,7 @@ const OPENING_BGM_FOLDER = 'age_of_kings';
 
 
 
- *   LATIN=Star Sky(TSFH)、WEST_ASIA=出埃及记、BERBER=征服天堂(Vangelis)、GERMANIC=The Mass(Era)、
+ *   WEST_ASIA=出埃及记、BERBER=征服天堂(Vangelis)、GERMANIC=The Mass(Era)、
 
 
 
@@ -4909,7 +4909,7 @@ const OPENING_BGM_FOLDER = 'age_of_kings';
 
 
 
- *   victory=Victory(TSFH)、rock_house_jail=勇闯夺命岛、fallen_army=Audiomachine、helmet_to_helmet=Brand X、
+ *   victory=Victory(TSFH)、rock_house_jail=勇闯夺命岛、helmet_to_helmet=Brand X、
 
 
 
@@ -4957,7 +4957,7 @@ const SCRIPT_WESTERN_BGM_FOLDERS: readonly string[] = Object.freeze([
 
 
 
-    'LATIN', 'WEST_ASIA', 'BERBER', 'GERMANIC',
+    'WEST_ASIA', 'BERBER', 'GERMANIC',
 
 
 
@@ -4965,7 +4965,7 @@ const SCRIPT_WESTERN_BGM_FOLDERS: readonly string[] = Object.freeze([
 
 
 
-    'victory', 'rock_house_jail', 'fallen_army', 'helmet_to_helmet',
+    'victory', 'rock_house_jail', 'helmet_to_helmet',
 
 
 
