@@ -357,6 +357,7 @@ function resolveFollowTarget(app: GameApp, id: string) {
 const FOLLOW_FLAG_PRIORITY_INTERVAL_MS = 600;
 let lastFollowFlagPriorityKick = 0;
 let lastBgmFactionId: string | null | undefined = undefined;
+let lastBgmHostLegionId: string | null | undefined = undefined;
 
 /**
  * 🔴 [2026-09-27 主人定]「军团只有移动的时候才播放移动音效」。
@@ -807,13 +808,22 @@ export function tickGameAppFrame(app: GameApp, timestamp: number): void {
                 syncFollowedLegionAudioFor(app);
             }
             app.cameraFollowUI.update();
-            // 按玩家所属势力（未入伍则按当前跟随军团所属势力）的 67 文化曲池播放对应文化的背景音乐，杜绝东方军队播放西方曲目
+            // 离开军团不换曲；每次加入新军团（或势力变化）时，按该武将所处势力的 67 文化曲池换播对应文化曲目
             const followedTarget = followedId ? resolveFollowTarget(app, followedId) : null;
+            const hostLegionId = app.playerHero?.getHostLegionId() ?? null;
             const bgmFactionId = app.playerHero?.factionId ?? followedTarget?.getFactionId() ?? null;
-            if (bgmFactionId !== lastBgmFactionId) {
+            const joinedNewLegion = hostLegionId !== null && hostLegionId !== lastBgmHostLegionId;
+            if (joinedNewLegion || bgmFactionId !== lastBgmFactionId || hostLegionId !== lastBgmHostLegionId) {
+                lastBgmHostLegionId = hostLegionId;
                 lastBgmFactionId = bgmFactionId;
                 const pos = app.playerHero?.getPosition() ?? followedTarget?.getPosition() ?? { lat: 0, lng: 0 };
-                app.audioManager.syncPortraitBgm(undefined, pos.lat, pos.lng, resolveFactionCulture66(bgmFactionId));
+                app.audioManager.syncPortraitBgm(
+                    undefined,
+                    pos.lat,
+                    pos.lng,
+                    resolveFactionCulture66(bgmFactionId),
+                    joinedNewLegion,
+                );
             }
             perfMonitor.endTimer('camera');
         }

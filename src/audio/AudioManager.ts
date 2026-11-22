@@ -10933,7 +10933,7 @@ export class AudioManager {
 
 
 
-    public syncPortraitBgm(portraitPath?: string, lat?: number, lng?: number, cultureRegion?: string | null): void {
+    public syncPortraitBgm(portraitPath?: string, lat?: number, lng?: number, cultureRegion?: string | null, forceSwitch = false): void {
 
 
 
@@ -11029,33 +11029,14 @@ export class AudioManager {
 
 
 
-        // 🔴 [2026-10-18 主人定「玩家加入哪个势力就播放哪个势力的曲子，没有加入势力就随机」]
-
-
-
-
-
-
-
-        //   有势力 → 该势力 66 文化曲池（若当前在播曲目不在该池内，立即交叉淡入切至该势力曲子）；
-
-
-
-
-
-
-
-        //   无势力（cultureRegion 为 null）→ currentBgmPool 为空，走全库随机轮播。
-
-
-
-
-
-
-
+        // 🔴 [2026-11-22 主人定] 离开军团不再随机换曲；每次加入新军团时，切到该武将所处势力的文化曲池并换曲：
+        //   · 有势力文化（branch 非空）→ 更新 currentBgmPool 为该文化曲池；若加入新军团（forceSwitch）或当前曲不在池内，立即交叉淡入换曲；
+        //   · 无势力（branch 为空，如离开军团）→ 保留当前曲子与当前文化曲池不打断、不跳全库随机（仅尚未起播时照常开播）。
         const prevPool = this.currentBgmPool;
         const branch = resolveBranch(cultureRegion);
-        this.currentBgmPool = branchPool(branch);
+        if (branch) {
+            this.currentBgmPool = branchPool(branch);
+        }
         if (this.tacticalBgmPool.length > 0) return;
         // 仅曲池真变才清洗牌袋；同池换将保留未抽完的洗牌顺序
         if (!this.sameBgmPool(prevPool, this.currentBgmPool)) {
@@ -11071,20 +11052,11 @@ export class AudioManager {
         // 开局优先播放主题曲（age_of_kings_bgm.aud），播完后由 ended 自动切入当前势力曲池
         if (this.tryPlayOpeningBgm() || this.isOpeningBgmActive()) return;
 
-        // 玩家离开势力（由文化曲池切回无势力全局随机）：立即换一首其他文化的曲子，避免耳朵一直听旧势力的曲子
-        if (prevPool.length > 0 && this.currentBgmPool.length === 0) {
-            let nextFolder = this.nextRotationFolder(this.currentBgmFolder);
-            for (let tries = 0; tries < 24 && prevPool.includes(nextFolder); tries++) {
-                nextFolder = this.nextRotationFolder(this.currentBgmFolder);
-            }
-            this.playBgmFolder(nextFolder);
-            return;
-        }
-
+        // 加入新军团（forceSwitch）或当前曲目不在新势力文化曲池内 → 立即换一首该势力文化的曲子
         if (
+            branch &&
             this.currentBgmPool.length > 0 &&
-            this.currentBgmFolder !== '' &&
-            !this.currentBgmPool.includes(this.currentBgmFolder)
+            (forceSwitch || (this.currentBgmFolder !== '' && !this.currentBgmPool.includes(this.currentBgmFolder)))
         ) {
             this.playBgmFolder(this.nextRotationFolder(this.currentBgmFolder));
             return;

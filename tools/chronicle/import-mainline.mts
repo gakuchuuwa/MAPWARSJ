@@ -13,12 +13,13 @@
 import { CHRONICLE_ROUTE_LEGS as ROUTE_LEGS } from '../../src/data/chronicle/ChronicleRouteLegs.generated';
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { CHRONICLE_SCRIPT } from '../../src/data/chronicle/ChronicleDirectorScript';
-import type { ChronicleMainlineEvent } from '../../src/data/chronicle/ChronicleTypes';
+import type { ChronicleMainlineEvent, ChronicleStrategicAnchor } from '../../src/data/chronicle/ChronicleTypes';
 import type { WeatherKind } from '../../src/world/environment/weatherCatalog';
 import { FACTION_GENERALS } from '../../src/data/FactionGenerals';
 import { BATTLEFIELD_CHARACTERS } from '../../src/data/BattlefieldCharacters';
 import { FACTIONS } from '../../src/data/factions';
 import { CITIES_V2 } from '../../src/data/cities_v2';
+import { CITY_DISPLAY_NAMES } from '../../src/data/cityDisplayNames';
 import { NAVAL_BATTLE_PARAMS } from '../../src/data/NavalBattleParams.generated';
 import { SeaApproachBuilder } from './sea-approach.mts';
 
@@ -74,6 +75,15 @@ const errors: string[] = [];
 const factionName = new Map(FACTIONS.map((f) => [f.id, f.name]));
 const cityIds = new Set(CITIES_V2.map((c) => c.id));
 const cityById = new Map(CITIES_V2.map((c) => [c.id, c]));
+/** 据点名 → 据点：库名与地图显示名两种写法都认（口径同 PlayerQuestSystem.scriptSegmentStarts） */
+const cityByName = new Map<string, (typeof CITIES_V2)[number]>();
+for (const c of CITIES_V2) cityByName.set(c.name, c);
+for (const row of CITY_DISPLAY_NAMES) {
+    const c = cityById.get(row.cityId);
+    if (!c) continue;
+    cityByName.set(row.dbName, c);
+    cityByName.set(row.displayName, c);
+}
 /** 段表 from 与编排表不一致 → 只报警、不覆盖（路的规则 §三：事件写死的出发据点优先） */
 const haversineKm = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {
     const to = (d: number) => (d * Math.PI) / 180;
@@ -264,6 +274,38 @@ for (const s of orderedScript) {
         if (!seaApproach) errors.push(`${s.eventId} ${ev.title} 无法生成纯水海战进场折线`);
         ev.battle.routeFinalLeg = { mode: 'sea', hops, ...(seaApproach ? { seaApproach } : {}) };
     }
+    // 🔴 [2026-11-22 主人「长行军每一屏走到某个据点再播」] 战略播报逐屏挂点（全库字段 `战略锚点`）
+    //    写法：分号分隔、与战略播报一屏一项，可写 `开拔`（出发据点）、`战场`（本场战场，末项）、
+    //    `等距`（按折线里程均分，运行时补坐标）或史载途经据点名；未填＝按时间连念（现行口径）
+    const anchorRaw = typeof e['战略锚点'] === 'string' ? e['战略锚点'].trim() : '';
+    if (anchorRaw) {
+        const tokens = anchorRaw.split(/[;；]/).map((t) => t.trim()).filter(Boolean);
+        const resolved: ChronicleStrategicAnchor[] = [];
+        for (const t of tokens) {
+            if (t === '开拔') {
+                const c = ev.battle?.chronicleFrom ? cityById.get(ev.battle.chronicleFrom) : undefined;
+                if (!c) { errors.push(`${s.eventId} 战略锚点「开拔」查不到出发据点`); continue; }
+                resolved.push({ kind: 'depart', name: c.name, lat: c.lat, lng: c.lng });
+            } else if (t === '战场') {
+                const b = ev.battle;
+                if (!b) { errors.push(`${s.eventId} 战略锚点写了「战场」但本场没有战斗数据`); continue; }
+                resolved.push({ kind: 'field', lat: b.targetLat, lng: b.targetLng });
+            } else if (t === '等距') {
+                resolved.push({ kind: 'even' });
+            } else {
+                const c = cityByName.get(t);
+                if (!c) { errors.push(`${s.eventId} 战略锚点据点「${t}」不在库`); continue; }
+                resolved.push({ kind: 'city', name: c.name, lat: c.lat, lng: c.lng });
+            }
+        }
+        if (resolved.length !== ev.strategic.length) {
+            errors.push(`${s.eventId} 战略锚点 ${resolved.length} 个 ≠ 战略播报 ${ev.strategic.length} 屏`);
+        } else if (resolved[resolved.length - 1].kind !== 'field') {
+            errors.push(`${s.eventId} 战略锚点末项必须是「战场」（本场背景在战场念完才开战）`);
+        } else {
+            ev.strategicAnchors = resolved;
+        }
+    }
     out.push(ev);
 }
 // 🔴 2026-11-16 主人令：编年史必须严格按历史先后，不许倒叙——年份倒退一律算导入错误
@@ -335,6 +377,11 @@ const snapshot = {
             年份: ev.year,
             季节: SEASON_NAME[ev.season] ?? raw?.['季节'] ?? '',
             战略播报: [...ev.strategic],
+            ...(ev.strategicAnchors?.length
+                ? {
+                    战略锚点: ev.strategicAnchors.map((a) => (a.kind === 'city' ? (a.name ?? '?') : a.kind === 'depart' ? '开拔' : a.kind === 'field' ? '战场' : '等距')),
+                }
+                : {}),
             // 战术正文取全库原文；收官播报只在顶栏，不塞进末场战术（避免审读稿与全库「战术」字段表象差）
             战术播报: raw?.['战术播报'] ?? ev.tactical[0] ?? '',
         };

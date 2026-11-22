@@ -125,7 +125,29 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "ldiya_keluoyisi",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "波斯波利斯",
+                "lat": 29.93,
+                "lng": 52.89
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "city",
+                "name": "阿尔贝拉",
+                "lat": 36.19,
+                "lng": 44.01
+            },
+            {
+                "kind": "field",
+                "lat": 39.846,
+                "lng": 35.333
+            }
+        ]
     },
     {
         "id": "evt_0006",
@@ -210,7 +232,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "ldiya_keluoyisi",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "哈图沙",
+                "lat": 40.02,
+                "lng": 34.61
+            },
+            {
+                "kind": "field",
+                "lat": 38.48,
+                "lng": 28.03
+            }
+        ]
     },
     {
         "id": "evt_0008",
@@ -726,7 +761,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "sijitai_tomyris",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "巴比伦",
+                "lat": 32.5425,
+                "lng": 44.4211
+            },
+            {
+                "kind": "city",
+                "name": "哈马丹",
+                "lat": 34.8,
+                "lng": 48.51
+            },
+            {
+                "kind": "city",
+                "name": "坎加瓦尔",
+                "lat": 34.5,
+                "lng": 47.96
+            },
+            {
+                "kind": "field",
+                "lat": 40.28,
+                "lng": 69.62
+            }
+        ]
     },
     {
         "id": "evt_0025",
@@ -866,7 +926,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "feilisidin_gaza_shouling",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "苏萨",
+                "lat": 32.1906,
+                "lng": 48.2578
+            },
+            {
+                "kind": "city",
+                "name": "巴比伦",
+                "lat": 32.5425,
+                "lng": 44.4211
+            },
+            {
+                "kind": "field",
+                "lat": 31.502,
+                "lng": 34.467
+            }
+        ]
     },
     {
         "id": "evt_0026",
@@ -1074,7 +1153,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe2_nidintu_bel",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "哈马丹",
+                "lat": 34.8,
+                "lng": 48.51
+            },
+            {
+                "kind": "field",
+                "lat": 32.542,
+                "lng": 44.421
+            }
+        ]
     },
     {
         "id": "evt_0032",
@@ -1455,7 +1547,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gen_miltiades",
             "enemyTroops": 10500,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "阿达纳",
+                "lat": 37,
+                "lng": 35.3213
+            },
+            {
+                "kind": "field",
+                "lat": 38.12,
+                "lng": 23.97
+            }
+        ]
     },
     {
         "id": "evt_0081",
@@ -4092,7 +4197,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe2_theagenes",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "德鲁斯塔尔",
+                "lat": 44.12,
+                "lng": 27.26
+            },
+            {
+                "kind": "field",
+                "lat": 38.495,
+                "lng": 22.842
+            }
+        ]
     },
     {
         "id": "evt_0223",
@@ -4505,7 +4623,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "daliushi_iii",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "哈利卡纳苏斯",
+                "lat": 37.03,
+                "lng": 27.43
+            },
+            {
+                "kind": "field",
+                "lat": 36.7525,
+                "lng": 36.1923
+            }
+        ]
     },
     {
         "id": "evt_0227",
@@ -4750,7 +4881,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "daliushi_iii",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "加沙",
+                "lat": 31.5017,
+                "lng": 34.4668
+            },
+            {
+                "kind": "field",
+                "lat": 36.56,
+                "lng": 43.444
+            }
+        ]
     },
     {
         "id": "evt_0231",
@@ -4831,7 +4975,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 5000,
             "weatherKind": "SNOW",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "尼尼微",
+                "lat": 36.36,
+                "lng": 43.15
+            },
+            {
+                "kind": "field",
+                "lat": 30.7083,
+                "lng": 51.5986
+            }
+        ]
     },
     {
         "id": "evt_0232",
@@ -5038,7 +5195,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "sijitai_satraces",
             "enemyTroops": 6000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "波斯波利斯",
+                "lat": 29.93,
+                "lng": 52.89
+            },
+            {
+                "kind": "city",
+                "name": "里海门",
+                "lat": 35.25,
+                "lng": 52.34
+            },
+            {
+                "kind": "city",
+                "name": "雷伊",
+                "lat": 35.6,
+                "lng": 51.44
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 40.2833,
+                "lng": 69.6167
+            }
+        ]
     },
     {
         "id": "evt_0233",
@@ -5275,7 +5460,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "weatherKind": "SEA_STORM",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "索格狄亚那岩",
+                "lat": 38.21,
+                "lng": 67.02
+            },
+            {
+                "kind": "field",
+                "lat": 32.9158,
+                "lng": 73.7129
+            }
+        ]
     },
     {
         "id": "evt_0236",
@@ -5528,7 +5726,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 10000,
             "weatherKind": "SNOW",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "马里斯",
+                "lat": 30.198,
+                "lng": 71.468
+            },
+            {
+                "kind": "city",
+                "name": "帕塔拉",
+                "lat": 25.39,
+                "lng": 68.36
+            },
+            {
+                "kind": "city",
+                "name": "乌奇",
+                "lat": 29.24,
+                "lng": 71.05
+            },
+            {
+                "kind": "city",
+                "name": "阿罗尔",
+                "lat": 27.68,
+                "lng": 68.9
+            },
+            {
+                "kind": "field",
+                "lat": 33.487,
+                "lng": 48.356
+            }
+        ]
     },
     {
         "id": "evt_0242",
@@ -5726,7 +5955,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tuolemi_tuolemi",
             "enemyTroops": 22000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "大马士革",
+                "lat": 33.5131,
+                "lng": 36.3094
+            },
+            {
+                "kind": "field",
+                "lat": 31.502,
+                "lng": 34.467
+            }
+        ]
     },
     {
         "id": "evt_0256",
@@ -7751,7 +7993,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "zhao_zhaocong",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长安",
+                "lat": 34.27,
+                "lng": 108.93
+            },
+            {
+                "kind": "field",
+                "lat": 36.61,
+                "lng": 114.49
+            }
+        ]
     },
     {
         "id": "evt_0342",
@@ -8069,7 +8324,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe3_13",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长安",
+                "lat": 34.27,
+                "lng": 108.93
+            },
+            {
+                "kind": "field",
+                "lat": 33.88,
+                "lng": 115.77
+            }
+        ]
     },
     {
         "id": "evt_0345",
@@ -8192,7 +8460,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe3_13",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长安",
+                "lat": 34.27,
+                "lng": 108.93
+            },
+            {
+                "kind": "field",
+                "lat": 33.65,
+                "lng": 116.97
+            }
+        ]
     },
     {
         "id": "evt_0346",
@@ -8472,7 +8753,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "qi_wangjian",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "襄平",
+                "lat": 41.27,
+                "lng": 123.17
+            },
+            {
+                "kind": "field",
+                "lat": 36.88,
+                "lng": 118.43
+            }
+        ]
     },
     {
         "id": "evt_0352",
@@ -8646,7 +8940,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_touman",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "肤施",
+                "lat": 36.59,
+                "lng": 109.48
+            },
+            {
+                "kind": "field",
+                "lat": 41.195,
+                "lng": 107.166
+            }
+        ]
     },
     {
         "id": "evt_0359",
@@ -8723,7 +9030,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiou_qushuai",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "始安",
+                "lat": 25.27,
+                "lng": 110.29
+            },
+            {
+                "kind": "field",
+                "lat": 23.12,
+                "lng": 113.26
+            }
+        ]
     },
     {
         "id": "evt_0365",
@@ -9926,7 +10246,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongnu_gen_42",
             "enemyTroops": 18000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长安",
+                "lat": 34.27,
+                "lng": 108.93
+            },
+            {
+                "kind": "field",
+                "lat": 40.44,
+                "lng": 113.75
+            }
+        ]
     },
     {
         "id": "evt_0386",
@@ -10239,7 +10572,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yan_luwan_gen_50",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长安",
+                "lat": 34.27,
+                "lng": 108.93
+            },
+            {
+                "kind": "field",
+                "lat": 40.28,
+                "lng": 116.06
+            }
+        ]
     },
     {
         "id": "evt_0392",
@@ -10322,7 +10668,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "sailiugu_antiaoke",
             "enemyTroops": 13100,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "罗马",
+                "lat": 41.9,
+                "lng": 12.49
+            },
+            {
+                "kind": "city",
+                "name": "布林迪西",
+                "lat": 40.63,
+                "lng": 17.94
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "city",
+                "name": "阿波罗尼亚",
+                "lat": 40.72,
+                "lng": 19.47
+            },
+            {
+                "kind": "field",
+                "lat": 38.482,
+                "lng": 22.501
+            }
+        ]
     },
     {
         "id": "evt_0393",
@@ -10586,7 +10963,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "seleisi_shouling",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "戈尔迪乌姆",
+                "lat": 39.65,
+                "lng": 31.98
+            },
+            {
+                "kind": "field",
+                "lat": 40.88,
+                "lng": 26.63
+            }
+        ]
     },
     {
         "id": "evt_0402",
@@ -10664,7 +11054,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "arevaci_shouling",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "塔拉科",
+                "lat": 41.12,
+                "lng": 1.25
+            },
+            {
+                "kind": "field",
+                "lat": 39.96,
+                "lng": -4.83
+            }
+        ]
     },
     {
         "id": "evt_0403",
@@ -10879,7 +11282,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "maqidun_gen_61",
             "enemyTroops": 8000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "迪拉基乌姆",
+                "lat": 41.32,
+                "lng": 19.46
+            },
+            {
+                "kind": "field",
+                "lat": 39.67,
+                "lng": 22.43
+            }
+        ]
     },
     {
         "id": "evt_0413",
@@ -11070,7 +11486,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "luoma_gongheguo_gen_64",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "佩拉",
+                "lat": 40.76,
+                "lng": 22.5192
+            },
+            {
+                "kind": "field",
+                "lat": 40.365,
+                "lng": 22.58
+            }
+        ]
     },
     {
         "id": "evt_0431",
@@ -11148,7 +11577,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "luoma_gongheguo_gen_65",
             "enemyTroops": 25000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "努曼提亚",
+                "lat": 41.81,
+                "lng": -2.43
+            },
+            {
+                "kind": "field",
+                "lat": 41.81,
+                "lng": -2.43
+            }
+        ]
     },
     {
         "id": "evt_0432",
@@ -11442,7 +11884,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "sailiugu_gen_71",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "尼萨",
+                "lat": 37.9,
+                "lng": 58.2
+            },
+            {
+                "kind": "city",
+                "name": "达姆甘",
+                "lat": 36.17,
+                "lng": 54.35
+            },
+            {
+                "kind": "field",
+                "lat": 34.8,
+                "lng": 48.51
+            }
+        ]
     },
     {
         "id": "evt_0437",
@@ -11525,7 +11986,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_vetilius",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "里斯本",
+                "lat": 38.72,
+                "lng": -9.13
+            },
+            {
+                "kind": "city",
+                "name": "埃武拉",
+                "lat": 38.57,
+                "lng": -7.91
+            },
+            {
+                "kind": "field",
+                "lat": 36.65,
+                "lng": -5.15
+            }
+        ]
     },
     {
         "id": "evt_0438",
@@ -11714,7 +12194,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "sailiugu_shouling",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "哈马丹",
+                "lat": 34.8,
+                "lng": 48.51
+            },
+            {
+                "kind": "field",
+                "lat": 32.542,
+                "lng": 44.421
+            }
+        ]
     },
     {
         "id": "evt_0444",
@@ -11886,7 +12379,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongnu_shouling",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "居庸关",
+                "lat": 40.28,
+                "lng": 116.06
+            },
+            {
+                "kind": "city",
+                "name": "宣化",
+                "lat": 40.609,
+                "lng": 115.052
+            },
+            {
+                "kind": "city",
+                "name": "集宁",
+                "lat": 41.03,
+                "lng": 113.1
+            },
+            {
+                "kind": "field",
+                "lat": 47.699,
+                "lng": 102.632
+            }
+        ]
     },
     {
         "id": "evt_0457",
@@ -11953,7 +12471,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongnu_shouling",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "青岭牙帐",
+                "lat": 47.698601,
+                "lng": 102.631531
+            },
+            {
+                "kind": "field",
+                "lat": 39.998,
+                "lng": 112.42
+            }
+        ]
     },
     {
         "id": "evt_0458",
@@ -12116,7 +12647,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yudan_taizi",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "头曼城",
+                "lat": 41.302589,
+                "lng": 108.50647
+            },
+            {
+                "kind": "field",
+                "lat": 47.137,
+                "lng": 103.035
+            }
+        ]
     },
     {
         "id": "evt_0461",
@@ -12325,7 +12869,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongnu_shouling",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "狄道",
+                "lat": 35.37,
+                "lng": 103.86
+            },
+            {
+                "kind": "field",
+                "lat": 38.78,
+                "lng": 101.08
+            }
+        ]
     },
     {
         "id": "evt_0465",
@@ -12437,7 +12994,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongnu_yizhixie",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "白狼山",
+                "lat": 41.4,
+                "lng": 119.64
+            },
+            {
+                "kind": "field",
+                "lat": 41.4,
+                "lng": 119.64
+            }
+        ]
     },
     {
         "id": "evt_0467",
@@ -12520,7 +13090,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "weatherKind": "SANDSTORM",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "盛乐",
+                "lat": 40.38,
+                "lng": 111.82
+            },
+            {
+                "kind": "field",
+                "lat": 47.699,
+                "lng": 102.632
+            }
+        ]
     },
     {
         "id": "evt_0468",
@@ -12593,7 +13176,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongnu_shouling",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "灵仙",
+                "lat": 39.842285,
+                "lng": 114.408875
+            },
+            {
+                "kind": "field",
+                "lat": 48.5,
+                "lng": 109
+            }
+        ]
     },
     {
         "id": "evt_0476",
@@ -12674,7 +13270,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "桂阳",
+                "lat": 25.78,
+                "lng": 113
+            },
+            {
+                "kind": "field",
+                "lat": 23.12,
+                "lng": 113.26
+            }
+        ]
     },
     {
         "id": "evt_0477",
@@ -12854,7 +13463,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "shanshan_shouling",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "敦煌",
+                "lat": 40.14,
+                "lng": 94.66
+            },
+            {
+                "kind": "field",
+                "lat": 40.516,
+                "lng": 89.92
+            }
+        ]
     },
     {
         "id": "evt_0480",
@@ -12921,7 +13543,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe3_31",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "襄平",
+                "lat": 41.27,
+                "lng": 123.17
+            },
+            {
+                "kind": "city",
+                "name": "乌骨城",
+                "lat": 40.7685,
+                "lng": 123.9395
+            },
+            {
+                "kind": "field",
+                "lat": 39.02,
+                "lng": 125.76
+            }
+        ]
     },
     {
         "id": "evt_0484",
@@ -13108,7 +13749,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "dayuan_wugua",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "敦煌",
+                "lat": 40.14,
+                "lng": 94.66
+            },
+            {
+                "kind": "city",
+                "name": "玉门关",
+                "lat": 40.35,
+                "lng": 93.86
+            },
+            {
+                "kind": "field",
+                "lat": 40.53,
+                "lng": 72.79
+            }
+        ]
     },
     {
         "id": "evt_0487",
@@ -13320,7 +13980,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe3_38",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "贵山城",
+                "lat": 41.290174,
+                "lng": 71.666565
+            },
+            {
+                "kind": "city",
+                "name": "盘橐",
+                "lat": 39.485,
+                "lng": 76.0007
+            },
+            {
+                "kind": "field",
+                "lat": 42.8,
+                "lng": 93.5
+            }
+        ]
     },
     {
         "id": "evt_0491",
@@ -13384,7 +14063,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe3_38",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "遮虏障",
+                "lat": 41.8942,
+                "lng": 101.044
+            },
+            {
+                "kind": "field",
+                "lat": 45.2,
+                "lng": 100.8
+            }
+        ]
     },
     {
         "id": "evt_0493",
@@ -13487,7 +14179,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe3_38",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "临戎",
+                "lat": 40.3,
+                "lng": 107
+            },
+            {
+                "kind": "field",
+                "lat": 47.92,
+                "lng": 106.84
+            }
+        ]
     },
     {
         "id": "evt_0500",
@@ -13658,7 +14363,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongnu_shouling_2",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "赤谷城",
+                "lat": 42.153304,
+                "lng": 77.585449
+            },
+            {
+                "kind": "city",
+                "name": "固尔札",
+                "lat": 43.901854,
+                "lng": 81.315308
+            },
+            {
+                "kind": "field",
+                "lat": 46.8,
+                "lng": 91.8
+            }
+        ]
     },
     {
         "id": "evt_0524",
@@ -13840,7 +14564,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "shache_gen_89",
             "enemyTroops": 15000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "卡克里克",
+                "lat": 38.987176,
+                "lng": 88.948059
+            },
+            {
+                "kind": "field",
+                "lat": 38.41,
+                "lng": 77.24
+            }
+        ]
     },
     {
         "id": "evt_0530",
@@ -13949,7 +14686,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe3_43",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长安",
+                "lat": 34.27,
+                "lng": 108.93
+            },
+            {
+                "kind": "field",
+                "lat": 36.062,
+                "lng": 103.766
+            }
+        ]
     },
     {
         "id": "evt_0538",
@@ -14029,7 +14779,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_crassus",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "巴格达",
+                "lat": 33.33,
+                "lng": 44.37
+            },
+            {
+                "kind": "city",
+                "name": "辛加拉",
+                "lat": 36.32,
+                "lng": 41.86
+            },
+            {
+                "kind": "city",
+                "name": "尼西比斯",
+                "lat": 37.07,
+                "lng": 41.22
+            },
+            {
+                "kind": "field",
+                "lat": 37.15,
+                "lng": 38.782
+            }
+        ]
     },
     {
         "id": "evt_0543",
@@ -14143,7 +14918,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "pompeians_gen_90",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "热那亚",
+                "lat": 44.4,
+                "lng": 8.94
+            },
+            {
+                "kind": "city",
+                "name": "马西利亚",
+                "lat": 43.3,
+                "lng": 5.37
+            },
+            {
+                "kind": "field",
+                "lat": 41.618,
+                "lng": 0.62
+            }
+        ]
     },
     {
         "id": "evt_0544",
@@ -14301,7 +15095,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "伊莱尔达",
+                "lat": 41.62,
+                "lng": 0.62
+            },
+            {
+                "kind": "city",
+                "name": "马西利亚",
+                "lat": 43.3,
+                "lng": 5.37
+            },
+            {
+                "kind": "field",
+                "lat": 41.324,
+                "lng": 19.456
+            }
+        ]
     },
     {
         "id": "evt_0545",
@@ -14499,7 +15312,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tuolemi_gen_92",
             "enemyTroops": 21000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "佩利纳",
+                "lat": 39.57,
+                "lng": 21.93
+            },
+            {
+                "kind": "field",
+                "lat": 31.198,
+                "lng": 29.892
+            }
+        ]
     },
     {
         "id": "evt_0547",
@@ -14619,7 +15445,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_cb_bendou_d_1",
             "enemyTroops": 17500,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "亚历山大",
+                "lat": 31.1975,
+                "lng": 29.8925
+            },
+            {
+                "kind": "field",
+                "lat": 40.65,
+                "lng": 35.83
+            }
+        ]
     },
     {
         "id": "evt_0548",
@@ -14744,7 +15583,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "pompeians_gen_96",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "阿马西亚",
+                "lat": 40.65,
+                "lng": 35.83
+            },
+            {
+                "kind": "city",
+                "name": "罗马",
+                "lat": 41.9,
+                "lng": 12.49
+            },
+            {
+                "kind": "city",
+                "name": "利利拜乌姆",
+                "lat": 37.8,
+                "lng": 12.43
+            },
+            {
+                "kind": "field",
+                "lat": 35.624,
+                "lng": 11.046
+            }
+        ]
     },
     {
         "id": "evt_0549",
@@ -14840,7 +15704,29 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "pompeians_gen_98",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "杰姆",
+                "lat": 35.296,
+                "lng": 10.706
+            },
+            {
+                "kind": "city",
+                "name": "塔拉科",
+                "lat": 41.12,
+                "lng": 1.25
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 37.35,
+                "lng": -5.22
+            }
+        ]
     },
     {
         "id": "evt_0550",
@@ -15078,7 +15964,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "liberators_gen_103",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "维罗纳",
+                "lat": 45.43,
+                "lng": 10.99
+            },
+            {
+                "kind": "field",
+                "lat": 41.013,
+                "lng": 24.284
+            }
+        ]
     },
     {
         "id": "evt_0553",
@@ -15212,7 +16111,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "luoma_gongheguo_gen_108",
             "enemyTroops": 14000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "巴格达",
+                "lat": 33.33,
+                "lng": 44.37
+            },
+            {
+                "kind": "field",
+                "lat": 36.2,
+                "lng": 36.16
+            }
+        ]
     },
     {
         "id": "evt_0555",
@@ -15278,7 +16190,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "luoma_gongheguo_gen_6",
             "enemyTroops": 12000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "安提俄基亚",
+                "lat": 36.2,
+                "lng": 36.16
+            },
+            {
+                "kind": "field",
+                "lat": 37.319,
+                "lng": 34.789
+            }
+        ]
     },
     {
         "id": "evt_0556",
@@ -15486,7 +16411,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "antonians_gen_5",
             "enemyTroops": 24000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "哈马丹",
+                "lat": 34.8,
+                "lng": 48.51
+            },
+            {
+                "kind": "field",
+                "lat": 36.4,
+                "lng": 46.23
+            }
+        ]
     },
     {
         "id": "evt_0560",
@@ -15586,7 +16524,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xijue_ganyanshou",
             "enemyTroops": 13000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "轮台",
+                "lat": 41.77,
+                "lng": 84.25
+            },
+            {
+                "kind": "city",
+                "name": "赤谷城",
+                "lat": 42.153304,
+                "lng": 77.585449
+            },
+            {
+                "kind": "field",
+                "lat": 42.886,
+                "lng": 71.348
+            }
+        ]
     },
     {
         "id": "evt_0565",
@@ -15679,7 +16636,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     ]
                 }
             }
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "布林迪西",
+                "lat": 40.63,
+                "lng": 17.94
+            },
+            {
+                "kind": "city",
+                "name": "科孚",
+                "lat": 39.62,
+                "lng": 19.92
+            },
+            {
+                "kind": "field",
+                "lat": 38.945,
+                "lng": 20.62
+            }
+        ]
     },
     {
         "id": "evt_0566",
@@ -15809,7 +16785,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "antonians_gen_5",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "安布拉基亚",
+                "lat": 39.16,
+                "lng": 20.98
+            },
+            {
+                "kind": "city",
+                "name": "罗得城",
+                "lat": 36.44,
+                "lng": 28.22
+            },
+            {
+                "kind": "field",
+                "lat": 31.198,
+                "lng": 29.892
+            }
+        ]
     },
     {
         "id": "evt_0567",
@@ -15965,7 +16960,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "aquitani_shouling",
             "enemyTroops": 14000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "纳博讷",
+                "lat": 43.18,
+                "lng": 3
+            },
+            {
+                "kind": "field",
+                "lat": 44.83,
+                "lng": -0.57
+            }
+        ]
     },
     {
         "id": "evt_0576",
@@ -16421,7 +17429,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     ]
                 }
             }
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "维特拉",
+                "lat": 51.65,
+                "lng": 6.45
+            },
+            {
+                "kind": "field",
+                "lat": 53.52,
+                "lng": 6.85
+            }
+        ]
     },
     {
         "id": "evt_0584",
@@ -16828,7 +17849,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yili_bato",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "格拉代茨",
+                "lat": 45.81,
+                "lng": 15.97
+            },
+            {
+                "kind": "field",
+                "lat": 43.692,
+                "lng": 16.483
+            }
+        ]
     },
     {
         "id": "evt_0600",
@@ -17034,7 +18068,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "dixiang_shouling",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "莒城",
+                "lat": 35.578,
+                "lng": 118.832
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 35.578,
+                "lng": 118.832
+            }
+        ]
     },
     {
         "id": "evt_0613",
@@ -17814,7 +18873,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yan_pengchong_gen_147",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "洛阳",
+                "lat": 34.62,
+                "lng": 112.45
+            },
+            {
+                "kind": "field",
+                "lat": 39.95,
+                "lng": 117.4
+            }
+        ]
     },
     {
         "id": "evt_0624",
@@ -18551,7 +19623,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "luoyue_zhengce",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "海门",
+                "lat": 21.663,
+                "lng": 109.207
+            },
+            {
+                "kind": "field",
+                "lat": 21.03,
+                "lng": 105.85
+            }
+        ]
     },
     {
         "id": "evt_0641",
@@ -18637,7 +19722,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "wuhuan_shouling",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "洛阳",
+                "lat": 34.62,
+                "lng": 112.45
+            },
+            {
+                "kind": "city",
+                "name": "晋阳",
+                "lat": 37.87,
+                "lng": 112.55
+            },
+            {
+                "kind": "city",
+                "name": "铜鞮",
+                "lat": 36.7741,
+                "lng": 112.6675
+            },
+            {
+                "kind": "field",
+                "lat": 40.43,
+                "lng": 113.88
+            }
+        ]
     },
     {
         "id": "evt_0643",
@@ -18842,7 +19952,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "huyan_peicen",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "九原",
+                "lat": 40.591029,
+                "lng": 110.044556
+            },
+            {
+                "kind": "field",
+                "lat": 42.35,
+                "lng": 107.8
+            }
+        ]
     },
     {
         "id": "evt_0646",
@@ -18983,7 +20106,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "weatherKind": "HEATWAVE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "洛阳",
+                "lat": 34.62,
+                "lng": 112.45
+            },
+            {
+                "kind": "field",
+                "lat": 29.117,
+                "lng": 110.467
+            }
+        ]
     },
     {
         "id": "evt_0655",
@@ -19056,7 +20192,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "armenia_arsacid_gen_166",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "埃尔祖鲁姆",
+                "lat": 39.9,
+                "lng": 41.27
+            },
+            {
+                "kind": "city",
+                "name": "阿尼",
+                "lat": 40.507,
+                "lng": 43.572
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 40.18,
+                "lng": 44.51
+            }
+        ]
     },
     {
         "id": "evt_0657",
@@ -19279,7 +20440,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_huyan_wang",
             "enemyTroops": 12000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "嘉峪关",
+                "lat": 39.7822,
+                "lng": 98.3414
+            },
+            {
+                "kind": "city",
+                "name": "晋昌",
+                "lat": 40.5346,
+                "lng": 95.820007
+            },
+            {
+                "kind": "city",
+                "name": "常乐",
+                "lat": 40.25,
+                "lng": 96.35
+            },
+            {
+                "kind": "field",
+                "lat": 43.6,
+                "lng": 93
+            }
+        ]
     },
     {
         "id": "evt_0674",
@@ -19366,7 +20552,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "weatherKind": "GALE",
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "巴里坤",
+                "lat": 43.6,
+                "lng": 93
+            },
+            {
+                "kind": "field",
+                "lat": 40.516,
+                "lng": 89.92
+            }
+        ]
     },
     {
         "id": "evt_0675",
@@ -19444,7 +20643,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongnu_shouling_3",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "扜泥城",
+                "lat": 40.5158,
+                "lng": 89.92
+            },
+            {
+                "kind": "city",
+                "name": "精绝",
+                "lat": 37.06,
+                "lng": 82.69
+            },
+            {
+                "kind": "field",
+                "lat": 37.1,
+                "lng": 79.92
+            }
+        ]
     },
     {
         "id": "evt_0678",
@@ -19583,7 +20801,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 7000,
             "weatherKind": "SNOW",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "嘉峪关",
+                "lat": 39.7822,
+                "lng": 98.3414
+            },
+            {
+                "kind": "field",
+                "lat": 42.79,
+                "lng": 88.65
+            }
+        ]
     },
     {
         "id": "evt_0681",
@@ -19944,7 +21175,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe3_64",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "光禄城",
+                "lat": 41.9,
+                "lng": 108.2
+            },
+            {
+                "kind": "field",
+                "lat": 44.974,
+                "lng": 99.113
+            }
+        ]
     },
     {
         "id": "evt_0693",
@@ -20059,7 +21303,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe3_64",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "遮虏障",
+                "lat": 41.8942,
+                "lng": 101.044
+            },
+            {
+                "kind": "city",
+                "name": "巴里坤",
+                "lat": 43.6,
+                "lng": 93
+            },
+            {
+                "kind": "field",
+                "lat": 47.64,
+                "lng": 88.29
+            }
+        ]
     },
     {
         "id": "evt_0694",
@@ -20119,7 +21382,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongnu_gen_177",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "遮虏障",
+                "lat": 41.8942,
+                "lng": 101.044
+            },
+            {
+                "kind": "field",
+                "lat": 44.12,
+                "lng": 93.15
+            }
+        ]
     },
     {
         "id": "evt_0696",
@@ -20190,7 +21466,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongnu_gen_180",
             "enemyTroops": 8000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "九原",
+                "lat": 40.591029,
+                "lng": 110.044556
+            },
+            {
+                "kind": "field",
+                "lat": 44.52,
+                "lng": 101.45
+            }
+        ]
     },
     {
         "id": "evt_0697",
@@ -20423,7 +21712,41 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "daqiya_gen_185",
             "enemyTroops": 19400,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "罗马",
+                "lat": 41.9,
+                "lng": 12.49
+            },
+            {
+                "kind": "city",
+                "name": "贝尔格莱德",
+                "lat": 44.78,
+                "lng": 20.45
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "city",
+                "name": "德罗贝塔",
+                "lat": 44.62,
+                "lng": 22.67
+            },
+            {
+                "kind": "city",
+                "name": "维米纳基乌姆",
+                "lat": 44.73,
+                "lng": 21.22
+            },
+            {
+                "kind": "field",
+                "lat": 45.622,
+                "lng": 23.309
+            }
+        ]
     },
     {
         "id": "evt_0715",
@@ -20503,7 +21826,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "armenia_arsacid_gen_186",
             "enemyTroops": 15000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "胡内多阿拉",
+                "lat": 45.749,
+                "lng": 22.888
+            },
+            {
+                "kind": "city",
+                "name": "安提俄基亚",
+                "lat": 36.2,
+                "lng": 36.16
+            },
+            {
+                "kind": "city",
+                "name": "埃尔津詹",
+                "lat": 39.75,
+                "lng": 39.49
+            },
+            {
+                "kind": "field",
+                "lat": 39.95,
+                "lng": 41.12
+            }
+        ]
     },
     {
         "id": "evt_0717",
@@ -20613,7 +21961,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "ansxi_gen_188",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "埃尔祖鲁姆",
+                "lat": 39.9,
+                "lng": 41.27
+            },
+            {
+                "kind": "field",
+                "lat": 33.33,
+                "lng": 44.37
+            }
+        ]
     },
     {
         "id": "evt_0719",
@@ -20756,7 +22117,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yumen_suoban",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "务涂城",
+                "lat": 43.988866,
+                "lng": 89.579773
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 42.825,
+                "lng": 93.515
+            }
+        ]
     },
     {
         "id": "evt_0726",
@@ -20869,7 +22246,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongnu_gen_192",
             "enemyTroops": 10500,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "敦煌",
+                "lat": 40.14,
+                "lng": 94.66
+            },
+            {
+                "kind": "field",
+                "lat": 41.72,
+                "lng": 82.93
+            }
+        ]
     },
     {
         "id": "evt_0727",
@@ -20947,7 +22337,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "chagatai_gen_190",
             "enemyTroops": 6000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "伊逻卢",
+                "lat": 41.72,
+                "lng": 82.93
+            },
+            {
+                "kind": "field",
+                "lat": 43.989,
+                "lng": 89.58
+            }
+        ]
     },
     {
         "id": "evt_0728",
@@ -21099,7 +22502,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_cb_yanqi_1",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "巴里坤",
+                "lat": 43.6,
+                "lng": 93
+            },
+            {
+                "kind": "field",
+                "lat": 42.06,
+                "lng": 86.56
+            }
+        ]
     },
     {
         "id": "evt_0739",
@@ -21172,7 +22588,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "zhong_qiang_gen_196",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "允吾",
+                "lat": 36.301845,
+                "lng": 102.897949
+            },
+            {
+                "kind": "field",
+                "lat": 35.37,
+                "lng": 103.86
+            }
+        ]
     },
     {
         "id": "evt_0744",
@@ -21333,7 +22762,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongnu_gen_199",
             "enemyTroops": 7500,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "恶阳岭",
+                "lat": 39.91,
+                "lng": 111.65
+            },
+            {
+                "kind": "field",
+                "lat": 39.75,
+                "lng": 111.15
+            }
+        ]
     },
     {
         "id": "evt_0747",
@@ -22141,7 +23583,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xianbei_gen_208",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长泽",
+                "lat": 39.1,
+                "lng": 107.98
+            },
+            {
+                "kind": "field",
+                "lat": 41.65,
+                "lng": 113.85
+            }
+        ]
     },
     {
         "id": "evt_0785",
@@ -22426,7 +23881,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "han_d_shouling",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "弹汗山",
+                "lat": 41.08,
+                "lng": 114.02
+            },
+            {
+                "kind": "field",
+                "lat": 38.25,
+                "lng": 106.32
+            }
+        ]
     },
     {
         "id": "evt_0789",
@@ -24139,7 +25607,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "wuhuan_tadun",
             "enemyTroops": 8000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长子",
+                "lat": 36.148974,
+                "lng": 113.008118
+            },
+            {
+                "kind": "field",
+                "lat": 41.15,
+                "lng": 119.72
+            }
+        ]
     },
     {
         "id": "evt_0818",
@@ -25131,7 +26612,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "sou_gaodingyuan",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "成都",
+                "lat": 30.57,
+                "lng": 104.07
+            },
+            {
+                "kind": "field",
+                "lat": 24.88,
+                "lng": 102.83
+            }
+        ]
     },
     {
         "id": "evt_0840",
@@ -26057,7 +27551,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "weatherKind": "MONSOON_SQUALL",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "洛阳",
+                "lat": 34.62,
+                "lng": 112.45
+            },
+            {
+                "kind": "field",
+                "lat": 41.27,
+                "lng": 123.17
+            }
+        ]
     },
     {
         "id": "evt_0854",
@@ -26142,7 +27649,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "hatra_gen_293",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "巴格达",
+                "lat": 33.33,
+                "lng": 44.37
+            },
+            {
+                "kind": "city",
+                "name": "萨迈拉",
+                "lat": 34.206,
+                "lng": 43.88
+            },
+            {
+                "kind": "city",
+                "name": "亚述城",
+                "lat": 35.46,
+                "lng": 43.26
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 35.589,
+                "lng": 42.718
+            }
+        ]
     },
     {
         "id": "evt_0855",
@@ -26225,7 +27760,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "weatherKind": "HEATWAVE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "洛阳",
+                "lat": 34.62,
+                "lng": 112.45
+            },
+            {
+                "kind": "city",
+                "name": "宛城",
+                "lat": 32.955682,
+                "lng": 112.516479
+            },
+            {
+                "kind": "city",
+                "name": "新野",
+                "lat": 32.52,
+                "lng": 112.36
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 32.05,
+                "lng": 112.14
+            }
+        ]
     },
     {
         "id": "evt_0856",
@@ -26365,7 +27928,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "aba_shapuer",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "安提俄基亚",
+                "lat": 36.2,
+                "lng": 36.16
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "city",
+                "name": "埃德萨",
+                "lat": 37.15,
+                "lng": 38.7825
+            },
+            {
+                "kind": "field",
+                "lat": 36.85,
+                "lng": 40.07
+            }
+        ]
     },
     {
         "id": "evt_0858",
@@ -26422,7 +28010,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe3_76",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "兴势山",
+                "lat": 33.352,
+                "lng": 107.582
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 33.36,
+                "lng": 107.58
+            }
+        ]
     },
     {
         "id": "evt_0859",
@@ -26499,7 +28106,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gaogouli_gen_284",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "襄平",
+                "lat": 41.27,
+                "lng": 123.17
+            },
+            {
+                "kind": "field",
+                "lat": 41.268,
+                "lng": 125.362
+            }
+        ]
     },
     {
         "id": "evt_0860",
@@ -26652,7 +28272,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 10000,
             "weatherKind": "GALE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长安",
+                "lat": 34.27,
+                "lng": 108.93
+            },
+            {
+                "kind": "field",
+                "lat": 35.58,
+                "lng": 103.21
+            }
+        ]
     },
     {
         "id": "evt_0863",
@@ -26779,7 +28412,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "weatherKind": "HEATWAVE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "雷萨伊纳",
+                "lat": 36.85,
+                "lng": 40.07
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 37.15,
+                "lng": 38.782
+            }
+        ]
     },
     {
         "id": "evt_0876",
@@ -27098,7 +28750,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "goths_migration_shouling",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "维罗纳",
+                "lat": 45.43,
+                "lng": 10.99
+            },
+            {
+                "kind": "field",
+                "lat": 43.321,
+                "lng": 21.896
+            }
+        ]
     },
     {
         "id": "evt_0884",
@@ -27186,7 +28851,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "dongjin_gen_308",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "姑臧",
+                "lat": 37.93,
+                "lng": 102.64
+            },
+            {
+                "kind": "city",
+                "name": "祖厉",
+                "lat": 36.56,
+                "lng": 104.68
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 36.52,
+                "lng": 105.85
+            }
+        ]
     },
     {
         "id": "evt_0885",
@@ -27285,7 +28975,44 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "juthungi_shouling",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "尼什",
+                "lat": 43.32,
+                "lng": 21.9
+            },
+            {
+                "kind": "city",
+                "name": "贝尔格莱德",
+                "lat": 44.78,
+                "lng": 20.45
+            },
+            {
+                "kind": "city",
+                "name": "克鲁舍瓦茨",
+                "lat": 43.58,
+                "lng": 21.33
+            },
+            {
+                "kind": "city",
+                "name": "萨拉热窝",
+                "lat": 43.85,
+                "lng": 18.41
+            },
+            {
+                "kind": "city",
+                "name": "埃莫纳",
+                "lat": 46.05,
+                "lng": 14.5
+            },
+            {
+                "kind": "field",
+                "lat": 45.185,
+                "lng": 9.158
+            }
+        ]
     },
     {
         "id": "evt_0886",
@@ -27491,7 +29218,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "weatherKind": "HEATWAVE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "米兰",
+                "lat": 45.46,
+                "lng": 9.19
+            },
+            {
+                "kind": "city",
+                "name": "西尔米乌姆",
+                "lat": 44.97,
+                "lng": 19.61
+            },
+            {
+                "kind": "city",
+                "name": "奥西耶克",
+                "lat": 45.56,
+                "lng": 18.7
+            },
+            {
+                "kind": "field",
+                "lat": 34.732,
+                "lng": 36.713
+            }
+        ]
     },
     {
         "id": "evt_0888",
@@ -27612,7 +29364,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "paermila_gen_302",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "埃梅萨",
+                "lat": 34.73,
+                "lng": 36.71
+            },
+            {
+                "kind": "field",
+                "lat": 31.198,
+                "lng": 29.892
+            }
+        ]
     },
     {
         "id": "evt_0889",
@@ -27767,7 +29532,29 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_cb_gallic_empire_1",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "亚历山大",
+                "lat": 31.1975,
+                "lng": 29.8925
+            },
+            {
+                "kind": "city",
+                "name": "罗马",
+                "lat": 41.9,
+                "lng": 12.49
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 48.957,
+                "lng": 4.363
+            }
+        ]
     },
     {
         "id": "evt_0890",
@@ -27882,7 +29669,44 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xianbei_gen_307",
             "enemyTroops": 15000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长安",
+                "lat": 34.27,
+                "lng": 108.93
+            },
+            {
+                "kind": "city",
+                "name": "天水",
+                "lat": 34.58,
+                "lng": 105.73
+            },
+            {
+                "kind": "city",
+                "name": "岐山",
+                "lat": 34.506539,
+                "lng": 107.487488
+            },
+            {
+                "kind": "city",
+                "name": "汧源",
+                "lat": 34.89,
+                "lng": 106.86
+            },
+            {
+                "kind": "city",
+                "name": "陇城",
+                "lat": 35.03,
+                "lng": 105.91
+            },
+            {
+                "kind": "field",
+                "lat": 36.302,
+                "lng": 102.898
+            }
+        ]
     },
     {
         "id": "evt_0891",
@@ -27976,7 +29800,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "lugii_gen_305",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "里昂",
+                "lat": 45.76,
+                "lng": 4.83
+            },
+            {
+                "kind": "city",
+                "name": "第戎",
+                "lat": 47.32,
+                "lng": 5.04
+            },
+            {
+                "kind": "city",
+                "name": "埃里库尔",
+                "lat": 47.58,
+                "lng": 6.76
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 49.75,
+                "lng": 6.64
+            }
+        ]
     },
     {
         "id": "evt_0892",
@@ -28218,7 +30073,44 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xianbei_gen_307",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "洛阳",
+                "lat": 34.62,
+                "lng": 112.45
+            },
+            {
+                "kind": "city",
+                "name": "潼关",
+                "lat": 34.54,
+                "lng": 110.29
+            },
+            {
+                "kind": "city",
+                "name": "渑池",
+                "lat": 34.76,
+                "lng": 111.76
+            },
+            {
+                "kind": "city",
+                "name": "函谷关",
+                "lat": 34.615131,
+                "lng": 110.915222
+            },
+            {
+                "kind": "city",
+                "name": "渭南",
+                "lat": 34.5,
+                "lng": 109.51
+            },
+            {
+                "kind": "field",
+                "lat": 37.93,
+                "lng": 102.64
+            }
+        ]
     },
     {
         "id": "evt_0894",
@@ -28412,7 +30304,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "成都",
+                "lat": 30.57,
+                "lng": 104.07
+            },
+            {
+                "kind": "city",
+                "name": "白帝城",
+                "lat": 31.043,
+                "lng": 109.57
+            },
+            {
+                "kind": "field",
+                "lat": 32.04,
+                "lng": 118.78
+            }
+        ]
     },
     {
         "id": "evt_0907",
@@ -30192,7 +32103,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "weatherKind": "GALE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "邢台",
+                "lat": 37.07,
+                "lng": 114.5
+            },
+            {
+                "kind": "field",
+                "lat": 34.58,
+                "lng": 105.73
+            }
+        ]
     },
     {
         "id": "evt_0948",
@@ -30629,7 +32553,29 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_cb_sashan_2",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "尼西比斯",
+                "lat": 37.07,
+                "lng": 41.22
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 37.07,
+                "lng": 41.22
+            }
+        ]
     },
     {
         "id": "evt_0967",
@@ -30690,7 +32636,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "weatherKind": "GALE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "北京",
+                "lat": 39.9,
+                "lng": 116.41
+            },
+            {
+                "kind": "city",
+                "name": "保定",
+                "lat": 38.87,
+                "lng": 115.48
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 38.35,
+                "lng": 115.18
+            }
+        ]
     },
     {
         "id": "evt_0970",
@@ -30867,7 +32838,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 5300,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "尼西比斯",
+                "lat": 37.07,
+                "lng": 41.22
+            },
+            {
+                "kind": "city",
+                "name": "马尔丁",
+                "lat": 37.31,
+                "lng": 40.74
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 37.914,
+                "lng": 40.23
+            }
+        ]
     },
     {
         "id": "evt_0975",
@@ -31108,7 +33104,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长安",
+                "lat": 34.27,
+                "lng": 108.93
+            },
+            {
+                "kind": "city",
+                "name": "潼关",
+                "lat": 34.54,
+                "lng": 110.29
+            },
+            {
+                "kind": "city",
+                "name": "渭南",
+                "lat": 34.5,
+                "lng": 109.51
+            },
+            {
+                "kind": "field",
+                "lat": 34.88,
+                "lng": 110.32
+            }
+        ]
     },
     {
         "id": "evt_0984",
@@ -31401,7 +33422,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "qianliang_gen_357",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长安",
+                "lat": 34.27,
+                "lng": 108.93
+            },
+            {
+                "kind": "field",
+                "lat": 37.93,
+                "lng": 102.64
+            }
+        ]
     },
     {
         "id": "evt_0992",
@@ -31453,7 +33487,29 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "goths_migration_gen_21",
             "enemyTroops": 12000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "君士坦丁堡",
+                "lat": 41.01,
+                "lng": 28.97
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 44.01,
+                "lng": 28.61
+            }
+        ]
     },
     {
         "id": "evt_0993",
@@ -31629,7 +33685,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "dongjin_gen_359",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "洛阳",
+                "lat": 34.62,
+                "lng": 112.45
+            },
+            {
+                "kind": "city",
+                "name": "广成关",
+                "lat": 34.139089,
+                "lng": 112.887268
+            },
+            {
+                "kind": "city",
+                "name": "宛城",
+                "lat": 32.955682,
+                "lng": 112.516479
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 32.01,
+                "lng": 112.12
+            }
+        ]
     },
     {
         "id": "evt_0995",
@@ -31707,7 +33791,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 10000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "埃迪尔内",
+                "lat": 41.6781,
+                "lng": 26.5591
+            },
+            {
+                "kind": "city",
+                "name": "普罗夫迪夫",
+                "lat": 42.14,
+                "lng": 24.74
+            },
+            {
+                "kind": "city",
+                "name": "安菲波利斯",
+                "lat": 40.82,
+                "lng": 23.85
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 40.64,
+                "lng": 22.944
+            }
+        ]
     },
     {
         "id": "evt_0998",
@@ -31801,7 +33916,41 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe3_88",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "广陵",
+                "lat": 32.393,
+                "lng": 119.42
+            },
+            {
+                "kind": "city",
+                "name": "三阿",
+                "lat": 33.05,
+                "lng": 119.17
+            },
+            {
+                "kind": "city",
+                "name": "盱眙",
+                "lat": 33.011,
+                "lng": 118.497
+            },
+            {
+                "kind": "city",
+                "name": "钟离",
+                "lat": 32.92,
+                "lng": 117.38
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 32.59,
+                "lng": 116.8
+            }
+        ]
     },
     {
         "id": "evt_0999",
@@ -33222,7 +35371,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "sunen_jun_gen_369",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "临淄",
+                "lat": 36.88,
+                "lng": 118.43
+            },
+            {
+                "kind": "field",
+                "lat": 29.46,
+                "lng": 116.12
+            }
+        ]
     },
     {
         "id": "evt_1028",
@@ -33417,7 +35579,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "qiaoshu_gen_372",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "江陵",
+                "lat": 30.35,
+                "lng": 112.18
+            },
+            {
+                "kind": "field",
+                "lat": 30.57,
+                "lng": 104.07
+            }
+        ]
     },
     {
         "id": "evt_1031",
@@ -34154,7 +36329,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yujiulu_yujiulv",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "大同",
+                "lat": 40.08,
+                "lng": 113.3
+            },
+            {
+                "kind": "city",
+                "name": "归化城",
+                "lat": 40.84,
+                "lng": 111.68
+            },
+            {
+                "kind": "field",
+                "lat": 47.137,
+                "lng": 103.035
+            }
+        ]
     },
     {
         "id": "evt_1046",
@@ -34248,7 +36442,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "liusong_gen_381",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "安阳",
+                "lat": 36.1,
+                "lng": 114.39
+            },
+            {
+                "kind": "field",
+                "lat": 34.62,
+                "lng": 112.45
+            }
+        ]
     },
     {
         "id": "evt_1047",
@@ -34447,7 +36654,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "beiyan_gen_384",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "大同",
+                "lat": 40.08,
+                "lng": 113.3
+            },
+            {
+                "kind": "field",
+                "lat": 41.57,
+                "lng": 120.45
+            }
+        ]
     },
     {
         "id": "evt_1055",
@@ -34582,7 +36802,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "juqu_d_gen_385",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "大同",
+                "lat": 40.08,
+                "lng": 113.3
+            },
+            {
+                "kind": "field",
+                "lat": 37.93,
+                "lng": 102.64
+            }
+        ]
     },
     {
         "id": "evt_1058",
@@ -34736,7 +36969,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "baizanting_gen_392",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "塞格德",
+                "lat": 46.25,
+                "lng": 20.15
+            },
+            {
+                "kind": "city",
+                "name": "贝尔格莱德",
+                "lat": 44.78,
+                "lng": 20.45
+            },
+            {
+                "kind": "city",
+                "name": "克鲁舍瓦茨",
+                "lat": 43.58,
+                "lng": 21.33
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 43.32,
+                "lng": 21.9
+            }
+        ]
     },
     {
         "id": "evt_1062",
@@ -34804,7 +37065,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tuoba_gen_389",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "金锁关",
+                "lat": 35.19,
+                "lng": 109.11
+            },
+            {
+                "kind": "city",
+                "name": "金锁关",
+                "lat": 35.19,
+                "lng": 109.11
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 35.53,
+                "lng": 109.18
+            }
+        ]
     },
     {
         "id": "evt_1064",
@@ -34868,7 +37154,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe3_92",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "尼什",
+                "lat": 43.32,
+                "lng": 21.9
+            },
+            {
+                "kind": "city",
+                "name": "巴巴维达",
+                "lat": 43.993056,
+                "lng": 22.886667
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 43.52,
+                "lng": 24.63
+            }
+        ]
     },
     {
         "id": "evt_1065",
@@ -34937,7 +37251,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "salian_franks_gen_393",
             "enemyTroops": 6000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "里昂",
+                "lat": 45.76,
+                "lng": 4.83
+            },
+            {
+                "kind": "field",
+                "lat": 50.36,
+                "lng": 3.32
+            }
+        ]
     },
     {
         "id": "evt_1066",
@@ -35047,7 +37374,41 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "rouran_gen_390",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "大同",
+                "lat": 40.08,
+                "lng": 113.3
+            },
+            {
+                "kind": "city",
+                "name": "盛乐",
+                "lat": 40.38,
+                "lng": 111.82
+            },
+            {
+                "kind": "city",
+                "name": "武川镇",
+                "lat": 41.2661,
+                "lng": 111.1322
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "city",
+                "name": "归化城",
+                "lat": 40.84,
+                "lng": 111.68
+            },
+            {
+                "kind": "field",
+                "lat": 43.588,
+                "lng": 104.661
+            }
+        ]
     },
     {
         "id": "evt_1067",
@@ -35279,7 +37640,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "liusong_gen_391",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "涿邪山",
+                "lat": 43.58829,
+                "lng": 104.661255
+            },
+            {
+                "kind": "city",
+                "name": "大同",
+                "lat": 40.08,
+                "lng": 113.3
+            },
+            {
+                "kind": "field",
+                "lat": 32.24,
+                "lng": 118.92
+            }
+        ]
     },
     {
         "id": "evt_1070",
@@ -35343,7 +37723,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongren_atila",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "里尔",
+                "lat": 50.63,
+                "lng": 3.06
+            },
+            {
+                "kind": "city",
+                "name": "亚眠",
+                "lat": 49.89,
+                "lng": 2.3
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 49,
+                "lng": 4.3
+            }
+        ]
     },
     {
         "id": "evt_1071",
@@ -35445,7 +37853,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "luoma_diguo_shouling_2",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "塞格德",
+                "lat": 46.25,
+                "lng": 20.15
+            },
+            {
+                "kind": "field",
+                "lat": 45.77,
+                "lng": 13.37
+            }
+        ]
     },
     {
         "id": "evt_1073",
@@ -35611,7 +38032,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xigete_diaoduolike_ii",
             "enemyTroops": 12500,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "拉文纳",
+                "lat": 44.41,
+                "lng": 12.2
+            },
+            {
+                "kind": "field",
+                "lat": 43.94,
+                "lng": 4.8
+            }
+        ]
     },
     {
         "id": "evt_1079",
@@ -35920,7 +38354,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "sashan_beilusi",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "悉万斤",
+                "lat": 36.66,
+                "lng": 65.75
+            },
+            {
+                "kind": "city",
+                "name": "木鹿",
+                "lat": 37.61641,
+                "lng": 62.234802
+            },
+            {
+                "kind": "field",
+                "lat": 34.34,
+                "lng": 62.19
+            }
+        ]
     },
     {
         "id": "evt_1104",
@@ -36078,7 +38531,29 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "nan_liang_gen_402",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "洛阳",
+                "lat": 34.62,
+                "lng": 112.45
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "city",
+                "name": "悬瓠",
+                "lat": 33.01,
+                "lng": 114.36
+            },
+            {
+                "kind": "field",
+                "lat": 31.83,
+                "lng": 114.01
+            }
+        ]
     },
     {
         "id": "evt_1125",
@@ -37530,7 +40005,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "rouran_anagui",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "金微山",
+                "lat": 47.64,
+                "lng": 88.29
+            },
+            {
+                "kind": "city",
+                "name": "于都斤山",
+                "lat": 47.602542,
+                "lng": 101.230774
+            },
+            {
+                "kind": "city",
+                "name": "特尔浑",
+                "lat": 48.089107,
+                "lng": 99.538879
+            },
+            {
+                "kind": "field",
+                "lat": 41.15,
+                "lng": 114.7
+            }
+        ]
     },
     {
         "id": "evt_1176",
@@ -37654,7 +40154,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "nan_liang_gen_418",
             "enemyTroops": 12000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长安",
+                "lat": 34.27,
+                "lng": 108.93
+            },
+            {
+                "kind": "field",
+                "lat": 30.57,
+                "lng": 104.07
+            }
+        ]
     },
     {
         "id": "evt_1177",
@@ -37950,7 +40463,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yada_gen_421",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "尼沙布尔",
+                "lat": 36.2133,
+                "lng": 58.7958
+            },
+            {
+                "kind": "city",
+                "name": "木鹿",
+                "lat": 37.61641,
+                "lng": 62.234802
+            },
+            {
+                "kind": "field",
+                "lat": 39.767,
+                "lng": 64.433
+            }
+        ]
     },
     {
         "id": "evt_1187",
@@ -38016,7 +40548,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yuwen_yuwenxian",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "安阳",
+                "lat": 36.1,
+                "lng": 114.39
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 34.62,
+                "lng": 112.45
+            }
+        ]
     },
     {
         "id": "evt_1193",
@@ -39188,7 +41736,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tujue_gen_432",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长安",
+                "lat": 34.27,
+                "lng": 108.93
+            },
+            {
+                "kind": "city",
+                "name": "安定",
+                "lat": 35.327451,
+                "lng": 107.358398
+            },
+            {
+                "kind": "field",
+                "lat": 37.998,
+                "lng": 106.295
+            }
+        ]
     },
     {
         "id": "evt_1223",
@@ -39552,7 +42119,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gaogouli_shouling",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "范阳",
+                "lat": 39.48,
+                "lng": 115.98
+            },
+            {
+                "kind": "field",
+                "lat": 41.27,
+                "lng": 123.17
+            }
+        ]
     },
     {
         "id": "evt_1236",
@@ -39772,7 +42352,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yangxuangan_jun_gen_436",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "襄平",
+                "lat": 41.27,
+                "lng": 123.17
+            },
+            {
+                "kind": "city",
+                "name": "徒河",
+                "lat": 41.12,
+                "lng": 121.14
+            },
+            {
+                "kind": "field",
+                "lat": 34.62,
+                "lng": 112.45
+            }
+        ]
     },
     {
         "id": "evt_1240",
@@ -40779,7 +43378,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "kang_liangshidou",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长安",
+                "lat": 34.27,
+                "lng": 108.93
+            },
+            {
+                "kind": "field",
+                "lat": 38.02,
+                "lng": 109.15
+            }
+        ]
     },
     {
         "id": "evt_1258",
@@ -41027,7 +43639,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xihai_d_fuyun",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "恶阳岭",
+                "lat": 39.91,
+                "lng": 111.65
+            },
+            {
+                "kind": "city",
+                "name": "盛乐",
+                "lat": 40.38,
+                "lng": 111.82
+            },
+            {
+                "kind": "field",
+                "lat": 36.76,
+                "lng": 99.74
+            }
+        ]
     },
     {
         "id": "evt_1267",
@@ -41209,7 +43840,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_quzhisheng",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长安",
+                "lat": 34.27,
+                "lng": 108.93
+            },
+            {
+                "kind": "city",
+                "name": "姑臧",
+                "lat": 37.93,
+                "lng": 102.64
+            },
+            {
+                "kind": "city",
+                "name": "赤乌堡",
+                "lat": 37.477,
+                "lng": 102.8815
+            },
+            {
+                "kind": "field",
+                "lat": 42.85,
+                "lng": 89.53
+            }
+        ]
     },
     {
         "id": "evt_1273",
@@ -41350,7 +44006,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gaogouli_yangwanchun",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "襄平",
+                "lat": 41.27,
+                "lng": 123.17
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 40.8,
+                "lng": 122.75
+            }
+        ]
     },
     {
         "id": "evt_1276",
@@ -41444,7 +44116,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xueyantuo_gen_448",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "盛乐",
+                "lat": 40.38,
+                "lng": 111.82
+            },
+            {
+                "kind": "field",
+                "lat": 47.6,
+                "lng": 101.23
+            }
+        ]
     },
     {
         "id": "evt_1280",
@@ -41582,7 +44267,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tujue_gen_450",
             "enemyTroops": 8000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "盛乐",
+                "lat": 40.38,
+                "lng": 111.82
+            },
+            {
+                "kind": "city",
+                "name": "归化城",
+                "lat": 40.84,
+                "lng": 111.68
+            },
+            {
+                "kind": "city",
+                "name": "青岭牙帐",
+                "lat": 47.698601,
+                "lng": 102.631531
+            },
+            {
+                "kind": "field",
+                "lat": 47.64,
+                "lng": 88.29
+            }
+        ]
     },
     {
         "id": "evt_1288",
@@ -41656,7 +44366,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 10000,
             "weatherKind": "SNOW",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "务涂城",
+                "lat": 43.988866,
+                "lng": 89.579773
+            },
+            {
+                "kind": "field",
+                "lat": 43.92,
+                "lng": 81.32
+            }
+        ]
     },
     {
         "id": "evt_1291",
@@ -41750,7 +44473,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "baiji_jiebo",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "文登",
+                "lat": 37.2,
+                "lng": 122.05
+            },
+            {
+                "kind": "city",
+                "name": "德物岛",
+                "lat": 37.05,
+                "lng": 126.1
+            },
+            {
+                "kind": "city",
+                "name": "开城",
+                "lat": 37.97,
+                "lng": 126.55
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 36.28,
+                "lng": 126.91
+            }
+        ]
     },
     {
         "id": "evt_1293",
@@ -41841,7 +44595,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "huihu_gen_451",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "务涂城",
+                "lat": 43.988866,
+                "lng": 89.579773
+            },
+            {
+                "kind": "city",
+                "name": "处月",
+                "lat": 44.2,
+                "lng": 87.95
+            },
+            {
+                "kind": "field",
+                "lat": 43.1,
+                "lng": 89.2
+            }
+        ]
     },
     {
         "id": "evt_1294",
@@ -41922,7 +44695,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     ]
                 }
             }
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "泗沘",
+                "lat": 36.255354,
+                "lng": 126.949768
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 35.96,
+                "lng": 126.42
+            }
+        ]
     },
     {
         "id": "evt_1296",
@@ -41978,7 +44767,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gar_lunqinling",
             "enemyTroops": 8000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "于阗",
+                "lat": 37.1,
+                "lng": 79.92
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 37.11,
+                "lng": 79.92
+            }
+        ]
     },
     {
         "id": "evt_1298",
@@ -42085,7 +44890,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gaogouli_gen_454",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "朝阳",
+                "lat": 41.57,
+                "lng": 120.45
+            },
+            {
+                "kind": "city",
+                "name": "徒河",
+                "lat": 41.12,
+                "lng": 121.14
+            },
+            {
+                "kind": "field",
+                "lat": 41.89,
+                "lng": 123.94
+            }
+        ]
     },
     {
         "id": "evt_1299",
@@ -42243,7 +45067,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gar_lunqinling",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "乐都",
+                "lat": 36.49,
+                "lng": 102.37
+            },
+            {
+                "kind": "field",
+                "lat": 36.38,
+                "lng": 99.6
+            }
+        ]
     },
     {
         "id": "evt_1303",
@@ -42315,7 +45152,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xinluo_gen_456",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "襄平",
+                "lat": 41.27,
+                "lng": 123.17
+            },
+            {
+                "kind": "field",
+                "lat": 38.9,
+                "lng": 125.95
+            }
+        ]
     },
     {
         "id": "evt_1306",
@@ -42521,7 +45371,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "大非川",
+                "lat": 36.1379,
+                "lng": 100.7611
+            },
+            {
+                "kind": "field",
+                "lat": 36.68,
+                "lng": 100.85
+            }
+        ]
     },
     {
         "id": "evt_1311",
@@ -42796,7 +45659,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "weatherKind": "BLIZZARD",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "伊逻卢",
+                "lat": 41.72,
+                "lng": 82.93
+            },
+            {
+                "kind": "city",
+                "name": "固尔札",
+                "lat": 43.901854,
+                "lng": 81.315308
+            },
+            {
+                "kind": "field",
+                "lat": 42.45,
+                "lng": 77.8
+            }
+        ]
     },
     {
         "id": "evt_1326",
@@ -42906,7 +45788,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 15000,
             "weatherKind": "FREEZE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长安",
+                "lat": 34.27,
+                "lng": 108.93
+            },
+            {
+                "kind": "field",
+                "lat": 38.08,
+                "lng": 106.28
+            }
+        ]
     },
     {
         "id": "evt_1327",
@@ -42969,7 +45864,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "weatherKind": "SNOW",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "姑臧",
+                "lat": 37.93,
+                "lng": 102.64
+            },
+            {
+                "kind": "field",
+                "lat": 36.95,
+                "lng": 100.2
+            }
+        ]
     },
     {
         "id": "evt_1330",
@@ -43025,7 +45933,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "qidan_tang_gen_465",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "肥如",
+                "lat": 39.89,
+                "lng": 118.89
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 39.88,
+                "lng": 118.78
+            }
+        ]
     },
     {
         "id": "evt_1331",
@@ -43132,7 +46056,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tubo_gen_466",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "姑臧",
+                "lat": 37.93,
+                "lng": 102.64
+            },
+            {
+                "kind": "field",
+                "lat": 37.55,
+                "lng": 102.85
+            }
+        ]
     },
     {
         "id": "evt_1337",
@@ -43218,7 +46155,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 15000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "木鹿",
+                "lat": 37.61641,
+                "lng": 62.234802
+            },
+            {
+                "kind": "city",
+                "name": "蓝氏城",
+                "lat": 36.71248,
+                "lng": 67.08252
+            },
+            {
+                "kind": "field",
+                "lat": 37.224,
+                "lng": 67.278
+            }
+        ]
     },
     {
         "id": "evt_1339",
@@ -43270,7 +46226,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "weatherKind": "SANDSTORM",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "赛音山达",
+                "lat": 44.887,
+                "lng": 110.1407
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 37.52,
+                "lng": 105.72
+            }
+        ]
     },
     {
         "id": "evt_1342",
@@ -43341,7 +46313,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bukhara_sogd_gen_475",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "木鹿",
+                "lat": 37.61641,
+                "lng": 62.234802
+            },
+            {
+                "kind": "city",
+                "name": "阿母城",
+                "lat": 39.0833,
+                "lng": 63.5786
+            },
+            {
+                "kind": "field",
+                "lat": 39.775,
+                "lng": 64.416
+            }
+        ]
     },
     {
         "id": "evt_1343",
@@ -43420,7 +46411,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "shuman_guo_shouling",
             "enemyTroops": 12000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "布哈拉",
+                "lat": 39.7667,
+                "lng": 64.4333
+            },
+            {
+                "kind": "field",
+                "lat": 38.53,
+                "lng": 68.78
+            }
+        ]
     },
     {
         "id": "evt_1347",
@@ -43476,7 +46480,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tujue_gen_476",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "务涂城",
+                "lat": 43.988866,
+                "lng": 89.579773
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 44,
+                "lng": 89.2
+            }
+        ]
     },
     {
         "id": "evt_1348",
@@ -43670,7 +46690,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "fergana_aleda_gen_479",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "伊逻卢",
+                "lat": 41.72,
+                "lng": 82.93
+            },
+            {
+                "kind": "field",
+                "lat": 40.52,
+                "lng": 70.94
+            }
+        ]
     },
     {
         "id": "evt_1352",
@@ -43755,7 +46788,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tubo_shouling",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "乐都",
+                "lat": 36.49,
+                "lng": 102.37
+            },
+            {
+                "kind": "field",
+                "lat": 35.58,
+                "lng": 100.75
+            }
+        ]
     },
     {
         "id": "evt_1358",
@@ -43845,7 +46891,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "weatherKind": "HEATWAVE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "碎叶",
+                "lat": 42.8,
+                "lng": 75.2667
+            },
+            {
+                "kind": "city",
+                "name": "怛罗斯",
+                "lat": 42.885995,
+                "lng": 71.347961
+            },
+            {
+                "kind": "field",
+                "lat": 40.28,
+                "lng": 69.62
+            }
+        ]
     },
     {
         "id": "evt_1360",
@@ -43913,7 +46978,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 10000,
             "weatherKind": "BLIZZARD",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "张掖",
+                "lat": 38.93,
+                "lng": 100.45
+            },
+            {
+                "kind": "field",
+                "lat": 38.25,
+                "lng": 100.82
+            }
+        ]
     },
     {
         "id": "evt_1362",
@@ -44093,7 +47171,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "womaya_gen_489",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "怛罗斯",
+                "lat": 42.885995,
+                "lng": 71.347961
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 39.298,
+                "lng": 66.938
+            }
+        ]
     },
     {
         "id": "evt_1367",
@@ -44167,7 +47261,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tang_gen_483",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "马盂山",
+                "lat": 41.01735,
+                "lng": 118.699036
+            },
+            {
+                "kind": "city",
+                "name": "无终",
+                "lat": 39.95,
+                "lng": 117.4
+            },
+            {
+                "kind": "field",
+                "lat": 40.42,
+                "lng": 118.6
+            }
+        ]
     },
     {
         "id": "evt_1369",
@@ -44222,7 +47335,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tujishi_sulukehan",
             "enemyTroops": 12000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "务涂城",
+                "lat": 43.988866,
+                "lng": 89.579773
+            },
+            {
+                "kind": "field",
+                "lat": 44,
+                "lng": 89.2
+            }
+        ]
     },
     {
         "id": "evt_1370",
@@ -44294,7 +47420,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tujishi_sulukehan",
             "enemyTroops": 15000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "务涂城",
+                "lat": 43.988866,
+                "lng": 89.579773
+            },
+            {
+                "kind": "field",
+                "lat": 42.6,
+                "lng": 78.1
+            }
+        ]
     },
     {
         "id": "evt_1371",
@@ -44362,7 +47501,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "weatherKind": "BLIZZARD",
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "蓝氏城",
+                "lat": 36.71248,
+                "lng": 67.08252
+            },
+            {
+                "kind": "field",
+                "lat": 35.92,
+                "lng": 64.78
+            }
+        ]
     },
     {
         "id": "evt_1372",
@@ -44432,7 +47584,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "qidan_tang_gen_484",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "雁门关",
+                "lat": 39.19,
+                "lng": 112.87
+            },
+            {
+                "kind": "city",
+                "name": "彰国军城",
+                "lat": 39.5761,
+                "lng": 113.1894
+            },
+            {
+                "kind": "field",
+                "lat": 40.15,
+                "lng": 113.55
+            }
+        ]
     },
     {
         "id": "evt_1373",
@@ -44528,7 +47699,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "务涂城",
+                "lat": 43.988866,
+                "lng": 89.579773
+            },
+            {
+                "kind": "city",
+                "name": "阿力麻里",
+                "lat": 44.1916,
+                "lng": 80.7017
+            },
+            {
+                "kind": "field",
+                "lat": 42.84,
+                "lng": 75.3
+            }
+        ]
     },
     {
         "id": "evt_1376",
@@ -44648,7 +47838,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tubo_shouling",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "大同",
+                "lat": 40.08,
+                "lng": 113.3
+            },
+            {
+                "kind": "city",
+                "name": "盛乐",
+                "lat": 40.38,
+                "lng": 111.82
+            },
+            {
+                "kind": "field",
+                "lat": 36.85,
+                "lng": 100.4
+            }
+        ]
     },
     {
         "id": "evt_1377",
@@ -44821,7 +48030,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tujue_abo_dagan",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "回乐",
+                "lat": 37.998341,
+                "lng": 106.295471
+            },
+            {
+                "kind": "field",
+                "lat": 42.5,
+                "lng": 109.5
+            }
+        ]
     },
     {
         "id": "evt_1380",
@@ -44964,7 +48186,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tubo_shouling",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "光禄城",
+                "lat": 41.9,
+                "lng": 108.2
+            },
+            {
+                "kind": "city",
+                "name": "朔方",
+                "lat": 40.75,
+                "lng": 108.65
+            },
+            {
+                "kind": "field",
+                "lat": 36.04,
+                "lng": 101.43
+            }
+        ]
     },
     {
         "id": "evt_1381",
@@ -45079,7 +48320,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "nandou_sushili",
             "enemyTroops": 9500,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "伊逻卢",
+                "lat": 41.72,
+                "lng": 82.93
+            },
+            {
+                "kind": "field",
+                "lat": 36.89,
+                "lng": 73.71
+            }
+        ]
     },
     {
         "id": "evt_1383",
@@ -45145,7 +48399,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tubo_gen_486",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "乐都",
+                "lat": 36.49,
+                "lng": 102.37
+            },
+            {
+                "kind": "field",
+                "lat": 36.56,
+                "lng": 101.35
+            }
+        ]
     },
     {
         "id": "evt_1385",
@@ -45230,7 +48497,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "abasi_gen_491",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "伊逻卢",
+                "lat": 41.72,
+                "lng": 82.93
+            },
+            {
+                "kind": "field",
+                "lat": 42.52,
+                "lng": 72.24
+            }
+        ]
     },
     {
         "id": "evt_1386",
@@ -45316,7 +48596,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "huihu_gen_488",
             "enemyTroops": 12000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "范阳",
+                "lat": 39.48,
+                "lng": 115.98
+            },
+            {
+                "kind": "city",
+                "name": "北京",
+                "lat": 39.9,
+                "lng": 116.41
+            },
+            {
+                "kind": "field",
+                "lat": 41.2,
+                "lng": 114.6
+            }
+        ]
     },
     {
         "id": "evt_1387",
@@ -45437,7 +48736,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiaobolu_shouling",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "伊逻卢",
+                "lat": 41.72,
+                "lng": 82.93
+            },
+            {
+                "kind": "city",
+                "name": "于阗",
+                "lat": 37.1,
+                "lng": 79.92
+            },
+            {
+                "kind": "field",
+                "lat": 35.92,
+                "lng": 74.31
+            }
+        ]
     },
     {
         "id": "evt_1390",
@@ -45493,7 +48811,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "zhuozhou_shisiming",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "真定",
+                "lat": 38.130241,
+                "lng": 114.590149
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 38.14,
+                "lng": 114.57
+            }
+        ]
     },
     {
         "id": "evt_1391",
@@ -46184,7 +49518,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "old_saxons_shouling",
             "enemyTroops": 15000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "美因茨",
+                "lat": 50,
+                "lng": 8.27
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 51.458,
+                "lng": 8.854
+            }
+        ]
     },
     {
         "id": "evt_1410",
@@ -46307,7 +49666,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "lunbadi_desiderius",
             "enemyTroops": 6250,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "埃雷斯堡",
+                "lat": 51.46,
+                "lng": 8.85
+            },
+            {
+                "kind": "field",
+                "lat": 45.185,
+                "lng": 9.155
+            }
+        ]
     },
     {
         "id": "evt_1411",
@@ -46370,7 +49742,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tang_gen_495",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "大名",
+                "lat": 36.5138,
+                "lng": 115.3043
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 36.098,
+                "lng": 114.385
+            }
+        ]
     },
     {
         "id": "evt_1412",
@@ -46446,7 +49843,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "friuli_gen_504",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "米兰",
+                "lat": 45.46,
+                "lng": 9.19
+            },
+            {
+                "kind": "city",
+                "name": "布里克西亚",
+                "lat": 45.54,
+                "lng": 10.22
+            },
+            {
+                "kind": "city",
+                "name": "维罗纳",
+                "lat": 45.43,
+                "lng": 10.99
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 45.786,
+                "lng": 12.245
+            }
+        ]
     },
     {
         "id": "evt_1413",
@@ -46512,7 +49940,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 15000,
             "weatherKind": "MONSOON_SQUALL",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "新平",
+                "lat": 35.03,
+                "lng": 108.08
+            },
+            {
+                "kind": "city",
+                "name": "真宁",
+                "lat": 35.5,
+                "lng": 107.94
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 35.512,
+                "lng": 107.038
+            }
+        ]
     },
     {
         "id": "evt_1416",
@@ -46806,7 +50262,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "old_saxons_gen_505",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "威尼斯",
+                "lat": 45.44,
+                "lng": 12.31
+            },
+            {
+                "kind": "city",
+                "name": "维罗纳",
+                "lat": 45.43,
+                "lng": 10.99
+            },
+            {
+                "kind": "city",
+                "name": "埃雷斯堡",
+                "lat": 51.46,
+                "lng": 8.85
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 52.279,
+                "lng": 8.047
+            }
+        ]
     },
     {
         "id": "evt_1421",
@@ -46867,7 +50354,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "weatherKind": "GALE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "奉天",
+                "lat": 34.53,
+                "lng": 108.24
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 34.528,
+                "lng": 108.242
+            }
+        ]
     },
     {
         "id": "evt_1422",
@@ -47221,7 +50733,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "veleti_gen_506",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "不莱梅",
+                "lat": 53.07,
+                "lng": 8.8
+            },
+            {
+                "kind": "city",
+                "name": "马格德堡",
+                "lat": 52.13,
+                "lng": 11.61
+            },
+            {
+                "kind": "city",
+                "name": "哈弗尔贝格",
+                "lat": 52.82,
+                "lng": 12.07
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 54.053,
+                "lng": 13.772
+            }
+        ]
     },
     {
         "id": "evt_1428",
@@ -47336,7 +50876,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "awaer_shouling",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "沃尔加斯特",
+                "lat": 54.05,
+                "lng": 13.77
+            },
+            {
+                "kind": "field",
+                "lat": 48.395,
+                "lng": 15.698
+            }
+        ]
     },
     {
         "id": "evt_1431",
@@ -47408,7 +50961,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "羊苴咩",
+                "lat": 25.6983,
+                "lng": 100.1488
+            },
+            {
+                "kind": "city",
+                "name": "大研",
+                "lat": 26.87,
+                "lng": 100.22
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 27.262,
+                "lng": 99.985
+            }
+        ]
     },
     {
         "id": "evt_1432",
@@ -47511,7 +51092,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "awaer_shouling",
             "enemyTroops": 8000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "维罗纳",
+                "lat": 45.43,
+                "lng": 10.99
+            },
+            {
+                "kind": "city",
+                "name": "阿奎莱亚",
+                "lat": 45.77,
+                "lng": 13.37
+            },
+            {
+                "kind": "city",
+                "name": "威尼斯",
+                "lat": 45.44,
+                "lng": 12.31
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 46.368,
+                "lng": 19.985
+            }
+        ]
     },
     {
         "id": "evt_1437",
@@ -47602,7 +51211,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "hou_womaya_gen_509",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "图卢兹",
+                "lat": 43.6,
+                "lng": 1.44
+            },
+            {
+                "kind": "field",
+                "lat": 41.385,
+                "lng": 2.173
+            }
+        ]
     },
     {
         "id": "evt_1441",
@@ -48042,7 +51664,29 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "许昌",
+                "lat": 34.02,
+                "lng": 113.85
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 33.485,
+                "lng": 114.082
+            }
+        ]
     },
     {
         "id": "evt_1454",
@@ -48136,7 +51780,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "varendra_devapala",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "帕坦",
+                "lat": 23.84,
+                "lng": 72.12
+            },
+            {
+                "kind": "city",
+                "name": "奇托尔",
+                "lat": 24.89,
+                "lng": 74.63
+            },
+            {
+                "kind": "field",
+                "lat": 27.055,
+                "lng": 79.914
+            }
+        ]
     },
     {
         "id": "evt_1455",
@@ -48220,7 +51883,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "weatherKind": "BLIZZARD",
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "襄阳",
+                "lat": 32.01,
+                "lng": 112.12
+            },
+            {
+                "kind": "city",
+                "name": "新野",
+                "lat": 32.52,
+                "lng": 112.36
+            },
+            {
+                "kind": "field",
+                "lat": 33.006,
+                "lng": 114.361
+            }
+        ]
     },
     {
         "id": "evt_1457",
@@ -48498,7 +52180,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "weatherKind": "SNOW",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "乌布萨泊",
+                "lat": 49.9762,
+                "lng": 92.0929
+            },
+            {
+                "kind": "field",
+                "lat": 47.428,
+                "lng": 102.658
+            }
+        ]
     },
     {
         "id": "evt_1479",
@@ -48551,7 +52246,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "duomi_lunkongre",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "青唐城",
+                "lat": 36.644182,
+                "lng": 101.738892
+            },
+            {
+                "kind": "field",
+                "lat": 36.485,
+                "lng": 102.425
+            }
+        ]
     },
     {
         "id": "evt_1480",
@@ -48815,7 +52523,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "luomen_tubo_gen_526",
             "enemyTroops": 8000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "敦煌",
+                "lat": 40.14,
+                "lng": 94.66
+            },
+            {
+                "kind": "field",
+                "lat": 40.142,
+                "lng": 94.662
+            }
+        ]
     },
     {
         "id": "evt_1486",
@@ -49040,7 +52761,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "paulicians_gen_529",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "以弗所",
+                "lat": 37.94,
+                "lng": 27.34
+            },
+            {
+                "kind": "city",
+                "name": "斯法尔德",
+                "lat": 38.48,
+                "lng": 28.03
+            },
+            {
+                "kind": "city",
+                "name": "锡瓦斯",
+                "lat": 39.75,
+                "lng": 37.02
+            },
+            {
+                "kind": "field",
+                "lat": 39.371,
+                "lng": 38.114
+            }
+        ]
     },
     {
         "id": "evt_1494",
@@ -49136,7 +52882,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "duomi_lunkongre",
             "enemyTroops": 6000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "安定",
+                "lat": 35.327451,
+                "lng": 107.358398
+            },
+            {
+                "kind": "city",
+                "name": "萧关",
+                "lat": 35.657289,
+                "lng": 106.32019
+            },
+            {
+                "kind": "city",
+                "name": "陇城",
+                "lat": 35.03,
+                "lng": 105.91
+            },
+            {
+                "kind": "field",
+                "lat": 35.012,
+                "lng": 104.635
+            }
+        ]
     },
     {
         "id": "evt_1498",
@@ -49211,7 +52982,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tubo_shouling_2",
             "enemyTroops": 7000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "敦煌",
+                "lat": 40.14,
+                "lng": 94.66
+            },
+            {
+                "kind": "field",
+                "lat": 37.928,
+                "lng": 102.638
+            }
+        ]
     },
     {
         "id": "evt_1500",
@@ -49275,7 +53059,29 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 17500,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "特夫里克",
+                "lat": 39.37,
+                "lng": 38.11
+            },
+            {
+                "kind": "city",
+                "name": "锡瓦斯",
+                "lat": 39.75,
+                "lng": 37.02
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 40.385,
+                "lng": 35.812
+            }
+        ]
     },
     {
         "id": "evt_1501",
@@ -49370,7 +53176,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "east_anglia_gen_532",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "哥本哈根",
+                "lat": 55.68,
+                "lng": 12.57
+            },
+            {
+                "kind": "city",
+                "name": "里伯",
+                "lat": 55.33,
+                "lng": 8.76
+            },
+            {
+                "kind": "field",
+                "lat": 52.414,
+                "lng": 0.746
+            }
+        ]
     },
     {
         "id": "evt_1504",
@@ -49645,7 +53470,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tang_qikerang",
             "enemyTroops": 12800,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "洛阳",
+                "lat": 34.62,
+                "lng": 112.45
+            },
+            {
+                "kind": "city",
+                "name": "渑池",
+                "lat": 34.76,
+                "lng": 111.76
+            },
+            {
+                "kind": "city",
+                "name": "函谷关",
+                "lat": 34.615131,
+                "lng": 110.915222
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 34.605,
+                "lng": 110.275
+            }
+        ]
     },
     {
         "id": "evt_1519",
@@ -49713,7 +53569,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "danmai_gen_536",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "巴黎",
+                "lat": 48.85,
+                "lng": 2.35
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "city",
+                "name": "亚眠",
+                "lat": 49.89,
+                "lng": 2.3
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 50.075,
+                "lng": 1.612
+            }
+        ]
     },
     {
         "id": "evt_1521",
@@ -49799,7 +53683,41 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "huangwang_huangchao",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "晋阳",
+                "lat": 37.87,
+                "lng": 112.55
+            },
+            {
+                "kind": "city",
+                "name": "曲沃",
+                "lat": 35.631,
+                "lng": 111.474
+            },
+            {
+                "kind": "city",
+                "name": "潼关",
+                "lat": 34.54,
+                "lng": 110.29
+            },
+            {
+                "kind": "city",
+                "name": "长宁",
+                "lat": 35.0032,
+                "lng": 109.9319
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 34.502,
+                "lng": 109.512
+            }
+        ]
     },
     {
         "id": "evt_1522",
@@ -50561,7 +54479,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "lai_wangshifan",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "岐山",
+                "lat": 34.506539,
+                "lng": 107.487488
+            },
+            {
+                "kind": "field",
+                "lat": 36.815,
+                "lng": 118.425
+            }
+        ]
     },
     {
         "id": "evt_1545",
@@ -51489,7 +55420,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "zubu_shouling",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "临潢府",
+                "lat": 43.96,
+                "lng": 119.38
+            },
+            {
+                "kind": "city",
+                "name": "应昌",
+                "lat": 43.385052,
+                "lng": 116.82312
+            },
+            {
+                "kind": "city",
+                "name": "饶乐水",
+                "lat": 43.27,
+                "lng": 118.48
+            },
+            {
+                "kind": "field",
+                "lat": 47.428,
+                "lng": 102.658
+            }
+        ]
     },
     {
         "id": "evt_1566",
@@ -51594,7 +55550,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bohai_dayinzhuan",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "临潢府",
+                "lat": 43.96,
+                "lng": 119.38
+            },
+            {
+                "kind": "city",
+                "name": "黄龙府",
+                "lat": 44.4278,
+                "lng": 125.1758
+            },
+            {
+                "kind": "city",
+                "name": "达尔罕",
+                "lat": 43.6064,
+                "lng": 122.2229
+            },
+            {
+                "kind": "city",
+                "name": "宽城屯",
+                "lat": 43.8725,
+                "lng": 125.3595
+            },
+            {
+                "kind": "field",
+                "lat": 44.045,
+                "lng": 129.195
+            }
+        ]
     },
     {
         "id": "evt_1568",
@@ -51704,7 +55691,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "hou_tang_gen_545",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "临潢府",
+                "lat": 43.96,
+                "lng": 119.38
+            },
+            {
+                "kind": "field",
+                "lat": 38.622,
+                "lng": 114.705
+            }
+        ]
     },
     {
         "id": "evt_1569",
@@ -51819,7 +55819,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_bulcsu",
             "enemyTroops": 15000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "马格德堡",
+                "lat": 52.13,
+                "lng": 11.61
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 51.35,
+                "lng": 11.99
+            }
+        ]
     },
     {
         "id": "evt_1576",
@@ -51881,7 +55906,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "hou_tang_gen_548",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "晋阳",
+                "lat": 37.87,
+                "lng": 112.55
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 37.852,
+                "lng": 112.551
+            }
+        ]
     },
     {
         "id": "evt_1583",
@@ -52023,7 +56073,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "liao_d_gen_28",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "开封",
+                "lat": 34.8,
+                "lng": 114.31
+            },
+            {
+                "kind": "field",
+                "lat": 35.763,
+                "lng": 115.026
+            }
+        ]
     },
     {
         "id": "evt_1586",
@@ -52529,7 +56592,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_bulcsu",
             "enemyTroops": 8000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "马格德堡",
+                "lat": 52.13,
+                "lng": 11.61
+            },
+            {
+                "kind": "city",
+                "name": "维尔茨堡",
+                "lat": 49.79,
+                "lng": 9.95
+            },
+            {
+                "kind": "city",
+                "name": "美因茨",
+                "lat": 50,
+                "lng": 8.27
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 48.27,
+                "lng": 10.89
+            }
+        ]
     },
     {
         "id": "evt_1597",
@@ -52617,7 +56711,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 5000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "寿春",
+                "lat": 32.59,
+                "lng": 116.8
+            },
+            {
+                "kind": "city",
+                "name": "钟离",
+                "lat": 32.92,
+                "lng": 117.38
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "city",
+                "name": "定远",
+                "lat": 32.53,
+                "lng": 117.68
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 32.332,
+                "lng": 118.238
+            }
+        ]
     },
     {
         "id": "evt_1598",
@@ -53430,7 +57555,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 29000,
             "weatherKind": "SANDSTORM",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "君士坦丁堡",
+                "lat": 41.01,
+                "lng": 28.97
+            },
+            {
+                "kind": "city",
+                "name": "埃迪尔内",
+                "lat": 41.6781,
+                "lng": 26.5591
+            },
+            {
+                "kind": "city",
+                "name": "阿卡迪奥波利斯",
+                "lat": 41.4,
+                "lng": 27.35
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 44.117,
+                "lng": 27.26
+            }
+        ]
     },
     {
         "id": "evt_1617",
@@ -53538,7 +57694,41 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "nantang_gen_566",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "江陵",
+                "lat": 30.35,
+                "lng": 112.18
+            },
+            {
+                "kind": "city",
+                "name": "武昌",
+                "lat": 30.53,
+                "lng": 114.32
+            },
+            {
+                "kind": "city",
+                "name": "监利",
+                "lat": 29.83,
+                "lng": 112.91
+            },
+            {
+                "kind": "city",
+                "name": "巴陵",
+                "lat": 29.35,
+                "lng": 113.13
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 31.662,
+                "lng": 118.458
+            }
+        ]
     },
     {
         "id": "evt_1618",
@@ -54754,7 +58944,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 12000,
             "weatherKind": "GALE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "坦贾武尔",
+                "lat": 10.79,
+                "lng": 79.14
+            },
+            {
+                "kind": "city",
+                "name": "纳加帕蒂南",
+                "lat": 10.77,
+                "lng": 79.84
+            },
+            {
+                "kind": "city",
+                "name": "亚齐",
+                "lat": 5.55,
+                "lng": 95.32
+            },
+            {
+                "kind": "city",
+                "name": "吉打",
+                "lat": 5.71,
+                "lng": 100.43
+            },
+            {
+                "kind": "field",
+                "lat": -2.991,
+                "lng": 104.756
+            }
+        ]
     },
     {
         "id": "evt_1672",
@@ -54816,7 +59037,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "兴庆府",
+                "lat": 38.537412,
+                "lng": 106.295471
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 38.934,
+                "lng": 100.452
+            }
+        ]
     },
     {
         "id": "evt_1682",
@@ -54888,7 +59125,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 13500,
             "weatherKind": "HEATWAVE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "尼沙布尔",
+                "lat": 36.2133,
+                "lng": 58.7958
+            },
+            {
+                "kind": "city",
+                "name": "图斯",
+                "lat": 36.45,
+                "lng": 59.57
+            },
+            {
+                "kind": "field",
+                "lat": 36.544,
+                "lng": 61.158
+            }
+        ]
     },
     {
         "id": "evt_1683",
@@ -54947,7 +59203,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "dangxiang_liyuanhao",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "肤施",
+                "lat": 36.59,
+                "lng": 109.48
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 36.822,
+                "lng": 108.768
+            }
+        ]
     },
     {
         "id": "evt_1684",
@@ -55064,7 +59336,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "jiazini_masud",
             "enemyTroops": 16000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "萨拉赫斯",
+                "lat": 36.5449,
+                "lng": 61.1577
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 37.392,
+                "lng": 61.348
+            }
+        ]
     },
     {
         "id": "evt_1686",
@@ -55134,7 +59422,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "song_renfu",
             "enemyTroops": 18000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "克夷门",
+                "lat": 39.289647,
+                "lng": 106.776123
+            },
+            {
+                "kind": "city",
+                "name": "静塞",
+                "lat": 37.448637,
+                "lng": 106.6745
+            },
+            {
+                "kind": "field",
+                "lat": 35.618,
+                "lng": 106.115
+            }
+        ]
     },
     {
         "id": "evt_1687",
@@ -55363,7 +59670,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "weatherKind": "SANDSTORM",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "萧关",
+                "lat": 35.657289,
+                "lng": 106.32019
+            },
+            {
+                "kind": "field",
+                "lat": 39.365,
+                "lng": 110.985
+            }
+        ]
     },
     {
         "id": "evt_1693",
@@ -55423,7 +59743,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "brionne_gen_586",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "鲁昂",
+                "lat": 49.44,
+                "lng": 1.1
+            },
+            {
+                "kind": "city",
+                "name": "阿夫勒尔",
+                "lat": 49.51,
+                "lng": 0.2
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 49.112,
+                "lng": -0.185
+            }
+        ]
     },
     {
         "id": "evt_1695",
@@ -55480,7 +59828,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "dangxiang_gen_579",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "大同",
+                "lat": 40.08,
+                "lng": 113.3
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 38.652,
+                "lng": 105.985
+            }
+        ]
     },
     {
         "id": "evt_1696",
@@ -55610,7 +59983,29 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "kakuyids_gen_581",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "木鹿",
+                "lat": 37.61641,
+                "lng": 62.234802
+            },
+            {
+                "kind": "city",
+                "name": "尼沙布尔",
+                "lat": 36.2133,
+                "lng": 58.7958
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 32.654,
+                "lng": 51.668
+            }
+        ]
     },
     {
         "id": "evt_1698",
@@ -55671,7 +60066,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_chengong",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "广源",
+                "lat": 22.644425,
+                "lng": 106.273499
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 22.815,
+                "lng": 108.322
+            }
+        ]
     },
     {
         "id": "evt_1699",
@@ -55797,7 +60211,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "luoma_diguo_leo_ix",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "梅尔菲",
+                "lat": 40.99,
+                "lng": 15.65
+            },
+            {
+                "kind": "city",
+                "name": "特罗亚",
+                "lat": 41.3769,
+                "lng": 15.4636
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 41.738,
+                "lng": 15.275
+            }
+        ]
     },
     {
         "id": "evt_1703",
@@ -55863,7 +60305,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yinggelan_gen_588",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "布伊尔斯",
+                "lat": 52.15,
+                "lng": -3.4
+            },
+            {
+                "kind": "field",
+                "lat": 52.056,
+                "lng": -2.716
+            }
+        ]
     },
     {
         "id": "evt_1705",
@@ -55955,7 +60410,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "abasi_gen_583",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "拉赫巴",
+                "lat": 35,
+                "lng": 40.42
+            },
+            {
+                "kind": "city",
+                "name": "阿纳特",
+                "lat": 34.47,
+                "lng": 41.96
+            },
+            {
+                "kind": "field",
+                "lat": 33.332,
+                "lng": 44.385
+            }
+        ]
     },
     {
         "id": "evt_1706",
@@ -56118,7 +60592,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 5000,
             "weatherKind": "HEATWAVE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "梅尔菲",
+                "lat": 40.99,
+                "lng": 15.65
+            },
+            {
+                "kind": "field",
+                "lat": 38.111,
+                "lng": 15.647
+            }
+        ]
     },
     {
         "id": "evt_1708",
@@ -56295,7 +60782,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 12000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "博尔贡",
+                "lat": 61.047,
+                "lng": 7.812
+            },
+            {
+                "kind": "field",
+                "lat": 56.62,
+                "lng": 12.62
+            }
+        ]
     },
     {
         "id": "evt_1710",
@@ -56355,7 +60855,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "zirids_gen_585",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "梅西纳",
+                "lat": 38.19,
+                "lng": 15.55
+            },
+            {
+                "kind": "field",
+                "lat": 37.812,
+                "lng": 14.502
+            }
+        ]
     },
     {
         "id": "evt_1711",
@@ -56459,7 +60972,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "baizanting_shouling",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "雷伊",
+                "lat": 35.6,
+                "lng": 51.44
+            },
+            {
+                "kind": "field",
+                "lat": 40.507,
+                "lng": 43.572
+            }
+        ]
     },
     {
         "id": "evt_1713",
@@ -56527,7 +61053,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_harold_godwinson",
             "enemyTroops": 9000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "圣瓦莱里",
+                "lat": 50.19,
+                "lng": 1.63
+            },
+            {
+                "kind": "city",
+                "name": "佩文西",
+                "lat": 50.82,
+                "lng": 0.28
+            },
+            {
+                "kind": "field",
+                "lat": 50.912,
+                "lng": 0.487
+            }
+        ]
     },
     {
         "id": "evt_1716",
@@ -56693,7 +61238,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "baizanting_gen_593",
             "enemyTroops": 8000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "图什帕",
+                "lat": 38.5,
+                "lng": 43.37
+            },
+            {
+                "kind": "city",
+                "name": "阿赫拉特",
+                "lat": 38.75,
+                "lng": 42.49
+            },
+            {
+                "kind": "field",
+                "lat": 39.748,
+                "lng": 37.015
+            }
+        ]
     },
     {
         "id": "evt_1718",
@@ -56877,7 +61441,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gusiluo_gen_595",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "岐山",
+                "lat": 34.506539,
+                "lng": 107.487488
+            },
+            {
+                "kind": "city",
+                "name": "汧源",
+                "lat": 34.89,
+                "lng": 106.86
+            },
+            {
+                "kind": "city",
+                "name": "陇城",
+                "lat": 35.03,
+                "lng": 105.91
+            },
+            {
+                "kind": "field",
+                "lat": 35.012,
+                "lng": 104.635
+            }
+        ]
     },
     {
         "id": "evt_1720",
@@ -57271,7 +61860,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "dajin_gen_602",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "开城",
+                "lat": 37.97,
+                "lng": 126.55
+            },
+            {
+                "kind": "field",
+                "lat": 39.918,
+                "lng": 127.536
+            }
+        ]
     },
     {
         "id": "evt_1764",
@@ -57453,7 +62055,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 10000,
             "weatherKind": "SANDSTORM",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "兴庆府",
+                "lat": 38.537412,
+                "lng": 106.295471
+            },
+            {
+                "kind": "field",
+                "lat": 36.84,
+                "lng": 101.95
+            }
+        ]
     },
     {
         "id": "evt_1770",
@@ -57512,7 +62127,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "song_gen_604",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "帮源洞",
+                "lat": 29.6,
+                "lng": 119.04
+            },
+            {
+                "kind": "field",
+                "lat": 30.25,
+                "lng": 120.16
+            }
+        ]
     },
     {
         "id": "evt_1771",
@@ -58598,7 +63226,44 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "lombard_league_shouling",
             "enemyTroops": 6300,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "奥格斯堡",
+                "lat": 48.37,
+                "lng": 10.89
+            },
+            {
+                "kind": "city",
+                "name": "布雷诺隘",
+                "lat": 47,
+                "lng": 11.51
+            },
+            {
+                "kind": "city",
+                "name": "维罗纳",
+                "lat": 45.43,
+                "lng": 10.99
+            },
+            {
+                "kind": "city",
+                "name": "庞斯德鲁西",
+                "lat": 46.5,
+                "lng": 11.35
+            },
+            {
+                "kind": "city",
+                "name": "特里登图姆",
+                "lat": 46.07,
+                "lng": 11.12
+            },
+            {
+                "kind": "field",
+                "lat": 44.897,
+                "lng": 8.865
+            }
+        ]
     },
     {
         "id": "evt_1812",
@@ -58749,7 +63414,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     ]
                 }
             }
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "姑苏",
+                "lat": 31.3,
+                "lng": 120.62
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "city",
+                "name": "石臼岛",
+                "lat": 35.42,
+                "lng": 119.55
+            },
+            {
+                "kind": "field",
+                "lat": 35.85,
+                "lng": 120.32
+            }
+        ]
     },
     {
         "id": "evt_1815",
@@ -59010,7 +63703,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 10000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "耶路撒冷",
+                "lat": 31.77,
+                "lng": 35.21
+            },
+            {
+                "kind": "city",
+                "name": "加沙",
+                "lat": 31.5017,
+                "lng": 34.4668
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 31.2,
+                "lng": 29.918
+            }
+        ]
     },
     {
         "id": "evt_1829",
@@ -59136,7 +63854,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "shiwaben_barbarossa",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "米兰",
+                "lat": 45.46,
+                "lng": 9.19
+            },
+            {
+                "kind": "field",
+                "lat": 45.595,
+                "lng": 8.906
+            }
+        ]
     },
     {
         "id": "evt_1831",
@@ -59225,7 +63956,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "luomu_shouling",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "君士坦丁堡",
+                "lat": 41.01,
+                "lng": 28.97
+            },
+            {
+                "kind": "field",
+                "lat": 38.1,
+                "lng": 30.7
+            }
+        ]
     },
     {
         "id": "evt_1832",
@@ -59664,7 +64408,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "menggu_d_chengjisihan",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "斡难河",
+                "lat": 49,
+                "lng": 112
+            },
+            {
+                "kind": "city",
+                "name": "温都尔汗",
+                "lat": 47.262466,
+                "lng": 110.717468
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 48.62,
+                "lng": 110.45
+            }
+        ]
     },
     {
         "id": "evt_1847",
@@ -59716,7 +64485,29 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "ayoubu_salaheding",
             "enemyTroops": 11200,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "阿卡",
+                "lat": 32.92139,
+                "lng": 35.06889
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 32.195,
+                "lng": 34.807
+            }
+        ]
     },
     {
         "id": "evt_1848",
@@ -59844,7 +64635,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "zhelouqi_puliteweilajie",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "哥疾宁",
+                "lat": 33.55,
+                "lng": 68.42
+            },
+            {
+                "kind": "city",
+                "name": "喀布尔",
+                "lat": 34.55,
+                "lng": 69.2
+            },
+            {
+                "kind": "field",
+                "lat": 29.74,
+                "lng": 76.98
+            }
+        ]
     },
     {
         "id": "evt_1852",
@@ -59919,7 +64729,29 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tatar_mieguzhen",
             "enemyTroops": 12000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "姑衍山",
+                "lat": 48.6184,
+                "lng": 110.6488
+            },
+            {
+                "kind": "city",
+                "name": "巴勒渚纳",
+                "lat": 48.85,
+                "lng": 114.6
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 49.35,
+                "lng": 114.82
+            }
+        ]
     },
     {
         "id": "evt_1857",
@@ -60056,7 +64888,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "kereyid_wanghan",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "俱轮泊",
+                "lat": 49.251593,
+                "lng": 118.262329
+            },
+            {
+                "kind": "field",
+                "lat": 47.72,
+                "lng": 108.35
+            }
+        ]
     },
     {
         "id": "evt_1867",
@@ -60169,7 +65014,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "dajin_wanyanchengyu",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "狼居胥山",
+                "lat": 47.687578,
+                "lng": 108.528442
+            },
+            {
+                "kind": "city",
+                "name": "曲雕阿兰",
+                "lat": 47.146753,
+                "lng": 109.204102
+            },
+            {
+                "kind": "field",
+                "lat": 40.91,
+                "lng": 114.72
+            }
+        ]
     },
     {
         "id": "evt_1871",
@@ -60380,7 +65244,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "dayuzi_yinalechihei",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "科布多",
+                "lat": 48.01,
+                "lng": 91.64
+            },
+            {
+                "kind": "city",
+                "name": "阿力麻里",
+                "lat": 44.1916,
+                "lng": 80.7017
+            },
+            {
+                "kind": "city",
+                "name": "碎叶",
+                "lat": 42.8,
+                "lng": 75.2667
+            },
+            {
+                "kind": "field",
+                "lat": 42.852,
+                "lng": 68.303
+            }
+        ]
     },
     {
         "id": "evt_1876",
@@ -60482,7 +65371,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 11000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "亚西",
+                "lat": 43.297,
+                "lng": 68.27
+            },
+            {
+                "kind": "field",
+                "lat": 39.767,
+                "lng": 64.433
+            }
+        ]
     },
     {
         "id": "evt_1878",
@@ -60558,7 +65460,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gelujiya_ivane",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "大不里士",
+                "lat": 38.08,
+                "lng": 46.29
+            },
+            {
+                "kind": "field",
+                "lat": 41.42,
+                "lng": 45.18
+            }
+        ]
     },
     {
         "id": "evt_1879",
@@ -60631,7 +65546,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_mstislav_kiev",
             "enemyTroops": 24000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "第比利斯",
+                "lat": 41.72,
+                "lng": 44.79
+            },
+            {
+                "kind": "field",
+                "lat": 47.25,
+                "lng": 37.5
+            }
+        ]
     },
     {
         "id": "evt_1881",
@@ -60807,7 +65735,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "weatherKind": "FREEZE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "张掖",
+                "lat": 38.93,
+                "lng": 100.45
+            },
+            {
+                "kind": "city",
+                "name": "姑臧",
+                "lat": 37.93,
+                "lng": 102.64
+            },
+            {
+                "kind": "city",
+                "name": "番禾",
+                "lat": 38.22,
+                "lng": 101.95
+            },
+            {
+                "kind": "field",
+                "lat": 38.095,
+                "lng": 106.335
+            }
+        ]
     },
     {
         "id": "evt_1883",
@@ -61018,7 +65971,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "weatherKind": "BLIZZARD",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "南郑",
+                "lat": 33.07,
+                "lng": 107.02
+            },
+            {
+                "kind": "field",
+                "lat": 34.12,
+                "lng": 113.42
+            }
+        ]
     },
     {
         "id": "evt_1889",
@@ -61307,7 +66273,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gen_sumanguru",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "尼亚尼",
+                "lat": 11.4,
+                "lng": -8.5
+            },
+            {
+                "kind": "city",
+                "name": "康加巴",
+                "lat": 11.93,
+                "lng": -8.41
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 12.565,
+                "lng": -7.855
+            }
+        ]
     },
     {
         "id": "evt_1896",
@@ -61392,7 +66386,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "武昌",
+                "lat": 30.53,
+                "lng": 114.32
+            },
+            {
+                "kind": "city",
+                "name": "竟陵",
+                "lat": 30.662,
+                "lng": 113.166
+            },
+            {
+                "kind": "city",
+                "name": "郊郢",
+                "lat": 31.16,
+                "lng": 112.58
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 32.01,
+                "lng": 112.12
+            }
+        ]
     },
     {
         "id": "evt_2534",
@@ -61462,7 +66487,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yicha_gen_737",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "帕伦克",
+                "lat": 17.6703,
+                "lng": -92.0378
+            },
+            {
+                "kind": "city",
+                "name": "钱波通",
+                "lat": 19.35,
+                "lng": -90.72
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 20.45,
+                "lng": -89.2
+            }
+        ]
     },
     {
         "id": "evt_1902",
@@ -61551,7 +66604,41 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yelusalengwg_gen_627",
             "enemyTroops": 11000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "孟菲斯",
+                "lat": 29.85,
+                "lng": 31.25
+            },
+            {
+                "kind": "city",
+                "name": "阿瓦里斯",
+                "lat": 30.79,
+                "lng": 31.83
+            },
+            {
+                "kind": "city",
+                "name": "佩鲁西姆",
+                "lat": 31.04,
+                "lng": 32.55
+            },
+            {
+                "kind": "city",
+                "name": "阿里什",
+                "lat": 31.13,
+                "lng": 33.8
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 31.608,
+                "lng": 34.546
+            }
+        ]
     },
     {
         "id": "evt_1908",
@@ -61745,7 +66832,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "狄道",
+                "lat": 35.37,
+                "lng": 103.86
+            },
+            {
+                "kind": "city",
+                "name": "迭部",
+                "lat": 33.975273,
+                "lng": 103.482971
+            },
+            {
+                "kind": "city",
+                "name": "越嶲",
+                "lat": 28.422864,
+                "lng": 102.680969
+            },
+            {
+                "kind": "city",
+                "name": "会川",
+                "lat": 26.6545,
+                "lng": 102.2454
+            },
+            {
+                "kind": "field",
+                "lat": 25.695,
+                "lng": 100.165
+            }
+        ]
     },
     {
         "id": "evt_1915",
@@ -61851,7 +66969,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "nizari_gen_631",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "尼沙布尔",
+                "lat": 36.2133,
+                "lng": 58.7958
+            },
+            {
+                "kind": "city",
+                "name": "达姆甘",
+                "lat": 36.17,
+                "lng": 54.35
+            },
+            {
+                "kind": "city",
+                "name": "比斯塔姆",
+                "lat": 36.48,
+                "lng": 55
+            },
+            {
+                "kind": "field",
+                "lat": 36.445,
+                "lng": 50.586
+            }
+        ]
     },
     {
         "id": "evt_1917",
@@ -61930,7 +67073,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "abasi_mustasim",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "阿剌模忒",
+                "lat": 36.45,
+                "lng": 50.59
+            },
+            {
+                "kind": "field",
+                "lat": 33.348,
+                "lng": 44.335
+            }
+        ]
     },
     {
         "id": "evt_1918",
@@ -61991,7 +67147,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "weatherKind": "HEATWAVE",
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "钓鱼城",
+                "lat": 30.04,
+                "lng": 106.3
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 30.005,
+                "lng": 106.312
+            }
+        ]
     },
     {
         "id": "evt_1919",
@@ -62046,7 +67221,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yuan_d_hubilie",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "武昌",
+                "lat": 30.53,
+                "lng": 114.32
+            },
+            {
+                "kind": "field",
+                "lat": 30.546,
+                "lng": 114.305
+            }
+        ]
     },
     {
         "id": "evt_1920",
@@ -62147,7 +67335,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yilihanguo_kitbuqa",
             "enemyTroops": 15000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "孟菲斯",
+                "lat": 29.85,
+                "lng": 31.25
+            },
+            {
+                "kind": "city",
+                "name": "阿里什",
+                "lat": 31.13,
+                "lng": 33.8
+            },
+            {
+                "kind": "city",
+                "name": "佩鲁西姆",
+                "lat": 31.04,
+                "lng": 32.55
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 32.552,
+                "lng": 35.356
+            }
+        ]
     },
     {
         "id": "evt_1922",
@@ -62212,7 +67428,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "weatherKind": "FREEZE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "上都",
+                "lat": 42.275283,
+                "lng": 115.760193
+            },
+            {
+                "kind": "city",
+                "name": "应昌",
+                "lat": 43.385052,
+                "lng": 116.82312
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 45.3,
+                "lng": 113.85
+            }
+        ]
     },
     {
         "id": "evt_1923",
@@ -62294,7 +67535,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "jinzhang_nogai",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "马拉盖",
+                "lat": 37.39,
+                "lng": 46.24
+            },
+            {
+                "kind": "city",
+                "name": "大不里士",
+                "lat": 38.08,
+                "lng": 46.29
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "city",
+                "name": "沙马基",
+                "lat": 40.63,
+                "lng": 48.64
+            },
+            {
+                "kind": "field",
+                "lat": 42.053,
+                "lng": 48.276
+            }
+        ]
     },
     {
         "id": "evt_1929",
@@ -62373,7 +67642,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "antioch_principality_gen_632",
             "enemyTroops": 7500,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "大马士革",
+                "lat": 33.5131,
+                "lng": 36.3094
+            },
+            {
+                "kind": "field",
+                "lat": 36.202,
+                "lng": 36.16
+            }
+        ]
     },
     {
         "id": "evt_1932",
@@ -62570,7 +67852,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiangzhou_lvwenhuan",
             "enemyTroops": 8000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "开封",
+                "lat": 34.8,
+                "lng": 114.31
+            },
+            {
+                "kind": "city",
+                "name": "许昌",
+                "lat": 34.02,
+                "lng": 113.85
+            },
+            {
+                "kind": "city",
+                "name": "新郑",
+                "lat": 34.4,
+                "lng": 113.74
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 32.015,
+                "lng": 112.14
+            }
+        ]
     },
     {
         "id": "evt_1936",
@@ -62882,7 +68192,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "上都",
+                "lat": 42.275283,
+                "lng": 115.760193
+            },
+            {
+                "kind": "field",
+                "lat": 43.85,
+                "lng": 120.55
+            }
+        ]
     },
     {
         "id": "evt_1956",
@@ -62937,7 +68260,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "manzheboyi_radenwijaya",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "刺桐",
+                "lat": 24.9,
+                "lng": 118.5833
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": -7.559,
+                "lng": 112.381
+            }
+        ]
     },
     {
         "id": "evt_1964",
@@ -62999,7 +68341,29 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "ogedei_gen_640",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "库伦",
+                "lat": 47.92,
+                "lng": 106.84
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "city",
+                "name": "哈拉和林",
+                "lat": 47.137441,
+                "lng": 103.035278
+            },
+            {
+                "kind": "field",
+                "lat": 47.198,
+                "lng": 102.825
+            }
+        ]
     },
     {
         "id": "evt_1991",
@@ -63141,7 +68505,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     ]
                 }
             }
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "伦敦",
+                "lat": 51.5,
+                "lng": -0.12
+            },
+            {
+                "kind": "city",
+                "name": "伊普斯维奇",
+                "lat": 52.06,
+                "lng": 1.16
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 51.45,
+                "lng": 3.2
+            }
+        ]
     },
     {
         "id": "evt_2007",
@@ -63359,7 +68751,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 11000,
             "weatherKind": "MONSOON_SQUALL",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "温彻斯特",
+                "lat": 51.06,
+                "lng": -1.31
+            },
+            {
+                "kind": "field",
+                "lat": 50.257,
+                "lng": 1.898
+            }
+        ]
     },
     {
         "id": "evt_2012",
@@ -63543,7 +68948,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yuan_d_gen_655",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "顺昌",
+                "lat": 32.9,
+                "lng": 115.81
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 32.89,
+                "lng": 115.815
+            }
+        ]
     },
     {
         "id": "evt_2017",
@@ -63872,7 +69302,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gaolu_john_ii",
             "enemyTroops": 6000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "波尔多",
+                "lat": 44.83,
+                "lng": -0.57
+            },
+            {
+                "kind": "city",
+                "name": "贝热拉克",
+                "lat": 44.85,
+                "lng": 0.48
+            },
+            {
+                "kind": "city",
+                "name": "利摩日",
+                "lat": 45.83,
+                "lng": 1.26
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 46.533,
+                "lng": 0.404
+            }
+        ]
     },
     {
         "id": "evt_2022",
@@ -64105,7 +69566,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "weatherKind": "MONSOON_SQUALL",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "金陵",
+                "lat": 32.05,
+                "lng": 118.77
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 32.083,
+                "lng": 118.732
+            }
+        ]
     },
     {
         "id": "evt_2028",
@@ -64447,7 +69933,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yuan_d_gen_657",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "姑苏",
+                "lat": 31.3,
+                "lng": 120.62
+            },
+            {
+                "kind": "field",
+                "lat": 39.904,
+                "lng": 116.407
+            }
+        ]
     },
     {
         "id": "evt_2035",
@@ -64580,7 +70079,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "da_yuan_kuokuotiemuer",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "北京",
+                "lat": 39.9,
+                "lng": 116.41
+            },
+            {
+                "kind": "field",
+                "lat": 47.908,
+                "lng": 106.883
+            }
+        ]
     },
     {
         "id": "evt_2045",
@@ -64643,7 +70155,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "jinzhang_gen_658",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "莫斯科",
+                "lat": 55.75,
+                "lng": 37.61
+            },
+            {
+                "kind": "city",
+                "name": "科洛姆纳",
+                "lat": 55.09,
+                "lng": 38.78
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 54.696,
+                "lng": 39.462
+            }
+        ]
     },
     {
         "id": "evt_2047",
@@ -64855,7 +70392,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "weatherKind": "SEA_FOG",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "金陵",
+                "lat": 32.05,
+                "lng": 118.77
+            },
+            {
+                "kind": "city",
+                "name": "柴桑",
+                "lat": 29.6802,
+                "lng": 115.9964
+            },
+            {
+                "kind": "city",
+                "name": "巴陵",
+                "lat": 29.35,
+                "lng": 113.13
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 25.525,
+                "lng": 103.812
+            }
+        ]
     },
     {
         "id": "evt_2049",
@@ -64965,7 +70530,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "eluosi_diguo_gen_659",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "萨莱",
+                "lat": 48.15,
+                "lng": 47.15
+            },
+            {
+                "kind": "city",
+                "name": "喀山",
+                "lat": 55.79,
+                "lng": 49.11
+            },
+            {
+                "kind": "city",
+                "name": "萨拉托夫",
+                "lat": 51.53,
+                "lng": 46.03
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 55.752,
+                "lng": 37.618
+            }
+        ]
     },
     {
         "id": "evt_2056",
@@ -65062,7 +70655,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "weatherKind": "SANDSTORM",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "北京",
+                "lat": 39.9,
+                "lng": 116.41
+            },
+            {
+                "kind": "city",
+                "name": "古北口",
+                "lat": 40.69,
+                "lng": 117.16
+            },
+            {
+                "kind": "city",
+                "name": "全宁",
+                "lat": 42.95,
+                "lng": 118.95
+            },
+            {
+                "kind": "city",
+                "name": "降圣",
+                "lat": 42.561,
+                "lng": 119.4818
+            },
+            {
+                "kind": "field",
+                "lat": 47.8,
+                "lng": 117.7
+            }
+        ]
     },
     {
         "id": "evt_2068",
@@ -65431,7 +71055,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "镇南关",
+                "lat": 21.97,
+                "lng": 106.75
+            },
+            {
+                "kind": "field",
+                "lat": 21.235,
+                "lng": 105.452
+            }
+        ]
     },
     {
         "id": "evt_2078",
@@ -65491,7 +71128,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "liege_gen_667",
             "enemyTroops": 5750,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "里尔",
+                "lat": 50.63,
+                "lng": 3.06
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "city",
+                "name": "布鲁塞尔",
+                "lat": 50.8465,
+                "lng": 4.3518
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 50.722,
+                "lng": 5.466
+            }
+        ]
     },
     {
         "id": "evt_2079",
@@ -65633,7 +71298,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "ming_d_gen_665",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "巴拉斯城",
+                "lat": 47.969654,
+                "lng": 113.005371
+            },
+            {
+                "kind": "city",
+                "name": "宣化",
+                "lat": 40.609,
+                "lng": 115.052
+            },
+            {
+                "kind": "city",
+                "name": "居庸关",
+                "lat": 40.28,
+                "lng": 116.06
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 48.065,
+                "lng": 113.52
+            }
+        ]
     },
     {
         "id": "evt_2080",
@@ -65750,7 +71446,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "ming_d_zhudi",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "巴拉斯城",
+                "lat": 47.969654,
+                "lng": 113.005371
+            },
+            {
+                "kind": "field",
+                "lat": 48.62,
+                "lng": 110.85
+            }
+        ]
     },
     {
         "id": "evt_2081",
@@ -65827,7 +71536,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gen_ulrich_jungingen",
             "enemyTroops": 19000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "华沙",
+                "lat": 52.22,
+                "lng": 21.01
+            },
+            {
+                "kind": "city",
+                "name": "切尔温斯克",
+                "lat": 52.39,
+                "lng": 20.31
+            },
+            {
+                "kind": "city",
+                "name": "利兹巴克",
+                "lat": 53.26,
+                "lng": 19.82
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 53.486,
+                "lng": 20.125
+            }
+        ]
     },
     {
         "id": "evt_2085",
@@ -65907,7 +71647,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "wala_mahamu",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "姑衍山",
+                "lat": 48.6184,
+                "lng": 110.6488
+            },
+            {
+                "kind": "city",
+                "name": "不儿罕山",
+                "lat": 48.5,
+                "lng": 109
+            },
+            {
+                "kind": "city",
+                "name": "狼居胥山",
+                "lat": 47.687578,
+                "lng": 108.528442
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 47.69,
+                "lng": 107.45
+            }
+        ]
     },
     {
         "id": "evt_2086",
@@ -65989,7 +71760,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 7050,
             "weatherKind": "MONSOON_SQUALL",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "阿夫勒尔",
+                "lat": 49.51,
+                "lng": 0.2
+            },
+            {
+                "kind": "city",
+                "name": "鲁昂",
+                "lat": 49.44,
+                "lng": 1.1
+            },
+            {
+                "kind": "city",
+                "name": "圣瓦莱里",
+                "lat": 50.19,
+                "lng": 1.63
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 50.464,
+                "lng": 2.142
+            }
+        ]
     },
     {
         "id": "evt_2088",
@@ -66303,7 +72105,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_alutai",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "卜古罕城",
+                "lat": 47.8,
+                "lng": 107.5
+            },
+            {
+                "kind": "city",
+                "name": "曲雕阿兰",
+                "lat": 47.146753,
+                "lng": 109.204102
+            },
+            {
+                "kind": "city",
+                "name": "捕鱼儿海",
+                "lat": 48.061537,
+                "lng": 117.78717
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 49.18,
+                "lng": 117.95
+            }
+        ]
     },
     {
         "id": "evt_2105",
@@ -66376,7 +72209,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "hussites_gen_38",
             "enemyTroops": 10700,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "布拉格",
+                "lat": 50.07,
+                "lng": 14.43
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "city",
+                "name": "布拉格",
+                "lat": 50.07,
+                "lng": 14.43
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 50.025,
+                "lng": 14.938
+            }
+        ]
     },
     {
         "id": "evt_2109",
@@ -66435,7 +72296,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_chanca_chief",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "库斯科",
+                "lat": -13.52,
+                "lng": -71.97
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": -13.516,
+                "lng": -71.979
+            }
+        ]
     },
     {
         "id": "evt_2112",
@@ -66536,7 +72422,41 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "weatherKind": "GALE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "滇池",
+                "lat": 25.05,
+                "lng": 102.7
+            },
+            {
+                "kind": "city",
+                "name": "羊苴咩",
+                "lat": 25.6983,
+                "lng": 100.1488
+            },
+            {
+                "kind": "city",
+                "name": "永昌",
+                "lat": 25.11,
+                "lng": 99.16
+            },
+            {
+                "kind": "city",
+                "name": "腾越城",
+                "lat": 25.02,
+                "lng": 98.48
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 24.013,
+                "lng": 97.852
+            }
+        ]
     },
     {
         "id": "evt_2113",
@@ -66594,7 +72514,29 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "osman_gen_672",
             "enemyTroops": 12000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "胡内多阿拉",
+                "lat": 45.749,
+                "lng": 22.888
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 45.552,
+                "lng": 22.758
+            }
+        ]
     },
     {
         "id": "evt_2114",
@@ -66753,7 +72695,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "osman_gen_674",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "尼什",
+                "lat": 43.32,
+                "lng": 21.9
+            },
+            {
+                "kind": "field",
+                "lat": 43.217,
+                "lng": 27.882
+            }
+        ]
     },
     {
         "id": "evt_2120",
@@ -66917,7 +72872,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "luchuan_gen_671",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "勐卯",
+                "lat": 24.01,
+                "lng": 97.85
+            },
+            {
+                "kind": "city",
+                "name": "盏达",
+                "lat": 24.7,
+                "lng": 97.92
+            },
+            {
+                "kind": "city",
+                "name": "腾越城",
+                "lat": 25.02,
+                "lng": 98.48
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 24.85,
+                "lng": 96.82
+            }
+        ]
     },
     {
         "id": "evt_2122",
@@ -66966,7 +72949,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "wala_yexian",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "北京",
+                "lat": 39.9,
+                "lng": 116.41
+            },
+            {
+                "kind": "field",
+                "lat": 40.376,
+                "lng": 115.608
+            }
+        ]
     },
     {
         "id": "evt_2123",
@@ -67102,7 +73098,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gen_constantine_xi",
             "enemyTroops": 7500,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "埃迪尔内",
+                "lat": 41.6781,
+                "lng": 26.5591
+            },
+            {
+                "kind": "city",
+                "name": "阿卡迪奥波利斯",
+                "lat": 41.4,
+                "lng": 27.35
+            },
+            {
+                "kind": "city",
+                "name": "佩林索斯",
+                "lat": 40.98,
+                "lng": 27.96
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 41.018,
+                "lng": 28.94
+            }
+        ]
     },
     {
         "id": "evt_2131",
@@ -67205,7 +73229,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongyati_yannuoshi",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "君士坦丁堡",
+                "lat": 41.01,
+                "lng": 28.97
+            },
+            {
+                "kind": "field",
+                "lat": 44.823,
+                "lng": 20.45
+            }
+        ]
     },
     {
         "id": "evt_2133",
@@ -67317,7 +73354,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "baizanting_thomas",
             "enemyTroops": 6000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "埃迪尔内",
+                "lat": 41.6781,
+                "lng": 26.5591
+            },
+            {
+                "kind": "field",
+                "lat": 37.89,
+                "lng": 22.87
+            }
+        ]
     },
     {
         "id": "evt_2137",
@@ -67429,7 +73479,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 8500,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "科林斯",
+                "lat": 37.906,
+                "lng": 22.88
+            },
+            {
+                "kind": "field",
+                "lat": 44.925,
+                "lng": 25.456
+            }
+        ]
     },
     {
         "id": "evt_2138",
@@ -67517,7 +73580,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bosiniya_gen_675",
             "enemyTroops": 25000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "特尔戈维",
+                "lat": 44.86,
+                "lng": 25.46
+            },
+            {
+                "kind": "field",
+                "lat": 44.533,
+                "lng": 16.776
+            }
+        ]
     },
     {
         "id": "evt_2140",
@@ -67742,7 +73818,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 26000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "巴黎",
+                "lat": 48.85,
+                "lng": 2.35
+            },
+            {
+                "kind": "field",
+                "lat": 50.645,
+                "lng": 5.573
+            }
+        ]
     },
     {
         "id": "evt_2144",
@@ -67806,7 +73895,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "weatherKind": "FREEZE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "大不里士",
+                "lat": 38.08,
+                "lng": 46.29
+            },
+            {
+                "kind": "city",
+                "name": "纳希切万",
+                "lat": 39.21,
+                "lng": 45.41
+            },
+            {
+                "kind": "field",
+                "lat": 39.85,
+                "lng": 47.05
+            }
+        ]
     },
     {
         "id": "evt_2145",
@@ -67896,7 +74004,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "kelite_gen_677",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "君士坦丁堡",
+                "lat": 41.01,
+                "lng": 28.97
+            },
+            {
+                "kind": "field",
+                "lat": 38.463,
+                "lng": 23.591
+            }
+        ]
     },
     {
         "id": "evt_2147",
@@ -67951,7 +74072,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bogendi_chali",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "博韦",
+                "lat": 49.43,
+                "lng": 2.08
+            },
+            {
+                "kind": "field",
+                "lat": 49.43,
+                "lng": 2.082
+            }
+        ]
     },
     {
         "id": "evt_2148",
@@ -68017,7 +74151,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 9200,
             "weatherKind": "SANDSTORM",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "榆林",
+                "lat": 38.3567,
+                "lng": 109.7644
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 38.52,
+                "lng": 108.95
+            }
+        ]
     },
     {
         "id": "evt_2149",
@@ -68079,7 +74238,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bogendigongguo_gen_683",
             "enemyTroops": 12000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "巴塞尔",
+                "lat": 47.55,
+                "lng": 7.58
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 47.577,
+                "lng": 6.762
+            }
+        ]
     },
     {
         "id": "evt_2150",
@@ -68134,7 +74318,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "weatherKind": "SEA_FOG",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "苏恰瓦",
+                "lat": 47.65,
+                "lng": 26.26
+            },
+            {
+                "kind": "field",
+                "lat": 46.633,
+                "lng": 27.733
+            }
+        ]
     },
     {
         "id": "evt_2151",
@@ -68185,7 +74382,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 16000,
             "weatherKind": "MONSOON_SQUALL",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "巴塞尔",
+                "lat": 47.55,
+                "lng": 7.58
+            },
+            {
+                "kind": "field",
+                "lat": 46.929,
+                "lng": 7.117
+            }
+        ]
     },
     {
         "id": "evt_2152",
@@ -68364,7 +74574,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "kelite_gen_678",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "君士坦丁堡",
+                "lat": 41.01,
+                "lng": 28.97
+            },
+            {
+                "kind": "field",
+                "lat": 42.046,
+                "lng": 19.493
+            }
+        ]
     },
     {
         "id": "evt_2154",
@@ -68516,7 +74739,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yongxiebu_gen_133",
             "enemyTroops": 15000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "巴拉斯城",
+                "lat": 47.969654,
+                "lng": 113.005371
+            },
+            {
+                "kind": "city",
+                "name": "捕鱼儿海",
+                "lat": 48.061537,
+                "lng": 117.78717
+            },
+            {
+                "kind": "city",
+                "name": "巴彦图门",
+                "lat": 48.053,
+                "lng": 114.538
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 43.385,
+                "lng": 116.823
+            }
+        ]
     },
     {
         "id": "evt_2528",
@@ -68610,7 +74864,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "oirat_ming_gen_686",
             "enemyTroops": 18000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "巴拉斯城",
+                "lat": 47.969654,
+                "lng": 113.005371
+            },
+            {
+                "kind": "field",
+                "lat": 47.137,
+                "lng": 103.035
+            }
+        ]
     },
     {
         "id": "evt_2175",
@@ -68685,7 +74952,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "aq_qoyunlu_gen_687",
             "enemyTroops": 7000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "埃尔祖鲁姆",
+                "lat": 39.9,
+                "lng": 41.27
+            },
+            {
+                "kind": "city",
+                "name": "阿尼",
+                "lat": 40.507,
+                "lng": 43.572
+            },
+            {
+                "kind": "city",
+                "name": "埃里温",
+                "lat": 40.18,
+                "lng": 44.51
+            },
+            {
+                "kind": "field",
+                "lat": 39.553,
+                "lng": 44.98
+            }
+        ]
     },
     {
         "id": "evt_2529",
@@ -68775,7 +75067,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_yibula",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "哈拉和林",
+                "lat": 47.137441,
+                "lng": 103.035278
+            },
+            {
+                "kind": "city",
+                "name": "库伦",
+                "lat": 47.92,
+                "lng": 106.84
+            },
+            {
+                "kind": "city",
+                "name": "牛川",
+                "lat": 40.95,
+                "lng": 112.4
+            },
+            {
+                "kind": "field",
+                "lat": 39.811,
+                "lng": 109.959
+            }
+        ]
     },
     {
         "id": "evt_2184",
@@ -68854,7 +75171,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "an_xibanni",
             "enemyTroops": 17000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "尼沙布尔",
+                "lat": 36.2133,
+                "lng": 58.7958
+            },
+            {
+                "kind": "city",
+                "name": "图斯",
+                "lat": 36.45,
+                "lng": 59.57
+            },
+            {
+                "kind": "field",
+                "lat": 37.664,
+                "lng": 62.185
+            }
+        ]
     },
     {
         "id": "evt_2185",
@@ -68967,7 +75303,29 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "malacca_gen_739",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "果阿",
+                "lat": 15.5023,
+                "lng": 73.9117
+            },
+            {
+                "kind": "city",
+                "name": "柯枝",
+                "lat": 9.97,
+                "lng": 76.24
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 2.193,
+                "lng": 102.249
+            }
+        ]
     },
     {
         "id": "evt_2188",
@@ -69042,7 +75400,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yilihanguo_yisimeier",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "君士坦丁堡",
+                "lat": 41.01,
+                "lng": 28.97
+            },
+            {
+                "kind": "city",
+                "name": "锡瓦斯",
+                "lat": 39.75,
+                "lng": 37.02
+            },
+            {
+                "kind": "city",
+                "name": "埃尔津詹",
+                "lat": 39.75,
+                "lng": 39.49
+            },
+            {
+                "kind": "field",
+                "lat": 39.089,
+                "lng": 44.322
+            }
+        ]
     },
     {
         "id": "evt_2189",
@@ -69134,7 +75517,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 22200,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "里昂",
+                "lat": 45.76,
+                "lng": 4.83
+            },
+            {
+                "kind": "field",
+                "lat": 45.358,
+                "lng": 9.324
+            }
+        ]
     },
     {
         "id": "evt_2190",
@@ -69218,7 +75614,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "mamuluke_gen_688",
             "enemyTroops": 25000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "君士坦丁堡",
+                "lat": 41.01,
+                "lng": 28.97
+            },
+            {
+                "kind": "city",
+                "name": "安卡拉",
+                "lat": 39.9289,
+                "lng": 32.8547
+            },
+            {
+                "kind": "field",
+                "lat": 36.541,
+                "lng": 37.272
+            }
+        ]
     },
     {
         "id": "evt_2191",
@@ -69319,7 +75734,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "mamuluke_gen_689",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "阿勒颇",
+                "lat": 36.2,
+                "lng": 37.16
+            },
+            {
+                "kind": "field",
+                "lat": 30.082,
+                "lng": 31.296
+            }
+        ]
     },
     {
         "id": "evt_2194",
@@ -69383,7 +75811,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "aztec_gen_740",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "特诺奇提特兰",
+                "lat": 19.43,
+                "lng": -99.13
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 19.7,
+                "lng": -98.756
+            }
+        ]
     },
     {
         "id": "evt_2195",
@@ -69585,7 +76038,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "maerta_qishi_gen_693",
             "enemyTroops": 6703,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "君士坦丁堡",
+                "lat": 41.01,
+                "lng": 28.97
+            },
+            {
+                "kind": "city",
+                "name": "羊河",
+                "lat": 40.332,
+                "lng": 26.6
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 36.445,
+                "lng": 28.227
+            }
+        ]
     },
     {
         "id": "evt_2198",
@@ -69645,7 +76126,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gaolu_gen_691",
             "enemyTroops": 18000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "米兰",
+                "lat": 45.46,
+                "lng": 9.19
+            },
+            {
+                "kind": "field",
+                "lat": 45.63,
+                "lng": 8.39
+            }
+        ]
     },
     {
         "id": "evt_2199",
@@ -69859,7 +76353,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gen_ibrahim_lodi",
             "enemyTroops": 12000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "喀布尔",
+                "lat": 34.55,
+                "lng": 69.2
+            },
+            {
+                "kind": "city",
+                "name": "白沙瓦",
+                "lat": 34.01,
+                "lng": 71.52
+            },
+            {
+                "kind": "city",
+                "name": "难揭",
+                "lat": 34.43,
+                "lng": 70.45
+            },
+            {
+                "kind": "field",
+                "lat": 29.391,
+                "lng": 76.969
+            }
+        ]
     },
     {
         "id": "evt_2201",
@@ -69992,7 +76511,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gen_lajos_ii",
             "enemyTroops": 27500,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "罗得城",
+                "lat": 36.44,
+                "lng": 28.22
+            },
+            {
+                "kind": "city",
+                "name": "埃迪尔内",
+                "lat": 41.6781,
+                "lng": 26.5591
+            },
+            {
+                "kind": "city",
+                "name": "鲁西翁",
+                "lat": 40.88,
+                "lng": 26.63
+            },
+            {
+                "kind": "field",
+                "lat": 45.941,
+                "lng": 18.647
+            }
+        ]
     },
     {
         "id": "evt_2204",
@@ -70219,7 +76763,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gen_atahualpa",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "通贝斯",
+                "lat": -3.57,
+                "lng": -80.45
+            },
+            {
+                "kind": "city",
+                "name": "皮乌拉",
+                "lat": -5.19,
+                "lng": -80.63
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": -7.157,
+                "lng": -78.517
+            }
+        ]
     },
     {
         "id": "evt_2210",
@@ -70291,7 +76863,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "weatherKind": "HEATWAVE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "热那亚",
+                "lat": 44.4,
+                "lng": 8.94
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "city",
+                "name": "巴勒莫",
+                "lat": 38.11,
+                "lng": 13.36
+            },
+            {
+                "kind": "field",
+                "lat": 36.806,
+                "lng": 10.301
+            }
+        ]
     },
     {
         "id": "evt_2213",
@@ -70383,7 +76983,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     ]
                 }
             }
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "热那亚",
+                "lat": 44.4,
+                "lng": 8.94
+            },
+            {
+                "kind": "field",
+                "lat": 38.94,
+                "lng": 20.58
+            }
+        ]
     },
     {
         "id": "evt_2535",
@@ -70447,7 +77060,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "yilaka_tundama",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "洪萨",
+                "lat": 5.53,
+                "lng": -73.36
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 5.785,
+                "lng": -73.082
+            }
+        ]
     },
     {
         "id": "evt_2216",
@@ -70567,7 +77205,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "埃迪尔内",
+                "lat": 41.6781,
+                "lng": 26.5591
+            },
+            {
+                "kind": "city",
+                "name": "普罗夫迪夫",
+                "lat": 42.14,
+                "lng": 24.74
+            },
+            {
+                "kind": "city",
+                "name": "索非亚",
+                "lat": 42.7,
+                "lng": 23.32
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 47.496,
+                "lng": 19.04
+            }
+        ]
     },
     {
         "id": "evt_2223",
@@ -70655,7 +77324,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     ]
                 }
             }
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "宁波",
+                "lat": 29.87,
+                "lng": 121.54
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "city",
+                "name": "舟山",
+                "lat": 30.02,
+                "lng": 122.11
+            },
+            {
+                "kind": "field",
+                "lat": 29.72,
+                "lng": 122.25
+            }
+        ]
     },
     {
         "id": "evt_2228",
@@ -70712,7 +77409,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gen_valdivia",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "科利普利",
+                "lat": -37.95,
+                "lng": -72.43
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": -37.792,
+                "lng": -73.332
+            }
+        ]
     },
     {
         "id": "evt_2230",
@@ -70794,7 +77516,41 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_xu_hai",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "宁波",
+                "lat": 29.87,
+                "lng": 121.54
+            },
+            {
+                "kind": "city",
+                "name": "杭州",
+                "lat": 30.25,
+                "lng": 120.16
+            },
+            {
+                "kind": "city",
+                "name": "嘉兴",
+                "lat": 30.75,
+                "lng": 120.76
+            },
+            {
+                "kind": "city",
+                "name": "会稽",
+                "lat": 29.987,
+                "lng": 120.582
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 30.892,
+                "lng": 120.72
+            }
+        ]
     },
     {
         "id": "evt_2231",
@@ -70964,7 +77720,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gen_hemu",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "拉合尔",
+                "lat": 31.55,
+                "lng": 74.35
+            },
+            {
+                "kind": "city",
+                "name": "贾兰达尔",
+                "lat": 31.33,
+                "lng": 75.58
+            },
+            {
+                "kind": "city",
+                "name": "安巴拉",
+                "lat": 30.38,
+                "lng": 76.78
+            },
+            {
+                "kind": "field",
+                "lat": 29.395,
+                "lng": 76.972
+            }
+        ]
     },
     {
         "id": "evt_2236",
@@ -71021,7 +77802,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 5000,
             "weatherKind": "SEA_STORM",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "宫宿",
+                "lat": 35.12,
+                "lng": 136.95
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 35.059,
+                "lng": 136.981
+            }
+        ]
     },
     {
         "id": "evt_2237",
@@ -71229,7 +78029,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "haikou_shouling",
             "enemyTroops": 8000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "临海",
+                "lat": 28.66,
+                "lng": 121.42
+            },
+            {
+                "kind": "field",
+                "lat": 25.228,
+                "lng": 119.342
+            }
+        ]
     },
     {
         "id": "evt_2536",
@@ -71303,7 +78116,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tamoyue_gen_742",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "圣维森特",
+                "lat": -23.96,
+                "lng": -46.39
+            },
+            {
+                "kind": "city",
+                "name": "乌巴图巴",
+                "lat": -23.43,
+                "lng": -45.07
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": -22.92,
+                "lng": -43.172
+            }
+        ]
     },
     {
         "id": "evt_2248",
@@ -71360,7 +78201,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "asai_gen_699",
             "enemyTroops": 19500,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "京都",
+                "lat": 35.01,
+                "lng": 135.77
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 35.416,
+                "lng": 136.322
+            }
+        ]
     },
     {
         "id": "evt_2251",
@@ -72057,7 +78923,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bobai_jun_gen_705",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "榆林",
+                "lat": 38.3567,
+                "lng": 109.7644
+            },
+            {
+                "kind": "field",
+                "lat": 38.487,
+                "lng": 106.231
+            }
+        ]
     },
     {
         "id": "evt_2273",
@@ -72238,7 +79117,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "toyotomi_gen_706",
             "enemyTroops": 22500,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "兴庆府",
+                "lat": 38.537412,
+                "lng": 106.295471
+            },
+            {
+                "kind": "city",
+                "name": "北京",
+                "lat": 39.9,
+                "lng": 116.41
+            },
+            {
+                "kind": "field",
+                "lat": 39.019,
+                "lng": 125.754
+            }
+        ]
     },
     {
         "id": "evt_2277",
@@ -72784,7 +79682,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "aisin_d_huangtaiji",
             "enemyTroops": 9000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "宁远城",
+                "lat": 40.618,
+                "lng": 120.72
+            },
+            {
+                "kind": "field",
+                "lat": 39.893,
+                "lng": 116.442
+            }
+        ]
     },
     {
         "id": "evt_2322",
@@ -73120,7 +80031,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "ming_d_gen_708",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "潼关",
+                "lat": 34.54,
+                "lng": 110.29
+            },
+            {
+                "kind": "field",
+                "lat": 39.916,
+                "lng": 116.397
+            }
+        ]
     },
     {
         "id": "evt_2327",
@@ -73376,7 +80300,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_potocki",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "塞契",
+                "lat": 47.83,
+                "lng": 35.16
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 48.625,
+                "lng": 33.726
+            }
+        ]
     },
     {
         "id": "evt_2531",
@@ -73644,7 +80593,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "weatherKind": "MONSOON_SQUALL",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "㵲溪",
+                "lat": 27.05,
+                "lng": 108.42
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 25.274,
+                "lng": 110.29
+            }
+        ]
     },
     {
         "id": "evt_2338",
@@ -73860,7 +80834,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gen_nikan",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "始安",
+                "lat": 25.27,
+                "lng": 110.29
+            },
+            {
+                "kind": "field",
+                "lat": 26.893,
+                "lng": 112.572
+            }
+        ]
     },
     {
         "id": "evt_2348",
@@ -74016,7 +81003,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "osman_gen_713",
             "enemyTroops": 27000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "维也纳",
+                "lat": 48.2,
+                "lng": 16.37
+            },
+            {
+                "kind": "city",
+                "name": "肖普朗",
+                "lat": 47.68,
+                "lng": 16.59
+            },
+            {
+                "kind": "city",
+                "name": "克尔门德",
+                "lat": 47.01,
+                "lng": 16.6
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 46.945,
+                "lng": 16.274
+            }
+        ]
     },
     {
         "id": "evt_2357",
@@ -74083,7 +81101,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "mowoer_ramsingh",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "戈尔冈",
+                "lat": 27.479,
+                "lng": 94.8889
+            },
+            {
+                "kind": "city",
+                "name": "卡利亚博尔",
+                "lat": 26.54,
+                "lng": 92.93
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 26.182,
+                "lng": 91.674
+            }
+        ]
     },
     {
         "id": "evt_2359",
@@ -74158,7 +81201,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 29526,
             "weatherKind": "BLIZZARD",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "利沃夫",
+                "lat": 49.84,
+                "lng": 24.03
+            },
+            {
+                "kind": "city",
+                "name": "加利奇",
+                "lat": 49.12,
+                "lng": 24.72
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 48.522,
+                "lng": 26.498
+            }
+        ]
     },
     {
         "id": "evt_2369",
@@ -74236,7 +81304,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gen_kara_mustafa",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "霍京",
+                "lat": 48.52,
+                "lng": 26.5
+            },
+            {
+                "kind": "field",
+                "lat": 48.277,
+                "lng": 16.336
+            }
+        ]
     },
     {
         "id": "evt_2372",
@@ -74328,7 +81409,41 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "eluosi_diguo_gen_725",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "卜奎",
+                "lat": 47.305322,
+                "lng": 123.752747
+            },
+            {
+                "kind": "city",
+                "name": "莫尔根",
+                "lat": 49.176,
+                "lng": 125.228
+            },
+            {
+                "kind": "city",
+                "name": "瑷珲",
+                "lat": 50.25,
+                "lng": 127.5
+            },
+            {
+                "kind": "city",
+                "name": "呼玛",
+                "lat": 51.72,
+                "lng": 126.65
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 53.385,
+                "lng": 124.09
+            }
+        ]
     },
     {
         "id": "evt_2373",
@@ -74392,7 +81507,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "osman_gen_717",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "布达佩斯",
+                "lat": 47.49,
+                "lng": 19.04
+            },
+            {
+                "kind": "city",
+                "name": "巴亚",
+                "lat": 46.18,
+                "lng": 18.95
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 45.852,
+                "lng": 18.409
+            }
+        ]
     },
     {
         "id": "evt_2374",
@@ -74561,7 +81704,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "oirat_ming_gaerdan",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "北京",
+                "lat": 39.9,
+                "lng": 116.41
+            },
+            {
+                "kind": "city",
+                "name": "古北口",
+                "lat": 40.69,
+                "lng": 117.16
+            },
+            {
+                "kind": "city",
+                "name": "马盂山",
+                "lat": 41.01735,
+                "lng": 118.699036
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 42.585,
+                "lng": 117.131
+            }
+        ]
     },
     {
         "id": "evt_2377",
@@ -74646,7 +81820,41 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "osman_gen_722",
             "enemyTroops": 26500,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "布达佩斯",
+                "lat": 47.49,
+                "lng": 19.04
+            },
+            {
+                "kind": "city",
+                "name": "巴亚",
+                "lat": 46.18,
+                "lng": 18.95
+            },
+            {
+                "kind": "city",
+                "name": "奥西耶克",
+                "lat": 45.56,
+                "lng": 18.7
+            },
+            {
+                "kind": "city",
+                "name": "西尔米乌姆",
+                "lat": 44.97,
+                "lng": 19.61
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 45.141,
+                "lng": 20.258
+            }
+        ]
     },
     {
         "id": "evt_2382",
@@ -74723,7 +81931,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "oirat_ming_gaerdan",
             "enemyTroops": 14000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "归化城",
+                "lat": 40.84,
+                "lng": 111.68
+            },
+            {
+                "kind": "city",
+                "name": "武川镇",
+                "lat": 41.2661,
+                "lng": 111.1322
+            },
+            {
+                "kind": "city",
+                "name": "库伦",
+                "lat": 47.92,
+                "lng": 106.84
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 47.768,
+                "lng": 107.502
+            }
+        ]
     },
     {
         "id": "evt_2383",
@@ -74787,7 +82026,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_mustafa_ii",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "布达佩斯",
+                "lat": 47.49,
+                "lng": 19.04
+            },
+            {
+                "kind": "city",
+                "name": "巴亚",
+                "lat": 46.18,
+                "lng": 18.95
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 45.932,
+                "lng": 20.091
+            }
+        ]
     },
     {
         "id": "evt_2384",
@@ -74953,7 +82220,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 6000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "固尔札",
+                "lat": 43.901854,
+                "lng": 81.315308
+            },
+            {
+                "kind": "city",
+                "name": "拨换城",
+                "lat": 41.17,
+                "lng": 80.25
+            },
+            {
+                "kind": "city",
+                "name": "昆岗",
+                "lat": 40.54,
+                "lng": 81.26
+            },
+            {
+                "kind": "city",
+                "name": "麻扎塔格",
+                "lat": 38.58,
+                "lng": 80.8
+            },
+            {
+                "kind": "field",
+                "lat": 29.655,
+                "lng": 91.117
+            }
+        ]
     },
     {
         "id": "evt_2408",
@@ -75118,7 +82416,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 27500,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "逻些",
+                "lat": 29.65,
+                "lng": 91.1
+            },
+            {
+                "kind": "field",
+                "lat": 29.836,
+                "lng": 91.728
+            }
+        ]
     },
     {
         "id": "evt_2410",
@@ -75187,7 +82498,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 5000,
             "weatherKind": "SEA_FOG",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "青唐城",
+                "lat": 36.644182,
+                "lng": 101.738892
+            },
+            {
+                "kind": "city",
+                "name": "伏俟城",
+                "lat": 36.76089,
+                "lng": 99.742126
+            },
+            {
+                "kind": "city",
+                "name": "台吉乃尔",
+                "lat": 36.4266,
+                "lng": 94.896
+            },
+            {
+                "kind": "field",
+                "lat": 36.812,
+                "lng": 95.925
+            }
+        ]
     },
     {
         "id": "evt_2412",
@@ -75249,7 +82585,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 25000,
             "weatherKind": "SEA_STORM",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "科布多",
+                "lat": 48.01,
+                "lng": 91.64
+            },
+            {
+                "kind": "field",
+                "lat": 48.625,
+                "lng": 88.295
+            }
+        ]
     },
     {
         "id": "evt_2413",
@@ -75321,7 +82670,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_xiaoceling",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "扎布汗",
+                "lat": 47.844489,
+                "lng": 94.174805
+            },
+            {
+                "kind": "field",
+                "lat": 47.201,
+                "lng": 102.843
+            }
+        ]
     },
     {
         "id": "evt_2431",
@@ -75409,7 +82771,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 5000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "科布多",
+                "lat": 48.01,
+                "lng": 91.64
+            },
+            {
+                "kind": "city",
+                "name": "布尔根",
+                "lat": 46.09,
+                "lng": 91.53
+            },
+            {
+                "kind": "field",
+                "lat": 43.165,
+                "lng": 80.32
+            }
+        ]
     },
     {
         "id": "evt_2433",
@@ -75504,7 +82885,29 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "瑞波",
+                "lat": 22.57,
+                "lng": 95.7
+            },
+            {
+                "kind": "city",
+                "name": "因瓦",
+                "lat": 21.85,
+                "lng": 96.0667
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 17.335,
+                "lng": 96.481
+            }
+        ]
     },
     {
         "id": "evt_2437",
@@ -75597,7 +83000,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 7600,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "昆岗",
+                "lat": 40.54,
+                "lng": 81.26
+            },
+            {
+                "kind": "city",
+                "name": "拨换城",
+                "lat": 41.17,
+                "lng": 80.25
+            },
+            {
+                "kind": "field",
+                "lat": 38.412,
+                "lng": 77.248
+            }
+        ]
     },
     {
         "id": "evt_2440",
@@ -75729,7 +83151,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gen_sadashivrao",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "坎大哈",
+                "lat": 31.6289,
+                "lng": 65.7372
+            },
+            {
+                "kind": "field",
+                "lat": 29.391,
+                "lng": 76.968
+            }
+        ]
     },
     {
         "id": "evt_2443",
@@ -75807,7 +83242,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "konbaung_gen_729",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "尖竹汶",
+                "lat": 12.61,
+                "lng": 102.1
+            },
+            {
+                "kind": "field",
+                "lat": 14.369,
+                "lng": 100.568
+            }
+        ]
     },
     {
         "id": "evt_2444",
@@ -76047,7 +83495,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "eluosi_diguo_gen_730",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "察里津",
+                "lat": 48.7,
+                "lng": 44.51
+            },
+            {
+                "kind": "city",
+                "name": "乌拉尔斯克",
+                "lat": 51.23,
+                "lng": 51.37
+            },
+            {
+                "kind": "city",
+                "name": "萨拉托夫",
+                "lat": 51.53,
+                "lng": 46.03
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 46.215,
+                "lng": 75.42
+            }
+        ]
     },
     {
         "id": "evt_2451",
@@ -76123,7 +83599,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_sonom",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "成都",
+                "lat": 30.57,
+                "lng": 104.07
+            },
+            {
+                "kind": "city",
+                "name": "美诺寨",
+                "lat": 31,
+                "lng": 102.4
+            },
+            {
+                "kind": "field",
+                "lat": 31.462,
+                "lng": 102.054
+            }
+        ]
     },
     {
         "id": "evt_2456",
@@ -76208,7 +83703,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 14000,
             "weatherKind": "MONSOON_SQUALL",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "刺桐",
+                "lat": 24.9,
+                "lng": 118.5833
+            },
+            {
+                "kind": "field",
+                "lat": 23.48,
+                "lng": 120.449
+            }
+        ]
     },
     {
         "id": "evt_2459",
@@ -76379,7 +83887,41 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "weatherKind": "MONSOON_SQUALL",
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "成都",
+                "lat": 30.57,
+                "lng": 104.07
+            },
+            {
+                "kind": "city",
+                "name": "打箭炉",
+                "lat": 30.05,
+                "lng": 101.96
+            },
+            {
+                "kind": "city",
+                "name": "临邛",
+                "lat": 30.4149,
+                "lng": 103.4619
+            },
+            {
+                "kind": "city",
+                "name": "严道",
+                "lat": 30.000133,
+                "lng": 102.972107
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 27.912,
+                "lng": 85.362
+            }
+        ]
     },
     {
         "id": "evt_2463",
@@ -76449,7 +83991,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "maoyi_gen_743",
             "enemyTroops": 8500,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "拉海纳",
+                "lat": 20.89,
+                "lng": -156.68
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 21.366,
+                "lng": -157.793
+            }
+        ]
     },
     {
         "id": "evt_2464",
@@ -76518,7 +84085,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "gelujiya_erekle_ii",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "雷伊",
+                "lat": 35.6,
+                "lng": 51.44
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "city",
+                "name": "大不里士",
+                "lat": 38.08,
+                "lng": 46.29
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 41.67,
+                "lng": 44.822
+            }
+        ]
     },
     {
         "id": "evt_2471",
@@ -76608,7 +84203,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     ]
                 }
             }
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "嘉定",
+                "lat": 10.78,
+                "lng": 106.7
+            },
+            {
+                "kind": "city",
+                "name": "芽庄",
+                "lat": 12.24,
+                "lng": 109.19
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "even"
+            },
+            {
+                "kind": "field",
+                "lat": 16.65,
+                "lng": 107.75
+            }
+        ]
     },
     {
         "id": "evt_2487",
@@ -76690,7 +84310,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "weatherKind": "HEATWAVE",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "拉合尔",
+                "lat": 31.55,
+                "lng": 74.35
+            },
+            {
+                "kind": "city",
+                "name": "萨希瓦尔",
+                "lat": 30.67,
+                "lng": 73.11
+            },
+            {
+                "kind": "field",
+                "lat": 30.198,
+                "lng": 71.472
+            }
+        ]
     },
     {
         "id": "evt_2491",
@@ -76920,7 +84559,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "manzhou_d_gen_733",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长沙",
+                "lat": 28.19,
+                "lng": 112.97
+            },
+            {
+                "kind": "city",
+                "name": "湘阴",
+                "lat": 28.69,
+                "lng": 112.88
+            },
+            {
+                "kind": "field",
+                "lat": 30.545,
+                "lng": 114.305
+            }
+        ]
     },
     {
         "id": "evt_2505",
