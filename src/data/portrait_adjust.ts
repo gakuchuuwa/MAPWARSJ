@@ -11017,11 +11017,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 14,
             "offsetY": 4
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_73.png": {
-            "scale": 1.14,
-            "offsetX": 3,
-            "offsetY": 1
-        },
         "/assets/CENTRAL/long2_weixiaokuan.png": {
             "scale": 1.07,
             "offsetX": 0,
@@ -11373,8 +11368,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 7
         },
         "/assets/WEI/zhao_zhaokuo.png": {
-            "scale": 1.12,
-            "offsetX": 0,
+            "scale": 1.14,
+            "offsetX": 9,
             "offsetY": -22
         },
         "/assets/TIBET/tubo_shouling_2.png": {
@@ -12261,6 +12256,56 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 15,
             "offsetY": -30
+        },
+        "/assets/WEI/wei_yuanyi_shoujiang.png": {
+            "scale": 1.2,
+            "offsetX": 0,
+            "offsetY": -17
+        },
+        "/assets/HUGUANG/__闲置__HUGUANG_01.png": {
+            "scale": 1.1,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/CENTRAL/chuguo_qingxiangwang.png": {
+            "scale": 1.14,
+            "offsetX": 3,
+            "offsetY": 1
+        },
+        "/assets/WEI/wei_mangmao.png": {
+            "scale": 1.18,
+            "offsetX": 10,
+            "offsetY": -22
+        },
+        "/assets/CENTRAL/han_nanyang_shoujiang.png": {
+            "scale": 1.41,
+            "offsetX": 64,
+            "offsetY": -16
+        },
+        "/assets/WEI/shang_weiwuji.png": {
+            "scale": 1.24,
+            "offsetX": -26,
+            "offsetY": 13
+        },
+        "/assets/CENTRAL/bfe3_9.png": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": 10
+        },
+        "/assets/CENTRAL/zhou_xizhouwengong.png": {
+            "scale": 1.05,
+            "offsetX": 6,
+            "offsetY": -15
+        },
+        "/assets/CENTRAL/qin_mengao.png": {
+            "scale": 1.05,
+            "offsetX": 7,
+            "offsetY": -6
+        },
+        "/assets/CENTRAL/zhou_dongzhoujun.png": {
+            "scale": 1.01,
+            "offsetX": 9,
+            "offsetY": -41
         }
     },
     "folderGuides": {

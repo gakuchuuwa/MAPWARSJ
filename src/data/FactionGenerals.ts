@@ -494,7 +494,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     zhongshan: [
         // 🔴 [2026-11-13 主人令「一个事件两个势力，一个势力一个武将，没有名字的就用泛指」] 0 据点势力补将
         { generalId: 'zhongshan_simazhou', factionId: 'zhongshan', cityId: 'city_zhongshan', generalName: '司马赒', portrait: '/assets/WEI/zhongshan_simazhou.png', eliteName: '中山车兵', eliteTier: 4 },   // 中山相邦；中山王鼎铭「命相邦赒……伐燕」，约前314 统军伐燕
-        { generalId: 'zhongshan_wangshang', factionId: 'zhongshan', cityId: 'city_zhending', generalName: '中山王尚', portrait: '/assets/WEI/zhongshan_wangshang.png', eliteName: '中山车兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 前296年灵寿灭中山末代国君
+        { generalId: 'zhongshan_wangshang', factionId: 'zhongshan', cityId: 'city_zhending', generalName: '中山王尚', portrait: '/assets/WEI/zhongshan_wangshang.png', legionName: '先秦军团', eliteName: '中山车兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 前296年灵寿灭中山末代国君；🔴 [2026-11-23 主人令] 改套先秦军团（原自动落到古典时代太行军团）
     ],
     corcyra: [
         // 🔴 [2026-11-13 主人令「一个事件两个势力，一个势力一个武将，没有名字的就用泛指」] 0 据点势力补将
@@ -6374,7 +6374,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'chuguo_doubobi', factionId: 'chuguo', cityId: 'city_shicheng', generalName: '斗伯比', portrait: '/assets/HUGUANG/chuguo_doubobi.png', eliteName: '郊郢守军', eliteTier: 4 },   // 楚武王时令尹，佐楚开拓汉东；郊郢为楚别都（镇守）
         { generalId: 'chuguo_pandang', factionId: 'chuguo', cityId: 'city_yunmeng', generalName: '潘党', portrait: '/assets/HUGUANG/chuguo_pandang.png', eliteName: '楚国亲卫', eliteTier: 4 },   // 楚大夫，前575 鄢陵之战与养由基同率楚军射士（居楚地）
         { generalId: 'chuguo_caojiu', factionId: 'chuguo', cityId: 'city_hulaoguan', generalName: '曹咎', portrait: '/assets/HUGUANG/chuguo_caojiu.png', eliteName: '楚国亲卫', eliteTier: 4 },   // [2026-11-18 编年史补将] 西楚海春侯，前203年守成皋汜水败亡
-        { generalId: 'chuguo_qingxiangwang', factionId: 'chuguo', cityId: 'city_ying', generalName: '楚顷襄王', portrait: '/assets/HUGUANG/chuguo_qingxiangwang.png', eliteName: '楚国亲卫', eliteTier: 4 },   // [2026-11-18 编年史补将/经典战转正] 楚顷襄王熊横，前278年郢都失守东迁陈城
+        { generalId: 'chuguo_qingxiangwang', factionId: 'chuguo', cityId: 'city_ying', generalName: '楚顷襄王', portrait: '/assets/CENTRAL/chuguo_qingxiangwang.png', eliteName: '楚国亲卫', eliteTier: 4 },   // [2026-11-18 编年史补将/经典战转正] 楚顷襄王熊横，前278年郢都失守东迁陈城
         { generalId: 'chuguo_longju', factionId: 'chuguo', cityId: 'city_shouxian', generalName: '龙且', portrait: '/assets/HUGUANG/chuguo_longju.png', eliteName: '西楚骁骑', eliteTier: 2 },   // [2026-11-18 编年史补将/经典战转正] 西楚大司马，随项梁东阿破章邯、击破英布，前204年潍水战死
     ],
     liusong: [
