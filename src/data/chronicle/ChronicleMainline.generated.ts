@@ -1493,20 +1493,28 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": [
-                    {
-                        "id": "city_kalisituosi",
-                        "name": "卡里斯托斯",
-                        "lat": 38.01,
-                        "lng": 24.42
-                    },
-                    {
-                        "id": "city_yadian",
-                        "name": "雅典",
-                        "lat": 37.98,
-                        "lng": 23.72
-                    }
-                ]
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_kalisituosi",
+                        "city_yadian"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 37.839,
+                            "lng": 24.318
+                        },
+                        {
+                            "lat": 38.115,
+                            "lng": 24.015
+                        },
+                        {
+                            "lat": 38.12,
+                            "lng": 23.97
+                        }
+                    ],
+                    "landing": true
+                }
             },
             "chronicleFrom": "city_adana",
             "targetLat": 38.12,

@@ -4,7 +4,7 @@
  "size": 120,
  "cellMeters": 25,
  "passableAll": true,
- "generatedAt": "2026-11-17T07:31:10.204Z",
+ "generatedAt": "2026-11-22T10:02:29.099Z",
  "records": [
   {
    "id": "city_weiyeena",
@@ -5091,15 +5091,15 @@
   {
    "id": "city_tashkent",
    "file": "site_city_tashkent.json",
-   "bytes": 349391,
+   "bytes": 300806,
    "koppen": "Dsa",
-   "theme": "PALAEARCTIC_EUROPE_TEMPERATE",
+   "theme": "PALAEARCTIC_EUROPE_MEDITERRANEAN",
    "water": "WorldCover",
    "waterCells": 4,
    "waterPct": 0,
    "reliefM": 41,
    "cliffs": 0,
-   "top": "Grass 2 89.8% · Forest 5.5% · Pine Forest 2.2% · Forest, Bush 1.2%",
+   "top": "Grass 3 89.8% · Forest, Mediterranean 5.5% · Pine Forest 2.2% · Forest, Bush 1.1%",
    "verify": "ok"
   },
   {
@@ -11251,15 +11251,15 @@
   {
    "id": "city_yilamu",
    "file": "site_city_yilamu.json",
-   "bytes": 325175,
+   "bytes": 274467,
    "koppen": "Dsa",
-   "theme": "PALAEARCTIC_EUROPE_TEMPERATE",
+   "theme": "PALAEARCTIC_EUROPE_MEDITERRANEAN",
    "water": "WorldCover",
    "waterCells": 0,
    "waterPct": 0,
    "reliefM": 246,
    "cliffs": 0,
-   "top": "Grass 2 91.9% · Forest 5% · Pine Forest 2.1% · Forest, Bush 0.8%",
+   "top": "Grass 3 91.9% · Forest, Mediterranean 5% · Pine Forest 2.2% · Forest, Bush 0.4%",
    "verify": "ok"
   },
   {
@@ -11937,15 +11937,15 @@
   {
    "id": "city_helate",
    "file": "site_city_helate.json",
-   "bytes": 329375,
+   "bytes": 286028,
    "koppen": "Dsb",
-   "theme": "PALAEARCTIC_EUROPE_TEMPERATE",
+   "theme": "PALAEARCTIC_EUROPE_MEDITERRANEAN",
    "water": "WorldCover",
    "waterCells": 118,
    "waterPct": 0.8,
    "reliefM": 661,
    "cliffs": 0,
-   "top": "Grass 2 88.8% · Forest 5% · Pine Forest 2.2% · Beach 2.1%",
+   "top": "Grass 3 88.8% · Forest, Mediterranean 4.8% · Pine Forest 2.2% · Beach 2.1%",
    "verify": "ok"
   },
   {
@@ -13379,15 +13379,15 @@
   {
    "id": "city_hamadan",
    "file": "site_city_hamadan.json",
-   "bytes": 328031,
+   "bytes": 280588,
    "koppen": "Dsa",
-   "theme": "PALAEARCTIC_EUROPE_TEMPERATE",
+   "theme": "PALAEARCTIC_EUROPE_MEDITERRANEAN",
    "water": "WorldCover",
    "waterCells": 15,
    "waterPct": 0.1,
    "reliefM": 119,
    "cliffs": 0,
-   "top": "Grass 2 91.4% · Forest 5% · Pine Forest 2.2% · Forest, Bush 0.5%",
+   "top": "Grass 3 91.4% · Forest, Mediterranean 5% · Pine Forest 2.2% · Forest, Autumn 0.6%",
    "verify": "ok"
   },
   {
@@ -17663,15 +17663,15 @@
   {
    "id": "city_alamut",
    "file": "site_city_alamut.json",
-   "bytes": 335922,
+   "bytes": 282701,
    "koppen": "Dsb",
-   "theme": "PALAEARCTIC_EUROPE_TEMPERATE",
+   "theme": "PALAEARCTIC_EUROPE_MEDITERRANEAN",
    "water": "WorldCover",
    "waterCells": 0,
    "waterPct": 0,
    "reliefM": 1077,
    "cliffs": 0,
-   "top": "Grass 2 91.6% · Forest 5% · Pine Forest 2.2% · Forest, Autumn 0.6%",
+   "top": "Grass 3 91.6% · Forest, Mediterranean 5% · Pine Forest 2.2% · Forest, Autumn 0.6%",
    "verify": "ok"
   },
   {
@@ -17957,15 +17957,15 @@
   {
    "id": "city_rhandeia",
    "file": "site_city_rhandeia.json",
-   "bytes": 337278,
+   "bytes": 281028,
    "koppen": "Dsa",
-   "theme": "PALAEARCTIC_EUROPE_TEMPERATE",
+   "theme": "PALAEARCTIC_EUROPE_MEDITERRANEAN",
    "water": "WorldCover",
    "waterCells": 696,
    "waterPct": 4.8,
    "reliefM": 286,
    "cliffs": 0,
-   "top": "Grass 2 84.3% · Forest 5% · Water, Shallow 4.8% · Beach 2.5%",
+   "top": "Grass 3 84.3% · Forest, Mediterranean 5% · Water, Shallow 4.8% · Beach 2.5%",
    "verify": "ok"
   },
   {
@@ -19931,15 +19931,15 @@
   {
    "id": "city_taron",
    "file": "site_city_taron.json",
-   "bytes": 342410,
+   "bytes": 287260,
    "koppen": "Dsa",
-   "theme": "PALAEARCTIC_EUROPE_TEMPERATE",
+   "theme": "PALAEARCTIC_EUROPE_MEDITERRANEAN",
    "water": "WorldCover",
    "waterCells": 0,
    "waterPct": 0,
    "reliefM": 347,
    "cliffs": 0,
-   "top": "Grass 2 89.9% · Forest 5% · Pine Forest 2.2% · Forest, Bush 1.8%",
+   "top": "Grass 3 89.9% · Forest, Mediterranean 5% · Pine Forest 2.2% · Forest, Bush 1.9%",
    "verify": "ok"
   },
   {
@@ -20155,15 +20155,15 @@
   {
    "id": "city_ahlat",
    "file": "site_city_ahlat.json",
-   "bytes": 297429,
+   "bytes": 265065,
    "koppen": "Dsa",
-   "theme": "PALAEARCTIC_EUROPE_TEMPERATE",
+   "theme": "PALAEARCTIC_EUROPE_MEDITERRANEAN",
    "water": "WorldCover",
    "waterCells": 5472,
    "waterPct": 38,
    "reliefM": 211,
    "cliffs": 0,
-   "top": "Grass 2 50.4% · Water, Shallow 38% · Forest 6.2% · Pine Forest 2.2%",
+   "top": "Grass 3 50.4% · Water, Shallow 38% · Forest, Mediterranean 5.9% · Pine Forest 2.2%",
    "verify": "ok"
   },
   {
@@ -20953,15 +20953,15 @@
   {
    "id": "city_kangavar",
    "file": "site_city_kangavar.json",
-   "bytes": 329900,
+   "bytes": 277416,
    "koppen": "Dsa",
-   "theme": "PALAEARCTIC_EUROPE_TEMPERATE",
+   "theme": "PALAEARCTIC_EUROPE_MEDITERRANEAN",
    "water": "WorldCover",
    "waterCells": 0,
    "waterPct": 0,
    "reliefM": 163,
    "cliffs": 0,
-   "top": "Grass 2 91.7% · Forest 5% · Pine Forest 2.2% · Forest, Bush 0.7%",
+   "top": "Grass 3 91.7% · Forest, Mediterranean 5% · Pine Forest 2.2% · Forest, Bush 0.6%",
    "verify": "ok"
   },
   {

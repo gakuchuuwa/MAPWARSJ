@@ -156,37 +156,55 @@ export class WeatherLayer extends L.Layer {
     }
 
     private initPools(): void {
-        // 预分配粒子池，全程零 GC
+        // 确定性高质量伪随机流（mulberry32）：避免原 `u=i*0.618%1, v=i*0.382%1` 满足 u+v≡1 导致全员共线，
+        // 以及 `((i*17)%19)` 仅 19 档等差离散速度导致雨滴同速成排移动与周期共振排阵。
+        let seed = 0x9e3779b9;
+        const nextRand = (): number => {
+            seed = (seed + 0x6d2b79f5) | 0;
+            let r = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+            r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+            return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+        };
+
+        // 预分配粒子池，全程零 GC；保持 远(90)/中(80)/近(50) 层数比例并打散顺序
+        const layers = new Uint8Array(220);
+        for (let i = 0; i < 220; i++) layers[i] = i < 90 ? 0 : i < 170 ? 1 : 2;
+        for (let i = layers.length - 1; i > 0; i--) {
+            const j = Math.floor(nextRand() * (i + 1));
+            const tmp = layers[i];
+            layers[i] = layers[j];
+            layers[j] = tmp;
+        }
         for (let i = 0; i < 220; i++) {
-            const layer = i < 90 ? 0 : i < 170 ? 1 : 2;
+            const layer = layers[i];
             this.particles.push({
-                u: ((i * 0.61803398875) % 1),
-                v: ((i * 0.38196601125) % 1),
-                speed: (0.72 + ((i * 17) % 19) / 30) * (0.75 + layer * 0.22),
-                size: (0.68 + ((i * 23) % 13) / 20) * (0.72 + layer * 0.28),
-                phase: ((i * 1.37) % (Math.PI * 2)),
+                u: nextRand(),
+                v: nextRand(),
+                speed: (0.72 + nextRand() * 0.63) * (0.75 + layer * 0.22),
+                size: (0.68 + nextRand() * 0.62) * (0.72 + layer * 0.28),
+                phase: nextRand() * Math.PI * 2,
                 layer,
             });
         }
         for (let i = 0; i < 55; i++) {
             this.splashes.push({
-                u: ((i * 0.7548776662) % 1),
-                v: ((i * 0.5698402909) % 1),
-                speed: 0.8 + ((i * 11) % 9) * 0.08,
-                size: 0.7 + ((i * 7) % 11) * 0.08,
-                phase: (i * 0.43) % 1,
+                u: nextRand(),
+                v: nextRand(),
+                speed: 0.78 + nextRand() * 0.68,
+                size: 0.7 + nextRand() * 0.8,
+                phase: nextRand(),
                 layer: i % 2,
             });
         }
         for (let i = 0; i < 16; i++) {
             this.fogPuffs.push({
-                u: ((i * 0.618034 + 0.13) % 1),
-                v: ((i * 0.414213 + 0.07) % 1),
-                rx: 180 + (i % 5) * 65,
-                ry: 95 + (i % 4) * 38,
-                speed: 14 + (i % 6) * 4,
-                alpha: 0.055 + (i % 4) * 0.018,
-                phase: i * 0.9,
+                u: ((i + nextRand() * 0.75) / 16) % 1,
+                v: nextRand(),
+                rx: 180 + nextRand() * 260,
+                ry: 95 + nextRand() * 150,
+                speed: 14 + nextRand() * 22,
+                alpha: 0.055 + nextRand() * 0.06,
+                phase: nextRand() * Math.PI * 2,
             });
         }
     }
@@ -887,11 +905,19 @@ export class WeatherLayer extends L.Layer {
         const cosA = Math.cos(windAngle);
         const paths = [new Path2D(), new Path2D(), new Path2D()];
 
+        const spanX = cw + 200;
+        const spanY = ch + 200;
         for (let i = 0; i < count; i++) {
             const p = this.particles[i];
             const spd = fallSpeed * p.speed;
-            const x = ((p.u * (cw + 200) + t * spd * sinA) % (cw + 200) + (cw + 200)) % (cw + 200) - 100;
-            const y = ((p.v * (ch + 200) + t * spd * cosA) % (ch + 200) + (ch + 200)) % (ch + 200) - 100;
+            const rawY = p.v * spanY + t * spd * cosA;
+            const wrap = Math.floor(rawY / spanY);
+            // 每次落出底边并在屏外回卷到顶边时，按圈数换一条确定性水平轨道，杜绝重复循环与排阵感
+            const wrapJitter = Math.sin(wrap * 12.9898 + p.phase * 78.233) * 43758.5453;
+            const uCycle = p.u + (wrapJitter - Math.floor(wrapJitter));
+            const rawX = uCycle * spanX + t * spd * sinA;
+            const x = ((rawX % spanX) + spanX) % spanX - 100;
+            const y = ((rawY % spanY) + spanY) % spanY - 100;
             const len = baseLen * p.size;
             const path = paths[p.layer];
             path.moveTo(x, y);

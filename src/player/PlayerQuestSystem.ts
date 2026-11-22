@@ -3752,7 +3752,9 @@ export class PlayerQuestSystem {
                 this.chronicleFollowStopKey = null;
                 if (isBattle) this.onArriveChronicleBattlefield();
             };
-            const seaApproach = isBattle ? classic.routeFinalLeg?.seaApproach : undefined;
+            const seaApproach = isBattle && !classic.routeFinalLeg?.seaApproach?.landing
+                ? classic.routeFinalLeg?.seaApproach
+                : undefined;
             const seaPath = seaApproach
                 ? buildChronicleLeg(me, stop, { mode: 'sea', hops: [], seaApproach })
                 : null;
@@ -3814,7 +3816,9 @@ export class PlayerQuestSystem {
         // 3. 玩家尚在折线之外 → 稳步赶往最近的可靠切入站（不半路改道刷路）
         if (heading && this.chronicleFollowMode === 'approach') return true;
         const stops = this.getChronicleRouteStops(fb);
-        const seaBattleOnly = !!classic.routeFinalLeg?.seaApproach && stops.length > 1;
+        const seaBattleOnly = !!classic.routeFinalLeg?.seaApproach
+            && !classic.routeFinalLeg.seaApproach.landing
+            && stops.length > 1;
         const candidates = seaBattleOnly ? stops.filter((s) => !s.isBattle) : stops;
         let bestStop = candidates[0] ?? battleStop;
         let bestDist = Infinity;

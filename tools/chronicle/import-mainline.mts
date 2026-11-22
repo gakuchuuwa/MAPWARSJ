@@ -273,6 +273,31 @@ for (const s of orderedScript) {
         const seaApproach = seaApproachBuilder.build({ lat: naval.waterLat, lng: naval.waterLng }, fromPortHint);
         if (!seaApproach) errors.push(`${s.eventId} ${ev.title} 无法生成纯水海战进场折线`);
         ev.battle.routeFinalLeg = { mode: 'sea', hops, ...(seaApproach ? { seaApproach } : {}) };
+    } else if (
+        // 🔴 [2026-11-22 主人定方案 A] 跨海抢滩登陆的滨海陆地战场（如马拉松之战）：
+        //    不污染正式港口海路网（VectorSeaRouteData 仅连 isPort 港口），在导表期生成从海路直抵滩头的纯水登陆折线（landing: true），
+        //    避免运行时 nearestPortId 误绕至对岸港口（雅典）导致战略绕路、战术攻守方位翻转。
+        s.eventId === 'evt_0072'
+        && ev.battle
+        && ev.battle.battleType === 'field'
+        && ev.battle.routeFinalLeg?.mode === 'sea'
+    ) {
+        const f = ev.battle.routeFinalLeg;
+        const hops = f.hops ?? [];
+        const lastHopId = hops.length ? hops[hops.length - 1].id : undefined;
+        const lastViaName = ev.battle.routeVia?.at(-1)?.name;
+        const lastViaCity = lastViaName ? cityByName.get(lastViaName) : undefined;
+        const fromCityObj = ev.battle.chronicleFrom ? cityById.get(ev.battle.chronicleFrom) : undefined;
+        const fromPortHint = lastHopId
+            ?? (lastViaCity?.isPort ? lastViaCity.id : undefined)
+            ?? (fromCityObj?.isPort ? fromCityObj.id : undefined);
+        const seaApproach = seaApproachBuilder.build({ lat: ev.battle.targetLat, lng: ev.battle.targetLng }, fromPortHint);
+        if (!seaApproach) errors.push(`${s.eventId} ${ev.title} 无法生成纯水抢滩登陆折线`);
+        ev.battle.routeFinalLeg = {
+            mode: 'sea',
+            hops,
+            ...(seaApproach ? { seaApproach: { ...seaApproach, landing: true } } : {}),
+        };
     }
     // 🔴 [2026-11-22 主人「长行军每一屏走到某个据点再播」] 战略播报逐屏挂点（全库字段 `战略锚点`）
     //    写法：分号分隔、与战略播报一屏一项，可写 `开拔`（出发据点）、`战场`（本场战场，末项）、

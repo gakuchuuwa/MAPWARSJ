@@ -11308,7 +11308,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -23
         },
         "/assets/ATHENIANS/xila_pericles.png": {
-            "scale": 1.26,
+            "scale": 1.28,
             "offsetX": 0,
             "offsetY": 31
         },
@@ -12241,6 +12241,11 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -18
+        },
+        "/assets/GREECE/chalcis_shouling.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": 0
         }
     },
     "folderGuides": {

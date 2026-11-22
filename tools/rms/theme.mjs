@@ -42,6 +42,7 @@ export function pickTheme(lat, lng, koppen) {
   if (g === 'A') return lng < 60 ? why('AFROTROPICAL_TROPICAL', '非洲/阿拉伯·热带') : why('INDOMALAYAN_TROPICAL', '印度马来·热带');
   if (g === 'B') return (lng >= 100 && k.startsWith('BS')) ? why('PALAEARCTIC_ASIA_TEMPERATE', '东亚草原') : why('PALAEARCTIC_MIDDLE_EAST_DESERT', '干旱区');
   if (k.startsWith('Cs')) return why('PALAEARCTIC_EUROPE_MEDITERRANEAN', '夏干冬雨');
+  if ((k === 'Dsa' || k === 'Dsb') && lng >= 26 && lng < 75 && lat < 45) return why('PALAEARCTIC_EUROPE_MEDITERRANEAN', '西亚/中亚夏干高原（山地柏/松/橄榄，与夏干冬雨同源）');
   if (lat < 15 && lng >= -20 && lng <= 52) return why('AFROTROPICAL_TROPICAL', '撒哈拉以南');
   if (lng >= 73) {
     if (TAIGA.has(k)) return why('PALAEARCTIC_ASIA_TAIGA', '亚洲·寒温带针叶林（亚洲泰加）');

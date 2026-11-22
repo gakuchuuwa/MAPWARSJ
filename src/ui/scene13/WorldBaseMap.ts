@@ -318,11 +318,15 @@ export function refineBaseTileWithBuildingStyle(
         }
 
         case 'PERSIAN': {
-            // 波斯（伊朗高原/帕提亚/两河东麓）：高原黄土 ds2 与干草原 gr7，卡维尔/卢特盐漠保留 pal1
+            // 波斯（伊朗高原/帕提亚/两河东麓）：卡维尔/卢特盐漠保留 pal1，极旱荒漠用戈壁沙砾 ds5，
+            // 伊朗高原及半干旱山地草原收敛为干褐高原土 gr5（副地表 des/ds2），避免落入 gr7→gr3 的偏绿温带草坪；
+            // 小亚细亚西岸地中海缘（lng < 38，如达斯基利翁）保留 gr7，大高加索湿润林带（lat >= 40）保留原温带草。
             if (rawTile === 'pal1') return isSiege ? 'des' : 'pal1';
             if (isSiege) return isAridRaw ? 'des' : 'ds2';
             if (isAridRaw) return 'ds5';
-            return (rawTile === 'ds2' || rawTile === 'gr7') ? rawTile : 'ds2';
+            if (lng < 38) return rawTile === 'ds2' ? 'ds2' : 'gr7';
+            if (lat >= 40 && (rawTile === 'gr3' || rawTile === 'gr2' || rawTile === 'for')) return rawTile;
+            return 'gr5';
         }
 
         case 'INDI': {

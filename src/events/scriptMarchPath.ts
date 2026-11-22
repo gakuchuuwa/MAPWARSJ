@@ -403,12 +403,14 @@ export function pruneRouteStopsOnTheWay<T extends P>(from: P, stops: readonly T[
 /** GG 分段核校（2026-11-17）给每一段标的走法：陆 = 只走陆路，海 = 港到港只走海路 */
 export type ChronicleLegMode = 'land' | 'sea';
 export interface ChronicleLegHop { id: string; name: string; lat: number; lng: number }
-/** 海战终点专用的离线纯水进场折线（由 import-mainline.mts 经 land-mask-ne10m 预烘焙，避免船走陆地） */
+/** 海战终点或跨海抢滩登陆陆地战场专用的离线纯水进场折线（由 import-mainline.mts 经 land-mask-ne10m 预烘焙，避免船走陆地或误绕邻港） */
 export interface SeaApproach {
     /** 切入的那条正式海路两端港口（运行时挑顺路的一端进入，沿该边截断到切入点） */
     edge: [string, string];
-    /** 切入点（位于 edge 上）到海上战场终点的纯水折线 */
+    /** 切入点（位于 edge 上）到战场终点的纯水折线 */
     coords: P[];
+    /** true = 跨海抢滩登陆的滨海陆地战场（水上航行、末点上岸记 sea:false，不视为纯海战） */
+    landing?: boolean;
 }
 /** 一段的走法：mode ＋ 依次经过的节点（海＝停靠港，陆＝经过的城） */
 export interface ChronicleLeg { mode: ChronicleLegMode; hops: ChronicleLegHop[]; seaApproach?: SeaApproach }
@@ -466,7 +468,11 @@ function attachToSeaEdge(fromPortId: string, approach: SeaApproach): Array<P & {
             ...fullSea.slice(0, cut.i + 1),
             { lat: cut.pt.lat, lng: cut.pt.lng, sea: true },
         ];
-        const tail: Array<P & { sea?: boolean }> = approach.coords.map((p) => ({ lat: p.lat, lng: p.lng, sea: true }));
+        const tail: Array<P & { sea?: boolean }> = approach.coords.map((p, idx) => ({
+            lat: p.lat,
+            lng: p.lng,
+            sea: approach.landing && idx === approach.coords.length - 1 ? false : true,
+        }));
         // 截断点与切入点极近时去重
         const tailStart = straightKm(cut.pt, tail[0]) < 1 ? 1 : 0;
         const merged = [...trunk, ...tail.slice(tailStart)];
