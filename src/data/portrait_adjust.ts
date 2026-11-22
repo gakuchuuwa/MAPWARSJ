@@ -12221,6 +12221,16 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 41
+        },
+        "/assets/GREECE/rhodes_shouling.png": {
+            "scale": 1.2,
+            "offsetX": 0,
+            "offsetY": -5
+        },
+        "/assets/WEI/zhongshan_simazhou.png": {
+            "scale": 1.1,
+            "offsetX": 8,
+            "offsetY": -4
         }
     },
     "folderGuides": {

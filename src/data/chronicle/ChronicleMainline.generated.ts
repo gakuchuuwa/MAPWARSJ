@@ -15116,8 +15116,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
     {
         "id": "evt_0479",
         "baton": "24B",
-        "year": -109,
-        "season": 3,
+        "year": -108,
+        "season": 0,
         "title": "罗布泊奇袭破楼兰之战",
         "kind": "battle",
         "place": {
@@ -15128,7 +15128,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "leadGeneralId": "han_d_gen_74",
         "strategic": [
             "韩说平定东越后，汉武帝鉴于闽中山溪险阻、民多反侧，下诏将东越部众悉数迁往江淮平原安置，自交趾至会稽的东南万里海疆尽归安定。随着河西四郡次第开辟、博望侯张骞通使乌孙归来，西汉经略重心转指葱岭以东商道，开路先锋由从骠侯赵破奴担纲。",
-            "公元前一〇九年冬，扼守盐泽咽喉的楼兰与姑师甘充匈奴耳目，屡次发兵劫掠汉使王恢并杀伤吏士。汉武帝决意扫清西域孔道，命赵破奴会同王恢统属国胡骑与郡国精兵西出玉门关，直趋盐泽西岸的楼兰王城。"
+            "公元前一〇八年春，扼守盐泽咽喉的楼兰与姑师甘充匈奴耳目，屡次发兵劫掠汉使王恢并杀伤吏士。汉武帝决意扫清西域孔道，命赵破奴会同王恢统属国胡骑与郡国精兵西出玉门关，直趋盐泽西岸的楼兰王城。"
         ],
         "tactical": [
             "汉从骠侯赵破奴与使者王恢统属国胡骑及郡兵西出塞外，进击遮杀汉使的楼兰。赵破奴见大军行缓恐惊动楼兰，遂亲率精选轻骑脱离主力先行，星夜疾驰突抵罗布泊西岸的楼兰城下。楼兰王毫无戒备，赵破奴督轻骑一鼓突入城中，当场生擒楼兰王，迫使楼兰举国降服，旋即引大军北上击破姑师。"
@@ -15147,7 +15147,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "generalId": "han_d_gen_74",
             "battleId": "chron:evt_0479",
             "battleName": "罗布泊奇袭破楼兰之战",
-            "battleYear": -109,
+            "battleYear": -108,
             "battleType": "siege",
             "role": "attacker",
             "targetName": "罗布泊西岸扜泥城",
