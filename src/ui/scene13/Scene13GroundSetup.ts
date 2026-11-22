@@ -23,6 +23,7 @@ import { canSpawnDeepSeaWhaleOrNessie } from '../../map/MarineLifeLayer';
 import { applyDeCityToGround, decloneBattlefieldRocks, getClimateMountainPool, spawnMountainFoothillTrees } from './Scene13CityLayout';
 import { groundDecorFor, decorFits } from './DecorFit';
 import { queryWinterSnow } from './WorldBaseMap';
+import { resolveCityDeBuildingStyle } from '../../systems/cityDeStyle';
 import { setCachedViennaMapData } from './Scene13SpriteCache';
 import { loadDeCampaignMapForGround, populateDeCampaignObjects } from './Scene13DeCampaignLoader';
 import { clampMapWaterRatio, enrichDeBattlefieldMidfield } from './Scene13MapWaterAdapter';
@@ -1082,8 +1083,15 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
     const defRec: any = this.defenderCityRecord();
     const mapLat = defRec?.lat ?? this.centerLat ?? 30;
     const mapLng = defRec?.lng ?? this.centerLng ?? 110;
-    const deStyle = this.buildingStyleFor(1);
-    const cultStyle = String(defRec?.buildingStyle ?? this.environmentPlan?.buildingStyle ?? this.sideCulture?.[1] ?? this.sideCulture?.[0] ?? '');
+    // 野战当地村落/商镇/遗迹应按战场所处地区（最近据点 buildingStyle）建造，
+    // 不能因为外来军队（如前 312 年安提柯在加沙、蒙古在东欧）作守方就把当地建筑画成外来文明风格。
+    const localRawStyle = defRec?.buildingStyle ?? this.environmentPlan?.buildingStyle;
+    const localDeStyle = (this.battleType !== 'siege' && localRawStyle)
+        ? resolveCityDeBuildingStyle('', 'small_city', undefined, mapLat, mapLng, String(localRawStyle))
+        : null;
+    const deStyle = localDeStyle ?? this.buildingStyleFor(1);
+    const cultStyle = String(localRawStyle ?? this.sideCulture?.[1] ?? this.sideCulture?.[0] ?? '');
+    const battleYear = Number((this as any).techYearGetter?.() ?? (this as any).techYear ?? (window as any).game?.timeSystem?.getYear?.() ?? 1000);
     const baseTerrain = String(this.environmentPlan?.baseTerrain ?? 'gr2');
     const isSnow = glLayer.isIce || /^(sno|sn2|snf|snd|snr|ic3|ice)/i.test(baseTerrain);
     const isArid = /^(des|pal|qs|ds5|pal1)/i.test(baseTerrain);
@@ -1117,10 +1125,16 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
         || /^(ROMA|BYZANTINE|GREECE|GREEK|ATHENIANS|SPARTANS|MACEDONIAN|THRACIAN|SICILIANS|ITALIANS)$/.test(cultStyle));
     const isMiddleEast = !isAmericas && (deStyle === 'ORIE' || deStyle === 'PERSIAN'
         || /^(ORIE|WEST_ASIA|PERSIAN|SASANIAN|CENTRAL_ASIA|WESTERN|BERBER|MUGHAL|ARMENIANS|GEORGIANS)$/.test(cultStyle));
+    // 严格限定在尼罗河流域（西奈/红海以西），避免把加沙、耶路撒冷、佩特拉或阿拉伯半岛框进埃及金字塔区
+    const inEgyptNileGeo =
+        (mapLat >= 27 && mapLat <= 31.8 && mapLng >= 24 && mapLng <= 33.0)
+        || (mapLat >= 12 && mapLat < 27 && mapLng >= 24 && mapLng <= 36.5);
     const isEgyptNile = !isAmericas && (
         /^(EGYPT|NUBIA|AXUM|ETHIOPIA)$/.test(cultStyle)
-        || (mapLat >= 10 && mapLat <= 32 && mapLng >= 24 && mapLng <= 43)
+        || inEgyptNileGeo
     );
+    const isRomanSphere = deStyle === 'MEDI' || /^(ROMA|ITALIANS|SICILIANS|BYZANTINE)$/.test(cultStyle);
+    const isPreIslamicMiddleEast = (isMiddleEast || isEgyptNile || deStyle === 'PERSIAN') && battleYear < 635;
     const isPaganNorth = !isAmericas && /^(CELTS|VIKINGS|DANES|VARANGIANS|GOTHS|GERMANIC|SLAVIC|LITHUANIANS)$/.test(cultStyle);
     const isEurope = !isAmericas && (deStyle === 'WEST' || deStyle === 'EAST' || deStyle === 'CEAS' || deStyle === 'SLAV' || isGrecoRoman || isPaganNorth);
 
@@ -1647,31 +1661,39 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                         ])
                     : isGrecoRoman
                         ? [
-                            'BUILDING:SCEN_ROMAN_RUINS', 'BUILDING:ARCH_OF_CONSTANTINE', 'BUILDING:AMPHITHEATRE',
-                            'BUILDING:SCEN_COLOSSEUM', 'BUILDING:SCEN_ARCHAIC_THOLOS',
-                            'BUILDING:SCEN_HERO_SHRINE', 'BATTLEFIELD:ROMAN_RUINS', `BUILDING:${deStyle}_MONASTERY_AGE3`,
+                            'BUILDING:SCEN_ARCHAIC_THOLOS',
+                            'BUILDING:SCEN_HERO_SHRINE',
+                            `BUILDING:${deStyle}_MONASTERY_AGE3`,
+                            ...(isRomanSphere && battleYear >= -50 ? ['BUILDING:SCEN_ROMAN_RUINS', 'BUILDING:AMPHITHEATRE', 'BATTLEFIELD:ROMAN_RUINS'] : ['BUILDING:SCEN_ANCIENT_RUINS']),
+                            ...(isRomanSphere && battleYear >= 80 ? ['BUILDING:SCEN_COLOSSEUM'] : []),
+                            ...(isRomanSphere && battleYear >= 315 ? ['BUILDING:ARCH_OF_CONSTANTINE'] : []),
                         ]
                         : isEgyptNile
                             ? [
                                 'BUILDING:GREAT_PYRAMID', 'BUILDING:SCEN_SPHINX', 'BUILDING:SCEN_CUSHITE_PYRAMIDS',
-                                `BUILDING:${deStyle}_MONASTERY_AGE3`,
+                                ...(battleYear >= 640 ? [`BUILDING:${deStyle}_MONASTERY_AGE3`] : ['BUILDING:SCEN_ANCIENT_RUINS']),
                             ]
                             : deStyle === 'AFRI'
                                 ? [
-                                    'BUILDING:SCEN_SANKORE_MADRASAH', 'BUILDING:SCEN_CUSHITE_PYRAMIDS',
+                                    ...(battleYear >= 1000 ? ['BUILDING:SCEN_SANKORE_MADRASAH'] : ['BUILDING:SCEN_ANCIENT_RUINS']),
+                                    'BUILDING:SCEN_CUSHITE_PYRAMIDS',
                                     'BUILDING:AFRI_MONASTERY_AGE3',
                                 ]
                                 : deStyle === 'PERSIAN'
                                     ? [
-                                        'BUILDING:SCEN_FIRE_SHRINE', 'BUILDING:MINARET_OF_JAM',
+                                        'BUILDING:SCEN_FIRE_SHRINE',
                                         'BUILDING:SCEN_MESOPOTAMIAN_RUINS', 'BUILDING:SCEN_MESOPOTAMIAN_TOMB',
-                                        'BATTLEFIELD:MESOPOTAMIAN_TOMB', `BUILDING:${deStyle}_MONASTERY_AGE3`,
+                                        'BATTLEFIELD:MESOPOTAMIAN_TOMB',
+                                        ...(battleYear >= 650 ? [`BUILDING:${deStyle}_MONASTERY_AGE3`] : []),
+                                        ...(battleYear >= 1100 ? ['BUILDING:MINARET_OF_JAM'] : []),
                                     ]
                                     : isMiddleEast
                                         ? [
-                                            'BUILDING:SCEN_DOME_OF_THE_ROCK', 'BUILDING:MINARET_OF_JAM',
                                             'BUILDING:SCEN_MESOPOTAMIAN_RUINS', 'BUILDING:SCEN_MESOPOTAMIAN_TOMB',
-                                            'BATTLEFIELD:MESOPOTAMIAN_TOMB', `BUILDING:${deStyle}_MONASTERY_AGE3`,
+                                            'BATTLEFIELD:MESOPOTAMIAN_TOMB',
+                                            ...(battleYear >= 635 ? [`BUILDING:${deStyle}_MONASTERY_AGE3`] : ['BUILDING:SCEN_ANCIENT_RUINS']),
+                                            ...(battleYear >= 691 ? ['BUILDING:SCEN_DOME_OF_THE_ROCK'] : []),
+                                            ...(battleYear >= 1100 ? ['BUILDING:MINARET_OF_JAM'] : []),
                                         ]
                                         : isNomad
                                             ? [
@@ -1902,7 +1924,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                                 ? 'BUILDING:PAGAN_SHRINE'
                                 : isGrecoRoman
                                     ? 'BUILDING:SCEN_HERO_SHRINE'
-                                    : (!mAsset.includes('MONASTERY') && !isNomad)
+                                    : (!mAsset.includes('MONASTERY') && !isNomad && !isPreIslamicMiddleEast)
                                         ? `BUILDING:${deStyle}_MONASTERY_AGE3`
                                         : culturalHousePool[0];
                     const wingSpot = findCompanionSpot(sx, sy, shrineWingAsset, companionWingOffsets, 430, 285);

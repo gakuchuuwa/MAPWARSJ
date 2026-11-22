@@ -3,6 +3,7 @@ import { perfDoctor } from '../debug/PerfDoctor';
 import { audioManager, type SoundKey } from '../audio/AudioManager';
 import { LandSeaSystem } from '../world/land-sea/LandSeaSystem';
 import type { CalendarSeason4 } from '../world/environment/seasonalGround';
+import { hasWorldBaseData } from '../ui/scene13/WorldBaseMap';
 import {
     WEATHER_SPECS,
     canSustainSnowAt,
@@ -34,6 +35,10 @@ const FADE_OUT_MS = 3_800;
  *  原为「上一团生成后 32~44 秒」，而一团本身就下 24~48 秒 ⇒ 约八成时间都有天气、一段接一段。 */
 const WEATHER_GAP_MS = 300_000;
 const WEATHER_GAP_JITTER_MS = 40_000;
+/** 气团跨入不兼容气候带后的防抖宽限（毫秒）：短暂擦过边界不中断，持续不兼容才平滑淡出，绝不原地秒切异类天气 */
+const WEATHER_MISMATCH_GRACE_MS = 1_200;
+/** 首团自然天气等待 world-base.png 加载就绪的最长兜底时长（毫秒） */
+const WORLD_BASE_WAIT_MAX_MS = 8_000;
 
 interface WeatherCell {
     id: number;
@@ -53,6 +58,8 @@ interface WeatherCell {
     lightningOffsetY: number;
     /** 史载锁定天气：不被当地气候/季节纠偏改写（如春初/深秋降雪、大风/严寒/酷暑） */
     lockedKind?: boolean;
+    /** 连续与当前视口气候不兼容的起始时间（用于防抖并平滑淡出） */
+    mismatchSince?: number;
 }
 
 interface Particle {
@@ -143,6 +150,7 @@ export class WeatherLayer extends L.Layer {
     private nextCellId = 1;
     private cells: WeatherCell[] = [];
     private nextSpawnAllowedAt = 0;
+    private addedAt = 0;
     /** 进晴朗战术/海战覆盖层期间暂扣战略气团计时起点，回战略图后顺延，不白白消耗天气时长 */
     private strategicClockPausedAt: number | null = null;
 
@@ -226,7 +234,9 @@ export class WeatherLayer extends L.Layer {
         this.syncCanvas();
         this.map.on('resize', this.resize);
         activeWeatherLayer = this;
-        this.nextSpawnAllowedAt = performance.now() + 2_500;
+        const now = performance.now();
+        this.addedAt = now;
+        this.nextSpawnAllowedAt = now + 2_500;
         this.rafId = requestAnimationFrame(this.tick);
         return this;
     }
@@ -357,6 +367,7 @@ export class WeatherLayer extends L.Layer {
                     c.spawnedAt += pausedMs;
                     c.expiresAt += pausedMs;
                     c.nextLightningAt += pausedMs;
+                    if (c.mismatchSince !== undefined) c.mismatchSince += pausedMs;
                 }
                 if (this.nextSpawnAllowedAt > now - pausedMs) {
                     this.nextSpawnAllowedAt += pausedMs;
@@ -389,16 +400,46 @@ export class WeatherLayer extends L.Layer {
         const centerElevM = LandSeaSystem.getSampler().getElevationSync(center.lat, center.lng);
         const calendarSeason = this.getCalendarSeason();
 
-        // 1. 推进现有天气气团漂移、季节/地域自适应校准与闪电计时，清理过期或远离视口的气团
+        // 1. 推进现有天气气团漂移、季节/地域兼容性检查与闪电计时，清理过期或远离视口的气团
         const viewCosLat = Math.max(0.25, Math.cos((center.lat * Math.PI) / 180));
         this.cells = this.cells.filter((c) => {
             if (now >= c.expiresAt) return false;
             c.lat += c.vLat * dt;
             c.lng += c.vLng * dt;
+
+            // 跨气候带或季节更替时，不再原地硬改 c.kind（避免刚要下雨瞬间秒切沙尘暴并锁死），
+            // 而是经短时防抖后停止追随并平滑淡出散去；史载锁定气团（编年史强制天气）豁免。
+            let isCompatible = true;
+            if (!c.lockedKind) {
+                const coerced = coerceWeatherKindForLocation(c.kind, {
+                    lat: center.lat,
+                    lng: center.lng,
+                    isSea: centerIsSea,
+                    elevM: centerElevM,
+                    calendarSeason,
+                });
+                if (coerced !== c.kind) {
+                    isCompatible = false;
+                    if (c.mismatchSince === undefined) {
+                        c.mismatchSince = now;
+                    } else if (now - c.mismatchSince >= WEATHER_MISMATCH_GRACE_MS) {
+                        const nextExpire = now + FADE_OUT_MS;
+                        if (c.expiresAt > nextExpire) {
+                            c.expiresAt = nextExpire;
+                            if (c.expiresAt - c.spawnedAt < 25_000) {
+                                this.nextSpawnAllowedAt = Math.min(this.nextSpawnAllowedAt, c.expiresAt + 45_000);
+                            }
+                        }
+                    }
+                } else {
+                    c.mismatchSince = undefined;
+                }
+            }
+
             const dLat = center.lat - c.lat;
             const dLng = (center.lng - c.lng) * viewCosLat;
             const distFromView = Math.hypot(dLat, dLng);
-            if (!c.lockedKind && distFromView <= 12) {
+            if (!c.lockedKind && isCompatible && distFromView <= 12) {
                 // 跟拍军团行军时气团柔和追随视口中心（保持在中心 35% 半径内），避免十几秒被甩出画面提前消失
                 const maxOffset = c.radiusDeg * 0.35;
                 if (distFromView > maxOffset) {
@@ -412,18 +453,6 @@ export class WeatherLayer extends L.Layer {
                 // 大跨度切镜头导致气团提前离场：缩短下次生成等待，避免刚露面几秒就干等 5 分钟
                 this.nextSpawnAllowedAt = Math.min(this.nextSpawnAllowedAt, now + 45_000);
                 return false;
-            }
-
-            // 季节更替或气团跨气候带漂移时，自动校准为符合当前视口地域与季节的真实天气（如北方入冬转雪、入春化雨）
-            // 史载锁定气团（编年史强制天气）禁止被气候纠偏改写
-            if (!c.lockedKind) {
-                c.kind = coerceWeatherKindForLocation(c.kind, {
-                    lat: center.lat,
-                    lng: center.lng,
-                    isSea: centerIsSea,
-                    elevM: centerElevM,
-                    calendarSeason,
-                });
             }
 
             if (c.kind === 'SEA_STORM' && now >= c.nextLightningAt) {
@@ -441,10 +470,12 @@ export class WeatherLayer extends L.Layer {
         });
 
         // 2. 若当前视口内尚无活跃气团，按自然节律在当前视野附近生成符合当地气候与季节的天气气团
+        //    首团等待 world-base.png 加载就绪（最长兜底 8s），避免开局底图未就绪先刷雨、加载完瞬间不兼容
+        const baseDataReady = hasWorldBaseData() || (now - this.addedAt >= WORLD_BASE_WAIT_MAX_MS);
         const hasActiveInView = this.cells.some(
             (c) => this.cellStrengthAt(c, center.lat, center.lng, now, centerElevM) > 0.15,
         );
-        if (!hasActiveInView && this.cells.length < 2 && now >= this.nextSpawnAllowedAt) {
+        if (baseDataReady && !hasActiveInView && this.cells.length < 2 && now >= this.nextSpawnAllowedAt) {
             this.spawnWeatherCellForView(now, center.lat, center.lng, {
                 isSea: centerIsSea,
                 elevM: centerElevM,
@@ -541,7 +572,7 @@ export class WeatherLayer extends L.Layer {
         for (const c of this.cells) {
             if (now >= c.expiresAt) continue;
             if (!c.lockedKind) {
-                c.kind = coerceWeatherKindForLocation(c.kind, {
+                const coerced = coerceWeatherKindForLocation(c.kind, {
                     lat: q.lat,
                     lng: q.lng,
                     isSea,
@@ -549,6 +580,15 @@ export class WeatherLayer extends L.Layer {
                     calendarSeason,
                     isSnowGround: q.isSnowGround,
                 });
+                if (coerced !== c.kind) {
+                    if (q.isSnowGround) {
+                        c.kind = coerced;
+                    } else if (!q.forceKind) {
+                        // 切入战术/海战场面瞬间，战略残留的不兼容气团（如陆地沙尘暴进海战、雨团进纯沙漠）直接散场，不跨场景强改或残留
+                        c.expiresAt = now;
+                        continue;
+                    }
+                }
             }
             const s = this.cellStrengthAt(c, q.lat, q.lng, now, elevM, q.isSnowGround);
             if (s > bestS) {
@@ -601,10 +641,20 @@ export class WeatherLayer extends L.Layer {
             if (s > bestS) { bestS = s; best = c; }
         }
         if (!best || bestS <= 0.05) return null;
-        const kind = (q.forceKind ?? (best.lockedKind ? best.kind : coerceWeatherKindForLocation(best.kind, {
-            lat: q.lat, lng: q.lng, isSea, elevM, calendarSeason, isSnowGround: q.isSnowGround,
-        })));
-        return { kind, strength: Math.min(1, bestS), windAngle: best.windAngle };
+        if (q.forceKind) {
+            return { kind: q.forceKind, strength: Math.min(1, bestS), windAngle: best.windAngle };
+        }
+        if (!best.lockedKind) {
+            const coerced = coerceWeatherKindForLocation(best.kind, {
+                lat: q.lat, lng: q.lng, isSea, elevM, calendarSeason, isSnowGround: q.isSnowGround,
+            });
+            if (coerced !== best.kind) {
+                return q.isSnowGround
+                    ? { kind: coerced, strength: Math.min(1, bestS), windAngle: best.windAngle }
+                    : null;
+            }
+        }
+        return { kind: best.kind, strength: Math.min(1, bestS), windAngle: best.windAngle };
     }
 
     /**
@@ -640,7 +690,7 @@ export class WeatherLayer extends L.Layer {
             c.lat += c.vLat * dt;
             c.lng += c.vLng * dt;
             if (!c.lockedKind) {
-                c.kind = coerceWeatherKindForLocation(c.kind, {
+                const coerced = coerceWeatherKindForLocation(c.kind, {
                     lat: q.lat,
                     lng: q.lng,
                     isSea,
@@ -648,6 +698,13 @@ export class WeatherLayer extends L.Layer {
                     calendarSeason,
                     isSnowGround: q.isSnowGround,
                 });
+                if (coerced !== c.kind) {
+                    if (q.isSnowGround) {
+                        c.kind = coerced;
+                    } else {
+                        c.expiresAt = Math.min(c.expiresAt, now + FADE_OUT_MS);
+                    }
+                }
             }
             if (c.kind === 'SEA_STORM' && now >= c.nextLightningAt) {
                 c.lightningEndAt = now + 220 + Math.random() * 160;

@@ -311,9 +311,22 @@ export function refineBaseTileWithBuildingStyle(
         }
 
         case 'ORIE': {
-            // 中东（阿拉伯/两河/埃及/黎凡特）：沙漠用 pal/des，黎凡特/叙利亚半干旱区用 ds2/gr7
+            // 中东（阿拉伯/两河/埃及/黎凡特）：
+            // - 沙漠底图用 pal/des/pal1/ds5；
+            // - 西奈—内盖夫—加沙滨海沙原门户（lat <= 31.65, lng 31.5~35.1，含加沙/拉菲亚/阿里什）：史载深沙沙丘海岸平原，
+            //   避免被 18km 粗网格的 gr7 拖成偏绿温带草坪，野战用砂质沙原 pal、攻城用沙土 des；
+            // - 黎凡特内陆及美索不达米亚半干旱干原（耶路撒冷/大马士革/亚述/哈特拉等，排除黎巴嫩—叙利亚北岸地中海绿岸）收敛为 DE 中东干沙土 ds2，
+            //   同样避免 gr7→gr3 偏绿草坪。
+            const isSinaiGazaSand = lat <= 31.65 && lng >= 31.5 && lng <= 35.1;
+            if (isSinaiGazaSand) {
+                return isSiege ? 'des' : 'pal';
+            }
             if (isSiege) return isAridRaw ? 'des' : 'ds2';
             if (isAridRaw) return rawTile === 'pal1' ? 'pal1' : (rawTile === 'ds5' ? 'ds5' : 'pal');
+            const isLevantWetCoast = lat >= 32.8 && lat <= 36.5 && lng >= 34.8 && lng <= 36.5;
+            if (rawTile === 'gr7' && lng >= 34.0 && lng <= 48.0 && lat <= 37.0 && !isLevantWetCoast) {
+                return 'ds2';
+            }
             return (rawTile === 'ds2' || rawTile === 'gr7' || rawTile === 'gr3') ? rawTile : 'ds2';
         }
 

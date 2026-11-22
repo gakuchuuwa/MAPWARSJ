@@ -2273,10 +2273,16 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
             const defCityRec: any = this.defenderCityRecord();
             const outLat = defCityRec?.lat ?? this.centerLat ?? 30;
             const outLng = defCityRec?.lng ?? this.centerLng ?? 110;
+            const outskirtsYear = Number((this as any).techYearGetter?.() ?? (this as any).techYear ?? (window as any).game?.timeSystem?.getYear?.() ?? 1000);
+            const inEgyptNileOutskirtsGeo =
+                (outLat >= 27 && outLat <= 31.8 && outLng >= 24 && outLng <= 33.0)
+                || (outLat >= 12 && outLat < 27 && outLng >= 24 && outLng <= 36.5);
             const isEgyptNileOutskirts = !isAmericasOutskirts && (
                 /^(EGYPT|NUBIA|AXUM|ETHIOPIA)$/.test(cultStyle)
-                || (outLat >= 10 && outLat <= 32 && outLng >= 24 && outLng <= 43)
+                || inEgyptNileOutskirtsGeo
             );
+            const isRomanSphereOutskirts = deStyle === 'MEDI' || /^(ROMA|ITALIANS|SICILIANS|BYZANTINE)$/.test(cultStyle);
+            const isPreIslamicMiddleEastOutskirts = (isMiddleEastOutskirts || isEgyptNileOutskirts || deStyle === 'PERSIAN') && outskirtsYear < 635;
             // 城堡 POENARI_CASTLE 归入 (E) 城郊要塞军营配套组合，不进宗教名胜池单摆
             const templeMonumentPool: string[] = isAmericasOutskirts
                 ? (deStyle === 'ANDE'
@@ -2313,25 +2319,38 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
                             ])
                         : isGrecoRomanOutskirts
                             ? [
-                                'BUILDING:SCEN_ARCHAIC_THOLOS', 'BUILDING:ARCH_OF_CONSTANTINE', 'BUILDING:AMPHITHEATRE',
-                                'BUILDING:SCEN_COLOSSEUM', 'BUILDING:SCEN_HERO_SHRINE', `BUILDING:${deStyle}_MONASTERY_AGE3`,
+                                'BUILDING:SCEN_ARCHAIC_THOLOS',
+                                'BUILDING:SCEN_HERO_SHRINE',
+                                `BUILDING:${deStyle}_MONASTERY_AGE3`,
+                                ...(isRomanSphereOutskirts && outskirtsYear >= -50 ? ['BUILDING:AMPHITHEATRE'] : ['BUILDING:SCEN_ANCIENT_RUINS']),
+                                ...(isRomanSphereOutskirts && outskirtsYear >= 80 ? ['BUILDING:SCEN_COLOSSEUM'] : []),
+                                ...(isRomanSphereOutskirts && outskirtsYear >= 315 ? ['BUILDING:ARCH_OF_CONSTANTINE'] : []),
                             ]
                             : isEgyptNileOutskirts
                                 ? [
                                     'BUILDING:GREAT_PYRAMID', 'BUILDING:SCEN_SPHINX', 'BUILDING:SCEN_CUSHITE_PYRAMIDS',
-                                    `BUILDING:${deStyle}_MONASTERY_AGE3`,
+                                    ...(outskirtsYear >= 640 ? [`BUILDING:${deStyle}_MONASTERY_AGE3`] : ['BUILDING:SCEN_ANCIENT_RUINS']),
                                 ]
                                 : deStyle === 'AFRI'
-                                    ? ['BUILDING:SCEN_SANKORE_MADRASAH', 'BUILDING:SCEN_CUSHITE_PYRAMIDS', 'BUILDING:AFRI_MONASTERY_AGE3']
+                                    ? [
+                                        ...(outskirtsYear >= 1000 ? ['BUILDING:SCEN_SANKORE_MADRASAH'] : ['BUILDING:SCEN_ANCIENT_RUINS']),
+                                        'BUILDING:SCEN_CUSHITE_PYRAMIDS',
+                                        'BUILDING:AFRI_MONASTERY_AGE3',
+                                    ]
                                     : deStyle === 'PERSIAN'
                                         ? [
-                                            'BUILDING:SCEN_FIRE_SHRINE', 'BUILDING:MINARET_OF_JAM',
-                                            'BUILDING:SCEN_MESOPOTAMIAN_RUINS', `BUILDING:${deStyle}_MONASTERY_AGE3`,
+                                            'BUILDING:SCEN_FIRE_SHRINE',
+                                            'BUILDING:SCEN_MESOPOTAMIAN_RUINS',
+                                            ...(outskirtsYear >= 650 ? [`BUILDING:${deStyle}_MONASTERY_AGE3`] : ['BUILDING:SCEN_MESOPOTAMIAN_TOMB']),
+                                            ...(outskirtsYear >= 1100 ? ['BUILDING:MINARET_OF_JAM'] : []),
                                         ]
                                         : isMiddleEastOutskirts
                                             ? [
-                                                'BUILDING:SCEN_DOME_OF_THE_ROCK', 'BUILDING:MINARET_OF_JAM',
-                                                'BUILDING:SCEN_MESOPOTAMIAN_RUINS', `BUILDING:${deStyle}_MONASTERY_AGE3`,
+                                                'BUILDING:SCEN_MESOPOTAMIAN_RUINS',
+                                                'BUILDING:SCEN_MESOPOTAMIAN_TOMB',
+                                                ...(outskirtsYear >= 635 ? [`BUILDING:${deStyle}_MONASTERY_AGE3`] : ['BUILDING:SCEN_ANCIENT_RUINS']),
+                                                ...(outskirtsYear >= 691 ? ['BUILDING:SCEN_DOME_OF_THE_ROCK'] : []),
+                                                ...(outskirtsYear >= 1100 ? ['BUILDING:MINARET_OF_JAM'] : []),
                                             ]
                                             : isNomadOutskirts
                                                 ? [
@@ -2454,7 +2473,7 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
                                     ? 'BUILDING:PAGAN_SHRINE'
                                     : isGrecoRomanOutskirts
                                         ? 'BUILDING:SCEN_HERO_SHRINE'
-                                        : (!tmAsset.includes('MONASTERY') && this.defenderCityType !== 'stockade')
+                                        : (!tmAsset.includes('MONASTERY') && this.defenderCityType !== 'stockade' && !isPreIslamicMiddleEastOutskirts)
                                             ? `BUILDING:${deStyle}_MONASTERY_AGE3`
                                             : housePool[0];
                         const wingSpot = findOutskirtsCompanionSpot(sx, sy, wingShrineAsset, wingBuildingOffsets);

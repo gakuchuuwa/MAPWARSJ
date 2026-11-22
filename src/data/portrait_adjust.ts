@@ -12246,6 +12246,21 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -14
+        },
+        "/assets/MACEDONIAN/bfe3_19.png": {
+            "scale": 1.1,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/XIANBEI/linhu_shouling.png": {
+            "scale": 1.2,
+            "offsetX": 0,
+            "offsetY": -1
+        },
+        "/assets/WEI/zhongshan_wangshang.png": {
+            "scale": 1,
+            "offsetX": 15,
+            "offsetY": -30
         }
     },
     "folderGuides": {

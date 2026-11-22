@@ -341,11 +341,19 @@ export function resolveWeatherPoolAt(q: {
         ];
     }
 
-    // 3. 真实干旱荒漠与戈壁带（BWh=4, BWk=5，或中亚冷荒漠 CAD / 西亚北非热荒漠 HDS，或真荒漠底图 pal/qs/pal1/ds5/des）：
-    //    注意：绝不用 ds4（巴蜀/恒河红壤）、ds2（关中/黄土）或 gr7（地中海/巴蜀草地）判荒漠！
+    // 3. 真实干旱荒漠与戈壁带（BWh=4, BWk=5，中亚冷荒漠 CAD / 西亚北非真热荒漠 HDS[排除 BSh=6 半干旱草原]，或纯沙海/盐漠底图 pal/qs/pal1/des）：
+    //    注意：
+    //    - 绝不用 ds4（巴蜀/恒河红壤）、ds2（关中/黄土）或 gr7（地中海/巴蜀草地）判荒漠；
+    //    - BSh(koppen=6) 在 envZones 里归入 HDS，但气候上属半干旱草原（如苏萨/两河外缘），交由下文第 6 段允许有雨有沙，不强制 100% 纯沙尘暴；
+    //    - ds5（沙砾/戈壁）在 world-base.png 中覆盖了帕萨尔加德/波斯波利斯等 BSk 半干旱高原，不单凭 ds5 强制拦截为纯沙尘暴，真荒漠由 BWh/BWk/CAD 兜住。
     const isTrueDesertTile =
-        tile === 'pal' || tile === 'qs' || tile === 'pal1' || tile === 'ds5' || tile === 'des';
-    const isDesert = koppen === 4 || koppen === 5 || zone === 'CAD' || zone === 'HDS' || isTrueDesertTile;
+        tile === 'pal' || tile === 'qs' || tile === 'pal1' || tile === 'des';
+    const isDesert =
+        koppen === 4 ||
+        koppen === 5 ||
+        zone === 'CAD' ||
+        (zone === 'HDS' && koppen !== 6) ||
+        isTrueDesertTile;
     if (isDesert) {
         // 热带/副热带无雪热荒漠（撒哈拉、阿拉伯、塔尔、叙利亚大漠 wf=0）：大漠黄沙，绝不下烟雨或飞雪
         if ((koppen === 4 || zone === 'HDS') && wf === 0) {

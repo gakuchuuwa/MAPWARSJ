@@ -1738,6 +1738,43 @@ export class CombatUI {
         this.defenderDisplayFactionId = this.displayFactionId(init.defenderFactionId, init.defenderGeneralId);
 
         // 立绘与武将数据填充
+        const isDuplicateGen = !!(init.attackerGeneralId && init.defenderGeneralId && init.attackerGeneralId === init.defenderGeneralId);
+        const resolvedDefGeneralId = isDuplicateGen ? undefined : (init.defenderGeneralId || undefined);
+
+        // 先刷新武将名牌（含清除无将侧残留 dataset.generalId），避免下方 getNamelessPortraitExcludePath 读到上一场/跟拍旧武将
+        const attackerNameTag = this.sideElement('attacker', this.leftGeneralNameTag, this.rightGeneralNameTag);
+        const defenderNameTag = this.sideElement('defender', this.leftGeneralNameTag, this.rightGeneralNameTag);
+        if (init.attackerGeneralId) {
+            const attGen = getGeneralRecordByGeneralId(init.attackerGeneralId);
+            if (attGen) {
+                attackerNameTag.textContent = attGen.generalName;
+                attackerNameTag.dataset.generalId = init.attackerGeneralId;
+                attackerNameTag.dataset.side = 'attacker';
+                attackerNameTag.style.display = 'block';
+            } else {
+                delete attackerNameTag.dataset.generalId;
+                attackerNameTag.style.display = 'none';
+            }
+        } else {
+            delete attackerNameTag.dataset.generalId;
+            attackerNameTag.style.display = 'none';
+        }
+        if (resolvedDefGeneralId) {
+            const defGen = getGeneralRecordByGeneralId(resolvedDefGeneralId);
+            if (defGen) {
+                defenderNameTag.textContent = defGen.generalName;
+                defenderNameTag.dataset.generalId = resolvedDefGeneralId;
+                defenderNameTag.dataset.side = 'defender';
+                defenderNameTag.style.display = 'block';
+            } else {
+                delete defenderNameTag.dataset.generalId;
+                defenderNameTag.style.display = 'none';
+            }
+        } else {
+            delete defenderNameTag.dataset.generalId;
+            defenderNameTag.style.display = 'none';
+        }
+
         const attackerPortrait = this.sideElement('attacker', this.leftPortrait, this.rightPortrait);
         const defenderPortrait = this.sideElement('defender', this.leftPortrait, this.rightPortrait);
         // 🔴 [2026-09-09 主人报障「防守方立绘不显示」] 这里原来带条件
@@ -1754,19 +1791,21 @@ export class CombatUI {
             undefined,
             'attacker',
         );
-        const isDuplicateGen = !!(init.attackerGeneralId && init.defenderGeneralId && init.attackerGeneralId === init.defenderGeneralId);
-        const resolvedDefGeneralId = isDuplicateGen ? undefined : (init.defenderGeneralId || undefined);
         // 🔴 [2026-10-25 主人令「凡是没有武将的据点，看据点的文化，然后随机从该文化的文件夹里选立绘」]
         //    战术模式这条路径没有传守方单位（unit 为 undefined），原先无将据点的守军会落到势力/叛军池、
         //    甚至中原兜底（实测科马格雷 MUISCA 城显示中原武将）。这里直接取守方据点，按它自己的
         //    66 文化夹随机一张当防守立绘；有武将且有其专图时仍走前面的 ②b（专图优先）。
-        const defCityObj = init.defenderCityId
+        const attackerSrc = attackerPortrait.src || undefined;
+        const defCityObj = !resolvedDefGeneralId && init.defenderCityId
             ? (window as any).game?.cityManager?.getCity?.(init.defenderCityId)
             : null;
-        const defExclude = this.getNamelessPortraitExcludePath('defender', attackerPortrait.src || undefined);
         const defenderCityPortrait = defCityObj
-            ? getCityCulturePortraitPath(defCityObj, { exclude: defExclude })
+            ? getCityCulturePortraitPath(defCityObj, {
+                exclude: this.getNamelessPortraitExcludePath('defender', attackerSrc),
+            })
             : undefined;
+        // 有实名守将时不传 getNamelessPortraitExcludePath（避免跟随/目标将正好是守将时把自己专图排除）；
+        // 无将守军进入 setPortrait 后会自动调用 getNamelessPortraitExcludePath 排重。
         this.setPortrait(
             defenderPortrait,
             undefined,
@@ -1774,38 +1813,8 @@ export class CombatUI {
             init.defenderFactionId || undefined,
             defenderCityPortrait,
             'defender',
-            defExclude,
+            attackerSrc,
         );
-
-        // 武将名牌
-        const attackerNameTag = this.sideElement('attacker', this.leftGeneralNameTag, this.rightGeneralNameTag);
-        const defenderNameTag = this.sideElement('defender', this.leftGeneralNameTag, this.rightGeneralNameTag);
-        if (init.attackerGeneralId) {
-            const attGen = getGeneralRecordByGeneralId(init.attackerGeneralId);
-            if (attGen) {
-                attackerNameTag.textContent = attGen.generalName;
-                attackerNameTag.dataset.generalId = init.attackerGeneralId;
-                attackerNameTag.dataset.side = 'attacker';
-                attackerNameTag.style.display = 'block';
-            } else {
-                attackerNameTag.style.display = 'none';
-            }
-        } else {
-            attackerNameTag.style.display = 'none';
-        }
-        if (resolvedDefGeneralId) {
-            const defGen = getGeneralRecordByGeneralId(resolvedDefGeneralId);
-            if (defGen) {
-                defenderNameTag.textContent = defGen.generalName;
-                defenderNameTag.dataset.generalId = resolvedDefGeneralId;
-                defenderNameTag.dataset.side = 'defender';
-                defenderNameTag.style.display = 'block';
-            } else {
-                defenderNameTag.style.display = 'none';
-            }
-        } else {
-            defenderNameTag.style.display = 'none';
-        }
 
         // 战斗类型标签（野战 / 攻城 / 守城 / 海战）
         const resolvedKind: '野战' | '攻城' | '守城' | '海战' = init.battleKindLabel

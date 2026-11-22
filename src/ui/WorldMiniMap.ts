@@ -23,8 +23,9 @@ const MINI_W = 300;
 const MINI_H = 190;
 const LEVEL_MIN = 1;
 const LEVEL_MAX = 9;
-/** 默认级别（主人 2026-10-04 由 1 改为 4；2026-10-09 主人定改为 5） */
-const LEVEL_DEFAULT = 5;
+const LEVEL_STEP = 0.5;
+/** 默认级别（主人 2026-10-04 由 1 改为 4；2026-10-09 改为 5；2026-11-22 改回 4；2026-11-23 改为 4.5） */
+const LEVEL_DEFAULT = 4.5;
 /** 级别 1 的 Leaflet 缩放：世界宽 256·2^z = 小图宽 */
 const FIT_ZOOM = Math.log2(MINI_W / 256);
 const TICK_MS = 250;
@@ -270,11 +271,13 @@ export class WorldMiniMap {
         this.mini.createPane("wm-territory").style.zIndex = "350";
         this.territoryRenderer.addTo(this.mini);
         this.cityRenderer.addTo(this.mini);
-        this.viewRect = L.rectangle([[0, 0], [0, 0]], { color: '#f5d77a', weight: 1.5, fill: false, interactive: false }).addTo(this.mini);
+        this.viewRect = L.rectangle([[0, 0], [0, 0]], {
+            color: '#ffffff', weight: 1.5, opacity: 0.95, fill: false, interactive: false, className: 'wm-view-rect',
+        }).addTo(this.mini);
         this.trail = L.polyline([], { color: this.currentTrailColor, weight: 2, opacity: 0.95, interactive: false }).addTo(this.mini);
         this.dot = L.marker([0, 0], {
             interactive: false,
-            icon: L.divIcon({ className: 'wm-dot', html: '<span></span>', iconSize: [12, 12], iconAnchor: [6, 6] }),
+            icon: L.divIcon({ className: 'wm-dot', html: '<span></span>', iconSize: [9, 9], iconAnchor: [4.5, 4.5] }),
         }).addTo(this.mini);
 
         // 🔴 [2026-10-11 主人令「小地图显示的比例和位置应该和大地图一直保持一致」]
@@ -292,8 +295,8 @@ export class WorldMiniMap {
             this.mainMap.setView(e.latlng, this.mainMap.getZoom(), { animate: false });
             this.viewRect.setBounds(this.mainMap.getBounds());
         });
-        this.plusBtn.addEventListener('click', () => this.setLevel(this.level + 1));
-        this.minusBtn.addEventListener('click', () => this.setLevel(this.level - 1));
+        this.plusBtn.addEventListener('click', () => this.setLevel(this.level + LEVEL_STEP));
+        this.minusBtn.addEventListener('click', () => this.setLevel(this.level - LEVEL_STEP));
         this.toggleBtn.addEventListener('click', () => this.setExpanded(!this.expanded));
         // 🔴 [2026-10-05 主人令] 线路开关：显示 / 不显示
         this.trailBtn.addEventListener('click', () => this.setTrailOn(!this.trailOn));
@@ -414,11 +417,26 @@ export class WorldMiniMap {
         }
     }
 
+    private getCityDotStyle(): { radius: number; weight: number } {
+        if (this.level <= 4) return { radius: 1.5, weight: 0.5 };
+        if (this.level < 5) return { radius: 1.9, weight: 0.6 };
+        return { radius: 2.5, weight: 0.8 };
+    }
+
     private setLevel(lv: number): void {
-        this.level = Math.max(LEVEL_MIN, Math.min(LEVEL_MAX, lv));
+        const prev = this.getCityDotStyle();
+        const snapped = Math.round(lv * 2) / 2;
+        this.level = Math.max(LEVEL_MIN, Math.min(LEVEL_MAX, snapped));
         this.levelEl.textContent = String(this.level);
         this.minusBtn.disabled = this.level <= LEVEL_MIN;
         this.plusBtn.disabled = this.level >= LEVEL_MAX;
+        const next = this.getCityDotStyle();
+        if (prev.radius !== next.radius || prev.weight !== next.weight) {
+            for (const dot of this.cityDots.values()) {
+                dot.setRadius(next.radius);
+                dot.setStyle({ weight: next.weight });
+            }
+        }
         this.applyView();
     }
 
@@ -565,13 +583,14 @@ export class WorldMiniMap {
         let colorChanged = false;
         const marks = this.getCityMarks();
         const seen = new Set<string>();
+        const { radius, weight } = this.getCityDotStyle();
         for (const m of marks) {
             if (!Number.isFinite(m.lat) || !Number.isFinite(m.lng)) continue;
             seen.add(m.id);
             const dot = this.cityDots.get(m.id);
             if (!dot) {
                 const c = L.circleMarker([m.lat, m.lng], {
-                    renderer: this.cityRenderer, radius: 2.5, weight: 0.8, color: '#1a1a1a', opacity: 0.85,
+                    renderer: this.cityRenderer, radius, weight, color: '#1a1a1a', opacity: 0.85,
                     fillColor: m.color, fillOpacity: 1, interactive: false,
                 });
                 if (this.showDots) c.addTo(this.mini);
@@ -682,7 +701,7 @@ export class WorldMiniMap {
                     fillColor: color,
                     fillOpacity: 0.65,
                     color: '#1a1a1a',
-                    weight: 1,
+                    weight: 0.75,
                     opacity: 0.85,
                     interactive: false,
                 }).addTo(this.mini);
@@ -859,7 +878,7 @@ export class WorldMiniMap {
             }
             .world-minimap .wm-title { flex: 1; color: #f5d77a; }
             .world-minimap .wm-zoom { display: flex; align-items: center; gap: 4px; }
-            .world-minimap .wm-level { min-width: 12px; text-align: center; color: #f5e6c8; }
+            .world-minimap .wm-level { min-width: 20px; text-align: center; color: #f5e6c8; }
             .world-minimap .wm-btn {
                 width: 20px; height: 18px; padding: 0; line-height: 16px; font-size: 13px; cursor: pointer;
                 background: rgba(35, 28, 20, 0.95); color: #f5e6c8;
@@ -878,9 +897,12 @@ export class WorldMiniMap {
             .world-minimap.is-collapsed { height: auto; width: auto; }
             .world-minimap.is-collapsed .wm-body { display: none; }
             .world-minimap.is-collapsed .wm-zoom { display: none; }
+            .world-minimap .wm-view-rect {
+                filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.85));
+            }
             .world-minimap .wm-dot span {
-                display: block; width: 12px; height: 12px; border-radius: 50%;
-                background: #ff3b1f; border: 2px solid #fff; box-sizing: border-box;
+                display: block; width: 9px; height: 9px; border-radius: 50%;
+                background: #ff3b1f; border: 1.5px solid #fff; box-sizing: border-box;
             }
         `;
         document.head.appendChild(st);

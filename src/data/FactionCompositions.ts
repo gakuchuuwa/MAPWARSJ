@@ -113,10 +113,10 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     legionName: "古典时代赫拉斯军团",
     legionType: "region",
 },   // 罗得｜无名将
-"zhongshan": {
-    legionName: "古典时代太行军团",
-    legionType: "region",
-},   // 中山｜无名将
+    "zhongshan": {
+        legionName: "先秦军团",
+        legionType: "sub",
+    },   // 中山｜无名将
 "linhu": {
     legionName: "古典时代漠南游牧军团",
     legionType: "region",
