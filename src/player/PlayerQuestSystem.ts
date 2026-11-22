@@ -2615,6 +2615,9 @@ export class PlayerQuestSystem {
         if (!routed.__chronicleFullPath && fullPath.length >= 2) {
             routed.__chronicleFullPath = fullPath.map((p) => ({ ...p }));
         }
+        if (fullPath.length >= 2) {
+            host.lastPath = fullPath.map((p) => ({ lat: p.lat, lng: p.lng }));
+        }
         host.setTargetCity(null);
         host.setOnArriveCallback(() => this.onHostReachFirstBattle());
         host.moveAlongPath(
@@ -2889,7 +2892,44 @@ export class PlayerQuestSystem {
         // 🔴 [2026-10-21] 接任务时他在战斗中没撤成的，到这里强制撤掉，保证只有经典战这一个
         if (fbState.enemyGeneralId) this.recallEnemyGeneralFieldArmy(fbState.enemyGeneralId, true);
         const hPos = host.getPosition();
-        const spawnPos = { lat: hPos.lat, lng: hPos.lng + 0.03 };
+        const cosLat = Math.max(0.2, Math.cos((hPos.lat * Math.PI) / 180));
+        let prevWp: { lat: number; lng: number } | null = null;
+        if (Array.isArray(host.lastPath) && host.lastPath.length >= 2) {
+            let bestIdx = host.lastPath.length - 1;
+            let bestDist = Infinity;
+            for (let i = 0; i < host.lastPath.length; i++) {
+                const wp = host.lastPath[i];
+                const d = Math.hypot((wp.lat - hPos.lat) * 111.32, (wp.lng - hPos.lng) * 111.32 * cosLat);
+                if (d < bestDist) {
+                    bestDist = d;
+                    bestIdx = i;
+                }
+            }
+            for (let i = bestIdx; i >= 0; i--) {
+                const wp = host.lastPath[i];
+                const wDist = Math.hypot((wp.lat - hPos.lat) * 111.32, (wp.lng - hPos.lng) * 111.32 * cosLat);
+                if (wDist >= 2.0) {
+                    prevWp = wp;
+                    break;
+                }
+            }
+            if (!prevWp) prevWp = host.lastPath[0];
+        } else if (Number.isFinite(host.lastPosition?.lat) && Number.isFinite(host.lastPosition?.lng)) {
+            prevWp = host.lastPosition;
+        }
+        let spawnPos = { lat: hPos.lat, lng: hPos.lng + 0.03 };
+        if (prevWp) {
+            const dNorthKm = (hPos.lat - prevWp.lat) * 111.32;
+            const dEastKm = (hPos.lng - prevWp.lng) * 111.32 * cosLat;
+            const distKm = Math.hypot(dNorthKm, dEastKm);
+            if (distKm > 1e-4) {
+                const AHEAD_KM = 3.0;
+                spawnPos = {
+                    lat: hPos.lat + ((dNorthKm / distKm) * AHEAD_KM) / 111.32,
+                    lng: hPos.lng + ((dEastKm / distKm) * AHEAD_KM) / (111.32 * cosLat),
+                };
+            }
+        }
         const enemyArmy = this.deps.legionManager.createLegion(
             spawnPos,
             fbState.enemyTroops,
@@ -2912,6 +2952,7 @@ export class PlayerQuestSystem {
         if (fbState.enemyGeneralId) enemyArmy.generalId = fbState.enemyGeneralId;
         if (fbState.enemyPortrait) enemyArmy.portraitPath = fbState.enemyPortrait;
         enemyArmy.setPosition(spawnPos.lat, spawnPos.lng);
+        enemyArmy.lastPath = [{ lat: spawnPos.lat, lng: spawnPos.lng }, { lat: hPos.lat, lng: hPos.lng }];
         (enemyArmy as Army & { __scriptPinned?: boolean }).__scriptPinned = true;
         (enemyArmy as Army & { isFirstBattleMarch?: boolean }).isFirstBattleMarch = true;
         (enemyArmy as Army & { isFirstBattleFieldEnemy?: boolean }).isFirstBattleFieldEnemy = true;
@@ -4983,7 +5024,10 @@ export class PlayerQuestSystem {
                 ...(openingLine ? [{ text: openingLine }] : []),
                 ...baseParagraphs.map((text, idx) => ({ text, anchor: anchors[idx] })),
             ];
-            this.classicBriefing.startAnchored(key, items);
+            const targetPos = fb.targetLat != null && fb.targetLng != null
+                ? { lat: fb.targetLat, lng: fb.targetLng }
+                : undefined;
+            this.classicBriefing.startAnchored(key, items, targetPos);
             gameLog('expedition', `[玩家] 经典战战略播报开念（挂点模式）：${generalName}【${fb.battleName}】共 ${items.length} 段`);
         } else {
             const paragraphs = openingLine ? [openingLine, ...baseParagraphs] : baseParagraphs;
