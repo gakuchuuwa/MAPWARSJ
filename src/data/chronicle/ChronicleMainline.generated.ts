@@ -24,7 +24,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "那波尼德编年史；希罗多德·历史·第一卷；大马士革的尼古拉残篇",
         "chapter": {
             "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
+            "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
             "actTitle": "上古列国",
             "first": true,
@@ -39,6 +39,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "defender",
             "targetName": "帕萨尔加德",
+            "routeVia": [
+                {
+                    "name": "波斯波利斯",
+                    "lat": 29.93,
+                    "lng": 52.89,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_bosibolisi",
             "targetLat": 30.194,
             "targetLng": 53.167,
@@ -75,7 +86,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "希罗多德·历史·第一卷；波利艾努斯·战略·第七卷",
         "chapter": {
             "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
+            "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -94,7 +105,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "阿尔贝拉",
                     "lat": 36.19,
-                    "lng": 44.01
+                    "lng": 44.01,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -135,7 +150,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "希罗多德·历史·第一卷；色诺芬·居鲁士的教育·第七卷",
         "chapter": {
             "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
+            "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -159,17 +174,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "安卡拉",
                     "lat": 39.9289,
-                    "lng": 32.8547
+                    "lng": 32.8547,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "戈尔迪乌姆",
                     "lat": 39.65,
-                    "lng": 31.98
+                    "lng": 31.98,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_amorium",
+                        "name": "阿莫里乌姆",
+                        "lat": 39.02,
+                        "lng": 31.29
+                    }
+                ]
             },
             "chronicleFrom": "city_hatusha",
             "targetLat": 38.48,
@@ -179,76 +209,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "吕底亚",
             "enemyGeneralId": "ldiya_keluoyisi",
             "enemyTroops": 30000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0007",
-        "baton": "1",
-        "year": -546,
-        "season": 1,
-        "title": "撒狄卫城战役",
-        "kind": "battle",
-        "place": {
-            "name": "撒狄卫城与普里埃内",
-            "lat": 38.48,
-            "lng": 28.03
-        },
-        "leadGeneralId": "aqimeinide_mazares",
-        "strategic": [
-            "撒狄既下，居鲁士二世留塔巴卢斯镇守，自率主力东归。公元前五四六年夏，帕克提亚斯卷金赴海滨募兵，煽动吕底亚复叛，围攻卫城，波斯急遣马扎雷斯西返平叛。"
-        ],
-        "tactical": [
-            "波斯守将塔巴卢斯率卫戍军据守撒狄卫城阻击叛军仰攻，马扎雷斯统波斯步骑疾驰杀入撒狄城郊，帕克提亚斯所部慑于波斯讨伐军锋芒未敢列阵交锋，仓皇解围西逃海滨，吕底亚部众悉数缴械归降。马扎雷斯解撒狄之围后督军南下合围协从叛乱的普里埃内，指挥步弓掩护甲士架梯强攻破城，尽俘城中守军。"
-        ],
-        "source": "希罗多德·历史·第一卷",
-        "chapter": {
-            "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "aqimeinide_mazares",
-            "battleId": "chron:evt_0007",
-            "battleName": "撒狄卫城战役",
-            "battleYear": -546,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "撒狄卫城与普里埃内",
-            "targetCityId": "city_sifaerde",
-            "chronicleCity": {
-                "cityId": "city_sifaerde",
-                "before": "ldiya",
-                "after": "aqimeinide"
-            },
-            "routeVia": [
-                {
-                    "name": "凯莱奈",
-                    "lat": 38.06,
-                    "lng": 30.16
-                },
-                {
-                    "name": "科洛赛",
-                    "lat": 37.79,
-                    "lng": 29.26
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_geerdiweng",
-            "targetLat": 38.48,
-            "targetLng": 28.03,
-            "myTroops": 5000,
-            "enemyFactionId": "ldiya",
-            "enemyFactionName": "吕底亚",
-            "enemyGeneralId": "ldiya_pactyes",
-            "enemyTroops": 5000,
             "introLines": []
         }
     },
@@ -266,7 +226,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "aqimeinide_harpagus",
         "strategic": [
-            "马扎雷斯靖乱后病卒。公元前五四五年夏，哈尔帕古斯接掌帅印，挥师自陆路合围拒降的海滨港城。"
+            "吕底亚既平，爱奥尼亚诸城犹拒波斯号令。公元前五四五年夏，大将哈尔帕古斯挥师自陆路合围海滨港城福西亚。"
         ],
         "tactical": [
             "哈尔帕古斯统波斯步骑合围福西亚陆墙，驱策士卒运土至城垣根下堆筑攻城土山，并列步弓手于土山顶端持续攒射压制城头。福西亚主将狄奥尼修斯见土山将与女墙齐平，向哈尔帕古斯诈请休兵一日议降，待波斯军依约退离城根，城民乘隙将家眷财物尽装入五列桨船扬帆出海，哈尔帕古斯次日遂率军开入空城。"
@@ -274,7 +234,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "希罗多德·历史·第一卷",
         "chapter": {
             "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
+            "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -299,13 +259,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "马格尼西亚",
                     "lat": 38.61,
-                    "lng": 27.43
+                    "lng": 27.43,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
             "chronicleFrom": "city_sifaerde",
             "targetLat": 38.67,
             "targetLng": 26.754,
@@ -339,7 +299,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "希罗多德·历史·第一卷",
         "chapter": {
             "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
+            "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -364,17 +324,29 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "以弗所",
                     "lat": 37.94,
-                    "lng": 27.34
+                    "lng": 27.34,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "哈利卡纳苏斯",
                     "lat": 37.03,
-                    "lng": 27.43
+                    "lng": 27.43,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "考诺斯",
                     "lat": 36.83,
-                    "lng": 28.62
+                    "lng": 28.62,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -414,7 +386,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "那波尼德编年史；希罗多德·历史·第一卷",
         "chapter": {
             "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
+            "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -434,6 +406,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "jialedi",
                 "after": "aqimeinide"
             },
+            "routeVia": [
+                {
+                    "name": "巴格达",
+                    "lat": 33.33,
+                    "lng": 44.37,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_susa",
             "targetLat": 33.18,
             "targetLng": 44.7,
@@ -467,7 +450,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "那波尼德编年史；居鲁士圆柱；希罗多德·历史·第一卷；色诺芬·居鲁士的教育",
         "chapter": {
             "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
+            "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -530,7 +513,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "希罗多德·历史·第一卷；克特西亚斯·波斯史残篇",
         "chapter": {
             "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
+            "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -545,9 +528,194 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "药杀水北岸草原",
+            "routeVia": [
+                {
+                    "name": "哈马丹",
+                    "lat": 34.8,
+                    "lng": 48.51,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_bageda",
+                                "name": "巴格达",
+                                "lat": 33.33,
+                                "lng": 44.37
+                            },
+                            {
+                                "id": "city_hulewan",
+                                "name": "呼勒万",
+                                "lat": 34.35,
+                                "lng": 45.9
+                            },
+                            {
+                                "id": "city_kermanshah",
+                                "name": "克尔曼沙赫",
+                                "lat": 34.31,
+                                "lng": 47.07
+                            },
+                            {
+                                "id": "city_kangavar",
+                                "name": "坎加瓦尔",
+                                "lat": 34.5,
+                                "lng": 47.96
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "达姆甘",
+                    "lat": 36.17,
+                    "lng": 54.35,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_leiyi",
+                                "name": "雷伊",
+                                "lat": 35.6,
+                                "lng": 51.44
+                            },
+                            {
+                                "id": "city_lihaimen",
+                                "name": "里海门",
+                                "lat": 35.25,
+                                "lng": 52.34
+                            },
+                            {
+                                "id": "city_semnan",
+                                "name": "塞姆南",
+                                "lat": 35.57,
+                                "lng": 53.39
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "赫拉特",
+                    "lat": 34.34,
+                    "lng": 62.19,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_bistam",
+                                "name": "比斯塔姆",
+                                "lat": 36.48,
+                                "lng": 55
+                            },
+                            {
+                                "id": "city_baihage",
+                                "name": "白哈格",
+                                "lat": 36.21,
+                                "lng": 57.68
+                            },
+                            {
+                                "id": "city_nishabuer",
+                                "name": "尼沙布尔",
+                                "lat": 36.2133,
+                                "lng": 58.7958
+                            },
+                            {
+                                "id": "city_tusi",
+                                "name": "图斯",
+                                "lat": 36.45,
+                                "lng": 59.57
+                            },
+                            {
+                                "id": "city_taibade",
+                                "name": "泰巴德",
+                                "lat": 34.7763,
+                                "lng": 60.7764
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "蓝氏城",
+                    "lat": 36.71248,
+                    "lng": 67.08252,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_badghis",
+                                "name": "巴德吉斯",
+                                "lat": 35.15,
+                                "lng": 63.15
+                            },
+                            {
+                                "id": "city_malulude",
+                                "name": "马尔夫鲁德",
+                                "lat": 35.58,
+                                "lng": 63.32
+                            },
+                            {
+                                "id": "city_taliqan",
+                                "name": "塔里干",
+                                "lat": 35.85,
+                                "lng": 64.15
+                            },
+                            {
+                                "id": "city_fariyab",
+                                "name": "法里亚布",
+                                "lat": 35.92,
+                                "lng": 64.78
+                            },
+                            {
+                                "id": "city_xiwanjin",
+                                "name": "悉万斤",
+                                "lat": 36.66,
+                                "lng": 65.75
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "撒马尔罕",
+                    "lat": 39.6525,
+                    "lng": 66.9714,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_tamid",
+                                "name": "怛蜜",
+                                "lat": 37.22,
+                                "lng": 67.28
+                            },
+                            {
+                                "id": "city_suogediyanayan",
+                                "name": "索格狄亚那岩",
+                                "lat": 38.21,
+                                "lng": 67.02
+                            },
+                            {
+                                "id": "city_nuotaka",
+                                "name": "诺塔卡",
+                                "lat": 39.0578,
+                                "lng": 66.83
+                            }
+                        ]
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_jizhake",
+                        "name": "吉扎克",
+                        "lat": 40.1167,
+                        "lng": 67.8333
+                    },
+                    {
+                        "id": "city_julushicheng",
+                        "name": "居鲁士城",
+                        "lat": 39.91,
+                        "lng": 69
+                    }
+                ]
             },
             "chronicleFrom": "city_babilun",
             "targetLat": 40.28,
@@ -584,7 +752,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "希罗多德·历史·第三卷；波利比乌斯史述补遗",
         "chapter": {
             "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
+            "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -609,22 +777,85 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "巴比伦",
                     "lat": 32.5425,
-                    "lng": 44.4211
+                    "lng": 44.4211,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_bageda",
+                                "name": "巴格达",
+                                "lat": 33.33,
+                                "lng": 44.37
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "大马士革",
                     "lat": 33.5131,
-                    "lng": 36.3094
+                    "lng": 36.3094,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_anbar",
+                                "name": "安巴尔",
+                                "lat": 33.36,
+                                "lng": 43.72
+                            },
+                            {
+                                "id": "city_hit",
+                                "name": "希特",
+                                "lat": 33.64,
+                                "lng": 42.83
+                            },
+                            {
+                                "id": "city_anate",
+                                "name": "阿纳特",
+                                "lat": 34.47,
+                                "lng": 41.96
+                            },
+                            {
+                                "id": "city_rahba",
+                                "name": "拉赫巴",
+                                "lat": 35,
+                                "lng": 40.42
+                            },
+                            {
+                                "id": "city_tapusakusi",
+                                "name": "塔普萨库斯",
+                                "lat": 35.91,
+                                "lng": 38.53
+                            },
+                            {
+                                "id": "city_tademoer",
+                                "name": "塔德莫尔",
+                                "lat": 34.55,
+                                "lng": 38.27
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "阿卡",
                     "lat": 32.92139,
-                    "lng": 35.06889
+                    "lng": 35.06889,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_qaqun",
+                        "name": "卡昆",
+                        "lat": 32.36,
+                        "lng": 35
+                    }
+                ]
             },
             "chronicleFrom": "city_susa",
             "targetLat": 31.502,
@@ -659,7 +890,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "希罗多德·历史·第三卷；波利艾努斯·战略·第七卷",
         "chapter": {
             "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
+            "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -679,16 +910,28 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "aiji",
                 "after": "aqimeinide"
             },
-            "routeVia": [
-                {
-                    "name": "阿里什",
-                    "lat": 31.13,
-                    "lng": 33.8
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_al_arish",
+                        "name": "阿里什",
+                        "lat": 31.13,
+                        "lng": 33.8
+                    },
+                    {
+                        "id": "city_peiluximu",
+                        "name": "佩鲁西姆",
+                        "lat": 31.04,
+                        "lng": 32.55
+                    },
+                    {
+                        "id": "city_awalisi",
+                        "name": "阿瓦里斯",
+                        "lat": 30.79,
+                        "lng": 31.83
+                    }
+                ]
             },
             "chronicleFrom": "city_jiasa",
             "targetLat": 29.85,
@@ -723,7 +966,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "希罗多德·历史·第三卷；斯特拉波·地理志·第十七卷",
         "chapter": {
             "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
+            "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -787,7 +1030,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "贝希斯敦铭文第一至第二栏；希罗多德·历史·第三卷",
         "chapter": {
             "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
+            "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -811,7 +1054,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "呼勒万",
                     "lat": 34.35,
-                    "lng": 45.9
+                    "lng": 45.9,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -851,7 +1098,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "贝希斯敦铭文第二栏",
         "chapter": {
             "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
+            "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -875,7 +1122,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "呼勒万",
                     "lat": 34.35,
-                    "lng": 45.9
+                    "lng": 45.9,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_bageda",
+                                "name": "巴格达",
+                                "lat": 33.33,
+                                "lng": 44.37
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -894,142 +1152,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0041",
-        "baton": "3",
-        "year": -512,
-        "season": 1,
-        "title": "斯特鲁马河战役",
-        "kind": "battle",
-        "place": {
-            "name": "斯特鲁马河下游山口",
-            "lat": 41.1,
-            "lng": 23.55
-        },
-        "leadGeneralId": "aqimeinide_megabazus",
-        "strategic": [
-            "荡平米底叛军后，大流士一世肃清东疆余逆，于贝希斯敦勒石纪功，厘定赋制并贯通驿道。数载后波斯渡海远征斯基泰草原，东返时留宿将驻防欧洲，攻拔佩林索斯并折服色雷斯沿海诸部。",
-            "公元前五一二年夏，坐镇撒狄的大流士一世传诏欧洲统帅梅加巴佐斯，命其自色雷斯经略斯特鲁马河流域，讨伐控扼马其顿陆路咽喉的佩奥尼亚王国，佩奥尼亚诸部遂合兵南下据守河口山隘阻敌。"
-        ],
-        "tactical": [
-            "佩奥尼亚诸部合兵屯驻近海隘口，严阵防备波斯军自滨海大道进攻。梅加巴佐斯获知敌军主力尽聚海滨，遂雇色雷斯人为向导，率波斯步骑悄然折向高地山路，绕过佩奥尼亚正面防线，突然杀入毫无戒备的佩奥尼亚内陆城邑。前线守隘的佩奥尼亚各部惊闻后方失守，军心崩溃各自散归救家，遂向波斯军投降。"
-        ],
-        "source": "希罗多德·历史·第五卷",
-        "chapter": {
-            "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "aqimeinide_megabazus",
-            "battleId": "chron:evt_0041",
-            "battleName": "斯特鲁马河战役",
-            "battleYear": -512,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "斯特鲁马河下游山口",
-            "routeVia": [
-                {
-                    "name": "佩林索斯",
-                    "lat": 40.98,
-                    "lng": 27.96
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_junshitandingbao",
-            "targetLat": 41.1,
-            "targetLng": 23.55,
-            "myTroops": 30000,
-            "enemyFactionId": "paeonia",
-            "enemyFactionName": "佩奥尼亚",
-            "enemyGeneralId": "paeonia_shouling",
-            "enemyTroops": 30000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0056",
-        "baton": "3",
-        "year": -499,
-        "season": 1,
-        "title": "纳克索斯围城战",
-        "kind": "battle",
-        "place": {
-            "name": "纳克索斯岛主城",
-            "lat": 36.965,
-            "lng": 25.53
-        },
-        "leadGeneralId": "aqimeinide_megabates",
-        "strategic": [
-            "公元前四九九年夏，阿里斯塔哥拉斯说动波斯遣梅加巴特斯率舰队西渡，围攻纳克索斯。"
-        ],
-        "tactical": [
-            "守城军民得悉波斯来袭，预先将乡野粮畜运入主城并加固城垣。梅加巴特斯与阿里斯塔哥拉斯率波斯及米利都水师于岛北登陆，进抵城下展开海陆合围。联军轮番架梯强攻石墙均被守军凭堞击退，遂筑垒围困连月之久，直至随军金银与粮秣消耗殆尽仍未能破城，只得为流亡贵族修筑堡垒后登船撤返小亚细亚。"
-        ],
-        "source": "希罗多德·历史·第五卷",
-        "chapter": {
-            "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "aqimeinide_megabates",
-            "battleId": "chron:evt_0056",
-            "battleName": "纳克索斯围城战",
-            "battleYear": -499,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "纳克索斯岛主城",
-            "targetCityId": "city_chimarros",
-            "chronicleCity": {
-                "cityId": "city_chimarros",
-                "before": "naxos",
-                "after": "naxos"
-            },
-            "routeVia": [
-                {
-                    "name": "希俄斯",
-                    "lat": 38.37,
-                    "lng": 26.14,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_chios",
-                                "name": "希俄斯",
-                                "lat": 38.37,
-                                "lng": 26.14
-                            }
-                        ]
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
-            },
-            "chronicleFrom": "city_miletus",
-            "targetLat": 36.965,
-            "targetLng": 25.53,
-            "myTroops": 8000,
-            "enemyFactionId": "naxos",
-            "enemyFactionName": "纳克索斯",
-            "enemyGeneralId": "naxos_shouling",
-            "enemyTroops": 8000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0058",
         "baton": "3",
         "year": -498,
@@ -1043,7 +1165,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_artaphernes",
         "strategic": [
-            "纳克索斯败后米利都起兵，雅典东援。公元前四九八年夏，联军袭撒狄，阿尔塔弗涅斯据卫城迎敌。"
+            "米利都号召爱奥尼亚诸城举兵抗波斯，雅典遣舰东援。公元前四九八年夏，联军袭撒狄，阿尔塔弗涅斯据卫城迎敌。"
         ],
         "tactical": [
             "伊奥尼亚与雅典、埃雷特里亚联军突入撒狄下城，波斯总督阿尔塔弗涅斯急拢精兵退入撒狄卫城据守。联军劫掠之际点燃芦苇民居，烈火随风蔓延封堵下城外围。城内吕底亚人与波斯守兵被火逼聚于帕克托罗斯河畔集市广场，背水反击攻城军，阿尔塔弗涅斯亦自卫城冲下夹击，联军攻堡不克遂乘夜撤退。"
@@ -1051,7 +1173,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "希罗多德·历史·第五卷",
         "chapter": {
             "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
+            "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -1084,58 +1206,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0059",
-        "baton": "3",
-        "year": -498,
-        "season": 2,
-        "title": "以弗所之战",
-        "kind": "battle",
-        "place": {
-            "name": "以弗所城外平原",
-            "lat": 37.94,
-            "lng": 27.34
-        },
-        "leadGeneralId": "gen_artaphernes",
-        "strategic": [
-            "撒狄焚城引波斯驻军驰援。公元前四九八年秋，阿尔塔弗涅斯合兵循河疾追，截住回撤的海滨联军。"
-        ],
-        "tactical": [
-            "波斯追兵在以弗所城外追及回撤的伊奥尼亚与雅典、埃雷特里亚联军，联军仓促于城外列开重步兵横阵迎敌。波斯军先以两翼骑兵疾驰包抄、发射密集箭雨动摇希腊盾墙，继而督步骑正面突击。久行疲敝的联军防线迅即崩裂，埃雷特里亚主将欧阿尔基德斯等众多知名将领力战阵亡，幸存步卒溃逃入城或四散奔回本邦。"
-        ],
-        "source": "希罗多德·历史·第五卷",
-        "chapter": {
-            "no": 1,
-            "title": "波斯兴起与伊奥尼亚起义",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "gen_artaphernes",
-            "battleId": "chron:evt_0059",
-            "battleName": "以弗所之战",
-            "battleYear": -498,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "以弗所城外平原",
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_sifaerde",
-            "targetLat": 37.94,
-            "targetLng": 27.34,
-            "myTroops": 12000,
-            "enemyFactionId": "aiaoniya",
-            "enemyFactionName": "爱奥尼亚",
-            "enemyGeneralId": "aiaoniya_charopinus",
-            "enemyTroops": 12000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0066",
         "baton": "3",
         "year": -494,
@@ -1149,18 +1219,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_artaphernes",
         "strategic": [
-            "以弗所败后雅典撤舰，波斯清外围。公元前四九四年秋，阿尔塔弗涅斯逼米利都，水师聚港外迎战。"
+            "撒狄焚城后雅典撤舰，波斯步步反攻扫平外围。公元前四九四年秋，阿尔塔弗涅斯逼近米利都，希腊水师聚港外迎战。"
         ],
         "tactical": [
             "伊奥尼亚舰队于拉德岛外海列阵，米利都船居东翼，希俄斯等居中，莱斯博斯与萨摩斯居西翼，迎战腓尼基、埃及等组成的波斯联合舰队。两军船阵刚一接战，受波斯招抚的萨摩斯大部战船骤然升帆脱离战列返航，莱斯博斯诸船见状亦相率溃逃。希俄斯战船独力施展穿插战术猛撞敌舰，终因孤立无援被波斯舰群围歼。"
         ],
         "source": "希罗多德·历史·第六卷",
         "chapter": {
-            "no": 2,
-            "title": "希波战争：马拉松、温泉关与普拉提亚",
+            "no": 1,
+            "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
             "actTitle": "上古列国",
-            "first": true,
+            "first": false,
             "actFirst": false
         },
         "winner": "attacker",
@@ -1172,6 +1242,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "米利都港外拉德岛海域",
+            "routeVia": [
+                {
+                    "name": "米利都",
+                    "lat": 37.5303,
+                    "lng": 27.2783,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "米利都",
+                    "lat": 37.5303,
+                    "lng": 27.2783,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
+            "chronicleFrom": "city_yifusuo",
+            "targetLat": 37.53,
+            "targetLng": 27.05,
+            "myTroops": 20000,
+            "enemyFactionId": "aiaoniya",
+            "enemyFactionName": "爱奥尼亚",
+            "enemyGeneralId": "aiaoniya_dionysius",
+            "enemyTroops": 20000,
+            "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -1191,16 +1290,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         }
                     ]
                 }
-            },
-            "chronicleFrom": "city_yifusuo",
-            "targetLat": 37.53,
-            "targetLng": 27.05,
-            "myTroops": 20000,
-            "enemyFactionId": "aiaoniya",
-            "enemyFactionName": "爱奥尼亚",
-            "enemyGeneralId": "aiaoniya_dionysius",
-            "enemyTroops": 20000,
-            "introLines": []
+            }
         }
     },
     {
@@ -1224,8 +1314,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "希罗多德·历史·第六卷",
         "chapter": {
-            "no": 2,
-            "title": "希波战争：马拉松、温泉关与普拉提亚",
+            "no": 1,
+            "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -1262,115 +1352,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0070",
-        "baton": "3",
-        "year": -492,
-        "season": 1,
-        "title": "阿索斯战役",
-        "kind": "battle",
-        "place": {
-            "name": "马其顿东境与阿索斯海角",
-            "lat": 40.39,
-            "lng": 24.17
-        },
-        "leadGeneralId": "bfe2_mardonius",
-        "strategic": [
-            "米利都陷落后，波斯水师次年乘胜收复希俄斯、莱斯博斯与特内多斯诸岛，扫荡赫勒斯滂海峡沿岸城邦，阿尔塔弗涅斯擒斩希斯提亚欧斯，召伊奥尼亚各邦使节赴撒狄定约息讼、核定赋额，小亚细亚西岸终归安定。",
-            "伊奥尼亚虽定，大流士一世仍深恨雅典与埃雷特里亚昔年派舰跨海助叛、焚毁撒狄下城之仇，每日进膳必命侍从三次高呼勿忘雅典人，决意彻底征服爱琴海西岸，先打通色雷斯与马其顿沿岸走廊，为跨海远征希腊本土铺平陆海通道。",
-            "此番西征帅印改授少壮统帅马尔多尼乌斯，他系开国功臣戈布里亚斯之子、大流士一世新招的王室贵婿，深得波斯王廷倚重。他奉诏自苏萨西下奇里乞亚整军，一面督水师沿海西航，一面亲统步骑北上伊奥尼亚改立各城公民自治以安后方，随即横渡赫勒斯滂海峡踏入欧洲。",
-            "公元前四九二年夏，奉命问罪雅典与埃雷特里亚的马尔多尼乌斯统水陆大军循色雷斯海岸西进，连下萨索斯并迫使马其顿称臣。盘踞内陆山林的色雷斯布里吉部族拒不屈服，集结部众阻击波斯远征陆师，水师亦同步绕航险峻海角。"
-        ],
-        "tactical": [
-            "马尔多尼乌斯统波斯陆军扎营马其顿东境，色雷斯布里吉部族乘夜劫营，持矛盾砍杀波斯士卒，马尔多尼乌斯亦在帐前混战中负伤。波斯军稳住阵脚后列步骑反击驱退敌众，马尔多尼乌斯随即督主力分路进剿布里吉人山林营寨，连战击破其部众直至布里吉人全族投降，同期绕航阿索斯海角的波斯舰队则遇风暴损毁。"
-        ],
-        "source": "希罗多德·历史·第六卷",
-        "chapter": {
-            "no": 2,
-            "title": "希波战争：马拉松、温泉关与普拉提亚",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "isNightBattle": true,
-        "winner": "attacker",
-        "battle": {
-            "generalId": "bfe2_mardonius",
-            "battleId": "chron:evt_0070",
-            "battleName": "阿索斯战役",
-            "battleYear": -492,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "马其顿东境与阿索斯海角",
-            "routeVia": [
-                {
-                    "name": "羊河",
-                    "lat": 40.332,
-                    "lng": 26.6,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_chios",
-                                "name": "希俄斯",
-                                "lat": 38.37,
-                                "lng": 26.14
-                            },
-                            {
-                                "id": "city_mytilene",
-                                "name": "米蒂利尼",
-                                "lat": 39.11,
-                                "lng": 26.555
-                            },
-                            {
-                                "id": "city_teluoyi",
-                                "name": "特洛伊",
-                                "lat": 39.9575,
-                                "lng": 26.2389
-                            },
-                            {
-                                "id": "city_yanghe",
-                                "name": "羊河",
-                                "lat": 40.332,
-                                "lng": 26.6
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "萨索斯",
-                    "lat": 40.779,
-                    "lng": 24.711,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_thasos",
-                                "name": "萨索斯",
-                                "lat": 40.779,
-                                "lng": 24.711
-                            }
-                        ]
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_adana",
-            "targetLat": 40.39,
-            "targetLng": 24.17,
-            "myTroops": 15000,
-            "enemyFactionId": "seleisi",
-            "enemyFactionName": "色雷斯",
-            "enemyGeneralId": "seleisi_brygi_shouling",
-            "enemyTroops": 15000,
-            "isNightBattle": true,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0072",
         "baton": "3",
         "year": -490,
@@ -1393,10 +1374,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "希罗多德·历史·第六卷",
         "chapter": {
             "no": 2,
-            "title": "希波战争：马拉松、温泉关与普拉提亚",
+            "title": "希波战争与提洛同盟霸权",
             "act": 1,
             "actTitle": "上古列国",
-            "first": false,
+            "first": true,
             "actFirst": false
         },
         "winner": "defender",
@@ -1455,7 +1436,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_kalisituosi",
+                        "name": "卡里斯托斯",
+                        "lat": 38.01,
+                        "lng": 24.42
+                    },
+                    {
+                        "id": "city_yadian",
+                        "name": "雅典",
+                        "lat": 37.98,
+                        "lng": 23.72
+                    }
+                ]
             },
             "chronicleFrom": "city_adana",
             "targetLat": 37.98,
@@ -1490,7 +1484,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "希罗多德·历史·第七卷；西西里的狄奥多罗斯·历史丛书·第十一卷",
         "chapter": {
             "no": 2,
-            "title": "希波战争：马拉松、温泉关与普拉提亚",
+            "title": "希波战争与提洛同盟霸权",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -1502,15 +1496,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleId": "chron:evt_0081",
             "battleName": "温泉关之战",
             "battleYear": -480,
-            "battleType": "siege",
+            "battleType": "field",
             "role": "attacker",
             "targetName": "中希腊门户温泉关隘口",
-            "targetCityId": "city_deerfei",
-            "chronicleCity": {
-                "cityId": "city_deerfei",
-                "before": "lagoniya",
-                "after": "aqimeinide"
-            },
             "routeVia": [
                 {
                     "name": "羊河",
@@ -1559,7 +1547,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "希罗多德·历史·第八卷；埃斯库罗斯·波斯人",
         "chapter": {
             "no": 2,
-            "title": "希波战争：马拉松、温泉关与普拉提亚",
+            "title": "希波战争与提洛同盟霸权",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -1579,16 +1567,29 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "aqimeinide",
                 "after": "xila"
             },
+            "routeVia": [
+                {
+                    "name": "雅典",
+                    "lat": 37.98,
+                    "lng": 23.72,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
+            "chronicleFrom": "city_yadian",
+            "targetLat": 38.015,
+            "targetLng": 23.55,
+            "myTroops": 20000,
+            "enemyFactionId": "xila",
+            "enemyFactionName": "雅典",
+            "enemyGeneralId": "gen_themistocles",
+            "enemyTroops": 20000,
+            "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": [
-                    {
-                        "id": "city_yadian",
-                        "name": "雅典",
-                        "lat": 37.98,
-                        "lng": 23.72
-                    }
-                ],
+                "hops": [],
                 "seaApproach": {
                     "edge": [
                         "city_syracuse",
@@ -1617,16 +1618,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         }
                     ]
                 }
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 38.015,
-            "targetLng": 23.55,
-            "myTroops": 20000,
-            "enemyFactionId": "xila",
-            "enemyFactionName": "雅典",
-            "enemyGeneralId": "gen_themistocles",
-            "enemyTroops": 20000,
-            "introLines": []
+            }
         }
     },
     {
@@ -1651,7 +1643,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "希罗多德·历史·第九卷；普鲁塔克·希腊罗马名人传·阿里斯提德传",
         "chapter": {
             "no": 2,
-            "title": "希波战争：马拉松、温泉关与普拉提亚",
+            "title": "希波战争与提洛同盟霸权",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -1703,7 +1695,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "希罗多德·历史·第九卷；西西里的狄奥多罗斯·历史丛书·第十一卷",
         "chapter": {
             "no": 2,
-            "title": "希波战争：马拉松、温泉关与普拉提亚",
+            "title": "希波战争与提洛同盟霸权",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -1726,7 +1718,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 }
             ],
             "routeFinalLeg": {
-                "mode": "sea",
+                "mode": "land",
                 "hops": []
             },
             "chronicleFrom": "city_tiluo",
@@ -1762,7 +1754,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "修昔底德·伯罗奔尼撒战争史·第一卷；普鲁塔克·希腊罗马名人传·客蒙传",
         "chapter": {
             "no": 2,
-            "title": "希波战争：马拉松、温泉关与普拉提亚",
+            "title": "希波战争与提洛同盟霸权",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -1787,17 +1779,70 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "莱姆诺斯",
                     "lat": 39.88,
-                    "lng": 25.06
+                    "lng": 25.06,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_kalisituosi",
+                                "name": "卡里斯托斯",
+                                "lat": 38.01,
+                                "lng": 24.42
+                            },
+                            {
+                                "id": "city_skyros",
+                                "name": "斯库罗斯",
+                                "lat": 38.904,
+                                "lng": 24.563
+                            },
+                            {
+                                "id": "city_lemnos",
+                                "name": "莱姆诺斯",
+                                "lat": 39.88,
+                                "lng": 25.06
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "羊河",
                     "lat": 40.332,
-                    "lng": 26.6
+                    "lng": 26.6,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_teluoyi",
+                                "name": "特洛伊",
+                                "lat": 39.9575,
+                                "lng": 26.2389
+                            },
+                            {
+                                "id": "city_yanghe",
+                                "name": "羊河",
+                                "lat": 40.332,
+                                "lng": 26.6
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_perinthus",
+                        "name": "佩林索斯",
+                        "lat": 40.98,
+                        "lng": 27.96
+                    },
+                    {
+                        "id": "city_junshitandingbao",
+                        "name": "君士坦丁堡",
+                        "lat": 41.01,
+                        "lng": 28.97
+                    }
+                ]
             },
             "chronicleFrom": "city_yadian",
             "targetLat": 41.01,
@@ -1832,7 +1877,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "希罗多德·历史·第七卷；修昔底德·伯罗奔尼撒战争史·第一卷；普鲁塔克·客蒙传",
         "chapter": {
             "no": 2,
-            "title": "希波战争：马拉松、温泉关与普拉提亚",
+            "title": "希波战争与提洛同盟霸权",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -1862,12 +1907,42 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "斯基亚索斯",
                     "lat": 39.16,
-                    "lng": 23.49
+                    "lng": 23.49,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_kalisituosi",
+                                "name": "卡里斯托斯",
+                                "lat": 38.01,
+                                "lng": 24.42
+                            },
+                            {
+                                "id": "city_skyros",
+                                "name": "斯库罗斯",
+                                "lat": 38.904,
+                                "lng": 24.563
+                            },
+                            {
+                                "id": "city_skiathos",
+                                "name": "斯基亚索斯",
+                                "lat": 39.16,
+                                "lng": 23.49
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_anfeibolisi",
+                        "name": "安菲波利斯",
+                        "lat": 40.82,
+                        "lng": 23.85
+                    }
+                ]
             },
             "chronicleFrom": "city_yadian",
             "targetLat": 40.82,
@@ -1877,136 +1952,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "阿契美尼德",
             "enemyGeneralId": "aqimeinide_boges",
             "enemyTroops": 7000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0088",
-        "baton": "5",
-        "year": -475,
-        "season": 1,
-        "title": "斯库罗斯战役",
-        "kind": "battle",
-        "place": {
-            "name": "北斯波拉泽斯群岛斯库罗斯岛",
-            "lat": 38.903,
-            "lng": 24.565
-        },
-        "leadGeneralId": "xila_cimon",
-        "strategic": [
-            "客蒙拔埃伊翁。公元前四七五年夏，多洛佩斯海盗屡劫商旅，客蒙统同盟舰队跨海进讨斯库罗斯。"
-        ],
-        "tactical": [
-            "客蒙统雅典三列桨战船驶抵斯库罗斯岛，分遣舰队封锁各处海湾并击毁多洛佩斯人与佩拉斯吉人停泊的船只。雅典重装步兵随即抢滩登岸，将出城阻击的岛民压回山顶主城，继而列盾推进、架设云梯四面仰攻石筑城垣。守军不敌雅典甲士强攻，城防崩溃后全岛守兵开城投降。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第一卷；普鲁塔克·希腊罗马名人传·客蒙传",
-        "chapter": {
-            "no": 2,
-            "title": "希波战争：马拉松、温泉关与普拉提亚",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_cimon",
-            "battleId": "chron:evt_0088",
-            "battleName": "斯库罗斯战役",
-            "battleYear": -475,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "北斯波拉泽斯群岛斯库罗斯岛",
-            "targetCityId": "city_skyros",
-            "chronicleCity": {
-                "cityId": "city_skyros",
-                "before": "dolopes",
-                "after": "xila"
-            },
-            "routeVia": [
-                {
-                    "name": "莱姆诺斯",
-                    "lat": 39.88,
-                    "lng": 25.06
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
-            },
-            "chronicleFrom": "city_anfeibolisi",
-            "targetLat": 38.903,
-            "targetLng": 24.565,
-            "myTroops": 5000,
-            "enemyFactionId": "dolopes",
-            "enemyFactionName": "多洛佩斯",
-            "enemyGeneralId": "dolopes_shouling",
-            "enemyTroops": 5000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0092",
-        "baton": "5",
-        "year": -470,
-        "season": 1,
-        "title": "提洛同盟平定纳克索斯之战",
-        "kind": "battle",
-        "place": {
-            "name": "基克拉泽斯群岛纳克索斯城",
-            "lat": 36.965,
-            "lng": 25.53
-        },
-        "leadGeneralId": "xila_cimon",
-        "strategic": [
-            "客蒙靖平海盗，雅典借盟款扩舰。公元前四七〇年夏，纳克索斯脱离提洛同盟，客蒙急率舰队合围。"
-        ],
-        "tactical": [
-            "客蒙统提洛同盟舰队抵近纳克索斯岛，纳克索斯守军不敢在海面决战，悉数退入主城闭门拒守。客蒙命同盟战船在港外日夜巡航，严密封锁海道断绝外援，同时督重装步兵登陆，环绕纳克索斯陆侧修筑长围壁垒并推进攻城器械持续紧逼。守军在海陆重围下苦撑至存粮断绝、突围无望，被迫向雅典军开城乞降。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第一卷",
-        "chapter": {
-            "no": 2,
-            "title": "希波战争：马拉松、温泉关与普拉提亚",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_cimon",
-            "battleId": "chron:evt_0092",
-            "battleName": "提洛同盟平定纳克索斯之战",
-            "battleYear": -470,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "基克拉泽斯群岛纳克索斯城",
-            "targetCityId": "city_chimarros",
-            "chronicleCity": {
-                "cityId": "city_chimarros",
-                "before": "naxos",
-                "after": "xila"
-            },
-            "routeVia": [
-                {
-                    "name": "提洛",
-                    "lat": 37.39,
-                    "lng": 25.27
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
-            },
-            "chronicleFrom": "city_skyros",
-            "targetLat": 36.965,
-            "targetLng": 25.53,
-            "myTroops": 9000,
-            "enemyFactionId": "naxos",
-            "enemyFactionName": "纳克索斯",
-            "enemyGeneralId": "naxos_shouling",
-            "enemyTroops": 9000,
             "introLines": []
         }
     },
@@ -2024,7 +1969,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "xila_cimon",
         "strategic": [
-            "降服纳克索斯后，提洛同盟诸邦屏息，力主联斯巴达抗波斯的客蒙稳执雅典军政大权，自克尼多斯横扫卡里亚与吕基亚沿海波斯戍堡。公元前四六六年夏，波斯在潘菲利亚集结海陆主力待援西进，客蒙果断迫降法塞利斯，抢在塞浦路斯援舰赶到前挥师东进寻战。"
+            "拔取埃伊翁后，提洛同盟势盛，客蒙率雅典舰队沿小亚南岸扫荡波斯戍堡。公元前四六六年夏，波斯于潘菲利亚集结海陆主力待援，客蒙抢先挥师直扑欧律墨冬河口。"
         ],
         "tactical": [
             "波斯舰队退入欧律墨冬河口，背靠岸上波斯陆军大营列阵待援。客蒙率加宽甲板的同盟三列桨战船直扑河口，波斯前锋接战不久即向岸边溃退，水兵纷纷弃船登岸投奔陆营，同盟军乘势俘毁大批敌舰。客蒙见士卒斗志正盛，当即传令全军抢滩登陆，重步兵顶着波斯箭雨仰攻敌营，经激烈白刃肉搏击溃波斯陆军并夺占大营。"
@@ -2032,7 +1977,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "修昔底德·伯罗奔尼撒战争史·第一卷；普鲁塔克·希腊罗马名人传·客蒙传",
         "chapter": {
             "no": 2,
-            "title": "希波战争：马拉松、温泉关与普拉提亚",
+            "title": "希波战争与提洛同盟霸权",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -2056,6 +2001,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "sea",
                         "hops": [
                             {
+                                "id": "city_rhodes",
+                                "name": "罗得城",
+                                "lat": 36.44,
+                                "lng": 28.22
+                            },
+                            {
+                                "id": "city_kaunos",
+                                "name": "考诺斯",
+                                "lat": 36.83,
+                                "lng": 28.62
+                            },
+                            {
                                 "id": "city_phaselis",
                                 "name": "法塞利斯",
                                 "lat": 36.52,
@@ -2065,6 +2022,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 }
             ],
+            "chronicleFrom": "city_chimarros",
+            "targetLat": 36.75,
+            "targetLng": 31.15,
+            "myTroops": 20000,
+            "enemyFactionId": "aqimeinide",
+            "enemyFactionName": "阿契美尼德",
+            "enemyGeneralId": "aqimeinide_tithraustes",
+            "enemyTroops": 20000,
+            "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -2084,154 +2050,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         }
                     ]
                 }
-            },
-            "chronicleFrom": "city_chimarros",
-            "targetLat": 36.75,
-            "targetLng": 31.15,
-            "myTroops": 20000,
-            "enemyFactionId": "aqimeinide",
-            "enemyFactionName": "阿契美尼德",
-            "enemyGeneralId": "aqimeinide_tithraustes",
-            "enemyTroops": 20000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0095",
-        "baton": "5",
-        "year": -465,
-        "season": 1,
-        "title": "萨索斯海战",
-        "kind": "battle",
-        "place": {
-            "name": "北爱琴海萨索斯岛海域",
-            "lat": 40.852,
-            "lng": 24.667
-        },
-        "leadGeneralId": "xila_cimon",
-        "strategic": [
-            "欧律墨冬大捷后客蒙北赴切尔索尼斯肃清波斯残军，薛西斯一世旋在宫廷政变中遇弑，雅典乘势向色雷斯近海拓展商利。",
-            "公元前四六五年夏，萨索斯与雅典争夺色雷斯对岸商埠与金矿，宣布脱离提洛同盟，客蒙奉命统水师北讨，提洛同盟的萨索斯船队出海迎击。"
-        ],
-        "tactical": [
-            "萨索斯舰队驶出本岛港湾，于外海列开战线迎击客蒙统率的雅典舰队。客蒙指挥雅典三列桨战船凭借娴熟操舟术全速冲阵，以船首铜撞角穿插猛撞萨索斯船列侧舷，经海上激战击溃萨索斯水师并俘获大批敌舰。客蒙随即督雅典重装步兵抢滩登岛，击退岸防萨索斯守兵，将残敌压回萨索斯主城并筑起陆上围墙。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第一卷；普鲁塔克·希腊罗马名人传·客蒙传",
-        "chapter": {
-            "no": 2,
-            "title": "希波战争：马拉松、温泉关与普拉提亚",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_cimon",
-            "battleId": "chron:evt_0095",
-            "battleName": "萨索斯海战",
-            "battleYear": -465,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "北爱琴海萨索斯岛海域",
-            "routeVia": [
-                {
-                    "name": "罗得城",
-                    "lat": 36.44,
-                    "lng": 28.22
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [],
-                "seaApproach": {
-                    "edge": [
-                        "city_thasos",
-                        "city_teluoyi"
-                    ],
-                    "coords": [
-                        {
-                            "lat": 40.6738,
-                            "lng": 24.8164
-                        },
-                        {
-                            "lat": 40.785,
-                            "lng": 24.825
-                        },
-                        {
-                            "lat": 40.815,
-                            "lng": 24.675
-                        },
-                        {
-                            "lat": 40.852,
-                            "lng": 24.667
-                        }
-                    ]
-                }
-            },
-            "chronicleFrom": "city_peierge",
-            "targetLat": 40.852,
-            "targetLng": 24.667,
-            "myTroops": 20000,
-            "enemyFactionId": "thasos",
-            "enemyFactionName": "萨索斯",
-            "enemyGeneralId": "thasos_shouling",
-            "enemyTroops": 14000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0096",
-        "baton": "5",
-        "year": -464,
-        "season": 1,
-        "title": "伊托美山战役",
-        "kind": "battle",
-        "place": {
-            "name": "拉科尼亚斯巴达至伊托美山",
-            "lat": 37.185,
-            "lng": 21.925
-        },
-        "leadGeneralId": "lagoniya_archidamus_ii",
-        "strategic": [
-            "萨索斯海战后斯巴达强震。公元前四六四年夏，黑劳士暴动，斯巴达王阿基达穆斯二世迎敌。"
-        ],
-        "tactical": [
-            "黑劳士与美塞尼亚起义军乘震灾直扑斯巴达城下，国王阿基达穆斯二世急令吹响战号，召集幸存斯巴达公民披甲集结于城外结成重步兵方阵。起义军见斯巴达盾阵严整不敢正面强攻，遂西撤退入美塞尼亚，据守伊托美山顶筑垒抵抗。斯巴达军携同盟军进围伊托美山，因不擅攻坚，屡次仰攻石垒均告受挫，只得筑墙长期围困。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第一卷；西西里的狄奥多罗斯·历史丛书·第十一卷",
-        "chapter": {
-            "no": 2,
-            "title": "希波战争：马拉松、温泉关与普拉提亚",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "lagoniya_archidamus_ii",
-            "battleId": "chron:evt_0096",
-            "battleName": "伊托美山战役",
-            "battleYear": -464,
-            "battleType": "siege",
-            "role": "defender",
-            "targetName": "拉科尼亚斯巴达至伊托美山",
-            "targetCityId": "city_sparta",
-            "chronicleCity": {
-                "cityId": "city_sparta",
-                "before": "lagoniya",
-                "after": "lagoniya"
-            },
-            "chronicleFrom": "city_sparta",
-            "targetLat": 37.185,
-            "targetLng": 21.925,
-            "myTroops": 10000,
-            "enemyFactionId": "messenia",
-            "enemyFactionName": "美塞尼亚",
-            "enemyGeneralId": "messenia_shouling",
-            "enemyTroops": 10000,
-            "introLines": []
+            }
         }
     },
     {
@@ -2248,18 +2067,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "xila_cimon",
         "strategic": [
-            "黑劳士起义牵制斯巴达，北爱琴海重归雅典主导。公元前四六三年夏，客蒙围萨索斯三载，收紧合围。"
+            "欧律墨冬大捷后雅典霸权渐固，北爱琴海富庶岛邦萨索斯不满盟约起兵脱离。公元前四六三年夏，客蒙围困萨索斯三载，收紧合围。"
         ],
         "tactical": [
             "客蒙督雅典陆战队依托环城构筑的封锁壁垒步步进逼萨索斯陆墙，同时命三列桨战船昼夜巡航锁死海港，断绝一切海上粮援。雅典军持续推进攻城器械猛扑城垣，城内萨索斯守军历经长年围困，外援尽绝且储粮耗尽，再无力登陴拒守，被迫派遣使者向客蒙开城投降，听凭雅典军入城拆毁壁垒并收缴全部战船。"
         ],
         "source": "修昔底德·伯罗奔尼撒战争史·第一卷；普鲁塔克·希腊罗马名人传·客蒙传",
         "chapter": {
-            "no": 3,
-            "title": "提洛同盟与伯罗奔尼撒战争初期",
+            "no": 2,
+            "title": "希波战争与提洛同盟霸权",
             "act": 1,
             "actTitle": "上古列国",
-            "first": true,
+            "first": false,
             "actFirst": false
         },
         "winner": "attacker",
@@ -2286,12 +2105,42 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "莱姆诺斯",
                     "lat": 39.88,
-                    "lng": 25.06
+                    "lng": 25.06,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_kalisituosi",
+                                "name": "卡里斯托斯",
+                                "lat": 38.01,
+                                "lng": 24.42
+                            },
+                            {
+                                "id": "city_skyros",
+                                "name": "斯库罗斯",
+                                "lat": 38.904,
+                                "lng": 24.563
+                            },
+                            {
+                                "id": "city_lemnos",
+                                "name": "莱姆诺斯",
+                                "lat": 39.88,
+                                "lng": 25.06
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_thasos",
+                        "name": "萨索斯",
+                        "lat": 40.779,
+                        "lng": 24.711
+                    }
+                ]
             },
             "chronicleFrom": "city_yadian",
             "targetLat": 40.778,
@@ -2325,8 +2174,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "修昔底德·伯罗奔尼撒战争史·第一卷；普鲁塔克·希腊罗马名人传·客蒙传",
         "chapter": {
-            "no": 3,
-            "title": "提洛同盟与伯罗奔尼撒战争初期",
+            "no": 2,
+            "title": "希波战争与提洛同盟霸权",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -2357,143 +2206,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0103",
-        "baton": "6A",
-        "year": -457,
-        "season": 2,
-        "title": "奥诺菲塔之战",
-        "kind": "battle",
-        "place": {
-            "name": "阿索波斯河谷奥诺菲塔",
-            "lat": 38.32,
-            "lng": 23.31
-        },
-        "leadGeneralId": "xila_myronides",
-        "strategic": [
-            "塔纳格拉受挫后雅典急图雪耻。公元前四五七年秋，米隆尼德斯统新军北伐，直捣维奥蒂亚列阵迎战。"
-        ],
-        "tactical": [
-            "维奥蒂亚联军于奥诺菲塔列开深厚步骑阵线阻击雅典军。雅典主帅米隆尼德斯率先率左翼重步兵发起猛冲，见右翼将士列阵尚缓，高呼右翼已经在冲击敌阵，以此振奋全军士气并令维奥蒂亚人惊疑动摇。雅典重装步兵趁势全线挺矛突进，经激烈白刃格斗正面冲垮维奥蒂亚方阵，败军四散溃逃，塔纳格拉城垣亦随之被攻破拆毁。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第一卷；西西里的狄奥多罗斯·历史丛书·第十一卷",
-        "chapter": {
-            "no": 3,
-            "title": "提洛同盟与伯罗奔尼撒战争初期",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_myronides",
-            "battleId": "chron:evt_0103",
-            "battleName": "奥诺菲塔之战",
-            "battleYear": -457,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "阿索波斯河谷奥诺菲塔",
-            "chronicleCitiesAfter": [
-                {
-                    "cityId": "city_thebes",
-                    "after": "xila"
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 38.32,
-            "targetLng": 23.31,
-            "myTroops": 11000,
-            "enemyFactionId": "boootiya",
-            "enemyFactionName": "底比斯",
-            "enemyGeneralId": "boootiya_shouling",
-            "enemyTroops": 11000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0105",
-        "baton": "6A",
-        "year": -455,
-        "season": 1,
-        "title": "吉雄战役",
-        "kind": "battle",
-        "place": {
-            "name": "拉科尼亚海湾吉雄军港",
-            "lat": 36.76,
-            "lng": 22.605
-        },
-        "leadGeneralId": "xila_tolmides",
-        "strategic": [
-            "奥诺菲塔捷后雅典长墙竣工，埃吉纳拆墙献舰。公元前四五五年夏，托尔米德斯率精锐乘舰绕马利亚海角，奇袭斯巴达南疆造船重镇。"
-        ],
-        "tactical": [
-            "托尔米德斯统雅典三列桨战船突入拉科尼亚湾，趁斯巴达海防松懈，分遣战船封锁吉雄港湾水面，亲督重装步兵抢滩登陆。雅典甲士结成盾阵猛冲船厂守卫，击溃赶来阻截的拉科尼亚驻兵，随即冲入造船坞与军械库四处投掷火炬，将斯巴达停泊船坞的战船及造船设施悉数焚毁，得手后收拢部队登船撤离。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第一卷；保萨尼亚斯·希腊志·第一卷",
-        "chapter": {
-            "no": 3,
-            "title": "提洛同盟与伯罗奔尼撒战争初期",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_tolmides",
-            "battleId": "chron:evt_0105",
-            "battleName": "吉雄战役",
-            "battleYear": -455,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "拉科尼亚海湾吉雄军港",
-            "routeVia": [
-                {
-                    "name": "米洛斯",
-                    "lat": 36.725,
-                    "lng": 24.423
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [],
-                "seaApproach": {
-                    "edge": [
-                        "city_yadian",
-                        "city_kefu"
-                    ],
-                    "coords": [
-                        {
-                            "lat": 36.308,
-                            "lng": 22.4967
-                        },
-                        {
-                            "lat": 36.585,
-                            "lng": 22.605
-                        },
-                        {
-                            "lat": 36.76,
-                            "lng": 22.605
-                        }
-                    ]
-                }
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 36.76,
-            "targetLng": 22.605,
-            "myTroops": 5000,
-            "enemyFactionId": "lagoniya",
-            "enemyFactionName": "斯巴达",
-            "enemyGeneralId": "lagoniya_gythium_shouling",
-            "enemyTroops": 5000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0109",
         "baton": "6A",
         "year": -450,
@@ -2507,16 +2219,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "xila_cimon",
         "strategic": [
-            "托尔米德斯巡航西海之际，雅典远征埃及大军遭波斯围歼，提洛同盟金库迁入雅典卫城。无力两线作战的雅典迎回期满归国的客蒙，由他促成与斯巴达休战并重掌东征帅印。",
-            "公元前四五〇年夏，客蒙统舰队远征塞浦路斯围攻基提翁，波斯海陆大军驰援。围城间客蒙病卒，诸将秘不发丧，东航萨拉米斯外海迎战波斯主力。"
+            "雅典远征埃及失利后，提洛同盟金库迁入雅典卫城。雅典迎回客蒙与斯巴达休战并重掌东征帅印。公元前四五〇年夏，客蒙远征塞浦路斯围基提翁时病逝，军中秘不发丧，雅典舰队东航萨拉米斯外海迎击波斯海陆大军。"
         ],
         "tactical": [
             "提洛同盟舰队自基提翁拔营东航至塞浦路斯萨拉米斯外海，迎战腓尼基与奇里乞亚组成的波斯舰队。同盟战船排开横阵全速冲刺，以船首撞角撞沉并俘获大批敌舰，余舰仓皇逃往岸边。同盟重步兵不待喘息，顺势追击抢滩登岸，顶着箭雨猛冲列阵接应的波斯陆军，经激战击溃波斯步骑主力，同日连夺海陆两场胜利。"
         ],
         "source": "修昔底德·伯罗奔尼撒战争史·第一卷；西西里的狄奥多罗斯·历史丛书·第十二卷；普鲁塔克·客蒙传",
         "chapter": {
-            "no": 3,
-            "title": "提洛同盟与伯罗奔尼撒战争初期",
+            "no": 2,
+            "title": "希波战争与提洛同盟霸权",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -2535,12 +2246,52 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "提洛",
                     "lat": 37.39,
-                    "lng": 25.27
+                    "lng": 25.27,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_kalisituosi",
+                                "name": "卡里斯托斯",
+                                "lat": 38.01,
+                                "lng": 24.42
+                            },
+                            {
+                                "id": "city_kythnos",
+                                "name": "基斯诺斯",
+                                "lat": 37.39,
+                                "lng": 24.42
+                            },
+                            {
+                                "id": "city_tiluo",
+                                "name": "提洛",
+                                "lat": 37.39,
+                                "lng": 25.27
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "罗得城",
                     "lat": 36.44,
-                    "lng": 28.22
+                    "lng": 28.22,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_chimarros",
+                                "name": "希马鲁塔",
+                                "lat": 36.965,
+                                "lng": 25.53
+                            },
+                            {
+                                "id": "city_rhodes",
+                                "name": "罗得城",
+                                "lat": 36.44,
+                                "lng": 28.22
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "法塞利斯",
@@ -2550,16 +2301,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": [],
+                "hops": [
+                    {
+                        "id": "city_famagusta",
+                        "name": "法马古斯塔",
+                        "lat": 35.12,
+                        "lng": 33.94
+                    }
+                ],
                 "seaApproach": {
                     "edge": [
                         "city_famagusta",
-                        "city_latajiya"
+                        "city_antiejiya"
                     ],
                     "coords": [
                         {
-                            "lat": 35.105,
-                            "lng": 33.9996
+                            "lat": 35.1467,
+                            "lng": 34.0267
                         },
                         {
                             "lat": 35.16,
@@ -2580,64 +2338,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0111",
-        "baton": "6A",
-        "year": -447,
-        "season": 2,
-        "title": "科罗尼亚之战",
-        "kind": "battle",
-        "place": {
-            "name": "科帕伊斯湖西岸科罗尼亚",
-            "lat": 38.32,
-            "lng": 23.31
-        },
-        "leadGeneralId": "xila_tolmides",
-        "strategic": [
-            "塞浦路斯捷后雅典与波斯议和，伯里克利执掌政柄。公元前四四七年秋，维奥蒂亚流亡寡头夺占西北诸邑反雅典，将领托尔米德斯轻敌急进，仅率志愿步兵北征。"
-        ],
-        "tactical": [
-            "托尔米德斯攻克喀罗尼亚后率雅典重步兵列纵队南返，行经科罗尼亚原野时，底比斯主将斯帕尔顿率维奥蒂亚、洛克里斯及优卑亚流亡联军自道旁山坡突袭。联军以精骑与轻兵截断雅典行军首尾，重步兵正面猛压雅典盾阵。雅典军仓促转阵、腹背受敌，托尔米德斯于肉搏中阵亡，余部被联军合围击溃，大批重步兵力竭被俘。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第一卷；普鲁塔克·希腊罗马名人传·伯里克利传",
-        "chapter": {
-            "no": 3,
-            "title": "提洛同盟与伯罗奔尼撒战争初期",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_tolmides",
-            "battleId": "chron:evt_0111",
-            "battleName": "科罗尼亚之战",
-            "battleYear": -447,
-            "battleType": "field",
-            "role": "defender",
-            "targetName": "科帕伊斯湖西岸科罗尼亚",
-            "chronicleCitiesAfter": [
-                {
-                    "cityId": "city_thebes",
-                    "after": "boootiya"
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 38.32,
-            "targetLng": 23.31,
-            "myTroops": 5000,
-            "enemyFactionId": "boootiya",
-            "enemyFactionName": "底比斯",
-            "enemyGeneralId": "boootiya_sparton",
-            "enemyTroops": 5000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0112",
         "baton": "6A",
         "year": -446,
@@ -2651,15 +2351,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "xila_pericles",
         "strategic": [
-            "科罗尼亚败殁后雅典危急。公元前四四六年秋，伯里克利亲统主力渡海平优卑亚，迎战逼近强敌。"
+            "雅典陆军在维奥蒂亚受挫后，优卑亚岛诸城趁势叛离。公元前四四六年秋，伯里克利亲统主力渡海平定优卑亚。"
         ],
         "tactical": [
             "伯里克利遣退入侵阿提卡的斯巴达军后，统雅典战船与重装步兵重返优卑亚岛。雅典舰队分头封锁卡尔基斯与希斯提亚亚海港，重步兵登岸列成方阵正面压迫卡尔基斯守军，迫使其开门屈服并驱逐城中被称为牧马人的骑兵贵族。伯里克利旋即挥军北上合围希斯提亚亚，推进攻城器械强攻破城，将守军全数逐出城外。"
         ],
         "source": "修昔底德·伯罗奔尼撒战争史·第一卷；普鲁塔克·希腊罗马名人传·伯里克利传",
         "chapter": {
-            "no": 3,
-            "title": "提洛同盟与伯罗奔尼撒战争初期",
+            "no": 2,
+            "title": "希波战争与提洛同盟霸权",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -2671,17 +2371,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleId": "chron:evt_0112",
             "battleName": "优卑亚战役",
             "battleYear": -446,
-            "battleType": "siege",
+            "battleType": "field",
             "role": "attacker",
             "targetName": "优卑亚岛卡尔基斯至希斯提亚亚",
-            "targetCityId": "city_thebes",
-            "chronicleCity": {
-                "cityId": "city_thebes",
-                "before": "chalcis",
-                "after": "boootiya"
-            },
             "routeFinalLeg": {
-                "mode": "sea",
+                "mode": "land",
                 "hops": []
             },
             "chronicleFrom": "city_yadian",
@@ -2693,86 +2387,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "chalcis_shouling",
             "enemyTroops": 5000,
             "introLines": []
-        }
-    },
-    {
-        "id": "evt_0117",
-        "baton": "6A",
-        "year": -440,
-        "season": 1,
-        "title": "萨摩斯围城战",
-        "kind": "battle",
-        "place": {
-            "name": "特拉吉亚岛海面至萨摩斯主城",
-            "lat": 37.6,
-            "lng": 26.95
-        },
-        "leadGeneralId": "xila_pericles",
-        "strategic": [
-            "优卑亚既定，雅典与斯巴达缔结三十年和约，伯里克利登萨摩斯改立平民政体。公元前四四〇年夏，萨摩斯流亡寡头结波斯总督夜返覆政，并策动拜占庭同叛，伯里克利急统主力舰队东征迎截。"
-        ],
-        "tactical": [
-            "萨摩斯统帅梅利苏斯率船队自米利都返航，于特拉吉亚岛海面迎遇伯里克利统率的雅典舰队。伯里克利指挥三列桨战船穿插撞溃萨摩斯船列，随即登岛将出城守军压回城内，筑起三道陆墙并派船锁港。后伯里克利分舰南防腓尼基水师，梅利苏斯乘虚出击撞毁雅典警戒船，伯里克利火速回师再败敌舰，重新合围主城。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第一卷；普鲁塔克·希腊罗马名人传·伯里克利传",
-        "chapter": {
-            "no": 3,
-            "title": "提洛同盟与伯罗奔尼撒战争初期",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_pericles",
-            "battleId": "chron:evt_0117",
-            "battleName": "萨摩斯围城战",
-            "battleYear": -440,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "特拉吉亚岛海面至萨摩斯主城",
-            "routeVia": [
-                {
-                    "name": "提洛",
-                    "lat": 37.39,
-                    "lng": 25.27
-                },
-                {
-                    "name": "伊卡里亚",
-                    "lat": 37.6,
-                    "lng": 26.15
-                }
-            ],
-            "chronicleFrom": "city_yadian",
-            "targetLat": 37.6,
-            "targetLng": 26.95,
-            "myTroops": 8800,
-            "enemyFactionId": "aiaoniya",
-            "enemyFactionName": "爱奥尼亚",
-            "enemyGeneralId": "aiaoniya_melissus",
-            "enemyTroops": 8800,
-            "introLines": [],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [],
-                "seaApproach": {
-                    "edge": [
-                        "city_halikanasu",
-                        "city_melos"
-                    ],
-                    "coords": [
-                        {
-                            "lat": 37.4767,
-                            "lng": 26.7305
-                        },
-                        {
-                            "lat": 37.6,
-                            "lng": 26.95
-                        }
-                    ]
-                }
-            }
         }
     },
     {
@@ -2796,8 +2410,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "修昔底德·伯罗奔尼撒战争史·第一卷；普鲁塔克·伯里克利传",
         "chapter": {
-            "no": 3,
-            "title": "提洛同盟与伯罗奔尼撒战争初期",
+            "no": 2,
+            "title": "希波战争与提洛同盟霸权",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -2834,517 +2448,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0121",
-        "baton": "6B",
-        "year": -436,
-        "season": 0,
-        "title": "九道口战役",
-        "kind": "battle",
-        "place": {
-            "name": "斯特里蒙河湾九道口",
-            "lat": 40.82,
-            "lng": 23.85
-        },
-        "leadGeneralId": "xila_hagenong",
-        "strategic": [
-            "东海平定后雅典转图北境林矿。公元前四三六年春，哈格农率船自埃伊翁北上，埃多尼人据河湾阻击。"
-        ],
-        "tactical": [
-            "哈格农率雅典重装步兵与拓殖军自斯特里蒙河口埃伊翁北上，色雷斯埃多尼部族集结轻盾标枪兵扼守九道口河湾高地阻截。哈格农先以偏师诱动河岸守军，随即督主力重步兵结成密集盾阵正面仰攻山坡，以长矛阵列冲散埃多尼人防线并将残部逐往内陆。雅典军占领河湾高地后，当即横贯斯特里蒙河湾南北两端筑起长墙固防。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第四卷；狄奥多罗斯·历史丛书·第十二卷",
-        "chapter": {
-            "no": 3,
-            "title": "提洛同盟与伯罗奔尼撒战争初期",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_hagenong",
-            "battleId": "chron:evt_0121",
-            "battleName": "九道口战役",
-            "battleYear": -436,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "斯特里蒙河湾九道口",
-            "chronicleCity": {
-                "cityId": "city_anfeibolisi",
-                "before": "seleisi",
-                "after": "xila"
-            },
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_anfeibolisi",
-            "targetLat": 40.82,
-            "targetLng": 23.85,
-            "myTroops": 5000,
-            "enemyFactionId": "seleisi",
-            "enemyFactionName": "色雷斯",
-            "enemyGeneralId": "seleisi_edoni_shouling",
-            "enemyTroops": 5000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0122",
-        "baton": "6B",
-        "year": -435,
-        "season": 1,
-        "title": "琉喀墨战役",
-        "kind": "battle",
-        "place": {
-            "name": "科孚岛南端琉喀墨海域",
-            "lat": 39.38,
-            "lng": 20.14
-        },
-        "leadGeneralId": "corcyra_meiciades",
-        "strategic": [
-            "九道口定局后，爱奥尼亚海骤起争端，西海战事落到科西拉统帅梅基阿德斯肩上。公元前四三五年夏，科林斯发舰西援，梅基阿德斯率水师迎头截击。"
-        ],
-        "tactical": [
-            "科林斯主将提马诺尔与阿克提翁率舰队驶向埃皮达姆诺斯。梅基阿德斯留偏师封港，亲率主力在本岛南端琉喀墨海角外列阵。两军正面冲撞接舷，科西拉船队凭操舟之利击破科林斯战列，击沉、俘获多舰，科林斯残舰退去，围城亦随之告捷。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第一卷；狄奥多罗斯·历史丛书·第十二卷",
-        "chapter": {
-            "no": 3,
-            "title": "提洛同盟与伯罗奔尼撒战争初期",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "corcyra_meiciades",
-            "battleId": "chron:evt_0122",
-            "battleName": "琉喀墨战役",
-            "battleYear": -435,
-            "battleType": "field",
-            "role": "defender",
-            "targetName": "科孚岛南端琉喀墨海域",
-            "routeVia": [
-                {
-                    "name": "帕特雷",
-                    "lat": 38.25,
-                    "lng": 21.73,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "科孚",
-                    "lat": 39.62,
-                    "lng": 19.92,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_kefalonia",
-                                "name": "凯法利尼亚",
-                                "lat": 38.25,
-                                "lng": 20.65
-                            },
-                            {
-                                "id": "city_kefu",
-                                "name": "科孚",
-                                "lat": 39.62,
-                                "lng": 19.92
-                            }
-                        ]
-                    }
-                }
-            ],
-            "chronicleFrom": "city_kefu",
-            "targetLat": 39.38,
-            "targetLng": 20.14,
-            "myTroops": 16000,
-            "enemyFactionId": "corinth",
-            "enemyFactionName": "科林斯",
-            "enemyGeneralId": "corinth_timanor",
-            "enemyTroops": 15000,
-            "introLines": [],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [],
-                "seaApproach": {
-                    "edge": [
-                        "city_anbulajiya",
-                        "city_apollonia_illyria"
-                    ],
-                    "coords": [
-                        {
-                            "lat": 39.3639,
-                            "lng": 20.1846
-                        },
-                        {
-                            "lat": 39.38,
-                            "lng": 20.14
-                        }
-                    ]
-                }
-            }
-        }
-    },
-    {
-        "id": "evt_0123",
-        "baton": "6B",
-        "year": -433,
-        "season": 2,
-        "title": "叙博塔海战",
-        "kind": "battle",
-        "place": {
-            "name": "科孚东南叙博塔群岛水道",
-            "lat": 39.41,
-            "lng": 20.15
-        },
-        "leadGeneralId": "corcyra_meiciades",
-        "strategic": [
-            "琉喀墨战后科林斯倾国造舰复仇，联合盟邦舰队东出爱奥尼亚海。科西拉急向雅典求援。公元前四三三年秋，梅基阿德斯合雅典偏师于叙博塔迎敌。"
-        ],
-        "tactical": [
-            "梅基阿德斯将科西拉舰队分为三队，拉凯代莫尼乌斯率雅典偏师居最右翼，克塞诺克利德斯统科林斯舰居右、盟邦船居左。战船密集冲撞，甲板步兵与弓手贴舷混战。科西拉左翼击溃敌右翼并追劫陆营，右翼却被压垮，幸雅典援舰薄暮赶到，方止住敌军追击。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第一卷；普鲁塔克·伯里克利传",
-        "chapter": {
-            "no": 3,
-            "title": "提洛同盟与伯罗奔尼撒战争初期",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "corcyra_meiciades",
-            "battleId": "chron:evt_0123",
-            "battleName": "叙博塔海战",
-            "battleYear": -433,
-            "battleType": "field",
-            "role": "defender",
-            "targetName": "科孚东南叙博塔群岛水道",
-            "routeVia": [
-                {
-                    "name": "帕特雷",
-                    "lat": 38.25,
-                    "lng": 21.73,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_patras",
-                                "name": "帕特雷",
-                                "lat": 38.25,
-                                "lng": 21.73
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "科孚",
-                    "lat": 39.62,
-                    "lng": 19.92,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_zakynthos",
-                                "name": "扎金索斯",
-                                "lat": 37.78,
-                                "lng": 20.9
-                            },
-                            {
-                                "id": "city_kefalonia",
-                                "name": "凯法利尼亚",
-                                "lat": 38.25,
-                                "lng": 20.65
-                            },
-                            {
-                                "id": "city_kefu",
-                                "name": "科孚",
-                                "lat": 39.62,
-                                "lng": 19.92
-                            }
-                        ]
-                    }
-                }
-            ],
-            "chronicleFrom": "city_kefu",
-            "targetLat": 39.41,
-            "targetLng": 20.15,
-            "myTroops": 20000,
-            "enemyFactionId": "corinth",
-            "enemyFactionName": "科林斯",
-            "enemyGeneralId": "corinth_xenocleides",
-            "enemyTroops": 20000,
-            "introLines": [],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [],
-                "seaApproach": {
-                    "edge": [
-                        "city_anbulajiya",
-                        "city_apollonia_illyria"
-                    ],
-                    "coords": [
-                        {
-                            "lat": 39.4071,
-                            "lng": 20.1502
-                        },
-                        {
-                            "lat": 39.41,
-                            "lng": 20.15
-                        }
-                    ]
-                }
-            }
-        }
-    },
-    {
-        "id": "evt_0124",
-        "baton": "6B",
-        "year": -432,
-        "season": 2,
-        "title": "波提狄亚战役",
-        "kind": "battle",
-        "place": {
-            "name": "帕勒涅地峡波提狄亚城北",
-            "lat": 40.29,
-            "lng": 23.35
-        },
-        "leadGeneralId": "xila_callias",
-        "strategic": [
-            "叙博塔海战失利后，北爱琴海火线再燃。公元前四三二年秋，波提狄亚联科林斯反雅典，雅典统帅卡利亚斯疾驰猛攻地峡。"
-        ],
-        "tactical": [
-            "波提狄亚与科林斯主帅阿里斯泰乌斯于地峡列阵，另置马其顿骑兵于奥林索斯伺机袭背。卡利亚斯分兵牵制奥林索斯，自统雅典主力推进。阿里斯泰乌斯率精锐左翼击破当面雅典右翼并远追，雅典左翼与中军却击溃波提狄亚本军，卡利亚斯虽阵亡，雅典军仍收拢阵线，迫使阿里斯泰乌斯涉水贴防波堤冲回城内，随即筑墙合围。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第一卷；柏拉图·会饮篇",
-        "chapter": {
-            "no": 3,
-            "title": "提洛同盟与伯罗奔尼撒战争初期",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_callias",
-            "battleId": "chron:evt_0124",
-            "battleName": "波提狄亚战役",
-            "battleYear": -432,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "帕勒涅地峡波提狄亚城北",
-            "routeVia": [
-                {
-                    "name": "斯库罗斯",
-                    "lat": 38.904,
-                    "lng": 24.563
-                },
-                {
-                    "name": "斯基亚索斯",
-                    "lat": 39.16,
-                    "lng": 23.49
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 40.29,
-            "targetLng": 23.35,
-            "myTroops": 5000,
-            "enemyFactionId": "chalkidike",
-            "enemyFactionName": "卡尔基季基同盟",
-            "enemyGeneralId": "chalkidike_aristeus",
-            "enemyTroops": 5000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0126",
-        "baton": "6B",
-        "year": -429,
-        "season": 2,
-        "title": "诺帕克都海战",
-        "kind": "battle",
-        "place": {
-            "name": "科林斯湾口诺帕克都外海",
-            "lat": 38.35,
-            "lng": 21.875
-        },
-        "leadGeneralId": "xila_phormio",
-        "strategic": [
-            "波提狄亚既降，雅典稳控西海。公元前四二九年秋，福尔米奥扼诺帕克都，迎战巴西达斯。"
-        ],
-        "tactical": [
-            "克涅穆斯与巴西达斯列四排船阵佯攻诺帕克都港，诱福尔米奥率雅典单纵队贴北岸回救，随即左转横截，把雅典后队逼上浅滩。绝境中雅典殿后船绕锚泊商船急转，拦腰撞沉追击的莱夫卡斯先导舰，斯巴达各舰失序，福尔米奥挥前队掉头反扑，击溃敌军并夺回被俘战船。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第二卷；波利艾努斯·战略·第三卷",
-        "chapter": {
-            "no": 3,
-            "title": "提洛同盟与伯罗奔尼撒战争初期",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "xila_phormio",
-            "battleId": "chron:evt_0126",
-            "battleName": "诺帕克都海战",
-            "battleYear": -429,
-            "battleType": "field",
-            "role": "defender",
-            "targetName": "科林斯湾口诺帕克都外海",
-            "routeVia": [
-                {
-                    "name": "帕特雷",
-                    "lat": 38.25,
-                    "lng": 21.73,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [
-                    {
-                        "id": "city_patras",
-                        "name": "帕特雷",
-                        "lat": 38.25,
-                        "lng": 21.73
-                    }
-                ],
-                "seaApproach": {
-                    "edge": [
-                        "city_patras",
-                        "city_kefalonia"
-                    ],
-                    "coords": [
-                        {
-                            "lat": 38.2486,
-                            "lng": 21.6957
-                        },
-                        {
-                            "lat": 38.295,
-                            "lng": 21.705
-                        },
-                        {
-                            "lat": 38.295,
-                            "lng": 21.735
-                        },
-                        {
-                            "lat": 38.325,
-                            "lng": 21.765
-                        },
-                        {
-                            "lat": 38.325,
-                            "lng": 21.795
-                        },
-                        {
-                            "lat": 38.355,
-                            "lng": 21.825
-                        },
-                        {
-                            "lat": 38.355,
-                            "lng": 21.855
-                        },
-                        {
-                            "lat": 38.35,
-                            "lng": 21.875
-                        }
-                    ]
-                }
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 38.35,
-            "targetLng": 21.875,
-            "myTroops": 5000,
-            "enemyFactionId": "lagoniya",
-            "enemyFactionName": "斯巴达",
-            "enemyGeneralId": "gen_brasidas",
-            "enemyTroops": 5000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0127",
-        "baton": "6B",
-        "year": -428,
-        "season": 2,
-        "title": "米蒂利尼围城战",
-        "kind": "battle",
-        "place": {
-            "name": "莱斯博斯岛米蒂利尼港",
-            "lat": 39.104,
-            "lng": 26.555
-        },
-        "leadGeneralId": "xila_paches",
-        "strategic": [
-            "西海捷后米蒂利尼谋叛。公元前四二八年秋，雅典命帕凯斯率重步兵东渡莱斯博斯，筑墙围城。"
-        ],
-        "tactical": [
-            "帕凯斯统雅典重步兵登陆莱斯博斯岛，将出城交锋的米蒂利尼守兵驱回城内，随即环陆侧修筑单道围城石墙，于高地分筑堡垒驻防，并调战船锁死南北双港。次年春城中粮尽，斯巴达使者萨莱托斯将厚重甲胄分发平民企图突围，平民获甲后却哗变索粮并威胁独自向雅典献城，米蒂利尼当局被迫向帕凯斯开城投降。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第三卷；狄奥多罗斯·历史丛书·第十二卷",
-        "chapter": {
-            "no": 3,
-            "title": "提洛同盟与伯罗奔尼撒战争初期",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_paches",
-            "battleId": "chron:evt_0127",
-            "battleName": "米蒂利尼围城战",
-            "battleYear": -428,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "莱斯博斯岛米蒂利尼港",
-            "targetCityId": "city_mytilene",
-            "chronicleCity": {
-                "cityId": "city_mytilene",
-                "before": "mytilene",
-                "after": "xila"
-            },
-            "routeVia": [
-                {
-                    "name": "希俄斯",
-                    "lat": 38.37,
-                    "lng": 26.14
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 39.104,
-            "targetLng": 26.555,
-            "myTroops": 5000,
-            "enemyFactionId": "mytilene",
-            "enemyFactionName": "米蒂利尼",
-            "enemyGeneralId": "mytilene_shouling",
-            "enemyTroops": 5000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0128",
         "baton": "6B",
         "year": -427,
@@ -3358,7 +2461,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "lagoniya_archidamus_ii",
         "strategic": [
-            "米蒂利尼既降，陆上合围已近尾声。公元前四二七年夏，斯巴达王阿基达穆斯二世督军紧锁普拉提亚。"
+            "伯罗奔尼撒战争爆发后，雅典凭水师纵横爱琴海，斯巴达则频年率陆军南侵阿提卡。公元前四二七年夏，斯巴达王阿基达穆斯二世紧锁雅典盟城普拉提亚，围城已近尾声。"
         ],
         "tactical": [
             "阿基达穆斯二世督伯罗奔尼撒与底比斯联军于普拉提亚城下堆筑木石土山，守军一面加高城墙、一面凿洞掘地道掏空土山，复在城内修筑新月形内墙，顶住联军冲车撞击与硫磺松脂火攻。联军遂环城构筑内外双道砖墙与深壕长期围困，直至城中粮尽，斯巴达守围统帅挥兵抵墙试探冲击，饥疲守军无力登陴抵抗，被迫开城投降。"
@@ -3366,10 +2469,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "修昔底德·伯罗奔尼撒战争史·第三卷",
         "chapter": {
             "no": 3,
-            "title": "提洛同盟与伯罗奔尼撒战争初期",
+            "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
             "actTitle": "上古列国",
-            "first": false,
+            "first": true,
             "actFirst": false
         },
         "winner": "attacker",
@@ -3391,12 +2494,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "科林斯",
                     "lat": 37.906,
-                    "lng": 22.88
+                    "lng": 22.88,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_yadian",
+                        "name": "雅典",
+                        "lat": 37.98,
+                        "lng": 23.72
+                    }
+                ]
             },
             "chronicleFrom": "city_sparta",
             "targetLat": 38.32,
@@ -3405,129 +2519,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionId": "plataea",
             "enemyFactionName": "普拉提亚",
             "enemyGeneralId": "plataea_eupompides",
-            "enemyTroops": 5000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0129",
-        "baton": "6B",
-        "year": -426,
-        "season": 3,
-        "title": "奥尔派山谷伏击会战",
-        "kind": "battle",
-        "place": {
-            "name": "安布拉基亚湾奥尔派山岗",
-            "lat": 38.951,
-            "lng": 21.144
-        },
-        "leadGeneralId": "lagoniya_eurylochus",
-        "strategic": [
-            "公元前四二六年冬，安布拉基亚夺占奥尔派，欧律洛库斯自德尔斐会师，阿卡纳尼亚迎德摩斯梯尼驰援。"
-        ],
-        "tactical": [
-            "奥尔派背海面山，两军营垒间横亘深涧，侧翼荒坡灌木丛生。德摩斯梯尼深知兵力不及敌军宽大正面，预先精选重步兵与轻装标枪手暗伏于洼地草莽之中。待欧律洛库斯亲统精锐左翼向前延伸包抄之际，伏兵自敌背呐喊杀出，阵斩欧律洛库斯，一举击溃敌军主力并重创回撤的安布拉基亚部队。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第三卷",
-        "chapter": {
-            "no": 3,
-            "title": "提洛同盟与伯罗奔尼撒战争初期",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "lagoniya_eurylochus",
-            "battleId": "chron:evt_0129",
-            "battleName": "奥尔派山谷伏击会战",
-            "battleYear": -426,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "安布拉基亚湾奥尔派山岗",
-            "chronicleFrom": "city_deerfei",
-            "targetLat": 38.951,
-            "targetLng": 21.144,
-            "myTroops": 5000,
-            "enemyFactionId": "xila",
-            "enemyFactionName": "雅典",
-            "enemyGeneralId": "xila_demosthenes",
-            "enemyTroops": 5000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0130",
-        "baton": "7A",
-        "year": -425,
-        "season": 0,
-        "title": "派洛斯战役",
-        "kind": "battle",
-        "place": {
-            "name": "美塞尼亚西岸派洛斯海岬",
-            "lat": 36.915,
-            "lng": 21.655
-        },
-        "leadGeneralId": "xila_demosthenes",
-        "strategic": [
-            "奥尔派一役斯巴达折帅溃退，雅典名将德摩斯梯尼乘胜归国并力主奇袭伯罗奔尼撒。公元前四二五年春，他借风暴泊舰美塞尼亚西岸筑垒固守，迎击斯巴达水陆反扑。"
-        ],
-        "tactical": [
-            "德摩斯梯尼将大部守兵布于派洛斯陆侧石墙拒止斯巴达陆军，自率重步兵与美塞尼亚兵扼守海边乱石滩头迎击敌舰。斯巴达战船分批冲滩，巴西达斯立于船首高呼舵手不惜撞裂船身靠岸，在跳板上身中数创昏厥，盾牌坠海。守军死战击退抢滩敌船，欧律墨冬旋率雅典舰队冲入湾内撞毁敌舰，将岛上斯巴达重步兵截困。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第四卷；狄奥多罗斯·历史丛书·第十二卷",
-        "chapter": {
-            "no": 4,
-            "title": "尼西亚和约、西西里远征与羊河口",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": true,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "xila_demosthenes",
-            "battleId": "chron:evt_0130",
-            "battleName": "派洛斯战役",
-            "battleYear": -425,
-            "battleType": "field",
-            "role": "defender",
-            "targetName": "美塞尼亚西岸派洛斯海岬",
-            "routeVia": [
-                {
-                    "name": "扎金索斯",
-                    "lat": 37.78,
-                    "lng": 20.9
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [],
-                "seaApproach": {
-                    "edge": [
-                        "city_kefalonia",
-                        "city_pylos"
-                    ],
-                    "coords": [
-                        {
-                            "lat": 36.9015,
-                            "lng": 21.672
-                        },
-                        {
-                            "lat": 36.915,
-                            "lng": 21.655
-                        }
-                    ]
-                }
-            },
-            "chronicleFrom": "city_anbulajiya",
-            "targetLat": 36.915,
-            "targetLng": 21.655,
-            "myTroops": 5000,
-            "enemyFactionId": "lagoniya",
-            "enemyFactionName": "斯巴达",
-            "enemyGeneralId": "gen_brasidas",
             "enemyTroops": 5000,
             "introLines": []
         }
@@ -3546,15 +2537,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "bfe2_cleon",
         "strategic": [
-            "派洛斯败后斯巴达精兵困于孤岛，求和使节无功而返，雅典决意强攻。公元前四二五年夏，克里昂赴前线会合德摩斯梯尼，趁岛林失火乘夜登岛总攻。"
+            "雅典将领德摩斯梯尼抢占派洛斯海岬，将数百名斯巴达精锐重步兵困于湾口孤岛。公元前四二五年夏，克里昂率援兵赶到，趁岛林失火乘夜登岛总攻斯法克特里亚。"
         ],
         "tactical": [
             "克里昂与德摩斯梯尼拂晓前自斯法克特里亚岛东西两岸登陆，奇袭全歼斯巴达前哨。天明后埃皮塔达斯率斯巴达重步兵列阵，德摩斯梯尼令雅典重步兵按兵不动，分遣弓手与标枪手自高地游走攒射。斯巴达方阵冲锋莫及，埃皮塔达斯阵亡，斯蒂冯率残部退据岛北古垒，美塞尼亚轻兵攀东侧悬崖绕至敌背俯射，守军受困投降。"
         ],
         "source": "修昔底德·伯罗奔尼撒战争史·第四卷；普鲁塔克·尼西亚斯传",
         "chapter": {
-            "no": 4,
-            "title": "尼西亚和约、西西里远征与羊河口",
+            "no": 3,
+            "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -3573,12 +2564,42 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "扎金索斯",
                     "lat": 37.78,
-                    "lng": 20.9
+                    "lng": 20.9,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_corinth",
+                                "name": "科林斯",
+                                "lat": 37.906,
+                                "lng": 22.88
+                            },
+                            {
+                                "id": "city_patras",
+                                "name": "帕特雷",
+                                "lat": 38.25,
+                                "lng": 21.73
+                            },
+                            {
+                                "id": "city_zakynthos",
+                                "name": "扎金索斯",
+                                "lat": 37.78,
+                                "lng": 20.9
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_pylos",
+                        "name": "皮洛斯",
+                        "lat": 36.91,
+                        "lng": 21.7
+                    }
+                ]
             },
             "chronicleFrom": "city_yadian",
             "targetLat": 36.913,
@@ -3588,58 +2609,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "斯巴达",
             "enemyGeneralId": "lagoniya_epitadas",
             "enemyTroops": 5000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0132",
-        "baton": "7A",
-        "year": -424,
-        "season": 2,
-        "title": "德利乌姆战役",
-        "kind": "battle",
-        "place": {
-            "name": "维奥蒂亚东岸德利乌姆",
-            "lat": 38.32,
-            "lng": 23.31
-        },
-        "leadGeneralId": "xila_hippocrates",
-        "strategic": [
-            "斯法克特里亚大捷后，雅典转窥北邻。公元前四二四年秋，希波克拉底筑垒退兵，遭底比斯追截。"
-        ],
-        "tactical": [
-            "希波克拉底列常规纵深方阵迎战，底比斯主帅帕贡达斯在右翼排出深厚纵列。两军内翼猛撞，雅典右翼杀穿敌左翼并围杀忒斯皮亚人，左翼却被底比斯深阵推垮。帕贡达斯又暗遣骑兵绕山丘突现雅典右翼侧后，雅典军误判新援杀到，全线惊溃，希波克拉底力战阵亡。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第四卷；柏拉图·会饮篇",
-        "chapter": {
-            "no": 4,
-            "title": "尼西亚和约、西西里远征与羊河口",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_hippocrates",
-            "battleId": "chron:evt_0132",
-            "battleName": "德利乌姆战役",
-            "battleYear": -424,
-            "battleType": "field",
-            "role": "defender",
-            "targetName": "维奥蒂亚东岸德利乌姆",
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 38.32,
-            "targetLng": 23.31,
-            "myTroops": 18000,
-            "enemyFactionId": "boootiya",
-            "enemyFactionName": "底比斯",
-            "enemyGeneralId": "boootiya_pagondas",
-            "enemyTroops": 18500,
             "introLines": []
         }
     },
@@ -3657,15 +2626,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_brasidas",
         "strategic": [
-            "德利乌姆雅典惨败后，北方色雷斯重镇风云突变，斯巴达名将巴西达斯趁势北进夺占安菲波利斯。公元前四二二年秋，雅典克里昂领兵反扑，巴西达斯入城静待战机。"
+            "斯法克特里亚受挫后，斯巴达名将巴西达斯转进北方色雷斯，奇袭夺占雅典重镇安菲波利斯。公元前四二二年秋，雅典克里昂领兵反扑，巴西达斯入城静待战机。"
         ],
         "tactical": [
             "克里昂登高侦察安菲波利斯，见城内伏兵已动，急令左转回撤，纵队无盾的右侧暴露在城门下。巴西达斯见敌阵矛影杂乱，亲率精锐自南侧栅门疾冲拦腰截击，克利尔里达斯同步自北门杀出。雅典左翼先溃，克里昂奔逃中中标身亡，巴西达斯亦重伤殉国。"
         ],
         "source": "修昔底德·伯罗奔尼撒战争史·第五卷；狄奥多罗斯·历史丛书·第十二卷",
         "chapter": {
-            "no": 4,
-            "title": "尼西亚和约、西西里远征与羊河口",
+            "no": 3,
+            "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -3749,130 +2718,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0135",
-        "baton": "7A",
-        "year": -421,
-        "season": 1,
-        "title": "斯基奥内围城战",
-        "kind": "battle",
-        "place": {
-            "name": "帕勒涅半岛南岸斯基奥内",
-            "lat": 40.29,
-            "lng": 23.35
-        },
-        "leadGeneralId": "xila_nixiyasi",
-        "strategic": [
-            "安菲波利斯两帅同陨后诸邦议和。公元前四二一年夏，雅典尼西亚斯按约收复斯基奥内，督军发起总攻。"
-        ],
-        "tactical": [
-            "雅典围城军依托横截帕勒涅半岛陆颈的封锁高墙断绝斯基奥内陆路交通，同时命三列桨战船在海域昼夜巡航锁死海港。斯巴达依约撤援后，尼西亚斯指挥雅典重步兵与色雷斯雇佣兵分自陆墙两端推进攻城器械，冒着矢石架梯强攻斯基奥内城垣。城内守军历经两载绝粮围困，力竭难支，防线被雅典甲士攻破，全城随之陷落。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第五卷；狄奥多罗斯·历史丛书·第十二卷",
-        "chapter": {
-            "no": 4,
-            "title": "尼西亚和约、西西里远征与羊河口",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_nixiyasi",
-            "battleId": "chron:evt_0135",
-            "battleName": "斯基奥内围城战",
-            "battleYear": -421,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "帕勒涅半岛南岸斯基奥内",
-            "targetCityId": "city_aolinsuosi",
-            "chronicleCity": {
-                "cityId": "city_aolinsuosi",
-                "before": "lagoniya",
-                "after": "chalkidike"
-            },
-            "routeVia": [
-                {
-                    "name": "斯库罗斯",
-                    "lat": 38.904,
-                    "lng": 24.563
-                },
-                {
-                    "name": "斯基亚索斯",
-                    "lat": 39.16,
-                    "lng": 23.49
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 40.29,
-            "targetLng": 23.35,
-            "myTroops": 5000,
-            "enemyFactionId": "lagoniya",
-            "enemyFactionName": "斯巴达",
-            "enemyGeneralId": "lagoniya_scione_shouling",
-            "enemyTroops": 5000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0136",
-        "baton": "7A",
-        "year": -419,
-        "season": 1,
-        "title": "埃皮道鲁斯战役",
-        "kind": "battle",
-        "place": {
-            "name": "阿尔戈利斯东岸埃皮道鲁斯",
-            "lat": 37.633,
-            "lng": 23.155
-        },
-        "leadGeneralId": "xila_alcibiades",
-        "strategic": [
-            "和约裂痕日深，雅典结阿尔戈斯。公元前四一九年夏，亚西比德劝盟邦借祭牲争端发兵进逼东邻。"
-        ],
-        "tactical": [
-            "阿尔戈斯军在亚西比德策应下突入埃皮道鲁斯焚掠田亩，进逼城垣。守军凭海岬石墙拒守，斯巴达亦于入冬后由海路暗遣阿格西帕斯率卫戍队潜入协防。阿尔戈斯军趁城中守兵外出交战之机，携云梯直扑城墙企图强登破城，城头埃皮道鲁斯与斯巴达留守兵凭堞奋力击落云梯、投石攒射，攻城军久攻不克被迫退兵。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第五卷；普鲁塔克·亚西比德传",
-        "chapter": {
-            "no": 4,
-            "title": "尼西亚和约、西西里远征与羊河口",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "xila_alcibiades",
-            "battleId": "chron:evt_0136",
-            "battleName": "埃皮道鲁斯战役",
-            "battleYear": -419,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "阿尔戈利斯东岸埃皮道鲁斯",
-            "targetCityId": "city_corinth",
-            "chronicleCity": {
-                "cityId": "city_corinth",
-                "before": "epidaurus",
-                "after": "corinth"
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 37.633,
-            "targetLng": 23.155,
-            "myTroops": 6000,
-            "enemyFactionId": "epidaurus",
-            "enemyFactionName": "埃皮道鲁斯",
-            "enemyGeneralId": "epidaurus_shouling",
-            "enemyTroops": 6000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0137",
         "baton": "7A",
         "year": -418,
@@ -3886,15 +2731,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "lagoniya_agis_ii",
         "strategic": [
-            "埃皮道鲁斯战后半岛生变。公元前四一八年夏，联军逼泰格亚，斯巴达王阿基斯二世北援决战。"
+            "尼西亚和约难止宿怨，雅典暗结阿戈斯与曼丁尼亚进逼伯罗奔尼撒腹地。公元前四一八年夏，斯巴达王阿基斯二世北援迎战联军。"
         ],
         "tactical": [
             "阿基斯二世列巴西达斯旧部于左翼，斯巴达本军居中，泰格亚人居右翼，对面曼丁尼亚人居右翼，阿尔戈斯精锐居中，雅典军居左翼。推进中阿基斯二世命左翼拉宽战线，部将抗命不移，曼丁尼亚人与阿尔戈斯精锐突入缺口击溃斯巴达左翼。阿基斯二世亲率中右翼辗垮阿尔戈斯主力并包抄雅典军，阵斩雅典双帅，旋师获胜。"
         ],
         "source": "修昔底德·伯罗奔尼撒战争史·第五卷；狄奥多罗斯·历史丛书·第十二卷",
         "chapter": {
-            "no": 4,
-            "title": "尼西亚和约、西西里远征与羊河口",
+            "no": 3,
+            "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -3909,6 +2754,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "阿卡迪亚曼丁尼亚平原",
+            "routeVia": [
+                {
+                    "name": "曼丁尼亚",
+                    "lat": 37.617,
+                    "lng": 22.395,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -3921,220 +2777,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "阿尔戈斯",
             "enemyGeneralId": "argos_thrasyllus",
             "enemyTroops": 9200,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0139",
-        "baton": "7A",
-        "year": -416,
-        "season": 3,
-        "title": "米洛斯围城战",
-        "kind": "battle",
-        "place": {
-            "name": "基克拉泽斯群岛米洛斯城",
-            "lat": 36.745,
-            "lng": 24.426
-        },
-        "leadGeneralId": "xila_cleomedes",
-        "strategic": [
-            "曼丁尼亚受挫后雅典转图海岛。公元前四一六年冬，克莱奥梅德斯统雅典增兵东渡，冒寒锁城逼降。"
-        ],
-        "tactical": [
-            "克莱奥梅德斯与提西亚斯见米洛斯拒降，当即分段督雅典与同盟重步兵环米洛斯城构筑封锁围墙，留海陆兵力驻守锁港。米洛斯守军两度乘夜突袭雅典围墙面向集市与另一处薄弱段，杀伤守兵并夺粮回城。入冬雅典增派菲洛克拉底统重步兵抵岛，全面收紧合围并发起猛攻，城中粮尽且有内应背叛，米洛斯守军遂开城投降。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第五卷；普鲁塔克·亚西比德传",
-        "chapter": {
-            "no": 4,
-            "title": "尼西亚和约、西西里远征与羊河口",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "isNightBattle": true,
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_cleomedes",
-            "battleId": "chron:evt_0139",
-            "battleName": "米洛斯围城战",
-            "battleYear": -416,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "基克拉泽斯群岛米洛斯城",
-            "targetCityId": "city_melos",
-            "chronicleCity": {
-                "cityId": "city_melos",
-                "before": "melos",
-                "after": "xila"
-            },
-            "routeVia": [
-                {
-                    "name": "基斯诺斯",
-                    "lat": 37.39,
-                    "lng": 24.42
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 36.745,
-            "targetLng": 24.426,
-            "myTroops": 5000,
-            "enemyFactionId": "melos",
-            "enemyFactionName": "米洛斯",
-            "enemyGeneralId": "melos_shouling",
-            "enemyTroops": 5000,
-            "isNightBattle": true,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0140",
-        "baton": "7A",
-        "year": -415,
-        "season": 2,
-        "title": "安纳普斯河战役",
-        "kind": "battle",
-        "place": {
-            "name": "叙拉古大港南岸安纳普斯河",
-            "lat": 37.07,
-            "lng": 15.28
-        },
-        "leadGeneralId": "xila_nixiyasi",
-        "strategic": [
-            "踏平米洛斯后雅典驻民屯垦，扩张气焰高涨。适逢西西里远邦塞杰斯塔遭叙拉古进逼，遣使以巨富诱雅典出师，少壮派力压宿将苦谏，促成全邦倾锐打造船队西征，由尼西亚斯等三将共领。",
-            "公元前四一五年秋，舰队进驻卡塔纳，亚西比德因神像案被召回而逃奔斯巴达。留掌帅印的尼西亚斯与拉马库斯巧施反间计，诱叙拉古主力北出，乘夜南航于叙拉古大港南岸抢滩扎营。"
-        ],
-        "tactical": [
-            "尼西亚斯与拉马库斯于大港南岸扎营树栅并拆河桥，将雅典重步兵列中路、阿尔戈斯军居右翼、盟军居左翼。叙拉古军回师列深厚步兵方阵并置精骑于右翼。尼西亚斯乘敌兵离队入城率先出击，雷雨突至令叙拉古新兵惊乱，阿尔戈斯与雅典军冲垮敌阵，然叙拉古骑兵断后护步兵退回城垣，尼西亚斯无力追围，登船退回卡塔纳。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第六卷；普鲁塔克·尼西亚斯传",
-        "chapter": {
-            "no": 4,
-            "title": "尼西亚和约、西西里远征与羊河口",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "weatherKind": "SEA_STORM",
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_nixiyasi",
-            "battleId": "chron:evt_0140",
-            "battleName": "安纳普斯河战役",
-            "battleYear": -415,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "叙拉古大港南岸安纳普斯河",
-            "routeVia": [
-                {
-                    "name": "科孚",
-                    "lat": 39.62,
-                    "lng": 19.92,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_kefu",
-                                "name": "科孚",
-                                "lat": 39.62,
-                                "lng": 19.92
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "卡塔纳",
-                    "lat": 37.5,
-                    "lng": 15.09,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_catania",
-                                "name": "卡塔纳",
-                                "lat": 37.5,
-                                "lng": 15.09
-                            }
-                        ]
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 37.07,
-            "targetLng": 15.28,
-            "myTroops": 6430,
-            "enemyFactionId": "syracuse",
-            "enemyFactionName": "叙拉古",
-            "enemyGeneralId": "syracuse_hermocrates",
-            "enemyTroops": 6430,
-            "weatherKind": "SEA_STORM",
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0141",
-        "baton": "7A",
-        "year": -414,
-        "season": 1,
-        "title": "埃皮波莱战役",
-        "kind": "battle",
-        "place": {
-            "name": "叙拉古西北埃皮波莱台地",
-            "lat": 37.07,
-            "lng": 15.28
-        },
-        "leadGeneralId": "xila_nixiyasi",
-        "strategic": [
-            "大港战后雅典补骑，叙拉古乞援。公元前四一四年夏，尼西亚斯据城北高地筑墙，吉利普斯冲入督战。"
-        ],
-        "tactical": [
-            "雅典军抢占埃皮波莱台地筑环形堡，向南北推进封锁墙，并在南麓毁栅战中击退叙拉古军，拉马库斯阵亡。斯巴达统帅吉利普斯率援军冲入叙拉古，攻拔拉布达隆堡，横向抢筑反封锁石墙。吉利普斯将方阵引至台地开阔处，令叙拉古骑兵与标枪手猛击雅典左翼，冲垮雅典战线并连夜将反封锁墙筑过雅典墙头，切断雅典合围。"
-        ],
-        "source": "修昔底德·伯罗奔尼撒战争史·第六至第七卷；普鲁塔克·尼西亚斯传",
-        "chapter": {
-            "no": 4,
-            "title": "尼西亚和约、西西里远征与羊河口",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "xila_nixiyasi",
-            "battleId": "chron:evt_0141",
-            "battleName": "埃皮波莱战役",
-            "battleYear": -414,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "叙拉古西北埃皮波莱台地",
-            "targetCityId": "city_syracuse",
-            "chronicleCity": {
-                "cityId": "city_syracuse",
-                "before": "syracuse",
-                "after": "syracuse"
-            },
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_syracuse",
-            "targetLat": 37.07,
-            "targetLng": 15.28,
-            "myTroops": 7110,
-            "enemyFactionId": "syracuse",
-            "enemyFactionName": "叙拉古",
-            "enemyGeneralId": "syracuse_gylippus",
-            "enemyTroops": 9700,
             "introLines": []
         }
     },
@@ -4152,15 +2794,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "syracuse_gylippus",
         "strategic": [
-            "埃皮波莱合围既破，吉利普斯督叙拉古水陆反攻。公元前四一三年秋，守军封锁大港，合围雅典困师。"
+            "雅典趁休战倾国远征西西里，尼西亚斯率舰队登岸安纳普斯河并筑墙合围叙拉古，城邦危如累卵。斯巴达名将吉利普斯奉命驰援入城，连破雅典高地封锁线逆转战局。公元前四一三年秋，吉利普斯督叙拉古水陆反攻，以铁链封锁大港出口，合围雅典困师。"
         ],
         "tactical": [
             "吉利普斯与叙拉古军用铁链锁死大港出口，又以加粗船首横梁的战船四面猛攻。德摩斯梯尼率雅典船猛扑铁链突围，被叙拉古重舰撞碎舰首，狭港缠斗不支，溃回岸营。尼西亚斯与德摩斯梯尼焚船内撤，吉利普斯率骑兵沿途截杀，于橄榄园与阿西纳罗斯河谷先后尽降雅典全军。"
         ],
         "source": "修昔底德·伯罗奔尼撒战争史·第七卷；狄奥多罗斯·历史丛书·第十三卷",
         "chapter": {
-            "no": 4,
-            "title": "尼西亚和约、西西里远征与羊河口",
+            "no": 3,
+            "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -4207,98 +2849,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0144",
-        "baton": "7B",
-        "year": -411,
-        "season": 2,
-        "title": "阿比多斯战役",
-        "kind": "battle",
-        "place": {
-            "name": "赫勒斯滂海峡阿比多斯水域",
-            "lat": 40.207,
-            "lng": 26.433
-        },
-        "leadGeneralId": "xila_alcibiades",
-        "strategic": [
-            "西西里覆没令雅典属邦纷叛，萨摩斯水师急召流亡宿将亚西比德归阵撑局。公元前四一一年秋，斯巴达提督明达罗斯北入赫勒斯滂海峡断粮，亚西比德率援舰疾驰海峡，合塞斯托斯雅典舰队截击敌师。"
-        ],
-        "tactical": [
-            "明达罗斯率斯巴达舰队出阿比多斯港救应分队，斯拉叙布卢斯与塞拉梅尼自塞斯托斯截击，两军战船沿海峡展开长线，自晨至暮冲撞未分高下。黄昏时亚西比德统萨摩斯分舰队驶入海峡，于旗舰升起红旗号令突击，猛扑斯巴达船列侧翼。斯巴达舰队溃逃阿比多斯滩头，法那巴佐斯纵马踏入浅水护船，雅典军仍钩走大批空舰。"
-        ],
-        "source": "色诺芬·希腊史·第一卷；普鲁塔克·亚西比德传；狄奥多罗斯·历史丛书·第十三卷",
-        "chapter": {
-            "no": 4,
-            "title": "尼西亚和约、西西里远征与羊河口",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_alcibiades",
-            "battleId": "chron:evt_0144",
-            "battleName": "阿比多斯战役",
-            "battleYear": -411,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "赫勒斯滂海峡阿比多斯水域",
-            "routeVia": [
-                {
-                    "name": "希俄斯",
-                    "lat": 38.37,
-                    "lng": 26.14
-                },
-                {
-                    "name": "米蒂利尼",
-                    "lat": 39.11,
-                    "lng": 26.555
-                }
-            ],
-            "chronicleFrom": "city_miletus",
-            "targetLat": 40.207,
-            "targetLng": 26.433,
-            "myTroops": 18400,
-            "enemyFactionId": "lagoniya",
-            "enemyFactionName": "斯巴达",
-            "enemyGeneralId": "lagoniya_mindarus",
-            "enemyTroops": 18400,
-            "introLines": [],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [],
-                "seaApproach": {
-                    "edge": [
-                        "city_yanghe",
-                        "city_teluoyi"
-                    ],
-                    "coords": [
-                        {
-                            "lat": 40.3109,
-                            "lng": 26.5517
-                        },
-                        {
-                            "lat": 40.275,
-                            "lng": 26.535
-                        },
-                        {
-                            "lat": 40.245,
-                            "lng": 26.505
-                        },
-                        {
-                            "lat": 40.245,
-                            "lng": 26.475
-                        },
-                        {
-                            "lat": 40.207,
-                            "lng": 26.433
-                        }
-                    ]
-                }
-            }
-        }
-    },
-    {
         "id": "evt_0145",
         "baton": "7B",
         "year": -410,
@@ -4319,8 +2869,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "色诺芬·希腊史·第一卷；狄奥多罗斯·历史丛书·第十三卷；普鲁塔克·亚西比德传",
         "chapter": {
-            "no": 4,
-            "title": "尼西亚和约、西西里远征与羊河口",
+            "no": 3,
+            "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -4336,6 +2886,36 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "普罗滂提斯海库梓库斯湾",
+            "routeVia": [
+                {
+                    "name": "格拉尼库斯",
+                    "lat": 40.32,
+                    "lng": 27.28,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "达斯基利翁",
+                    "lat": 40.1322,
+                    "lng": 28.0504,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
+            "chronicleFrom": "city_yanghe",
+            "targetLat": 40.42,
+            "targetLng": 27.68,
+            "myTroops": 17200,
+            "enemyFactionId": "lagoniya",
+            "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_mindarus",
+            "enemyTroops": 12000,
+            "weatherKind": "MONSOON_SQUALL",
+            "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -4359,17 +2939,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         }
                     ]
                 }
-            },
-            "chronicleFrom": "city_yanghe",
-            "targetLat": 40.42,
-            "targetLng": 27.68,
-            "myTroops": 17200,
-            "enemyFactionId": "lagoniya",
-            "enemyFactionName": "斯巴达",
-            "enemyGeneralId": "lagoniya_mindarus",
-            "enemyTroops": 12000,
-            "weatherKind": "MONSOON_SQUALL",
-            "introLines": []
+            }
         }
     },
     {
@@ -4393,8 +2963,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "色诺芬·希腊史·第一卷；狄奥多罗斯·历史丛书·第十三卷；普鲁塔克·亚西比德传",
         "chapter": {
-            "no": 4,
-            "title": "尼西亚和约、西西里远征与羊河口",
+            "no": 3,
+            "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -4416,9 +2986,52 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "lagoniya",
                 "after": "xila"
             },
+            "routeVia": [
+                {
+                    "name": "格拉尼库斯",
+                    "lat": 40.32,
+                    "lng": 27.28,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "羊河",
+                    "lat": 40.332,
+                    "lng": 26.6,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "佩林索斯",
+                    "lat": 40.98,
+                    "lng": 27.96,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_perinthus",
+                                "name": "佩林索斯",
+                                "lat": 40.98,
+                                "lng": 27.96
+                            }
+                        ]
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_junshitandingbao",
+                        "name": "君士坦丁堡",
+                        "lat": 41.01,
+                        "lng": 28.97
+                    }
+                ]
             },
             "chronicleFrom": "city_dasijiliweng",
             "targetLat": 41.01,
@@ -4429,74 +3042,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "lagoniya_helixus",
             "enemyTroops": 5000,
             "isNightBattle": true,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0150",
-        "baton": "7B",
-        "year": -406,
-        "season": 2,
-        "title": "阿吉努萨伊海战",
-        "kind": "battle",
-        "place": {
-            "name": "莱斯博斯东南阿吉努萨伊海域",
-            "lat": 39.03,
-            "lng": 26.73
-        },
-        "leadGeneralId": "xila_thrasyllus",
-        "strategic": [
-            "拜占庭克复后，雅典再起水师。公元前四〇六年秋，色拉绪卢斯等八将驰抵群岛，解米蒂利尼之围。"
-        ],
-        "tactical": [
-            "色拉绪卢斯等针对新募桨手船重的短处，在阿吉努萨伊群岛两侧排开双层战列，中路靠岛防敌穿插，卡利克拉提达斯则列单排长阵，自右翼猛攻。混战中卡利克拉提达斯驾舰撞敌坠海溺亡，雅典右翼趁势击溃敌左翼并向内回卷，斯巴达舰队阵线崩溃，大败溃逃。"
-        ],
-        "source": "色诺芬·希腊史·第一卷；狄奥多罗斯·历史丛书·第十三卷",
-        "chapter": {
-            "no": 4,
-            "title": "尼西亚和约、西西里远征与羊河口",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_thrasyllus",
-            "battleId": "chron:evt_0150",
-            "battleName": "阿吉努萨伊海战",
-            "battleYear": -406,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "莱斯博斯东南阿吉努萨伊海域",
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [],
-                "seaApproach": {
-                    "edge": [
-                        "city_mytilene",
-                        "city_kelazuomeinai"
-                    ],
-                    "coords": [
-                        {
-                            "lat": 38.9833,
-                            "lng": 26.5856
-                        },
-                        {
-                            "lat": 39.03,
-                            "lng": 26.73
-                        }
-                    ]
-                }
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 39.03,
-            "targetLng": 26.73,
-            "myTroops": 20000,
-            "enemyFactionId": "lagoniya",
-            "enemyFactionName": "斯巴达",
-            "enemyGeneralId": "lagoniya_callicratidas",
-            "enemyTroops": 20000,
             "introLines": []
         }
     },
@@ -4512,17 +3057,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 40.247,
             "lng": 26.518
         },
-        "leadGeneralId": "xila_feiluokelisi",
+        "leadGeneralId": "gen_lysander",
         "strategic": [
-            "阿吉努萨伊海战虽捷，雅典却因打捞落水士卒风波处决六名胜将，水师宿将一空，帅印改落菲洛克利斯等新将之手。公元前四〇五年秋，斯巴达提督吕山德北入赫勒斯滂海峡，菲洛克利斯急率雅典主力泊驻羊河口迎敌。"
+            "雅典因海战风波自毁水师宿将，波斯复以重金资助斯巴达重建舰队。公元前四〇五年秋，斯巴达提督吕山德北入赫勒斯滂海峡抢占兰普萨库斯，静待对岸羊河口雅典主力露绽。"
         ],
         "tactical": [
             "菲洛克利斯连日驶抵兰普萨库斯港外挑战，吕山德皆戒备不出，只派快船尾随侦察。决战午后，雅典水手照例返泊羊河口登岸觅食，吕山德见侦察船高举铜盾为号，挥全军疾桨渡海，陆战队同步抢滩夺营，尽俘浅滩空船并生擒菲洛克利斯，唯科农脱逃。"
         ],
         "source": "色诺芬·希腊史·第二卷；普鲁塔克·吕山德传；狄奥多罗斯·历史丛书·第十三卷",
         "chapter": {
-            "no": 4,
-            "title": "尼西亚和约、西西里远征与羊河口",
+            "no": 3,
+            "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -4530,12 +3075,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "winner": "attacker",
         "battle": {
-            "generalId": "xila_feiluokelisi",
+            "generalId": "gen_lysander",
             "battleId": "chron:evt_0152",
             "battleName": "羊河口海战",
             "battleYear": -405,
             "battleType": "field",
-            "role": "defender",
+            "role": "attacker",
             "targetName": "赫勒斯滂海峡羊河口滩头",
             "chronicleCitiesAfter": [
                 {
@@ -4587,34 +3132,43 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             }
                         ]
                     }
+                },
+                {
+                    "name": "羊河",
+                    "lat": 40.332,
+                    "lng": 26.6,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_mytilene",
+                                "name": "米蒂利尼",
+                                "lat": 39.11,
+                                "lng": 26.555
+                            },
+                            {
+                                "id": "city_teluoyi",
+                                "name": "特洛伊",
+                                "lat": 39.9575,
+                                "lng": 26.2389
+                            },
+                            {
+                                "id": "city_yanghe",
+                                "name": "羊河",
+                                "lat": 40.332,
+                                "lng": 26.6
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": [
-                    {
-                        "id": "city_mytilene",
-                        "name": "米蒂利尼",
-                        "lat": 39.11,
-                        "lng": 26.555
-                    },
-                    {
-                        "id": "city_teluoyi",
-                        "name": "特洛伊",
-                        "lat": 39.9575,
-                        "lng": 26.2389
-                    },
-                    {
-                        "id": "city_yanghe",
-                        "name": "羊河",
-                        "lat": 40.332,
-                        "lng": 26.6
-                    }
-                ],
+                "hops": [],
                 "seaApproach": {
                     "edge": [
                         "city_yanghe",
-                        "city_lemnos"
+                        "city_teluoyi"
                     ],
                     "coords": [
                         {
@@ -4632,13 +3186,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     ]
                 }
             },
-            "chronicleFrom": "city_yanghe",
+            "chronicleFrom": "city_rhodes",
             "targetLat": 40.247,
             "targetLng": 26.518,
             "myTroops": 20000,
-            "enemyFactionId": "lagoniya",
-            "enemyFactionName": "斯巴达",
-            "enemyGeneralId": "gen_lysander",
+            "enemyFactionId": "xila",
+            "enemyFactionName": "雅典",
+            "enemyGeneralId": "xila_feiluokelisi",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -4664,11 +3218,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "色诺芬·希腊史·第二卷；普鲁塔克·吕山德传",
         "chapter": {
-            "no": 5,
-            "title": "斯巴达霸权、科林斯战争与底比斯复起",
+            "no": 3,
+            "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
             "actTitle": "上古列国",
-            "first": true,
+            "first": false,
             "actFirst": false
         },
         "winner": "attacker",
@@ -4712,7 +3266,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_chios",
+                        "name": "希俄斯",
+                        "lat": 38.37,
+                        "lng": 26.14
+                    },
+                    {
+                        "id": "city_kalisituosi",
+                        "name": "卡里斯托斯",
+                        "lat": 38.01,
+                        "lng": 24.42
+                    },
+                    {
+                        "id": "city_yadian",
+                        "name": "雅典",
+                        "lat": 37.98,
+                        "lng": 23.72
+                    }
+                ]
             },
             "chronicleFrom": "city_yanghe",
             "targetLat": 37.98,
@@ -4722,128 +3295,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "雅典",
             "enemyGeneralId": "xila_theramenes",
             "enemyTroops": 30000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0155",
-        "baton": "7B",
-        "year": -403,
-        "season": 0,
-        "title": "穆尼基亚山战役",
-        "kind": "battle",
-        "place": {
-            "name": "比雷埃夫斯港穆尼基亚山",
-            "lat": 37.98,
-            "lng": 23.72
-        },
-        "leadGeneralId": "lagoniya_critias",
-        "strategic": [
-            "雅典既降，斯巴达扶立寡头。公元前四〇三年春，流亡派反攻海港，克里提亚斯自城出兵镇压。"
-        ],
-        "tactical": [
-            "克里提亚斯督寡头军与斯巴达卫戍队出击，将重步兵排成极深纵列，沿窄坡仰攻穆尼基亚山。斯拉叙布卢斯令民主派重步兵横截坡顶大道，后列密布轻盾兵、标枪手与投石手。敌阵逼近时，山顶标枪飞石居高倾泻，民主派顺陡坡猛冲，击毙克里提亚斯，将敌逐下山麓。"
-        ],
-        "source": "色诺芬·希腊史·第二卷；狄奥多罗斯·历史丛书·第十四卷",
-        "chapter": {
-            "no": 5,
-            "title": "斯巴达霸权、科林斯战争与底比斯复起",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "lagoniya_critias",
-            "battleId": "chron:evt_0155",
-            "battleName": "穆尼基亚山战役",
-            "battleYear": -403,
-            "battleType": "field",
-            "role": "defender",
-            "targetName": "比雷埃夫斯港穆尼基亚山",
-            "routeVia": [
-                {
-                    "name": "雅典",
-                    "lat": 37.98,
-                    "lng": 23.72,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 37.98,
-            "targetLng": 23.72,
-            "myTroops": 5000,
-            "enemyFactionId": "xila",
-            "enemyFactionName": "雅典",
-            "enemyGeneralId": "xila_thrasybulus",
-            "enemyTroops": 5000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0156",
-        "baton": "7B",
-        "year": -402,
-        "season": 1,
-        "title": "斯巴达征讨伊利斯之战",
-        "kind": "battle",
-        "place": {
-            "name": "伯罗奔尼撒西岸伊利斯河谷",
-            "lat": 37.639,
-            "lng": 21.631
-        },
-        "leadGeneralId": "lagoniya_agis_ii",
-        "strategic": [
-            "穆尼基亚山败后雅典复归民主。公元前四〇二年夏，斯巴达王阿基斯二世整肃半岛，亲讨伊利斯。"
-        ],
-        "tactical": [
-            "阿基斯二世统斯巴达步骑越阿尔菲乌斯河，击退埃利斯前锋并进逼伊利斯城郊。城内亲斯巴达派克塞尼亚斯率党羽持刃冲出捕杀平民，误杀貌似民主派首领色拉绪代乌斯之人，色拉绪代乌斯当即聚拢公民披甲反扑，经巷战将乱党逐入斯巴达营中。阿基斯二世遂于埃皮塔利翁筑塞留兵，昼夜出击袭破埃利斯村邑，迫其求和。"
-        ],
-        "source": "色诺芬·希腊史·第三卷；狄奥多罗斯·历史丛书·第十四卷",
-        "chapter": {
-            "no": 5,
-            "title": "斯巴达霸权、科林斯战争与底比斯复起",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "lagoniya_agis_ii",
-            "battleId": "chron:evt_0156",
-            "battleName": "斯巴达征讨伊利斯之战",
-            "battleYear": -402,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "伯罗奔尼撒西岸伊利斯河谷",
-            "routeVia": [
-                {
-                    "name": "曼丁尼亚",
-                    "lat": 37.617,
-                    "lng": 22.395
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_sparta",
-            "targetLat": 37.639,
-            "targetLng": 21.631,
-            "myTroops": 5000,
-            "enemyFactionId": "yilisi",
-            "enemyFactionName": "埃利斯",
-            "enemyGeneralId": "yilisi_thrasydaeus",
-            "enemyTroops": 5000,
             "introLines": []
         }
     },
@@ -4861,20 +3312,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "aqimeinide_artaxerxes_ii",
         "strategic": [
-            "伊利斯降服后希腊暂歇，东面波斯帝国却爆发储位大战，大王阿尔塔薛西斯二世迎来登基后最严峻的考验。王弟小居鲁士凭小亚细亚总督之权暗募万余希腊雇佣重步兵，联合各省步骑自撒狄誓师东进，矛头直指两河腹心。",
-            "波斯王阿尔塔薛西斯二世闻知总督提萨斐尼星夜告变，当即自波斯波利斯经苏萨急调帝国诸省精锐西赴美索不达米亚。他一面命巴比伦周边掘壕设障延滞敌军，一面亲率御林长生军与大队骑兵北出，决意在两河平原正面粉碎叛军。",
-            "公元前四〇一年秋，小居鲁士强渡幼发拉底河逼近巴比伦门户，全军因连日未遇阻击而戒备渐松。严阵以待的阿尔塔薛西斯二世亲统步骑主力与镰刀战车，于库纳克萨旷野骤然展开宽大阵线，迎头阻截远来之师。"
+            "伯罗奔尼撒战争落幕，希腊暂歇，东面波斯帝国却爆发储位大战。王弟小居鲁士凭小亚细亚总督之权暗募万余希腊雇佣重步兵东进两河，波斯王阿尔塔薛西斯二世调集诸省大军于库纳克萨列阵迎敌。"
         ],
         "tactical": [
             "阿尔塔薛西斯二世坐镇中军，提萨斐尼统骑兵居左翼，小居鲁士令希腊重步兵居右翼傍河，自率精骑居中。希腊方阵唱战歌、拍盾疾冲，骇退镰刀战车并击溃波斯左翼。小居鲁士见中军欲包抄，率亲卫铁骑直扑王旗刺伤兄王，却在混战中被标枪击中阵亡，叛军左翼随即崩散。"
         ],
         "source": "色诺芬·长征记·第一卷；普鲁塔克·阿尔塔薛西斯传",
         "chapter": {
-            "no": 5,
-            "title": "斯巴达霸权、科林斯战争与底比斯复起",
+            "no": 4,
+            "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
             "actTitle": "上古列国",
-            "first": false,
+            "first": true,
             "actFirst": false
         },
         "winner": "defender",
@@ -4890,7 +3339,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "苏萨",
                     "lat": 32.1906,
-                    "lng": 48.2578
+                    "lng": 48.2578,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -4920,18 +3373,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 38,
             "lng": 41.9
         },
-        "leadGeneralId": "aqimeinide_orontes",
+        "leadGeneralId": "xila_xenophon",
         "strategic": [
-            "库纳克萨战后，小居鲁士已死，原叛军波斯部众悉数归降王廷，唯希腊雇佣军拒不缴械，与总督提萨斐尼订约沿底格里斯河北撤。行至扎卜河畔，提萨斐尼设宴诱捕克莱阿库斯等诸将，欲借北疆险隘围歼这支无主孤军。",
-            "公元前四〇〇年春，希腊残军改推色诺芬与基里索福斯领军，焚毁辎重折入亚美尼亚高原。奉波斯王廷急令，亚美尼亚总督奥龙特斯接过截击重任，自图什帕急调高原步骑抢占肯特里特斯河北岸关隘，全力封堵希腊军北趋黑海之路。"
+            "库纳克萨战后小居鲁士身死，波斯总督提萨斐尼复设宴诱杀希腊诸将，欲借北疆险隘围歼这支无主孤军。公元前四〇〇年春，雅典人色诺芬与基里索福斯临危受命，焚毁辎重率万余希腊雇佣军折入亚美尼亚高原，直面总督奥龙特斯扼守肯特里特斯河的严密截击。"
         ],
         "tactical": [
             "奥龙特斯亲率亚美尼亚步骑扼守肯特里特斯河北岸，欲与背后追击的卡尔杜奇山地武士前后夹击。色诺芬与基里索福斯先拆编方阵攀崖，破开山谷伏兵，临河时色诺芬率后卫佯渡旧滩牵制骑兵，掩护主力自上游浅滩强渡，连破奥龙特斯防线，直抵黑海特拉佩祖斯。"
         ],
         "source": "色诺芬·长征记·第四卷；狄奥多罗斯·历史丛书·第十四卷",
         "chapter": {
-            "no": 5,
-            "title": "斯巴达霸权、科林斯战争与底比斯复起",
+            "no": 4,
+            "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -4939,148 +3391,25 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "winner": "attacker",
         "battle": {
-            "generalId": "aqimeinide_orontes",
+            "generalId": "xila_xenophon",
             "battleId": "chron:evt_0158",
             "battleName": "亚美尼亚高原战役",
             "battleYear": -400,
             "battleType": "field",
-            "role": "defender",
+            "role": "attacker",
             "targetName": "亚美尼亚高原至特拉佩祖斯山隘",
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_tushpa",
+            "chronicleFrom": "city_babilun",
             "targetLat": 38,
             "targetLng": 41.9,
             "myTroops": 8600,
-            "enemyFactionId": "xila",
-            "enemyFactionName": "雅典",
-            "enemyGeneralId": "xila_xenophon",
-            "enemyTroops": 8600,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0159",
-        "baton": "8A",
-        "year": -399,
-        "season": 1,
-        "title": "特罗阿德战役",
-        "kind": "battle",
-        "place": {
-            "name": "特罗阿德凯布伦与斯凯普西斯",
-            "lat": 39.958,
-            "lng": 26.239
-        },
-        "leadGeneralId": "lagoniya_dercylidas",
-        "strategic": [
-            "亚美尼亚阻截失利，波斯小亚防务吃紧。公元前三九九年夏，斯巴达新帅德基利达斯自以弗所接掌全军，先稳住提萨斐尼，再经佩尔加蒙北取特罗阿德。"
-        ],
-        "tactical": [
-            "德基利达斯趁副总督米迪亚斯夺权、驻军离心，率斯巴达重步兵先逼哈马西托斯、科洛奈与伊利翁，城内希腊雇佣兵开门献城。进至凯布伦城下，守将出城阻击被击溃，城中希腊守卒旋即哗变。他再抵斯凯普西斯扣押米迪亚斯，传檄尽夺特罗阿德内堡。"
-        ],
-        "source": "色诺芬·希腊史·第三卷；狄奥多罗斯·历史丛书·第十四卷",
-        "chapter": {
-            "no": 5,
-            "title": "斯巴达霸权、科林斯战争与底比斯复起",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "lagoniya_dercylidas",
-            "battleId": "chron:evt_0159",
-            "battleName": "特罗阿德战役",
-            "battleYear": -399,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "特罗阿德凯布伦与斯凯普西斯",
-            "targetCityId": "city_teluoyi",
-            "chronicleCity": {
-                "cityId": "city_teluoyi",
-                "before": "aqimeinide",
-                "after": "lagoniya"
-            },
-            "routeVia": [
-                {
-                    "name": "佩尔加蒙",
-                    "lat": 39.12,
-                    "lng": 27.18
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_yifusuo",
-            "targetLat": 39.958,
-            "targetLng": 26.239,
-            "myTroops": 8000,
             "enemyFactionId": "aqimeinide",
             "enemyFactionName": "阿契美尼德",
-            "enemyGeneralId": "bfe2_pharnabazus",
-            "enemyTroops": 8000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0164",
-        "baton": "8B",
-        "year": -395,
-        "season": 2,
-        "title": "哈利亚托斯战役",
-        "kind": "battle",
-        "place": {
-            "name": "维奥蒂亚哈利亚托斯城下",
-            "lat": 38.32,
-            "lng": 23.31
-        },
-        "leadGeneralId": "gen_lysander",
-        "strategic": [
-            "波斯重金策动诸邦反斯巴达。公元前三九五年秋，底比斯联雅典开战，吕山德率北军先抵湖畔要冲。"
-        ],
-        "tactical": [
-            "吕山德率福基斯与奥尔霍迈诺斯北路军先抵哈利亚托斯城下，未等帕萨尼亚斯南路军会合，即督重步兵逼近城垣劝降并准备强攻。城内守军严阵拒守，驰援的底比斯步骑主力疾驰抵城，与开门出击的守军前后夹击斯巴达军。吕山德于城门外阵亡，联军退往山坡以滚石阻退追兵，次日帕萨尼亚斯见雅典援军已至，请约收尸退兵。"
-        ],
-        "source": "色诺芬·希腊史·第三卷；普鲁塔克·吕山德传；狄奥多罗斯·历史丛书·第十四卷",
-        "chapter": {
-            "no": 5,
-            "title": "斯巴达霸权、科林斯战争与底比斯复起",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "gen_lysander",
-            "battleId": "chron:evt_0164",
-            "battleName": "哈利亚托斯战役",
-            "battleYear": -395,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "维奥蒂亚哈利亚托斯城下",
-            "targetCityId": "city_thebes",
-            "chronicleCity": {
-                "cityId": "city_thebes",
-                "before": "boootiya",
-                "after": "boootiya"
-            },
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_deerfei",
-            "targetLat": 38.32,
-            "targetLng": 23.31,
-            "myTroops": 7000,
-            "enemyFactionId": "boootiya",
-            "enemyFactionName": "底比斯",
-            "enemyGeneralId": "boootiya_ismenias",
-            "enemyTroops": 7000,
+            "enemyGeneralId": "aqimeinide_orontes",
+            "enemyTroops": 8600,
             "introLines": []
         }
     },
@@ -5098,15 +3427,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "bfe2_conon",
         "strategic": [
-            "哈利亚托斯吕山德阵亡，反斯巴达同盟转入海上反攻。公元前三九四年夏，科农合波斯舰队于克尼多斯截敌。"
+            "斯巴达称霸引发希腊诸邦群起反抗，科林斯战争爆发。公元前三九四年夏，雅典宿将科农统波斯联合舰队西进，于克尼多斯外海截击斯巴达水师。"
         ],
         "tactical": [
             "科农统希腊战船居前线，法那巴佐斯领腓尼基战船列后阵，于克尼多斯海角截击斯巴达提督佩桑德舰队。佩桑德挥旗舰迎战，两军刚一冲撞，斯巴达左翼盟邦战船即不敌科农猛冲而溃逃，科农与法那巴佐斯合兵包抄佩桑德本队，将其逼搁岸滩。斯巴达水手纷纷弃船登岸，佩桑德拒不退却，立于甲板力战阵亡，大批敌船被俘。"
         ],
         "source": "色诺芬·希腊史·第四卷；狄奥多罗斯·历史丛书·第十四卷",
         "chapter": {
-            "no": 5,
-            "title": "斯巴达霸权、科林斯战争与底比斯复起",
+            "no": 4,
+            "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -5121,6 +3450,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "卡里亚西南端克尼多斯外海",
+            "routeVia": [
+                {
+                    "name": "哈利卡纳苏斯",
+                    "lat": 37.03,
+                    "lng": 27.43,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_halikanasu",
+                                "name": "哈利卡纳苏斯",
+                                "lat": 37.03,
+                                "lng": 27.43
+                            }
+                        ]
+                    }
+                }
+            ],
             "chronicleFrom": "city_rhodes",
             "targetLat": 36.65,
             "targetLng": 27.32,
@@ -5153,93 +3500,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0166",
-        "baton": "8B",
-        "year": -393,
-        "season": 0,
-        "title": "基西拉岛战役",
-        "kind": "battle",
-        "place": {
-            "name": "拉科尼亚南海外基西拉岛",
-            "lat": 36.13,
-            "lng": 22.96
-        },
-        "leadGeneralId": "bfe2_conon",
-        "strategic": [
-            "克尼多斯大捷倾覆斯巴达海上霸权，科农与法那巴佐斯传檄爱琴海诸邦，希俄斯、米蒂利尼与以弗所纷纷倒戈。",
-            "公元前三九三年春，联军舰队遂横越爱琴海，先袭美塞尼亚沿岸，再直扑控扼拉科尼亚门户的基西拉岛。"
-        ],
-        "tactical": [
-            "科农与法那巴佐斯统联合舰队驶抵基西拉岛，分兵封锁腓尼基港水面，督重装步兵与水手抢滩登陆，攻占港口外郭并列阵进逼基西拉内城。岛上斯巴达守军与居民见联军舰船势大、孤岛无援，又恐破城遭戮，遂遣使向科农乞降。科农准许守军依约撤往拉科尼亚本土，随即率部开入基西拉城，加固城垣并留尼科斐摩斯率军驻守。"
-        ],
-        "source": "色诺芬·希腊史·第四卷；狄奥多罗斯·历史丛书·第十四卷",
-        "chapter": {
-            "no": 5,
-            "title": "斯巴达霸权、科林斯战争与底比斯复起",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "bfe2_conon",
-            "battleId": "chron:evt_0166",
-            "battleName": "基西拉岛战役",
-            "battleYear": -393,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "拉科尼亚南海外基西拉岛",
-            "routeVia": [
-                {
-                    "name": "米洛斯",
-                    "lat": 36.725,
-                    "lng": 24.423,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_melos",
-                                "name": "米洛斯",
-                                "lat": 36.725,
-                                "lng": 24.423
-                            }
-                        ]
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [],
-                "seaApproach": {
-                    "edge": [
-                        "city_knossos",
-                        "city_pylos"
-                    ],
-                    "coords": [
-                        {
-                            "lat": 36.0929,
-                            "lng": 22.9668
-                        },
-                        {
-                            "lat": 36.13,
-                            "lng": 22.96
-                        }
-                    ]
-                }
-            },
-            "chronicleFrom": "city_halikanasu",
-            "targetLat": 36.13,
-            "targetLng": 22.96,
-            "myTroops": 16000,
-            "enemyFactionId": "lagoniya",
-            "enemyFactionName": "斯巴达",
-            "enemyGeneralId": "lagoniya_cythera_shouling",
-            "enemyTroops": 16000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0168",
         "baton": "8B",
         "year": -391,
@@ -5260,8 +3520,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "色诺芬·希腊史·第四卷；普鲁塔克·阿格西莱传",
         "chapter": {
-            "no": 5,
-            "title": "斯巴达霸权、科林斯战争与底比斯复起",
+            "no": 4,
+            "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -5292,341 +3552,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0171",
-        "baton": "8B",
-        "year": -388,
-        "season": 0,
-        "title": "埃吉纳岛战役",
-        "kind": "battle",
-        "place": {
-            "name": "萨罗尼克湾埃吉纳岛山道",
-            "lat": 37.98,
-            "lng": 23.72
-        },
-        "leadGeneralId": "gen_chabrias",
-        "strategic": [
-            "陆战相持时交锋移向海湾。公元前三八八年春，斯巴达据岛袭掠，雅典卡布里亚斯夜航登岸设伏。"
-        ],
-        "tactical": [
-            "卡布里亚斯率雅典舰队乘夜靠岸埃吉纳岛，领轻盾兵深入赫拉克勒斯神庙东侧三峰山坳设伏。天明后，德迈内托斯按约统重步兵登岸，进占高地诱敌。戈尔戈帕斯闻警，率埃吉纳民兵与斯巴达水兵仓促出击，前锋刚越过山坳，卡布里亚斯即挥轻盾兵跃出投掷标枪飞石，德迈内托斯重步兵正面猛冲，击毙戈尔戈帕斯，余众溃退。"
-        ],
-        "source": "色诺芬·希腊史·第五卷；波利艾努斯·战略·第三卷",
-        "chapter": {
-            "no": 5,
-            "title": "斯巴达霸权、科林斯战争与底比斯复起",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "gen_chabrias",
-            "battleId": "chron:evt_0171",
-            "battleName": "埃吉纳岛战役",
-            "battleYear": -388,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "萨罗尼克湾埃吉纳岛山道",
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 37.98,
-            "targetLng": 23.72,
-            "myTroops": 5000,
-            "enemyFactionId": "lagoniya",
-            "enemyFactionName": "斯巴达",
-            "enemyGeneralId": "lagoniya_gorgopas",
-            "enemyTroops": 5000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0174",
-        "baton": "8B",
-        "year": -385,
-        "season": 2,
-        "title": "曼丁尼亚壅河塌墙围城战",
-        "kind": "battle",
-        "place": {
-            "name": "阿卡迪亚曼丁尼亚城",
-            "lat": 37.618,
-            "lng": 22.393
-        },
-        "leadGeneralId": "lagoniya_agesipolis_i",
-        "strategic": [
-            "和约后斯巴达重掌霸权。公元前三八五年秋，斯巴达王阿格西波利斯一世兴师问罪，合围曼丁尼亚。"
-        ],
-        "tactical": [
-            "阿格西波利斯一世统斯巴达联军击败出城迎战的曼丁尼亚守兵，前哨战中佩洛皮达斯负伤，伊巴密浓达持盾护友脱险，斯巴达军随即环城掘壕筑墙。因城内积粮难困，阿格西波利斯一世命士卒于下游筑坝截断穿城而过的奥菲斯河。河水倒灌回流，漫过石基泡软上层泥砖，致城垣倾斜崩裂，守军以木撑墙难防坍塌，被迫投降。"
-        ],
-        "source": "色诺芬·希腊史·第五卷；普鲁塔克·佩洛皮达斯传；狄奥多罗斯·历史丛书·第十五卷",
-        "chapter": {
-            "no": 5,
-            "title": "斯巴达霸权、科林斯战争与底比斯复起",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "lagoniya_agesipolis_i",
-            "battleId": "chron:evt_0174",
-            "battleName": "曼丁尼亚壅河塌墙围城战",
-            "battleYear": -385,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "阿卡迪亚曼丁尼亚城",
-            "targetCityId": "city_mantinea",
-            "chronicleCity": {
-                "cityId": "city_mantinea",
-                "before": "mantinea",
-                "after": "lagoniya"
-            },
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_sparta",
-            "targetLat": 37.618,
-            "targetLng": 22.393,
-            "myTroops": 9000,
-            "enemyFactionId": "mantinea",
-            "enemyFactionName": "曼丁尼亚",
-            "enemyGeneralId": "mantinea_shouling",
-            "enemyTroops": 9000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0176",
-        "baton": "9",
-        "year": -382,
-        "season": 1,
-        "title": "卡德米亚战役",
-        "kind": "battle",
-        "place": {
-            "name": "底比斯卫城卡德米亚",
-            "lat": 38.32,
-            "lng": 23.31
-        },
-        "leadGeneralId": "lagoniya_phoebidas",
-        "strategic": [
-            "平定半岛后斯巴达北征。公元前三八二年夏，福比达斯抵维奥蒂亚，寡头党人暗邀其入城夺据要塞。"
-        ],
-        "tactical": [
-            "福比达斯统斯巴达军驻底比斯城外体操场，亲斯巴达执政列昂提亚德斯出城献策。时值盛夏得墨忒耳节，卡德米亚卫城正由妇女闭门献祭，议事会移至集市柱廊，午后街巷空寂。列昂提亚德斯策马引福比达斯与斯巴达重步兵疾驱入城，径直冲入卡德米亚卫城夺占门户锁钥，随即率甲士闯入议事会拘捕伊斯梅尼亚斯，控制全城。"
-        ],
-        "source": "色诺芬·希腊史·第五卷；普鲁塔克·佩洛皮达斯传；狄奥多罗斯·历史丛书·第十五卷",
-        "chapter": {
-            "no": 5,
-            "title": "斯巴达霸权、科林斯战争与底比斯复起",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "lagoniya_phoebidas",
-            "battleId": "chron:evt_0176",
-            "battleName": "卡德米亚战役",
-            "battleYear": -382,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "底比斯卫城卡德米亚",
-            "targetCityId": "city_thebes",
-            "chronicleCity": {
-                "cityId": "city_thebes",
-                "before": "boootiya",
-                "after": "lagoniya"
-            },
-            "routeVia": [
-                {
-                    "name": "曼丁尼亚",
-                    "lat": 37.617,
-                    "lng": 22.395
-                },
-                {
-                    "name": "科林斯",
-                    "lat": 37.906,
-                    "lng": 22.88
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_sparta",
-            "targetLat": 38.32,
-            "targetLng": 23.31,
-            "myTroops": 5000,
-            "enemyFactionId": "boootiya",
-            "enemyFactionName": "底比斯",
-            "enemyGeneralId": "boootiya_ismenias",
-            "enemyTroops": 5000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0177",
-        "baton": "9",
-        "year": -381,
-        "season": 0,
-        "title": "奥林索斯战役",
-        "kind": "battle",
-        "place": {
-            "name": "卡尔基季基奥林索斯城外",
-            "lat": 40.29,
-            "lng": 23.35
-        },
-        "leadGeneralId": "lagoniya_teleutias",
-        "strategic": [
-            "福比达斯擅夺底比斯卫城令列邦哗然，斯巴达留兵常驻卡德米亚，另派王弟特琉提亚斯统大军北上，联合马其顿精骑压迫卡尔基季基同盟。公元前三八一年春，特琉提亚斯出冬营焚掠奥林索斯郊林逼战，城内精骑渡河挑衅。"
-        ],
-        "tactical": [
-            "特琉提亚斯统斯巴达重步兵自左翼推进，置马其顿骑兵于右翼逼近奥林索斯。敌骑渡河列阵，特琉提亚斯命特勒莫尼达斯率轻盾兵驱敌。敌骑佯退过河，待轻盾兵渡河追击散乱之际，回马反冲斩杀特勒莫尼达斯。特琉提亚斯盛怒督重步兵追至城墙射程内，遭矢石攒射阵乱，奥林索斯步骑倾城反扑，阵斩特琉提亚斯并击溃联军。"
-        ],
-        "source": "色诺芬·希腊史·第五卷；狄奥多罗斯·历史丛书·第十五卷",
-        "chapter": {
-            "no": 5,
-            "title": "斯巴达霸权、科林斯战争与底比斯复起",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "lagoniya_teleutias",
-            "battleId": "chron:evt_0177",
-            "battleName": "奥林索斯战役",
-            "battleYear": -381,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "卡尔基季基奥林索斯城外",
-            "routeVia": [
-                {
-                    "name": "科林斯",
-                    "lat": 37.906,
-                    "lng": 22.88
-                },
-                {
-                    "name": "底比斯",
-                    "lat": 38.32,
-                    "lng": 23.31
-                },
-                {
-                    "name": "佩利纳",
-                    "lat": 39.57,
-                    "lng": 21.93
-                },
-                {
-                    "name": "佩拉",
-                    "lat": 40.76,
-                    "lng": 22.5192
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_sparta",
-            "targetLat": 40.29,
-            "targetLng": 23.35,
-            "myTroops": 8000,
-            "enemyFactionId": "chalkidike",
-            "enemyFactionName": "卡尔基季基同盟",
-            "enemyGeneralId": "chalkidike_olynthus_shouling",
-            "enemyTroops": 8000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0179",
-        "baton": "9",
-        "year": -380,
-        "season": 0,
-        "title": "托罗尼战役",
-        "kind": "battle",
-        "place": {
-            "name": "西托尼亚半岛托罗尼港城",
-            "lat": 39.977,
-            "lng": 23.904
-        },
-        "leadGeneralId": "lagoniya_agesipolis_i",
-        "strategic": [
-            "特琉提亚斯阵亡致联军溃散，奥林索斯铁骑乘势进逼马其顿。斯巴达监察官闻败倾邦动员志愿精兵与军资，改推年轻国王阿格西波利斯一世亲掌北伐帅印。",
-            "公元前三八〇年春，阿格西波利斯一世合马其顿与色萨利骑兵北进，见敌敛兵不出，遂在焚毁麦田后挥师南转猛扑海防重镇托罗尼。"
-        ],
-        "tactical": [
-            "斯巴达王阿格西波利斯一世见奥林索斯守军畏惧马其顿与色萨利精骑而不敢出城野战，遂在焚毁麦田后率军南下，将托罗尼四面合围。阿格西波利斯一世督斯巴达重步兵与佩里奥基志愿兵、盟邦甲士分路抵近石墙，以标枪手与弓手仰射压制城垛，掩护甲士顶盾架设云梯强行登城，一举攻破托罗尼城防并俘获守军。"
-        ],
-        "source": "色诺芬·希腊史·第五卷；狄奥多罗斯·历史丛书·第十五卷",
-        "chapter": {
-            "no": 5,
-            "title": "斯巴达霸权、科林斯战争与底比斯复起",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "lagoniya_agesipolis_i",
-            "battleId": "chron:evt_0179",
-            "battleName": "托罗尼战役",
-            "battleYear": -380,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "西托尼亚半岛托罗尼港城",
-            "targetCityId": "city_torone",
-            "chronicleCity": {
-                "cityId": "city_torone",
-                "before": "chalkidike",
-                "after": "lagoniya"
-            },
-            "routeVia": [
-                {
-                    "name": "科林斯",
-                    "lat": 37.906,
-                    "lng": 22.88
-                },
-                {
-                    "name": "佩利纳",
-                    "lat": 39.57,
-                    "lng": 21.93
-                },
-                {
-                    "name": "佩拉",
-                    "lat": 40.76,
-                    "lng": 22.5192
-                },
-                {
-                    "name": "奥林索斯",
-                    "lat": 40.29,
-                    "lng": 23.35
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_sparta",
-            "targetLat": 39.977,
-            "targetLng": 23.904,
-            "myTroops": 7000,
-            "enemyFactionId": "chalkidike",
-            "enemyFactionName": "卡尔基季基同盟",
-            "enemyGeneralId": "chalkidike_torone_shouling",
-            "enemyTroops": 7000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0180",
         "baton": "9",
         "year": -379,
@@ -5638,17 +3563,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 38.32,
             "lng": 23.31
         },
-        "leadGeneralId": "lagoniya_lysanoridas",
+        "leadGeneralId": "boootiya_pelopidas",
         "strategic": [
-            "托罗尼既克，斯巴达驻军愈骄。公元前三七九年冬，佩洛皮达斯潜返举事，吕萨诺里达斯急守卫城。"
+            "斯巴达此前趁隙窃据底比斯卡德米亚卫城，扶植寡头高压统治。公元前三七九年冬，流亡名将佩洛皮达斯率死士潜返城中夜袭举事，围攻卫城逐出斯巴达驻军。"
         ],
         "tactical": [
             "佩洛皮达斯与志士乔装猎人冒雪潜入底比斯，借宴刺杀亲斯巴达执政并破狱传檄。次日拂晓，伊巴密浓达率底比斯步骑会合雅典援军，四面合围卡德米亚卫城，架梯猛攻。谐调官吕萨诺里达斯困守孤堡，外援不至、守卒无斗志，只得请约献城，率部撤离。"
         ],
         "source": "色诺芬·希腊史·第五卷；普鲁塔克·佩洛皮达斯传",
         "chapter": {
-            "no": 5,
-            "title": "斯巴达霸权、科林斯战争与底比斯复起",
+            "no": 4,
+            "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -5657,12 +3582,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "weatherKind": "SNOW",
         "winner": "attacker",
         "battle": {
-            "generalId": "lagoniya_lysanoridas",
+            "generalId": "boootiya_pelopidas",
             "battleId": "chron:evt_0180",
             "battleName": "底比斯解放卡德米亚之战",
             "battleYear": -379,
             "battleType": "siege",
-            "role": "defender",
+            "role": "attacker",
             "targetName": "底比斯卡德米亚卫城",
             "targetCityId": "city_thebes",
             "chronicleCity": {
@@ -5670,96 +3595,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "lagoniya",
                 "after": "boootiya"
             },
-            "chronicleFrom": "city_thebes",
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
+            "chronicleFrom": "city_yadian",
             "targetLat": 38.32,
             "targetLng": 23.31,
-            "myTroops": 5000,
-            "enemyFactionId": "boootiya",
-            "enemyFactionName": "底比斯",
-            "enemyGeneralId": "boootiya_pelopidas",
-            "enemyTroops": 12000,
-            "weatherKind": "SNOW",
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0182",
-        "baton": "9",
-        "year": -376,
-        "season": 2,
-        "title": "纳克索斯海战",
-        "kind": "battle",
-        "place": {
-            "name": "爱琴海纳克索斯海峡",
-            "lat": 37.08,
-            "lng": 25.31
-        },
-        "leadGeneralId": "gen_chabrias",
-        "strategic": [
-            "底比斯光复后雅典重建海盟。公元前三七六年秋，斯巴达舰队断粮道，雅典卡布里亚斯南航诱敌决战。"
-        ],
-        "tactical": [
-            "卡布里亚斯统雅典舰队围攻纳克索斯，斯巴达提督波利斯率舰队驰援，于海峡列阵决战。波利斯亲领斯巴达右翼猛冲雅典左翼，撞毁敌船并阵斩左翼统领塞顿。卡布里亚斯调中军三列桨战船横切支援，并命副将福基翁率预备船队疾驰救应。福基翁与卡布里亚斯合力反包抄斯巴达右翼，击沉波利斯座舰并击穿敌阵，大获全胜。"
-        ],
-        "source": "色诺芬·希腊史·第五卷；狄奥多罗斯·历史丛书·第十五卷",
-        "chapter": {
-            "no": 5,
-            "title": "斯巴达霸权、科林斯战争与底比斯复起",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "gen_chabrias",
-            "battleId": "chron:evt_0182",
-            "battleName": "纳克索斯海战",
-            "battleYear": -376,
-            "battleType": "field",
-            "role": "defender",
-            "targetName": "爱琴海纳克索斯海峡",
-            "routeVia": [
-                {
-                    "name": "基斯诺斯",
-                    "lat": 37.39,
-                    "lng": 24.42
-                },
-                {
-                    "name": "提洛",
-                    "lat": 37.39,
-                    "lng": 25.27
-                }
-            ],
-            "chronicleFrom": "city_yadian",
-            "targetLat": 37.08,
-            "targetLng": 25.31,
-            "myTroops": 16600,
+            "myTroops": 12000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
-            "enemyGeneralId": "bfe2_pollis",
-            "enemyTroops": 13000,
-            "introLines": [],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [],
-                "seaApproach": {
-                    "edge": [
-                        "city_melos",
-                        "city_chimarros"
-                    ],
-                    "coords": [
-                        {
-                            "lat": 36.9414,
-                            "lng": 25.3002
-                        },
-                        {
-                            "lat": 37.08,
-                            "lng": 25.31
-                        }
-                    ]
-                }
-            }
+            "enemyGeneralId": "lagoniya_lysanoridas",
+            "enemyTroops": 5000,
+            "weatherKind": "SNOW",
+            "introLines": []
         }
     },
     {
@@ -5783,11 +3632,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "普鲁塔克·佩洛皮达斯传；狄奥多罗斯·历史丛书·第十五卷",
         "chapter": {
-            "no": 6,
-            "title": "留克特拉、曼提尼亚与马其顿北兴",
+            "no": 4,
+            "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
             "actTitle": "上古列国",
-            "first": true,
+            "first": false,
             "actFirst": false
         },
         "winner": "attacker",
@@ -5815,175 +3664,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0184",
-        "baton": "9",
-        "year": -374,
-        "season": 1,
-        "title": "阿吕齐亚战役",
-        "kind": "battle",
-        "place": {
-            "name": "伊奥尼亚海阿卡纳尼亚阿吕齐亚外海",
-            "lat": 38.66,
-            "lng": 20.85
-        },
-        "leadGeneralId": "xila_timotheus",
-        "strategic": [
-            "泰吉拉破敌击碎斯巴达野战不败神话，底比斯乘势整合维奥蒂亚，并急请盟邦雅典开辟爱奥尼亚西海战线以分敌势。公元前三七四年夏，雅典统帅提莫修斯受命率舰队绕航伯罗奔尼撒西巡招纳科孚，斯巴达提督尼科洛库斯急统主力水师北上阿吕齐亚外海寻战。"
-        ],
-        "tactical": [
-            "斯巴达提督尼科洛库斯率舰队驶抵阿吕齐亚外海挑战，雅典主将提莫修斯先将主力三列桨战船拖岸休整，仅派少数快船疏开出航，采取游弋战术避免接舷，诱使斯巴达战船往返追逐。待斯巴达桨手力竭、舰阵散乱之际，提莫修斯骤然挥主力战船全线齐出实施冲角突击，一举重创敌舰，迫使尼科洛库斯率残舰退回港内。"
-        ],
-        "source": "色诺芬·希腊史·第五卷；波利艾努斯·战略·第三卷",
-        "chapter": {
-            "no": 6,
-            "title": "留克特拉、曼提尼亚与马其顿北兴",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "xila_timotheus",
-            "battleId": "chron:evt_0184",
-            "battleName": "阿吕齐亚战役",
-            "battleYear": -374,
-            "battleType": "field",
-            "role": "defender",
-            "targetName": "伊奥尼亚海阿卡纳尼亚阿吕齐亚外海",
-            "routeVia": [
-                {
-                    "name": "科孚",
-                    "lat": 39.62,
-                    "lng": 19.92
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [],
-                "seaApproach": {
-                    "edge": [
-                        "city_kefalonia",
-                        "city_anbulajiya"
-                    ],
-                    "coords": [
-                        {
-                            "lat": 38.5495,
-                            "lng": 20.4876
-                        },
-                        {
-                            "lat": 38.535,
-                            "lng": 20.595
-                        },
-                        {
-                            "lat": 38.565,
-                            "lng": 20.835
-                        },
-                        {
-                            "lat": 38.66,
-                            "lng": 20.85
-                        }
-                    ]
-                }
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 38.66,
-            "targetLng": 20.85,
-            "myTroops": 12000,
-            "enemyFactionId": "lagoniya",
-            "enemyFactionName": "斯巴达",
-            "enemyGeneralId": "lagoniya_nicolochus",
-            "enemyTroops": 11000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0186",
-        "baton": "9",
-        "year": -372,
-        "season": 1,
-        "title": "科孚岛战役",
-        "kind": "battle",
-        "place": {
-            "name": "科孚岛滩头及北侧外海",
-            "lat": 39.71,
-            "lng": 19.87
-        },
-        "leadGeneralId": "xila_iphicrates",
-        "strategic": [
-            "阿吕齐亚战后西海战火重燃，斯巴达大举反扑科孚，提莫修斯因东赴爱琴海筹饷延误被罢，雅典改推名将伊菲克拉特斯执掌水师。公元前三七二年夏，孤岛绝粮垂危，伊菲克拉特斯沿途强训桨手绕航伯罗奔尼撒疾驰西援，截击叙拉古援舰。"
-        ],
-        "tactical": [
-            "科孚守军趁斯巴达主将姆纳西普斯克扣军饷致围城营防松懈之机，出城猛扑斯巴达阵线，阵斩姆纳西普斯并迫使副将许佩尔美内斯率残部乘夜弃营登船遁逃。随后赶抵的雅典统帅伊菲克拉特斯在科孚北岸山岬布设瞭望哨，趁叙拉古将领克里尼普斯率援舰靠岸登滩之际，督雅典三列桨战船合围突袭，尽数俘获敌船与船员。"
-        ],
-        "source": "色诺芬·希腊史·第六卷；狄奥多罗斯·历史丛书·第十五卷",
-        "chapter": {
-            "no": 6,
-            "title": "留克特拉、曼提尼亚与马其顿北兴",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_iphicrates",
-            "battleId": "chron:evt_0186",
-            "battleName": "科孚岛战役",
-            "battleYear": -372,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "科孚岛滩头及北侧外海",
-            "routeVia": [
-                {
-                    "name": "凯法利尼亚",
-                    "lat": 38.25,
-                    "lng": 20.65,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_kefalonia",
-                                "name": "凯法利尼亚",
-                                "lat": 38.25,
-                                "lng": 20.65
-                            }
-                        ]
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [],
-                "seaApproach": {
-                    "edge": [
-                        "city_anbulajiya",
-                        "city_apollonia_illyria"
-                    ],
-                    "coords": [
-                        {
-                            "lat": 39.7103,
-                            "lng": 19.9484
-                        },
-                        {
-                            "lat": 39.71,
-                            "lng": 19.87
-                        }
-                    ]
-                }
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 39.71,
-            "targetLng": 19.87,
-            "myTroops": 14000,
-            "enemyFactionId": "lagoniya",
-            "enemyFactionName": "斯巴达",
-            "enemyGeneralId": "lagoniya_mnasippus",
-            "enemyTroops": 14000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0187",
         "baton": "9",
         "year": -371,
@@ -6004,8 +3684,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "色诺芬·希腊史·第六卷；普鲁塔克·佩洛皮达斯传；狄奥多罗斯·历史丛书·第十五卷",
         "chapter": {
-            "no": 6,
-            "title": "留克特拉、曼提尼亚与马其顿北兴",
+            "no": 4,
+            "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -6036,258 +3716,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0190",
-        "baton": "9",
-        "year": -368,
-        "season": 1,
-        "title": "梅莱亚无泪之战",
-        "kind": "battle",
-        "place": {
-            "name": "阿卡迪亚南境梅莱亚峡谷",
-            "lat": 37.07,
-            "lng": 22.42
-        },
-        "leadGeneralId": "lagoniya_archidamus_iii",
-        "strategic": [
-            "底比斯南下扶邻邦困斯巴达。公元前三六八年夏，阿卡迪亚恃盛北犯，斯巴达王储合援兵北出反击。"
-        ],
-        "tactical": [
-            "阿卡迪亚与阿尔戈斯联军在梅莱亚峡谷隘口横列重步兵方阵，截击回师的斯巴达军。斯巴达王储阿基达穆斯三世策马巡行阵前激励将士，随即督斯巴达重步兵自正面猛冲，并调叙拉古援军中的凯尔特与伊比利亚雇佣兵同骑兵分自两翼包抄投枪夹击。阿卡迪亚联军一触即溃，在败逃途中遭斯巴达骑兵与雇佣兵追杀，死伤惨重。"
-        ],
-        "source": "色诺芬·希腊史·第七卷；狄奥多罗斯·历史丛书·第十五卷；普鲁塔克·阿格西劳斯传",
-        "chapter": {
-            "no": 6,
-            "title": "留克特拉、曼提尼亚与马其顿北兴",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "lagoniya_archidamus_iii",
-            "battleId": "chron:evt_0190",
-            "battleName": "梅莱亚无泪之战",
-            "battleYear": -368,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "阿卡迪亚南境梅莱亚峡谷",
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_sparta",
-            "targetLat": 37.07,
-            "targetLng": 22.42,
-            "myTroops": 8000,
-            "enemyFactionId": "arcadia",
-            "enemyFactionName": "阿卡迪亚同盟",
-            "enemyGeneralId": "arcadia_lycomedes",
-            "enemyTroops": 8000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0192",
-        "baton": "9",
-        "year": -365,
-        "season": 0,
-        "title": "萨摩斯战役",
-        "kind": "battle",
-        "place": {
-            "name": "爱琴海东岸萨摩斯城",
-            "lat": 37.53,
-            "lng": 27.278
-        },
-        "leadGeneralId": "xila_timotheus",
-        "strategic": [
-            "无泪之战后爱琴海再生波澜。公元前三六五年春，波斯总督强占萨摩斯，雅典名将提莫修斯率舰东航合围。"
-        ],
-        "tactical": [
-            "雅典主将提莫修斯统战船严密封锁萨摩斯海港，断绝大陆波斯守军的水路增援，同时分遣分队征掠敌境资粮以供围城军饷。雅典军在陆上构筑围城工事，推进冲车与投石器械昼夜轮番猛击城垣。城内波斯总督提格拉尼斯留驻的守军被围困十月，终因粮尽援绝被迫开城投降，提莫修斯遂率雅典军进占萨摩斯全城。"
-        ],
-        "source": "伊索克拉底·财产交换辞；德摩斯梯尼·论罗德岛人的自由；科尔内利乌斯·奈波斯·提莫修斯传",
-        "chapter": {
-            "no": 6,
-            "title": "留克特拉、曼提尼亚与马其顿北兴",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_timotheus",
-            "battleId": "chron:evt_0192",
-            "battleName": "萨摩斯战役",
-            "battleYear": -365,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "爱琴海东岸萨摩斯城",
-            "targetCityId": "city_miletus",
-            "chronicleCity": {
-                "cityId": "city_miletus",
-                "before": "aqimeinide",
-                "after": "xila"
-            },
-            "routeVia": [
-                {
-                    "name": "希俄斯",
-                    "lat": 38.37,
-                    "lng": 26.14
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 37.53,
-            "targetLng": 27.278,
-            "myTroops": 8000,
-            "enemyFactionId": "aqimeinide",
-            "enemyFactionName": "阿契美尼德",
-            "enemyGeneralId": "aqimeinide_kyprothemis",
-            "enemyTroops": 8000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0194",
-        "baton": "9",
-        "year": -364,
-        "season": 1,
-        "title": "库诺斯克法莱之战",
-        "kind": "battle",
-        "place": {
-            "name": "色萨利库诺斯克法莱丘陵",
-            "lat": 39.417,
-            "lng": 22.567
-        },
-        "leadGeneralId": "boootiya_pelopidas",
-        "strategic": [
-            "萨摩斯既下，色萨利急赴底比斯求援。公元前三六四年夏，日食阻大军，底比斯名将佩洛皮达斯仅率精骑星夜北上。"
-        ],
-        "tactical": [
-            "费莱僭主亚历山大抢先派步兵占据高岭，居高投射压退仰攻的色萨利步卒。底比斯主将佩洛皮达斯先挥骑兵击退谷底敌骑，随即下马执盾赶赴步阵前列，亲率将士强冲夺下山脊。敌阵动摇后撤之际，佩洛皮达斯窥见亚历山大在右翼整队，孤身跃出队列冲向敌阵讨战，身中密集标枪阵亡，底比斯骑兵随即全线掩杀大破敌军。"
-        ],
-        "source": "普鲁塔克·佩洛皮达斯传；狄奥多罗斯·历史丛书·第十五卷",
-        "chapter": {
-            "no": 6,
-            "title": "留克特拉、曼提尼亚与马其顿北兴",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "boootiya_pelopidas",
-            "battleId": "chron:evt_0194",
-            "battleName": "库诺斯克法莱之战",
-            "battleYear": -364,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "色萨利库诺斯克法莱丘陵",
-            "routeVia": [
-                {
-                    "name": "德尔斐",
-                    "lat": 38.482,
-                    "lng": 22.501
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_thebes",
-            "targetLat": 39.417,
-            "targetLng": 22.567,
-            "myTroops": 9250,
-            "enemyFactionId": "sesali",
-            "enemyFactionName": "色萨利",
-            "enemyGeneralId": "sesali_alexander_pherae",
-            "enemyTroops": 9250,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0195",
-        "baton": "9",
-        "year": -363,
-        "season": 1,
-        "title": "波提狄亚围城战",
-        "kind": "battle",
-        "place": {
-            "name": "卡尔基斯半岛波提狄亚与托罗尼",
-            "lat": 40.29,
-            "lng": 23.35
-        },
-        "leadGeneralId": "xila_timotheus",
-        "strategic": [
-            "佩洛皮达斯战殁后，北爱琴海角力再归雅典。公元前三六三年夏，提莫修斯联马其顿水陆合围波提狄亚。"
-        ],
-        "tactical": [
-            "雅典主将提莫修斯统舰队封锁帕勒涅与锡索尼亚半岛海域，断绝奥林索斯水路增援，陆上会同马其顿王佩尔迪卡斯三世的骑兵屏蔽外野。针对托罗尼城外以柳条筐盛沙垒筑的护墙，提莫修斯督工兵架设修长攻城器械越过沙墙猛击城垣，并挥轻盾兵与重步兵轮番强攻，迫使托罗尼与波提狄亚守军相继开城投降。"
-        ],
-        "source": "狄奥多罗斯·历史丛书·第十五卷；伊索克拉底·财产交换辞",
-        "chapter": {
-            "no": 6,
-            "title": "留克特拉、曼提尼亚与马其顿北兴",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_timotheus",
-            "battleId": "chron:evt_0195",
-            "battleName": "波提狄亚围城战",
-            "battleYear": -363,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "卡尔基斯半岛波提狄亚与托罗尼",
-            "targetCityId": "city_aolinsuosi",
-            "chronicleCity": {
-                "cityId": "city_aolinsuosi",
-                "before": "chalkidike",
-                "after": "chalkidike"
-            },
-            "chronicleCitiesAfter": [
-                {
-                    "cityId": "city_torone",
-                    "after": "xila"
-                }
-            ],
-            "routeVia": [
-                {
-                    "name": "斯库罗斯",
-                    "lat": 38.904,
-                    "lng": 24.563
-                },
-                {
-                    "name": "斯基亚索斯",
-                    "lat": 39.16,
-                    "lng": 23.49
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
-            },
-            "chronicleFrom": "city_yadian",
-            "targetLat": 40.29,
-            "targetLng": 23.35,
-            "myTroops": 7000,
-            "enemyFactionId": "chalkidike",
-            "enemyFactionName": "卡尔基季基同盟",
-            "enemyGeneralId": "chalkidike_potidaea_shouling",
-            "enemyTroops": 7000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0196",
         "baton": "9",
         "year": -362,
@@ -6308,8 +3736,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "色诺芬·希腊史·第七卷；狄奥多罗斯·历史丛书·第十五卷",
         "chapter": {
-            "no": 6,
-            "title": "留克特拉、曼提尼亚与马其顿北兴",
+            "no": 4,
+            "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -6328,12 +3756,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "雅典",
                     "lat": 37.98,
-                    "lng": 23.72
+                    "lng": 23.72,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "科林斯",
                     "lat": 37.906,
-                    "lng": 22.88
+                    "lng": 22.88,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -6352,106 +3788,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0198",
-        "baton": "10",
-        "year": -360,
-        "season": 2,
-        "title": "上马其顿利恩库斯会战",
-        "kind": "battle",
-        "place": {
-            "name": "上马其顿利恩库斯盆地",
-            "lat": 40.785,
-            "lng": 21.43
-        },
-        "leadGeneralId": "yili_bardylis",
-        "strategic": [
-            "曼丁尼亚战后希腊俱疲，马其顿乘势强军。公元前三六〇年秋，达达尼亚南侵，佩尔迪卡斯三世率主力迎战。"
-        ],
-        "tactical": [
-            "马其顿王佩尔迪卡斯三世统步骑主力迎战巴尔迪利斯率领的伊利里亚大军。巴尔迪利斯将久经沙场的达达尼亚重步兵排成严整方阵自正面强压，同时分遣轻装投枪兵自侧翼迂回包抄。马其顿旧制步兵难以抵御正面重阵与侧翼夹击，防线被彻底冲垮。佩尔迪卡斯三世在乱军肉搏中阵亡，马其顿残军全线溃散。"
-        ],
-        "source": "狄奥多罗斯·历史丛书·第十六卷；查士丁·腓力史概要·第七卷",
-        "chapter": {
-            "no": 6,
-            "title": "留克特拉、曼提尼亚与马其顿北兴",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "yili_bardylis",
-            "battleId": "chron:evt_0198",
-            "battleName": "上马其顿利恩库斯会战",
-            "battleYear": -360,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "上马其顿利恩库斯盆地",
-            "chronicleFrom": "city_peiliang",
-            "targetLat": 40.785,
-            "targetLng": 21.43,
-            "myTroops": 12000,
-            "enemyFactionId": "maqidun",
-            "enemyFactionName": "马其顿",
-            "enemyGeneralId": "maqidun_perdiccas_iii",
-            "enemyTroops": 12000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0199",
-        "baton": "10",
-        "year": -359,
-        "season": 0,
-        "title": "梅托涅战役",
-        "kind": "battle",
-        "place": {
-            "name": "皮埃里亚埃盖至梅托涅大道",
-            "lat": 40.76,
-            "lng": 22.519
-        },
-        "leadGeneralId": "gen_philip_ii",
-        "strategic": [
-            "佩尔迪卡斯战殁，腓力二世摄政。公元前三五九年春，雅典护王族登岸夺位，马其顿撤戍扼道截击。"
-        ],
-        "tactical": [
-            "雅典将领曼提亚斯率主力留驻梅托涅港，王位觊觎者阿尔盖乌斯仅带雇佣兵与少数雅典随员入埃盖招降未果，被迫循大路返回梅托涅。马其顿摄政腓力二世统新训长矛方阵与骑兵抢先扼守归途要道，正面迎头冲击阿尔盖乌斯行军纵队，击溃其前锋并将其残部驱上高丘合围，迫使敌军交出马其顿流亡者后缴械投降。"
-        ],
-        "source": "狄奥多罗斯·历史丛书·第十六卷",
-        "chapter": {
-            "no": 6,
-            "title": "留克特拉、曼提尼亚与马其顿北兴",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "gen_philip_ii",
-            "battleId": "chron:evt_0199",
-            "battleName": "梅托涅战役",
-            "battleYear": -359,
-            "battleType": "field",
-            "role": "defender",
-            "targetName": "皮埃里亚埃盖至梅托涅大道",
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_salonica",
-            "targetLat": 40.76,
-            "targetLng": 22.519,
-            "myTroops": 5000,
-            "enemyFactionId": "xila",
-            "enemyFactionName": "雅典",
-            "enemyGeneralId": "xila_argaeus_ii",
-            "enemyTroops": 5000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0200",
         "baton": "10",
         "year": -358,
@@ -6465,15 +3801,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_philip_ii",
         "strategic": [
-            "梅托涅捷后马其顿靖平北疆。公元前三五八年夏，腓力二世拒和西征，统方阵赴河谷决战达达尼亚。"
+            "曼丁尼亚战后希腊诸邦俱疲，北方马其顿新王腓力二世厉行长矛方阵改革。公元前三五八年夏，腓力二世拒和西征，统新军赴埃里贡河谷决战伊利里亚大军。"
         ],
         "tactical": [
             "伊利里亚王巴尔迪利斯见埃里贡河谷平旷，恐遭侧翼包抄，便将步兵结成严密空心方阵迎战。腓力二世自统马其顿精锐步兵居右翼，命伙伴骑兵伺机迂回敌军侧后。两军正面剧烈交锋久持不下，腓力二世率右翼长矛方阵斜向猛压敌方左角，马其顿骑兵同时自侧翼与背后突入撕开缺口，达达尼亚方阵全面崩溃，残兵向原野败逃。"
         ],
         "source": "狄奥多罗斯·历史丛书·第十六卷；弗龙蒂努斯·谋略·第二卷",
         "chapter": {
-            "no": 6,
-            "title": "留克特拉、曼提尼亚与马其顿北兴",
+            "no": 4,
+            "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -6492,7 +3828,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "佩利昂",
                     "lat": 40.7306,
-                    "lng": 20.8625
+                    "lng": 20.8625,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "chronicleFrom": "city_salonica",
@@ -6503,58 +3843,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "伊利里亚",
             "enemyGeneralId": "yili_bardylis",
             "enemyTroops": 10500,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0203",
-        "baton": "10",
-        "year": -355,
-        "season": 2,
-        "title": "霓虹山之战",
-        "kind": "battle",
-        "place": {
-            "name": "帕纳苏斯山北麓霓虹山城郊",
-            "lat": 38.482,
-            "lng": 22.501
-        },
-        "leadGeneralId": "boootiya_pammenes",
-        "strategic": [
-            "马其顿称雄北境之际，福基斯夺据德尔斐。公元前三五五年秋，底比斯将帕梅内斯出兵讨伐福基斯。"
-        ],
-        "tactical": [
-            "帕梅内斯统优势维奥蒂亚重步兵与骑兵进逼帕纳苏斯山北麓，福基斯统帅菲洛墨洛斯率雇佣兵迎战。帕梅内斯督重步兵正面强压，冲断福基斯阵线，把败兵驱入陡峭多林的霓虹山坡。菲洛墨洛斯断后负创，被追兵逼至绝壁跃崖身亡，福基斯残军遂退。"
-        ],
-        "source": "狄奥多罗斯·历史丛书·第十六卷；保萨尼亚斯·希腊志·第十卷",
-        "chapter": {
-            "no": 6,
-            "title": "留克特拉、曼提尼亚与马其顿北兴",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "boootiya_pammenes",
-            "battleId": "chron:evt_0203",
-            "battleName": "霓虹山之战",
-            "battleYear": -355,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "帕纳苏斯山北麓霓虹山城郊",
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_thebes",
-            "targetLat": 38.482,
-            "targetLng": 22.501,
-            "myTroops": 13000,
-            "enemyFactionId": "phokis",
-            "enemyFactionName": "福基斯",
-            "enemyGeneralId": "phokis_feiluomoluosi",
-            "enemyTroops": 11500,
             "introLines": []
         }
     },
@@ -6579,8 +3867,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "狄奥多罗斯·历史丛书·第十六卷；德摩斯梯尼·第一腓力辞",
         "chapter": {
-            "no": 6,
-            "title": "留克特拉、曼提尼亚与马其顿北兴",
+            "no": 4,
+            "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -6637,8 +3925,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "狄奥多罗斯·历史丛书·第十六卷；查士丁·腓力史概要·第八卷",
         "chapter": {
-            "no": 6,
-            "title": "留克特拉、曼提尼亚与马其顿北兴",
+            "no": 4,
+            "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -6657,7 +3945,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "迪翁",
                     "lat": 40.17,
-                    "lng": 22.49
+                    "lng": 22.49,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -6676,76 +3968,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0209",
-        "baton": "10",
-        "year": -349,
-        "season": 1,
-        "title": "斯塔吉拉战役",
-        "kind": "battle",
-        "place": {
-            "name": "卡尔基斯半岛东岸斯塔吉拉城",
-            "lat": 40.82,
-            "lng": 23.85
-        },
-        "leadGeneralId": "gen_philip_ii",
-        "strategic": [
-            "番红花捷后卡尔基季基背约亲雅典。公元前三四九年夏，腓力二世兴师南下，猛扑同盟东翼斯塔吉拉。"
-        ],
-        "tactical": [
-            "马其顿王腓力二世率军合围卡尔基季基同盟东翼城邦斯塔吉拉，奥林索斯守军慑于马其顿兵威未敢出援。腓力二世督工兵推进冲车与扭力弩炮猛烈轰击城墙，掩护马其顿近卫盾兵与长矛步卒冒着城头投石箭雨踏过瓦砾强行登城，一举攻破斯塔吉拉城防，俘获全部守军与居民并将城池彻底拆毁夷为平地。"
-        ],
-        "source": "狄奥多罗斯·历史丛书·第十六卷；德摩斯梯尼·第一奥林索斯辞",
-        "chapter": {
-            "no": 6,
-            "title": "留克特拉、曼提尼亚与马其顿北兴",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "gen_philip_ii",
-            "battleId": "chron:evt_0209",
-            "battleName": "斯塔吉拉战役",
-            "battleYear": -349,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "卡尔基斯半岛东岸斯塔吉拉城",
-            "targetCityId": "city_anfeibolisi",
-            "chronicleCity": {
-                "cityId": "city_anfeibolisi",
-                "before": "chalkidike",
-                "after": "maqidun"
-            },
-            "routeVia": [
-                {
-                    "name": "迪翁",
-                    "lat": 40.17,
-                    "lng": 22.49
-                },
-                {
-                    "name": "佩拉",
-                    "lat": 40.76,
-                    "lng": 22.5192
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_pelina",
-            "targetLat": 40.82,
-            "targetLng": 23.85,
-            "myTroops": 9000,
-            "enemyFactionId": "chalkidike",
-            "enemyFactionName": "卡尔基季基同盟",
-            "enemyGeneralId": "chalkidike_outikelatesi",
-            "enemyTroops": 9000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0210",
         "baton": "10",
         "year": -348,
@@ -6759,18 +3981,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_philip_ii",
         "strategic": [
-            "斯塔吉拉既破，雅典困于优卑亚。公元前三四八年夏，腓力二世趁北风阻援，连破守军合围奥林索斯。"
+            "番红花原野大捷后，腓力二世稳控色萨利，随即挥师直指卡尔基季基同盟首府。公元前三四八年夏，马其顿大军趁北风阻断雅典援舰，连破外围合围奥林索斯。"
         ],
         "tactical": [
             "马其顿王腓力二世在城外两败奥林索斯军后将城池合围，督军架设攻城器械轮番强攻泥砖城垣，遭守军凭高投石发矢击退并蒙受重大伤亡。腓力二世遂以重金暗中收买奥林索斯骑兵统帅欧提克拉特斯与拉斯特涅斯，诱使奥林索斯精骑出战时落入马其顿军伏击圈全军覆没，两名内应随即献门纳敌，马其顿军涌入攻占全城。"
         ],
         "source": "狄奥多罗斯·历史丛书·第十六卷；德摩斯梯尼·第三腓力辞",
         "chapter": {
-            "no": 7,
-            "title": "腓力南下与亚历山大东征波斯",
+            "no": 4,
+            "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
             "actTitle": "上古列国",
-            "first": true,
+            "first": false,
             "actFirst": false
         },
         "winner": "attacker",
@@ -6788,6 +4010,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "chalkidike",
                 "after": "maqidun"
             },
+            "routeVia": [
+                {
+                    "name": "佩拉",
+                    "lat": 40.76,
+                    "lng": 22.5192,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -6800,204 +4033,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "卡尔基季基同盟",
             "enemyGeneralId": "chalkidike_lasiteniesi",
             "enemyTroops": 18000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0212",
-        "baton": "10",
-        "year": -345,
-        "season": 1,
-        "title": "阿尔迪亚伊战役",
-        "kind": "battle",
-        "place": {
-            "name": "伊利里亚南部阿尔迪亚伊山地",
-            "lat": 41.28,
-            "lng": 20.18
-        },
-        "leadGeneralId": "gen_philip_ii",
-        "strategic": [
-            "吞并卡尔基季基后，腓力二世迫雅典议和，南下平息神圣战争。公元前三四五年夏，他为固西疆统精锐越岭，深入阿尔迪亚伊讨伐，雅典震恐。"
-        ],
-        "tactical": [
-            "马其顿王腓力二世统步骑深入伊利里亚山地，遣轻装步兵攀岭清剿外围山寨，大掠原野后引军回师。伊利里亚王普莱乌拉图斯一世率部众自险隘追击，猛扑马其顿军后卫。腓力二世策马亲率王室伙伴骑兵返身格斗，混战中被伊利里亚战士刺裂右侧锁骨，近卫骑兵哈帕卢斯等拼死护主并反冲杀散追兵，迫使伊利里亚军败退。"
-        ],
-        "source": "狄奥多罗斯·历史丛书·第十六卷；狄迪姆斯·德摩斯梯尼演说集注",
-        "chapter": {
-            "no": 7,
-            "title": "腓力南下与亚历山大东征波斯",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "gen_philip_ii",
-            "battleId": "chron:evt_0212",
-            "battleName": "阿尔迪亚伊战役",
-            "battleYear": -345,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "伊利里亚南部阿尔迪亚伊山地",
-            "routeVia": [
-                {
-                    "name": "佩拉",
-                    "lat": 40.76,
-                    "lng": 22.5192
-                },
-                {
-                    "name": "佩利昂",
-                    "lat": 40.7306,
-                    "lng": 20.8625
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_aolinsuosi",
-            "targetLat": 41.28,
-            "targetLng": 20.18,
-            "myTroops": 15000,
-            "enemyFactionId": "yili",
-            "enemyFactionName": "伊利里亚",
-            "enemyGeneralId": "yili_pleuratus_i",
-            "enemyTroops": 15000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0216",
-        "baton": "10",
-        "year": -341,
-        "season": 1,
-        "title": "色雷斯战役",
-        "kind": "battle",
-        "place": {
-            "name": "色雷斯赫布鲁斯河谷至菲利波波利斯",
-            "lat": 42.14,
-            "lng": 24.74
-        },
-        "leadGeneralId": "gen_philip_ii",
-        "strategic": [
-            "腓力二世靖平伊庇鲁斯稳固西疆后，因雅典驻将在赫勒斯滂屡生事端并暗引色雷斯相助，遂移军锋东向。公元前三四一年夏，针对奥德里西亚王凯尔索布莱普特斯背约侵边，腓力二世亲统精锐步骑深入色雷斯腹地进讨。"
-        ],
-        "tactical": [
-            "奥德里西亚王凯尔索布莱普特斯率色雷斯轻盾兵与标枪骑兵依托赫布鲁斯河谷山林阻击。马其顿王腓力二世遣阿格里亚尼轻装投枪兵搜山清剿伏兵，自统萨里沙长矛方阵与伙伴骑兵展开连续野战，正面击穿色雷斯军阵并分兵包抄合围，接连攻拔沿岸色雷斯山寨，彻底击溃凯尔索布莱普特斯主力。"
-        ],
-        "source": "狄奥多罗斯·历史丛书·第十六卷；德摩斯梯尼·论克尔索内苏斯问题",
-        "chapter": {
-            "no": 7,
-            "title": "腓力南下与亚历山大东征波斯",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "gen_philip_ii",
-            "battleId": "chron:evt_0216",
-            "battleName": "色雷斯战役",
-            "battleYear": -341,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "色雷斯赫布鲁斯河谷至菲利波波利斯",
-            "chronicleCitiesAfter": [
-                {
-                    "cityId": "city_plovdiv",
-                    "after": "maqidun"
-                }
-            ],
-            "routeVia": [
-                {
-                    "name": "佩拉",
-                    "lat": 40.76,
-                    "lng": 22.5192
-                },
-                {
-                    "name": "安菲波利斯",
-                    "lat": 40.82,
-                    "lng": 23.85
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_dyrrachium",
-            "targetLat": 42.14,
-            "targetLng": 24.74,
-            "myTroops": 20000,
-            "enemyFactionId": "seleisi",
-            "enemyFactionName": "色雷斯",
-            "enemyGeneralId": "seleisi_kersobleptes",
-            "enemyTroops": 20000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0219",
-        "baton": "10",
-        "year": -339,
-        "season": 1,
-        "title": "多瑙河战役",
-        "kind": "battle",
-        "place": {
-            "name": "多瑙河下游南岸多布罗加草原",
-            "lat": 44.18,
-            "lng": 28.63
-        },
-        "leadGeneralId": "gen_philip_ii",
-        "strategic": [
-            "平定色雷斯后，腓力二世进围佩林苏斯与拜占庭，遭波斯总督与雅典福基翁舰队死保，遂解围。公元前三三九年夏，因斯基泰老王阿泰阿斯脱困后背弃立嗣之诺并拒偿军费，腓力二世挥师北入多瑙河南岸草原问罪。"
-        ],
-        "tactical": [
-            "斯基泰老王阿泰阿斯统游牧弓骑在多瑙河南岸草原分翼包抄迎战。马其顿王腓力二世将萨里沙长矛方阵收紧居中，外侧布设轻盾手与弓标兵驱散游骑，并将精锐骑兵置于步阵后方督阵，严令退缩者格杀勿论。待斯基泰弓骑冲击受阻，腓力二世亲率伙伴重骑直插敌军中枢，当场阵斩阿泰阿斯，斯基泰大军全线溃散。"
-        ],
-        "source": "查士丁·腓力史概要·第九卷；弗龙蒂努斯·谋略·第二卷",
-        "chapter": {
-            "no": 7,
-            "title": "腓力南下与亚历山大东征波斯",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "gen_philip_ii",
-            "battleId": "chron:evt_0219",
-            "battleName": "多瑙河战役",
-            "battleYear": -339,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "多瑙河下游南岸多布罗加草原",
-            "routeVia": [
-                {
-                    "name": "卡比莱",
-                    "lat": 42.55,
-                    "lng": 26.48
-                },
-                {
-                    "name": "瓦尔纳",
-                    "lat": 43.214,
-                    "lng": 27.915
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_plovdiv",
-            "targetLat": 44.18,
-            "targetLng": 28.63,
-            "myTroops": 20000,
-            "enemyFactionId": "sijitai",
-            "enemyFactionName": "斯基泰",
-            "enemyGeneralId": "sijitai_ateas",
-            "enemyTroops": 20000,
             "introLines": []
         }
     },
@@ -7023,8 +4058,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "狄奥多罗斯·历史丛书·第十六卷；普鲁塔克·亚历山大传；波利艾努斯·战略·第四卷",
         "chapter": {
-            "no": 7,
-            "title": "腓力南下与亚历山大东征波斯",
+            "no": 4,
+            "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -7049,7 +4084,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "安菲波利斯",
                     "lat": 40.82,
-                    "lng": 23.85
+                    "lng": 23.85,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_plovdiv",
+                                "name": "普罗夫迪夫",
+                                "lat": 42.14,
+                                "lng": 24.74
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "佩拉",
@@ -7064,7 +4110,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "佩利纳",
                     "lat": 39.57,
-                    "lng": 21.93
+                    "lng": 21.93,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_salonica",
+                                "name": "佩拉",
+                                "lat": 40.76,
+                                "lng": 22.5192
+                            },
+                            {
+                                "id": "city_dion",
+                                "name": "迪翁",
+                                "lat": 40.17,
+                                "lng": 22.49
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -7079,134 +4142,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "底比斯",
             "enemyGeneralId": "bfe2_theagenes",
             "enemyTroops": 30000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0221",
-        "baton": "10",
-        "year": -337,
-        "season": 1,
-        "title": "奥塔里亚泰战役",
-        "kind": "battle",
-        "place": {
-            "name": "伊利里亚东北部奥塔里亚泰山谷",
-            "lat": 42.15,
-            "lng": 20.75
-        },
-        "leadGeneralId": "gen_philip_ii",
-        "strategic": [
-            "喀罗尼亚战后，马其顿军进据卡德米亚卫城，优礼释还战俘，腓力二世于科林斯缔结泛希腊同盟，受推为讨波斯统帅后北返佩拉。公元前三三七年夏，为防东渡后北境诸部袭扰，他兴师征讨奥塔里亚泰王普莱乌里亚斯，亲率精锐步骑北出险隘，深入伊利里亚东北崇山逼战。"
-        ],
-        "tactical": [
-            "奥塔里亚泰王普莱乌里亚斯率伊利里亚武士埋伏于崇山峡谷，趁马其顿军行进之际持曲刃刀与标枪猛扑马其顿队列，直冲中军马其顿王腓力二世。近卫官帕萨尼亚斯跃出横身挡在腓力二世马前，以血肉之躯承受飞来密集标枪当场战死。马其顿近卫盾兵与伙伴骑兵趁势结阵反击，击退奥塔里亚泰伏军。"
-        ],
-        "source": "狄奥多罗斯·历史丛书·第十六卷",
-        "chapter": {
-            "no": 7,
-            "title": "腓力南下与亚历山大东征波斯",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "gen_philip_ii",
-            "battleId": "chron:evt_0221",
-            "battleName": "奥塔里亚泰战役",
-            "battleYear": -337,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "伊利里亚东北部奥塔里亚泰山谷",
-            "routeVia": [
-                {
-                    "name": "佩利纳",
-                    "lat": 39.57,
-                    "lng": 21.93
-                },
-                {
-                    "name": "佩拉",
-                    "lat": 40.76,
-                    "lng": 22.5192
-                },
-                {
-                    "name": "佩利昂",
-                    "lat": 40.7306,
-                    "lng": 20.8625
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_deerfei",
-            "targetLat": 42.15,
-            "targetLng": 20.75,
-            "myTroops": 15000,
-            "enemyFactionId": "yili",
-            "enemyFactionName": "伊利里亚",
-            "enemyGeneralId": "yili_pleurias",
-            "enemyTroops": 15000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0222",
-        "baton": "10",
-        "year": -336,
-        "season": 2,
-        "title": "马格尼西亚城郊战役",
-        "kind": "battle",
-        "place": {
-            "name": "吕底亚西境马格尼西亚城郊",
-            "lat": 38.613,
-            "lng": 27.426
-        },
-        "leadGeneralId": "gen_parmenion",
-        "strategic": [
-            "北境既靖，波斯恰陷弑君内乱。公元前三三六年秋，马其顿老帅帕曼纽渡海峡南下招抚诸城，不料腓力二世遇刺、亚历山大三世新立，波斯名将门农乘机聚兵迎击。"
-        ],
-        "tactical": [
-            "马其顿先遣军统帅帕曼纽与阿塔罗斯进逼马格尼西亚城外，波斯将领门农先将部队撤入高垒坚守不出，诱使马其顿军放松戒备并分兵就食。趁马其顿军各部脱离营垒、队列散开之际，门农骤然率希腊雇佣重步兵与波斯骑兵开门出击，猛冲马其顿分遣队，一举击退城外马其顿军，迫使帕曼纽收拢部队北撤。"
-        ],
-        "source": "狄奥多罗斯·历史丛书·第十七卷；波利艾努斯·战略·第五卷",
-        "chapter": {
-            "no": 7,
-            "title": "腓力南下与亚历山大东征波斯",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "gen_parmenion",
-            "battleId": "chron:evt_0222",
-            "battleName": "马格尼西亚城郊战役",
-            "battleYear": -336,
-            "battleType": "field",
-            "role": "defender",
-            "targetName": "吕底亚西境马格尼西亚城郊",
-            "routeVia": [
-                {
-                    "name": "佩尔加蒙",
-                    "lat": 39.12,
-                    "lng": 27.18
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_teluoyi",
-            "targetLat": 38.613,
-            "targetLng": 27.426,
-            "myTroops": 5000,
-            "enemyFactionId": "aqimeinide",
-            "enemyFactionName": "阿契美尼德",
-            "enemyGeneralId": "halikanasu_memnon",
-            "enemyTroops": 5000,
             "introLines": []
         }
     },
@@ -7231,8 +4166,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿里安·亚历山大远征记·第一卷；狄奥多罗斯·历史丛书·第十七卷；普鲁塔克·亚历山大传",
         "chapter": {
-            "no": 7,
-            "title": "腓力南下与亚历山大东征波斯",
+            "no": 4,
+            "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -7300,11 +4235,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿里安·亚历山大远征记·第一卷；普鲁塔克·亚历山大传；狄奥多罗斯·历史丛书·第十七卷",
         "chapter": {
-            "no": 7,
-            "title": "腓力南下与亚历山大东征波斯",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
-            "first": false,
+            "first": true,
             "actFirst": false
         },
         "winner": "attacker",
@@ -7333,7 +4268,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 23.85,
                     "leg": {
                         "mode": "land",
-                        "hops": []
+                        "hops": [
+                            {
+                                "id": "city_dion",
+                                "name": "迪翁",
+                                "lat": 40.17,
+                                "lng": 22.49
+                            },
+                            {
+                                "id": "city_salonica",
+                                "name": "佩拉",
+                                "lat": 40.76,
+                                "lng": 22.5192
+                            }
+                        ]
                     }
                 },
                 {
@@ -7347,7 +4295,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 }
             ],
             "routeFinalLeg": {
-                "mode": "sea",
+                "mode": "land",
                 "hops": []
             },
             "chronicleFrom": "city_thebes",
@@ -7382,8 +4330,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿里安·亚历山大远征记·第一卷；狄奥多罗斯·历史丛书·第十七卷",
         "chapter": {
-            "no": 7,
-            "title": "腓力南下与亚历山大东征波斯",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -7498,8 +4446,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿里安·亚历山大远征记·第二卷；库尔提乌斯·亚历山大史·第三卷；普鲁塔克·亚历山大传",
         "chapter": {
-            "no": 7,
-            "title": "腓力南下与亚历山大东征波斯",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -7631,8 +4579,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿里安·亚历山大远征记·第二卷；库尔提乌斯·亚历山大史·第四卷；狄奥多罗斯·历史丛书·第十七卷",
         "chapter": {
-            "no": 7,
-            "title": "腓力南下与亚历山大东征波斯",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -7702,8 +4650,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿里安·亚历山大远征记·第二卷；库尔提乌斯·亚历山大史·第四卷",
         "chapter": {
-            "no": 7,
-            "title": "腓力南下与亚历山大东征波斯",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -7728,7 +4676,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "阿卡",
                     "lat": 32.92139,
-                    "lng": 35.06889
+                    "lng": 35.06889,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -7768,8 +4720,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿里安·亚历山大远征记·第三卷；狄奥多罗斯·历史丛书·第十七卷；普鲁塔克·亚历山大传",
         "chapter": {
-            "no": 7,
-            "title": "腓力南下与亚历山大东征波斯",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -7873,8 +4825,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿里安·亚历山大远征记·第三卷；库尔提乌斯·亚历山大史·第五卷",
         "chapter": {
-            "no": 7,
-            "title": "腓力南下与亚历山大东征波斯",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -7937,8 +4889,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿里安·亚历山大远征记·第四卷；库尔提乌斯·亚历山大史·第七卷",
         "chapter": {
-            "no": 7,
-            "title": "腓力南下与亚历山大东征波斯",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -7960,7 +4912,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 52.34,
                     "leg": {
                         "mode": "land",
-                        "hops": []
+                        "hops": [
+                            {
+                                "id": "city_leiyi",
+                                "name": "雷伊",
+                                "lat": 35.6,
+                                "lng": 51.44
+                            }
+                        ]
                     }
                 },
                 {
@@ -7969,7 +4928,50 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 62.19,
                     "leg": {
                         "mode": "land",
-                        "hops": []
+                        "hops": [
+                            {
+                                "id": "city_semnan",
+                                "name": "塞姆南",
+                                "lat": 35.57,
+                                "lng": 53.39
+                            },
+                            {
+                                "id": "city_damugan",
+                                "name": "达姆甘",
+                                "lat": 36.17,
+                                "lng": 54.35
+                            },
+                            {
+                                "id": "city_bistam",
+                                "name": "比斯塔姆",
+                                "lat": 36.48,
+                                "lng": 55
+                            },
+                            {
+                                "id": "city_baihage",
+                                "name": "白哈格",
+                                "lat": 36.21,
+                                "lng": 57.68
+                            },
+                            {
+                                "id": "city_nishabuer",
+                                "name": "尼沙布尔",
+                                "lat": 36.2133,
+                                "lng": 58.7958
+                            },
+                            {
+                                "id": "city_tusi",
+                                "name": "图斯",
+                                "lat": 36.45,
+                                "lng": 59.57
+                            },
+                            {
+                                "id": "city_taibade",
+                                "name": "泰巴德",
+                                "lat": 34.7763,
+                                "lng": 60.7764
+                            }
+                        ]
                     }
                 },
                 {
@@ -7978,7 +4980,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 67.08252,
                     "leg": {
                         "mode": "land",
-                        "hops": []
+                        "hops": [
+                            {
+                                "id": "city_badghis",
+                                "name": "巴德吉斯",
+                                "lat": 35.15,
+                                "lng": 63.15
+                            },
+                            {
+                                "id": "city_malulude",
+                                "name": "马尔夫鲁德",
+                                "lat": 35.58,
+                                "lng": 63.32
+                            },
+                            {
+                                "id": "city_taliqan",
+                                "name": "塔里干",
+                                "lat": 35.85,
+                                "lng": 64.15
+                            },
+                            {
+                                "id": "city_fariyab",
+                                "name": "法里亚布",
+                                "lat": 35.92,
+                                "lng": 64.78
+                            },
+                            {
+                                "id": "city_xiwanjin",
+                                "name": "悉万斤",
+                                "lat": 36.66,
+                                "lng": 65.75
+                            }
+                        ]
                     }
                 },
                 {
@@ -7987,13 +5020,45 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 66.9714,
                     "leg": {
                         "mode": "land",
-                        "hops": []
+                        "hops": [
+                            {
+                                "id": "city_tamid",
+                                "name": "怛蜜",
+                                "lat": 37.22,
+                                "lng": 67.28
+                            },
+                            {
+                                "id": "city_suogediyanayan",
+                                "name": "索格狄亚那岩",
+                                "lat": 38.21,
+                                "lng": 67.02
+                            },
+                            {
+                                "id": "city_nuotaka",
+                                "name": "诺塔卡",
+                                "lat": 39.0578,
+                                "lng": 66.83
+                            }
+                        ]
                     }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_jizhake",
+                        "name": "吉扎克",
+                        "lat": 40.1167,
+                        "lng": 67.8333
+                    },
+                    {
+                        "id": "city_julushicheng",
+                        "name": "居鲁士城",
+                        "lat": 39.91,
+                        "lng": 69
+                    }
+                ]
             },
             "chronicleFrom": "city_bosibolisi",
             "targetLat": 40.248,
@@ -8027,8 +5092,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿里安·亚历山大远征记·第四卷；库尔提乌斯·亚历山大史·第八卷",
         "chapter": {
-            "no": 7,
-            "title": "腓力南下与亚历山大东征波斯",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8047,7 +5112,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "羯霜那",
                     "lat": 40.124284,
-                    "lng": 65.341187
+                    "lng": 65.341187,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -8086,11 +5155,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿里安·亚历山大远征记·第四卷；库尔提乌斯·亚历山大史·第七卷",
         "chapter": {
-            "no": 8,
-            "title": "印度远征、继业者混战与赵胡服骑射",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
-            "first": true,
+            "first": false,
             "actFirst": false
         },
         "weatherKind": "FREEZE",
@@ -8147,8 +5216,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿里安·亚历山大远征记·第五卷；普鲁塔克·亚历山大传；狄奥多罗斯·历史丛书·第十七卷",
         "chapter": {
-            "no": 8,
-            "title": "印度远征、继业者混战与赵胡服骑射",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8184,17 +5253,43 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "喀布尔",
                     "lat": 34.55,
-                    "lng": 69.2
+                    "lng": 69.2,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_huoguocheng",
+                                "name": "德拉普萨卡",
+                                "lat": 36.7286,
+                                "lng": 68.8681
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "白沙瓦",
                     "lat": 34.01,
-                    "lng": 71.52
+                    "lng": 71.52,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_dinggucheng",
+                                "name": "难揭",
+                                "lat": 34.43,
+                                "lng": 70.45
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "阿托克",
                     "lat": 33.7666,
-                    "lng": 72.3608
+                    "lng": 72.3608,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -8234,8 +5329,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿里安·亚历山大远征记·第六卷；库尔提乌斯·亚历山大史·第九卷；普鲁塔克·亚历山大传",
         "chapter": {
-            "no": 8,
-            "title": "印度远征、继业者混战与赵胡服骑射",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8260,7 +5355,30 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "图兰巴",
                     "lat": 30.53,
-                    "lng": 72.24
+                    "lng": 72.24,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_gujranwala",
+                                "name": "古杰兰瓦拉",
+                                "lat": 32.16,
+                                "lng": 74.19
+                            },
+                            {
+                                "id": "city_laheer",
+                                "name": "拉合尔",
+                                "lat": 31.55,
+                                "lng": 74.35
+                            },
+                            {
+                                "id": "city_sahiwal",
+                                "name": "萨希瓦尔",
+                                "lat": 30.67,
+                                "lng": 73.11
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -8303,8 +5421,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿里安·亚历山大远征记·第七卷；普鲁塔克·亚历山大传；狄奥多罗斯·历史丛书·第十七卷",
         "chapter": {
-            "no": 8,
-            "title": "印度远征、继业者混战与赵胡服骑射",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8444,184 +5562,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0238",
-        "baton": "12A",
-        "year": -323,
-        "season": 3,
-        "title": "拉米亚围城战",
-        "kind": "battle",
-        "place": {
-            "name": "色萨利南境拉米亚坚城",
-            "lat": 38.9,
-            "lng": 22.433
-        },
-        "leadGeneralId": "maqidun_antipater",
-        "strategic": [
-            "荡平科赛亚山地后，亚历山大三世回师巴比伦筹备南征，却于盛年染疾骤逝。古典远征时代就此谢幕，马其顿合成军制随继业者混战席卷环地中海，积怨已深的希腊诸邦率先举兵发难。",
-            "公元前三二三年冬，雅典与埃托利亚等邦趁帝位悬虚结成反马其顿同盟，公推宿将莱奥斯塞尼斯北上扼险。马其顿欧洲老帅安提帕特兵力寡弱南下受挫，遂退入色萨利南境坚城深沟高垒待援。"
-        ],
-        "tactical": [
-            "雅典统帅莱奥斯塞尼斯率希腊联军陈兵拉米亚城外挑战，安提帕特拒不出战，联军遂多次发起强攻，均被城头投石机与弓弩手击退。莱奥斯塞尼斯改筑深壕与围墙封锁拉米亚以断绝城内粮源。安提帕特趁联军掘壕之际率精兵出城突袭工地，混战中莱奥斯塞尼斯赶往督战时被城头飞石击中头部，抬回营中三日后伤重身亡。"
-        ],
-        "source": "狄奥多罗斯·历史丛书·第十八卷；普鲁塔克·福基翁传",
-        "chapter": {
-            "no": 8,
-            "title": "印度远征、继业者混战与赵胡服骑射",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "maqidun_antipater",
-            "battleId": "chron:evt_0238",
-            "battleName": "拉米亚围城战",
-            "battleYear": -323,
-            "battleType": "siege",
-            "role": "defender",
-            "targetName": "色萨利南境拉米亚坚城",
-            "targetCityId": "city_deerfei",
-            "chronicleCity": {
-                "cityId": "city_deerfei",
-                "before": "maqidun",
-                "after": "maqidun"
-            },
-            "chronicleFrom": "city_deerfei",
-            "targetLat": 38.9,
-            "targetLng": 22.433,
-            "myTroops": 13600,
-            "enemyFactionId": "xila",
-            "enemyFactionName": "雅典",
-            "enemyGeneralId": "xila_leosthenes",
-            "enemyTroops": 13600,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0239",
-        "baton": "12A",
-        "year": -322,
-        "season": 1,
-        "title": "克兰农会战",
-        "kind": "battle",
-        "place": {
-            "name": "色萨利中南部克兰农平原",
-            "lat": 39.57,
-            "lng": 21.93
-        },
-        "leadGeneralId": "maqidun_antipater",
-        "strategic": [
-            "拉米亚解围后老兵渡海。公元前三二二年夏，安提帕特合克拉特罗斯南进，希腊联军聚精骑列阵迎战。"
-        ],
-        "tactical": [
-            "希腊联军将领梅农统色萨利精骑居前列，安提菲卢斯统各邦步兵居后。安提帕特与克拉特罗斯先派马其顿骑兵迎战，遭色萨利骑兵击退，两位马其顿主帅当即催动中央萨里沙长矛方阵全线前压，猛烈冲杀希腊步兵。希腊步阵抵挡不住重装方阵推进，被迫边战边退往陡峭高地自保，梅农见步兵失利亦收拢色萨利骑兵退出战斗。"
-        ],
-        "source": "狄奥多罗斯·历史丛书·第十八卷；普鲁塔克·德摩斯梯尼传",
-        "chapter": {
-            "no": 8,
-            "title": "印度远征、继业者混战与赵胡服骑射",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "maqidun_antipater",
-            "battleId": "chron:evt_0239",
-            "battleName": "克兰农会战",
-            "battleYear": -322,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "色萨利中南部克兰农平原",
-            "routeVia": [
-                {
-                    "name": "佩利纳",
-                    "lat": 39.57,
-                    "lng": 21.93
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_deerfei",
-            "targetLat": 39.57,
-            "targetLng": 21.93,
-            "myTroops": 30000,
-            "enemyFactionId": "xila",
-            "enemyFactionName": "雅典",
-            "enemyGeneralId": "xila_antiphilus",
-            "enemyTroops": 28500,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0240",
-        "baton": "12B",
-        "year": -321,
-        "season": 0,
-        "title": "赫勒斯滂会战",
-        "kind": "battle",
-        "place": {
-            "name": "小亚细亚西北赫勒斯滂近海原野",
-            "lat": 39.958,
-            "lng": 26.239
-        },
-        "leadGeneralId": "maqidun_craterus",
-        "strategic": [
-            "克兰农战后诸镇联兵讨佩尔狄卡斯。公元前三二一年春，欧迈尼斯奉命镇守小亚细亚，于赫勒斯滂近海迎战东渡敌军。"
-        ],
-        "tactical": [
-            "欧迈尼斯隐瞒当面敌帅为克拉特罗斯，以免马其顿兵倒戈，特调法尔纳巴佐斯与菲尼克司统亚洲骑兵居左翼，自领精骑居右翼直取叛将涅奥普托勒摩斯。两翼骑兵越过中央步兵方阵率先猛冲，左翼亚洲铁骑冲垮敌军右翼，克拉特罗斯战马失蹄坠地身亡，右翼欧迈尼斯与涅奥普托勒摩斯单骑肉搏，拔剑将其刺杀，击溃敌军。"
-        ],
-        "source": "狄奥多罗斯·历史丛书·第十八卷；普鲁塔克·欧迈尼斯传；科尔内利乌斯·奈波斯·欧迈尼斯传",
-        "chapter": {
-            "no": 8,
-            "title": "印度远征、继业者混战与赵胡服骑射",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "maqidun_craterus",
-            "battleId": "chron:evt_0240",
-            "battleName": "赫勒斯滂会战",
-            "battleYear": -321,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "小亚细亚西北赫勒斯滂近海原野",
-            "routeVia": [
-                {
-                    "name": "安菲波利斯",
-                    "lat": 40.82,
-                    "lng": 23.85
-                },
-                {
-                    "name": "特洛伊",
-                    "lat": 39.9575,
-                    "lng": 26.2389
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
-            },
-            "chronicleFrom": "city_salonica",
-            "targetLat": 39.958,
-            "targetLng": 26.239,
-            "myTroops": 22000,
-            "enemyFactionId": "macedon_royal",
-            "enemyFactionName": "马其顿王军",
-            "enemyGeneralId": "bfe_cb_maqidun_1",
-            "enemyTroops": 25000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0242",
         "baton": "12B",
         "year": -320,
@@ -8642,8 +5582,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "狄奥多罗斯·历史丛书·第十八卷；阿利安·继业者史残篇",
         "chapter": {
-            "no": 8,
-            "title": "印度远征、继业者混战与赵胡服骑射",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8663,9 +5603,68 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "tuolemi",
                 "after": "tuolemi"
             },
+            "routeVia": [
+                {
+                    "name": "大马士革",
+                    "lat": 33.5131,
+                    "lng": 36.3094,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_antiejiya",
+                                "name": "安提俄基亚",
+                                "lat": 36.2,
+                                "lng": 36.16
+                            },
+                            {
+                                "id": "city_apamea",
+                                "name": "阿帕梅亚",
+                                "lat": 35.42,
+                                "lng": 36.4
+                            },
+                            {
+                                "id": "city_emesa",
+                                "name": "埃梅萨",
+                                "lat": 34.73,
+                                "lng": 36.71
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "加沙",
+                    "lat": 31.5017,
+                    "lng": 34.4668,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_ake",
+                                "name": "阿卡",
+                                "lat": 32.92139,
+                                "lng": 35.06889
+                            },
+                            {
+                                "id": "city_qaqun",
+                                "name": "卡昆",
+                                "lat": 32.36,
+                                "lng": 35
+                            }
+                        ]
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_al_arish",
+                        "name": "阿里什",
+                        "lat": 31.13,
+                        "lng": 33.8
+                    }
+                ]
             },
             "chronicleFrom": "city_yalishanda",
             "targetLat": 31.04,
@@ -8674,167 +5673,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionId": "maqidun",
             "enemyFactionName": "马其顿",
             "enemyGeneralId": "gen_perdiccas",
-            "enemyTroops": 20000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0243",
-        "baton": "12B",
-        "year": -319,
-        "season": 0,
-        "title": "奥尔基尼亚之战",
-        "kind": "battle",
-        "place": {
-            "name": "卡帕多细亚奥尔基尼亚",
-            "lat": 38.45,
-            "lng": 35.15
-        },
-        "leadGeneralId": "bfe_antigonus",
-        "strategic": [
-            "尼罗河营变后，诸将会盟特里帕拉迪苏斯重定分封，托勒密一世稳守埃及，讨伐欧迈尼斯的重任则落到亚洲统帅安提柯一世肩上。公元前三一九年春，安提柯挺进卡帕多细亚，于奥尔基尼亚迎敌并暗买通敌骑将。"
-        ],
-        "tactical": [
-            "欧迈尼斯将步骑展开于奥尔基尼亚平原，安提柯一世依傍山坡蓄意拉长阵线虚张声势。两军接战后，受安提柯一世暗中收买的欧迈尼斯骑兵将领阿波罗尼德斯，突然在激战中率所部骑兵临阵倒戈，导致欧迈尼斯骑兵翼侧瞬间崩塌，步兵方阵亦遭夹击溃散。欧迈尼斯疾率亲卫追斩叛将阿波罗尼德斯，随后收拢残部退入诺拉山寨。"
-        ],
-        "source": "西西里的狄奥多罗斯·历史丛书；普鲁塔克·欧迈尼斯传",
-        "chapter": {
-            "no": 8,
-            "title": "印度远征、继业者混战与赵胡服骑射",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "bfe_antigonus",
-            "battleId": "chron:evt_0243",
-            "battleName": "奥尔基尼亚之战",
-            "battleYear": -319,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "卡帕多细亚奥尔基尼亚",
-            "routeVia": [
-                {
-                    "name": "伊科尼乌姆",
-                    "lat": 37.8744,
-                    "lng": 32.4931
-                },
-                {
-                    "name": "凯撒利亚马扎卡",
-                    "lat": 38.72,
-                    "lng": 35.48
-                }
-            ],
-            "chronicleFrom": "city_kailaina",
-            "targetLat": 38.45,
-            "targetLng": 35.15,
-            "myTroops": 12000,
-            "enemyFactionId": "macedon_royal",
-            "enemyFactionName": "马其顿王军",
-            "enemyGeneralId": "bfe_cb_maqidun_1",
-            "enemyTroops": 12000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0246",
-        "baton": "12B",
-        "year": -317,
-        "season": 2,
-        "title": "帕莱塔西奈会战",
-        "kind": "battle",
-        "place": {
-            "name": "伊朗高原帕莱塔西奈",
-            "lat": 32.65,
-            "lng": 51.66
-        },
-        "leadGeneralId": "bfe_antigonus",
-        "strategic": [
-            "奥尔基尼亚战败后，安提柯一世筑长墙重围诺拉山城，趁隙分兵荡平皮西迪亚残党，独霸小亚细亚。未几老摄政安提帕特病逝，新摄政波利伯孔密诏欧迈尼斯统兵讨逆，借议和脱困的欧迈尼斯遂疾赴奇里乞亚收编银盾兵团。",
-            "欧迈尼斯奉王室遗命在腓尼基募集水师，不料安提柯一世于博斯普鲁斯海战大破王室舰队并疾驰东进。欧迈尼斯果断拔营东走两河，于底格里斯河东岸科普拉塔斯河半渡痛击安提柯追军，将战局推上伊朗高原。",
-            "独眼宿将安提柯一世久历腓力与亚历山大两代戎行，骁悍善断，欧迈尼斯则以异邦文臣之身凭智略统御骄兵。安提柯自美索不达米亚北上米底休整补充铁骑，随即便翻越群山挥师南压，与东方联军在崇山间展开机动博弈。",
-            "公元前三一七年秋，欧迈尼斯在苏萨与波西斯总督佩乌凯斯塔斯等上行省联军会师，麾下兼备百战银盾步兵、中亚铁骑与印度战象。安提柯一世自米底南下截断联军要道，两支东征旧部便于米底与波西斯交界的崇山深谷列阵。"
-        ],
-        "tactical": [
-            "两军隔石涧列阵，均以长矛方阵居中、战象护前、骑兵居两翼。安提柯一世命培松统左翼轻骑出击，欧迈尼斯急从左翼调精骑支援右翼击溃培松部，中央安提吉尼斯统率的银盾老兵更以萨里沙矛阵正面杀穿敌步兵方阵。危急时刻安提柯一世亲率右翼重骑乘敌左翼与中军脱节之隙斜插突击，重创欧迈尼斯左翼，两军入夜收兵。"
-        ],
-        "source": "西西里的狄奥多罗斯·历史丛书；普鲁塔克·欧迈尼斯传",
-        "chapter": {
-            "no": 8,
-            "title": "印度远征、继业者混战与赵胡服骑射",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "draw",
-        "battle": {
-            "generalId": "bfe_antigonus",
-            "battleId": "chron:evt_0246",
-            "battleName": "帕莱塔西奈会战",
-            "battleYear": -317,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "伊朗高原帕莱塔西奈",
-            "routeVia": [
-                {
-                    "name": "尼西比斯",
-                    "lat": 37.07,
-                    "lng": 41.22
-                },
-                {
-                    "name": "尼尼微",
-                    "lat": 36.36,
-                    "lng": 43.15
-                },
-                {
-                    "name": "苏萨",
-                    "lat": 32.1906,
-                    "lng": 48.2578,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_niniwei",
-                                "name": "尼尼微",
-                                "lat": 36.36,
-                                "lng": 43.15
-                            },
-                            {
-                                "id": "city_yashucheng",
-                                "name": "亚述城",
-                                "lat": 35.46,
-                                "lng": 43.26
-                            },
-                            {
-                                "id": "city_samaila",
-                                "name": "萨迈拉",
-                                "lat": 34.206,
-                                "lng": 43.88
-                            },
-                            {
-                                "id": "city_bageda",
-                                "name": "巴格达",
-                                "lat": 33.33,
-                                "lng": 44.37
-                            }
-                        ]
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_mazaka",
-            "targetLat": 32.65,
-            "targetLng": 51.66,
-            "myTroops": 20000,
-            "enemyFactionId": "macedon_royal",
-            "enemyFactionName": "马其顿王军",
-            "enemyGeneralId": "bfe_cb_maqidun_1",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -8853,15 +5691,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "bfe_antigonus",
         "strategic": [
-            "帕莱塔西奈战后分地越冬。公元前三一六年冬，安提柯一世穿盐漠奇袭受阻，欧迈尼斯聚军严阵迎击。"
+            "摄政佩尔狄卡斯殒命埃及后，亚历山大帝国彻底分裂，独眼安提柯与欧迈尼斯在亚洲连年死斗。公元前三一六年冬，安提柯穿波西斯盐漠突袭，与欧迈尼斯在伽比埃奈展开终局决战。"
         ],
         "tactical": [
             "伽比埃奈荒原遍布盐碱，战马与战象奔驰即扬起遮天烟尘。安提柯一世趁浓尘掩护暗遣米底与塔兰托骑兵绕过侧翼，奇袭夺占欧迈尼斯后方辎重营。左翼欧迈尼斯亲率精骑力战安提柯一世与德米特里一世父子，遭优势敌骑击退，中央银盾老兵虽正面杀穿安提柯步兵方阵，却因家眷财物尽失而哗变，将欧迈尼斯捆缚献予敌营。"
         ],
         "source": "西西里的狄奥多罗斯·历史丛书；普鲁塔克·欧迈尼斯传；波利艾努斯·战略",
         "chapter": {
-            "no": 8,
-            "title": "印度远征、继业者混战与赵胡服骑射",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8913,8 +5751,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "西西里的狄奥多罗斯·历史丛书；普鲁塔克·德米特里传；阿庇安·叙利亚战记",
         "chapter": {
-            "no": 8,
-            "title": "印度远征、继业者混战与赵胡服骑射",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -8933,12 +5771,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "推罗",
                     "lat": 33.2709,
-                    "lng": 35.1962
+                    "lng": 35.1962,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "阿卡",
                     "lat": 32.92139,
-                    "lng": 35.06889
+                    "lng": 35.06889,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -8977,8 +5823,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "巴比伦继业者编年史泥板；波利艾努斯·战略；普鲁塔克·德米特里传",
         "chapter": {
-            "no": 8,
-            "title": "印度远征、继业者混战与赵胡服骑射",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9029,8 +5875,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "西西里的狄奥多罗斯·历史丛书；普鲁塔克·德米特里传；波利艾努斯·战略",
         "chapter": {
-            "no": 8,
-            "title": "印度远征、继业者混战与赵胡服骑射",
+            "no": 5,
+            "title": "亚历山大东征与继业者分裂",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9077,66 +5923,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0260",
-        "baton": "13A",
-        "year": -305,
-        "season": 1,
-        "title": "罗得岛围城战",
-        "kind": "battle",
-        "place": {
-            "name": "爱琴海东南门户罗得港城",
-            "lat": 36.44,
-            "lng": 28.22
-        },
-        "leadGeneralId": "antigonid_demetrius",
-        "strategic": [
-            "海战后诸镇称王，安提柯受挫。公元前三〇五年夏，德米特里一世登岛筑垒，罗得军民凭坚壁死守。"
-        ],
-        "tactical": [
-            "德米特里一世水攻罗得防波堤受挫，遂转攻陆墙，督造九层高、外覆铁皮并配投石机与弩炮的巨型攻城塔赫勒波利斯，推近城墙轰塌主塔楼与墙段。罗得守军在内侧抢筑新月墙与深沟，乘夜发射燃烧弹与重箭击落攻城塔铁护板迫其后撤，继而在城内剧场附近合力围歼夜袭钻入缺口的安提柯军敢死队，挫败破城企图。"
-        ],
-        "source": "西西里的狄奥多罗斯·历史丛书；普鲁塔克·德米特里传；维特鲁威·建筑十书",
-        "chapter": {
-            "no": 8,
-            "title": "印度远征、继业者混战与赵胡服骑射",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "isNightBattle": true,
-        "winner": "defender",
-        "battle": {
-            "generalId": "antigonid_demetrius",
-            "battleId": "chron:evt_0260",
-            "battleName": "罗得岛围城战",
-            "battleYear": -305,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "爱琴海东南门户罗得港城",
-            "targetCityId": "city_rhodes",
-            "chronicleCity": {
-                "cityId": "city_rhodes",
-                "before": "rhodes",
-                "after": "rhodes"
-            },
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
-            },
-            "chronicleFrom": "city_halikanasu",
-            "targetLat": 36.44,
-            "targetLng": 28.22,
-            "myTroops": 7000,
-            "enemyFactionId": "rhodes",
-            "enemyFactionName": "罗得",
-            "enemyGeneralId": "rhodes_shouling",
-            "enemyTroops": 7000,
-            "isNightBattle": true,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0262",
         "baton": "14",
         "year": -305,
@@ -9150,22 +5936,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "lingqiu_zhaowuling",
         "strategic": [
-            "罗得岛久攻无果，德米特里一世议和西撤希腊，地中海继业者混战渐入尾声。万里之外的东方华夏正值战国七雄剧烈兼并，北疆强国赵国的新锐雄主赵雍，已磨利胡服铁骑准备打破三晋僵局。",
-            "秦国自商鞅变法后国力日盛，东出函谷连败三晋、南并巴蜀，齐国破燕威震海岱，楚国雄踞江淮。地处三晋北翼的赵国四面受敌，既邻强秦韩魏，北接林胡楼烦，腹心更深嵌着强悍的中山国。",
-            "赵主赵雍少年嗣位，历经五国攻秦受挫与齐破燕之变，痛感传统笨重战车与宽袍大袖步卒难以应对四方强敌。他力排宗室重臣赵文、赵造与公子成之非议，毅然断行胡服骑射变法，采纳游牧短衣紧袖与骑射战法，于代北及邯郸昼夜整训机动铁骑。",
-            "中山国盘踞太行山东麓，疆土横亘于赵都邯郸与北境代郡之间，将赵国南北领土一分为二，且屡引齐魏外援侵暴赵邑，实为赵国累世心腹大患。赵雍趁秦楚交恶、齐魏相持而无暇北顾之机，自赵都邯郸誓师北上，沿太行山东麓古道分路疾进，直扑控扼中山西疆门户的太行群山险塞。",
-            "公元前三〇五年秋，代北胡服新骑初成，赵主赵雍亲督大军正式开启经略中山之战。他命猛将牛翦统精锐车骑与胡服弓骑为前锋突袭敌境，遣大将赵袑率东方主力步骑协同并进，兵锋直指中山国西部太行险隘丹丘、华阳与鸱之塞，中山守军急凭崇山石垣与险峻关塞闭门拒守。"
+            "塞浦路斯海战后继业者诸王并立，地中海大局暂定。万里之外的东方华夏正值战国七雄剧烈兼并，赵武灵王赵雍力行胡服骑射，公元前三〇五年秋亲率新锐铁骑直指太行东麓中山丹丘。"
         ],
         "tactical": [
             "赵主赵雍亲率大军进逼中山西境，分兵两路夹击太行山东麓要塞：命牛翦统车骑、赵袑领右军、许钧领左军，与公子章所统中军会师曲阳。赵军胡服骑士与战车甲卒冒着关城矢石，一面以机动骑兵截断中山各塞之间的联络，一面督步卒架梯强攻石墙，接连攻取丹丘、华阳与鸱之塞，迫使中山守军放弃西山险要向内陆退守。"
         ],
         "source": "史记·赵世家；战国策·赵策；资治通鉴·周纪",
         "chapter": {
-            "no": 8,
-            "title": "印度远征、继业者混战与赵胡服骑射",
+            "no": 6,
+            "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
-            "first": false,
+            "first": true,
             "actFirst": false
         },
         "winner": "attacker",
@@ -9211,67 +5993,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0261",
-        "baton": "13B",
-        "year": -304,
-        "season": 0,
-        "title": "印度河阻击会战",
-        "kind": "battle",
-        "place": {
-            "name": "印度河上游犍陀罗东渡口",
-            "lat": 33.767,
-            "lng": 72.361
-        },
-        "leadGeneralId": "kongque_zhantuoluo",
-        "strategic": [
-            "东方赵国铁骑连拔丹丘、华阳与鸱之塞之际，地中海继业者正深陷称王混战。定鼎两河的塞琉古一世，已将目光与兵锋一并指向马其顿昔日开拓的极东旧境，孔雀开国君主旃陀罗笈多亦整军西顾。",
-            "旃陀罗笈多早年崛起于西北，借谋士考底利耶之策覆灭难陀政权，一统恒河与旁遮普平原，建都华氏城并肃清马其顿残余驻军。探知塞琉古一世连定米底、帕提亚与巴克特里亚，并翻越兴都库什山南下，他立集象兵步骑，自华氏城沿北印度大道经瓦拉纳西西进，驰赴印度河。",
-            "公元前三〇四年春，塞琉古一世统马其顿长矛方阵与中亚精骑进抵犍陀罗，准备强渡印度河规复昔日东疆。早已严阵以待的旃陀罗笈多亲督庞大战象军团、战车与北印度步骑主力抢抵东岸渡口，准备迎头阻截远来之师。"
-        ],
-        "tactical": [
-            "塞琉古一世强渡印度河东进，迎面遭遇旃陀罗笈多亲督的孔雀战象、战车与步骑。孔雀大军凭本土人马之盛与战象威势，于河东严密布阵，正面死死遏住军锋。塞琉古一世久攻难进，权衡西方战局后与旃陀罗笈多罢兵议和，割让兴都库什南麓诸省，引军西还。"
-        ],
-        "source": "斯特拉波·地理志；阿庇安·叙利亚战记；普鲁塔克·亚历山大传；查士丁·腓力史概要",
-        "chapter": {
-            "no": 9,
-            "title": "塞琉古东界、伊阙济西与长平之战",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": true,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "kongque_zhantuoluo",
-            "battleId": "chron:evt_0261",
-            "battleName": "印度河阻击会战",
-            "battleYear": -304,
-            "battleType": "field",
-            "role": "defender",
-            "targetName": "印度河上游犍陀罗东渡口",
-            "routeVia": [
-                {
-                    "name": "瓦拉纳西",
-                    "lat": 25.32,
-                    "lng": 83.01
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_huashicheng",
-            "targetLat": 33.767,
-            "targetLng": 72.361,
-            "myTroops": 20000,
-            "enemyFactionId": "sailiugu",
-            "enemyFactionName": "塞琉古帝国",
-            "enemyGeneralId": "gen_seleucus_i",
-            "enemyTroops": 20000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0266",
         "baton": "14",
         "year": -300,
@@ -9285,17 +6006,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "lingqiu_zhaowuling",
         "strategic": [
-            "印度河畔交锋后，塞琉古一世见孔雀帝国兵强象盛，遂与旃陀罗笈多缔结盟誓，割让犍陀罗与阿拉霍西亚等东境之地并结姻亲，换取大批精悍战象兼程西返小亚细亚，并于伊普苏斯联手盟军击毙安提柯一世，确立继业者分立格局。",
-            "南亚暂归平息，东方赵主赵雍自攻拔丹丘后连岁蚕食鄗邑、石邑与封龙等外围重镇，迫使中山国割地卑辞乞和。见腹心宿敌羽翼已折，赵雍暂缓东线战事，自邯郸北巡晋阳与代郡，沿边广储粮秣、精训胡服弓骑，筹划向塞外草原大举拓边。",
-            "公元前三〇〇年秋，赵主赵雍亲统久经战火淬炼的胡服骑射劲旅，自代北跨越句注塞向阴山南麓与河套东缘大举远征。盘踞塞外水草牧场的林胡王与楼烦王屡趁秋高马肥南掠边邑，见赵军深入草原腹地，急聚各帐控弦精骑于漠南旷野列阵迎击。"
+            "丹丘首战告捷后，赵武灵王乘胡服骑射之威挥师北上，经略阴山河套以绝林胡、楼烦边患。公元前三〇〇年秋，赵军铁骑直抵云中原野，与林胡诸部展开决战。"
         ],
         "tactical": [
             "赵主赵雍统率经胡服骑射改制整训的赵国精骑，自代北跨越山塞直趋阴山南麓与河套东缘。面对林胡与楼烦游牧骑兵的骑射冲击，赵军骑士身着短衣紧袖，跨马引强弓与胡骑展开对射与高速迂回包抄，正面击溃林胡与楼烦控弦主力，迫使林胡王献出良马归服、楼烦部众败走，赵军一举扫清阴山南麓至九原的草原牧场。"
         ],
         "source": "史记·赵世家；史记·匈奴列传；战国策·赵策",
         "chapter": {
-            "no": 9,
-            "title": "塞琉古东界、伊阙济西与长平之战",
+            "no": 6,
+            "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9319,7 +6038,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "大同",
                     "lat": 40.08,
-                    "lng": 113.3
+                    "lng": 113.3,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "盛乐",
@@ -9329,7 +6052,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_shengle",
+                        "name": "盛乐",
+                        "lat": 40.38,
+                        "lng": 111.82
+                    }
+                ]
             },
             "chronicleFrom": "city_daomaguan",
             "targetLat": 40.273,
@@ -9363,8 +6093,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·赵世家；史记·六国年表；战国策·中山策",
         "chapter": {
-            "no": 9,
-            "title": "塞琉古东界、伊阙济西与长平之战",
+            "no": 6,
+            "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9404,7 +6134,42 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "井陉关",
                     "lat": 38.02,
-                    "lng": 114
+                    "lng": 114,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_datong",
+                                "name": "大同",
+                                "lat": 40.08,
+                                "lng": 113.3
+                            },
+                            {
+                                "id": "city_zhangguojuncheng",
+                                "name": "彰国军城",
+                                "lat": 39.5761,
+                                "lng": 113.1894
+                            },
+                            {
+                                "id": "city_yanmenguan",
+                                "name": "雁门关",
+                                "lat": 39.19,
+                                "lng": 112.87
+                            },
+                            {
+                                "id": "city_xiurongchuan",
+                                "name": "秀容川",
+                                "lat": 38.42,
+                                "lng": 112.73
+                            },
+                            {
+                                "id": "city_taiyuan",
+                                "name": "晋阳",
+                                "lat": 37.87,
+                                "lng": 112.55
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -9423,71 +6188,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0272",
-        "baton": "15A",
-        "year": -294,
-        "season": 2,
-        "title": "新城攻韩之战",
-        "kind": "battle",
-        "place": {
-            "name": "伊水西岸韩国重镇新城",
-            "lat": 34.62,
-            "lng": 112.45
-        },
-        "leadGeneralId": "xin_baiqi",
-        "strategic": [
-            "赵主父沙丘遇难后，中原锋芒尽归秦国。公元前二九四年秋，魏冉举荐少壮猛将白起拜左庶长，率关中锐士东出函谷猛扑韩新城。"
-        ],
-        "tactical": [
-            "秦左庶长白起统关中步骑东出函谷，直扑伊水西岸的韩国重镇新城。韩军依托城垒据守，企图待韩魏主力集结解围。白起趁韩魏援军未至之机，指挥秦军步骑四面合围，以强弩攒射压制城头守卒，督甲士架设云梯与冲车昼夜猛攻，一举攻破新城城防，拔取这座拱卫伊阙南翼的军事重镇。"
-        ],
-        "source": "史记·秦本纪；史记·白起王翦列传；睡虎地秦简·编年纪",
-        "chapter": {
-            "no": 9,
-            "title": "塞琉古东界、伊阙济西与长平之战",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xin_baiqi",
-            "battleId": "chron:evt_0272",
-            "battleName": "新城攻韩之战",
-            "battleYear": -294,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "伊水西岸韩国重镇新城",
-            "targetCityId": "city_luoyang",
-            "chronicleCity": {
-                "cityId": "city_luoyang",
-                "before": "han",
-                "after": "zhou"
-            },
-            "routeVia": [
-                {
-                    "name": "函谷关",
-                    "lat": 34.615131,
-                    "lng": 110.915222
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_changan",
-            "targetLat": 34.62,
-            "targetLng": 112.45,
-            "myTroops": 18000,
-            "enemyFactionId": "han",
-            "enemyFactionName": "韩国",
-            "enemyGeneralId": "han_xincheng_shoujiang",
-            "enemyTroops": 18000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0273",
         "baton": "15A",
         "year": -293,
@@ -9501,15 +6201,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "xin_baiqi",
         "strategic": [
-            "新城失守惊动韩魏，两国释怨联兵。公元前二九三年春，韩暴鸢会魏公孙喜凭洛南山阙筑垒阻白起。"
+            "赵灭中山之际，关中秦国厉兵秣马东出函谷，魏冉举荐猛将白起统领锐士。公元前二九三年春，韩魏联军凭洛南伊阙险隘阻击秦军，白起挥师避实击虚展开合围。"
         ],
         "tactical": [
             "韩将暴鸢与魏将公孙喜率联军据守伊阙险隘，两军相持不战。秦左庶长白起察知韩魏两军互存观望、各自希望友军先同秦军交锋，遂在韩阵前广布旌旗设疑兵牵制暴鸢，自率精锐主力循山道潜行绕至联军后方，猛攻魏军侧背。魏军猝不及防全线溃败，韩军亦随之溃乱，白起纵骑乘胜追杀，全歼联军并生擒魏帅公孙喜。"
         ],
         "source": "史记·白起王翦列传；史记·穰侯列传；战国策·魏策；睡虎地秦简·编年纪",
         "chapter": {
-            "no": 9,
-            "title": "塞琉古东界、伊阙济西与长平之战",
+            "no": 6,
+            "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9560,8 +6260,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·秦本纪；史记·白起王翦列传；史记·魏世家",
         "chapter": {
-            "no": 9,
-            "title": "塞琉古东界、伊阙济西与长平之战",
+            "no": 6,
+            "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9618,8 +6318,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·乐毅列传；史记·田敬仲完世家；吕氏春秋·权勋；战国策·燕策",
         "chapter": {
-            "no": 9,
-            "title": "塞琉古东界、伊阙济西与长平之战",
+            "no": 6,
+            "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9648,7 +6348,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "临清",
                     "lat": 36.84,
-                    "lng": 115.7
+                    "lng": 115.7,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_jingzhou2",
+                                "name": "蓨城",
+                                "lat": 37.68,
+                                "lng": 116.27
+                            },
+                            {
+                                "id": "city_pingyuan",
+                                "name": "平原城",
+                                "lat": 37.16,
+                                "lng": 116.43
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -9687,8 +6404,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·白起王翦列传；史记·楚世家；战国策·秦策；睡虎地秦简·编年纪",
         "chapter": {
-            "no": 9,
-            "title": "塞琉古东界、伊阙济西与长平之战",
+            "no": 6,
+            "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9713,7 +6430,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "武关",
                     "lat": 33.6,
-                    "lng": 110.62
+                    "lng": 110.62,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_shangluo",
+                                "name": "商邑",
+                                "lat": 33.87,
+                                "lng": 109.94
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "宛城",
@@ -9723,12 +6451,42 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "襄阳",
                     "lat": 32.01,
-                    "lng": 112.12
+                    "lng": 112.12,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_nanyang",
+                                "name": "宛城",
+                                "lat": 32.955682,
+                                "lng": 112.516479
+                            },
+                            {
+                                "id": "city_xinye",
+                                "name": "新野",
+                                "lat": 32.52,
+                                "lng": 112.36
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_shicheng",
+                        "name": "郊郢",
+                        "lat": 31.16,
+                        "lng": 112.58
+                    },
+                    {
+                        "id": "city_dangyang",
+                        "name": "当阳",
+                        "lat": 30.82,
+                        "lng": 111.79
+                    }
+                ]
             },
             "chronicleFrom": "city_changan",
             "targetLat": 30.35,
@@ -9762,8 +6520,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·白起王翦列传；史记·穰侯列传；战国策·魏策；资治通鉴·周纪",
         "chapter": {
-            "no": 9,
-            "title": "塞琉古东界、伊阙济西与长平之战",
+            "no": 6,
+            "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9787,7 +6545,36 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "宛城",
                     "lat": 32.955682,
-                    "lng": 112.516479
+                    "lng": 112.516479,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_dangyang",
+                                "name": "当阳",
+                                "lat": 30.82,
+                                "lng": 111.79
+                            },
+                            {
+                                "id": "city_shicheng",
+                                "name": "郊郢",
+                                "lat": 31.16,
+                                "lng": 112.58
+                            },
+                            {
+                                "id": "city_xiangyang",
+                                "name": "襄阳",
+                                "lat": 32.01,
+                                "lng": 112.12
+                            },
+                            {
+                                "id": "city_xinye",
+                                "name": "新野",
+                                "lat": 32.52,
+                                "lng": 112.36
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "许昌",
@@ -9822,17 +6609,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 36.487,
             "lng": 113.381
         },
-        "leadGeneralId": "bfe3_7",
+        "leadGeneralId": "liguo_zhaoshe",
         "strategic": [
-            "华阳大捷后，秦军乘威东进。公元前二六九年秋，秦将胡阳越太行攻阏与，赵奢领兵西来驰援。"
+            "华阳大捷后秦军乘威东进，大将胡阳越太行山直扑赵国险塞阏与。公元前二六九年秋，赵名将赵奢力排众议请缨出战，自邯郸率轻骑疾驰西援阏与。"
         ],
         "tactical": [
             "胡阳围攻阏与之际，赵奢自邯郸出兵三十里筑垒久驻，善待秦军细作以示怯弱，旋即卷甲疾行两日一夜抵近阏与，抢先登占北山制高点。胡阳闻讯倾巢仰攻北山，赵奢居高临下挥主力俯冲掩杀，秦军仰攻受挫全线溃败，胡阳被迫解围西退。"
         ],
         "source": "史记·廉颇蔺相如列传；史记·赵世家；战国策·赵策",
         "chapter": {
-            "no": 9,
-            "title": "塞琉古东界、伊阙济西与长平之战",
+            "no": 6,
+            "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9840,24 +6627,53 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "winner": "defender",
         "battle": {
-            "generalId": "bfe3_7",
+            "generalId": "liguo_zhaoshe",
             "battleId": "chron:evt_0299",
             "battleName": "阏与之战",
             "battleYear": -269,
             "battleType": "field",
-            "role": "attacker",
+            "role": "defender",
             "targetName": "太行山腹地险塞阏与",
+            "routeVia": [
+                {
+                    "name": "函谷关",
+                    "lat": 34.615131,
+                    "lng": 110.915222,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "洛阳",
+                    "lat": 34.62,
+                    "lng": 112.45,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "天井关",
+                    "lat": 35.27,
+                    "lng": 112.93,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_changan",
+            "chronicleFrom": "city_handan",
             "targetLat": 36.487,
             "targetLng": 113.381,
             "myTroops": 20000,
-            "enemyFactionId": "zhao",
-            "enemyFactionName": "赵国",
-            "enemyGeneralId": "liguo_zhaoshe",
+            "enemyFactionId": "qin",
+            "enemyFactionName": "秦国",
+            "enemyGeneralId": "bfe3_7",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -9883,8 +6699,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·秦本纪；史记·白起王翦列传；史记·韩世家",
         "chapter": {
-            "no": 9,
-            "title": "塞琉古东界、伊阙济西与长平之战",
+            "no": 6,
+            "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9909,7 +6725,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "函谷关",
                     "lat": 34.615131,
-                    "lng": 110.915222
+                    "lng": 110.915222,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_weinan",
+                                "name": "渭南",
+                                "lat": 34.5,
+                                "lng": 109.51
+                            },
+                            {
+                                "id": "city_tongguan",
+                                "name": "潼关",
+                                "lat": 34.54,
+                                "lng": 110.29
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "洛阳",
@@ -9919,7 +6752,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "天井关",
                     "lat": 35.27,
-                    "lng": 112.93
+                    "lng": 112.93,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_mianchi",
+                                "name": "渑池",
+                                "lat": 34.76,
+                                "lng": 111.76
+                            },
+                            {
+                                "id": "city_luoyang",
+                                "name": "洛阳",
+                                "lat": 34.62,
+                                "lng": 112.45
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -9958,8 +6808,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·白起王翦列传；史记·廉颇蔺相如列传；战国策·赵策；资治通鉴·周纪",
         "chapter": {
-            "no": 9,
-            "title": "塞琉古东界、伊阙济西与长平之战",
+            "no": 6,
+            "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -9978,7 +6828,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "长子",
                     "lat": 36.148974,
-                    "lng": 113.008118
+                    "lng": 113.008118,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -9997,76 +6851,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0309",
-        "baton": "15A",
-        "year": -259,
-        "season": 2,
-        "title": "邯郸围城战",
-        "kind": "battle",
-        "place": {
-            "name": "赵都邯郸",
-            "lat": 36.61,
-            "lng": 114.49
-        },
-        "leadGeneralId": "qin_wangling",
-        "strategic": [
-            "长平大胜后，赵悔割城之约。公元前二五九年秋，秦王陵奉命东进围攻邯郸，廉颇据城迎战。"
-        ],
-        "tactical": [
-            "王陵进逼邯郸外郭，督秦卒架设攻城器械昼夜猛攻。平原君赵胜散尽家财招募敢死之士，会同廉颇调度守军，凭高垣深池死守，以强弩与滚石屡挫蚁附登城，并频遣死士出城焚毁攻城器具。王陵久攻数月不下，麾下五个校队折损惨重，被迫暂缓强攻待援。"
-        ],
-        "source": "史记·白起王翦列传；史记·赵世家；战国策·赵策",
-        "chapter": {
-            "no": 9,
-            "title": "塞琉古东界、伊阙济西与长平之战",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "qin_wangling",
-            "battleId": "chron:evt_0309",
-            "battleName": "邯郸围城战",
-            "battleYear": -259,
-            "battleType": "siege",
-            "role": "attacker",
-            "targetName": "赵都邯郸",
-            "targetCityId": "city_handan",
-            "chronicleCity": {
-                "cityId": "city_handan",
-                "before": "zhao",
-                "after": "zhao"
-            },
-            "routeVia": [
-                {
-                    "name": "函谷关",
-                    "lat": 34.615131,
-                    "lng": 110.915222
-                },
-                {
-                    "name": "朝歌",
-                    "lat": 35.6,
-                    "lng": 114.18
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_changan",
-            "targetLat": 36.61,
-            "targetLng": 114.49,
-            "myTroops": 20000,
-            "enemyFactionId": "zhao",
-            "enemyFactionName": "赵国",
-            "enemyGeneralId": "zhao_lianpo",
-            "enemyTroops": 20000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0311",
         "baton": "15A",
         "year": -257,
@@ -10080,15 +6864,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "shang_weiwuji",
         "strategic": [
-            "秦易王龁围邯郸并赐死白起。公元前二五七年冬，魏无忌窃符夺军星夜北救，合楚师驰援赵都。"
+            "长平惨败后秦军乘胜合围赵都邯郸，赵国危在旦夕。公元前二五七年冬，魏公子信陵君魏无忌窃符夺军星夜北救，合楚师直扑邯郸城下迎击秦军。"
         ],
         "tactical": [
             "魏公子无忌统精选魏军自外围猛扑秦将王龁的邯郸围城大营，楚春申君黄歇、景阳亦率楚军协同进击，城内平原君赵胜率赵军开门出城里应外合。秦军久围师老，遭魏、楚、赵三军内外夹击，营垒防线被魏军一举冲破。王龁率秦军主力解围西撤汾城，留在城外被魏赵联军合围的秦将郑安平走投无路，率所部向赵军投降。"
         ],
         "source": "史记·魏公子列传；史记·白起王翦列传；史记·春申君列传",
         "chapter": {
-            "no": 9,
-            "title": "塞琉古东界、伊阙济西与长平之战",
+            "no": 6,
+            "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -10157,8 +6941,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·周本纪；史记·秦本纪",
         "chapter": {
-            "no": 9,
-            "title": "塞琉古东界、伊阙济西与长平之战",
+            "no": 6,
+            "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -10183,12 +6967,36 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "函谷关",
                     "lat": 34.615131,
-                    "lng": 110.915222
+                    "lng": 110.915222,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_weinan",
+                                "name": "渭南",
+                                "lat": 34.5,
+                                "lng": 109.51
+                            },
+                            {
+                                "id": "city_tongguan",
+                                "name": "潼关",
+                                "lat": 34.54,
+                                "lng": 110.29
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_mianchi",
+                        "name": "渑池",
+                        "lat": 34.76,
+                        "lng": 111.76
+                    }
+                ]
             },
             "chronicleFrom": "city_changan",
             "targetLat": 34.62,
@@ -10222,8 +7030,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·秦本纪；史记·吕不韦列传",
         "chapter": {
-            "no": 9,
-            "title": "塞琉古东界、伊阙济西与长平之战",
+            "no": 6,
+            "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -10248,12 +7056,40 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "函谷关",
                     "lat": 34.615131,
-                    "lng": 110.915222
+                    "lng": 110.915222,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_weinan",
+                                "name": "渭南",
+                                "lat": 34.5,
+                                "lng": 109.51
+                            },
+                            {
+                                "id": "city_tongguan",
+                                "name": "潼关",
+                                "lat": 34.54,
+                                "lng": 110.29
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "洛阳",
                     "lat": 34.62,
-                    "lng": 112.45
+                    "lng": 112.45,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_mianchi",
+                                "name": "渑池",
+                                "lat": 34.76,
+                                "lng": 111.76
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -10292,8 +7128,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·秦本纪；史记·蒙恬列传；史记·六国年表",
         "chapter": {
-            "no": 9,
-            "title": "塞琉古东界、伊阙济西与长平之战",
+            "no": 6,
+            "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
             "actTitle": "上古列国",
             "first": false,
@@ -10318,17 +7154,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "天井关",
                     "lat": 35.27,
-                    "lng": 112.93
+                    "lng": 112.93,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "长子",
                     "lat": 36.148974,
-                    "lng": 113.008118
+                    "lng": 113.008118,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_tongdi",
+                        "name": "铜鞮",
+                        "lat": 36.7741,
+                        "lng": 112.6675
+                    }
+                ]
             },
             "chronicleFrom": "city_hulaoguan",
             "targetLat": 37.87,
@@ -10353,16 +7204,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 34.615,
             "lng": 110.915
         },
-        "leadGeneralId": "qin_mengao",
+        "leadGeneralId": "shang_weiwuji",
         "strategic": [
-            "秦定太原并连拔魏邑，嬴政嗣位攻势不减。公元前二四七年夏，信陵君合五国西进，蒙骜于河外迎击。"
+            "秦定太原并连拔魏邑，东出攻势不减。公元前二四七年夏，魏公子信陵君魏无忌复掌帅印，统魏、赵、韩、楚、燕五国联军西进河外，迎击秦将蒙骜。"
         ],
         "tactical": [
             "蒙骜于黄河以南河外原野列阵，迎战信陵君魏无忌统率的魏、赵、韩、楚、燕五国联军。魏无忌亲率魏军战车与精锐步骑猛冲正面，诸侯各军分自两翼包抄。蒙骜腹背受敌，阵线崩溃西逃，联军乘胜追至函谷关下围攻，秦军被迫闭关逾月不出。"
         ],
         "source": "史记·魏公子列传；史记·秦本纪；资治通鉴·周纪",
         "chapter": {
-            "no": 10,
+            "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
@@ -10371,24 +7222,51 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "winner": "attacker",
         "battle": {
-            "generalId": "qin_mengao",
+            "generalId": "shang_weiwuji",
             "battleId": "chron:evt_0321",
             "battleName": "河外之战",
             "battleYear": -247,
             "battleType": "field",
-            "role": "defender",
+            "role": "attacker",
             "targetName": "黄河以南陕华河外至函谷关",
+            "routeVia": [
+                {
+                    "name": "虎牢关",
+                    "lat": 34.81,
+                    "lng": 113.17,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "洛阳",
+                    "lat": 34.62,
+                    "lng": 112.45,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_mianchi",
+                        "name": "渑池",
+                        "lat": 34.76,
+                        "lng": 111.76
+                    }
+                ]
             },
-            "chronicleFrom": "city_changan",
+            "chronicleFrom": "city_bianliang",
             "targetLat": 34.615,
             "targetLng": 110.915,
             "myTroops": 20000,
-            "enemyFactionId": "wei",
-            "enemyFactionName": "魏国",
-            "enemyGeneralId": "shang_weiwuji",
+            "enemyFactionId": "qin",
+            "enemyFactionName": "秦国",
+            "enemyGeneralId": "qin_mengao",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -10414,7 +7292,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·廉颇蔺相如列传；资治通鉴·秦纪",
         "chapter": {
-            "no": 10,
+            "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
@@ -10466,7 +7344,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·秦始皇本纪；史记·楚世家；史记·春申君列传",
         "chapter": {
-            "no": 10,
+            "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
@@ -10522,7 +7400,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·秦始皇本纪；史记·赵世家",
         "chapter": {
-            "no": 10,
+            "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
@@ -10548,7 +7426,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "函谷关",
                     "lat": 34.615131,
-                    "lng": 110.915222
+                    "lng": 110.915222,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_weinan",
+                                "name": "渭南",
+                                "lat": 34.5,
+                                "lng": 109.51
+                            },
+                            {
+                                "id": "city_tongguan",
+                                "name": "潼关",
+                                "lat": 34.54,
+                                "lng": 110.29
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "洛阳",
@@ -10563,7 +7458,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_huojia",
+                        "name": "获嘉",
+                        "lat": 35.26,
+                        "lng": 113.66
+                    },
+                    {
+                        "id": "city_zhaoge",
+                        "name": "朝歌",
+                        "lat": 35.6,
+                        "lng": 114.18
+                    }
+                ]
             },
             "chronicleFrom": "city_changan",
             "targetLat": 36.1,
@@ -10597,7 +7505,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·秦始皇本纪；史记·赵世家；史记·廉颇蔺相如列传",
         "chapter": {
-            "no": 10,
+            "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
@@ -10640,16 +7548,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 38.13,
             "lng": 114.59
         },
-        "leadGeneralId": "qin_hengyi",
+        "leadGeneralId": "wuzhou_limu",
         "strategic": [
-            "平阳大捷重创赵军南线，秦将桓齮乘胜北上。公元前二三三年冬，桓齮北攻赤丽、宜安，赵王急调雁门名将李牧率边骑南下，李牧筑垒固守，两军于肥下对峙。"
+            "平阳大捷重创赵军南线，秦将桓齮乘胜北攻赤丽、宜安。公元前二三三年冬，赵王急调雁门名将李牧率边骑南下驰援，李牧深沟高垒设伏待机，与秦军于肥下对峙决战。"
         ],
         "tactical": [
             "桓齮北攻赤丽与宜安，见李牧深沟高垒不出，疑其怯战，仅留偏师守肥累大营，自率主力东攻肥下诱赵军出援。李牧弃救肥下，趁秦营空虚尽遣精骑奇袭肥累，尽夺辎重。桓齮急忙回师，反落入李牧两翼奇阵夹击，主力大败，仅以身免。"
         ],
         "source": "史记·廉颇蔺相如列传；战国策·赵策；资治通鉴·秦纪",
         "chapter": {
-            "no": 10,
+            "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
@@ -10658,32 +7566,53 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "winner": "attacker",
         "battle": {
-            "generalId": "qin_hengyi",
+            "generalId": "wuzhou_limu",
             "battleId": "chron:evt_0336",
             "battleName": "肥之战",
             "battleYear": -233,
             "battleType": "field",
-            "role": "defender",
+            "role": "attacker",
             "targetName": "太行东麓宜安与肥累",
             "routeVia": [
+                {
+                    "name": "大同",
+                    "lat": 40.08,
+                    "lng": 113.3,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "彰国军城",
+                    "lat": 39.5761,
+                    "lng": 113.1894,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
                 {
                     "name": "雁门关",
                     "lat": 39.19,
                     "lng": 112.87,
                     "leg": {
                         "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "晋阳",
+                    "lat": 37.87,
+                    "lng": 112.55,
+                    "leg": {
+                        "mode": "land",
                         "hops": [
                             {
-                                "id": "city_datong",
-                                "name": "大同",
-                                "lat": 40.08,
-                                "lng": 113.3
-                            },
-                            {
-                                "id": "city_zhangguojuncheng",
-                                "name": "彰国军城",
-                                "lat": 39.5761,
-                                "lng": 113.1894
+                                "id": "city_xiurongchuan",
+                                "name": "秀容川",
+                                "lat": 38.42,
+                                "lng": 112.73
                             }
                         ]
                     }
@@ -10694,20 +7623,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 114,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_xiurongchuan",
-                                "name": "秀容川",
-                                "lat": 38.42,
-                                "lng": 112.73
-                            },
-                            {
-                                "id": "city_taiyuan",
-                                "name": "晋阳",
-                                "lat": 37.87,
-                                "lng": 112.55
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -10715,66 +7631,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_zhaoge",
+            "chronicleFrom": "city_wuzhousai",
             "targetLat": 38.13,
             "targetLng": 114.59,
             "myTroops": 20000,
-            "enemyFactionId": "zhao",
-            "enemyFactionName": "赵国",
-            "enemyGeneralId": "wuzhou_limu",
-            "enemyTroops": 20000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0337",
-        "baton": "15B",
-        "year": -232,
-        "season": 0,
-        "title": "番吾之战",
-        "kind": "battle",
-        "place": {
-            "name": "河北灵寿西南番吾",
-            "lat": 38.13,
-            "lng": 114.59
-        },
-        "leadGeneralId": "wuzhou_limu",
-        "strategic": [
-            "肥下桓齮败走后李牧封武安君。公元前二三二年春，秦分两路再伐赵，李牧率主力北迎番吾。"
-        ],
-        "tactical": [
-            "秦军分两路伐赵，一军至邺，一军翻越太行井陉东出，进逼番吾。赵武安君李牧率步骑主力北上番吾迎敌，依托太行东麓山地险要扎立严整营阵，分遣机动骑兵袭扰秦军粮道，随后集中主力正面迎击秦北路军，一举击退番吾城下的秦军，迫使邺城南路秦军亦因侧翼受胁而撤兵，李牧旋即挥师南下拒退韩魏乘隙窥边之师。"
-        ],
-        "source": "史记·秦始皇本纪；史记·赵世家；史记·廉颇蔺相如列传",
-        "chapter": {
-            "no": 10,
-            "title": "信陵李牧抗秦与秦灭六国统一中原",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "wuzhou_limu",
-            "battleId": "chron:evt_0337",
-            "battleName": "番吾之战",
-            "battleYear": -232,
-            "battleType": "field",
-            "role": "defender",
-            "targetName": "河北灵寿西南番吾",
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_zhending",
-            "targetLat": 38.13,
-            "targetLng": 114.59,
-            "myTroops": 30000,
             "enemyFactionId": "qin",
             "enemyFactionName": "秦国",
             "enemyGeneralId": "qin_hengyi",
-            "enemyTroops": 30000,
+            "enemyTroops": 20000,
             "introLines": []
         }
     },
@@ -10792,14 +7656,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "qin_teng",
         "strategic": [
-            "番吾血战令赵军力竭，秦改行先弱后强之策。公元前二三〇年秋，秦内史腾趁赵灾疾进，合围新郑。"
+            "肥下失利后秦国暂缓正面强攻赵军，旋趁赵国大震旱灾之机改行先弱后强之策。公元前二三〇年秋，秦内史腾南渡黄河疾进，合围韩国都城新郑。"
         ],
         "tactical": [
             "秦内史腾奉秦王政之命自南阳发兵，南渡黄河疾驰突入韩境，直扑韩国国都新郑。韩军疆土早已被秦蚕食殆尽，仅余国都孤城，不及征集外援。内史腾督率秦军步骑四面合围新郑，架设云梯与冲车猛烈急攻。城内韩军无力抵御秦军强攻，新郑城防旋即告破，内史腾率兵入城生俘韩王安，尽收韩国余地。"
         ],
         "source": "史记·秦始皇本纪；史记·韩世家；睡虎地秦简·编年记",
         "chapter": {
-            "no": 10,
+            "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
@@ -10825,7 +7689,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "许昌",
                     "lat": 34.02,
-                    "lng": 113.85
+                    "lng": 113.85,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -10865,7 +7733,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·秦始皇本纪；史记·赵世家；史记·廉颇蔺相如列传",
         "chapter": {
-            "no": 10,
+            "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
@@ -10896,7 +7764,48 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "晋阳",
                     "lat": 37.87,
-                    "lng": 112.55
+                    "lng": 112.55,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_shayuan",
+                                "name": "长宁",
+                                "lat": 35.0032,
+                                "lng": 109.9319
+                            },
+                            {
+                                "id": "city_xiayangdu",
+                                "name": "龙门",
+                                "lat": 35.602,
+                                "lng": 110.452
+                            },
+                            {
+                                "id": "city_quwo",
+                                "name": "曲沃",
+                                "lat": 35.631,
+                                "lng": 111.474
+                            },
+                            {
+                                "id": "city_linfen",
+                                "name": "临汾",
+                                "lat": 36.088,
+                                "lng": 111.516724
+                            },
+                            {
+                                "id": "city_lingshiguan",
+                                "name": "灵石关",
+                                "lat": 36.844462,
+                                "lng": 111.796875
+                            },
+                            {
+                                "id": "city_daling",
+                                "name": "大陵",
+                                "lat": 37.42,
+                                "lng": 112.02
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "井陉关",
@@ -10910,7 +7819,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_fangzi",
+                        "name": "房子",
+                        "lat": 37.65,
+                        "lng": 114.43
+                    },
+                    {
+                        "id": "city_xingtai",
+                        "name": "邢台",
+                        "lat": 37.07,
+                        "lng": 114.5
+                    }
+                ]
             },
             "chronicleFrom": "city_changan",
             "targetLat": 36.61,
@@ -10944,7 +7866,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·秦始皇本纪；史记·燕召公世家；史记·刺客列传",
         "chapter": {
-            "no": 10,
+            "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
@@ -10980,7 +7902,30 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "中山",
                     "lat": 38.4708,
-                    "lng": 115.0626
+                    "lng": 115.0626,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_xingtai",
+                                "name": "邢台",
+                                "lat": 37.07,
+                                "lng": 114.5
+                            },
+                            {
+                                "id": "city_fangzi",
+                                "name": "房子",
+                                "lat": 37.65,
+                                "lng": 114.43
+                            },
+                            {
+                                "id": "city_zhending",
+                                "name": "真定",
+                                "lat": 38.130241,
+                                "lng": 114.590149
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "范阳",
@@ -10990,7 +7935,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_fanyang",
+                        "name": "范阳",
+                        "lat": 39.48,
+                        "lng": 115.98
+                    }
+                ]
             },
             "chronicleFrom": "city_handan",
             "targetLat": 39.9,
@@ -11024,7 +7976,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·秦始皇本纪；史记·魏世家",
         "chapter": {
-            "no": 10,
+            "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
@@ -11050,7 +8002,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "函谷关",
                     "lat": 34.615131,
-                    "lng": 110.915222
+                    "lng": 110.915222,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_weinan",
+                                "name": "渭南",
+                                "lat": 34.5,
+                                "lng": 109.51
+                            },
+                            {
+                                "id": "city_tongguan",
+                                "name": "潼关",
+                                "lat": 34.54,
+                                "lng": 110.29
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "洛阳",
@@ -11060,7 +8029,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "虎牢关",
                     "lat": 34.81,
-                    "lng": 113.17
+                    "lng": 113.17,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_mianchi",
+                                "name": "渑池",
+                                "lat": 34.76,
+                                "lng": 111.76
+                            },
+                            {
+                                "id": "city_luoyang",
+                                "name": "洛阳",
+                                "lat": 34.62,
+                                "lng": 112.45
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -11100,7 +8086,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·白起王翦列传；史记·蒙恬列传",
         "chapter": {
-            "no": 10,
+            "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
@@ -11120,7 +8106,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "武关",
                     "lat": 33.6,
-                    "lng": 110.62
+                    "lng": 110.62,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_shangluo",
+                                "name": "商邑",
+                                "lat": 33.87,
+                                "lng": 109.94
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "宛城",
@@ -11130,12 +8127,30 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "寝丘",
                     "lat": 33.25,
-                    "lng": 115.05
+                    "lng": 115.05,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_chenjun",
+                                "name": "新蔡",
+                                "lat": 32.75,
+                                "lng": 114.98
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_huaiyang",
+                        "name": "宛丘",
+                        "lat": 33.63,
+                        "lng": 114.7
+                    }
+                ]
             },
             "chronicleFrom": "city_changan",
             "targetLat": 33.88,
@@ -11170,7 +8185,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·秦始皇本纪；史记·白起王翦列传",
         "chapter": {
-            "no": 10,
+            "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
@@ -11196,7 +8211,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "武关",
                     "lat": 33.6,
-                    "lng": 110.62
+                    "lng": 110.62,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_shangluo",
+                                "name": "商邑",
+                                "lat": 33.87,
+                                "lng": 109.94
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "宛城",
@@ -11206,12 +8232,48 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "宛丘",
                     "lat": 33.63,
-                    "lng": 114.7
+                    "lng": 114.7,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_nanyang",
+                                "name": "宛城",
+                                "lat": 32.955682,
+                                "lng": 112.516479
+                            },
+                            {
+                                "id": "city_xuanhu",
+                                "name": "悬瓠",
+                                "lat": 33.01,
+                                "lng": 114.36
+                            },
+                            {
+                                "id": "city_yancheng2",
+                                "name": "郾城",
+                                "lat": 33.58,
+                                "lng": 114.03
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_qiaojun",
+                        "name": "谯县",
+                        "lat": 33.88,
+                        "lng": 115.77
+                    },
+                    {
+                        "id": "city_mengcheng",
+                        "name": "蒙城",
+                        "lat": 33.27,
+                        "lng": 116.56
+                    }
+                ]
             },
             "chronicleFrom": "city_changan",
             "targetLat": 33.65,
@@ -11245,7 +8307,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·秦始皇本纪；史记·楚世家；史记·蒙恬列传",
         "chapter": {
-            "no": 10,
+            "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
@@ -11271,7 +8333,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "蒙城",
                     "lat": 33.27,
-                    "lng": 116.56
+                    "lng": 116.56,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -11310,7 +8376,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·秦始皇本纪；史记·白起王翦列传；史记·燕召公世家",
         "chapter": {
-            "no": 10,
+            "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
@@ -11336,17 +8402,39 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "无终",
                     "lat": 39.95,
-                    "lng": 117.4
+                    "lng": 117.4,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "徒河",
                     "lat": 41.12,
-                    "lng": 121.14
+                    "lng": 121.14,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_ningyuan",
+                                "name": "宁远城",
+                                "lat": 40.618,
+                                "lng": 120.72
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_anshicheng",
+                        "name": "安市城",
+                        "lat": 40.8,
+                        "lng": 122.75
+                    }
+                ]
             },
             "chronicleFrom": "city_beijing",
             "targetLat": 41.27,
@@ -11381,7 +8469,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·秦始皇本纪；史记·田敬仲完世家",
         "chapter": {
-            "no": 10,
+            "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
             "actTitle": "上古列国",
@@ -11413,7 +8501,42 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "无终",
                     "lat": 39.95,
-                    "lng": 117.4
+                    "lng": 117.4,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_anshicheng",
+                                "name": "安市城",
+                                "lat": 40.8,
+                                "lng": 122.75
+                            },
+                            {
+                                "id": "city_tuhe",
+                                "name": "徒河",
+                                "lat": 41.12,
+                                "lng": 121.14
+                            },
+                            {
+                                "id": "city_ningyuan",
+                                "name": "宁远城",
+                                "lat": 40.618,
+                                "lng": 120.72
+                            },
+                            {
+                                "id": "city_shanhaiguan",
+                                "name": "山海关",
+                                "lat": 40,
+                                "lng": 119.8
+                            },
+                            {
+                                "id": "city_feiru",
+                                "name": "肥如",
+                                "lat": 39.89,
+                                "lng": 118.89
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "清池",
@@ -11423,7 +8546,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_juli",
+                        "name": "巨里",
+                        "lat": 36.73,
+                        "lng": 117.65
+                    }
+                ]
             },
             "chronicleFrom": "city_liaoyang",
             "targetLat": 36.88,
@@ -11457,7 +8587,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "淮南子·人间训；史记·平津侯主父列传",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -11499,7 +8629,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_guyanguan",
+                        "name": "古严关",
+                        "lat": 25.68,
+                        "lng": 110.62
+                    }
+                ]
             },
             "chronicleFrom": "city_ying",
             "targetLat": 25.27,
@@ -11535,7 +8672,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·蒙恬列传；史记·匈奴列传；史记·秦始皇本纪",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -11560,16 +8697,22 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": [
                             {
-                                "id": "city_tongwancheng",
-                                "name": "统万城",
-                                "lat": 38.024286,
-                                "lng": 109.14917
+                                "id": "city_xingqingfu2",
+                                "name": "兴庆府",
+                                "lat": 38.537412,
+                                "lng": 106.295471
                             },
                             {
-                                "id": "city_changze",
-                                "name": "长泽",
-                                "lat": 39.1,
-                                "lng": 107.98
+                                "id": "city_keyimen",
+                                "name": "克夷门",
+                                "lat": 39.289647,
+                                "lng": 106.776123
+                            },
+                            {
+                                "id": "city_linrong",
+                                "name": "临戎",
+                                "lat": 40.3,
+                                "lng": 107
                             }
                         ]
                     }
@@ -11577,7 +8720,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_toumancheng",
+                        "name": "头曼城",
+                        "lat": 41.302589,
+                        "lng": 108.50647
+                    }
+                ]
             },
             "chronicleFrom": "city_fushi",
             "targetLat": 41.195,
@@ -11612,7 +8762,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·秦始皇本纪；史记·南越列传",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -11688,7 +8838,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·陈涉世家；汉书·陈胜项籍传",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -11764,7 +8914,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·秦始皇本纪；史记·陈涉世家",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -11827,7 +8977,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·项羽本纪；史记·秦始皇本纪",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -11932,7 +9082,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·项羽本纪；史记·高祖本纪",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -12004,7 +9154,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·高祖本纪；史记·淮阴侯列传；史记·曹相国世家",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -12088,7 +9238,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·项羽本纪；史记·高祖本纪",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -12149,7 +9299,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·淮阴侯列传；史记·张耳陈馀列传",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -12177,9 +9327,36 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "after": "han_d"
                 }
             ],
+            "routeVia": [
+                {
+                    "name": "邯郸",
+                    "lat": 36.61,
+                    "lng": 114.49,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "邢台",
+                    "lat": 37.07,
+                    "lng": 114.5,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_fangzi",
+                        "name": "房子",
+                        "lat": 37.65,
+                        "lng": 114.43
+                    }
+                ]
             },
             "chronicleFrom": "city_eyu",
             "targetLat": 38.02,
@@ -12213,7 +9390,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·淮阴侯列传；史记·项羽本纪；史记·樊郦滕灌列传",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -12280,7 +9457,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_mulingguan",
+                        "name": "大岘关",
+                        "lat": 36.275259,
+                        "lng": 118.660583
+                    }
+                ]
             },
             "chronicleFrom": "city_jingxingguan",
             "targetLat": 36.42,
@@ -12314,7 +9498,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·项羽本纪；史记·高祖本纪",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -12372,7 +9556,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·项羽本纪；史记·高祖本纪；史记·淮阴侯列传",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -12408,7 +9592,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_xucheng",
+                        "name": "符离",
+                        "lat": 33.65,
+                        "lng": 116.97
+                    }
+                ]
             },
             "chronicleFrom": "city_linzi",
             "targetLat": 33.328,
@@ -12442,7 +9633,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·韩信卢绾列传；史记·匈奴列传；汉书·韩彭英卢吴传",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -12496,7 +9687,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·高祖本纪；史记·匈奴列传；史记·陈丞相世家",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -12561,7 +9752,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·高祖本纪；史记·韩信卢绾列传；汉书·高帝纪",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -12603,12 +9794,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "晋阳",
                     "lat": 37.87,
-                    "lng": 112.55
-                },
-                {
-                    "name": "井陉关",
-                    "lat": 38.02,
-                    "lng": 114,
+                    "lng": 112.55,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -12617,14 +9803,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "name": "秀容川",
                                 "lat": 38.42,
                                 "lng": 112.73
-                            },
-                            {
-                                "id": "city_taiyuan",
-                                "name": "晋阳",
-                                "lat": 37.87,
-                                "lng": 112.55
                             }
                         ]
+                    }
+                },
+                {
+                    "name": "井陉关",
+                    "lat": 38.02,
+                    "lng": 114,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
                     }
                 }
             ],
@@ -12664,7 +9853,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·高祖本纪；史记·韩信卢绾列传；史记·绛侯周勃世家",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -12685,9 +9874,27 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "han_d",
                 "after": "han_d"
             },
+            "routeVia": [
+                {
+                    "name": "房子",
+                    "lat": 37.65,
+                    "lng": 114.43,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_xingtai",
+                        "name": "邢台",
+                        "lat": 37.07,
+                        "lng": 114.5
+                    }
+                ]
             },
             "chronicleFrom": "city_zhending",
             "targetLat": 36.61,
@@ -12722,7 +9929,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·韩信卢绾列传；史记·高祖本纪；汉书·韩彭英卢吴传",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -12834,7 +10041,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·黥布列传；史记·高祖本纪；汉书·韩彭英卢吴传",
         "chapter": {
-            "no": 11,
+            "no": 8,
             "title": "秦末楚汉与白登之围",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -12926,7 +10133,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_yongcheng",
+                        "name": "永城",
+                        "lat": 33.93,
+                        "lng": 116.37
+                    }
+                ]
             },
             "chronicleFrom": "city_changan",
             "targetLat": 33.65,
@@ -12961,7 +10175,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·韩信卢绾列传；史记·樊郦滕灌列传；史记·绛侯周勃世家",
         "chapter": {
-            "no": 12,
+            "no": 9,
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -13145,7 +10359,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "李维·自建城以来·第三十六卷；阿庇安·罗马史·叙利亚战争；普鲁塔克·老加图传",
         "chapter": {
-            "no": 12,
+            "no": 9,
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -13223,7 +10437,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "李维·自建城以来·第三十七卷；阿庇安·罗马史·叙利亚战争",
         "chapter": {
-            "no": 12,
+            "no": 9,
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -13309,7 +10523,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "李维·自建城以来·第三十八卷；波利比乌斯·通史·第二十一卷",
         "chapter": {
-            "no": 12,
+            "no": 9,
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -13359,7 +10573,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_amorium",
+                        "name": "阿莫里乌姆",
+                        "lat": 39.02,
+                        "lng": 31.29
+                    }
+                ]
             },
             "chronicleFrom": "city_yifusuo",
             "targetLat": 39.65,
@@ -13394,7 +10615,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "李维·自建城以来·第三十八卷；阿庇安·罗马史·叙利亚战争",
         "chapter": {
-            "no": 12,
+            "no": 9,
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -13426,19 +10647,19 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lat": 40.332,
                     "lng": 26.6,
                     "leg": {
-                        "mode": "sea",
+                        "mode": "land",
                         "hops": [
                             {
-                                "id": "city_teluoyi",
-                                "name": "特洛伊",
-                                "lat": 39.9575,
-                                "lng": 26.2389
+                                "id": "city_colossae",
+                                "name": "科洛赛",
+                                "lat": 37.79,
+                                "lng": 29.26
                             },
                             {
-                                "id": "city_yanghe",
-                                "name": "羊河",
-                                "lat": 40.332,
-                                "lng": 26.6
+                                "id": "city_sifaerde",
+                                "name": "斯法尔德",
+                                "lat": 38.48,
+                                "lng": 28.03
                             }
                         ]
                     }
@@ -13481,7 +10702,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "李维·自建城以来·第四十卷；阿庇安·罗马史·伊比利亚战争",
         "chapter": {
-            "no": 12,
+            "no": 9,
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -13558,7 +10779,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "李维·自建城以来·第四十卷",
         "chapter": {
-            "no": 12,
+            "no": 9,
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -13635,7 +10856,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿庇安·罗马史·伊比利亚战争；李维·自建城以来·第四十卷",
         "chapter": {
-            "no": 12,
+            "no": 9,
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -13714,7 +10935,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "李维·自建城以来·第四十二卷；波利比乌斯·通史·第二十七卷",
         "chapter": {
-            "no": 12,
+            "no": 9,
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -13773,7 +10994,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "李维·自建城以来·第四十三卷",
         "chapter": {
-            "no": 12,
+            "no": 9,
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -13837,7 +11058,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "李维·自建城以来·第四十四卷；普鲁塔克·埃米利乌斯·保卢斯传；波利比乌斯·通史·第二十九卷",
         "chapter": {
-            "no": 12,
+            "no": 9,
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -13965,7 +11186,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿庇安·罗马史·伊比利亚战争",
         "chapter": {
-            "no": 12,
+            "no": 9,
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -14042,7 +11263,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿庇安·罗马史·伊比利亚战争；波利比乌斯·通史·第三十五卷",
         "chapter": {
-            "no": 12,
+            "no": 9,
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -14096,7 +11317,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿庇安·罗马史·伊比利亚战争；波利比乌斯·通史·第三十五卷",
         "chapter": {
-            "no": 12,
+            "no": 9,
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -14168,7 +11389,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿庇安·罗马史·布匿战争",
         "chapter": {
-            "no": 12,
+            "no": 9,
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -14233,7 +11454,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "查士丁·腓力史概要·第四十一卷；狄奥多罗斯·历史丛书·第三十三卷；贝希斯敦希腊铭文对照考",
         "chapter": {
-            "no": 12,
+            "no": 9,
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -14338,7 +11559,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿庇安·罗马史·伊比利亚战争；狄奥多罗斯·历史丛书·第三十三卷",
         "chapter": {
-            "no": 12,
+            "no": 9,
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -14380,12 +11601,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": [
                     {
-                        "id": "city_jiadisi",
-                        "name": "加的斯",
-                        "lat": 36.52,
-                        "lng": -6.28
-                    },
-                    {
                         "id": "bf_acam1_1",
                         "name": "bf_acam1_1",
                         "lat": 36.6389,
@@ -14425,7 +11640,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿庇安·罗马史·布匿战争；波利比乌斯·通史·第三十八卷",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -14449,6 +11664,22 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
+                    "name": "巴勒莫",
+                    "lat": 38.11,
+                    "lng": 13.36,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_palermo",
+                                "name": "巴勒莫",
+                                "lat": 38.11,
+                                "lng": 13.36
+                            }
+                        ]
+                    }
+                },
+                {
                     "name": "利利拜乌姆",
                     "lat": 37.8,
                     "lng": 12.43,
@@ -14467,7 +11698,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_jiataji",
+                        "name": "迦太基",
+                        "lat": 36.85,
+                        "lng": 10.32
+                    }
+                ]
             },
             "chronicleFrom": "city_xibo",
             "targetLat": 36.85,
@@ -14502,7 +11740,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "巴比伦楔形文字天文日志；查士丁·腓力史概要·第四十一卷；奥罗修斯·反异教徒历史",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -14550,7 +11788,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_bageda",
+                        "name": "巴格达",
+                        "lat": 33.33,
+                        "lng": 44.37
+                    }
+                ]
             },
             "chronicleFrom": "city_hamadan",
             "targetLat": 32.542,
@@ -14584,7 +11829,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "查士丁·腓力史概要·第三十六及四十一卷；马加比一书·第十四卷；巴比伦天文日志",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -14655,7 +11900,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·卫将军骠骑列传；史记·匈奴列传；汉书·武帝纪",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -14685,7 +11930,44 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_jining",
+                        "name": "集宁",
+                        "lat": 41.03,
+                        "lng": 113.1
+                    },
+                    {
+                        "id": "city_saihantala",
+                        "name": "赛汉塔拉",
+                        "lat": 42.7701,
+                        "lng": 112.6099
+                    },
+                    {
+                        "id": "city_saiyinsanda",
+                        "name": "赛音山达",
+                        "lat": 44.887,
+                        "lng": 110.1407
+                    },
+                    {
+                        "id": "city_woluduobali",
+                        "name": "卜古罕城",
+                        "lat": 47.8,
+                        "lng": 107.5
+                    },
+                    {
+                        "id": "city_kulun",
+                        "name": "库伦",
+                        "lat": 47.92,
+                        "lng": 106.84
+                    },
+                    {
+                        "id": "city_douweihunhe",
+                        "name": "都尉溷河",
+                        "lat": 47.859243,
+                        "lng": 103.96637
+                    }
+                ]
             },
             "chronicleFrom": "city_juyongguan",
             "targetLat": 47.699,
@@ -14720,7 +12002,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·卫将军骠骑列传；史记·匈奴列传；资治通鉴·汉纪十",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -14745,7 +12027,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_datong",
+                        "name": "大同",
+                        "lat": 40.08,
+                        "lng": 113.3
+                    }
+                ]
             },
             "chronicleFrom": "city_woluduocheng",
             "targetLat": 39.998,
@@ -14779,7 +12068,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·卫将军骠骑列传；史记·匈奴列传；汉书·卫青霍去病传",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -14849,7 +12138,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·匈奴列传；史记·大宛列传；汉书·匈奴传",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -14901,7 +12190,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_douweihunhe",
+                        "name": "都尉溷河",
+                        "lat": 47.859243,
+                        "lng": 103.96637
+                    }
+                ]
             },
             "chronicleFrom": "city_toumancheng",
             "targetLat": 47.137,
@@ -14935,7 +12231,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·卫将军骠骑列传；史记·匈奴列传；汉书·卫青霍去病传",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -14996,7 +12292,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·卫将军骠骑列传；史记·匈奴列传；汉书·卫青霍去病传",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -15057,7 +12353,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·卫将军骠骑列传；史记·匈奴列传；汉书·卫青霍去病传",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -15103,7 +12399,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_fanhe",
+                        "name": "番禾",
+                        "lat": 38.22,
+                        "lng": 101.95
+                    }
+                ]
             },
             "chronicleFrom": "city_lintao",
             "targetLat": 38.78,
@@ -15137,7 +12440,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·卫将军骠骑列传；史记·匈奴列传；汉书·武帝纪",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -15195,7 +12498,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·匈奴列传；史记·李将军列传；汉书·武帝纪",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -15250,7 +12553,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·卫将军骠骑列传；史记·匈奴列传；汉书·卫青霍去病传",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -15290,7 +12593,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_douweihunhe",
+                        "name": "都尉溷河",
+                        "lat": 47.859243,
+                        "lng": 103.96637
+                    }
+                ]
             },
             "chronicleFrom": "city_shengle",
             "targetLat": 47.699,
@@ -15326,7 +12636,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·卫将军骠骑列传；史记·匈奴列传；汉书·武帝纪",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -15346,7 +12656,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "宣化",
                     "lat": 40.609,
-                    "lng": 115.052
+                    "lng": 115.052,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "狼居胥山",
@@ -15395,7 +12709,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·南越列传；汉书·西南夷两粤朝鲜传；汉书·武帝纪",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -15475,7 +12789,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·东越列传；汉书·武帝纪；资治通鉴·汉纪十二",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -15528,7 +12842,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_fuzhou",
+                        "name": "冶城",
+                        "lat": 26.07,
+                        "lng": 119.3
+                    }
+                ]
             },
             "chronicleFrom": "city_kuaiji",
             "targetLat": 26.07,
@@ -15563,7 +12884,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·大宛列传；史记·卫将军骠骑列传；汉书·西域传",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -15650,7 +12971,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·朝鲜列传；汉书·西南夷两粤朝鲜传；汉书·武帝纪",
         "chapter": {
-            "no": 13,
+            "no": 10,
             "title": "迦太基之亡与汉武帝反击匈奴",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -15717,7 +13038,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·大宛列传；汉书·张骞李广利传；汉书·武帝纪",
         "chapter": {
-            "no": 14,
+            "no": 11,
             "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -15849,7 +13170,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_sunzhong",
+                        "name": "损中",
+                        "lat": 39.58,
+                        "lng": 75.39
+                    },
+                    {
+                        "id": "city_yierkeshentan",
+                        "name": "斯姆哈纳",
+                        "lat": 39.67,
+                        "lng": 73.9
+                    },
+                    {
+                        "id": "city_xiuxun",
+                        "name": "休循",
+                        "lat": 39.709286,
+                        "lng": 73.22937
+                    }
+                ]
             },
             "chronicleFrom": "city_dunhuang",
             "targetLat": 40.53,
@@ -15883,7 +13223,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·大宛列传；汉书·张骞李广利传；汉书·武帝纪",
         "chapter": {
-            "no": 14,
+            "no": 11,
             "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -15943,7 +13283,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·匈奴列传；汉书·赵充国辛庆忌传；汉书·武帝纪",
         "chapter": {
-            "no": 14,
+            "no": 11,
             "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -16048,7 +13388,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_liugu",
+                        "name": "柳谷",
+                        "lat": 42.92,
+                        "lng": 90.35
+                    },
+                    {
+                        "id": "city_chiting",
+                        "name": "赤亭关",
+                        "lat": 42.85,
+                        "lng": 91.5
+                    }
+                ]
             },
             "chronicleFrom": "city_guishancheng",
             "targetLat": 42.8,
@@ -16083,7 +13436,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·李将军列传；汉书·李广苏建传；资治通鉴·汉纪十三",
         "chapter": {
-            "no": 14,
+            "no": 11,
             "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -16147,7 +13500,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "史记·匈奴列传；汉书·武帝纪；汉书·匈奴传",
         "chapter": {
-            "no": 14,
+            "no": 11,
             "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -16249,7 +13602,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "汉书·武帝纪；汉书·匈奴传；汉书·张骞李广利传",
         "chapter": {
-            "no": 14,
+            "no": 11,
             "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -16314,7 +13667,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "汉书·匈奴传；汉书·傅常郑甘陈段传；汉书·西域传",
         "chapter": {
-            "no": 14,
+            "no": 11,
             "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -16355,7 +13708,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_wutucheng",
+                        "name": "迪化城",
+                        "lat": 43.735353,
+                        "lng": 87.574768
+                    },
+                    {
+                        "id": "city_chuyue",
+                        "name": "处月",
+                        "lat": 44.2,
+                        "lng": 87.95
+                    },
+                    {
+                        "id": "city_bieshibali",
+                        "name": "务涂城",
+                        "lat": 43.988866,
+                        "lng": 89.579773
+                    },
+                    {
+                        "id": "city_wusun_beisai",
+                        "name": "乌孙北塞",
+                        "lat": 46.0641,
+                        "lng": 90.1301
+                    },
+                    {
+                        "id": "city_buergenjuntai",
+                        "name": "布尔根",
+                        "lat": 46.09,
+                        "lng": 91.53
+                    }
+                ]
             },
             "chronicleFrom": "city_chigucheng",
             "targetLat": 46.8,
@@ -16389,7 +13773,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "汉书·西域传；汉书·傅常郑甘陈段传；资治通鉴·汉纪十七",
         "chapter": {
-            "no": 14,
+            "no": 11,
             "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -16429,7 +13813,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_weixu",
+                        "name": "危须",
+                        "lat": 42.26,
+                        "lng": 87.28
+                    }
+                ]
             },
             "chronicleFrom": "city_luntai",
             "targetLat": 42.79,
@@ -16464,7 +13855,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "汉书·冯奉世传；汉书·西域传",
         "chapter": {
-            "no": 14,
+            "no": 11,
             "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -16517,7 +13908,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_pishan",
+                        "name": "固玛",
+                        "lat": 37.570718,
+                        "lng": 78.250122
+                    },
+                    {
+                        "id": "city_xiye",
+                        "name": "叶城",
+                        "lat": 37.884,
+                        "lng": 77.43
+                    }
+                ]
             },
             "chronicleFrom": "city_ruoqiang",
             "targetLat": 38.41,
@@ -16552,7 +13956,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "汉书·赵充国辛庆忌传；资治通鉴·汉纪十八",
         "chapter": {
-            "no": 14,
+            "no": 11,
             "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -16663,7 +14067,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "普鲁塔克·克拉苏传；卡西乌斯·狄奥·罗马史·第四十卷",
         "chapter": {
-            "no": 14,
+            "no": 11,
             "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -16742,7 +14146,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "恺撒·内战记·第一卷；卡西乌斯·狄奥·罗马史·第四十一卷",
         "chapter": {
-            "no": 14,
+            "no": 11,
             "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -16807,7 +14211,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_girona",
+                        "name": "赫罗纳",
+                        "lat": 41.98,
+                        "lng": 2.82
+                    },
+                    {
+                        "id": "city_barcelona",
+                        "name": "巴塞罗那",
+                        "lat": 41.38,
+                        "lng": 2.17
+                    }
+                ]
             },
             "chronicleFrom": "city_genoa",
             "targetLat": 41.618,
@@ -16843,7 +14260,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "恺撒·内战记·第三卷；普鲁塔克·庞培传",
         "chapter": {
-            "no": 14,
+            "no": 11,
             "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -16999,7 +14416,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "恺撒·内战记·第三卷；普鲁塔克·恺撒传；阿庇安·内战史·第二卷",
         "chapter": {
-            "no": 14,
+            "no": 11,
             "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -17028,7 +14445,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "佩利纳",
                     "lat": 39.57,
-                    "lng": 21.93
+                    "lng": 21.93,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_peiliang",
+                                "name": "佩利昂",
+                                "lat": 40.7306,
+                                "lng": 20.8625
+                            }
+                        ]
+                    }
                 }
             ],
             "chronicleFrom": "city_dyrrachium",
@@ -17064,7 +14492,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "亚历山大里亚战记；卡西乌斯·狄奥·罗马史·第四十二卷",
         "chapter": {
-            "no": 14,
+            "no": 11,
             "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -17139,7 +14567,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_knossos",
+                        "name": "干地亚要塞",
+                        "lat": 35.33,
+                        "lng": 25.13
+                    },
+                    {
+                        "id": "city_yalishanda",
+                        "name": "亚历山大",
+                        "lat": 31.1975,
+                        "lng": 29.8925
+                    }
+                ]
             },
             "chronicleFrom": "city_pelina",
             "targetLat": 31.198,
@@ -17174,7 +14615,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "亚历山大里亚战记；普鲁塔克·恺撒传；苏维托尼乌斯·恺撒传",
         "chapter": {
-            "no": 14,
+            "no": 11,
             "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -17252,7 +14693,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_sivas",
+                        "name": "锡瓦斯",
+                        "lat": 39.75,
+                        "lng": 37.02
+                    }
+                ]
             },
             "chronicleFrom": "city_yalishanda",
             "targetLat": 40.65,
@@ -17289,7 +14737,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿非利加战记；普鲁塔克·恺撒传；阿庇安·内战史·第二卷",
         "chapter": {
-            "no": 14,
+            "no": 11,
             "title": "丝路开边、卡莱之战与恺撒内战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -17414,7 +14862,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "西班牙战记；普鲁塔克·恺撒传；阿庇安·内战史·第二卷",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -17466,7 +14914,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_cordoba",
+                        "name": "科尔多瓦",
+                        "lat": 37.88,
+                        "lng": -4.77
+                    }
+                ]
             },
             "chronicleFrom": "city_jiemu",
             "targetLat": 37.35,
@@ -17500,7 +14955,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡西乌斯·狄奥·罗马史·第四十五卷；阿庇安·内战史·第四卷",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -17557,7 +15012,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿庇安·内战史·第三卷；卡西乌斯·狄奥·罗马史·第四十六卷",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -17628,7 +15083,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿庇安·内战史·第四卷；普鲁塔克·布鲁图斯传；卡西乌斯·狄奥·罗马史",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -17738,7 +15193,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿庇安·内战史·第五卷；卡西乌斯·狄奥·罗马史·第四十八卷",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -17795,7 +15250,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡西乌斯·狄奥·罗马史·第四十八卷；普鲁塔克·安东尼传",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -17873,7 +15328,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡西乌斯·狄奥·罗马史·第四十八卷；普鲁塔克·安东尼传；弗罗鲁斯·罗马史纲",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -17938,7 +15393,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡西乌斯·狄奥·罗马史·第四十九卷；普鲁塔克·安东尼传；弗龙蒂努斯·谋略",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -18006,7 +15461,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "约瑟夫斯·犹太古史·第十四卷；卡西乌斯·狄奥·罗马史·第四十九卷",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -18034,13 +15489,19 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lat": 33.2709,
                     "lng": 35.1962,
                     "leg": {
-                        "mode": "land",
+                        "mode": "sea",
                         "hops": [
                             {
                                 "id": "city_beirut",
                                 "name": "贝鲁特",
                                 "lat": 33.89,
                                 "lng": 35.5
+                            },
+                            {
+                                "id": "city_tuile",
+                                "name": "推罗",
+                                "lat": 33.2709,
+                                "lng": 35.1962
                             }
                         ]
                     }
@@ -18088,7 +15549,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "普鲁塔克·安东尼传；卡西乌斯·狄奥·罗马史·第四十九卷",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -18142,7 +15603,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "汉书·傅常郑甘陈段传；资治通鉴·汉纪二十",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -18199,7 +15660,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_zhizhicheng",
+                        "name": "郅支城",
+                        "lat": 42.906205,
+                        "lng": 72.765198
+                    }
+                ]
             },
             "chronicleFrom": "city_luntai",
             "targetLat": 42.886,
@@ -18235,7 +15703,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "普鲁塔克·安东尼传；卡西乌斯·狄奥·罗马史·第五十卷",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -18328,7 +15796,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "普鲁塔克·安东尼传；卡西乌斯·狄奥·罗马史·第五十一卷",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -18409,7 +15877,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_awalisi",
+                        "name": "阿瓦里斯",
+                        "lat": 30.79,
+                        "lng": 31.83
+                    },
+                    {
+                        "id": "city_mansoura",
+                        "name": "曼苏拉",
+                        "lat": 31.04,
+                        "lng": 31.38
+                    }
+                ]
             },
             "chronicleFrom": "city_anbulajiya",
             "targetLat": 31.198,
@@ -18443,7 +15924,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡西乌斯·狄奥·罗马史·第五十一卷；李维·罗马史纲要·第一百三十四卷",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -18519,7 +16000,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿庇安·内战史·第四卷；提布卢斯·哀歌集·第一卷；苏维托尼乌斯·奥古斯都传",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -18599,7 +16080,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡西乌斯·狄奥·罗马史·第五十四卷；弗洛鲁斯·罗马史纲·第二卷",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -18689,7 +16170,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡西乌斯·狄奥·罗马史·第五十四卷；老普林尼·自然史·第三卷",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -18752,7 +16233,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡西乌斯·狄奥·罗马史·第五十四卷；苏维托尼乌斯·奥古斯都传",
         "chapter": {
-            "no": 15,
+            "no": 12,
             "title": "后三头争雄、阿克提乌姆与日耳曼初战",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -18818,7 +16299,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡西乌斯·狄奥·罗马史·第五十四卷；斯特拉波·地理志·第四卷",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -18903,7 +16384,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡西乌斯·狄奥·罗马史·第五十四卷；维莱乌斯·帕特尔库鲁斯·罗马史·第二卷",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -18919,6 +16400,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "萨瓦河与德拉瓦河间平原",
+            "routeVia": [
+                {
+                    "name": "格拉代茨",
+                    "lat": 45.81,
+                    "lng": 15.97,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_gradeci",
             "targetLat": 45.485,
             "targetLng": 16.373,
@@ -18952,7 +16444,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡西乌斯·狄奥·罗马史·第五十四卷；塔西佗·日耳曼尼亚志",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -18968,6 +16460,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "莱茵河口与埃姆斯河湾",
+            "routeVia": [
+                {
+                    "name": "阿姆斯特丹",
+                    "lat": 52.3676,
+                    "lng": 4.9041,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "bf_aimusi_hewan",
+                    "lat": 53.367,
+                    "lng": 7.206,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_vetera",
             "targetLat": 53.52,
             "targetLng": 6.85,
@@ -19024,7 +16536,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡西乌斯·狄奥·罗马史·第五十四卷；老普林尼·自然史·第十一卷",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -19105,7 +16617,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡西乌斯·狄奥·罗马史·第五十五卷；斯特拉波·地理志·第七卷",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -19180,7 +16692,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "维莱乌斯·帕特尔库鲁斯·罗马史·第二卷",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -19248,7 +16760,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡西乌斯·狄奥·罗马史·第五十五卷；维莱乌斯·帕特尔库鲁斯·罗马史·第二卷",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -19302,7 +16814,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡西乌斯·狄奥·罗马史·第五十五卷；维莱乌斯·帕特尔库鲁斯·罗马史·第二卷",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -19366,7 +16878,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡西乌斯·狄奥·罗马史·第五十六卷；苏维托尼乌斯·提比略传",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -19395,14 +16907,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 16.48,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_ragusa",
-                                "name": "拉古萨",
-                                "lat": 42.65,
-                                "lng": 18.09
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -19438,7 +16943,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "维莱乌斯·帕特尔库鲁斯·罗马史·第二卷；卡西乌斯·狄奥·罗马史·第五十六卷；塔西佗·编年史·第一卷",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -19512,7 +17017,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "塔西佗·编年史·第二卷",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -19528,6 +17033,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "威悉河东岸伊迪斯塔维索平原",
+            "routeVia": [
+                {
+                    "name": "bf_hazehe",
+                    "lat": 52.279,
+                    "lng": 8.047,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "bf_aerbaluo",
+                                "name": "bf_aerbaluo",
+                                "lat": 51.621,
+                                "lng": 7.632
+                            }
+                        ]
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -19569,7 +17092,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·刘玄刘盆子列传；汉书·王莽传",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -19626,7 +17149,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·刘玄刘盆子列传；汉书·王莽传",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -19694,7 +17217,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "汉书·王莽传；后汉书·刘玄刘盆子列传",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -19771,7 +17294,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·光武帝纪；汉书·王莽传",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -19793,16 +17316,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "gengshi",
                 "after": "gengshi"
             },
+            "routeVia": [
+                {
+                    "name": "广成关",
+                    "lat": 34.139089,
+                    "lng": 112.887268,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_guangchengguan",
-                        "name": "广成关",
-                        "lat": 34.139089,
-                        "lng": 112.887268
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_yancheng2",
             "targetLat": 33.22,
@@ -19837,7 +17364,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·光武帝纪；后汉书·王昌传",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -19929,7 +17456,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·光武帝纪；资治通鉴·汉纪三十一",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -19981,7 +17508,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·光武帝纪；后汉书·岑彭列传",
         "chapter": {
-            "no": 16,
+            "no": 13,
             "title": "条顿堡森林与新莽崩溃、光武起兵",
             "act": 2,
             "actTitle": "古典帝国对撞",
@@ -20021,7 +17548,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_hulaoguan",
+                        "name": "虎牢关",
+                        "lat": 34.81,
+                        "lng": 113.17
+                    }
+                ]
             },
             "chronicleFrom": "city_daming",
             "targetLat": 34.62,
@@ -20055,7 +17589,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·刘永传；后汉书·盖延传",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -20147,7 +17681,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·邓禹列传；后汉书·冯异列传",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -20210,7 +17744,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·冯异列传；后汉书·刘盆子传",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -20269,7 +17803,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·彭宠传；后汉书·祭遵传",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -20395,7 +17929,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·耿弇列传；后汉书·张步传",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -20506,7 +18040,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·冯异列传；后汉书·隗嚣传",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -20575,7 +18109,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·来歙列传；后汉书·隗嚣传",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -20656,7 +18190,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·来歙列传；后汉书·隗嚣传",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -20743,7 +18277,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·岑彭列传；后汉书·公孙述列传",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -20802,7 +18336,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·吴汉列传；后汉书·公孙述列传",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -20905,7 +18439,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·马援列传；后汉书·西羌传",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -20997,7 +18531,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·张堪列传；后汉书·光武帝纪",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -21013,6 +18547,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "代郡高柳城北原野",
+            "routeVia": [
+                {
+                    "name": "大同",
+                    "lat": 40.08,
+                    "lng": 113.3,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_datong",
             "targetLat": 40.363,
             "targetLng": 113.75,
@@ -21046,7 +18591,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·马援列传；后汉书·南蛮西南夷列传",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -21124,7 +18669,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·马援列传；后汉书·乌桓鲜卑列传",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -21207,7 +18752,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·南蛮西南夷列传；资治通鉴·汉纪三十七",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -21270,7 +18815,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·马援列传；后汉书·马成列传",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -21325,7 +18870,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·南匈奴列传；资治通鉴·汉纪三十七",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -21413,7 +18958,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·马援列传；后汉书·宗均列传",
         "chapter": {
-            "no": 17,
+            "no": 14,
             "title": "光武统一与马援南征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -21511,7 +19056,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_cili",
+                        "name": "慈利",
+                        "lat": 29.43,
+                        "lng": 111.12
+                    }
+                ]
             },
             "chronicleFrom": "city_luoyang",
             "targetLat": 29.117,
@@ -21550,7 +19102,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "塔西佗·编年史·第十三卷",
         "chapter": {
-            "no": 18,
+            "no": 15,
             "title": "班超通西域与北匈奴西遁",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -21619,7 +19171,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "塔西佗·编年史·第十四卷；弗朗提努斯·谋略",
         "chapter": {
-            "no": 18,
+            "no": 15,
             "title": "班超通西域与北匈奴西遁",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -21688,7 +19240,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "塔西佗·编年史·第十五卷；狄奥·卡西乌斯·罗马史·第六十二卷",
         "chapter": {
-            "no": 18,
+            "no": 15,
             "title": "班超通西域与北匈奴西遁",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -21745,7 +19297,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·窦融列传；资治通鉴·汉纪三十八",
         "chapter": {
-            "no": 18,
+            "no": 15,
             "title": "班超通西域与北匈奴西遁",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -21766,6 +19318,46 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "xiongnu",
                 "after": "han_d"
             },
+            "routeVia": [
+                {
+                    "name": "晋昌",
+                    "lat": 40.5346,
+                    "lng": 95.820007,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_chijin",
+                                "name": "赤金堡",
+                                "lat": 40.000221,
+                                "lng": 97.437744
+                            },
+                            {
+                                "id": "city_changle_hexi",
+                                "name": "常乐",
+                                "lat": 40.25,
+                                "lng": 96.35
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "哈密卫",
+                    "lat": 42.8,
+                    "lng": 93.5,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_xingxingxia",
+                                "name": "五峰燧",
+                                "lat": 41.611382,
+                                "lng": 95.267944
+                            }
+                        ]
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -21803,7 +19395,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·班超列传；资治通鉴·汉纪三十八",
         "chapter": {
-            "no": 18,
+            "no": 15,
             "title": "班超通西域与北匈奴西遁",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -21834,7 +19426,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 91.2,
                     "leg": {
                         "mode": "land",
-                        "hops": []
+                        "hops": [
+                            {
+                                "id": "city_yumenguan",
+                                "name": "玉门关",
+                                "lat": 40.35,
+                                "lng": 93.86
+                            },
+                            {
+                                "id": "city_sanlongsha",
+                                "name": "三陇沙",
+                                "lat": 40.4,
+                                "lng": 92.5
+                            }
+                        ]
                     }
                 }
             ],
@@ -21878,7 +19483,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·班超列传；后汉书·西域传",
         "chapter": {
-            "no": 18,
+            "no": 15,
             "title": "班超通西域与北匈奴西遁",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -21913,7 +19518,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_yumi",
+                        "name": "阿赫雅尔",
+                        "lat": 36.85,
+                        "lng": 81.65
+                    }
+                ]
             },
             "chronicleFrom": "city_loulan",
             "targetLat": 37.1,
@@ -21947,7 +19559,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·耿弇列传附耿恭传；资治通鉴·汉纪三十九",
         "chapter": {
-            "no": 18,
+            "no": 15,
             "title": "班超通西域与北匈奴西遁",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -22002,7 +19614,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·耿弇列传；资治通鉴·汉纪三十九",
         "chapter": {
-            "no": 18,
+            "no": 15,
             "title": "班超通西域与北匈奴西遁",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -22086,7 +19698,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·班超列传；资治通鉴·汉纪三十九",
         "chapter": {
-            "no": 18,
+            "no": 15,
             "title": "班超通西域与北匈奴西遁",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -22117,7 +19729,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_weitoucheng",
+                        "name": "阿合奇",
+                        "lat": 40.3,
+                        "lng": 79.05
+                    },
+                    {
+                        "id": "city_bohuancheng",
+                        "name": "拨换城",
+                        "lat": 41.17,
+                        "lng": 80.25
+                    }
+                ]
             },
             "chronicleFrom": "city_shule",
             "targetLat": 40.54,
@@ -22151,7 +19776,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·班超列传；资治通鉴·汉纪四十",
         "chapter": {
-            "no": 18,
+            "no": 15,
             "title": "班超通西域与北匈奴西遁",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -22182,7 +19807,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_paixiucheng",
+                        "name": "涓笃",
+                        "lat": 39.48,
+                        "lng": 76.72
+                    }
+                ]
             },
             "chronicleFrom": "city_kungang",
             "targetLat": 39.485,
@@ -22216,7 +19848,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·班超列传；资治通鉴·汉纪四十",
         "chapter": {
-            "no": 18,
+            "no": 15,
             "title": "班超通西域与北匈奴西遁",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -22274,7 +19906,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·班超列传；资治通鉴·汉纪四十",
         "chapter": {
-            "no": 18,
+            "no": 15,
             "title": "班超通西域与北匈奴西遁",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -22357,7 +19989,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·窦融列传附窦宪传；班固·封燕然山铭",
         "chapter": {
-            "no": 18,
+            "no": 15,
             "title": "班超通西域与北匈奴西遁",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -22386,7 +20018,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_hanhai",
+                        "name": "瀚海",
+                        "lat": 44.144832,
+                        "lng": 103.697205
+                    }
+                ]
             },
             "chronicleFrom": "city_guanglu",
             "targetLat": 44.974,
@@ -22422,7 +20061,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·孝和孝殇帝纪；后汉书·窦融列传",
         "chapter": {
-            "no": 18,
+            "no": 15,
             "title": "班超通西域与北匈奴西遁",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -22494,7 +20133,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_jinshan",
+                        "name": "额尔齐斯",
+                        "lat": 46.939014,
+                        "lng": 89.598999
+                    }
+                ]
             },
             "chronicleFrom": "city_juyansai",
             "targetLat": 47.64,
@@ -22529,7 +20175,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·孝和孝殇帝纪；后汉书·南匈奴列传",
         "chapter": {
-            "no": 18,
+            "no": 15,
             "title": "班超通西域与北匈奴西遁",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -22589,7 +20235,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·南匈奴列传；后汉书·乌桓鲜卑列传",
         "chapter": {
-            "no": 18,
+            "no": 15,
             "title": "班超通西域与北匈奴西遁",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -22618,7 +20264,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_hanhai",
+                        "name": "瀚海",
+                        "lat": 44.144832,
+                        "lng": 103.697205
+                    }
+                ]
             },
             "chronicleFrom": "city_chilechuan",
             "targetLat": 44.52,
@@ -22652,7 +20305,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·孝和孝殇帝纪；后汉书·南匈奴列传",
         "chapter": {
-            "no": 19,
+            "no": 16,
             "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -22668,6 +20321,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "五原固阳塞外荒原",
+            "routeVia": [
+                {
+                    "name": "固阳塞",
+                    "lat": 41.1,
+                    "lng": 110.08,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_chilechuan",
             "targetLat": 41.45,
             "targetLng": 109.92,
@@ -22700,7 +20364,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·南匈奴列传；资治通鉴·汉纪四十一",
         "chapter": {
-            "no": 19,
+            "no": 16,
             "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -22720,7 +20384,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "盛乐",
                     "lat": 40.38,
-                    "lng": 111.82
+                    "lng": 111.82,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "君子津",
@@ -22728,14 +20396,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 111.1404,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_shengle",
-                                "name": "盛乐",
-                                "lat": 40.38,
-                                "lng": 111.82
-                            }
-                        ]
+                        "hops": []
                     }
                 },
                 {
@@ -22794,7 +20455,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "狄奥·卡西乌斯·罗马史·第六十八卷；图拉真纪功柱浮雕",
         "chapter": {
-            "no": 19,
+            "no": 16,
             "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -22880,7 +20541,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "狄奥·卡西乌斯·罗马史·第六十八卷；阿利安·帕提亚战记残篇",
         "chapter": {
-            "no": 19,
+            "no": 16,
             "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -22958,7 +20619,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "狄奥·卡西乌斯·罗马史·第六十八卷；欧特罗皮乌斯·罗马史纲",
         "chapter": {
-            "no": 19,
+            "no": 16,
             "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -23067,7 +20728,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "狄奥·卡西乌斯·罗马史·第六十八卷",
         "chapter": {
-            "no": 19,
+            "no": 16,
             "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -23152,7 +20813,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·西域传；后汉书·班勇传",
         "chapter": {
-            "no": 19,
+            "no": 16,
             "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -23211,7 +20872,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·班梁列传附班勇传；资治通鉴·汉纪四十五",
         "chapter": {
-            "no": 19,
+            "no": 16,
             "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -23282,7 +20943,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_taqian",
+                        "name": "它乾城",
+                        "lat": 41.875,
+                        "lng": 83.59
+                    }
+                ]
             },
             "chronicleFrom": "city_dunhuang",
             "targetLat": 41.72,
@@ -23317,7 +20985,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·班勇传；资治通鉴·汉纪四十五",
         "chapter": {
-            "no": 19,
+            "no": 16,
             "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -23353,7 +21021,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_chuyue",
+                        "name": "处月",
+                        "lat": 44.2,
+                        "lng": 87.95
+                    }
+                ]
             },
             "chronicleFrom": "city_yiluolucheng",
             "targetLat": 43.989,
@@ -23387,7 +21062,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·班勇传；后汉书·西域传",
         "chapter": {
-            "no": 19,
+            "no": 16,
             "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -23451,7 +21126,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·班勇传；后汉书·西域传",
         "chapter": {
-            "no": 19,
+            "no": 16,
             "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -23540,7 +21215,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·西羌传；后汉书·孝顺帝纪",
         "chapter": {
-            "no": 19,
+            "no": 16,
             "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -23560,30 +21235,25 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "皋兰",
                     "lat": 36.062422,
-                    "lng": 103.765869
+                    "lng": 103.765869,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "枹罕",
                     "lat": 35.6,
-                    "lng": 103.21
+                    "lng": 103.21,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_lanzhou",
-                        "name": "皋兰",
-                        "lat": 36.062422,
-                        "lng": 103.765869
-                    },
-                    {
-                        "id": "city_fuhan",
-                        "name": "枹罕",
-                        "lat": 35.6,
-                        "lng": 103.21
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_yunwu",
             "targetLat": 35.37,
@@ -23617,7 +21287,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·西羌传；资治通鉴·汉纪四十六",
         "chapter": {
-            "no": 19,
+            "no": 16,
             "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -23671,7 +21341,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·西羌传；后汉书·孝顺帝纪",
         "chapter": {
-            "no": 19,
+            "no": 16,
             "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -23724,7 +21394,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·南匈奴列传；资治通鉴·汉纪四十六",
         "chapter": {
-            "no": 19,
+            "no": 16,
             "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -23778,7 +21448,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·西羌传；后汉书·皇甫规列传",
         "chapter": {
-            "no": 19,
+            "no": 16,
             "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -23832,7 +21502,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·南匈奴列传；资治通鉴·汉纪四十六",
         "chapter": {
-            "no": 19,
+            "no": 16,
             "title": "图拉真东征、班勇经营西域与东汉羌乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -23900,7 +21570,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·西羌传；后汉书·孝顺孝冲孝质帝纪",
         "chapter": {
-            "no": 20,
+            "no": 17,
             "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -23926,7 +21596,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "萧关",
                     "lat": 35.657289,
-                    "lng": 106.32019
+                    "lng": 106.32019,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "陇城",
@@ -23934,14 +21608,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 105.91,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_xiaoguan",
-                                "name": "萧关",
-                                "lat": 35.657289,
-                                "lng": 106.32019
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -23977,7 +21644,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·皇甫张段列传附张奂传；资治通鉴·汉纪四十七",
         "chapter": {
-            "no": 20,
+            "no": 17,
             "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -24036,7 +21703,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·张奂传；资治通鉴·汉纪四十八",
         "chapter": {
-            "no": 20,
+            "no": 17,
             "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -24099,7 +21766,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·皇甫张段列传附段颎传；资治通鉴·汉纪四十八",
         "chapter": {
-            "no": 20,
+            "no": 17,
             "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -24125,7 +21792,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "皋兰",
                     "lat": 36.062422,
-                    "lng": 103.765869
+                    "lng": 103.765869,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "chronicleFrom": "city_yunwu",
@@ -24160,7 +21831,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·段颎传；后汉书·西羌传",
         "chapter": {
-            "no": 20,
+            "no": 17,
             "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -24183,6 +21854,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "shaodang",
                 "after": "han_d"
             },
+            "routeVia": [
+                {
+                    "name": "bf_jishishan",
+                    "lat": 35.753,
+                    "lng": 102.0744,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_fuhan",
             "targetLat": 35.45,
             "targetLng": 102.25,
@@ -24216,7 +21898,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·段颎传；资治通鉴·汉纪四十九",
         "chapter": {
-            "no": 20,
+            "no": 17,
             "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -24300,7 +21982,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·段颎传；资治通鉴·汉纪四十九",
         "chapter": {
-            "no": 20,
+            "no": 17,
             "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -24365,7 +22047,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·段颎传；后汉书·西羌传",
         "chapter": {
-            "no": 20,
+            "no": 17,
             "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -24387,6 +22069,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "xianlian_qiang",
                 "after": "han_d"
             },
+            "routeVia": [
+                {
+                    "name": "萧关",
+                    "lat": 35.657289,
+                    "lng": 106.32019,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_xiaoguan",
             "targetLat": 35.53,
             "targetLng": 106.68,
@@ -24419,7 +22112,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·乌桓鲜卑列传；资治通鉴·汉纪五十",
         "chapter": {
-            "no": 20,
+            "no": 17,
             "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -24475,7 +22168,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·乌桓鲜卑列传；资治通鉴·汉纪五十",
         "chapter": {
-            "no": 20,
+            "no": 17,
             "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -24522,7 +22215,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_jining",
+                        "name": "集宁",
+                        "lat": 41.03,
+                        "lng": 113.1
+                    }
+                ]
             },
             "chronicleFrom": "city_changze",
             "targetLat": 41.65,
@@ -24556,7 +22256,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·皇甫嵩朱儁列传；三国志·魏书·武帝纪",
         "chapter": {
-            "no": 20,
+            "no": 17,
             "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -24624,7 +22324,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·朱儁传；三国志·吴书·孙破虏传",
         "chapter": {
-            "no": 20,
+            "no": 17,
             "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -24659,12 +22359,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "郾城",
                     "lat": 33.58,
-                    "lng": 114.03
+                    "lng": 114.03,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "广成关",
                     "lat": 34.139089,
-                    "lng": 112.887268
+                    "lng": 112.887268,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "昆阳",
@@ -24672,20 +22380,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 113.22,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_yancheng2",
-                                "name": "郾城",
-                                "lat": 33.58,
-                                "lng": 114.03
-                            },
-                            {
-                                "id": "city_guangchengguan",
-                                "name": "广成关",
-                                "lat": 34.139089,
-                                "lng": 112.887268
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -24725,7 +22420,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·董卓列传；三国志·吴书·孙破虏传",
         "chapter": {
-            "no": 20,
+            "no": 17,
             "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -24741,6 +22436,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "右扶风美阳渭北原野",
+            "routeVia": [
+                {
+                    "name": "奉天",
+                    "lat": 34.53,
+                    "lng": 108.24,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_changan",
             "targetLat": 34.36,
             "targetLng": 107.88,
@@ -24774,7 +22480,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·乌桓鲜卑列传；三国志·魏书·鲜卑传",
         "chapter": {
-            "no": 20,
+            "no": 17,
             "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -24835,7 +22541,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·虞傅盖臧列传附傅燮传；资治通鉴·汉纪五十一",
         "chapter": {
-            "no": 20,
+            "no": 17,
             "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -24900,7 +22606,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·皇甫嵩传；三国志·魏书·董卓传",
         "chapter": {
-            "no": 20,
+            "no": 17,
             "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -24954,7 +22660,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "后汉书·董卓列传；资治通鉴·汉纪五十二",
         "chapter": {
-            "no": 20,
+            "no": 17,
             "title": "段颎平羌与黄巾、凉州之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -24985,6 +22691,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "lng": 111.76
                             }
                         ]
+                    }
+                },
+                {
+                    "name": "潼关",
+                    "lat": 34.54,
+                    "lng": 110.29,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
                     }
                 },
                 {
@@ -25045,7 +22760,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·武帝纪；资治通鉴·汉纪五十二",
         "chapter": {
-            "no": 21,
+            "no": 18,
             "title": "群雄讨董与官渡定河北",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -25061,6 +22776,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "河南尹荥阳汴水原野",
+            "routeVia": [
+                {
+                    "name": "虎牢关",
+                    "lat": 34.81,
+                    "lng": 113.17,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_luoyang",
             "targetLat": 34.79,
             "targetLng": 113.38,
@@ -25093,7 +22819,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·吴书·孙破虏传；后汉书·董卓列传",
         "chapter": {
-            "no": 21,
+            "no": 18,
             "title": "群雄讨董与官渡定河北",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -25145,7 +22871,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·袁绍传；后汉书·公孙瓒列传",
         "chapter": {
-            "no": 21,
+            "no": 18,
             "title": "群雄讨董与官渡定河北",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -25197,7 +22923,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·董卓传；后汉书·王允列传",
         "chapter": {
-            "no": 21,
+            "no": 18,
             "title": "群雄讨董与官渡定河北",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -25278,7 +23004,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·武帝纪；魏书注引",
         "chapter": {
-            "no": 21,
+            "no": 18,
             "title": "群雄讨董与官渡定河北",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -25333,7 +23059,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·武帝纪；资治通鉴·汉纪五十二",
         "chapter": {
-            "no": 21,
+            "no": 18,
             "title": "群雄讨董与官渡定河北",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -25353,7 +23079,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "聊城",
                     "lat": 36.4322,
-                    "lng": 115.9552
+                    "lng": 115.9552,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "定陶",
@@ -25397,7 +23127,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·吕布传；三国志·魏书·武帝纪",
         "chapter": {
-            "no": 21,
+            "no": 18,
             "title": "群雄讨董与官渡定河北",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -25464,7 +23194,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·武帝纪；资治通鉴·汉纪五十三",
         "chapter": {
-            "no": 21,
+            "no": 18,
             "title": "群雄讨董与官渡定河北",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -25485,6 +23215,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "lvbu",
                 "after": "caowei"
             },
+            "routeVia": [
+                {
+                    "name": "bf_cangting",
+                    "lat": 35.98,
+                    "lng": 115.65,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "定陶",
+                    "lat": 35.200716,
+                    "lng": 115.471802,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_puyang",
             "targetLat": 35.07,
             "targetLng": 115.57,
@@ -25517,7 +23267,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·吴书·孙破虏讨逆传；资治通鉴·汉纪五十三",
         "chapter": {
-            "no": 21,
+            "no": 18,
             "title": "群雄讨董与官渡定河北",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -25597,7 +23347,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·武帝纪；三国志·魏书·典韦传",
         "chapter": {
-            "no": 21,
+            "no": 18,
             "title": "群雄讨董与官渡定河北",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -25657,7 +23407,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·吕布传；三国志·魏书·郭嘉传",
         "chapter": {
-            "no": 21,
+            "no": 18,
             "title": "群雄讨董与官渡定河北",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -25737,7 +23487,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·公孙瓒传；后汉书·公孙瓒列传",
         "chapter": {
-            "no": 21,
+            "no": 18,
             "title": "群雄讨董与官渡定河北",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -25806,7 +23556,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·吴书·孙破虏讨逆传；吴录",
         "chapter": {
-            "no": 21,
+            "no": 18,
             "title": "群雄讨董与官渡定河北",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -25892,7 +23642,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·武帝纪；三国志·蜀书·关羽传",
         "chapter": {
-            "no": 21,
+            "no": 18,
             "title": "群雄讨董与官渡定河北",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -25960,7 +23710,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·武帝纪；三国志·魏书·袁绍传",
         "chapter": {
-            "no": 21,
+            "no": 18,
             "title": "群雄讨董与官渡定河北",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -26021,7 +23771,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·武帝纪；三国志·魏书·程昱传",
         "chapter": {
-            "no": 21,
+            "no": 18,
             "title": "群雄讨董与官渡定河北",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -26117,7 +23867,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·蜀书·先主传；三国志·魏书·李典传",
         "chapter": {
-            "no": 21,
+            "no": 18,
             "title": "群雄讨董与官渡定河北",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -26165,7 +23915,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·武帝纪；后汉书·袁绍列传",
         "chapter": {
-            "no": 22,
+            "no": 19,
             "title": "赤壁、汉中到夷陵的三国格局",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -26232,7 +23982,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·武帝纪；三国志·魏书·诸夏侯曹传",
         "chapter": {
-            "no": 22,
+            "no": 19,
             "title": "赤壁、汉中到夷陵的三国格局",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -26313,7 +24063,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·武帝纪；资治通鉴·汉纪五十六",
         "chapter": {
-            "no": 22,
+            "no": 19,
             "title": "赤壁、汉中到夷陵的三国格局",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -26422,7 +24172,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·张辽传；三国志·魏书·乌丸传",
         "chapter": {
-            "no": 22,
+            "no": 19,
             "title": "赤壁、汉中到夷陵的三国格局",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -26504,7 +24254,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·吴书·吴主传；三国志·吴书·甘宁传",
         "chapter": {
-            "no": 22,
+            "no": 19,
             "title": "赤壁、汉中到夷陵的三国格局",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -26534,7 +24284,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_qichun",
+                        "name": "蕲春",
+                        "lat": 30.23,
+                        "lng": 115.45
+                    },
+                    {
+                        "id": "city_fankou",
+                        "name": "樊口",
+                        "lat": 30.4,
+                        "lng": 114.88
+                    }
+                ]
             },
             "chronicleFrom": "city_chaisang",
             "targetLat": 30.55,
@@ -26568,7 +24331,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·蜀书·先主传；三国志·蜀书·张飞赵云传",
         "chapter": {
-            "no": 22,
+            "no": 19,
             "title": "赤壁、汉中到夷陵的三国格局",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -26634,7 +24397,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·吴书·周瑜传；资治通鉴·汉纪五十七",
         "chapter": {
-            "no": 22,
+            "no": 19,
             "title": "赤壁、汉中到夷陵的三国格局",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -26699,7 +24462,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·吴书·周瑜传；三国志·魏书·曹仁传",
         "chapter": {
-            "no": 22,
+            "no": 19,
             "title": "赤壁、汉中到夷陵的三国格局",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -26730,7 +24493,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_baling",
+                        "name": "巴陵",
+                        "lat": 29.35,
+                        "lng": 113.13
+                    },
+                    {
+                        "id": "city_jianli",
+                        "name": "监利",
+                        "lat": 29.83,
+                        "lng": 112.91
+                    }
+                ]
             },
             "chronicleFrom": "city_wuchang",
             "targetLat": 30.35,
@@ -26764,7 +24540,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·武帝纪；三国志·蜀书·马超传",
         "chapter": {
-            "no": 22,
+            "no": 19,
             "title": "赤壁、汉中到夷陵的三国格局",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -26853,7 +24629,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·蜀书·先主传；三国志·蜀书·庞统传",
         "chapter": {
-            "no": 22,
+            "no": 19,
             "title": "赤壁、汉中到夷陵的三国格局",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -26911,7 +24687,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·蜀书·先主传；益部耆旧杂记",
         "chapter": {
-            "no": 22,
+            "no": 19,
             "title": "赤壁、汉中到夷陵的三国格局",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -26980,7 +24756,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·张鲁传；三国志·魏书·武帝纪",
         "chapter": {
-            "no": 22,
+            "no": 19,
             "title": "赤壁、汉中到夷陵的三国格局",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -27056,7 +24832,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·张辽传；三国志·吴书·凌统传",
         "chapter": {
-            "no": 22,
+            "no": 19,
             "title": "赤壁、汉中到夷陵的三国格局",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -27108,7 +24884,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·蜀书·黄忠传；三国志·魏书·夏侯渊传",
         "chapter": {
-            "no": 22,
+            "no": 19,
             "title": "赤壁、汉中到夷陵的三国格局",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -27164,7 +24940,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·蜀书·关羽传；三国志·吴书·吕蒙传",
         "chapter": {
-            "no": 22,
+            "no": 19,
             "title": "赤壁、汉中到夷陵的三国格局",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -27239,7 +25015,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·蜀书·刘封传；三国志·魏书·夏侯尚传",
         "chapter": {
-            "no": 22,
+            "no": 19,
             "title": "赤壁、汉中到夷陵的三国格局",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -27293,7 +25069,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·吴书·陆逊传；资治通鉴·魏纪一",
         "chapter": {
-            "no": 22,
+            "no": 19,
             "title": "赤壁、汉中到夷陵的三国格局",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -27350,7 +25126,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·吴书·朱然朱桓传；三国志·魏书·文帝纪",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -27405,7 +25181,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·蜀书·诸葛亮传；汉晋春秋",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -27470,7 +25246,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·文聘传；晋书·宣帝纪",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -27573,7 +25349,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "晋书·宣帝纪；三国志·魏书·明帝纪",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -27647,7 +25423,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·蜀书·诸葛亮传；三国志·蜀书·马谡传",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -27725,7 +25501,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·吴书·陆逊周鲂传；三国志·魏书·贾逵传",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -27765,9 +25541,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "潜山",
-                    "lat": 30.616642,
-                    "lng": 116.485291,
+                    "name": "皖口",
+                    "lat": 30.51,
+                    "lng": 117.04,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -27776,14 +25552,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "name": "彭泽",
                                 "lat": 29.9,
                                 "lng": 116.55
-                            },
-                            {
-                                "id": "city_wancheng",
-                                "name": "皖口",
-                                "lat": 30.51,
-                                "lng": 117.04
                             }
                         ]
+                    }
+                },
+                {
+                    "name": "潜山",
+                    "lat": 30.616642,
+                    "lng": 116.485291,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
                     }
                 }
             ],
@@ -27819,7 +25598,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·蜀书·诸葛亮传；资治通鉴·魏纪三",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -27897,7 +25676,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·蜀书·魏延传；资治通鉴·魏纪三",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -27926,7 +25705,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "武都",
                     "lat": 33.4293,
-                    "lng": 105.1419
+                    "lng": 105.1419,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "上禄",
@@ -27940,12 +25723,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "leg": {
                         "mode": "land",
                         "hops": [
-                            {
-                                "id": "city_ganquanyi",
-                                "name": "武都",
-                                "lat": 33.4293,
-                                "lng": 105.1419
-                            },
                             {
                                 "id": "city_qiuchi",
                                 "name": "上禄",
@@ -27992,7 +25769,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·蜀书·诸葛亮传；汉晋春秋；魏略",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -28075,7 +25852,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·田豫传；三国志·魏书·鲜卑传",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -28129,7 +25906,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·公孙度传附公孙渊传；三国志·魏书·毌丘俭传",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -28213,7 +25990,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "晋书·宣帝纪；三国志·魏书·公孙渊传",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -28335,7 +26112,32 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_shanhaiguan",
+                        "name": "山海关",
+                        "lat": 40,
+                        "lng": 119.8
+                    },
+                    {
+                        "id": "city_ningyuan",
+                        "name": "宁远城",
+                        "lat": 40.618,
+                        "lng": 120.72
+                    },
+                    {
+                        "id": "city_tuhe",
+                        "name": "徒河",
+                        "lat": 41.12,
+                        "lng": 121.14
+                    },
+                    {
+                        "id": "city_anshicheng",
+                        "name": "安市城",
+                        "lat": 40.8,
+                        "lng": 122.75
+                    }
+                ]
             },
             "chronicleFrom": "city_luoyang",
             "targetLat": 41.27,
@@ -28374,7 +26176,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "科隆摩尼写本；塔巴里·历代先知与帝王史",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -28459,7 +26261,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·王凌传；晋书·宣帝纪；三国志·吴书·吴主传",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -28538,7 +26340,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·高句丽传；三国史记·高句丽本纪",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -28562,9 +26364,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "息谷",
-                    "lat": 39.62,
-                    "lng": 125.66
+                    "name": "龙湾",
+                    "lat": 40.1967,
+                    "lng": 124.5306,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_xicheng",
+                                "name": "息谷",
+                                "lat": 39.62,
+                                "lng": 125.66
+                            }
+                        ]
+                    }
                 }
             ],
             "chronicleFrom": "city_guoneicheng",
@@ -28603,7 +26416,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "奥古斯都史·三戈尔迪安传；阿米阿努斯·历史·第二十三卷",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -28670,7 +26483,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·蜀书·王平费祎传；三国志·魏书·曹爽传",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -28725,7 +26538,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·毌丘俭传；三国史记·高句丽本纪",
         "chapter": {
-            "no": 23,
+            "no": 20,
             "title": "诸葛亮北伐、萨珊兴起与毌丘俭东征",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -28760,7 +26573,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_hetuala",
+                        "name": "赫图阿拉",
+                        "lat": 41.715981,
+                        "lng": 125.032654
+                    }
+                ]
             },
             "chronicleFrom": "city_liaoyang",
             "targetLat": 41.268,
@@ -28794,7 +26614,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·毌丘俭传；集安毌丘俭纪功碑",
         "chapter": {
-            "no": 24,
+            "no": 21,
             "title": "罗马三世纪危机、帕尔米拉与西晋一统前夕",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -28853,7 +26673,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·蜀书·姜维传；三国志·魏书·郭淮传",
         "chapter": {
-            "no": 24,
+            "no": 21,
             "title": "罗马三世纪危机、帕尔米拉与西晋一统前夕",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -28947,7 +26767,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国志·魏书·陈泰邓艾传；资治通鉴·魏纪七",
         "chapter": {
-            "no": 24,
+            "no": 21,
             "title": "罗马三世纪危机、帕尔米拉与西晋一统前夕",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -29015,7 +26835,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "沙普尔一世琐罗亚斯德克尔白三语铭文；佐西姆斯·新史",
         "chapter": {
-            "no": 24,
+            "no": 21,
             "title": "罗马三世纪危机、帕尔米拉与西晋一统前夕",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -29074,7 +26894,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "奥古斯都史·三十僭主传；佐纳拉斯·历史撮要",
         "chapter": {
-            "no": 24,
+            "no": 21,
             "title": "罗马三世纪危机、帕尔米拉与西晋一统前夕",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -29133,7 +26953,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "德克西普斯·西徐亚战记残篇；奥古斯都史·加里恩努斯传",
         "chapter": {
-            "no": 24,
+            "no": 21,
             "title": "罗马三世纪危机、帕尔米拉与西晋一统前夕",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -29211,7 +27031,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "奥雷利乌斯·维克托·论诸恺撒；罗马历史概要",
         "chapter": {
-            "no": 24,
+            "no": 21,
             "title": "罗马三世纪危机、帕尔米拉与西晋一统前夕",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -29271,7 +27091,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "佐西姆斯·新史·第一卷；奥古斯都史·神圣克劳狄传",
         "chapter": {
-            "no": 24,
+            "no": 21,
             "title": "罗马三世纪危机、帕尔米拉与西晋一统前夕",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -29346,7 +27166,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_belgrade",
+                        "name": "贝尔格莱德",
+                        "lat": 44.78,
+                        "lng": 20.45
+                    },
+                    {
+                        "id": "city_krusevac",
+                        "name": "克鲁舍瓦茨",
+                        "lat": 43.58,
+                        "lng": 21.33
+                    }
+                ]
             },
             "chronicleFrom": "city_verona",
             "targetLat": 43.321,
@@ -29384,7 +27217,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "晋书·武帝纪；晋书·秃发乌孤载记；资治通鉴·晋纪一",
         "chapter": {
-            "no": 24,
+            "no": 21,
             "title": "罗马三世纪危机、帕尔米拉与西晋一统前夕",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -29473,7 +27306,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "佐西姆斯·新史·第一卷；德克西普斯残篇",
         "chapter": {
-            "no": 24,
+            "no": 21,
             "title": "罗马三世纪危机、帕尔米拉与西晋一统前夕",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -29570,7 +27403,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "佐西姆斯·新史·第一卷；奥古斯都史·神圣奥勒良传",
         "chapter": {
-            "no": 24,
+            "no": 21,
             "title": "罗马三世纪危机、帕尔米拉与西晋一统前夕",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -29725,7 +27558,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_antiejiya",
+                        "name": "安提俄基亚",
+                        "lat": 36.2,
+                        "lng": 36.16
+                    },
+                    {
+                        "id": "city_apamea",
+                        "name": "阿帕梅亚",
+                        "lat": 35.42,
+                        "lng": 36.4
+                    }
+                ]
             },
             "chronicleFrom": "city_milan",
             "targetLat": 34.732,
@@ -29761,7 +27607,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "佐西姆斯·新史·第一卷；奥古斯都史·奥勒良传",
         "chapter": {
-            "no": 24,
+            "no": 21,
             "title": "罗马三世纪危机、帕尔米拉与西晋一统前夕",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -29834,7 +27680,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_awalisi",
+                        "name": "阿瓦里斯",
+                        "lat": 30.79,
+                        "lng": 31.83
+                    },
+                    {
+                        "id": "city_mansoura",
+                        "name": "曼苏拉",
+                        "lat": 31.04,
+                        "lng": 31.38
+                    }
+                ]
             },
             "chronicleFrom": "city_emesa",
             "targetLat": 31.198,
@@ -29871,7 +27730,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "欧特罗皮乌斯·罗马史纲·第九卷；奥雷利乌斯·维克托·论诸恺撒",
         "chapter": {
-            "no": 24,
+            "no": 21,
             "title": "罗马三世纪危机、帕尔米拉与西晋一统前夕",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -29970,7 +27829,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_langres",
+                        "name": "朗格勒",
+                        "lat": 47.86,
+                        "lng": 5.33
+                    },
+                    {
+                        "id": "city_neufchateau",
+                        "name": "讷沙托",
+                        "lat": 48.36,
+                        "lng": 5.7
+                    },
+                    {
+                        "id": "city_nancy",
+                        "name": "南锡",
+                        "lat": 48.68,
+                        "lng": 6.19
+                    }
+                ]
             },
             "chronicleFrom": "city_yalishanda",
             "targetLat": 48.957,
@@ -30009,7 +27887,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "晋书·武帝纪；晋书·宣五王传附扶风王骏传",
         "chapter": {
-            "no": 24,
+            "no": 21,
             "title": "罗马三世纪危机、帕尔米拉与西晋一统前夕",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -30078,7 +27956,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_lanzhou",
+                        "name": "皋兰",
+                        "lat": 36.062422,
+                        "lng": 103.765869
+                    }
+                ]
             },
             "chronicleFrom": "city_changan",
             "targetLat": 36.302,
@@ -30117,7 +28002,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "奥古斯都史·普罗布斯传；佐西姆斯·新史·第一卷",
         "chapter": {
-            "no": 24,
+            "no": 21,
             "title": "罗马三世纪危机、帕尔米拉与西晋一统前夕",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -30206,7 +28091,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "佐西姆斯·新史·第一卷",
         "chapter": {
-            "no": 24,
+            "no": 21,
             "title": "罗马三世纪危机、帕尔米拉与西晋一统前夕",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -30286,7 +28171,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "晋书·马隆传；资治通鉴·晋纪二",
         "chapter": {
-            "no": 25,
+            "no": 22,
             "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -30401,7 +28286,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_lingju",
+                        "name": "令居",
+                        "lat": 36.73,
+                        "lng": 103.26
+                    },
+                    {
+                        "id": "city_chiwubao",
+                        "name": "赤乌堡",
+                        "lat": 37.477,
+                        "lng": 102.8815
+                    }
+                ]
             },
             "chronicleFrom": "city_luoyang",
             "targetLat": 37.93,
@@ -30437,7 +28335,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "晋书·王濬杜预传；三国志·吴书·三嗣主传",
         "chapter": {
-            "no": 25,
+            "no": 22,
             "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -30557,7 +28455,44 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_fankou",
+                        "name": "樊口",
+                        "lat": 30.4,
+                        "lng": 114.88
+                    },
+                    {
+                        "id": "city_qichun",
+                        "name": "蕲春",
+                        "lat": 30.23,
+                        "lng": 115.45
+                    },
+                    {
+                        "id": "city_qianshan",
+                        "name": "潜山",
+                        "lat": 30.616642,
+                        "lng": 116.485291
+                    },
+                    {
+                        "id": "city_lujiang",
+                        "name": "庐江",
+                        "lat": 31.26,
+                        "lng": 117.29
+                    },
+                    {
+                        "id": "city_jingkou",
+                        "name": "濡须口",
+                        "lat": 31.58,
+                        "lng": 117.92
+                    },
+                    {
+                        "id": "city_jiuzi",
+                        "name": "姑孰",
+                        "lat": 31.55,
+                        "lng": 118.47
+                    }
+                ]
             },
             "chronicleFrom": "city_chengdu",
             "targetLat": 32.04,
@@ -30592,7 +28527,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "晋书·周处传；资治通鉴·晋纪四",
         "chapter": {
-            "no": 25,
+            "no": 22,
             "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -30646,7 +28581,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "晋书·孟观传；资治通鉴·晋纪四",
         "chapter": {
-            "no": 25,
+            "no": 22,
             "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -30729,7 +28664,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·成都王颖传》《资治通鉴·卷八十四》",
         "chapter": {
-            "no": 25,
+            "no": 22,
             "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -30797,7 +28732,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·陆机传》《资治通鉴·卷八十五》",
         "chapter": {
-            "no": 25,
+            "no": 22,
             "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -30854,7 +28789,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·嵇绍传》《资治通鉴·卷八十五》",
         "chapter": {
-            "no": 25,
+            "no": 22,
             "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -30936,7 +28871,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·刘元海载记》《资治通鉴·卷八十五》",
         "chapter": {
-            "no": 25,
+            "no": 22,
             "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -31004,7 +28939,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·河间王颙传》《资治通鉴·卷八十六》",
         "chapter": {
-            "no": 25,
+            "no": 22,
             "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -31108,7 +29043,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·石勒载记上》《资治通鉴·卷八十六》",
         "chapter": {
-            "no": 25,
+            "no": 22,
             "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -31162,7 +29097,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·石勒载记上》《资治通鉴·卷八十七》",
         "chapter": {
-            "no": 25,
+            "no": 22,
             "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -31236,7 +29171,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·石勒载记上》《资治通鉴·卷八十七》",
         "chapter": {
-            "no": 25,
+            "no": 22,
             "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -31305,7 +29240,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·刘聪载记》《资治通鉴·卷八十七》",
         "chapter": {
-            "no": 25,
+            "no": 22,
             "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -31331,7 +29266,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "潼关",
                     "lat": 34.54,
-                    "lng": 110.29
+                    "lng": 110.29,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "函谷关",
@@ -31375,7 +29314,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·孝愍帝纪》《资治通鉴·卷八十九》",
         "chapter": {
-            "no": 25,
+            "no": 22,
             "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -31423,7 +29362,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "长安",
                     "lat": 34.27,
-                    "lng": 108.93
+                    "lng": 108.93,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "chronicleFrom": "city_luoyang",
@@ -31458,7 +29401,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·孝愍帝纪》《资治通鉴·卷八十九》",
         "chapter": {
-            "no": 25,
+            "no": 22,
             "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -31516,7 +29459,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·祖逖传》《资治通鉴·卷九十》",
         "chapter": {
-            "no": 25,
+            "no": 22,
             "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -31557,7 +29500,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_xucheng",
+                        "name": "符离",
+                        "lat": 33.65,
+                        "lng": 116.97
+                    },
+                    {
+                        "id": "city_mengcheng",
+                        "name": "蒙城",
+                        "lat": 33.27,
+                        "lng": 116.56
+                    }
+                ]
             },
             "chronicleFrom": "city_huaiyin",
             "targetLat": 33.88,
@@ -31592,7 +29548,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·刘曜载记》《资治通鉴·卷九十》",
         "chapter": {
-            "no": 25,
+            "no": 22,
             "title": "西晋灭吴、八王之乱与永嘉之乱",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -31694,7 +29650,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·祖逖传》《资治通鉴·卷九十一》",
         "chapter": {
-            "no": 26,
+            "no": 23,
             "title": "十六国并立与罗马、萨珊两河争锋",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -31783,7 +29739,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·祖逖传》《资治通鉴·卷九十一》",
         "chapter": {
-            "no": 26,
+            "no": 23,
             "title": "十六国并立与罗马、萨珊两河争锋",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -31837,7 +29793,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·段匹磾传》《资治通鉴·卷九十一》",
         "chapter": {
-            "no": 26,
+            "no": 23,
             "title": "十六国并立与罗马、萨珊两河争锋",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -31934,7 +29890,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·石勒载记下》《资治通鉴·卷九十二》",
         "chapter": {
-            "no": 26,
+            "no": 23,
             "title": "十六国并立与罗马、萨珊两河争锋",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -31956,6 +29912,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "dongjin",
                 "after": "hou_zhao"
             },
+            "routeVia": [
+                {
+                    "name": "临淄",
+                    "lat": 36.88,
+                    "lng": 118.43,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_wudingzhou",
             "targetLat": 36.73,
             "targetLng": 118.45,
@@ -31988,7 +29955,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·成帝纪》《资治通鉴·卷九十三》",
         "chapter": {
-            "no": 26,
+            "no": 23,
             "title": "十六国并立与罗马、萨珊两河争锋",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -32050,7 +30017,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_mengcheng",
+                        "name": "蒙城",
+                        "lat": 33.27,
+                        "lng": 116.56
+                    },
+                    {
+                        "id": "city_bengbu",
+                        "name": "钟离",
+                        "lat": 32.92,
+                        "lng": 117.38
+                    }
+                ]
             },
             "chronicleFrom": "city_zhaoge",
             "targetLat": 32.59,
@@ -32084,7 +30064,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·石勒载记下》《资治通鉴·卷九十四》",
         "chapter": {
-            "no": 26,
+            "no": 23,
             "title": "十六国并立与罗马、萨珊两河争锋",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -32170,7 +30150,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·刘曜载记》《资治通鉴·卷九十四》",
         "chapter": {
-            "no": 26,
+            "no": 23,
             "title": "十六国并立与罗马、萨珊两河争锋",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -32285,7 +30265,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_longcheng",
+                        "name": "陇城",
+                        "lat": 35.03,
+                        "lng": 105.91
+                    }
+                ]
             },
             "chronicleFrom": "city_xingtai",
             "targetLat": 34.58,
@@ -32320,7 +30307,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·石季龙载记上》《资治通鉴·卷九十五》",
         "chapter": {
-            "no": 26,
+            "no": 23,
             "title": "十六国并立与罗马、萨珊两河争锋",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -32379,7 +30366,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_mianchi",
+                        "name": "渑池",
+                        "lat": 34.76,
+                        "lng": 111.76
+                    }
+                ]
             },
             "chronicleFrom": "city_tianshui",
             "targetLat": 34.62,
@@ -32413,7 +30407,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·慕容皝载记》《资治通鉴·卷九十五》",
         "chapter": {
-            "no": 26,
+            "no": 23,
             "title": "十六国并立与罗马、萨珊两河争锋",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -32467,7 +30461,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·慕容皝载记》《资治通鉴·卷九十五》",
         "chapter": {
-            "no": 26,
+            "no": 23,
             "title": "十六国并立与罗马、萨珊两河争锋",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -32502,19 +30496,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "安市城",
                     "lat": 40.8,
-                    "lng": 122.75
+                    "lng": 122.75,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_anshicheng",
-                        "name": "安市城",
-                        "lat": 40.8,
-                        "lng": 122.75
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_jicheng",
             "targetLat": 40.25,
@@ -32548,7 +30539,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·慕容皝载记》《资治通鉴·卷九十六》",
         "chapter": {
-            "no": 26,
+            "no": 23,
             "title": "十六国并立与罗马、萨珊两河争锋",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -32602,7 +30593,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·慕容皝载记》《资治通鉴·卷九十七》",
         "chapter": {
-            "no": 26,
+            "no": 23,
             "title": "十六国并立与罗马、萨珊两河争锋",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -32699,7 +30690,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "尤利安《颂词》与狄奥多勒《教会史》",
         "chapter": {
-            "no": 26,
+            "no": 23,
             "title": "十六国并立与罗马、萨珊两河争锋",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -32757,7 +30748,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·慕容儁载记》《资治通鉴·卷九十九》",
         "chapter": {
-            "no": 26,
+            "no": 23,
             "title": "十六国并立与罗马、萨珊两河争锋",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -32814,7 +30805,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·慕容儁载记》《资治通鉴·卷一百》",
         "chapter": {
-            "no": 26,
+            "no": 23,
             "title": "十六国并立与罗马、萨珊两河争锋",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -32920,7 +30911,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿米阿努斯·马尔切利努斯《罗马史·卷十九》亲历记",
         "chapter": {
-            "no": 26,
+            "no": 23,
             "title": "十六国并立与罗马、萨珊两河争锋",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -32991,7 +30982,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿米阿努斯·马尔切利努斯《罗马史·卷二十》",
         "chapter": {
-            "no": 26,
+            "no": 23,
             "title": "十六国并立与罗马、萨珊两河争锋",
             "act": 3,
             "actTitle": "东汉三国与罗马危机",
@@ -33038,19 +31029,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "尼尼微",
                     "lat": 36.36,
-                    "lng": 43.15
+                    "lng": 43.15,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_niniwei",
-                        "name": "尼尼微",
-                        "lat": 36.36,
-                        "lng": 43.15
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_amida",
             "targetLat": 36.32,
@@ -33084,7 +31072,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿米阿努斯·马尔切利努斯《罗马史·卷二十五》",
         "chapter": {
-            "no": 27,
+            "no": 24,
             "title": "尤利安东征、阿德里安堡与淝水之战",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -33161,7 +31149,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·苻坚载记上》《资治通鉴·卷一百零一》",
         "chapter": {
-            "no": 27,
+            "no": 24,
             "title": "尤利安东征、阿德里安堡与淝水之战",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -33186,9 +31174,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "渭南",
-                    "lat": 34.5,
-                    "lng": 109.51
+                    "name": "潼关",
+                    "lat": 34.54,
+                    "lng": 110.29,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_weinan",
+                                "name": "渭南",
+                                "lat": 34.5,
+                                "lng": 109.51
+                            }
+                        ]
+                    }
                 }
             ],
             "chronicleFrom": "city_changan",
@@ -33224,7 +31223,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·慕容垂载记》《资治通鉴·卷一百零二》",
         "chapter": {
-            "no": 27,
+            "no": 24,
             "title": "尤利安东征、阿德里安堡与淝水之战",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -33240,6 +31239,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "defender",
             "targetName": "司州汲郡枋头至豫州襄邑",
+            "routeVia": [
+                {
+                    "name": "朝歌",
+                    "lat": 35.6,
+                    "lng": 114.18,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_anyang",
             "targetLat": 35.63,
             "targetLng": 114.52,
@@ -33272,7 +31282,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·苻坚载记下》《资治通鉴·卷一百零二》",
         "chapter": {
-            "no": 27,
+            "no": 24,
             "title": "尤利安东征、阿德里安堡与淝水之战",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -33331,7 +31341,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·苻坚载记上》《资治通鉴·卷一百零三》",
         "chapter": {
-            "no": 27,
+            "no": 24,
             "title": "尤利安东征、阿德里安堡与淝水之战",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -33386,7 +31396,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·张天锡传》《资治通鉴·卷一百零四》",
         "chapter": {
-            "no": 27,
+            "no": 24,
             "title": "尤利安东征、阿德里安堡与淝水之战",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -33510,7 +31520,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿米阿努斯·马尔切利努斯《罗马史·卷三十一》",
         "chapter": {
-            "no": 27,
+            "no": 24,
             "title": "尤利安东征、阿德里安堡与淝水之战",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -33558,7 +31568,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿米阿努斯·马尔切利努斯《罗马史·卷三十一》",
         "chapter": {
-            "no": 27,
+            "no": 24,
             "title": "尤利安东征、阿德里安堡与淝水之战",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -33632,7 +31642,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·朱序传》《资治通鉴·卷一百零四》",
         "chapter": {
-            "no": 27,
+            "no": 24,
             "title": "尤利安东征、阿德里安堡与淝水之战",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -33739,7 +31749,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "佐西姆斯《新史·卷四》与约达尼斯《哥特史》",
         "chapter": {
-            "no": 27,
+            "no": 24,
             "title": "尤利安东征、阿德里安堡与淝水之战",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -33817,7 +31827,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·谢玄传》《资治通鉴·卷一百零五》",
         "chapter": {
-            "no": 27,
+            "no": 24,
             "title": "尤利安东征、阿德里安堡与淝水之战",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -33906,7 +31916,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·慕容垂载记》《资治通鉴·卷一百零五》",
         "chapter": {
-            "no": 27,
+            "no": 24,
             "title": "尤利安东征、阿德里安堡与淝水之战",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -33975,7 +31985,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·苻坚载记下》《资治通鉴·卷一百零六》",
         "chapter": {
-            "no": 27,
+            "no": 24,
             "title": "尤利安东征、阿德里安堡与淝水之战",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -34040,7 +32050,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·苻丕载记》《资治通鉴·卷一百零六》",
         "chapter": {
-            "no": 27,
+            "no": 24,
             "title": "尤利安东征、阿德里安堡与淝水之战",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -34115,7 +32125,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·姚苌载记》《资治通鉴·卷一百零七》",
         "chapter": {
-            "no": 27,
+            "no": 24,
             "title": "尤利安东征、阿德里安堡与淝水之战",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -34174,7 +32184,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《魏书·太祖纪》《资治通鉴·卷一百零七》",
         "chapter": {
-            "no": 27,
+            "no": 24,
             "title": "尤利安东征、阿德里安堡与淝水之战",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -34270,7 +32280,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《魏书·太祖纪》《资治通鉴·卷一百零七》",
         "chapter": {
-            "no": 27,
+            "no": 24,
             "title": "尤利安东征、阿德里安堡与淝水之战",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -34372,7 +32382,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·慕容垂载记》《资治通鉴·卷一百零八》",
         "chapter": {
-            "no": 28,
+            "no": 25,
             "title": "参合陂、北魏立国与刘裕北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -34403,12 +32413,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": [
                             {
-                                "id": "city_zhending",
-                                "name": "真定",
-                                "lat": 38.130241,
-                                "lng": 114.590149
-                            },
-                            {
                                 "id": "city_fangzi",
                                 "name": "房子",
                                 "lat": 37.65,
@@ -34426,7 +32430,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "安阳",
                     "lat": 36.1,
-                    "lng": 114.39
+                    "lng": 114.39,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "朝歌",
@@ -34434,14 +32442,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 114.18,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_anyang",
-                                "name": "安阳",
-                                "lat": 36.1,
-                                "lng": 114.39
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -34478,7 +32479,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《魏书·太祖纪》《资治通鉴·卷一百零八》",
         "chapter": {
-            "no": 28,
+            "no": 25,
             "title": "参合陂、北魏立国与刘裕北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -34499,22 +32500,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "井陉关",
                     "lat": 38.02,
-                    "lng": 114
-                },
-                {
-                    "name": "晋阳",
-                    "lat": 37.87,
-                    "lng": 112.55
-                },
-                {
-                    "name": "雁门关",
-                    "lat": 39.19,
-                    "lng": 112.87
-                },
-                {
-                    "name": "大同",
-                    "lat": 40.08,
-                    "lng": 113.3,
+                    "lng": 114,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -34523,31 +32509,42 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "name": "真定",
                                 "lat": 38.130241,
                                 "lng": 114.590149
-                            },
-                            {
-                                "id": "city_jingxingguan",
-                                "name": "井陉关",
-                                "lat": 38.02,
-                                "lng": 114
-                            },
-                            {
-                                "id": "city_taiyuan",
-                                "name": "晋阳",
-                                "lat": 37.87,
-                                "lng": 112.55
-                            },
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "晋阳",
+                    "lat": 37.87,
+                    "lng": 112.55,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "雁门关",
+                    "lat": 39.19,
+                    "lng": 112.87,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
                             {
                                 "id": "city_xiurongchuan",
                                 "name": "秀容川",
                                 "lat": 38.42,
                                 "lng": 112.73
-                            },
-                            {
-                                "id": "city_yanmenguan",
-                                "name": "雁门关",
-                                "lat": 39.19,
-                                "lng": 112.87
-                            },
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "大同",
+                    "lat": 40.08,
+                    "lng": 113.3,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
                             {
                                 "id": "city_zhangguojuncheng",
                                 "name": "彰国军城",
@@ -34560,7 +32557,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_jining",
+                        "name": "集宁",
+                        "lat": 41.03,
+                        "lng": 113.1
+                    }
+                ]
             },
             "chronicleFrom": "city_zhongshan",
             "targetLat": 40.48,
@@ -34595,7 +32599,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《魏书·太祖纪》《资治通鉴·卷一百零八》",
         "chapter": {
-            "no": 28,
+            "no": 25,
             "title": "参合陂、北魏立国与刘裕北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -34687,7 +32691,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《魏书·太祖纪》《资治通鉴·卷一百零九》",
         "chapter": {
-            "no": 28,
+            "no": 25,
             "title": "参合陂、北魏立国与刘裕北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -34761,7 +32765,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·孙恩传》《资治通鉴·卷一百一十一》",
         "chapter": {
-            "no": 28,
+            "no": 25,
             "title": "参合陂、北魏立国与刘裕北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -34837,7 +32841,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋书·武帝纪上》《资治通鉴·卷一百一十二》",
         "chapter": {
-            "no": 28,
+            "no": 25,
             "title": "参合陂、北魏立国与刘裕北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -34917,7 +32921,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋书·武帝纪上》《资治通鉴·卷一百一十三》",
         "chapter": {
-            "no": 28,
+            "no": 25,
             "title": "参合陂、北魏立国与刘裕北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -35010,7 +33014,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋书·武帝纪上》《资治通鉴·卷一百一十五》",
         "chapter": {
-            "no": 28,
+            "no": 25,
             "title": "参合陂、北魏立国与刘裕北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -35115,7 +33119,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋书·武帝纪上》《资治通鉴·卷一百一十五》",
         "chapter": {
-            "no": 28,
+            "no": 25,
             "title": "参合陂、北魏立国与刘裕北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -35138,6 +33142,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "murong",
                 "after": "dongjin"
             },
+            "routeVia": [
+                {
+                    "name": "临淄",
+                    "lat": 36.88,
+                    "lng": 118.43,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_mulingguan",
             "targetLat": 36.73,
             "targetLng": 118.45,
@@ -35172,7 +33187,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋书·武帝纪上》《资治通鉴·卷一百一十六》",
         "chapter": {
-            "no": 28,
+            "no": 25,
             "title": "参合陂、北魏立国与刘裕北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -35322,7 +33337,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋书·王镇恶传》《资治通鉴·卷一百一十六》",
         "chapter": {
-            "no": 28,
+            "no": 25,
             "title": "参合陂、北魏立国与刘裕北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -35379,7 +33394,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_jianli",
+                        "name": "监利",
+                        "lat": 29.83,
+                        "lng": 112.91
+                    }
+                ]
             },
             "chronicleFrom": "city_chaisang",
             "targetLat": 30.35,
@@ -35414,7 +33436,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋书·朱龄石传》《资治通鉴·卷一百一十六》",
         "chapter": {
-            "no": 28,
+            "no": 25,
             "title": "参合陂、北魏立国与刘裕北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -35510,7 +33532,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋书·武帝纪中》《资治通鉴·卷一百一十七》",
         "chapter": {
-            "no": 28,
+            "no": 25,
             "title": "参合陂、北魏立国与刘裕北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -35567,7 +33589,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋书·檀道济传》《资治通鉴·卷一百一十七》",
         "chapter": {
-            "no": 28,
+            "no": 25,
             "title": "参合陂、北魏立国与刘裕北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -35664,7 +33686,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋书·武帝纪中》《资治通鉴·卷一百一十八》",
         "chapter": {
-            "no": 28,
+            "no": 25,
             "title": "参合陂、北魏立国与刘裕北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -35742,7 +33764,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《晋书·赫连勃勃载记》《宋书·傅弘之传》",
         "chapter": {
-            "no": 28,
+            "no": 25,
             "title": "参合陂、北魏立国与刘裕北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -35795,7 +33817,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《魏书·奚斤传》《资治通鉴·卷一百一十九》",
         "chapter": {
-            "no": 28,
+            "no": 25,
             "title": "参合陂、北魏立国与刘裕北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -35860,7 +33882,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋书·索虏传》《资治通鉴·卷一百一十九》",
         "chapter": {
-            "no": 29,
+            "no": 26,
             "title": "北魏统一北方与元嘉北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -35920,7 +33942,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《魏书·世祖纪上》《资治通鉴·卷一百二十》",
         "chapter": {
-            "no": 29,
+            "no": 26,
             "title": "北魏统一北方与元嘉北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -35983,7 +34005,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《魏书·世祖纪上》《资治通鉴·卷一百二十》",
         "chapter": {
-            "no": 29,
+            "no": 26,
             "title": "北魏统一北方与元嘉北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -36075,7 +34097,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《魏书·安同传附安颉传》《资治通鉴·卷一百二十一》",
         "chapter": {
-            "no": 29,
+            "no": 26,
             "title": "北魏统一北方与元嘉北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -36156,7 +34178,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《魏书·蠕蠕传》《资治通鉴·卷一百二十一》",
         "chapter": {
-            "no": 29,
+            "no": 26,
             "title": "北魏统一北方与元嘉北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -36186,18 +34208,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": [
                             {
-                                "id": "city_jining",
-                                "name": "集宁",
-                                "lat": 41.03,
-                                "lng": 113.1
-                            },
-                            {
-                                "id": "city_niuchuan",
-                                "name": "牛川",
-                                "lat": 40.95,
-                                "lng": 112.4
-                            },
-                            {
                                 "id": "city_guihua",
                                 "name": "归化城",
                                 "lat": 40.84,
@@ -36212,26 +34222,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 106.284485,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "bf_saheneishan",
-                                "name": "bf_saheneishan",
-                                "lat": 42.5,
-                                "lng": 109.5
-                            },
-                            {
-                                "id": "city_saierwusu",
-                                "name": "赛尔乌苏",
-                                "lat": 44.818872,
-                                "lng": 106.800842
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_douweihunhe",
+                        "name": "都尉溷河",
+                        "lat": 47.859243,
+                        "lng": 103.96637
+                    }
+                ]
             },
             "chronicleFrom": "city_datong",
             "targetLat": 47.137,
@@ -36266,7 +34270,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋书·索虏传》《资治通鉴·卷一百二十一》",
         "chapter": {
-            "no": 29,
+            "no": 26,
             "title": "北魏统一北方与元嘉北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -36359,7 +34363,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋书·檀道济传》《资治通鉴·卷一百二十二》",
         "chapter": {
-            "no": 29,
+            "no": 26,
             "title": "北魏统一北方与元嘉北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -36411,19 +34415,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "平原城",
                     "lat": 37.16,
-                    "lng": 116.43
+                    "lng": 116.43,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_pingyuan",
-                        "name": "平原城",
-                        "lat": 37.16,
-                        "lng": 116.43
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_zhaoge",
             "targetLat": 36.67,
@@ -36458,7 +34459,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《魏书·冯跋传附冯弘传》《资治通鉴·卷一百二十三》",
         "chapter": {
-            "no": 29,
+            "no": 26,
             "title": "北魏统一北方与元嘉北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -36562,7 +34563,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《魏书·世祖纪上》《资治通鉴·卷一百二十三》",
         "chapter": {
-            "no": 29,
+            "no": 26,
             "title": "北魏统一北方与元嘉北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -36643,7 +34644,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_mingsha",
+                        "name": "鸣沙",
+                        "lat": 37.51,
+                        "lng": 105.18
+                    },
+                    {
+                        "id": "city_aowei",
+                        "name": "媪围",
+                        "lat": 37.396289,
+                        "lng": 104.111938
+                    },
+                    {
+                        "id": "city_chiwubao",
+                        "name": "赤乌堡",
+                        "lat": 37.477,
+                        "lng": 102.8815
+                    }
+                ]
             },
             "chronicleFrom": "city_datong",
             "targetLat": 37.93,
@@ -36677,7 +34697,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《魏书·沮渠蒙逊传》《资治通鉴·卷一百二十三》",
         "chapter": {
-            "no": 29,
+            "no": 26,
             "title": "北魏统一北方与元嘉北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -36753,7 +34773,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "普里斯库斯《出使匈人纪》残卷与马塞利努斯《编年史》",
         "chapter": {
-            "no": 29,
+            "no": 26,
             "title": "北魏统一北方与元嘉北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -36835,7 +34855,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《魏书·世祖纪下》《资治通鉴·卷一百二十四》",
         "chapter": {
-            "no": 29,
+            "no": 26,
             "title": "北魏统一北方与元嘉北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -36904,7 +34924,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "马塞利努斯《编年史》与约达尼斯《罗马史》",
         "chapter": {
-            "no": 29,
+            "no": 26,
             "title": "北魏统一北方与元嘉北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -36964,7 +34984,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "西多尼乌斯·阿波利纳里斯《墨乔里安颂词》",
         "chapter": {
-            "no": 29,
+            "no": 26,
             "title": "北魏统一北方与元嘉北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -37037,7 +35057,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《魏书·蠕蠕传》《资治通鉴·卷一百二十五》",
         "chapter": {
-            "no": 29,
+            "no": 26,
             "title": "北魏统一北方与元嘉北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -37089,7 +35109,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_guyangsai",
+                        "name": "固阳塞",
+                        "lat": 41.1,
+                        "lng": 110.08
+                    },
+                    {
+                        "id": "city_guanglu_pass",
+                        "name": "石门障",
+                        "lat": 41.4,
+                        "lng": 109.2
+                    },
+                    {
+                        "id": "city_guanglu",
+                        "name": "光禄城",
+                        "lat": 41.9,
+                        "lng": 108.2
+                    }
+                ]
             },
             "chronicleFrom": "city_datong",
             "targetLat": 43.588,
@@ -37125,7 +35164,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋书·王玄谟传》《资治通鉴·卷一百二十五》",
         "chapter": {
-            "no": 29,
+            "no": 26,
             "title": "北魏统一北方与元嘉北伐",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -37294,12 +35333,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "盱眙",
                     "lat": 33.011,
-                    "lng": 118.497
-                },
-                {
-                    "name": "广陵",
-                    "lat": 32.393,
-                    "lng": 119.42,
+                    "lng": 118.497,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -37314,14 +35348,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "name": "钟离",
                                 "lat": 32.92,
                                 "lng": 117.38
-                            },
-                            {
-                                "id": "city_zhongli",
-                                "name": "盱眙",
-                                "lat": 33.011,
-                                "lng": 118.497
                             }
                         ]
+                    }
+                },
+                {
+                    "name": "广陵",
+                    "lat": 32.393,
+                    "lng": 119.42,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
                     }
                 }
             ],
@@ -37362,7 +35399,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "约达尼斯《哥特史》与伊达提乌斯《编年史》",
         "chapter": {
-            "no": 30,
+            "no": 27,
             "title": "阿提拉西侵、西罗马崩解与南北朝对峙",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -37422,7 +35459,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "约达尼斯《哥特史》与普罗斯佩《编年史》",
         "chapter": {
-            "no": 30,
+            "no": 27,
             "title": "阿提拉西侵、西罗马崩解与南北朝对峙",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -37523,7 +35560,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "约达尼斯《哥特史·第五十章》",
         "chapter": {
-            "no": 30,
+            "no": 27,
             "title": "阿提拉西侵、西罗马崩解与南北朝对峙",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -37583,7 +35620,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "普里斯库斯·历史残篇；西多尼乌斯颂词；约达尼斯·哥特史",
         "chapter": {
-            "no": 30,
+            "no": 27,
             "title": "阿提拉西侵、西罗马崩解与南北朝对峙",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -37689,7 +35726,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "普里斯库斯·历史残篇；约达尼斯·哥特史；马塞利努斯编年史",
         "chapter": {
-            "no": 30,
+            "no": 27,
             "title": "阿提拉西侵、西罗马崩解与南北朝对峙",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -37764,7 +35801,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "伊达提乌斯编年史；马里乌斯编年史；都尔的格雷戈里·法兰克人史",
         "chapter": {
-            "no": 30,
+            "no": 27,
             "title": "阿提拉西侵、西罗马崩解与南北朝对峙",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -37823,7 +35860,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "约达尼斯·哥特史；马塞利努斯编年史；保罗执事·罗马史",
         "chapter": {
-            "no": 30,
+            "no": 27,
             "title": "阿提拉西侵、西罗马崩解与南北朝对峙",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -37841,9 +35878,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "北意大利贝尔加莫山麓",
             "routeVia": [
                 {
-                    "name": "米兰",
-                    "lat": 45.46,
-                    "lng": 9.19,
+                    "name": "布里克西亚",
+                    "lat": 45.54,
+                    "lng": 10.22,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -37852,12 +35889,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "name": "bf_kamonika",
                                 "lat": 45.943,
                                 "lng": 10.273
-                            },
-                            {
-                                "id": "city_brescia",
-                                "name": "布里克西亚",
-                                "lat": 45.54,
-                                "lng": 10.22
                             }
                         ]
                     }
@@ -37897,7 +35928,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "普罗科匹厄斯·波斯战史·第一卷；塔巴里·历代先知与帝王史",
         "chapter": {
-            "no": 30,
+            "no": 27,
             "title": "阿提拉西侵、西罗马崩解与南北朝对峙",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -38004,7 +36035,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "塔巴里·历代先知与帝王史；菲尔多西·列王纪；拉扎尔史记",
         "chapter": {
-            "no": 30,
+            "no": 27,
             "title": "阿提拉西侵、西罗马崩解与南北朝对峙",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -38093,7 +36124,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "魏书·中山王英传；梁书·蔡道恭传；资治通鉴·卷一百四十五",
         "chapter": {
-            "no": 30,
+            "no": 27,
             "title": "阿提拉西侵、西罗马崩解与南北朝对峙",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -38162,7 +36193,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "梁书·韦睿传；梁书·曹景宗传；资治通鉴·卷一百四十六",
         "chapter": {
-            "no": 30,
+            "no": 27,
             "title": "阿提拉西侵、西罗马崩解与南北朝对峙",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -38228,7 +36259,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "魏书·邢峦传；魏书·奚康生传；资治通鉴·卷一百四十七",
         "chapter": {
-            "no": 30,
+            "no": 27,
             "title": "阿提拉西侵、西罗马崩解与南北朝对峙",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -38288,7 +36319,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "魏书·卢昶传；梁书·马仙琕传；资治通鉴·卷一百四十七",
         "chapter": {
-            "no": 30,
+            "no": 27,
             "title": "阿提拉西侵、西罗马崩解与南北朝对峙",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -38347,7 +36378,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "梁书·康绚传；魏书·李平传；资治通鉴·卷一百四十八",
         "chapter": {
-            "no": 30,
+            "no": 27,
             "title": "阿提拉西侵、西罗马崩解与南北朝对峙",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -38416,7 +36447,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "魏书·蠕蠕传；北史·蠕蠕传；资治通鉴·卷一百四十九",
         "chapter": {
-            "no": 30,
+            "no": 27,
             "title": "阿提拉西侵、西罗马崩解与南北朝对峙",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -38468,7 +36499,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "魏书·李崇传；资治通鉴·卷一百五十",
         "chapter": {
-            "no": 30,
+            "no": 27,
             "title": "阿提拉西侵、西罗马崩解与南北朝对峙",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -38525,7 +36556,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "魏书·蠕蠕传；周书·于谨传；资治通鉴·卷一百五十",
         "chapter": {
-            "no": 30,
+            "no": 27,
             "title": "阿提拉西侵、西罗马崩解与南北朝对峙",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -38604,7 +36635,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "魏书·肃宗纪；魏书·章武王融传；资治通鉴·卷一百五十一",
         "chapter": {
-            "no": 31,
+            "no": 28,
             "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -38656,7 +36687,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "梁书·陈庆之传；魏书·肃宗纪；资治通鉴·卷一百五十一",
         "chapter": {
-            "no": 31,
+            "no": 28,
             "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -38750,7 +36781,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "魏书·尔朱荣传；北齐书·神武纪上；资治通鉴·卷一百五十二",
         "chapter": {
-            "no": 31,
+            "no": 28,
             "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -38852,7 +36883,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "梁书·陈庆之传；魏书·杨昱传；资治通鉴·卷一百五十三",
         "chapter": {
-            "no": 31,
+            "no": 28,
             "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -38899,7 +36930,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_bianliang",
+                        "name": "开封",
+                        "lat": 34.8,
+                        "lng": 114.31
+                    }
+                ]
             },
             "chronicleFrom": "city_xucheng",
             "targetLat": 34.81,
@@ -38933,7 +36971,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "北齐书·神武纪上；魏书·尔朱兆传；资治通鉴·卷一百五十五",
         "chapter": {
-            "no": 31,
+            "no": 28,
             "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -39020,7 +37058,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "周书·文帝纪上；魏书·侯莫陈悦传；资治通鉴·卷一百五十六",
         "chapter": {
-            "no": 31,
+            "no": 28,
             "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -39046,7 +37084,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "萧关",
                     "lat": 35.657289,
-                    "lng": 106.32019
+                    "lng": 106.32019,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "陇城",
@@ -39054,14 +37096,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 105.91,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_xiaoguan",
-                                "name": "萧关",
-                                "lat": 35.657289,
-                                "lng": 106.32019
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -39097,7 +37132,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "周书·文帝纪下；北齐书·窦泰传；资治通鉴·卷一百五十七",
         "chapter": {
-            "no": 31,
+            "no": 28,
             "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -39153,7 +37188,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "周书·文帝纪下；北齐书·神武纪下；资治通鉴·卷一百五十七",
         "chapter": {
-            "no": 31,
+            "no": 28,
             "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -39169,16 +37204,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "defender",
             "targetName": "渭水北岸大荔沙苑芦苇滩",
+            "routeVia": [
+                {
+                    "name": "渭南",
+                    "lat": 34.5,
+                    "lng": 109.51,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_weinan",
-                        "name": "渭南",
-                        "lat": 34.5,
-                        "lng": 109.51
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_tongguan",
             "targetLat": 35.003,
@@ -39212,7 +37251,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "周书·文帝纪下；北齐书·神武纪下；资治通鉴·卷一百五十八",
         "chapter": {
-            "no": 31,
+            "no": 28,
             "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -39237,7 +37276,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "渭南",
                     "lat": 34.5,
-                    "lng": 109.51
+                    "lng": 109.51,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "潼关",
@@ -39245,14 +37288,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 110.29,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_weinan",
-                                "name": "渭南",
-                                "lat": 34.5,
-                                "lng": 109.51
-                            }
-                        ]
+                        "hops": []
                     }
                 },
                 {
@@ -39315,7 +37351,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "周书·韦孝宽传；北齐书·神武纪下；资治通鉴·卷一百五十九",
         "chapter": {
-            "no": 31,
+            "no": 28,
             "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -39369,7 +37405,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "北齐书·慕容绍宗传；梁书·武帝纪下；资治通鉴·卷一百六十",
         "chapter": {
-            "no": 31,
+            "no": 28,
             "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -39389,7 +37425,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "朝歌",
                     "lat": 35.6,
-                    "lng": 114.18
+                    "lng": 114.18,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "聊城",
@@ -39426,7 +37466,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_lanling",
+                        "name": "氶城",
+                        "lat": 34.798005,
+                        "lng": 117.647095
+                    }
+                ]
             },
             "chronicleFrom": "city_anyang",
             "targetLat": 34.27,
@@ -39463,7 +37510,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "周书·突厥传；北史·蠕蠕传；资治通鉴·卷一百六十四",
         "chapter": {
-            "no": 31,
+            "no": 28,
             "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -39533,7 +37580,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_wuchuanzhen",
+                        "name": "武川镇",
+                        "lat": 41.2661,
+                        "lng": 111.1322
+                    },
+                    {
+                        "id": "city_guihua",
+                        "name": "归化城",
+                        "lat": 40.84,
+                        "lng": 111.68
+                    },
+                    {
+                        "id": "city_niuchuan",
+                        "name": "牛川",
+                        "lat": 40.95,
+                        "lng": 112.4
+                    },
+                    {
+                        "id": "city_jining",
+                        "name": "集宁",
+                        "lat": 41.03,
+                        "lng": 113.1
+                    },
+                    {
+                        "id": "city_danhanshan",
+                        "name": "弹汗山",
+                        "lat": 41.08,
+                        "lng": 114.02
+                    }
+                ]
             },
             "chronicleFrom": "city_naiman",
             "targetLat": 41.15,
@@ -39568,7 +37646,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "周书·尉迟迥传；梁书·武陵王纪传；资治通鉴·卷一百六十五",
         "chapter": {
-            "no": 31,
+            "no": 28,
             "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -39650,7 +37728,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_mianzhuguan",
+                        "name": "鹿头关",
+                        "lat": 31.32549,
+                        "lng": 104.172363
+                    }
+                ]
             },
             "chronicleFrom": "city_changan",
             "targetLat": 30.57,
@@ -39684,7 +37769,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "周书·于谨传；梁书·元帝纪；资治通鉴·卷一百六十五",
         "chapter": {
-            "no": 31,
+            "no": 28,
             "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -39754,7 +37839,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_shicheng",
+                        "name": "郊郢",
+                        "lat": 31.16,
+                        "lng": 112.58
+                    },
+                    {
+                        "id": "city_dangyang",
+                        "name": "当阳",
+                        "lat": 30.82,
+                        "lng": 111.79
+                    }
+                ]
             },
             "chronicleFrom": "city_changan",
             "targetLat": 30.35,
@@ -39789,7 +37887,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "周书·韦孝宽传；北齐书·斛律光传；资治通鉴·卷一百六十八",
         "chapter": {
-            "no": 31,
+            "no": 28,
             "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -39877,7 +37975,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "塔巴里·历代先知与帝王史；菲尔多西·列王纪；米南德卫士残篇",
         "chapter": {
-            "no": 31,
+            "no": 28,
             "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -39969,7 +38067,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "北齐书·斛律光传；北齐书·兰陵王长恭传；周书·齐炀王宪传；资治通鉴·卷一百六十九",
         "chapter": {
-            "no": 31,
+            "no": 28,
             "title": "六镇之乱、东西魏争霸与突厥灭柔然",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -40033,7 +38131,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "北齐书·斛律光传；周书·韦孝宽传；资治通鉴·卷一百七十",
         "chapter": {
-            "no": 32,
+            "no": 29,
             "title": "北周灭齐、突厥分庭与隋室一统",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -40090,7 +38188,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "北齐书·斛律光传；周书·齐炀王宪传；资治通鉴·卷一百七十",
         "chapter": {
-            "no": 32,
+            "no": 29,
             "title": "北周灭齐、突厥分庭与隋室一统",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -40149,7 +38247,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "陈书·吴明彻传；北齐书·王琳传；资治通鉴·卷一百七十一",
         "chapter": {
-            "no": 32,
+            "no": 29,
             "title": "北周灭齐、突厥分庭与隋室一统",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -40228,7 +38326,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "陈书·宣帝纪；陈书·樊毅传；资治通鉴·卷一百七十一",
         "chapter": {
-            "no": 32,
+            "no": 29,
             "title": "北周灭齐、突厥分庭与隋室一统",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -40286,7 +38384,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "周书·武帝纪下；北齐书·后主纪；资治通鉴·卷一百七十二",
         "chapter": {
-            "no": 32,
+            "no": 29,
             "title": "北周灭齐、突厥分庭与隋室一统",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -40372,7 +38470,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "周书·武帝纪下；北齐书·后主纪；资治通鉴·卷一百七十三",
         "chapter": {
-            "no": 32,
+            "no": 29,
             "title": "北周灭齐、突厥分庭与隋室一统",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -40471,7 +38569,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "周书·王轨传；陈书·吴明彻传；资治通鉴·卷一百七十三",
         "chapter": {
-            "no": 32,
+            "no": 29,
             "title": "北周灭齐、突厥分庭与隋室一统",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -40583,7 +38681,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "周书·韦孝宽传；陈书·宣帝纪；资治通鉴·卷一百七十三",
         "chapter": {
-            "no": 32,
+            "no": 29,
             "title": "北周灭齐、突厥分庭与隋室一统",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -40696,7 +38794,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "隋书·高祖纪上；周书·尉迟迥传；资治通鉴·卷一百七十四",
         "chapter": {
-            "no": 32,
+            "no": 29,
             "title": "北周灭齐、突厥分庭与隋室一统",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -40791,7 +38889,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "隋书·卫昭王爽传；隋书·突厥传；资治通鉴·卷一百七十五",
         "chapter": {
-            "no": 32,
+            "no": 29,
             "title": "北周灭齐、突厥分庭与隋室一统",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -40839,7 +38937,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_guihua",
+                        "name": "归化城",
+                        "lat": 40.84,
+                        "lng": 111.68
+                    }
+                ]
             },
             "chronicleFrom": "city_taiyuan",
             "targetLat": 41.266,
@@ -40874,7 +38979,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "隋书·杨素传；资治通鉴·卷一百七十六",
         "chapter": {
-            "no": 32,
+            "no": 29,
             "title": "北周灭齐、突厥分庭与隋室一统",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -40944,7 +39049,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "隋书·高祖纪下；隋书·贺若弼韩擒虎传；陈书·后主纪；资治通鉴·卷一百七十七",
         "chapter": {
-            "no": 32,
+            "no": 29,
             "title": "北周灭齐、突厥分庭与隋室一统",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -41002,7 +39107,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "隋书·杨素传；隋书·来护儿传；资治通鉴·卷一百七十七",
         "chapter": {
-            "no": 32,
+            "no": 29,
             "title": "北周灭齐、突厥分庭与隋室一统",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -41106,7 +39211,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "隋书·杨素传；隋书·突厥传；资治通鉴·卷一百七十八",
         "chapter": {
-            "no": 32,
+            "no": 29,
             "title": "北周灭齐、突厥分庭与隋室一统",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -41157,7 +39262,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_jingsai",
+                        "name": "静塞",
+                        "lat": 37.448637,
+                        "lng": 106.6745
+                    }
+                ]
             },
             "chronicleFrom": "city_changan",
             "targetLat": 37.998,
@@ -41191,7 +39303,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "隋书·史万岁传；隋书·长孙晟传；资治通鉴·卷一百七十九",
         "chapter": {
-            "no": 32,
+            "no": 29,
             "title": "北周灭齐、突厥分庭与隋室一统",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -41232,7 +39344,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_zhangguojuncheng",
+                        "name": "彰国军城",
+                        "lat": 39.5761,
+                        "lng": 113.1894
+                    },
+                    {
+                        "id": "city_datong",
+                        "name": "大同",
+                        "lat": 40.08,
+                        "lng": 113.3
+                    },
+                    {
+                        "id": "city_wuzhousai",
+                        "name": "善无",
+                        "lat": 39.998214,
+                        "lng": 112.420349
+                    }
+                ]
             },
             "chronicleFrom": "city_taiyuan",
             "targetLat": 40.38,
@@ -41266,7 +39397,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "隋书·炀帝纪上；隋书·杨素传；隋书·庶人谅传；资治通鉴·卷一百八十",
         "chapter": {
-            "no": 32,
+            "no": 29,
             "title": "北周灭齐、突厥分庭与隋室一统",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -41333,7 +39464,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_daling",
+                        "name": "大陵",
+                        "lat": 37.42,
+                        "lng": 112.02
+                    }
+                ]
             },
             "chronicleFrom": "city_changan",
             "targetLat": 37.87,
@@ -41367,7 +39505,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "隋书·炀帝纪上；隋书·吐谷浑传；资治通鉴·卷一百八十一",
         "chapter": {
-            "no": 32,
+            "no": 29,
             "title": "北周灭齐、突厥分庭与隋室一统",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -41392,7 +39530,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "青唐城",
                     "lat": 36.644182,
-                    "lng": 101.738892
+                    "lng": 101.738892,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -41432,7 +39574,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "隋书·炀帝纪下；隋书·高丽传；资治通鉴·卷一百八十一",
         "chapter": {
-            "no": 33,
+            "no": 30,
             "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -41484,7 +39626,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_anshicheng",
+                        "name": "安市城",
+                        "lat": 40.8,
+                        "lng": 122.75
+                    }
+                ]
             },
             "chronicleFrom": "city_fanyang",
             "targetLat": 41.27,
@@ -41518,7 +39667,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "隋书·宇文述传；三国史记·乙支文德传；资治通鉴·卷一百八十一",
         "chapter": {
-            "no": 33,
+            "no": 30,
             "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -41599,7 +39748,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "隋书·杨玄感传；隋书·宇文述传；资治通鉴·卷一百八十二",
         "chapter": {
-            "no": 33,
+            "no": 30,
             "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -41685,7 +39834,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_zhaoge",
+                        "name": "朝歌",
+                        "lat": 35.6,
+                        "lng": 114.18
+                    },
+                    {
+                        "id": "city_huojia",
+                        "name": "获嘉",
+                        "lat": 35.26,
+                        "lng": 113.66
+                    },
+                    {
+                        "id": "city_hulaoguan",
+                        "name": "虎牢关",
+                        "lat": 34.81,
+                        "lng": 113.17
+                    }
+                ]
             },
             "chronicleFrom": "city_liaoyang",
             "targetLat": 34.62,
@@ -41719,7 +39887,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "隋书·炀帝纪下；隋书·来护儿传；资治通鉴·卷一百八十二",
         "chapter": {
-            "no": 33,
+            "no": 30,
             "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -41740,6 +39908,40 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "gaogouli",
                 "after": "gaogouli"
             },
+            "routeVia": [
+                {
+                    "name": "乌骨岛",
+                    "lat": 38.35,
+                    "lng": 120.9,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_wugudao",
+                                "name": "乌骨岛",
+                                "lat": 38.35,
+                                "lng": 120.9
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "卑沙城",
+                    "lat": 39.444692,
+                    "lng": 121.959229,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_beishacheng",
+                                "name": "卑沙城",
+                                "lat": 39.444692,
+                                "lng": 121.959229
+                            }
+                        ]
+                    }
+                }
+            ],
             "chronicleFrom": "city_dengzhou",
             "targetLat": 39.105,
             "targetLng": 121.785,
@@ -41772,7 +39974,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "隋书·炀帝纪；资治通鉴·隋纪七",
         "chapter": {
-            "no": 33,
+            "no": 30,
             "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -41826,7 +40028,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·李密传；资治通鉴·隋纪八",
         "chapter": {
-            "no": 33,
+            "no": 30,
             "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -41907,7 +40109,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "大唐创业起居注；资治通鉴·隋纪八",
         "chapter": {
-            "no": 33,
+            "no": 30,
             "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -41930,9 +40132,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "大陵",
-                    "lat": 37.42,
-                    "lng": 112.02
+                    "name": "灵石关",
+                    "lat": 36.844462,
+                    "lng": 111.796875,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_daling",
+                                "name": "大陵",
+                                "lat": 37.42,
+                                "lng": 112.02
+                            }
+                        ]
+                    }
                 }
             ],
             "chronicleFrom": "city_taiyuan",
@@ -41967,7 +40180,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·太宗本纪；资治通鉴·唐纪二",
         "chapter": {
-            "no": 33,
+            "no": 30,
             "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -42031,7 +40244,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·窦建德传；资治通鉴·唐纪三",
         "chapter": {
-            "no": 33,
+            "no": 30,
             "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -42089,7 +40302,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·刘武周传；资治通鉴·唐纪四",
         "chapter": {
-            "no": 33,
+            "no": 30,
             "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -42157,7 +40370,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·窦建德传；资治通鉴·唐纪五",
         "chapter": {
-            "no": 33,
+            "no": 30,
             "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -42183,7 +40396,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "潼关",
                     "lat": 34.54,
-                    "lng": 110.29
+                    "lng": 110.29,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "洛阳",
@@ -42192,24 +40409,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "leg": {
                         "mode": "land",
                         "hops": [
-                            {
-                                "id": "city_hedong",
-                                "name": "安邑",
-                                "lat": 35.15,
-                                "lng": 111
-                            },
-                            {
-                                "id": "city_tongguan",
-                                "name": "潼关",
-                                "lat": 34.54,
-                                "lng": 110.29
-                            },
-                            {
-                                "id": "city_hanguguan",
-                                "name": "函谷关",
-                                "lat": 34.615131,
-                                "lng": 110.915222
-                            },
                             {
                                 "id": "city_mianchi",
                                 "name": "渑池",
@@ -42256,7 +40455,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·李靖传；资治通鉴·唐纪五",
         "chapter": {
-            "no": 33,
+            "no": 30,
             "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -42336,7 +40535,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·刘黑闼传；资治通鉴·唐纪五",
         "chapter": {
-            "no": 33,
+            "no": 30,
             "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -42409,7 +40608,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·隐太子建成传；资治通鉴·唐纪六",
         "chapter": {
-            "no": 33,
+            "no": 30,
             "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -42505,7 +40704,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·辅公祏传；资治通鉴·唐纪六",
         "chapter": {
-            "no": 33,
+            "no": 30,
             "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -42607,7 +40806,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·梁师都传；资治通鉴·唐纪八",
         "chapter": {
-            "no": 33,
+            "no": 30,
             "title": "隋征高句丽、大业末乱与李唐扫平群雄",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -42638,12 +40837,30 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "肤施",
                     "lat": 36.59,
-                    "lng": 109.48
+                    "lng": 109.48,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_baoanjun",
+                                "name": "保安军",
+                                "lat": 36.82,
+                                "lng": 108.77
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_jingbianbao",
+                        "name": "靖边堡",
+                        "lat": 37.5685,
+                        "lng": 108.8608
+                    }
+                ]
             },
             "chronicleFrom": "city_changan",
             "targetLat": 38.02,
@@ -42677,7 +40894,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·李靖传；资治通鉴·唐纪九",
         "chapter": {
-            "no": 34,
+            "no": 31,
             "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -42753,7 +40970,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·吐谷浑传；资治通鉴·唐纪十",
         "chapter": {
-            "no": 34,
+            "no": 31,
             "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -42925,7 +41142,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·吐蕃传；资治通鉴·唐纪十一",
         "chapter": {
-            "no": 34,
+            "no": 31,
             "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -42984,7 +41201,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·高昌传；资治通鉴·唐纪十一",
         "chapter": {
-            "no": 34,
+            "no": 31,
             "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -43107,7 +41324,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·郭孝恪传；资治通鉴·唐纪十三",
         "chapter": {
-            "no": 34,
+            "no": 31,
             "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -43190,7 +41407,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "资治通鉴·唐纪十四；三国史记·高句丽本纪",
         "chapter": {
-            "no": 34,
+            "no": 31,
             "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -43249,7 +41466,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·铁勒传；资治通鉴·唐纪十四",
         "chapter": {
-            "no": 34,
+            "no": 31,
             "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -43295,7 +41512,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_douweihunhe",
+                        "name": "都尉溷河",
+                        "lat": 47.859243,
+                        "lng": 103.96637
+                    },
+                    {
+                        "id": "city_woluduocheng",
+                        "name": "青岭牙帐",
+                        "lat": 47.698601,
+                        "lng": 102.631531
+                    }
+                ]
             },
             "chronicleFrom": "city_shengle",
             "targetLat": 47.6,
@@ -43332,7 +41562,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·突厥传上；资治通鉴·唐纪十五",
         "chapter": {
-            "no": 34,
+            "no": 31,
             "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -43402,7 +41632,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_teerhunjuntai",
+                        "name": "特尔浑",
+                        "lat": 48.089107,
+                        "lng": 99.538879
+                    },
+                    {
+                        "id": "city_wuliyasutai",
+                        "name": "乌城",
+                        "lat": 47.74,
+                        "lng": 96.84
+                    },
+                    {
+                        "id": "city_zhabuhanjuntai",
+                        "name": "扎布汗",
+                        "lat": 47.844489,
+                        "lng": 94.174805
+                    },
+                    {
+                        "id": "city_kobdo",
+                        "name": "科布多",
+                        "lat": 48.01,
+                        "lng": 91.64
+                    },
+                    {
+                        "id": "city_sogok",
+                        "name": "索果克",
+                        "lat": 48.35,
+                        "lng": 89.65
+                    }
+                ]
             },
             "chronicleFrom": "city_shengle",
             "targetLat": 47.64,
@@ -43437,7 +41698,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·苏定方传；资治通鉴·唐纪十六",
         "chapter": {
-            "no": 34,
+            "no": 31,
             "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -43468,7 +41729,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_alimalig_xj",
+                        "name": "阿力麻里",
+                        "lat": 44.1916,
+                        "lng": 80.7017
+                    }
+                ]
             },
             "chronicleFrom": "city_bieshibali",
             "targetLat": 43.92,
@@ -43508,7 +41776,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·苏定方传；三国史记·百济本纪",
         "chapter": {
-            "no": 34,
+            "no": 31,
             "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -43539,6 +41807,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "sea",
                         "hops": [
                             {
+                                "id": "city_kaesong",
+                                "name": "开城",
+                                "lat": 37.97,
+                                "lng": 126.55
+                            },
+                            {
                                 "id": "city_dewudao",
                                 "name": "德物岛",
                                 "lat": 37.05,
@@ -43550,7 +41824,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_sabi",
+                        "name": "泗沘",
+                        "lat": 36.255354,
+                        "lng": 126.949768
+                    }
+                ]
             },
             "chronicleFrom": "city_wendeng",
             "targetLat": 36.28,
@@ -43586,7 +41867,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·薛仁贵传；资治通鉴·唐纪十六",
         "chapter": {
-            "no": 34,
+            "no": 31,
             "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -43611,17 +41892,36 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "迪化城",
                     "lat": 43.735353,
-                    "lng": 87.574768
+                    "lng": 87.574768,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_chuyue",
+                                "name": "处月",
+                                "lat": 44.2,
+                                "lng": 87.95
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "达坂城",
                     "lat": 43.339165,
-                    "lng": 88.258667
+                    "lng": 88.258667,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "托克逊",
                     "lat": 42.79,
-                    "lng": 88.65
+                    "lng": 88.65,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "chronicleFrom": "city_bieshibali",
@@ -43658,7 +41958,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·刘仁轨传；日本书纪·天智纪",
         "chapter": {
-            "no": 34,
+            "no": 31,
             "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -43674,6 +41974,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "熊津白江口",
+            "routeVia": [
+                {
+                    "name": "泗沘",
+                    "lat": 36.255354,
+                    "lng": 126.949768,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_sabi",
             "targetLat": 35.96,
             "targetLng": 126.42,
@@ -43728,7 +42039,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "资治通鉴·唐纪十七；新唐书·西域于阗传",
         "chapter": {
-            "no": 34,
+            "no": 31,
             "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -43784,7 +42095,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·李勣传；资治通鉴·唐纪十七",
         "chapter": {
-            "no": 34,
+            "no": 31,
             "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -43848,7 +42159,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_shenyang",
+                        "name": "沈阳",
+                        "lat": 41.80203,
+                        "lng": 123.43689
+                    }
+                ]
             },
             "chronicleFrom": "city_chaoyang",
             "targetLat": 41.89,
@@ -43882,7 +42200,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·李勣传；三国史记·高句丽本纪",
         "chapter": {
-            "no": 34,
+            "no": 31,
             "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -43981,7 +42299,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·薛仁贵传；资治通鉴·唐纪十七",
         "chapter": {
-            "no": 34,
+            "no": 31,
             "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -44041,7 +42359,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "资治通鉴·唐纪十八；三国史记·新罗本纪",
         "chapter": {
-            "no": 34,
+            "no": 31,
             "title": "唐灭东突厥、平西域与灭百济高句丽",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -44112,7 +42430,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "资治通鉴·唐纪十八；三国史记·新罗本纪",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -44184,7 +42502,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "三国史记·新罗本纪；资治通鉴·唐纪十八",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -44253,7 +42571,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·黑齿常之传；资治通鉴·唐纪十八",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -44318,7 +42636,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·裴行俭传；资治通鉴·唐纪十八",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -44390,7 +42708,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·裴行俭传；资治通鉴·唐纪十九",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -44406,6 +42724,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "朔州北境金牙山",
+            "routeVia": [
+                {
+                    "name": "盛乐",
+                    "lat": 40.38,
+                    "lng": 111.82,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_guihua",
             "targetLat": 40.4,
             "targetLng": 112.1,
@@ -44438,7 +42767,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·薛仁贵传；资治通鉴·唐纪十九",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -44512,7 +42841,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·吐蕃传；资治通鉴·唐纪二十",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -44583,7 +42912,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·突厥传上；资治通鉴·唐纪二十一",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -44693,7 +43022,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·王孝杰传；资治通鉴·唐纪二十一",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -44757,7 +43086,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·王孝杰传；资治通鉴·唐纪二十二",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -44811,7 +43140,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·北狄渤海靺鞨传；资治通鉴·唐纪二十二",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -44866,7 +43195,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·唐休璟传；资治通鉴·唐纪二十二",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -44920,7 +43249,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "泰伯里·历代先知与帝王史；巴拉祖里·诸国征服史",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -45006,7 +43335,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·突厥传上；资治通鉴·唐纪二十四",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -45058,7 +43387,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "泰伯里·历代先知与帝王史；纳尔沙希·布哈拉史",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -45128,7 +43457,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "泰伯里·历代先知与帝王史；巴拉祖里·诸国征服史",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -45154,12 +43483,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "撒马尔罕",
                     "lat": 39.6525,
-                    "lng": 66.9714
+                    "lng": 66.9714,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "怛蜜",
                     "lat": 37.22,
-                    "lng": 67.28
+                    "lng": 67.28,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -45200,7 +43537,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·郭虔瓘传；资治通鉴·唐纪二十六",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -45254,7 +43591,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·王晙传；资治通鉴·唐纪二十六",
         "chapter": {
-            "no": 35,
+            "no": 32,
             "title": "唐蕃高原拉锯与大食东西扩张",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -45271,6 +43608,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "渭州武街谷与长城堡",
+            "routeVia": [
+                {
+                    "name": "襄武",
+                    "lat": 35.032229,
+                    "lng": 104.587097,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_lintao",
             "targetLat": 35.12,
             "targetLng": 104.22,
@@ -45305,7 +43653,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "资治通鉴·唐纪二十七；新唐书·张孝嵩传",
         "chapter": {
-            "no": 36,
+            "no": 33,
             "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -45438,7 +43786,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·郭知运传；册府元龟·帝王部",
         "chapter": {
-            "no": 36,
+            "no": 33,
             "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -45461,20 +43809,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 103.21,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_yunwu",
-                                "name": "允吾",
-                                "lat": 36.301845,
-                                "lng": 102.897949
-                            },
-                            {
-                                "id": "city_lanzhou",
-                                "name": "皋兰",
-                                "lat": 36.062422,
-                                "lng": 103.765869
-                            }
-                        ]
+                        "hops": []
                     }
                 },
                 {
@@ -45537,7 +43872,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "泰伯里·历代先知与帝王史；巴拉祖里·诸国征服史",
         "chapter": {
-            "no": 36,
+            "no": 33,
             "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -45558,7 +43893,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "怛罗斯",
                     "lat": 42.885995,
-                    "lng": 71.347961
+                    "lng": 71.347961,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_zhizhicheng",
+                                "name": "郅支城",
+                                "lat": 42.906205,
+                                "lng": 72.765198
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "柘折城",
@@ -45572,7 +43918,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_julushicheng",
+                        "name": "居鲁士城",
+                        "lat": 39.91,
+                        "lng": 69
+                    }
+                ]
             },
             "chronicleFrom": "city_suiye",
             "targetLat": 40.28,
@@ -45608,7 +43961,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·王君㚟传；资治通鉴·唐纪二十九",
         "chapter": {
-            "no": 36,
+            "no": 33,
             "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -45635,7 +43988,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "删丹",
                     "lat": 38.78,
-                    "lng": 101.08
+                    "lng": 101.08,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "chronicleFrom": "city_zhangye",
@@ -45671,7 +44028,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·张守珪传；资治通鉴·唐纪二十九",
         "chapter": {
-            "no": 36,
+            "no": 33,
             "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -45730,7 +44087,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·郁林王恪孙祎传；资治通鉴·唐纪二十九",
         "chapter": {
-            "no": 36,
+            "no": 33,
             "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -45752,6 +44109,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "tubo",
                 "after": "tang"
             },
+            "routeVia": [
+                {
+                    "name": "青唐城",
+                    "lat": 36.644182,
+                    "lng": 101.738892,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_ledou",
             "targetLat": 36.56,
             "targetLng": 101.35,
@@ -45786,7 +44154,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "泰伯里·历代先知与帝王史；伊本·阿西尔·全史",
         "chapter": {
-            "no": 36,
+            "no": 33,
             "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -45842,7 +44210,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·北狄契丹传；资治通鉴·唐纪二十九",
         "chapter": {
-            "no": 36,
+            "no": 33,
             "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -45915,7 +44283,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·突厥传下；资治通鉴·唐纪三十",
         "chapter": {
-            "no": 36,
+            "no": 33,
             "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -45970,7 +44338,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·突厥传下；资治通鉴·唐纪三十",
         "chapter": {
-            "no": 36,
+            "no": 33,
             "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -46000,7 +44368,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_almaliq",
+                        "name": "弓月城",
+                        "lat": 43.979013,
+                        "lng": 79.648132
+                    }
+                ]
             },
             "chronicleFrom": "city_bieshibali",
             "targetLat": 42.6,
@@ -46035,7 +44410,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "泰伯里·历代先知与帝王史；伊本·阿西尔·全史",
         "chapter": {
-            "no": 36,
+            "no": 33,
             "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -46104,7 +44479,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·王忠嗣传；新唐书·王忠嗣传",
         "chapter": {
-            "no": 36,
+            "no": 33,
             "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -46120,6 +44495,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "代北桑乾河谷",
+            "routeVia": [
+                {
+                    "name": "彰国军城",
+                    "lat": 39.5761,
+                    "lng": 113.1894,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "大同",
+                    "lat": 40.08,
+                    "lng": 113.3,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_yanmenguan",
             "targetLat": 40.15,
             "targetLng": 113.55,
@@ -46154,7 +44549,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·突厥传下；资治通鉴·唐纪三十",
         "chapter": {
-            "no": 36,
+            "no": 33,
             "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -46250,7 +44645,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·王忠嗣传；资治通鉴·唐纪三十一",
         "chapter": {
-            "no": 36,
+            "no": 33,
             "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -46368,7 +44763,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·玄宗本纪；资治通鉴·唐纪三十一",
         "chapter": {
-            "no": 36,
+            "no": 33,
             "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -46450,7 +44845,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·王忠嗣传；资治通鉴·唐纪三十一",
         "chapter": {
-            "no": 36,
+            "no": 33,
             "title": "唐与突骑施、吐蕃争衡与后突厥灭亡",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -46498,7 +44893,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "武川镇",
                     "lat": 41.2661,
-                    "lng": 111.1322
+                    "lng": 111.1322,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -46539,7 +44938,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·王忠嗣传；资治通鉴·唐纪三十一",
         "chapter": {
-            "no": 37,
+            "no": 34,
             "title": "怛罗斯之战与安史之乱",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -46681,7 +45080,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·高仙芝传；资治通鉴·唐纪三十二",
         "chapter": {
-            "no": 37,
+            "no": 34,
             "title": "怛罗斯之战与安史之乱",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -46796,7 +45195,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·哥舒翰传；资治通鉴·唐纪三十二",
         "chapter": {
-            "no": 37,
+            "no": 34,
             "title": "怛罗斯之战与安史之乱",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -46818,6 +45217,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "tubo",
                 "after": "tang"
             },
+            "routeVia": [
+                {
+                    "name": "青唐城",
+                    "lat": 36.644182,
+                    "lng": 101.738892,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_ledou",
             "targetLat": 36.56,
             "targetLng": 101.35,
@@ -46851,7 +45261,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·高仙芝传；伊本·阿西尔·全史",
         "chapter": {
-            "no": 37,
+            "no": 34,
             "title": "怛罗斯之战与安史之乱",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -46892,7 +45302,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "贵山城",
                     "lat": 41.290174,
-                    "lng": 71.666565
+                    "lng": 71.666565,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -46933,7 +45347,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·张孝忠传；资治通鉴·唐纪三十二",
         "chapter": {
-            "no": 37,
+            "no": 34,
             "title": "怛罗斯之战与安史之乱",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -47019,7 +45433,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·封常清传；旧唐书·段秀实传",
         "chapter": {
-            "no": 37,
+            "no": 34,
             "title": "怛罗斯之战与安史之乱",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -47045,17 +45459,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "于阗",
                     "lat": 37.1,
-                    "lng": 79.92
+                    "lng": 79.92,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_dawushenkate",
+                                "name": "大乌什",
+                                "lat": 41.13,
+                                "lng": 82.78
+                            },
+                            {
+                                "id": "city_kungang",
+                                "name": "昆岗",
+                                "lat": 40.54,
+                                "lng": 81.26
+                            },
+                            {
+                                "id": "city_mazhatage",
+                                "name": "麻扎塔格",
+                                "lat": 38.58,
+                                "lng": 80.8
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "盘橐",
                     "lat": 39.485,
-                    "lng": 76.0007
-                },
-                {
-                    "name": "石头城",
-                    "lat": 37.7725,
-                    "lng": 75.2264,
+                    "lng": 76.0007,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -47070,14 +45502,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "name": "英吉沙尔",
                                 "lat": 38.929502,
                                 "lng": 76.225891
-                            },
-                            {
-                                "id": "city_shule",
-                                "name": "盘橐",
-                                "lat": 39.485,
-                                "lng": 76.0007
                             }
                         ]
+                    }
+                },
+                {
+                    "name": "石头城",
+                    "lat": 37.7725,
+                    "lng": 75.2264,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
                     }
                 }
             ],
@@ -47119,7 +45554,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·忠义颜杲卿传；资治通鉴·唐纪三十四",
         "chapter": {
-            "no": 37,
+            "no": 34,
             "title": "怛罗斯之战与安史之乱",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -47173,7 +45608,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·哥舒翰传；资治通鉴·唐纪三十四",
         "chapter": {
-            "no": 37,
+            "no": 34,
             "title": "怛罗斯之战与安史之乱",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -47240,7 +45675,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·李光弼传；资治通鉴·唐纪三十六",
         "chapter": {
-            "no": 37,
+            "no": 34,
             "title": "怛罗斯之战与安史之乱",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -47311,7 +45746,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·郭子仪传；资治通鉴·唐纪三十六",
         "chapter": {
-            "no": 37,
+            "no": 34,
             "title": "怛罗斯之战与安史之乱",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -47379,7 +45814,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·忠义张巡传；韩愈·张中丞传后叙",
         "chapter": {
-            "no": 37,
+            "no": 34,
             "title": "怛罗斯之战与安史之乱",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -47435,7 +45870,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·史思明传；资治通鉴·唐纪三十七",
         "chapter": {
-            "no": 37,
+            "no": 34,
             "title": "怛罗斯之战与安史之乱",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -47494,7 +45929,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·仆固怀恩传；资治通鉴·唐纪三十九",
         "chapter": {
-            "no": 37,
+            "no": 34,
             "title": "怛罗斯之战与安史之乱",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -47517,38 +45952,49 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
+                    "name": "潼关",
+                    "lat": 34.54,
+                    "lng": 110.29,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_shayuan",
+                                "name": "长宁",
+                                "lat": 35.0032,
+                                "lng": 109.9319
+                            },
+                            {
+                                "id": "city_weinan",
+                                "name": "渭南",
+                                "lat": 34.5,
+                                "lng": 109.51
+                            }
+                        ]
+                    }
+                },
+                {
                     "name": "函谷关",
                     "lat": 34.615131,
                     "lng": 110.915222,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_hedong",
-                                "name": "安邑",
-                                "lat": 35.15,
-                                "lng": 111
-                            },
-                            {
-                                "id": "city_tongguan",
-                                "name": "潼关",
-                                "lat": 34.54,
-                                "lng": 110.29
-                            }
-                        ]
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "渑池",
+                    "lat": 34.76,
+                    "lng": 111.76,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
                     }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_mianchi",
-                        "name": "渑池",
-                        "lat": 34.76,
-                        "lng": 111.76
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_luoyang",
             "targetLat": 34.72,
@@ -47582,7 +46028,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·郭子仪传；资治通鉴·唐纪四十",
         "chapter": {
-            "no": 37,
+            "no": 34,
             "title": "怛罗斯之战与安史之乱",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -47598,6 +46044,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "京兆泾阳与灵台白渠",
+            "routeVia": [
+                {
+                    "name": "长安",
+                    "lat": 34.27,
+                    "lng": 108.93,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_changan",
             "targetLat": 34.53,
             "targetLng": 108.84,
@@ -47630,7 +46087,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·郭子仪传；资治通鉴·唐纪四十一",
         "chapter": {
-            "no": 37,
+            "no": 34,
             "title": "怛罗斯之战与安史之乱",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -47669,7 +46126,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_xiaoguan",
+                        "name": "萧关",
+                        "lat": 35.657289,
+                        "lng": 106.32019
+                    },
+                    {
+                        "id": "city_jingsai",
+                        "name": "静塞",
+                        "lat": 37.448637,
+                        "lng": 106.6745
+                    }
+                ]
             },
             "chronicleFrom": "city_fengtian",
             "targetLat": 38.08,
@@ -47703,7 +46173,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "旧唐书·马璘传；资治通鉴·唐纪四十一",
         "chapter": {
-            "no": 37,
+            "no": 34,
             "title": "怛罗斯之战与安史之乱",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -47771,7 +46241,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《法兰克王室年鉴》",
         "chapter": {
-            "no": 38,
+            "no": 35,
             "title": "查理曼东征与唐室中兴藩镇",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -47830,7 +46300,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《查理曼传》",
         "chapter": {
-            "no": 38,
+            "no": 35,
             "title": "查理曼东征与唐室中兴藩镇",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -47957,7 +46427,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪四十一》",
         "chapter": {
-            "no": 38,
+            "no": 35,
             "title": "查理曼东征与唐室中兴藩镇",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -48020,7 +46490,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《法兰克王室年鉴》",
         "chapter": {
-            "no": 38,
+            "no": 35,
             "title": "查理曼东征与唐室中兴藩镇",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -48096,7 +46566,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《旧唐书·郭子仪传》",
         "chapter": {
-            "no": 38,
+            "no": 35,
             "title": "查理曼东征与唐室中兴藩镇",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -48157,7 +46627,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪四十二》",
         "chapter": {
-            "no": 38,
+            "no": 35,
             "title": "查理曼东征与唐室中兴藩镇",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -48250,7 +46720,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《旧唐书·马燧传》",
         "chapter": {
-            "no": 38,
+            "no": 35,
             "title": "查理曼东征与唐室中兴藩镇",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -48319,7 +46789,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《法兰克王室年鉴》",
         "chapter": {
-            "no": 38,
+            "no": 35,
             "title": "查理曼东征与唐室中兴藩镇",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -48456,7 +46926,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪四十四》",
         "chapter": {
-            "no": 38,
+            "no": 35,
             "title": "查理曼东征与唐室中兴藩镇",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -48512,7 +46982,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《旧唐书·李晟传》",
         "chapter": {
-            "no": 38,
+            "no": 35,
             "title": "查理曼东征与唐室中兴藩镇",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -48572,7 +47042,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪四十六》",
         "chapter": {
-            "no": 38,
+            "no": 35,
             "title": "查理曼东征与唐室中兴藩镇",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -48664,7 +47134,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《旧唐书·吐蕃传》",
         "chapter": {
-            "no": 38,
+            "no": 35,
             "title": "查理曼东征与唐室中兴藩镇",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -48680,6 +47150,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "关内道陇州汧阳城郊",
+            "routeVia": [
+                {
+                    "name": "岐山",
+                    "lat": 34.506539,
+                    "lng": 107.487488,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_qishan",
             "targetLat": 34.643,
             "targetLng": 107.132,
@@ -48712,7 +47193,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪四十八》",
         "chapter": {
-            "no": 38,
+            "no": 35,
             "title": "查理曼东征与唐室中兴藩镇",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -48770,7 +47251,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《法兰克王室年鉴》",
         "chapter": {
-            "no": 38,
+            "no": 35,
             "title": "查理曼东征与唐室中兴藩镇",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -48796,7 +47277,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "马格德堡",
                     "lat": 52.13,
-                    "lng": 11.61
+                    "lng": 11.61,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "哈弗尔贝格",
@@ -48804,20 +47289,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 12.07,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_magedebao",
-                                "name": "马格德堡",
-                                "lat": 52.13,
-                                "lng": 11.61
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_rostock",
+                        "name": "罗斯托克",
+                        "lat": 54.09,
+                        "lng": 12.13
+                    }
+                ]
             },
             "chronicleFrom": "city_bremen",
             "targetLat": 54.053,
@@ -48852,7 +47337,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《法兰克王室年鉴》",
         "chapter": {
-            "no": 38,
+            "no": 35,
             "title": "查理曼东征与唐室中兴藩镇",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -48971,7 +47456,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪五十》",
         "chapter": {
-            "no": 38,
+            "no": 35,
             "title": "查理曼东征与唐室中兴藩镇",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -49042,7 +47527,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《法兰克王室年鉴》",
         "chapter": {
-            "no": 38,
+            "no": 35,
             "title": "查理曼东征与唐室中兴藩镇",
             "act": 4,
             "actTitle": "迁徙时代与隋唐",
@@ -49142,7 +47627,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《法兰克王室年鉴》",
         "chapter": {
-            "no": 39,
+            "no": 36,
             "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -49232,7 +47717,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《法兰克王室年鉴》",
         "chapter": {
-            "no": 39,
+            "no": 36,
             "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -49279,7 +47764,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "布拉格",
                     "lat": 50.07,
-                    "lng": 14.43
+                    "lng": 14.43,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -49318,7 +47807,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宣信者塞奥法诺斯编年史》",
         "chapter": {
-            "no": 39,
+            "no": 36,
             "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -49376,7 +47865,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《法兰克王室年鉴》",
         "chapter": {
-            "no": 39,
+            "no": 36,
             "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -49404,15 +47893,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lat": 45.44,
                     "lng": 12.31,
                     "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_venice",
-                                "name": "威尼斯",
-                                "lat": 45.44,
-                                "lng": 12.31
-                            }
-                        ]
+                        "mode": "land",
+                        "hops": []
                     }
                 }
             ],
@@ -49469,7 +47951,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宣信者塞奥法诺斯编年史》",
         "chapter": {
-            "no": 39,
+            "no": 36,
             "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -49509,19 +47991,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
+                    "name": "卡比莱",
+                    "lat": 42.55,
+                    "lng": 26.48,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
                     "name": "普雷斯拉夫",
                     "lat": 43.142315,
                     "lng": 26.813148,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_kabyle",
-                                "name": "卡比莱",
-                                "lat": 42.55,
-                                "lng": 26.48
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -49557,7 +48041,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续塞奥法诺斯编年史》",
         "chapter": {
-            "no": 39,
+            "no": 36,
             "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -49613,7 +48097,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪五十五》",
         "chapter": {
-            "no": 39,
+            "no": 36,
             "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -49675,7 +48159,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《瓜廖尔铭文》",
         "chapter": {
-            "no": 39,
+            "no": 36,
             "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -49769,7 +48253,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《旧唐书·李愬传》",
         "chapter": {
-            "no": 39,
+            "no": 36,
             "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -49851,7 +48335,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪五十七》",
         "chapter": {
-            "no": 39,
+            "no": 36,
             "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -49922,7 +48406,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪五十九》",
         "chapter": {
-            "no": 39,
+            "no": 36,
             "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -49980,7 +48464,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪六十》",
         "chapter": {
-            "no": 39,
+            "no": 36,
             "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -50062,7 +48546,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《新唐书·回鹘传》",
         "chapter": {
-            "no": 39,
+            "no": 36,
             "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -50130,7 +48614,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪六十三》",
         "chapter": {
-            "no": 39,
+            "no": 36,
             "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -50182,7 +48666,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《旧唐书·石雄传》",
         "chapter": {
-            "no": 39,
+            "no": 36,
             "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -50207,12 +48691,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "盛乐",
                     "lat": 40.38,
-                    "lng": 111.82
-                },
-                {
-                    "name": "归化城",
-                    "lat": 40.84,
-                    "lng": 111.68,
+                    "lng": 111.82,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -50221,14 +48700,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "name": "善无",
                                 "lat": 39.998214,
                                 "lng": 112.420349
-                            },
-                            {
-                                "id": "city_shengle",
-                                "name": "盛乐",
-                                "lat": 40.38,
-                                "lng": 111.82
                             }
                         ]
+                    }
+                },
+                {
+                    "name": "归化城",
+                    "lat": 40.84,
+                    "lng": 111.68,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
                     }
                 },
                 {
@@ -50273,7 +48755,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪六十四》",
         "chapter": {
-            "no": 39,
+            "no": 36,
             "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -50390,7 +48872,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪六十四》",
         "chapter": {
-            "no": 39,
+            "no": 36,
             "title": "克鲁姆破拜占庭、元和削藩与回鹘覆亡",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -50448,7 +48930,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《旧唐书·宣宗纪》",
         "chapter": {
-            "no": 40,
+            "no": 37,
             "title": "归义军复河西、阿尔弗雷德抗维京与黄巢之乱",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -50513,7 +48995,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《新唐书·张议潮传》",
         "chapter": {
-            "no": 40,
+            "no": 37,
             "title": "归义军复河西、阿尔弗雷德抗维京与黄巢之乱",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -50594,7 +49076,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续塞奥法诺斯编年史》",
         "chapter": {
-            "no": 40,
+            "no": 37,
             "title": "归义军复河西、阿尔弗雷德抗维京与黄巢之乱",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -50676,7 +49158,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪六十五》",
         "chapter": {
-            "no": 40,
+            "no": 37,
             "title": "归义军复河西、阿尔弗雷德抗维京与黄巢之乱",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -50696,12 +49178,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "萧关",
                     "lat": 35.657289,
-                    "lng": 106.32019
+                    "lng": 106.32019,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "汧源",
                     "lat": 34.89,
-                    "lng": 106.86
+                    "lng": 106.86,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "陇城",
@@ -50715,18 +49205,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "leg": {
                         "mode": "land",
                         "hops": [
-                            {
-                                "id": "city_xiaoguan",
-                                "name": "萧关",
-                                "lat": 35.657289,
-                                "lng": 106.32019
-                            },
-                            {
-                                "id": "city_longzhou",
-                                "name": "汧源",
-                                "lat": 34.89,
-                                "lng": 106.86
-                            },
                             {
                                 "id": "city_longcheng",
                                 "name": "陇城",
@@ -50774,7 +49252,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪六十六》",
         "chapter": {
-            "no": 40,
+            "no": 37,
             "title": "归义军复河西、阿尔弗雷德抗维京与黄巢之乱",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -50851,7 +49329,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续塞奥法诺斯编年史》",
         "chapter": {
-            "no": 40,
+            "no": 37,
             "title": "归义军复河西、阿尔弗雷德抗维京与黄巢之乱",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -50914,7 +49392,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《盎格鲁撒克逊编年史》",
         "chapter": {
-            "no": 40,
+            "no": 37,
             "title": "归义军复河西、阿尔弗雷德抗维京与黄巢之乱",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -50934,7 +49412,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "里伯",
                     "lat": 55.33,
-                    "lng": 8.76
+                    "lng": 8.76,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_jelling",
+                                "name": "耶灵",
+                                "lat": 55.756,
+                                "lng": 9.42
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "海牙",
@@ -50948,12 +49437,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "leg": {
                         "mode": "sea",
                         "hops": [
-                            {
-                                "id": "city_ribe",
-                                "name": "里伯",
-                                "lat": 55.33,
-                                "lng": 8.76
-                            },
                             {
                                 "id": "city_hague",
                                 "name": "海牙",
@@ -51002,7 +49485,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《盎格鲁撒克逊编年史》",
         "chapter": {
-            "no": 40,
+            "no": 37,
             "title": "归义军复河西、阿尔弗雷德抗维京与黄巢之乱",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -51033,25 +49516,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "林肯",
                     "lat": 53.23,
-                    "lng": -0.54
+                    "lng": -0.54,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_stamford",
+                                "name": "斯坦福",
+                                "lat": 52.65,
+                                "lng": -0.48
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_stamford",
-                        "name": "斯坦福",
-                        "lat": 52.65,
-                        "lng": -0.48
-                    },
-                    {
-                        "id": "city_lincoln",
-                        "name": "林肯",
-                        "lat": 53.23,
-                        "lng": -0.54
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_norwich",
             "targetLat": 53.961,
@@ -51085,7 +49566,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《盎格鲁撒克逊编年史》",
         "chapter": {
-            "no": 40,
+            "no": 37,
             "title": "归义军复河西、阿尔弗雷德抗维京与黄巢之乱",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -51144,7 +49625,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《阿尔弗雷德传》",
         "chapter": {
-            "no": 40,
+            "no": 37,
             "title": "归义军复河西、阿尔弗雷德抗维京与黄巢之乱",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -51201,7 +49682,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪七十》",
         "chapter": {
-            "no": 40,
+            "no": 37,
             "title": "归义军复河西、阿尔弗雷德抗维京与黄巢之乱",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -51284,7 +49765,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《路易之歌》",
         "chapter": {
-            "no": 40,
+            "no": 37,
             "title": "归义军复河西、阿尔弗雷德抗维京与黄巢之乱",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -51352,7 +49833,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《旧五代史·唐书·武皇纪》",
         "chapter": {
-            "no": 40,
+            "no": 37,
             "title": "归义军复河西、阿尔弗雷德抗维京与黄巢之乱",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -51433,7 +49914,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪七十一》",
         "chapter": {
-            "no": 40,
+            "no": 37,
             "title": "归义军复河西、阿尔弗雷德抗维京与黄巢之乱",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -51548,7 +50029,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《新五代史·唐本纪》",
         "chapter": {
-            "no": 40,
+            "no": 37,
             "title": "归义军复河西、阿尔弗雷德抗维京与黄巢之乱",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -51606,7 +50087,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪七十四》",
         "chapter": {
-            "no": 40,
+            "no": 37,
             "title": "归义军复河西、阿尔弗雷德抗维京与黄巢之乱",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -51628,21 +50109,40 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "tang",
                 "after": "shatuo"
             },
-            "routeVia": [
-                {
-                    "name": "洛阳",
-                    "lat": 34.62,
-                    "lng": 112.45
-                },
-                {
-                    "name": "临汾",
-                    "lat": 36.088,
-                    "lng": 111.516724
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_hulaoguan",
+                        "name": "虎牢关",
+                        "lat": 34.81,
+                        "lng": 113.17
+                    },
+                    {
+                        "id": "city_luoyang",
+                        "name": "洛阳",
+                        "lat": 34.62,
+                        "lng": 112.45
+                    },
+                    {
+                        "id": "city_zhiguan",
+                        "name": "轵关",
+                        "lat": 35.15,
+                        "lng": 112.3
+                    },
+                    {
+                        "id": "city_quwo",
+                        "name": "曲沃",
+                        "lat": 35.631,
+                        "lng": 111.474
+                    },
+                    {
+                        "id": "city_linfen",
+                        "name": "临汾",
+                        "lat": 36.088,
+                        "lng": 111.516724
+                    }
+                ]
             },
             "chronicleFrom": "city_bianliang",
             "targetLat": 36.735,
@@ -51676,7 +50176,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《旧五代史·唐书·武皇纪》",
         "chapter": {
-            "no": 41,
+            "no": 38,
             "title": "契丹建国与后梁、后唐晋梁争霸",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -51801,7 +50301,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪七十七》",
         "chapter": {
-            "no": 41,
+            "no": 38,
             "title": "契丹建国与后梁、后唐晋梁争霸",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -51889,7 +50389,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《新五代史·刘守光传》",
         "chapter": {
-            "no": 41,
+            "no": 38,
             "title": "契丹建国与后梁、后唐晋梁争霸",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -51947,7 +50447,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《旧五代史·唐书·武皇纪》",
         "chapter": {
-            "no": 41,
+            "no": 38,
             "title": "契丹建国与后梁、后唐晋梁争霸",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -52005,7 +50505,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪七十九》",
         "chapter": {
-            "no": 41,
+            "no": 38,
             "title": "契丹建国与后梁、后唐晋梁争霸",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -52079,7 +50579,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《新五代史·王师范传》",
         "chapter": {
-            "no": 41,
+            "no": 38,
             "title": "契丹建国与后梁、后唐晋梁争霸",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -52124,30 +50624,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": [
                             {
-                                "id": "bf_cangting",
-                                "name": "bf_cangting",
-                                "lat": 35.98,
-                                "lng": 115.65
-                            },
-                            {
-                                "id": "city_liaocheng",
-                                "name": "聊城",
-                                "lat": 36.4322,
-                                "lng": 115.9552
-                            },
-                            {
-                                "id": "city_dongping",
-                                "name": "东平",
-                                "lat": 35.92,
-                                "lng": 116.3
-                            },
-                            {
-                                "id": "city_qufu",
-                                "name": "曲阜",
-                                "lat": 35.6,
-                                "lng": 116.98
-                            },
-                            {
                                 "id": "city_boyang",
                                 "name": "奉高",
                                 "lat": 36.15,
@@ -52159,7 +50635,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_juli",
+                        "name": "巨里",
+                        "lat": 36.73,
+                        "lng": 117.65
+                    }
+                ]
             },
             "chronicleFrom": "city_qishan",
             "targetLat": 36.815,
@@ -52193,7 +50676,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·唐纪八十一》",
         "chapter": {
-            "no": 41,
+            "no": 38,
             "title": "契丹建国与后梁、后唐晋梁争霸",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -52262,7 +50745,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《新五代史·唐本纪》",
         "chapter": {
-            "no": 41,
+            "no": 38,
             "title": "契丹建国与后梁、后唐晋梁争霸",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -52333,7 +50816,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《旧五代史·刘知俊传》",
         "chapter": {
-            "no": 41,
+            "no": 38,
             "title": "契丹建国与后梁、后唐晋梁争霸",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -52405,7 +50888,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·后梁纪二》",
         "chapter": {
-            "no": 41,
+            "no": 38,
             "title": "契丹建国与后梁、后唐晋梁争霸",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -52453,7 +50936,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·后梁纪三》",
         "chapter": {
-            "no": 41,
+            "no": 38,
             "title": "契丹建国与后梁、后唐晋梁争霸",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -52471,6 +50954,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "河北道冀州蓨县景城原野",
             "routeVia": [
                 {
+                    "name": "朝歌",
+                    "lat": 35.6,
+                    "lng": 114.18,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
                     "name": "大名",
                     "lat": 36.5138,
                     "lng": 115.3043,
@@ -52478,16 +50970,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": [
                             {
-                                "id": "city_zhaoge",
-                                "name": "朝歌",
-                                "lat": 35.6,
-                                "lng": 114.18
-                            },
-                            {
                                 "id": "city_anyang",
                                 "name": "安阳",
                                 "lat": 36.1,
                                 "lng": 114.39
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "邢台",
+                    "lat": 37.07,
+                    "lng": 114.5,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_handan",
+                                "name": "邯郸",
+                                "lat": 36.61,
+                                "lng": 114.49
                             }
                         ]
                     }
@@ -52499,18 +51001,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "leg": {
                         "mode": "land",
                         "hops": [
-                            {
-                                "id": "city_handan",
-                                "name": "邯郸",
-                                "lat": 36.61,
-                                "lng": 114.49
-                            },
-                            {
-                                "id": "city_xingtai",
-                                "name": "邢台",
-                                "lat": 37.07,
-                                "lng": 114.5
-                            },
                             {
                                 "id": "city_liyang",
                                 "name": "巨鹿",
@@ -52557,7 +51047,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《新五代史·刘守光传》",
         "chapter": {
-            "no": 41,
+            "no": 38,
             "title": "契丹建国与后梁、后唐晋梁争霸",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -52659,7 +51149,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·后梁纪四》",
         "chapter": {
-            "no": 41,
+            "no": 38,
             "title": "契丹建国与后梁、后唐晋梁争霸",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -52741,7 +51231,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·后梁纪五》",
         "chapter": {
-            "no": 41,
+            "no": 38,
             "title": "契丹建国与后梁、后唐晋梁争霸",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -52761,12 +51251,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "聊城",
                     "lat": 36.4322,
-                    "lng": 115.9552
+                    "lng": 115.9552,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "bf_cangting",
+                        "name": "bf_cangting",
+                        "lat": 35.98,
+                        "lng": 115.65
+                    }
+                ]
             },
             "chronicleFrom": "city_daming",
             "targetLat": 35.758,
@@ -52800,7 +51301,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《新五代史·四夷附录》",
         "chapter": {
-            "no": 41,
+            "no": 38,
             "title": "契丹建国与后梁、后唐晋梁争霸",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -52824,20 +51325,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 115.3043,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "bf_cangting",
-                                "name": "bf_cangting",
-                                "lat": 35.98,
-                                "lng": 115.65
-                            },
-                            {
-                                "id": "city_liaocheng",
-                                "name": "聊城",
-                                "lat": 36.4322,
-                                "lng": 115.9552
-                            }
-                        ]
+                        "hops": []
                     }
                 },
                 {
@@ -52911,7 +51399,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《旧五代史·王彦章传》",
         "chapter": {
-            "no": 41,
+            "no": 38,
             "title": "契丹建国与后梁、后唐晋梁争霸",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -53018,7 +51506,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《辽史·太祖纪》",
         "chapter": {
-            "no": 41,
+            "no": 38,
             "title": "契丹建国与后梁、后唐晋梁争霸",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -53120,7 +51608,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《辽史·太祖纪》",
         "chapter": {
-            "no": 42,
+            "no": 39,
             "title": "契丹南下、莱希菲尔德与后周南征",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -53180,7 +51668,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_aodongcheng",
+                        "name": "敖东城",
+                        "lat": 43.37,
+                        "lng": 128.22
+                    }
+                ]
             },
             "chronicleFrom": "city_linhuang",
             "targetLat": 44.045,
@@ -53215,7 +51710,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·后唐纪五》",
         "chapter": {
-            "no": 42,
+            "no": 39,
             "title": "契丹南下、莱希菲尔德与后周南征",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -53324,7 +51819,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《旧五代史·唐书·明宗纪》",
         "chapter": {
-            "no": 42,
+            "no": 39,
             "title": "契丹南下、莱希菲尔德与后周南征",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -53387,7 +51882,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "维杜金德《萨克森人编年史》",
         "chapter": {
-            "no": 42,
+            "no": 39,
             "title": "契丹南下、莱希菲尔德与后周南征",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -53444,7 +51939,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·后晋纪一》",
         "chapter": {
-            "no": 42,
+            "no": 39,
             "title": "契丹南下、莱希菲尔德与后周南征",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -53501,7 +51996,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《旧五代史·晋书·安重荣传》",
         "chapter": {
-            "no": 42,
+            "no": 39,
             "title": "契丹南下、莱希菲尔德与后周南征",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -53591,7 +52086,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·后晋纪五》",
         "chapter": {
-            "no": 42,
+            "no": 39,
             "title": "契丹南下、莱希菲尔德与后周南征",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -53643,7 +52138,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·后晋纪五》",
         "chapter": {
-            "no": 42,
+            "no": 39,
             "title": "契丹南下、莱希菲尔德与后周南征",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -53693,7 +52188,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·后晋纪六》",
         "chapter": {
-            "no": 42,
+            "no": 39,
             "title": "契丹南下、莱希菲尔德与后周南征",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -53745,7 +52240,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《旧五代史·周书·太祖纪》",
         "chapter": {
-            "no": 42,
+            "no": 39,
             "title": "契丹南下、莱希菲尔德与后周南征",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -53842,7 +52337,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·后汉纪四》",
         "chapter": {
-            "no": 42,
+            "no": 39,
             "title": "契丹南下、莱希菲尔德与后周南征",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -53923,7 +52418,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《旧五代史·周书·太祖纪》",
         "chapter": {
-            "no": 42,
+            "no": 39,
             "title": "契丹南下、莱希菲尔德与后周南征",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -54001,7 +52496,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·后周纪二》",
         "chapter": {
-            "no": 42,
+            "no": 39,
             "title": "契丹南下、莱希菲尔德与后周南征",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -54026,7 +52521,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "天井关",
                     "lat": 35.27,
-                    "lng": 112.93
+                    "lng": 112.93,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "chronicleFrom": "city_bianliang",
@@ -54066,7 +52565,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "维杜金德《萨克森人编年史》",
         "chapter": {
-            "no": 42,
+            "no": 39,
             "title": "契丹南下、莱希菲尔德与后周南征",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -54150,7 +52649,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·后周纪三》",
         "chapter": {
-            "no": 42,
+            "no": 39,
             "title": "契丹南下、莱希菲尔德与后周南征",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -54233,7 +52732,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·后周纪四》",
         "chapter": {
-            "no": 42,
+            "no": 39,
             "title": "契丹南下、莱希菲尔德与后周南征",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -54335,7 +52834,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《资治通鉴·后周纪五》",
         "chapter": {
-            "no": 42,
+            "no": 39,
             "title": "契丹南下、莱希菲尔德与后周南征",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -54417,7 +52916,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷一",
         "chapter": {
-            "no": 43,
+            "no": 40,
             "title": "北宋一统中原与宋辽初战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -54443,12 +52942,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "虎牢关",
                     "lat": 34.81,
-                    "lng": 113.17
+                    "lng": 113.17,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "获嘉",
                     "lat": 35.26,
-                    "lng": 113.66
+                    "lng": 113.66,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "chronicleFrom": "city_bianliang",
@@ -54483,7 +52990,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷四",
         "chapter": {
-            "no": 43,
+            "no": 40,
             "title": "北宋一统中原与宋辽初战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -54615,7 +53122,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷五",
         "chapter": {
-            "no": 43,
+            "no": 40,
             "title": "北宋一统中原与宋辽初战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -54694,7 +53201,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷六",
         "chapter": {
-            "no": 43,
+            "no": 40,
             "title": "北宋一统中原与宋辽初战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -54725,7 +53232,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "南郑",
                     "lat": 33.07,
-                    "lng": 107.02
+                    "lng": 107.02,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -54764,7 +53275,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷七",
         "chapter": {
-            "no": 43,
+            "no": 40,
             "title": "北宋一统中原与宋辽初战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -54845,7 +53356,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷十二",
         "chapter": {
-            "no": 43,
+            "no": 40,
             "title": "北宋一统中原与宋辽初战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -54875,26 +53386,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 111.55,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_yongan",
-                                "name": "永安",
-                                "lat": 24.066563,
-                                "lng": 110.626831
-                            },
-                            {
-                                "id": "city_cangwu",
-                                "name": "苍梧",
-                                "lat": 23.47,
-                                "lng": 111.31
-                            }
-                        ]
+                        "hops": []
                     }
                 },
                 {
                     "name": "湟溪关",
                     "lat": 24.16,
-                    "lng": 113.38
+                    "lng": 113.38,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "清远",
@@ -54902,20 +53404,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 113.06,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_yangshanguan",
-                                "name": "阳山关",
-                                "lat": 24.78,
-                                "lng": 112.65
-                            },
-                            {
-                                "id": "city_huangxiguan",
-                                "name": "湟溪关",
-                                "lat": 24.16,
-                                "lng": 113.38
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -54962,7 +53451,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "利奥·迪亚科诺斯《历史》",
         "chapter": {
-            "no": 43,
+            "no": 40,
             "title": "北宋一统中原与宋辽初战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -55061,7 +53550,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷十五",
         "chapter": {
-            "no": 43,
+            "no": 40,
             "title": "北宋一统中原与宋辽初战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -55164,7 +53653,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷十六",
         "chapter": {
-            "no": 43,
+            "no": 40,
             "title": "北宋一统中原与宋辽初战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -55224,7 +53713,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷二十",
         "chapter": {
-            "no": 43,
+            "no": 40,
             "title": "北宋一统中原与宋辽初战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -55281,7 +53770,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_tongdi",
+                        "name": "铜鞮",
+                        "lat": 36.7741,
+                        "lng": 112.6675
+                    }
+                ]
             },
             "chronicleFrom": "city_bianliang",
             "targetLat": 37.792,
@@ -55315,7 +53811,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《辽史·耶律休哥传》与《宋史·太宗纪》",
         "chapter": {
-            "no": 43,
+            "no": 40,
             "title": "北宋一统中原与宋辽初战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -55413,7 +53909,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·杨业传》",
         "chapter": {
-            "no": 43,
+            "no": 40,
             "title": "北宋一统中原与宋辽初战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -55467,7 +53963,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷二十五与《宋史·夏国传》",
         "chapter": {
-            "no": 43,
+            "no": 40,
             "title": "北宋一统中原与宋辽初战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -55537,7 +54033,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷二十七与《辽史·圣宗纪》",
         "chapter": {
-            "no": 43,
+            "no": 40,
             "title": "北宋一统中原与宋辽初战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -55554,6 +54050,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "河北涿州西南拒马河北岸岐沟关",
+            "routeVia": [
+                {
+                    "name": "范阳",
+                    "lat": 39.48,
+                    "lng": 115.98,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_baoding",
             "targetLat": 39.352,
             "targetLng": 115.808,
@@ -55587,7 +54094,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·杨业传》与《辽史·耶律斜轸传》",
         "chapter": {
-            "no": 43,
+            "no": 40,
             "title": "北宋一统中原与宋辽初战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -55616,7 +54123,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 112.24,
                     "leg": {
                         "mode": "land",
-                        "hops": []
+                        "hops": [
+                            {
+                                "id": "city_xiurongchuan",
+                                "name": "秀容川",
+                                "lat": 38.42,
+                                "lng": 112.73
+                            },
+                            {
+                                "id": "city_taiyuan",
+                                "name": "晋阳",
+                                "lat": 37.87,
+                                "lng": 112.55
+                            }
+                        ]
                     }
                 }
             ],
@@ -55652,7 +54172,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷二十九与《宋史·李继隆传》",
         "chapter": {
-            "no": 43,
+            "no": 40,
             "title": "北宋一统中原与宋辽初战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -55704,7 +54224,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《高丽史·徐熙传》与《辽史·圣宗纪》",
         "chapter": {
-            "no": 43,
+            "no": 40,
             "title": "北宋一统中原与宋辽初战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -55758,7 +54278,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·折御卿传》与《续资治通鉴长编》卷三十七",
         "chapter": {
-            "no": 44,
+            "no": 41,
             "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -55812,7 +54332,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·杨延昭传》与《续资治通鉴长编》卷四十五",
         "chapter": {
-            "no": 44,
+            "no": 41,
             "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -55868,7 +54388,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷五十一与《宋史·裴济传》",
         "chapter": {
-            "no": 44,
+            "no": 41,
             "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -55922,7 +54442,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·吐蕃传》与《续资治通鉴长编》卷五十五",
         "chapter": {
-            "no": 44,
+            "no": 41,
             "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -55992,7 +54512,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷五十八与《辽史·圣宗纪》",
         "chapter": {
-            "no": 44,
+            "no": 41,
             "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -56046,7 +54566,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《高丽史·康兆传》与《辽史·圣宗纪》",
         "chapter": {
-            "no": 44,
+            "no": 41,
             "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -56117,7 +54637,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《高丽史·姜邯赞传》与《辽史·萧排押传》",
         "chapter": {
-            "no": 44,
+            "no": 41,
             "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -56186,7 +54706,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《高丽史·姜邯赞传》与《辽史·圣宗纪》",
         "chapter": {
-            "no": 44,
+            "no": 41,
             "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -56244,7 +54764,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《坦贾武尔拉贾拉杰斯瓦拉神庙铭文》",
         "chapter": {
-            "no": 44,
+            "no": 41,
             "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -56274,7 +54794,30 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "吉打",
                     "lat": 5.71,
-                    "lng": 100.43
+                    "lng": 100.43,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_yaqi",
+                                "name": "亚齐",
+                                "lat": 5.55,
+                                "lng": 95.32
+                            },
+                            {
+                                "id": "city_pidie",
+                                "name": "佩迪尔",
+                                "lat": 5.38,
+                                "lng": 95.96
+                            },
+                            {
+                                "id": "city_kedah",
+                                "name": "吉打",
+                                "lat": 5.71,
+                                "lng": 100.43
+                            }
+                        ]
+                    }
                 },
                 {
                     "name": "马六甲",
@@ -56284,7 +54827,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_sanfoqi",
+                        "name": "巨港",
+                        "lat": -2.99,
+                        "lng": 104.75
+                    }
+                ]
             },
             "chronicleFrom": "city_tanjiawuer",
             "targetLat": -2.991,
@@ -56321,7 +54871,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷一百零六与《宋史·回鹘传》",
         "chapter": {
-            "no": 44,
+            "no": 41,
             "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -56383,7 +54933,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "白哈基《马斯乌德史》",
         "chapter": {
-            "no": 44,
+            "no": 41,
             "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -56455,7 +55005,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·狄青传》与《续资治通鉴长编》卷一百二十五",
         "chapter": {
-            "no": 44,
+            "no": 41,
             "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -56512,7 +55062,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·刘平传》与《续资治通鉴长编》卷一百二十六",
         "chapter": {
-            "no": 44,
+            "no": 41,
             "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -56577,7 +55127,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "白哈基《马斯乌德史》与伊本·艾西尔《完备史》",
         "chapter": {
-            "no": 44,
+            "no": 41,
             "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -56631,7 +55181,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷一百三十一与《宋史·任福传》",
         "chapter": {
-            "no": 44,
+            "no": 41,
             "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -56699,7 +55249,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷一百三十七与《宋史·葛怀敏传》",
         "chapter": {
-            "no": 44,
+            "no": 41,
             "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -56773,7 +55323,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·景泰传》与《续资治通鉴长编》卷一百三十七",
         "chapter": {
-            "no": 44,
+            "no": 41,
             "title": "澶渊之盟、辽丽战争与宋夏三大战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -56795,6 +55345,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "song",
                 "after": "song"
             },
+            "routeVia": [
+                {
+                    "name": "萧关",
+                    "lat": 35.657289,
+                    "lng": 106.32019,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_xiaoguan",
             "targetLat": 35.542,
             "targetLng": 106.685,
@@ -56828,7 +55389,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《辽史·兴宗纪》与《宋史·夏国传》",
         "chapter": {
-            "no": 45,
+            "no": 42,
             "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -56922,7 +55483,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "普瓦捷的威廉《威廉公爵功业记》",
         "chapter": {
-            "no": 45,
+            "no": 42,
             "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -56982,7 +55543,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《辽史·兴宗纪》与《续资治通鉴长编》卷一百六十七",
         "chapter": {
-            "no": 45,
+            "no": 42,
             "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -57037,7 +55598,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "伊本·艾西尔《完备史》",
         "chapter": {
-            "no": 45,
+            "no": 42,
             "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -57167,7 +55728,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷一百七十二与《宋史·侬智高传》",
         "chapter": {
-            "no": 45,
+            "no": 42,
             "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -57225,7 +55786,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷一百七十四与《宋史·狄青传》",
         "chapter": {
-            "no": 45,
+            "no": 42,
             "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -57288,7 +55849,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阿马图斯《诺曼人史》与马拉泰拉《功业记》",
         "chapter": {
-            "no": 45,
+            "no": 42,
             "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -57352,7 +55913,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《盎格鲁-撒克逊编年史》",
         "chapter": {
-            "no": 45,
+            "no": 42,
             "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -57374,6 +55935,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "yinggelan",
                 "after": "yinggelan"
             },
+            "routeVia": [
+                {
+                    "name": "格洛斯特",
+                    "lat": 51.86,
+                    "lng": -2.24,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_buyiersi",
             "targetLat": 52.056,
             "targetLng": -2.716,
@@ -57408,7 +55980,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "伊本·艾西尔《完备史》与锡卜特《时代之镜》",
         "chapter": {
-            "no": 45,
+            "no": 42,
             "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -57498,7 +56070,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "伊本·艾西尔《完备史》",
         "chapter": {
-            "no": 45,
+            "no": 42,
             "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -57539,7 +56111,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_lihaimen",
+                        "name": "里海门",
+                        "lat": 35.25,
+                        "lng": 52.34
+                    }
+                ]
             },
             "chronicleFrom": "city_nishabuer",
             "targetLat": 35.593,
@@ -57574,7 +56153,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "马拉泰拉《罗杰伯爵与吉斯卡尔功业记》",
         "chapter": {
-            "no": 45,
+            "no": 42,
             "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -57654,7 +56233,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "马拉泰拉《罗杰伯爵与吉斯卡尔功业记》",
         "chapter": {
-            "no": 45,
+            "no": 42,
             "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -57676,9 +56255,36 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "kalbids",
                 "after": "xixiliwangguo"
             },
+            "routeVia": [
+                {
+                    "name": "那不勒斯",
+                    "lat": 40.85,
+                    "lng": 14.26,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "科森扎",
+                    "lat": 39.3,
+                    "lng": 16.25,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
-                "mode": "sea",
-                "hops": []
+                "mode": "land",
+                "hops": [
+                    {
+                        "id": "city_mileto",
+                        "name": "米莱托",
+                        "lat": 38.61,
+                        "lng": 16.06
+                    }
+                ]
             },
             "chronicleFrom": "city_meierfei",
             "targetLat": 38.194,
@@ -57714,7 +56320,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "斯诺里·斯蒂德吕松《挪威王列传》",
         "chapter": {
-            "no": 45,
+            "no": 42,
             "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -57746,15 +56352,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lat": 57.7,
                     "lng": 11.97,
                     "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_gothenburg",
-                                "name": "哥德堡",
-                                "lat": 57.7,
-                                "lng": 11.97
-                            }
-                        ]
+                        "mode": "land",
+                        "hops": []
                     }
                 }
             ],
@@ -57812,7 +56411,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "马拉泰拉《罗杰伯爵与吉斯卡尔功业记》",
         "chapter": {
-            "no": 45,
+            "no": 42,
             "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -57872,7 +56471,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "埃德萨的马修《编年史》与伊本·艾西尔《完备史》",
         "chapter": {
-            "no": 45,
+            "no": 42,
             "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -57977,7 +56576,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《盎格鲁-撒克逊编年史》与《巴约挂毯铭文》",
         "chapter": {
-            "no": 45,
+            "no": 42,
             "title": "塞尔柱西进、狄青平侬智高与黑斯廷斯",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -58043,7 +56642,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "奥德里克·维塔利斯《教会史》与《盎格鲁-撒克逊编年史》",
         "chapter": {
-            "no": 46,
+            "no": 43,
             "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -58069,30 +56668,25 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "斯坦福",
                     "lat": 52.65,
-                    "lng": -0.48
+                    "lng": -0.48,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "林肯",
                     "lat": 53.23,
-                    "lng": -0.54
+                    "lng": -0.54,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_stamford",
-                        "name": "斯坦福",
-                        "lat": 52.65,
-                        "lng": -0.48
-                    },
-                    {
-                        "id": "city_lincoln",
-                        "name": "林肯",
-                        "lat": 53.23,
-                        "lng": -0.54
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_lundun",
             "targetLat": 53.958,
@@ -58128,7 +56722,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "米海尔·阿塔利亚特斯《历史》与布里恩尼奥斯《史料》",
         "chapter": {
-            "no": 46,
+            "no": 43,
             "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -58148,7 +56742,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "阿赫拉特",
                     "lat": 38.75,
-                    "lng": 42.49
+                    "lng": 42.49,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "埃尔津詹",
@@ -58169,7 +56767,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "bf_nikebolisi",
+                        "name": "bf_nikebolisi",
+                        "lat": 40.3,
+                        "lng": 37.8
+                    }
+                ]
             },
             "chronicleFrom": "city_tushpa",
             "targetLat": 39.748,
@@ -58203,7 +56808,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "米海尔·阿塔利亚特斯《历史》与伊本·艾西尔《完备史》",
         "chapter": {
-            "no": 46,
+            "no": 43,
             "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -58301,7 +56906,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷二百三十七与《宋史·王韶传》",
         "chapter": {
-            "no": 46,
+            "no": 43,
             "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -58387,7 +56992,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷二百四十二与《宋史·王韶传》",
         "chapter": {
-            "no": 46,
+            "no": 43,
             "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -58456,7 +57061,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷二百五十二与《宋史·王韶传》",
         "chapter": {
-            "no": 46,
+            "no": 43,
             "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -58472,6 +57077,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "defender",
             "targetName": "甘肃广河定羌城至临夏河州宁河寨",
+            "routeVia": [
+                {
+                    "name": "狄道",
+                    "lat": 35.37,
+                    "lng": 103.86,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_fuhan",
             "targetLat": 35.482,
             "targetLng": 103.568,
@@ -58504,7 +57120,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷三百十九与《宋史·夏国传》",
         "chapter": {
-            "no": 46,
+            "no": 43,
             "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -58573,7 +57189,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《续资治通鉴长编》卷三百二十九与《宋史·徐禧传》",
         "chapter": {
-            "no": 46,
+            "no": 43,
             "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -58631,7 +57247,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·王厚传》《皇宋十朝纲要》",
         "chapter": {
-            "no": 46,
+            "no": 43,
             "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -58658,30 +57274,25 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "皋兰",
                     "lat": 36.062422,
-                    "lng": 103.765869
+                    "lng": 103.765869,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "允吾",
                     "lat": 36.301845,
-                    "lng": 102.897949
+                    "lng": 102.897949,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_lanzhou",
-                        "name": "皋兰",
-                        "lat": 36.062422,
-                        "lng": 103.765869
-                    },
-                    {
-                        "id": "city_yunwu",
-                        "name": "允吾",
-                        "lat": 36.301845,
-                        "lng": 102.897949
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_fuhan",
             "targetLat": 36.488,
@@ -58717,7 +57328,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《高丽史·尹瓘传》《金史·世纪》",
         "chapter": {
-            "no": 46,
+            "no": 43,
             "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -58775,7 +57386,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《金史·太祖本纪》《辽史·萧奉先传》",
         "chapter": {
-            "no": 46,
+            "no": 43,
             "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -58843,7 +57454,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《金史·太祖本纪》《辽史·天祚皇帝纪》",
         "chapter": {
-            "no": 46,
+            "no": 43,
             "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -58907,7 +57518,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·刘法传》《宋史·夏国传》",
         "chapter": {
-            "no": 46,
+            "no": 43,
             "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -58958,7 +57569,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·童贯传》《青溪寇轨》",
         "chapter": {
-            "no": 46,
+            "no": 43,
             "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -59016,7 +57627,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·张叔夜传》《东都事略·徽宗纪》",
         "chapter": {
-            "no": 46,
+            "no": 43,
             "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -59036,30 +57647,25 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "沭阳",
                     "lat": 34.12,
-                    "lng": 118.79
+                    "lng": 118.79,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "郯城",
                     "lat": 34.549568,
-                    "lng": 118.317261
+                    "lng": 118.317261,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_shuyang",
-                        "name": "沭阳",
-                        "lat": 34.12,
-                        "lng": 118.79
-                    },
-                    {
-                        "id": "city_tancheng",
-                        "name": "郯城",
-                        "lat": 34.549568,
-                        "lng": 118.317261
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_huaiyin",
             "targetLat": 34.56,
@@ -59093,7 +57699,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《辽史·天祚皇帝纪》《金史·娄室传》",
         "chapter": {
-            "no": 46,
+            "no": 43,
             "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -59147,7 +57753,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·忠义王禀传》《金史·宗翰传》",
         "chapter": {
-            "no": 46,
+            "no": 43,
             "title": "曼齐刻尔特、熙河开边与女真灭辽",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -59237,7 +57843,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《三朝北盟会编》《宋史·钦宗本纪》",
         "chapter": {
-            "no": 47,
+            "no": 44,
             "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -59280,12 +57886,27 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "天井关",
                     "lat": 35.27,
-                    "lng": 112.93
+                    "lng": 112.93,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "虎牢关",
                     "lat": 34.81,
-                    "lng": 113.17
+                    "lng": 113.17,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_huojia",
+                                "name": "获嘉",
+                                "lat": 35.26,
+                                "lng": 113.66
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -59325,7 +57946,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·韩世忠传》《金史·宗弼传》",
         "chapter": {
-            "no": 47,
+            "no": 44,
             "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -59386,7 +58007,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·张浚传》《金史·娄室传》",
         "chapter": {
-            "no": 47,
+            "no": 44,
             "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -59404,25 +58025,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "关中耀州富平北原",
             "routeVia": [
                 {
+                    "name": "奉天",
+                    "lat": 34.53,
+                    "lng": 108.24,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
                     "name": "渭南",
                     "lat": 34.5,
                     "lng": 109.51,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_fengtian",
-                                "name": "奉天",
-                                "lat": 34.53,
-                                "lng": 108.24
-                            },
-                            {
-                                "id": "city_changan",
-                                "name": "长安",
-                                "lat": 34.27,
-                                "lng": 108.93
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -59458,7 +58075,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·吴玠传》《金史·宗弼传》",
         "chapter": {
-            "no": 47,
+            "no": 44,
             "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -59481,6 +58098,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "song",
                 "after": "song"
             },
+            "routeVia": [
+                {
+                    "name": "大散关",
+                    "lat": 34.28,
+                    "lng": 106.95,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_changan",
             "targetLat": 34.33,
             "targetLng": 107.12,
@@ -59514,7 +58142,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·吴玠传》《建炎以来系年要录》",
         "chapter": {
-            "no": 47,
+            "no": 44,
             "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -59570,7 +58198,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·吴玠传》《金史·宗弼传》",
         "chapter": {
-            "no": 47,
+            "no": 44,
             "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -59630,7 +58258,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·岳飞传》《鄂国金佗稡编》",
         "chapter": {
-            "no": 47,
+            "no": 44,
             "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -59708,7 +58336,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·岳飞传》《建炎以来系年要录》",
         "chapter": {
-            "no": 47,
+            "no": 44,
             "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -59786,7 +58414,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·刘锜传》《顺昌战胜破贼录》",
         "chapter": {
-            "no": 47,
+            "no": 44,
             "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -59844,7 +58472,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·岳飞传》《鄂国金佗稡编》",
         "chapter": {
-            "no": 47,
+            "no": 44,
             "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -59916,7 +58544,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·岳飞传》《建炎以来系年要录》",
         "chapter": {
-            "no": 47,
+            "no": 44,
             "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -59978,7 +58606,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《弗赖辛的奥托腓特烈一世言行录》《米兰年鉴》",
         "chapter": {
-            "no": 47,
+            "no": 44,
             "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -60007,20 +58635,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 11.51,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_niulunbao",
-                                "name": "纽伦堡",
-                                "lat": 49.45,
-                                "lng": 11.07
-                            },
-                            {
-                                "id": "city_leigensibao",
-                                "name": "雷根斯堡",
-                                "lat": 49.01,
-                                "lng": 12.09
-                            }
-                        ]
+                        "hops": []
                     }
                 },
                 {
@@ -60098,7 +58713,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《拉赫温腓特烈言行录续编》《洛迪的奥托内编年史》",
         "chapter": {
-            "no": 47,
+            "no": 44,
             "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -60168,7 +58783,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·李宝传》《金史·苏保衡传》",
         "chapter": {
-            "no": 47,
+            "no": 44,
             "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -60191,15 +58806,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lat": 35.42,
                     "lng": 119.55,
                     "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_shijiudao",
-                                "name": "石臼岛",
-                                "lat": 35.42,
-                                "lng": 119.55
-                            }
-                        ]
+                        "mode": "land",
+                        "hops": []
                     }
                 }
             ],
@@ -60256,7 +58864,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·虞允文传》《金史·海陵本纪》",
         "chapter": {
-            "no": 47,
+            "no": 44,
             "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -60308,7 +58916,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·辛弃疾传》《建炎以来系年要录》",
         "chapter": {
-            "no": 47,
+            "no": 44,
             "title": "岳飞北伐、红胡子南征与采石之战",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -60378,7 +58986,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·李显忠传》《金史·纥石烈志宁传》",
         "chapter": {
-            "no": 48,
+            "no": 45,
             "title": "萨拉丁与狮心王、莱尼亚诺与铁木真兴起",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -60450,7 +59058,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《提尔的威廉海外史》《巴哈丁萨拉丁罕见传记》",
         "chapter": {
-            "no": 48,
+            "no": 45,
             "title": "萨拉丁与狮心王、莱尼亚诺与铁木真兴起",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -60517,7 +59125,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《伊本·艾西尔历史大全》《巴哈丁萨拉丁罕见传记》",
         "chapter": {
-            "no": 48,
+            "no": 45,
             "title": "萨拉丁与狮心王、莱尼亚诺与铁木真兴起",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -60537,44 +59145,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "加沙",
                     "lat": 31.5017,
-                    "lng": 34.4668,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_awalisi",
-                                "name": "阿瓦里斯",
-                                "lat": 30.79,
-                                "lng": 31.83
-                            },
-                            {
-                                "id": "city_peiluximu",
-                                "name": "佩鲁西姆",
-                                "lat": 31.04,
-                                "lng": 32.55
-                            },
-                            {
-                                "id": "city_al_arish",
-                                "name": "阿里什",
-                                "lat": 31.13,
-                                "lng": 33.8
-                            }
-                        ]
-                    }
+                    "lng": 34.4668
                 },
                 {
                     "name": "大马士革",
                     "lat": 33.5131,
-                    "lng": 36.3094,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
+                    "lng": 36.3094
                 },
                 {
                     "name": "埃梅萨",
                     "lat": 34.73,
-                    "lng": 36.71
+                    "lng": 36.71,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -60614,7 +59199,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《米兰年鉴》《罗穆阿尔德编年史》",
         "chapter": {
-            "no": 48,
+            "no": 45,
             "title": "萨拉丁与狮心王、莱尼亚诺与铁木真兴起",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -60667,7 +59252,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《尼基塔斯历史》《埃德萨的米海尔编年史》",
         "chapter": {
-            "no": 48,
+            "no": 45,
             "title": "萨拉丁与狮心王、莱尼亚诺与铁木真兴起",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -60693,12 +59278,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "尼凯亚",
                     "lat": 40.43,
-                    "lng": 29.72
-                },
-                {
-                    "name": "辛纳达",
-                    "lat": 38.54,
-                    "lng": 30.55,
+                    "lng": 29.72,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -60707,25 +59287,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "name": "bf_fcam7_15",
                                 "lat": 40.7167,
                                 "lng": 29.5167
-                            },
-                            {
-                                "id": "city_nixiya",
-                                "name": "尼凯亚",
-                                "lat": 40.43,
-                                "lng": 29.72
-                            },
-                            {
-                                "id": "city_seyute",
-                                "name": "瑟于特",
-                                "lat": 40.03,
-                                "lng": 30.18
-                            },
-                            {
-                                "id": "city_buersa",
-                                "name": "布尔萨",
-                                "lat": 40.18,
-                                "lng": 29.06
-                            },
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "辛纳达",
+                    "lat": 38.54,
+                    "lng": 30.55,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
                             {
                                 "id": "bf_yipususi",
                                 "name": "bf_yipususi",
@@ -60768,7 +59340,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《提尔的威廉海外史》《伊本·艾西尔历史大全》",
         "chapter": {
-            "no": 48,
+            "no": 45,
             "title": "萨拉丁与狮心王、莱尼亚诺与铁木真兴起",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -60816,7 +59388,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《伊本·艾西尔历史大全》《阿布·沙马两国花园书》",
         "chapter": {
-            "no": 48,
+            "no": 45,
             "title": "萨拉丁与狮心王、莱尼亚诺与铁木真兴起",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -60868,7 +59440,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《提尔的威廉海外史》《巴哈丁萨拉丁罕见传记》",
         "chapter": {
-            "no": 48,
+            "no": 45,
             "title": "萨拉丁与狮心王、莱尼亚诺与铁木真兴起",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -60888,7 +59460,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "贝鲁特",
                     "lat": 33.89,
-                    "lng": 35.5
+                    "lng": 35.5,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "chronicleFrom": "city_damasikusi",
@@ -60923,7 +59499,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《提尔的威廉海外史》《伊本·艾西尔历史大全》",
         "chapter": {
-            "no": 48,
+            "no": 45,
             "title": "萨拉丁与狮心王、莱尼亚诺与铁木真兴起",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -60988,7 +59564,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《伊本·艾西尔历史大全》《提尔的威廉海外史续编》",
         "chapter": {
-            "no": 48,
+            "no": 45,
             "title": "萨拉丁与狮心王、莱尼亚诺与铁木真兴起",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -61005,6 +59581,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "加利利太巴列西哈丁双角火山荒原",
+            "routeVia": [
+                {
+                    "name": "bf_ayinzhaluete",
+                    "lat": 32.53,
+                    "lng": 35.44,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_qaqun",
             "targetLat": 32.801,
             "targetLng": 35.45,
@@ -61038,7 +59625,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《巴哈丁萨拉丁罕见传记》《伊马德丁叙利亚征服史》",
         "chapter": {
-            "no": 48,
+            "no": 45,
             "title": "萨拉丁与狮心王、莱尼亚诺与铁木真兴起",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -61129,7 +59716,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《蒙古秘史》《史集·成吉思汗纪》",
         "chapter": {
-            "no": 48,
+            "no": 45,
             "title": "萨拉丁与狮心王、莱尼亚诺与铁木真兴起",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -61196,7 +59783,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《理查国王远征纪》《巴哈丁萨拉丁罕见传记》",
         "chapter": {
-            "no": 48,
+            "no": 45,
             "title": "萨拉丁与狮心王、莱尼亚诺与铁木真兴起",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -61246,7 +59833,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《纳西尔史话》《王冠伟业》",
         "chapter": {
-            "no": 48,
+            "no": 45,
             "title": "萨拉丁与狮心王、莱尼亚诺与铁木真兴起",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -61331,7 +59918,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_ambala",
+                        "name": "安巴拉",
+                        "lat": 30.38,
+                        "lng": 76.78
+                    }
+                ]
             },
             "chronicleFrom": "city_jiaseni",
             "targetLat": 29.74,
@@ -61368,7 +59962,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《蒙古秘史》《金史·完颜襄传》",
         "chapter": {
-            "no": 48,
+            "no": 45,
             "title": "萨拉丁与狮心王、莱尼亚诺与铁木真兴起",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -61393,7 +59987,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_bayantumen",
+                        "name": "巴彦图门",
+                        "lat": 48.053,
+                        "lng": 114.538
+                    },
+                    {
+                        "id": "city_balezhuna",
+                        "name": "巴勒渚纳",
+                        "lat": 48.85,
+                        "lng": 114.6
+                    }
+                ]
             },
             "chronicleFrom": "city_guyanshan",
             "targetLat": 49.35,
@@ -61427,7 +60034,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《蒙古秘史》《元史·太祖本纪》",
         "chapter": {
-            "no": 48,
+            "no": 45,
             "title": "萨拉丁与狮心王、莱尼亚诺与铁木真兴起",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -61498,7 +60105,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《蒙古秘史》《元史·太祖本纪》",
         "chapter": {
-            "no": 48,
+            "no": 45,
             "title": "萨拉丁与狮心王、莱尼亚诺与铁木真兴起",
             "act": 5,
             "actTitle": "中世诸雄与宋辽金夏",
@@ -61523,7 +60130,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_qudiaoalan",
+                        "name": "曲雕阿兰",
+                        "lat": 47.146753,
+                        "lng": 109.204102
+                    }
+                ]
             },
             "chronicleFrom": "city_julunbo",
             "targetLat": 47.72,
@@ -61559,7 +60173,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《元史·太祖本纪》《金史·完颜承裕传》",
         "chapter": {
-            "no": 49,
+            "no": 46,
             "title": "蒙古灭金、西征欧亚与钓鱼城前夜",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -61670,7 +60284,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《元史·石抹明安传》《金史·完颜承晖传》",
         "chapter": {
-            "no": 49,
+            "no": 46,
             "title": "蒙古灭金、西征欧亚与钓鱼城前夜",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -61748,7 +60362,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·孟宗政传》《金史·宣宗本纪》",
         "chapter": {
-            "no": 49,
+            "no": 46,
             "title": "蒙古灭金、西征欧亚与钓鱼城前夜",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -61807,7 +60421,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《世界征服者史》《元史·太祖本纪》",
         "chapter": {
-            "no": 49,
+            "no": 46,
             "title": "蒙古灭金、西征欧亚与钓鱼城前夜",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -61882,7 +60496,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《世界征服者史》《伊本·艾西尔历史大全》",
         "chapter": {
-            "no": 49,
+            "no": 46,
             "title": "蒙古灭金、西征欧亚与钓鱼城前夜",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -61984,7 +60598,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《格鲁吉亚编年史》《伊本·艾西尔历史大全》",
         "chapter": {
-            "no": 49,
+            "no": 46,
             "title": "蒙古灭金、西征欧亚与钓鱼城前夜",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -62060,7 +60674,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《诺夫哥罗德第一编年史》《史集·成吉思汗纪》",
         "chapter": {
-            "no": 49,
+            "no": 46,
             "title": "蒙古灭金、西征欧亚与钓鱼城前夜",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -62132,7 +60746,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《世界征服者史》《格鲁吉亚编年史》",
         "chapter": {
-            "no": 49,
+            "no": 46,
             "title": "蒙古灭金、西征欧亚与钓鱼城前夜",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -62203,7 +60817,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《元史·太祖本纪》《西夏书事》",
         "chapter": {
-            "no": 49,
+            "no": 46,
             "title": "蒙古灭金、西征欧亚与钓鱼城前夜",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -62308,7 +60922,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《元史·太祖本纪》《蒙古秘史》",
         "chapter": {
-            "no": 49,
+            "no": 46,
             "title": "蒙古灭金、西征欧亚与钓鱼城前夜",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -62366,7 +60980,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《金史·完颜陈和尚传》《归潜志》",
         "chapter": {
-            "no": 49,
+            "no": 46,
             "title": "蒙古灭金、西征欧亚与钓鱼城前夜",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -62419,7 +61033,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《金史·完颜合达传》《元史·睿宗传》",
         "chapter": {
-            "no": 49,
+            "no": 46,
             "title": "蒙古灭金、西征欧亚与钓鱼城前夜",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -62519,7 +61133,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《金史·哀宗本纪》《元史·速不台传》",
         "chapter": {
-            "no": 49,
+            "no": 46,
             "title": "蒙古灭金、西征欧亚与钓鱼城前夜",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -62588,7 +61202,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《金史·哀宗本纪》《宋史·孟珙传》",
         "chapter": {
-            "no": 49,
+            "no": 46,
             "title": "蒙古灭金、西征欧亚与钓鱼城前夜",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -62669,7 +61283,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·赵葵传》《齐东野语·端平入洛》",
         "chapter": {
-            "no": 49,
+            "no": 46,
             "title": "蒙古灭金、西征欧亚与钓鱼城前夜",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -62749,7 +61363,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《松迪亚塔史诗》《伊本·赫勒敦柏柏尔人史》",
         "chapter": {
-            "no": 49,
+            "no": 46,
             "title": "蒙古灭金、西征欧亚与钓鱼城前夜",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -62813,7 +61427,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《宋史·孟珙传》《宋季三朝政要》",
         "chapter": {
-            "no": 49,
+            "no": 46,
             "title": "蒙古灭金、西征欧亚与钓鱼城前夜",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -62898,7 +61512,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "奇拉姆巴拉姆之书与尤卡坦风物志",
         "chapter": {
-            "no": 50,
+            "no": 47,
             "title": "蒙古分兵与忽必烈南下灭宋",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -62968,7 +61582,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "马修帕里斯大编年史；马克里齐苏丹史；伊本瓦西尔编年史",
         "chapter": {
-            "no": 50,
+            "no": 47,
             "title": "蒙古分兵与忽必烈南下灭宋",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -63052,7 +61666,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "让德茹安维尔圣路易传；马克里齐苏丹史；阿布菲达人类简史",
         "chapter": {
-            "no": 50,
+            "no": 47,
             "title": "蒙古分兵与忽必烈南下灭宋",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -63106,7 +61720,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "马克里齐苏丹史；伊本瓦西尔编年史；阿布菲达人类简史",
         "chapter": {
-            "no": 50,
+            "no": 47,
             "title": "蒙古分兵与忽必烈南下灭宋",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -63122,6 +61736,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "defender",
             "targetName": "尼罗河三角洲东缘萨利希耶库拉原野",
+            "routeVia": [
+                {
+                    "name": "阿瓦里斯",
+                    "lat": 30.79,
+                    "lng": 31.83,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_mengfeisi",
             "targetLat": 30.8,
             "targetLng": 31.99,
@@ -63158,7 +61783,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "元史世祖本纪；元史兀良合台传；经世大典平云南碑",
         "chapter": {
-            "no": 50,
+            "no": 47,
             "title": "蒙古分兵与忽必烈南下灭宋",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -63238,7 +61863,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "志费尼世界征服者史；拉施特史集；元史郭侃传",
         "chapter": {
-            "no": 50,
+            "no": 47,
             "title": "蒙古分兵与忽必烈南下灭宋",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -63302,11 +61927,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "加兹温",
                     "lat": 36.27,
-                    "lng": 50,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
+                    "lng": 50
                 }
             ],
             "routeFinalLeg": {
@@ -63346,7 +61967,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "拉施特史集；伊本阿西尔全史续编；元史宪宗本纪",
         "chapter": {
-            "no": 50,
+            "no": 47,
             "title": "蒙古分兵与忽必烈南下灭宋",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -63427,7 +62048,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "元史宪宗本纪；宋史王坚传；拉施特史集",
         "chapter": {
-            "no": 50,
+            "no": 47,
             "title": "蒙古分兵与忽必烈南下灭宋",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -63486,7 +62107,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "元史世祖本纪；宋史贾似道传；续资治通鉴",
         "chapter": {
-            "no": 50,
+            "no": 47,
             "title": "蒙古分兵与忽必烈南下灭宋",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -63544,7 +62165,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "马克里齐苏丹史；拉施特史集；阿布菲达人类简史",
         "chapter": {
-            "no": 50,
+            "no": 47,
             "title": "蒙古分兵与忽必烈南下灭宋",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -63593,8 +62214,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lat": 32.92139,
                     "lng": 35.06889,
                     "leg": {
-                        "mode": "land",
-                        "hops": []
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_ake",
+                                "name": "阿卡",
+                                "lat": 32.92139,
+                                "lng": 35.06889
+                            }
+                        ]
                     }
                 }
             ],
@@ -63638,7 +62266,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "元史世祖本纪；拉施特史集；元朝秘史续考",
         "chapter": {
-            "no": 50,
+            "no": 47,
             "title": "蒙古分兵与忽必烈南下灭宋",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -63703,7 +62331,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "拉施特史集；马克里齐苏丹史；格鲁吉亚编年史",
         "chapter": {
-            "no": 50,
+            "no": 47,
             "title": "蒙古分兵与忽必烈南下灭宋",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -63782,7 +62410,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "马克里齐苏丹史；伊本阿卜杜扎希尔拜巴尔斯传；提尔圣殿骑士编年史",
         "chapter": {
-            "no": 50,
+            "no": 47,
             "title": "蒙古分兵与忽必烈南下灭宋",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -63860,7 +62488,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "提尔圣殿骑士编年史；马克里齐苏丹史；吉斯伯勒的沃尔特编年史",
         "chapter": {
-            "no": 50,
+            "no": 47,
             "title": "蒙古分兵与忽必烈南下灭宋",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -63950,7 +62578,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "元史阿里海牙传；元史亦思马因传；宋史度宗本纪",
         "chapter": {
-            "no": 50,
+            "no": 47,
             "title": "蒙古分兵与忽必烈南下灭宋",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -64057,7 +62685,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "元史伯颜传；宋史瀛国公本纪；宋史贾似道传",
         "chapter": {
-            "no": 50,
+            "no": 47,
             "title": "蒙古分兵与忽必烈南下灭宋",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -64145,7 +62773,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "元史阿术传；宋史张世杰传；元史张弘范传",
         "chapter": {
-            "no": 50,
+            "no": 47,
             "title": "蒙古分兵与忽必烈南下灭宋",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -64162,6 +62790,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "镇江东侧长江焦山江面",
+            "routeVia": [
+                {
+                    "name": "广陵",
+                    "lat": 32.393,
+                    "lng": 119.42,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_yangzhou",
             "targetLat": 32.24,
             "targetLng": 119.482,
@@ -64195,7 +62834,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "宋史二王本纪；宋史张世杰陆秀夫传；元史张弘范传",
         "chapter": {
-            "no": 51,
+            "no": 48,
             "title": "崖山终宋、英法百年战争与红巾大起义",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -64284,7 +62923,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "元史世祖本纪；元史李庭传；马可波罗游记",
         "chapter": {
-            "no": 51,
+            "no": 48,
             "title": "崖山终宋、英法百年战争与红巾大起义",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -64361,7 +63000,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "元史爪哇传；元史史弼高兴传；爪哇史颂",
         "chapter": {
-            "no": 51,
+            "no": 48,
             "title": "崖山终宋、英法百年战争与红巾大起义",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -64416,7 +63055,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "元史成宗本纪；元史武宗本纪；拉施特史集",
         "chapter": {
-            "no": 51,
+            "no": 48,
             "title": "崖山终宋、英法百年战争与红巾大起义",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -64475,7 +63114,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "元史文宗本纪；元史燕帖木儿传；续资治通鉴",
         "chapter": {
-            "no": 51,
+            "no": 48,
             "title": "崖山终宋、英法百年战争与红巾大起义",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -64536,7 +63175,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "弗鲁瓦萨尔编年史；罗伯特德阿维斯伯里爱德华三世战纪；大法兰西编年史",
         "chapter": {
-            "no": 51,
+            "no": 48,
             "title": "崖山终宋、英法百年战争与红巾大起义",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -64559,21 +63198,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lat": 52.06,
                     "lng": 1.16,
                     "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_lundun",
-                                "name": "伦敦",
-                                "lat": 51.5,
-                                "lng": -0.12
-                            },
-                            {
-                                "id": "city_ipswich",
-                                "name": "伊普斯维奇",
-                                "lat": 52.06,
-                                "lng": 1.16
-                            }
-                        ]
+                        "mode": "land",
+                        "hops": []
                     }
                 }
             ],
@@ -64630,7 +63256,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "杰弗里勒贝克编年史；亨利奈顿编年史；弗鲁瓦萨尔编年史",
         "chapter": {
-            "no": 51,
+            "no": 48,
             "title": "崖山终宋、英法百年战争与红巾大起义",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -64693,7 +63319,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "弗鲁瓦萨尔编年史；阿维斯伯里爱德华三世战纪；亨利奈顿编年史",
         "chapter": {
-            "no": 51,
+            "no": 48,
             "title": "崖山终宋、英法百年战争与红巾大起义",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -64757,7 +63383,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "弗鲁瓦萨尔编年史；让勒贝尔真实编年史；维拉尼新编年史",
         "chapter": {
-            "no": 51,
+            "no": 48,
             "title": "崖山终宋、英法百年战争与红巾大起义",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -64782,12 +63408,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "leg": {
                         "mode": "sea",
                         "hops": [
-                            {
-                                "id": "city_pevensey",
-                                "name": "佩文西",
-                                "lat": 50.82,
-                                "lng": 0.28
-                            },
                             {
                                 "id": "city_cherbourg",
                                 "name": "瑟堡",
@@ -64854,7 +63474,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "让勒贝尔真实编年史；弗鲁瓦萨尔编年史；杰弗里勒贝克编年史",
         "chapter": {
-            "no": 51,
+            "no": 48,
             "title": "崖山终宋、英法百年战争与红巾大起义",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -64888,7 +63508,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 }
             ],
             "routeFinalLeg": {
-                "mode": "sea",
+                "mode": "land",
                 "hops": []
             },
             "chronicleFrom": "city_winchester",
@@ -64923,7 +63543,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "弗鲁瓦萨尔编年史；圣但尼大编年史；亨利奈顿编年史",
         "chapter": {
-            "no": 51,
+            "no": 48,
             "title": "崖山终宋、英法百年战争与红巾大起义",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -64980,7 +63600,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "元史顺帝本纪；明史韩林儿传；庚申外史",
         "chapter": {
-            "no": 51,
+            "no": 48,
             "title": "崖山终宋、英法百年战争与红巾大起义",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -65038,7 +63658,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "元史脱脱传；元史顺帝本纪；明史郭子兴传",
         "chapter": {
-            "no": 51,
+            "no": 48,
             "title": "崖山终宋、英法百年战争与红巾大起义",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -65107,7 +63727,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_lanling",
+                        "name": "氶城",
+                        "lat": 34.798005,
+                        "lng": 117.647095
+                    }
+                ]
             },
             "chronicleFrom": "city_beijing",
             "targetLat": 34.261,
@@ -65141,7 +63768,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "元史脱脱传；庚申外史；明史张士诚传",
         "chapter": {
-            "no": 51,
+            "no": 48,
             "title": "崖山终宋、英法百年战争与红巾大起义",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -65213,7 +63840,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "明太祖实录；明史太祖本纪；明史常遇春传",
         "chapter": {
-            "no": 51,
+            "no": 48,
             "title": "崖山终宋、英法百年战争与红巾大起义",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -65288,7 +63915,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "弗鲁瓦萨尔编年史；让勒贝尔真实编年史；杰弗里勒贝克编年史",
         "chapter": {
-            "no": 51,
+            "no": 48,
             "title": "崖山终宋、英法百年战争与红巾大起义",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -65360,7 +63987,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "弗鲁瓦萨尔编年史；居维利埃杜盖克兰传诗；布列塔尼编年史",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -65409,12 +64036,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "leg": {
                         "mode": "sea",
                         "hops": [
-                            {
-                                "id": "city_pevensey",
-                                "name": "佩文西",
-                                "lat": 50.82,
-                                "lng": 0.28
-                            },
                             {
                                 "id": "city_cherbourg",
                                 "name": "瑟堡",
@@ -65471,7 +64092,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "弗鲁瓦萨尔编年史；让德沃内特编年史；大法兰西编年史",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -65540,7 +64161,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "明太祖实录；明史太祖本纪；明史陈友谅传",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -65599,7 +64220,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "明太祖实录；明史朱文正传；国初群雄事略",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -65653,7 +64274,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "明太祖实录；明史太祖本纪；明史陈友谅传",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -65739,7 +64360,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "明太祖实录；明史徐达常遇春传；平吴录",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -65821,7 +64442,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "明太祖实录；明史太祖本纪；元史顺帝本纪",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -65894,7 +64515,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_baoding",
+                        "name": "保定",
+                        "lat": 38.87,
+                        "lng": 115.48
+                    },
+                    {
+                        "id": "city_fanyang",
+                        "name": "范阳",
+                        "lat": 39.48,
+                        "lng": 115.98
+                    }
+                ]
             },
             "chronicleFrom": "city_gusu",
             "targetLat": 39.904,
@@ -65928,7 +64562,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "明太祖实录；明史徐达传；明史扩廓帖木儿传",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -66002,7 +64636,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "明太祖实录；明史徐达传；明史扩廓帖木儿传",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -66065,7 +64699,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "尼康编年史；罗戈日斯基编年史；特维尔编年史",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -66124,7 +64758,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "顿河彼岸之战史诗；库利科沃会战记；尼康编年史",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -66182,7 +64816,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "明太祖实录；明史傅友德沐英传；滇载记",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -66294,7 +64928,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_shengjingguan",
+                        "name": "胜境关",
+                        "lat": 25.651438,
+                        "lng": 104.350891
+                    }
+                ]
             },
             "chronicleFrom": "city_nanjing",
             "targetLat": 25.525,
@@ -66333,7 +64974,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "尼康编年史；脱脱迷失攻占莫斯科记；西美昂编年史",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -66443,7 +65084,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "明太祖实录；明史蓝玉传；蒙古源流",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -66536,7 +65177,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明太宗实录》",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -66553,6 +65194,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "保定雄县白沟河原野",
+            "routeVia": [
+                {
+                    "name": "范阳",
+                    "lat": 39.48,
+                    "lng": 115.98,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_beijing",
             "targetLat": 39.13,
             "targetLng": 116.03,
@@ -66586,7 +65238,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明太宗实录》",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -66667,7 +65319,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明史·成祖本纪》",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -66739,7 +65391,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明史·恭闵帝本纪》",
         "chapter": {
-            "no": 52,
+            "no": 49,
             "title": "朱元璋定鼎、库利科沃与靖难之役",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -66827,7 +65479,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明太宗实录》",
         "chapter": {
-            "no": 53,
+            "no": 50,
             "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -66899,7 +65551,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《蒙斯特雷莱编年史》",
         "chapter": {
-            "no": 53,
+            "no": 50,
             "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -66959,7 +65611,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明史·丘福传》",
         "chapter": {
-            "no": 53,
+            "no": 50,
             "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -67097,7 +65749,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《北征录》",
         "chapter": {
-            "no": 53,
+            "no": 50,
             "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -67166,18 +65818,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             }
                         ]
                     }
+                },
+                {
+                    "name": "温都尔汗",
+                    "lat": 47.262466,
+                    "lng": 110.717468,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_sangguer",
-                        "name": "温都尔汗",
-                        "lat": 47.262466,
-                        "lng": 110.717468
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_kerulen",
             "targetLat": 48.62,
@@ -67216,7 +65870,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《波兰编年史》",
         "chapter": {
-            "no": 53,
+            "no": 50,
             "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -67293,7 +65947,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《北征后录》",
         "chapter": {
-            "no": 53,
+            "no": 50,
             "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -67373,7 +66027,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《亨利五世功业录》",
         "chapter": {
-            "no": 53,
+            "no": 50,
             "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -67401,13 +66055,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lat": 50.19,
                     "lng": 1.63,
                     "leg": {
-                        "mode": "land",
+                        "mode": "sea",
                         "hops": [
                             {
-                                "id": "city_rouen",
-                                "name": "鲁昂",
-                                "lat": 49.44,
-                                "lng": 1.1
+                                "id": "city_saint_valery",
+                                "name": "圣瓦莱里",
+                                "lat": 50.19,
+                                "lng": 1.63
                             }
                         ]
                     }
@@ -67450,7 +66104,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《亨利五世生平传》",
         "chapter": {
-            "no": 53,
+            "no": 50,
             "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -67480,12 +66134,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "leg": {
                         "mode": "sea",
                         "hops": [
-                            {
-                                "id": "city_saint_valery",
-                                "name": "圣瓦莱里",
-                                "lat": 50.19,
-                                "lng": 1.63
-                            },
                             {
                                 "id": "city_harfleur",
                                 "name": "阿夫勒尔",
@@ -67532,7 +66180,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《鲁昂围城诗纪》",
         "chapter": {
-            "no": 53,
+            "no": 50,
             "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -67563,14 +66211,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_harfleur",
-                        "name": "阿夫勒尔",
-                        "lat": 49.51,
-                        "lng": 0.2
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_caen",
             "targetLat": 49.443,
@@ -67604,7 +66245,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《胡斯战争编年史》",
         "chapter": {
-            "no": 53,
+            "no": 50,
             "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -67658,7 +66299,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《胡斯战争编年史》",
         "chapter": {
-            "no": 53,
+            "no": 50,
             "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -67717,7 +66358,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明太宗实录》",
         "chapter": {
-            "no": 53,
+            "no": 50,
             "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -67782,7 +66423,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《波西米亚史》",
         "chapter": {
-            "no": 53,
+            "no": 50,
             "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -67803,6 +66444,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "name": "布拉格",
                     "lat": 50.07,
                     "lng": 14.43,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "bf_eecam3_3",
+                    "lat": 49.9722,
+                    "lng": 15.2222,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -67846,7 +66496,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《印加王室述评》",
         "chapter": {
-            "no": 53,
+            "no": 50,
             "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -67905,7 +66555,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明英宗实录》",
         "chapter": {
-            "no": 53,
+            "no": 50,
             "title": "永乐北征、坦能堡、阿金库尔与胡斯战争",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -67959,7 +66609,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_zhanda",
+                        "name": "盏达",
+                        "lat": 24.7,
+                        "lng": 97.92
+                    }
+                ]
             },
             "chronicleFrom": "city_tuodongcheng",
             "targetLat": 24.013,
@@ -67998,7 +66655,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《匈牙利人编年史》",
         "chapter": {
-            "no": 54,
+            "no": 51,
             "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -68052,7 +66709,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《波兰编年史》",
         "chapter": {
-            "no": 54,
+            "no": 51,
             "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -68139,7 +66796,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《奥斯曼王室史》",
         "chapter": {
-            "no": 54,
+            "no": 51,
             "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -68211,7 +66868,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《奥斯曼帝国史》",
         "chapter": {
-            "no": 54,
+            "no": 51,
             "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -68285,7 +66942,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明史·云南土司传》",
         "chapter": {
-            "no": 54,
+            "no": 51,
             "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -68376,7 +67033,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明史·英宗前纪》",
         "chapter": {
-            "no": 54,
+            "no": 51,
             "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -68424,7 +67081,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明史·于谦传》",
         "chapter": {
-            "no": 54,
+            "no": 51,
             "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -68482,7 +67139,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《帝国陷落史》",
         "chapter": {
-            "no": 54,
+            "no": 51,
             "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -68561,7 +67218,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《匈牙利人编年史》",
         "chapter": {
-            "no": 54,
+            "no": 51,
             "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -68664,7 +67321,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《穆罕默德二世史》",
         "chapter": {
-            "no": 54,
+            "no": 51,
             "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -68722,7 +67379,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_deerfei",
+                        "name": "德尔斐",
+                        "lat": 38.482,
+                        "lng": 22.501
+                    },
+                    {
+                        "id": "city_thebes",
+                        "name": "底比斯",
+                        "lat": 38.32,
+                        "lng": 23.31
+                    },
+                    {
+                        "id": "city_yadian",
+                        "name": "雅典",
+                        "lat": 37.98,
+                        "lng": 23.72
+                    }
+                ]
             },
             "chronicleFrom": "city_aidiernei",
             "targetLat": 37.89,
@@ -68757,7 +67433,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《希腊史》",
         "chapter": {
-            "no": 54,
+            "no": 51,
             "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -68826,7 +67502,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_bucharest",
+                        "name": "布加勒斯特",
+                        "lat": 44.43,
+                        "lng": 26.1
+                    }
+                ]
             },
             "chronicleFrom": "city_corinth",
             "targetLat": 44.925,
@@ -68862,7 +67545,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《穆罕默德二世史》",
         "chapter": {
-            "no": 54,
+            "no": 51,
             "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -68949,7 +67632,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《科米纳回忆录》",
         "chapter": {
-            "no": 54,
+            "no": 51,
             "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -69024,7 +67707,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《斯坎德培功业史》",
         "chapter": {
-            "no": 54,
+            "no": 51,
             "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -69084,7 +67767,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《科米纳回忆录》",
         "chapter": {
-            "no": 54,
+            "no": 51,
             "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -69176,7 +67859,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《白羊王朝史》",
         "chapter": {
-            "no": 54,
+            "no": 51,
             "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -69197,20 +67880,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "纳希切万",
                     "lat": 39.21,
-                    "lng": 45.41,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
+                    "lng": 45.41
                 },
                 {
                     "name": "巴尔达",
                     "lat": 40.38,
-                    "lng": 47.12,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
+                    "lng": 47.12
                 }
             ],
             "chronicleFrom": "city_dabulishi",
@@ -69247,7 +67922,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《威尼斯共和国史》",
         "chapter": {
-            "no": 54,
+            "no": 51,
             "title": "匈雅提抗奥斯曼、土木堡与君士坦丁堡陷落",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -69273,24 +67948,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "羊河",
                     "lat": 40.332,
-                    "lng": 26.6,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_junshitandingbao",
-                                "name": "君士坦丁堡",
-                                "lat": 41.01,
-                                "lng": 28.97
-                            },
-                            {
-                                "id": "city_yanghe",
-                                "name": "羊河",
-                                "lat": 40.332,
-                                "lng": 26.6
-                            }
-                        ]
-                    }
+                    "lng": 26.6
                 },
                 {
                     "name": "莱姆诺斯",
@@ -69299,6 +67957,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "leg": {
                         "mode": "sea",
                         "hops": [
+                            {
+                                "id": "city_yanghe",
+                                "name": "羊河",
+                                "lat": 40.332,
+                                "lng": 26.6
+                            },
                             {
                                 "id": "city_teluoyi",
                                 "name": "特洛伊",
@@ -69348,7 +68012,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《科米纳回忆录》",
         "chapter": {
-            "no": 55,
+            "no": 52,
             "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -69407,7 +68071,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明史·王越传》",
         "chapter": {
-            "no": 55,
+            "no": 52,
             "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -69426,9 +68090,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "河套鄂尔多斯南境红盐池大营",
             "routeVia": [
                 {
-                    "name": "统万城",
-                    "lat": 38.024286,
-                    "lng": 109.14917,
+                    "name": "bf_hongyanchi",
+                    "lat": 38.6071,
+                    "lng": 108.8014,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -69473,7 +68137,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《伯尔尼编年史》",
         "chapter": {
-            "no": 55,
+            "no": 52,
             "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -69531,7 +68195,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《摩尔达维亚编年史》",
         "chapter": {
-            "no": 55,
+            "no": 52,
             "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -69586,7 +68250,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《伯尔尼编年史》",
         "chapter": {
-            "no": 55,
+            "no": 52,
             "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -69636,7 +68300,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《科米纳回忆录》",
         "chapter": {
-            "no": 55,
+            "no": 52,
             "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -69716,7 +68380,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《斯库台围城记》",
         "chapter": {
-            "no": 55,
+            "no": 52,
             "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -69815,7 +68479,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《匈牙利人编年史》",
         "chapter": {
-            "no": 55,
+            "no": 52,
             "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -69897,7 +68561,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "明宪宗实录·卷二四〇；萨冈彻辰·蒙古源流·卷五；罗卜藏丹津·蒙古黄金史",
         "chapter": {
-            "no": 55,
+            "no": 52,
             "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -69968,7 +68632,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "萨冈彻辰·蒙古源流·卷五；罗卜藏丹津·蒙古黄金史；明孝宗实录",
         "chapter": {
-            "no": 55,
+            "no": 52,
             "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -70064,7 +68728,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《阿巴斯世界庄严史》",
         "chapter": {
-            "no": 55,
+            "no": 52,
             "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -70139,7 +68803,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "萨冈彻辰·蒙古源流·卷六；罗卜藏丹津·蒙古黄金史；明武宗实录·卷六五",
         "chapter": {
-            "no": 55,
+            "no": 52,
             "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -70185,7 +68849,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_chilechuan",
+                        "name": "九原",
+                        "lat": 40.591029,
+                        "lng": 110.044556
+                    }
+                ]
             },
             "chronicleFrom": "city_karakorum",
             "targetLat": 39.811,
@@ -70221,7 +68892,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《拉希德史》",
         "chapter": {
-            "no": 55,
+            "no": 52,
             "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -70301,7 +68972,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《阿尔布克尔克评传》",
         "chapter": {
-            "no": 55,
+            "no": 52,
             "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -70331,12 +69002,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "leg": {
                         "mode": "sea",
                         "hops": [
-                            {
-                                "id": "city_guoa",
-                                "name": "果阿",
-                                "lat": 15.5023,
-                                "lng": 73.9117
-                            },
                             {
                                 "id": "city_cochin",
                                 "name": "柯枝",
@@ -70376,7 +69041,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_malacca",
+                        "name": "马六甲",
+                        "lat": 2.19,
+                        "lng": 102.25
+                    }
+                ]
             },
             "chronicleFrom": "city_guoa",
             "targetLat": 2.193,
@@ -70413,7 +69085,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《塞利姆书》",
         "chapter": {
-            "no": 55,
+            "no": 52,
             "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -70486,7 +69158,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《意大利史》",
         "chapter": {
-            "no": 55,
+            "no": 52,
             "title": "勃艮第败亡、萨法维兴起与查尔迪兰",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -70579,7 +69251,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《埃及编年史》",
         "chapter": {
-            "no": 56,
+            "no": 53,
             "title": "奥斯曼横扫近东、大航海征服美洲与莫卧儿建国",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -70662,7 +69334,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《埃及编年史》",
         "chapter": {
-            "no": 56,
+            "no": 53,
             "title": "奥斯曼横扫近东、大航海征服美洲与莫卧儿建国",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -70767,7 +69439,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《征服新西班牙信史》",
         "chapter": {
-            "no": 56,
+            "no": 53,
             "title": "奥斯曼横扫近东、大航海征服美洲与莫卧儿建国",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -70783,6 +69455,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "defender",
             "targetName": "墨西哥谷地东北部奥图巴平原",
+            "routeVia": [
+                {
+                    "name": "特诺奇提特兰",
+                    "lat": 19.43,
+                    "lng": -99.13,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_tenochtitlan",
             "targetLat": 19.7,
             "targetLng": -98.756,
@@ -70815,7 +69498,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《征服新西班牙信史》",
         "chapter": {
-            "no": 56,
+            "no": 53,
             "title": "奥斯曼横扫近东、大航海征服美洲与莫卧儿建国",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -70889,7 +69572,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《苏莱曼征战日志》",
         "chapter": {
-            "no": 56,
+            "no": 53,
             "title": "奥斯曼横扫近东、大航海征服美洲与莫卧儿建国",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -70919,12 +69602,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "leg": {
                         "mode": "sea",
                         "hops": [
-                            {
-                                "id": "city_junshitandingbao",
-                                "name": "君士坦丁堡",
-                                "lat": 41.01,
-                                "lng": 28.97
-                            },
                             {
                                 "id": "city_yanghe",
                                 "name": "羊河",
@@ -70970,7 +69647,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_kelazuomeinai",
+                        "name": "克拉佐美奈",
+                        "lat": 38.36,
+                        "lng": 26.77
+                    },
+                    {
+                        "id": "city_halikanasu",
+                        "name": "哈利卡纳苏斯",
+                        "lat": 37.03,
+                        "lng": 27.43
+                    },
+                    {
+                        "id": "city_rhodes",
+                        "name": "罗得城",
+                        "lat": 36.44,
+                        "lng": 28.22
+                    }
+                ]
             },
             "chronicleFrom": "city_junshitandingbao",
             "targetLat": 36.445,
@@ -71005,7 +69701,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《巴亚尔骑士忠勇传》",
         "chapter": {
-            "no": 56,
+            "no": 53,
             "title": "奥斯曼横扫近东、大航海征服美洲与莫卧儿建国",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -71064,7 +69760,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《意大利史》",
         "chapter": {
-            "no": 56,
+            "no": 53,
             "title": "奥斯曼横扫近东、大航海征服美洲与莫卧儿建国",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -71165,7 +69861,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《巴布尔回忆录》",
         "chapter": {
-            "no": 56,
+            "no": 53,
             "title": "奥斯曼横扫近东、大航海征服美洲与莫卧儿建国",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -71281,7 +69977,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《苏莱曼征战日志》",
         "chapter": {
-            "no": 56,
+            "no": 53,
             "title": "奥斯曼横扫近东、大航海征服美洲与莫卧儿建国",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -71411,7 +70107,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《维也纳保卫实录》",
         "chapter": {
-            "no": 56,
+            "no": 53,
             "title": "奥斯曼横扫近东、大航海征服美洲与莫卧儿建国",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -71456,7 +70152,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_sopron",
+                        "name": "肖普朗",
+                        "lat": 47.68,
+                        "lng": 16.59
+                    }
+                ]
             },
             "chronicleFrom": "city_saigede",
             "targetLat": 48.208,
@@ -71491,7 +70194,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《波兰军事史记》",
         "chapter": {
-            "no": 56,
+            "no": 53,
             "title": "奥斯曼横扫近东、大航海征服美洲与莫卧儿建国",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -71568,7 +70271,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《秘鲁征服史实录》",
         "chapter": {
-            "no": 56,
+            "no": 53,
             "title": "奥斯曼横扫近东、大航海征服美洲与莫卧儿建国",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -71636,7 +70339,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《查理五世皇帝史》",
         "chapter": {
-            "no": 56,
+            "no": 53,
             "title": "奥斯曼横扫近东、大航海征服美洲与莫卧儿建国",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -71704,7 +70407,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《奥斯曼海军战史》",
         "chapter": {
-            "no": 56,
+            "no": 53,
             "title": "奥斯曼横扫近东、大航海征服美洲与莫卧儿建国",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -71729,7 +70432,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "科孚",
                     "lat": 39.62,
-                    "lng": 19.92
+                    "lng": 19.92,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_kefu",
+                                "name": "科孚",
+                                "lat": 39.62,
+                                "lng": 19.92
+                            }
+                        ]
+                    }
                 }
             ],
             "chronicleFrom": "city_genoa",
@@ -71789,7 +70503,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "新格拉纳达名士挽歌",
         "chapter": {
-            "no": 56,
+            "no": 53,
             "title": "奥斯曼横扫近东、大航海征服美洲与莫卧儿建国",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -71853,7 +70567,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《苏莱曼征战日志》",
         "chapter": {
-            "no": 56,
+            "no": 53,
             "title": "奥斯曼横扫近东、大航海征服美洲与莫卧儿建国",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -71973,7 +70687,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《甓余杂集》",
         "chapter": {
-            "no": 56,
+            "no": 53,
             "title": "奥斯曼横扫近东、大航海征服美洲与莫卧儿建国",
             "act": 6,
             "actTitle": "蒙古、大明与大航海",
@@ -71991,6 +70705,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "浙江舟山群岛六横岛双屿天然深水港",
+            "routeVia": [
+                {
+                    "name": "舟山",
+                    "lat": 30.02,
+                    "lng": 122.11,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_qingyuan_zj",
             "targetLat": 29.72,
             "targetLng": 122.25,
@@ -72050,7 +70775,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《阿劳卡纳史诗》",
         "chapter": {
-            "no": 57,
+            "no": 54,
             "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -72107,7 +70832,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《筹海图编》",
         "chapter": {
-            "no": 57,
+            "no": 54,
             "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -72184,7 +70909,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《阴德太平记》",
         "chapter": {
-            "no": 57,
+            "no": 54,
             "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -72202,6 +70927,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "日本安艺国濑户内海严岛宫尾城与塔之冈",
+            "routeVia": [
+                {
+                    "name": "吉田郡山",
+                    "lat": 34.438616,
+                    "lng": 132.530823,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_yoshida",
             "targetLat": 34.295,
             "targetLng": 132.36,
@@ -72271,7 +71007,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《阿克巴书》",
         "chapter": {
-            "no": 57,
+            "no": 54,
             "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -72346,7 +71082,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "太田牛一《信长公记》·小濑甫庵《信长记》",
         "chapter": {
-            "no": 57,
+            "no": 54,
             "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -72400,7 +71136,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明世宗实录》·戚继光《纪效新书》·戚祚国《戚少保年谱耆编》",
         "chapter": {
-            "no": 57,
+            "no": 54,
             "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -72420,7 +71156,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "临海",
                     "lat": 28.66,
-                    "lng": 121.42
+                    "lng": 121.42,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "chronicleFrom": "city_qingyuan_zj",
@@ -72455,7 +71195,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "高坂昌信《甲阳军鉴》·《上杉家御年谱》",
         "chapter": {
-            "no": 57,
+            "no": 54,
             "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -72526,7 +71266,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明世宗实录》·谷应泰《明史纪事本末·沿海倭乱》",
         "chapter": {
-            "no": 57,
+            "no": 54,
             "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -72609,7 +71349,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "巴西纪事与耶稣会书简集",
         "chapter": {
-            "no": 57,
+            "no": 54,
             "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -72637,26 +71377,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lat": -23.43,
                     "lng": -45.07,
                     "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_saovicente",
-                                "name": "圣维森特",
-                                "lat": -23.96,
-                                "lng": -46.39
-                            },
-                            {
-                                "id": "city_ubatuba",
-                                "name": "乌巴图巴",
-                                "lat": -23.43,
-                                "lng": -45.07
-                            }
-                        ]
+                        "mode": "land",
+                        "hops": []
                     }
                 }
             ],
             "routeFinalLeg": {
-                "mode": "sea",
+                "mode": "land",
                 "hops": []
             },
             "chronicleFrom": "city_saovicente",
@@ -72696,7 +71423,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "太田牛一《信长公记》·松平家忠《家忠日记》",
         "chapter": {
-            "no": 57,
+            "no": 54,
             "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -72748,7 +71475,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "高坂昌信《甲阳军鉴》·大久保忠教《三河物语》",
         "chapter": {
-            "no": 57,
+            "no": 54,
             "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -72774,7 +71501,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "高岛",
                     "lat": 36.0138,
-                    "lng": 137.9662
+                    "lng": 137.9662,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "饭田",
@@ -72782,14 +71513,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 137.82,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_gaodao",
-                                "name": "高岛",
-                                "lat": 36.0138,
-                                "lng": 137.9662
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -72830,7 +71554,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "太田牛一《信长公记》·大久保忠教《三河物语》",
         "chapter": {
-            "no": 57,
+            "no": 54,
             "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -72887,7 +71611,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《上杉家御年谱》·《历代古案》",
         "chapter": {
-            "no": 57,
+            "no": 54,
             "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -72943,7 +71667,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "太田牛一《信长公记》·路易斯·弗洛伊斯《日本史》",
         "chapter": {
-            "no": 57,
+            "no": 54,
             "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -73001,7 +71725,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "大村由己《惟任退治记》·太田牛一《大阁军记》",
         "chapter": {
-            "no": 57,
+            "no": 54,
             "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -73069,7 +71793,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《满洲实录》·《清太祖武皇帝实录》·《清史稿·太祖本纪》",
         "chapter": {
-            "no": 57,
+            "no": 54,
             "title": "戚继光抗倭、日本战国与第二次帕尼帕特",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -73092,6 +71816,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "nikan_wailan",
                 "after": "houjin"
             },
+            "routeVia": [
+                {
+                    "name": "赫图阿拉",
+                    "lat": 41.715981,
+                    "lng": 125.032654,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_hetuala",
             "targetLat": 41.785,
             "targetLng": 124.682,
@@ -73125,7 +71860,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "大久保忠教《三河物语》·松平家忠《家忠日记》",
         "chapter": {
-            "no": 58,
+            "no": 55,
             "title": "壬辰抗倭、萨尔浒与明清山海关决战",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -73195,7 +71930,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "太田牛一《丰臣记》·《北条五代记》",
         "chapter": {
-            "no": 58,
+            "no": 55,
             "title": "壬辰抗倭、萨尔浒与明清山海关决战",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -73272,7 +72007,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "李舜臣《乱中日记》·《朝鲜王朝宣祖实录》·柳成龙《惩毖录》",
         "chapter": {
-            "no": 58,
+            "no": 55,
             "title": "壬辰抗倭、萨尔浒与明清山海关决战",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -73295,7 +72030,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 128.481,
                     "leg": {
                         "mode": "land",
-                        "hops": []
+                        "hops": [
+                            {
+                                "id": "city_jinju",
+                                "name": "晋州",
+                                "lat": 35.19,
+                                "lng": 128.1
+                            }
+                        ]
                     }
                 }
             ],
@@ -73352,7 +72094,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明神宗实录》·诸葛元声《两朝平攘录》·瞿九思《万历武功录》",
         "chapter": {
-            "no": 58,
+            "no": 55,
             "title": "壬辰抗倭、萨尔浒与明清山海关决战",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -73390,14 +72132,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 106.295471,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_keyimen",
-                                "name": "克夷门",
-                                "lat": 39.289647,
-                                "lng": 106.776123
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -73439,7 +72174,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明神宗实录》·柳成龙《惩毖录》·宋应昌《经略复国要编》",
         "chapter": {
-            "no": 58,
+            "no": 55,
             "title": "壬辰抗倭、萨尔浒与明清山海关决战",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -73618,7 +72353,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "李舜臣《乱中日记》·《朝鲜王朝宣祖实录》",
         "chapter": {
-            "no": 58,
+            "no": 55,
             "title": "壬辰抗倭、萨尔浒与明清山海关决战",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -73634,6 +72369,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "defender",
             "targetName": "朝鲜全罗道珍岛与海南郡间鸣梁海峡",
+            "routeVia": [
+                {
+                    "name": "完山",
+                    "lat": 35.75,
+                    "lng": 127.14,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "锦城",
+                    "lat": 35.015,
+                    "lng": 126.71,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "鸣梁",
+                    "lat": 34.487,
+                    "lng": 126.263,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_suncheon_k",
             "targetLat": 34.35,
             "targetLng": 126.05,
@@ -73686,7 +72450,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明神宗实录》·《朝鲜王朝宣祖实录》·柳成龙《惩毖录》",
         "chapter": {
-            "no": 58,
+            "no": 55,
             "title": "壬辰抗倭、萨尔浒与明清山海关决战",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -73709,21 +72473,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lat": 34.42,
                     "lng": 126.85,
                     "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_jindo",
-                                "name": "鸣梁",
-                                "lat": 34.487,
-                                "lng": 126.263
-                            },
-                            {
-                                "id": "city_gogeumdo",
-                                "name": "古今岛",
-                                "lat": 34.42,
-                                "lng": 126.85
-                            }
-                        ]
+                        "mode": "land",
+                        "hops": []
                     }
                 },
                 {
@@ -73731,21 +72482,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lat": 34.9652,
                     "lng": 127.4991,
                     "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_gogeumdo",
-                                "name": "古今岛",
-                                "lat": 34.42,
-                                "lng": 126.85
-                            },
-                            {
-                                "id": "city_suncheon_k",
-                                "name": "顺天",
-                                "lat": 34.9652,
-                                "lng": 127.4991
-                            }
-                        ]
+                        "mode": "land",
+                        "hops": []
                     }
                 }
             ],
@@ -73802,7 +72540,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《关原军记大成》·德川幕府《宽政重修诸家谱》",
         "chapter": {
-            "no": 58,
+            "no": 55,
             "title": "壬辰抗倭、萨尔浒与明清山海关决战",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -73888,7 +72626,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "林罗山《大坂冬夏记》·松平忠明《当代记》",
         "chapter": {
-            "no": 58,
+            "no": 55,
             "title": "壬辰抗倭、萨尔浒与明清山海关决战",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -73945,7 +72683,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《满洲实录》·《明神宗实录》·王在晋《三朝辽事实录》",
         "chapter": {
-            "no": 58,
+            "no": 55,
             "title": "壬辰抗倭、萨尔浒与明清山海关决战",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -73962,6 +72700,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "defender",
             "targetName": "辽东浑河畔萨尔浒山与阿布达里冈",
+            "routeVia": [
+                {
+                    "name": "萨尔浒",
+                    "lat": 41.841,
+                    "lng": 124.046,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_hetuala",
             "targetLat": 41.894,
             "targetLng": 124.236,
@@ -73995,7 +72744,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明熹宗实录》·《清太祖武皇帝实录》·计六奇《明季北略》",
         "chapter": {
-            "no": 58,
+            "no": 55,
             "title": "壬辰抗倭、萨尔浒与明清山海关决战",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -74086,7 +72835,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明实录·崇祯长编》·《清太宗实录》·夏允彝《幸存录》",
         "chapter": {
-            "no": 58,
+            "no": 55,
             "title": "壬辰抗倭、萨尔浒与明清山海关决战",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -74150,7 +72899,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《清太宗文皇帝实录》·《明季北略》·张怡《玉光剑气集》",
         "chapter": {
-            "no": 58,
+            "no": 55,
             "title": "壬辰抗倭、萨尔浒与明清山海关决战",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -74237,7 +72986,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《明史·孙传庭传》·计六奇《明季北略》·戴笠《怀陵流寇始终录》",
         "chapter": {
-            "no": 58,
+            "no": 55,
             "title": "壬辰抗倭、萨尔浒与明清山海关决战",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -74323,7 +73072,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "文秉《烈皇小识》·陈济生《再生纪略》·计六奇《明季北略》",
         "chapter": {
-            "no": 58,
+            "no": 55,
             "title": "壬辰抗倭、萨尔浒与明清山海关决战",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -74486,7 +73235,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《清世祖章皇帝实录》·计六奇《明季北略》·《甲申传信录》",
         "chapter": {
-            "no": 58,
+            "no": 55,
             "title": "壬辰抗倭、萨尔浒与明清山海关决战",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -74566,7 +73315,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "王秀楚《扬州十日记》·计六奇《明季南略》·《清世祖实录》",
         "chapter": {
-            "no": 59,
+            "no": 56,
             "title": "南明抗清、雅克萨与维也纳大捷",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -74679,7 +73428,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "萨米伊洛·韦利奇科编年史；格龙兹基·哥萨克波兰战争史；目击者编年史",
         "chapter": {
-            "no": 59,
+            "no": 56,
             "title": "南明抗清、雅克萨与维也纳大捷",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -74695,6 +73444,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "第聂伯河西岸黄水河湾",
+            "routeVia": [
+                {
+                    "name": "塞契",
+                    "lat": 47.83,
+                    "lng": 35.16,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -74731,7 +73491,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "目击者编年史；萨米伊洛·韦利奇科编年史；科霍夫斯基·波兰年代记",
         "chapter": {
-            "no": 59,
+            "no": 56,
             "title": "南明抗清、雅克萨与维也纳大捷",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -74747,6 +73507,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "罗斯河畔科尔孙白桦林泥沟",
+            "routeVia": [
+                {
+                    "name": "切尔卡瑟",
+                    "lat": 49.44,
+                    "lng": 32.06,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -74783,7 +73554,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "兹博里夫条约原档；目击者编年史；帕斯托里乌斯·波兰哥萨克战记",
         "chapter": {
-            "no": 59,
+            "no": 56,
             "title": "南明抗清、雅克萨与维也纳大捷",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -74857,7 +73628,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "奥斯维琴日记；目击者编年史；萨米伊洛·韦利奇科编年史",
         "chapter": {
-            "no": 59,
+            "no": 56,
             "title": "南明抗清、雅克萨与维也纳大捷",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -74928,7 +73699,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "王夫之《永历实录》·温睿临《南疆逸史》·《清世祖实录》",
         "chapter": {
-            "no": 59,
+            "no": 56,
             "title": "南明抗清、雅克萨与维也纳大捷",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -74989,7 +73760,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "王夫之《永历实录》·邵廷采《西南纪事》·《清史稿·尼堪传》",
         "chapter": {
-            "no": 59,
+            "no": 56,
             "title": "南明抗清、雅克萨与维也纳大捷",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -75204,7 +73975,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "杨英《先王实录》·揆一《被遗误的台湾》·《热兰遮城日志》",
         "chapter": {
-            "no": 59,
+            "no": 56,
             "title": "南明抗清、雅克萨与维也纳大捷",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -75235,12 +74006,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "sea",
                         "hops": [
                             {
-                                "id": "city_qingjingsi",
-                                "name": "刺桐",
-                                "lat": 24.9,
-                                "lng": 118.5833
-                            },
-                            {
                                 "id": "city_penghu",
                                 "name": "澎湖",
                                 "lat": 23.5,
@@ -75252,7 +74017,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_tainan",
+                        "name": "承天",
+                        "lat": 22.99,
+                        "lng": 120.2
+                    }
+                ]
             },
             "chronicleFrom": "city_zhangzhou",
             "targetLat": 23.002,
@@ -75291,7 +74063,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "蒙特库科利《论战争艺术与匈牙利战纪》·拉希德《奥斯曼编年史》",
         "chapter": {
-            "no": 59,
+            "no": 56,
             "title": "南明抗清、雅克萨与维也纳大捷",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -75363,7 +74135,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《阿豪姆王国编年史布兰吉》·马西尔《奥朗则布朝廷实录》",
         "chapter": {
-            "no": 59,
+            "no": 56,
             "title": "南明抗清、雅克萨与维也纳大捷",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -75430,7 +74202,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "扬·索别斯基《致王后玛丽先卡家书》·科霍夫斯基《波兰年鉴》",
         "chapter": {
-            "no": 59,
+            "no": 56,
             "title": "南明抗清、雅克萨与维也纳大捷",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -75502,7 +74274,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "扬·索别斯基《维也纳大捷致王后书》·斯塔海姆贝格《守城报告》",
         "chapter": {
-            "no": 59,
+            "no": 56,
             "title": "南明抗清、雅克萨与维也纳大捷",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -75584,7 +74356,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《清圣祖仁皇帝实录》·《平定罗刹方略》·帕特里克·戈登《日记》",
         "chapter": {
-            "no": 59,
+            "no": 56,
             "title": "南明抗清、雅克萨与维也纳大捷",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -75676,7 +74448,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "查理五世《匈牙利战局奏报》·锡拉赫达尔《锡拉赫达尔史》",
         "chapter": {
-            "no": 59,
+            "no": 56,
             "title": "南明抗清、雅克萨与维也纳大捷",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -75735,7 +74507,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《巴伐利亚选帝侯战地日志》·锡拉赫达尔《锡拉赫达尔史》",
         "chapter": {
-            "no": 59,
+            "no": 56,
             "title": "南明抗清、雅克萨与维也纳大捷",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -75832,7 +74604,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《清圣祖仁皇帝实录》·温达《亲征平定朔漠方略》·张玉书《亲征漠北纪略》",
         "chapter": {
-            "no": 60,
+            "no": 57,
             "title": "康雍乾平准与南亚、东南亚霸权更迭",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -75861,19 +74633,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "马盂山",
                     "lat": 41.01735,
-                    "lng": 118.699036
+                    "lng": 118.699036,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_songmo",
-                        "name": "马盂山",
-                        "lat": 41.01735,
-                        "lng": 118.699036
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_beijing",
             "targetLat": 42.585,
@@ -75912,7 +74681,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "巴登藩侯《斯兰卡曼捷报》·拉希德《奥斯曼编年史》",
         "chapter": {
-            "no": 60,
+            "no": 57,
             "title": "康雍乾平准与南亚、东南亚霸权更迭",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -75997,7 +74766,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《清圣祖仁皇帝实录》·温达《亲征平定朔漠方略》·殷化行《西征纪略》",
         "chapter": {
-            "no": 60,
+            "no": 57,
             "title": "康雍乾平准与南亚、东南亚霸权更迭",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -76074,7 +74843,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "欧根亲王《曾塔大捷呈利奥波德一世奏报》·拉希德《奥斯曼编年史》",
         "chapter": {
-            "no": 60,
+            "no": 57,
             "title": "康雍乾平准与南亚、东南亚霸权更迭",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -76133,7 +74902,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "奥特维诺夫斯基《奥古斯特二世朝廷纪事》·《波兰王冠军事档案》",
         "chapter": {
-            "no": 60,
+            "no": 57,
             "title": "康雍乾平准与南亚、东南亚霸权更迭",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -76149,6 +74918,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "defender",
             "targetName": "鲁塞尼亚省波德盖齐科罗佩茨河谷古堡",
+            "routeVia": [
+                {
+                    "name": "加利奇",
+                    "lat": 49.12,
+                    "lng": 24.72,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_liweifu",
             "targetLat": 49.275,
             "targetLng": 25.134,
@@ -76185,7 +74965,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《清圣祖仁皇帝实录》·魏源《圣武记·康熙戡定西藏记》",
         "chapter": {
-            "no": 60,
+            "no": 57,
             "title": "康雍乾平准与南亚、东南亚霸权更迭",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -76289,7 +75069,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《清圣祖仁皇帝实录》·《平定准噶尔方略前编》·岳钟琪《蛩吟集》",
         "chapter": {
-            "no": 60,
+            "no": 57,
             "title": "康雍乾平准与南亚、东南亚霸权更迭",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -76398,18 +75178,27 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": []
                     }
+                },
+                {
+                    "name": "逻些",
+                    "lat": 29.65,
+                    "lng": 91.1,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_chubusi",
+                                "name": "楚布寺",
+                                "lat": 30.059496,
+                                "lng": 90.532837
+                            }
+                        ]
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_luoxie",
-                        "name": "逻些",
-                        "lat": 29.65,
-                        "lng": 91.1
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_luoxie",
             "targetLat": 29.836,
@@ -76447,7 +75236,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《清世宗宪皇帝实录》·《平定青海方略》·魏源《圣武记》",
         "chapter": {
-            "no": 60,
+            "no": 57,
             "title": "康雍乾平准与南亚、东南亚霸权更迭",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -76477,18 +75266,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "台吉乃尔",
                     "lat": 36.4266,
-                    "lng": 94.896,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_buerhanbuda",
-                                "name": "白海堡",
-                                "lat": 34.91,
-                                "lng": 98.21
-                            }
-                        ]
-                    }
+                    "lng": 94.896
                 }
             ],
             "chronicleFrom": "city_qingtang",
@@ -76525,7 +75303,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《清世宗宪皇帝实录》·《平定准噶尔方略前编》",
         "chapter": {
-            "no": 60,
+            "no": 57,
             "title": "康雍乾平准与南亚、东南亚霸权更迭",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -76587,7 +75365,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《清世宗宪皇帝实录》·《平定准噶尔方略前编》·魏源《圣武记》",
         "chapter": {
-            "no": 60,
+            "no": 57,
             "title": "康雍乾平准与南亚、东南亚霸权更迭",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -76660,7 +75438,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《清高宗纯皇帝实录》·傅恒《平定准噶尔方略正编》·《格登山纪功碑》",
         "chapter": {
-            "no": 60,
+            "no": 57,
             "title": "康雍乾平准与南亚、东南亚霸权更迭",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -76749,7 +75527,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "缅甸王室《琉璃宫史》·哈威《缅甸史》",
         "chapter": {
-            "no": 60,
+            "no": 57,
             "title": "康雍乾平准与南亚、东南亚霸权更迭",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -76843,7 +75621,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《清高宗纯皇帝实录》·傅恒《平定准噶尔方略续编》·椿园《西域闻见录》",
         "chapter": {
-            "no": 60,
+            "no": 57,
             "title": "康雍乾平准与南亚、东南亚霸权更迭",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -76935,7 +75713,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡西拉杰·潘迪特《帕尼帕特目击实录》·萨卡尔《莫卧儿帝国衰亡史》",
         "chapter": {
-            "no": 60,
+            "no": 57,
             "title": "康雍乾平准与南亚、东南亚霸权更迭",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -77019,7 +75797,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_jalandhar",
+                        "name": "贾兰达尔",
+                        "lat": 31.33,
+                        "lng": 75.58
+                    },
+                    {
+                        "id": "city_ambala",
+                        "name": "安巴拉",
+                        "lat": 30.38,
+                        "lng": 76.78
+                    }
+                ]
             },
             "chronicleFrom": "city_kandaha",
             "targetLat": 29.391,
@@ -77054,7 +75845,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "泰国《吞武里王朝编年史》·《清高宗实录·暹罗传》",
         "chapter": {
-            "no": 60,
+            "no": 57,
             "title": "康雍乾平准与南亚、东南亚霸权更迭",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -77081,21 +75872,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lat": 12.68,
                     "lng": 101.28,
                     "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_chanthaburi",
-                                "name": "尖竹汶",
-                                "lat": 12.61,
-                                "lng": 102.1
-                            },
-                            {
-                                "id": "city_rayong",
-                                "name": "罗勇",
-                                "lat": 12.68,
-                                "lng": 101.28
-                            }
-                        ]
+                        "mode": "land",
+                        "hops": []
                     }
                 },
                 {
@@ -77103,15 +75881,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lat": 13.36,
                     "lng": 100.98,
                     "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_chonburi",
-                                "name": "春武里",
-                                "lat": 13.36,
-                                "lng": 100.98
-                            }
-                        ]
+                        "mode": "land",
+                        "hops": []
                     }
                 }
             ],
@@ -77151,7 +75922,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《清高宗纯皇帝实录》·昭梿《啸亭杂录》·缅甸《琉璃宫史》",
         "chapter": {
-            "no": 60,
+            "no": 57,
             "title": "康雍乾平准与南亚、东南亚霸权更迭",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -77232,7 +76003,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《清高宗纯皇帝实录》·傅恒《平定缅甸方略》·魏源《圣武记》",
         "chapter": {
-            "no": 61,
+            "no": 58,
             "title": "大小金川、锡克战争与太平天国终章",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -77311,7 +76082,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "乾隆御制《土尔扈特全部归顺记》·德·昆西《鞑靼一族的逃亡》",
         "chapter": {
-            "no": 61,
+            "no": 58,
             "title": "大小金川、锡克战争与太平天国终章",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -77393,7 +76164,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《清高宗纯皇帝实录》·阿桂《平定两金川方略》·赵翼《檐曝杂记》",
         "chapter": {
-            "no": 61,
+            "no": 58,
             "title": "大小金川、锡克战争与太平天国终章",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -77468,7 +76239,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《清高宗纯皇帝实录》·阿桂《钦定平定台湾纪略》·赵翼《皇朝武功纪盛》",
         "chapter": {
-            "no": 61,
+            "no": 58,
             "title": "大小金川、锡克战争与太平天国终章",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -77500,10 +76271,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "sea",
                         "hops": [
                             {
-                                "id": "city_qingjingsi",
-                                "name": "刺桐",
-                                "lat": 24.9,
-                                "lng": 118.5833
+                                "id": "city_penghu",
+                                "name": "澎湖",
+                                "lat": 23.5,
+                                "lng": 119.5
                             },
                             {
                                 "id": "city_tainan",
@@ -77557,7 +76328,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "《清高宗纯皇帝实录》·保泰《钦定廓尔喀纪略》·魏源《圣武记》",
         "chapter": {
-            "no": 61,
+            "no": 58,
             "title": "大小金川、锡克战争与太平天国终章",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -77728,7 +76499,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "卡马考《统治酋长编年史》·库克肯德尔《夏威夷王国史》",
         "chapter": {
-            "no": 61,
+            "no": 58,
             "title": "大小金川、锡克战争与太平天国终章",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -77752,7 +76523,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_honolulu",
+                        "name": "火奴鲁鲁",
+                        "lat": 21.31,
+                        "lng": -157.86
+                    }
+                ]
             },
             "chronicleFrom": "city_lahaina",
             "targetLat": 21.366,
@@ -77791,7 +76569,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "布特科夫《高加索新史料》·法萨伊《法尔斯纳玛恺加史》",
         "chapter": {
-            "no": 61,
+            "no": 58,
             "title": "大小金川、锡克战争与太平天国终章",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -77859,7 +76637,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "阮朝国史馆《大南实录正编第一纪》·《清仁宗实录》",
         "chapter": {
-            "no": 61,
+            "no": 58,
             "title": "大小金川、锡克战争与太平天国终章",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -77947,7 +76725,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "索汉·拉尔·苏里《乌姆达特宫廷编年史》·坎宁安《锡克人史》",
         "chapter": {
-            "no": 61,
+            "no": 58,
             "title": "大小金川、锡克战争与太平天国终章",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -78027,7 +76805,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "索汉·拉尔·苏里《乌姆达特编年史》·格里芬《兰季特·辛格传》",
         "chapter": {
-            "no": 61,
+            "no": 58,
             "title": "大小金川、锡克战争与太平天国终章",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -78109,7 +76887,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "坎宁安《锡克人史》·史密斯爵士《阿里瓦尔与索布拉昂回忆录》",
         "chapter": {
-            "no": 61,
+            "no": 58,
             "title": "大小金川、锡克战争与太平天国终章",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -78170,7 +76948,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "张德坚《贼情汇纂》·罗尔纲《太平天国史》·《清文宗显皇帝实录》",
         "chapter": {
-            "no": 61,
+            "no": 58,
             "title": "大小金川、锡克战争与太平天国终章",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -78257,7 +77035,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "曾国藩《曾文正公奏稿·水师小挫折》·罗尔纲《石达开传》",
         "chapter": {
-            "no": 61,
+            "no": 58,
             "title": "大小金川、锡克战争与太平天国终章",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -78318,7 +77096,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "李秀成《李秀成自述》·胡林翼《胡文忠公遗集》·罗尔纲《太平天国史》",
         "chapter": {
-            "no": 61,
+            "no": 58,
             "title": "大小金川、锡克战争与太平天国终章",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -78391,7 +77169,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "曾国藩《克复安庆省城片》·赵烈文《能静居日记》·罗尔纲《太平天国史》",
         "chapter": {
-            "no": 61,
+            "no": 58,
             "title": "大小金川、锡克战争与太平天国终章",
             "act": 7,
             "actTitle": "火器帝国与终章",
@@ -78446,7 +77224,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ],
         "source": "李秀成《李秀成自述》·曾国藩《金陵克复全股悍贼尽数歼灭折》",
         "chapter": {
-            "no": 61,
+            "no": 58,
             "title": "大小金川、锡克战争与太平天国终章",
             "act": 7,
             "actTitle": "火器帝国与终章",

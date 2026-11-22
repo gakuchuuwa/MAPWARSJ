@@ -62,7 +62,6 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0001', '1', 'ailan_julushi', 'defender', 'midi', 'defender', { enemyGeneralId: 'midi_astyages', from: 'city_bosibolisi', troops: 10000 }),
     B('evt_0005', '1', 'ailan_julushi', 'defender', 'ldiya', 'draw', { enemyGeneralId: 'ldiya_keluoyisi', from: 'city_bosibolisi', route: [p('阿尔贝拉', 36.19, 44.01)], troops: 20000 }),
     B('evt_0006', '1', 'ailan_julushi', 'attacker', 'ldiya', 'attacker', { enemyGeneralId: 'ldiya_keluoyisi', from: 'city_hatusha', city: at('city_sifaerde', 'ldiya', 'aqimeinide'), route: [p('安卡拉', 39.9289, 32.8547), p('戈尔迪乌姆', 39.65, 31.98)], troops: 30000 }),
-    B('evt_0007', '1', 'aqimeinide_mazares', 'attacker', 'ldiya', 'attacker', { enemyGeneralId: 'ldiya_pactyes', from: 'city_geerdiweng', city: at('city_sifaerde', 'ldiya', 'aqimeinide'), route: [p('凯莱奈', 38.06, 30.16), p('科洛赛', 37.79, 29.26)], troops: 5000 }),
     B('evt_0008', '1', 'aqimeinide_harpagus', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_phocaea_shouling', from: 'city_sifaerde', city: at('city_kelazuomeinai', 'aiaoniya', 'aqimeinide'), route: [p('马格尼西亚', 38.61, 27.43)], troops: 6000 }),
     B('evt_0009', '1', 'aqimeinide_harpagus', 'attacker', 'lycia', 'attacker', { enemyGeneralId: 'lycia_shouling', from: 'city_kelazuomeinai', city: at('city_xanthos', 'lycia', 'aqimeinide'), route: [p('以弗所', 37.94, 27.34), p('哈利卡纳苏斯', 37.03, 27.43), p('考诺斯', 36.83, 28.62)], troops: 5000 }),
     B('evt_0013', '1', 'ailan_julushi', 'attacker', 'jialedi', 'attacker', { enemyGeneralId: 'bfe2_nabonidus', from: 'city_susa', city: at('city_bageda', 'jialedi', 'aqimeinide'), route: [], troops: 20000 }),
@@ -75,18 +74,13 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // ── 第 3 棒 · 大流士 ──
     B('evt_0031', '3', 'aqimeinide_daliushi', 'attacker', 'jialedi', 'attacker', { enemyGeneralId: 'bfe2_nidintu_bel', from: 'city_hamadan', city: at('city_babilun', 'jialedi', 'aqimeinide'), route: [p('呼勒万', 34.35, 45.9)], troops: 20000 }),
     B('evt_0032', '3', 'aqimeinide_daliushi', 'attacker', 'midi', 'attacker', { enemyGeneralId: 'midi_phraortes', from: 'city_babilun', city: at('city_hamadan', 'midi', 'aqimeinide'), route: [p('呼勒万', 34.35, 45.9)], troops: 20000 }),
-    B('evt_0041', '3', 'aqimeinide_megabazus', 'attacker', 'paeonia', 'attacker', { enemyGeneralId: 'paeonia_shouling', from: 'city_junshitandingbao', route: [p('佩林索斯', 40.98, 27.96)], troops: 30000 }),
-    B('evt_0056', '3', 'aqimeinide_megabates', 'attacker', 'naxos', 'defender', { enemyGeneralId: 'naxos_shouling', from: 'city_miletus', city: at('city_chimarros', 'naxos', 'naxos'), route: [p('希俄斯', 38.37, 26.14)], troops: 8000 }),
     B('evt_0058', '3', 'gen_artaphernes', 'defender', 'aiaoniya', 'defender', { enemyGeneralId: 'aiaoniya_charopinus', from: 'city_sifaerde', city: at('city_sifaerde', 'aqimeinide', 'aqimeinide'), troops: 10000 }),
-    B('evt_0059', '3', 'gen_artaphernes', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_charopinus', from: 'city_sifaerde', troops: 12000 }),
     B('evt_0066', '3', 'gen_artaphernes', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_dionysius', from: 'city_yifusuo', route: [], troops: 20000 }),
     B('evt_0067', '3', 'gen_artaphernes', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_miletus_shouling', from: 'city_miletus', city: at('city_miletus', 'aiaoniya', 'aqimeinide'), troops: 20000 }),
-    // 换将首场 from＝奇里乞亚整军地阿达纳（非主将据点苏萨）；距上场米利都≈714km，≥半屏500km
-    B('evt_0070', '3', 'bfe2_mardonius', 'attacker', 'seleisi', 'attacker', { enemyGeneralId: 'seleisi_brygi_shouling', from: 'city_adana', route: [p('羊河', 40.332, 26.6), p('萨索斯', 40.779, 24.711)], troops: 15000 }),
     B('evt_0072', '3', 'gen_datis', 'attacker', 'xila', 'defender', { enemyGeneralId: 'gen_miltiades', from: 'city_adana', route: [p('希马鲁塔', 36.965, 25.53), p('提洛', 37.39, 25.27), p('卡里斯托斯', 38.01, 24.42)], troops: 10500 }),
     // ── 第 4 棒 · 薛西斯入侵 ──
     // from＝撒狄（斯法尔德）：希罗多德 VII.37 薛西斯自撒狄进兵；段表勿再盖成斯巴达（那是列奥尼达路线）
-    B('evt_0081', '4', 'bfe2_xerxes_i', 'attacker', 'lagoniya', 'attacker', { city: at('city_deerfei', 'lagoniya', 'aqimeinide'), enemyGeneralId: 'gen_leonidas', from: 'city_sifaerde', route: [p('羊河', 40.332, 26.6)], troops: 30000, loserTroops: 7000 }),
+    B('evt_0081', '4', 'bfe2_xerxes_i', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'gen_leonidas', from: 'city_sifaerde', route: [p('羊河', 40.332, 26.6)], troops: 30000, loserTroops: 7000 }),
     // ↑ 兵力：波斯军今人估计 7 万以上（封顶记 3 万）；希腊联军希罗多德 VII.202–203 列伯罗奔尼撒约 3,100 人＋中希腊诸邦，今人合计约 7,000
     // 温泉关破后波斯入雅典焚卫城（希罗多德 VIII.50–55），萨拉米斯开战时雅典在波斯手里；战后薛西斯退兵，雅典人回城（VIII.97–117、IX.3）
     B('evt_0082', '4', 'bfe2_xerxes_i', 'attacker', 'xila', 'defender', { enemyGeneralId: 'gen_themistocles', from: 'city_yadian', city: at('city_yadian', 'aqimeinide', 'xila'), troops: 20000 }),
@@ -95,54 +89,26 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0085', '4', 'gen_aristides', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_byzantium_shouling', from: 'city_yadian', city: at('city_junshitandingbao', 'aqimeinide', 'lagoniya'), route: [p('莱姆诺斯', 39.88, 25.06), p('羊河', 40.332, 26.6)], troops: 15000 }),
     // ── 第 5 棒 · 客蒙与提洛同盟 ──
     B('evt_0087', '5', 'xila_cimon', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_boges', from: 'city_yadian', city: at('city_anfeibolisi', 'aqimeinide', 'xila'), route: [p('斯库罗斯', 38.904, 24.563), p('斯基亚索斯', 39.16, 23.49)], troops: 7000 }),
-    B('evt_0088', '5', 'xila_cimon', 'attacker', 'dolopes', 'attacker', { enemyGeneralId: 'dolopes_shouling', from: 'city_anfeibolisi', city: at('city_skyros', 'dolopes', 'xila'), route: [p('莱姆诺斯', 39.88, 25.06)], troops: 5000 }),
-    B('evt_0092', '5', 'xila_cimon', 'attacker', 'naxos', 'attacker', { enemyGeneralId: 'naxos_shouling', from: 'city_skyros', city: at('city_chimarros', 'naxos', 'xila'), route: [p('提洛', 37.39, 25.27)], troops: 9000 }),
     B('evt_0094', '5', 'xila_cimon', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_tithraustes', from: 'city_chimarros', route: [p('法塞利斯', 36.52, 30.55)], troops: 20000 }),
-    B('evt_0095', '5', 'xila_cimon', 'attacker', 'thasos', 'attacker', { enemyGeneralId: 'thasos_shouling', from: 'city_peierge', route: [p('罗得城', 36.44, 28.22)], troops: 20000, loserTroops: 14000 }),
-    B('evt_0096', '5', 'lagoniya_archidamus_ii', 'defender', 'messenia', 'defender', { enemyGeneralId: 'messenia_shouling', from: 'city_sparta', city: at('city_sparta', 'lagoniya', 'lagoniya'), troops: 10000 }),
     B('evt_0097', '5', 'xila_cimon', 'attacker', 'thasos', 'attacker', { enemyGeneralId: 'thasos_shouling', from: 'city_yadian', city: at('city_thasos', 'thasos', 'xila'), route: [p('斯库罗斯', 38.904, 24.563), p('莱姆诺斯', 39.88, 25.06)], troops: 10000 }),
     // ── 第 6A 棒 · 伯里克利 ──
     B('evt_0102', '6A', 'xila_pericles', 'attacker', 'lagoniya', 'defender', { enemyGeneralId: 'lagoniya_nicomedes', from: 'city_yadian', troops: 11500 }),
-    B('evt_0103', '6A', 'xila_myronides', 'attacker', 'boootiya', 'attacker', { enemyGeneralId: 'boootiya_shouling', from: 'city_yadian', route: [], troops: 11000 }),
-    B('evt_0105', '6A', 'xila_tolmides', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_gythium_shouling', from: 'city_yadian', route: [p('米洛斯', 36.725, 24.423)], troops: 4000 }),
     B('evt_0109', '6A', 'xila_cimon', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_artabazus', from: 'city_yadian', route: [p('提洛', 37.39, 25.27), p('罗得城', 36.44, 28.22), p('法塞利斯', 36.52, 30.55)], troops: 20000 }),
-    B('evt_0111', '6A', 'xila_tolmides', 'defender', 'boootiya', 'attacker', { enemyGeneralId: 'boootiya_sparton', from: 'city_yadian', route: [], troops: 3500 }),
-    B('evt_0112', '6A', 'xila_pericles', 'attacker', 'chalcis', 'attacker', { enemyGeneralId: 'chalcis_shouling', from: 'city_yadian', city: at('city_thebes', 'chalcis', 'xila'), troops: 5000 }),
-    B('evt_0117', '6A', 'xila_pericles', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_melissus', from: 'city_yadian', route: [p('提洛', 37.39, 25.27), p('伊卡里亚', 37.6, 26.15)], troops: 8800 }),
+    B('evt_0112', '6A', 'xila_pericles', 'attacker', 'chalcis', 'attacker', { enemyGeneralId: 'chalcis_shouling', from: 'city_yadian', troops: 5000 }),
     B('evt_0118', '6A', 'xila_pericles', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_melissus', from: 'city_miletus', city: at('city_miletus', 'aiaoniya', 'xila'), troops: 18000 }),
     // ── 第 6B 棒 · 伯罗奔尼撒战争前夜 ──
-    B('evt_0121', '6B', 'xila_hagenong', 'attacker', 'seleisi', 'attacker', { enemyGeneralId: 'seleisi_edoni_shouling', from: 'city_anfeibolisi', city: at('city_anfeibolisi', 'seleisi', 'xila'), troops: 5000 }),
-    B('evt_0122', '6B', 'corcyra_meiciades', 'defender', 'corinth', 'defender', { enemyGeneralId: 'corinth_timanor', from: 'city_kefu', troops: 16000, loserTroops: 15000 }),
-    B('evt_0123', '6B', 'corcyra_meiciades', 'defender', 'corinth', 'attacker', { enemyGeneralId: 'corinth_xenocleides', from: 'city_kefu', troops: 20000 }),
-    B('evt_0124', '6B', 'xila_callias', 'attacker', 'chalkidike', 'attacker', { enemyGeneralId: 'chalkidike_aristeus', from: 'city_yadian', route: [p('斯库罗斯', 38.904, 24.563), p('斯基亚索斯', 39.16, 23.49)], troops: 3600, loserTroops: 2200 }),
-    B('evt_0126', '6B', 'xila_phormio', 'defender', 'lagoniya', 'defender', { enemyGeneralId: 'gen_brasidas', from: 'city_yadian', troops: 4000 }),
-    B('evt_0127', '6B', 'xila_paches', 'attacker', 'mytilene', 'attacker', { enemyGeneralId: 'mytilene_shouling', from: 'city_yadian', city: at('city_mytilene', 'mytilene', 'xila'), route: [p('希俄斯', 38.37, 26.14)], troops: 1000 }),
     B('evt_0128', '6B', 'lagoniya_archidamus_ii', 'attacker', 'plataea', 'attacker', { enemyGeneralId: 'plataea_eupompides', from: 'city_sparta', city: at('city_thebes', 'plataea', 'boootiya'), route: [p('科林斯', 37.906, 22.88)], troops: 5000, loserTroops: 1000 }),
-    // 兵力：修昔底德 3.107 明载伯罗奔尼撒联军战线更长（攻方人多）；雅典以伏击胜 → 以少胜多，双方取胜方
-    B('evt_0129', '6B', 'lagoniya_eurylochus', 'attacker', 'xila', 'defender', { enemyGeneralId: 'xila_demosthenes', from: 'city_deerfei', route: [p('诺帕克都', 38.39, 21.83), p('普罗希翁', 38.52, 21.25)], troops: 5000, loserTroops: 10000 }),
     // ── 第 7A 棒 · 克里昂与尼西亚斯 ──
-    // 胜方守军 4200 > 败方攻军 1000 → 各按史实（与海战表 att/def 一致）；勿写成单边 1000 导致 1:1
-    B('evt_0130', '7A', 'xila_demosthenes', 'defender', 'lagoniya', 'defender', { enemyGeneralId: 'gen_brasidas', from: 'city_anbulajiya', route: [p('扎金索斯', 37.78, 20.9)], troops: 4200, loserTroops: 1000 }),
     // 兵力：雅典 3000 攻，岛上斯巴达守军修昔底德记约 420 人（阵亡 128、被俘 292）→ 败方 420（保底 1000）
     B('evt_0131', '7A', 'bfe2_cleon', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_epitadas', from: 'city_yadian', route: [p('扎金索斯', 37.78, 20.9)], troops: 11000, loserTroops: 1000 }),
-    B('evt_0132', '7A', 'xila_hippocrates', 'defender', 'boootiya', 'attacker', { enemyGeneralId: 'boootiya_pagondas', from: 'city_yadian', troops: 18500, loserTroops: 18000 }),
     B('evt_0134', '7A', 'gen_brasidas', 'defender', 'xila', 'defender', { enemyGeneralId: 'bfe2_cleon', from: 'city_anfeibolisi', troops: 2500, loserTroops: 2000 }),
-    B('evt_0135', '7A', 'xila_nixiyasi', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_scione_shouling', from: 'city_yadian', city: at('city_aolinsuosi', 'lagoniya', 'xila'), route: [p('斯库罗斯', 38.904, 24.563), p('斯基亚索斯', 39.16, 23.49)], troops: 4500 }),
-    B('evt_0136', '7A', 'xila_alcibiades', 'attacker', 'epidaurus', 'defender', { enemyGeneralId: 'epidaurus_shouling', from: 'city_yadian', city: at('city_corinth', 'epidaurus', 'epidaurus'), troops: 6000 }),
     B('evt_0137', '7A', 'lagoniya_agis_ii', 'attacker', 'argos', 'attacker', { enemyGeneralId: 'argos_thrasyllus', from: 'city_sparta', route: [], troops: 9200 }),
-    B('evt_0139', '7A', 'xila_cleomedes', 'attacker', 'melos', 'attacker', { enemyGeneralId: 'melos_shouling', from: 'city_yadian', city: at('city_melos', 'melos', 'xila'), route: [p('基斯诺斯', 37.39, 24.42)], troops: 3420 }),
-    B('evt_0140', '7A', 'xila_nixiyasi', 'attacker', 'syracuse', 'attacker', { enemyGeneralId: 'syracuse_hermocrates', from: 'city_yadian', route: [p('科孚', 39.62, 19.92), p('卡塔纳', 37.5, 15.09)], troops: 6430 }),
-    B('evt_0141', '7A', 'xila_nixiyasi', 'attacker', 'syracuse', 'defender', { enemyGeneralId: 'syracuse_gylippus', from: 'city_syracuse', city: at('city_syracuse', 'syracuse', 'syracuse'), troops: 9700, loserTroops: 7110 }),
     B('evt_0142', '7A', 'syracuse_gylippus', 'defender', 'xila', 'defender', { enemyGeneralId: 'xila_nixiyasi', from: 'city_syracuse', troops: 15200, loserTroops: 22000 }),
     // ── 第 7B 棒 · 亚西比德与吕山德 ──
-    B('evt_0144', '7B', 'xila_alcibiades', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_mindarus', from: 'city_miletus', route: [p('希俄斯', 38.37, 26.14), p('米蒂利尼', 39.11, 26.555)], troops: 18400 }),
     B('evt_0145', '7B', 'xila_alcibiades', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_mindarus', from: 'city_yanghe', route: [], troops: 17200, loserTroops: 12000 }),
     B('evt_0148', '7B', 'xila_alcibiades', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_helixus', from: 'city_dasijiliweng', city: at('city_junshitandingbao', 'lagoniya', 'xila'), route: [], troops: 5000 }),
-    B('evt_0150', '7B', 'xila_thrasyllus', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_callicratidas', from: 'city_yadian', route: [p('萨摩斯', 37.75, 26.98)], troops: 20000 }),
-    B('evt_0152', '7B', 'xila_feiluokelisi', 'defender', 'lagoniya', 'attacker', { enemyGeneralId: 'gen_lysander', from: 'city_yanghe', troops: 20000 }),
+    B('evt_0152', '7B', 'gen_lysander', 'attacker', 'xila', 'attacker', { enemyGeneralId: 'xila_feiluokelisi', from: 'city_rhodes', troops: 20000 }),
     B('evt_0153', '7B', 'gen_lysander', 'attacker', 'xila', 'attacker', { enemyGeneralId: 'xila_theramenes', from: 'city_yanghe', city: at('city_yadian', 'xila', 'lagoniya'), route: [p('米蒂利尼', 39.11, 26.555)], troops: 30000 }),
-    B('evt_0155', '7B', 'lagoniya_critias', 'defender', 'xila', 'attacker', { enemyGeneralId: 'xila_thrasybulus', from: 'city_yadian', troops: 1000 }),
-    B('evt_0156', '7B', 'lagoniya_agis_ii', 'attacker', 'yilisi', 'attacker', { enemyGeneralId: 'yilisi_thrasydaeus', from: 'city_sparta', route: [p('曼丁尼亚', 37.617, 22.395)], troops: 4000 }),
     // ── 第 8A 棒 · 色诺芬与万人军 ──
     // 兵力：本场对手建模为希腊万人军（enemyFactionId=xila／色诺芬），按《长征记》I.7.10 重装 10,400＋轻装约 2,500＝12,900；
     // 小居鲁士的波斯叛军不属「希腊」势力，不并入（原 25,700 是「小居鲁士全军」口径，与本场对手势力对不上）。
@@ -150,46 +116,22 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // 关隘战：json 战斗类型为「关隘战」，不写被攻之城 → 按野战／隘口战打。
     // 特拉布宗当时是锡诺普的希腊殖民城、非波斯属地，色诺芬抵该城为受接济、未攻城（《长征记》IV.8）；
     // 截击实际发生在肯特里特斯河北岸关隘（《长征记》IV.3），故本场不写 at()。
-    B('evt_0158', '8A', 'aqimeinide_orontes', 'defender', 'xila', 'attacker', { enemyGeneralId: 'xila_xenophon', from: 'city_tushpa', route: [p('肯特里特斯河渡口', 37.93, 41.88)], troops: 8600 }),
-    B('evt_0159', '8A', 'lagoniya_dercylidas', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'bfe2_pharnabazus', from: 'city_yifusuo', city: at('city_teluoyi', 'aqimeinide', 'lagoniya'), route: [p('佩尔加蒙', 39.12, 27.18)], troops: 8000 }),
+    B('evt_0158', '8A', 'xila_xenophon', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_orontes', from: 'city_babilun', route: [p('肯特里特斯河渡口', 37.93, 41.88)], troops: 8600 }),
     // ── 第 8B 棒 · 科林斯战争 ──
-    B('evt_0164', '8B', 'gen_lysander', 'attacker', 'boootiya', 'defender', { enemyGeneralId: 'boootiya_ismenias', from: 'city_deerfei', city: at('city_thebes', 'boootiya', 'boootiya'), troops: 7000 }),
     B('evt_0165', '8B', 'bfe2_conon', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_peisander', from: 'city_rhodes', troops: 18000, loserTroops: 17000 }),
-    B('evt_0166', '8B', 'bfe2_conon', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_cythera_shouling', from: 'city_halikanasu', route: [p('米洛斯', 36.725, 24.423)], troops: 16000 }),
     B('evt_0168', '8B', 'xila_iphicrates', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_lechaeum_shouling', from: 'city_yadian', troops: 1500 }),
-    B('evt_0171', '8B', 'gen_chabrias', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_gorgopas', from: 'city_yadian', troops: 1000 }),
-    B('evt_0174', '8B', 'lagoniya_agesipolis_i', 'attacker', 'mantinea', 'attacker', { enemyGeneralId: 'mantinea_shouling', from: 'city_sparta', city: at('city_mantinea', 'mantinea', 'lagoniya'), troops: 9000 }),
     // ── 第 9 棒 · 底比斯霸权 ──
-    B('evt_0176', '9', 'lagoniya_phoebidas', 'attacker', 'boootiya', 'attacker', { enemyGeneralId: 'boootiya_ismenias', from: 'city_sparta', city: at('city_thebes', 'boootiya', 'lagoniya'), route: [p('曼丁尼亚', 37.617, 22.395), p('科林斯', 37.906, 22.88)], troops: 2000 }),
-    B('evt_0177', '9', 'lagoniya_teleutias', 'attacker', 'chalkidike', 'defender', { enemyGeneralId: 'chalkidike_olynthus_shouling', from: 'city_sparta', route: [p('科林斯', 37.906, 22.88), p('底比斯', 38.32, 23.31), p('佩利纳', 39.57, 21.93), p('佩拉', 40.76, 22.5192)], troops: 8000 }),
-    B('evt_0179', '9', 'lagoniya_agesipolis_i', 'attacker', 'chalkidike', 'attacker', { enemyGeneralId: 'chalkidike_torone_shouling', from: 'city_sparta', city: at('city_torone', 'chalkidike', 'lagoniya'), route: [p('科林斯', 37.906, 22.88), p('佩利纳', 39.57, 21.93), p('佩拉', 40.76, 22.5192), p('奥林索斯', 40.29, 23.35)], troops: 7000 }),
-    B('evt_0180', '9', 'lagoniya_lysanoridas', 'defender', 'boootiya', 'attacker', { enemyGeneralId: 'boootiya_pelopidas', from: 'city_thebes', city: at('city_thebes', 'lagoniya', 'boootiya'), troops: 12000, loserTroops: 1500 }),
-    B('evt_0182', '9', 'gen_chabrias', 'defender', 'lagoniya', 'defender', { enemyGeneralId: 'bfe2_pollis', from: 'city_yadian', route: [p('基斯诺斯', 37.39, 24.42), p('提洛', 37.39, 25.27)], troops: 16600, loserTroops: 13000 }),
+    B('evt_0180', '9', 'boootiya_pelopidas', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_lysanoridas', from: 'city_yadian', city: at('city_thebes', 'lagoniya', 'boootiya'), troops: 12000, loserTroops: 1500 }),
     B('evt_0183', '9', 'boootiya_pelopidas', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_gorgoleon', from: 'city_thebes', troops: 1000 }),
-    B('evt_0184', '9', 'xila_timotheus', 'defender', 'lagoniya', 'defender', { enemyGeneralId: 'lagoniya_nicolochus', from: 'city_yadian', route: [p('科孚', 39.62, 19.92)], troops: 12000, loserTroops: 11000 }),
-    B('evt_0186', '9', 'xila_iphicrates', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_mnasippus', from: 'city_yadian', route: [p('凯法利尼亚', 38.25, 20.65)], troops: 14000 }),
     B('evt_0187', '9', 'gen_epaminondas', 'defender', 'lagoniya', 'defender', { enemyGeneralId: 'bfe2_cleombrotus_i', from: 'city_thebes', troops: 7700 }),
-    B('evt_0190', '9', 'lagoniya_archidamus_iii', 'attacker', 'arcadia', 'attacker', { enemyGeneralId: 'arcadia_lycomedes', from: 'city_sparta', troops: 8000 }),
-    B('evt_0192', '9', 'xila_timotheus', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_kyprothemis', from: 'city_yadian', city: at('city_miletus', 'aqimeinide', 'xila'), route: [p('希俄斯', 38.37, 26.14)], troops: 8000 }),
-    B('evt_0194', '9', 'boootiya_pelopidas', 'attacker', 'sesali', 'attacker', { enemyGeneralId: 'sesali_alexander_pherae', from: 'city_thebes', route: [p('德尔斐', 38.482, 22.501)], troops: 9250 }),
-    B('evt_0195', '9', 'xila_timotheus', 'attacker', 'chalkidike', 'attacker', { enemyGeneralId: 'chalkidike_potidaea_shouling', from: 'city_yadian', city: at('city_aolinsuosi', 'chalkidike', 'xila'), route: [p('斯库罗斯', 38.904, 24.563), p('斯基亚索斯', 39.16, 23.49)], troops: 7000 }),
     B('evt_0196', '9', 'gen_epaminondas', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_agesilaus', from: 'city_thebes', route: [p('雅典', 37.98, 23.72), p('科林斯', 37.906, 22.88)], troops: 27500, loserTroops: 22000 }),
     // ── 第 10 棒 · 腓力二世 ──
-    B('evt_0198', '10', 'yili_bardylis', 'attacker', 'maqidun', 'attacker', { enemyGeneralId: 'maqidun_perdiccas_iii', from: 'city_peiliang', troops: 12000 }),
-    B('evt_0199', '10', 'gen_philip_ii', 'defender', 'xila', 'defender', { enemyGeneralId: 'xila_argaeus_ii', from: 'city_salonica', troops: 4000 }),
     B('evt_0200', '10', 'gen_philip_ii', 'attacker', 'yili', 'attacker', { enemyGeneralId: 'yili_bardylis', from: 'city_salonica', route: [p('佩利昂', 40.7306, 20.8625)], troops: 10600, loserTroops: 10500 }),
-    B('evt_0203', '10', 'boootiya_pammenes', 'attacker', 'phokis', 'attacker', { enemyGeneralId: 'phokis_feiluomoluosi', from: 'city_thebes', troops: 13000, loserTroops: 11500 }),
     B('evt_0204', '10', 'gen_philip_ii', 'attacker', 'methone', 'attacker', { enemyGeneralId: 'methone_shouling', from: 'city_salonica', city: at('city_salonica', 'methone', 'maqidun'), troops: 9000 }),
     B('evt_0206', '10', 'gen_philip_ii', 'attacker', 'phokis', 'attacker', { enemyGeneralId: 'phokis_aonuomakusi', from: 'city_salonica', route: [p('迪翁', 40.17, 22.49)], troops: 23000, loserTroops: 20500 }),
-    B('evt_0209', '10', 'gen_philip_ii', 'attacker', 'chalkidike', 'attacker', { enemyGeneralId: 'chalkidike_outikelatesi', from: 'city_pelina', city: at('city_anfeibolisi', 'chalkidike', 'maqidun'), route: [p('迪翁', 40.17, 22.49), p('佩拉', 40.76, 22.5192)], troops: 9000 }),
     B('evt_0210', '10', 'gen_philip_ii', 'attacker', 'chalkidike', 'attacker', { enemyGeneralId: 'chalkidike_lasiteniesi', from: 'city_anfeibolisi', city: at('city_aolinsuosi', 'chalkidike', 'maqidun'), troops: 18000 }),
-    B('evt_0212', '10', 'gen_philip_ii', 'attacker', 'yili', 'attacker', { enemyGeneralId: 'yili_pleuratus_i', from: 'city_aolinsuosi', route: [p('佩拉', 40.76, 22.5192), p('佩利昂', 40.7306, 20.8625)], troops: 15000 }),
-    B('evt_0216', '10', 'gen_philip_ii', 'attacker', 'seleisi', 'attacker', { enemyGeneralId: 'seleisi_kersobleptes', from: 'city_dyrrachium', route: [p('佩拉', 40.76, 22.5192), p('安菲波利斯', 40.82, 23.85)], troops: 20000 }),
-    B('evt_0219', '10', 'gen_philip_ii', 'attacker', 'sijitai', 'attacker', { enemyGeneralId: 'sijitai_ateas', from: 'city_plovdiv', route: [p('卡比莱', 42.55, 26.48), p('瓦尔纳', 43.214, 27.915)], troops: 20000 }),
     B('evt_0220', '10', 'gen_philip_ii', 'attacker', 'boootiya', 'attacker', { enemyGeneralId: 'bfe2_theagenes', from: 'city_delusitaer', route: [p('安菲波利斯', 40.82, 23.85), p('佩拉', 40.76, 22.5192), p('迪翁', 40.17, 22.49), p('佩利纳', 39.57, 21.93)], troops: 30000 }),
-    B('evt_0221', '10', 'gen_philip_ii', 'attacker', 'yili', 'attacker', { enemyGeneralId: 'yili_pleurias', from: 'city_deerfei', route: [p('佩利纳', 39.57, 21.93), p('佩拉', 40.76, 22.5192), p('佩利昂', 40.7306, 20.8625)], troops: 15000 }),
     // ── 第 11 棒 · 亚历山大 ──
-    B('evt_0222', '10', 'gen_parmenion', 'defender', 'aqimeinide', 'attacker', { enemyGeneralId: 'halikanasu_memnon', from: 'city_teluoyi', route: [p('佩尔加蒙', 39.12, 27.18)], troops: 4000 }),
     B('evt_0223', '11A', 'gen_alexander_great', 'attacker', 'boootiya', 'attacker', { enemyGeneralId: 'dibisi_phoinix', from: 'city_peiliang', city: at('city_thebes', 'boootiya', 'maqidun'), route: [p('佩利纳', 39.57, 21.93)], troops: 30000, loserTroops: 15000 }),
     B('evt_0224', '11B', 'gen_alexander_great', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_aerxitesi', from: 'city_thebes', route: [p('安菲波利斯', 40.82, 23.85), p('羊河', 40.332, 26.6)], troops: 18100 }),
     B('evt_0225', '11B', 'gen_alexander_great', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'halikanasu_memnon', from: 'city_gelanikusi', city: at('city_halikanasu', 'aqimeinide', 'maqidun'), route: [p('斯法尔德', 38.48, 28.03), p('以弗所', 37.94, 27.34), p('米利都', 37.5303, 27.2783)], troops: 20000 }),
@@ -204,48 +146,37 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0235', '11D', 'gen_alexander_great', 'attacker', 'bulu', 'attacker', { enemyGeneralId: 'gen_bolusi', from: 'city_suogediyanayan', route: [p('蓝氏城', 36.71248, 67.08252), p('喀布尔', 34.55, 69.2), p('白沙瓦', 34.01, 71.52), p('阿托克', 33.7666, 72.3608)], troops: 30000 }),
     B('evt_0236', '11D', 'gen_alexander_great', 'attacker', 'malli', 'attacker', { enemyGeneralId: 'malli_shouling', from: 'city_meng', city: at('city_malisi', 'malli', 'maqidun'), route: [p('图兰巴', 30.53, 72.24)], troops: 15000 }),
     B('evt_0237', '11E', 'gen_alexander_great', 'attacker', 'kesaiya', 'attacker', { enemyGeneralId: 'kesaiya_shouling', from: 'city_malisi', route: [p('帕塔拉', 25.39, 68.36), p('普拉', 27.2025, 60.6858), p('卡曼尼亚', 28.67, 57.74), p('波斯波利斯', 29.93, 52.89), p('苏萨', 32.1906, 48.2578)], troops: 10000 }),
-    // ── 第 12A 棒 · 拉米亚战争 ──
-    B('evt_0238', '12A', 'maqidun_antipater', 'defender', 'xila', 'defender', { enemyGeneralId: 'xila_leosthenes', from: 'city_deerfei', city: at('city_deerfei', 'maqidun', 'maqidun'), troops: 13600 }),
-    B('evt_0239', '12A', 'maqidun_antipater', 'attacker', 'xila', 'attacker', { enemyGeneralId: 'xila_antiphilus', from: 'city_deerfei', route: [p('佩利纳', 39.57, 21.93)], troops: 30000, loserTroops: 28500 }),
     // ── 第 12B 棒 · 继业者 ──
-    B('evt_0240', '12B', 'maqidun_craterus', 'attacker', 'macedon_royal', 'defender', { enemyGeneralId: 'bfe_cb_maqidun_1', from: 'city_salonica', route: [p('安菲波利斯', 40.82, 23.85), p('特洛伊', 39.9575, 26.2389)], troops: 25000, loserTroops: 22000 }),
     B('evt_0242', '12B', 'tuolemi_tuolemi', 'defender', 'maqidun', 'defender', { enemyGeneralId: 'gen_perdiccas', from: 'city_yalishanda', city: at('city_peiluximu', 'tuolemi', 'tuolemi'), route: [], relief: true, troops: 20000 }),
-    B('evt_0243', '12B', 'bfe_antigonus', 'attacker', 'macedon_royal', 'attacker', { enemyGeneralId: 'bfe_cb_maqidun_1', from: 'city_kailaina', route: [p('伊科尼乌姆', 37.8744, 32.4931), p('凯撒利亚马扎卡', 38.72, 35.48)], troops: 12000 }),
-    B('evt_0246', '12B', 'bfe_antigonus', 'attacker', 'macedon_royal', 'draw', { enemyGeneralId: 'bfe_cb_maqidun_1', from: 'city_mazaka', route: [p('尼西比斯', 37.07, 41.22), p('尼尼微', 36.36, 43.15), p('苏萨', 32.1906, 48.2578)], troops: 20000 }),
     B('evt_0248', '12B', 'bfe_antigonus', 'attacker', 'macedon_royal', 'attacker', { enemyGeneralId: 'bfe_cb_maqidun_1', from: 'city_yisifahan', troops: 30000 }),
     // ── 第 13A 棒 · 塞琉古与托勒密 ──
     B('evt_0253', '13A', 'antigonid_demetrius', 'defender', 'tuolemi', 'attacker', { enemyGeneralId: 'tuolemi_tuolemi', from: 'city_damasikusi', route: [p('推罗', 33.2709, 35.1962), p('阿卡', 32.92139, 35.06889)], troops: 22000, loserTroops: 17000 }),
     B('evt_0256', '13A', 'gen_seleucus_i', 'attacker', 'antigonid', 'attacker', { enemyGeneralId: 'bfe_antigonus', from: 'city_babilun', troops: 25000 }),
     B('evt_0259', '13A', 'antigonid_demetrius', 'attacker', 'tuolemi', 'attacker', { enemyGeneralId: 'tuolemi_tuolemi', from: 'city_adana', route: [p('卡尔帕西亚', 35.6, 34.38)], troops: 20000 }),
-    B('evt_0260', '13A', 'antigonid_demetrius', 'attacker', 'rhodes', 'defender', { enemyGeneralId: 'rhodes_shouling', from: 'city_halikanasu', city: at('city_rhodes', 'rhodes', 'rhodes'), troops: 7000 }),
-    B('evt_0261', '13B', 'kongque_zhantuoluo', 'defender', 'sailiugu', 'defender', { enemyGeneralId: 'gen_seleucus_i', from: 'city_huashicheng', route: [p('瓦拉纳西', 25.32, 83.01), p('旁遮普平原', 30.2, 73.5)], troops: 20000 }),
     // ── 第 14 棒 · 赵武灵王 ──
     B('evt_0262', '14', 'lingqiu_zhaowuling', 'attacker', 'zhongshan', 'attacker', { enemyGeneralId: 'zhongshan_simazhou', from: 'city_handan', city: at('city_daomaguan', 'zhongshan', 'zhao'), route: [p('邢台', 37.07, 114.5), p('真定', 38.130241, 114.590149)], troops: 30000 }),
     B('evt_0266', '14', 'lingqiu_zhaowuling', 'attacker', 'linhu', 'attacker', { enemyGeneralId: 'linhu_shouling', from: 'city_daomaguan', route: [p('飞狐', 39.3487, 114.6986), p('大同', 40.08, 113.3), p('盛乐', 40.38, 111.82)], troops: 20000 }),
     B('evt_0270', '14', 'lingqiu_zhaowuling', 'attacker', 'zhongshan', 'attacker', { enemyGeneralId: 'zhongshan_wangshang', from: 'city_yunzhongcheng', city: at('city_zhending', 'zhongshan', 'zhao'), route: [p('大同', 40.08, 113.3), p('雁门关', 39.19, 112.87), p('晋阳', 37.87, 112.55), p('井陉关', 38.02, 114)], troops: 20000 }),
     // ── 第 15A 棒 · 白起 ──
-    B('evt_0272', '15A', 'xin_baiqi', 'attacker', 'han', 'attacker', { enemyGeneralId: 'han_xincheng_shoujiang', from: 'city_changan', city: at('city_luoyang', 'han', 'qin'), route: [p('函谷关', 34.615131, 110.915222)], troops: 18000 }),
     B('evt_0273', '15A', 'xin_baiqi', 'attacker', 'han', 'attacker', { enemyGeneralId: 'han_baoyuan', from: 'city_luoyang', troops: 30000 }),
     B('evt_0274', '15A', 'xin_baiqi', 'attacker', 'wei', 'attacker', { enemyGeneralId: 'wei_yuanyi_shoujiang', from: 'city_luoyang', city: at('city_zhiguan', 'wei', 'qin'), troops: 20000 }),
     B('evt_0282', '15A', 'yan_leyi', 'attacker', 'qi', 'attacker', { enemyGeneralId: 'bfe_chuzi', from: 'city_beijing', route: [p('保定', 38.87, 115.48), p('平原城', 37.16, 116.43), p('临清', 36.84, 115.7)], troops: 30000 }),
     B('evt_0290', '15A', 'xin_baiqi', 'attacker', 'chuguo', 'attacker', { enemyGeneralId: 'chuguo_qingxiangwang', from: 'city_changan', city: at('city_ying', 'chuguo', 'qin'), route: [p('武关', 33.6, 110.62), p('宛城', 32.955682, 112.516479), p('襄阳', 32.01, 112.12)], troops: 30000 }),
     B('evt_0295', '15A', 'xin_baiqi', 'attacker', 'wei', 'attacker', { enemyGeneralId: 'wei_mangmao', from: 'city_ying', route: [p('襄阳', 32.01, 112.12), p('宛城', 32.955682, 112.516479), p('许昌', 34.02, 113.85)], troops: 30000 }),
-    B('evt_0299', '15A', 'bfe3_7', 'attacker', 'zhao', 'defender', { enemyGeneralId: 'liguo_zhaoshe', from: 'city_changan', route: [], troops: 20000 }), // 2026-11-21：本场按秦军视角随胡阳（秦将，attacker）；赵奢为对手，其「自邯郸卷甲而趋、两日一夜至阏与」见播报。不改 lead＝兵力无确数，勿据播报视角反推主将。
+    B('evt_0299', '15A', 'liguo_zhaoshe', 'defender', 'qin', 'defender', { enemyGeneralId: 'bfe3_7', from: 'city_handan', route: [], troops: 20000 }),
     B('evt_0304', '15A', 'xin_baiqi', 'attacker', 'han', 'attacker', { city: at('city_tianjinguan', 'han', 'qin'), enemyGeneralId: 'han_nanyang_shoujiang', from: 'city_changan', route: [p('函谷关', 34.615131, 110.915222), p('洛阳', 34.62, 112.45), p('天井关', 35.27, 112.93)], troops: 20000 }),
     B('evt_0308', '15A', 'xin_baiqi', 'attacker', 'zhao', 'attacker', { enemyGeneralId: 'zhao_zhaokuo', from: 'city_tianjinguan', route: [p('长子', 36.148974, 113.008118)], troops: 30000 }),
-    B('evt_0309', '15A', 'qin_wangling', 'attacker', 'zhao', 'defender', { enemyGeneralId: 'zhao_lianpo', from: 'city_changan', city: at('city_handan', 'zhao', 'zhao'), route: [p('函谷关', 34.615131, 110.915222), p('朝歌', 35.6, 114.18)], troops: 20000 }),
     B('evt_0311', '15A', 'shang_weiwuji', 'attacker', 'qin', 'attacker', { enemyGeneralId: 'bfe3_9', from: 'city_bianliang', route: [p('安阳', 36.1, 114.39)], troops: 30000 }),
     // ── 第 15B 棒 · 蒙骜、桓齮、李牧 ──
     B('evt_0312', '15B', 'qin_jiu', 'attacker', 'zhou', 'attacker', { enemyGeneralId: 'zhou_xizhouwengong', from: 'city_changan', city: at('city_luoyang', 'zhou', 'qin'), route: [p('函谷关', 34.615131, 110.915222)], troops: 10000 }),
     B('evt_0319', '15B', 'qin_mengao', 'attacker', 'zhou', 'attacker', { enemyGeneralId: 'zhou_dongzhoujun', from: 'city_changan', city: at('city_hulaoguan', 'zhou', 'qin'), route: [p('函谷关', 34.615131, 110.915222), p('洛阳', 34.62, 112.45)], troops: 10000 }),
     B('evt_0320', '15B', 'qin_mengao', 'attacker', 'zhao', 'attacker', { enemyGeneralId: 'zhao_taiyuan_shoujiang', from: 'city_hulaoguan', city: at('city_taiyuan', 'zhao', 'qin'), route: [p('天井关', 35.27, 112.93), p('长子', 36.148974, 113.008118)], troops: 20000 }),
-    B('evt_0321', '15B', 'qin_mengao', 'defender', 'wei', 'attacker', { enemyGeneralId: 'shang_weiwuji', from: 'city_changan', route: [], troops: 20000 }),
+    B('evt_0321', '15B', 'shang_weiwuji', 'attacker', 'qin', 'attacker', { enemyGeneralId: 'qin_mengao', from: 'city_bianliang', route: [], troops: 20000 }),
     B('evt_0324', '15B', 'wuzhou_limu', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_early_chanyu', from: 'city_wuzhousai', troops: 30000 }),
     B('evt_0328', '15B', 'qin_lvbuwei', 'defender', 'chuguo', 'defender', { city: at('city_changan', 'qin', 'qin'), enemyGeneralId: 'chunshen_huangxie', from: 'city_changan', troops: 20000 }),
     B('evt_0333', '15B', 'qin_hengyi', 'attacker', 'zhao', 'attacker', { enemyGeneralId: 'zhao_zhangshui_shoujiang', from: 'city_changan', city: at('city_anyang', 'zhao', 'qin'), route: [p('函谷关', 34.615131, 110.915222), p('洛阳', 34.62, 112.45), p('朝歌', 35.6, 114.18)], troops: 20000 }),
     B('evt_0335', '15B', 'qin_hengyi', 'attacker', 'zhao', 'attacker', { enemyGeneralId: 'zhao_huzhe', from: 'city_anyang', troops: 30000 }),
-    B('evt_0336', '15B', 'qin_hengyi', 'defender', 'zhao', 'attacker', { enemyGeneralId: 'wuzhou_limu', from: 'city_zhaoge', troops: 20000 }),
-    B('evt_0337', '15B', 'wuzhou_limu', 'defender', 'qin', 'defender', { enemyGeneralId: 'qin_hengyi', from: 'city_zhending', troops: 30000 }),
+    B('evt_0336', '15B', 'wuzhou_limu', 'attacker', 'qin', 'attacker', { enemyGeneralId: 'qin_hengyi', from: 'city_wuzhousai', troops: 20000 }),
     // ── 第 16 棒 · 秦灭六国 ──
     B('evt_0338', '16', 'qin_teng', 'attacker', 'han', 'attacker', { enemyGeneralId: 'han_wangan', from: 'city_luoyang', city: at('city_xinzheng', 'han', 'qin'), route: [p('许昌', 34.02, 113.85)], troops: 30000 }),
     B('evt_0340', '16', 'ruo_wangjian', 'attacker', 'zhao', 'attacker', { enemyGeneralId: 'zhao_zhaocong', from: 'city_changan', city: at('city_handan', 'zhao', 'qin'), route: [p('临汾', 36.088, 111.516724), p('晋阳', 37.87, 112.55), p('井陉关', 38.02, 114)], troops: 30000 }),
