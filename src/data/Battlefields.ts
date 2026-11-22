@@ -850,8 +850,8 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     {
         id: 'bf_sifaketeliya',
         name: '斯法克特里亚战役',
-        lat: 36.93,
-        lng: 21.665,
+        lat: 36.913,
+        lng: 21.697,
         scriptYear: -425,
         note: '编年史 evt_0131 斯法克特里亚岛围歼战（前425，雅典 vs 斯巴达；同湾 3.4km 处另有 evt_0130 派洛斯海岬抢滩阻击战，合并留此）。距最近据点斯巴达 68.83km。不画路。',
     },
@@ -1498,6 +1498,96 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         note: '编年史 evt_2448 土尔扈特东归突围战（1771，土尔扈特渥巴锡 vs 俄罗斯帝国）。距最近据点碎叶 379.92km。不画路。',
     },
 
+    // ── 第一幕补齐：> 25 km 著名独立战场（2026-11-22 主人定 25 km 口径） ──
+    {
+        id: 'bf_pasaerjiade',
+        name: '帕萨尔加德之战',
+        lat: 30.194,
+        lng: 53.167,
+        scriptYear: -550,
+        note: '编年史 evt_0001 居鲁士起兵破米底王阿斯提阿格斯（前550，阿契美尼德建国首战）。距最近据点波斯波利斯 39.7km。',
+    },
+    {
+        id: 'bf_ebisi',
+        name: '俄庇斯河岸会战',
+        lat: 33.18,
+        lng: 44.7,
+        scriptYear: -539,
+        note: '编年史 evt_0013 居鲁士于底格里斯河畔俄庇斯击溃新巴比伦主力（前539）。距最近据点巴格达 34.9km。',
+    },
+    {
+        id: 'bf_malasong',
+        name: '马拉松之战',
+        lat: 38.12,
+        lng: 23.97,
+        scriptYear: -490,
+        note: '编年史 evt_0072 第一次希波战争马拉松平原决战（前490，雅典米太亚德破波斯达提斯）。距最近据点雅典 26.9km。',
+    },
+    {
+        id: 'bf_wenquanguan',
+        name: '温泉关之战',
+        lat: 38.797,
+        lng: 22.537,
+        scriptYear: -480,
+        note: '编年史 evt_0081 第二次希波战争温泉关隘口阻击战（前480，薛西斯一世 vs 列奥尼达）。距最近据点德尔斐 35.2km。',
+    },
+    {
+        id: 'bf_kuzikusi',
+        name: '库梓库斯战役',
+        lat: 40.287,
+        lng: 27.7037,
+        scriptYear: -410,
+        note: '编年史 evt_0145 伯罗奔尼撒战争库梓库斯海陆大捷（前410，亚西比德全歼斯巴达舰队）。距最近据点格拉尼库斯 35.7km。',
+    },
+    {
+        id: 'bf_kunakesa',
+        name: '库纳克萨战役',
+        lat: 33.32,
+        lng: 44.07,
+        scriptYear: -401,
+        note: '编年史 evt_0157 小居鲁士与阿尔塔薛西斯二世储位决战（前401，色诺芬万人长征起点）。距最近据点巴格达 27.9km。',
+    },
+    {
+        id: 'bf_kentelitesi',
+        name: '亚美尼亚高原战役',
+        lat: 38.0,
+        lng: 41.9,
+        scriptYear: -400,
+        note: '编年史 evt_0158 色诺芬率希腊万人军强渡肯特里特斯河突围（前400）。距最近据点贝扎布德 78.8km。',
+    },
+    {
+        id: 'bf_keniduosi',
+        name: '克尼多斯战役',
+        lat: 36.65,
+        lng: 27.32,
+        scriptYear: -394,
+        note: '编年史 evt_0165 科林斯战争克尼多斯外海决战（前394，科农统波斯联合舰队终结斯巴达海上霸权）。距最近据点哈利卡纳苏斯 43.4km。',
+    },
+    {
+        id: 'bf_ailigong',
+        name: '埃里贡河谷会战',
+        lat: 40.9491,
+        lng: 21.4007,
+        scriptYear: -358,
+        note: '编年史 evt_0200 腓力二世马其顿方阵首战大破伊利里亚（前358）。距最近据点普里莱普 41.2km。',
+    },
+    {
+        id: 'bf_kaluoniya',
+        name: '喀罗尼亚会战',
+        lat: 38.495,
+        lng: 22.842,
+        scriptYear: -338,
+        note: '编年史 evt_0220 马其顿腓力二世与亚历山大击溃雅典–底比斯联军（前338）。距最近据点德尔斐 29.7km。',
+    },
+    {
+        id: 'bf_changping',
+        name: '长平之战',
+        lat: 35.84,
+        lng: 112.92,
+        scriptYear: -260,
+        note: '编年史 evt_0308 战国秦赵长平丹水河谷决战（前260，白起破赵括）。距最近据点长子 35.3km。',
+    },
+
 ];
 
 /** 按 id 取战场 */
@@ -1506,19 +1596,14 @@ export function getBattlefield(id: string): BattlefieldData | undefined {
 }
 
 /**
- * 🔴 [2026-09-25 主人「有的战场离据点太近了，根本无法连接，怎么办。能不能归为一个点」]
- * 在**路网里把战场归为一座据点**：不另立节点、不用画支线，道路连到这个战场就等于连到那座城。
- * 战场自己的坐标、标牌、剧本位置一概不变，只是「走路」共用那座城。
- * 🔴 [2026-10-28 主人令「改为20」] 阈值 10 km → 20 km；🔴 同日「都合并」一度不设阈值（Infinity）。
- * 🔴 [2026-10-28 主人令「那还是10公里的合并吧」] **最终定 10 km**（都合并会把远端战场并到上百公里外的城，
- *    支线端点被吸附后拉出直线近道，故退回 10 km）。
- * 按 10 km 计（实测最近距离）：格拉尼库斯河 0.4、特斯科科湖 0.4、加龙河 1.1、阿尔帕德 1.5、
- * 布巴特 1.5、亚瓦尔潘帕 2.5、悲痛之夜 5.0、锡尔河 5.3、夸尔特 5.6、多瑙河渡口 7.8、七河 8.5 → 归并。
+ * 🔴 [2026-11-22 主人定] 战场与据点统一 25 km 合并口径：
+ *   - 距任意现有据点 ≤ 25 km 的战场，与该据点合为一点（路网归并、战略地图自动隐藏不画）；
+ *   - 距所有现有据点 > 25 km 的战场，独立建战场节点（`bf_*`）并在战略地图显示。
  */
-export const BATTLEFIELD_MERGE_KM = 20;
+export const BATTLEFIELD_MERGE_KM = 25;
 
 const mergedCityCache = new Map<string, string | null>();
-/** 这个战场在路网里归到哪座据点（null = 不归并，是独立的路网端点；阈值 20 km） */
+/** 这个战场在路网里归到哪座据点（≤ 25 km 返回据点 id；> 25 km 返回 null，独立为路网节点） */
 export function battlefieldMergedCityId(bfId: string): string | null {
     if (mergedCityCache.has(bfId)) return mergedCityCache.get(bfId)!;
     const bf = getBattlefield(bfId);
@@ -1537,12 +1622,8 @@ export function battlefieldMergedCityId(bfId: string): string | null {
     return best;
 }
 
-/**
- * 🔴 [2026-11-08 主人令「50KM以内的战场，和据点属于同一个点，不用设计。之前就是这个判定，不要重复。」]
- * 每个据点代表周围 50 公里（AGENTS.md §二.2 / §五.0）：50 km 以内的战场与该据点属于同一个点，
- * 战略地图上不重复单独设计/绘制战场标记与标牌。
- */
-export const BATTLEFIELD_SAME_POINT_KM = 50;
+/** 战略地图同点隐藏阈值（与路网归并同一口径：≤ 25 km 合并隐藏，> 25 km 独立显示） */
+export const BATTLEFIELD_SAME_POINT_KM = 25;
 
 const samePointCityCache = new Map<string, string | null>();
 /** 更新战场坐标并清理距离缓存（供道路编辑器移动战场使用） */
@@ -1555,7 +1636,7 @@ export function updateBattlefieldCoords(id: string, lat: number, lng: number): b
     samePointCityCache.delete(id);
     return true;
 }
-/** 这个战场是否在 50 km 内与某座据点属于同一个点（返回据点 id；>50 km 返回 null） */
+/** 这个战场是否在 25 km 内与某座据点属于同一个点（返回据点 id；> 25 km 返回 null） */
 export function battlefieldSamePointCityId(bfId: string): string | null {
     if (samePointCityCache.has(bfId)) return samePointCityCache.get(bfId)!;
     const bf = getBattlefield(bfId);
