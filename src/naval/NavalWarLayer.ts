@@ -1568,8 +1568,9 @@ export class NavalWarLayer {
         }
         for (const s of order) {
             const p = poses.get(s.id)!;
+            const routA = sim.routAlpha(s);
             const speedRatio = Math.max(0, Math.min(1, (s.speed - 10) / 36));
-            const wakeMoving = s.state === 'alive' && s.speed > 10 && s.boardingWith === null;
+            const wakeMoving = s.state === 'alive' && s.speed > 10 && s.boardingWith === null && routA > 0.05;
             NavalWakeDrawer.drawNavalWakes(
                 ctx,
                 [{ x: p.x, y: p.y, r: 0, isAlive: s.state === 'alive', dir: p.dir, rot: p.rot, deg: p.deg, shipLen: p.len }],
@@ -1577,7 +1578,7 @@ export class NavalWarLayer {
                 undefined, p.len * 1.15, `navalwar-${this.runId}-${s.id}`, projection,
                 {
                     minStepPx: 3.2,
-                    alphaScale: Math.pow(speedRatio, 0.85),
+                    alphaScale: Math.pow(speedRatio, 0.85) * routA,
                     frontAlphaScale: 0.45,
                 },
             );
@@ -1590,11 +1591,22 @@ export class NavalWarLayer {
         let si = 0;
         const drawOneShip = (s: NavalShip) => {
             const p = poses.get(s.id)!;
-            const showFlag = s.state === 'alive';
+            const routA = sim.routAlpha(s);
+            const showFlag = s.state === 'alive' && routA > 0.02;
             const flagScale = s.role === 'flag' ? mapScale : mapScale * 0.78;
-            if (showFlag) LegionFlagDrawer.drawPole(ctx, { x: p.x, y: p.y }, flagScale, s.factionId || 'panshu');
+            if (showFlag) {
+                ctx.save();
+                ctx.globalAlpha *= routA;
+                LegionFlagDrawer.drawPole(ctx, { x: p.x, y: p.y }, flagScale, s.factionId || 'panshu');
+                ctx.restore();
+            }
             this.drawShip(ctx, s, p, xf.u, mapScale);
-            if (showFlag) LegionFlagDrawer.drawFlag(ctx, { x: p.x, y: p.y }, 0, flagScale, Date.now() + s.id * 180, s.factionId || 'panshu', year);
+            if (showFlag) {
+                ctx.save();
+                ctx.globalAlpha *= routA;
+                LegionFlagDrawer.drawFlag(ctx, { x: p.x, y: p.y }, 0, flagScale, Date.now() + s.id * 180, s.factionId || 'panshu', year);
+                ctx.restore();
+            }
         };
         const drawOneDecor = (it: NavalDecorItem) => {
             const sp = toS(it.x, it.y);
@@ -1953,7 +1965,8 @@ export class NavalWarLayer {
         const sim = this.sim!;
         if (p.x < -400 || p.x > window.innerWidth + 400 || p.y < -400 || p.y > window.innerHeight + 400) return;
         const sinkT = s.state === 'sinking' ? sim.time - s.sinkAt : 0;
-        const alpha = s.state === 'sinking' ? Math.max(0, 1 - sinkT / 6) : 1;
+        const alpha = (s.state === 'sinking' ? Math.max(0, 1 - sinkT / 6) : 1) * sim.routAlpha(s);
+        if (alpha <= 0.01) return;
         // 与 drawNaval 同量级的浮沉横摇（只动贴图，不动逻辑位）
         const bob = Math.sin(this.wallT * 1.6 + s.id * 1.7) * 1.2 * p.hs;
         const sinkY = s.state === 'sinking' ? sinkT / 6 * p.len * 0.7 : 0;
@@ -2027,7 +2040,7 @@ export class NavalWarLayer {
             ctx.fill();
             ctx.restore();
         }
-        if (s.burnT > 0 && s.state !== 'sunk') this.drawFire(ctx, s, p.x + jx, p.y + jy + bob + sinkY, u, p.hs, mapScale);
+        if (s.burnT > 0 && s.state !== 'sunk') this.drawFire(ctx, s, p.x + jx, p.y + jy + bob + sinkY, u, p.hs, mapScale, alpha);
         if (s.state === 'sinking') this.drawBubbles(ctx, p.x, p.y, sinkT, u);
     }
 
@@ -2051,7 +2064,7 @@ export class NavalWarLayer {
         ctx.restore();
     }
 
-    private drawFire(ctx: CanvasRenderingContext2D, s: NavalShip, px: number, py: number, u: number, hs: number, _mapScale: number): void {
+    private drawFire(ctx: CanvasRenderingContext2D, s: NavalShip, px: number, py: number, u: number, hs: number, _mapScale: number, alpha = 1): void {
         const fireScale = hs * 1.15;
         // 纯 DE 原版火焰序列帧（FX_FIRE_SMALL / MEDIUM / LARGE，自带焰心与黑烟）
         const spots: readonly [string, number, number][] = s.role === 'flag'
@@ -2060,7 +2073,7 @@ export class NavalWarLayer {
         for (let i = 0; i < spots.length; i++) {
             const [key, dx, dy] = spots[i];
             const phase = ((this.wallT * 0.55 + s.id * 0.17 + i * 0.29) % 1);
-            drawDeFxFrame(ctx, key, px + dx * u, py + dy * u, phase, fireScale, 0.95);
+            drawDeFxFrame(ctx, key, px + dx * u, py + dy * u, phase, fireScale, 0.95 * alpha);
         }
     }
 
@@ -2218,7 +2231,7 @@ export class NavalWarLayer {
         const now = performance.now();
         const out: ShipSkillStatusItem[] = [];
         for (const s of ships) {
-            if (s.state !== 'alive') continue;
+            if (s.state !== 'alive' || s.routing) continue;
             const p = poses.get(s.id);
             if (!p) continue;
             const seqs = this.sideSkillSeq[s.side];
@@ -2244,10 +2257,14 @@ export class NavalWarLayer {
     /** 船受了伤才显示细血条（接舷时加兵力条）；旗舰不再挂名字/兵力标签 */
     private drawShipBadge(ctx: CanvasRenderingContext2D, s: NavalShip, p: ShipPose, mapScale: number): void {
         if (s.state !== 'alive' || !this.init) return;
-        // 🔴 [2026-11-17 主人令「这两个船为什么显示信息，请去掉」] 乱入者/维序者代表船不再挂名牌血条，跟普通船一样受伤才显示细血条
         const sim = this.sim;
+        const routA = sim ? sim.routAlpha(s) : 1;
+        if (routA <= 0.02) return;
+        // 🔴 [2026-11-17 主人令「这两个船为什么显示信息，请去掉」] 乱入者/维序者代表船不再挂名牌血条，跟普通船一样受伤才显示细血条
         const coloredBar = !!sim && (sim.skillShieldTimer[s.side] > 0 || sim.skillPanicTimer[s.side] > 0);
         if (!coloredBar && (s.hp < s.maxHp - 0.5 || s.boardingWith !== null)) {
+            ctx.save();
+            ctx.globalAlpha *= routA;
             const w = Math.max(32, p.len * 0.45);
             const y = p.y - p.len * 0.42;
             const ratio = Math.max(0, Math.min(1, s.hp / s.maxHp));
@@ -2264,6 +2281,7 @@ export class NavalWarLayer {
                 ctx.fillStyle = '#f2e6c8';
                 ctx.fillRect(p.x - w / 2, y + 6.5, w * cr, 3);
             }
+            ctx.restore();
         }
         // 🔴 [2026-11-18 主人令「海战的时候，船上不要显示兵力势力等信息，和陆战保持一致」]
         //    旗舰下的武将名 / 军团名 / 兵力三行标签已删：陆战战术模式只有军旗，兵力看底部战斗面板

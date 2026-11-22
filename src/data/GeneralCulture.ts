@@ -2237,10 +2237,10 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'siam_nalixuan': 'KHMER',   // 暹罗｜纳黎萱｜据点 阿瑜陀耶
     'siam_zhengxin': 'KHMER',   // 吞武里王国｜郑信｜据点 吞武里
     'sicambri_gen_120': 'GERMANIC',   // 西坎布里部｜梅洛｜据点 科隆
-    'sijitai_ateas': 'CUMAN',   // 斯基泰｜阿泰阿斯｜据点 塔纳伊斯
-    'sijitai_idanthyrsus': 'CUMAN',   // 斯基泰｜伊达尔苏斯｜据点 塔纳伊斯
-    'sijitai_satraces': 'CUMAN',   // 斯基泰｜萨特拉克斯｜据点 塔纳伊斯
-    'sijitai_tomyris': 'CUMAN',   // 斯基泰｜托米丽司｜据点 养吉干
+    'sijitai_ateas': 'WESTERN',   // 斯基泰｜阿泰阿斯｜据点 塔纳伊斯
+    'sijitai_idanthyrsus': 'WESTERN',   // 斯基泰｜伊达尔苏斯｜据点 塔纳伊斯
+    'sijitai_satraces': 'WESTERN',   // 斯基泰｜萨特拉克斯｜据点 塔纳伊斯
+    'sijitai_tomyris': 'WESTERN',   // 斯基泰｜托米丽司｜据点 养吉干
     'sima_d_simayi': 'WEI',   // 曹魏｜司马懿｜据点 洛阳
     'sizhou_hanshizhong': 'CENTRAL',   // 赵宋｜韩世忠｜据点 淮安
     'so_zongyizhi': 'JAPAN',   // 对马｜宗义智｜据点 金石馆

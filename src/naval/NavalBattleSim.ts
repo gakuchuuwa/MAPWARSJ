@@ -66,8 +66,11 @@ const NAVAL_SPEED_DIV = 1.15;
 const TURN_RATE = 0.62;
 /** 全场时限（场景秒）：与陆战同一个 BATTLE_LIMIT_SEC，到点按剩余船力判胜负 */
 export const NAVAL_TIME_LIMIT = BATTLE_LIMIT_SEC;
-/** 旗舰倒下 / 船数见底后溃散多久收场 */
-const ROUT_END_DELAY = 22;
+/** 旗舰倒下 / 船数见底后：先全速撤离 ROUT_FADE_DELAY，再在 ROUT_FADE_DUR 内边航行边渐隐淡出（与陆战溃逃渐隐统一） */
+const ROUT_FADE_DELAY = 3.5;
+const ROUT_FADE_DUR = 7.5;
+/** 溃散最长收场兜底（场景秒）：正常在淡出完成即提前结束 */
+const ROUT_END_DELAY = 13;
 
 /**
  * 🔴 [2026-11-16 主人令「海战六计效果与陆战一致」] 下列数值逐条照搬陆战 Scene13WarLayer 的六计常量，只把对象从士兵换成船：
@@ -703,6 +706,14 @@ export class NavalBattleSim {
         return e;
     }
 
+    /** 溃散船移动中的不透明度（1 → 0）：先全速撤离 ROUT_FADE_DELAY，再在 ROUT_FADE_DUR 内渐隐消失 */
+    public routAlpha(s: NavalShip): number {
+        if (!s.routing || s.state !== 'alive') return 1;
+        const el = Math.max(0, this.time - this.routAt);
+        if (el <= ROUT_FADE_DELAY) return 1;
+        return Math.max(0, 1 - (el - ROUT_FADE_DELAY) / ROUT_FADE_DUR);
+    }
+
     public getShip(id: number | null): NavalShip | undefined {
         return id === null ? undefined : this.ships[id];
     }
@@ -1247,8 +1258,23 @@ export class NavalBattleSim {
                     const enemy = this.centroid(s.side === 'attacker' ? 'defender' : 'attacker');
                     desired = enemy ? Math.atan2(enemy.y - s.y, enemy.x - s.x) : toT;
                     throttle = 0.95;
+                } else if (s.ramCd > 1.8 && d < 260) {
+                    // 刚撞完进入冷却：先斜向脱离/绕弧拉开助跑距离，不贴脸顶牛
+                    desired = toT + Math.PI - s.orbitSign * 0.85;
+                    throttle = 1.05;
                 } else {
-                    desired = toT;
+                    // 冷却快好或已拉开距离：绕向敌船侧舷并加速冲刺猛撞
+                    if (s.weapons.includes('ram') && d > 130 && d < 360) {
+                        const flank = t.heading + s.orbitSign * Math.PI / 2;
+                        const aimX = t.x + Math.cos(flank) * (t.radius * 0.65);
+                        const aimY = t.y + Math.sin(flank) * (t.radius * 0.65);
+                        desired = Math.atan2(aimY - s.y, aimX - s.x);
+                    } else {
+                        desired = toT;
+                    }
+                    if (s.ramCd <= 1.2 && d < 340 && Math.abs(angDiff(toT, s.heading)) < 0.55) {
+                        throttle = 1.25;
+                    }
                 }
             } else {
                 const pref = this.maxRange(s) * (column
@@ -1289,7 +1315,7 @@ export class NavalBattleSim {
         }
         for (const o of this.ships) {
             if (o === s || o.state !== 'alive') continue;
-            if (o.id === s.targetId && this.isMelee(s)) continue;
+            if (o.id === s.targetId && this.isMelee(s) && s.ramCd <= 1.8) continue;
             const dx = s.x - o.x, dy = s.y - o.y;
             const d = Math.hypot(dx, dy);
             const lim = (s.radius + o.radius) * 1.9;
@@ -1390,7 +1416,10 @@ export class NavalBattleSim {
             s.trail.push({ x: s.x, y: s.y });
             if (s.trail.length > 26) s.trail.shift();
         }
-        if (s.routing && (s.x < -120 || s.x > NAVAL_WORLD_W + 120 || s.y < -120 || s.y > NAVAL_WORLD_H + 120)) {
+        if (s.routing && (
+            this.routAlpha(s) <= 0
+            || s.x < -120 || s.x > NAVAL_WORLD_W + 120 || s.y < -120 || s.y > NAVAL_WORLD_H + 120
+        )) {
             s.state = 'fled';
         }
     }
@@ -1521,33 +1550,44 @@ export class NavalBattleSim {
                 if (b.boardingWith === null && this.isWater(b.x + dx / d * push, b.y + dy / d * push)) { b.x += dx / d * push; b.y += dy / d * push; }
                 if (a.side === b.side) continue;
                 if (a.boardingWith !== null || b.boardingWith !== null) continue;
-                // 撞击 / 碾压：带撞角的战船或吨位更大的大船迎头撞上敌船，按吨位差造成重创与撞飞
+                // 撞击 / 碾压：带撞角的战船或吨位更大的大船迎头撞上敌船，按吨位差与侧舷角度造成重创与撞飞
                 for (const [att, def] of [[a, b], [b, a]] as const) {
                     const hasRam = att.weapons.includes('ram');
                     const massRatio = att.mass / Math.max(0.45, def.mass);
                     if ((!hasRam && massRatio < 1.15) || att.ramCd > 0 || att.speed < BASE_SPEED * 0.45 || this.isPanicked(att)) continue;
                     const toDef = Math.atan2(def.y - att.y, def.x - att.x);
                     if (Math.abs(angDiff(toDef, att.heading)) > 0.7) continue;
-                    att.ramCd = 4.5;
+                    att.ramCd = 5.0;
                     const sp = Math.min(1.4, att.speed / BASE_SPEED);
+                    // 撞击敌船侧舷（正横 90° 最高 +40% 伤、+25% 撞飞）
+                    const broadside = Math.abs(Math.sin(angDiff(toDef, def.heading)));
+                    const sideDmgMul = 1 + 0.4 * broadside;
+                    const sideKickMul = 1 + 0.25 * broadside;
                     att.speed *= Math.min(0.82, 0.35 + 0.25 * Math.min(1.8, massRatio));
-                    const kick = (16 + 22 * Math.min(2.6, massRatio)) * sp;
+                    const kick = (16 + 22 * Math.min(2.6, massRatio)) * sp * sideKickMul;
                     const kx = Math.cos(toDef) * kick, ky = Math.sin(toDef) * kick;
                     if (this.isWater(def.x + kx, def.y + ky)) { def.x += kx; def.y += ky; }
                     this.events.push({ type: 'ram', side: att.side, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
                     const ramBonus = hasRam ? 1.45 : 1.0;
-                    const dmg = (18 + 16 * Math.min(3.5, massRatio)) * sp * ramBonus * this.mult[att.side].dmg
+                    const dmg = (18 + 16 * Math.min(3.5, massRatio)) * sp * ramBonus * sideDmgMul * this.mult[att.side].dmg
                         * att.tech.heavy * (this.skillFrenzyTimer[att.side] > 0 ? FRENZY_DMG : 1);
-                    this.damage(def, dmg, 6 + Math.round(4 * Math.min(2.5, massRatio)), att.side);
+                    this.damage(def, dmg, 6 + Math.round(4 * Math.min(2.5, massRatio) * sideDmgMul), att.side);
                 }
                 if (a.state !== 'alive' || b.state !== 'alive') continue;
-                // 接舷：贴上了的前排船（或撞角船）抛钩跳帮
-                const wants = (this.isMelee(a) || this.isMelee(b)) && a.boardCd <= 0 && b.boardCd <= 0
+                // 接舷：贴上了的前排船（或撞角船）抛钩跳帮；刚猛撞完进入脱离助跑的前 1.2 秒先不锁死接舷；
+                // 双方均需有可战船员（>12%），避免空船瞬间触发 0.02 秒假接舷
+                const justRammed = (a.weapons.includes('ram') && a.ramCd > 3.8) || (b.weapons.includes('ram') && b.ramCd > 3.8);
+                const wants = !justRammed && (this.isMelee(a) || this.isMelee(b)) && a.boardCd <= 0 && b.boardCd <= 0
+                    && a.crew > a.maxCrew * 0.12 && b.crew > b.maxCrew * 0.12
                     && !this.isPanicked(a) && !this.isPanicked(b);
                 if (wants && this.rng() < 0.9 * this.lastDt) {
                     a.boardingWith = b.id;
                     b.boardingWith = a.id;
-                    a.speed = b.speed = 0;
+                    // 保留惯性缓慢同漂，不再一帧急刹定身
+                    const vx = (Math.cos(a.heading) * a.speed + Math.cos(b.heading) * b.speed) * 0.25;
+                    const vy = (Math.sin(a.heading) * a.speed + Math.sin(b.heading) * b.speed) * 0.25;
+                    const drift = Math.max(10, Math.min(BASE_SPEED * 0.42, Math.hypot(vx, vy)));
+                    a.speed = b.speed = drift;
                     this.events.push({ type: 'boardStart', side: this.isMelee(a) ? a.side : b.side, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, a: a.id, b: b.id });
                 }
             }
@@ -1558,8 +1598,7 @@ export class NavalBattleSim {
         const o = this.getShip(s.boardingWith);
         if (!o || o.state !== 'alive' || o.boardingWith !== s.id) { s.boardingWith = null; return; }
         if (s.id > o.id) return;   // 一对只算一次
-        // 两船抛钩拉近贴舷并排漂
-        s.speed = o.speed = 0;
+        // 两船抛钩拉近并排贴舷，保留惯性随波缓慢同漂
         const bx = o.x - s.x, by = o.y - s.y;
         const bd = Math.hypot(bx, by) || 0.01;
         const targetDist = (s.radius + o.radius) * 0.68;
@@ -1569,10 +1608,45 @@ export class NavalBattleSim {
             if (this.isWater(s.x + nx, s.y + ny)) { s.x += nx; s.y += ny; }
             if (this.isWater(o.x - nx, o.y - ny)) { o.x -= nx; o.y -= ny; }
         }
+        // 航向逐渐拉成垂直于中心连线的并排贴舷姿态
+        const axis = Math.atan2(by, bx);
+        const perp1 = axis + Math.PI / 2;
+        const perp2 = axis - Math.PI / 2;
+        const pickClosest = (h: number) => (Math.abs(angDiff(perp1, h)) <= Math.abs(angDiff(perp2, h)) ? perp1 : perp2);
+        const alignTurn = TURN_RATE * 1.15 * dt;
+        const dS = angDiff(pickClosest(s.heading), s.heading);
+        const dO = angDiff(pickClosest(o.heading), o.heading);
+        s.heading += Math.max(-alignTurn, Math.min(alignTurn, dS));
+        o.heading += Math.max(-alignTurn, Math.min(alignTurn, dO));
+        // 合体缓慢同漂（受水阻温和衰减，保留微弱风推漂流）
+        const driftSpd = Math.max(7, Math.min(s.speed, o.speed) * (1 - 0.12 * dt));
+        s.speed = o.speed = driftSpd;
+        const driftAng = Math.atan2(
+            Math.sin(pickClosest(s.heading)) * 0.75 + Math.sin(this.windAng) * 0.25 * this.windStrength,
+            Math.cos(pickClosest(s.heading)) * 0.75 + Math.cos(this.windAng) * 0.25 * this.windStrength,
+        );
+        const dx = Math.cos(driftAng) * driftSpd * dt;
+        const dy = Math.sin(driftAng) * driftSpd * dt;
+        const margin = 100;
+        const inBounds = (x: number, y: number) =>
+            x > margin && x < NAVAL_WORLD_W - margin && y > margin && y < NAVAL_WORLD_H - margin && this.isWater(x, y);
+        if (inBounds(s.x + dx, s.y + dy) && inBounds(o.x + dx, o.y + dy)) {
+            s.x += dx; s.y += dy;
+            o.x += dx; o.y += dy;
+            for (const u of [s, o]) {
+                u.trailAcc += driftSpd * dt;
+                if (u.trailAcc > 16) {
+                    u.trailAcc = 0;
+                    u.trail.push({ x: u.x, y: u.y });
+                    if (u.trail.length > 26) u.trail.shift();
+                }
+            }
+        }
+        // 加快白刃接舷节奏：现实约 4–6 秒（场景 7–10 秒）利落分出胜负
         const ms = this.mult[s.side].dmg * (this.skillFrenzyTimer[s.side] > 0 ? FRENZY_DMG : 1);
         const mo = this.mult[o.side].dmg * (this.skillFrenzyTimer[o.side] > 0 ? FRENZY_DMG : 1);
-        const lossS = (o.crew * 0.11 * mo * (0.6 + this.rng() * 0.8) + 1.5) * dt * this.takenMul(s) * COMBAT_PACE;
-        const lossO = (s.crew * 0.11 * ms * (0.6 + this.rng() * 0.8) + 1.5) * dt * this.takenMul(o) * COMBAT_PACE;
+        const lossS = (o.crew * 0.09 * mo + 4.2 * mo) * (0.75 + this.rng() * 0.5) * dt * this.takenMul(s);
+        const lossO = (s.crew * 0.09 * ms + 4.2 * ms) * (0.75 + this.rng() * 0.5) * dt * this.takenMul(o);
         s.crew = Math.max(0, s.crew - lossS);
         o.crew = Math.max(0, o.crew - lossO);
         s.lastHitAt = o.lastHitAt = this.time;
@@ -1584,10 +1658,16 @@ export class NavalBattleSim {
         lose.boardingWith = null;
         win.boardCd = 10;
         lose.boardCd = 10;
-        // 打光了船上的人：船还完好就夺下来换旗，否则败兵点火弃船
+        // 打光了船上的人：船还完好就夺下来换旗，否则败兵点火弃船并推开脱离
         const captureP = lose.role === 'flag' ? 0.7 : 0.4;
         if (lose.hp > lose.maxHp * 0.35 && this.rng() < captureP) this.capture(lose, win);
-        else { this.ignite(lose); this.damage(lose, lose.maxHp * 0.3, 0, win.side); }
+        else {
+            this.ignite(lose);
+            this.damage(lose, lose.maxHp * 0.3, 0, win.side);
+            const sx = (lose.x - win.x) / (bd || 1) * 18, sy = (lose.y - win.y) / (bd || 1) * 18;
+            if (this.isWater(lose.x + sx, lose.y + sy)) { lose.x += sx; lose.y += sy; }
+            if (this.isWater(win.x - sx * 0.5, win.y - sy * 0.5)) { win.x -= sx * 0.5; win.y -= sy * 0.5; }
+        }
     }
 
     private capture(ship: NavalShip, by: NavalShip): void {
@@ -1613,6 +1693,7 @@ export class NavalBattleSim {
         this.routSide = side;
         this.routAt = this.time;
         for (const s of this.ships) if (s.side === side && s.state === 'alive') {
+            this.breakBoarding(s);
             s.routing = true;
             s.targetId = null;
         }

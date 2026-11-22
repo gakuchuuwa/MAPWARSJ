@@ -1752,13 +1752,13 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '古典时代高加索伊比利亚军团', civ: '格鲁吉亚', age: 'antiquity', deStyle: 'EAST', region: 'GEORGIANS' as RegionType,
         buildingStyle: 'GEORGIANS',
         castleId: 'GEOR_CASTLE_AGE3', castleName: '格鲁吉亚 高加索斯万石塔古堡',
-        formationMode: 'balance_yoke',
+        formationMode: 'crane_wing',
         shipId: 'BIREME',
         commanderUnit: 'hero_zakare',
         slots: [
-            { type: 'sakan_axeman', count: 4 },
             { type: 'lancer', count: 2 },
-            { type: 'bowman', count: 3 },
+            { type: 'sakan_axeman', count: 4 },
+            { type: 'archer', count: 3 },
         ],
     },
     // ── 高加索 · 封建时代 · 封建时代巴格拉特铁骑军团　（本次新建）────────────────
@@ -2712,16 +2712,16 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
     //    描述正文（主人原文，一字未改）：（顿河草原、伏尔加河下游；萨尔马提亚高大古坟库尔干金箔鳞甲墓室、草原原木巡游行营；四米双手重骑枪（Kontos）、骨质铁质混合胸部鳞甲、重骑冲击与侧翼轻骑回旋射击大阵）
     //    英雄队（第 10 队·主将队）：hero_cumanchief / hero_kotyankhan　— 按 248 主将表取，不进三排兵种编制
     {
-        name: '古典时代萨尔马提亚军团', civ: '库曼', age: 'antiquity', deStyle: 'CEAS', region: 'CUMAN' as RegionType,
+        name: '古典时代黑海军团', civ: '库曼', age: 'antiquity', deStyle: 'CEAS', region: 'CUMAN' as RegionType,
         buildingStyle: 'CUMAN',
         castleId: 'CUMA_CASTLE_AGE3', castleName: '库曼 黑海北岸克里米亚要塞',
-        formationMode: 'echelon',
+        formationMode: 'crane_wing',
         shipId: 'DEMO_RAFT',
         commanderUnit: 'hero_guacolda',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_cumanchief（主将队须为古典时代的英雄或精英兵）
         slots: [
+            { type: 'scythian_wild_woman', count: 2 },
             { type: 'amazon_warrior', count: 4 },
             { type: 'amazon_archer', count: 3 },
-            { type: 'scythian_horse_archer', count: 2 },
         ],
     },
     // ── 库曼 · 封建时代 · 封建时代可萨军团　（三级升二级）────────────────
@@ -2732,13 +2732,13 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '封建时代可萨军团', civ: '库曼', age: 'feudal', deStyle: 'CEAS', region: 'CUMAN' as RegionType,
         buildingStyle: 'CUMAN',
         castleId: 'CUMA_CASTLE_AGE3', castleName: '库曼 黑海北岸克里米亚要塞',
-        formationMode: 'triangle',
+        formationMode: 'crane_wing',
         shipId: 'DEMO_RAFT',
         commanderUnit: 'hero_girgenkhan',
         slots: [
             { type: 'raider', count: 2 },
-            { type: 'sarmatian', count: 3 },
-            { type: 'antiquity_heavy_cavalry_archer', count: 4 },
+            { type: 'sarmatian', count: 4 },
+            { type: 'scythian_horse_archer', count: 3 },
         ],
     },
     // ── 库曼 · 城堡时代 · 城堡时代库曼军团　（同名已在二级（重复→替换保留））────────────────

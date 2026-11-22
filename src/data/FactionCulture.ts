@@ -677,7 +677,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "qutb_shahi": 'MUGHAL',   // 戈尔康达
     "minangkabau": 'MALAY',   // 米南加保
     "tutul_xiu": 'MAYANS',   // 休族
-    "sijitai": 'CUMAN',   // 斯基泰
+    "sijitai": 'WESTERN',   // 斯基泰（西域·古典时代西域军团）
     "aswaka": 'PURU',   // 阿斯瓦卡
     "malli": 'PURU',   // 马利
     "dasaleiti": 'THRACIAN',   // 达萨雷提

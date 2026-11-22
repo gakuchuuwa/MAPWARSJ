@@ -458,7 +458,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     legionType: "region",
 },   // 后罗马不列颠｜主将 兰斯洛特
 "xinmeiliyan": {
-    legionName: "古典时代萨尔马提亚军团",
+    legionName: "古典时代黑海军团",
     legionType: "region",
 },   // 辛梅里安｜主将 图格达梅
 "aixini": {
@@ -2774,7 +2774,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionType: "region",
     },
     "sijitai": {
-        legionName: "古典时代赫拉斯军团",
+        legionName: "古典时代西域军团",
         legionType: "region",
     },
     "aswaka": {
