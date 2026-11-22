@@ -3398,6 +3398,45 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "亚美尼亚高原至特拉佩祖斯山隘",
+            "routeVia": [
+                {
+                    "name": "尼尼微",
+                    "lat": 36.36,
+                    "lng": 43.15,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_bageda",
+                                "name": "巴格达",
+                                "lat": 33.33,
+                                "lng": 44.37
+                            },
+                            {
+                                "id": "city_samaila",
+                                "name": "萨迈拉",
+                                "lat": 34.206,
+                                "lng": 43.88
+                            },
+                            {
+                                "id": "city_yashucheng",
+                                "name": "亚述城",
+                                "lat": 35.46,
+                                "lng": 43.26
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "贝扎布德",
+                    "lat": 37.33,
+                    "lng": 42.19,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -6634,35 +6673,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "defender",
             "targetName": "太行山腹地险塞阏与",
-            "routeVia": [
-                {
-                    "name": "函谷关",
-                    "lat": 34.615131,
-                    "lng": 110.915222,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "洛阳",
-                    "lat": 34.62,
-                    "lng": 112.45,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "天井关",
-                    "lat": 35.27,
-                    "lng": 112.93,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
