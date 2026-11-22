@@ -136,7 +136,7 @@ export class Army implements IBattleUnit {
     public targetPos: { lat: number; lng: number } | null = null;
     public lastPosition: { lat: number; lng: number } = { lat: 0, lng: 0 };
     public lastDirection: number = 0; // Cache direction
-    public lastPath: { lat: number; lng: number }[] = []; // [Siege Fix] Path history
+    public lastPath: MarchPoint[] = []; // [Siege Fix] Path history (保留海路标记 sea，供来路折返保持海军形态)
     /** [2026-09-05 玩家] 玩家入伍的军团：官阶战力乘数（第九环，1.1~1.5）。null = 无玩家入伍 */
     public playerHostPowerMult: number | null = null;
     /** [2026-09-05 玩家] 玩家入伍的军团：玩家官阶名（4 字，战斗面板标签显示）。null = 无玩家入伍 */

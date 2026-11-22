@@ -7,7 +7,9 @@ import { GameConfig } from '../../config/GameConfig';
 import { getFactionCultureRegion } from '../../config/portrait_defaults';
 // 🔴 [2026-09-18 补] unitRegion() 里用到了这两个（城按所在地判文化区），原先漏了 import
 //    —— 缺它俩会让 tsc 报 TS2304，运行到那行直接抛错。
-import { getCityRegion, getRegion } from '../../systems/RegionSystem';
+import { buildingStyleToRegionType, getCityRegion, getRegion } from '../../systems/RegionSystem';
+import { getFactionCultureAt } from '../../data/FactionCulture';
+import { getGeneralCulture } from '../../data/GeneralCulture';
 import { readSiegeGarrisonElite, readSiegeGarrisonEliteName } from '../../combat/SiegeGarrisonTier';
 import { getLegionEliteLegionName, getCityEliteLegionName, getGeneralEliteLegionName, getFactionEliteConfig } from '../../data/ExpeditionLegions';
 import {
@@ -69,6 +71,10 @@ function unitRegion(unit: {
     if (entity && typeof entity.latitude === 'number' && typeof entity.longitude === 'number') {
         return getCityRegion({ latitude: entity.latitude, longitude: entity.longitude, region: entity.region });
     }
+    const style = (unit.generalId ? getGeneralCulture(unit.generalId) : undefined)
+        ?? (unit.factionId ? getFactionCultureAt(unit.factionId, undefined) : undefined);
+    const byCulture = buildingStyleToRegionType(style);
+    if (byCulture) return byCulture;
     const region = entity?.cultureRegion ?? entity?.getRegion?.() ?? null;
     if (region) return region;
     if (unit.factionId) {
@@ -555,22 +561,36 @@ function startScene13War(
         if (distKm >= minDirectOriginKm) return pos;
         const entity = u.getEntity?.();
         if (Array.isArray(entity?.lastPath) && entity.lastPath.length > 0) {
-            let bestIdx = entity.lastPath.length - 1;
-            let bestDist = Infinity;
-            for (let i = 0; i < entity.lastPath.length; i++) {
-                const wp = entity.lastPath[i];
-                const d = Math.hypot((wp.lat - pos.lat) * 111.32, (wp.lng - pos.lng) * 111.32 * Math.cos((pos.lat * Math.PI) / 180));
-                if (d < bestDist) {
-                    bestDist = d;
-                    bestIdx = i;
+            const path = entity.lastPath;
+            if (path.length === 1) return path[0];
+            const cosPos = Math.max(0.2, Math.cos((pos.lat * Math.PI) / 180));
+            const cosRef = Math.max(0.2, Math.cos((ref.lat * Math.PI) / 180));
+            // 按折线投影找当前所在段 bestSeg（path[bestSeg]→path[bestSeg+1]），只从军团身后的 path[0..bestSeg] 倒查，
+            // 避免提前停步/接战时命中前方终点导致来向反 180°。
+            let bestSeg = path.length - 2;
+            let bestDistSq = Infinity;
+            for (let i = 0; i < path.length - 1; i++) {
+                const a = path[i], b = path[i + 1];
+                const ax = (a.lng - pos.lng) * 111.32 * cosPos;
+                const ay = (a.lat - pos.lat) * 111.32;
+                const bx = (b.lng - pos.lng) * 111.32 * cosPos;
+                const by = (b.lat - pos.lat) * 111.32;
+                const dx = bx - ax, dy = by - ay;
+                const lenSq = dx * dx + dy * dy;
+                const t = lenSq > 1e-9 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / lenSq)) : 0;
+                const px = ax + t * dx, py = ay + t * dy;
+                const dSq = px * px + py * py;
+                if (dSq <= bestDistSq) {
+                    bestDistSq = dSq;
+                    bestSeg = i;
                 }
             }
-            for (let i = bestIdx; i >= 0; i--) {
-                const wp = entity.lastPath[i];
-                const wDist = Math.hypot((wp.lat - ref.lat) * 111.32, (wp.lng - ref.lng) * 111.32 * Math.cos((ref.lat * Math.PI) / 180));
+            for (let i = bestSeg; i >= 0; i--) {
+                const wp = path[i];
+                const wDist = Math.hypot((wp.lat - ref.lat) * 111.32, (wp.lng - ref.lng) * 111.32 * cosRef);
                 if (wDist >= 2.0) return wp;
             }
-            return entity.lastPath[0];
+            return path[0];
         }
         if (entity?.lastPosition && Number.isFinite(entity.lastPosition.lat) && Number.isFinite(entity.lastPosition.lng)) {
             return entity.lastPosition;

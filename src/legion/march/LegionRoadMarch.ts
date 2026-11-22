@@ -234,10 +234,12 @@ export function moveLegionToCity(
             // 折返段：当前位置 → 来路倒序（跳过「军团与城锚点之间」的尾部点——
             // 收位后军团停在来路延长线上，来路末两段（城锚点前一/城锚点）在回城方向，必须跳过）
             const proj = nearestPointOnPolyline(currentPos, army.lastPath);
-            const back = [currentPos];
+            const back: Array<{ lat: number; lng: number; sea?: boolean }> = [{ lat: currentPos.lat, lng: currentPos.lng }];
             const startIdx = proj ? Math.max(0, proj.segmentIndex - 1) : Math.max(0, army.lastPath.length - 2);
             for (let idx = startIdx; idx >= 0; idx--) {
-                back.push(army.lastPath[idx]);
+                const wp = army.lastPath[idx];
+                const edgeSea = army.lastPath[idx + 1]?.sea;
+                back.push(edgeSea !== undefined ? { lat: wp.lat, lng: wp.lng, sea: edgeSea } : { lat: wp.lat, lng: wp.lng });
             }
             // 续接段：到来路起点后继续寻路到目标
             const rest = roadRegistry.getFullPathToCity(startPos, targetCityId, undefined);
@@ -256,7 +258,7 @@ export function moveLegionToCity(
                     'legionMarch',
                     `🛤️ ${army.name} 来路折返 →【${retreatTarget.name}】路径点 ${full.length}（跳过城锚点回头路）`
                 );
-                army.moveAlongPath(full);
+                army.moveAlongPath(full.slice(1));
                 notePathfinding();
                 return true;
             }

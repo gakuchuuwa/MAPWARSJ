@@ -1083,6 +1083,30 @@ export function getCityRegion(city: { latitude: number; longitude: number; regio
     return getRegion(city.latitude, city.longitude);
 }
 
+/** 67 建筑文化（FactionCulture / GeneralCulture）→ 合法 RegionType 映射（覆盖不在 REGION_ORDER 内的 14 项） */
+const BUILDING_STYLE_TO_REGION: Record<string, RegionType> = {
+    ROMA: 'IMPERIAL_ROME',
+    HUGUANG: 'JIANGNAN',
+    GREECE: 'GREEK',
+    WEI: 'CENTRAL',
+    XIANBEI: 'STEPPE_ANTIQUITY',
+    MONGOL: 'STEPPE',
+    SPARTANS: 'GREEK',
+    SAXONS: 'ANGLO_SAXON',
+    ATHENIANS: 'GREEK',
+    CELTS: 'CELTS_FEUDAL',
+    INCA: 'ANDE',
+    VARANGIANS: 'VIKINGS',
+    DANES: 'VIKINGS',
+    BASHU: 'CENTRAL',
+};
+
+export function buildingStyleToRegionType(style: string | null | undefined): RegionType | null {
+    if (!style) return null;
+    const mapped = BUILDING_STYLE_TO_REGION[style] ?? LEGACY_REGION_MAP[style] ?? style;
+    return REGION_ORDER.includes(mapped as RegionType) ? (mapped as RegionType) : null;
+}
+
 // 4. Style Mapping Table — 15 文化区
 // ============================================================
 // 注释 ✅ = 已有自己的 PNG；⚠️ = 暂用兜底 PNG（待美术补图）

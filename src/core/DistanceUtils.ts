@@ -212,8 +212,8 @@ export function nearestPointOnPolyline(
     };
 }
 
-export function dedupeLatLngPath(path: LatLng[], eps = 0.0001): LatLng[] {
-    const out: LatLng[] = [];
+export function dedupeLatLngPath<T extends LatLng>(path: T[], eps = 0.0001): T[] {
+    const out: T[] = [];
     for (const p of path) {
         if (out.length === 0) {
             out.push(p);

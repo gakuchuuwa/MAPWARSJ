@@ -48,7 +48,9 @@ import { SpatialRegistry } from '../world/SpatialRegistry';
 import { CombatSystem } from '../combat/CombatSystem';
 import { LegionType } from '../types/UnitTypes';
 import { roadRegistry } from '../roads/RoadRegistry';
-import { getCityRegion, RegionType } from '../systems/RegionSystem';
+import { buildingStyleToRegionType, getCityRegion, RegionType } from '../systems/RegionSystem';
+import { getFactionCultureAt } from '../data/FactionCulture';
+import { getGeneralCulture } from '../data/GeneralCulture';
 import {
     applyLegionCultureComposition,
     getArmyMaxTroops,
@@ -271,7 +273,17 @@ export class LegionManager {
     }
 
     /** 文化阵型：优先据点 cities_v2.region，否则坐标多边形（梅尔夫等边界点可能落不到任何区 → 中原兜底） */
-    private resolveCultureRegion(pos: { lat: number; lng: number }, cityId?: string | null): RegionType {
+    private resolveCultureRegion(
+        pos: { lat: number; lng: number },
+        cityId?: string | null,
+        factionId?: string | null,
+        generalId?: string | null,
+    ): RegionType {
+        // 武将/势力文化优先（与 AGENTS.md「武将文化＝势力文化」同口径），避免跨区出征或野战刷敌按坐标误判成中原
+        const style = (generalId ? getGeneralCulture(generalId) : undefined)
+            ?? (factionId ? getFactionCultureAt(factionId, undefined) : undefined);
+        const byCulture = buildingStyleToRegionType(style);
+        if (byCulture) return byCulture;
         const city = cityId ? this.cityManager.getCity(cityId) : undefined;
         return getCityRegion({
             latitude: pos.lat,
@@ -296,7 +308,7 @@ export class LegionManager {
             return null;
         }
 
-        const region = this.resolveCultureRegion(config.position, config.sourceCityId);
+        const region = this.resolveCultureRegion(config.position, config.sourceCityId, config.factionId);
         const legionType = getLegionTypeForCulture(region);
         const troops = Math.min(Math.floor(config.troops), getArmyMaxTroops(region));
         if (troops < GameConfig.LEGION.MIN_ARMY_SIZE) {
@@ -453,7 +465,7 @@ export class LegionManager {
         gameLog('army', `[LegionManager] 刷新所有现有军队的文化阵型...`);
         this.armies.forEach(army => {
             const pos = army.getPosition();
-            const region = this.resolveCultureRegion(pos, army.homeCityId ?? army.getSourceCityId());
+            const region = this.resolveCultureRegion(pos, army.homeCityId ?? army.getSourceCityId(), army.getFactionId(), army.generalId);
             army.cultureRegion = region;
             applyLegionCultureComposition(army, region);
         });
@@ -1075,7 +1087,7 @@ export class LegionManager {
             spawnPos.lng += (Math.random() - 0.5) * 0.1;
         }
 
-        const region = this.resolveCultureRegion(spawnPos, sourceCityId);
+        const region = this.resolveCultureRegion(spawnPos, sourceCityId, factionId, generalId);
         const skeletonType = getLegionTypeForCulture(region);
         const cappedTroops = Math.min(Math.floor(troops), getArmyMaxTroops(region));
 

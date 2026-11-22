@@ -21,6 +21,7 @@ import { GameConfig } from '../config/GameConfig';
 import { getGeneralProfile } from '../data/general-skills/profiles';
 import { ALL_BRANCHES_MAP, CULTURE_62_GROUPS, LAYER3_CUSTOM_GROUPS, resolveCityHierarchy } from '../systems/CultureHierarchy';
 import { resolveGeneralPortraitPath } from '../config/portrait_defaults';
+import { getGlobalUnitRenderer } from '../map/UnitRenderer';
 import { getCityRegion } from '../systems/RegionSystem';
 import { applyLegionCultureComposition } from '../types/CultureFormations';
 import { markSpawnTierConsumed, setReservedGeneralIdsProvider } from '../legion/LegionSpawnTier';
@@ -1755,6 +1756,9 @@ export class PlayerQuestSystem {
             target = cut.stand;
         }
         const marchPath = joinStartToRoadPolyline(from, path, GameConfig.ROAD.JOIN_EPS);
+        if (marchPath.length >= 2) {
+            host.lastPath = marchPath.map((p) => ({ lat: p.lat, lng: p.lng, sea: (p as { sea?: boolean }).sea }));
+        }
         host.setTargetCity(null);
         host.setOnArriveCallback(() => this.onHostReachBattlefield());
         host.moveAlongPath(marchPath.slice(1).map((p) => ({ lat: p.lat, lng: p.lng, sea: (p as { sea?: boolean }).sea })));
@@ -1800,6 +1804,9 @@ export class PlayerQuestSystem {
             return true;
         }
         const marchPath = joinStartToRoadPolyline(from, path, GameConfig.ROAD.JOIN_EPS);
+        if (marchPath.length >= 2) {
+            host.lastPath = marchPath.map((p) => ({ lat: p.lat, lng: p.lng, sea: (p as { sea?: boolean }).sea }));
+        }
         host.setTargetCity(null);
         host.setOnArriveCallback(() => this.onHostReachBattlefield());
         host.moveAlongPath(marchPath.slice(1).map((p) => ({ lat: p.lat, lng: p.lng, sea: (p as { sea?: boolean }).sea })));
@@ -2616,7 +2623,7 @@ export class PlayerQuestSystem {
             routed.__chronicleFullPath = fullPath.map((p) => ({ ...p }));
         }
         if (fullPath.length >= 2) {
-            host.lastPath = fullPath.map((p) => ({ lat: p.lat, lng: p.lng }));
+            host.lastPath = fullPath.map((p) => ({ lat: p.lat, lng: p.lng, sea: p.sea }));
         }
         host.setTargetCity(null);
         host.setOnArriveCallback(() => this.onHostReachFirstBattle());
@@ -2650,6 +2657,43 @@ export class PlayerQuestSystem {
         return fullPath;
     }
 
+    /** 沿行军折线按线段身后投影倒查来路点（绝不取前方未抵达顶点，防提前停步时来向反 180°） */
+    private resolveOriginPointOnPath(
+        path: readonly { lat: number; lng: number }[] | null | undefined,
+        pos: { lat: number; lng: number },
+        ref: { lat: number; lng: number },
+        minDistKm = 2.0,
+    ): { lat: number; lng: number } | null {
+        if (!Array.isArray(path) || path.length === 0) return null;
+        if (path.length === 1) return path[0];
+        const cosPos = Math.max(0.2, Math.cos((pos.lat * Math.PI) / 180));
+        const cosRef = Math.max(0.2, Math.cos((ref.lat * Math.PI) / 180));
+        let bestSeg = path.length - 2;
+        let bestDistSq = Infinity;
+        for (let i = 0; i < path.length - 1; i++) {
+            const a = path[i], b = path[i + 1];
+            const ax = (a.lng - pos.lng) * 111.32 * cosPos;
+            const ay = (a.lat - pos.lat) * 111.32;
+            const bx = (b.lng - pos.lng) * 111.32 * cosPos;
+            const by = (b.lat - pos.lat) * 111.32;
+            const dx = bx - ax, dy = by - ay;
+            const lenSq = dx * dx + dy * dy;
+            const t = lenSq > 1e-9 ? Math.max(0, Math.min(1, -(ax * dx + ay * dy) / lenSq)) : 0;
+            const px = ax + t * dx, py = ay + t * dy;
+            const dSq = px * px + py * py;
+            if (dSq <= bestDistSq) {
+                bestDistSq = dSq;
+                bestSeg = i;
+            }
+        }
+        for (let i = bestSeg; i >= 0; i--) {
+            const wp = path[i];
+            const wDist = Math.hypot((wp.lat - ref.lat) * 111.32, (wp.lng - ref.lng) * 111.32 * cosRef);
+            if (wDist >= minDistKm) return wp;
+        }
+        return path[0];
+    }
+
     /** 战场外等待（等玩家会合或等第 1 段战略播报念完）时，按乱斗口径摆出大地图攻击形态而不真开战 */
     private applyFirstBattleStandbyCombatPose(
         host: Army,
@@ -2670,12 +2714,36 @@ export class PlayerQuestSystem {
                 if (!host.isMarching()) host.setVisualCombatPose(true, 'siege', cityPos);
             }
             if (attacker && !attacker.isMarching()) {
+                // 攻方若停在城心（距城 <0.03°），按来路外移到城外 0.035°（< PLAYER_CITY_ARRIVE_DIST 不影响会合），
+                // 使战略图攻城外推正常把军团摆到城墙外、城头还箭也有清晰弧线，不与城池重叠。
+                const attPos = attacker.getPosition();
+                if (getEuclideanDistance(attPos, cityPos) < 0.03) {
+                    const cosLat = Math.max(0.2, Math.cos((cityPos.lat * Math.PI) / 180));
+                    const fromPt = this.resolveOriginPointOnPath(attacker.lastPath, cityPos, cityPos, 2.0)
+                        ?? (Number.isFinite(attacker.lastPosition?.lat) && Number.isFinite(attacker.lastPosition?.lng)
+                            ? attacker.lastPosition : null);
+                    let outLat = cityPos.lat;
+                    let outLng = cityPos.lng + 0.035;
+                    if (fromPt) {
+                        const dN = (fromPt.lat - cityPos.lat) * 111.32;
+                        const dE = (fromPt.lng - cityPos.lng) * 111.32 * cosLat;
+                        const dKm = Math.hypot(dN, dE);
+                        if (dKm > 1e-4) {
+                            const RING_KM = 3.8;
+                            outLat = cityPos.lat + ((dN / dKm) * RING_KM) / 111.32;
+                            outLng = cityPos.lng + ((dE / dKm) * RING_KM) / (111.32 * cosLat);
+                        }
+                    }
+                    attacker.setPosition(outLat, outLng);
+                }
                 attacker.isSiegeAttacker = true;
                 attacker.siegeTargetCityId = cityId ?? null;
                 attacker.setVisualCombatPose(true, 'siege', cityPos);
                 if (cityId) {
-                    this.deps.cityManager.playSiegeStandbyVolley?.(cityId, () =>
-                        attacker.isDestroyed || attacker.isMarching() ? null : attacker.getPosition());
+                    this.deps.cityManager.playSiegeStandbyVolley?.(cityId, () => {
+                        if (attacker.isDestroyed || attacker.isMarching()) return null;
+                        return getGlobalUnitRenderer()?.getRenderedCenter(attacker.id) ?? attacker.getPosition();
+                    });
                 }
             }
             return;
@@ -2893,30 +2961,9 @@ export class PlayerQuestSystem {
         if (fbState.enemyGeneralId) this.recallEnemyGeneralFieldArmy(fbState.enemyGeneralId, true);
         const hPos = host.getPosition();
         const cosLat = Math.max(0.2, Math.cos((hPos.lat * Math.PI) / 180));
-        let prevWp: { lat: number; lng: number } | null = null;
-        if (Array.isArray(host.lastPath) && host.lastPath.length >= 2) {
-            let bestIdx = host.lastPath.length - 1;
-            let bestDist = Infinity;
-            for (let i = 0; i < host.lastPath.length; i++) {
-                const wp = host.lastPath[i];
-                const d = Math.hypot((wp.lat - hPos.lat) * 111.32, (wp.lng - hPos.lng) * 111.32 * cosLat);
-                if (d < bestDist) {
-                    bestDist = d;
-                    bestIdx = i;
-                }
-            }
-            for (let i = bestIdx; i >= 0; i--) {
-                const wp = host.lastPath[i];
-                const wDist = Math.hypot((wp.lat - hPos.lat) * 111.32, (wp.lng - hPos.lng) * 111.32 * cosLat);
-                if (wDist >= 2.0) {
-                    prevWp = wp;
-                    break;
-                }
-            }
-            if (!prevWp) prevWp = host.lastPath[0];
-        } else if (Number.isFinite(host.lastPosition?.lat) && Number.isFinite(host.lastPosition?.lng)) {
-            prevWp = host.lastPosition;
-        }
+        const prevWp = this.resolveOriginPointOnPath(host.lastPath, hPos, hPos, 2.0)
+            ?? (Number.isFinite(host.lastPosition?.lat) && Number.isFinite(host.lastPosition?.lng)
+                ? host.lastPosition : null);
         let spawnPos = { lat: hPos.lat, lng: hPos.lng + 0.03 };
         if (prevWp) {
             const dNorthKm = (hPos.lat - prevWp.lat) * 111.32;
