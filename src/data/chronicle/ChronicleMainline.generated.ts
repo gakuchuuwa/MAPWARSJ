@@ -4100,22 +4100,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeVia": [
                 {
-                    "name": "安菲波利斯",
-                    "lat": 40.82,
-                    "lng": 23.85,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_plovdiv",
-                                "name": "普罗夫迪夫",
-                                "lat": 42.14,
-                                "lng": 24.74
-                            }
-                        ]
-                    }
-                },
-                {
                     "name": "佩拉",
                     "lat": 40.76,
                     "lng": 22.5192
@@ -4128,31 +4112,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "佩利纳",
                     "lat": 39.57,
-                    "lng": 21.93,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_salonica",
-                                "name": "佩拉",
-                                "lat": 40.76,
-                                "lng": 22.5192
-                            },
-                            {
-                                "id": "city_dion",
-                                "name": "迪翁",
-                                "lat": 40.17,
-                                "lng": 22.49
-                            }
-                        ]
-                    }
+                    "lng": 21.93
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_delusitaer",
+            "chronicleFrom": "city_salonica",
             "targetLat": 38.495,
             "targetLng": 22.842,
             "myTroops": 30000,
@@ -4744,7 +4711,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_alexander_great",
         "strategic": [
-            "攻克加沙后，亚历山大三世入主埃及，在尼罗河口规划新港并赴锡瓦神庙受谕。公元前三三一年秋，马其顿大军自加沙北返叙利亚，于塔普萨库斯渡幼发拉底河，再择北路强渡底格里斯河深入亚述。大流士三世吸取伊苏斯教训，广调重骑、镰刀战车与战象铲平高加米拉旷野列阵。"
+            "苦战攻破加沙城后，通往尼罗河谷的门户彻底洞开。亚历山大三世统马其顿大军沿西奈商道西进，经佩鲁西姆长驱入埃及，波斯驻埃总督马扎克斯自知孤立无援，开门献城归降。亚历山大三世进驻孟菲斯受封法老，复北抵尼罗河口规划新港亚历山大，并深入锡瓦绿洲阿蒙神庙受谕。",
+            "公元前三三一年春，亚历山大三世妥善安顿埃及军政与边防，留兵镇守尼罗河三角洲，亲率马其顿主力自亚历山大启程东返。大军沿着西奈海滨大道折回佩鲁西姆，复经加沙与阿卡北上，重返腓尼基海岸重镇推罗。马其顿军在此汇合希腊新援并广集粮械，整顿战备，决意东进波斯帝国腹地决战。",
+            "整补既毕，马其顿远征军自推罗离海东行，彻底告别地中海海岸。大军翻越黎巴嫩山谷，经巴勒贝克、埃梅萨与阿勒颇横穿叙利亚内陆，直抵幼发拉底河传统渡口塔普萨库斯。大流士三世早已急调帝国诸省精锐，在两河之间严密布防。",
+            "公元前三三一年秋，马其顿军于塔普萨库斯架桥渡过幼发拉底河，舍弃荒旱南路，改择美索不达米亚北道，经尼西比斯强渡底格里斯河深入亚述。大流士三世调集重骑、镰刀战车与战象，提前铲平高加米拉旷野列阵迎敌。"
         ],
         "tactical": [
             "大流士三世居中，置贝苏斯于左翼、马泽乌斯于右翼。亚历山大三世设双层防包抄阵线，亲率右翼斜向机动。波斯卷镰战车冲锋时被标枪手射杀驭手，马其顿方阵让道化解。马泽乌斯猛压左翼帕曼纽，贝苏斯亦率骑横向拦阻，致波斯左中结合部拉出空当。亚历山大三世即结成步骑尖楔直插缺口猛扑中军，大流士三世败逃。"
@@ -4768,6 +4738,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "role": "attacker",
             "targetName": "亚述底格里斯河东岸高加米拉平原",
             "routeVia": [
+                {
+                    "name": "孟菲斯",
+                    "lat": 29.85,
+                    "lng": 31.25,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "亚历山大",
+                    "lat": 31.1975,
+                    "lng": 29.8925,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
                 {
                     "name": "推罗",
                     "lat": 33.2709,
@@ -4832,7 +4820,33 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "daliushi_iii",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "加沙",
+                "lat": 31.5017,
+                "lng": 34.4668
+            },
+            {
+                "kind": "city",
+                "name": "亚历山大",
+                "lat": 31.1975,
+                "lng": 29.8925
+            },
+            {
+                "kind": "city",
+                "name": "推罗",
+                "lat": 33.2709,
+                "lng": 35.1962
+            },
+            {
+                "kind": "city",
+                "name": "塔普萨库斯",
+                "lat": 35.91,
+                "lng": 38.53
+            }
+        ]
     },
     {
         "id": "evt_0231",
@@ -4970,6 +4984,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "role": "attacker",
             "targetName": "中亚药杀水渡口与北岸草原",
             "routeVia": [
+                {
+                    "name": "波斯波利斯",
+                    "lat": 29.93,
+                    "lng": 52.89,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
                 {
                     "name": "里海门",
                     "lat": 35.25,
