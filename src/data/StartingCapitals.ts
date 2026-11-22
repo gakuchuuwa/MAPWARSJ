@@ -664,6 +664,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'sijitai': 'city_asu',
     'midi': 'city_hamadan',
 'aqimeinide': 'city_bosibolisi',
+    'sardis_satrapy': 'city_sifaerde',
 'sashan': 'city_feiluzhabade',
     'ailan': 'city_susa',
     'safawei_d': 'city_yisifahan',

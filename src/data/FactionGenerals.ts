@@ -399,7 +399,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         // 公元前335年底比斯战役守帅（底比斯主将菲尼克斯，见剧本该场 description），立绘按铁律留空、待主人亲自放图分配
 
-        { generalId: 'dibisi_phoinix', cityId: 'city_thebes', generalName: '菲尼克斯', portrait: '/assets/GREECE/dibisi_phoinix.png', eliteName: '底比斯重步兵', eliteTier: 4 },
+        { generalId: 'dibisi_phoinix', cityId: 'city_thebes', generalName: '菲尼克斯', portrait: '/assets/GREECE/dibisi_phoinix.png', eliteName: '底比斯重步兵', eliteTier: 4 },   // 阿里安《亚历山大远征记》I.7.1–2：前335年发动底比斯反马其顿起义的首领之一（Phoenix）
         // 🔴 [2026-11-12 主人令「9 位缺库主角要补」] 佩洛皮达斯（底比斯将军、圣队统领；前379 光复底比斯，前371 留克特拉，前364 犬头山战死；修昔底德/普鲁塔克《佩洛皮达斯传》）｜势力 维奥蒂亚｜据点 底比斯（GREECE 文化）｜普将（五表待补）｜精锐「底比斯重步兵」T4（圣队番号已挂伊巴密浓达，按重步兵）｜立绘留空
         { generalId: 'boootiya_pelopidas', factionId: 'boootiya', cityId: 'city_thebes', generalName: '佩洛皮达斯', portrait: '/assets/GREECE/boootiya_pelopidas.png', eliteName: '泰吉拉精锐团', eliteTier: 2 },
 
@@ -5464,9 +5464,12 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'aqimeinide_tithraustes', factionId: 'aqimeinide', cityId: 'city_bosibolisi', generalName: '提托劳斯特斯', portrait: '/assets/PERSIAN/aqimeinide_tithraustes.png', eliteName: '波斯骑兵', eliteTier: 3 },   // [2026-11-18 编年史补将] 波斯欧律墨冬水陆主帅，前466年败于客蒙
         { generalId: 'aqimeinide_artabazus', factionId: 'aqimeinide', cityId: 'city_bosibolisi', generalName: '阿尔塔巴左斯', portrait: '/assets/PERSIAN/aqimeinide_artabazus.png', eliteName: '波斯王室枪骑', eliteTier: 3 },   // [2026-11-18 编年史补将] 波斯贵族统帅，前479年普拉提亚撤退、前450年塞浦路斯战败
         { generalId: 'aqimeinide_artaxerxes_ii', factionId: 'aqimeinide', cityId: 'city_bosibolisi', generalName: '阿尔塔薛西斯二世', portrait: '/assets/PERSIAN/aqimeinide_artaxerxes_ii.png', eliteName: '波斯金矛王师', eliteTier: 1 },   // [2026-11-18 编年史补将] 阿契美尼德波斯国王，前401年库纳克萨亲临一线破杀小居鲁士
-        { generalId: 'aqimeinide_cyrus_younger', factionId: 'aqimeinide', cityId: 'city_sifaerde', generalName: '小居鲁士', portrait: '', eliteName: '波斯王室枪骑', eliteTier: 3 },   // [2026-11-22 编年史补将] 阿契美尼德王子、吕底亚总督，前401年自撒狄起兵募希腊雇佣军争位，库纳克萨战死（色诺芬《长征记》I.1–8）
         { generalId: 'aqimeinide_orontes', factionId: 'aqimeinide', cityId: 'city_bosibolisi', generalName: '奥龙特斯', portrait: '/assets/PERSIAN/aqimeinide_orontes.png', eliteName: '亚美尼亚骑兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 波斯亚美尼亚总督，前400年未能阻截万人长征团
         { generalId: 'aqimeinide_kyprothemis', factionId: 'aqimeinide', cityId: 'city_miletus', generalName: '库普罗忒弥斯', portrait: '/assets/PERSIAN/aqimeinide_kyprothemis.png', eliteName: '米利都卫戍兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 波斯委任萨摩斯守帅，前365年被雅典提摩修斯攻克
+    ],
+
+    sardis_satrapy: [
+        { generalId: 'aqimeinide_cyrus_younger', factionId: 'sardis_satrapy', cityId: 'city_sifaerde', generalName: '小居鲁士', portrait: '', eliteName: '波斯王室枪骑', eliteTier: 3 },   // [2026-11-22 编年史补将] 阿契美尼德王子、吕底亚总督，前401年自撒狄起兵募希腊雇佣军争位，库纳克萨战死（色诺芬《长征记》I.1–8）
     ],
 
     sashan: [

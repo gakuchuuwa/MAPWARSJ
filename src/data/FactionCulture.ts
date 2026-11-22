@@ -586,6 +586,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "yashu": 'ORIE',   // 亚述
     "midi": 'PERSIAN',   // 米底
     "aqimeinide": 'PERSIAN',   // 阿契美尼德
+    "sardis_satrapy": 'PERSIAN',   // 吕底亚总督军（小居鲁士行省军）
     "sashan": 'SASANIAN',   // 萨珊
     "ailan": 'PERSIAN',   // 埃兰
     "safawei_d": 'SASANIAN',   // 萨法维

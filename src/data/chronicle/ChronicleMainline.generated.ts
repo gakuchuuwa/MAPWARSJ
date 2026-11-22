@@ -3264,8 +3264,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 33.32,
             "targetLng": 44.07,
             "myTroops": 30000,
-            "enemyFactionId": "aqimeinide",
-            "enemyFactionName": "阿契美尼德",
+            "enemyFactionId": "sardis_satrapy",
+            "enemyFactionName": "吕底亚总督军",
             "enemyGeneralId": "aqimeinide_cyrus_younger",
             "enemyTroops": 12900,
             "introLines": []

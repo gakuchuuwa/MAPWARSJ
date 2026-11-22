@@ -719,6 +719,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'yashu': '亚述',
     'midi': '米底',
 'aqimeinide': '阿契',
+    'sardis_satrapy': '吕督',
 'sashan': '萨珊',
     'ailan': '埃兰',
     'safawei_d': '萨朝',

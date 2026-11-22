@@ -76,6 +76,7 @@ export const FACTION_ERA: Readonly<Record<string, readonly FactionEraSegment[]>>
     'baizanting': [{ from: -9999, era: 'feudal' }, { from: 1050, era: 'castle' }], // 拜占庭｜存续 395–1453：封建→1050起城堡（2026-11-11 GG第五轮·长时代按年代分段）
     'luoma_diguo': [{ from: -9999, era: 'antiquity' }], // 罗马帝国｜罗马帝国（–476）＝古典时代罗马军团
     'aqimeinide': [{ from: -9999, era: 'antiquity' }], // 阿契美尼德｜阿契美尼德（前550–前330）＝古典时代阿契美尼德军团
+    'sardis_satrapy': [{ from: -9999, era: 'antiquity' }], // 吕底亚总督军｜小居鲁士行省军（前407–前401）＝古典时代法尔斯军团
     'seljuq': [{ from: -9999, era: 'castle' }], // 塞尔柱｜塞尔柱（1037–1194）＝城堡时代加齐突骑军团（桑贾尔）
     'luosi': [{ from: -9999, era: 'feudal' }, { from: 1050, era: 'castle' }], // 罗斯｜存续 830–1294：留里克—基辅罗斯早期封建→1050起城堡（2026-11-11 GG第五轮·长时代分段）
     'osman': [{ from: -9999, era: 'castle' }, { from: 1500, era: 'imperial' }], // 奥斯曼帝国｜存续 1230–1900：城堡→1500起帝国（2026-11-11 GG第五轮·长时代按年代分段）

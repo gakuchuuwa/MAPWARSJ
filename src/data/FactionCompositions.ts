@@ -1289,6 +1289,10 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionName: "古典时代法尔斯军团",
         legionType: "sub",
     },
+    "sardis_satrapy": {
+        legionName: "古典时代法尔斯军团",
+        legionType: "sub",
+    },
     "kanan": {
         legionName: "古典时代近东军团",
         legionType: "sub",

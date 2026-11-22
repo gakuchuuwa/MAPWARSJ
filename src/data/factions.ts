@@ -1707,6 +1707,7 @@ export const FACTIONS: Faction[] = [
 
     { id: 'midi', name: '米底' },
     { id: 'aqimeinide', name: '阿契美尼德' },
+    { id: 'sardis_satrapy', name: '吕底亚总督军' },  // 小居鲁士所统小亚细亚吕底亚行省军（前407–前401，色诺芬《长征记》I.1–8）
 
 
     { id: 'sashan', name: '萨珊' },  // 菲鲁扎巴德·萨珊波斯（第二帝国）

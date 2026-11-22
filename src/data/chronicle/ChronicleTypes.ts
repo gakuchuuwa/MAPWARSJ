@@ -104,6 +104,21 @@ export interface ChronicleSegment {
  * 🔴 [2026-11-13] 编年史主线事件（新版）：由 `tools/chronicle/import-mainline.mts`
  * 从「编年史 json（唯一真源）＋ 导演编排表 `ChronicleDirectorScript.ts`」合成，禁手改。
  */
+/**
+ * 🔴 [2026-11-22 主人「长行军的每一屏可以在经过某个据点时再播」] 战略播报的**逐屏挂点**：
+ *   `strategic[i]` 与 `strategicAnchors[i]` 一一对应，军团走到该处才念这一屏。
+ *   由全库字段 `战略锚点` 导入（分号分隔，屏数必须与战略播报段数相同）。
+ */
+export interface ChronicleStrategicAnchor {
+    /** depart＝出发据点开拔即念；city＝史载途经据点；field＝本场战场（末屏）；even＝按折线里程均分（运行时补坐标） */
+    kind: 'depart' | 'city' | 'field' | 'even';
+    /** kind=city 时的据点名（核校用） */
+    name?: string;
+    /** depart/city/field 的坐标；even 留空 */
+    lat?: number;
+    lng?: number;
+}
+
 export interface ChronicleMainlineEvent {
     /** 编年史 json 事件 ID（evt_0001） */
     id: string;
@@ -123,6 +138,8 @@ export interface ChronicleMainlineEvent {
     /** 衔接播报：上一场战术播报之后、本场战略播报之前念（取自衔接播报 json，按「上一场→本场」成对匹配） */
     bridge?: string[];
     strategic: string[];
+    /** 🔴 [2026-11-22] 战略播报逐屏挂点（与 strategic 同序同长）；缺省＝按时间连念（现行口径） */
+    strategicAnchors?: ChronicleStrategicAnchor[];
     tactical: string[];
     source: string;
     /** 所属章幕（2026-11-16 起主线 7 幕 63 章）；first＝本章第一场，actFirst＝本幕第一场 */

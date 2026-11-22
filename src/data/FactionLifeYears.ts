@@ -664,6 +664,7 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     yashu: { start: -2025, end: -609, source: 'Wikipedia: Assyria；约前2025 普祖尔阿舒尔一世立阿舒尔城邦，前609 哈兰陷落亚述亡', note: '沙姆希阿达一世属古亚述；沙尔马那塞尔三世以下为新亚述。' },
     midi: { start: -728, end: -521, source: '希罗多德《历史》I.96–101、Wikipedia「Medes」：传统编年戴奥凯斯约前728年统合米底诸部（一说前678），前550年为居鲁士二世所并｜推定（前728依希罗多德53年王年回推，前550确证）', note: '2026-11-11 GG第五轮核定：原 -678–-550' },
     aqimeinide: { start: -675, end: -330, source: '《居鲁士圆柱》、Wikipedia「Achaemenid Empire」：约前675年泰斯佩斯王于安善开创阿契美尼德王系，前550年居鲁士二世灭米底，前330年亡于马其顿｜确证（安善王统约前675年有铭文世系支撑，前550、前330确证）', note: '2026-11-11 GG第五轮核定：原 -550–-330' },
+    sardis_satrapy: { start: -407, end: -401, source: '色诺芬《长征记》I.1–8：前407年大流士二世任小居鲁士为吕底亚、大弗里吉亚与卡帕多细亚总督兼沿海统帅，前401年自撒狄起兵东征，库纳克萨战死' },
     sashan: { start: 200, end: 651, source: '塔巴里《历代先知与帝王史》、Wikipedia「Sasanian Empire」：约200年萨珊—帕帕克父子掌法尔斯伊斯塔赫尔政教实权，224年阿尔达希尔灭安息，651年伊嗣俟三世遇害｜确证（200年帕帕克兴起为约数，224、651确证）', note: '2026-11-11 GG第五轮核定：原 224–651' },
     ailan: { start: -3200, end: -539, source: 'Wikipedia: Elam；约前3200 埃兰诸邦见于记载，前539 并入阿契美尼德', note: '苏萨、安善为核；前646 亚述巴尼拔毁苏萨后衰弱。' },
     safawei_d: { start: 1501, end: 1736, source: 'Wikipedia: Safavid Iran；1501 伊斯玛仪一世定都大不里士建国，1736 纳迪尔沙废末主', note: '阿拔斯一世为极盛。' },

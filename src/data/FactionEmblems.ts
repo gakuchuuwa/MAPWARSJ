@@ -35,6 +35,7 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     menggu_d: 'TAMGA',   // 蒙古·塔木加
     kushi: 'PYRAMID',   // 库施·金字塔
     aqimeinide: 'WINGED_SUN',   // 阿契美尼德·翼日盘
+    sardis_satrapy: 'LYDIA_LION_HEAD',   // 吕底亚总督军·撒狄狮首（与阿契美尼德翼日盘区分）
     mapuche: 'STAR7',   // 马普切·七角星
     aztec: 'SERPENT',   // 阿兹特克·羽蛇
     tupi: 'FEATHER',   // 图皮·羽饰
