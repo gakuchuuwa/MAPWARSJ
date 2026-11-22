@@ -233,7 +233,7 @@ export const GENERAL_LIFE_YEARS: Record<string, GeneralLifeYears> = {
     bfe_gao_zhihui: { birth: 540, death: 590, kaoju: '推定' },
     gen_jogaila: { birth: 1348, death: 1434 },           // 雅盖沃（立陶宛大公/波兰国王）
     xisi_yakubusafaer: { birth: 840, death: 879, kaoju: '推定' }, // 雅库布（萨法尔王朝开国）
-    gen_li_xin: { birth: -300, death: -220, kaoju: '推定' },  // 🔴 [2026-10-25 按史] 李信：前225 城父之战时在世（原卒 -250 误）
+    gen_li_xin: { birth: -280, death: -220, kaoju: '推定' },  // 🔴 [2026-11-22 按史] 李信：前225 城父之战时为少壮派将领（推定生前280）
     gen_seleucus_i: { birth: -358, death: -281 },          // 塞琉古一世
     gen_lajos_ii: { birth: 1506, death: 1526 },           // 拉约什二世（匈牙利国王）
     gen_li_xiucheng: { birth: 1823, death: 1864 },         // 李秀成（太平天国忠王）
@@ -1688,7 +1688,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     aitiliusi: { birth: 391, death: 454, kaoju: '异说' },  // 埃提乌斯（沙隆战役西罗马名将弗拉维乌斯·埃提乌斯）
     gen_aristobulus_ii: { birth: -100, death: -49, kaoju: '推定' },  // 阿里斯托布鲁斯二世（哈斯蒙尼王，约前100–前49）
     bfe3_1: { birth: -630, death: -586, kaoju: '推定' },  // 西底家
-    bfe3_13: { birth: -330, death: -223, kaoju: '推定' },  // 项燕
+    bfe3_13: { birth: -300, death: -223, kaoju: '推定' },  // 项燕（前225–223抗秦，推定生前300）
     bfe3_28: { birth: -215, death: -154, kaoju: '推定' },  // 刘濞
     bfe3_77: { birth: 200, death: 260, kaoju: '异说' },  // 瓦勒良
     bfe3_79: { birth: 214, death: 275, kaoju: '推定' },  // 奥勒良
@@ -3004,6 +3004,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     lagoniya_critias: { birth: -460, death: -403, kaoju: '推定' },  // 克里提亚斯
     yilisi_thrasydaeus: { birth: -445, death: -398, kaoju: '推定' },  // 色拉绪代乌斯
     aqimeinide_artaxerxes_ii: { birth: -445, death: -358 },  // 阿尔塔薛西斯二世
+    aqimeinide_cyrus_younger: { birth: -424, death: -401 },  // 小居鲁士（色诺芬《长征记》I.1–8）
     aqimeinide_orontes: { birth: -440, death: -344, kaoju: '推定' },  // 奥龙特斯
     lagoniya_dercylidas: { birth: -445, death: -385, kaoju: '推定' },  // 德基利达斯
     lagoniya_peisander: { birth: -435, death: -394, kaoju: '推定' },  // 佩桑德

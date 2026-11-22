@@ -723,7 +723,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     lagoniya: [
         // 🔴 [2026-11-13 编年史第一段补将]
         { generalId: 'lagoniya_agesipolis_i', factionId: 'lagoniya', cityId: 'city_sparta', generalName: '阿格西波利斯一世', portrait: '/assets/SPARTANS/lagoniya_agesipolis_i.png', eliteName: '斯巴达红袍步', eliteTier: 4 },   // 斯巴达王；前380 自斯巴达北上续奥林索斯之役，强攻取托罗尼，同年热病卒于阿菲提斯（色诺芬《希腊史》V.3.8–19）
-        { generalId: 'lagoniya_leotychidas', factionId: 'lagoniya', cityId: 'city_chimarros', generalName: '列奥提基达斯', portrait: '/assets/SPARTANS/lagoniya_leotychidas.png', eliteName: '斯巴达王卫队', eliteTier: 2 },   // 斯巴达王；前479 统希腊舰队自提洛出航萨摩斯，米卡列登岸破波斯营（希罗多德 IX.90–106）；提洛在纳克索斯据点 50km 内
+        { generalId: 'lagoniya_leotychidas', factionId: 'lagoniya', cityId: 'city_sparta', generalName: '列奥提基达斯', portrait: '/assets/SPARTANS/lagoniya_leotychidas.png', eliteName: '斯巴达王卫队', eliteTier: 2 },   // 斯巴达王；前479 统希腊舰队自提洛出航萨摩斯，米卡列登岸破波斯营（希罗多德 IX.90–106）
         { generalId: 'lagoniya_archidamus_ii', factionId: 'lagoniya', cityId: 'city_sparta', generalName: '阿基达穆斯二世', portrait: '/assets/SPARTANS/lagoniya_archidamus_ii.png', eliteName: '斯巴达王卫队', eliteTier: 2 },   // 斯巴达王；前464 大地震后黑劳士来攻，鸣号集众守斯巴达（普鲁塔克《客蒙传》16）
         { generalId: 'lagoniya_agis_ii', factionId: 'lagoniya', cityId: 'city_sparta', generalName: '阿基斯二世', portrait: '/assets/SPARTANS/lagoniya_agis_ii.png', eliteName: '斯巴达王卫队', eliteTier: 2 },   // 斯巴达王；前402 自斯巴达出兵征伊利斯（色诺芬《希腊史》III.2.21–31）
         { generalId: 'lagoniya_callicratidas', factionId: 'lagoniya', cityId: 'city_mytilene', generalName: '卡利克拉提达斯', portrait: '/assets/SPARTANS/lagoniya_callicratidas.png', eliteName: '伯罗奔尼撒舰队', eliteTier: 3 },   // 斯巴达海军统帅；前406 留兵围米蒂利尼，自米蒂利尼南下迎战阿吉努萨伊，落海阵亡（色诺芬《希腊史》I.6.26–33）
@@ -765,7 +765,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // 🔴 [2026-11-13 编年史第二段补将] 卡迪亚人，亚历山大书记官；前322 受封卡帕多细亚总督，前319 安提柯自北来攻，于卡帕多细亚奥尔基尼亚迎战（狄奥多罗斯 XVIII.40），所募卡帕多细亚骑兵见普鲁塔克《欧迈尼斯传》4
         { generalId: 'bfe_cb_maqidun_1', factionId: 'macedon_royal', cityId: 'city_tiyana', generalName: '欧墨涅斯', portrait: '/assets/MACEDONIAN/bfe_cb_maqidun_1.png', eliteName: '卡帕多细亚骑兵', eliteTier: 3 },
         // 🔴 [2026-11-13 编年史第一段补将] 方阵营统领；前328 冬驻索格狄亚那，于加拜迎击斯皮塔米尼斯大胜（阿里安 IV.17）
-        { generalId: 'maqidun_coenus', factionId: 'maqidun', cityId: 'city_bukhara', generalName: '科伊诺斯', portrait: '/assets/MACEDONIAN/maqidun_coenus.png', eliteName: '步战伙友', eliteTier: 3 },
+        { generalId: 'maqidun_coenus', factionId: 'maqidun', cityId: 'city_samaerhan', generalName: '科伊诺斯', portrait: '/assets/MACEDONIAN/maqidun_coenus.png', eliteName: '步战伙友', eliteTier: 3 },
         // 🔴 [2026-10-20 史实] 腓力二世＝马其顿国王，都城佩拉（非奥林索斯战场）；马其顿军团
         { generalId: 'gen_philip_ii', cityId: 'city_salonica', generalName: '腓力二世', portrait: '/assets/MACEDONIAN/gen_philip_ii.png', eliteName: '马其顿方阵', eliteTier: 1 },
         // 🔴 [2026-10-20 史实] 帕曼纽＝马其顿老将，随王驻佩拉；马其顿军团
@@ -4603,7 +4603,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
 
     yan: [
-        { generalId: 'yan_leyi', cityId: 'city_linzi', generalName: '乐毅', portrait: '/assets/WEI/yan_leyi.png', eliteName: '昌国下齐锐师', eliteTier: 1 },
+        { generalId: 'yan_leyi', cityId: 'city_beijing', generalName: '乐毅', portrait: '/assets/WEI/yan_leyi.png', eliteName: '昌国下齐锐师', eliteTier: 1 },
         { generalId: 'bfe_qijie', factionId: 'yan', cityId: 'city_fanyang', generalName: '骑劫', portrait: '/assets/WEI/bfe_qijie.png', eliteName: '燕国锐士', eliteTier: 4 },
         { generalId: 'bfe_lifu', factionId: 'yan', cityId: 'city_fanyang', generalName: '栗腹', portrait: '/assets/WEI/bfe_lifu.png', eliteName: '燕甲锐士', eliteTier: 4 },
         { generalId: 'yan_taizidan', factionId: 'yan', cityId: 'city_beijing', generalName: '燕太子丹', portrait: '/assets/WEI/yan_taizidan.png', eliteName: '燕甲锐士', eliteTier: 4 },   // [2026-11-18 编年史补将] 前226年易水抗秦败走衍水
@@ -4622,7 +4622,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'wuzhou_limu', factionId: 'zhao', cityId: 'city_wuzhousai', generalName: '李牧', portrait: '/assets/WEI/wuzhou_limu.png', eliteName: '百金之士', eliteTier: 1 },
 
-        { generalId: 'liguo_zhaoshe', factionId: 'zhao', cityId: 'city_eyu', generalName: '赵奢', portrait: '/assets/WEI/liguo_zhaoshe.png', eliteName: '赵边骑', eliteTier: 2 },
+        { generalId: 'liguo_zhaoshe', factionId: 'zhao', cityId: 'city_handan', generalName: '赵奢', portrait: '/assets/WEI/liguo_zhaoshe.png', eliteName: '赵边骑', eliteTier: 2 },
 
         { generalId: 'zhanger', factionId: 'zhao', cityId: 'city_liyang', generalName: '张耳', portrait: '/assets/WEI/zhanger.png', eliteName: '丛台绝剑', eliteTier: 2 },   // 🔴 [2026-10-25 新增] 前207 守巨鹿数月（项羽救赵解围）；赵相→常山王；普将；据点巨鹿 WEI 文化
         { generalId: 'zhao_zhaokuo', factionId: 'zhao', cityId: 'city_handan', generalName: '赵括', portrait: '/assets/WEI/zhao_zhaokuo.png', eliteName: '赵军锐士', eliteTier: 4 },   // 🔴 [2026-11-11 按史补将] 长平之战赵军主将，代廉颇出战，为白起所围，中箭而死（《史记·白起王翦列传》）；经典战当场敌将，普将，立绘留空
@@ -5464,6 +5464,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'aqimeinide_tithraustes', factionId: 'aqimeinide', cityId: 'city_bosibolisi', generalName: '提托劳斯特斯', portrait: '/assets/PERSIAN/aqimeinide_tithraustes.png', eliteName: '波斯骑兵', eliteTier: 3 },   // [2026-11-18 编年史补将] 波斯欧律墨冬水陆主帅，前466年败于客蒙
         { generalId: 'aqimeinide_artabazus', factionId: 'aqimeinide', cityId: 'city_bosibolisi', generalName: '阿尔塔巴左斯', portrait: '/assets/PERSIAN/aqimeinide_artabazus.png', eliteName: '波斯王室枪骑', eliteTier: 3 },   // [2026-11-18 编年史补将] 波斯贵族统帅，前479年普拉提亚撤退、前450年塞浦路斯战败
         { generalId: 'aqimeinide_artaxerxes_ii', factionId: 'aqimeinide', cityId: 'city_bosibolisi', generalName: '阿尔塔薛西斯二世', portrait: '/assets/PERSIAN/aqimeinide_artaxerxes_ii.png', eliteName: '波斯金矛王师', eliteTier: 1 },   // [2026-11-18 编年史补将] 阿契美尼德波斯国王，前401年库纳克萨亲临一线破杀小居鲁士
+        { generalId: 'aqimeinide_cyrus_younger', factionId: 'aqimeinide', cityId: 'city_sifaerde', generalName: '小居鲁士', portrait: '', eliteName: '波斯王室枪骑', eliteTier: 3 },   // [2026-11-22 编年史补将] 阿契美尼德王子、吕底亚总督，前401年自撒狄起兵募希腊雇佣军争位，库纳克萨战死（色诺芬《长征记》I.1–8）
         { generalId: 'aqimeinide_orontes', factionId: 'aqimeinide', cityId: 'city_bosibolisi', generalName: '奥龙特斯', portrait: '/assets/PERSIAN/aqimeinide_orontes.png', eliteName: '亚美尼亚骑兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 波斯亚美尼亚总督，前400年未能阻截万人长征团
         { generalId: 'aqimeinide_kyprothemis', factionId: 'aqimeinide', cityId: 'city_miletus', generalName: '库普罗忒弥斯', portrait: '/assets/PERSIAN/aqimeinide_kyprothemis.png', eliteName: '米利都卫戍兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 波斯委任萨摩斯守帅，前365年被雅典提摩修斯攻克
     ],

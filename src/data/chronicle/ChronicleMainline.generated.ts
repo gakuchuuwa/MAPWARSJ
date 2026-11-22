@@ -742,7 +742,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_cambyses",
         "strategic": [
-            "药杀水败讯传回帕尔斯，居鲁士二世战殁北疆。王储冈比西斯二世自帕萨尔加德接掌帝国大权，收拢北征余部并迎回先王遗骸安葬石陵，历数载整肃行省、弹压异动，稳住波斯根基。",
+            "药杀水败讯传回帕尔斯，居鲁士二世战殁北疆。王储冈比西斯二世自帕萨尔加德接掌帝国大权，收拢北征余部并迎回居鲁士二世遗骸安葬石陵，历数载整肃行省、弹压异动，稳住波斯根基。",
             "近东列强中唯余尼罗河畔的埃及独立自雄，冈比西斯二世因求娶法老阿玛西斯之女受欺而决意跨洲南征，遂征调腓尼基与塞浦路斯水师，亲统波斯与米底步骑自苏萨西越两河，循黎凡特海岸大道南下。",
             "公元前五二六年秋，冈比西斯二世统陆海大军自叙利亚进逼埃及门户。自埃及叛逃来归的雇佣兵宿将法涅斯献策，助波斯结盟西奈阿拉伯部族备妥驼队皮囊输水，唯效忠法老的滨海重镇加沙闭门拒降，波斯军遂合围攻坚。"
         ],
@@ -882,7 +882,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_cambyses",
         "strategic": [
-            "攻克加沙后，埃及老法老病逝，少主普萨美提克三世嗣位。公元前五二五年春，冈比西斯二世借驼队济水越西奈旱漠，抵三角洲东门，埃军出城列阵。"
+            "攻克加沙后，法老阿玛西斯病逝，普萨美提克三世嗣位。公元前五二五年春，冈比西斯二世借驼队济水越西奈旱漠，抵三角洲东门，埃军出城列阵。"
         ],
         "tactical": [
             "普萨美提克三世将希腊与卡里亚雇佣重步兵列于佩卢西姆阵前中路，埃及本土步兵分居两翼。冈比西斯二世以波斯步弓密集齐射掩护步骑轮番猛冲，埃军两翼率先溃退，中路雇佣兵孤军死战后被击破。普萨美提克三世退守孟菲斯并杀害劝降使者，冈比西斯二世遂水陆进围孟菲斯，强攻破城并生擒法老。"
@@ -1047,7 +1047,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "幼发拉底河畔扎扎纳与巴比伦",
             "chronicleCity": {
                 "cityId": "city_babilun",
-                "before": "jialedi",
+                "before": "aqimeinide",
                 "after": "aqimeinide"
             },
             "routeVia": [
@@ -1115,7 +1115,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "米底昆杜鲁什与埃克巴坦那",
             "chronicleCity": {
                 "cityId": "city_hamadan",
-                "before": "midi",
+                "before": "aqimeinide",
                 "after": "aqimeinide"
             },
             "routeVia": [
@@ -1222,7 +1222,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "撒狄焚城后雅典撤舰，波斯步步反攻扫平外围。公元前四九四年秋，阿尔塔弗涅斯逼近米利都，希腊水师聚港外迎战。"
         ],
         "tactical": [
-            "伊奥尼亚舰队于拉德岛外海列阵，米利都船居东翼，希俄斯等居中，莱斯博斯与萨摩斯居西翼，迎战腓尼基、埃及等组成的波斯联合舰队。两军船阵刚一接战，受波斯招抚的萨摩斯大部战船骤然升帆脱离战列返航，莱斯博斯诸船见状亦相率溃逃。希俄斯战船独力施展穿插战术猛撞敌舰，终因孤立无援被波斯舰群围歼。"
+            "伊奥尼亚舰队于拉德岛外海列阵，米利都船居东翼，希俄斯等居中，莱斯博斯与萨摩斯居西翼，迎战阿尔塔弗涅斯统率的波斯联合舰队。两军船阵刚一接战，受波斯招抚的萨摩斯大部战船骤然升帆脱离战列返航，莱斯博斯诸船见状亦相率溃逃。希俄斯战船独力施展穿插战术猛撞敌舰，终因孤立无援被阿尔塔弗涅斯麾下舰群围歼。"
         ],
         "source": "希罗多德·历史·第六卷",
         "chapter": {
@@ -1251,25 +1251,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": []
                     }
-                },
-                {
-                    "name": "米利都",
-                    "lat": 37.5303,
-                    "lng": 27.2783,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
                 }
             ],
             "chronicleFrom": "city_yifusuo",
             "targetLat": 37.53,
             "targetLng": 27.05,
-            "myTroops": 20000,
+            "myTroops": 30000,
             "enemyFactionId": "aiaoniya",
             "enemyFactionName": "爱奥尼亚",
             "enemyGeneralId": "aiaoniya_dionysius",
-            "enemyTroops": 20000,
+            "enemyTroops": 30000,
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
@@ -1365,11 +1356,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_datis",
         "strategic": [
-            "阿索斯风暴重创北线水师，马尔多尼乌斯负伤班师卸任。大流士一世遣使赴希腊诸邦索取水土，雅典与斯巴达怒斩来使。波斯王遂避开色雷斯北路险途，改命米底宿将达提斯同小阿尔塔弗涅斯执掌新军，统大批战船横渡爱琴海直趋阿提卡。",
-            "公元前四九〇年秋，达提斯统波斯舰队自萨摩斯起航，经纳克索斯与提洛，连克卡里斯托斯及埃雷特里亚，在希庇亚斯引导下登陆马拉松湾。雅典将军米太亚德说服卡利马科斯出城，率重步兵合普拉提亚盟军扼守谷口。"
+            "大流士一世遣使赴希腊诸邦索取水土，雅典与斯巴达怒斩来使。波斯王避开北路险途，命米底宿将达提斯同小阿尔塔弗涅斯统战船横渡爱琴海直趋阿提卡。",
+            "公元前四九〇年秋，达提斯自萨摩斯起航，经提洛与卡里斯托斯登陆马拉松湾；雅典将军米太亚德率重步兵合普拉提亚盟军扼守谷口。"
         ],
         "tactical": [
-            "雅典军于马拉松列阵，卡利马科斯领右翼，普拉提亚军居左翼，为与波斯正面齐平，米太亚德削薄中路而加厚两翼，令重步兵跑步冲锋避箭撞敌。波斯中军精锐与萨卡步兵击穿希腊中路，雅典与普拉提亚两翼却击溃波斯侧翼，随即向内合围绞杀波斯中军并追至海滩夺船，卡利马科斯阵亡，波斯残军登船败退。"
+            "雅典军于马拉松列阵，卡利马科斯领右翼，普拉提亚军居左翼，为与波斯正面齐平，米太亚德削薄中路而加厚两翼，令重步兵跑步冲锋避箭撞敌。达提斯督波斯中军精锐与萨卡步兵击穿希腊中路，雅典与普拉提亚两翼却击溃波斯侧翼，随即向内合围绞杀波斯中军并追至海滩夺船，卡利马科斯阵亡，波斯残军登船败退。"
         ],
         "source": "希罗多德·历史·第六卷",
         "chapter": {
@@ -1431,7 +1422,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "卡里斯托斯",
                     "lat": 38.01,
-                    "lng": 24.42
+                    "lng": 24.42,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -1581,11 +1576,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleFrom": "city_yadian",
             "targetLat": 38.015,
             "targetLng": 23.55,
-            "myTroops": 20000,
+            "myTroops": 30000,
             "enemyFactionId": "xila",
             "enemyFactionName": "雅典",
             "enemyGeneralId": "gen_themistocles",
-            "enemyTroops": 20000,
+            "enemyTroops": 30000,
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
@@ -1714,11 +1709,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "伊卡里亚",
                     "lat": 37.6,
-                    "lng": 26.15
+                    "lng": 26.15,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
-                "mode": "land",
+                "mode": "sea",
                 "hops": []
             },
             "chronicleFrom": "city_tiluo",
@@ -1902,7 +1901,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "斯库罗斯",
                     "lat": 38.904,
-                    "lng": 24.563
+                    "lng": 24.563,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "斯基亚索斯",
@@ -2025,11 +2028,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleFrom": "city_chimarros",
             "targetLat": 36.75,
             "targetLng": 31.15,
-            "myTroops": 20000,
+            "myTroops": 30000,
             "enemyFactionId": "aqimeinide",
             "enemyFactionName": "阿契美尼德",
             "enemyGeneralId": "aqimeinide_tithraustes",
-            "enemyTroops": 20000,
+            "enemyTroops": 30000,
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
@@ -2100,7 +2103,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "斯库罗斯",
                     "lat": 38.904,
-                    "lng": 24.563
+                    "lng": 24.563,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "莱姆诺斯",
@@ -2296,7 +2303,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "法塞利斯",
                     "lat": 36.52,
-                    "lng": 30.55
+                    "lng": 30.55,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
@@ -2329,11 +2340,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleFrom": "city_yadian",
             "targetLat": 35.16,
             "targetLng": 34.02,
-            "myTroops": 20000,
+            "myTroops": 28000,
             "enemyFactionId": "aqimeinide",
             "enemyFactionName": "阿契美尼德",
             "enemyGeneralId": "aqimeinide_artabazus",
-            "enemyTroops": 20000,
+            "enemyTroops": 28000,
             "introLines": []
         }
     },
@@ -2346,12 +2357,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "优卑亚岛卡尔基斯至希斯提亚亚",
-            "lat": 38.32,
-            "lng": 23.31
+            "lat": 38.4633,
+            "lng": 23.5947
         },
         "leadGeneralId": "xila_pericles",
         "strategic": [
-            "雅典陆军在维奥蒂亚受挫后，优卑亚岛诸城趁势叛离。公元前四四六年秋，伯里克利亲统主力渡海平定优卑亚。"
+            "塞浦路斯之战后，雅典转兵整饬爱琴海内线，优卑亚岛诸城趁势叛离。公元前四四六年秋，伯里克利亲统主力渡海讨伐优卑亚。"
         ],
         "tactical": [
             "伯里克利遣退入侵阿提卡的斯巴达军后，统雅典战船与重装步兵重返优卑亚岛。雅典舰队分头封锁卡尔基斯与希斯提亚亚海港，重步兵登岸列成方阵正面压迫卡尔基斯守军，迫使其开门屈服并驱逐城中被称为牧马人的骑兵贵族。伯里克利旋即挥军北上合围希斯提亚亚，推进攻城器械强攻破城，将守军全数逐出城外。"
@@ -2379,8 +2390,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_yadian",
-            "targetLat": 38.32,
-            "targetLng": 23.31,
+            "targetLat": 38.4633,
+            "targetLng": 23.5947,
             "myTroops": 5000,
             "enemyFactionId": "chalcis",
             "enemyFactionName": "卡尔基斯",
@@ -2461,7 +2472,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "lagoniya_archidamus_ii",
         "strategic": [
-            "伯罗奔尼撒战争爆发后，雅典凭水师纵横爱琴海，斯巴达则频年率陆军南侵阿提卡。公元前四二七年夏，斯巴达王阿基达穆斯二世紧锁雅典盟城普拉提亚，围城已近尾声。"
+            "伯罗奔尼撒战争爆发后，雅典凭水师纵横爱琴海，斯巴达则频年率陆军南侵阿提卡。公元前四二七年夏，斯巴达王阿基达穆斯二世紧锁雅典盟城普拉提亚，围城已历两载，城中外援尽绝。"
         ],
         "tactical": [
             "阿基达穆斯二世督伯罗奔尼撒与底比斯联军于普拉提亚城下堆筑木石土山，守军一面加高城墙、一面凿洞掘地道掏空土山，复在城内修筑新月形内墙，顶住联军冲车撞击与硫磺松脂火攻。联军遂环城构筑内外双道砖墙与深壕长期围困，直至城中粮尽，斯巴达守围统帅挥兵抵墙试探冲击，饥疲守军无力登陴抵抗，被迫开城投降。"
@@ -2487,7 +2498,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_thebes",
             "chronicleCity": {
                 "cityId": "city_thebes",
-                "before": "plataea",
+                "before": "boootiya",
                 "after": "boootiya"
             },
             "routeVia": [
@@ -2537,7 +2548,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "bfe2_cleon",
         "strategic": [
-            "雅典将领德摩斯梯尼抢占派洛斯海岬，将数百名斯巴达精锐重步兵困于湾口孤岛。公元前四二五年夏，克里昂率援兵赶到，趁岛林失火乘夜登岛总攻斯法克特里亚。"
+            "雅典将领德摩斯梯尼抢占派洛斯海岬，将一支斯巴达精锐重步兵困于湾口孤岛。公元前四二五年夏，克里昂率援兵赶到，趁岛林失火乘夜登岛总攻斯法克特里亚。"
         ],
         "tactical": [
             "克里昂与德摩斯梯尼拂晓前自斯法克特里亚岛东西两岸登陆，奇袭全歼斯巴达前哨。天明后埃皮塔达斯率斯巴达重步兵列阵，德摩斯梯尼令雅典重步兵按兵不动，分遣弓手与标枪手自高地游走攒射。斯巴达方阵冲锋莫及，埃皮塔达斯阵亡，斯蒂冯率残部退据岛北古垒，美塞尼亚轻兵攀东侧悬崖绕至敌背俯射，守军受困投降。"
@@ -2649,62 +2660,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "defender",
             "targetName": "斯特里蒙河东岸安菲波利斯",
-            "routeVia": [
-                {
-                    "name": "斯库罗斯",
-                    "lat": 38.904,
-                    "lng": 24.563,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_kalisituosi",
-                                "name": "卡里斯托斯",
-                                "lat": 38.01,
-                                "lng": 24.42
-                            },
-                            {
-                                "id": "city_skyros",
-                                "name": "斯库罗斯",
-                                "lat": 38.904,
-                                "lng": 24.563
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "托罗尼",
-                    "lat": 39.977,
-                    "lng": 23.888,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_lemnos",
-                                "name": "莱姆诺斯",
-                                "lat": 39.88,
-                                "lng": 25.06
-                            },
-                            {
-                                "id": "city_torone",
-                                "name": "托罗尼",
-                                "lat": 39.977,
-                                "lng": 23.888
-                            }
-                        ]
-                    }
-                }
-            ],
             "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [
-                    {
-                        "id": "city_anfeibolisi",
-                        "name": "安菲波利斯",
-                        "lat": 40.82,
-                        "lng": 23.85
-                    }
-                ]
+                "mode": "land",
+                "hops": []
             },
             "chronicleFrom": "city_anfeibolisi",
             "targetLat": 40.82,
@@ -2886,36 +2844,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "普罗滂提斯海库梓库斯湾",
-            "routeVia": [
-                {
-                    "name": "格拉尼库斯",
-                    "lat": 40.32,
-                    "lng": 27.28,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "达斯基利翁",
-                    "lat": 40.1322,
-                    "lng": 28.0504,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
-            "chronicleFrom": "city_yanghe",
-            "targetLat": 40.42,
-            "targetLng": 27.68,
-            "myTroops": 17200,
-            "enemyFactionId": "lagoniya",
-            "enemyFactionName": "斯巴达",
-            "enemyGeneralId": "lagoniya_mindarus",
-            "enemyTroops": 12000,
-            "weatherKind": "MONSOON_SQUALL",
-            "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -2939,7 +2867,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         }
                     ]
                 }
-            }
+            },
+            "chronicleFrom": "city_yanghe",
+            "targetLat": 40.42,
+            "targetLng": 27.68,
+            "myTroops": 17200,
+            "enemyFactionId": "lagoniya",
+            "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_mindarus",
+            "enemyTroops": 12000,
+            "weatherKind": "MONSOON_SQUALL",
+            "introLines": []
         }
     },
     {
@@ -2956,7 +2894,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "xila_alcibiades",
         "strategic": [
-            "公元前四〇八年冬，亚西比德迫降卡尔西顿后，亲率舰队渡海合围拜占庭，城中市民不满斯巴达驻军，密约内应献城。"
+            "公元前四〇八年冬，亚西比德迫降卡尔西顿后，亲率舰队渡海合围拜占庭，城中市民不满斯巴达驻军，暗通城外雅典军。"
         ],
         "tactical": [
             "亚西比德督雅典军环拜占庭筑封锁墙，密联城中亲雅典派阿纳克西拉乌斯。当夜亚西比德先令舰队佯退，半夜突返港内呼喝撞船，引诱驻军奔赴海港防御，亚西比德亲率重步兵抵近色雷斯门，由内应放下绳梯开门迎入。留守副将赫利克苏斯率军至集市巷战，亚西比德传令赦免全城居民，市民倒戈助战，迫使赫利克苏斯投降。"
@@ -3059,7 +2997,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_lysander",
         "strategic": [
-            "雅典因海战风波自毁水师宿将，波斯复以重金资助斯巴达重建舰队。公元前四〇五年秋，斯巴达提督吕山德北入赫勒斯滂海峡抢占兰普萨库斯，静待对岸羊河口雅典主力露绽。"
+            "雅典连年鏖兵、水师宿将屡易，波斯复以重金资助斯巴达重建舰队。公元前四〇五年秋，斯巴达提督吕山德自以弗所北入赫勒斯滂海峡抢占兰普萨库斯，静待对岸羊河口雅典主力露绽。"
         ],
         "tactical": [
             "菲洛克利斯连日驶抵兰普萨库斯港外挑战，吕山德皆戒备不出，只派快船尾随侦察。决战午后，雅典水手照例返泊羊河口登岸觅食，吕山德见侦察船高举铜盾为号，挥全军疾桨渡海，陆战队同步抢滩夺营，尽俘浅滩空船并生擒菲洛克利斯，唯科农脱逃。"
@@ -3089,34 +3027,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 }
             ],
             "routeVia": [
-                {
-                    "name": "以弗所",
-                    "lat": 37.94,
-                    "lng": 27.34,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_halikanasu",
-                                "name": "哈利卡纳苏斯",
-                                "lat": 37.03,
-                                "lng": 27.43
-                            },
-                            {
-                                "id": "city_miletus",
-                                "name": "米利都",
-                                "lat": 37.5303,
-                                "lng": 27.2783
-                            },
-                            {
-                                "id": "city_yifusuo",
-                                "name": "以弗所",
-                                "lat": 37.94,
-                                "lng": 27.34
-                            }
-                        ]
-                    }
-                },
                 {
                     "name": "希俄斯",
                     "lat": 38.37,
@@ -3186,14 +3096,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     ]
                 }
             },
-            "chronicleFrom": "city_rhodes",
+            "chronicleFrom": "city_yifusuo",
             "targetLat": 40.247,
             "targetLng": 26.518,
-            "myTroops": 20000,
+            "myTroops": 30000,
             "enemyFactionId": "xila",
             "enemyFactionName": "雅典",
             "enemyGeneralId": "xila_feiluokelisi",
-            "enemyTroops": 20000,
+            "enemyTroops": 30000,
             "introLines": []
         }
     },
@@ -3211,7 +3121,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_lysander",
         "strategic": [
-            "羊河口雅典水师尽墨，胜局已握在斯巴达提督吕山德手中。他截断黑海粮道并将外围雅典人尽驱回城耗粮，公元前四〇四年春，会同陆师锁死海港逼降。"
+            "羊河口雅典水师尽墨，斯巴达提督吕山德进抵雅典。他截断黑海粮道并将外围雅典人尽驱回城耗粮，公元前四〇四年春，会同陆师锁死海港展开合围。"
         ],
         "tactical": [
             "斯巴达王帕萨尼亚斯统盟军会合阿基斯二世，于雅典学院扎营合围陆侧长墙，吕山德率舰队驻比雷埃夫斯港外，封锁海口截断粮船。雅典守军虽凭双道长墙拒止强攻，但因外围戍兵被尽驱回城，存粮迅速告罄，街巷饿死者日增。守军饥疲绝望无力守陴，遂遣塞拉梅尼赴斯巴达乞和，开港迎吕山德舰队入城投降。"
@@ -3312,7 +3222,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "aqimeinide_artaxerxes_ii",
         "strategic": [
-            "伯罗奔尼撒战争落幕，希腊暂歇，东面波斯帝国却爆发储位大战。王弟小居鲁士凭小亚细亚总督之权暗募万余希腊雇佣重步兵东进两河，波斯王阿尔塔薛西斯二世调集诸省大军于库纳克萨列阵迎敌。"
+            "伯罗奔尼撒战争落幕，希腊暂歇，东面波斯帝国却爆发储位大战。公元前四〇一年秋，王弟小居鲁士凭小亚细亚总督之权暗募希腊雇佣重步兵东进两河，波斯王阿尔塔薛西斯二世调集诸省大军于库纳克萨列阵迎敌。"
         ],
         "tactical": [
             "阿尔塔薛西斯二世坐镇中军，提萨斐尼统骑兵居左翼，小居鲁士令希腊重步兵居右翼傍河，自率精骑居中。希腊方阵唱战歌、拍盾疾冲，骇退镰刀战车并击溃波斯左翼。小居鲁士见中军欲包抄，率亲卫铁骑直扑王旗刺伤兄王，却在混战中被标枪击中阵亡，叛军左翼随即崩散。"
@@ -3354,9 +3264,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 33.32,
             "targetLng": 44.07,
             "myTroops": 30000,
-            "enemyFactionId": "xila",
-            "enemyFactionName": "雅典",
-            "enemyGeneralId": "xila_xenophon",
+            "enemyFactionId": "aqimeinide",
+            "enemyFactionName": "阿契美尼德",
+            "enemyGeneralId": "aqimeinide_cyrus_younger",
             "enemyTroops": 12900,
             "introLines": []
         }
@@ -3604,7 +3514,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "boootiya_pelopidas",
         "strategic": [
-            "斯巴达此前趁隙窃据底比斯卡德米亚卫城，扶植寡头高压统治。公元前三七九年冬，流亡名将佩洛皮达斯率死士潜返城中夜袭举事，围攻卫城逐出斯巴达驻军。"
+            "斯巴达此前趁隙窃据底比斯卡德米亚卫城，扶植寡头高压统治。公元前三七九年冬，流亡名将佩洛皮达斯率死士潜返城中夜袭举事，进围卡德米亚卫城。"
         ],
         "tactical": [
             "佩洛皮达斯与志士乔装猎人冒雪潜入底比斯，借宴刺杀亲斯巴达执政并破狱传檄。次日拂晓，伊巴密浓达率底比斯步骑会合雅典援军，四面合围卡德米亚卫城，架梯猛攻。谐调官吕萨诺里达斯困守孤堡，外援不至、守卒无斗志，只得请约献城，率部撤离。"
@@ -3664,7 +3574,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "boootiya_pelopidas",
         "strategic": [
-            "海战败后斯巴达转守，陆上锋芒归底比斯。公元前三七五年春，佩洛皮达斯袭城折返，偶遇敌归军。"
+            "卡德米亚卫城既复，底比斯陆上锋芒渐盛。公元前三七五年春，佩洛皮达斯率底比斯圣队袭城折返，于泰吉拉山口偶遇斯巴达归军。"
         ],
         "tactical": [
             "斯巴达军事统监戈尔戈莱昂与特奥庞普斯率重步兵张开宽阵封堵泰吉拉隘口。佩洛皮达斯急令殿后骑兵突前冲击敌锋，随即将底比斯圣队收拢为密集纵深突阵，直贯斯巴达统帅所在的中枢。戈尔戈莱昂与特奥庞普斯相继在肉搏中阵亡，敌军两翼向旁分列让出通道，佩洛皮达斯不予穿行，督圣队横向席卷击溃斯巴达全阵。"
@@ -3957,7 +3867,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_philip_ii",
         "strategic": [
-            "腓力二世挫于福基斯后整军。公元前三五二年春，马其顿再入色萨利围帕加塞港，迫援敌于沿海决战。"
+            "梅托涅既下，马其顿势逼中希腊。公元前三五二年春，腓力二世整军再入色萨利围帕加塞港，迫福基斯援敌于番红花原野沿海决战。"
         ],
         "tactical": [
             "马其顿王腓力二世命将士头戴月桂冠，置萨里沙长矛方阵于中央，两翼配色萨利与马其顿精锐骑兵，迎战福基斯统帅奥诺马库斯率领的雇佣军。马其顿方阵正面顶住福基斯重步兵冲击，两翼占压倒优势的色萨利骑兵随即包抄敌军侧翼，将福基斯军阵彻底冲垮。溃兵争相跳海游向近海雅典战船，奥诺马库斯在败逃中毙命。"
@@ -4362,7 +4272,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_alexander_great",
         "strategic": [
-            "米利都既下，亚历山大三世决意沿陆路夺取波斯沿海良港。公元前三三四年秋，马其顿军南入卡里亚直扑水师重镇哈利卡纳苏斯，波斯统帅门农会同总督奥龙托巴特斯聚兵据守。"
+            "格拉尼库斯战后，亚历山大三世循海岸南下，决意夺取波斯沿海良港。公元前三三四年秋，马其顿军南入卡里亚直扑水师重镇哈利卡纳苏斯，波斯统帅门农会同总督奥龙托巴特斯聚兵据守。"
         ],
         "tactical": [
             "亚历山大三世督工兵在掩棚保护下填平外壕，推攻城塔与撞锤轰塌东北段砖墙，并击退乘夜出城焚械的波斯守军。主帅门农与总督奥龙托巴特斯在缺口内侧抢筑新月形砖墙再战，马其顿老兵迎击冲出城门的波斯军，将其杀退并迫使守军早闭城门致大批士卒坠亡壕中。门农见内城难支，当夜焚毁武库与近墙民房，撤往海岛要塞。"
@@ -5634,7 +5544,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "tuolemi_tuolemi",
         "strategic": [
-            "赫勒斯滂一役克拉特罗斯战死，小亚战局骤然逆转，摄政佩尔狄卡斯趁势挟王军南穿西奈沙漠直扑埃及。公元前三二〇年春，坐镇埃及的托勒密一世急自亚历山大经孟菲斯东援，抢先入驻骆驼堡，依托尼罗河水道与坚垒严阵死守，迎击来势汹汹的帝国主力。"
+            "亚历山大崩于巴比伦，帝国群雄争立；摄政佩尔狄卡斯挟王军南穿西奈沙漠直扑埃及。公元前三二〇年春，坐镇埃及的托勒密一世急自亚历山大经孟菲斯东援，抢先入驻骆驼堡，依托尼罗河水道与坚垒严阵死守，迎击帝国主力。"
         ],
         "tactical": [
             "佩尔狄卡斯驱战象猛攻尼罗河畔骆驼堡。托勒密一世抢先入堡，亲执萨里沙长矛立于女墙，刺瞎领头战象并射伤象奴，挫败强攻。佩尔狄卡斯夜驰孟菲斯河洲强渡，河床流沙随大军践踏陷深，士卒大批溺亡或葬身鳄腹，当夜他遭哗变部将刺杀。"
@@ -5664,66 +5574,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "大马士革",
-                    "lat": 33.5131,
-                    "lng": 36.3094,
+                    "name": "孟菲斯",
+                    "lat": 29.85,
+                    "lng": 31.25,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_antiejiya",
-                                "name": "安提俄基亚",
-                                "lat": 36.2,
-                                "lng": 36.16
-                            },
-                            {
-                                "id": "city_apamea",
-                                "name": "阿帕梅亚",
-                                "lat": 35.42,
-                                "lng": 36.4
-                            },
-                            {
-                                "id": "city_emesa",
-                                "name": "埃梅萨",
-                                "lat": 34.73,
-                                "lng": 36.71
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "加沙",
-                    "lat": 31.5017,
-                    "lng": 34.4668,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_ake",
-                                "name": "阿卡",
-                                "lat": 32.92139,
-                                "lng": 35.06889
-                            },
-                            {
-                                "id": "city_qaqun",
-                                "name": "卡昆",
-                                "lat": 32.36,
-                                "lng": 35
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_al_arish",
-                        "name": "阿里什",
-                        "lat": 31.13,
-                        "lng": 33.8
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_yalishanda",
             "targetLat": 31.04,
@@ -5826,6 +5688,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "defender",
             "targetName": "巴勒斯坦南门户加沙城郊",
+            "chronicleCity": {
+                "cityId": "city_jiasa",
+                "before": "maqidun",
+                "after": "tuolemi"
+            },
             "routeVia": [
                 {
                     "name": "推罗",
@@ -5973,11 +5840,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleFrom": "city_adana",
             "targetLat": 35.165,
             "targetLng": 34.03,
-            "myTroops": 20000,
+            "myTroops": 30000,
             "enemyFactionId": "tuolemi",
             "enemyFactionName": "托勒密",
             "enemyGeneralId": "tuolemi_tuolemi",
-            "enemyTroops": 20000,
+            "enemyTroops": 30000,
             "introLines": []
         }
     },
@@ -6283,11 +6150,22 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "洛阳南郊伊水龙门山口伊阙",
+            "routeVia": [
+                {
+                    "name": "函谷关",
+                    "lat": 34.615131,
+                    "lng": 110.915222,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_luoyang",
+            "chronicleFrom": "city_changan",
             "targetLat": 34.62,
             "targetLng": 112.45,
             "myTroops": 30000,
@@ -7079,7 +6957,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_hulaoguan",
             "chronicleCity": {
                 "cityId": "city_hulaoguan",
-                "before": "zhou",
+                "before": "han",
                 "after": "qin"
             },
             "routeVia": [
@@ -7151,7 +7029,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "qin_mengao",
         "strategic": [
-            "东周覆灭后蒙骜取成皋置三川郡，旋图河东北翼。公元前二四八年春，蒙骜奉命北逾霍太山进击赵国太原，赵守军据险布防，秦军循河谷疾进夺取晋阳。"
+            "东周覆灭后蒙骜取成皋置三川郡，旋图河东北翼。公元前二四八年春，蒙骜奉命北逾霍太山进击赵国太原，赵守军据险布防，秦军循河谷疾进直逼晋阳。"
         ],
         "tactical": [
             "秦将蒙骜统步骑北上进击赵国太原，沿汾水河谷推进，先集中兵力猛攻晋阳外围门户榆次、新城与狼孟，架设云梯与冲车破城，斩断晋阳同东面邯郸及北面代郡的救援通道。随后蒙骜率秦军主力合围太原治所晋阳，逐一攻拔晋阳及周边三十七座城邑，击溃赵国守军，将太原全境收归秦国管辖。"
@@ -7686,10 +7564,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "qin_teng",
         "strategic": [
-            "肥下失利后秦国暂缓正面强攻赵军，旋趁赵国大震旱灾之机改行先弱后强之策。公元前二三〇年秋，秦内史腾南渡黄河疾进，合围韩国都城新郑。"
+            "肥下失利后秦国暂缓正面强攻赵军，旋趁赵国大震旱灾之机改行先弱后强之策。公元前二三〇年秋，秦内史腾自南阳北进疾趋韩境，合围韩国都城新郑。"
         ],
         "tactical": [
-            "秦内史腾奉秦王政之命自南阳发兵，南渡黄河疾驰突入韩境，直扑韩国国都新郑。韩军疆土早已被秦蚕食殆尽，仅余国都孤城，不及征集外援。内史腾督率秦军步骑四面合围新郑，架设云梯与冲车猛烈急攻。城内韩军无力抵御秦军强攻，新郑城防旋即告破，内史腾率兵入城生俘韩王安，尽收韩国余地。"
+            "秦内史腾奉秦王政之命自南阳发兵，北进疾驰突入韩境，直扑韩国国都新郑。韩军疆土早已被秦蚕食殆尽，仅余国都孤城，不及征集外援。内史腾督率秦军步骑四面合围新郑，架设云梯与冲车猛烈急攻。城内韩军无力抵御秦军强攻，新郑城防旋即告破，内史腾率兵入城生俘韩王安，尽收韩国余地。"
         ],
         "source": "史记·秦始皇本纪；史记·韩世家；睡虎地秦简·编年记",
         "chapter": {
@@ -7730,7 +7608,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_luoyang",
+            "chronicleFrom": "city_nanyang",
             "targetLat": 34.4,
             "targetLng": 113.74,
             "myTroops": 30000,

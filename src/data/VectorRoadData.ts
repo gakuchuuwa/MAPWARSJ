@@ -40616,36 +40616,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "卡里斯托斯-底比斯",
-                type: "road",
-                id: "road_city_kalisituosi_city_thebes_1788854889194",
-                startConnection: "city_kalisituosi",
-                endConnection: "city_thebes"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [24.42, 38.01],
-                    [24.254358, 38.111681],
-                    [24.2459, 38.131282],
-                    [24.240311, 38.195351],
-                    [24.217152, 38.224098],
-                    [24.202382, 38.235392],
-                    [24.169417, 38.279872],
-                    [24.147075, 38.351507],
-                    [24.127947, 38.378253],
-                    [23.77358, 38.409305],
-                    [23.710544, 38.423574],
-                    [23.621289, 38.458761],
-                    [23.571543, 38.473642],
-                    [23.518947, 38.420169],
-                    [23.31, 38.32],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "阿尔贝拉-马拉盖",
                 type: "road",
                 id: "road_city_aerbeila_city_malagai_1788854937735",
@@ -52000,43 +51970,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "顺天-⚔露梁战役",
-                type: "road",
-                id: "road_city_suncheon_k_bf_fcam7_8_1793119988417",
-                startConnection: "city_suncheon_k",
-                endConnection: "bf_fcam7_8"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [127.4991, 34.9652],
-                    [127.67471, 34.981755],
-                    [127.8569, 34.9458],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "⚔露梁战役-晋州",
-                type: "road",
-                id: "road_bf_fcam7_8_city_jinju_1793119994484",
-                startConnection: "bf_fcam7_8",
-                endConnection: "city_jinju"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [127.8569, 34.9458],
-                    [127.971669, 35.05187],
-                    [128.012913, 35.064243],
-                    [128.1, 35.19],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "华沙-⚔格伦瓦德战役",
                 type: "road",
                 id: "road_city_huasha_bf_eecam2_6_1793120056775",
@@ -53097,28 +53030,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [76.981437, 29.541642],
                     [76.985561, 29.591135],
                     [76.9695, 29.7915],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "索姆纳特-⚔第乌战役",
-                type: "road",
-                id: "road_city_suomunate_bf_acam3_5_1793174689571",
-                startConnection: "city_suomunate",
-                endConnection: "bf_acam3_5"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [70.4014, 20.8878],
-                    [70.543214, 20.839111],
-                    [70.576209, 20.830862],
-                    [70.654573, 20.793742],
-                    [70.675195, 20.789618],
-                    [70.786555, 20.806116],
-                    [70.9874, 20.7144],
                 ]
             }
         },
@@ -68825,53 +68736,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "奥林索斯-⚔阿索斯海角战役",
-                type: "road",
-                id: "road_city_aolinsuosi_bf_asuosi_haijiao_1794742132851",
-                startConnection: "city_aolinsuosi",
-                endConnection: "bf_asuosi_haijiao"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [23.35, 40.29],
-                    [23.623333333333335, 40.32333333333333],
-                    [23.818359375000004, 40.390488829277956],
-                    [23.994140625000004, 40.373751366720505],
-                    [24.17, 40.39],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "⚔基西拉岛战役-斯巴达",
-                type: "road",
-                id: "road_bf_jixila_city_sparta_1794742229857",
-                startConnection: "bf_jixila",
-                endConnection: "city_sparta"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [22.99, 36.15],
-                    [22.947692871093754, 36.30848550829368],
-                    [22.9779052734375, 36.46326301239129],
-                    [22.88905, 36.798286],
-                    [22.865792, 36.831875],
-                    [22.822456, 36.855932],
-                    [22.710444, 36.849177],
-                    [22.666311, 36.853389],
-                    [22.623977, 36.866479],
-                    [22.541463, 36.908958],
-                    [22.538006, 36.925601],
-                    [22.42, 37.07],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "⚔库诺斯克法莱之战-⚔番红花原野会战",
                 type: "road",
                 id: "road_bf_kunuosikefalai_bf_fanhonghua_yuanye_1794742334269",
@@ -68888,60 +68752,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [22.788333, 39.379663],
                     [22.759766, 39.317169],
                     [22.76, 39.18],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "安布拉基亚-⚔阿吕齐亚战役",
-                type: "road",
-                id: "road_city_anbulajiya_bf_aluqiya_1794742365154",
-                startConnection: "city_anbulajiya",
-                endConnection: "bf_aluqiya"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [20.98, 39.16],
-                    [20.769722, 39.178017],
-                    [20.733461, 39.010725],
-                    [20.741389, 38.974184],
-                    [20.787614, 38.924045],
-                    [20.831598, 38.904801],
-                    [20.935, 38.705],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "安布拉基亚-⚔勒班陀战役",
-                type: "road",
-                id: "road_city_anbulajiya_bf_fcam7_6_1794742376301",
-                startConnection: "city_anbulajiya",
-                endConnection: "bf_fcam7_6"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [20.98, 39.16],
-                    [21.14954, 39.044337],
-                    [21.175304, 39.010678],
-                    [21.184728, 38.971162],
-                    [21.161589, 38.874233],
-                    [21.169114, 38.822601],
-                    [21.187557, 38.796117],
-                    [21.227557, 38.706906],
-                    [21.325367, 38.662035],
-                    [21.406502, 38.6114],
-                    [21.386067, 38.547098],
-                    [21.372653, 38.468037],
-                    [21.37844, 38.46442],
-                    [21.396923, 38.41445],
-                    [21.43193, 38.376375],
-                    [21.447187, 38.367817],
-                    [21.4167, 38.3333],
                 ]
             }
         },
@@ -70224,36 +70034,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [5.050304, 52.3185],
                     [4.990878, 52.333842],
                     [4.9041, 52.3676],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "不莱梅-⚔埃姆斯河湾战役",
-                type: "road",
-                id: "road_city_bremen_bf_aimusi_hewan_1794744220247",
-                startConnection: "city_bremen",
-                endConnection: "bf_aimusi_hewan"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [8.8, 53.07],
-                    [8.392935, 53.070697],
-                    [8.277202, 53.103012],
-                    [8.268612, 53.132795],
-                    [8.212545, 53.152394],
-                    [7.992686, 53.251739],
-                    [7.931201, 53.270541],
-                    [7.876156, 53.277768],
-                    [7.82371, 53.274496],
-                    [7.712673, 53.243351],
-                    [7.660662, 53.241154],
-                    [7.538278, 53.257526],
-                    [7.521749, 53.269138],
-                    [7.392751, 53.288845],
-                    [7.206, 53.367],
                 ]
             }
         },
@@ -71900,84 +71680,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "哥本哈根-⚔尼萨河口战役",
-                type: "road",
-                id: "road_city_gebenhagen_bf_nisahekou_1794747503660",
-                startConnection: "city_gebenhagen",
-                endConnection: "bf_nisahekou"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [12.57, 55.68],
-                    [12.579656, 55.649558],
-                    [12.835999, 55.578841],
-                    [13.018153, 55.55264],
-                    [13.029169, 55.55215],
-                    [13.081746, 55.591818],
-                    [13.116893, 55.64177],
-                    [13.08424, 55.687312],
-                    [13.074749, 55.721029],
-                    [13.06594, 55.733627],
-                    [12.997756, 55.779195],
-                    [12.955008, 55.834292],
-                    [12.805099, 55.95312],
-                    [12.761305, 55.995838],
-                    [12.739531, 56.025414],
-                    [12.745023, 56.085356],
-                    [12.777866, 56.102612],
-                    [12.823743, 56.147515],
-                    [12.852356, 56.18456],
-                    [12.877286, 56.224064],
-                    [12.897277, 56.265727],
-                    [12.91016, 56.305153],
-                    [12.966439, 56.394271],
-                    [12.977091, 56.422837],
-                    [12.973471, 56.450523],
-                    [12.958602, 56.476292],
-                    [12.962417, 56.53456],
-                    [12.958972, 56.578081],
-                    [12.926582, 56.64264],
-                    [12.835, 56.662],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "哥德堡-⚔尼萨河口战役",
-                type: "road",
-                id: "road_city_gothenburg_bf_nisahekou_1794747514636",
-                startConnection: "city_gothenburg",
-                endConnection: "bf_nisahekou"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [11.97, 57.7],
-                    [12.061075, 57.517632],
-                    [12.073789, 57.460076],
-                    [12.086118, 57.445306],
-                    [12.150939, 57.415386],
-                    [12.182533, 57.397404],
-                    [12.206909, 57.369272],
-                    [12.219305, 57.278524],
-                    [12.228682, 57.245127],
-                    [12.249537, 57.217759],
-                    [12.305124, 57.170076],
-                    [12.380454, 57.048982],
-                    [12.410226, 57.016525],
-                    [12.427108, 57.002766],
-                    [12.605329, 56.913838],
-                    [12.644294, 56.891849],
-                    [12.758592, 56.811014],
-                    [12.835, 56.662],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "会宁府-⚔护步达冈之战",
                 type: "road",
                 id: "road_city_huining_bf_hubudagang_1794747548463",
@@ -73107,30 +72809,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [-78.298935, -7.211084],
                     [-78.34018, -7.190462],
                     [-78.517, -7.157],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "晋州-⚔闲山岛战役",
-                type: "road",
-                id: "road_city_jinju_bf_xianshandao_1794750247937",
-                startConnection: "city_jinju",
-                endConnection: "bf_xianshandao"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [128.1, 35.19],
-                    [128.062406, 35.031248],
-                    [128.06653, 35.01475],
-                    [128.06653, 34.961133],
-                    [128.128397, 34.961133],
-                    [128.186139, 34.97763],
-                    [128.285125, 34.965257],
-                    [128.338742, 34.94876],
-                    [128.481, 34.783],
                 ]
             }
         },
@@ -87004,35 +86682,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "德尔斐-⚔勒班陀战役",
-                type: "road",
-                id: "road_city_deerfei_bf_fcam7_6_1794819125274",
-                startConnection: "city_deerfei",
-                endConnection: "bf_fcam7_6"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [22.501, 38.482],
-                    [22.362941, 38.42183],
-                    [22.351396, 38.374374],
-                    [22.312662, 38.358344],
-                    [22.252665, 38.372916],
-                    [22.187374, 38.361249],
-                    [22.165008, 38.361226],
-                    [22.07094, 38.401278],
-                    [21.946892, 38.425312],
-                    [21.876776, 38.42579],
-                    [21.83035, 38.41991],
-                    [21.785339, 38.407818],
-                    [21.720926, 38.375763],
-                    [21.4167, 38.3333],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "科林斯-帕特雷",
                 type: "road",
                 id: "road_city_corinth_city_patras_1794819130992",
@@ -94616,45 +94265,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "格拉尼库斯-⚔库梓库斯战役",
-                type: "road",
-                id: "road_city_gelanikusi_bf_kuzikusi_1795319670715",
-                startConnection: "city_gelanikusi",
-                endConnection: "bf_kuzikusi"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [27.28, 40.32],
-                    [27.477389, 40.307565],
-                    [27.7037, 40.287],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "达斯基利翁-⚔库梓库斯战役",
-                type: "road",
-                id: "road_city_dasijiliweng_bf_kuzikusi_1795319674426",
-                startConnection: "city_dasijiliweng",
-                endConnection: "bf_kuzikusi"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [28.0504, 40.1322],
-                    [28.073372, 40.267232],
-                    [27.993144, 40.33052],
-                    [27.9626, 40.345447],
-                    [27.908133, 40.350383],
-                    [27.7037, 40.287],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "贝扎布德-⚔亚美尼亚高原战役",
                 type: "road",
                 id: "road_city_bezabde_bf_kentelitesi_1795319702828",
@@ -94927,6 +94537,220 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [111.696698, 35.720026],
                     [111.630708, 35.69528],
                     [111.474, 35.631],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "德尔斐-安布拉基亚",
+                type: "road",
+                id: "road_city_deerfei_city_anbulajiya_1795320352740",
+                startConnection: "city_deerfei",
+                endConnection: "city_anbulajiya"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [22.501, 38.482],
+                    [22.362941, 38.42183],
+                    [22.351396, 38.374374],
+                    [22.312662, 38.358344],
+                    [22.252665, 38.372916],
+                    [22.187374, 38.361249],
+                    [22.165008, 38.361226],
+                    [22.07094, 38.401278],
+                    [21.946892, 38.425312],
+                    [21.876776, 38.42579],
+                    [21.83035, 38.41991],
+                    [21.785339, 38.407818],
+                    [21.704525, 38.369037],
+                    [21.667824, 38.368961],
+                    [21.609839, 38.380144],
+                    [21.559111, 38.381439],
+                    [21.463926, 38.364516],
+                    [21.43193, 38.376375],
+                    [21.418466, 38.388077],
+                    [21.387738, 38.429477],
+                    [21.368812, 38.470697],
+                    [21.319163, 38.509396],
+                    [21.261694, 38.545575],
+                    [21.220592, 38.585552],
+                    [21.218617, 38.636151],
+                    [21.232577, 38.66473],
+                    [21.23631, 38.679792],
+                    [21.22266, 38.717639],
+                    [21.210409, 38.738243],
+                    [21.193008, 38.786853],
+                    [21.164033, 38.831923],
+                    [21.159824, 38.880673],
+                    [21.183015, 38.949847],
+                    [21.182207, 38.991463],
+                    [21.163861, 39.028727],
+                    [20.98, 39.16],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "顺天-晋州",
+                type: "road",
+                id: "road_city_suncheon_k_city_jinju_1795320945270",
+                startConnection: "city_suncheon_k",
+                endConnection: "city_jinju"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [127.4991, 34.9652],
+                    [127.67471, 34.981755],
+                    [127.74895, 34.97763],
+                    [127.856185, 35.022999],
+                    [127.893305, 35.022999],
+                    [127.918051, 35.027124],
+                    [127.971669, 35.05187],
+                    [128.012913, 35.064243],
+                    [128.1, 35.19],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "哥本哈根-哥德堡",
+                type: "road",
+                id: "road_city_gebenhagen_city_gothenburg_1795321106768",
+                startConnection: "city_gebenhagen",
+                endConnection: "city_gothenburg"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [12.57, 55.68],
+                    [12.579656, 55.649558],
+                    [12.835999, 55.578841],
+                    [13.018153, 55.55264],
+                    [13.029169, 55.55215],
+                    [13.081746, 55.591818],
+                    [13.116893, 55.64177],
+                    [13.08424, 55.687312],
+                    [13.074749, 55.721029],
+                    [13.06594, 55.733627],
+                    [12.997756, 55.779195],
+                    [12.955008, 55.834292],
+                    [12.805099, 55.95312],
+                    [12.761305, 55.995838],
+                    [12.739531, 56.025414],
+                    [12.745023, 56.085356],
+                    [12.777866, 56.102612],
+                    [12.823743, 56.147515],
+                    [12.852356, 56.18456],
+                    [12.877286, 56.224064],
+                    [12.897277, 56.265727],
+                    [12.91016, 56.305153],
+                    [12.966439, 56.394271],
+                    [12.977811, 56.432153],
+                    [12.973471, 56.450523],
+                    [12.958602, 56.476292],
+                    [12.962417, 56.53456],
+                    [12.958972, 56.578081],
+                    [12.926582, 56.64264],
+                    [12.904379, 56.725609],
+                    [12.859243, 56.764731],
+                    [12.758592, 56.811014],
+                    [12.644294, 56.891849],
+                    [12.605329, 56.913838],
+                    [12.463517, 56.97887],
+                    [12.410226, 57.016525],
+                    [12.394385, 57.032132],
+                    [12.368058, 57.067031],
+                    [12.320058, 57.150453],
+                    [12.292229, 57.183275],
+                    [12.237409, 57.230572],
+                    [12.222819, 57.261187],
+                    [12.216146, 57.333498],
+                    [12.196254, 57.384544],
+                    [12.166786, 57.407893],
+                    [12.101944, 57.434152],
+                    [12.073789, 57.460076],
+                    [12.065254, 57.477434],
+                    [11.97, 57.7],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "格拉尼库斯-达斯基利翁",
+                type: "road",
+                id: "road_city_gelanikusi_city_dasijiliweng_1795321164463",
+                startConnection: "city_gelanikusi",
+                endConnection: "city_dasijiliweng"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [27.28, 40.32],
+                    [27.477389, 40.307565],
+                    [27.570281, 40.290759],
+                    [27.690906, 40.289271],
+                    [27.758306, 40.269367],
+                    [27.779983, 40.266019],
+                    [27.809943, 40.276216],
+                    [27.827771, 40.306807],
+                    [27.847902, 40.32912],
+                    [27.886922, 40.346171],
+                    [27.929197, 40.351479],
+                    [27.978274, 40.338961],
+                    [28.073372, 40.267232],
+                    [28.0504, 40.1322],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "底比斯-⚔优卑亚战役",
+                type: "road",
+                id: "road_city_thebes_bf_youbeiya_1795321861434",
+                startConnection: "city_thebes",
+                endConnection: "bf_youbeiya"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [23.31, 38.32],
+                    [23.500635, 38.389938],
+                    [23.536479, 38.444714],
+                    [23.584692, 38.474518],
+                    [23.5947, 38.4633],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "卡里斯托斯-⚔优卑亚战役",
+                type: "road",
+                id: "road_city_kalisituosi_bf_youbeiya_1795321864986",
+                startConnection: "city_kalisituosi",
+                endConnection: "bf_youbeiya"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [24.42, 38.01],
+                    [24.244348, 38.174362],
+                    [24.240311, 38.195351],
+                    [24.217152, 38.224098],
+                    [24.202382, 38.235392],
+                    [24.169417, 38.279872],
+                    [24.147075, 38.351507],
+                    [24.127947, 38.378253],
+                    [24.119033, 38.383445],
+                    [23.975705, 38.39037],
+                    [23.5947, 38.4633],
                 ]
             }
         },
