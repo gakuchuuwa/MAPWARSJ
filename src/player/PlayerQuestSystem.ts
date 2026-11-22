@@ -3609,6 +3609,8 @@ export class PlayerQuestSystem {
     private chronicleFollowMode: 'approach' | 'chase' | 'meet' | null = null;
     /** 当前跟进目标路标键（approach 阶段防同站重铺） */
     private chronicleFollowStopKey: string | null = null;
+    /** 编年史 approach 寻路失败冷却（防 400ms tick 反复重算路网与刷屏） */
+    private chronicleApproachFail: { key: string; lat: number; lng: number; until: number } | null = null;
 
     private chronicleRouteStopKey(stop: { name?: string; lat: number; lng: number }): string {
         return stop.name && stop.name.trim()
@@ -3807,6 +3809,10 @@ export class PlayerQuestSystem {
         const dispatchApproach = (stop: { name: string; lat: number; lng: number; isBattle?: boolean }): boolean => {
             const key = this.chronicleRouteStopKey(stop);
             if (heading && this.chronicleFollowMode === 'approach' && this.chronicleFollowStopKey === key) return true;
+            const fail = this.chronicleApproachFail;
+            if (fail && fail.key === key && Date.now() < fail.until && getEuclideanDistance(me, fail) < 0.05) {
+                return false;
+            }
             const isBattle = stop.isBattle || this.isChronicleBattleStop(stop, fb);
             const label = `随军·${stop.name}`;
             let arrivedSync = false;
@@ -3826,6 +3832,11 @@ export class PlayerQuestSystem {
             const ok = seaPath && seaPath.length >= 2
                 ? hero.travelAlongPath(seaPath, label, onStopArrive)
                 : hero.travelToPoint({ lat: stop.lat, lng: stop.lng }, label, onStopArrive);
+            if (ok) {
+                this.chronicleApproachFail = null;
+            } else {
+                this.chronicleApproachFail = { key, lat: me.lat, lng: me.lng, until: Date.now() + 10_000 };
+            }
             if (!arrivedSync) {
                 this.chronicleHeadingBattlefield = ok;
                 this.chronicleFollowMode = ok ? 'approach' : null;
@@ -3941,6 +3952,7 @@ export class PlayerQuestSystem {
         this.chronicleHeadingBattlefield = false;
         this.chronicleFollowMode = null;
         this.chronicleFollowStopKey = null;
+        this.chronicleApproachFail = null;
         this.sendPlayerAlongChronicleRoute(fb);
         this.deps.notify(`🐎 ${g.generalName}已率军开拔；你沿途追迎跟进，路上遇军即入伍`);
         gameLog('expedition', `[编年史] ${g.generalName} 自【${city.name}】先行开拔【${fb.battleName}】，玩家沿史载折线追迎跟进`);
@@ -3998,6 +4010,7 @@ export class PlayerQuestSystem {
         this.chronicleHeadingBattlefield = false;
         this.chronicleFollowMode = null;
         this.chronicleFollowStopKey = null;
+        this.chronicleApproachFail = null;
         const fb = getClassicBattleById(battleId);
         if (fb) this.applyChronicleCitiesAfter(fb);
         const validHost = host && !host.isDestroyed ? host : null;

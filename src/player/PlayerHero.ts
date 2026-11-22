@@ -1951,10 +1951,31 @@ export class PlayerHero {
             //    167km（1.508°），够不着就直接判无路 —— 玩家于是永远到不了那个战场。
             //    山里没城是**史实**（正是它「一夫当关」的前提），不能为了让路通就往山里塞城。
             //    所以回落：沿路网走到离战场最近的那座城，最后一段直奔战场。
-            const anchor = roadRegistry.getNearestCityPos(target.lat, target.lng, 5);
-            if (anchor) {
-                const viaAnchor = roadRegistry.findPathOnRoad(pos, anchor);
-                if (viaAnchor && viaAnchor.length >= 2) path = [...viaAnchor, target];
+            // 🔴 [2026-11-22 修「前320年玩家离开军团后不动」]
+            //    原回落用 findPathOnRoad(pos, anchor) 只重锚了终点；玩家若在野外战场离队
+            //    （如扎格罗斯山 bf_kesaiya 距最近城 1.065° > 1.0°），起点仍判无路。
+            //    改走与 travelToCity 同口径的 getFullPathToCity（就近投影道路边 + 5°/30° 兜底），
+            //    起点脚下有路就直接上路，不跨城拉长直线。
+            const anchorId = roadRegistry.getNearestCityId(target.lat, target.lng, 5)
+                ?? roadRegistry.getNearestCityId(target.lat, target.lng, 30);
+            if (anchorId) {
+                const startId = roadRegistry.getNearestCityId(pos.lat, pos.lng)
+                    ?? roadRegistry.getNearestCityId(pos.lat, pos.lng, 5)
+                    ?? roadRegistry.getNearestCityId(pos.lat, pos.lng, 30);
+                let viaAnchor = roadRegistry.getFullPathToCity(pos, anchorId, startId);
+                if (!viaAnchor || viaAnchor.length < 2) {
+                    viaAnchor = roadRegistry.getFullPathToCity(pos, anchorId, undefined);
+                }
+                if (viaAnchor && viaAnchor.length >= 2) {
+                    const last = viaAnchor[viaAnchor.length - 1];
+                    path = getEuclideanDistance(last, target) > 1e-4 ? [...viaAnchor, target] : viaAnchor;
+                } else if (startId === anchorId) {
+                    const anchorPos = roadRegistry.getNodePos(anchorId);
+                    if ((anchorPos && getEuclideanDistance(pos, anchorPos) <= 0.6)
+                        || getEuclideanDistance(pos, target) <= 2.0) {
+                        path = [pos, target];
+                    }
+                }
             }
         }
         if (!path || path.length < 2) {
