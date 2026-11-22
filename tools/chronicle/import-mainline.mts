@@ -300,8 +300,8 @@ for (const s of orderedScript) {
         }
         if (resolved.length !== ev.strategic.length) {
             errors.push(`${s.eventId} 战略锚点 ${resolved.length} 个 ≠ 战略播报 ${ev.strategic.length} 屏`);
-        } else if (resolved[resolved.length - 1].kind !== 'field') {
-            errors.push(`${s.eventId} 战略锚点末项必须是「战场」（本场背景在战场念完才开战）`);
+        } else if (resolved[0].kind !== 'depart') {
+            errors.push(`${s.eventId} 战略锚点首项必须是「开拔」`);
         } else {
             ev.strategicAnchors = resolved;
         }

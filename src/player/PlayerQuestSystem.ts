@@ -52,7 +52,7 @@ import {
     getClassicBattleById,
     type GeneralFirstBattle,
 } from '../data/GeneralFirstBattles';
-import { advanceChronicle, chronicleBattleFor, currentChronicleEvent, isChronicleActive, isChronicleBattleId, seekChronicleToYear, setChronicleCityOwner, startChronicle, stopChronicle } from '../data/chronicle/ChronicleDirector';
+import { advanceChronicle, chronicleBattleFor, currentChronicleEvent, getChronicleEventByBattleId, isChronicleActive, isChronicleBattleId, seekChronicleToYear, setChronicleCityOwner, startChronicle, stopChronicle } from '../data/chronicle/ChronicleDirector';
 import { cancelChronicleOpening, consumeChronicleOpeningPrologue, isChronicleOpeningBlocking } from '../data/chronicle/ChronicleOpening';
 import { toChineseNumeral, type ChronicleMainlineEvent } from '../data/chronicle/ChronicleTypes';
 import { getFirstBattleStrategicParagraphs } from '../data/GeneralFirstBattleStrategicBackgrounds';
@@ -2756,6 +2756,7 @@ export class PlayerQuestSystem {
         // 🔴 [2026-11-12 主人定] 城下/战场外驻足听完第 1 段战略播报再进战术模式播第 2 段：
         //    短途行军或就地接战时若第 1 段尚未念完，双方在战场/城下保持列阵对峙并采用攻击形态，念完下一拍立即接战。
         const standbyEnemy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
+        this.classicBriefing.onReachBattlefield();
         if (this.classicBriefing.isBusy()) {
             host.scriptMarchExempt = true;
             host.stopMovement(false);
@@ -4975,9 +4976,20 @@ export class PlayerQuestSystem {
         const enemyFactionName = FACTIONS.find((f) => f.id === fb.enemyFactionId)?.name ?? fb.enemyFactionName;
         const baseParagraphs = getFirstBattleStrategicParagraphs(fb, { myFactionName, generalName, enemyFactionName });
         const openingLine = isChronicleBattleId(key) ? consumeChronicleOpeningPrologue(key) : null;
-        const paragraphs = openingLine ? [openingLine, ...baseParagraphs] : baseParagraphs;
-        this.classicBriefing.start(key, paragraphs);
-        gameLog('expedition', `[玩家] 经典战战略播报开念：${generalName}【${fb.battleName}】共 ${paragraphs.length} 段`);
+        const chronEv = isChronicleBattleId(key) ? getChronicleEventByBattleId(key) : null;
+        const anchors = chronEv?.strategicAnchors;
+        if (anchors && anchors.length === baseParagraphs.length && baseParagraphs.length >= 2) {
+            const items = [
+                ...(openingLine ? [{ text: openingLine }] : []),
+                ...baseParagraphs.map((text, idx) => ({ text, anchor: anchors[idx] })),
+            ];
+            this.classicBriefing.startAnchored(key, items);
+            gameLog('expedition', `[玩家] 经典战战略播报开念（挂点模式）：${generalName}【${fb.battleName}】共 ${items.length} 段`);
+        } else {
+            const paragraphs = openingLine ? [openingLine, ...baseParagraphs] : baseParagraphs;
+            this.classicBriefing.start(key, paragraphs);
+            gameLog('expedition', `[玩家] 经典战战略播报开念：${generalName}【${fb.battleName}】共 ${paragraphs.length} 段`);
+        }
     }
 
     /** 玩家眼下要去找的那位武将（没在随军、没任务时才有） */
@@ -4997,6 +5009,11 @@ export class PlayerQuestSystem {
         if (q?.kind === 'first_battle') {
             if (runningFor && (runningFor !== q.firstBattle?.battleId || this.hostInBattle() || this.deps.isScene13Active?.())) {
                 this.classicBriefing.stopAfterCurrent();
+            } else if (runningFor && runningFor === q.firstBattle?.battleId && !this.awaitingPlayerLegionId) {
+                const host = this.journeyMover();
+                if (host && !host.isDestroyed) {
+                    this.classicBriefing.updatePosition(host.getPosition());
+                }
             }
             return;
         }
