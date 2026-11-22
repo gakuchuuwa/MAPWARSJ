@@ -11,7 +11,7 @@ import { getFactionEmblemKey } from './FactionEmblems';
 import { FACTIONS } from './factions';
 import { getFactionCultureAt } from './FactionCulture';
 import { getCultureEmblemFile } from './CultureEmblems';
-import { HISTORICAL_SINGLE_CHAR_FLAGS, toFlagText } from './FlagOneChar';
+import { HISTORICAL_SINGLE_CHAR_FLAGS, HISTORICAL_TWO_CHAR_FLAG_FACTIONS, toFlagText } from './FlagOneChar';
 import {
     FACTION_FLAG_TEMPLATE_BY_TIER,
     classifyFactionTier,
@@ -45,6 +45,7 @@ function getFactionName(factionId: string): string {
 export function usesSymbolFlag(factionId: string): boolean {
     if (!factionId || factionId === 'panjun' || factionId === 'panshu') return false;
     if (getFactionEmblemKey(factionId)) return true;
+    if (HISTORICAL_TWO_CHAR_FLAG_FACTIONS.has(factionId)) return false;
     const fullName = getFactionName(factionId);
     if (Array.from(fullName).length < 3) return false;
     const rawFlag = SANDBOX_DISPLAY_NAMES[factionId] ?? fullName;

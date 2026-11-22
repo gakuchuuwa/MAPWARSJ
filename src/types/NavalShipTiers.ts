@@ -102,6 +102,9 @@ export const SIZE_NORMALIZE_K = 0;
 /** 按船型归一化后的绘制缩放：表里没有的船退回基准值。 */
 const SHIP_VISUAL_SCALE_OVERRIDE: Record<string, number> = {
     JUNK: 1.45,
+    // 🔴 [2026-11-22 主人定] 尼阿库斯旗舰 DE 原图为 312×192 战役巨型物件，按 0.70 缩放至约 218px 侧宽，避免穿模与过大
+    SHP_FLAGSHIP: 0.70,
+    HERO_FLAGSHIPOFNEARCHOS: 0.70,
 };
 
 export function getNavalShipDrawScale(shipId?: string): number {

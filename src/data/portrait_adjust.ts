@@ -12192,11 +12192,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/MACEDONIAN/maqidun_coenus.png": {
-            "scale": 1.16,
-            "offsetX": 16,
-            "offsetY": -12
-        },
         "/assets/ATHENIANS/xila_leosthenes.png": {
             "scale": 1.04,
             "offsetX": 0,
@@ -12231,6 +12226,21 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.1,
             "offsetX": 8,
             "offsetY": -4
+        },
+        "/assets/MACEDONIAN/bactria_shouling.png": {
+            "scale": 1.21,
+            "offsetX": 0,
+            "offsetY": -14
+        },
+        "/assets/MACEDONIAN/__闲置__MACEDONIAN_02.png": {
+            "scale": 1.16,
+            "offsetX": 16,
+            "offsetY": -12
+        },
+        "/assets/MACEDONIAN/maqidun_coenus.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -18
         }
     },
     "folderGuides": {

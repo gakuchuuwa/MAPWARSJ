@@ -24,7 +24,7 @@ import { resolveGeneralPortraitPath } from '../config/portrait_defaults';
 import { getCityRegion } from '../systems/RegionSystem';
 import { applyLegionCultureComposition } from '../types/CultureFormations';
 import { markSpawnTierConsumed, setReservedGeneralIdsProvider } from '../legion/LegionSpawnTier';
-import { getEuclideanDistance, joinStartToRoadPolyline } from '../core/DistanceUtils';
+import { getEuclideanDistance, joinStartToRoadPolyline, nearestPointOnPolyline } from '../core/DistanceUtils';
 import { roadRegistry } from '../roads/RoadRegistry';
 import { clampCityTroops } from '../config/CityConfig';
 import { findPathFromPoint, prefetchEntrySea, battlefieldRoadNode, findPathToBattlefield, cutPathBeforeEnd, BATTLE_STAND_KM, pruneRouteStopsOnTheWay, buildChronicleLeg, type ChronicleLeg } from '../events/scriptMarchPath';
@@ -459,6 +459,8 @@ export class PlayerQuestSystem {
                     this.awaitingArriveNotified = false;
                     this.awaitingBattlefieldNotified = false;
                     this.chronicleHeadingBattlefield = false;
+                    this.chronicleFollowMode = null;
+                    this.chronicleFollowStopKey = null;
                     marchTimeRecorder.reset();
                 } else if (plan === 'centenarian' && !isChronicleActive()) {
                     startChronicle();
@@ -500,6 +502,8 @@ export class PlayerQuestSystem {
         this.awaitingArriveNotified = false;
         this.awaitingBattlefieldNotified = false;
         this.chronicleHeadingBattlefield = false;
+        this.chronicleFollowMode = null;
+        this.chronicleFollowStopKey = null;
         marchTimeRecorder.reset();
         const q = this.quest;
         if (q?.kind === 'general_event' || (q?.kind === 'first_battle' && !this.deps.hero.isAttached())) {
@@ -2585,7 +2589,11 @@ export class PlayerQuestSystem {
         }
         // 🔴 [2026-11-13 历史模拟器] 有史载途经地 → 按途经路标依次拼路，中途被打断从剩余途经地续走、不回头；
         //    [2026-11-17] 整条途经路一次交给 moveAlongPath，使过途经据点时仍按最终终点量 40km，保留一字长蛇阵。
-        const routed = host as Army & { __routeRest?: { name: string; lat: number; lng: number; leg?: ChronicleLeg }[]; classicBattleId?: string };
+        const routed = host as Army & {
+            __routeRest?: { name: string; lat: number; lng: number; leg?: ChronicleLeg }[];
+            __chronicleFullPath?: Array<{ lat: number; lng: number; sea?: boolean }>;
+            classicBattleId?: string;
+        };
         const classic = getClassicBattleById(routed.classicBattleId);
         if (!routed.__routeRest) {
             const via = classic?.routeVia;
@@ -2604,6 +2612,9 @@ export class PlayerQuestSystem {
             routed.__routeRest ?? [],
             classic?.routeFinalLeg,
         );
+        if (!routed.__chronicleFullPath && fullPath.length >= 2) {
+            routed.__chronicleFullPath = fullPath.map((p) => ({ ...p }));
+        }
         host.setTargetCity(null);
         host.setOnArriveCallback(() => this.onHostReachFirstBattle());
         host.moveAlongPath(
@@ -2721,7 +2732,6 @@ export class PlayerQuestSystem {
                         this.emitChange();
                     }
                     if (!hero.isHeld?.() && q.firstBattle
-                        && !this.isHeadingChronicleRoute(q.firstBattle)
                         && !this.isAtChronicleBattlefield(q.firstBattle)) {
                         this.sendPlayerAlongChronicleRoute(q.firstBattle);
                     }
@@ -2732,6 +2742,7 @@ export class PlayerQuestSystem {
             this.awaitingArriveNotified = false;
             this.awaitingBattlefieldNotified = false;
             this.chronicleHeadingBattlefield = false;
+            this.chronicleFollowMode = null;
             this.chronicleFollowStopKey = null;
             // 玩家已入伍 → 落入下面正常接战（听完播报 / 开战；敌军已在等玩家时生成）
         }
@@ -3483,11 +3494,13 @@ export class PlayerQuestSystem {
     /** 玩家已抵战场、正在等军团：提示只弹一次 */
     private awaitingBattlefieldNotified = false;
     /**
-     * 玩家已发出「追上一站」行程（不能单凭 travelPointLabel：
+     * 玩家已发出编年史跟进行程（不能单凭 travelPointLabel：
      * startFirstBattle 会提前 setTravelPointLabel，会误判已上路）。
      */
     private chronicleHeadingBattlefield = false;
-    /** 当前跟进目标路标键（军团上一站）；站变更时才改道，避免折返刷路 */
+    /** 当前跟进模式：approach 赶往切入站 / chase 沿史载折线追尾 / meet 沿军团来路迎面 */
+    private chronicleFollowMode: 'approach' | 'chase' | 'meet' | null = null;
+    /** 当前跟进目标路标键（approach 阶段防同站重铺） */
     private chronicleFollowStopKey: string | null = null;
 
     private chronicleRouteStopKey(stop: { name?: string; lat: number; lng: number }): string {
@@ -3553,35 +3566,74 @@ export class PlayerQuestSystem {
         return this.isAtChronicleBattlefield(fb) && this.isHostAtChronicleBattlefield(host, fb);
     }
 
-    /**
-     * 🔴 [2026-11-20 主人定] 军团「上一站」：已走过的最后一个路标；尚未走过任何 via → 出发点；
-     *    已贴战场准点 → 战场（此时才让玩家进准点会合）。
-     */
-    private getLegionPrevRouteStop(
+    /** 军团本场完整史载折线（由 marchHostToFirstBattle 首次开拔时缓存；缺失时按出发点／途经点／战场兜底拼出） */
+    private getChronicleHostFullPath(
         host: Army,
         fb: GeneralFirstBattle | NonNullable<PlayerQuest['firstBattle']>,
-    ): { name: string; lat: number; lng: number } | null {
+    ): Array<{ lat: number; lng: number; sea?: boolean }> {
+        const routed = host as Army & { __chronicleFullPath?: Array<{ lat: number; lng: number; sea?: boolean }> };
+        if (routed.__chronicleFullPath && routed.__chronicleFullPath.length >= 2) {
+            return routed.__chronicleFullPath;
+        }
         const battleId = 'battleId' in fb ? fb.battleId : undefined;
         const classic = getClassicBattleById(battleId) ?? (fb as GeneralFirstBattle);
-        const via = (classic.routeVia ?? []).map((p) => ({ name: p.name, lat: p.lat, lng: p.lng }));
-        const battle = {
+        const fromId = classic.chronicleFrom ?? this.quest?.cityId ?? null;
+        const fromCity = fromId ? this.deps.cityManager.getCity(fromId) : null;
+        const from = fromCity ? { lat: fromCity.latitude, lng: fromCity.longitude } : host.getPosition();
+        const target = { lat: fb.targetLat, lng: fb.targetLng };
+        const built = this.composeChronicleWaypointsPath(from, target, classic.routeVia ?? [], classic.routeFinalLeg);
+        if (built.length >= 2) {
+            routed.__chronicleFullPath = built.map((p) => ({ ...p }));
+            return routed.__chronicleFullPath;
+        }
+        return [from, target];
+    }
+
+    /** 编年史本场的可靠路标站列表（出发点 → 史载途经点 → 战场） */
+    private getChronicleRouteStops(
+        fb: GeneralFirstBattle | NonNullable<PlayerQuest['firstBattle']>,
+    ): Array<{ name: string; lat: number; lng: number; isBattle?: boolean }> {
+        const battleId = 'battleId' in fb ? fb.battleId : undefined;
+        const classic = getClassicBattleById(battleId) ?? (fb as GeneralFirstBattle);
+        const stops: Array<{ name: string; lat: number; lng: number; isBattle?: boolean }> = [];
+        const fromId = classic.chronicleFrom ?? this.quest?.cityId ?? null;
+        const fromCity = fromId ? this.deps.cityManager.getCity(fromId) : null;
+        if (fromCity) stops.push({ name: fromCity.name, lat: fromCity.latitude, lng: fromCity.longitude });
+        for (const p of classic.routeVia ?? []) {
+            stops.push({ name: p.name, lat: p.lat, lng: p.lng });
+        }
+        stops.push({
             name: ('targetName' in classic && classic.targetName) ? classic.targetName : fb.battleName,
             lat: fb.targetLat,
             lng: fb.targetLng,
-        };
-        if (this.isHostAtChronicleBattlefield(host, fb)) return battle;
+            isBattle: true,
+        });
+        return stops;
+    }
 
-        const fromId = classic.chronicleFrom ?? this.quest?.cityId ?? null;
-        const fromCity = fromId ? this.deps.cityManager.getCity(fromId) : null;
-        const from = fromCity
-            ? { name: fromCity.name, lat: fromCity.latitude, lng: fromCity.longitude }
-            : null;
+    /** 从当前位置沿军团折线正向追尾至战场（保留每段 sea 标记） */
+    private buildChronicleForwardPath(
+        me: { lat: number; lng: number },
+        fullPath: Array<{ lat: number; lng: number; sea?: boolean }>,
+        segIdx: number,
+    ): Array<{ lat: number; lng: number; sea?: boolean }> {
+        const tail = fullPath.slice(Math.min(segIdx + 1, fullPath.length - 1)).map((p) => ({ ...p }));
+        return [{ lat: me.lat, lng: me.lng }, ...tail];
+    }
 
-        const routed = host as Army & { __routeRest?: { name: string; lat: number; lng: number }[] };
-        const restLen = routed.__routeRest ? routed.__routeRest.length : via.length;
-        const passedVia = Math.max(0, via.length - restLen);
-        if (passedVia <= 0) return from ?? via[0] ?? battle;
-        return via[Math.min(passedVia - 1, via.length - 1)] ?? battle;
+    /** 从当前位置沿军团来路逆向迎面回出发点（原边 (k, k+1) 的 sea 挂在 k+1 上，逆行时转挂到目标点 k） */
+    private buildChronicleReversePath(
+        me: { lat: number; lng: number },
+        fullPath: Array<{ lat: number; lng: number; sea?: boolean }>,
+        segIdx: number,
+    ): Array<{ lat: number; lng: number; sea?: boolean }> {
+        const out: Array<{ lat: number; lng: number; sea?: boolean }> = [{ lat: me.lat, lng: me.lng }];
+        for (let k = Math.min(segIdx, fullPath.length - 2); k >= 0; k--) {
+            const pt = fullPath[k];
+            const segSea = fullPath[k + 1]?.sea;
+            out.push(segSea !== undefined ? { lat: pt.lat, lng: pt.lng, sea: segSea } : { lat: pt.lat, lng: pt.lng });
+        }
+        return out;
     }
 
     private isChronicleBattleStop(
@@ -3592,9 +3644,10 @@ export class PlayerQuestSystem {
     }
 
     /**
-     * 🔴 [2026-11-20 主人定] 追军团「上一站」路标（不追活坐标、不一次铺到战场）：
-     *    军未过站 → 去出发点；军过一站 → 改去刚过的那站；军抵战场 → 你再进准点。
-     *    路上贴近军团则入伍。
+     * 🔴 [2026-11-22 主人定] 沿军团史载折线追尾 + 超前迎面接应（告别据点罚站）：
+     *    · 军团已抵战场 → 直接沿线或经路网赴战场会合；
+     *    · 玩家已在史载折线上 → 落后于军团则沿折线正向追尾，超前于军团则沿军团来路逆向迎出去接应；
+     *    · 玩家尚未踏上折线 → 先赶往最近的可靠切入站（出发点／途经点／战场），抵达或踏线后无缝追尾／迎面。
      */
     private sendPlayerAlongChronicleRoute(fb: GeneralFirstBattle | NonNullable<PlayerQuest['firstBattle']>): boolean {
         const hero = this.deps.hero;
@@ -3604,35 +3657,133 @@ export class PlayerQuestSystem {
             : null;
         if (!host || host.isDestroyed) return false;
 
-        const prev = this.getLegionPrevRouteStop(host, fb);
-        if (!prev) return false;
-        const key = this.chronicleRouteStopKey(prev);
-        const atPrev = getEuclideanDistance(hero.getPosition(), prev) <= PLAYER_CITY_ARRIVE_DIST;
+        const me = hero.getPosition();
+        const fullPath = this.getChronicleHostFullPath(host, fb);
+        const meProj = nearestPointOnPolyline(me, fullPath);
+        const hostProj = nearestPointOnPolyline(host.getPosition(), fullPath);
+        const battleId = 'battleId' in fb ? fb.battleId : undefined;
+        const classic = getClassicBattleById(battleId) ?? (fb as GeneralFirstBattle);
+        const battleStop = {
+            name: ('targetName' in classic && classic.targetName) ? classic.targetName : fb.battleName,
+            lat: fb.targetLat,
+            lng: fb.targetLng,
+        };
+        const battleKey = this.chronicleRouteStopKey(battleStop);
+        const heading = this.isHeadingChronicleRoute(fb);
 
-        if (atPrev) {
-            this.chronicleFollowStopKey = key;
-            this.chronicleHeadingBattlefield = false;
-            if (this.isChronicleBattleStop(prev, fb)) {
-                this.onArriveChronicleBattlefield();
+        const segIsSea = meProj ? fullPath[Math.min(meProj.segmentIndex + 1, fullPath.length - 1)]?.sea === true : false;
+        const onRouteRadius = segIsSea ? PLAYER_CITY_ARRIVE_DIST : 0.10;
+        const onRoute = !!meProj && meProj.distance <= onRouteRadius;
+
+        const dispatchAlong = (
+            path: Array<{ lat: number; lng: number; sea?: boolean }>,
+            mode: 'chase' | 'meet',
+            label: string,
+            arriveBattle: boolean,
+        ): boolean => {
+            let arrivedSync = false;
+            const ok = hero.travelAlongPath(path, label, () => {
+                arrivedSync = true;
+                this.chronicleHeadingBattlefield = false;
+                this.chronicleFollowMode = null;
+                this.chronicleFollowStopKey = null;
+                if (arriveBattle) this.onArriveChronicleBattlefield();
+            });
+            if (!arrivedSync) {
+                this.chronicleHeadingBattlefield = ok;
+                this.chronicleFollowMode = ok ? mode : null;
+                this.chronicleFollowStopKey = ok ? (mode === 'chase' ? battleKey : null) : null;
             }
-            return true;
+            return ok;
+        };
+
+        const dispatchApproach = (stop: { name: string; lat: number; lng: number; isBattle?: boolean }): boolean => {
+            const key = this.chronicleRouteStopKey(stop);
+            if (heading && this.chronicleFollowMode === 'approach' && this.chronicleFollowStopKey === key) return true;
+            const isBattle = stop.isBattle || this.isChronicleBattleStop(stop, fb);
+            const label = `随军·${stop.name}`;
+            let arrivedSync = false;
+            const onStopArrive = () => {
+                arrivedSync = true;
+                this.chronicleHeadingBattlefield = false;
+                this.chronicleFollowMode = null;
+                this.chronicleFollowStopKey = null;
+                if (isBattle) this.onArriveChronicleBattlefield();
+            };
+            const seaApproach = isBattle ? classic.routeFinalLeg?.seaApproach : undefined;
+            const seaPath = seaApproach
+                ? buildChronicleLeg(me, stop, { mode: 'sea', hops: [], seaApproach })
+                : null;
+            const ok = seaPath && seaPath.length >= 2
+                ? hero.travelAlongPath(seaPath, label, onStopArrive)
+                : hero.travelToPoint({ lat: stop.lat, lng: stop.lng }, label, onStopArrive);
+            if (!arrivedSync) {
+                this.chronicleHeadingBattlefield = ok;
+                this.chronicleFollowMode = ok ? 'approach' : null;
+                this.chronicleFollowStopKey = ok ? key : null;
+            }
+            return ok;
+        };
+
+        // 1. 军团已抵战场准点 → 直接赴战场会合
+        if (this.isHostAtChronicleBattlefield(host, fb)) {
+            if (this.isAtChronicleBattlefield(fb)) {
+                this.onArriveChronicleBattlefield();
+                return true;
+            }
+            if (heading && (this.chronicleFollowMode === 'chase'
+                || (this.chronicleFollowMode === 'approach' && this.chronicleFollowStopKey === battleKey))) {
+                return true;
+            }
+            if (onRoute && meProj) {
+                const fwd = this.buildChronicleForwardPath(me, fullPath, meProj.segmentIndex);
+                if (fwd.length >= 2) return dispatchAlong(fwd, 'chase', `随军·${battleStop.name}`, true);
+            }
+            return dispatchApproach({ ...battleStop, isBattle: true });
         }
 
-        // 仍在赶往同一「上一站」→ 不重铺
-        if (this.chronicleFollowStopKey === key && this.isHeadingChronicleRoute(fb)) return true;
+        // 2. 军团仍在行军途中，玩家已踏上史载折线 → 落后追尾／超前迎面（带弧长滞回防抖动）
+        if (onRoute && meProj && hostProj) {
+            const HYST = 0.15;
+            if (heading && this.chronicleFollowMode === 'chase' && meProj.along <= hostProj.along + HYST) {
+                return true;
+            }
+            if (heading && this.chronicleFollowMode === 'meet' && meProj.along >= hostProj.along - HYST) {
+                return true;
+            }
+            const startPt = fullPath[0];
+            const endPt = fullPath[fullPath.length - 1];
+            const atStart = getEuclideanDistance(me, startPt) <= 0.02;
+            const atEnd = getEuclideanDistance(me, endPt) <= 0.02;
+            // 位于终点且军团尚未抵达 → 必然迎面；位于起点且军团已前出 → 必然追尾
+            const shouldMeet = atEnd ? true : (atStart ? false : meProj.along > hostProj.along);
+            if (shouldMeet) {
+                const rev = this.buildChronicleReversePath(me, fullPath, meProj.segmentIndex);
+                if (rev.length >= 2 && getEuclideanDistance(me, rev[rev.length - 1]) > 0.02) {
+                    return dispatchAlong(rev, 'meet', `迎军·${battleStop.name}`, false);
+                }
+            }
+            const fwd = this.buildChronicleForwardPath(me, fullPath, meProj.segmentIndex);
+            if (fwd.length >= 2 && getEuclideanDistance(me, fwd[fwd.length - 1]) > 0.02) {
+                return dispatchAlong(fwd, 'chase', `随军·${battleStop.name}`, true);
+            }
+        }
 
-        const label = `随军·${prev.name}`;
-        const ok = hero.travelToPoint(
-            { lat: prev.lat, lng: prev.lng },
-            label,
-            () => {
-                this.chronicleHeadingBattlefield = false;
-                if (this.isChronicleBattleStop(prev, fb)) this.onArriveChronicleBattlefield();
-            },
-        );
-        this.chronicleFollowStopKey = ok ? key : null;
-        this.chronicleHeadingBattlefield = ok;
-        return ok;
+        // 3. 玩家尚在折线之外 → 稳步赶往最近的可靠切入站（不半路改道刷路）
+        if (heading && this.chronicleFollowMode === 'approach') return true;
+        const stops = this.getChronicleRouteStops(fb);
+        const seaBattleOnly = !!classic.routeFinalLeg?.seaApproach && stops.length > 1;
+        const candidates = seaBattleOnly ? stops.filter((s) => !s.isBattle) : stops;
+        let bestStop = candidates[0] ?? battleStop;
+        let bestDist = Infinity;
+        for (const s of candidates) {
+            const d = getEuclideanDistance(me, s);
+            if (d < bestDist) {
+                bestDist = d;
+                bestStop = s;
+            }
+        }
+        return dispatchApproach(bestStop);
     }
 
     /** 路上贴军团／双方都到战场 → 入伍；成功返回 true */
@@ -3648,21 +3799,25 @@ export class PlayerQuestSystem {
         return hero.isAttached();
     }
 
-    /** 玩家已抵编年史战场：够近则入伍，否则原地等军团 */
+    /** 玩家已抵编年史战场：够近则入伍；军团仍在途中则沿来路迎出去接应，不在原地干等 */
     private onArriveChronicleBattlefield(): void {
         this.chronicleHeadingBattlefield = false;
+        this.chronicleFollowMode = null;
         this.chronicleFollowStopKey = null;
         if (this.tryJoinAwaitingChronicleLegion()) return;
         const q = this.quest;
-        if (q?.kind === 'first_battle' && this.awaitingPlayerLegionId && !this.awaitingBattlefieldNotified) {
-            this.awaitingBattlefieldNotified = true;
-            this.deps.notify(`⚔ 已抵【${q.targetCityName}】，等候军团会合`);
-            gameLog('expedition', `[编年史] 玩家已抵战场【${q.targetCityName}】，等候军团`);
-            this.emitChange();
+        if (q?.kind === 'first_battle' && this.awaitingPlayerLegionId && q.firstBattle) {
+            if (this.sendPlayerAlongChronicleRoute(q.firstBattle)) return;
+            if (!this.awaitingBattlefieldNotified) {
+                this.awaitingBattlefieldNotified = true;
+                this.deps.notify(`⚔ 已抵【${q.targetCityName}】，等候军团会合`);
+                gameLog('expedition', `[编年史] 玩家已抵战场【${q.targetCityName}】，等候军团`);
+                this.emitChange();
+            }
         }
     }
 
-    /** 编年史攻城战／野战：军团按史载开拔，玩家追上一站跟进；守城战返回 false */
+    /** 编年史攻城战／野战：军团按史载开拔，玩家沿折线追尾／迎面跟进；守城战返回 false */
     private launchChronicleLegion(city: City, g: { generalId: string; generalName: string; portrait: string }): boolean {
         const fb = this.hasPendingFirstBattle(g.generalId);
         if (!fb || (fb.battleType === 'siege' && fb.role === 'defender')) return false;
@@ -3673,10 +3828,11 @@ export class PlayerQuestSystem {
         this.awaitingArriveNotified = false;
         this.awaitingBattlefieldNotified = false;
         this.chronicleHeadingBattlefield = false;
+        this.chronicleFollowMode = null;
         this.chronicleFollowStopKey = null;
         this.sendPlayerAlongChronicleRoute(fb);
-        this.deps.notify(`🐎 ${g.generalName}已率军开拔；你追其上一站跟进，路上遇军即入伍`);
-        gameLog('expedition', `[编年史] ${g.generalName} 自【${city.name}】先行开拔【${fb.battleName}】，玩家追上一站跟进`);
+        this.deps.notify(`🐎 ${g.generalName}已率军开拔；你沿途追迎跟进，路上遇军即入伍`);
+        gameLog('expedition', `[编年史] ${g.generalName} 自【${city.name}】先行开拔【${fb.battleName}】，玩家沿史载折线追迎跟进`);
         this.emitChange();
         return true;
     }
@@ -3729,6 +3885,8 @@ export class PlayerQuestSystem {
         this.awaitingArriveNotified = false;
         this.awaitingBattlefieldNotified = false;
         this.chronicleHeadingBattlefield = false;
+        this.chronicleFollowMode = null;
+        this.chronicleFollowStopKey = null;
         const fb = getClassicBattleById(battleId);
         if (fb) this.applyChronicleCitiesAfter(fb);
         const validHost = host && !host.isDestroyed ? host : null;
@@ -4941,6 +5099,7 @@ export class PlayerQuestSystem {
             this.awaitingArriveNotified = false;
             this.awaitingBattlefieldNotified = false;
             this.chronicleHeadingBattlefield = false;
+            this.chronicleFollowMode = null;
             this.chronicleFollowStopKey = null;
             this.chaseCityId = null;
             this.recordJoinAndAttach(aq.factionId, army, aq.generalId, this.deps.cityManager.getCity(aq.cityId) ?? null);
@@ -5508,6 +5667,8 @@ export class PlayerQuestSystem {
         this.awaitingArriveNotified = false;
         this.awaitingBattlefieldNotified = false;
         this.chronicleHeadingBattlefield = false;
+        this.chronicleFollowMode = null;
+        this.chronicleFollowStopKey = null;
         this.pendingClassicChain = null;
         this.deps.jumpToYear?.(year);   // 按新的主线进度重套据点归属
         const ev = currentChronicleEvent();
@@ -5525,6 +5686,8 @@ export class PlayerQuestSystem {
         this.awaitingArriveNotified = false;
         this.awaitingBattlefieldNotified = false;
         this.chronicleHeadingBattlefield = false;
+        this.chronicleFollowMode = null;
+        this.chronicleFollowStopKey = null;
         this.cleanupFirstBattleState(q);
         if (q) {
             const host = this.deps.legionManager.getLegionById(q.legionId);
@@ -6007,6 +6170,8 @@ export class PlayerQuestSystem {
         this.awaitingArriveNotified = false;
         this.awaitingBattlefieldNotified = false;
         this.chronicleHeadingBattlefield = false;
+        this.chronicleFollowMode = null;
+        this.chronicleFollowStopKey = null;
         this.pendingClassicChain = null;     // 排了期的连战也一并清掉（读档／换局）
         this.emitChange();
     }

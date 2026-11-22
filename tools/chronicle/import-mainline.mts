@@ -20,6 +20,7 @@ import { BATTLEFIELD_CHARACTERS } from '../../src/data/BattlefieldCharacters';
 import { FACTIONS } from '../../src/data/factions';
 import { CITIES_V2 } from '../../src/data/cities_v2';
 import { NAVAL_BATTLE_PARAMS } from '../../src/data/NavalBattleParams.generated';
+import { SeaApproachBuilder } from './sea-approach.mts';
 
 const SRC = '剧本模式/01_事件与故事/战争事件编年史_全二十四卷_前550至1870年_2526场纯史实引擎全库.json';
 const OUT = 'src/data/chronicle/ChronicleMainline.generated.ts';
@@ -139,6 +140,8 @@ if (existsSync(WEATHER_TAG_PATH)) {
     }
 }
 
+const seaApproachBuilder = await SeaApproachBuilder.create();
+
 const out: ChronicleMainlineEvent[] = [];
 for (const s of orderedScript) {
     const e = events.get(s.eventId);
@@ -253,7 +256,13 @@ for (const s of orderedScript) {
         ev.battle.targetLng = naval.waterLng;
         ev.place = { ...ev.place, lat: naval.waterLat, lng: naval.waterLng };
         const f = ev.battle.routeFinalLeg;
-        ev.battle.routeFinalLeg = { mode: 'sea', hops: f?.mode === 'sea' ? f.hops : [] };
+        const hops = f?.mode === 'sea' ? f.hops : [];
+        const lastHopId = hops.length ? hops[hops.length - 1].id : undefined;
+        const fromCityObj = ev.battle.chronicleFrom ? cityById.get(ev.battle.chronicleFrom) : undefined;
+        const fromPortHint = lastHopId ?? (fromCityObj?.isPort ? fromCityObj.id : undefined);
+        const seaApproach = seaApproachBuilder.build({ lat: naval.waterLat, lng: naval.waterLng }, fromPortHint);
+        if (!seaApproach) errors.push(`${s.eventId} ${ev.title} 无法生成纯水海战进场折线`);
+        ev.battle.routeFinalLeg = { mode: 'sea', hops, ...(seaApproach ? { seaApproach } : {}) };
     }
     out.push(ev);
 }

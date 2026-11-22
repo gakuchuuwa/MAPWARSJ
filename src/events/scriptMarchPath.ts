@@ -403,8 +403,15 @@ export function pruneRouteStopsOnTheWay<T extends P>(from: P, stops: readonly T[
 /** GG 分段核校（2026-11-17）给每一段标的走法：陆 = 只走陆路，海 = 港到港只走海路 */
 export type ChronicleLegMode = 'land' | 'sea';
 export interface ChronicleLegHop { id: string; name: string; lat: number; lng: number }
+/** 海战终点专用的离线纯水进场折线（由 import-mainline.mts 经 land-mask-ne10m 预烘焙，避免船走陆地） */
+export interface SeaApproach {
+    /** 切入的那条正式海路两端港口（运行时挑顺路的一端进入，沿该边截断到切入点） */
+    edge: [string, string];
+    /** 切入点（位于 edge 上）到海上战场终点的纯水折线 */
+    coords: P[];
+}
 /** 一段的走法：mode ＋ 依次经过的节点（海＝停靠港，陆＝经过的城） */
-export interface ChronicleLeg { mode: ChronicleLegMode; hops: ChronicleLegHop[] }
+export interface ChronicleLeg { mode: ChronicleLegMode; hops: ChronicleLegHop[]; seaApproach?: SeaApproach }
 
 function nodeIdNear(p: P): string | undefined {
     return roadRegistry.getNearestCityId(p.lat, p.lng, 0.05) ?? roadRegistry.getNearestRoadNodes(p.lat, p.lng, 1, 0.05)[0]?.id;
@@ -427,17 +434,66 @@ function nearestPortId(p: P): string | undefined {
 }
 
 /**
+ * 从当前港口沿纯海路顺路驶入 `approach.edge`，在切入点下海路并沿纯水折线抵达海上战场。
+ * 分别试两个方向（fromPort→u→v 与 fromPort→v→u），并在路径上离切入点最近处截断（避免绕过头再回头），取总长最短者。
+ */
+function attachToSeaEdge(fromPortId: string, approach: SeaApproach): Array<P & { sea?: boolean }> | null {
+    const [u, v] = approach.edge;
+    const entryPt = approach.coords[0];
+    if (!entryPt) return null;
+
+    let best: Array<P & { sea?: boolean }> | null = null;
+    let bestCost = Infinity;
+
+    for (const [a, b] of [[u, v], [v, u]] as const) {
+        const edgeRes = roadRegistry.findDirectEdgePath(a, b, true);
+        if (!edgeRes || edgeRes.coordinates.length < 2) continue;
+        const edgePts = roadRegistry.pathToLatLngs(edgeRes);
+
+        let fullSea: Array<P & { sea?: boolean }>;
+        if (fromPortId === a) {
+            fullSea = edgePts;
+        } else {
+            const preRes = roadRegistry.findSeaOnlyPath(fromPortId, a);
+            if (!preRes || preRes.coordinates.length < 2) continue;
+            const prePts = roadRegistry.pathToLatLngs(preRes);
+            fullSea = [...prePts, ...edgePts.slice(1)];
+        }
+
+        const cut = nearestPointOnPath(fullSea, entryPt);
+        if (!cut) continue;
+        const trunk: Array<P & { sea?: boolean }> = [
+            ...fullSea.slice(0, cut.i + 1),
+            { lat: cut.pt.lat, lng: cut.pt.lng, sea: true },
+        ];
+        const tail: Array<P & { sea?: boolean }> = approach.coords.map((p) => ({ lat: p.lat, lng: p.lng, sea: true }));
+        // 截断点与切入点极近时去重
+        const tailStart = straightKm(cut.pt, tail[0]) < 1 ? 1 : 0;
+        const merged = [...trunk, ...tail.slice(tailStart)];
+        const cost = lenDeg(merged);
+        if (cost < bestCost) {
+            bestCost = cost;
+            best = merged;
+        }
+    }
+    return best && best.length >= 2 ? best : null;
+}
+
+/**
  * 🔴 [2026-11-17 主人「军团在历史剧本中走真实的行军道路」] 按 GG 史实核校的走法拼一段路：from → to。
- *   海：先走到第一个停靠港（若 from 不是港），港与港之间**只走海路**（findSeaOnlyPath），末港再走到 to（若 to 不是港）；
+ *   海：先走到第一个停靠港（若 from 不是港，保持陆路不标 sea），港与港之间**只走海路**（findSeaOnlyPath）；
+ *       终点若带 `seaApproach`（海上战场），从末港顺路沿纯海路切入后走纯水折线；
+ *       终点为陆地（如跨海登陆打陆战）则先纯海路到最近登陆港再走陆路上岸（绝不给陆路强刷 sea:true）。
  *   陆：经过的城之间**只走陆路**（findLandOnlyPath），两头接入走一般寻路。
  * 港间或城间在路网里不通时，这一小段退回一般寻路（findPathFromPoint），不让军团卡住。
  * 游戏（PlayerQuestSystem.marchHostToFirstBattle）与念稿测算（tools/chronicle/calc-march-times.mts）共用。
  */
 export function buildChronicleLeg(from: P, to: P, leg: ChronicleLeg): Array<P & { sea?: boolean }> | null {
-    const fromId = nodeIdNear(from), toId = nodeIdNear(to);
+    const want = leg.mode === 'sea';
+    // 海战终点（带 seaApproach）本身是海上坐标，即使离岸港 < 0.05°（如叙拉古大港）也不得吸附成港口城而跳过海面进场
+    const fromId = nodeIdNear(from), toId = want && leg.seaApproach ? undefined : nodeIdNear(to);
     const chain: string[] = [];
     const push = (id: string | undefined) => { if (id && chain[chain.length - 1] !== id) chain.push(id); };
-    const want = leg.mode === 'sea';
     if (fromId && (!want || isPortNode(fromId))) push(fromId);
     // 海路段的出发点不是港（如阿达纳离海约 50km）：到 EMBARK_MAX_KM 内最近的港上船，全程走海路，不横穿陆地去远处第一个停靠港
     else if (want) push(nearestPortId(from));
@@ -467,13 +523,28 @@ export function buildChronicleLeg(from: P, to: P, leg: ChronicleLeg): Array<P & 
     }
     const last = chain[chain.length - 1];
     if (!toId || toId !== last) {
-        // 海路段终点常是开阔海面战场（无路网节点，如纳克索斯海峡）：findPathFromPoint
-        // 只会吐出不带 sea 的直线，船队在末港上岸后当陆军「走」过海面，或海军段标记丢失而卡死。
-        // 海路模式下这段补标 sea:true，与港间海路同一口径。
-        const before = out.length;
-        append(findPathFromPoint(pos(last), to), pos(last), to);
+        if (want && leg.seaApproach) {
+            // 🔴 [2026-11-22] 海战终点：沿正式海路纯海航行至切入点，再沿预烘焙纯水折线进入海上战场（杜绝走陆路强刷 sea:true）
+            const approached = attachToSeaEdge(last, leg.seaApproach);
+            if (approached) {
+                append(approached, pos(last), to);
+                return out.length >= 2 ? out : null;
+            }
+        }
         if (want) {
-            for (let i = Math.max(0, before - 1); i < out.length; i++) out[i] = { ...out[i], sea: true };
+            // 跨海远征打陆地战场（或未烘焙 seaApproach 的海路段）：先纯海路航行至离终点最近的登陆港，再上岸走陆路（绝不给陆路强刷 sea:true）
+            const destPort = nearestPortId(to);
+            if (destPort && destPort !== last) {
+                const seaToPort = roadRegistry.findSeaOnlyPath(last, destPort);
+                if (seaToPort && seaToPort.coordinates.length >= 2) {
+                    append(roadRegistry.pathToLatLngs(seaToPort), pos(last), pos(destPort));
+                    append(findPathFromPoint(pos(destPort), to), pos(destPort), to);
+                    return out.length >= 2 ? out : null;
+                }
+            }
+            append(findPathFromPoint(pos(last), to), pos(last), to);
+        } else {
+            append(findPathFromPoint(pos(last), to), pos(last), to);
         }
     }
     return out.length >= 2 ? out : null;

@@ -14,7 +14,7 @@ import {
 } from './RebelFlagConstants';
 import { getAllFactionFlagTemplatePaths, getFactionFlagTemplatePath } from '../data/FactionTier';
 import { getFactionEmblemKey } from '../data/FactionEmblems';
-import { HISTORICAL_SINGLE_CHAR_FLAGS, toFlagText } from '../data/FlagOneChar';
+import { HISTORICAL_SINGLE_CHAR_FLAGS, HISTORICAL_TWO_CHAR_FLAG_FACTIONS, toFlagText } from '../data/FlagOneChar';
 import { isBlankRebelFaction } from '../data/RebelFaction';
 import { appendBootPlaceholderFlagRulesByFaction, setFactionFlagStyleRule, setRebelFlagStyleRule } from './FlagStyleInjector';
 import { notifyFactionFlagReady as dispatchFactionFlagReady } from './factionFlagNotify';
@@ -2395,7 +2395,7 @@ export class CityAssetManager {
             !!textToRender &&
             Array.from(textToRender).length === 1 &&
             HISTORICAL_SINGLE_CHAR_FLAGS.has(textToRender);
-        if (!idle && Array.from(fullName).length >= 3 && !isHistoricalOneChar) {
+        if (!idle && Array.from(fullName).length >= 3 && !isHistoricalOneChar && !HISTORICAL_TWO_CHAR_FLAG_FACTIONS.has(factionId)) {
             const culture = getFactionCultureAt(factionId, undefined) ?? buildingStyle;
             const cultureEmblem = getCultureEmblemFile(culture);
             if (cultureEmblem) {

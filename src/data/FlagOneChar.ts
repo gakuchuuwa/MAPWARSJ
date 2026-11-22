@@ -34,6 +34,14 @@ export const HISTORICAL_SINGLE_CHAR_FLAGS: ReadonlySet<string> = new Set([
     '倭', '卫', '董', '奚', '播',
 ]);
 
+/**
+ * 3 字以上势力名中明确保留二字汉字旗号（不转文化符号旗）的势力。
+ * 供 FactionTier（旗形模板判定）与 CityAssetManager（3字以上转符号判定）共用同一真源。
+ */
+export const HISTORICAL_TWO_CHAR_FLAG_FACTIONS: ReadonlySet<string> = new Set([
+    'zhongshan', // 中山国 → 「中山」二字旗（2026-11-22 主人定）
+]);
+
 /** ① 西方据点文化：欧洲、西亚、北非、撒哈拉以南非洲、美洲 */
 const WESTERN_STYLES = new Set([
     'ORIE', 'PERSIAN', 'SASANIAN', 'TURKS', 'ARMENIANS', 'GEORGIANS',

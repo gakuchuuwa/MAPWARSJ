@@ -1174,7 +1174,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "米利都港外拉德岛海域",
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_halikanasu",
+                        "city_yifusuo"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 37.4767,
+                            "lng": 26.7305
+                        },
+                        {
+                            "lat": 37.53,
+                            "lng": 27.05
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_yifusuo",
             "targetLat": 37.53,
@@ -1572,7 +1588,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "lat": 37.98,
                         "lng": 23.72
                     }
-                ]
+                ],
+                "seaApproach": {
+                    "edge": [
+                        "city_syracuse",
+                        "city_yadian"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 37.8752,
+                            "lng": 23.6944
+                        },
+                        {
+                            "lat": 37.935,
+                            "lng": 23.565
+                        },
+                        {
+                            "lat": 37.965,
+                            "lng": 23.565
+                        },
+                        {
+                            "lat": 37.995,
+                            "lng": 23.565
+                        },
+                        {
+                            "lat": 38.015,
+                            "lng": 23.55
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_yadian",
             "targetLat": 38.015,
@@ -2023,7 +2067,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_antiejiya",
+                        "city_phaselis"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 36.4222,
+                            "lng": 30.811
+                        },
+                        {
+                            "lat": 36.75,
+                            "lng": 31.15
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_chimarros",
             "targetLat": 36.75,
@@ -2083,7 +2143,31 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_thasos",
+                        "city_teluoyi"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 40.6738,
+                            "lng": 24.8164
+                        },
+                        {
+                            "lat": 40.785,
+                            "lng": 24.825
+                        },
+                        {
+                            "lat": 40.815,
+                            "lng": 24.675
+                        },
+                        {
+                            "lat": 40.852,
+                            "lng": 24.667
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_peierge",
             "targetLat": 40.852,
@@ -2376,7 +2460,27 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_yadian",
+                        "city_kefu"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 36.308,
+                            "lng": 22.4967
+                        },
+                        {
+                            "lat": 36.585,
+                            "lng": 22.605
+                        },
+                        {
+                            "lat": 36.76,
+                            "lng": 22.605
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_yadian",
             "targetLat": 36.76,
@@ -2446,7 +2550,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_famagusta",
+                        "city_latajiya"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 35.105,
+                            "lng": 33.9996
+                        },
+                        {
+                            "lat": 35.16,
+                            "lng": 34.02
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_yadian",
             "targetLat": 35.16,
@@ -2635,7 +2755,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_halikanasu",
+                        "city_melos"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 37.4767,
+                            "lng": 26.7305
+                        },
+                        {
+                            "lat": 37.6,
+                            "lng": 26.95
+                        }
+                    ]
+                }
             }
         }
     },
@@ -2835,7 +2971,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_anbulajiya",
+                        "city_apollonia_illyria"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 39.3639,
+                            "lng": 20.1846
+                        },
+                        {
+                            "lat": 39.38,
+                            "lng": 20.14
+                        }
+                    ]
+                }
             }
         }
     },
@@ -2933,7 +3085,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_anbulajiya",
+                        "city_apollonia_illyria"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 39.4071,
+                            "lng": 20.1502
+                        },
+                        {
+                            "lat": 39.41,
+                            "lng": 20.15
+                        }
+                    ]
+                }
             }
         }
     },
@@ -3058,7 +3226,47 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "lat": 38.25,
                         "lng": 21.73
                     }
-                ]
+                ],
+                "seaApproach": {
+                    "edge": [
+                        "city_patras",
+                        "city_kefalonia"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 38.2486,
+                            "lng": 21.6957
+                        },
+                        {
+                            "lat": 38.295,
+                            "lng": 21.705
+                        },
+                        {
+                            "lat": 38.295,
+                            "lng": 21.735
+                        },
+                        {
+                            "lat": 38.325,
+                            "lng": 21.765
+                        },
+                        {
+                            "lat": 38.325,
+                            "lng": 21.795
+                        },
+                        {
+                            "lat": 38.355,
+                            "lng": 21.825
+                        },
+                        {
+                            "lat": 38.355,
+                            "lng": 21.855
+                        },
+                        {
+                            "lat": 38.35,
+                            "lng": 21.875
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_yadian",
             "targetLat": 38.35,
@@ -3295,7 +3503,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_kefalonia",
+                        "city_pylos"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 36.9015,
+                            "lng": 21.672
+                        },
+                        {
+                            "lat": 36.915,
+                            "lng": 21.655
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_anbulajiya",
             "targetLat": 36.915,
@@ -3953,7 +4177,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "叙拉古大港与阿西纳罗斯河",
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_syracuse",
+                        "city_yadian"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 37.0793,
+                            "lng": 15.3412
+                        },
+                        {
+                            "lat": 37.043,
+                            "lng": 15.33
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_syracuse",
             "targetLat": 37.043,
@@ -4026,7 +4266,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_yanghe",
+                        "city_teluoyi"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 40.3109,
+                            "lng": 26.5517
+                        },
+                        {
+                            "lat": 40.275,
+                            "lng": 26.535
+                        },
+                        {
+                            "lat": 40.245,
+                            "lng": 26.505
+                        },
+                        {
+                            "lat": 40.245,
+                            "lng": 26.475
+                        },
+                        {
+                            "lat": 40.207,
+                            "lng": 26.433
+                        }
+                    ]
+                }
             }
         }
     },
@@ -4070,7 +4338,27 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "普罗滂提斯海库梓库斯湾",
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_junshitandingbao",
+                        "city_yanghe"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 40.6404,
+                            "lng": 27.4844
+                        },
+                        {
+                            "lat": 40.425,
+                            "lng": 27.555
+                        },
+                        {
+                            "lat": 40.42,
+                            "lng": 27.68
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_yanghe",
             "targetLat": 40.42,
@@ -4183,7 +4471,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "莱斯博斯东南阿吉努萨伊海域",
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_mytilene",
+                        "city_kelazuomeinai"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 38.9833,
+                            "lng": 26.5856
+                        },
+                        {
+                            "lat": 39.03,
+                            "lng": 26.73
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_yadian",
             "targetLat": 39.03,
@@ -4306,7 +4610,27 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "lat": 40.332,
                         "lng": 26.6
                     }
-                ]
+                ],
+                "seaApproach": {
+                    "edge": [
+                        "city_yanghe",
+                        "city_lemnos"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 40.3109,
+                            "lng": 26.5517
+                        },
+                        {
+                            "lat": 40.275,
+                            "lng": 26.535
+                        },
+                        {
+                            "lat": 40.247,
+                            "lng": 26.518
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_yanghe",
             "targetLat": 40.247,
@@ -4808,7 +5132,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_rhodes",
+                        "city_halikanasu"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 36.6595,
+                            "lng": 27.3854
+                        },
+                        {
+                            "lat": 36.65,
+                            "lng": 27.32
+                        }
+                    ]
+                }
             }
         }
     },
@@ -4870,7 +5210,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_knossos",
+                        "city_pylos"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 36.0929,
+                            "lng": 22.9668
+                        },
+                        {
+                            "lat": 36.13,
+                            "lng": 22.96
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_halikanasu",
             "targetLat": 36.13,
@@ -5386,7 +5742,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_melos",
+                        "city_chimarros"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 36.9414,
+                            "lng": 25.3002
+                        },
+                        {
+                            "lat": 37.08,
+                            "lng": 25.31
+                        }
+                    ]
+                }
             }
         }
     },
@@ -5488,7 +5860,31 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_kefalonia",
+                        "city_anbulajiya"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 38.5495,
+                            "lng": 20.4876
+                        },
+                        {
+                            "lat": 38.535,
+                            "lng": 20.595
+                        },
+                        {
+                            "lat": 38.565,
+                            "lng": 20.835
+                        },
+                        {
+                            "lat": 38.66,
+                            "lng": 20.85
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_yadian",
             "targetLat": 38.66,
@@ -5558,7 +5954,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_anbulajiya",
+                        "city_apollonia_illyria"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 39.7103,
+                            "lng": 19.9484
+                        },
+                        {
+                            "lat": 39.71,
+                            "lng": 19.87
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_yadian",
             "targetLat": 39.71,
@@ -8635,7 +9047,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "塞浦路斯东岸萨拉米斯外海",
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_famagusta",
+                        "city_antiejiya"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 35.1467,
+                            "lng": 34.0267
+                        },
+                        {
+                            "lat": 35.165,
+                            "lng": 34.03
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_adana",
             "targetLat": 35.165,
@@ -17857,7 +18285,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_anbulajiya",
+                        "city_brundisium"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 38.9671,
+                            "lng": 20.6446
+                        },
+                        {
+                            "lat": 38.945,
+                            "lng": 20.62
+                        }
+                    ]
+                }
             }
         }
     },
@@ -18535,7 +18979,27 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_bruges",
+                        "city_hamburg"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 53.7264,
+                            "lng": 6.7395
+                        },
+                        {
+                            "lat": 53.625,
+                            "lng": 6.825
+                        },
+                        {
+                            "lat": 53.52,
+                            "lng": 6.85
+                        }
+                    ]
+                }
             }
         }
     },
@@ -43221,7 +43685,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_jindo",
+                        "city_sabi"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 35.9957,
+                            "lng": 126.4137
+                        },
+                        {
+                            "lat": 35.96,
+                            "lng": 126.42
+                        }
+                    ]
+                }
             }
         }
     },
@@ -43722,7 +44202,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "锦江入海口伎伐浦",
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_jindo",
+                        "city_sabi"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 35.9957,
+                            "lng": 126.4137
+                        },
+                        {
+                            "lat": 35.98,
+                            "lng": 126.4
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_sabi",
             "targetLat": 35.98,
@@ -48932,7 +49428,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_ancona",
+                        "city_venice"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 45.3252,
+                            "lng": 12.4683
+                        },
+                        {
+                            "lat": 45.32,
+                            "lng": 12.48
+                        }
+                    ]
+                }
             }
         }
     },
@@ -57248,7 +57760,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_oslo",
+                        "city_talin"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 56.6337,
+                            "lng": 12.1897
+                        },
+                        {
+                            "lat": 56.62,
+                            "lng": 12.62
+                        }
+                    ]
+                }
             },
             "chronicleFrom": "city_boergong",
             "targetLat": 56.62,
@@ -59687,7 +60215,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_shijiudao",
+                        "city_wendeng"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 35.5278,
+                            "lng": 120.5556
+                        },
+                        {
+                            "lat": 35.85,
+                            "lng": 120.32
+                        }
+                    ]
+                }
             }
         }
     },
@@ -63694,7 +64238,27 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_hepu",
+                        "city_panyu"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 21.6679,
+                            "lng": 113.3072
+                        },
+                        {
+                            "lat": 21.855,
+                            "lng": 113.115
+                        },
+                        {
+                            "lat": 21.98,
+                            "lng": 113.1
+                        }
+                    ]
+                }
             }
         }
     },
@@ -64025,7 +64589,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_bruges",
+                        "city_hamburg"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 51.4767,
+                            "lng": 3.2628
+                        },
+                        {
+                            "lat": 51.45,
+                            "lng": 3.2
+                        }
+                    ]
+                }
             }
         }
     },
@@ -71163,7 +71743,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_anbulajiya",
+                        "city_luoma"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 38.9966,
+                            "lng": 20.5869
+                        },
+                        {
+                            "lat": 38.94,
+                            "lng": 20.58
+                        }
+                    ]
+                }
             }
         }
     },
@@ -71408,7 +72004,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_taizhou_zj",
+                        "city_qingyuan_zj"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 29.7251,
+                            "lng": 122.693
+                        },
+                        {
+                            "lat": 29.72,
+                            "lng": 122.25
+                        }
+                    ]
+                }
             }
         }
     },
@@ -71603,7 +72215,35 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_chijianguan",
+                        "city_songshan"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 33.7635,
+                            "lng": 132.5099
+                        },
+                        {
+                            "lat": 34.065,
+                            "lng": 132.465
+                        },
+                        {
+                            "lat": 34.095,
+                            "lng": 132.435
+                        },
+                        {
+                            "lat": 34.215,
+                            "lng": 132.435
+                        },
+                        {
+                            "lat": 34.295,
+                            "lng": 132.36
+                        }
+                    ]
+                }
             }
         }
     },
@@ -72670,7 +73310,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_gimhae",
+                        "city_suncheon_k"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 34.591,
+                            "lng": 128.5566
+                        },
+                        {
+                            "lat": 34.62,
+                            "lng": 128.55
+                        }
+                    ]
+                }
             }
         }
     },
@@ -72989,7 +73645,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_jindo",
+                        "city_sabi"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 34.3667,
+                            "lng": 126.0149
+                        },
+                        {
+                            "lat": 34.35,
+                            "lng": 126.05
+                        }
+                    ]
+                }
             }
         }
     },
@@ -73089,7 +73761,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_suncheon_k",
+                        "city_jindo"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 34.5445,
+                            "lng": 127.8918
+                        },
+                        {
+                            "lat": 34.62,
+                            "lng": 127.95
+                        }
+                    ]
+                }
             }
         }
     },
@@ -77216,7 +77904,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_nhatrang",
+                        "city_yian"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 16.9746,
+                            "lng": 108.087
+                        },
+                        {
+                            "lat": 16.65,
+                            "lng": 107.75
+                        }
+                    ]
+                }
             }
         }
     },
