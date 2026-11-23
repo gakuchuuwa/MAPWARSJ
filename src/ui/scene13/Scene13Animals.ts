@@ -248,6 +248,36 @@ export function stepTacticalAnimals(
         centroids.set(a.species, c);
     }
 
+    // [性能 2026-11-23] 实测每帧 3～5ms：每只动物都对全场 1000+ 士兵逐个算距离。
+    //    受惊判定只看「警觉圈内最近的人」（见下面 ②），圈外的人对结果没有任何影响 ⇒
+    //    把活人按 GRID 像素分桶，每只动物只取警觉圈覆盖的格子；候选按原数组下标升序再跑原循环，
+    //    最近者、并列取先出现者、商队 360px 排斥力求和，全部与逐个扫描逐位相同。
+    const GRID = 256;
+    const grid = new Map<number, number[]>();
+    const cellKey = (gx: number, gy: number) => (gx + 32768) * 65536 + (gy + 32768);
+    for (let i = 0; i < men.length; i++) {
+        const m = men[i];
+        if (m.hp <= 0) continue;
+        const k = cellKey(Math.floor(m.x / GRID), Math.floor(m.y / GRID));
+        let arr = grid.get(k);
+        if (!arr) { arr = []; grid.set(k, arr); }
+        arr.push(i);
+    }
+    const cand: number[] = [];
+    const menNear = (x: number, y: number, r: number): number[] => {
+        cand.length = 0;
+        const gx0 = Math.floor((x - r) / GRID), gx1 = Math.floor((x + r) / GRID);
+        const gy0 = Math.floor((y - r) / GRID), gy1 = Math.floor((y + r) / GRID);
+        for (let gx = gx0; gx <= gx1; gx++) {
+            for (let gy = gy0; gy <= gy1; gy++) {
+                const arr = grid.get(cellKey(gx, gy));
+                if (arr) for (const i of arr) cand.push(i);
+            }
+        }
+        cand.sort((a, b) => a - b);
+        return cand;
+    };
+
     // 鸟群头鸟：同 flockId 的第一只带队（群由生成端一次摆好，头鸟在前）
     const flockLeaders = new Map<number, TacticalAnimal>();
     for (const a of list) {
@@ -311,8 +341,11 @@ export function stepTacticalAnimals(
         let near: WarMan | null = null;
         let nearD = Infinity;
         let repX = 0, repY = 0;
-        for (const m of men) {
-            if (m.hp <= 0) continue;
+        // 只有「没在逃跑且能动」时才用得到 near（见 ②）；查找半径 = 受惊圈与商队 360px 排斥圈取大
+        const needNear = an.fleeTimer <= 0 && !(isTrade && TRADE_BOAT_RE.test(an.species)) && de.acts.includes('walk');
+        const scanR = Math.max(de.los, isTrade ? 360 : 220);
+        for (const i of needNear ? menNear(an.x, an.y, scanR) : []) {
+            const m = men[i];
             const d = Math.hypot(m.x - an.x, m.y - an.y);
             if (d < nearD) { nearD = d; near = m; }
             if (isTrade && d < 360) {

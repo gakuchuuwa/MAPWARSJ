@@ -7968,8 +7968,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -23
         },
         "/assets/INDIA/gen_sadashivrao.png": {
-            "scale": 1,
-            "offsetX": 0,
+            "scale": 1.02,
+            "offsetX": 8,
             "offsetY": -20
         },
         "/assets/WEI/gen_wang_ji.png": {
@@ -9311,11 +9311,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.1,
             "offsetX": 7,
             "offsetY": 18
-        },
-        "/assets/MONGOL/__闲置__MONGOL_05.png": {
-            "scale": 0.95,
-            "offsetX": 9,
-            "offsetY": 21
         },
         "/assets/MONGOL/zhasaketu_zhasakesubadi.png": {
             "scale": 1.24,
@@ -11142,11 +11137,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/CENTRAL/__闲置__yingqin_10.png": {
-            "scale": 1.05,
-            "offsetX": 0,
-            "offsetY": 5
-        },
         "/assets/SASANIAN/yisatisi_yisatisi.png": {
             "scale": 1.04,
             "offsetX": 0,
@@ -11331,11 +11321,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.22,
             "offsetX": 31,
             "offsetY": -6
-        },
-        "/assets/CENTRAL/qin_jiu.png": {
-            "scale": 1.15,
-            "offsetX": 9,
-            "offsetY": -16
         },
         "/assets/JIANGNAN/bfe_cb_dongjin_3.png": {
             "scale": 1.49,
@@ -12356,6 +12341,31 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 10,
             "offsetY": -18
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_78.png": {
+            "scale": 1.15,
+            "offsetX": 9,
+            "offsetY": -16
+        },
+        "/assets/CENTRAL/qin_jiu.png": {
+            "scale": 1.05,
+            "offsetX": 0,
+            "offsetY": 5
+        },
+        "/assets/MONGOL/xiongnu_early_chanyu.png": {
+            "scale": 0.95,
+            "offsetX": 9,
+            "offsetY": 21
+        },
+        "/assets/WEI/zhao_zhangshui_shoujiang.png": {
+            "scale": 1.02,
+            "offsetX": 9,
+            "offsetY": -33
+        },
+        "/assets/WEI/zhao_huzhe.png": {
+            "scale": 1.02,
+            "offsetX": 13,
+            "offsetY": -23
         }
     },
     "folderGuides": {

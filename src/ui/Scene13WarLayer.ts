@@ -1371,6 +1371,7 @@ export class Scene13WarLayer {
 
     /** 满槽释放指定六计：执行 6 大正交战场效果 + 通知 CombatUI 触发立绘脉冲与大字 Cut-in */
     private triggerScene13Skill(f: 0 | 1, six: TacticalSixSet): void {
+        const __castT0 = performance.now();
         const ef: 0 | 1 = f === 0 ? 1 : 0;
         const gid = this.sideGeneralId[f];
 
@@ -1735,12 +1736,27 @@ export class Scene13WarLayer {
                 this.skillCamFollowUnits = [];
             }
         }
+        const __castT1 = performance.now();
         this.spawnSkillVfx(f, six, vfxX, vfxY, viewer !== null, vfxTargets, vfxPoints);
+        const __castT2 = performance.now();
 
         // 玩家献计与武将自动放计分开演出；技能结算仍共用上面的同一套逻辑。
         const sideKey: 'attacker' | 'defender' = f === 0 ? 'attacker' : 'defender';
         (window as any).game?.combatUI?.onScene13SkillCast?.(sideKey, six, skillName, gid ?? undefined, skillId, viewer ?? undefined);
+        // [性能探针 2026-11-23] 主人报「释放六计的时候会卡」：记下放计这一下三部分各花多久，并开一个 3 秒观察窗
+        if (import.meta.env.DEV) {
+            const t3 = performance.now();
+            this.castWatch = {
+                six, until: t3 + 3000, maxGap: 0, maxStep: 0, maxRender: 0, slow50: 0, frames: 0,
+                logicMs: +(__castT1 - __castT0).toFixed(1), vfxMs: +(__castT2 - __castT1).toFixed(1), uiMs: +(t3 - __castT2).toFixed(1),
+                men: this.men.length, vfxTargets: vfxTargets.length,
+            };
+        }
     }
+    /** [性能探针 2026-11-23] 放计后 3 秒观察窗：最长帧间隔 / 最大推演 / 最大绘制 / >50ms 帧数 */
+    private castWatch: { six: string; until: number; maxGap: number; maxStep: number; maxRender: number; slow50: number; frames: number;
+        logicMs: number; vfxMs: number; uiMs: number; men: number; vfxTargets: number } | null = null;
+    private lastTickWall = 0;
 
     // ── [2026-09-05 玩家] 战术模式玩家布置（玩家本体 + 受控编队 + 指令） ──
     /** 本场玩家布置（start 时从 window.game.playerHero 取；玩家不在军中 = null） */
@@ -2774,6 +2790,8 @@ export class Scene13WarLayer {
         this.perfPhase = {};
         this.perfFn = {};
         this.installFnTimers();
+        this.castWatch = null;
+        this.lastTickWall = 0;
         this.diagEvents = [];
         this.diagSent = false;
         this.laneReassignStat = { total: 0, behind: 0, behindNoGate: 0, flipped: 0 };
@@ -10419,6 +10437,21 @@ export class Scene13WarLayer {
             render.call(this);
             const t2 = performance.now();
             const stepMs = t1 - t0, renderMs = t2 - t1;
+            const gapMs = this.lastTickWall ? t0 - this.lastTickWall : 0;
+            this.lastTickWall = t0;
+            const cw = this.castWatch;
+            if (cw) {
+                cw.frames++;
+                cw.maxGap = Math.max(cw.maxGap, gapMs);
+                cw.maxStep = Math.max(cw.maxStep, stepMs);
+                cw.maxRender = Math.max(cw.maxRender, renderMs);
+                if (gapMs > 50) cw.slow50++;
+                if (t2 >= cw.until) {
+                    this.castWatch = null;
+                    const { until: _u, ...rest } = cw;
+                    this.diagPush('skillCast', { ...rest, maxGap: +cw.maxGap.toFixed(1), maxStep: +cw.maxStep.toFixed(1), maxRender: +cw.maxRender.toFixed(1) });
+                }
+            }
             this.perfStep.push(stepMs);
             this.perfRender.push(renderMs);
             this.perfFrames++;
