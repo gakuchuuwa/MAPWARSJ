@@ -32,6 +32,9 @@ import {
 import type { WarBank } from './Scene13Types';
 
 /** 该动作的「整组（8 向）都到齐」判定：倒戈兵的本方染色素材是分批到的，整组齐了才换色，免得一队人花斑 */
+/** 乱入者 / 维序者名牌字体（见 render 开头「画布基础字体」） */
+const REP_TAG_FONT = "bold 13px 'Noto Serif SC','SimSun',serif";
+
 function wholeSpriteSet(arr?: CanvasImageSource[]): arr is CanvasImageSource[] {
     if (!arr || arr.length < 8) return false;
     for (let d = 0; d < 8; d++) if (!arr[d]) return false;
@@ -63,6 +66,8 @@ export function render(this: Scene13WarLayer): void {
     }
     const _tFrameStart = performance.now();
     let _tGL = 0, _tCull = 0, _tSort = 0, _tDrawDecor = 0, _tDrawUnits = 0;
+    // [性能 2026-11-23] 逐个物体的分项计时每帧要调四千来次 performance.now()；只在 perfStatsDetail 打开时才做
+    const perfDetail = this.perfStatsDetail === true;
     // 🔴 [2026-10-08 主人「请给战术模式添加用鼠标滚轴可以使战场画面缩放功能」]
     const zoom = this.tacticalZoom;
     const hasZoom = Math.abs(zoom - 1) > 0.001;
@@ -72,6 +77,10 @@ export function render(this: Scene13WarLayer): void {
     // 世界中心开战时定死（worldCX/CY）；窗口缩放后它和画布中心不再重合，也要做变换
     const hasShift = Math.abs(this.worldCX - cx) > 0.5 || Math.abs(this.worldCY - cy) > 0.5;
     const hasTransform = hasZoom || hasPan || hasShift;
+    // [性能 2026-11-23] 画布基础状态的字体固定为名牌字体：浏览器对「设成与当前相同的字体」直接跳过，
+    //    之后名牌在 save() 里再设同一字体就不用重新匹配中文网页字体（几百个分段子集，实测每次约 1ms）。
+    //    主画布上画字的只有名牌与计策名大字，两处都自己设字体，基础字体不影响任何画面。
+    ctx.font = REP_TAG_FONT;
 
     if (hasTransform) {
         ctx.clearRect(0, 0, cv.width, cv.height);
@@ -173,6 +182,7 @@ export function render(this: Scene13WarLayer): void {
     const nowSecForUnits = _tFrameStart * 0.001;
     syncScene13SkillCastMeta(this.skillVfx, nowSecForUnits);
     let dizhanActiveCount = 0;
+    let unitsCulled = 0;
     for (const m of this.men) {
         // 有冲锋组的兵种（象兵/弓骑）两处用冲锋帧（主人 2026-08-12 拍板「两者都要」）：
         //   ① 移动时**逐轮交替**：一轮移动、一轮冲锋（见 CHARGE_CYCLE）；
@@ -283,9 +293,9 @@ export function render(this: Scene13WarLayer): void {
     // 1) 先画所有地面贴花层（z <= -5：道路 DECAL_PATH_*、贴地花草、农田、弹坑裂隙），确保道路等永远在尸体下方
     let flatEndIdx = 0;
     while (flatEndIdx < vis.length && vis[flatEndIdx].kind === 'environment' && vis[flatEndIdx].z <= -5) {
-        const _td0 = performance.now();
+        const _td0 = perfDetail ? performance.now() : 0;
         this.drawDecorSprite(ctx, vis[flatEndIdx].sprite!, vis[flatEndIdx].y);
-        _tDrawDecor += performance.now() - _td0;
+        if (perfDetail) _tDrawDecor += performance.now() - _td0;
         flatEndIdx++;
     }
 
@@ -345,12 +355,12 @@ export function render(this: Scene13WarLayer): void {
     for (let vi2 = flatEndIdx; vi2 < vis.length; vi2++) {
         const v = vis[vi2];
         if (v.kind === 'environment') {
-            const _td0 = performance.now();
+            const _td0 = perfDetail ? performance.now() : 0;
             this.drawDecorSprite(ctx, v.sprite!, v.y);
-            _tDrawDecor += performance.now() - _td0;
+            if (perfDetail) _tDrawDecor += performance.now() - _td0;
             continue;
         }
-        const _tu0 = performance.now();
+        const _tu0 = perfDetail ? performance.now() : 0;
         const b = this.bank[v.key];
         if (!b) continue;
         // 🔴 [2026-10-24 主人报障「并战计夺兵，施展后背叛的兵不显示」]
@@ -378,6 +388,19 @@ export function render(this: Scene13WarLayer): void {
         if (!dm && b.isDE) continue;
 
         const dizhanRatio = v.dizhan ?? 0;
+        // [性能 2026-11-23] 屏幕外的兵不画：贴图目标矩形整个落在可见区（已含 vMargin 余量）之外 ⇒ 这次 drawImage 本来就不出任何像素，跳过。
+        //    带敌战计残影/尘土的兵（dizhanRatio>0）不剔除，照原样画。镜头只看半个战场时，可省掉一半左右的士兵绘制。
+        if (!this.perfNoCull && !(dizhanRatio > 0.01)) {
+            let cx0: number, cy0: number, cw: number, ch: number;
+            if (dm) {
+                const cs = UNIT_PX * (wt?.sz ?? 1) / 64;
+                cx0 = v.x - dm.hx * cs; cy0 = v.y - dm.hy * cs; cw = dm.fw * cs; ch = dm.fh * cs;
+            } else {
+                const px = UNIT_PX * (wt?.sz ?? 1) * (b.fh / 64);
+                cx0 = v.x - px / 2; cy0 = v.y - px * 0.9; cw = px; ch = px;
+            }
+            if (cx0 > vMaxX || cx0 + cw < vMinX || cy0 > vMaxY || cy0 + ch < vMinY) { unitsCulled++; continue; }
+        }
         let dizhanFwdX = 0;
         let dizhanFwdY = 0;
         let dizhanSideX = 0;
@@ -454,7 +477,7 @@ export function render(this: Scene13WarLayer): void {
                 drawDizhanUnitContinuousDust(ctx, v.x, v.y, dizhanFwdX, dizhanFwdY, v.zid, nowSecForUnits, dizhanRatio * v.a, 'over', denseDizhan);
             }
         }
-        _tDrawUnits += performance.now() - _tu0;
+        if (perfDetail) _tDrawUnits += performance.now() - _tu0;
     }
 
     // ── 旗面：画在所有人之上（旗杆已在士兵层之下画过）──
@@ -480,15 +503,13 @@ export function render(this: Scene13WarLayer): void {
     }
 
     // ── [2026-09-05 → 2026-11-07 乱入者 VS 维序者] 双方代表头顶名牌 + 血条 ──
+    // [性能 2026-11-23] 设置中文网页字体（几百个 unicode-range 分段子集）每次约 0.45ms：两个名牌共用一次 save / 字体设置，
+    //    每个名牌画的时候画布状态与原来逐项相同，画面逐像素一致
     const drawRepTag = (rep: typeof this.heroMan, label: string, textColor: string, barColor: string) => {
         if (!rep || rep.hp <= 0) return;
         const maxHp = this.statsFor(rep.key, rep.f).hp || 1;
         const sx = rep.x;
         const sy = rep.y - this.elevationLiftAt(rep.x, rep.y) - UNIT_PX * 1.25;
-        ctx.save();
-        ctx.font = "bold 13px 'Noto Serif SC','SimSun',serif";
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
         ctx.lineWidth = 3;
         ctx.strokeStyle = 'rgba(0,0,0,0.8)';
         ctx.strokeText(label, sx, sy);
@@ -499,12 +520,18 @@ export function render(this: Scene13WarLayer): void {
         ctx.fillRect(sx - bw / 2, sy + 2, bw, bh);
         ctx.fillStyle = barColor;
         ctx.fillRect(sx - bw / 2, sy + 2, bw * Math.max(0, Math.min(1, rep.hp / maxHp)), bh);
-        ctx.restore();
     };
-    if (this.playerSetup) {
-        drawRepTag(this.heroMan, this.playerSetup.heroName || '乱入者', '#ffd27a', '#e04a3a');
+    const heroTag = !!this.playerSetup && !!this.heroMan && this.heroMan.hp > 0;
+    const keeperTag = !!this.keeperMan && this.keeperMan.hp > 0;
+    if (heroTag || keeperTag) {
+        ctx.save();
+        ctx.font = REP_TAG_FONT;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        if (heroTag) drawRepTag(this.heroMan, this.playerSetup!.heroName || '乱入者', '#ffd27a', '#e04a3a');
+        if (keeperTag) drawRepTag(this.keeperMan, '维序者', '#7ae0ff', '#3a9ee0');
+        ctx.restore();
     }
-    drawRepTag(this.keeperMan, '维序者', '#7ae0ff', '#3a9ee0');
 
     // 箭矢与火器弹丸画在人上面。🔴 2026-08-22 对齐 DE 本体：火药兵种（火枪手/苏丹亲兵/征服者/风琴炮）增加 DE 原版白烟弹线 (Unit 1648 Trail Smoke) 与枪口硝烟
     if (this.arrows.length) {
@@ -750,6 +777,7 @@ export function render(this: Scene13WarLayer): void {
     this.perfStats.tSort = +_tSort.toFixed(2);
     this.perfStats.tDrawDecor = +_tDrawDecor.toFixed(2);
     this.perfStats.tDrawUnits = +_tDrawUnits.toFixed(2);
+    this.perfStats.unitsCulled = unitsCulled;
     this.perfStats.tTotal = +(performance.now() - _tFrameStart).toFixed(2);
 }
 

@@ -290,6 +290,110 @@ export interface WarMan {
     /** 胡斯战车 5 发次级弹各自的 DE 75% 命中判定。 */
     hussiteSecondaryHits?: boolean[];
 }
+/**
+ * [性能 2026-11-23] 士兵对象统一结构：按 WarMan 的字段顺序一次列全（可选字段为 undefined）。
+ * 实测场上两千多个兵原有 50 种字段结构（5 处创建点字段顺序不同，可选字段又在不同时机加上），
+ * 浏览器引擎读字段时只能走通用慢路径；统一后全体同一结构，读写都走快路径。只影响速度，不改任何值。
+ * 🔴 新增 WarMan 字段时这里会编译报错提醒（Record<keyof WarMan, true> 必须列全），照样补上即可。
+ * 🔴 不得含 sprite 字段：全文件用 `'sprite' in x` 区分建筑与兵。
+ */
+export function shapeMan(s: WarMan): WarMan {
+    return {
+        f: s.f,
+        key: s.key,
+        lane: s.lane,
+        hero: s.hero,
+        zid: s.zid,
+        x: s.x,
+        y: s.y,
+        tx: s.tx,
+        ty: s.ty,
+        hp: s.hp,
+        dir: s.dir,
+        ph: s.ph,
+        st: s.st,
+        foe: s.foe,
+        reservedFoe: s.reservedFoe,
+        aimFoe: s.aimFoe,
+        rangeWait: s.rangeWait,
+        hurtBy: s.hurtBy,
+        hurtAt: s.hurtAt,
+        next: s.next,
+        fightT: s.fightT,
+        aimT: s.aimT,
+        noFoeSec: s.noFoeSec,
+        fadeT: s.fadeT,
+        fadeMax: s.fadeMax,
+        atkFlip: s.atkFlip,
+        sepX: s.sepX,
+        sepY: s.sepY,
+        sepR: s.sepR,
+        sepLarge: s.sepLarge,
+        avoidT: s.avoidT,
+        dirCd: s.dirCd,
+        pendingDir: s.pendingDir,
+        pendingDirT: s.pendingDirT,
+        idlePose: s.idlePose,
+        sortY: s.sortY,
+        panicAng: s.panicAng,
+        panicTurnT: s.panicTurnT,
+        playerPanicTimer: s.playerPanicTimer,
+        casterPanic: s.casterPanic,
+        casterConvertF: s.casterConvertF,
+        skillMaxHp: s.skillMaxHp,
+        skillHealPerSec: s.skillHealPerSec,
+        defectInvulnTimer: s.defectInvulnTimer,
+        lastObsSprite: s.lastObsSprite,
+        lastObsAt: s.lastObsAt,
+        y0: s.y0,
+        guardPost: s.guardPost,
+        outside1: s.outside1,
+        exitGate: s.exitGate,
+        exitViaGap: s.exitViaGap,
+        prevX: s.prevX,
+        prevY: s.prevY,
+        stepMax: s.stepMax,
+        walked: s.walked,
+        mvX: s.mvX,
+        mvY: s.mvY,
+        anchorX: s.anchorX,
+        anchorY: s.anchorY,
+        netT: s.netT,
+        stuckT: s.stuckT,
+        jx: s.jx,
+        jy: s.jy,
+        shot: s.shot,
+        slashed: s.slashed,
+        chargeCd: s.chargeCd,
+        flag: s.flag,
+        fo: s.fo,
+        march: s.march,
+        kiteDist: s.kiteDist,
+        kiteLeg: s.kiteLeg,
+        kiteGaveUp: s.kiteGaveUp,
+        kiting: s.kiting,
+        siegeW: s.siegeW,
+        blockedBy: s.blockedBy,
+        blockedAt: s.blockedAt,
+        port: s.port,
+        dep: s.dep,
+        slotY: s.slotY,
+        pop: s.pop,
+        claims: s.claims,
+        claimsNext: s.claimsNext,
+        atkers: s.atkers,
+        atkNext: s.atkNext,
+        lock: s.lock,
+        atkSt: s.atkSt,
+        accHit: s.accHit,
+        hussiteSecondaryHits: s.hussiteSecondaryHits,
+    };
+}
+/** 编译期校验：上面的字段必须与 WarMan 完全一致（多了少了都报错） */
+const _SHAPE_MAN_FIELDS: Record<keyof WarMan, true> = {
+    f: true, key: true, lane: true, hero: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, avoidT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, fo: true, march: true, kiteDist: true, kiteLeg: true, kiteGaveUp: true, kiting: true, siegeW: true, blockedBy: true, blockedAt: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true
+};
+void _SHAPE_MAN_FIELDS;
 
 /** 箭矢：远程每出一次手射一支（纯画面，伤害仍按秒结算，不改平衡） */
 export interface WarArrow {

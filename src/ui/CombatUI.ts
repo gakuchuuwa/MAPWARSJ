@@ -7349,7 +7349,25 @@ export class CombatUI {
         return factionId;
     }
 
+    /**
+     * [性能 2026-11-23] 战斗面板每帧都要重算两边的军团名（实测每帧约 0.6ms，大头是按武将查军团）。
+     * 结果只取决于这一方单位的势力 / 武将 / 单位类型 / 所属据点 ⇒ 以这些为键缓存 1 秒（中途换将换势力最多晚 1 秒反映）。
+     */
+    private legionNameCache = new Map<string, { at: number; v: string }>();
     private resolveUnitLegionName(unit: IBattleUnit, side: 'attacker' | 'defender'): string {
+        const ent = unit.getEntity?.() as { id?: string; buildingStyle?: string; factionId?: string | null; getFactionId?: () => string | null } | undefined;
+        const factionId = unit.factionId ?? ent?.factionId ?? ent?.getFactionId?.() ?? null;
+        const ck = side + '|' + unit.unitType + '|' + factionId + '|' + (unit.generalId ?? '') + '|' + (ent?.id ?? unit.id ?? '') + '|' + (ent?.buildingStyle ?? '');
+        const now = performance.now();
+        const hit = this.legionNameCache.get(ck);
+        if (hit && now - hit.at < 1000) return hit.v;
+        const v = this.resolveUnitLegionNameRaw(unit, side);
+        if (this.legionNameCache.size > 256) this.legionNameCache.clear();
+        this.legionNameCache.set(ck, { at: now, v });
+        return v;
+    }
+
+    private resolveUnitLegionNameRaw(unit: IBattleUnit, side: 'attacker' | 'defender'): string {
 
         /* 🔴 [2026-09-18 主人定「必须一套数据」] 势力优先，且势力要从**实体本身**取：
            改前只看 `unit.factionId`，包装对象没带 factionId 时就一路退到「文化区默认军团名」

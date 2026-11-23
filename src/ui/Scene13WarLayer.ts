@@ -64,6 +64,7 @@ import { TACTICAL_SKILL_ENTRIES_V1, getTacticalSkillEntry, EFFECT_TO_SIX_SET, th
 import {
     PASS_VALLEY_DIRS_8,
     type PassValleyDir,
+    shapeMan,
     type WarBuilding, type ArrowTower, type CityBuildingEntry, type WarSpawn, type WarMan, type WarArrow,
     type ProjAsset, type WarFallenFlag, type SceneCloud, type NatureMeta, type NatureAsset, type DecorSprite,
     type AnimalAction, type TacticalAnimal, type WarSlash, type WarSpark, type WarFx, type FxDir, type FxAsset,
@@ -1343,7 +1344,7 @@ export class Scene13WarLayer {
                 ensuredKeys.add(manKey);
                 this.ensureType(manKey, f);
             }
-            const man: WarMan = {
+            const man: WarMan = shapeMan({
                 f: s.f, key: manKey, jx, jy,
                 zid: this.manSeq++,
                 x: spawnX, y: spawnY, tx: spawnX, ty: spawnY,
@@ -1363,7 +1364,7 @@ export class Scene13WarLayer {
                 // 守方伏兵出在攻方营地，按野战兵走，不站岗
                 guardPost: (!ambushOn && s.f === 1 && this.battleType === 'siege' && !!this.deCity && !this.isDefenderGateDestroyed()) ? { x: spawnX, y: spawnY } : undefined,
                 claims: 0, claimsNext: 0, atkers: 0, atkNext: 0, fadeT: FADE_IN, fadeMax: FADE_IN,
-            };
+            });
             this.men.push(man);
             vfxTargets?.push(man);
         }
@@ -2108,7 +2109,7 @@ export class Scene13WarLayer {
             const jx = (Math.random() - 0.5) * 2 * AIM_JITTER;
             const jy = (Math.random() - 0.5) * 2 * AIM_JITTER;
             const fadeDur = DEPLOY_FADE;
-            const hero: WarMan = {
+            const hero: WarMan = shapeMan({
                 f, key: setup.heroKey, jx, jy, lane: heroPort.lane, hero: true,
                 zid: this.manSeq++,
                 x: hx, y: hy, tx: hx, ty: hy,
@@ -2121,7 +2122,7 @@ export class Scene13WarLayer {
                 march: inMarch && heroPort.lane >= 0, port: inMarch && heroPort.lane >= 0 ? heroPort : null,
                 dep: heroDep, slotY: heroSlotY, pop: 0,
                 claims: 0, claimsNext: 0, atkers: 0, atkNext: 0, fadeT: fadeDur, fadeMax: fadeDur,
-            };
+            });
             this.heroMan = hero;
             this.men.push(hero);
             this.rebuildPlayerCtlLanes(setup);
@@ -2563,10 +2564,15 @@ export class Scene13WarLayer {
     /** 🔴 [2026-10-08 主人「战术模式放大后，可以拖拽镜头视角」] 放大后的镜头平移（屏幕像素，相对屏幕中心；缩放为 1 时恒为 0） */
     tacticalPanX = 0;
     tacticalPanY = 0;
+    /** 绘制分项计时（tDrawUnits / tDrawDecor）要逐个物体计时，开销不小；调试时在控制台设为 true 再看 perfStats */
+    public perfStatsDetail = false;
+    /** 调试用：true = 关闭屏幕外士兵剔除（用来逐像素核对剔除前后画面一致） */
+    public perfNoCull = false;
     public perfStats = {
         decorTotal: 0,
         decorDrawn: 0,
         decorCulled: 0,
+        unitsCulled: 0,
         tGL: 0,
         tCull: 0,
         tSort: 0,
@@ -3662,7 +3668,7 @@ export class Scene13WarLayer {
                 : this.fieldBound(this.spawnBases[0].x, this.spawnBases[0].y);
             const tgt = this.deCity ? this.deCityCenter : this.spawnBases[1];
             const tgtX = tgt.x, tgtY = tgt.y;
-            this.men.push({
+            this.men.push(shapeMan({
                 f: 0, key, jx: 0, jy: 0,
                 zid: this.manSeq++,
                 x, y,
@@ -3676,7 +3682,7 @@ export class Scene13WarLayer {
                 march: false, port: null, dep: 0, slotY: 0, pop: popCostOf(key),
                 siegeW: true, lane: -1,
                 claims: 0, claimsNext: 0, atkers: 0, atkNext: 0, fadeT: fadeDur, fadeMax: fadeDur,
-            });
+            }));
         }
     }
 
@@ -5613,7 +5619,7 @@ export class Scene13WarLayer {
                 }
                 // 🔴 [2026-10-11 主人令] 陆战口径：水/树林/建筑一律可通行 ⇒ 士兵落位不再避水（原三步避水已删）
                 const manKey = isHeroSlot ? this.playerSetup!.heroKey : s.key;
-                const spawnedMan: WarMan = {
+                const spawnedMan: WarMan = shapeMan({
                     f: s.f, key: manKey, jx, jy,
                      ...(isRep ? { hero: true } : {}),
                     zid: this.manSeq++,
@@ -5634,7 +5640,7 @@ export class Scene13WarLayer {
                         ? { x: spawnX, y: spawnY }
                         : undefined,
                     claims: 0, claimsNext: 0, atkers: 0, atkNext: 0, fadeT: fadeDur, fadeMax: fadeDur,
-                };
+                });
                 this.men.push(spawnedMan);
                 if (isHeroSlot) {
                     this.heroMan = spawnedMan;
