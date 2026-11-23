@@ -1682,11 +1682,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/NORTHEAST/wuli_d_celeng.png": {
-            "scale": 0.94,
-            "offsetX": 0,
-            "offsetY": -7
-        },
         "/assets/XIANBEI/wuzhumuqin_duoerji.png": {
             "scale": 0.89,
             "offsetX": 0,
@@ -8052,11 +8047,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_47.png": {
-            "scale": 1.07,
-            "offsetX": 0,
-            "offsetY": 1
-        },
         "/assets/NORTHEAST/aisin_d_huangtaiji.png": {
             "scale": 0.92,
             "offsetX": 0,
@@ -12366,6 +12356,51 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.02,
             "offsetX": 13,
             "offsetY": -23
+        },
+        "/assets/CENTRAL/qin_teng.png": {
+            "scale": 1.29,
+            "offsetX": 3,
+            "offsetY": 3
+        },
+        "/assets/CENTRAL/han_wangan.png": {
+            "scale": 1.15,
+            "offsetX": 24,
+            "offsetY": -6
+        },
+        "/assets/WEI/zhao_zhaocong.png": {
+            "scale": 1.26,
+            "offsetX": 13,
+            "offsetY": -31
+        },
+        "/assets/WEI/yan_taizidan.png": {
+            "scale": 1,
+            "offsetX": 16,
+            "offsetY": -23
+        },
+        "/assets/CENTRAL/qin_wangben.png": {
+            "scale": 1.31,
+            "offsetX": 17,
+            "offsetY": 0
+        },
+        "/assets/WEI/wei_wangjia.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": -11
+        },
+        "/assets/CENTRAL/gen_li_xin.png": {
+            "scale": 1.11,
+            "offsetX": 18,
+            "offsetY": 2
+        },
+        "/assets/NORTHEAST/__闲置__NORTHEAST_56.png": {
+            "scale": 0.94,
+            "offsetX": 0,
+            "offsetY": -7
+        },
+        "/assets/NORTHEAST/wuli_d_celeng.png": {
+            "scale": 1.07,
+            "offsetX": 0,
+            "offsetY": 1
         }
     },
     "folderGuides": {

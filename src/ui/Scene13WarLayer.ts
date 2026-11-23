@@ -1751,12 +1751,15 @@ export class Scene13WarLayer {
                 logicMs: +(__castT1 - __castT0).toFixed(1), vfxMs: +(__castT2 - __castT1).toFixed(1), uiMs: +(t3 - __castT2).toFixed(1),
                 men: this.men.length, vfxTargets: vfxTargets.length,
             };
+            this.castWatchBase = { ph: { ...this.perfPhase }, fn: Object.fromEntries(Object.entries(this.perfFn).map(([k, v]) => [k, v[0]])) };
         }
     }
     /** [性能探针 2026-11-23] 放计后 3 秒观察窗：最长帧间隔 / 最大推演 / 最大绘制 / >50ms 帧数 */
     private castWatch: { six: string; until: number; maxGap: number; maxStep: number; maxRender: number; slow50: number; frames: number;
         logicMs: number; vfxMs: number; uiMs: number; men: number; vfxTargets: number } | null = null;
     private lastTickWall = 0;
+    /** 开窗那一刻各阶段/函数的累计值，关窗时相减 = 窗口内花在哪 */
+    private castWatchBase: { ph: Record<string, number>; fn: Record<string, number> } | null = null;
 
     // ── [2026-09-05 玩家] 战术模式玩家布置（玩家本体 + 受控编队 + 指令） ──
     /** 本场玩家布置（start 时从 window.game.playerHero 取；玩家不在军中 = null） */
@@ -7765,7 +7768,9 @@ export class Scene13WarLayer {
     insideRing(x: number, y: number): boolean {
         const r = this.ringBox;
         if (!r) return false;
-        const [a, b] = this.tileAB(x, y);
+        // [性能 2026-11-23] 与 tileAB 同一算式，只是不新建数组：攻城战索敌里每个候选敌兵都要判一次，一帧几万次
+        const dx = x - this.worldCX, dy = y - this.worldCY;
+        const a = dx / TAC_TILE_W + dy / TAC_TILE_H, b = dy / TAC_TILE_H - dx / TAC_TILE_W;
         return a > r.a0 + 1 && a < r.a1 - 1 && b > r.b0 + 1 && b < r.b1 - 1;
     }
 
@@ -8229,6 +8234,62 @@ export class Scene13WarLayer {
      * 把单位推出 DE 地图对象的占地矩形。碰撞尺寸来自 DAT 的地图格口径，
      * 在 2:1 投影中先还原为地图坐标，沿较浅穿透轴推出，因而会沿树/岩石边缘滑行。
      */
+    /**
+     * [性能 2026-11-23] 障碍物空间索引。实测攻城战「边界收口」每帧 4～8ms：每个兵对全场所有障碍物逐个算，最多四遍。
+     * 一个障碍物只有在 |mapX| < limitX+0.15 且 |mapY| < limitY+0.15 时才会对这个兵产生任何作用（含标记接触），
+     * 换成像素就是 |dx| < L×TILE_W 且 |dy| < L×TILE_H（L = 占地半径 + 兵身半径 + 0.15）。圈外的一律无作用 ⇒
+     * 按格子分桶只取圈内候选，并按原数组下标升序交回，「最深穿透、并列取先出现者」的选法与逐个扫描完全相同。
+     * 占地特别大的（或数值异常的）不进格子，每次都查。
+     */
+    private obsGrid = new Map<number, number[]>();
+    private obsLarge: number[] = [];
+    private obsMaxExt = 0.58;
+    private obsSrc: typeof this.decorSprites = [];
+    private obsCandIdx: number[] = [];
+    private obsCand: typeof this.decorSprites = [];
+    private static readonly OBS_CELL = 192;
+    private static readonly OBS_LARGE_EXT = 2.5;
+    private buildObstructionIndex(list: typeof this.decorSprites): void {
+        this.obsGrid.clear();
+        this.obsLarge.length = 0;
+        this.obsMaxExt = 0.58;
+        this.obsSrc = list;
+        const C = Scene13WarLayer.OBS_CELL;
+        for (let i = 0; i < list.length; i++) {
+            const o = list[i];
+            // 城墙件按 0.58 算、其余按自身占地；这里取三者最大，谁是墙都不会算小
+            const ext = Math.max(0.58, o.obstruction!.x, o.obstruction!.y);
+            if (!(ext <= Scene13WarLayer.OBS_LARGE_EXT) || !Number.isFinite(o.x) || !Number.isFinite(o.y)) { this.obsLarge.push(i); continue; }
+            if (ext > this.obsMaxExt) this.obsMaxExt = ext;
+            const k = (Math.floor(o.x / C) + 32768) * 65536 + (Math.floor(o.y / C) + 32768);
+            const arr = this.obsGrid.get(k);
+            if (arr) arr.push(i); else this.obsGrid.set(k, [i]);
+        }
+    }
+    private obstructionsNear(px: number, py: number, unitTileRadius: number, list: typeof this.decorSprites): typeof this.decorSprites {
+        if (list !== this.obsSrc) return list;   // 没建索引（或换了表）就照旧全查
+        const C = Scene13WarLayer.OBS_CELL;
+        const L = this.obsMaxExt + unitTileRadius + 0.15;
+        const hx = L * TAC_TILE_W + 1, hy = L * TAC_TILE_H + 1;
+        const idx = this.obsCandIdx;
+        idx.length = 0;
+        const gx0 = Math.floor((px - hx) / C), gx1 = Math.floor((px + hx) / C);
+        const gy0 = Math.floor((py - hy) / C), gy1 = Math.floor((py + hy) / C);
+        if (!(gx1 - gx0 < 64 && gy1 - gy0 < 64)) return list;   // 坐标异常（NaN/无穷）时不冒险
+        for (let gx = gx0; gx <= gx1; gx++) {
+            for (let gy = gy0; gy <= gy1; gy++) {
+                const arr = this.obsGrid.get((gx + 32768) * 65536 + (gy + 32768));
+                if (arr) for (let i = 0; i < arr.length; i++) idx.push(arr[i]);
+            }
+        }
+        for (let i = 0; i < this.obsLarge.length; i++) idx.push(this.obsLarge[i]);
+        idx.sort((a, b) => a - b);
+        const out = this.obsCand;
+        out.length = idx.length;
+        for (let i = 0; i < idx.length; i++) out[i] = list[idx[i]];
+        return out;
+    }
+
     private resolveWorldObstructions(m: WarMan, activeObstructions: typeof this.decorSprites): void {
         let px = m.x, py = m.y;
         const unitTileRadius = this.radiusOf(m.key) / 40;
@@ -8243,7 +8304,7 @@ export class Scene13WarLayer {
             let bestObj: (typeof activeObstructions)[number] | null = null;
             let bestDepth = 0;
             let bestMapX = 0, bestMapY = 0, bestLimitX = 0, bestLimitY = 0;
-            for (const object of activeObstructions) {
+            for (const object of this.obstructionsNear(px, py, unitTileRadius, activeObstructions)) {
                 if (!isPanicked && m.f === 1 && this.gateSpriteSet?.has(object)) continue;   // 🔴 [2026-10-12] 守方从自己城门进出（混乱中不可穿墙/门）
                 if (!isPanicked && WALL_PASS_TYPES.has(m.key) && (this.wallBySprite?.has(object) || this.gateSpriteSet?.has(object))) continue;   // 🔴 [2026-10-13 主人令] 穿墙特种兵可以穿墙（混乱中不穿墙）
                 const obstruction = object.obstruction!;
@@ -9681,6 +9742,7 @@ export class Scene13WarLayer {
         // 🔴 [2026-10-11 主人「你删除旧的13战术模式的战场界限了吗」] **这里才是真正每帧生效的旧 13 界限**：
         //    原为按**屏幕宽高**夹取（fieldW/fieldH ± 半身），注释却写着「见 fieldBound」——名不副实。
         //    现在统一走 `fieldBound`（= 120×120 格地图矩形 ±TAC_MAP_HALF_W / ±TAC_MAP_HALF_H）。
+        if (activeObstructions.length > 0) this.buildObstructionIndex(activeObstructions);
         for (const m of this.men) {
             [m.x, m.y] = this.fieldBound(m.x, m.y);
             if (activeObstructions.length > 0) {
@@ -10449,7 +10511,11 @@ export class Scene13WarLayer {
                 if (t2 >= cw.until) {
                     this.castWatch = null;
                     const { until: _u, ...rest } = cw;
-                    this.diagPush('skillCast', { ...rest, maxGap: +cw.maxGap.toFixed(1), maxStep: +cw.maxStep.toFixed(1), maxRender: +cw.maxRender.toFixed(1) });
+                    const base = this.castWatchBase;
+                    const per = (now: number, was: number | undefined) => +((now - (was ?? 0)) / Math.max(1, cw.frames)).toFixed(2);
+                    const ph = base ? Object.fromEntries(Object.entries(this.perfPhase).map(([k, v]) => [k, per(v, base.ph[k])])) : {};
+                    const fn = base ? Object.fromEntries(Object.entries(this.perfFn).map(([k, v]) => [k, per(v[0], base.fn[k])]).filter(([, v]) => (v as number) >= 0.3)) : {};
+                    this.diagPush('skillCast', { ...rest, maxGap: +cw.maxGap.toFixed(1), maxStep: +cw.maxStep.toFixed(1), maxRender: +cw.maxRender.toFixed(1), menEnd: this.men.length, ph, fn });
                 }
             }
             this.perfStep.push(stepMs);
