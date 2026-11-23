@@ -12306,6 +12306,11 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.01,
             "offsetX": 9,
             "offsetY": -41
+        },
+        "/assets/WEI/zhao_taiyuan_shoujiang.png": {
+            "scale": 0.96,
+            "offsetX": 19,
+            "offsetY": -21
         }
     },
     "folderGuides": {

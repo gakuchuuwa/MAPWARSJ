@@ -2771,6 +2771,7 @@ export class Scene13WarLayer {
         this.perfStep = [];
         this.perfRender = [];
         this.perfFrames = 0;
+        this.perfPhase = {};
         this.diagEvents = [];
         this.diagSent = false;
         this.laneReassignStat = { total: 0, behind: 0, behindNoGate: 0, flipped: 0 };
@@ -3785,6 +3786,18 @@ export class Scene13WarLayer {
     /** [2026-08-25] 水面渲染单独计时 + 水面 patch 数：验证「有水的局才卡」这条假设 */
     private perfRender: number[] = [];
     private perfFrames = 0;
+    /**
+     * [性能探针 2026-11-23] step 内部分阶段累计耗时（ms）。143 局实测 step 中位 11.9ms、是 render 的 1.7 倍，
+     * 但只有一个总数，看不出是哪一段慢。落盘时除以帧数 = 每帧平均；开销 ≈ 十次 performance.now()/帧。
+     */
+    private perfPhase: Record<string, number> = {};
+    private perfPhaseT = 0;
+    private phaseMark(name: string): void {
+        if (!import.meta.env.DEV) return;
+        const now = performance.now();
+        this.perfPhase[name] = (this.perfPhase[name] ?? 0) + (now - this.perfPhaseT);
+        this.perfPhaseT = now;
+    }
     /** [诊断 2026-08-29] 尖峰帧快照：step/render 超阈值的帧记下战场状态，定位「无水也卡」来源 */
     private spikeLog: Array<Record<string, number>> = [];
     private lastCollapseAt = 0;
@@ -3847,6 +3860,10 @@ export class Scene13WarLayer {
                 step: this.perfStat(this.perfStep),
                 tint: this.perfStat(this.perfTint),
                 render: this.perfStat(this.perfRender),
+                // [2026-11-23] step 各阶段每帧平均 ms：前置 / 行军 / 重建网格 / 队级目标 / 登记锁定 / 分队锚点 /
+                // 逐兵循环 / 计数结转 / 推挤 / 收口 / 收尾。哪项大就查哪段。
+                stepPhases: Object.fromEntries(Object.entries(this.perfPhase)
+                    .map(([k, v]) => [k, +(v / Math.max(1, this.perfFrames)).toFixed(2)])),
             },
             // [诊断 2026-08-29] 尖峰帧快照（>20ms 帧的战场状态），定位「无水也卡」来源
             spikes: this.spikeLog,
@@ -8435,17 +8452,22 @@ export class Scene13WarLayer {
         const cx = [0, 0], cy = [0, 0], cn = [0, 0];
         for (const m of this.men) { cx[m.f] += m.x; cy[m.f] += m.y; cn[m.f]++; }
         this.enemyCen = [0, 1].map(f => cn[f] ? { x: cx[f] / cn[f], y: cy[f] / cn[f] } : null);
+        this.phaseMark('pre');
         this.marchTick(dt, deploying);
+        this.phaseMark('march');
 
         this.rebuild();
-        this.refreshOutsideWave1();   // 🔴 [2026-10-20] 攻城战第一段（城外守军在）照野战拴绳，见 leashAxis
+        this.phaseMark('rebuild');
+        this.refreshOutsideWave1();// 🔴 [2026-10-20] 攻城战第一段（城外守军在）照野战拴绳，见 leashAxis
         if (!deploying) {
             this.syncHeroToLiveSquad();
             this.refreshRemnantLanes();
             this.updateLaneTargets();
         }
+        this.phaseMark('laneTargets');
         // 先登记全体有效锁定，新索敌者才能看见排在自己后面的同伴已占用的名额。
         this.reserveExistingTargets(deploying);
+        this.phaseMark('reserve');
 
         // 🔴【分队机制：战斗时分散，移动时回归队形】每帧选出存活分队的**锚点**（＝队员归队时的队形原点）。
         //    🔴 [2026-10-03 主人令「换成中心兵」] 锚点＝**本队出生槽位最靠阵列中心的那位存活兵**
@@ -8525,6 +8547,7 @@ export class Scene13WarLayer {
             return this.fieldBound(m.x + u.x * MARCH_R, m.y + u.y * MARCH_R);
         };
 
+        this.phaseMark('laneSetup');
         for (const m of this.men) {
             this.releaseReservedTarget(m);
             if (m.hp <= 0) continue;
@@ -9575,6 +9598,7 @@ export class Scene13WarLayer {
             }
         }
 
+        this.phaseMark('menLoop');
         // [诊断 2026-10-25] 每秒给「往后走」记一次账（只统计、不改行为，见 sampleBackwardIntent）
         if (this.battleSec - this.backStatAt >= 1) {
             this.backStatAt = this.battleSec;
@@ -9593,7 +9617,9 @@ export class Scene13WarLayer {
         for (const b of this.wallGates) { b.claims = b.claimsNext; }
         for (const b of this.defBuildings) { b.claims = b.claimsNext; }
 
+        this.phaseMark('claims');
         this.separate(dt, laneLeaders);
+        this.phaseMark('separate');
         // 边界收口：追目标/风筝/推挤都可能把兵推出屏幕，统一 clamp 回场内（见 fieldBound）
         const activeObstructions: typeof this.decorSprites = [];
         for (const object of this.decorSprites) {
@@ -9703,6 +9729,7 @@ export class Scene13WarLayer {
         //    （原逻辑等于把水体当成不可通行区域，与新令冲突）
         for (const ff of this.fallenFlags) ff.t += dt;
         this.fallenFlags = this.fallenFlags.filter(ff => ff.t < FLAG_FALL);
+        this.phaseMark('bounds');
         this.stepEffects(dt);
         // 🔴 [2026-08-29] 倒塌动画推进：collapse.t 累加，播完切 rubble 残骸常驻、清掉 collapse 状态
         for (const s of this.collapsibleSprites()) {
@@ -10353,8 +10380,10 @@ export class Scene13WarLayer {
         // [性能探针 2026-08-18] step/render 分开计时，落盘时随诊断一起发（DEV 才采）
         if (import.meta.env.DEV) {
             const t0 = performance.now();
+            this.perfPhaseT = t0;
             this.step(dt);
             const t1 = performance.now();
+            this.phaseMark('tail');
             render.call(this);
             const t2 = performance.now();
             const stepMs = t1 - t0, renderMs = t2 - t1;
