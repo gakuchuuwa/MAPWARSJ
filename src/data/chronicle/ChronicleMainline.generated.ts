@@ -57926,15 +57926,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleId": "chron:evt_1631",
             "battleName": "陈家谷之战",
             "battleYear": 986,
-            "battleType": "siege",
+            "battleType": "field",
             "role": "attacker",
             "targetName": "山西朔州南狼牙村陈家谷口",
-            "targetCityId": "city_ningwuguan",
-            "chronicleCity": {
-                "cityId": "city_ningwuguan",
-                "before": "song",
-                "after": "liao_d"
-            },
             "routeVia": [
                 {
                     "name": "宁武关",

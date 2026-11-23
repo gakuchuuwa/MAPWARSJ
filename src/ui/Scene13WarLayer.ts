@@ -1751,7 +1751,11 @@ export class Scene13WarLayer {
                 logicMs: +(__castT1 - __castT0).toFixed(1), vfxMs: +(__castT2 - __castT1).toFixed(1), uiMs: +(t3 - __castT2).toFixed(1),
                 men: this.men.length, vfxTargets: vfxTargets.length,
             };
-            this.castWatchBase = { ph: { ...this.perfPhase }, fn: Object.fromEntries(Object.entries(this.perfFn).map(([k, v]) => [k, v[0]])) };
+            this.castWatchBase = {
+                ph: { ...this.perfPhase },
+                fn: Object.fromEntries(Object.entries(this.perfFn).map(([k, v]) => [k, v[0]])),
+                calls: Object.fromEntries(Object.entries(this.perfFn).map(([k, v]) => [k, v[1]])),
+            };
         }
     }
     /** [性能探针 2026-11-23] 放计后 3 秒观察窗：最长帧间隔 / 最大推演 / 最大绘制 / >50ms 帧数 */
@@ -1759,7 +1763,7 @@ export class Scene13WarLayer {
         logicMs: number; vfxMs: number; uiMs: number; men: number; vfxTargets: number } | null = null;
     private lastTickWall = 0;
     /** 开窗那一刻各阶段/函数的累计值，关窗时相减 = 窗口内花在哪 */
-    private castWatchBase: { ph: Record<string, number>; fn: Record<string, number> } | null = null;
+    private castWatchBase: { ph: Record<string, number>; fn: Record<string, number>; calls: Record<string, number> } | null = null;
 
     // ── [2026-09-05 玩家] 战术模式玩家布置（玩家本体 + 受控编队 + 指令） ──
     /** 本场玩家布置（start 时从 window.game.playerHero 取；玩家不在军中 = null） */
@@ -2362,7 +2366,7 @@ export class Scene13WarLayer {
         m.hp = this.heroMaxHp(m.key, m.f);
         m.x = x; m.y = y; m.tx = x; m.ty = y; m.prevX = x; m.prevY = y; m.anchorX = x; m.anchorY = y;
         m.dir = this.dir8(this.advanceVec[m.f].x, this.advanceVec[m.f].y);
-        m.foe = null; m.aimFoe = null; m.reservedFoe = null; m.lock = 0; m.st = 0; m.fightT = 0; m.stuckT = 0; m.kiting = false;
+        m.foe = null; m.aimFoe = null; m.aimHold = undefined; m.aimNextAt = undefined; m.reservedFoe = null; m.lock = 0; m.st = 0; m.fightT = 0; m.stuckT = 0; m.kiting = false;
         m.noFoeSec = LANE_REGROUP_SEC;
         m.outside1 = undefined;
         m.guardPost = (m.f === 1 && this.battleType === 'siege' && !!this.deCity && !this.isDefenderGateDestroyed())
@@ -7881,6 +7885,8 @@ export class Scene13WarLayer {
      *   ③ 本队统一锁定的目标（`laneTargets`，敌方分队或城门/建筑）；
      *   ④ 兜底 ⇒ 攻城方奔中心建筑，守城方回城寻敌，野战奔全图最近敌人或敌军重心。
      */
+    /** 无目标找敌的重找周期（场景秒），与有目标士兵的重搜周期 m.next = 0.2 同值 */
+    private static readonly AIM_RESCAN_SEC = 0.2;
     private aimAtRaw(m: WarMan): { x: number; y: number } | null {
         this.releaseReservedTarget(m);
         const ra = Math.atan2(m.jy, m.jx);
@@ -7888,7 +7894,25 @@ export class Scene13WarLayer {
         const ringY = Math.sin(ra) * CHASE_RING;
 
         // ① 视野内最近的敌兵/建筑（reserve=true 按 claims 上限分流）
-        let near = this.search(m, MARCH_R, MIN_RANGE_TYPES[m.key] ?? 0, true);
+        // 🔴 [2026-11-23 主人批准「没目标的兵找敌，从每帧一次改成每 0.2 秒一次」]
+        //    实测放计后卡顿的来源：敌战计一次放出几百个没目标的伏兵，每人每帧都做一次 450px 索敌，
+        //    攻城战里这一项从每帧 5～9ms 涨到 30～44ms。有目标的兵本来就是 0.2 秒重搜一次（m.next），这里对齐同一节奏。
+        //    周期内沿用上次的结果：上次找到的敌兵还活着、还是敌人、还在视野内、没被墙隔开 ⇒ 继续朝他走（照常占一个名额）；
+        //    上次没找到 ⇒ 这 0.2 秒内当作仍然没有，落到下面 ②③④。结果失效（死了/倒戈/跑出视野/墙倒了）立刻重找，不等周期。
+        //    首次周期按 zid 错开，免得同一批伏兵凑在同一帧一起重找。
+        let near: WarMan | WarBuilding | null;
+        const hold = m.aimHold;
+        const holdOk = m.aimNextAt !== undefined && this.battleSec < m.aimNextAt && (hold === null || (hold !== undefined && hold.f !== m.f
+            && ('sprite' in hold
+                ? this.wallStanding(hold)
+                : hold.hp > 0 && (hold.x - m.x) ** 2 + (hold.y - m.y) ** 2 < MARCH_R * MARCH_R && !this.wallSeparates(m, hold))));
+        if (holdOk) {
+            near = hold ?? null;
+            if (near) near.claims++;
+        } else {
+            near = this.search(m, MARCH_R, MIN_RANGE_TYPES[m.key] ?? 0, true);
+            m.aimNextAt = this.battleSec + (m.aimNextAt === undefined ? 0.025 * (1 + (m.zid & 7)) : Scene13WarLayer.AIM_RESCAN_SEC);
+        }
         // 🔴 [2026-10-27 主人令「军队寻敌左右摇摆不定。固定下」] 上次盯上的敌兵还活着、还在视野内 ⇒ 继续追他，
         //    不因左右另一个敌人这 0.5 秒稍近一点就换人。例外：攻城守方新出现了入城者（见 search 头注）照样改打入城者。
         const prev = m.aimFoe;
@@ -7904,6 +7928,7 @@ export class Scene13WarLayer {
             }
         }
         m.aimFoe = near && !('sprite' in near) ? near : null;
+        m.aimHold = near;
         if (near) {
             m.reservedFoe = near;
             return { x: near.x + ringX, y: near.y + ringY };
@@ -10514,6 +10539,9 @@ export class Scene13WarLayer {
                     const base = this.castWatchBase;
                     const per = (now: number, was: number | undefined) => +((now - (was ?? 0)) / Math.max(1, cw.frames)).toFixed(2);
                     const ph = base ? Object.fromEntries(Object.entries(this.perfPhase).map(([k, v]) => [k, per(v, base.ph[k])])) : {};
+                    // 每帧调用次数：验证「放计后是不是一大批兵同时每帧索敌」
+                    const calls = base ? Object.fromEntries(['search', 'aimAt'].map((k) => [k, per(this.perfFn[k]?.[1] ?? 0, base.calls[k])])) : {};
+                    (rest as Record<string, unknown>).calls = calls;
                     const fn = base ? Object.fromEntries(Object.entries(this.perfFn).map(([k, v]) => [k, per(v[0], base.fn[k])]).filter(([, v]) => (v as number) >= 0.3)) : {};
                     this.diagPush('skillCast', { ...rest, maxGap: +cw.maxGap.toFixed(1), maxStep: +cw.maxStep.toFixed(1), maxRender: +cw.maxRender.toFixed(1), menEnd: this.men.length, ph, fn });
                 }

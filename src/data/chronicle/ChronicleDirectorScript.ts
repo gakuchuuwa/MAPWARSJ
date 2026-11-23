@@ -829,7 +829,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_1624', '67', 'heng1_yangye', 'defender', 'liao_d', 'defender', { enemyGeneralId: 'liao_d_xiaoduli', from: 'city_yanmenguan', city: at('city_yanmenguan', 'song', 'song'), troops: 5000 }),
     B('evt_1628', '67', 'song_gen_569', 'attacker', 'dangxiang', 'attacker', { enemyGeneralId: 'xiazhou_lijiqian', from: 'city_fushi', route: [p('保安军', 36.82, 108.77), p('靖边堡', 37.5685, 108.8608)], troops: 3000 }),
     B('evt_1630', '67', 'song_gen_562', 'attacker', 'liao_d', 'defender', { enemyGeneralId: 'yel_yelvxiuge', from: 'city_baoding', route: [], troops: 20000 }),
-    B('evt_1631', '67', 'bfe_xiaotalin', 'attacker', 'song', 'attacker', { city: at('city_ningwuguan', 'song', 'liao_d'), enemyGeneralId: 'heng1_yangye', from: 'city_datong', troops: 30000 }),
+    B('evt_1631', '67', 'bfe_xiaotalin', 'attacker', 'song', 'attacker', { enemyGeneralId: 'heng1_yangye', from: 'city_datong', troops: 30000 }),
     B('evt_1632', '67', 'yel_yelvxiuge', 'attacker', 'song', 'defender', { enemyGeneralId: 'song_lijilong', from: 'city_beijing', troops: 20000 }),
     // ── 第 68 棒 ──
     B('evt_1637', '68', 'goryeo_gen_571', 'defender', 'liao_d', 'defender', { enemyGeneralId: 'liao_d_gen_570', from: 'city_xicheng', city: at('city_xicheng', 'goryeo', 'goryeo'), troops: 8000 }),

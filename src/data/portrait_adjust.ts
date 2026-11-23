@@ -2183,8 +2183,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 26
         },
         "/assets/HUGUANG/nong2_nongzhigao.png": {
-            "scale": 0.93,
-            "offsetX": 0,
+            "scale": 0.95,
+            "offsetX": -10,
             "offsetY": 21
         },
         "/assets/HEXI/__闲置__HEXI_07.png": {
@@ -12401,6 +12401,46 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 1
+        },
+        "/assets/XIANBEI/bfe_xiaotalin.png": {
+            "scale": 1.36,
+            "offsetX": 34,
+            "offsetY": -20
+        },
+        "/assets/CENTRAL/han_d_gen_15.png": {
+            "scale": 1.37,
+            "offsetX": 41,
+            "offsetY": 16
+        },
+        "/assets/TIBET/shaodang_gen_197.png": {
+            "scale": 1.21,
+            "offsetX": 29,
+            "offsetY": 3
+        },
+        "/assets/MONGOL/xiongnu_gen_199.png": {
+            "scale": 1.26,
+            "offsetX": 32,
+            "offsetY": -6
+        },
+        "/assets/ROMA/luoma_gongheguo_shouling.png": {
+            "scale": 1.24,
+            "offsetX": 7,
+            "offsetY": -26
+        },
+        "/assets/SPANISH/arevaci_shouling.png": {
+            "scale": 1.24,
+            "offsetX": 9,
+            "offsetY": -14
+        },
+        "/assets/CENTRAL/song_gen_604.png": {
+            "scale": 1.23,
+            "offsetX": 37,
+            "offsetY": 13
+        },
+        "/assets/BYZANTINE/baizanting_gen_594.png": {
+            "scale": 1.28,
+            "offsetX": 27,
+            "offsetY": 0
         }
     },
     "folderGuides": {
