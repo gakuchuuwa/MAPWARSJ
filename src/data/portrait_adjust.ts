@@ -12496,6 +12496,46 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": 0
+        },
+        "/assets/GERMANIC/ruishi_gen_682.png": {
+            "scale": 1.3,
+            "offsetX": 13,
+            "offsetY": 23
+        },
+        "/assets/BURGUNDIANS/bogendigongguo_gen_683.png": {
+            "scale": 1.12,
+            "offsetX": 11,
+            "offsetY": -2
+        },
+        "/assets/GERMANIC/ruishi_gen_684.png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": 8
+        },
+        "/assets/MONGOL/menggu_d_gen_625.png": {
+            "scale": 1.26,
+            "offsetX": 29,
+            "offsetY": 8
+        },
+        "/assets/CENTRAL/song_gen_626.png": {
+            "scale": 1.35,
+            "offsetX": 2,
+            "offsetY": -6
+        },
+        "/assets/GERMANIC/bfe_arminius.png": {
+            "scale": 1.08,
+            "offsetX": 11,
+            "offsetY": -20
+        },
+        "/assets/ROMA/luoma_diguo_gen_127.png": {
+            "scale": 1.06,
+            "offsetX": 14,
+            "offsetY": -18
+        },
+        "/assets/CENTRAL/dixiang_shouling.png": {
+            "scale": 1.19,
+            "offsetX": 6,
+            "offsetY": -8
         }
     },
     "folderGuides": {

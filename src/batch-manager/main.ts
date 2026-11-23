@@ -213,7 +213,7 @@ app.innerHTML = `
     <button type="button" id="bm-reload" class="bm-btn">刷新数据</button>
     <button type="button" id="bm-export" class="bm-btn">导出名册</button>
     <button type="button" id="bm-skill-coverage" class="bm-btn bm-btn-warn" title="只检查武将可佩戴技能；不含长驱深入、据险而守">检查技能覆盖</button>
-    <button type="button" id="bm-name-audit" class="bm-btn bm-btn-warn" title="精锐 ≤5 字、武将/势力/据点 ≤9 字且全局不重名；武将名本名优先，重名用称呼">名称审计</button>
+    <button type="button" id="bm-name-audit" class="bm-btn bm-btn-warn" title="精锐番号史源名不限字数、自拟 4–8 字；旗号 1–2 字；武将/势力/据点 ≤9 字（音译名取通行简称）；全局不重名；武将名本名优先，重名用称呼">名称审计</button>
     <button type="button" id="bm-validate" class="bm-btn bm-btn-warn">运行校验</button>
   </div>
 </header>
@@ -2380,7 +2380,7 @@ function runNameAudit(): void {
     const over9 = (s: string) => s.length > 9;  // 武将/势力/据点 ≤9 字
     const facNameOf = (fid: string) => ed.factions.find(f => f.id === fid)?.name ?? fid;
 
-    // 武将名（2026-11-14 扩至全库武将＋战场人物；非汉字圈带中点译名按 AGENTS.md 写全不截断）
+    // 武将名（2026-11-14 扩至全库武将＋战场人物；🔴 2026-11-23 主人令改口径「音译名取通行简称、最长 9 字」，带中点译名不再豁免）
     const allPeople = collectAllKnownPeople();
     const seenGids = new Map<string, string>();
     const genByNormName = new Map<string, { name: string; gid: string; fid: string; label: string }>();
@@ -2394,7 +2394,7 @@ function runNameAudit(): void {
             seenGids.set(p.generalId, desc);
         }
         if (!n) continue;
-        if (!n.includes('·') && !n.includes('・') && over9(n)) {
+        if (over9(n)) {
             problems.push({ level: 'error', msg: `武将名超9字: "${n}"(${n.length}字) @ ${fid}（${facNameOf(fid)}）` });
         }
         const norm = normalizePersonNameForDup(n);
@@ -2457,14 +2457,14 @@ function runNameAudit(): void {
     });
 
     issues = problems;
-    els.validationTitle.textContent = '名称审计（精锐≤5 · 旗号1–2 · 武将/势力/据点≤9 · 不重名）';
+    els.validationTitle.textContent = '名称审计（精锐自拟 4–8/史源不限 · 旗号1–2 · 武将/势力/据点≤9 · 不重名）';
     renderValidation();
     els.validation.style.display = 'block';
     applyFilter();
     renderTable();
     updateStats();
     showToast(
-        errs === 0 ? '✓ 全部名称合规（精锐≤5字、旗号1–2字、武将/势力/据点≤9字、无重名）' : `名称违规：${errs} 处（超字数/重名）`,
+        errs === 0 ? '✓ 全部名称合规（精锐自拟 4–8 字、史源名不限；旗号 1–2 字；武将/势力/据点 ≤9 字；无重名）' : `名称违规：${errs} 处（超字数/重名）`,
         errs > 0,
     );
 }

@@ -88,7 +88,7 @@ export const BATTLEFIELD_CHARACTERS: Readonly<Record<string, BattlefieldCharacte
     bfe_cb_menggu_d_2: { generalId: 'bfe_cb_menggu_d_2', generalName: '塔尔吉', factionId: 'menggu_d', portrait: '/assets/MONGOL/bfe_cb_menggu_d_2.png', note: '🔴 [经典战导入] 德里之战敌方主将' },
     bfe_cb_menggu_d_1: { generalId: 'bfe_cb_menggu_d_1', generalName: '朵儿伯朵黑申', factionId: 'menggu_d', portrait: '/assets/MONGOL/bfe_cb_menggu_d_1.png', note: '🔴 [经典战导入] 木尔坦之战敌方主将' },
     bfe_cb_heishi_1: { generalId: 'bfe_cb_heishi_1', generalName: '平维盛', factionId: 'heishi', portrait: '/assets/JAPAN/bfe_cb_heishi_1.png', note: '🔴 [经典战导入] 富士川之战敌方主将' },
-    bfe_cb_tahirid_2: { generalId: 'bfe_cb_tahirid_2', generalName: '易卜拉欣·本·伊利亚斯', factionId: 'tahirid', portrait: '/assets/SASANIAN/bfe_cb_tahirid_2.png', note: '🔴 [经典战导入] 赫拉特之战敌方主将' },
+    bfe_cb_tahirid_2: { generalId: 'bfe_cb_tahirid_2', generalName: '易卜拉欣·伊利亚斯', factionId: 'tahirid', portrait: '/assets/SASANIAN/bfe_cb_tahirid_2.png', note: '🔴 [经典战导入] 赫拉特之战敌方主将' },
     bfe_cb_dalriada_1: { generalId: 'bfe_cb_dalriada_1', generalName: '敦加尔', factionId: 'dalriada', portrait: '/assets/CELTS/bfe_cb_dalriada_1.png', note: '🔴 [经典战导入] 邓哈芬之战敌方主将' },
     bfe_cb_tubo_1: { generalId: 'bfe_cb_tubo_1', generalName: '跋地设', factionId: 'tubo', portrait: '/assets/TIBET/bfe_cb_tubo_1.png', note: '🔴 [经典战导入] 烽子山之战敌方主将' },
     bfe_cb_tujue_1: { generalId: 'bfe_cb_tujue_1', generalName: '欲谷设', factionId: 'tujue', portrait: '/assets/MONGOL/bfe_cb_tujue_1.png', note: '🔴 [经典战导入] 马鬣山之战敌方主将' },

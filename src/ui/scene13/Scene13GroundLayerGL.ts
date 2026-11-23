@@ -92,6 +92,10 @@ export function resolveNatureSprite(name: string): [string, string] | null {
   // 🔴 [2026-10-11 主人令] 先把这个悬崖删除，摆放不对 ⇒ 一律不解析悬崖
   // 🔴 [2026-10-19 主人令] 删除所有金矿元素（自动战斗无经济系统，不需要金矿）
   if (name.includes('CLIFF') || name === 'GOLDM' || name === 'MINE_GOLD' || name === 'GOLD_MINE') return null;
+  // 🔴 [2026-11-23 主人令「删除战场中的羊」] 绵羊（SHEEPG）与山羊（GOAT）不进战术地图；
+  //    烘焙图里这两个代号共 11271 个物件（SHEEPG 5250 / GOAT 6021，364＋419 张图有），这里一律返回 null 静默丢掉，
+  //    与上面 CLIFF／金矿同一删法，不改烘焙数据、不动战略地图的家畜生态。
+  if (name === 'SHEEPG' || name === 'GOAT') return null;
   if (NATURE_ALIAS[name]) return NATURE_ALIAS[name];
   if (NATURE_DIRS.has(name)) return ['NATURE', name];
   for (const t of [name, name.replace(/^TREE_/, ''), name.replace(/^TREE/, '')]) {

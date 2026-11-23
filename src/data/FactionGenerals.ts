@@ -177,7 +177,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'chalkidike_aristeus', factionId: 'chalkidike', cityId: 'city_aolinsuosi', generalName: '阿里斯泰乌斯', portrait: '/assets/GREECE/chalkidike_aristeus.png', eliteName: '奥林索斯精骑', eliteTier: 4 },   // [2026-11-18 编年史补将] 科林斯援波提狄亚主帅，前432年败于卡利亚斯
         { generalId: 'chalkidike_olynthus_shouling', factionId: 'chalkidike', cityId: 'city_aolinsuosi', generalName: '奥林索斯统帅', portrait: '/assets/GREECE/chalkidike_olynthus_shouling.png', eliteName: '奥林索斯精骑', eliteTier: 4 },   // [2026-11-18 编年史补将] 泛指：前381年奥林索斯城防统帅
         { generalId: 'chalkidike_torone_shouling', factionId: 'chalkidike', cityId: 'city_torone', generalName: '托罗尼城防统领', portrait: '/assets/GREECE/chalkidike_torone_shouling.png', eliteName: '奥林索斯精骑', eliteTier: 4 },   // [2026-11-18 编年史补将] 泛指：前380年托罗尼守将
-        { generalId: 'chalkidike_potidaea_shouling', factionId: 'chalkidike', cityId: 'city_aolinsuosi', generalName: '托罗尼与波提狄亚守帅', portrait: '/assets/GREECE/chalkidike_potidaea_shouling.png', eliteName: '奥林索斯精骑', eliteTier: 4 },   // [2026-11-18 编年史补将] 泛指：前363年卡尔基季基驻防司令
+        { generalId: 'chalkidike_potidaea_shouling', factionId: 'chalkidike', cityId: 'city_aolinsuosi', generalName: '托罗尼守帅', portrait: '/assets/GREECE/chalkidike_potidaea_shouling.png', eliteName: '奥林索斯精骑', eliteTier: 4 },   // [2026-11-18 编年史补将] 泛指：前363年卡尔基季基驻防司令
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「托罗尼与波提狄亚守帅」
     ],
     naxos: [
         { generalId: 'naxos_lgedamisi', factionId: 'naxos', cityId: 'city_chimarros', generalName: '吕格达米斯', portrait: '/assets/GREECE/naxos_lgedamisi.png', eliteName: '纳克索斯重步', eliteTier: 4 },   // 🔴 [2026-11-01 补将·新建势力] 前546–前524 纳克索斯僭主，筑阿波罗神庙与引水渠、统全岛（希罗多德 I.61–64）
@@ -418,7 +419,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'kejila_shulunbao', factionId: 'kelite', cityId: 'city_kefu', generalName: '舒伦堡', portrait: '/assets/LATIN/kejila_shulunbao.png', eliteName: '科孚守备方阵', eliteTier: 2 },
 
     
-        { generalId: 'kelite_gen_513', factionId: 'kelite', cityId: 'city_venice', generalName: '安杰洛·帕尔提奇帕齐奥', portrait: '/assets/LATIN/kelite_gen_513.png', eliteName: '威尼中军精骑', eliteTier: 3 },
+        { generalId: 'kelite_gen_513', factionId: 'kelite', cityId: 'city_venice', generalName: '帕尔提奇帕齐奥', portrait: '/assets/LATIN/kelite_gen_513.png', eliteName: '威尼中军精骑', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「安杰洛·帕尔提奇帕齐奥」
         { generalId: 'kelite_gen_677', factionId: 'kelite', cityId: 'city_thebes', generalName: '保罗·埃里佐', portrait: '/assets/LATIN/kelite_gen_677.png', eliteName: '威尼征战锐卒', eliteTier: 4 },
         { generalId: 'kelite_gen_678', factionId: 'kelite', cityId: 'city_antiwali', generalName: '安东尼奥·达·莱泽', portrait: '/assets/LATIN/kelite_gen_678.png', eliteName: '威尼中军精骑', eliteTier: 3 },
     ],
@@ -477,7 +479,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'bfe_cb_crete_emirate_1', factionId: 'kelite_amier', cityId: 'city_knossos', generalName: '阿布·哈夫斯', portrait: '/assets/ORIE/bfe_cb_crete_emirate_1.png', eliteName: '安达卢斯水军', eliteTier: 3 },   // 安达卢斯流亡者首领，约 827 年据克里特筑干地亚，败杀拜占庭统帅克拉特罗斯（《狄奥法尼斯续编》）
     ],
     tahirid: [
-        { generalId: 'bfe_cb_tahirid_3', factionId: 'tahirid', cityId: 'city_nishabuer', generalName: '穆罕默德·本·塔希尔', portrait: '/assets/SASANIAN/bfe_cb_tahirid_3.png', eliteName: '尼沙布尔骑兵', eliteTier: 4 },   // 塔希尔王朝末主（862–873 在位），873 雅库布·本·莱斯陷内沙布尔被执（塔巴里）；原「塔希尔」(aliya_muhammad_tahir) 误挂阿拔斯，已并入本条
+        { generalId: 'bfe_cb_tahirid_3', factionId: 'tahirid', cityId: 'city_nishabuer', generalName: '穆罕默德·塔希尔', portrait: '/assets/SASANIAN/bfe_cb_tahirid_3.png', eliteName: '尼沙布尔骑兵', eliteTier: 4 },   // 塔希尔王朝末主（862–873 在位），873 雅库布·本·莱斯陷内沙布尔被执（塔巴里）；原「塔希尔」(aliya_muhammad_tahir) 误挂阿拔斯，已并入本条
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「穆罕默德·本·塔希尔」
         // 🔴 [2026-11-13 主人令「一个事件两个势力，一个势力一个武将，没有名字的就用泛指」] 0 据点势力补将
         { generalId: 'bfe_cb_tahirid_1', factionId: 'tahirid', cityId: 'city_nishabuer', generalName: '塔希尔·本·侯赛因', portrait: '/assets/SASANIAN/bfe_cb_tahirid_1.png', eliteName: '呼罗珊精骑', eliteTier: 3 },   // 811 雷伊以寡破阿明大将阿里·本·伊萨（塔巴里），821 受任呼罗珊总督开塔希尔王朝
     ],
@@ -584,16 +587,21 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     
         { generalId: 'luoma_gongheguo_gen_1', factionId: 'luoma_gongheguo', cityId: 'city_yifusuo', generalName: '曼利乌斯·武尔索', portrait: '/assets/ROMA/luoma_gongheguo_gen_1.png', eliteName: '罗马征战锐卒', eliteTier: 4 },
         { generalId: 'luoma_gongheguo_gen_2', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '埃米利乌斯·保卢斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_2.png', eliteName: '罗马中军精骑', eliteTier: 3 },
-        { generalId: 'luoma_gongheguo_gen_3', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '西庇阿·埃米利安努斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_3.png', eliteName: '罗马中军精骑', eliteTier: 3 },
+        { generalId: 'luoma_gongheguo_gen_3', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '小西庇阿', portrait: '/assets/ROMA/luoma_gongheguo_gen_3.png', eliteName: '罗马中军精骑', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「西庇阿·埃米利安努斯」
         { generalId: 'luoma_gongheguo_gen_6', factionId: 'luoma_gongheguo', cityId: 'city_antiejiya', generalName: '文蒂迪乌斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_6.png', eliteName: '罗马中军精骑', eliteTier: 3 },
-        { generalId: 'luoma_gongheguo_gen_51', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '阿基利乌斯·格拉布里奥', portrait: '/assets/ROMA/luoma_gongheguo_gen_51.png', eliteName: '罗马征战锐卒', eliteTier: 4 },
+        { generalId: 'luoma_gongheguo_gen_51', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '格拉布里奥', portrait: '/assets/ROMA/luoma_gongheguo_gen_51.png', eliteName: '罗马征战锐卒', eliteTier: 4 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「阿基利乌斯·格拉布里奥」
         { generalId: 'luoma_gongheguo_gen_52', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '马库斯·加图', portrait: '/assets/ROMA/luoma_gongheguo_gen_52.png', eliteName: '罗马中军精骑', eliteTier: 3 },
         { generalId: 'bfe_cb_luoma_diguo_5', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '卢基乌斯西庇阿', portrait: '/assets/ROMA/bfe_cb_luoma_diguo_5.png', eliteName: '罗马征战锐卒', eliteTier: 4 },
-        { generalId: 'luoma_gongheguo_gen_59', factionId: 'luoma_gongheguo', cityId: 'city_zaragoza', generalName: '富尔维乌斯·弗拉库斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_59.png', eliteName: '罗马中军精骑', eliteTier: 3 },
+        { generalId: 'luoma_gongheguo_gen_59', factionId: 'luoma_gongheguo', cityId: 'city_zaragoza', generalName: '弗拉库斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_59.png', eliteName: '罗马中军精骑', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「富尔维乌斯·弗拉库斯」
         { generalId: 'luoma_gongheguo_gen_60', factionId: 'luoma_gongheguo', cityId: 'city_zaragoza', generalName: '提比略·格拉古', portrait: '/assets/ROMA/luoma_gongheguo_gen_60.png', eliteName: '罗马中军精骑', eliteTier: 3 },
-        { generalId: 'luoma_gongheguo_gen_63', factionId: 'luoma_gongheguo', cityId: 'city_pelina', generalName: '普布利乌斯·李锡尼·克拉苏', portrait: '/assets/ROMA/luoma_gongheguo_gen_63.png', eliteName: '罗马征战锐卒', eliteTier: 4 },
+        { generalId: 'luoma_gongheguo_gen_63', factionId: 'luoma_gongheguo', cityId: 'city_pelina', generalName: '普布利乌斯·克拉苏', portrait: '/assets/ROMA/luoma_gongheguo_gen_63.png', eliteName: '罗马征战锐卒', eliteTier: 4 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「普布利乌斯·李锡尼·克拉苏」
         { generalId: 'luoma_gongheguo_gen_64', factionId: 'luoma_gongheguo', cityId: 'city_pelina', generalName: '西庇阿·纳西卡', portrait: '/assets/ROMA/luoma_gongheguo_gen_64.png', eliteName: '罗马征战锐卒', eliteTier: 4 },
-        { generalId: 'luoma_gongheguo_gen_65', factionId: 'luoma_gongheguo', cityId: 'city_zaragoza', generalName: '富尔维乌斯·诺比利奥尔', portrait: '/assets/ROMA/luoma_gongheguo_gen_65.png', eliteName: '罗马征战锐卒', eliteTier: 4 },
+        { generalId: 'luoma_gongheguo_gen_65', factionId: 'luoma_gongheguo', cityId: 'city_zaragoza', generalName: '诺比利奥尔', portrait: '/assets/ROMA/luoma_gongheguo_gen_65.png', eliteName: '罗马征战锐卒', eliteTier: 4 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「富尔维乌斯·诺比利奥尔」
         { generalId: 'luoma_gongheguo_gen_67', factionId: 'luoma_gongheguo', cityId: 'city_zaragoza', generalName: '克劳狄·马塞卢斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_67.png', eliteName: '罗马中军精骑', eliteTier: 3 },
         { generalId: 'luoma_gongheguo_gen_68', factionId: 'luoma_gongheguo', cityId: 'city_zaragoza', generalName: '卢基乌斯·卢库卢斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_68.png', eliteName: '罗马征战锐卒', eliteTier: 4 },
         { generalId: 'luoma_gongheguo_gen_101', factionId: 'luoma_gongheguo', cityId: 'city_cordoba', generalName: '阿西尼乌斯·波利奥', portrait: '/assets/ROMA/luoma_gongheguo_gen_101.png', eliteName: '罗马征战锐卒', eliteTier: 4 },
@@ -601,8 +609,10 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'luoma_gongheguo_gen_108', factionId: 'luoma_gongheguo', cityId: 'city_antiejiya', generalName: '德基迪乌斯·萨克萨', portrait: '/assets/ROMA/luoma_gongheguo_gen_108.png', eliteName: '罗马镇军丙营', eliteTier: 4 },
         { generalId: 'luoma_gongheguo_gen_110', factionId: 'luoma_gongheguo', cityId: 'city_antiejiya', generalName: '盖乌斯·索西乌斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_110.png', eliteName: '罗马镇军丙营', eliteTier: 4 },
         { generalId: 'luoma_gongheguo_gen_111', factionId: 'luoma_gongheguo', cityId: 'city_antiejiya', generalName: '大希律王', portrait: '/assets/ROMA/luoma_gongheguo_gen_111.png', eliteName: '罗马镇军丙营', eliteTier: 4 },
-        { generalId: 'luoma_gongheguo_gen_115', factionId: 'luoma_gongheguo', cityId: 'city_banjiaxi', generalName: '科尔内利乌斯·加卢斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_115.png', eliteName: '罗马镇军丙营', eliteTier: 4 },
-        { generalId: 'luoma_gongheguo_gen_116', factionId: 'luoma_gongheguo', cityId: 'city_salonica', generalName: '马库斯·李锡尼·克拉苏', portrait: '/assets/ROMA/luoma_gongheguo_gen_116.png', eliteName: '罗马中军丁营', eliteTier: 3 },
+        { generalId: 'luoma_gongheguo_gen_115', factionId: 'luoma_gongheguo', cityId: 'city_banjiaxi', generalName: '加卢斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_115.png', eliteName: '罗马镇军丙营', eliteTier: 4 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「科尔内利乌斯·加卢斯」
+        { generalId: 'luoma_gongheguo_gen_116', factionId: 'luoma_gongheguo', cityId: 'city_salonica', generalName: '马库斯·克拉苏', portrait: '/assets/ROMA/luoma_gongheguo_gen_116.png', eliteName: '罗马中军丁营', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「马库斯·李锡尼·克拉苏」
         { generalId: 'luoma_gongheguo_gen_118', factionId: 'luoma_gongheguo', cityId: 'city_nabone', generalName: '梅萨拉·科尔维努斯', portrait: '/assets/ROMA/luoma_gongheguo_gen_118.png', eliteName: '罗马中军丁营', eliteTier: 3 },
         { generalId: 'luoma_gongheguo_shouling', factionId: 'luoma_gongheguo', cityId: 'city_luoma', generalName: '罗马共和国主将', portrait: '/assets/ROMA/luoma_gongheguo_shouling.png', eliteName: '罗马卫戍锐卒', eliteTier: 4 },
     ],
@@ -670,7 +680,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'xibolai_majiabi', factionId: 'hasmonean', cityId: 'city_yelusaleng', generalName: '犹大马加比', portrait: '/assets/ORIE/xibolai_youdamajiabi.png', eliteName: '犹太勇士', eliteTier: 2 },
         { generalId: 'gen_aristobulus_ii', factionId: 'hasmonean', cityId: 'city_yelusaleng', generalName: '阿里斯托布鲁斯二世', portrait: '/assets/ORIE/gen_aristobulus_ii.png' , eliteName: '哈斯蒙卫军', eliteTier: 4},
     
-        { generalId: 'hasmonean_gen_112', factionId: 'hasmonean', cityId: 'city_yelusaleng', generalName: '安提柯二世·马塔提亚', portrait: '/assets/ORIE/hasmonean_gen_112.png', eliteName: '哈斯征战锐卒', eliteTier: 4 },
+        { generalId: 'hasmonean_gen_112', factionId: 'hasmonean', cityId: 'city_yelusaleng', generalName: '安提柯二世', portrait: '/assets/ORIE/hasmonean_gen_112.png', eliteName: '哈斯征战锐卒', eliteTier: 4 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「安提柯二世·马塔提亚」
     ],
     gu_aiji: [   // 🔴 [2026-11-13] 埃及新王国
         { generalId: 'aiji_lameisisi', factionId: 'gu_aiji', cityId: 'city_mengfeisi', generalName: '拉美西斯', portrait: '/assets/ORIE/aiji_lameisisi.png', eliteName: '埃及战车兵', eliteTier: 2 },
@@ -1206,7 +1217,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'yinggelan_gen_590', factionId: 'yinggelan', cityId: 'city_york', generalName: '瓦尔塞奥夫', portrait: '/assets/BRITONS/yinggelan_gen_590.png', eliteName: '英格征战锐卒', eliteTier: 4 },
         { generalId: 'yinggelan_gen_641', factionId: 'yinggelan', cityId: 'city_lundun', generalName: '爱德华三世', portrait: '/assets/BRITONS/yinggelan_gen_641.png', eliteName: '英格中军精骑', eliteTier: 3 },
         { generalId: 'yinggelan_gen_644', factionId: 'yinggelan', cityId: 'city_kanpeier', generalName: '威廉·德·博亨', portrait: '/assets/BRITONS/yinggelan_gen_644.png', eliteName: '英格中军精骑', eliteTier: 3 },
-        { generalId: 'yinggelan_gen_645', factionId: 'yinggelan', cityId: 'city_bordeaux', generalName: '亨利·德·格罗斯蒙特', portrait: '/assets/BRITONS/yinggelan_gen_645.png', eliteName: '英格中军精骑', eliteTier: 3 },
+        { generalId: 'yinggelan_gen_645', factionId: 'yinggelan', cityId: 'city_bordeaux', generalName: '格罗斯蒙特', portrait: '/assets/BRITONS/yinggelan_gen_645.png', eliteName: '英格中军精骑', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「亨利·德·格罗斯蒙特」
         { generalId: 'yinggelan_gen_650', factionId: 'yinggelan', cityId: 'city_bordeaux', generalName: '让·德·格拉伊', portrait: '/assets/BRITONS/yinggelan_gen_650.png', eliteName: '英格中军精骑', eliteTier: 3 },
     ],
 
@@ -1301,12 +1313,15 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'luoma_diguo_gen_13', factionId: 'luoma_diguo', cityId: 'city_luoma', generalName: '图拉真', portrait: '/assets/ROMA/luoma_diguo_gen_13.png', eliteName: '罗马中军丙营', eliteTier: 3 },
         { generalId: 'luoma_diguo_gen_119', factionId: 'luoma_diguo', cityId: 'city_verona', generalName: '西利乌斯·涅尔瓦', portrait: '/assets/ROMA/luoma_diguo_gen_119.png', eliteName: '罗马镇军丁营', eliteTier: 4 },
         { generalId: 'luoma_diguo_gen_121', factionId: 'luoma_diguo', cityId: 'city_teerier', generalName: '马库斯·洛利乌斯', portrait: '/assets/ROMA/luoma_diguo_gen_121.png', eliteName: '罗马镇军丁营', eliteTier: 4 },
-        { generalId: 'luoma_diguo_gen_122', factionId: 'luoma_diguo', cityId: 'city_meiyinci', generalName: '尼禄·克劳狄·德鲁苏斯', portrait: '/assets/ROMA/luoma_diguo_gen_122.png', eliteName: '罗马中军丙营', eliteTier: 3 },
+        { generalId: 'luoma_diguo_gen_122', factionId: 'luoma_diguo', cityId: 'city_meiyinci', generalName: '德鲁苏斯', portrait: '/assets/ROMA/luoma_diguo_gen_122.png', eliteName: '罗马中军丙营', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「尼禄·克劳狄·德鲁苏斯」
         { generalId: 'luoma_diguo_gen_123', factionId: 'luoma_diguo', cityId: 'city_kelong', generalName: '马库斯·维尼基乌斯', portrait: '/assets/ROMA/luoma_diguo_gen_123.png', eliteName: '罗马中军丙营', eliteTier: 3 },
         { generalId: 'luoma_diguo_gen_124', factionId: 'luoma_diguo', cityId: 'city_belgrade', generalName: '凯基纳·塞维鲁', portrait: '/assets/ROMA/luoma_diguo_gen_124.png', eliteName: '罗马中军戊营', eliteTier: 3 },
         { generalId: 'luoma_diguo_gen_125', factionId: 'luoma_diguo', cityId: 'city_gradeci', generalName: '梅萨拉·梅萨利努斯', portrait: '/assets/ROMA/luoma_diguo_gen_125.png', eliteName: '罗马镇军丁营', eliteTier: 4 },
-        { generalId: 'luoma_diguo_gen_126', factionId: 'luoma_diguo', cityId: 'city_belgrade', generalName: '普劳提乌斯·西尔瓦努斯', portrait: '/assets/ROMA/luoma_diguo_gen_126.png', eliteName: '罗马镇军丁营', eliteTier: 4 },
-        { generalId: 'luoma_diguo_gen_127', factionId: 'luoma_diguo', cityId: 'city_kelong', generalName: '昆克蒂利乌斯·瓦鲁斯', portrait: '/assets/ROMA/luoma_diguo_gen_127.png', eliteName: '罗马镇军丁营', eliteTier: 4 },
+        { generalId: 'luoma_diguo_gen_126', factionId: 'luoma_diguo', cityId: 'city_belgrade', generalName: '西尔瓦努斯', portrait: '/assets/ROMA/luoma_diguo_gen_126.png', eliteName: '罗马镇军丁营', eliteTier: 4 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「普劳提乌斯·西尔瓦努斯」
+        { generalId: 'luoma_diguo_gen_127', factionId: 'luoma_diguo', cityId: 'city_kelong', generalName: '瓦鲁斯', portrait: '/assets/ROMA/luoma_diguo_gen_127.png', eliteName: '罗马镇军丁营', eliteTier: 4 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「昆克蒂利乌斯·瓦鲁斯」
         { generalId: 'luoma_diguo_gen_168', factionId: 'luoma_diguo', cityId: 'city_mazaka', generalName: '凯森尼乌斯·派图斯', portrait: '/assets/ROMA/luoma_diguo_gen_168.png', eliteName: '罗马镇军丁营', eliteTier: 4 },
         { generalId: 'luoma_diguo_gen_187', factionId: 'luoma_diguo', cityId: 'city_antiejiya', generalName: '卢修斯·奎图斯', portrait: '/assets/ROMA/luoma_diguo_gen_187.png', eliteName: '罗马中军戊营', eliteTier: 3 },
         { generalId: 'luoma_diguo_gen_294', factionId: 'luoma_diguo', cityId: 'city_antiejiya', generalName: '泰姆西修斯', portrait: '/assets/ROMA/luoma_diguo_gen_294.png', eliteName: '罗马中军戊营', eliteTier: 3 },
@@ -1376,7 +1391,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'habusibao_gen_41', factionId: 'habusibao', cityId: 'city_weiyeena', generalName: '蒙特库科利', portrait: '/assets/GERMANIC/habusibao_gen_41.png', eliteName: '哈布中军精骑', eliteTier: 3 },
         { generalId: 'habusibao_gen_690', factionId: 'habusibao', cityId: 'city_milan', generalName: '查理·德·朗努瓦', portrait: '/assets/GERMANIC/habusibao_gen_690.png', eliteName: '哈布中军精骑', eliteTier: 3 },
         { generalId: 'habusibao_gen_692', factionId: 'habusibao', cityId: 'city_naples', generalName: '费尔南多·达瓦洛斯', portrait: '/assets/GERMANIC/habusibao_gen_692.png', eliteName: '哈布中军精骑', eliteTier: 3 },
-        { generalId: 'habusibao_gen_694', factionId: 'habusibao', cityId: 'city_weiyeena', generalName: '尼古拉斯·冯·萨尔姆', portrait: '/assets/GERMANIC/habusibao_gen_694.png', eliteName: '哈布中军精骑', eliteTier: 3 },
+        { generalId: 'habusibao_gen_694', factionId: 'habusibao', cityId: 'city_weiyeena', generalName: '萨尔姆', portrait: '/assets/GERMANIC/habusibao_gen_694.png', eliteName: '哈布中军精骑', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「尼古拉斯·冯·萨尔姆」
         { generalId: 'habusibao_gen_697', factionId: 'habusibao', cityId: 'city_weiyeena', generalName: '威廉·冯·罗根多夫', portrait: '/assets/GERMANIC/habusibao_gen_697.png', eliteName: '哈布征战锐卒', eliteTier: 4 },
         { generalId: 'habusibao_gen_718', factionId: 'habusibao', cityId: 'city_budapeisi', generalName: '查理五世', portrait: '/assets/GERMANIC/habusibao_gen_718.png', eliteName: '哈布中军精骑', eliteTier: 3 },
         { generalId: 'habusibao_gen_721', factionId: 'habusibao', cityId: 'city_budapeisi', generalName: '路易·威廉', portrait: '/assets/GERMANIC/habusibao_gen_721.png', eliteName: '哈布中军精骑', eliteTier: 3 },
@@ -1782,7 +1798,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'bfe_albert_lombard', factionId: 'yidali_hre', cityId: 'city_milan', generalName: '比安德拉泰', portrait: '/assets/LATIN/bfe_albert_lombard.png', eliteName: '伦巴第伯国骑', eliteTier: 4 },
         { generalId: 'gen_pietro_tiepolo', factionId: 'lombard_league', cityId: 'city_milan', generalName: '提埃波洛', portrait: '/assets/LATIN/gen_pietro_tiepolo.png', eliteName: '米兰同盟车卫', eliteTier: 4 },
     
-        { generalId: 'lombard_league_gen_617', factionId: 'lombard_league', cityId: 'city_milan', generalName: '圭多·达·兰德里亚诺', portrait: '/assets/LATIN/lombard_league_gen_617.png', eliteName: '伦巴中军精骑', eliteTier: 3 },
+        { generalId: 'lombard_league_gen_617', factionId: 'lombard_league', cityId: 'city_milan', generalName: '兰德里亚诺', portrait: '/assets/LATIN/lombard_league_gen_617.png', eliteName: '伦巴中军精骑', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「圭多·达·兰德里亚诺」
         { generalId: 'lombard_league_shouling', factionId: 'lombard_league', cityId: 'city_milan', generalName: '托尔托纳执政官', portrait: '/assets/LATIN/lombard_league_shouling.png', eliteName: '伦巴卫戍锐卒', eliteTier: 4 },
     ],
     cilicia_armenia: [
@@ -1860,14 +1877,16 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // 🔴 [2026-10-20 主人令「遇到问题先看符合历史，下结论再动手」] 经典战回补安置按史实复核：卡洛曼＝东法兰克巴伐利亚王，驻雷根斯堡；科隆不是他的驻地 → 放雷根斯堡（bafaliya，风格 GERMANIC）；仍挂本政权 falanji
         { generalId: 'falanji_kalman', cityId: 'city_leigensibao', factionId: 'falanji', generalName: '卡洛曼', portrait: '/assets/FRANKS/falanji_kalman.png', eliteName: '法兰克双斧卫', eliteTier: 4 },
     
-        { generalId: 'bafaliya_gen_719', factionId: 'bafaliya', cityId: 'city_budapeisi', generalName: '马克西米利安二世·埃马努埃尔', portrait: '/assets/GERMANIC/bafaliya_gen_719.png', eliteName: '巴伐中军精骑', eliteTier: 3 },
+        { generalId: 'bafaliya_gen_719', factionId: 'bafaliya', cityId: 'city_budapeisi', generalName: '马克西米利安二世', portrait: '/assets/GERMANIC/bafaliya_gen_719.png', eliteName: '巴伐中军精骑', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「马克西米利安二世·埃马努埃尔」
     ],
 
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 huohengsuolun 块已并入 asikanani
 
     ruishi: [
         { generalId: 'gen_winkelried', cityId: 'city_basaier', generalName: '温克尔里德', portrait: '/assets/GERMANIC/ruishi_ciwenli.png', eliteName: '森帕赫长戟卫', eliteTier: 2 },
-        { generalId: 'ruishi_gen_682', factionId: 'ruishi', cityId: 'city_basaier', generalName: '尼古拉斯·冯·沙尔纳赫塔尔', portrait: '/assets/GERMANIC/ruishi_gen_682.png', eliteName: '瑞士中军精骑', eliteTier: 3 },
+        { generalId: 'ruishi_gen_682', factionId: 'ruishi', cityId: 'city_basaier', generalName: '沙尔纳赫塔尔', portrait: '/assets/GERMANIC/ruishi_gen_682.png', eliteName: '瑞士中军精骑', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「尼古拉斯·冯·沙尔纳赫塔尔」
         { generalId: 'ruishi_gen_684', factionId: 'ruishi', cityId: 'city_basaier', generalName: '汉斯·瓦尔德曼', portrait: '/assets/GERMANIC/ruishi_gen_684.png', eliteName: '瑞士中军精骑', eliteTier: 3 },
     ],
 
@@ -2046,7 +2065,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'baizanting_gen_36', factionId: 'baizanting', cityId: 'city_junshitandingbao', generalName: '曼努埃尔一世', portrait: '/assets/BYZANTINE/baizanting_gen_36.png', eliteName: '拜占中军精骑', eliteTier: 3 },
         { generalId: 'baizanting_gen_392', factionId: 'baizanting', cityId: 'city_junshitandingbao', generalName: '阿斯帕尔', portrait: '/assets/BYZANTINE/baizanting_gen_392.png', eliteName: '拜占征战锐卒', eliteTier: 4 },
         { generalId: 'baizanting_gen_514', factionId: 'baizanting', cityId: 'city_junshitandingbao', generalName: '利奥五世', portrait: '/assets/BYZANTINE/baizanting_gen_514.png', eliteName: '拜占中军精骑', eliteTier: 3 },
-        { generalId: 'baizanting_gen_591', factionId: 'baizanting', cityId: 'city_ani', generalName: '格雷戈里·帕库里亚诺斯', portrait: '/assets/BYZANTINE/baizanting_gen_591.png', eliteName: '拜占中军精骑', eliteTier: 3 },
+        { generalId: 'baizanting_gen_591', factionId: 'baizanting', cityId: 'city_ani', generalName: '帕库里亚诺斯', portrait: '/assets/BYZANTINE/baizanting_gen_591.png', eliteName: '拜占中军精骑', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「格雷戈里·帕库里亚诺斯」
         { generalId: 'baizanting_gen_593', factionId: 'baizanting', cityId: 'city_junshitandingbao', generalName: '曼努埃尔·科穆宁', portrait: '/assets/BYZANTINE/baizanting_gen_593.png', eliteName: '拜占征战锐卒', eliteTier: 4 },
         { generalId: 'baizanting_gen_594', factionId: 'baizanting', cityId: 'city_junshitandingbao', generalName: '罗曼努斯四世', portrait: '/assets/BYZANTINE/baizanting_gen_594.png', eliteName: '拜占征战锐卒', eliteTier: 4 },
         { generalId: 'baizanting_shouling', factionId: 'baizanting', cityId: 'city_junshitandingbao', generalName: '雷焦守将', portrait: '/assets/BYZANTINE/baizanting_shouling.png', eliteName: '拜占卫戍锐卒', eliteTier: 4 },
@@ -2111,10 +2131,12 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_boleslaw_brave', factionId: 'bolan', cityId: 'city_poznan', generalName: '勇者波列', portrait: '/assets/POLES/gen_boleslaw_brave.png', eliteName: '皮亚斯特铁骑', eliteTier: 2 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 poland_duchy 块
     
         { generalId: 'bolan_gen_135', factionId: 'bolan', cityId: 'city_liweifu', generalName: '尼古拉·波托茨基', portrait: '/assets/POLES/bolan_gen_135.png', eliteName: '波兰征战锐卒', eliteTier: 4 },
-        { generalId: 'bolan_gen_136', factionId: 'bolan', cityId: 'city_liweifu', generalName: '马尔钦·卡利诺夫斯基', portrait: '/assets/POLES/bolan_gen_136.png', eliteName: '波兰征战锐卒', eliteTier: 4 },
+        { generalId: 'bolan_gen_136', factionId: 'bolan', cityId: 'city_liweifu', generalName: '卡利诺夫斯基', portrait: '/assets/POLES/bolan_gen_136.png', eliteName: '波兰征战锐卒', eliteTier: 4 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「马尔钦·卡利诺夫斯基」
         { generalId: 'bolan_gen_138', factionId: 'bolan', cityId: 'city_huasha', generalName: '扬二世·卡齐米日', portrait: '/assets/POLES/bolan_gen_138.png', eliteName: '波兰中军精骑', eliteTier: 3 },
         { generalId: 'bolan_gen_696', factionId: 'bolan', cityId: 'city_liweifu', generalName: '扬·塔尔诺夫斯基', portrait: '/assets/POLES/bolan_gen_696.png', eliteName: '波兰中军精骑', eliteTier: 3 },
-        { generalId: 'bolan_gen_724', factionId: 'bolan', cityId: 'city_liweifu', generalName: '费利克斯·卡齐米日·波托茨基', portrait: '/assets/POLES/bolan_gen_724.png', eliteName: '波兰中军精骑', eliteTier: 3 },
+        { generalId: 'bolan_gen_724', factionId: 'bolan', cityId: 'city_liweifu', generalName: '费利克斯·波托茨基', portrait: '/assets/POLES/bolan_gen_724.png', eliteName: '波兰中军精骑', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「费利克斯·卡齐米日·波托茨基」
     ],
 
     // ── 2026-08-04 新增：普热梅斯二世（波兹南公爵/大波兰公/波兰国王）──
@@ -5145,7 +5167,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     luomu: [
         { generalId: 'luomu_jilijie', cityId: 'city_yikeniwumu', generalName: '基利杰', portrait: '/assets/TURKS/luomu_jilijie.png', eliteName: '罗姆骑兵', eliteTier: 3 },
-        { generalId: 'luomu_gen_618', factionId: 'luomu', cityId: 'city_yikeniwumu', generalName: '基利杰·阿尔斯兰二世', portrait: '/assets/TURKS/luomu_gen_618.png', eliteName: '罗姆中军精骑', eliteTier: 3 },
+        { generalId: 'luomu_gen_618', factionId: 'luomu', cityId: 'city_yikeniwumu', generalName: '阿尔斯兰二世', portrait: '/assets/TURKS/luomu_gen_618.png', eliteName: '罗姆中军精骑', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「基利杰·阿尔斯兰二世」
         { generalId: 'luomu_shouling', factionId: 'luomu', cityId: 'city_yikeniwumu', generalName: '罗姆主将', portrait: '/assets/TURKS/luomu_shouling.png', eliteName: '罗姆卫戍锐卒', eliteTier: 4 },
     ],
 
@@ -5191,11 +5214,13 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'osman_gen_673', factionId: 'osman', cityId: 'city_sofia', generalName: '卡西姆帕夏', portrait: '/assets/TURKS/osman_gen_673.png', eliteName: '奥斯征战锐卒', eliteTier: 4 },
         { generalId: 'osman_gen_674', factionId: 'osman', cityId: 'city_aidiernei', generalName: '穆拉德二世', portrait: '/assets/TURKS/osman_gen_674.png', eliteName: '奥斯中军精骑', eliteTier: 3 },
         { generalId: 'osman_gen_679', factionId: 'osman', cityId: 'city_belgrade', generalName: '阿里贝伊', portrait: '/assets/TURKS/osman_gen_679.png', eliteName: '奥斯征战锐卒', eliteTier: 4 },
-        { generalId: 'osman_gen_713', factionId: 'osman', cityId: 'city_budapeisi', generalName: '科普律吕·法齐尔·艾哈迈德帕夏', portrait: '/assets/TURKS/osman_gen_713.png', eliteName: '奥斯中军精骑', eliteTier: 3 },
+        { generalId: 'osman_gen_713', factionId: 'osman', cityId: 'city_budapeisi', generalName: '科普律吕·艾哈迈德', portrait: '/assets/TURKS/osman_gen_713.png', eliteName: '奥斯中军精骑', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「科普律吕·法齐尔·艾哈迈德帕夏」
         { generalId: 'osman_gen_714', factionId: 'osman', cityId: 'city_khotyn', generalName: '侯赛因帕夏', portrait: '/assets/TURKS/osman_gen_714.png', eliteName: '奥斯征战锐卒', eliteTier: 4 },
         { generalId: 'osman_gen_717', factionId: 'osman', cityId: 'city_belgrade', generalName: '萨里·苏莱曼帕夏', portrait: '/assets/TURKS/osman_gen_717.png', eliteName: '奥斯征战锐卒', eliteTier: 4 },
         { generalId: 'osman_gen_720', factionId: 'osman', cityId: 'city_belgrade', generalName: '易卜拉欣帕夏', portrait: '/assets/TURKS/osman_gen_720.png', eliteName: '奥斯征战锐卒', eliteTier: 4 },
-        { generalId: 'osman_gen_722', factionId: 'osman', cityId: 'city_belgrade', generalName: '科普律吕·法齐尔·穆斯塔法帕夏', portrait: '/assets/TURKS/osman_gen_722.png', eliteName: '奥斯中军精骑', eliteTier: 3 },
+        { generalId: 'osman_gen_722', factionId: 'osman', cityId: 'city_belgrade', generalName: '科普律吕·穆斯塔法', portrait: '/assets/TURKS/osman_gen_722.png', eliteName: '奥斯中军精骑', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「科普律吕·法齐尔·穆斯塔法帕夏」
     ],
 
     sailiugu: [
@@ -5233,7 +5258,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'womaya_musa', factionId: 'womaya', cityId: 'city_damasikusi', generalName: '穆萨伊本奴萨尔', portrait: '/assets/ORIE/womaya_musa.png', eliteName: '凯鲁万阿拉伯', eliteTier: 3 },
     
-        { generalId: 'womaya_gen_472', factionId: 'womaya', cityId: 'city_merv', generalName: '奥斯曼·伊本·马苏德', portrait: '/assets/ORIE/womaya_gen_472.png', eliteName: '倭马征战锐卒', eliteTier: 4 },
+        { generalId: 'womaya_gen_472', factionId: 'womaya', cityId: 'city_merv', generalName: '奥斯曼·马苏德', portrait: '/assets/ORIE/womaya_gen_472.png', eliteName: '倭马征战锐卒', eliteTier: 4 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「奥斯曼·伊本·马苏德」
         { generalId: 'womaya_gen_474', factionId: 'womaya', cityId: 'city_merv', generalName: '屈底波', portrait: '/assets/ORIE/womaya_gen_474.png', eliteName: '倭马中军精骑', eliteTier: 3 },
         { generalId: 'womaya_gen_489', factionId: 'womaya', cityId: 'city_merv', generalName: '朱奈德', portrait: '/assets/ORIE/womaya_gen_489.png', eliteName: '倭马征战锐卒', eliteTier: 4 },
         { generalId: 'womaya_gen_490', factionId: 'womaya', cityId: 'city_lanshi', generalName: '阿萨德', portrait: '/assets/ORIE/womaya_gen_490.png', eliteName: '倭马中军精骑', eliteTier: 3 },
@@ -5347,7 +5373,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'bfe_abdullah_ali', factionId: 'abasi', cityId: 'city_damasikusi', generalName: '阿卜杜拉', portrait: '/assets/ORIE/bfe_abdullah_ali.png', eliteName: '大扎卜黑衣卫', eliteTier: 3 }, // 754 尼西比斯叛乱所部
         { generalId: 'abasi_imam', factionId: 'abasi', cityId: 'city_bageda', generalName: '伊玛目', portrait: '/assets/ORIE/abasi_imam.png', eliteName: '巴格达卫兵', eliteTier: 4 },
     
-        { generalId: 'abasi_gen_491', factionId: 'abasi', cityId: 'city_samaerhan', generalName: '齐亚德·伊本·萨利赫', portrait: '/assets/ORIE/abasi_gen_491.png', eliteName: '阿拔中军精骑', eliteTier: 3 },
+        { generalId: 'abasi_gen_491', factionId: 'abasi', cityId: 'city_samaerhan', generalName: '齐亚德·萨利赫', portrait: '/assets/ORIE/abasi_gen_491.png', eliteName: '阿拔中军精骑', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「齐亚德·伊本·萨利赫」
         { generalId: 'abasi_gen_583', factionId: 'abasi', cityId: 'city_bageda', generalName: '伊本·穆斯利马', portrait: '/assets/ORIE/abasi_gen_583.png', eliteName: '阿拔征战锐卒', eliteTier: 4 },
     ],
 
@@ -5538,7 +5565,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'ayoubu_lulu', factionId: 'ayoubu', cityId: 'city_suez', generalName: '鲁鲁', portrait: '/assets/ORIE/ayoubu_lulu.png', eliteName: '埃及红海舟师', eliteTier: 2 },
 
     
-        { generalId: 'ayoubu_gen_619', factionId: 'ayoubu', cityId: 'city_emesa', generalName: '穆罕默德·伊本·塔基丁', portrait: '/assets/ORIE/ayoubu_gen_619.png', eliteName: '阿尤中军精骑', eliteTier: 3 },
+        { generalId: 'ayoubu_gen_619', factionId: 'ayoubu', cityId: 'city_emesa', generalName: '穆罕默德·塔基丁', portrait: '/assets/ORIE/ayoubu_gen_619.png', eliteName: '阿尤中军精骑', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「穆罕默德·伊本·塔基丁」
         { generalId: 'ayoubu_gen_629', factionId: 'ayoubu', cityId: 'city_damasikusi', generalName: '纳西尔·优素福', portrait: '/assets/ORIE/ayoubu_gen_629.png', eliteName: '阿尤征战锐卒', eliteTier: 4 },
     ],
 
@@ -5632,7 +5660,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'pangzha_halixinge', factionId: 'xike', cityId: 'city_atuoke', generalName: '哈里辛格', portrait: '/assets/PURU/pangzha_halixinge.png', eliteName: '阿卡利狂骑', eliteTier: 2 },
 
     
-        { generalId: 'xike_gen_732', factionId: 'xike', cityId: 'city_laheer', generalName: '沙姆·辛格·阿塔里瓦拉', portrait: '/assets/PURU/xike_gen_732.png', eliteName: '锡克中军精骑', eliteTier: 3 },
+        { generalId: 'xike_gen_732', factionId: 'xike', cityId: 'city_laheer', generalName: '阿塔里瓦拉', portrait: '/assets/PURU/xike_gen_732.png', eliteName: '锡克中军精骑', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「沙姆·辛格·阿塔里瓦拉」
     ],
 
     deli: [
@@ -6620,7 +6649,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // 🔴 [2026-11-11 GG第五轮·补二级军团史实武将] 吉尔·德·阿尔沃诺斯（1310–1367，枢机主教兼教皇国军务总督；1353–1367 统军削平罗马及教皇国割据并颁《埃吉迪奥宪章》）
         { generalId: 'jiaohuangguo_albornoz', factionId: 'jiaohuangguo', cityId: 'city_luoma', generalName: '阿尔沃诺斯', portrait: '/assets/ROMA/jiaohuangguo_albornoz.png', eliteName: '教廷卫戍兵', eliteTier: 3 },
         // 🔴 [2026-11-15 按史补齐帝国时代意大利军团] 马尔坎托尼奥·科隆纳（Marcantonio II Colonna，1535–1584，教皇国舰队总司令，1571年自罗马/奇维塔韦基亚出航统率教皇旗舰参战勒班陀海战大捷）
-        { generalId: 'jiaohuangguo_colonna', factionId: 'jiaohuangguo', cityId: 'city_luoma', generalName: '马尔坎托尼奥·科隆纳', portrait: '/assets/ROMA/jiaohuangguo_colonna.png', eliteName: '教皇旗舰卫队', eliteTier: 3 },
+        { generalId: 'jiaohuangguo_colonna', factionId: 'jiaohuangguo', cityId: 'city_luoma', generalName: '科隆纳', portrait: '/assets/ROMA/jiaohuangguo_colonna.png', eliteName: '教皇旗舰卫队', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「马尔坎托尼奥·科隆纳」
     ],     yinduxila: [
         { generalId: 'shiyuzu_aolaqiuzhang', factionId: 'yinduxila', cityId: 'city_aola', generalName: '阿波罗多洛斯', portrait: '/assets/MACEDONIAN/shiyuzu_aolaqiuzhang.png', eliteName: '食鱼族标枪兵', eliteTier: 4 },   // 奥拉（格德罗西亚边缘防区希腊裔长官） ｜🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 shiyuzu 块
     ],
@@ -6642,7 +6672,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
     antonians: [
         { generalId: 'antonians_gen_5', factionId: 'antonians', cityId: 'city_luoma', generalName: '马克·安东尼', portrait: '/assets/ROMA/antonians_gen_5.png', eliteName: '安东中军精骑', eliteTier: 3 },
-        { generalId: 'antonians_gen_105', factionId: 'antonians', cityId: 'city_perusia', generalName: '卢基乌斯·安东尼乌斯', portrait: '/assets/ROMA/antonians_gen_105.png', eliteName: '安东征战锐卒', eliteTier: 4 },
+        { generalId: 'antonians_gen_105', factionId: 'antonians', cityId: 'city_perusia', generalName: '安东尼乌斯', portrait: '/assets/ROMA/antonians_gen_105.png', eliteName: '安东征战锐卒', eliteTier: 4 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「卢基乌斯·安东尼乌斯」
     ],
     aquitani: [
         { generalId: 'aquitani_shouling', factionId: 'aquitani', cityId: 'city_bordeaux', generalName: '阿基坦诸部盟主', portrait: '/assets/CELTS/aquitani_shouling.png', eliteName: '阿基卫戍锐卒', eliteTier: 4 },
@@ -6932,7 +6963,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'pinglu_wang_shouling', factionId: 'pinglu_wang', cityId: 'city_linzi', generalName: '青州牙将', portrait: '/assets/CENTRAL/pinglu_wang_shouling.png', eliteName: '青州卫戍锐卒', eliteTier: 4 },
     ],
     pompeians: [
-        { generalId: 'pompeians_gen_90', factionId: 'pompeians', cityId: 'city_zaragoza', generalName: '卢基乌斯·阿弗拉尼乌斯', portrait: '/assets/ROMA/pompeians_gen_90.png', eliteName: '庞培征战锐卒', eliteTier: 4 },
+        { generalId: 'pompeians_gen_90', factionId: 'pompeians', cityId: 'city_zaragoza', generalName: '阿弗拉尼乌斯', portrait: '/assets/ROMA/pompeians_gen_90.png', eliteName: '庞培征战锐卒', eliteTier: 4 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「卢基乌斯·阿弗拉尼乌斯」
         { generalId: 'pompeians_gen_91', factionId: 'pompeians', cityId: 'city_zaragoza', generalName: '马库斯·佩特雷乌斯', portrait: '/assets/ROMA/pompeians_gen_91.png', eliteName: '庞培征战锐卒', eliteTier: 4 },
         { generalId: 'pompeians_gen_96', factionId: 'pompeians', cityId: 'city_jiataji', generalName: '梅特卢斯·西庇阿', portrait: '/assets/ROMA/pompeians_gen_96.png', eliteName: '庞培征战锐卒', eliteTier: 4 },
         { generalId: 'pompeians_gen_98', factionId: 'pompeians', cityId: 'city_cordoba', generalName: '小格奈乌斯·庞培', portrait: '/assets/ROMA/pompeians_gen_98.png', eliteName: '庞培征战锐卒', eliteTier: 4 },
@@ -7004,7 +7036,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'tbilisi_emirate_shouling', factionId: 'tbilisi_emirate', cityId: 'city_dibilisi', generalName: '第比利斯埃米尔', portrait: '/assets/ORIE/tbilisi_emirate_shouling.png', eliteName: '第比卫戍锐卒', eliteTier: 4 },
     ],
     tirmidh_musa: [
-        { generalId: 'tirmidh_musa_gen_473', factionId: 'tirmidh_musa', cityId: 'city_tamid', generalName: '穆萨·伊本·阿卜杜拉', portrait: '/assets/PERSIAN/tirmidh_musa_gen_473.png', eliteName: '怛蜜征战锐卒', eliteTier: 4 },
+        { generalId: 'tirmidh_musa_gen_473', factionId: 'tirmidh_musa', cityId: 'city_tamid', generalName: '穆萨·阿卜杜拉', portrait: '/assets/PERSIAN/tirmidh_musa_gen_473.png', eliteName: '怛蜜征战锐卒', eliteTier: 4 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「穆萨·伊本·阿卜杜拉」
     ],
     tongma: [
         { generalId: 'tongma_shouling', factionId: 'tongma', cityId: 'city_zhending', generalName: '铜马诸部渠帅', portrait: '/assets/WEI/tongma_shouling.png', eliteName: '铜马卫戍锐卒', eliteTier: 4 },
@@ -7121,7 +7154,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
     morea_despotate: [
         // 🔴 [2026-11-15 按史补齐城堡时代摩里亚军团] 曼努埃尔·坎塔库泽努斯（Manuel Kantakouzenos，约1326–1380，首任摩里亚专制君主，1349–1380坐镇米斯特拉斯/斯巴达平定地方叛乱并屡挫突厥劫掠舰队）
-        { generalId: 'morea_kantakouzenos', factionId: 'morea_despotate', cityId: 'city_sparta', generalName: '曼努埃尔·坎塔库泽努斯', portrait: '/assets/SPARTANS/morea_kantakouzenos.png', eliteName: '摩里亚重甲骑兵', eliteTier: 3 },
+        { generalId: 'morea_kantakouzenos', factionId: 'morea_despotate', cityId: 'city_sparta', generalName: '坎塔库泽努斯', portrait: '/assets/SPARTANS/morea_kantakouzenos.png', eliteName: '摩里亚重甲骑兵', eliteTier: 3 },
+  // ⇦ [2026-11-23 主人令「人名超过 9 字简化」] 原名「曼努埃尔·坎塔库泽努斯」
     ],
     thessalonica_kingdom: [
         // 🔴 [2026-11-15 按史补齐城堡时代瓦尔达尔军团] 博尼法乔一世（Boniface I of Montferrat，约1150–1207，第四次十字军统帅、塞萨洛尼基王国开国国王，1204年建都塞萨洛尼基经略马其顿与色雷斯）
