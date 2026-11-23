@@ -10157,11 +10157,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 19,
             "offsetY": -22
         },
-        "/assets/WEI/__闲置__daming_11.png": {
-            "scale": 1.01,
-            "offsetX": 0,
-            "offsetY": -8
-        },
         "/assets/WEI/__闲置__daming_12.png": {
             "scale": 1.07,
             "offsetX": 0,
@@ -11808,7 +11803,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 10
         },
         "/assets/CENTRAL/yuwen_xu_gen_443.png": {
-            "scale": 1.05,
+            "scale": 1.07,
             "offsetX": 0,
             "offsetY": 4
         },
@@ -12282,7 +12277,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -21,
             "offsetY": -21
         },
-        "/assets/WEI/中山国 · 中山王尚.png": {
+        "/assets/WEI/__多余__WEI_02.png": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -7
@@ -12302,7 +12297,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/WEI/中山国 · 司马1.png": {
+        "/assets/WEI/__多余__WEI_01.png": {
             "scale": 1,
             "offsetX": 7,
             "offsetY": -10
@@ -12317,7 +12312,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 7,
             "offsetY": -10
         },
-        "/assets/XIANBEI/林胡 · 林胡王.png": {
+        "/assets/XIANBEI/__多余__XIANBEI_01.png": {
             "scale": 1,
             "offsetX": 10,
             "offsetY": -18
@@ -12476,6 +12471,31 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.28,
             "offsetX": 40,
             "offsetY": -6
+        },
+        "/assets/WEI/bfe_cb_gongsun_d_1.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": -8
+        },
+        "/assets/ORIE/hatra_gen_293.png": {
+            "scale": 1.04,
+            "offsetX": 18,
+            "offsetY": 5
+        },
+        "/assets/WEI/caowei_shouling.png": {
+            "scale": 1.2,
+            "offsetX": 5,
+            "offsetY": -2
+        },
+        "/assets/KOREA/gaogouli_gen_284.png": {
+            "scale": 1.21,
+            "offsetX": 0,
+            "offsetY": -3
+        },
+        "/assets/WEI/caowei_gen_18.png": {
+            "scale": 1.22,
+            "offsetX": 0,
+            "offsetY": 0
         }
     },
     "folderGuides": {

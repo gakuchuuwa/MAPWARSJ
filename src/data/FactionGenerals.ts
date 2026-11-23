@@ -289,7 +289,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     antiaokegongguo: [
         { generalId: 'gen_nur_ad_din', cityId: 'city_latajiya', generalName: '努尔丁', portrait: '/assets/ORIE/antiaokegongguo_nuerding.png', eliteName: '赞吉古拉姆骑', eliteTier: 2 },
         // 🔴 [2026-11-09 主人令「对不上的可以新建势力」「势力对照年代，要用年份长的，知名度高的」] 从原势力挪入（武将本人年代落在原势力存续期之外）
-        { generalId: 'emesene_xierkuhe', factionId: 'antiaokegongguo', cityId: 'city_emesa', generalName: '希尔库赫', portrait: '/assets/ORIE/emesene_xierkuhe.png', eliteName: '阿萨德重装骑', eliteTier: 2 },
+        { generalId: 'emesene_xierkuhe', factionId: 'antiaokegongguo', cityId: 'city_emesa', generalName: '希尔库赫', portrait: '/assets/ORIE/emesene_xierkuhe.png', eliteName: '霍姆斯重甲骑', eliteTier: 2 },   // 🔴 [2026-11-23 主人令「不要这种特指，用泛称」] 原「阿萨德重装骑」取自希尔库赫本名号 Asad al-Din；改以其受封的霍姆斯（Emesa，即本据点）重甲骑为号
     
         { generalId: 'antiaokegongguo_gen_616', factionId: 'antiaokegongguo', cityId: 'city_niniwei', generalName: '赛义夫丁·加齐二世', portrait: '/assets/ORIE/antiaokegongguo_gen_616.png', eliteName: '赞吉征战锐卒', eliteTier: 4 },
     ],
@@ -1230,7 +1230,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     saierweiya: [
 
-        { generalId: 'gen_stefan_dusan', eliteName: '杜尚重甲骑', eliteTier: 1, cityId: 'city_skopje', generalName: '斯蒂芬杜尚', portrait: '/assets/SLAVIC/gen_stefan_dusan.png' },
+        { generalId: 'gen_stefan_dusan', eliteName: '拉什卡重甲骑', eliteTier: 1, cityId: 'city_skopje', generalName: '斯蒂芬杜尚', portrait: '/assets/SLAVIC/gen_stefan_dusan.png' },   // 🔴 [2026-11-23 主人令] 原「杜尚重甲骑」把本人名杜尚写进番号（播报会念成「斯蒂芬杜尚亲率杜尚重甲骑」），按核定表回退「拉什卡重甲骑」（塞尔维亚王畿拉什卡）
 
         // 🔴 [2026-10-20 经典战规则] 武卡辛＝塞尔维亚领主（1371 马里查战役与弟乌格列沙一同战死）→ 普里莱普无据点，取最近同风格据点贝尔格莱德（SLAVIC）；城堡×斯拉夫＝城堡时代博亚尔重骑军团；立绘留空
 
@@ -1397,11 +1397,11 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'mazhaer_ulazlo_i', factionId: 'mazhaer', cityId: 'city_saigede', generalName: '乌拉斯洛一世', portrait: '/assets/MAGYAR/mazhaer_ulazlo_i.png', eliteName: '塞格德骑兵', eliteTier: 3 },
         // 🔴 [2026-11-11 GG第五轮·补二级军团史实武将] 巴林特·特勒克（Bálint Török，1502–1551，匈牙利南境统帅兼琼格拉德—塞格德领主；1527 年于塞格德近郊击败约万·内纳德军）
         { generalId: 'mazhaer_balint_torok', factionId: 'mazhaer', cityId: 'city_saigede', generalName: '特勒克', portrait: '/assets/MAGYAR/mazhaer_balint_torok.png', eliteName: '蒂萨河轻骑', eliteTier: 3 },
-    { generalId: 'mazhaer_xiongyatilasiluo', factionId: 'mazhaer', cityId: 'city_huneiduolala', generalName: '匈雅提拉斯洛', portrait: '/assets/MAGYAR/mazhaer_xiongyatilasiluo.png', eliteName: '匈雅提家卫骑', eliteTier: 4 },   // 🔴 [2026-11-01 空据点补将] 匈雅提家族世领胡内多阿拉堡
+    { generalId: 'mazhaer_xiongyatilasiluo', factionId: 'mazhaer', cityId: 'city_huneiduolala', generalName: '匈雅提拉斯洛', portrait: '/assets/MAGYAR/mazhaer_xiongyatilasiluo.png', eliteName: '胡内多阿拉骑', eliteTier: 4 },   // 🔴 [2026-11-23 主人令] 原「匈雅提家卫骑」把家族姓写进番号，按核定表回退「胡内多阿拉骑」（匈雅提家族世领胡内多阿拉堡，2026-11-01 空据点补将）
         // 🔴 [2026-10-20 主人令「名将剧情要写最知名战役」] 拉约什二世＝匈牙利国王（1526 莫哈奇战死）→ 布达佩斯（MAGYAR）；帝国时代骠骑先锋军团；立绘留空
         { generalId: 'gen_lajos_ii', cityId: 'city_budapeisi', generalName: '拉约什二世', portrait: '/assets/MAGYAR/gen_lajos_ii.png', eliteName: '布达王室卫', eliteTier: 4 },
 
-        { generalId: 'mazhaer_majiashi', cityId: 'city_budapeisi', generalName: '马加什一世', portrait: '/assets/MAGYAR/mazhaer_majiashi.png', eliteName: '匈牙利黑军团', eliteTier: 2 },
+        { generalId: 'mazhaer_majiashi', cityId: 'city_budapeisi', generalName: '马加什一世', portrait: '/assets/MAGYAR/mazhaer_majiashi.png', eliteName: '匈牙利黑军', eliteTier: 2 },   // 🔴 [2026-11-23 主人令] 原「匈牙利黑军团」与基尼日、匈雅提亚诺什的「匈牙利黑军」近乎同号，按核定表统一为「匈牙利黑军」
 
         // 🔴 [2026-10-20 经典战规则] 贝拉四世＝匈牙利王（1241 赛约河败于拔都，后重建王国）→ 布达佩斯·匈牙利；普将；封建×马扎尔＝封建时代马扎尔军团；立绘留空
 
@@ -1413,9 +1413,9 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         // 🔴 [2026-11-09 主人令「先确立这些军团该存在吗，然后给存在的军团补武将，没有的话就新建武将」]
         //    基尼日·帕尔（1432–1494，马加什一世麾下黑军统帅、蒂米什伯爵，镇守匈牙利南境；1479 面包原之战大破奥斯曼）｜势力 匈牙利｜据点 塞格德（HUNS）｜普将｜精锐「匈牙利黑军」T2（挂第 4 人，到上限）｜立绘留空
-        { generalId: 'bfe_kinizsi', factionId: 'mazhaer', cityId: 'city_belgrade', generalName: '基尼日', portrait: '/assets/MAGYAR/bfe_kinizsi.png', eliteName: '马加什黑旅', eliteTier: 2 },
+        { generalId: 'bfe_kinizsi', factionId: 'mazhaer', cityId: 'city_belgrade', generalName: '基尼日', portrait: '/assets/MAGYAR/bfe_kinizsi.png', eliteName: '匈牙利黑军', eliteTier: 2 },   // 🔴 [2026-11-23 主人令] 原「马加什黑旅」含马加什人名，按核定表回退「匈牙利黑军」
 
-        { generalId: 'xiongyati_yannuoshi', factionId: 'mazhaer', cityId: 'city_belgrade', generalName: '匈雅提亚诺什', portrait: '/assets/MAGYAR/xiongyati_yannuoshi.png', eliteName: '马加什黑旅', eliteTier: 2 },
+        { generalId: 'xiongyati_yannuoshi', factionId: 'mazhaer', cityId: 'city_belgrade', generalName: '匈雅提亚诺什', portrait: '/assets/MAGYAR/xiongyati_yannuoshi.png', eliteName: '匈牙利黑军', eliteTier: 2 },   // 🔴 [2026-11-23 主人令] 原「马加什黑旅」含马加什人名，按核定表回退「匈牙利黑军」（马加什一世、基尼日同号）
 
         { generalId: 'mazhaer_toldi', factionId: 'mazhaer', cityId: 'city_budapeisi', generalName: '米克罗斯陶笛', portrait: '/assets/MAGYAR/mazhaer_toldi.png', eliteName: '马扎尔骠骑', eliteTier: 3 },
 
@@ -1954,7 +1954,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     jinzhang: [
 
-        { generalId: 'gen_batu', cityId: 'city_salai', generalName: '拔都', portrait: '/assets/CENTRAL_ASIA/gen_batu.png', eliteName: '钦察怯薛铁骑', eliteTier: 2 },
+        { generalId: 'gen_batu', cityId: 'city_salai', generalName: '拔都', portrait: '/assets/CENTRAL_ASIA/gen_batu.png', eliteName: '金帐怯薛铁骑', eliteTier: 2 },   // 🔴 [2026-11-23 主人令] 按核定表「拔都、马麦、那海统一改挂金帐怯薛铁骑」落回；原「钦察怯薛铁骑」与另两将不同号
 
         // 🔴 [2026-10-20 经典战规则] 库特卢格＝金帐王公（1362 蓝水河三王之一，被阿尔吉尔达斯击败）→ 萨莱（CENTRAL_ASIA）；城堡×中部亚洲＝城堡时代察合台军团；立绘留空
 
@@ -1962,13 +1962,13 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         // 🔴 [2026-10-20 经典战规则] 马麦＝金帐权臣（1380 库利科沃被德米特里击败）→ 萨莱（CENTRAL_ASIA）；城堡时代察合台军团；立绘留空
 
-        { generalId: 'gen_mamai', cityId: 'city_salai', generalName: '马麦', portrait: '/assets/CENTRAL_ASIA/gen_mamai.png', eliteName: '拔都怯薛骑', eliteTier: 2 },
+        { generalId: 'gen_mamai', cityId: 'city_salai', generalName: '马麦', portrait: '/assets/CENTRAL_ASIA/gen_mamai.png', eliteName: '金帐怯薛铁骑', eliteTier: 2 },   // 🔴 [2026-11-23 主人令] 原「拔都怯薛骑」把金帐开国大汗拔都的人名写进番号，按核定表回退「金帐怯薛铁骑」
 
         { generalId: 'gen_astrakhan_khan', cityId: 'city_salai', generalName: '阿斯特拉', portrait: '/assets/CENTRAL_ASIA/gen_astrakhan_khan.png', eliteName: '萨莱骑兵', eliteTier: 4 },
 
         // 🔴 [2026-10-20 经典战规则] 那海＝金帐权臣、实际统治者（1278 德鲁斯塔尔围攻伊瓦伊洛）→ 萨莱·金帐；名将；封建×中亚＝封建时代河中军团；立绘留空
 
-        { generalId: 'jinzhang_nogai', cityId: 'city_salai', generalName: '那海', portrait: '/assets/CENTRAL_ASIA/jinzhang_nogai.png', eliteName: '拔都怯薛骑', eliteTier: 2 },
+        { generalId: 'jinzhang_nogai', cityId: 'city_salai', generalName: '那海', portrait: '/assets/CENTRAL_ASIA/jinzhang_nogai.png', eliteName: '金帐怯薛铁骑', eliteTier: 2 },   // 🔴 [2026-11-23 主人令] 原「拔都怯薛骑」把金帐开国大汗拔都的人名写进番号，按核定表回退「金帐怯薛铁骑」（拔都、马麦、那海同号）
 
         { generalId: 'jinzhang_tokhtamysh', factionId: 'jinzhang', cityId: 'city_salai', generalName: '脱脱迷失汗', portrait: '/assets/CENTRAL_ASIA/jinzhang_tokhtamysh.png', eliteName: '白帐斡儿朵', eliteTier: 3 },
         { generalId: 'jinzhang_urus', factionId: 'jinzhang', cityId: 'city_salai', generalName: '兀鲁思汗', portrait: '/assets/CENTRAL_ASIA/jinzhang_urus.png', eliteName: '萨莱骑兵', eliteTier: 4 },
@@ -2274,7 +2274,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         // 🔴 [2026-10-28 主人令「一个势力不要开战，要不就分开势力」] 朱泚单立势力「大秦」（783 据长安称帝，国号秦，建元应天；784 改国号汉），
         //    不再挂在唐国下，免得奉天保卫战／收复长安战出现唐打唐。
 
-        { generalId: 'tang_zhuci', cityId: 'city_changan', factionId: 'da_qin', generalName: '朱泚', portrait: '/assets/CENTRAL/tang_zhuci.png', eliteName: '泾原姚令言部', eliteTier: 4 },   // 🔴 [2026-11-10 主人令「哪有自己叫自己乱兵的」] 原「泾原乱兵」是唐史站在朝廷立场的贬称；部队本为泾原节度使镇军、783 年赴长安哗变拥立朱泚，按史原名改「泾原军」（3 字史源名，已登记 ELITE_HISTORIC_NAMES）
+        { generalId: 'tang_zhuci', cityId: 'city_changan', factionId: 'da_qin', generalName: '朱泚', portrait: '/assets/CENTRAL/tang_zhuci.png', eliteName: '泾原军', eliteTier: 4 },   // 🔴 [2026-11-23 主人令「不要搞这种特指，又不是什么有名的精锐，用泛称」] 原「泾原姚令言部」把泾原节度使姚令言的人名写进番号，改回泛称「泾原军」（3 字史源名，已登记 ELITE_HISTORIC_NAMES）；再前身「泾原乱兵」是唐史站在朝廷立场的贬称（2026-11-10 主人令）
 
         // 🔴 [2026-10-20 主人「武将安置错误请修复，例如霍去病」] 霍去病：酒泉只是传说，他没有驻过；骠骑将军驻京师 → 长安（汉国）
 
@@ -3292,7 +3292,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         // 🔴 [2026-10-20 经典战规则] 癿加思兰＝鞑靼太师（1473 红盐池被王越夜袭）→ 河套（XIANBEI）；城堡时代漠南蒙古军团；立绘留空
 
-        { generalId: 'gen_beg_arslan', cityId: 'city_hetao', generalName: '癿加思兰', portrait: '/assets/XIANBEI/gen_beg_arslan.png', eliteName: '满都鲁铁骑', eliteTier: 2 },
+        { generalId: 'gen_beg_arslan', cityId: 'city_hetao', generalName: '癿加思兰', portrait: '/assets/XIANBEI/gen_beg_arslan.png', eliteName: '河套铁骑', eliteTier: 2 },   // 🔴 [2026-11-23 主人令「不要特指，用泛称」] 原「满都鲁铁骑」把蒙古大汗满都鲁的人名写进番号；《明史·卷三二七·鞑靼传》癿加思兰以鞑靼太师拥众入据河套（成化九年王越红盐池夜袭破其帐），据点即河套，改取驻地泛称「河套铁骑」
 
     
         { generalId: 'dada_ming_gen_132', factionId: 'dada_ming', cityId: 'city_kerulen', generalName: '满都海哈屯', portrait: '/assets/XIANBEI/dada_ming_gen_132.png', eliteName: '鞑靼中军精骑', eliteTier: 3 },
@@ -3909,7 +3909,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'huarazim_jalal', cityId: 'city_fanyanna', generalName: '扎兰丁', portrait: '/assets/CENTRAL_ASIA/huarazim_jalal.png', eliteName: '康里禁卫骑', eliteTier: 1 },
         // 🔴 [2026-11-02 主人令] 马蒙＝玉龙杰赤的花剌子模沙（马蒙·伊本·穆罕默德，卒 997，995 灭卡特的阿夫里格王朝）；当时国号就是「花剌子模」，「马蒙王朝」是后人叫法 → 并入花剌子模势力（同势力不打架）；保留原军团与精锐
 
-        { generalId: 'anushidgin_yile', factionId: 'huarazim', cityId: 'city_khiva', generalName: '伊勒', portrait: '/assets/CENTRAL_ASIA/anushidgin_yile.png', eliteName: '伊勒骑兵', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 anushidgin 块
+        { generalId: 'anushidgin_yile', factionId: 'huarazim', cityId: 'city_khiva', generalName: '伊勒', portrait: '/assets/CENTRAL_ASIA/anushidgin_yile.png', eliteName: '阿姆河岸骑兵', eliteTier: 4 },   // 🔴 [2026-11-23 主人令] 原「伊勒骑兵」与武将名伊勒完全同形，按核定表回退「阿姆河岸骑兵」（花剌子模阿姆河绿洲）；再前身见 2026-11-11 同族同祖合并令
         { generalId: 'dayuzi_yinalechihei', factionId: 'huarazim', cityId: 'city_sailan', generalName: '亦纳勒赤黑', portrait: '/assets/CENTRAL_ASIA/dayuzi_yinalechihei.png', eliteName: '玉兹游骑', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 dayuzi 块
     ],
 
