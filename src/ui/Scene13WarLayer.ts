@@ -2772,6 +2772,8 @@ export class Scene13WarLayer {
         this.perfRender = [];
         this.perfFrames = 0;
         this.perfPhase = {};
+        this.perfFn = {};
+        this.installFnTimers();
         this.diagEvents = [];
         this.diagSent = false;
         this.laneReassignStat = { total: 0, behind: 0, behindNoGate: 0, flipped: 0 };
@@ -3792,6 +3794,33 @@ export class Scene13WarLayer {
      */
     private perfPhase: Record<string, number> = {};
     private perfPhaseT = 0;
+    /**
+     * [性能探针 2026-11-23] 按函数累计耗时与调用次数（含其内部再调用的时间）。分阶段数据显示「逐兵循环」和「收尾」
+     * 两段最大，但段内还分不出是谁 ⇒ 给段内的粗粒度函数套计时壳。只在 DEV 装，定位完就该拆掉（每帧约几千次计时）。
+     */
+    private perfFn: Record<string, [number, number]> = {};
+    private fnTimersInstalled = false;
+    private installFnTimers(): void {
+        if (!import.meta.env.DEV || this.fnTimersInstalled) return;
+        this.fnTimersInstalled = true;
+        const self = this as unknown as Record<string, (...a: unknown[]) => unknown>;
+        for (const name of ['search', 'aimAt', 'laneSlotTarget', 'steerManDir', 'flowRedirect', 'leashPoint',
+            'spawnTick', 'stepArrowTowers', 'updateLaneTargets', 'reserveExistingTargets',
+            'stepEffects', 'collapsibleSprites', 'stepCorpses', 'resolveHeroCamTarget', 'refreshRemnantLanes',
+            'tickContactSfx', 'updateTacticalAnimals', 'keepHeroWithTroops', 'pickCenterBuilding']) {
+            const orig = self[name];
+            if (typeof orig !== 'function') continue;
+            self[name] = (...a: unknown[]): unknown => {
+                const t = performance.now();
+                try { return orig.apply(this, a); }
+                finally {
+                    const rec = (this.perfFn[name] ??= [0, 0]);
+                    rec[0] += performance.now() - t;
+                    rec[1]++;
+                }
+            };
+        }
+    }
     private phaseMark(name: string): void {
         if (!import.meta.env.DEV) return;
         const now = performance.now();
@@ -3864,6 +3893,9 @@ export class Scene13WarLayer {
                 // 逐兵循环 / 计数结转 / 推挤 / 收口 / 收尾。哪项大就查哪段。
                 stepPhases: Object.fromEntries(Object.entries(this.perfPhase)
                     .map(([k, v]) => [k, +(v / Math.max(1, this.perfFrames)).toFixed(2)])),
+                // [2026-11-23] 函数级：[每帧平均 ms, 每帧平均调用次数]，含内部再调用的时间
+                stepFns: Object.fromEntries(Object.entries(this.perfFn)
+                    .map(([k, v]) => [k, [+(v[0] / Math.max(1, this.perfFrames)).toFixed(3), +(v[1] / Math.max(1, this.perfFrames)).toFixed(1)]])),
             },
             // [诊断 2026-08-29] 尖峰帧快照（>20ms 帧的战场状态），定位「无水也卡」来源
             spikes: this.spikeLog,

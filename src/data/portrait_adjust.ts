@@ -7957,11 +7957,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/MACEDONIAN/gen_seleucus_i.png": {
-            "scale": 1.1,
-            "offsetX": 8,
-            "offsetY": 7
-        },
         "/assets/CENTRAL/tang_limi.png": {
             "scale": 1.41,
             "offsetX": -11,
@@ -12207,11 +12202,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/WEI/zhongshan_simazhou.png": {
-            "scale": 1.1,
-            "offsetX": 8,
-            "offsetY": -4
-        },
         "/assets/MACEDONIAN/bactria_shouling.png": {
             "scale": 1.21,
             "offsetX": 0,
@@ -12246,16 +12236,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 0
-        },
-        "/assets/XIANBEI/linhu_shouling.png": {
-            "scale": 1.2,
-            "offsetX": 0,
-            "offsetY": -1
-        },
-        "/assets/WEI/zhongshan_wangshang.png": {
-            "scale": 1,
-            "offsetX": 15,
-            "offsetY": -30
         },
         "/assets/WEI/wei_yuanyi_shoujiang.png": {
             "scale": 1.2,
@@ -12311,6 +12291,71 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 0.96,
             "offsetX": 19,
             "offsetY": -21
+        },
+        "/assets/MACEDONIAN/塞琉古帝国 · 塞琉古一世.png": {
+            "scale": 1.16,
+            "offsetX": -21,
+            "offsetY": -21
+        },
+        "/assets/MACEDONIAN/__闲置__MACEDONIAN_03.png": {
+            "scale": 1.1,
+            "offsetX": 8,
+            "offsetY": 7
+        },
+        "/assets/MACEDONIAN/gen_seleucus_i.png": {
+            "scale": 1.16,
+            "offsetX": -21,
+            "offsetY": -21
+        },
+        "/assets/WEI/中山国 · 中山王尚.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -7
+        },
+        "/assets/WEI/baibo_gen_209.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -7
+        },
+        "/assets/WEI/__闲置__WEI_04.png": {
+            "scale": 1,
+            "offsetX": 15,
+            "offsetY": -30
+        },
+        "/assets/WEI/zhongshan_wangshang.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -7
+        },
+        "/assets/WEI/中山国 · 司马1.png": {
+            "scale": 1,
+            "offsetX": 7,
+            "offsetY": -10
+        },
+        "/assets/WEI/__闲置__WEI_05.png": {
+            "scale": 1.1,
+            "offsetX": 8,
+            "offsetY": -4
+        },
+        "/assets/WEI/zhongshan_simazhou.png": {
+            "scale": 1,
+            "offsetX": 7,
+            "offsetY": -10
+        },
+        "/assets/XIANBEI/林胡 · 林胡王.png": {
+            "scale": 1,
+            "offsetX": 10,
+            "offsetY": -18
+        },
+        "/assets/XIANBEI/__闲置__XIANBEI_03.png": {
+            "scale": 1.2,
+            "offsetX": 0,
+            "offsetY": -1
+        },
+        "/assets/XIANBEI/linhu_shouling.png": {
+            "scale": 1,
+            "offsetX": 10,
+            "offsetY": -18
         }
     },
     "folderGuides": {
