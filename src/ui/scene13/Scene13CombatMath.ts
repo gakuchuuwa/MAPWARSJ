@@ -237,9 +237,17 @@ export const NET_STUCK_WINDOW = 0.25;
 export const SLIDE_RATE = 0.8;
 export const SLIDE_W = 0.4;
 export const KEEP_TARGET_HP = 0.5;
-export const KITE_RETREAT_DIST = 100;
-export const KITE_SAFE = 70;
-export const KITE_RETREAT_CAP = 300;
+/**
+ * 🔴 [2026-11-23 主人令「弓骑兵能改成一边移动一边攻击吗？要设定一个移动限制吗」] 骑射（边走边射）的几把尺，
+ * 用法见 Scene13WarLayer 的骑射分支。起跑距离不在这里：用兵种表的 kite（70 旧尺 × DE_RULER_K ≈ 94px ≈ 1.75 格，
+ * 刚好在对方挥刀距离外）。
+ *   · RIDE_SHOT_GAP：起跑后再拉开这么远就停下回身站射（≈ 3.75 格，仍在 4 格弓程内，停下照样射）；
+ *   · RIDE_SHOT_BACK_MAX：移动限制——以本场到过的最前位置为准，最多往回退这么远，退满就原地射；
+ *   · RIDE_SHOT_HOLD_SEC：跑不动（撞墙、被挤住）就原地站射这么久再试，防止贴着障碍「原地跑」。
+ */
+export const RIDE_SHOT_GAP = 2 * DE_TILE_PX;
+export const RIDE_SHOT_BACK_MAX = 8 * DE_TILE_PX;
+export const RIDE_SHOT_HOLD_SEC = 1.5;
 export const ATTRITION_START_SEC = 60;
 export const ATTRITION_RAMP_SEC = 45;
 export const ATTRITION_CAP = 4.0;

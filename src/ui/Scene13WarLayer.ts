@@ -110,7 +110,7 @@ import {
     LANE_REGROUP_MAX_DIST,
     LANE_W, MARCH_R, SPREAD_CAP, SEP_DIST, SEP_PAD_FOOT, SEP_PAD_LARGE, SEP_LARGE_RADIUS,
     SEP_SMOOTH, SEP_SPD, SEP_FIGHT, LEASH_LAT, CELL_S, STUCK_IDLE_SEC, NET_STUCK_WINDOW,
-    SLIDE_RATE, SLIDE_W, KEEP_TARGET_HP, KITE_RETREAT_DIST, KITE_SAFE, KITE_RETREAT_CAP,
+    SLIDE_RATE, SLIDE_W, KEEP_TARGET_HP, RIDE_SHOT_GAP, RIDE_SHOT_BACK_MAX, RIDE_SHOT_HOLD_SEC,
     ATTRITION_START_SEC, ATTRITION_RAMP_SEC, ATTRITION_CAP, HKEY, CELL_M, CELL_R,
     SCENE13_SKILL_FILL_SEC,
     gangMulBy, isRangedWeapon, PIKE_BRACE_ENABLED, PIKE_BRACE_FRONT_DEG, PIKE_BRACE_TAKEN,
@@ -8805,6 +8805,7 @@ export class Scene13WarLayer {
         for (const m of this.men) {
             this.releaseReservedTarget(m);
             if (m.hp <= 0) continue;
+            m.rideShot = false;   // 骑射（边走边射）每帧现判：只有下面骑射分支这一帧真的在跑才置位，渲染层据此播跑动帧
             if ((m.dirCd ?? 0) > 0) m.dirCd = Math.max(0, (m.dirCd ?? 0) - dt);
             if ((m.defectInvulnTimer ?? 0) > 0) m.defectInvulnTimer = Math.max(0, (m.defectInvulnTimer ?? 0) - dt);
             // 开场列阵待命：静止渐显，不索敌、不移动、不攻击（主人 2026-08-16）
@@ -9176,70 +9177,93 @@ export class Scene13WarLayer {
                 }
             }
 
-            const foe = m.foe;
+            let foe = m.foe;
             if (foe) {
                 // 🔴 [2026-09-11] 这里**没有**最小射程出口：只剩贴脸目标时照常出手扣血，
                 //    只是不生成弹丸（见下面 tooClose）。理由见 canKeepTarget 头注。
-                const fd2 = 'sprite' in foe ? this.bldDist2(m.x, m.y, foe) : (foe.x - m.x) ** 2 + (foe.y - m.y) ** 2;
+                let fd2 = 'sprite' in foe ? this.bldDist2(m.x, m.y, foe) : (foe.x - m.x) ** 2 + (foe.y - m.y) ** 2;
                 const touchingFoeBld = 'sprite' in foe && (
                     (m.blockedBy === foe && this.battleSec - (m.blockedAt ?? -99) < 0.35)
                     || ((m.lastObsSprite === foe.sprite || (foe.extraSprites ? foe.extraSprites.includes(m.lastObsSprite as any) : false))
                         && this.battleSec - (m.lastObsAt ?? -99) < 0.35));
-                /* ── 【放风筝】主人 2026-08-22 定「被攻击才撤、撤一段就停」──────────────
-                 * 触发 = 被近战贴脸（kd < 65，敌人已挥刀砍过来），不是 70px 预判跑——
-                 * 弓骑先站着射，敌人真贴到脸上砍了才拨马后撤，符合帕提亚回马射「站定射→被追上→跑」。
-                 * 后撤 = 跑够固定段 KITE_RETREAT_DIST 就停下回身站撸，下次再被贴脸再跑（段落式）。
-                 *   · 跑的那一帧**不打**（dir 按逃跑方向、st=0 走路动画），不是倒着滑
-                 *   · 与 DE 一致：骑射手移动中不能射击，风筝本来就是「跑一段—停下—射」的交替
+                /* ── 【骑射·边走边射】🔴 [2026-11-23 主人令「弓骑兵能改成一边移动一边攻击吗？要设定一个移动限制吗」] ──────
+                 * 取代 08-22 的段落式放风筝：那一版「跑的那一帧不出手」，主人报「弓骑兵一直跑、不战斗」；
+                 * 之后又加了「跑一段甩不开就本场放弃」（kiteGaveUp）⇒ 实际成了站撸：
+                 * 无头实测白登之战（同一随机种子），攻方 1400 名弓骑被近战砍中的帧里 92% 是站着挨砍。
+                 * 现在：近战敌兵逼进 kite 距离（表值 70 × DE_RULER_K ≈ 94px ≈ 1.75 格，刚在对方挥刀距离外）就拨马后撤，
+                 *   · 跑的同时照常按装填节奏放箭、照常结算伤害：不 continue，落到下面的攻击分支（准确率照 DE，不另扣）；
+                 *   · 画面：马头朝跑的方向、播跑动帧（渲染层认 rideShot），箭照样朝目标飞 = 回马射；
+                 *   · 拉开到 kite + RIDE_SHOT_GAP（≈ 3.75 格，仍在弓程内）就停下回身站射，敌人再逼近再跑。
+                 * 移动限制（防「一直跑」）：
+                 *   ① 跑不掉不跑：追兵移速不比自己慢（轻骑、骆驼等）⇒ 回身射，不背对着白挨砍（DE 里轻骑克骑射手那一环保留）；
+                 *   ② 退的总量封顶：以本场到过的最前位置为准，最多往回退 RIDE_SHOT_BACK_MAX（8 格），退满就原地射；
+                 *      往前压上去会把基准一起往前推，所以打完这一波再压上，又有 8 格可退；
+                 *   ③ 不出地图、不退过本方出生基座后方 120px（原有）；撞墙、被挤住跑不动 ⇒ 原地站射 RIDE_SHOT_HOLD_SEC 再试；
+                 *   ④ 跑完还得够得着自己的目标：锁住的目标照打到底（10-30 主人定），不为躲人把目标跑丢。
+                 * 追兵 = 当前目标若是近战兵就是它；否则是半秒内砍过自己的近战兵（只躲他，箭照射原目标）。
+                 * 只躲近战（远程对射不跑，08-23 主人定）；守城待命兵、玩家「待命」令、玩家点地面令未走完、列阵推进中都不跑。
+                 * ⚠️ 这不是 DE 还原：DE 骑射手必须停下才能射。这是按史实（帕提亚回马射、草原骑射）做的我们的设计。
                  */
-                // 🔴 [2026-08-22] 守方破墙前待命远程：不风筝（原地站桩射击，不后撤）
-                if (wt.kite && !m.kiteGaveUp && !isGuard) {
-                    const kd = Math.sqrt(fd2);
-                    // 🔴 [2026-08-23 主人定] 只被「近战」贴脸才放风筝：远程对射（dmgType=pierce）不跑、原地站撸；
-                    //    敌人真挥刀砍过来（dmgType=melee）才拨马后撤。
-                    if (!m.kiting && kd < 65 && this.statsFor(foe.key, foe.f, !('sprite' in foe) && foe.hero === true).dmgType === 'melee') { m.kiting = true; m.kiteLeg = 0; }
-                    if (m.kiting) {
-                        const uB = this.advanceVec[m.f], rx = (m.x - foe.x) / (kd || 1), ry = (m.y - foe.y) / (kd || 1);
-                        const backOk = (rx * -uB.x + ry * -uB.y) >= -0.2;
-                        const dx = backOk ? -uB.x : rx, dy = backOk ? -uB.y : ry, d = 1;
-                        const step = stats.spd * spdK * this.uphillSpeedK(m.x, m.y, dx, dy) * dt;
-                        const nx = m.x + dx / d * step, ny = m.y + dy / d * step;
-                        const [bx, by] = this.fieldBound(nx, ny);
-                        // 🔴 退到屏幕边上就**别退了，回身打**（主人 2026-08-19 定）：
-                        //    fieldBound 会把越界的坐标 clamp 回场内，位置不再变化，
-                        //    但 kiting 仍为 true（敌人还在触发距离内）→ 贴着边一直播跑动画、
-                        //    一直不还手，站着白挨打。退不动就说明退无可退，转身射比装死强。
-                        const hb = this.spawnBases[m.f];
-                        const pastBase = !!hb && ((nx - hb.x) * uB.x + (ny - hb.y) * uB.y < -120);
-                        if (Math.abs(bx - nx) > 0.5 || Math.abs(by - ny) > 0.5 || pastBase) {
-                            m.kiteGaveUp = true; m.kiting = false;
-                        // 越过地图边界或本方大本营底线即停止风筝
-                        } else {
-                            m.x = bx; m.y = by;
-                            m.walked = true;   // 朝向 = 实际逃跑方向（step 末尾按位移定）→ 转身跑，不是倒着滑
-                            m.st = 0;                    // 走路状态：尾部才会推走路动画
-                            m.fightT = 0;
-                            m.kiteLeg = (m.kiteLeg ?? 0) + step;
-                            m.kiteDist = (m.kiteDist ?? 0) + step;
-                            // 累计满上限 → 停止风筝，转身硬拼。
-                            if (m.kiteDist >= KITE_RETREAT_CAP) {
-                                m.kiteGaveUp = true; m.kiting = false;
-                            }
-                            // 跑够一段：拉开到安全距离（kd ≥ KITE_SAFE）就停下回身站撸；
-                            // 若跑完一整段仍未拉开到安全距离（追兵是高速/重装骑兵，咬得很死），当场放弃风筝回身硬拼，不再闷头连跑 300px。
-                            else if (m.kiteLeg >= KITE_RETREAT_DIST) {
-                                if (kd >= KITE_SAFE) {
-                                    m.kiting = false; m.kiteLeg = 0;                   // 甩开了，停下回身站撸（kiteDist 不清零，累计满 3 段即止）
-                                } else {
-                                    m.kiteGaveUp = true; m.kiting = false; m.kiteLeg = 0; // 跑完一段仍甩不开（对手是骑兵），立即停止风筝回身迎战
-                                }
-                            }
-                            if (m.fadeT > 0) m.fadeT -= dt;
-                            m.ph += dt * 8;
-                            continue;                    // 跑的这一帧不出手、不计围殴
-                        }
+                const kiteR = wt.kite;
+                if (kiteR && !isGuard && !holdCmd && !m.march && !this.heroOrderPending(m)) {
+                    const uB = this.advanceVec[m.f];
+                    const front = m.x * uB.x + m.y * uB.y;            // 沿本方进军方向走到了哪
+                    if (m.rideFront === undefined || front > m.rideFront) m.rideFront = front;
+                    if ((m.rideHoldT ?? 0) > 0) m.rideHoldT = Math.max(0, (m.rideHoldT ?? 0) - dt);
+                    let threat: WarMan | null = null;
+                    if (!('sprite' in foe) && foe.hp > 0 && this.statsFor(foe.key, foe.f, foe.hero === true).dmgType === 'melee') {
+                        threat = foe;
+                    } else {
+                        const hit = m.hurtBy;
+                        if (hit && hit.hp > 0 && hit.f !== m.f && m.hurtAt !== undefined && this.battleSec - m.hurtAt < 0.5
+                            && this.statsFor(hit.key, hit.f, hit.hero === true).dmgType === 'melee') threat = hit;
                     }
-                }
+                    if (threat) {
+                        const kd = Math.hypot(m.x - threat.x, m.y - threat.y);
+                        const mySpd = stats.spd * (this.unitHasFrenzy(m) ? SKILL_FRENZY_MOVE : 1) * (m.hero ? HERO_SPEED_MULT : 1);
+                        const thSpd = this.statsFor(threat.key, threat.f, threat.hero === true).spd
+                            * (this.unitHasFrenzy(threat) ? SKILL_FRENZY_MOVE : 1) * (threat.hero ? HERO_SPEED_MULT : 1);
+                        // 上一帧在跑、实际几乎没挪窝（撞墙、被挤住）⇒ 跑不动，原地站射一阵再试（防「原地跑」）
+                        if (m.kiting && m.mvX !== undefined && m.mvY !== undefined
+                            && m.mvX * m.mvX + m.mvY * m.mvY < (0.3 * stats.spd * dt) ** 2) m.rideHoldT = RIDE_SHOT_HOLD_SEC;
+                        if (thSpd >= mySpd || (m.rideHoldT ?? 0) > 0) m.kiting = false;
+                        else if (!m.kiting && kd < kiteR) m.kiting = true;
+                        else if (m.kiting && kd > kiteR + RIDE_SHOT_GAP) m.kiting = false;
+                        if (m.kiting) {
+                            // 背离追兵、偏向本方后方：追兵在正面 ⇒ 正后撤；在侧面 ⇒ 斜着往回撤；在身后 ⇒ 只能背离它跑
+                            const rx = (m.x - threat.x) / (kd || 1), ry = (m.y - threat.y) / (kd || 1);
+                            let dx = rx, dy = ry;
+                            if (rx * -uB.x + ry * -uB.y > -0.2) {
+                                dx = rx - uB.x; dy = ry - uB.y;
+                                const dl = Math.hypot(dx, dy) || 1;
+                                dx /= dl; dy /= dl;
+                            }
+                            const step = stats.spd * spdK * this.uphillSpeedK(m.x, m.y, dx, dy) * dt;
+                            const nx = m.x + dx * step, ny = m.y + dy * step;
+                            const [bx, by] = this.fieldBound(nx, ny);
+                            const hb = this.spawnBases[m.f];
+                            const pastBase = !!hb && ((nx - hb.x) * uB.x + (ny - hb.y) * uB.y < -120);
+                            const pastLeash = nx * uB.x + ny * uB.y < m.rideFront - RIDE_SHOT_BACK_MAX;
+                            let nfd2 = 'sprite' in foe ? this.bldDist2(nx, ny, foe) : (foe.x - nx) ** 2 + (foe.y - ny) ** 2;
+                            // 躲的是砍过自己的人、一跑原目标就出了射程 ⇒ 改射追自己的这个人（回马射本来就是射追兵）。
+                            // 无头实测白登之战：改这条前，弓骑站着挨砍的帧里最大一块（约四成）就是「射着远处的人、被近处的人砍」。
+                            if (threat !== foe && nfd2 >= REACH * REACH) {
+                                m.foe = threat;
+                                foe = threat;
+                                nfd2 = (threat.x - nx) ** 2 + (threat.y - ny) ** 2;
+                            }
+                            if (Math.abs(bx - nx) > 0.5 || Math.abs(by - ny) > 0.5 || pastBase || pastLeash || nfd2 >= REACH * REACH) {
+                                m.kiting = false;   // 退无可退（或再退就够不着目标）：原地回身射
+                            } else {
+                                m.x = bx; m.y = by;
+                                m.walked = true;    // 朝向 = 实际跑的方向（step 末尾按位移定）
+                                m.rideShot = true;  // 渲染层：播跑动帧（马在跑），不播站射帧
+                                m.ridePh = (m.ridePh ?? 0) + dt * 8;
+                                fd2 = nfd2;
+                            }
+                        }
+                    } else m.kiting = false;
+                } else m.kiting = false;
                 const close = fd2 < 65 * 65 || touchingFoeBld;
                 const minR = MIN_RANGE_TYPES[m.key] ?? 0;
                 const tooClose = minR > 0 && fd2 < minR * minR;
@@ -9447,7 +9471,8 @@ export class Scene13WarLayer {
                 }
                 m.st = (stats.rng && close && this.bank[m.key]?.realMelee) ? 2 : 1;
                 // 交战中同样走带确认与冷却锁的 steerManDir：贴身互推时目标方位每帧摆动，禁止贴图在两个朝向间高频跳变
-                this.steerManDir(m, foe.x - m.x, foe.y - m.y, dt);
+                // 骑射（边走边射）这一帧马头朝跑的方向（step 末尾按位移定），不扭回去对着目标
+                if (!m.rideShot) this.steerManDir(m, foe.x - m.x, foe.y - m.y, dt);
                 m.lock = (m.lock ?? 0) - dt;
                 // 玩家本人出手更快（见 HERO_ATTACK_RATE）：装填缩短，攻击动画随之加快；【攻】振己威攻速加成
                 const heroRate = m.hero ? HERO_ATTACK_RATE : 1;

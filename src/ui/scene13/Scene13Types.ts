@@ -239,27 +239,18 @@ export interface WarMan {
      */
     march: boolean;
     /**
-     * 【放风筝】连续后撤累计跑了多远（px）。**成功甩开一次（停时 kd ≥ KITE_SAFE）就清零**。
-     * 见 KITE_RETREAT_CAP：跨多段累计跑满那么远仍没甩开 = 这个敌人根本甩不掉（同速骑兵追杀），
-     * 再跑就是自废武功，此时永久放弃风筝、转身硬拼。
-     * ⚠️ 段落式后撤：跑够 KITE_RETREAT_DIST 但没甩开（kd < KITE_SAFE）时**不清零**、本段白跑继续跑，
-     *   同速追兵每段都甩不开 → 累计到 CAP 放弃。
-     */
-    kiteDist?: number;
-    /**
-     * 【放风筝】本段后撤已跑距离（px）：跑够 KITE_RETREAT_DIST 且拉开到 KITE_SAFE 就停下回身站撸，并清零。
-     * 与 kiteDist 的分工：kiteDist 是「甩开才清零」的跨段累计（判「甩不掉」→放弃），
-     * 这个是「每段清零」的段内计数（判「跑够一段就停」）。
-     */
-    kiteLeg?: number;
-    /** 【放风筝】本场已放弃风筝（撤退白跑太远，见 kiteDist）；置位后不再后撤 */
-    kiteGaveUp?: boolean;
-    /**
-     * 【放风筝】当前是否处于「转身跑开」状态（只有带 kite 的弓骑用）。
-     * 进入：被近战贴脸（65px，敌人已挥刀砍过来）；退出：后撤跑够 KITE_RETREAT_DIST 且拉开到 KITE_SAFE。
-     * 段落式「站撸 → 被攻击 → 撤一段 → 再站撸」，不是「距离阈值上每帧翻面」。
+     * 【骑射·边走边射】（2026-11-23，只有带 kite 的弓骑用）当前是否处于「拨马后撤」状态，带迟滞：
+     * 近战追兵逼进 kite 距离置位，拉开到 kite + RIDE_SHOT_GAP 或退无可退时清掉。跑的同时照常放箭。
      */
     kiting?: boolean;
+    /** 【骑射】这一帧是否真的在边跑边射（每帧开头清零，骑射分支挪了窝才置位）；渲染层据此播跑动帧 */
+    rideShot?: boolean;
+    /** 【骑射】跑动帧的相位（每秒 +8，与走路同节奏）。攻击计时 ph 每轮出手归零，不能拿来推马腿 */
+    ridePh?: number;
+    /** 【骑射】本场沿本方进军方向到过的最前位置（px，投影值）；最多比它往回退 RIDE_SHOT_BACK_MAX */
+    rideFront?: number;
+    /** 【骑射】跑不动（撞墙、被挤住）后原地站射的剩余秒数，到零再试着跑 */
+    rideHoldT?: number;
     /** 🔴 [2026-08-23 主人定] 攻城战专用攻城武器（spawnSiegeWeapons 生成）：开战即行动，
      *  不受「双方按兵不动」限制（见 holdSiege）；普通编制里的火箭车/投石车不算（无此标记）。 */
     siegeW?: boolean;
@@ -368,10 +359,11 @@ export function shapeMan(s: WarMan): WarMan {
         flag: s.flag,
         fo: s.fo,
         march: s.march,
-        kiteDist: s.kiteDist,
-        kiteLeg: s.kiteLeg,
-        kiteGaveUp: s.kiteGaveUp,
         kiting: s.kiting,
+        rideShot: s.rideShot,
+        ridePh: s.ridePh,
+        rideFront: s.rideFront,
+        rideHoldT: s.rideHoldT,
         siegeW: s.siegeW,
         blockedBy: s.blockedBy,
         blockedAt: s.blockedAt,
@@ -391,7 +383,7 @@ export function shapeMan(s: WarMan): WarMan {
 }
 /** 编译期校验：上面的字段必须与 WarMan 完全一致（多了少了都报错） */
 const _SHAPE_MAN_FIELDS: Record<keyof WarMan, true> = {
-    f: true, key: true, lane: true, hero: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, avoidT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, fo: true, march: true, kiteDist: true, kiteLeg: true, kiteGaveUp: true, kiting: true, siegeW: true, blockedBy: true, blockedAt: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true
+    f: true, key: true, lane: true, hero: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, avoidT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, fo: true, march: true, kiting: true, rideShot: true, ridePh: true, rideFront: true, rideHoldT: true, siegeW: true, blockedBy: true, blockedAt: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true
 };
 void _SHAPE_MAN_FIELDS;
 

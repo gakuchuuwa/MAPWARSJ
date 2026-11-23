@@ -212,6 +212,9 @@ export function render(this: Scene13WarLayer): void {
             const odd = Math.floor(m.ph / CHARGE_CYCLE) % 2 === 1;
             set = (hasChg && odd) ? 'charge' : 'move';
         }
+        // 🔴 [2026-11-23 主人令] 骑射（边走边射）：人在跑、箭照射 ⇒ 播跑动帧（马在跑），不播站着拉弓的攻击帧，
+        //    否则就是「站着射箭的姿势贴地滑」。帧号用 ridePh（见下方 it.fr）。
+        else if (m.rideShot) set = 'move';
         // 🔴 [2026-08-17] 攻击动作播完、还在等装填 → 回待命姿势，别定格在最后一帧。
         //    DE 的做法就是这样：攻击动画只播一遍，播完回 idle 站姿，装填走它自己的计时。
         //    不加这条的话，长装填兵种会**保持挥/举的姿势僵住好几秒**：
@@ -243,7 +246,9 @@ export function render(this: Scene13WarLayer): void {
         if (m.sortY === undefined || Math.abs(drawY - m.sortY) > 1.8) {
             m.sortY = drawY;
         }
-        it.y = drawY; it.sortY = m.sortY; it.x = m.x; it.f = m.f; it.key = m.key; it.dir = m.dir; it.set = set; it.fr = m.ph; it.a = fade; it.st = m.st;
+        it.y = drawY; it.sortY = m.sortY; it.x = m.x; it.f = m.f; it.key = m.key; it.dir = m.dir; it.set = set; it.a = fade; it.st = m.st;
+        // 骑射跑动帧按 ridePh 推（与走路同节奏）；ph 此刻是攻击计时、每轮出手归零，拿来推马腿会一卡一卡
+        it.fr = (m.rideShot && m.st !== 0 && set === 'move') ? (m.ridePh ?? m.ph) : m.ph;
         const mPanicked = (((this as any).skillPanicTimer?.[m.f] ?? 0) > 0 || (m.playerPanicTimer ?? 0) > 0) && !m.hero && !m.siegeW;
         const inDizhanView = m.x >= vMinX - 60 && m.x <= vMaxX + 60 && drawY >= vMinY - 60 && drawY <= vMaxY + 60;
         const dzRatio = (mPanicked || !inDizhanView) ? 0 : getDizhanUnitEffectRatio(m, nowSecForUnits);

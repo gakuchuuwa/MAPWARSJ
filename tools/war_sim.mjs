@@ -177,9 +177,10 @@ const CAP2 = +(process.env.CAP ?? 500);
 
 const KITE_OVERRIDE = process.env.KITE === undefined ? null : +process.env.KITE;
 
-// 【放风筝】段落式后撤（与游戏层 KITE_* 同步）：跑够 DIST 且拉开到 SAFE 才停下回身站撸；跨段累计到 CAP 仍没甩开 = 放弃。
+// 【骑射·边走边射】与游戏层 RIDE_SHOT_* 同步（2026-11-23）：起跑后再拉开 GAP 就停下站射；以到过的最前位置为准最多退 BACK_MAX。
+// 游戏层按 DE 尺（1 格 = 53.67px）记 2 格 / 8 格；本量具是旧尺（1 格 = 40px），按格数换算。
 
-const KITE_RETREAT_DIST = 100, KITE_SAFE = 70, KITE_RETREAT_CAP = 300;
+const RIDE_SHOT_GAP = 2 * 40, RIDE_SHOT_BACK_MAX = 8 * 40;
 
 // AIM_JITTER（2026-08-17 实验）：每个兵出生时分到一个**固定**的落点偏移（半径 px，0=关=现行游戏行为）。
 
@@ -1176,11 +1177,12 @@ function run(keyA, keyB, spritesPerSide, seed = 7, spritesPerSideB = 0, opts = {
 
                 if (m.fightT > FIGHT_T && !nearlyDead) { m.foe = null; m.fightT = 0; m.next = BREAK_T; continue; }
 
-                // 【放风筝】2026-08-22 起与游戏层同构：被近战贴脸（ENG=65）才开撤 → **本帧不出手**，转身跑开；
-
-                // 跑够固定段 KITE_RETREAT_DIST 就停下回身站撸（段落式「站撸→被攻击→撤一段→再站撸」）。
-
-                // 旧实现是「进 kite 预判跑、拉开 kite×1.35 才回身」，观感是「向后平移/逃跑模拟器」（主人报障）。
+                // 【骑射·边走边射】2026-11-23 起与游戏层同构（见 Scene13WarLayer 骑射分支）：
+                //   近战追兵逼进 kite 距离就拨马后撤，**跑的同时照常出手**（不 continue，落到下面的 dps）；
+                //   拉开到 kite + RIDE_SHOT_GAP 就停下站射。移动限制：追兵不比自己慢就不跑；
+                //   以到过的最前位置为准最多退 RIDE_SHOT_BACK_MAX；不出场。
+                //   ⚠️ 量具只看当前目标（游戏层还会躲半秒内砍过自己的近战兵），也没有「撞墙原地站一阵」那条。
+                //   取代 08-22 的段落式放风筝（跑的那一帧不出手、甩不开就本场放弃）。
 
                 const kiteV = KITE_OVERRIDE === null ? T.kite : KITE_OVERRIDE;
 
@@ -1188,35 +1190,31 @@ function run(keyA, keyB, spritesPerSide, seed = 7, spritesPerSideB = 0, opts = {
 
                     const dx = m.x - m.foe.x, dy = m.y - m.foe.y, d = Math.hypot(dx, dy) || 1;
 
-                    if (!m.kiting && d < ENG) { m.kiting = true; m.kiteLeg = 0; }
+                    const back = m.f === 0 ? -1 : 1;                   // 本方后方（量具左右对阵：攻方在左）
 
-                    if (m.kiting && !m.kiteGaveUp) {
+                    const front = m.x * -back;
 
-                        const step = st.spd * DT;
+                    if (m.rideFront === undefined || front > m.rideFront) m.rideFront = front;
 
-                        m.x += dx / d * step; m.y += dy / d * step;
+                    const foeT = statsOf(m.foe.key);
 
-                        m.fightT = 0;
+                    if (foeT.dmgType !== 'melee' || foeT.spd >= st.spd) m.kiting = false;
 
-                        m.kiteLeg = (m.kiteLeg ?? 0) + step;
+                    else if (!m.kiting && d < kiteV) m.kiting = true;
 
-                        m.kiteDist = (m.kiteDist ?? 0) + step;
+                    else if (m.kiting && d > kiteV + RIDE_SHOT_GAP) m.kiting = false;
 
-                        // 跨段累计到 CAP 仍没甩开 = 追兵同速 → 本场放弃、转身硬拼（优先于「跑够一段就停」）
+                    if (m.kiting) {
 
-                        if (m.kiteDist >= KITE_RETREAT_CAP) { m.kiteGaveUp = true; m.kiting = false; }
+                        let ux = dx / d, uy = dy / d;
 
-                        // 跑够一段：拉开到安全距离（d ≥ KITE_SAFE）才算停，否则本段白跑、继续跑
+                        if (ux * back > -0.2) { ux += back; const l = Math.hypot(ux, uy) || 1; ux /= l; uy /= l; }
 
-                        else if (m.kiteLeg >= KITE_RETREAT_DIST) {
+                        const nx = m.x + ux * st.spd * DT, ny = m.y + uy * st.spd * DT;
 
-                            if (d >= KITE_SAFE) { m.kiting = false; m.kiteLeg = 0; m.kiteDist = 0; }
+                        if (nx < 0 || nx > VW || ny < 0 || ny > VH || nx * -back < m.rideFront - RIDE_SHOT_BACK_MAX) m.kiting = false;
 
-                            else { m.kiteLeg = 0; }
-
-                        }
-
-                        else continue;               // 跑的这一帧不出手
+                        else { m.x = nx; m.y = ny; }
 
                     }
 
