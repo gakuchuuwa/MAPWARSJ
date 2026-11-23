@@ -1751,11 +1751,7 @@ export class Scene13WarLayer {
                 logicMs: +(__castT1 - __castT0).toFixed(1), vfxMs: +(__castT2 - __castT1).toFixed(1), uiMs: +(t3 - __castT2).toFixed(1),
                 men: this.men.length, vfxTargets: vfxTargets.length,
             };
-            this.castWatchBase = {
-                ph: { ...this.perfPhase },
-                fn: Object.fromEntries(Object.entries(this.perfFn).map(([k, v]) => [k, v[0]])),
-                calls: Object.fromEntries(Object.entries(this.perfFn).map(([k, v]) => [k, v[1]])),
-            };
+            this.castWatchBase = { ph: { ...this.perfPhase } };
             // 放计后有约一成出现「推演和绘制都不慢、却停了几百毫秒」的单次停顿 ⇒ 让浏览器自己记这 3 秒里的长帧是谁造成的
             this.castLoaf = [];
             try {
@@ -1793,7 +1789,7 @@ export class Scene13WarLayer {
         logicMs: number; vfxMs: number; uiMs: number; men: number; vfxTargets: number } | null = null;
     private lastTickWall = 0;
     /** 开窗那一刻各阶段/函数的累计值，关窗时相减 = 窗口内花在哪 */
-    private castWatchBase: { ph: Record<string, number>; fn: Record<string, number>; calls: Record<string, number> } | null = null;
+    private castWatchBase: { ph: Record<string, number> } | null = null;
 
     // ── [2026-09-05 玩家] 战术模式玩家布置（玩家本体 + 受控编队 + 指令） ──
     /** 本场玩家布置（start 时从 window.game.playerHero 取；玩家不在军中 = null） */
@@ -2825,10 +2821,7 @@ export class Scene13WarLayer {
         this.perfRender = [];
         this.perfFrames = 0;
         this.perfPhase = {};
-        this.perfFn = {};
-        this.foeIdxChecked = 0; this.foeIdxMismatch = 0; this.aimCap = null;
-        this.searchChecked = 0; this.searchMismatch = 0; this.searchAuditing = false; this.searchProbe = 0;
-        this.installFnTimers();
+        this.aimCap = null;
         this.castWatch = null;
         this.castLoafObs?.disconnect(); this.castLoafObs = null; this.castLoaf = [];
         this.lastTickWall = 0;
@@ -3854,32 +3847,6 @@ export class Scene13WarLayer {
      */
     private perfPhase: Record<string, number> = {};
     private perfPhaseT = 0;
-    /**
-     * [性能探针 2026-11-23] 按函数累计耗时与调用次数（含其内部再调用的时间）。分阶段数据显示「逐兵循环」和「收尾」
-     * 两段最大，但段内还分不出是谁 ⇒ 给段内的粗粒度函数套计时壳。只在 DEV 装，定位完就该拆掉（每帧约几千次计时）。
-     */
-    private perfFn: Record<string, [number, number]> = {};
-    private fnTimersInstalled = false;
-    private installFnTimers(): void {
-        if (!import.meta.env.DEV || this.fnTimersInstalled) return;
-        this.fnTimersInstalled = true;
-        const self = this as unknown as Record<string, (...a: unknown[]) => unknown>;
-        // 只留有信息量的粗粒度函数。canKeepTarget / laneSlotTarget / leashPoint 等每帧几千次调用的已撤掉（计时壳自身每帧要花 1ms 左右）
-        for (const name of ['search', 'aimAt', 'rangedMapFoe', 'rangedMapFoeAny', 'findReachableAmbushFoe', 'findReachableAmbushFoeAny',
-            'spawnTick', 'stepArrowTowers', 'updateLaneTargets', 'reserveExistingTargets', 'refreshRemnantLanes', 'updateTacticalAnimals']) {
-            const orig = self[name];
-            if (typeof orig !== 'function') continue;
-            self[name] = (...a: unknown[]): unknown => {
-                const t = performance.now();
-                try { return orig.apply(this, a); }
-                finally {
-                    const rec = (this.perfFn[name] ??= [0, 0]);
-                    rec[0] += performance.now() - t;
-                    rec[1]++;
-                }
-            };
-        }
-    }
     private phaseMark(name: string): void {
         if (!import.meta.env.DEV) return;
         const now = performance.now();
@@ -3952,12 +3919,6 @@ export class Scene13WarLayer {
                 // 逐兵循环 / 计数结转 / 推挤 / 收口 / 收尾。哪项大就查哪段。
                 stepPhases: Object.fromEntries(Object.entries(this.perfPhase)
                     .map(([k, v]) => [k, +(v / Math.max(1, this.perfFrames)).toFixed(2)])),
-                // [2026-11-23] 函数级：[每帧平均 ms, 每帧平均调用次数]，含内部再调用的时间
-                // [2026-11-23] 新旧写法抽查比对：checked = 抽查次数，mismatch 必须为 0
-                foeIdxCheck: { checked: this.foeIdxChecked, mismatch: this.foeIdxMismatch },
-                searchSideCheck: { checked: this.searchChecked, mismatch: this.searchMismatch },
-                stepFns: Object.fromEntries(Object.entries(this.perfFn)
-                    .map(([k, v]) => [k, [+(v[0] / Math.max(1, this.perfFrames)).toFixed(3), +(v[1] / Math.max(1, this.perfFrames)).toFixed(1)]])),
             },
             // [诊断 2026-08-29] 尖峰帧快照（>20ms 帧的战场状态），定位「无水也卡」来源
             spikes: this.spikeLog,
@@ -5735,10 +5696,6 @@ export class Scene13WarLayer {
     private grSideVer = -1;
     /** 有人改阵营就 +1（倒戈/招降两处）；换分队不算，见 rosterVer */
     private sideVer = 0;
-    private searchProbe = 0;
-    private searchAuditing = false;
-    private searchChecked = 0;
-    private searchMismatch = 0;
 
     private rebuild(): void {
         this.recycleGrid(this.gm);
@@ -5747,6 +5704,10 @@ export class Scene13WarLayer {
         this.recycleGrid(this.grNot[0]);
         this.recycleGrid(this.grNot[1]);
         for (const m of this.men) {
+            // [性能 2026-11-23] 推挤 / 绕行的邻居循环里每对邻居都要查半径和人口，改为每帧在这里每人算一次（只认网格里的人，网格就是这一遍建的）
+            const r = this.radiusOf(m.key);
+            m.sepR = r;
+            m.sepLarge = popCostOf(m.key) >= 2 || r >= SEP_LARGE_RADIUS;
             this.put(this.gm, CELL_M, m);
             this.put(this.gr, CELL_R, m);
             this.put(this.gs, CELL_S, m);
@@ -5851,6 +5812,7 @@ export class Scene13WarLayer {
             // 两个兵的最小间距 = 各自占地半径之和（DE）+ 观感 PAD（2026-11-19）。
             // 象兵/攻城器械仍按大半径占地方；挤不进去的兵沿接触面铺开 → 弧形阵面。
             const rm = this.radiusOf(m.key);
+            const mLarge = popCostOf(m.key) >= 2 || rm >= SEP_LARGE_RADIUS;
             // 🔴 [2026-10-13 主人报「大军自动行进时左右或上下晃」/ 2026-10-18 修「行进过程中频繁改变朝向、颤抖」]
             //    已处于本队归队编队中的领队、队员与玩家不吃**本队队友**的推挤（同上面「站定队员清零」）：
             //    防止本队内部边走边推领队或槽位间距小于两倍半径时「推开→拉回槽位→朝向反转」每帧往复颤抖；别队与敌兵照常推，交战照旧。
@@ -5870,11 +5832,9 @@ export class Scene13WarLayer {
                         if (laneFollow && o.lane === m.lane) continue;
                         const dx = m.x - o.x, dy = m.y - o.y;
                         const dd = dx * dx + dy * dy;
-                        const ro = this.radiusOf(o.key);
+                        const ro = o.sepR!;
                         // 步骑 +6；任一方大体型（pop≥2 或半径≥14）只 +2
-                        const pad = (popCostOf(m.key) >= 2 || popCostOf(o.key) >= 2
-                            || rm >= SEP_LARGE_RADIUS || ro >= SEP_LARGE_RADIUS)
-                            ? SEP_PAD_LARGE : SEP_PAD_FOOT;
+                        const pad = (mLarge || o.sepLarge) ? SEP_PAD_LARGE : SEP_PAD_FOOT;
                         const gap = (rm + ro + pad) * (mPanic ? 1.85 : 1.0);      // 混乱时排斥间距放大，让士兵散得更开
                         if (dd >= gap * gap) continue;
                         // 🔴 [2026-10-20 主人报「军团移动的时候，还是会因为拥挤，产生士兵颤抖」]
@@ -6098,7 +6058,6 @@ export class Scene13WarLayer {
                 if (d < bd) { bd = d; res = o; }
             }
         }
-        if (import.meta.env.DEV && (++this.foeIdxProbe & 63) === 0) this.foeIdxAudit(res === this.rangedMapFoeScan(m));
         return res;
     }
     /** 只问「有没有」：与 !!rangedMapFoe(m) 等价，找到第一个就停 */
@@ -6117,28 +6076,8 @@ export class Scene13WarLayer {
             any = true;
             break;
         }
-        if (import.meta.env.DEV && (++this.foeIdxProbe & 63) === 0) this.foeIdxAudit(any === (this.rangedMapFoeScan(m) !== null));
         return any;
     }
-    /** 原始写法（逐个扫全场），留作对照：DEV 下每 64 次调用抽 1 次与新写法比对，不一致记进探针 */
-    private rangedMapFoeScan(m: WarMan): WarMan | null {
-        if (this.battleType !== 'siege' || m.f !== 0 || !m.key || m.siegeW || WALL_PASS_TYPES.has(m.key)) return null;
-        if (this.statsFor(m.key, m.f, m.hero === true).rng <= 65 || this.rangedHitsBuildings(m.key, m.f, m.hero === true)) return null;
-        const hold = this.rangedHoldsOutside(m);
-        const reach2 = hold ? this.rangedShootReach2(m) : 0;
-        const laneFoe = m.lane >= 0 ? this.laneTargets.get(m.lane)?.targetLane : undefined;
-        let best: WarMan | null = null, bd = Infinity;
-        let laneBest: WarMan | null = null, lbd = Infinity;
-        for (const o of this.men) {
-            if (o.f === m.f || o.hp <= 0 || o.siegeW) continue;
-            const d = (o.x - m.x) ** 2 + (o.y - m.y) ** 2;
-            if (hold && d > reach2 && this.insideRing(o.x, o.y)) continue;
-            if (d < bd) { bd = d; best = o; }
-            if (laneFoe !== undefined && o.lane === laneFoe && d < lbd) { lbd = d; laneBest = o; }
-        }
-        return laneBest ?? best;
-    }
-
     /**
      * [性能 2026-11-23] 敌兵名单索引。实测攻城战里 rangedMapFoe / findReachableAmbushFoe 每次都把全场两三千个兵过一遍
      * （一次 50～100µs），放敌战计后每帧几百次 ⇒ 这两项合计 20～40ms。
@@ -6151,13 +6090,6 @@ export class Scene13WarLayer {
     private foeIdxVer = -1;
     private foeIdxNot: [WarMan[], WarMan[]] = [[], []];
     private foeIdxLane = new Map<number, WarMan[]>();
-    private foeIdxProbe = 0;
-    private foeIdxChecked = 0;
-    private foeIdxMismatch = 0;
-    private foeIdxAudit(same: boolean): void {
-        this.foeIdxChecked++;
-        if (!same) this.foeIdxMismatch++;
-    }
     private foeIdx(): void {
         const men = this.men;
         if (this.foeIdxMen === men && this.foeIdxLen === men.length && this.foeIdxVer === this.rosterVer) return;
@@ -6213,7 +6145,6 @@ export class Scene13WarLayer {
             if (closedOut && this.insideRing(o.x, o.y) && (rng <= 65 || d > reach2)) continue;
             if (d < bd) { bd = d; best = o; }
         }
-        if (import.meta.env.DEV && (++this.foeIdxProbe & 63) === 0) this.foeIdxAudit(best === this.findReachableAmbushFoeScan(m));
         return best;
     }
     /** 只问「有没有」：与 !!findReachableAmbushFoe(m) 等价，找到第一个就停 */
@@ -6235,28 +6166,8 @@ export class Scene13WarLayer {
             any = true;
             break;
         }
-        if (import.meta.env.DEV && (++this.foeIdxProbe & 63) === 0) this.foeIdxAudit(any === (this.findReachableAmbushFoeScan(m) !== null));
         return any;
     }
-    /** 原始写法，留作对照（见 rangedMapFoeScan） */
-    private findReachableAmbushFoeScan(m: WarMan): WarMan | null {
-        if (m.lane >= 0 || m.siegeW || m.hero || WALL_PASS_TYPES.has(m.key)) return null;
-        const isSiegeAtk = this.battleType === 'siege' && this.siegeWithWalls && m.f === 0;
-        const isSiegeDef = this.battleType === 'siege' && m.f === 1;
-        const rng = m.key ? this.statsFor(m.key, m.f, false).rng : 0;
-        const closedOut = isSiegeAtk && (this.ensureGateInfo(), !this.ringOpen() && !this.insideRing(m.x, m.y));
-        const reach2 = closedOut && rng > 65 ? this.rangedShootReach2(m) : 0;
-        let best: WarMan | null = null, bd = Infinity;
-        for (const o of this.men) {
-            if (o.f === m.f || o.hp <= 0 || o.siegeW) continue;
-            if (isSiegeDef && (o.hero || this.isInsideAttackerCamp(o.x, o.y))) continue;
-            const d = (o.x - m.x) ** 2 + (o.y - m.y) ** 2;
-            if (closedOut && this.insideRing(o.x, o.y) && (rng <= 65 || d > reach2)) continue;
-            if (d < bd) { bd = d; best = o; }
-        }
-        return best;
-    }
-
     /** 远程兵站着不动就射得到的距离²（射程 + 自身半径 + 余量） */
     private rangedShootReach2(m: WarMan): number {
         const r = this.statsFor(m.key, m.f, m.hero === true).rng + this.radiusOf(m.key) + 18;
@@ -6601,23 +6512,8 @@ export class Scene13WarLayer {
     }
 
     private search(m: { x: number; y: number; f: number }, radius: number, minRange = 0, reserve = true): WarMan | WarBuilding | null {
-        // DEV 抽查：每 64 次索敌抽 1 次，先用原来的敌我混合格子算一遍（不占名额），再照常算，结果必须是同一个目标
-        if (import.meta.env.DEV && !this.searchAuditing && (++this.searchProbe & 63) === 0) {
-            this.searchAuditing = true;
-            let ref: WarMan | WarBuilding | null;
-            try { ref = Scene13WarLayer.prototype.search.call(this, m, radius, minRange, false); }
-            finally { this.searchAuditing = false; }
-            this.searchProbe |= 0x40000000;   // 标记：下面这次正式调用不再抽查
-            const got = Scene13WarLayer.prototype.search.call(this, m, radius, minRange, reserve);
-            this.searchChecked++;
-            if (got !== ref) this.searchMismatch++;
-            return got;
-        }
-        if (this.searchProbe & 0x40000000) this.searchProbe &= 0x3fffffff;
-        const __s0 = import.meta.env.DEV ? performance.now() : 0;
-        let __cand = 0;
         const useR = radius > CELL_M;
-        const sideGrid = useR && !this.searchAuditing && this.grSideVer === this.sideVer && (m.f === 0 || m.f === 1);
+        const sideGrid = useR && this.grSideVer === this.sideVer && (m.f === 0 || m.f === 1);
         const map: Map<number, WarMan[]> = sideGrid ? this.grNot[m.f as 0 | 1] : (useR ? this.gr : this.gm); const cell = useR ? CELL_R : CELL_M;
         const span = Math.max(1, Math.ceil(radius / cell));
         const cx = (m.x / cell) | 0, cy = (m.y / cell) | 0;
@@ -6684,7 +6580,6 @@ export class Scene13WarLayer {
         pBd = Infinity; pRd = Infinity; pFd = Infinity;
         bBd = Infinity; bRd = Infinity; bFd = Infinity;
         const consider = (o: WarMan, d: number): void => {
-            __cand++;
             if (guardPost && (o.x - guardPost.x) ** 2 + (o.y - guardPost.y) ** 2 > guardLeash2) return;
             if (outOnly && this.insideRing(o.x, o.y)) return;
             if (rangedOutReach2 > 0 && d > rangedOutReach2 && this.insideRing(o.x, o.y)) return;
@@ -6712,9 +6607,7 @@ export class Scene13WarLayer {
             }
             if (open && s < fd) { fd = s; free = o; }
         };
-        const __s1 = import.meta.env.DEV ? performance.now() : 0;
         if (span >= 6) {
-            if (import.meta.env.DEV && !this.searchAuditing) (this.perfFn['search.full'] ??= [0, 0])[1]++;
             for (let i = 0; i < this.men.length; i++) {
                 const o = this.men[i];
                 if (o.f === m.f || o.hp <= 0) continue;
@@ -6745,12 +6638,6 @@ export class Scene13WarLayer {
                     }
                 }
             }
-        }
-        if (import.meta.env.DEV && !this.searchAuditing) {
-            // [性能探针 2026-11-23] 索敌内部细分：pre = 准备段，scan = 扫描候选（次数栏记候选总数）；余下的是选定目标后的收尾
-            const __s2 = performance.now();
-            const p = (this.perfFn['search.pre'] ??= [0, 0]); p[0] += __s1 - __s0; p[1]++;
-            const c = (this.perfFn['search.scan'] ??= [0, 0]); c[0] += __s2 - __s1; c[1] += __cand;
         }
         const isHero = (m as { hero?: boolean }).hero === true;
         // 入城者 → 分路带 → 本队目标敌队 → 全视野；每档内 空闲 → 够得着 → 最近（候选在 consider 闭包里赋值，故用数组取第一个非空，免得 TS 把它们收窄成 null）
@@ -8859,10 +8746,19 @@ export class Scene13WarLayer {
         //    → **净空判据**：本队锚点周围 MARCH_R（300px，现成的「行军索敌半径」，含义本来就是
         //      「这个圈里出现敌兵就算遇敌」，不新造尺度）内有活敌 → 这队**本帧不设锚点** →
         //      `laneSlotTarget` 拿不到锚点直接返回 null → 全队照旧各自索敌/散开，整队不归队。
+        // [性能 2026-11-23] 原为每个领队各扫一遍全场（20 队 × 两三千人）；这一段里没有任何人改血量/目标/分队，整帧扫一遍记下即可
+        let fightingLanes: Set<number> | null = null;
         for (const [lane, L] of laneLeaders) {
             const lt = this.laneTargets.get(lane);
             const ltClose = !!lt && (lt.x - L.x) ** 2 + (lt.y - L.y) ** 2 < 450 * 450;
-            const laneFighting = ltClose || this.men.some((u) => u.hp > 0 && u.f === L.f && u.lane === lane && u.foe && u.foe.hp > 0);
+            let laneFighting = ltClose;
+            if (!laneFighting) {
+                if (!fightingLanes) {
+                    fightingLanes = new Set<number>();
+                    for (const u of this.men) if (u.hp > 0 && u.lane >= 0 && u.foe && u.foe.hp > 0) fightingLanes.add(u.lane * 2 + u.f);
+                }
+                laneFighting = fightingLanes.has(lane * 2 + L.f);
+            }
             if (laneFighting || this.search(L, MARCH_R, 0, false)) laneLeaders.delete(lane);
         }
 
@@ -9465,7 +9361,7 @@ export class Scene13WarLayer {
                             if (!a) continue;
                             for (const o of a) {
                                 if (o === m || o.f !== m.f || o.hp <= 0) continue;
-                                const ro = this.radiusOf(o.key);
+                                const ro = o.sepR!;
                                 const rr = rm + ro;
                                 const dx = o.x - m.x, dy = o.y - m.y;
                                 const fwd = dx * ux + dy * uy;
@@ -10755,12 +10651,8 @@ export class Scene13WarLayer {
                     const base = this.castWatchBase;
                     const per = (now: number, was: number | undefined) => +((now - (was ?? 0)) / Math.max(1, cw.frames)).toFixed(2);
                     const ph = base ? Object.fromEntries(Object.entries(this.perfPhase).map(([k, v]) => [k, per(v, base.ph[k])])) : {};
-                    // 每帧调用次数：验证「放计后是不是一大批兵同时每帧索敌」
-                    const calls = base ? Object.fromEntries(['search', 'aimAt', 'search.scan', 'search.full', 'rangedMapFoe', 'findReachableAmbushFoe', 'canKeepTarget'].map((k) => [k, per(this.perfFn[k]?.[1] ?? 0, base.calls[k])])) : {};
-                    (rest as Record<string, unknown>).calls = calls;
                     (rest as Record<string, unknown>).loaf = this.castLoafSummary();
-                    const fn = base ? Object.fromEntries(Object.entries(this.perfFn).map(([k, v]) => [k, per(v[0], base.fn[k])]).filter(([, v]) => (v as number) >= 0.3)) : {};
-                    this.diagPush('skillCast', { ...rest, maxGap: +cw.maxGap.toFixed(1), maxStep: +cw.maxStep.toFixed(1), maxRender: +cw.maxRender.toFixed(1), menEnd: this.men.length, ph, fn });
+                    this.diagPush('skillCast', { ...rest, maxGap: +cw.maxGap.toFixed(1), maxStep: +cw.maxStep.toFixed(1), maxRender: +cw.maxRender.toFixed(1), menEnd: this.men.length, ph });
                 }
             }
             this.perfStep.push(stepMs);

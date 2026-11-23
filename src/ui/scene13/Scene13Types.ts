@@ -143,6 +143,9 @@ export interface WarMan {
     /** 推挤力的平滑量（见 SEP_SMOOTH，逐帧向当前推力靠拢，防方向突变导致原地哆嗦） */
     sepX: number;
     sepY: number;
+    /** [性能 2026-11-23] 占地半径与「大体型」标志（radiusOf / popCostOf 的结果），每帧 rebuild 时随网格一起写入，推挤与绕行的邻居循环直接读 */
+    sepR?: number;
+    sepLarge?: boolean;
     /** 前方刚检测到己方阻挡后的绕行迟滞；防止直走/侧滑逐帧切换。 */
     avoidT?: number;
     /** 朝向切换冷却（秒）：改变一次朝向后锁定一段时间，禁止高频改变朝向造成贴图闪动 */

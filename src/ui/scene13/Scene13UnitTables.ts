@@ -759,15 +759,28 @@ export const SIEGE_WONDER_SCALE = 1.0;
 
 export const MARCH_FILES_DEFAULT = 10;   // 普通兵种 10 列（满编每队 100：守 10 列×10 排；攻见 marchFilesForSide）
 export const MARCH_FILES_WAGON = 9;   // 大体型兵种 9 列（左右长）
+// [性能 2026-11-23] 下面几个按兵种键的查询每兵每帧都要调好几次（实测合计约占推演 4%），结果只取决于键和静态表 ⇒ 按键缓存
+const _eocCache = new Map<string, boolean>();
 function isElephantOrChariotUnitKey(key: string): boolean {
-    return key.includes('elephant')
-        || key === 'sannahya' || key === 'elite_sannahya'
-        || key.includes('chariot')
-        || key.includes('wagon')
-        || key.includes('ratha');
+    let v = _eocCache.get(key);
+    if (v === undefined) {
+        v = key.includes('elephant')
+            || key === 'sannahya' || key === 'elite_sannahya'
+            || key.includes('chariot')
+            || key.includes('wagon')
+            || key.includes('ratha');
+        _eocCache.set(key, v);
+    }
+    return v;
 }
+const _marchFilesCache = new Map<string, number>();
 export function marchFilesOf(key: string): number {
-    return (popCostOf(key) >= 2 || isElephantOrChariotUnitKey(key)) ? MARCH_FILES_WAGON : MARCH_FILES_DEFAULT;
+    let v = _marchFilesCache.get(key);
+    if (v === undefined) {
+        v = (popCostOf(key) >= 2 || isElephantOrChariotUnitKey(key)) ? MARCH_FILES_WAGON : MARCH_FILES_DEFAULT;
+        _marchFilesCache.set(key, v);
+    }
+    return v;
 }
 /**
  * 🔴 [2026-11-06 主人令「现在双方每队是 5*10 的矩形纵向方阵。请把攻击方的方阵改为，每队是 10*5 的矩形横向方阵前进」]
@@ -819,7 +832,13 @@ export const ROW_PITCH = 375;
  *     攻方一队横宽 96 ⇒ 240（原 300）；守方一队横宽 216 ⇒ 仍 336（被自身队宽撑开，不受此常量影响）。 */
 export const COL_SPACING = 240;
 /** 本兵种的列阵横向槽位间距（左右列距）：两倍半径 + 4px 余量，下限为 MARCH_SP（同一出兵口恒为同一兵种）。 */
+const _marchSpacingCache = new Map<string, number>();
 export function marchSpacingOf(key: string): number {
+    let v = _marchSpacingCache.get(key);
+    if (v === undefined) { v = marchSpacingOfRaw(key); _marchSpacingCache.set(key, v); }
+    return v;
+}
+function marchSpacingOfRaw(key: string): number {
     // 🔴 [2026-11-03 主人令「46太大了，你是不是没有改前后，只改了左右？」]
     //    左右 9 列：列距从原 30 微调至 34（不撑宽横排）；重影主因在前后排距（机身长 108~164px 而仅 3 排），由 marchDepthSpacingOf 拉开
     if (isElephantOrChariotUnitKey(key)) return 34;
@@ -830,9 +849,14 @@ export function marchSpacingOf(key: string): number {
     return Math.max(MARCH_SP, r * 2 + 4);
 }
 /** 本兵种的列阵纵深槽位间距（前后排距）：战象与战车机身前后长（108~164px）且每队仅 2~3 排，单独拉开前后排距消除重影。 */
+const _marchDepthCache = new Map<string, number>();
 export function marchDepthSpacingOf(key: string): number {
-    if (isElephantOrChariotUnitKey(key)) return 60;
-    return Math.min(marchSpacingOf(key), MARCH_SP_DEPTH_MAX);
+    let v = _marchDepthCache.get(key);
+    if (v === undefined) {
+        v = isElephantOrChariotUnitKey(key) ? 60 : Math.min(marchSpacingOf(key), MARCH_SP_DEPTH_MAX);
+        _marchDepthCache.set(key, v);
+    }
+    return v;
 }
 
 export const UNIT_RADIUS: Record<string, number> = {
