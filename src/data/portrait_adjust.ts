@@ -905,7 +905,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         "/assets/WEI/shatuo_likeyong.png": {
             "scale": 1.02,
             "offsetX": 0,
-            "offsetY": 15
+            "offsetY": 22
         },
         "/assets/BASHU/mi_mizhu.png": {
             "scale": 1.07,
@@ -8434,7 +8434,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         },
         "/assets/CENTRAL/dang_d_pangshigu.png": {
             "scale": 1.05,
-            "offsetX": 0,
+            "offsetX": 1,
             "offsetY": 12
         },
         "/assets/CENTRAL/tang_zhuci.png": {
@@ -10623,9 +10623,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -29
         },
         "/assets/SASANIAN/sashan_beilusi.png": {
-            "scale": 1.04,
-            "offsetX": 0,
-            "offsetY": -5
+            "scale": 1.08,
+            "offsetX": 21,
+            "offsetY": -7
         },
         "/assets/CELTS/bfe_dalriada_king.png": {
             "scale": 1.22,
@@ -10883,8 +10883,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 12
         },
         "/assets/MONGOL/rouran_anagui.png": {
-            "scale": 1.16,
-            "offsetX": 0,
+            "scale": 1.24,
+            "offsetX": 11,
             "offsetY": 0
         },
         "/assets/MONGOL/rouran_doulun.png": {
@@ -12441,6 +12441,41 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.28,
             "offsetX": 27,
             "offsetY": 0
+        },
+        "/assets/MONGOL/dongdao_zongwang_gen_639.png": {
+            "scale": 1.1,
+            "offsetX": 27,
+            "offsetY": 7
+        },
+        "/assets/WEI/lulong_gen_538.png": {
+            "scale": 1.36,
+            "offsetX": 46,
+            "offsetY": 24
+        },
+        "/assets/WEI/yichang_gen_539.png": {
+            "scale": 1.38,
+            "offsetX": 0,
+            "offsetY": 18
+        },
+        "/assets/CENTRAL/hou_liang_gen_540.png": {
+            "scale": 1.43,
+            "offsetX": 10,
+            "offsetY": 28
+        },
+        "/assets/WEI/liuzhen_gen_409.png": {
+            "scale": 1,
+            "offsetX": 10,
+            "offsetY": -16
+        },
+        "/assets/CENTRAL/tang_gen_496.png": {
+            "scale": 1.31,
+            "offsetX": 40,
+            "offsetY": -1
+        },
+        "/assets/WEI/tianxiong_gen_497.png": {
+            "scale": 1.28,
+            "offsetX": 40,
+            "offsetY": -6
         }
     },
     "folderGuides": {

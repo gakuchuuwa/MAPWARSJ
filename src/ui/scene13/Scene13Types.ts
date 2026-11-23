@@ -122,9 +122,6 @@ export interface WarMan {
     reservedFoe?: WarMan | WarBuilding | null;
     /** 行进寻敌（aimAtRaw ①）上一次盯上的敌兵；还在视野内就继续追他，不左右换人 */
     aimFoe?: WarMan | null;
-    /** [2026-11-23 主人批准] 无目标找敌的 0.2 秒周期：上次找到的结果（兵 / 建筑 / 没找到）与下次该重找的 battleSec，见 aimAtRaw ① */
-    aimHold?: WarMan | WarBuilding | null;
-    aimNextAt?: number;
     rangeWait?: number;
     /** 【被攻击反击】最近一次攻击我的人（WarMan）。被攻击的兵下次索敌时优先锁定它，无视围殴封顶 SPREAD_CAP */
     hurtBy?: WarMan | null;
