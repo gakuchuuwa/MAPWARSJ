@@ -3016,7 +3016,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'maqidun_perdiccas_iii': 'MACEDONIAN',   // maqidun｜佩尔迪卡斯三世｜据点 city_salonica
     'xila_argaeus_ii': 'ATHENIANS',   // xila｜阿尔盖乌斯｜据点 city_yadian
     'boootiya_pammenes': 'GREECE',   // boootiya｜帕梅内斯｜据点 city_thebes
-    'yili_pleuratus_i': 'THRACIAN',   // yili｜普莱乌拉图斯一世｜据点 city_budapeisi
+    'yili_pleuratus_i': 'THRACIAN',   // yili｜普莱乌拉图斯一世｜据点 city_peiliang（2026-11-25 由布达佩斯挪来：伊利里亚王不在潘诺尼亚）
     'seleisi_kersobleptes': 'THRACIAN',   // seleisi｜凯尔索布莱普特斯｜据点 city_plovdiv
     'yili_pleurias': 'THRACIAN',   // yili｜普莱乌里亚斯｜据点 city_budapeisi
 

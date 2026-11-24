@@ -1567,7 +1567,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'yili_bardylis', factionId: 'yili', cityId: 'city_peiliang', generalName: '巴尔迪利斯', portrait: '/assets/THRACIAN/yili_bardylis.png', eliteName: '伊利里亚方阵', eliteTier: 3 },
         // 🔴 [2026-10-25 补B] 巴托（Bato，前 6–9 年 伊利里亚/潘诺尼亚大起义领袖，有实名）｜势力 伊利里亚｜据点 布达佩斯（MAGYAR 文化，潘诺尼亚）｜普将｜精锐「伊利里亚军」T4｜立绘留空
         { generalId: 'yili_bato', factionId: 'yili', cityId: 'city_gradeci', generalName: '巴托', portrait: '/assets/THRACIAN/yili_bato.png', eliteName: '伊利里亚矛兵', eliteTier: 4 },
-        { generalId: 'yili_pleuratus_i', factionId: 'yili', cityId: 'city_budapeisi', generalName: '普莱乌拉图斯一世', portrait: '/assets/THRACIAN/yili_pleuratus_i.png', eliteName: '伊利里亚矛兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 伊利里亚阿尔迪亚伊国王，前345/344年败于腓力二世
+        { generalId: 'yili_pleuratus_i', factionId: 'yili', cityId: 'city_peiliang', generalName: '普莱乌拉图斯一世', portrait: '/assets/THRACIAN/yili_pleuratus_i.png', eliteName: '伊利里亚矛兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 伊利里亚阿尔迪亚伊国王，前345/344年败于腓力二世
         { generalId: 'yili_pleurias', factionId: 'yili', cityId: 'city_budapeisi', generalName: '普莱乌里亚斯', portrait: '/assets/THRACIAN/yili_pleurias.png', eliteName: '伊利里亚矛兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 伊利里亚奥塔里亚泰王，前337年败于腓力二世
     ],
     daqiya: [
@@ -4401,7 +4401,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     bandun: [
 
-        { generalId: 'bandun_fanmu', cityId: 'city_hanchang', generalName: '范目', portrait: '/assets/BASHU/bandun_fanmu.png', eliteName: '板楯弩士', eliteTier: 3 },
+        { generalId: 'bandun_fanmu', cityId: 'city_langzhong_gucheng', generalName: '范目', portrait: '/assets/BASHU/bandun_fanmu.png', eliteName: '板楯弩士', eliteTier: 3 },
         { generalId: 'cong_puhu', factionId: 'bandun', cityId: 'city_dangqu', generalName: '朴胡', portrait: '/assets/BASHU/cong_puhu.png', eliteName: '板楯弩士', eliteTier: 3 },
 
     ],

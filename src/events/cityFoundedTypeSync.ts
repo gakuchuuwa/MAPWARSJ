@@ -1,22 +1,22 @@
 /**
- * 🔴 [2026-11-10 主人令「未到建城年的大城、中城和小城，险要，一律降为城寨，驻军上限按城寨计算；到建城年恢复原城级。」]
- *   （取代 2026-10-19「大城和中城建城年不到降为小城」旧规）
+ * 按年份同步据点城级（剧本模式、历史模式；乱斗与编辑器保持原城级）。
  *
- * 规则：
- *   · 全库据点在 `CITY_FOUNDED_YEAR` 中均已登记建城年；
- *   · 在 **剧本模式（`script`）** 与 **历史模式（`centenarian`）** 下：
- *       若当前年份 < 该据点的建城年（`CITY_FOUNDED_YEAR[cityId]`），大城（`big_city`）、中城（`medium_city`）、
- *       小城（`small_city`）、险要/关隘（`pass`）一律降为 **城寨（`stockade`）**，驻军上限按城寨计算；
- *       一旦当前年份 ≥ 建城年，恢复为其原本的城级；
- *   · 在 **乱斗模式（`melee`）** 或编辑器模式下：一律保持原本的城级。
+ * 显示规则（2026-11-24 主人定，取代此前一切「未到建城年降级显示」的旧规）：
+ *   据点从「建城年（方圆 50 公里一带史书首次提到）与挂此据点武将最早登场年」中更早的那年起才在战略地图上显示，
+ *   之前整座不画；小地图照旧全显示。见 `cityInYear.cityAbsentReason` 与 GameApp 的 chronicleCityVisible。
+ *   本函数里未到建城年降为城寨的处理只影响驻军上限计算，画面上这些据点不显示。
  */
 import { CITIES_V2 } from '../data/cities_v2';
 import { CITY_FOUNDED_YEAR } from '../data/cityFoundedYears';
+import { cityTypeInYear } from '../data/cityTypeByEra';
 import { clampCityTroopsForCity } from '../config/CityConfig';
 import type { CityType } from '../types/core';
 import type { CityManager } from '../world/CityManager';
 
 type DowngradableCityType = Exclude<CityType, 'stockade'>;
+
+/** 全库据点原始城级表（cityId → cities_v2 的峰值城级） */
+const BASE_CITY_TYPE = new Map<string, CityType>(CITIES_V2.map((c) => [c.id, c.type]));
 
 /** 原始等级为大城、中城、小城或险要（关隘）的据点表（cityId → 原始城级） */
 const BASE_DOWNGRADABLE_TYPE = new Map<string, DowngradableCityType>(
@@ -37,7 +37,9 @@ export function getBaseBigOrMediumCityType(cityId: string): DowngradableCityType
 
 /**
  * 计算某座据点在指定模式与年份下的有效城级：
- * 剧本 / 历史模式下，大城、中城、小城、险要若未到建城年则为 `stockade`（城寨），到年或乱斗模式恢复原城级。
+ * 1. 乱斗模式或无年份：保持原城级；
+ * 2. 剧本 / 历史模式：若 `CITY_TYPE_BY_ERA` 有当年城级，优先采用；
+ * 3. 否则大城、中城、小城、险要若未到建城年则为 `stockade`（城寨），到年恢复原城级。
  */
 export function resolveEffectiveCityType(
     cityId: string,
@@ -46,6 +48,8 @@ export function resolveEffectiveCityType(
     year: number | null,
 ): CityType {
     if (mode === 'melee' || year === null) return baseType;
+    const eraType = cityTypeInYear(cityId, year);
+    if (eraType !== null) return eraType;
     if (baseType === 'stockade') return baseType;
     const founded = CITY_FOUNDED_YEAR[cityId];
     if (founded !== undefined && year < founded) {
@@ -56,6 +60,7 @@ export function resolveEffectiveCityType(
 
 /**
  * 同步全图据点的当前有效城级（开局、跨年、剧本推进、切换模式时调用）。
+ * 编辑器模式不改动据点城级；乱斗模式恢复原城级；历史 / 剧本模式按年份套用分时代城级并重算驻军上限。
  * @returns 是否有任何据点的城级发生变化
  */
 export function syncCityFoundedTypes(
@@ -63,17 +68,14 @@ export function syncCityFoundedTypes(
     mode: 'centenarian' | 'script' | 'melee',
     year: number | null,
 ): boolean {
-    const isEditor = cityManager.getIsEditorMode();
-    const effectiveMode = isEditor ? 'melee' : mode;
+    if (cityManager.getIsEditorMode()) return false;
     let changed = false;
 
-    for (const [cityId, baseType] of BASE_DOWNGRADABLE_TYPE) {
+    for (const [cityId, baseType] of BASE_CITY_TYPE) {
         const city = cityManager.getCity(cityId);
         if (!city) continue;
-        // 若被编辑器改成了其他非原级且非降级城寨的类型，不覆盖
-        if (city.type !== baseType && city.type !== 'stockade') continue;
 
-        const nextType = resolveEffectiveCityType(cityId, baseType, effectiveMode, year);
+        const nextType = resolveEffectiveCityType(cityId, baseType, mode, year);
         if (city.type !== nextType) {
             city.type = nextType;
             city.troops = clampCityTroopsForCity(city, city.troops || 0);

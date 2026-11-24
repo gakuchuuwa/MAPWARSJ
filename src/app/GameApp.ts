@@ -979,8 +979,8 @@ export class GameApp {
     }
 
     /**
-     * 🔴 [2026-10-19 主人定「现在大城据点和中城据点都有建城年。剧本和历史模式中，如果建城年不到，就是小城。」]
-     * 剧本模式按当前事件年份、历史模式按当前日历年份：未到建城年的大城/中城降为小城（small_city），到年或乱斗模式恢复原城级。
+     * 按当前年份同步据点城级（剧本模式取事件年份，历史模式取日历年份）。
+     * 显示规则（2026-11-24 主人定）：据点从建城年起才在战略地图上显示，之前整座不画（见 chronicleCityVisible）。
      */
     private syncCityFoundedTypes(): void {
         const mode = this.playerHero?.autoPlan ?? 'centenarian';
@@ -989,7 +989,9 @@ export class GameApp {
             : mode === 'centenarian'
                 ? (this.timeSystem?.getYear() ?? null)
                 : null;
-        syncCityFoundedTypes(this.cityManager, mode, year);
+        if (syncCityFoundedTypes(this.cityManager, mode, year)) {
+            this.cityManager.refreshCityVisibility();
+        }
     }
 
     /** 上一次套用旗面口径的玩法模式（切换时重挂无主据点旗面，见 syncEraFactionDisplays） */

@@ -31,7 +31,6 @@ import { CITY_FOUNDED_YEAR } from '../data/cityFoundedYears';
 import { isBattlefieldFought } from './battlefieldState';
 import { resolveEventStartCityId, type StartEventInfo, type StartCity } from './scriptEventStart';
 import { cityExistsInYear } from './cityInYear';
-import { isBigOrMediumBaseCity } from './cityFoundedTypeSync';
 import { roadRegistry } from '../roads/RoadRegistry';
 // 🔴 [2026-09-25 主人令「设计到的据点都要显示」] 段表里的途经点也是**点名用到**的据点（如 1-2 段的索非亚）
 import { SCRIPT_SEGMENTS } from '../battlefield-editor/scriptSegments';
@@ -166,19 +165,18 @@ export class ScriptCityVisibility {
         //    那年存在的 → 全部显现（城样貌＋白名）；那年不存在的 → **只显示灰色名字**（不画城、不可点）。
         //    来由：第 2 场的路标【特尔诺沃】是中世纪保加利亚都城，公元前335年不该有——它却因为「点名」被顶成白名。
         const absentNow = new Set(current?.absentCities ?? []);
-        // 🔴 [2026-10-19 主人定「现在大城据点和中城据点都有建城年。剧本和历史模式中，如果建城年不到，就是小城。」]
-        //    大城与中城在未到建城年时由 syncCityFoundedTypes 降为小城（small_city）显示，不再隐藏成纯灰字。
+        // 据点从建城年起才显示（2026-11-24 主人定，与历史模式同一规则，见 cityInYear.cityAbsentReason）。
         const gateNow = (cityId: string): boolean =>
-            !absentNow.has(cityId) && (!current || isBigOrMediumBaseCity(cityId) || cityExistsInYear(cityId, current.year));
+            !absentNow.has(cityId) && (!current || cityExistsInYear(cityId, current.year));
         for (const id of referenced) if (gateNow(id)) out.add(id);
         if (current) {
             const absent = new Set(current.absentCities ?? []);
             const curYear = current.year;
             const passGate = (cityId: string): boolean =>
-                !absent.has(cityId) && (isBigOrMediumBaseCity(cityId) || cityExistsInYear(cityId, curYear));
+                !absent.has(cityId) && cityExistsInYear(cityId, curYear);
             // ① 沿途经过的，按同一道闸门过一遍
             for (const id of routeOnly) if (passGate(id)) out.add(id);
-            // ② 再放「当前时代及之前」的全部据点（及降为小城的大城/中城）
+            // ② 再放这一年已经存在的全部据点
             for (const c of cities) if (passGate(c.id)) out.add(c.id);
         }
         this.cached = out;
