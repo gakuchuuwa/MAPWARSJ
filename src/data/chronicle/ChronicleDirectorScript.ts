@@ -68,9 +68,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0014', '1', 'ailan_julushi', 'attacker', 'jialedi', 'attacker', { enemyGeneralId: 'wuer_boshasha', from: 'city_bageda', city: at('city_babilun', 'jialedi', 'aqimeinide'), troops: 20000 }),
     B('evt_0021', '1', 'ailan_julushi', 'attacker', 'sijitai', 'defender', { enemyGeneralId: 'sijitai_tomyris', from: 'city_babilun', route: [], troops: 20000 }),
     // ── 第 2 棒 · 冈比西斯征埃及 ──
-    B('evt_0025', '2', 'gen_cambyses', 'attacker', 'feilisidin', 'attacker', { enemyGeneralId: 'feilisidin_gaza_shouling', from: 'city_susa', city: at('city_jiasa', 'feilisidin', 'aqimeinide'), route: [p('巴比伦', 32.5425, 44.4211), p('大马士革', 33.5131, 36.3094), p('阿卡', 32.92139, 35.06889)], troops: 10000 }),
-    B('evt_0026', '2', 'gen_cambyses', 'attacker', 'aiji', 'attacker', { enemyGeneralId: 'aiji_psamtik_iii', from: 'city_jiasa', city: at('city_mengfeisi', 'aiji', 'aqimeinide'), troops: 20000 }),
-    B('evt_0028', '2', 'gen_cambyses', 'attacker', 'kushi', 'defender', { enemyGeneralId: 'kushi_border_shouling', from: 'city_mengfeisi', route: [p('瓦塞特', 25.7, 32.64)], troops: 10000 }),
+    B('evt_0026', '2', 'gen_cambyses', 'attacker', 'aiji', 'attacker', { enemyGeneralId: 'aiji_psamtik_iii', from: 'city_susa', city: at('city_mengfeisi', 'aiji', 'aqimeinide'), route: [p('巴比伦', 32.5425, 44.4211), p('大马士革', 33.5131, 36.3094), p('阿卡', 32.92139, 35.06889), p('加沙', 31.5017, 34.4668)], troops: 20000 }),
     // ── 第 3 棒 · 大流士 ──
     B('evt_0031', '3', 'aqimeinide_daliushi', 'attacker', 'jialedi', 'attacker', { enemyGeneralId: 'bfe2_nidintu_bel', from: 'city_hamadan', city: at('city_babilun', 'aqimeinide', 'aqimeinide'), route: [p('呼勒万', 34.35, 45.9)], troops: 20000 }),
     B('evt_0032', '3', 'aqimeinide_daliushi', 'attacker', 'midi', 'attacker', { enemyGeneralId: 'midi_phraortes', from: 'city_babilun', city: at('city_hamadan', 'aqimeinide', 'aqimeinide'), route: [p('呼勒万', 34.35, 45.9)], troops: 20000 }),

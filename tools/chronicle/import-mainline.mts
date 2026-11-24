@@ -37,6 +37,92 @@ const TROOPS = 30000;
 const SEASON: Record<string, 0 | 1 | 2 | 3> = { 春: 0, 夏: 1, 秋: 2, 冬: 3 };
 const SEASON_NAME: Record<number, string> = { 0: '春', 1: '夏', 2: '秋', 3: '冬' };
 
+// 🔴 [2026-11-24 CC定稿单] 播报文案门禁：每屏 89–144 字（含标点）、禁词与禁止符号、兵力/阿拉伯数字检查
+//    已定稿并落库的场次加入 BROADCAST_GATE_EVENTS 即永久硬阻断；未改写旧章暂不阻断。
+//    亦支持独立预检 GG 交付 JSON：--gate-file=<path>（不写任何产物），或 --gate-all 全库扫描。
+const BROADCAST_MIN_LEN = 89;
+const BROADCAST_MAX_LEN = 144;
+const BROADCAST_BANNED_WORDS = ['王朝', '古城', '古都', '旧都', '严阵以待', '鹿死谁手', '大帝'] as const;
+const BROADCAST_TROOP_NUM_RE = /[一二两三四五六七八九十数几余近约逾满百万千]+[百千万][余多来]?[名个艘匹辆乘]?(?:大军|精兵|步兵|骑兵|步骑|重步兵|轻步兵|重骑|轻骑|精骑|铁骑|战舰|战船|舰船|楼船|艨艟|水师|舰队|联军|援军|叛军|义军|守军|敌军|军士|士兵|士卒|甲士|兵马|人马|将士|之众|之师|众|人|军)/g;
+const BROADCAST_GATE_EVENTS: ReadonlySet<string> = new Set([
+    // 待 GG 第 2 章两处改完、第 1–2 章正文正式落库时一并启用这 27 场
+]);
+
+function checkBroadcastScreen(label: string, text: string): string[] {
+    const issues: string[] = [];
+    const s = text.trim();
+    const len = s.length;
+    if (len < BROADCAST_MIN_LEN || len > BROADCAST_MAX_LEN) {
+        issues.push(`${label} 字数越界（${len} 字，须 ${BROADCAST_MIN_LEN}–${BROADCAST_MAX_LEN} 字含标点）`);
+    }
+    const arabic = s.match(/\d+/g);
+    if (arabic) issues.push(`${label} 含阿拉伯数字：${arabic.join('、')}`);
+    const punct = s.match(/[()（）；]/g);
+    if (punct) issues.push(`${label} 含禁止符号：${[...new Set(punct)].join('')}`);
+    for (const w of BROADCAST_BANNED_WORDS) {
+        if (s.includes(w)) issues.push(`${label} 含禁词「${w}」`);
+    }
+    const troopNums = s.match(BROADCAST_TROOP_NUM_RE);
+    if (troopNums) issues.push(`${label} 含兵力数字：${troopNums.join('、')}`);
+    return issues;
+}
+
+const cliArgs = process.argv.slice(2);
+const gateAll = cliArgs.includes('--gate-all');
+const gateFiles = cliArgs.filter((a) => a.startsWith('--gate-file=')).map((a) => a.slice('--gate-file='.length));
+if (gateFiles.length) {
+    const fileIssues: string[] = [];
+    let totalScreens = 0;
+    for (const gf of gateFiles) {
+        const doc = JSON.parse(readFileSync(gf, 'utf-8')) as Record<string, unknown>;
+        if (typeof doc['开篇词'] === 'string') {
+            totalScreens++;
+            fileIssues.push(...checkBroadcastScreen(`${gf} 开篇词`, doc['开篇词']));
+        }
+        const items: Array<{ id: string; strategic: string[]; tactical: string }> = [];
+        const rawList = Array.isArray(doc) ? doc : Array.isArray(doc.events) ? doc.events : Array.isArray(doc['场次']) ? doc['场次'] : null;
+        if (rawList) {
+            for (const r of rawList as Record<string, unknown>[]) {
+                const id = String(r.eventId ?? r.id ?? r['事件ID'] ?? '?');
+                const st = r['战略播报'] ?? r.strategic;
+                const strategic = Array.isArray(st) ? st.map(String) : typeof st === 'string' ? st.split(/\n{2,}/).filter(Boolean) : [];
+                const tc = r['战术播报'] ?? r.tactical;
+                const tactical = Array.isArray(tc) ? tc.map(String).join('\n') : typeof tc === 'string' ? tc : '';
+                items.push({ id, strategic, tactical });
+            }
+        } else {
+            const eventMap = doc.events && typeof doc.events === 'object' && !Array.isArray(doc.events)
+                ? (doc.events as Record<string, unknown>)
+                : doc;
+            for (const [k, v] of Object.entries(eventMap)) {
+                if (!/^evt_\d+/.test(k) || !v || typeof v !== 'object') continue;
+                const r = v as Record<string, unknown>;
+                const st = r['战略播报'] ?? r.strategic;
+                const strategic = Array.isArray(st) ? st.map(String) : typeof st === 'string' ? st.split(/\n{2,}/).filter(Boolean) : [];
+                const tc = r['战术播报'] ?? r.tactical;
+                const tactical = Array.isArray(tc) ? tc.map(String).join('\n') : typeof tc === 'string' ? tc : '';
+                items.push({ id: k, strategic, tactical });
+            }
+        }
+        for (const it of items) {
+            it.strategic.forEach((seg, i) => {
+                totalScreens++;
+                fileIssues.push(...checkBroadcastScreen(`${it.id} 战略第${i + 1}屏`, seg));
+            });
+            if (it.tactical.trim()) {
+                totalScreens++;
+                fileIssues.push(...checkBroadcastScreen(`${it.id} 战术`, it.tactical));
+            }
+        }
+    }
+    if (fileIssues.length) {
+        console.error(`播报文案门禁未通过（共扫描 ${totalScreens} 屏，发现 ${fileIssues.length} 处）：\n` + fileIssues.map((x) => '  ' + x).join('\n'));
+        process.exit(1);
+    }
+    console.log(`播报文案门禁通过：共扫描 ${totalScreens} 屏，0 越界 / 0 禁词 / 0 禁止符号 / 0 兵力数字`);
+    process.exit(0);
+}
+
 const rawMaster = JSON.parse(readFileSync(SRC, 'utf-8')) as {
     开卷导语?: string;
     收官播报?: string;
@@ -330,6 +416,10 @@ for (const s of orderedScript) {
         } else {
             ev.strategicAnchors = resolved;
         }
+    }
+    if (gateAll || BROADCAST_GATE_EVENTS.has(s.eventId)) {
+        ev.strategic.forEach((seg, i) => errors.push(...checkBroadcastScreen(`${s.eventId} 战略第${i + 1}屏`, seg)));
+        ev.tactical.forEach((seg, i) => errors.push(...checkBroadcastScreen(`${s.eventId} 战术${ev.tactical.length > 1 ? `第${i + 1}屏` : ''}`, seg)));
     }
     out.push(ev);
 }
