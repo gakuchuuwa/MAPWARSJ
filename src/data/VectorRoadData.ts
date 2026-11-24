@@ -2432,25 +2432,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "头曼城-光禄城",
-                type: "road",
-                id: "road_city_toumancheng_city_guanglu_1780145462687",
-                startConnection: "city_toumancheng",
-                endConnection: "city_guanglu"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [108.50647, 41.302589],
-                    [108.48999023437501, 41.527447607025216],
-                    [108.30215666666666, 41.700863],
-                    [108.2, 41.9],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "头曼城-高阙塞",
                 type: "road",
                 id: "road_city_toumancheng_city_gaoque_1780145476196",
@@ -2690,7 +2671,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [110.063427, 40.838434],
                     [110.067552, 40.883803],
                     [110.038681, 40.933296],
-                    [110.08, 41.1],
+                    [110.0428, 41.0941],
                 ]
             }
         },
@@ -2756,8 +2737,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [109.807713, 40.879679],
                     [109.89845, 40.949794],
                     [109.931446, 40.966292],
-                    [110.001561, 40.97454],
-                    [110.08, 41.1],
+                    [110.0428, 41.0941],
                 ]
             }
         },
@@ -62769,7 +62749,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
             geometry: {
                 type: "LineString",
                 coordinates: [
-                    [110.08, 41.1],
+                    [110.0428, 41.0941],
                     [110.141791, 40.962167],
                     [110.195409, 40.941545],
                     [110.257275, 40.90855],
@@ -73769,7 +73749,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
             geometry: {
                 type: "LineString",
                 coordinates: [
-                    [110.08, 41.1],
+                    [110.0428, 41.0941],
                     [110.018059, 41.242628],
                     [109.914948, 41.275623],
                     [109.861331, 41.26325],
@@ -73785,33 +73765,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [109.490133, 41.473595],
                     [109.444764, 41.481844],
                     [109.2, 41.4],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "光禄塞-光禄城",
-                type: "road",
-                id: "road_city_guanglu_pass_city_guanglu_1794805369497",
-                startConnection: "city_guanglu_pass",
-                endConnection: "city_guanglu"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [109.2, 41.4],
-                    [108.93746, 41.494218],
-                    [108.813727, 41.510715],
-                    [108.673497, 41.510715],
-                    [108.595133, 41.502466],
-                    [108.553889, 41.506591],
-                    [108.50852, 41.523089],
-                    [108.454903, 41.605577],
-                    [108.438405, 41.626199],
-                    [108.40541, 41.704563],
-                    [108.355917, 41.758181],
-                    [108.2, 41.9],
                 ]
             }
         },
@@ -94743,6 +94696,51 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [48.455400000000004, 32.1423],
                     [48.653, 32.094],
                     [48.8506, 32.0457],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "头曼城-光禄城",
+                type: "road",
+                id: "road_city_toumancheng_city_guanglu_1795445207245",
+                startConnection: "city_toumancheng",
+                endConnection: "city_guanglu"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [108.50647, 41.302589],
+                    [108.459027, 41.436476],
+                    [108.487898, 41.572582],
+                    [108.479649, 41.584955],
+                    [108.454903, 41.605577],
+                    [108.438405, 41.626199],
+                    [108.40541, 41.704563],
+                    [108.355917, 41.758181],
+                    [108.2, 41.9],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "石门障-头曼城",
+                type: "road",
+                id: "road_city_guanglu_pass_city_toumancheng_1795445236434",
+                startConnection: "city_guanglu_pass",
+                endConnection: "city_toumancheng"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [109.2, 41.4],
+                    [108.94592285156251, 41.444785231543214],
+                    [108.84704589843751, 41.422134246213616],
+                    [108.75915527343751, 41.41801503608024],
+                    [108.67126464843751, 41.38711263243966],
+                    [108.50647, 41.302589],
                 ]
             }
         },

@@ -4,7 +4,7 @@
  "size": 120,
  "cellMeters": 25,
  "passableAll": true,
- "generatedAt": "2026-11-22T10:02:29.099Z",
+ "generatedAt": "2026-11-23T14:52:49.877Z",
  "records": [
   {
    "id": "city_weiyeena",
@@ -2837,15 +2837,15 @@
   {
    "id": "city_guyangsai",
    "file": "site_city_guyangsai.json",
-   "bytes": 332870,
+   "bytes": 340334,
    "koppen": "BSk",
    "theme": "PALAEARCTIC_ASIA_TEMPERATE",
    "water": "WorldCover",
-   "waterCells": 59,
-   "waterPct": 0.4,
-   "reliefM": 263,
+   "waterCells": 0,
+   "waterPct": 0,
+   "reliefM": 238,
    "cliffs": 0,
-   "top": "Dry Grass 90.9% · Forest, Autumn 5% · Bamboo 2.2% · Forest 0.7%",
+   "top": "Dry Grass 91.6% · Forest, Autumn 5% · Bamboo 2.2% · Forest 1%",
    "verify": "ok"
   },
   {

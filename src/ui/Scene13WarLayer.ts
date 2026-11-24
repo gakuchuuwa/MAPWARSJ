@@ -9211,13 +9211,12 @@ export class Scene13WarLayer {
                     if (m.rideFront === undefined || front > m.rideFront) m.rideFront = front;
                     if ((m.rideHoldT ?? 0) > 0) m.rideHoldT = Math.max(0, (m.rideHoldT ?? 0) - dt);
                     let threat: WarMan | null = null;
-                    if (!('sprite' in foe) && foe.hp > 0 && this.statsFor(foe.key, foe.f, foe.hero === true).dmgType === 'melee') {
-                        threat = foe;
-                    } else {
-                        const hit = m.hurtBy;
-                        if (hit && hit.hp > 0 && hit.f !== m.f && m.hurtAt !== undefined && this.battleSec - m.hurtAt < 0.5
-                            && this.statsFor(hit.key, hit.f, hit.hero === true).dmgType === 'melee') threat = hit;
-                    }
+                    if (!('sprite' in foe) && foe.hp > 0 && this.statsFor(foe.key, foe.f, foe.hero === true).dmgType === 'melee') threat = foe;
+                    // 半秒内砍过自己的近战兵比目标更近 ⇒ 躲他（无头实测：目标是远处的近战兵、贴身砍的是另一个人，原先只认目标就不跑）
+                    const hit = m.hurtBy;
+                    if (hit && hit !== threat && hit.hp > 0 && hit.f !== m.f && m.hurtAt !== undefined && this.battleSec - m.hurtAt < 0.5
+                        && this.statsFor(hit.key, hit.f, hit.hero === true).dmgType === 'melee'
+                        && (!threat || (hit.x - m.x) ** 2 + (hit.y - m.y) ** 2 < (threat.x - m.x) ** 2 + (threat.y - m.y) ** 2)) threat = hit;
                     if (threat) {
                         const kd = Math.hypot(m.x - threat.x, m.y - threat.y);
                         const mySpd = stats.spd * (this.unitHasFrenzy(m) ? SKILL_FRENZY_MOVE : 1) * (m.hero ? HERO_SPEED_MULT : 1);
@@ -9246,7 +9245,6 @@ export class Scene13WarLayer {
                             const pastLeash = nx * uB.x + ny * uB.y < m.rideFront - RIDE_SHOT_BACK_MAX;
                             let nfd2 = 'sprite' in foe ? this.bldDist2(nx, ny, foe) : (foe.x - nx) ** 2 + (foe.y - ny) ** 2;
                             // 躲的是砍过自己的人、一跑原目标就出了射程 ⇒ 改射追自己的这个人（回马射本来就是射追兵）。
-                            // 无头实测白登之战：改这条前，弓骑站着挨砍的帧里最大一块（约四成）就是「射着远处的人、被近处的人砍」。
                             if (threat !== foe && nfd2 >= REACH * REACH) {
                                 m.foe = threat;
                                 foe = threat;

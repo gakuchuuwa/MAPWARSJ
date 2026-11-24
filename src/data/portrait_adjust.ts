@@ -11433,9 +11433,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -17
         },
         "/assets/MONGOL/huihu_gen_451.png": {
-            "scale": 1,
+            "scale": 1.06,
             "offsetX": 0,
-            "offsetY": 5
+            "offsetY": 4
         },
         "/assets/ROMA/bfe_cb_gallic_empire_1.png": {
             "scale": 1.2,

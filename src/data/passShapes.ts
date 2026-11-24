@@ -61,7 +61,7 @@ export const PASS_SHAPES: Readonly<Record<string, PassShape>> = {
     city_guangchengguan: 'rect', // 广成关（矩形）
     city_gubeikou: 'rect', // 古北口（矩形）
     city_guizhicheng: 'square', // 备中高松城（方形）
-    city_guyangsai: 'square', // 固阳塞（方形）
+    city_guyangsai: 'square', // 怀朔镇（方形；原登记固阳塞）
     city_guyanguan: 'rect', // 古严关（矩形）
     city_gwalior_fort: 'rect', // 瓜廖尔堡（矩形）
     city_hailongtun: 'square', // 海龙屯（方形）

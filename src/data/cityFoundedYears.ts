@@ -691,7 +691,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_jilusai: -102, // 约前102汉置鸡鹿塞（朔方郡关门）
     city_lulong_pass: -280, // 战国燕至汉置卢龙塞
     city_shoujiangcheng: -104, // 前104汉公孙敖筑受降城
-    city_guanglu_pass: -102, // 前102汉五原塞石门障
+    city_guanglu_pass: -102, // 前102汉五原塞石门障（2026-11-23 主人核定：此据点即高台梁障城）
     city_wusun_beisai: 90, // 东汉乌孙北塞
     city_tanggu: 220, // 三国秦岭傥谷关垒
     city_liugu: 640, // 唐贞观柳谷军镇
@@ -820,7 +820,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_mulingguan: -600, // 春秋齐国筑穆陵关（齐长城）
     city_qingshiguan: -500, // 约战国齐筑青石关（齐鲁古道）
     city_mianchi: -300, // 约战国秦置渑池邑（崤函道）
-    city_guyangsai: -200, // 汉置固阳塞（五原北塞）
+    city_guyangsai: -200, // 汉置固阳塞（五原北塞）；2026-11-23 主人核定此据点即北魏怀朔镇故城（延和二年 433 筑镇城），筑城年沿用汉塞
     city_xiayangdu: -500, // 春秋晋龙门渡（河津）
     city_tianjinguan: -100, // 西汉置天井关（晋城）
     city_qishan: -1100, // 约前1100先周古公亶父自豳迁岐（周原）
