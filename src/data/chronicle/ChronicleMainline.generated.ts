@@ -4338,7 +4338,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_gelanikusi",
+            "chronicleFrom": "city_yanghe",
             "targetLat": 37.03,
             "targetLng": 27.43,
             "myTroops": 20000,
@@ -4557,7 +4557,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_antiejiya",
+            "chronicleFrom": "city_adana",
             "targetLat": 33.271,
             "targetLng": 35.196,
             "myTroops": 20000,
@@ -5449,7 +5449,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_meng",
+            "chronicleFrom": "city_atuoke",
             "targetLat": 30.198,
             "targetLng": 71.468,
             "myTroops": 15000,
@@ -5700,7 +5700,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_yunzhongcheng",
+            "chronicleFrom": "city_yanmenguan",
             "targetLat": 38.13,
             "targetLng": 114.59,
             "myTroops": 20000,
@@ -5713,9 +5713,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "君子津",
-                "lat": 40.2732,
-                "lng": 111.1404
+                "name": "雁门关",
+                "lat": 39.19,
+                "lng": 112.87
             },
             {
                 "kind": "city",
@@ -7716,7 +7716,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_xucheng",
+            "chronicleFrom": "city_pengcheng",
             "targetLat": 32.59,
             "targetLng": 116.8,
             "myTroops": 30000,
