@@ -108,9 +108,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0152', '7B', 'gen_lysander', 'attacker', 'xila', 'attacker', { enemyGeneralId: 'xila_feiluokelisi', from: 'city_yifusuo', troops: 30000 }),
     B('evt_0153', '7B', 'gen_lysander', 'attacker', 'xila', 'attacker', { enemyGeneralId: 'xila_theramenes', from: 'city_yanghe', city: at('city_yadian', 'xila', 'lagoniya'), route: [p('米蒂利尼', 39.11, 26.555)], troops: 30000 }),
     // ── 第 8A 棒 · 色诺芬与万人军 ──
-    // 兵力：本场对手建模为希腊万人军（enemyFactionId=xila／色诺芬），按《长征记》I.7.10 重装 10,400＋轻装约 2,500＝12,900；
-    // 小居鲁士的波斯叛军不属「希腊」势力，不并入（原 25,700 是「小居鲁士全军」口径，与本场对手势力对不上）。
-    B('evt_0157', '8A', 'aqimeinide_artaxerxes_ii', 'defender', 'sardis_satrapy', 'defender', { enemyGeneralId: 'aqimeinide_cyrus_younger', from: 'city_bosibolisi', route: [p('苏萨', 32.1906, 48.2578)], troops: 30000, loserTroops: 12900 }),
+    // 2026-11-24 CC定案：跟小居鲁士自撒狄（斯法尔德）东进，沿《长征记》卷一经凯莱奈、伊科尼乌姆、提亚纳、阿达纳、塔普萨库斯南下库纳克萨
+    B('evt_0157', '8A', 'aqimeinide_cyrus_younger', 'attacker', 'aqimeinide', 'defender', { enemyGeneralId: 'aqimeinide_artaxerxes_ii', from: 'city_sifaerde', route: [p('凯莱奈', 38.06, 30.16), p('伊科尼乌姆', 37.8744, 32.4931), p('提亚纳', 37.848, 34.611), p('阿达纳', 37.0, 35.3213), p('塔普萨库斯', 35.91, 38.53)], troops: 30000, loserTroops: 12900 }),
     // 关隘战：json 战斗类型为「关隘战」，不写被攻之城 → 按野战／隘口战打。
     // 特拉布宗当时是锡诺普的希腊殖民城、非波斯属地，色诺芬抵该城为受接济、未攻城（《长征记》IV.8）；
     // 截击实际发生在肯特里特斯河北岸关隘（《长征记》IV.3），故本场不写 at()。

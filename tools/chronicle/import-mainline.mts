@@ -45,7 +45,12 @@ const BROADCAST_MAX_LEN = 144;
 const BROADCAST_BANNED_WORDS = ['王朝', '古城', '古都', '旧都', '严阵以待', '鹿死谁手', '大帝'] as const;
 const BROADCAST_TROOP_NUM_RE = /[一二两三四五六七八九十数几余近约逾满百万千]+[百千万][余多来]?[名个艘匹辆乘]?(?:大军|精兵|步兵|骑兵|步骑|重步兵|轻步兵|重骑|轻骑|精骑|铁骑|战舰|战船|舰船|楼船|艨艟|水师|舰队|联军|援军|叛军|义军|守军|敌军|军士|士兵|士卒|甲士|兵马|人马|将士|之众|之师|众|人|军)/g;
 const BROADCAST_GATE_EVENTS: ReadonlySet<string> = new Set([
-    // 待 GG 第 2 章两处改完、第 1–2 章正文正式落库时一并启用这 27 场
+    // 第一幕第 1 章（14 场，2026-11-24 v4 定稿）
+    'evt_0001', 'evt_0005', 'evt_0006', 'evt_0008', 'evt_0009', 'evt_0013', 'evt_0014',
+    'evt_0021', 'evt_0026', 'evt_0031', 'evt_0032', 'evt_0058', 'evt_0066', 'evt_0067',
+    // 第一幕第 2 章（13 场，2026-11-24 v3 定稿）
+    'evt_0072', 'evt_0081', 'evt_0082', 'evt_0083', 'evt_0084', 'evt_0085', 'evt_0087',
+    'evt_0094', 'evt_0097', 'evt_0102', 'evt_0109', 'evt_0112', 'evt_0118',
 ]);
 
 function checkBroadcastScreen(label: string, text: string): string[] {
