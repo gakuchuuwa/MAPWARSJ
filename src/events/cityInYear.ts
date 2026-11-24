@@ -43,7 +43,7 @@ export function cityAbsentReason(cityId: string, year: number): string | null {
 
     if (founded !== undefined) {
         const showYear = earliestDebut !== null ? Math.min(founded, earliestDebut) : founded;
-        return showYear > year ? `建立于 ${founded} 年，这一年（${year}）还没有` : null;
+        return showYear > year ? `从 ${showYear} 年起才有（建城年 ${founded}），这一年（${year}）还没有` : null;
     }
     if (earliestDebut !== null) {
         return earliestDebut > year ? `最早武将登场于 ${earliestDebut} 年，这一年（${year}）还没有` : null;
