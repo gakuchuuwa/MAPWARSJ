@@ -15,6 +15,7 @@ import { CITY_FOUNDED_YEAR } from '../data/cityFoundedYears';
 import { getCityAnchoredGenerals } from '../data/CityGeneralBridge';
 import type { GeneralEra } from '../data/GeneralEra';
 import { getGeneralEra } from '../data/FactionEra';
+import { getGeneralDebutYear } from '../data/GeneralLifeYears';
 
 export const ERA_ORDER: GeneralEra[] = ['antiquity', 'feudal', 'castle', 'imperial'];
 export const ERA_NAME: Record<GeneralEra, string> = {
@@ -30,15 +31,23 @@ export function eraOfYear(year: number): GeneralEra {
 
 /** 这一年这座城为什么不在（null = 在） */
 export function cityAbsentReason(cityId: string, year: number): string | null {
-    // 🔴 [2026-09-25 主人「该修复的修复」] **填了建立年代的城，就以建立年代为准，不再看归属武将的时代。**
-    //    起因：第 1 场（前335 海姆斯山）的路标城**普罗夫迪夫**（菲利波波利斯，公元前342年腓力二世所建）
-    //    被旧次序误拦 —— 它没填建立年代时先落到「归属武将时代」那道闸上，而它挂的守将是保加利亚沙皇西美昂（封建），
-    //    于是「封建时代的据点，这时还是古典时代」，公元前335年地图上不画它 ✗。这与主人定的
-    //    「历史上哪年有了哪个据点，就显示哪个据点」相冲。
-    //    建立年代是「哪年有这座城」的正解，归属武将时代只是**没填建立年代时的替代判据**（现 937 座靠它把关）。
+    // 🔴 [2026-11-24 主人定·据点显示规则]
+    //   1. 据点从「建城年」开始显示；若有武将挂在该据点且登场年更早，取两者中更早者。
+    //   2. 尚未填建城年的据点，先按挂在这里的武将最早登场年显示；无武将/无登场年再退回时代判断。
     const founded = CITY_FOUNDED_YEAR[cityId];
-    if (founded !== undefined) return founded > year ? `建立于 ${founded} 年，这一年（${year}）还没有` : null;
     const gens = getCityAnchoredGenerals(cityId);
+    const debuts = gens
+        .map((g) => getGeneralDebutYear(g.generalId))
+        .filter((y): y is number => typeof y === 'number' && Number.isFinite(y));
+    const earliestDebut = debuts.length ? Math.min(...debuts) : null;
+
+    if (founded !== undefined) {
+        const showYear = earliestDebut !== null ? Math.min(founded, earliestDebut) : founded;
+        return showYear > year ? `建立于 ${founded} 年，这一年（${year}）还没有` : null;
+    }
+    if (earliestDebut !== null) {
+        return earliestDebut > year ? `最早武将登场于 ${earliestDebut} 年，这一年（${year}）还没有` : null;
+    }
     const eras = gens.map((g) => getGeneralEra(g.generalId)).filter((e): e is GeneralEra => !!e);
     if (!eras.length) return '归属武将没有时代，按规矩不上图';
     const cur = eraOfYear(year);
