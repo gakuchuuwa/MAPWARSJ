@@ -202,6 +202,7 @@ const haversineKm = (a: { lat: number; lng: number }, b: { lat: number; lng: num
 };
 const fromMismatchWarnings: string[] = [];
 const anchorYearWarnings: string[] = [];
+const fieldAnchorIgnored: string[] = [];
 
 // 播放顺序与章幕：按 61 章按史实日期重排切分表（2026-11-17 起）；编排细节（路线、出发点、胜方等）仍取导演编排表
 const SPLIT = '剧本模式/99_GG任务与交付/主线61章切分表_按史实日期重排_2026-11-16.json';
@@ -415,16 +416,16 @@ for (const s of orderedScript) {
     const anchorRaw = typeof e['战略锚点'] === 'string' ? e['战略锚点'].trim() : '';
     if (anchorRaw) {
         const tokens = anchorRaw.split(/[;；]/).map((t) => t.trim()).filter(Boolean);
+        // 🔴 [2026-11-24 CC裁定] 含「战场」占位一律视作不挂点（不生成 strategicAnchors，输出清单供审）
+        if (tokens.includes('战场')) {
+            fieldAnchorIgnored.push(`${s.eventId} ${ev.title}（原锚点：${anchorRaw}）`);
+        } else {
         const resolved: ChronicleStrategicAnchor[] = [];
         for (const t of tokens) {
             if (t === '开拔') {
                 const c = ev.battle?.chronicleFrom ? cityById.get(ev.battle.chronicleFrom) : undefined;
                 if (!c) { errors.push(`${s.eventId} 战略锚点「开拔」查不到出发据点`); continue; }
                 resolved.push({ kind: 'depart', name: c.name, lat: c.lat, lng: c.lng });
-            } else if (t === '战场') {
-                const b = ev.battle;
-                if (!b) { errors.push(`${s.eventId} 战略锚点写了「战场」但本场没有战斗数据`); continue; }
-                resolved.push({ kind: 'field', lat: b.targetLat, lng: b.targetLng });
             } else if (t === '等距') {
                 resolved.push({ kind: 'even' });
             } else {
@@ -446,6 +447,7 @@ for (const s of orderedScript) {
             errors.push(`${s.eventId} 战略锚点首项必须是「开拔」`);
         } else {
             ev.strategicAnchors = resolved;
+        }
         }
     }
     if (gateAll || BROADCAST_GATE_EVENTS.has(s.eventId)) {
@@ -472,6 +474,9 @@ if (anchorYearWarnings.length) {
         + anchorYearWarnings.slice(0, 10).map((x) => '  ' + x).join('\n')
         + (anchorYearWarnings.length > 10 ? `\n  ... 其余 ${anchorYearWarnings.length - 10} 处略` : ''),
     );
+}
+if (fieldAnchorIgnored.length) {
+    console.warn(`ℹ 含「战场」占位已视作不挂点（共 ${fieldAnchorIgnored.length} 场）`);
 }
 if (errors.length) {
     console.error('导入失败：\n' + errors.map((x) => '  ' + x).join('\n'));
