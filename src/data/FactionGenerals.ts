@@ -5496,7 +5496,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
 
     sardis_satrapy: [
-        { generalId: 'aqimeinide_cyrus_younger', factionId: 'sardis_satrapy', cityId: 'city_sifaerde', generalName: '小居鲁士', portrait: '', eliteName: '波斯王室枪骑', eliteTier: 3 },   // [2026-11-22 编年史补将] 阿契美尼德王子、吕底亚总督，前401年自撒狄起兵募希腊雇佣军争位，库纳克萨战死（色诺芬《长征记》I.1–8）
+        { generalId: 'aqimeinide_cyrus_younger', factionId: 'sardis_satrapy', cityId: 'city_sifaerde', generalName: '小居鲁士', portrait: '/assets/GREECE/aqimeinide_cyrus_younger.png', eliteName: '波斯王室枪骑', eliteTier: 3 },   // [2026-11-22 编年史补将] 阿契美尼德王子、吕底亚总督，前401年自撒狄起兵募希腊雇佣军争位，库纳克萨战死（色诺芬《长征记》I.1–8）
     ],
 
     sashan: [

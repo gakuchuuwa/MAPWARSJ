@@ -19,6 +19,7 @@ import { FACTION_GENERALS } from '../../src/data/FactionGenerals';
 import { BATTLEFIELD_CHARACTERS } from '../../src/data/BattlefieldCharacters';
 import { FACTIONS } from '../../src/data/factions';
 import { CITIES_V2 } from '../../src/data/cities_v2';
+import { CITY_FOUNDED_YEAR } from '../../src/data/cityFoundedYears';
 import { CITY_DISPLAY_NAMES } from '../../src/data/cityDisplayNames';
 import { NAVAL_BATTLE_PARAMS } from '../../src/data/NavalBattleParams.generated';
 import { SeaApproachBuilder } from './sea-approach.mts';
@@ -42,7 +43,11 @@ const SEASON_NAME: Record<number, string> = { 0: '春', 1: '夏', 2: '秋', 3: '
 //    亦支持独立预检 GG 交付 JSON：--gate-file=<path>（不写任何产物），或 --gate-all 全库扫描。
 const BROADCAST_MIN_LEN = 89;
 const BROADCAST_MAX_LEN = 144;
-const BROADCAST_BANNED_WORDS = ['王朝', '古城', '古都', '旧都', '严阵以待', '鹿死谁手', '大帝'] as const;
+const BROADCAST_BANNED_WORDS = [
+    '王朝', '古城', '古都', '旧都', '严阵以待', '鹿死谁手', '大帝', '镜头',
+    // 🔴 [2026-11-24 CC定稿] 剧本工序单一口径：严禁关系称谓，一律直呼本名或当时官爵
+    '父王', '先王', '兄长', '大王', '王弟', '长子', '幼子',
+] as const;
 const BROADCAST_TROOP_NUM_RE = /[一二两三四五六七八九十数几余近约逾满百万千]+[百千万][余多来]?[名个艘匹辆乘]?(?:大军|精兵|步兵|骑兵|步骑|重步兵|轻步兵|重骑|轻骑|精骑|铁骑|战舰|战船|舰船|楼船|艨艟|水师|舰队|联军|援军|叛军|义军|守军|敌军|军士|士兵|士卒|甲士|兵马|人马|将士|之众|之师|众|人|军)/g;
 const BROADCAST_GATE_EVENTS: ReadonlySet<string> = new Set([
     // 第一幕第 1 章（14 场，2026-11-24 v4 定稿）
@@ -51,6 +56,19 @@ const BROADCAST_GATE_EVENTS: ReadonlySet<string> = new Set([
     // 第一幕第 2 章（13 场，2026-11-24 v3 定稿）
     'evt_0072', 'evt_0081', 'evt_0082', 'evt_0083', 'evt_0084', 'evt_0085', 'evt_0087',
     'evt_0094', 'evt_0097', 'evt_0102', 'evt_0109', 'evt_0112', 'evt_0118',
+    // 第一幕第 3 章（9 场，2026-11-24 v2 定稿）
+    'evt_0128', 'evt_0131', 'evt_0134', 'evt_0137', 'evt_0142', 'evt_0145', 'evt_0148',
+    'evt_0152', 'evt_0153',
+    // 第一幕第 4 章（14 场，2026-11-24 v4 定稿）
+    'evt_0157', 'evt_0158', 'evt_0165', 'evt_0168', 'evt_0180', 'evt_0183', 'evt_0187',
+    'evt_0196', 'evt_0200', 'evt_0204', 'evt_0206', 'evt_0210', 'evt_0220', 'evt_0223',
+    // 第一幕第 5 章（12 场，2026-11-24 v2 定稿）
+    'evt_0224', 'evt_0225', 'evt_0226', 'evt_0227', 'evt_0228', 'evt_0229', 'evt_0231',
+    'evt_0232', 'evt_0233', 'evt_0234', 'evt_0235', 'evt_0236',
+    // 第一幕第 6 章（15 场，2026-11-24 v2 定稿）
+    'evt_0262', 'evt_0266', 'evt_0270', 'evt_0273', 'evt_0274', 'evt_0282', 'evt_0290',
+    'evt_0295', 'evt_0299', 'evt_0304', 'evt_0308', 'evt_0311', 'evt_0312', 'evt_0319',
+    'evt_0320',
 ]);
 
 function checkBroadcastScreen(label: string, text: string): string[] {
@@ -183,6 +201,7 @@ const haversineKm = (a: { lat: number; lng: number }, b: { lat: number; lng: num
     return 2 * 6371 * Math.asin(Math.sqrt(s));
 };
 const fromMismatchWarnings: string[] = [];
+const anchorYearWarnings: string[] = [];
 
 // 播放顺序与章幕：按 61 章按史实日期重排切分表（2026-11-17 起）；编排细节（路线、出发点、胜方等）仍取导演编排表
 const SPLIT = '剧本模式/99_GG任务与交付/主线61章切分表_按史实日期重排_2026-11-16.json';
@@ -411,6 +430,13 @@ for (const s of orderedScript) {
             } else {
                 const c = cityByName.get(t);
                 if (!c) { errors.push(`${s.eventId} 战略锚点据点「${t}」不在库`); continue; }
+                // 🔴 [2026-11-24 CC定稿] 挂点城建城年不得晚于本场年份（已定稿场次硬阻断，旧章汇总告警）
+                const foundedYear = CITY_FOUNDED_YEAR[c.id];
+                if (typeof foundedYear === 'number' && foundedYear > year) {
+                    const msg = `${s.eventId} 战略锚点「${t}」(${c.id}) 建城年 ${foundedYear} 晚于事件年 ${year}`;
+                    if (gateAll || BROADCAST_GATE_EVENTS.has(s.eventId)) errors.push(msg);
+                    else anchorYearWarnings.push(msg);
+                }
                 resolved.push({ kind: 'city', name: c.name, lat: c.lat, lng: c.lng });
             }
         }
@@ -438,6 +464,13 @@ if (fromMismatchWarnings.length) {
     console.warn(
         `⚠ 段表 from 与编排表不一致（不覆盖，共 ${fromMismatchWarnings.length} 场）：\n`
         + fromMismatchWarnings.map((x) => '  ' + x).join('\n'),
+    );
+}
+if (anchorYearWarnings.length) {
+    console.warn(
+        `⚠ 未定稿旧章战略锚点建城年晚于事件年（共 ${anchorYearWarnings.length} 处，待逐章重选）：\n`
+        + anchorYearWarnings.slice(0, 10).map((x) => '  ' + x).join('\n')
+        + (anchorYearWarnings.length > 10 ? `\n  ... 其余 ${anchorYearWarnings.length - 10} 处略` : ''),
     );
 }
 if (errors.length) {
