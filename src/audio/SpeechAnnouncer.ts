@@ -1109,7 +1109,7 @@ export class SpeechAnnouncer {
   /**
    * 云健优先通道：直连微软合成 Neural 男声并用 Audio 播放（Edge 已从网页语音接口撤除云健，故自建直连）。
    * 成功走 onPlay/onEnd（与 Web Speech 的 onstart/onend 同语义，驱动 cut-in/推进队列）；
-   * 任何失败（合成/播放/超时/端点变动）调用 fallback：旁白层静音只出字幕（2026-11-24 主人定），观众互动层回落 Web Speech。
+   * 任何失败（合成/播放/超时/端点变动）调用 fallback 回落到 Web Speech（女声兜底），直播不哑。
    */
   private speakViaEdge(
     text: string,
@@ -1398,26 +1398,12 @@ export class SpeechAnnouncer {
           }
         };
 
-        // 🔴 [2026-11-24 主人「云健连不上时，不出声只出字幕」] 旁白层只认云健一个声音：
-        //    直连失败（含重试后仍失败、熔断期间）不再回落网页语音（Edge 网页语音里排第一的是云希），
-        //    改为静音只亮字幕，按旁白语速估出这句的时长再推进，节奏与有声时一致。
-        //    观众互动层（晓晓）照旧回落网页女声。
-        const silentSubtitleOnly = (): void => {
-          if (settled) return;
-          const estMs = 600 + Math.round(speechText.length * 240 / (this.narratorRate(opts) ?? 1));
-          console.warn(`[Speech] 云健连不上：本句不出声，只出字幕（约 ${Math.round(estMs / 1000)} 秒）`);
-          SubtitleBanner.setNextSpeechDuration(estMs);
-          fireStart();
-          window.clearTimeout(safety);
-          safety = window.setTimeout(settle, estMs);
-        };
-
-        // 云健优先：直连微软取回 Neural 男声；失败时旁白层静音只出字幕，观众互动层回落 Web Speech 女声
+        // 云健优先：直连微软取回 Neural 男声；任何失败回落到 Web Speech 候选链（女声兜底）
         this.speakViaEdge(speechText, opts, {
           onPlay: () => { this.beginSpeechDuckSession(); fireStart(); },
           onEnd: settle,
           isSettled: () => settled || !isCurrent(),
-          fallback: () => (wantFemale ? speakWithCandidate(0) : silentSubtitleOnly()),
+          fallback: () => speakWithCandidate(0),
         });
       }, retried ? 450 : 50);
     };
