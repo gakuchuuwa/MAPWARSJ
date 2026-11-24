@@ -115,7 +115,7 @@ export class HistoricalEventManager {
 
     // ── 剧本行军路线（2026-09-11 主人定）─────────────────────────────
     // 主人原话：「先去安菲波利斯，然后到洋河，然后到终点，出发战斗。」
-    //   · 格拉尼库斯河岸 `(40.23, 27.24)` 是**终点/野战场**，**不是据点**——
+    //   · 格拉尼库斯河岸 `(40.23, 27.24)` 是**终点/野战场**，不在 cities_v2——
     //     先前拿 `city_gelanikusi` 当锚点是我硬塞的，已撤。
     //   · 前两段是据点（军团只能以据点为目标，见 MoveToTarget：必须有 strategicId）；
     //     最后一段的野战场坐标由 `FieldBattleManager` 自己把双方行军过去
@@ -248,7 +248,7 @@ export class HistoricalEventManager {
     /** 战场对应的战役数据（按坐标就近匹配，支持野战与攻城战） */
     public findBattleForBattlefield(bfId: string): (FieldBattleData & {
         defenderCityId?: string;
-        /** 战场要塞：攻城目标就是这块战场本身（一之谷），不是据点 */
+        /** 战场要塞：攻城目标就是这块战场本身（一之谷），不在 cities_v2 */
         targetBattlefieldId?: string;
         type?: 'field_battle' | 'siege';
         cityUpdates?: Array<{ cityId: string; factionId?: string; troops?: number }>;
@@ -274,7 +274,7 @@ export class HistoricalEventManager {
                 const sd = ev.siegeData;
                 if (!sd) continue;
                 // 🔴 [2026-09-19 主人定「建立一个一之谷战场」] **战场要塞**（`targetBattlefieldId`）：
-                //    一之谷是战场不是据点，攻城目标就是它自己 —— 守方势力从守将反查，坐标取战场。
+                //    一之谷是战场（不在 cities_v2），攻城目标就是它自己 —— 守方势力从守将反查，坐标取战场。
                 if (sd.targetBattlefieldId) {
                     if (bf.id !== sd.targetBattlefieldId) continue;
                     return {
@@ -665,7 +665,7 @@ export class HistoricalEventManager {
 
         // 🔴 [2026-09-16 主人定]「必须严格符合历史，该攻城就是攻城，该野战就野战。如果是攻城战，战斗要改据点归属。一切按历史，无论输赢。」
         // 🔴 [2026-09-19 主人定「建立一个一之谷战场」] 判定补上**战场要塞**那一路：
-        //    一之谷这种攻城战没有 `defenderCityId`（打的是战场不是据点），
+        //    一之谷这种攻城战没有 `defenderCityId`（打的是战场，不在 cities_v2），
         //    若照旧只判 `fb.defenderCityId`，它会掉进下面的**野战**分支，攻城被降格成野战。
         if (fb.type === 'siege' && (fb.defenderCityId || fb.targetBattlefieldId)) {
             const siegeData: SiegeData = {
@@ -675,7 +675,7 @@ export class HistoricalEventManager {
                 attackerGeneralId: fb.attackerGeneralId,
                 attackerTroops: fb.attackerTroops,
                 defenderCityId: fb.defenderCityId,
-                // 🔴 [2026-09-19 主人定] 战场要塞（一之谷）：攻城目标是**战场本身**，不是据点。
+                // 🔴 [2026-09-19 主人定] 战场要塞（一之谷）：攻城目标是**战场本身**，不在 cities_v2。
                 //    引擎据此用战场记录合成目标，不会去碰任何真实城池。
                 targetBattlefieldId: fb.targetBattlefieldId,
                 defenderGeneralId: fb.defenderGeneralId,

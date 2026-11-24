@@ -487,7 +487,7 @@ export class SiegeManager {
             onSiegeComplete?.();
             return;
         }
-        // 🔴 [2026-09-19 主人定] 战场事件可以打「**战场要塞**」（不是据点）：
+        // 🔴 [2026-09-19 主人定] 战场事件可以打「**战场要塞**」（不在 cities_v2）：
         //    主人原话「战场和现有据点不是一回事，所有战场都新建」——一之谷就是这种，
         //    它得能被打下来（源义经鹎越奇袭破之），却不是 `cities_v2` 里的城。
         //    故 `SiegeData.targetBattlefieldId` 一给，就用战场记录**合成**本次攻城的目标，
@@ -515,8 +515,7 @@ export class SiegeManager {
      *
      * 合成的对象只需满足攻城链实际读到的字段（id / name / lat / lng / factionId / type / troops
      * / spawnGeneralUsed / spawnEliteUsed / siege* 标志）。它**不进 `cityManager.getCities()`**，
-     * 所以不会被 AI 当目标、不占据点名额、不参与 50km 间距与四公理审计 —— 与战场「类似奇观、
-     * 不是据点」的既有定位一致。
+     * 所以不会被 AI 当目标、不占据点名额、不参与 50km 间距与四公理审计 —— 与战场单独存表的定位一致。
      */
     private resolveSiegeTarget(siegeData: SiegeData): {
         id: string; name: string; latitude: number; longitude: number;

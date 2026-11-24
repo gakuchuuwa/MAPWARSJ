@@ -388,7 +388,7 @@ function validate(d: BattleDraft): Issue[] {
     // 🔴 [2026-09-24 主人定] 两种事件两套规矩：野战有战场（战场 id + 地名），攻城战只有被攻打的据点，没有战场
     if (d.type !== 'siege') {
         if (!d.bfId.trim()) err('战场 id 必须填（bf_ + 拼音）');
-        else if (!/^bf_[a-z0-9_]+$/.test(d.bfId.trim())) err('战场 id 必须是 bf_ 开头的小写拼音，且不能是 city_*（战场不是据点）');
+        else if (!/^bf_[a-z0-9_]+$/.test(d.bfId.trim())) err('战场 id 必须是 bf_ 开头的小写拼音，且不能是 city_*（战场单独存表）');
         if (!d.bfName.trim()) err('战场地名必须填（标牌上只显示地名）');
     }
 
@@ -944,7 +944,7 @@ function render(): void {
                     <div class="fld">
                         <label>战场 id</label>
                         <input id="f-bfId" value="${escapeAttr(working.bfId)}" placeholder="bf_gaojiamila">
-                        <span class="hint">战场不是据点，必须 bf_ 开头</span>
+                        <span class="hint">战场 id 必须 bf_ 开头</span>
                     </div>
                     <div class="fld">
                         <label>战场地名</label>

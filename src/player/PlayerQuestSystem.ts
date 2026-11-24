@@ -337,7 +337,7 @@ export interface PlayerQuestDeps {
     battlefields?: {
         /** ignoreArmyId：玩家随武将赶来的赶路军团（不算「主帅率军在外」） */
         checkReady(bfId: string, playerPos?: { lat: number; lng: number }, ignoreArmyId?: string): string | null;
-        /** 战场坐标（玩家赶路用；战场不是据点，不在路网里） */
+        /** 战场坐标（玩家赶路用；战场不在路网里） */
         locate(bfId: string): { lat: number; lng: number } | null;
         findBattle(bfId: string): { attackerFactionId: string; defenderFactionId: string;
             attackerGeneralId?: string; defenderGeneralId?: string; title?: string;
@@ -1563,7 +1563,7 @@ export class PlayerQuestSystem {
             generalId: g.generalId,
             generalName: g.generalName,
             legionId: host.id,
-            // 「目标」不是据点而是战场：这两个字段照旧填，任务条/HUD 用的是 event.title
+            // 「目标」是战场：这两个字段照旧填，任务条/HUD 用的是 event.title
             targetCityId: city.id,
             targetCityName: ev.battlefieldName,
             event: {
@@ -1739,7 +1739,7 @@ export class PlayerQuestSystem {
         const lastLeg = findPathFromPoint(legStart, target);
         let path = this.withViaPath(viaPath, lastLeg ? this.leaveRoadNearest(lastLeg, target) : null);
         if (!path || path.length < 2) {
-            // 战场不是据点、不在路网上（波斯门深在扎格罗斯山里就是这种）→ 沿路网走到最近那座城，
+            // 战场不在路网上（波斯门深在扎格罗斯山里就是这种）→ 沿路网走到最近那座城，
             // 最后一段直奔战场。与 `PlayerHero.travelToPoint` 同一套兜底，别再写第二套。
             const anchor = roadRegistry.getNearestCityPos(target.lat, target.lng, 5);
             if (anchor) {
@@ -2179,7 +2179,7 @@ export class PlayerQuestSystem {
     }
 
     /**
-     * 玩家走到「野战战场」这个点（不是据点）：在这儿接该将经典战。
+     * 玩家走到「野战战场」这个点：在这儿接该将经典战。
      * 🔴 [2026-10-25 主人令] 野战就去战场 —— 军团就地就位，不再把玩家瞬移回本城。
      */
     private onArriveFirstBattleFront(generalId: string): void {
@@ -4677,7 +4677,7 @@ export class PlayerQuestSystem {
         }
         const findByName = (raw: string): { latitude: number; longitude: number; name: string } | undefined => {
             const s = String(raw);
-            // 🔴 [2026-10-02 主人「81 次播报每路一段」] 战场节点（⚔前缀）不是据点，
+            // 🔴 [2026-10-02 主人「81 次播报每路一段」] 战场节点（⚔前缀）不在 cities_v2，
             //    从 BATTLEFIELDS 查坐标（波斯门／乌克西亚隘口／科塞亚…），让战场路也能做挂点。
             const bfMatch = s.match(/^⚔(.+)$/);
             if (bfMatch) {
@@ -4900,7 +4900,7 @@ export class PlayerQuestSystem {
         // 🔴 [2026-09-25 主人「一段一条播报」] 行军途中每帧看一眼：走到下一段的起点，就念这一段的旁白
         this.updateSegmentBriefing();
 
-        // 🔴 武将史实战役：目标不是据点，而是**战场坐标**，故成败判据与出征/复国两条不同
+        // 🔴 武将史实战役：目标是**战场坐标**，故成败判据与出征/复国两条不同
         if (q.kind === 'general_event' && q.event) {
             if (q.event.terminal) { this.watchTerminalLeg(); if (this.quest !== q) return; }
             this.followPendingGeneralEvent();

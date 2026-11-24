@@ -26,7 +26,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 1,
             "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": true,
             "actFirst": true
         },
@@ -76,8 +76,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "leadGeneralId": "ailan_julushi",
         "strategic": [
             "帕萨尔加德战后，居鲁士二世俘获阿斯提阿格斯，波斯称雄高原。西面吕底亚王克罗伊索斯坐卧难安。吕底亚暗联巴比伦、埃及与斯巴达，谋划东进。居鲁士二世留兵安抚安善故地，佩弓跨马北上。波斯主力沿河谷推进，先收稳米底旧疆，再迎西线强敌。",
-            "埃克巴坦那城下，原米底王都已换上波斯王旗。居鲁士二世大开府库，清点粮秣与兵器。波斯弓手与米底枪骑，在此合编一处。西边探马来报，克罗伊索斯得了德尔斐神谕，正逼向哈吕斯河。居鲁士二世当即拔营，西出扎格罗斯山隘。",
-            "公元前五四七年秋，波斯兵马途经纳西比纳一带。两河北缘诸部望风归附。克罗伊索斯不等盟军到齐，已渡过哈吕斯河占领普特里亚。居鲁士二世在帐中摊开地图，决定不等入冬，即刻越山迎战。谁拿下这座边城，谁就能握住小亚细亚的主动权。"
+            "埃克巴坦那今称哈马丹，城下，原米底王都已换上波斯王旗。居鲁士二世大开府库，清点粮秣与兵器。波斯弓手与米底枪骑，在此合编一处。西边探马来报，克罗伊索斯得了德尔斐神谕，正逼向哈吕斯河。居鲁士二世当即拔营，西出扎格罗斯山隘。",
+            "公元前五四七年秋，波斯兵马途经纳西比纳一带，后世称尼西比斯。两河北缘诸部望风归附。克罗伊索斯不等盟军到齐，已渡过哈吕斯河占领普特里亚。居鲁士二世在帐中摊开地图，决定不等入冬，即刻越山迎战。谁拿下这座边城，谁就能握住小亚细亚的主动权。"
         ],
         "tactical": [
             "普特里亚城外原野开阔，正是步骑硬碰的战场。吕底亚精锐尽出，重装步卒列阵居中，长矛骑兵护住两翼。波斯一方把步弓手排在阵前，米底与波斯枪骑分守左右。箭雨能否迟滞长矛骑兵的正面冲力，成为此战关键。两支从未交手的东西强兵，就在原野上头一回试锋。"
@@ -87,7 +87,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 1,
             "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -170,7 +170,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 1,
             "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -254,7 +254,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 1,
             "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -319,7 +319,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 1,
             "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -406,7 +406,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 1,
             "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -470,7 +470,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 1,
             "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -521,9 +521,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "leadGeneralId": "ailan_julushi",
         "strategic": [
             "巴比伦城头易帜后，居鲁士二世礼敬神庙，放归被掳诸族。两河与黎凡特尽入波斯版图，西疆已无强敌。东北草原上的马萨革泰部众，却成了最后的心腹之患。居鲁士二世已是暮年，仍披甲走出巴比伦王宫，亲领主力东征。此行越过万里山原，赌的是东北边疆的百年安稳。",
-            "拉加一带风沙渐起，波斯主力翻越扎格罗斯山北麓。各行省征集的粮草、骡马与高原骑手源源汇入王旗。居鲁士二世逐一查验驼队水囊与箭囊，不许丝毫松懈。补给整顿完毕，前锋东穿险峻的里海门。步骑踏上东方古道，直指戈壁与绿洲交错的东疆。",
+            "拉加即后世雷伊，这一带风沙渐起，波斯主力翻越扎格罗斯山北麓。各行省征集的粮草、骡马与高原骑手源源汇入王旗。居鲁士二世逐一查验驼队水囊与箭囊，不许丝毫松懈。补给整顿完毕，前锋东穿险峻的里海门。步骑踏上东方古道，直指戈壁与绿洲交错的东疆。",
             "途经图斯一带，帕提亚与阿里亚东缘风沙扑面、水草渐稀。沿途行省赶运干粮与战马，接济远行步骑。居鲁士二世一路收拢边地部众，决心永绝东北边患。居鲁士二世不愿坐等草原骑兵南下劫掠，催促前锋继续向东北推进。前方已是通往药杀水流域的最后屏障。",
-            "公元前五三〇年夏，波斯主力途经巴克特拉一带，进抵药杀水南岸。马萨革泰女王托米丽司拒婚，并遣使警告居鲁士二世止步。河边中军议事，旧臣力主渡河诱敌，不可引敌入本土。居鲁士二世采纳险策，遣冈比西斯二世返国监国。浮桥已在河面架起，波斯主力执意渡河决战。"
+            "公元前五三〇年夏，波斯主力途经巴克特拉一带，汉人称蓝氏城，进抵药杀水南岸。马萨革泰女王托米丽司拒婚，并遣使警告居鲁士二世止步。河边中军议事，旧臣力主渡河诱敌，不可引敌入本土。居鲁士二世采纳险策，遣冈比西斯二世返国监国。浮桥已在河面架起，波斯主力执意渡河决战。"
         ],
         "tactical": [
             "药杀水北岸草原苍茫，马萨革泰人披甲骑马，擅使弓箭与战斧。居鲁士二世依帐中谋臣献策，先在渡口前留下一座空营。营中备满美酒炙肉，只留弱卒，意在诱敌前锋贪饮松懈。女王托米丽司得知前营中计，亲率全族步骑压上正面决战。两军先隔阵齐射箭雨，箭尽后便挺矛挥斧贴身死拼。"
@@ -533,7 +533,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 1,
             "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -798,7 +798,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 1,
             "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -983,7 +983,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 1,
             "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -1051,7 +1051,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 1,
             "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -1126,7 +1126,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 1,
             "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -1180,7 +1180,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 1,
             "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -1259,7 +1259,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 1,
             "title": "波斯帝国兴起与伊奥尼亚起义",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -1318,7 +1318,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 2,
             "title": "希波战争与提洛同盟霸权",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": true,
             "actFirst": false
         },
@@ -1454,7 +1454,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 2,
             "title": "希波战争与提洛同盟霸权",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -1517,7 +1517,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 2,
             "title": "希波战争与提洛同盟霸权",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -1613,7 +1613,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 2,
             "title": "希波战争与提洛同盟霸权",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -1665,7 +1665,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 2,
             "title": "希波战争与提洛同盟霸权",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -1682,15 +1682,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "伊卡里亚",
                     "lat": 37.6,
-                    "lng": 26.15,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": []
-                    }
+                    "lng": 26.15
                 }
             ],
             "routeFinalLeg": {
-                "mode": "sea",
+                "mode": "land",
                 "hops": []
             },
             "chronicleFrom": "city_tiluo",
@@ -1728,7 +1724,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 2,
             "title": "希波战争与提洛同盟霸权",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -1851,7 +1847,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 2,
             "title": "希波战争与提洛同盟霸权",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -1874,11 +1870,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "斯库罗斯",
                     "lat": 38.904,
-                    "lng": 24.563,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": []
-                    }
+                    "lng": 24.563
                 },
                 {
                     "name": "斯基亚索斯",
@@ -1937,7 +1929,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 2,
             "title": "希波战争与提洛同盟霸权",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -2050,7 +2042,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 2,
             "title": "希波战争与提洛同盟霸权",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -2073,11 +2065,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "斯库罗斯",
                     "lat": 38.904,
-                    "lng": 24.563,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": []
-                    }
+                    "lng": 24.563
                 },
                 {
                     "name": "莱姆诺斯",
@@ -2149,7 +2137,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 2,
             "title": "希波战争与提洛同盟霸权",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -2191,7 +2179,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "xila_cimon",
         "strategic": [
-            "塔纳格拉血战后，雅典与斯巴达筋疲力尽，缔结五年休战和约。流放归来的老将客蒙再度挂帅，执意把希腊人的刀锋重新指向波斯。雅典调集大批盟邦战船，意图收复战略要冲塞浦路斯。客蒙拖着衰老之躯登上旗舰，开启最后一次远征。",
+            "塔纳格拉血战后，雅典与斯巴达筋疲力尽，缔结五年休战和约。流放归来的老将客蒙再度挂帅，执意把希腊人的刀锋重新指向波斯。雅典调集大批盟邦战船，意图收复战略要冲塞浦路斯。客蒙拖着衰老之躯登上旗舰，再度扬帆东征。",
             "公元前四五〇年夏，同盟舰队途经小亚南岸法塞利斯，顺风直扑塞浦路斯。客蒙围攻基提翁时不幸病故军中，雅典将领依其遗命秘不发丧。舰队悄悄撤离，却在塞浦路斯萨拉米斯外海撞上波斯腓尼基水陆主力。失去主帅的雅典将士，被迫在海陆两线同时迎敌。"
         ],
         "tactical": [
@@ -2202,7 +2190,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 2,
             "title": "希波战争与提洛同盟霸权",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -2269,11 +2257,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "法塞利斯",
                     "lat": 36.52,
-                    "lng": 30.55,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": []
-                    }
+                    "lng": 30.55
                 }
             ],
             "routeFinalLeg": {
@@ -2352,7 +2336,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 2,
             "title": "希波战争与提洛同盟霸权",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -2404,7 +2388,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 2,
             "title": "希波战争与提洛同盟霸权",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -2462,7 +2446,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 3,
             "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": true,
             "actFirst": false
         },
@@ -2538,7 +2522,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 3,
             "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -2627,7 +2611,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 3,
             "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -2679,7 +2663,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 3,
             "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -2735,14 +2719,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "曼丁尼亚重振斯巴达陆战声威，雅典孤注一掷远征西西里富邦叙拉古。斯巴达遣名将吉利普斯驰援孤城，步步反推并将雅典舰队反锁大港之内。公元前四一三年秋，雅典远征军水陆断绝，只得倾全舰拼死突围。吉利普斯督率叙拉古军民死守港门，决战就在狭湾爆发。"
         ],
         "tactical": [
-            "叙拉古人早用铁链与旧船封死大港出海口，又特意加粗战船船艏横木。这种笨重改制专克雅典轻巧三列桨舰的侧翼机动，逼迫敌船正面硬撞。狭小港湾挤满战船，双方水手与步兵在甲板间展开惨烈接舷肉搏。岸上两军将士齐声嘶吼，这最后一次突围将决定雅典远征军生死。"
+            "叙拉古人早用铁链与旧船封死大港出海口，又特意加粗战船船艏横木。这种笨重改制专克雅典轻巧三列桨舰的侧翼机动，逼迫敌船正面硬撞。狭小港湾挤满战船，双方水手与步兵在甲板间展开惨烈接舷肉搏。岸上两军将士齐声嘶吼，这场突围将决定雅典远征军生死。"
         ],
         "source": "修昔底德·伯罗奔尼撒战争史·第七卷；狄奥多罗斯·历史丛书·第十三卷",
         "chapter": {
             "no": 3,
             "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -2810,7 +2794,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 3,
             "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -2884,7 +2868,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 3,
             "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -2987,7 +2971,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 3,
             "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -3111,7 +3095,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 3,
             "title": "伯罗奔尼撒战争与雅典陷落",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -3214,7 +3198,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 4,
             "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": true,
             "actFirst": false
         },
@@ -3333,7 +3317,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 4,
             "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -3424,7 +3408,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 4,
             "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -3510,7 +3494,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 4,
             "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -3562,7 +3546,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 4,
             "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -3622,7 +3606,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 4,
             "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -3674,7 +3658,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 4,
             "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -3726,7 +3710,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 4,
             "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -3798,7 +3782,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 4,
             "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -3857,7 +3841,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 4,
             "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -3915,7 +3899,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 4,
             "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -3978,7 +3962,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 4,
             "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -4047,7 +4031,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 4,
             "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -4070,23 +4054,31 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "佩拉",
                     "lat": 40.76,
-                    "lng": 22.5192
+                    "lng": 22.5192,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "迪翁",
                     "lat": 40.17,
-                    "lng": 22.49
+                    "lng": 22.49,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "佩利纳",
                     "lat": 39.57,
-                    "lng": 21.93
+                    "lng": 21.93,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
             "chronicleFrom": "city_salonica",
             "targetLat": 38.495,
             "targetLng": 22.842,
@@ -4122,7 +4114,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 4,
             "title": "万人长征、底比斯霸权与腓力崛起",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -4189,9 +4181,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿里安·亚历山大远征记·第一卷；普鲁塔克·亚历山大传；狄奥多罗斯·历史丛书·第十七卷",
         "chapter": {
             "no": 5,
-            "title": "亚历山大东征与继业者分裂",
+            "title": "亚历山大东征至印度河",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": true,
             "actFirst": false
         },
@@ -4284,9 +4276,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿里安·亚历山大远征记·第一卷；狄奥多罗斯·历史丛书·第十七卷",
         "chapter": {
             "no": 5,
-            "title": "亚历山大东征与继业者分裂",
+            "title": "亚历山大东征至印度河",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -4381,9 +4373,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿里安·亚历山大远征记·第二卷；库尔提乌斯·亚历山大史·第三卷；普鲁塔克·亚历山大传",
         "chapter": {
             "no": 5,
-            "title": "亚历山大东征与继业者分裂",
+            "title": "亚历山大东征至印度河",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -4528,9 +4520,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿里安·亚历山大远征记·第二卷；库尔提乌斯·亚历山大史·第四卷；狄奥多罗斯·历史丛书·第十七卷",
         "chapter": {
             "no": 5,
-            "title": "亚历山大东征与继业者分裂",
+            "title": "亚历山大东征至印度河",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -4599,9 +4591,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿里安·亚历山大远征记·第二卷；库尔提乌斯·亚历山大史·第四卷",
         "chapter": {
             "no": 5,
-            "title": "亚历山大东征与继业者分裂",
+            "title": "亚历山大东征至印度河",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -4671,9 +4663,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿里安·亚历山大远征记·第三卷；狄奥多罗斯·历史丛书·第十七卷；普鲁塔克·亚历山大传",
         "chapter": {
             "no": 5,
-            "title": "亚历山大东征与继业者分裂",
+            "title": "亚历山大东征至印度河",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -4820,9 +4812,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿里安·亚历山大远征记·第三卷；库尔提乌斯·亚历山大史·第五卷",
         "chapter": {
             "no": 5,
-            "title": "亚历山大东征与继业者分裂",
+            "title": "亚历山大东征至印度河",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -4909,7 +4901,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "雪夜绕后攻破波斯门，亚历山大踏入波斯波利斯，火光吞没了波斯王宫。波斯王都虽已易主，大流士三世仍在北方米底收拢残部。开春雪融之际，马其顿军离开波斯波利斯疾驰北追。不抓住大流士三世，东方诸省便永远不会真正臣服。",
             "队伍昼夜兼程穿出险峻的里海门，却在前方荒野撞见一辆孤零零的马车。大流士三世已被巴克特里亚总督弑杀，弃尸荒野路旁。叛徒逃往东伊朗自立为王，号召中亚诸省继续抗战。亚历山大以替大流士三世复仇之名，挥兵继续东追。",
             "马其顿军途经图斯一带横穿伊朗高原东缘，一路顶着风沙酷暑向东挺进。队伍强行翻越白雪终年的兴都库什山脉，杀入巴克特里亚腹地。贝苏斯众叛亲离终遭擒杀，中亚门户看似尽入囊中。然而草原北缘的强悍部族，仍在冷眼窥视外来征服者。",
-            "公元前三二九年秋，远征军途经巴克特拉一带北抵帝国极边药杀水。大河宽阔湍急，对岸大片游牧塞人骑射手成群集结、隔河叫阵。身后粟特绿洲暗流涌动，若不震慑北岸游牧骑兵，边疆永无宁日。亚历山大下令全军备好皮囊，准备强渡大河。"
+            "公元前三二九年秋，远征军途经巴克特拉一带，汉人称蓝氏城北抵帝国极边药杀水。大河宽阔湍急，对岸大片游牧塞人骑射手成群集结、隔河叫阵。身后粟特绿洲暗流涌动，若不震慑北岸游牧骑兵，边疆永无宁日。亚历山大下令全军备好皮囊，准备强渡大河。"
         ],
         "tactical": [
             "药杀水对岸塞人骑兵惯于驰射游斗，见马其顿人渡河便准备半渡而击。亚历山大在南岸排开远程投射器械，用密集箭石将对岸骑兵逼离水际。士兵抱紧塞满干草的充气皮囊与木筏强渡，登陆后立刻遣轻骑诱敌。待塞人骑兵习惯性兜圈合围，马其顿重骑与步兵正准备反手锁死口袋。"
@@ -4917,9 +4909,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿里安·亚历山大远征记·第四卷；库尔提乌斯·亚历山大史·第七卷",
         "chapter": {
             "no": 5,
-            "title": "亚历山大东征与继业者分裂",
+            "title": "亚历山大东征至印度河",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -5155,9 +5147,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿里安·亚历山大远征记·第四卷；库尔提乌斯·亚历山大史·第八卷",
         "chapter": {
             "no": 5,
-            "title": "亚历山大东征与继业者分裂",
+            "title": "亚历山大东征至印度河",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -5218,9 +5210,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿里安·亚历山大远征记·第四卷；库尔提乌斯·亚历山大史·第七卷",
         "chapter": {
             "no": 5,
-            "title": "亚历山大东征与继业者分裂",
+            "title": "亚历山大东征至印度河",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -5279,9 +5271,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿里安·亚历山大远征记·第五卷；普鲁塔克·亚历山大传；狄奥多罗斯·历史丛书·第十七卷",
         "chapter": {
             "no": 5,
-            "title": "亚历山大东征与继业者分裂",
+            "title": "亚历山大东征至印度河",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -5354,10 +5346,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 }
             ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
             "chronicleFrom": "city_suogediyanayan",
             "targetLat": 32.9158,
             "targetLng": 73.7129,
@@ -5406,9 +5394,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "阿里安·亚历山大远征记·第六卷；库尔提乌斯·亚历山大史·第九卷；普鲁塔克·亚历山大传",
         "chapter": {
             "no": 5,
-            "title": "亚历山大东征与继业者分裂",
+            "title": "亚历山大东征至印度河",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -5498,7 +5486,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 6,
             "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": true,
             "actFirst": false
         },
@@ -5582,7 +5570,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 6,
             "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -5663,7 +5651,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 6,
             "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -5761,7 +5749,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 6,
             "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -5824,7 +5812,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 6,
             "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -5882,7 +5870,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 6,
             "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -5955,7 +5943,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 6,
             "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -6072,7 +6060,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 6,
             "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -6159,7 +6147,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 6,
             "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -6211,7 +6199,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 6,
             "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -6307,7 +6295,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 6,
             "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -6320,10 +6308,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "上党长平丹水河谷",
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
             "chronicleFrom": "city_tianjinguan",
             "targetLat": 35.84,
             "targetLng": 112.92,
@@ -6359,7 +6343,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 6,
             "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -6429,7 +6413,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 6,
             "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -6518,7 +6502,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 6,
             "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -6616,7 +6600,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 6,
             "title": "胡服骑射、伊阙济西与长平之战",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -6701,7 +6685,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": true,
             "actFirst": false
         },
@@ -6780,7 +6764,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -6832,7 +6816,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -6881,14 +6865,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "蕞城叩关无功而返，五国合纵彻底破产，六国从此再难携手抗秦。秦王嬴政亲政发难，趁赵军主力北攻燕国之际，果断抓住空虚战机。公元前二三六年夏，秦将王翦分兵东出，直扑漳水咽喉邺城。秦灭六国的总攻序幕，就在赵国南疆骤然展开。"
         ],
         "tactical": [
-            "邺城紧扼邯郸南大门，城高沟深，然赵国主力远在燕境一时难归。王翦先取周边阏与、轑阳等外围据点，将邺城孤立成一座孤岛。秦军步步收紧包围圈，又留精锐阻截零星北援的赵军偏师。内无强兵、外无救兵，邺城防线正被秦军铁钳一点点碾碎。"
+            "邺城紧扼邯郸南大门，城高沟深，然赵国主力远在燕境一时难归。王翦先取周边阏与、轑阳等外围据点，将邺城孤立成一座孤岛。秦军步步收紧包围圈，又留精锐阻截零星北援的赵军偏师。内无强兵、外无救兵，邺城还能撑多久，是此战看点。"
         ],
         "source": "史记·秦始皇本纪；史记·赵世家",
         "chapter": {
             "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -6980,7 +6964,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -7032,7 +7016,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -7046,33 +7030,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "role": "attacker",
             "targetName": "太行东麓宜安与肥累",
             "routeVia": [
-                {
-                    "name": "大同",
-                    "lat": 40.08,
-                    "lng": 113.3,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "彰国军城",
-                    "lat": 39.5761,
-                    "lng": 113.1894,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "雁门关",
-                    "lat": 39.19,
-                    "lng": 112.87,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
                 {
                     "name": "晋阳",
                     "lat": 37.87,
@@ -7138,7 +7095,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -7208,7 +7165,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -7318,7 +7275,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -7409,7 +7366,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -7505,7 +7462,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -7603,7 +7560,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -7718,14 +7675,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "蕲南一战大破楚军主力、项燕身死，楚国精锐折损殆尽。公元前二二三年夏，王翦乘胜追击，率秦军长驱直入淮南腹地。楚王负刍退守国都寿春，然而四方救兵已绝、人心涣散。秦军步骑合围寿春城下，强楚迎来最后时刻。"
         ],
         "tactical": [
-            "寿春背靠淮河、城池宽广，却是楚国多次迁都后最后的孤堡。王翦不给楚人喘息之机，分兵封锁淮河水路与四面城门，彻底孤立寿春。秦军步步逼近城垣，攻城器械与云梯已悉数展开。失去项燕与主力的楚军士气崩塌，这座南方都城已难挡灭顶之灾。"
+            "寿春背靠淮河、城池宽广，却是楚国多次迁都后最后的孤堡。王翦不给楚人喘息之机，分兵封锁淮河水路与四面城门，彻底孤立寿春。秦军步步逼近城垣，攻城器械与云梯已悉数展开。失去项燕与主力，楚军士气低落，寿春能守几时，是此战看点。"
         ],
         "source": "史记·秦始皇本纪；史记·楚世家；史记·蒙恬列传",
         "chapter": {
             "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -7794,7 +7751,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -7887,7 +7844,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "no": 7,
             "title": "信陵李牧抗秦与秦灭六国统一中原",
             "act": 1,
-            "actTitle": "上古列国",
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -8017,11 +7974,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "淮南子·人间训；史记·平津侯主父列传",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": true,
-            "actFirst": true
+            "actFirst": false
         },
         "isNightBattle": true,
         "winner": "attacker",
@@ -8102,9 +8059,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·蒙恬列传；史记·匈奴列传；史记·秦始皇本纪",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -8202,9 +8159,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦始皇本纪；史记·南越列传",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -8278,9 +8235,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·陈涉世家；汉书·陈胜项籍传",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -8354,9 +8311,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·秦始皇本纪；史记·陈涉世家",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -8417,9 +8374,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·项羽本纪；史记·秦始皇本纪",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -8522,9 +8479,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·项羽本纪；史记·高祖本纪",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -8594,9 +8551,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·高祖本纪；史记·淮阴侯列传；史记·曹相国世家",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -8679,9 +8636,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·项羽本纪；史记·高祖本纪",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -8767,9 +8724,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·淮阴侯列传；史记·张耳陈馀列传",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -8858,9 +8815,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·淮阴侯列传；史记·项羽本纪；史记·樊郦滕灌列传",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -8966,9 +8923,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·项羽本纪；史记·高祖本纪",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -9024,9 +8981,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·项羽本纪；史记·高祖本纪；史记·淮阴侯列传",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -9101,9 +9058,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·韩信卢绾列传；史记·匈奴列传；汉书·韩彭英卢吴传",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -9155,9 +9112,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·高祖本纪；史记·匈奴列传；史记·陈丞相世家",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -9220,9 +9177,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·高祖本纪；史记·韩信卢绾列传；汉书·高帝纪",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -9321,9 +9278,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·高祖本纪；史记·韩信卢绾列传；史记·绛侯周勃世家",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -9396,9 +9353,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "史记·韩信卢绾列传；史记·高祖本纪；汉书·韩彭英卢吴传",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -9500,18 +9457,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "han_d_liubang",
         "strategic": [
-            "参合斩杀叛首、北疆渐安，淮南王英布却因兔死狗烹之惧举兵反汉。英布悍勇善战，起兵不久便击杀荆王、败走楚王，震动东南半壁。此时汉帝重病在身，本欲遣太子领兵，然吕后与四皓力阻，君王只得亲征。长安城外旌旗再起，汉帝决意带病亲赴沙场扑灭东南叛火。",
-            "汉军东出函谷关途经洛阳，集结关东诸路兵马继续东南疾进。公元前一九六年冬，汉帝与淮南叛军主力在蕲西原野正面相遇。病骨支离的汉帝仍在阵前强撑督战，亲手稳定全军阵脚。汉军将士见君王抱病临阵，士气大振，静待决战时刻。"
+            "参合斩杀叛首、北疆渐安，淮南王英布却因兔死狗烹之惧举兵反汉。英布悍勇善战，起兵不久便击杀荆王、败走楚王，震动东南半壁。此时刘邦重病在身，本欲遣太子领兵，然吕后与四皓力阻，刘邦只得亲征。长安城外旌旗再起，刘邦决意带病亲赴沙场扑灭东南叛火。",
+            "汉军东出函谷关途经洛阳，集结关东诸路兵马继续东南疾进。公元前一九六年冬，刘邦与淮南叛军主力在蕲西原野正面相遇。病骨支离的刘邦仍在阵前强撑督战，亲手稳定全军阵脚。汉军将士见刘邦抱病临阵，士气大振，静待决战时刻。"
         ],
         "tactical": [
-            "英布摆出酷似昔日项羽的强悍阵型，企图以凌厉冲杀击垮汉军中军。汉帝怒其僭越，仍冷静指挥汉军稳守防线、轮番消耗叛军锐气。两军在蕲西原野血战胶着，汉帝亲临险地甚至身中流矢。重伤之躯咬牙不退，汉军精锐正借君王威势发起最后反扑。"
+            "英布摆出酷似昔日项羽的强悍阵型，企图以凌厉冲杀击垮汉军中军。刘邦怒其僭越，仍冷静指挥汉军稳守防线、轮番消耗叛军锐气。两军在蕲西原野血战胶着，刘邦亲临险地甚至身中流矢。重伤之躯咬牙不退，汉军精锐正借刘邦亲临的威势发起最后反扑。"
         ],
         "source": "史记·黥布列传；史记·高祖本纪；汉书·韩彭英卢吴传",
         "chapter": {
             "no": 8,
-            "title": "秦末楚汉与白登之围",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
         },
@@ -9623,19 +9580,19 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "yangshao_zhoubo",
         "strategic": [
-            "蕲西破敌后汉帝箭伤加重，燕王又在北方反叛，朝廷先遣樊哙北伐。不料病中有人进谗，称樊哙党附皇后、图谋不轨，汉帝闻言大怒。君王当即密命周勃赶赴军中代将，并令就地处决樊哙。一场突如其来的临阵易帅，正奔向燕地前线。",
+            "蕲西破敌后刘邦箭伤加重，燕王又在北方反叛，朝廷先遣樊哙北伐。不料病中有人进谗，称樊哙党附皇后、图谋不轨，刘邦闻言大怒。刘邦当即密命周勃赶赴军中代将，并令就地处决樊哙。一场突如其来的临阵易帅，正奔向燕地前线。",
             "陈平车载周勃疾驰军中，未杀樊哙只将其押回长安，周勃接掌全军。汉军途经邯郸一路北上，公元前一九五年春，周勃率主力进抵燕地上兰。燕地叛军迎头列阵，汉初最后一场内战已至紧要关头。遥远的地中海东岸，罗马与塞琉古的较量也正在酝酿。"
         ],
         "tactical": [
-            "上兰地处燕地要冲，燕地叛军既无民心归附，又难盼匈奴及时南援。周勃接掌兵权后沉稳布阵，分兵封死北逃通道，亲督步骑猛攻营垒。汉军士气高昂、攻势连绵，不给叛军丝毫喘息之机。重压之下，燕地残军防线正迅速土崩瓦解。"
+            "上兰地处燕地要冲，燕地叛军既无民心归附，又难盼匈奴及时南援。周勃接掌兵权后沉稳布阵，分兵封死北逃通道，亲督步骑猛攻营垒。汉军士气高昂、攻势连绵，不给叛军丝毫喘息之机。燕地叛军能否在上兰撑过这轮猛攻，是此战看点。"
         ],
         "source": "史记·韩信卢绾列传；史记·樊郦滕灌列传；史记·绛侯周勃世家",
         "chapter": {
-            "no": 9,
-            "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
-            "act": 2,
-            "actTitle": "古典帝国对撞",
-            "first": true,
+            "no": 8,
+            "title": "秦拓南北、楚汉垓下与白登之围",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
+            "first": false,
             "actFirst": false
         },
         "winner": "attacker",
@@ -9807,8 +9764,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "title": "马格尼西亚、皮德纳与罗马西班牙山地战",
             "act": 2,
             "actTitle": "古典帝国对撞",
-            "first": false,
-            "actFirst": false
+            "first": true,
+            "actFirst": true
         },
         "winner": "attacker",
         "battle": {
@@ -11043,14 +11000,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "bf_acam1_1",
-                        "name": "bf_acam1_1",
-                        "lat": 36.6389,
-                        "lng": -6.0953
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_lisiben",
             "targetLat": 36.65,
@@ -15911,26 +15861,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": []
                     }
-                },
-                {
-                    "name": "bf_aimusi_hewan",
-                    "lat": 53.367,
-                    "lng": 7.206,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": []
-                    }
                 }
             ],
-            "chronicleFrom": "city_vetera",
-            "targetLat": 53.52,
-            "targetLng": 6.85,
-            "myTroops": 15000,
-            "enemyFactionId": "cherusci",
-            "enemyFactionName": "切鲁西",
-            "enemyGeneralId": "cherusci_shouling",
-            "enemyTroops": 10000,
-            "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -15954,7 +15886,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         }
                     ]
                 }
-            }
+            },
+            "chronicleFrom": "city_vetera",
+            "targetLat": 53.52,
+            "targetLng": 6.85,
+            "myTroops": 15000,
+            "enemyFactionId": "cherusci",
+            "enemyFactionName": "切鲁西",
+            "enemyGeneralId": "cherusci_shouling",
+            "enemyTroops": 10000,
+            "introLines": []
         }
     },
     {
@@ -19759,17 +19700,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "五原固阳塞外荒原",
-            "routeVia": [
-                {
-                    "name": "固阳塞",
-                    "lat": 41.1,
-                    "lng": 110.08,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
             "chronicleFrom": "city_chilechuan",
             "targetLat": 41.45,
             "targetLng": 109.92,
@@ -19845,17 +19779,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": []
                     }
-                },
-                {
-                    "name": "固阳塞",
-                    "lat": 41.1,
-                    "lng": 110.08,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
                 }
             ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
             "chronicleFrom": "city_eyangling",
             "targetLat": 40.95,
             "targetLng": 110.55,
@@ -34542,18 +34471,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": [
                     {
-                        "id": "city_guyangsai",
-                        "name": "固阳塞",
-                        "lat": 41.1,
-                        "lng": 110.08
-                    },
-                    {
-                        "id": "city_guanglu_pass",
-                        "name": "石门障",
-                        "lat": 41.4,
-                        "lng": 109.2
-                    },
-                    {
                         "id": "city_guanglu",
                         "name": "光禄城",
                         "lat": 41.9,
@@ -36017,15 +35934,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "lng": 109.5
                             }
                         ]
-                    }
-                },
-                {
-                    "name": "固阳塞",
-                    "lat": 41.1,
-                    "lng": 110.08,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
                     }
                 }
             ],
@@ -64916,6 +64824,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 }
             ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
             "chronicleFrom": "city_zhennanguan",
             "targetLat": 21.235,
             "targetLng": 105.452,
@@ -71424,33 +71336,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "defender",
             "targetName": "朝鲜庆尚道统营闲山岛开阔洋面",
-            "routeVia": [
-                {
-                    "name": "bf_xianshandao",
-                    "lat": 34.783,
-                    "lng": 128.481,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_jinju",
-                                "name": "晋州",
-                                "lat": 35.19,
-                                "lng": 128.1
-                            }
-                        ]
-                    }
-                }
-            ],
-            "chronicleFrom": "city_gimhae",
-            "targetLat": 34.62,
-            "targetLng": 128.55,
-            "myTroops": 7000,
-            "enemyFactionId": "joseon",
-            "enemyFactionName": "朝鲜",
-            "enemyGeneralId": "sambyeol_lishunchen",
-            "enemyTroops": 7000,
-            "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -71470,7 +71355,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         }
                     ]
                 }
-            }
+            },
+            "chronicleFrom": "city_gimhae",
+            "targetLat": 34.62,
+            "targetLng": 128.55,
+            "myTroops": 7000,
+            "enemyFactionId": "joseon",
+            "enemyFactionName": "朝鲜",
+            "enemyGeneralId": "sambyeol_lishunchen",
+            "enemyTroops": 7000,
+            "introLines": []
         }
     },
     {
@@ -71888,16 +71782,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 }
             ],
-            "chronicleFrom": "city_jindo",
-            "targetLat": 34.62,
-            "targetLng": 127.95,
-            "myTroops": 20000,
-            "enemyFactionId": "shimazu",
-            "enemyFactionName": "岛津家",
-            "enemyGeneralId": "shimazu_gen_707",
-            "enemyTroops": 20000,
-            "isNightBattle": true,
-            "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -71917,7 +71801,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         }
                     ]
                 }
-            }
+            },
+            "chronicleFrom": "city_jindo",
+            "targetLat": 34.62,
+            "targetLng": 127.95,
+            "myTroops": 20000,
+            "enemyFactionId": "shimazu",
+            "enemyFactionName": "岛津家",
+            "enemyGeneralId": "shimazu_gen_707",
+            "enemyTroops": 20000,
+            "isNightBattle": true,
+            "introLines": []
         }
     },
     {

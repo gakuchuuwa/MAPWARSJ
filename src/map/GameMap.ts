@@ -88,7 +88,7 @@ export class GameMap {
     private coastalWaveLayer: CoastalWaveLayer | null = null;
     private vectorRiverLayer: VectorRiverLayer | null = null;
     private monumentLayer: MonumentLayer | null = null;
-    /** 🔴 [2026-09-12 主人定] 战场图层（战场不是据点，是独立地名，类似奇观） */
+    /** 🔴 [2026-09-12 主人定] 战场图层（战场单独存表，类似奇观的独立图层） */
     private battlefieldLayer: BattlefieldLayer | null = null;
     private vegetationLayer: VegetationLayer | null = null;
     private marineLifeLayer: MarineLifeLayer | null = null;
@@ -254,7 +254,7 @@ export class GameMap {
         this.cityCaptureRenderer = new CityCaptureRenderer(this);
         // [NEW] Initialize Wilderness Monument Layer (29 Historical Sites)
         this.monumentLayer = new MonumentLayer(this.map);
-        // 🔴 [2026-09-12 主人定] 战场图层：战场独立于据点体系（一个地名而已，类似奇观）
+        // 🔴 [2026-09-12 主人定] 战场图层：战场单独存表（据点六类之一，类似奇观的独立图层）
         this.battlefieldLayer = new BattlefieldLayer(this.map);
 
         // [USER REQUEST] WSAD 移动地图

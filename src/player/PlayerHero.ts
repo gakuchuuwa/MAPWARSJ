@@ -1931,7 +1931,7 @@ export class PlayerHero {
     public cancelChase(): void { this.chaseArmyId = null; this.chaseGeneralName = null; }
 
     /**
-     * 🔴 [2026-09-14 主人定]「玩家要抵达战场才能触发」—— 战场**不是据点**，不在路网里，
+     * 🔴 [2026-09-14 主人定]「玩家要抵达战场才能触发」—— 战场不在路网里，
      *    所以 `travelToCity` 用不上（它只认 city id）。
      *
      *    走法：沿路网走到离战场最近的路点，最后一段直接走过去。实测两个战场分别距现成道路
@@ -1957,7 +1957,7 @@ export class PlayerHero {
         let path = roadRegistry.findPathOnRoad(pos, target);
         if (!path || path.length < 2) {
             // 🔴 [2026-09-16 主人报障「无路可达【波斯门战役】」]
-            //    战场**不是据点、不在路网上**（见 Battlefields.ts）。`findPathOnRoad` 要求
+            //    战场**不在路网上**（见 Battlefields.ts）。`findPathOnRoad` 要求
             //    起终点各自 1.0° 内有据点，而波斯门深在扎格罗斯山里，最近的波斯波利斯都有
             //    167km（1.508°），够不着就直接判无路 —— 玩家于是永远到不了那个战场。
             //    山里没城是**史实**（正是它「一夫当关」的前提），不能为了让路通就往山里塞城。

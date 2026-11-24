@@ -108,8 +108,8 @@ export interface CityDataV2 {
     stockadeFence?: 'HARDWOOD' | 'DARK' | 'ARCHAIC' | 'FENCE';
     /** 史地备注（人工录入据点时的可考性说明，运行时不使用） */
     note?: string;
-    // 🔴 [2026-09-12 主人定] 这里原先有个 `battlefield?: boolean` —— 战场当时是「真据点」。
-    //    主人随后改定「把战场独立出来，不做为据点，就叫战场。一个地名而已。类似奇观」，
+    // 🔴 [2026-09-12 主人定] 这里原先有个 `battlefield?: boolean` —— 战场当时存在本表。
+    //    主人随后改定战场单独存表；据点一共六类：大城、中城、小城、城寨、险要、战场（2026-11-24 主人定），
     //    于是该字段已删：战场迁到 `src/data/Battlefields.ts`（`bf_*`）＋ `src/map/BattlefieldLayer.ts`，
     //    **不再进 `cities_v2`、不再进 `cityManager.getCities()`**。
 }
@@ -3984,11 +3984,10 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_anfeibolisi', name: '安菲波利斯', factionId: 'lagoniya', lat: 40.82, lng: 23.85, type: 'small_city', isPort: true, troops: 10000, region: 'GREEK', buildingStyle: 'ATHENIANS', note: '[前437年雅典殖民重邦与腓力二世马其顿银矿商都·7.5公里斯特里蒙河切石长城] 前422年布拉西达斯与克里昂同殁于城下（修昔底德V.6–11），希腊考古学家Lazaridis发掘出保存极佳之7.5公里古典切石环城高墙与木石大桥，前4世纪城居约1.5–2.5万，>1万定小城。' },
     { id: 'city_yanghe', name: '羊河', factionId: 'xila', lat: 40.332, lng: 26.6, type: 'stockade', isPort: true, troops: 10000, region: 'GREEK', buildingStyle: 'ATHENIANS', stockadeShape: 'rect', stockadeFence: 'ARCHAIC', note: '[前405年伯罗奔尼撒终战埃戈斯波塔米（羊河口）·赫勒斯滂海峡泊船滩头营寨] 色诺芬《希腊史》II.1.21–28载吕山德于羊河口奇袭全歼雅典舰队，无石砖城郭且常住人口<1万，定城寨。' },
     { id: 'city_gelanikusi', name: '格拉尼库斯', factionId: 'aqimeinide', lat: 40.32, lng: 27.28, type: 'stockade', troops: 10000, region: 'GREEK', buildingStyle: 'GREECE', note: '[前334年亚历山大东征首战·小亚细亚格拉尼库斯河渡口营地] 阿里安《亚历山大远征记》I.13–16载马其顿军强渡格拉尼库斯河击溃波斯联军，无石砖城郭且常住<1万（与bf_gelanikusihe小于50km共用一点），定城寨。' },
-    // 🔴 [2026-09-12 主人定] 战场**不再是据点**（主人：「把战场独立出来，不做为据点，就叫战场。
-    //   一个地名而已。类似奇观」）→ 原先这里的 `city_yisusi`、`city_gelanikusihe` 两行
+    // 🔴 [2026-09-12 主人定] 战场单独存表（据点一共六类：大城、中城、小城、城寨、险要、战场（2026-11-24 主人定））→ 原先这里的 `city_yisusi`、`city_gelanikusihe` 两行
     //   已迁到 **`src/data/Battlefields.ts`**（`bf_yisusi` / `bf_gelanikusihe`），
     //   由 `src/map/BattlefieldLayer.ts` 独立图层渲染。
-    //   ⚠️ 因此「格拉尼库斯河 ↔ 格拉尼库斯」10.6km 这种「过近」问题**整类消失**（战场不再占据点名额）。
+    //   ⚠️ 因此「格拉尼库斯河 ↔ 格拉尼库斯」10.6km 这种「过近」问题**整类消失**（战场不占本表名额）。
     { id: 'city_peiluximu', name: '佩鲁西姆', factionId: 'aiji', lat: 31.04, lng: 32.55, type: 'pass', troops: 10000, region: 'EGYPT', buildingStyle: 'ORIE', note: '[古埃及晚王朝至托勒密罗马期·尼罗河东支海口烧砖石基边防要塞] 扼西奈沙漠入埃及东门咽喉，前525年冈比西斯、前321年佩尔狄卡斯攻埃皆争此塞，遗址存罗马烧砖巨型军团要塞垣（希罗多德III.10、斯特拉波XVII.1.21），边防要塞且常住<1万，定险要。' },
     { id: 'city_matelugang', name: '马特鲁港', factionId: 'tuolemi', lat: 31.35, lng: 27.23, type: 'stockade', isPort: true, troops: 10000, region: 'EGYPT', buildingStyle: 'ORIE', stockadeShape: 'trapezoid', stockadeFence: 'ARCHAIC', note: '[前331年亚历山大赴锡瓦神谕转折海驿帕拉伊托尼乌姆（今马特鲁港）与前30年安东尼西翼守港·潟湖海湾小商站] 阿里安《远征记》III.3与斯特拉波XVII.1.14所载埃及西界沙漠海岸避风锚地，腹地全系利比亚荒漠，古典至伊斯兰时期常住水手戍兵不足3000人且无合围石城郭，定城寨。' },
     { id: 'city_halikanasu', name: '哈利卡纳苏斯', factionId: 'kaliya', lat: 37.03, lng: 27.43, type: 'small_city', isPort: true, troops: 10000, region: 'GREEK', buildingStyle: 'GREECE', note: '[前4世纪卡里亚赫卡托姆努斯王朝摩索拉斯新都·7公里明多斯石门巨石城墙] 摩索拉斯迁八城居民充实新都并筑7公里安山岩切石高墙与摩索拉斯陵墓，前334年门农凭坚固石墙与深壕顽抗亚历山大数月（阿里安I.20–23），盛期城居约2–3万，>1万定小城。' },

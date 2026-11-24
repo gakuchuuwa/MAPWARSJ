@@ -822,7 +822,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_mianchi: -300, // 约战国秦置渑池邑（崤函道）
     city_guyangsai: -200, // 汉置固阳塞（五原北塞）；2026-11-23 主人核定此据点即北魏怀朔镇故城（延和二年 433 筑镇城），筑城年沿用汉塞
     city_xiayangdu: -500, // 春秋晋龙门渡（河津）
-    city_tianjinguan: -100, // 西汉置天井关（晋城）
+    city_tianjinguan: -263, // 《史记·白起王翦列传》秦昭王四十四年「攻南阳太行道，绝之」为此隘道首见史书（2026-11-24 CC 按「建城年可取史书首次提到」改；原 -100 取西汉置关的名字年）
     city_qishan: -1100, // 约前1100先周古公亶父自豳迁岐（周原）
     city_weirong: 1100, // 约北宋崇宁年间置威戎寨（静宁）
     city_lushi: -638, // 前638晋迁陆浑戎于此（陆浑关）
@@ -848,7 +848,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_hejian: -202, // 汉置乐成县（献县）
     city_jingzhou2: -202, // 汉置蓨县（景县）
     city_jingxingguan: -300, // 战国赵置井陉关（土门关）
-    city_daomaguan: -200, // 汉置倒马关（唐县）
+    city_daomaguan: -305, // 《史记·赵世家》赵武灵王二十一年攻中山「取丹丘、华阳、鸱之塞」，鸱之塞即后之倒马关，为此隘首见史书（2026-11-24 CC 改；原 -200 取汉置关的名字年）
     city_yinzhou: -300, // 战国秦上郡绥德地（延川—绥德）
     city_wuzhousai: -202, // 汉置善无县（右玉）
     city_eyangling: 630, // 630李靖夜袭恶阳岭（定襄北）

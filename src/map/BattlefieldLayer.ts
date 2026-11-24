@@ -8,7 +8,7 @@ import { deHashString } from '../systems/cityWallShared';
 import type { TerritorySystem } from '../systems/TerritorySystem';
 
 /**
- * 战场图层 —— 🔴 [2026-09-12 主人定] 战场**不是据点**，是一块独立的地名，
+ * 战场图层 —— 🔴 [2026-09-12 主人定] 战场单独存表，是一块地名，
  * 「**类似奇观**」（`src/map/MonumentLayer.ts`）：自己的 pane、自己的图层开关、自己的数据表
  * （`src/data/Battlefields.ts`），**不进 `cityManager.getCities()`**。
  *
@@ -288,7 +288,7 @@ export class BattlefieldLayer {
         });
 
         // 🔴 [2026-09-14 主人定]「玩家点击战场后，触发真实的战役战斗。不用接任务了，这样简单。」
-        //    战场仍然不是据点、没有详情面板，点击只有一个用途：打这一场真实战役。
+        //    战场没有详情面板，点击只有一个用途：打这一场真实战役。
         const marker = L.marker([bf.lat, bf.lng], {
             icon,
             interactive: true,

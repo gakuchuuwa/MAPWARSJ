@@ -15,8 +15,7 @@
  *    逐字段说明 + 必填清单（13 条）+ 验收命令 + 照抄时的坑，全在
  *    `docs/02-design/systems/历史进程框架.md` **§15.10 野战样本**。
  *    同时别忘在 `src/data/Battlefields.ts` 加一条**同坐标**的战场
- *    （参考 `bf_gelanikusihe`）：🔴 **战场不是据点**（主人 2026-09-12：「把战场独立出来，不做为据点，
- *    就叫战场。一个地名而已。类似奇观」），所以**不进 `cities_v2`**，也不带势力/兵力，
+ *    （参考 `bf_gelanikusihe`）：战场单独存表，**不进 `cities_v2`**，也不带势力/兵力，
  *    由 `src/map/BattlefieldLayer.ts` 独立图层渲染；武将可选、**纯剧情、永不出征**。
  *
  * ⚠️ 为什么放 `src/data/` 而不是 JSON：
@@ -428,7 +427,7 @@ export const HISTORICAL_EVENT_SCRIPT: HistoricalEvent[] = [
         },
 
         // 🔴 [2026-09-12 主人定 → 2026-09-25 按新规改] 伊苏斯是**战场**（`bf_yisusi`），战果本来只体现在战场；但主人 2026-09-24 定「野战后按历史写战后归属」，故本场补伊苏斯战后确实易主的据点：帕曼纽南下取大马士革（阿里安 II.11）。
-        //    战场**没有势力**（不是据点，也没有自己的 factionId），不存在「易主」这回事。
+        //    战场**没有势力**（不在 cities_v2，没有自己的 factionId），不存在「易主」这回事。
         //    原先那句 `{ cityId: 'city_yisusi', factionId: 'maqidun' }` 是错误逻辑，主人指出后已删 ——
         //    它会让一座战场走一遍占城流程
         //    （`CityManager.updateCity`：写 `fallenAtYear`、重置将/精名额、播占城播报与烟雾）。

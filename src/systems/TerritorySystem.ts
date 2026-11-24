@@ -2651,7 +2651,7 @@ export class TerritorySystem {
             const end = Math.min(cityIndex + chunkSize, toAdd.length);
             for (let i = cityIndex; i < end; i++) {
                 const city = toAdd[i];
-                // 🔴 [2026-09-12 主人定] 战场已**独立出据点体系**（`src/data/Battlefields.ts` +
+                // 🔴 [2026-09-12 主人定] 战场已单独存表（`src/data/Battlefields.ts` +
                 //    `src/map/BattlefieldLayer.ts`）→ 据点层不再有任何战场特判。
                 const isGhost = ghostPredicate ? ghostPredicate(city) : false;
                 // 🔴 [2026-09-30 主人令「据点和战场的显现请设计为渐显」] 新出现的据点一律渐显（剧本、乱斗都一样）
@@ -2707,7 +2707,7 @@ export class TerritorySystem {
             const end = Math.min(cityIndex + chunkSize, this.cities.length);
             for (let i = cityIndex; i < end; i++) {
                 const city = this.cities[i];
-                // 🔴 [2026-09-12 主人定] 战场已独立出据点体系 → 据点层不再有战场特判。
+                // 🔴 [2026-09-12 主人定] 战场已单独存表 → 据点层不再有战场特判。
                 const isGhost = ghostPredicate ? ghostPredicate(city) : false;
                 const spriteNow = TerritorySystem.hasCitySprite(city);
                 const sigNow = `${spriteNow}|${city.type}|${city.buildingStyle ?? ''}`;
@@ -3435,7 +3435,7 @@ export class TerritorySystem {
         const flagText = CityAssetManager.getProcessedFlagText(city.factionId, cityBuildingStyle);
         const flagPole = CityAssetManager.getProcessedPole() || '';
 
-        // 🔴 [2026-09-12 主人定] 战场已独立出据点体系（`src/data/Battlefields.ts`）→ 据点一律有势力、一律插旗。
+        // 🔴 [2026-09-12 主人定] 战场已单独存表（`src/data/Battlefields.ts`）→ 据点一律有势力、一律插旗。
         //    （原「战场没有势力不用插旗」的 `showFlag` 特判已撤销。）
         // 🔴 [2026-09-27 主人「怎么每次都把旗帜和旗杆分开」] 旗杆与旗面**同一个判断**：没到年代的据点两样都不画。
         const showFlag = TerritorySystem.hasCitySprite(city);
