@@ -3756,7 +3756,7 @@ export class PlayerQuestSystem {
      * 🔴 [2026-11-22 主人定] 沿军团史载折线追尾 + 超前迎面接应（告别据点罚站）：
      *    · 军团已抵战场 → 直接沿线或经路网赴战场会合；
      *    · 玩家已在史载折线上 → 落后于军团则沿折线正向追尾，超前于军团则沿军团来路逆向迎出去接应；
-     *    · 玩家尚未踏上折线 → 先赶往最近的可靠切入站（出发点／途经点／战场），抵达或踏线后无缝追尾／迎面。
+     *    · 玩家尚未踏上折线 → 赶往军团刚经过的那一站（军团还没过任何一站就去出发据点），到站后沿来路从后面追（2026-11-24 主人定：不去军团前方等）。
      */
     private sendPlayerAlongChronicleRoute(fb: GeneralFirstBattle | NonNullable<PlayerQuest['firstBattle']>): boolean {
         const hero = this.deps.hero;
@@ -3889,23 +3889,20 @@ export class PlayerQuestSystem {
             }
         }
 
-        // 3. 玩家尚在折线之外 → 稳步赶往最近的可靠切入站（不半路改道刷路）
-        if (heading && this.chronicleFollowMode === 'approach') return true;
-        const stops = this.getChronicleRouteStops(fb);
-        const seaBattleOnly = !!classic.routeFinalLeg?.seaApproach
-            && !classic.routeFinalLeg.seaApproach.landing
-            && stops.length > 1;
-        const candidates = seaBattleOnly ? stops.filter((s) => !s.isBattle) : stops;
-        let bestStop = candidates[0] ?? battleStop;
-        let bestDist = Infinity;
-        for (const s of candidates) {
-            const d = getEuclideanDistance(me, s);
-            if (d < bestDist) {
-                bestDist = d;
-                bestStop = s;
+        // 3. 玩家尚在折线之外 → 赶往军团「刚经过的那一站」，到站后沿军团来路从后面追上去
+        //    🔴 [2026-11-24 主人定] 不去军团前方等：玩家先到就只能站着等军团，画面是静止的。
+        //    旧做法「离玩家直线最近的一站」不看军团在哪，药杀水→佩鲁西姆会奔回军团早已离开的苏萨。
+        //    军团每过一站，目标换成新过的那一站（同一站不重铺路，见 dispatchApproach）。
+        const stops = this.getChronicleRouteStops(fb).filter((s) => !s.isBattle);
+        if (stops.length === 0) return dispatchApproach({ ...battleStop, isBattle: true });
+        let target = stops[0];
+        if (hostProj) {
+            for (const s of stops) {
+                const sp = nearestPointOnPolyline(s, fullPath);
+                if (sp && sp.along <= hostProj.along) target = s;
             }
         }
-        return dispatchApproach(bestStop);
+        return dispatchApproach(target);
     }
 
     /** 路上贴军团／双方都到战场 → 入伍；成功返回 true */

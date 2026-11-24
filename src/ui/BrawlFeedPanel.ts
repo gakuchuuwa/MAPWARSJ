@@ -1,7 +1,10 @@
 import { TimeSystem } from '../app/TimeSystem';
 import { formatBcYearChinese } from '../data/QinRegnalCalendar';
 import { CityManager } from '../world/CityManager';
-import { getGeneralRecordByGeneralId } from '../data/FactionGenerals';
+import { getGeneralRecordByGeneralId, getRawGeneralByGeneralId } from '../data/FactionGenerals';
+import { isChronicleActive } from '../data/chronicle/ChronicleDirector';
+import { getGameMode } from '../data/generalOnStage';
+import { isMissingLead, missingLeadName, type ChronicleMainlineEvent } from '../data/chronicle/ChronicleTypes';
 import { REGION_LABELS, type RegionType } from '../systems/RegionSystem';
 import { StreamModeToggle } from './StreamModeToggle';
 import { cleanLifeText, type PlayerLifeLog, type LifeEvent } from '../player/PlayerLifeLog';
@@ -19,8 +22,8 @@ function formatFeedTime(year: number, season: number): string {
 }
 
 /** 行首汉字徽章（2026-06-12 排版分级）：灭=朱砂 / 歼=暗红 / 复=青绿 / 征=鎏金 / 隘=常灰 / 占=藏青 */
-function feedBadge(kind: 'fall' | 'wipe' | 'restore' | 'expedition' | 'pass' | 'occupy'): string {
-    const char = { fall: '灭', wipe: '歼', restore: '复', expedition: '征', pass: '隘', occupy: '占' }[kind];
+function feedBadge(kind: 'fall' | 'wipe' | 'restore' | 'expedition' | 'pass' | 'occupy' | 'chronicle'): string {
+    const char = { fall: '灭', wipe: '歼', restore: '复', expedition: '征', pass: '隘', occupy: '占', chronicle: '史' }[kind];
     return `<span class="feed-badge feed-badge--${kind}">${char}</span>`;
 }
 
@@ -123,6 +126,46 @@ function formatPassSiegeLine(
            `<span class="feed-action">攻打</span>` +
            `<span class="feed-city">${escapeHtml(cityName)}</span>` +
            `<span class="feed-action">，驻军据险而守。</span>`;
+}
+
+/** 史书上的人名：不按「在不在世」换成「将军」（这是写史，不是写当下谁在场） */
+function chronicleGeneralName(generalId: string | undefined): string {
+    if (!generalId) return '';
+    if (isMissingLead(generalId)) return missingLeadName(generalId);
+    return getRawGeneralByGeneralId(generalId)?.general.generalName
+        ?? getGeneralRecordByGeneralId(generalId)?.generalName
+        ?? '';
+}
+
+/**
+ * 🔴 [2026-11-24 主人「军情面板用文字展现战争历史，一定要真实，符合历史」]
+ * 主线一场：年季 ＋ 战名 ＋ 史载胜负。只用编年史数据（史载胜方 `winner`），不看游戏里这一仗实际打成什么样。
+ */
+function formatChronicleLine(ev: ChronicleMainlineEvent): string {
+    const time = formatFeedTime(ev.year, ev.season);
+    const head = feedBadge('chronicle')
+        + `<span class="feed-time">${escapeHtml(time)}</span>`
+        + `<span class="feed-city">${escapeHtml(ev.title)}</span>`;
+    const b = ev.battle;
+    if (!b || !ev.winner) return head;
+    const myName = chronicleGeneralName(b.generalId || ev.leadGeneralId) || '将军';
+    const enemyGeneral = chronicleGeneralName(b.enemyGeneralId);
+    // 有敌将名就只写人名：势力名前缀会拼出「真田家真田幸村」，且部分表内势力名是游戏泛称、不是当年国号
+    const enemyName = enemyGeneral || b.enemyFactionName || '敌军';
+    if (ev.winner === 'draw') {
+        return head
+            + `<span class="feed-faction">${escapeHtml(myName)}</span>`
+            + `<span class="feed-action">与</span>`
+            + `<span class="feed-faction">${escapeHtml(enemyName)}</span>`
+            + `<span class="feed-action">相持未决</span>`;
+    }
+    const myRole = b.role ?? 'attacker';
+    const [winName, loseName] = ev.winner === myRole ? [myName, enemyName] : [enemyName, myName];
+    return head
+        + `<span class="feed-faction">${escapeHtml(winName)}</span>`
+        + `<span class="feed-restore">胜</span>`
+        + `<span class="feed-faction">${escapeHtml(loseName)}</span>`
+        + `<span class="feed-fall">败</span>`;
 }
 
 /**
@@ -262,7 +305,8 @@ export class BrawlFeedPanel {
         // 关播不自动展开：那时主人在修游戏，面板开不开由他手点。
         window.addEventListener('stream-mode-change', (e: Event) => {
             const { on } = (e as CustomEvent<{ on: boolean }>).detail;
-            if (on) this.setExpanded(false);
+            // 🔴 [2026-11-24 主人「开播也保持打开」] 历史模式的军情页是给观众看的史实战事，开播不收起
+            if (on && getGameMode() !== 'centenarian') this.setExpanded(false);
         });
 
         this.root.style.display = 'block';
@@ -323,6 +367,19 @@ export class BrawlFeedPanel {
         el.innerHTML = head + rows.join('');
     }
 
+    /**
+     * 🔴 [2026-11-24 主人「一定要真实，符合历史」] 编年史主线推演中，军情页只记史实（pushChronicleEvent）：
+     *    游戏里算出来的攻占/全军覆没/复国/关隘/远征句子可能与史书不符（史载败退写成「全军覆没」之类），一律不写。
+     */
+    private historyOnly(): boolean {
+        return isChronicleActive();
+    }
+
+    /** 编年史主线一场演完：按史载写一行（S 级高亮） */
+    pushChronicleEvent(ev: ChronicleMainlineEvent): void {
+        this.pushFeedLine(formatChronicleLine(ev), ev.kind === 'battle' ? 's' : 'a');
+    }
+
     static isEliminableFaction(factionId: string | undefined): boolean {
         if (!factionId) return false;
         return !NON_ELIMINABLE_FACTIONS.has(factionId);
@@ -337,6 +394,7 @@ export class BrawlFeedPanel {
         regionKey?: string;
         cityName: string;
     }): void {
+        if (this.historyOnly()) return;
         const time = formatFeedTime(this.timeSystem.getYear(), this.timeSystem.getSeason());
         const displayLegion = formatLegionWithGeneral(params.generalId, params.legionName);
         const regionName = REGION_LABELS[params.regionKey as RegionType] || '未知区域';
@@ -360,6 +418,7 @@ export class BrawlFeedPanel {
         defenderFactionId: string;
         cityName: string;
     }): void {
+        if (this.historyOnly()) return;
         const time = formatFeedTime(this.timeSystem.getYear(), this.timeSystem.getSeason());
         const displayLegion = formatLegionWithGeneral(params.generalId, params.legionName);
         const line = formatFactionFallLine(
@@ -381,6 +440,7 @@ export class BrawlFeedPanel {
         cityName: string;
         kind: 'depart' | 'success';
     }): void {
+        if (this.historyOnly()) return;
         const time = formatFeedTime(this.timeSystem.getYear(), this.timeSystem.getSeason());
         const displayLegion = formatLegionWithGeneral(params.generalId, params.legionName);
         this.pushFeedLine(
@@ -397,6 +457,7 @@ export class BrawlFeedPanel {
         legionName: string;
         cityName: string;
     }): void {
+        if (this.historyOnly()) return;
         if (!BrawlFeedPanel.isEliminableFaction(params.factionId)) return;
 
         const time = formatFeedTime(this.timeSystem.getYear(), this.timeSystem.getSeason());
@@ -415,6 +476,7 @@ export class BrawlFeedPanel {
         factionId: string;
         cityName: string;
     }): void {
+        if (this.historyOnly()) return;
         if (!BrawlFeedPanel.isEliminableFaction(params.factionId)) return;
 
         const time = formatFeedTime(this.timeSystem.getYear(), this.timeSystem.getSeason());
@@ -435,6 +497,7 @@ export class BrawlFeedPanel {
         cityId: string;
         cityName: string;
     }): void {
+        if (this.historyOnly()) return;
         if (!BrawlFeedPanel.isEliminableFaction(params.attackerFactionId)) return;
 
         const now = Date.now();

@@ -104,9 +104,19 @@ export function stopChronicle(): void {
 }
 
 /** 推进到下一场；返回新的当前场（演完为 null） */
+/** 🔴 [2026-11-24 主人「军情面板用文字展现战争历史，一定要真实」] 主线一场演完（正常推进）时通知；跳年跳过的场次不通知 */
+const concludedListeners: ((ev: ChronicleMainlineEvent) => void)[] = [];
+export function onChronicleEventConcluded(fn: (ev: ChronicleMainlineEvent) => void): void {
+    concludedListeners.push(fn);
+}
+
 export function advanceChronicle(): ChronicleMainlineEvent | null {
     if (!isChronicleActive()) return null;
+    const done = CHRONICLE_MAINLINE[index];
     index++;
+    if (done) for (const fn of concludedListeners) {
+        try { fn(done); } catch (e) { console.warn('[编年史] 场次结束通知出错', e); }
+    }
     return currentChronicleEvent();
 }
 

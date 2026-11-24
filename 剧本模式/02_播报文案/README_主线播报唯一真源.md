@@ -8,7 +8,8 @@
 |---|---|---|
 | 战略 / 战术 / 年份 / 季节 / 坐标 | **引擎全库** `01_事件与故事/战争事件编年史_全二十四卷_…引擎全库.json` | `npx tsx --import ./tools/sim-preload.mjs tools/chronicle/import-mainline.mts` |
 | 随行、from、route、胜负、兵力 | `src/data/chronicle/ChronicleDirectorScript.ts` | 同上 import |
-| 屏数 / 字数窗 | `编年史主线1022场_战略播报字数设计表_按史实日期重排_2026-11-16.json` | 改窗后再改正文以合窗 |
+| 屏数 / 挂点 | 引擎全库各场的「战略锚点」字段（屏数＝挂点数）；每屏 89–144 字含标点，由 import 门禁检查 | 同上 import |
+| 公历决战日 | `编年史主线1022场_史实日期表_2026-11-16.json`（只存史实日期，不存秒数与字数） | 同上 import |
 
 ## 禁手改（只读产物）
 

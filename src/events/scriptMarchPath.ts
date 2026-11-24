@@ -361,7 +361,7 @@ function pointToPolylineKm(p: P, line: readonly P[]): number {
  * 不会造成回头路的途经点一律照走——只看 ② 会让最短路整个改道（石亭之战免掉柴桑后不走长江改走潜山陆路）。
  * 顺序不变、不加点、不改路网，只免掉绕进去再退出来的那一截。
  *
- * 游戏（PlayerQuestSystem.marchHostToFirstBattle）与念稿测算（tools/chronicle/calc-march-times.mts）共用，两边路程一致。
+ * 游戏（PlayerQuestSystem.marchHostToFirstBattle）使用。
  */
 function hasBacktrack(line: readonly P[]): boolean {
     const seen = new Set<string>();
@@ -492,7 +492,7 @@ function attachToSeaEdge(fromPortId: string, approach: SeaApproach): Array<P & {
  *       终点为陆地（如跨海登陆打陆战）则先纯海路到最近登陆港再走陆路上岸（绝不给陆路强刷 sea:true）。
  *   陆：经过的城之间**只走陆路**（findLandOnlyPath），两头接入走一般寻路。
  * 港间或城间在路网里不通时，这一小段退回一般寻路（findPathFromPoint），不让军团卡住。
- * 游戏（PlayerQuestSystem.marchHostToFirstBattle）与念稿测算（tools/chronicle/calc-march-times.mts）共用。
+ * 游戏（PlayerQuestSystem.marchHostToFirstBattle）使用。
  */
 export function buildChronicleLeg(from: P, to: P, leg: ChronicleLeg): Array<P & { sea?: boolean }> | null {
     const want = leg.mode === 'sea';

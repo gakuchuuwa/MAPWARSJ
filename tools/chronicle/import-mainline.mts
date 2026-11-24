@@ -29,7 +29,7 @@ const OUT = 'src/data/chronicle/ChronicleMainline.generated.ts';
 const OPENING_OUT = 'src/data/chronicle/ChronicleOpening.ts';
 /** B2 只读审读快照（与 generated 同源，禁手改） */
 const SNAPSHOT_OUT = '剧本模式/02_播报文案/战争编年史_主线61章_定稿_2026-11-17.json';
-const QUOTA_SRC = '剧本模式/02_播报文案/编年史主线1022场_战略播报字数设计表_按史实日期重排_2026-11-16.json';
+const QUOTA_SRC = '剧本模式/02_播报文案/编年史主线1022场_史实日期表_2026-11-16.json';
 /** 默认兜底兵力（未填 troops 时按 30000，双方 1:1 对等）
  *  🔴 [2026-11-18 主人令「改为分三批，兵力上限改为 3 万」] 封顶 3 万（3 批 × 每批 1 万）
  *  🔴 [2026-11-22 主人令「海战，陆战，都统一为 5000-30000」] 海陆统一区间 5000–30000 */
@@ -65,10 +65,18 @@ const BROADCAST_GATE_EVENTS: ReadonlySet<string> = new Set([
     // 第一幕第 5 章（12 场，2026-11-24 v2 定稿）
     'evt_0224', 'evt_0225', 'evt_0226', 'evt_0227', 'evt_0228', 'evt_0229', 'evt_0231',
     'evt_0232', 'evt_0233', 'evt_0234', 'evt_0235', 'evt_0236',
-    // 第一幕第 6 章（15 场，2026-11-24 v2 定稿）
+    // 第一幕第 6 章（15 场，2026-11-24 v3 定稿）
     'evt_0262', 'evt_0266', 'evt_0270', 'evt_0273', 'evt_0274', 'evt_0282', 'evt_0290',
     'evt_0295', 'evt_0299', 'evt_0304', 'evt_0308', 'evt_0311', 'evt_0312', 'evt_0319',
     'evt_0320',
+    // 第一幕第 7 章（15 场，2026-11-24 v2 定稿）
+    'evt_0321', 'evt_0324', 'evt_0328', 'evt_0333', 'evt_0335', 'evt_0336', 'evt_0338',
+    'evt_0340', 'evt_0342', 'evt_0343', 'evt_0344', 'evt_0345', 'evt_0346', 'evt_0348',
+    'evt_0349',
+    // 第一幕第 8 章（20 场，2026-11-24 v2 定稿）—— 第一幕共 112 场全部锁定
+    'evt_0352', 'evt_0357', 'evt_0359', 'evt_0365', 'evt_0366', 'evt_0367', 'evt_0368',
+    'evt_0371', 'evt_0372', 'evt_0373', 'evt_0374', 'evt_0375', 'evt_0377', 'evt_0378',
+    'evt_0380', 'evt_0381', 'evt_0384', 'evt_0385', 'evt_0386', 'evt_0387',
 ]);
 
 function checkBroadcastScreen(label: string, text: string): string[] {

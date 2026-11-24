@@ -21,7 +21,9 @@ const SEC_MS_GEC_VERSION = '1-150.0.7871.129';
  * 原为 60s —— 一段战役背景播报就有 100+ 秒，60s 后熔断解除，中途又卡一次满额超时。
  * 放到 5 分钟：连不上就整段播报期间都别再试；网络恢复后仍会自动重试。
  */
-const DISABLE_MS = 300000;
+// 🔴 [2026-11-24 主人「播报一直是云健，为什么有时候是云希」] 熔断期间每句都回落网页语音，而 Edge 网页语音里没有云健、
+//    排第一的男声是云希 → 一次没连上就整整 5 分钟变云希。改：先当场重连一次，两次都没拿到音频才熔断，且只熔断 30 秒。
+const DISABLE_MS = 30000;
 const OUTPUT_FORMAT = 'audio-24khz-48kbitrate-mono-mp3';
 
 // 🔴 [2026-11-14 主人定「改为一个声音，只用一套默认模式」] 全程只用云健一人；2026-10-22 的「探马故事旁白用晓晓」已废
@@ -111,6 +113,35 @@ class EdgeTtsClient {
             throw new Error('WebSocket/WebCrypto unavailable');
         }
 
+        const once = () => this.connectOnce(key, text, voice, rate, pitchHz, breakMs, connectTimeoutMs, stallTimeoutMs, maxTotalMs);
+        try {
+            return await once();
+        } catch (first) {
+            // 偶发一次握手失败/断流很常见：当场再连一次云健，不急着换别的声音
+            console.warn('[EdgeTTS] 云健第一次没连上，当场重试:', (first as Error)?.message ?? first);
+            try {
+                return await once();
+            } catch (second) {
+                if ((second as { noAudio?: boolean }).noAudio) {
+                    this.disabledUntilMs = Date.now() + DISABLE_MS;
+                }
+                throw second;
+            }
+        }
+    }
+
+    /** 连一次微软端点合成一句；一帧音频都没收到就失败时，错误带 noAudio=true（由调用方决定是否熔断） */
+    private async connectOnce(
+        key: string,
+        text: string,
+        voice: EdgeVoice,
+        rate: number | undefined,
+        pitchHz: number | undefined,
+        breakMs: number | undefined,
+        connectTimeoutMs: number,
+        stallTimeoutMs: number,
+        maxTotalMs: number,
+    ): Promise<Blob> {
         const gec = await generateSecMsGec();
         const url =
             `wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1` +
@@ -130,6 +161,7 @@ class EdgeTtsClient {
                 window.clearTimeout(totalTimer);
                 try { ws.close(); } catch { /* ignore */ }
                 if (err) {
+                    (err as Error & { noAudio?: boolean }).noAudio = chunks.length === 0;
                     reject(err);
                 } else if (blob) {
                     this.putCache(key, blob);
@@ -142,20 +174,14 @@ class EdgeTtsClient {
             const armWatchdog = (ms: number, reason: string) => {
                 window.clearTimeout(watchdog);
                 watchdog = window.setTimeout(() => {
-                    // 🔴 [2026-09-16 / 2026-11-14] 仅当一帧音频都没收到（连不上/协议失效）时触发 5 分钟全局熔断；
-                    //    若已收到分片却中途卡住，只让当前句回落，不封杀后续段落的云健原声。
-                    if (chunks.length === 0) {
-                        this.disabledUntilMs = Date.now() + DISABLE_MS;
-                    }
+                    // 🔴 [2026-09-16 / 2026-11-14 / 2026-11-24] 一帧音频都没收到（连不上/协议失效）才标 noAudio，
+                    //    重试一次仍失败才熔断（见 synthesize）；已收到分片却中途卡住，只让当前句回落。
                     finish(new Error(reason));
                 }, ms);
             };
 
             armWatchdog(connectTimeoutMs, 'edge-tts connect timeout');
             const totalTimer = window.setTimeout(() => {
-                if (chunks.length === 0) {
-                    this.disabledUntilMs = Date.now() + DISABLE_MS;
-                }
                 finish(new Error('edge-tts max total timeout'));
             }, maxTotalMs);
 
@@ -206,16 +232,10 @@ class EdgeTtsClient {
 
             ws.onerror = () => {
                 // 未收到音频即报错（多半网络不通或协议/版本变动）→ 短期禁用，避免每句都卡满超时
-                if (chunks.length === 0) {
-                    this.disabledUntilMs = Date.now() + DISABLE_MS;
-                }
                 finish(new Error('edge-tts ws error'));
             };
             ws.onclose = (ev: CloseEvent) => {
                 if (!done) {
-                    if (ev.code !== 1000 && chunks.length === 0) {
-                        this.disabledUntilMs = Date.now() + DISABLE_MS;
-                    }
                     finish(new Error(`edge-tts closed ${ev.code}`));
                 }
             };

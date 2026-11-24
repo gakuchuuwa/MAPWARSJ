@@ -84,7 +84,7 @@ import { syncCentenarianGeneralOwners, resetCentenarianGeneralOwnersForYearJump 
 import { setScriptYearProvider, setCentenarianYearProvider, setActiveLegionGeneralChecker, setGameModeProvider, setFirstBattleStatusProvider, isGeneralOnStage, getGameMode } from '../data/generalOnStage';
 import { getGeneralFirstBattle, isFirstBattleDoneForBattle } from '../data/GeneralFirstBattles';
 import { getCityAnchoredGenerals } from '../data/CityGeneralBridge';
-import { chronicleOwnershipAt, firstChronicleEvent, isChronicleActive, startChronicle } from '../data/chronicle/ChronicleDirector';
+import { chronicleOwnershipAt, firstChronicleEvent, isChronicleActive, onChronicleEventConcluded, startChronicle } from '../data/chronicle/ChronicleDirector';
 import { armChronicleOpening, releaseChronicleOpeningBootHold } from '../data/chronicle/ChronicleOpening';
 import { setWonderGateYearProvider } from '../data/wonderFoundedYears';
 import { applyCityDisplayNames } from '../events/cityDisplayNamesSync';
@@ -610,6 +610,8 @@ export class GameApp {
             if (GameConfig.SYSTEM.SANDBOX_MODE) {
                 this.brawlFeedPanel = new BrawlFeedPanel(this.timeSystem, this.cityManager);
                 this.brawlFeedPanel.init();
+                // 🔴 [2026-11-24 主人「军情面板用文字展现战争历史，一定要真实」] 主线每演完一场，按史载记一行
+                onChronicleEventConcluded((ev) => this.brawlFeedPanel?.pushChronicleEvent(ev));
                 this.cityManager.setOnCityCaptured((event) => {
                     const prevEliminable = BrawlFeedPanel.isEliminableFaction(event.previousFactionId);
                     const isFall = prevEliminable
@@ -1350,7 +1352,8 @@ export class GameApp {
                 // 🔴 [2026-11-14 主人令「历史模式中，把军团面板，和军情面板默认最小化，不自动展开」]
                 //    军团／军情两块在历史模式里**不参与轮播**：轮播的展开相不去开它们（＝不自动展开），
                 //    收起相也不去动它们（主人手点开的就留着，不按回去 —— 与 2026-09-26「我说的隐藏是最小化」同口径）。
-                //    进历史模式那一下由下面 `hero` 的 onChange 一次性收起（默认最小化），
+                //    进历史模式那一下由下面 `hero` 的 onChange 一次性处理：军团面板收起；
+                //    军情面板 2026-11-24 起改为打开到「军情」页（openHistoryFeedPanel）。
                 //    两块自己的抽屉按钮照常能点开。玩家面板与右下角信息面板仍按原规则走。
                 if (getGameMode() === 'centenarian') {
                     this.gameTimeHUD?.setCollapsed(!expanded, false);
@@ -1422,26 +1425,35 @@ export class GameApp {
             if (hero.autoPlan !== lastAutoPlan) {
                 lastAutoPlan = hero.autoPlan;
                 // 🔴 [2026-11-14 主人令「历史模式中，把军团面板，和军情面板默认最小化，不自动展开」]
-                //    切进历史模式那一下把两块收起来（只收这一次，之后轮播再也不替主人展开它们）。
+                //    切进历史模式那一下把军团面板收起来（只收这一次，之后轮播再也不替主人展开它）。
+                // 🔴 [2026-11-24 主人「军情面板在战略模式中默认打开，用文字展现战争历史」] 军情面板改为默认打开、停在「军情」页；
+                //    只开这一次，之后轮播不动它（主人手动收起就留着收起）。
                 if (lastAutoPlan === 'centenarian') {
                     this.cameraFollowUI.closeList();
-                    this.brawlFeedPanel?.setExpanded(false);
+                    this.openHistoryFeedPanel();
                 }
             }
         });
         if (hero.isTourMode()) {
             minimizeTourPanels();
         }
-        // 🔴 [2026-11-14 主人令] 历史模式开局即最小化：军团／军情两块收成侧边抽屉，
-        //    只留「军团」「军情」两个展开按钮（面板自己的抽屉按钮照常能点开）。
+        // 🔴 [2026-11-14 主人令] 历史模式开局：军团面板收成侧边抽屉（抽屉按钮照常能点开）。
+        // 🔴 [2026-11-24 主人令] 军情面板改为开局即打开、停在「军情」页（史实战事记录）。
         if (hero.autoPlan === 'centenarian') {
             this.cameraFollowUI.closeList();
-            this.brawlFeedPanel?.setExpanded(false);
+            this.openHistoryFeedPanel();
         }
         // 不在此处 followPlayer：镜头默认自由，主角移动时才跟随（PlayerHero 的 followCamera/releaseCamera）
         const lMap = this.map.getLeafletMap();
         lMap.setView([spawnPos.lat, spawnPos.lng], lMap.getZoom(), { animate: false });
         gameLog('startup', `👤 [玩家] ${hero.name}随机登场于【${startCity.name}】(${startCity.id}) 城外 [${spawnPos.lat.toFixed(2)}, ${spawnPos.lng.toFixed(2)}]`);
+    }
+
+    /** 历史模式：军情面板打开并切到「军情」页（战术模式进出由面板自己收起/恢复） */
+    private openHistoryFeedPanel(): void {
+        if (!this.brawlFeedPanel) return;
+        this.brawlFeedPanel.setTab('feed');
+        this.brawlFeedPanel.setExpanded(true);
     }
 
     private exposeGlobals(): void {
