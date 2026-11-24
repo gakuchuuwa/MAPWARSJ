@@ -12273,8 +12273,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 7
         },
         "/assets/MACEDONIAN/gen_seleucus_i.png": {
-            "scale": 1.16,
-            "offsetX": -21,
+            "scale": 1.18,
+            "offsetX": 4,
             "offsetY": -21
         },
         "/assets/WEI/__多余__WEI_02.png": {

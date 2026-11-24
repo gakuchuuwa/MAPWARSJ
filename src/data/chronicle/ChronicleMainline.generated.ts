@@ -1886,26 +1886,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 23.49,
                     "leg": {
                         "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_kalisituosi",
-                                "name": "卡里斯托斯",
-                                "lat": 38.01,
-                                "lng": 24.42
-                            },
-                            {
-                                "id": "city_skyros",
-                                "name": "斯库罗斯",
-                                "lat": 38.904,
-                                "lng": 24.563
-                            },
-                            {
-                                "id": "city_skiathos",
-                                "name": "斯基亚索斯",
-                                "lat": 39.16,
-                                "lng": 23.49
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -2104,26 +2085,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 25.06,
                     "leg": {
                         "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_kalisituosi",
-                                "name": "卡里斯托斯",
-                                "lat": 38.01,
-                                "lng": 24.42
-                            },
-                            {
-                                "id": "city_skyros",
-                                "name": "斯库罗斯",
-                                "lat": 38.904,
-                                "lng": 24.563
-                            },
-                            {
-                                "id": "city_lemnos",
-                                "name": "莱姆诺斯",
-                                "lat": 39.88,
-                                "lng": 25.06
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -4351,26 +4313,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 28.03,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_yanghe",
-                                "name": "羊河",
-                                "lat": 40.332,
-                                "lng": 26.6
-                            },
-                            {
-                                "id": "city_teluoyi",
-                                "name": "特洛伊",
-                                "lat": 39.9575,
-                                "lng": 26.2389
-                            },
-                            {
-                                "id": "city_peierjiameng",
-                                "name": "佩尔加蒙",
-                                "lat": 39.12,
-                                "lng": 27.18
-                            }
-                        ]
+                        "hops": []
                     }
                 },
                 {
@@ -5530,528 +5473,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0237",
-        "baton": "11E",
-        "year": -324,
-        "season": 3,
-        "title": "扎格罗斯山战役",
-        "kind": "battle",
-        "place": {
-            "name": "扎格罗斯山脉科赛亚险谷",
-            "lat": 33.487,
-            "lng": 48.356
-        },
-        "leadGeneralId": "gen_alexander_great",
-        "strategic": [
-            "木尔坦攻城战中亚历山大三世身负重伤，初愈后乘船现身军前平息阵亡讹传，震恐的马利亚人与下游诸部纷纷请降。历时数载的印度远征终至尾声，马其顿大军自马里斯拔营南下，水陆并行顺着印度河谷向大海推进，踏上漫长而艰险的西归征途。",
-            "远征军顺流抵达印度河三角洲门户帕塔拉，亚历山大三世在此修筑船坞与港口，正式将归师分为三路：命老将克拉特罗斯统伤病老兵走北路先归，遣海军大将尼阿库斯率舰队沿波斯湾海岸探航接应，亚历山大三世亲统陆军主力西出荒原，准备横穿酷旱沙漠。",
-            "马其顿陆军顶着烈日与沙暴强穿格德罗西亚旱漠，途中饥渴交迫、折损惨重，终于艰难走出死地抵达格德罗西亚首府普拉。大军在此休整喘息并接获西方来信，惊悉多地总督趁君王远征在外贪渎专权，亚历山大三世怒不可遏，整军西行清肃后方。",
-            "经巴姆与卡曼尼亚严惩贪渎总督后，亚历山大三世率军返抵波斯波利斯，与北归的克拉特罗斯及海归的尼阿库斯会师。马其顿疆域已横跨欧亚非三洲，亚历山大三世整顿行省之余继续西进苏萨，主持盛大联姻以融合马其顿与波斯贵族。",
-            "公元前三二四年冬，亚历山大三世自苏萨北上欧皮斯平息老兵哗变，复翻越扎格罗斯山门进驻米底夏都埃克巴坦那。挚友赫菲斯提昂在此骤然病逝，悲愤难平的亚历山大三世不顾大雪封山，偕托勒密自埃克巴坦那冒雪南下扎格罗斯山脉，直指盘踞险谷的科赛亚部族。"
-        ],
-        "tactical": [
-            "科赛亚人依托险峻雪山化整为零，退入高崖山洞拒战。亚历山大三世将马其顿轻装部队分为两支纵队，亲领一路，命近身护卫官托勒密统率另一路，指挥弓手、阿格里亚尼标枪兵与轻盾兵冒严寒踏雪分进合击，逐座山峰搜剿岩洞伏兵，并在各处要害山口修筑据点封锁道路，迫使走投无路的科赛亚各部下山乞降。"
-        ],
-        "source": "阿里安·亚历山大远征记·第七卷；普鲁塔克·亚历山大传；狄奥多罗斯·历史丛书·第十七卷",
-        "chapter": {
-            "no": 5,
-            "title": "亚历山大东征与继业者分裂",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "weatherKind": "SNOW",
-        "winner": "attacker",
-        "battle": {
-            "generalId": "gen_alexander_great",
-            "battleId": "chron:evt_0237",
-            "battleName": "扎格罗斯山战役",
-            "battleYear": -324,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "扎格罗斯山脉科赛亚险谷",
-            "routeVia": [
-                {
-                    "name": "帕塔拉",
-                    "lat": 25.39,
-                    "lng": 68.36,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_wuqi",
-                                "name": "乌奇",
-                                "lat": 29.24,
-                                "lng": 71.05
-                            },
-                            {
-                                "id": "city_aluoer",
-                                "name": "阿罗尔",
-                                "lat": 27.68,
-                                "lng": 68.9
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "普拉",
-                    "lat": 27.2025,
-                    "lng": 60.6858,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_kalaqi",
-                                "name": "卡拉奇",
-                                "lat": 24.86,
-                                "lng": 67.01
-                            },
-                            {
-                                "id": "city_lanbaqiya",
-                                "name": "兰巴基亚",
-                                "lat": 26.23,
-                                "lng": 66.3
-                            },
-                            {
-                                "id": "city_teerbate",
-                                "name": "特尔巴特",
-                                "lat": 26,
-                                "lng": 63.05
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "卡曼尼亚",
-                    "lat": 28.67,
-                    "lng": 57.74,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_bam_citadel",
-                                "name": "巴姆",
-                                "lat": 29.116,
-                                "lng": 58.368
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "波斯波利斯",
-                    "lat": 29.93,
-                    "lng": 52.89,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_xierzhan",
-                                "name": "锡尔詹",
-                                "lat": 29.45,
-                                "lng": 55.68
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "苏萨",
-                    "lat": 32.1906,
-                    "lng": 48.2578,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "bf_bosimen",
-                                "name": "bf_bosimen",
-                                "lat": 30.7083,
-                                "lng": 51.5986
-                            },
-                            {
-                                "id": "bf_wukexiya",
-                                "name": "bf_wukexiya",
-                                "lat": 32.0457,
-                                "lng": 48.8506
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "哈马丹",
-                    "lat": 34.8,
-                    "lng": 48.51,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_malisi",
-            "targetLat": 33.487,
-            "targetLng": 48.356,
-            "myTroops": 10000,
-            "enemyFactionId": "kesaiya",
-            "enemyFactionName": "科塞亚",
-            "enemyGeneralId": "kesaiya_shouling",
-            "enemyTroops": 10000,
-            "weatherKind": "SNOW",
-            "introLines": []
-        },
-        "strategicAnchors": [
-            {
-                "kind": "depart",
-                "name": "马里斯",
-                "lat": 30.198,
-                "lng": 71.468
-            },
-            {
-                "kind": "city",
-                "name": "帕塔拉",
-                "lat": 25.39,
-                "lng": 68.36
-            },
-            {
-                "kind": "city",
-                "name": "普拉",
-                "lat": 27.2025,
-                "lng": 60.6858
-            },
-            {
-                "kind": "city",
-                "name": "波斯波利斯",
-                "lat": 29.93,
-                "lng": 52.89
-            },
-            {
-                "kind": "city",
-                "name": "苏萨",
-                "lat": 32.1906,
-                "lng": 48.2578
-            }
-        ]
-    },
-    {
-        "id": "evt_0242",
-        "baton": "12B",
-        "year": -320,
-        "season": 0,
-        "title": "骆驼堡战役",
-        "kind": "battle",
-        "place": {
-            "name": "尼罗河东支骆驼堡至孟菲斯河洲",
-            "lat": 31.04,
-            "lng": 32.55
-        },
-        "leadGeneralId": "tuolemi_tuolemi",
-        "strategic": [
-            "公元前三二三年夏，亚历山大三世在巴比伦筹备南征时突发高热骤逝，未立明嗣，帝国群雄争立。摄政佩尔狄卡斯挟大军南穿西奈直扑埃及，公元前三二〇年春，托勒密一世自亚历山大城起兵东进，抢占尼罗河东支骆驼堡与孟菲斯河洲，凭水筑垒迎战。"
-        ],
-        "tactical": [
-            "佩尔狄卡斯驱战象猛攻尼罗河畔骆驼堡。托勒密一世抢先入堡，亲执萨里沙长矛立于女墙，刺瞎领头战象并射伤象奴，挫败强攻。佩尔狄卡斯夜驰孟菲斯河洲强渡，河床流沙随大军践踏陷深，士卒大批溺亡或葬身鳄腹，当夜他遭哗变部将刺杀。"
-        ],
-        "source": "狄奥多罗斯·历史丛书·第十八卷；阿利安·继业者史残篇",
-        "chapter": {
-            "no": 5,
-            "title": "亚历山大东征与继业者分裂",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "defender",
-        "battle": {
-            "generalId": "tuolemi_tuolemi",
-            "battleId": "chron:evt_0242",
-            "battleName": "骆驼堡战役",
-            "battleYear": -320,
-            "battleType": "field",
-            "role": "defender",
-            "targetName": "尼罗河东支骆驼堡至孟菲斯河洲",
-            "chronicleCity": {
-                "cityId": "city_peiluximu",
-                "before": "tuolemi",
-                "after": "tuolemi"
-            },
-            "routeVia": [
-                {
-                    "name": "孟菲斯",
-                    "lat": 29.85,
-                    "lng": 31.25,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_yalishanda",
-            "targetLat": 31.04,
-            "targetLng": 32.55,
-            "myTroops": 20000,
-            "enemyFactionId": "maqidun",
-            "enemyFactionName": "马其顿",
-            "enemyGeneralId": "gen_perdiccas",
-            "enemyTroops": 20000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0248",
-        "baton": "12B",
-        "year": -316,
-        "season": 3,
-        "title": "伽比埃奈会战",
-        "kind": "battle",
-        "place": {
-            "name": "波西斯北境伽比埃奈盐原",
-            "lat": 31.777,
-            "lng": 51.802
-        },
-        "leadGeneralId": "bfe_antigonus",
-        "strategic": [
-            "佩尔狄卡斯兵败身死后，继业者混战愈演愈烈，独眼名将安提柯一世与王室统帅欧迈尼斯在伊朗高原连年死斗。公元前三一六年冬，双方帕莱塔凯奈会战未分高下，安提柯一世自伊斯法罕冒险强穿荒旱盐漠，意图奇袭欧迈尼斯分散冬营，两军主力在伽比埃奈盐原仓促列阵。"
-        ],
-        "tactical": [
-            "伽比埃奈荒原遍布盐碱，战马与战象奔驰即扬起遮天烟尘。安提柯一世趁浓尘掩护暗遣米底与塔兰托骑兵绕过侧翼，奇袭夺占欧迈尼斯后方辎重营。左翼欧迈尼斯亲率精骑力战安提柯一世与德米特里一世父子，遭优势敌骑击退，中央银盾老兵虽正面杀穿安提柯步兵方阵，却因家眷财物尽失而哗变，将欧迈尼斯捆缚献予敌营。"
-        ],
-        "source": "西西里的狄奥多罗斯·历史丛书；普鲁塔克·欧迈尼斯传；波利艾努斯·战略",
-        "chapter": {
-            "no": 5,
-            "title": "亚历山大东征与继业者分裂",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "bfe_antigonus",
-            "battleId": "chron:evt_0248",
-            "battleName": "伽比埃奈会战",
-            "battleYear": -316,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "波西斯北境伽比埃奈盐原",
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_yisifahan",
-            "targetLat": 31.777,
-            "targetLng": 51.802,
-            "myTroops": 30000,
-            "enemyFactionId": "macedon_royal",
-            "enemyFactionName": "马其顿王军",
-            "enemyGeneralId": "bfe_cb_maqidun_1",
-            "enemyTroops": 30000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0253",
-        "baton": "13A",
-        "year": -312,
-        "season": 2,
-        "title": "加沙会战",
-        "kind": "battle",
-        "place": {
-            "name": "巴勒斯坦南门户加沙城郊",
-            "lat": 31.502,
-            "lng": 34.467
-        },
-        "leadGeneralId": "antigonid_demetrius",
-        "strategic": [
-            "伽比埃奈灭欧迈尼斯后，安提柯一世席卷伊朗与两河，逼走巴比伦总督塞琉古，塞琉古西奔埃及说服托勒密一世合兵反攻。公元前三一二年秋，托勒密一世与塞琉古穿西奈北犯，留守叙利亚的安提柯少子德米特里一世自大马士革经推罗、阿卡急赴加沙城郊迎战。"
-        ],
-        "tactical": [
-            "德米特里一世将精锐重骑与披甲战象集于左翼，欲碾碎敌右翼。托勒密一世与塞琉古临阵把主力重骑移至右翼，阵前铺设铁链相连的尖刺铁障，并派弓标手攒射。战象冲上铁刺剧痛狂奔，象奴被射杀，象群倒卷冲垮己方骑阵，培松阵亡，德米特里一世被迫北撤。"
-        ],
-        "source": "西西里的狄奥多罗斯·历史丛书；普鲁塔克·德米特里传；阿庇安·叙利亚战记",
-        "chapter": {
-            "no": 5,
-            "title": "亚历山大东征与继业者分裂",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "antigonid_demetrius",
-            "battleId": "chron:evt_0253",
-            "battleName": "加沙会战",
-            "battleYear": -312,
-            "battleType": "field",
-            "role": "defender",
-            "targetName": "巴勒斯坦南门户加沙城郊",
-            "chronicleCity": {
-                "cityId": "city_jiasa",
-                "before": "maqidun",
-                "after": "tuolemi"
-            },
-            "routeVia": [
-                {
-                    "name": "推罗",
-                    "lat": 33.2709,
-                    "lng": 35.1962,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "阿卡",
-                    "lat": 32.92139,
-                    "lng": 35.06889,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_damasikusi",
-            "targetLat": 31.502,
-            "targetLng": 34.467,
-            "myTroops": 17000,
-            "enemyFactionId": "tuolemi",
-            "enemyFactionName": "托勒密",
-            "enemyGeneralId": "tuolemi_tuolemi",
-            "enemyTroops": 22000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0256",
-        "baton": "13A",
-        "year": -309,
-        "season": 1,
-        "title": "巴比伦城郊战役",
-        "kind": "battle",
-        "place": {
-            "name": "美索不达米亚巴比伦城郊",
-            "lat": 32.542,
-            "lng": 44.421
-        },
-        "leadGeneralId": "gen_seleucus_i",
-        "strategic": [
-            "加沙惨败重创安提柯南线，流亡埃及的塞琉古一世趁隙率偏师东归克复巴比伦，席卷苏萨与米底。安提柯议和后移主力东扑，公元前三〇九年夏杀入巴比伦焚掠，塞琉古依托郊野渠网周旋疲敌，伺机反击。"
-        ],
-        "tactical": [
-            "两军在巴比伦城郊自白昼激战至日暮，未分胜负而各自回营。安提柯一世麾下士卒卸甲解鞍入睡，塞琉古一世却严令将士饱餐后披甲执兵、战马带鞍待命。赶在黎明破晓之前，塞琉古一世亲督步骑全线突袭安提柯军大营。安提柯军在睡梦中猝不及防，士卒惊慌四散奔逃，被迫放弃巴比伦率残军西撤。"
-        ],
-        "source": "巴比伦继业者编年史泥板；波利艾努斯·战略；普鲁塔克·德米特里传",
-        "chapter": {
-            "no": 5,
-            "title": "亚历山大东征与继业者分裂",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "gen_seleucus_i",
-            "battleId": "chron:evt_0256",
-            "battleName": "巴比伦城郊战役",
-            "battleYear": -309,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "美索不达米亚巴比伦城郊",
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_babilun",
-            "targetLat": 32.542,
-            "targetLng": 44.421,
-            "myTroops": 25000,
-            "enemyFactionId": "antigonid",
-            "enemyFactionName": "安提柯",
-            "enemyGeneralId": "bfe_antigonus",
-            "enemyTroops": 25000,
-            "introLines": []
-        }
-    },
-    {
-        "id": "evt_0259",
-        "baton": "13A",
-        "year": -306,
-        "season": 0,
-        "title": "塞岛萨拉米斯海战",
-        "kind": "battle",
-        "place": {
-            "name": "塞浦路斯东岸萨拉米斯外海",
-            "lat": 35.165,
-            "lng": 34.03
-        },
-        "leadGeneralId": "antigonid_demetrius",
-        "strategic": [
-            "巴比伦战罢，安提柯一世转锋地中海。公元前三〇六年春，少帅德米特里一世自奇里乞亚渡海登上塞浦路斯，破岛军合围萨拉米斯，托勒密一世亲率埃及主力舰队北援决战。"
-        ],
-        "tactical": [
-            "德米特里一世派偏师封锁萨拉米斯港道，自统主力迎战托勒密一世舰队，将七列桨与六列桨巨舰集于左翼，并架设扭力弩炮与投石机。海战打响，箭石交集、撞角互冲，他亲督左翼重舰碾碎埃及右翼，旋即内卷横扫中军，俘获大批敌舰，托勒密一世仅率余船遁逃。"
-        ],
-        "source": "西西里的狄奥多罗斯·历史丛书；普鲁塔克·德米特里传；波利艾努斯·战略",
-        "chapter": {
-            "no": 5,
-            "title": "亚历山大东征与继业者分裂",
-            "act": 1,
-            "actTitle": "上古列国",
-            "first": false,
-            "actFirst": false
-        },
-        "winner": "attacker",
-        "battle": {
-            "generalId": "antigonid_demetrius",
-            "battleId": "chron:evt_0259",
-            "battleName": "塞岛萨拉米斯海战",
-            "battleYear": -306,
-            "battleType": "field",
-            "role": "attacker",
-            "targetName": "塞浦路斯东岸萨拉米斯外海",
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [],
-                "seaApproach": {
-                    "edge": [
-                        "city_famagusta",
-                        "city_antiejiya"
-                    ],
-                    "coords": [
-                        {
-                            "lat": 35.1467,
-                            "lng": 34.0267
-                        },
-                        {
-                            "lat": 35.165,
-                            "lng": 34.03
-                        }
-                    ]
-                }
-            },
-            "chronicleFrom": "city_adana",
-            "targetLat": 35.165,
-            "targetLng": 34.03,
-            "myTroops": 30000,
-            "enemyFactionId": "tuolemi",
-            "enemyFactionName": "托勒密",
-            "enemyGeneralId": "tuolemi_tuolemi",
-            "enemyTroops": 30000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0262",
         "baton": "14",
         "year": -305,
@@ -6283,38 +5704,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 114,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_datong",
-                                "name": "大同",
-                                "lat": 40.08,
-                                "lng": 113.3
-                            },
-                            {
-                                "id": "city_zhangguojuncheng",
-                                "name": "彰国军城",
-                                "lat": 39.5761,
-                                "lng": 113.1894
-                            },
-                            {
-                                "id": "city_yanmenguan",
-                                "name": "雁门关",
-                                "lat": 39.19,
-                                "lng": 112.87
-                            },
-                            {
-                                "id": "city_xiurongchuan",
-                                "name": "秀容川",
-                                "lat": 38.42,
-                                "lng": 112.73
-                            },
-                            {
-                                "id": "city_taiyuan",
-                                "name": "晋阳",
-                                "lat": 37.87,
-                                "lng": 112.55
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -6522,20 +5912,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 115.7,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_jingzhou2",
-                                "name": "蓨城",
-                                "lat": 37.68,
-                                "lng": 116.27
-                            },
-                            {
-                                "id": "city_pingyuan",
-                                "name": "平原城",
-                                "lat": 37.16,
-                                "lng": 116.43
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -6720,32 +6097,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 112.516479,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_dangyang",
-                                "name": "当阳",
-                                "lat": 30.82,
-                                "lng": 111.79
-                            },
-                            {
-                                "id": "city_shicheng",
-                                "name": "郊郢",
-                                "lat": 31.16,
-                                "lng": 112.58
-                            },
-                            {
-                                "id": "city_xiangyang",
-                                "name": "襄阳",
-                                "lat": 32.01,
-                                "lng": 112.12
-                            },
-                            {
-                                "id": "city_xinye",
-                                "name": "新野",
-                                "lat": 32.52,
-                                "lng": 112.36
-                            }
-                        ]
+                        "hops": []
                     }
                 },
                 {
@@ -6912,20 +6264,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 112.93,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_mianchi",
-                                "name": "渑池",
-                                "lat": 34.76,
-                                "lng": 111.76
-                            },
-                            {
-                                "id": "city_luoyang",
-                                "name": "洛阳",
-                                "lat": 34.62,
-                                "lng": 112.45
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -6981,17 +6320,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "上党长平丹水河谷",
-            "routeVia": [
-                {
-                    "name": "长子",
-                    "lat": 36.148974,
-                    "lng": 113.008118,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -7469,7 +6797,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_wuzhousai",
+            "chronicleFrom": "city_yanmenguan",
             "targetLat": 39.998,
             "targetLng": 112.42,
             "myTroops": 30000,
@@ -7615,20 +6943,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_huojia",
-                        "name": "获嘉",
-                        "lat": 35.26,
-                        "lng": 113.66
-                    },
-                    {
-                        "id": "city_zhaoge",
-                        "name": "朝歌",
-                        "lat": 35.6,
-                        "lng": 114.18
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_changan",
             "targetLat": 36.1,
@@ -7788,7 +7103,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_wuzhousai",
+            "chronicleFrom": "city_yanmenguan",
             "targetLat": 38.13,
             "targetLng": 114.59,
             "myTroops": 20000,
@@ -7924,44 +7239,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 112.55,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_shayuan",
-                                "name": "长宁",
-                                "lat": 35.0032,
-                                "lng": 109.9319
-                            },
-                            {
-                                "id": "city_xiayangdu",
-                                "name": "龙门",
-                                "lat": 35.602,
-                                "lng": 110.452
-                            },
-                            {
-                                "id": "city_quwo",
-                                "name": "曲沃",
-                                "lat": 35.631,
-                                "lng": 111.474
-                            },
-                            {
-                                "id": "city_linfen",
-                                "name": "临汾",
-                                "lat": 36.088,
-                                "lng": 111.516724
-                            },
-                            {
-                                "id": "city_lingshiguan",
-                                "name": "灵石关",
-                                "lat": 36.844462,
-                                "lng": 111.796875
-                            },
-                            {
-                                "id": "city_daling",
-                                "name": "大陵",
-                                "lat": 37.42,
-                                "lng": 112.02
-                            }
-                        ]
+                        "hops": []
                     }
                 },
                 {
@@ -8076,26 +7354,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 115.0626,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_xingtai",
-                                "name": "邢台",
-                                "lat": 37.07,
-                                "lng": 114.5
-                            },
-                            {
-                                "id": "city_fangzi",
-                                "name": "房子",
-                                "lat": 37.65,
-                                "lng": 114.43
-                            },
-                            {
-                                "id": "city_zhending",
-                                "name": "真定",
-                                "lat": 38.130241,
-                                "lng": 114.590149
-                            }
-                        ]
+                        "hops": []
                     }
                 },
                 {
@@ -8203,20 +7462,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 113.17,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_mianchi",
-                                "name": "渑池",
-                                "lat": 34.76,
-                                "lng": 111.76
-                            },
-                            {
-                                "id": "city_luoyang",
-                                "name": "洛阳",
-                                "lat": 34.62,
-                                "lng": 112.45
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -8999,7 +8245,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_lingqu",
+            "chronicleFrom": "city_changsha",
             "targetLat": 23.12,
             "targetLng": 113.26,
             "myTroops": 30000,
@@ -9745,7 +8991,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_huojia",
+            "chronicleFrom": "city_zhaoge",
             "targetLat": 34.81,
             "targetLng": 113.17,
             "myTroops": 20000,
@@ -10295,32 +9541,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 112.45,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_weinan",
-                                "name": "渭南",
-                                "lat": 34.5,
-                                "lng": 109.51
-                            },
-                            {
-                                "id": "city_tongguan",
-                                "name": "潼关",
-                                "lat": 34.54,
-                                "lng": 110.29
-                            },
-                            {
-                                "id": "city_hanguguan",
-                                "name": "函谷关",
-                                "lat": 34.615131,
-                                "lng": 110.915222
-                            },
-                            {
-                                "id": "city_mianchi",
-                                "name": "渑池",
-                                "lat": 34.76,
-                                "lng": 111.76
-                            }
-                        ]
+                        "hops": []
                     }
                 },
                 {
@@ -10444,32 +9665,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 112.45,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_weinan",
-                                "name": "渭南",
-                                "lat": 34.5,
-                                "lng": 109.51
-                            },
-                            {
-                                "id": "city_tongguan",
-                                "name": "潼关",
-                                "lat": 34.54,
-                                "lng": 110.29
-                            },
-                            {
-                                "id": "city_hanguguan",
-                                "name": "函谷关",
-                                "lat": 34.615131,
-                                "lng": 110.915222
-                            },
-                            {
-                                "id": "city_mianchi",
-                                "name": "渑池",
-                                "lat": 34.76,
-                                "lng": 111.76
-                            }
-                        ]
+                        "hops": []
                     }
                 },
                 {

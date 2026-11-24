@@ -861,7 +861,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_wenan: -202, // 汉置文安县（河间郡）
     city_wudingzhou: -202, // 汉置乐安县（惠民）
     city_fuzhou_fugu: 900, // 宋代置府州（府谷）
-    city_ningwuguan: -200, // 汉楼烦县／管涔山隘地；明成化筑关为名字层（《汉书·地理志》）
+    city_ningwuguan: -300, // 管涔山隘地，战国赵置雁门郡后属其境（同雁门关）；原填 -200 取的是汉楼烦县的名字年，违背本表「地方年代」口径，2026-11-24 CC 改（据点归属表此地前 550 年即有主）；明成化筑关为名字层
     city_yanmenguan: -300, // 战国赵置雁门郡（勾注山雁门关）
     city_gubeikou: 900, // 五代辽金时期已成古北口关塞
     city_wendeng: 568, // 北齐天统年间置文登县

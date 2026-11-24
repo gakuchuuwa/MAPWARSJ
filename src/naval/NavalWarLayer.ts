@@ -366,6 +366,8 @@ export class NavalWarLayer {
     private subtitleQueue: string[] = [];
     private subtitleAt = -99;
     private shipLenCache = new Map<string, number>();
+    /** 每条船上一帧用的 16 向帧下标（换向滞回用，见 shipPose） */
+    private shipDirMemo = new Map<number, number>();
     private weatherKind: string | null = null;
     private weatherCheckAt = 0;
 
@@ -593,6 +595,7 @@ export class NavalWarLayer {
         this.attach();
         this.init = init;
         this.runId++;
+        this.shipDirMemo.clear();
         const map0 = this.getMap();
         // 🔴 [2026-11-19 主人令「拉到 zoom 15 这个逻辑是错的，全部删除。不要动 ZOOM」]
         //    海战在独立全屏画布（glCanvas + canvas）上演出，全程不改战略地图 zoom 与视野，退场无需重读底图。
@@ -693,6 +696,29 @@ export class NavalWarLayer {
             enqueueSails(attKeys, init.attacker.factionId);
             enqueueSails(defKeys, init.defender.factionId);
             if (sailJobs.length > 0) await Promise.all(sailJobs);
+            // 势力色预染：16 向每张帧图第一次被画时遮罩还没载入，会先画几帧未染色原图，
+            // 船一转到没画过的方向就闪一下原色。开战前把双方船型各方向各动作都染好；最多等 3 秒。
+            const tintJobs: Promise<unknown>[] = [];
+            const enqueueTints = (keys: string[], factionId: string) => {
+                for (const key of keys) {
+                    const set: any = LegionPhalanxDrawer.getUnitAssets(key);
+                    if (!set) continue;
+                    for (const anim of ['MOVE', 'ATTACK', 'IDLE'] as const) {
+                        const arr: HTMLImageElement[] | undefined = set[anim];
+                        if (!arr) continue;
+                        for (const img of arr) {
+                            if (img && img.complete && img.naturalWidth > 0) {
+                                tintJobs.push(SpriteTinter.getTintedSpriteReady(img, factionId).catch(() => undefined));
+                            }
+                        }
+                    }
+                }
+            };
+            enqueueTints(attKeys, init.attacker.factionId);
+            enqueueTints(defKeys, init.defender.factionId);
+            if (tintJobs.length > 0) {
+                await Promise.race([Promise.all(tintJobs), new Promise((r) => setTimeout(r, 3000))]);
+            }
         } catch (e) {
             console.warn('[NavalWar] 开战船模预载失败，仍进入场面', e);
         }
@@ -1680,7 +1706,17 @@ export class NavalWarLayer {
         shipDeg = ((shipDeg % 360) + 360) % 360;
         const shipRad = shipDeg * Math.PI / 180;
         const worldDeg = ((Math.atan2(Math.sin(shipRad), 2 * Math.cos(shipRad)) * 180 / Math.PI) % 360 + 360) % 360;
-        const dir = ((Math.round((worldDeg - 45) / 22.5) % 16) + 16) % 16;
+        let dir = ((Math.round((worldDeg - 45) / 22.5) % 16) + 16) % 16;
+        // 换向滞回：航向在两档分界线附近小幅摆动时，原样直接取整会逐帧在两张 16 向帧之间来回切，
+        // 两张帧画法/热点不同 → 船体一闪一闪。上一帧那档离中心不超过 11.25°+5° 就继续用它，
+        // 偏差由下面的残差角补正，画面朝向仍跟航向连续。
+        const prev = this.shipDirMemo.get(s.id);
+        if (prev !== undefined && prev !== dir) {
+            let off = worldDeg - (45 + 22.5 * prev);
+            off = ((off % 360) + 540) % 360 - 180;
+            if (Math.abs(off) <= 11.25 + 5) dir = prev;
+        }
+        this.shipDirMemo.set(s.id, dir);
         const frameRad = (45 + 22.5 * dir) * Math.PI / 180;
         let resDeg = shipDeg - Math.atan2(Math.sin(frameRad), 0.5 * Math.cos(frameRad)) * 180 / Math.PI;
         while (resDeg > 180) resDeg -= 360;
