@@ -34,7 +34,7 @@ import { roadRegistry } from '../roads/RoadRegistry';
 import { RebellionSystem } from '../systems/RebellionSystem';
 import { initializeTradeTrafficLayer } from '../map/TradeTrafficLayer'; // [2026-08-31] 战略地图商贸交通层
 import { initializeAnimalAmbientLayer } from '../map/AnimalAmbientLayer'; // [2026-08-31] 战略地图野生动物生态层
-import { initializeCityLifeAmbientLayer } from '../map/CityLifeAmbientLayer'; // [2026-10-26] 战略地图 67 文化据点民生生态层
+import { initializeCityLifeAmbientLayer, setCityLifePresenceFilter } from '../map/CityLifeAmbientLayer'; // [2026-10-26] 战略地图 67 文化据点民生生态层
 
 // [NEW] Visual Renderers
 import { GameUIManager } from './GameUIManager';
@@ -85,6 +85,7 @@ import { setScriptYearProvider, setCentenarianYearProvider, setActiveLegionGener
 import { getGeneralFirstBattle, isFirstBattleDoneForBattle } from '../data/GeneralFirstBattles';
 import { getCityAnchoredGenerals } from '../data/CityGeneralBridge';
 import { chronicleOwnershipAt, firstChronicleEvent, isChronicleActive, onChronicleEventConcluded, startChronicle } from '../data/chronicle/ChronicleDirector';
+import { cityExistsInYear } from '../events/cityInYear';
 import { armChronicleOpening, releaseChronicleOpeningBootHold } from '../data/chronicle/ChronicleOpening';
 import { setWonderGateYearProvider } from '../data/wonderFoundedYears';
 import { applyCityDisplayNames } from '../events/cityDisplayNamesSync';
@@ -402,11 +403,29 @@ export class GameApp {
             // 🔴 [2026-09-25 主人定「写剧本的时候，战略地图上据点的旗帜上的字，应该符合历史」]
             //    剧本期据点旗号换成那一年的史实归属（scriptHistoricalOwners.ts），切回乱斗原样换回。
             //    唯一一份定义 = `syncScriptOwners()`（年份每场在前进，故开局、切模式、打完一场都要重跑）。
-            this.cityManager.setVisibilityFilter((city) => this.scriptCityVisibility!.isCityVisible(city));
-            // 🔴 [2026-09-27 主人定「全图的据点名称都显示出来，样貌按年代」]
-            //    渲染放宽到全库（名字都要看得见）；样貌照旧由年代闸门决定 —— 不过闸的只画灰字名字。
-            this.cityManager.setRenderFilter(() => true);
-            TerritorySystem.setSpriteFilter((city: any) => this.scriptCityVisibility!.isCityVisible(city));
+            // 🔴 [2026-11-24 主人定·据点显示规则] 历史模式（编年史主线）按当年游戏年份过 cityExistsInYear：
+            //    据点从「建城年（史书首次提到）与挂此据点武将最早登场年」中更早的那年起才显示，之前整座不画（连名字）。
+            //    原来历史模式下 scriptCityVisibility 的 isScriptPeriod 恒为 false，全部据点一律显示（前550年就有玉门关、敦煌）。
+            //    按年份缓存：渲染每帧都会问，逐城查武将登场年太费。
+            let visYear = NaN;
+            const visCache = new Map<string, boolean>();
+            const chronicleCityVisible = (city: { id: string }): boolean | null => {
+                if (!isChronicleActive()) return null;
+                const y = this.timeSystem.getYear();
+                if (y !== visYear) { visYear = y; visCache.clear(); }
+                let v = visCache.get(city.id);
+                if (v === undefined) { v = cityExistsInYear(city.id, y); visCache.set(city.id, v); }
+                return v;
+            };
+            this.cityManager.setVisibilityFilter((city) => chronicleCityVisible(city) ?? this.scriptCityVisibility!.isCityVisible(city));
+            // 🔴 [2026-09-27 主人定「全图的据点名称都显示出来，样貌按年代」]（剧本模式）
+            //    渲染放宽到全库（名字都要看得见）；样貌照旧由年代闸门决定 —— 不过闸的只画灰字名字。历史模式按上面的规则整座不画。
+            this.cityManager.setRenderFilter((city) => chronicleCityVisible(city) ?? true);
+            TerritorySystem.setSpriteFilter((city: any) => chronicleCityVisible(city) ?? this.scriptCityVisibility!.isCityVisible(city));
+            setCityLifePresenceFilter((cityId) => {
+                const c = this.cityManager.getCity(cityId);
+                return !c || this.cityManager.isCityRenderable(c);
+            });
             // 🔴 [2026-09-23] 剧本期：当前这一场归属武将的军团出发据点（事件 startCityId）
             setScriptEventStartResolver(() => {
                 const ev = this.scriptCityVisibility?.getCurrentEvent();
@@ -529,8 +548,9 @@ export class GameApp {
                 () => this.cameraFollowUI?.parkCamera(),
                 () => this.playerHero?.getHostLegionId() ?? null,
                 // 🔴 [2026-10-08 主人「小地图是不是可以添加上势力色」] 可见据点 + 当前所属势力的势力色（固定色优先，再读 FactionManager，与旗号染色同口径）
+                // 🔴 [2026-11-24 主人「小地图要保留。只是战略地图不显示」] 历史模式下小地图照旧显示全部据点，不按建城年隐藏
                 () => (this.cityManager?.getCities() ?? [])
-                    .filter((c) => this.cityManager.isCityVisible(c))
+                    .filter((c) => isChronicleActive() || this.cityManager.isCityVisible(c))
                     .map((c) => {
                         // 🔴 [2026-11-13 主人令] 历史模式：势力此刻无在场武将 → 小地图不涂势力色（与据点旗同口径）
                         const idle = isFactionIdle(c.factionId);

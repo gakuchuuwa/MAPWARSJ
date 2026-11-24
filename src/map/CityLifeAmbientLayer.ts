@@ -2393,12 +2393,7 @@ export class CityLifeAmbientLayer {
                     this.loadStripAsset('SUCAI_BATTLEFIELD', 'BARRICADE_RUBBLE_A');
                 }
             }
-            this.loadStripAsset('SUCAI_FX', 'FIRE/FIRE_TORCH');
             this.loadStripAsset('SUCAI_FX', 'FIRE/FIRE_SMALL');
-            if (city.type === 'pass' || city.type === 'stockade') {
-                this.loadStripAsset('SUCAI_BATTLEFIELD', 'TORCH_A');
-                this.loadStripAsset('SUCAI_BATTLEFIELD', 'TORCH_B');
-            }
             if (cityInWar) {
                 this.loadStripAsset('SUCAI_FX', 'FIRE/FIRE_MEDIUM');
                 this.loadStripAsset('SUCAI_FX', 'FIRE/FIRE_LARGE');
@@ -3116,10 +3111,11 @@ export class CityLifeAmbientLayer {
             }
         }
 
-        // 3. 沿海/沿河据点专属港口码头船坞（cityLifePane）+ 据点 Flipbook 动态序列帧元素（cityFlipbookPane：城门火把、铁匠炉火、围城烈焰浓烟）
+        // 3. 沿海/沿河据点专属港口码头船坞（cityLifePane）+ 据点 Flipbook 动态序列帧元素（cityFlipbookPane：铁匠炉火、围城烈焰浓烟）
         const fxScale = 0.28 * zoomFactor;
-        const torchStandScale = 0.34 * zoomFactor;
         for (const city of this.visibleCitiesCache) {
+            // 🔴 [2026-11-24 主人] 这一年还没有的据点：港口、火把、炉火、围城火都不画（生产方式 1、2 段照画）
+            if (cityLifePresenceFilter && !cityLifePresenceFilter(city.id)) continue;
             const cPt = this.toContainerPt(city.lat, city.lng);
             if (cPt.x < -m || cPt.x > this.canvas.width + m || cPt.y < -m || cPt.y > this.canvas.height + m) continue;
 
@@ -3160,32 +3156,15 @@ export class CityLifeAmbientLayer {
                 }
             }
 
-            // 3B. 和平期据点 Flipbook 动态细节：
-            //   · 险要关隘（pass）与边塞城寨（stockade）：城门两侧立火把台（TORCH_A/B）+ 30 帧 FIRE_TORCH 迎风跃动火苗；
-            //   · 小城/中城/大城（非漠北纯毡帐）：城内工坊铁匠炉火与门楼火盆（60 帧 FIRE_SMALL + 30 帧 FIRE_TORCH 微光跃动）。
-            if (peaceAlpha > 0.05) {
-                if (city.type === 'pass' || city.type === 'stockade') {
-                    const span = (city.type === 'pass' ? 22 : 16) * zoomFactor;
-                    const gateY = (city.type === 'pass' ? 14 : 11) * zoomFactor;
-                    const torchName = (h & 1) === 0 ? 'TORCH_A' : 'TORCH_B';
-                    const f1 = Math.floor(tSec * 20 + (h & 31));
-                    const f2 = Math.floor(tSec * 20 + ((h >>> 5) & 31));
-                    // 左火把台 + 跃动火苗
-                    this.drawStripSprite('SUCAI_BATTLEFIELD', torchName, 0, cPt.x - span, cPt.y + gateY, torchStandScale, peaceAlpha * 0.92, this.fxCtx);
-                    this.drawStripSprite('SUCAI_FX', 'FIRE/FIRE_TORCH', f1, cPt.x - span, cPt.y + gateY - 8 * zoomFactor, fxScale * 0.95, peaceAlpha * 0.92, this.fxCtx);
-                    // 右火把台 + 跃动火苗
-                    this.drawStripSprite('SUCAI_BATTLEFIELD', torchName, 0, cPt.x + span, cPt.y + gateY, torchStandScale, peaceAlpha * 0.92, this.fxCtx, true);
-                    this.drawStripSprite('SUCAI_FX', 'FIRE/FIRE_TORCH', f2, cPt.x + span, cPt.y + gateY - 8 * zoomFactor, fxScale * 0.95, peaceAlpha * 0.92, this.fxCtx, true);
-                } else if (city.buildingStyle !== 'MONGOL') {
-                    const r = (city.type === 'big_city' ? 18 : city.type === 'medium_city' ? 15 : 12) * zoomFactor;
-                    const ang = ((h & 7) / 8) * Math.PI * 2;
-                    const fxX = cPt.x + Math.cos(ang) * r;
-                    const fxY = cPt.y + Math.sin(ang) * r * 0.58 - 4 * zoomFactor;
-                    const forgeFrame = Math.floor(tSec * 20 + (h & 63));
-                    const torchFrame = Math.floor(tSec * 18 + ((h >>> 6) & 31));
-                    this.drawStripSprite('SUCAI_FX', 'FIRE/FIRE_SMALL', forgeFrame, fxX, fxY, fxScale * 0.85, peaceAlpha * 0.82, this.fxCtx);
-                    this.drawStripSprite('SUCAI_FX', 'FIRE/FIRE_TORCH', torchFrame, cPt.x - Math.cos(ang) * r * 0.65, cPt.y + 10 * zoomFactor, fxScale * 0.80, peaceAlpha * 0.78, this.fxCtx);
-                }
+            // 3B. 和平期据点 Flipbook 动态细节：小城/中城/大城（非漠北纯毡帐）城内工坊铁匠炉火。
+            //     🔴 [2026-11-24 主人令「删除火把」] 险要、城寨城门两侧的火把台与火苗、城内火盆火把一律不画。
+            if (peaceAlpha > 0.05 && city.type !== 'pass' && city.type !== 'stockade' && city.buildingStyle !== 'MONGOL') {
+                const r = (city.type === 'big_city' ? 18 : city.type === 'medium_city' ? 15 : 12) * zoomFactor;
+                const ang = ((h & 7) / 8) * Math.PI * 2;
+                const fxX = cPt.x + Math.cos(ang) * r;
+                const fxY = cPt.y + Math.sin(ang) * r * 0.58 - 4 * zoomFactor;
+                const forgeFrame = Math.floor(tSec * 20 + (h & 63));
+                this.drawStripSprite('SUCAI_FX', 'FIRE/FIRE_SMALL', forgeFrame, fxX, fxY, fxScale * 0.85, peaceAlpha * 0.82, this.fxCtx);
             }
 
             // 3C. 战时围城 Flipbook 烈焰与滚滚浓烟（60 帧 FIRE_LARGE / FIRE_MEDIUM / FIRE_SMALL + 10 帧 IMPACT_TREBUCHET_SMOKE）
@@ -3272,6 +3251,12 @@ export class CityLifeAmbientLayer {
 
 let singleton: CityLifeAmbientLayer | null = null;
 let visible = true;
+
+/** 据点这一年在不在（历史模式按建城年）；不在的据点不画港口、火把、炉火等附着物。null＝不过滤 */
+let cityLifePresenceFilter: ((cityId: string) => boolean) | null = null;
+export function setCityLifePresenceFilter(fn: ((cityId: string) => boolean) | null): void {
+    cityLifePresenceFilter = fn;
+}
 
 export function initializeCityLifeAmbientLayer(gameMap: GameMap): CityLifeAmbientLayer {
     if (singleton) return singleton;
