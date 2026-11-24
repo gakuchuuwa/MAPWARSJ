@@ -1,7 +1,7 @@
 import { TimeSystem } from '../app/TimeSystem';
 import { formatBcYearChinese } from '../data/QinRegnalCalendar';
 import { CityManager } from '../world/CityManager';
-import { getGeneralRecordByGeneralId, getRawGeneralByGeneralId } from '../data/FactionGenerals';
+import { getFactionIdOfGeneral, getGeneralRecordByGeneralId, getRawGeneralByGeneralId } from '../data/FactionGenerals';
 import { isChronicleActive } from '../data/chronicle/ChronicleDirector';
 import { getGameMode } from '../data/generalOnStage';
 import { isMissingLead, missingLeadName, type ChronicleMainlineEvent } from '../data/chronicle/ChronicleTypes';
@@ -137,35 +137,75 @@ function chronicleGeneralName(generalId: string | undefined): string {
         ?? '';
 }
 
+/** 军情条目单方署名：小号淡字势力名·人名，自动跳过同源叠字（如「真田家」＋「真田幸村」、「林胡」＋「林胡王」） */
+function formatChronicleSide(factionName: string, generalName: string, cls: string): string {
+    const f = factionName.trim();
+    const g = generalName.trim();
+    if (!g) return `<span class="${cls}">${escapeHtml(f || '敌军')}</span>`;
+    if (!f || f === g) return `<span class="${cls}">${escapeHtml(g)}</span>`;
+    const stem = f.replace(/[家氏国族部人]$/, '');
+    const dup = g.includes(f) || (stem.length >= 2 && g.startsWith(stem));
+    if (dup) return `<span class="${cls}">${escapeHtml(g)}</span>`;
+    return `<span class="feed-chron-fac">${escapeHtml(f)}·</span><span class="${cls}">${escapeHtml(g)}</span>`;
+}
+
 /**
- * 🔴 [2026-11-24 主人「军情面板用文字展现战争历史，一定要真实，符合历史」]
- * 主线一场：年季 ＋ 战名 ＋ 史载胜负。只用编年史数据（史载胜方 `winner`），不看游戏里这一仗实际打成什么样。
+ * 🔴 [2026-11-24 主人「军情面板用文字展现战争历史，一定要真实，符合历史」＋ 选定白话战报两行体＋带势力名]
+ * 上行：史 ＋ 年季 · 战名；下行：势力·胜方（绿）击败/击退 势力·败方（淡红）[· 攻克/守住 据点]。
+ * 只用编年史真实数据（`winner`、`role`、`chronicleCity`），不看游戏内实际胜负、不编造战果。
  */
-function formatChronicleLine(ev: ChronicleMainlineEvent): string {
+function formatChronicleLine(
+    ev: ChronicleMainlineEvent,
+    getCityName: (cityId: string) => string,
+    getFactionName: (factionId: string) => string,
+): string {
     const time = formatFeedTime(ev.year, ev.season);
-    const head = feedBadge('chronicle')
+    const head = `<div class="feed-chron-row">`
+        + feedBadge('chronicle')
         + `<span class="feed-time">${escapeHtml(time)}</span>`
-        + `<span class="feed-city">${escapeHtml(ev.title)}</span>`;
+        + `<span class="feed-action">·</span>`
+        + `<span class="feed-city">${escapeHtml(ev.title)}</span>`
+        + `</div>`;
     const b = ev.battle;
     if (!b || !ev.winner) return head;
-    const myName = chronicleGeneralName(b.generalId || ev.leadGeneralId) || '将军';
-    const enemyGeneral = chronicleGeneralName(b.enemyGeneralId);
-    // 有敌将名就只写人名：势力名前缀会拼出「真田家真田幸村」，且部分表内势力名是游戏泛称、不是当年国号
-    const enemyName = enemyGeneral || b.enemyFactionName || '敌军';
+    const myGeneralId = b.generalId || ev.leadGeneralId;
+    const myName = chronicleGeneralName(myGeneralId) || '将军';
+    const myFactionId = getFactionIdOfGeneral(myGeneralId);
+    const myFaction = myFactionId ? getFactionName(myFactionId) : '';
+    const enemyName = chronicleGeneralName(b.enemyGeneralId);
+    const enemyFaction = (b.enemyFactionId ? getFactionName(b.enemyFactionId) : '') || b.enemyFactionName || '';
     if (ev.winner === 'draw') {
         return head
-            + `<span class="feed-faction">${escapeHtml(myName)}</span>`
+            + `<div class="feed-chron-row feed-chron-body">`
+            + formatChronicleSide(myFaction, myName, 'feed-faction')
             + `<span class="feed-action">与</span>`
-            + `<span class="feed-faction">${escapeHtml(enemyName)}</span>`
-            + `<span class="feed-action">相持未决</span>`;
+            + formatChronicleSide(enemyFaction, enemyName, 'feed-faction')
+            + `<span class="feed-action">相持未决</span>`
+            + `</div>`;
     }
     const myRole = b.role ?? 'attacker';
-    const [winName, loseName] = ev.winner === myRole ? [myName, enemyName] : [enemyName, myName];
+    const [winSide, loseSide] = ev.winner === myRole
+        ? [{ f: myFaction, g: myName }, { f: enemyFaction, g: enemyName }]
+        : [{ f: enemyFaction, g: enemyName }, { f: myFaction, g: myName }];
+    const verb = ev.winner === 'defender' ? '击退' : '击败';
+    let cityTail = '';
+    if (b.chronicleCity) {
+        const cname = getCityName(b.chronicleCity.cityId);
+        if (cname) {
+            if (b.chronicleCity.after !== b.chronicleCity.before) {
+                cityTail = `<span class="feed-action">· 攻克</span><span class="feed-city">${escapeHtml(cname)}</span>`;
+            } else if (b.battleType === 'siege' && ev.winner === 'defender') {
+                cityTail = `<span class="feed-action">· 守住</span><span class="feed-city">${escapeHtml(cname)}</span>`;
+            }
+        }
+    }
     return head
-        + `<span class="feed-faction">${escapeHtml(winName)}</span>`
-        + `<span class="feed-restore">胜</span>`
-        + `<span class="feed-faction">${escapeHtml(loseName)}</span>`
-        + `<span class="feed-fall">败</span>`;
+        + `<div class="feed-chron-row feed-chron-body">`
+        + formatChronicleSide(winSide.f, winSide.g, 'feed-restore')
+        + `<span class="feed-action">${verb}</span>`
+        + formatChronicleSide(loseSide.f, loseSide.g, 'feed-fall')
+        + cityTail
+        + `</div>`;
 }
 
 /**
@@ -377,7 +417,12 @@ export class BrawlFeedPanel {
 
     /** 编年史主线一场演完：按史载写一行（S 级高亮） */
     pushChronicleEvent(ev: ChronicleMainlineEvent): void {
-        this.pushFeedLine(formatChronicleLine(ev), ev.kind === 'battle' ? 's' : 'a');
+        const line = formatChronicleLine(
+            ev,
+            (cid) => this.cityManager.getCityById(cid)?.name ?? '',
+            (fid) => this.cityManager.getFactionName(fid) ?? '',
+        );
+        this.pushFeedLine(line, ev.kind === 'battle' ? 's' : 'a');
     }
 
     static isEliminableFaction(factionId: string | undefined): boolean {

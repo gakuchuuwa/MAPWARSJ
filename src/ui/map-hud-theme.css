@@ -381,6 +381,9 @@ body:has(#event-display.event-panel.is-collapsed) {
 #event-display .feed-wipe { color: #efa397; }
 #event-display .feed-restore { color: #a7c4a1; }
 #event-display .event-desc--feed { font-size: 13px; line-height: 1.8; gap: 4px; }
+#event-display .feed-chron-row { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; }
+#event-display .feed-chron-body { padding-left: 22px; }
+#event-display .feed-chron-fac { font-size: 12px; color: var(--map-hud-muted); margin-right: -3px; }
 
 #game-time-hud {
     --gold-glow: var(--map-hud-gold);

@@ -3611,6 +3611,8 @@ export class PlayerQuestSystem {
     private chronicleFollowStopKey: string | null = null;
     /** 编年史 approach 寻路失败冷却（防 400ms tick 反复重算路网与刷屏） */
     private chronicleApproachFail: { key: string; lat: number; lng: number; until: number } | null = null;
+    /** 直接追军团时上一次瞄准的军团位置（决定何时重算路） */
+    private chronicleHostAim: { lat: number; lng: number } | null = null;
 
     private chronicleRouteStopKey(stop: { name?: string; lat: number; lng: number }): string {
         return stop.name && stop.name.trim()
@@ -3756,7 +3758,7 @@ export class PlayerQuestSystem {
      * 🔴 [2026-11-22 主人定] 沿军团史载折线追尾 + 超前迎面接应（告别据点罚站）：
      *    · 军团已抵战场 → 直接沿线或经路网赴战场会合；
      *    · 玩家已在史载折线上 → 落后于军团则沿折线正向追尾，超前于军团则沿军团来路逆向迎出去接应；
-     *    · 玩家尚未踏上折线 → 赶往军团刚经过的那一站（军团还没过任何一站就去出发据点），到站后沿来路从后面追（2026-11-24 主人定：不去军团前方等）。
+     *    · 玩家尚未踏上折线 → 直接朝军团当前位置追（主人原话第13条：直接去找武将；11-24 定：军团不等人、玩家不去前方等），踏线后沿来路追尾。
      */
     private sendPlayerAlongChronicleRoute(fb: GeneralFirstBattle | NonNullable<PlayerQuest['firstBattle']>): boolean {
         const hero = this.deps.hero;
@@ -3889,10 +3891,31 @@ export class PlayerQuestSystem {
             }
         }
 
-        // 3. 玩家尚在折线之外 → 赶往军团「刚经过的那一站」，到站后沿军团来路从后面追上去
-        //    🔴 [2026-11-24 主人定] 不去军团前方等：玩家先到就只能站着等军团，画面是静止的。
-        //    旧做法「离玩家直线最近的一站」不看军团在哪，药杀水→佩鲁西姆会奔回军团早已离开的苏萨。
-        //    军团每过一站，目标换成新过的那一站（同一站不重铺路，见 dispatchApproach）。
+        // 3. 玩家尚在折线之外 → 直接朝军团本身追（主人原话 #13「直接去找武将，无论在不在城中」）
+        //    🔴 [2026-11-24 主人定] 军团不等玩家（不会为一个小兵停下来）；玩家也不去军团前方等（画面静止）。
+        //    目标是军团当前位置，不是哪座城：城不会动，军团早走远了（药杀水→佩鲁西姆曾奔回苏萨、巴比伦）。
+        //    重新瞄准的间隔随距离放大：军团移动超过「玩家与军团距离的四分之一」（至少 0.5°）才重算一次路，
+        //    离得远时几百公里才算一次，避免长途追军时频繁重算几千公里的路网造成卡顿。
+        const hp = host.getPosition();
+        const cellKey = 'host';
+        const aim = this.chronicleHostAim;
+        if (heading && this.chronicleFollowMode === 'approach' && this.chronicleFollowStopKey === cellKey && aim) {
+            const reaimDeg = Math.max(0.5, getEuclideanDistance(me, hp) * 0.25);
+            if (getEuclideanDistance(aim, hp) < reaimDeg) return true;
+        }
+        this.chronicleHostAim = { lat: hp.lat, lng: hp.lng };
+        const okHost = hero.travelToPoint({ lat: hp.lat, lng: hp.lng }, `追军·${battleStop.name}`, () => {
+            this.chronicleHeadingBattlefield = false;
+            this.chronicleFollowMode = null;
+            this.chronicleFollowStopKey = null;
+        });
+        if (okHost) {
+            this.chronicleHeadingBattlefield = true;
+            this.chronicleFollowMode = 'approach';
+            this.chronicleFollowStopKey = cellKey;
+            return true;
+        }
+        // 军团所在点寻不到路（如正在海上）：退回军团刚经过的那一站
         const stops = this.getChronicleRouteStops(fb).filter((s) => !s.isBattle);
         if (stops.length === 0) return dispatchApproach({ ...battleStop, isBattle: true });
         let target = stops[0];
@@ -4733,6 +4756,8 @@ export class PlayerQuestSystem {
 
     // ── 跟踪 ──────────────────────────────────────────────
     public tick(): void {
+        // 单骑追历史模式新军团时加速（陆上、未入伍）；其余时候恢复原速
+        this.deps.hero.setChaseBoost?.(this.awaitingPlayerLegionId != null);
         this.tickChronicleDeparting();
         this.tickClassicBriefing();
         this.tickPendingClassicChain();

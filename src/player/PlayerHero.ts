@@ -46,6 +46,7 @@ import {
     type PlayerRankId,
     PLAYER_HERO_NAME,
     PLAYER_HERO_SPEED_MULT,
+    PLAYER_CHASE_SPEED_MULT,
     PLAYER_PLAIN_SPEED_SCALE,
     PLAYER_MOUNTAIN_SPEED_SCALE,
     PLAYER_SEA_SPEED_SCALE,
@@ -1243,6 +1244,16 @@ export class PlayerHero {
         return this.hostLegionId ? this.deps.getLegionById(this.hostLegionId) : undefined;
     }
     public isAttached(): boolean { return this.hostLegionId != null; }
+
+    /** 单骑追军加速是否生效（见 PLAYER_CHASE_SPEED_MULT） */
+    private chaseBoost = false;
+    /** 历史模式追新军团：陆上未入伍时加速，其余一律原速；只在状态变化时改倍率 */
+    public setChaseBoost(want: boolean): void {
+        const on = want && !this.isAttached() && !this.army.isOnSea;
+        if (on === this.chaseBoost) return;
+        this.chaseBoost = on;
+        this.army.setSpeedMultiplier(PLAYER_HERO_SPEED_MULT * (on ? PLAYER_CHASE_SPEED_MULT : 1));
+    }
     /** 🔴 [2026-09-18 主人定「玩家路过自家被围攻的据点，自动参战救援」]
      *  供外部系统（SiegeManager）向玩家播报一句（如"已随守军参战"）。
      *  玩家提示统一走 deps.notify，外部拿不到私有 deps，故开这个公开口。 */
