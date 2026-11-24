@@ -9,7 +9,7 @@
     --map-hud-width: clamp(260px, 17vw, 320px);
     --side-panel-w: clamp(280px, 19vw, 360px);
     --army-panel-w: var(--side-panel-w);
-    --feed-panel-w: var(--side-panel-w);
+    --feed-panel-w: 300px;
     --player-hud-bottom: 36px;
 }
 
@@ -275,11 +275,12 @@ body:has(#event-display.event-panel.is-collapsed) {
     height: calc(100dvh - var(--player-hud-bottom, 36px)) !important;
     right: 0 !important;
     left: auto !important;
-    width: clamp(280px, 19vw, 360px) !important;
+    /* 🔴 [2026-11-24 主人定] 与右下角小地图（300px）左边缘对齐 */
+    width: 300px !important;
     max-height: calc(100vh - var(--player-hud-bottom, 36px)) !important;
     max-height: calc(100dvh - var(--player-hud-bottom, 36px)) !important;
     min-height: 0 !important;
-    padding: 14px 16px;
+    padding: 14px 12px;
     box-sizing: border-box;
     background: linear-gradient(155deg, rgba(32, 26, 20, 0.76), rgba(16, 14, 11, 0.82)) !important;
     border: none !important;
@@ -303,6 +304,15 @@ body:has(#event-display.event-panel.is-collapsed) {
 
 #event-display.event-panel:not(.collapsed) {
     transform: translateX(0) !important;
+}
+
+/* 小地图展开时，军情面板底边停在小地图上沿（高 217px），避免末条军情被遮挡；小地图收起时自动回到底部 */
+body:has(.world-minimap:not(.is-collapsed)) #event-display.event-panel {
+    bottom: 217px !important;
+    height: calc(100vh - var(--player-hud-bottom, 36px) - 217px) !important;
+    height: calc(100dvh - var(--player-hud-bottom, 36px) - 217px) !important;
+    max-height: calc(100vh - var(--player-hud-bottom, 36px) - 217px) !important;
+    max-height: calc(100dvh - var(--player-hud-bottom, 36px) - 217px) !important;
 }
 
 .event-panel-drawer-btn {
