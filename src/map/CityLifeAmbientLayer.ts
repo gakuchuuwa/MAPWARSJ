@@ -755,13 +755,19 @@ export class CityLifeAmbientLayer {
     }
 
     private getSeason(): number {
-        const s = (window as any).game?.timeSystem?.getSeason?.();
+        const s = (window as any).game?.timeSystem?.getDisplaySeason?.();
         return typeof s === 'number' && s >= 0 && s <= 3 ? s : 0;
+    }
+
+    /** 画面渐变的目标季（跳季渐变中＝新季，否则＝下一季） */
+    private getNextSeason(season: number): number {
+        const s = (window as any).game?.timeSystem?.getDisplayNextSeason?.();
+        return typeof s === 'number' && s >= 0 && s <= 3 ? s : (season + 1) % 4;
     }
 
     /** 每季 15 秒，季末最后 5 秒平滑进入下一季；smoothstep 让起手与收尾更柔。 */
     private getSeasonBlend(): number {
-        const remaining = (window as any).game?.timeSystem?.getTimeToNextSeason?.();
+        const remaining = (window as any).game?.timeSystem?.getDisplayTimeToNextSeason?.();
         if (typeof remaining !== 'number' || !Number.isFinite(remaining)) return 0;
         const t = Math.min(1, Math.max(0, (SEASON_TRANSITION_SEC - Math.max(0, remaining)) / SEASON_TRANSITION_SEC));
         return t * t * (3 - 2 * t);
@@ -2362,7 +2368,7 @@ export class CityLifeAmbientLayer {
         const visibleCityIds = new Set(visibleCities.map((c) => c.id));
         this.scanEndangeredCities(this.nowMs, visibleCities);
         const season = this.getSeason();
-        const nextSeason = (season + 1) % 4;
+        const nextSeason = this.getNextSeason(season);
         const seasonBlend = this.getSeasonBlend();
         const actionSeason = seasonBlend > 0 ? nextSeason : season;
         const inViewActorIds = new Set<string>();
@@ -2381,7 +2387,7 @@ export class CityLifeAmbientLayer {
             const forestProps = actors.length > 0 ? (this.forestByCity.get(city.id) ?? []) : [];
             const cityInWar = this.endangeredCities.has(city.id);
             const citySeason = city.lat < -5 ? (season + 2) % 4 : season;
-            const cityNextSeason = (citySeason + 1) % 4;
+            const cityNextSeason = (citySeason + nextSeason - season + 4) % 4;
             const cityActionSeason = seasonBlend > 0 ? cityNextSeason : citySeason;
 
             // 预热沿海/沿河据点自动生成的专属港口码头船坞与据点动态 Flipbook 序列帧
@@ -2722,7 +2728,7 @@ export class CityLifeAmbientLayer {
         const m = 64;
         const tSec = this.nowMs / 1000;
         const season = this.getSeason();
-        const nextSeason = (season + 1) % 4;
+        const nextSeason = this.getNextSeason(season);
         const seasonBlend = this.getSeasonBlend();
 
         // 树林与生产组合同步经过“战损 → 残骸渐隐 → 生产渐显”三个阶段；
@@ -2772,7 +2778,7 @@ export class CityLifeAmbientLayer {
                     this.drawStripSprite(fp.bushLib, fp.bushName, fp.variant, pt.x + 11 * zoomFactor, pt.y + 5 * zoomFactor, bushScale, peaceAlpha * 0.92);
                     const trees = [fp.springTree, fp.summerTree, fp.autumnTree, fp.winterTree];
                     const fpSeason = fp.pos.lat < -5 ? (season + 2) % 4 : season;
-                    const fpNextSeason = (fpSeason + 1) % 4;
+                    const fpNextSeason = (fpSeason + nextSeason - season + 4) % 4;
                     const curTree = trees[fpSeason];
                     const nextTree = trees[fpNextSeason];
                     const mainScale = treeBaseScale;
@@ -2807,7 +2813,7 @@ export class CityLifeAmbientLayer {
             const groupPt = this.toContainerPt(actor.homePos.lat, actor.homePos.lng);
             const plotBySeason = SEASONAL_PLOT_BY_KIND[actor.seasonalPlot];
             const actorSeason = actor.homePos.lat < -5 ? (season + 2) % 4 : season;
-            const actorNextSeason = (actorSeason + 1) % 4;
+            const actorNextSeason = (actorSeason + nextSeason - season + 4) % 4;
             // 农田 / 水田 / 草场都按选址时判出的块数铺 1~4 块（主人在南块）。
             // 🔴 2026-10-28 主人令：养猪那一块地皮也不许改，四块农田一律铺同一种田皮。
             const s = PLOT_CELL_OFFSETS[PLOT_LEADER_CELL];

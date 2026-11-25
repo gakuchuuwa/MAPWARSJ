@@ -12586,6 +12586,16 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -11
+        },
+        "/assets/MONGOL/bfe_touman.png": {
+            "scale": 0.96,
+            "offsetX": 0,
+            "offsetY": 23
+        },
+        "/assets/HUGUANG/xiou_qushuai.png": {
+            "scale": 0.94,
+            "offsetX": 0,
+            "offsetY": -23
         }
     },
     "folderGuides": {

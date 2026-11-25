@@ -147,6 +147,7 @@ export class HillshadeLayer extends L.GridLayer {
     /** 当前日历季节（0春 1夏 2秋 3冬）与向下一季过渡权重（0..1，季末最后 5 秒 smoothstep 插值） */
     private currentSeason: 0 | 1 | 2 | 3 = 1;
     private currentSeasonBlend: number = 0;
+    private currentSeasonNext: 0 | 1 | 2 | 3 = 2;
     private seasonTimer: number | null = null;
     private seasonRafId: number | null = null;
     /** 已发过预取请求的 z/x/y，避免每次 zoomend 重复占用连接 */
@@ -205,6 +206,7 @@ export class HillshadeLayer extends L.GridLayer {
         this.ensureWorkers();
         const initState = this.computeSeasonState();
         this.currentSeason = initState.season;
+        this.currentSeasonNext = initState.next;
         this.currentSeasonBlend = initState.blend;
         this.startSeasonBlendWatch();
 
@@ -316,6 +318,7 @@ export class HillshadeLayer extends L.GridLayer {
         const frameStart = performance.now();
         const st = this.computeSeasonState();
         this.currentSeason = st.season;
+        this.currentSeasonNext = st.next;
         this.currentSeasonBlend = st.blend;
 
         while (this.commitQueue.length > 0) {
@@ -604,17 +607,19 @@ export class HillshadeLayer extends L.GridLayer {
      * 计算当前游戏季节（0春 1夏 2秋 3冬）与向下一季的过渡混合系数（0..1），
      * 与 VegetationLayer / CityLifeAmbientLayer 的 SEASON_BLEND_SECONDS = 5.0 100% 同步。
      */
-    private computeSeasonState(): { season: 0 | 1 | 2 | 3; blend: number } {
+    private computeSeasonState(): { season: 0 | 1 | 2 | 3; next: 0 | 1 | 2 | 3; blend: number } {
         const ts = (window as any).game?.timeSystem;
-        const rawSeason = ts?.getSeason?.();
+        const rawSeason = ts?.getDisplaySeason?.();
         const season = (typeof rawSeason === 'number' ? (rawSeason & 3) : 1) as 0 | 1 | 2 | 3;
-        const remain = ts?.getTimeToNextSeason?.();
+        const rawNext = ts?.getDisplayNextSeason?.();
+        const next = (typeof rawNext === 'number' ? (rawNext & 3) : ((season + 1) & 3)) as 0 | 1 | 2 | 3;
+        const remain = ts?.getDisplayTimeToNextSeason?.();
         const BLEND_SEC = 5.0;
         if (typeof remain !== 'number' || remain >= BLEND_SEC) {
-            return { season, blend: 0 };
+            return { season, next, blend: 0 };
         }
         const t = Math.min(1, Math.max(0, (BLEND_SEC - Math.max(0, remain)) / BLEND_SEC));
-        return { season, blend: t * t * (3 - 2 * t) };
+        return { season, next, blend: t * t * (3 - 2 * t) };
     }
 
     private pickSeasonBmp(
@@ -642,7 +647,7 @@ export class HillshadeLayer extends L.GridLayer {
     ): void {
         ctx.clearRect(0, 0, width, height);
         const curSeason = this.currentSeason;
-        const nextSeason = ((curSeason + 1) & 3) as 0 | 1 | 2 | 3;
+        const nextSeason = this.currentSeasonNext;
         const curBmp = this.pickSeasonBmp(curSeason, springBmp, summerBmp, autumnBmp, winterBmp);
         const nextBmp = this.pickSeasonBmp(nextSeason, springBmp, summerBmp, autumnBmp, winterBmp);
         const blend = curBmp === nextBmp ? 0 : this.currentSeasonBlend;
@@ -701,13 +706,15 @@ export class HillshadeLayer extends L.GridLayer {
             if (this.seasonPaintDeferred && this._map?.getContainer()?.style?.visibility !== 'hidden') {
                 const st = this.computeSeasonState();
                 this.currentSeason = st.season;
+                this.currentSeasonNext = st.next;
                 this.currentSeasonBlend = st.blend;
                 this.repaintVisibleSeasonTiles();
                 return st.blend;
             }
             const st = this.computeSeasonState();
-            if (st.season !== this.currentSeason || Math.abs(st.blend - this.currentSeasonBlend) > 0.002) {
+            if (st.season !== this.currentSeason || st.next !== this.currentSeasonNext || Math.abs(st.blend - this.currentSeasonBlend) > 0.002) {
                 this.currentSeason = st.season;
+                this.currentSeasonNext = st.next;
                 this.currentSeasonBlend = st.blend;
                 this.repaintVisibleSeasonTiles();
             }
@@ -1072,6 +1079,7 @@ export class HillshadeLayer extends L.GridLayer {
     onAdd(map: L.Map): this {
         const st = this.computeSeasonState();
         this.currentSeason = st.season;
+        this.currentSeasonNext = st.next;
         this.currentSeasonBlend = st.blend;
         this.startSeasonBlendWatch();
         return super.onAdd(map);

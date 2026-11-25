@@ -530,21 +530,26 @@ function currentGameYear(): number {
     return typeof y === 'number' && Number.isFinite(y) ? y : 0;
 }
 
-function currentGameSeason(): number {
-    const season = (window as any).game?.timeSystem?.getSeason?.();
+function displaySeason(): number {
+    const season = (window as any).game?.timeSystem?.getDisplaySeason?.();
     return typeof season === 'number' && season >= 0 && season <= 3 ? season : 0;
+}
+
+/** 换季键＝画面当季×4＋渐变目标季：跳季渐变开始／结束时都会变，触发按新的「当季→目标季」重采样树种 */
+function currentGameSeason(): number {
+    return displaySeason() * 4 + nextTreeSeason(displaySeason() as TreeSeason);
 }
 
 /** 🔴 [2026-09-11 主人定「4 季节，每个季节一张图」] 树种与游戏四季 **1:1**：春0 夏1 秋2 冬3。
  *  改前是"春夏共用一态"的三态映射 → 樱花/桃花整个夏天都开着（日本更是全年樱花）。 */
 function currentTreeSeason(): TreeSeason {
-    const s = currentGameSeason();
-    return (s >= 0 && s <= 3 ? s : 0) as TreeSeason;
+    return displaySeason() as TreeSeason;
 }
 
-/** 下一季：四季轮转（春→夏→秋→冬→春） */
+/** 渐变目标季：平时＝下一季（春→夏→秋→冬→春），跳季渐变中＝新季 */
 function nextTreeSeason(s: TreeSeason): TreeSeason {
-    return (((s + 1) % 4) as TreeSeason);
+    const n = (window as any).game?.timeSystem?.getDisplayNextSeason?.();
+    return (typeof n === 'number' && n >= 0 && n <= 3 ? n : (s + 1) % 4) as TreeSeason;
 }
 
 /** 0 = 不混合；>0 = 下一季占的全局基准权重 */
@@ -565,7 +570,7 @@ const SEASON_BLEND_SECONDS = 5.0;
  * @param offsetSec 该树自己的错峰延迟（0~0.6 秒）：整片林依次换装，不是齐刷一变。
  */
 function seasonBlend(offsetSec = 0): number {
-    const remain = (window as any).game?.timeSystem?.getTimeToNextSeason?.();
+    const remain = (window as any).game?.timeSystem?.getDisplayTimeToNextSeason?.();
     if (typeof remain !== 'number') return 0;
     const span = Math.max(0.25, SEASON_BLEND_SECONDS - offsetSec);
     const elapsed = SEASON_BLEND_SECONDS - Math.max(0, remain) - offsetSec;   // 已进入窗口多少秒

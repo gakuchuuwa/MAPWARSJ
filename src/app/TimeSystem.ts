@@ -31,6 +31,10 @@ export class TimeSystem {
     }
 
     public setSeason(season: Season): void {
+        if (season !== this.season) {
+            this.jumpFadeFrom = this.season;
+            this.jumpFadeStartMs = performance.now();
+        }
         this.season = season;
         this.notifySeasonChange();
     }
@@ -185,5 +189,39 @@ export class TimeSystem {
     /** 距离下一季还剩多少游戏秒 */
     public getTimeToNextSeason(): number {
         return Math.max(0, GameTime.SEASON_DURATION - this.accumulatedTime);
+    }
+
+    /**
+     * 跳季渐变（2026-11-26 主人「现在是瞬间变，改为渐变就行」）：setSeason 直接跳季（编年史战后换季等）时，
+     * 地形／城郊／植被三层在 JUMP_FADE_SEC 真实秒内从旧季淡到新季。只给画面用：游戏逻辑照读 getSeason()，立即是新季。
+     * 三层原本按「当季→下一季＋季末倒计时」渐变，这里在跳季期间把三者换成「旧季→新季＋跳季倒计时」，三层公式不用改。
+     */
+    private static readonly JUMP_FADE_SEC = 5;
+    private jumpFadeFrom: Season | null = null;
+    private jumpFadeStartMs = 0;
+
+    private jumpFadeRemainSec(): number | null {
+        if (this.jumpFadeFrom === null) return null;
+        const remain = TimeSystem.JUMP_FADE_SEC - (performance.now() - this.jumpFadeStartMs) / 1000;
+        if (remain <= 0) {
+            this.jumpFadeFrom = null;
+            return null;
+        }
+        return remain;
+    }
+
+    /** 画面上的当季（跳季渐变中＝旧季） */
+    public getDisplaySeason(): Season {
+        return this.jumpFadeRemainSec() !== null ? this.jumpFadeFrom! : this.season;
+    }
+
+    /** 画面上渐变的目标季（跳季渐变中＝新季，否则＝下一季） */
+    public getDisplayNextSeason(): Season {
+        return this.jumpFadeRemainSec() !== null ? this.season : ((this.season + 1) % 4) as Season;
+    }
+
+    /** 画面渐变倒计时（跳季渐变中＝跳季剩余秒，否则＝离下一季剩余秒） */
+    public getDisplayTimeToNextSeason(): number {
+        return this.jumpFadeRemainSec() ?? this.getTimeToNextSeason();
     }
 }
