@@ -10731,7 +10731,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "近西班牙诸部刚刚议和，新任执政官卢库卢斯却急于在伊比利亚建功。卢库卢斯携保民官西庇阿·埃米利安努斯自科尔多瓦北上，经托莱多渡河。罗马军团擅自攻入瓦凯伊部领地，引发强烈反弹。公元前一五一年秋，考卡屠降激起全境死战，罗马军合围因泰尔卡蒂亚。"
         ],
         "tactical": [
-            "因泰尔卡蒂亚城下，一名身披亮甲的瓦凯伊勇士连日出阵挑衅。军事保民官西庇阿·埃米利安努斯单骑迎战，阵前刺杀对手振奋全军。攻城槌很快轰塌一段城垣，西庇阿·埃米利安努斯冒矢先登缺口。城内瓦凯伊守众拼死反扑，断壁间正爆发殊死肉搏。"
+            "围城对峙之际，一名身披亮甲的瓦凯伊勇士连日出阵挑衅。军事保民官西庇阿·埃米利安努斯单骑迎战，阵前刺杀对手振奋全军。攻城槌很快轰塌一段城垣，西庇阿·埃米利安努斯冒矢先登缺口。城内瓦凯伊守众拼死反扑，断壁间正爆发殊死肉搏。"
         ],
         "source": "阿庇安《罗马史·伊比利亚战争》；波利比乌斯《通史》第三十五卷",
         "chapter": {
@@ -14532,44 +14532,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 12.43,
                     "leg": {
                         "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_corinth",
-                                "name": "科林斯",
-                                "lat": 37.906,
-                                "lng": 22.88
-                            },
-                            {
-                                "id": "city_patras",
-                                "name": "帕特雷",
-                                "lat": 38.25,
-                                "lng": 21.73
-                            },
-                            {
-                                "id": "city_zakynthos",
-                                "name": "扎金索斯",
-                                "lat": 37.78,
-                                "lng": 20.9
-                            },
-                            {
-                                "id": "city_messina",
-                                "name": "梅西纳",
-                                "lat": 38.19,
-                                "lng": 15.55
-                            },
-                            {
-                                "id": "city_syracuse",
-                                "name": "锡拉库萨",
-                                "lat": 37.07,
-                                "lng": 15.28
-                            },
-                            {
-                                "id": "city_lilybaeum",
-                                "name": "利利拜乌姆",
-                                "lat": 37.8,
-                                "lng": 12.43
-                            }
-                        ]
+                        "hops": []
                     }
                 },
                 {
@@ -15282,17 +15245,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": []
                     }
-                },
-                {
-                    "name": "阿勒颇",
-                    "lat": 36.2,
-                    "lng": 37.16,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
                 }
             ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
             "chronicleFrom": "city_adana",
             "targetLat": 36.389,
             "targetLng": 36.689,
@@ -16903,26 +16861,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "defender",
             "targetName": "条顿堡森林卡尔克里泽隘道",
-            "routeVia": [
-                {
-                    "name": "埃雷斯堡",
-                    "lat": 51.46,
-                    "lng": 8.85,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "代特莫尔德",
-                    "lat": 51.93,
-                    "lng": 8.88,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -17266,17 +17204,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "gengshi",
                 "after": "gengshi"
             },
-            "routeVia": [
-                {
-                    "name": "广成关",
-                    "lat": 34.139089,
-                    "lng": 112.887268,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
