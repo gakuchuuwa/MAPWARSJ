@@ -8216,8 +8216,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "baiyang_mengtian",
         "strategic": [
-            "岭南受挫促使秦廷开凿灵渠以通粮道，北疆匈奴却趁机南牧河套。始皇帝决意一劳永逸消除北患，命大将蒙恬统领北军出塞反击。秦军自关中整装北发，沿黄河谷地北进，直指水草丰美的河南地。一场重塑中原北疆边界的大规模反击，正在塞外展开。",
-            "蒙恬率秦军穿过河南地广袤草原与沙丘，连克河套沃野并渡过黄河。公元前二一五年春，秦军渡河进抵阴山南麓，与头曼单于对阵。秦军车骑并进、强弩如林，决意将游牧骑兵逐出肥美河套。塞外风沙漫天，中原帝国与草原强敌迎来正面交锋。"
+            "岭南受挫后，匈奴趁机南牧河套。秦始皇命蒙恬自肤施整军出塞，沿上郡北进直取河南地。公元前二一五年春，秦军连克河套沃野，渡河进抵阴山南麓，与头曼单于对阵，决意将游牧骑兵逐出肥美河套。"
         ],
         "tactical": [
             "阴山南麓水草丰美，是匈奴南下河套的必经之地。头曼单于仗骑兵机动，绕袭秦军侧翼与粮道。蒙恬以车骑协同结阵，强弩远程压制草原弓骑，精锐骑兵紧随其后反冲。秦军沿河套与阴山一线步步北压、筑城设塞，河套平原的归属就在眼前一战。"
@@ -8244,44 +8243,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "河套河南地至阴山高阙",
             "routeVia": [
                 {
-                    "name": "朔方",
-                    "lat": 40.75,
-                    "lng": 108.65,
+                    "name": "九原",
+                    "lat": 40.591029,
+                    "lng": 110.044556,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_xingqingfu2",
-                                "name": "兴庆府",
-                                "lat": 38.537412,
-                                "lng": 106.295471
-                            },
-                            {
-                                "id": "city_keyimen",
-                                "name": "克夷门",
-                                "lat": 39.289647,
-                                "lng": 106.776123
-                            },
-                            {
-                                "id": "city_linrong",
-                                "name": "临戎",
-                                "lat": 40.3,
-                                "lng": 107
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_toumancheng",
-                        "name": "头曼城",
-                        "lat": 41.302589,
-                        "lng": 108.50647
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_fushi",
             "targetLat": 41.195,
@@ -8292,18 +8265,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_touman",
             "enemyTroops": 30000,
             "introLines": []
-        },
-        "strategicAnchors": [
-            {
-                "kind": "depart",
-                "name": "肤施",
-                "lat": 36.59,
-                "lng": 109.48
-            },
-            {
-                "kind": "even"
-            }
-        ]
+        }
     },
     {
         "id": "evt_0359",
@@ -8350,29 +8312,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "xiou",
                 "after": "qin"
             },
-            "routeVia": [
-                {
-                    "name": "苍梧",
-                    "lat": 23.47,
-                    "lng": 111.31,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_yongan",
-                                "name": "永安",
-                                "lat": 24.066563,
-                                "lng": 110.626831
-                            }
-                        ]
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_changsha",
+            "chronicleFrom": "city_longchuan",
             "targetLat": 23.12,
             "targetLng": 113.26,
             "myTroops": 30000,

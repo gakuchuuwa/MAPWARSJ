@@ -187,7 +187,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // ── 第 17 棒 · 北击匈奴、南平百越 ──
     B('evt_0352', '17', 'bfe3_14', 'defender', 'xiou', 'attacker', { enemyGeneralId: 'bfe3_16', from: 'city_ying', route: [p('长沙', 28.19, 112.97), p('古严关', 25.68, 110.62)], troops: 20000 }),
     B('evt_0357', '17', 'baiyang_mengtian', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'bfe_touman', from: 'city_fushi', route: [p('九原', 40.591029, 110.044556)], troops: 30000 }), // 2026-11-26：上郡北上河南地／九原趋高阙，禁兴庆府—克夷门宁夏绕路；1屏开拔
-    B('evt_0359', '17', 'nanyue_zhaotuo', 'attacker', 'xiou', 'attacker', { enemyGeneralId: 'xiou_qushuai', from: 'city_changsha', city: at('city_panyu', 'xiou', 'qin'), route: [p('苍梧', 23.47, 111.31)], troops: 30000 }),
+    B('evt_0359', '17', 'nanyue_zhaotuo', 'attacker', 'xiou', 'attacker', { enemyGeneralId: 'xiou_qushuai', from: 'city_longchuan', city: at('city_panyu', 'xiou', 'qin'), route: [], troops: 30000 }), // 2026-11-26：赵佗东路自龙川令治出发攻番禺；禁长沙—灵渠—苍梧西路（五军西线非赵佗专路）
     B('evt_0365', '17', 'zhangchu_chensheng', 'attacker', 'qin', 'attacker', { enemyGeneralId: 'qin_chenjun_shoucheng', from: 'city_xucheng', city: at('city_huaiyang', 'qin', 'zhangchu'), route: [p('谯县', 33.88, 115.77)], troops: 30000 }),
     // ── 第 18 棒 · 楚汉 ──
     B('evt_0366', '18', 'zhangchu_zhouwen', 'attacker', 'qin', 'defender', { enemyGeneralId: 'wazhai_zhanghan', from: 'city_huaiyang', route: [p('函谷关', 34.615131, 110.915222)], troops: 30000 }),

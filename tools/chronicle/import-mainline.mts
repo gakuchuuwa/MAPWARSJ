@@ -452,13 +452,14 @@ for (const s of orderedScript) {
             ...(seaApproach ? { seaApproach: { ...seaApproach, landing: true } } : {}),
         };
     }
-    // 🔴 [2026-11-22 主人「长行军每一屏走到某个据点再播」] 战略播报逐屏挂点（全库字段 `战略锚点`）
-    //    写法：分号分隔、与战略播报一屏一项，可写 `开拔`（出发据点）、`战场`（本场战场，末项）、
-    //    `等距`（按折线里程均分，运行时补坐标）或史载途经据点名；未填＝按时间连念（现行口径）
+    // 🔴 [2026-11-26 挂屏单一口径] 战略播报逐屏挂点（全库字段 `战略锚点`）
+    //    见 docs/02-design/systems/战略播报据点挂屏-单一口径-2026-11-26.md
+    //    新写只许：`开拔` ＋ 真实途经据点名（第2屏起须距出发>700km 且距战场>500km）；禁止 `战场`、禁止 `等距`
+    //    未填＝单屏，按时间连念；含「战场」的旧脏数据整段视作不挂点
     const anchorRaw = typeof e['战略锚点'] === 'string' ? e['战略锚点'].trim() : '';
     if (anchorRaw) {
         const tokens = anchorRaw.split(/[;；]/).map((t) => t.trim()).filter(Boolean);
-        // 🔴 [2026-11-24 CC裁定] 含「战场」占位一律视作不挂点（不生成 strategicAnchors，输出清单供审）
+        // 🔴 含「战场」＝旧口径脏数据，一律不挂点（不生成 strategicAnchors）
         if (tokens.includes('战场')) {
             fieldAnchorIgnored.push(`${s.eventId} ${ev.title}（原锚点：${anchorRaw}）`);
         } else {

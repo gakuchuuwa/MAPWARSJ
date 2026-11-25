@@ -1,7 +1,7 @@
 # AGENTS.md（精简版 · 2026-11-22 整理）
 
 > 🔴 **以最新标准为准；新旧冲突，删旧留新**。本文件每次会话整份注入，**只写现行规则**；实现位置、数值、验收脚本见 `docs/AGENTS/AGENTS-技术细则-2026-11-13.md`。备份：`docs/AGENTS-备份-20261113.md`。
-> **单一口径页**：编年史＝`docs/02-design/systems/编年史自动推进-设计方案-2026-11-12.md`＋`docs/02-design/systems/剧本工序-单一口径.md`＋`docs/02-design/systems/路的规则.md`｜据点·势力·旗号·武将·精锐＝`docs/AGENTS/一据点一整套-单一口径.md`、`docs/AGENTS/faction-naming.md`、`docs/AGENTS/中国旗号单字国号-2026-10-26.md`、`docs/AGENTS/精锐五级制-2026-11-01.md`｜兵模比例＝`docs/AGENTS/unit-sprite-scale.md`｜建筑风格＝`docs/AGENTS/建筑风格判定与代理规则.md`｜玩家＝`docs/AGENTS/player-hero.md`｜港口与海路＝`docs/02-design/港口与海路的规则.md`｜树林地表＝`docs/02-design/树林与地表-DE口径-2026-10-21.md`｜知名战播报＝`docs/AGENTS/首战历史背景播报-单一口径.md`。
+> **单一口径页**：编年史＝`docs/02-design/systems/编年史自动推进-设计方案-2026-11-12.md`＋`docs/02-design/systems/剧本工序-单一口径.md`＋`docs/02-design/systems/路的规则.md`＋`docs/02-design/systems/战略播报据点挂屏-单一口径-2026-11-26.md`｜据点·势力·旗号·武将·精锐＝`docs/AGENTS/一据点一整套-单一口径.md`、`docs/AGENTS/faction-naming.md`、`docs/AGENTS/中国旗号单字国号-2026-10-26.md`、`docs/AGENTS/精锐五级制-2026-11-01.md`｜兵模比例＝`docs/AGENTS/unit-sprite-scale.md`｜建筑风格＝`docs/AGENTS/建筑风格判定与代理规则.md`｜玩家＝`docs/AGENTS/player-hero.md`｜港口与海路＝`docs/02-design/港口与海路的规则.md`｜树林地表＝`docs/02-design/树林与地表-DE口径-2026-10-21.md`｜知名战播报＝`docs/AGENTS/首战历史背景播报-单一口径.md`。
 
 ---
 
