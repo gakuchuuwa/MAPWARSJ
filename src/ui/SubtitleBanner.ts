@@ -43,15 +43,15 @@ export class SubtitleBanner {
                     /* 🔴 用 left:0; right:0; margin-inline:auto 居中，避开 left:50% 导致收缩宽度被锁在 50vw（960px）的问题 */
                     width: fit-content;
                     max-width: 92vw;
-                    padding: 11px clamp(36px, 4.5vw, 64px);
-                    /* 左右渐隐的宽屏史诗长卷底，消除四边硬框与厚重阴影对沙盘的割裂感 */
+                    padding: 13px clamp(48px, 5vw, 80px);
+                    /* 左右柔和渐隐的宽屏史诗长卷底，消除四边硬框与黑胶带割裂感 */
                     background: linear-gradient(
                         90deg,
-                        rgba(16, 12, 9, 0) 0%,
-                        rgba(18, 14, 10, 0.86) 5%,
-                        rgba(12, 9, 7, 0.92) 50%,
-                        rgba(18, 14, 10, 0.86) 95%,
-                        rgba(16, 12, 9, 0) 100%
+                        rgba(14, 11, 8, 0) 0%,
+                        rgba(16, 12, 9, 0.78) 10%,
+                        rgba(12, 9, 7, 0.88) 50%,
+                        rgba(16, 12, 9, 0.78) 90%,
+                        rgba(14, 11, 8, 0) 100%
                     );
                     border: none;
                     border-radius: 0;
@@ -77,34 +77,35 @@ export class SubtitleBanner {
                     content: '';
                     position: absolute;
                     top: 0;
-                    left: 4%;
-                    right: 4%;
+                    left: 10%;
+                    right: 10%;
                     height: 1px;
-                    background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.35) 14%, rgba(255, 235, 170, 0.92) 50%, rgba(212, 175, 55, 0.35) 86%, transparent 100%);
+                    background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.32) 18%, rgba(255, 235, 170, 0.88) 50%, rgba(212, 175, 55, 0.32) 82%, transparent 100%);
                     pointer-events: none;
                 }
                 #${BANNER_ID}::after {
                     content: '';
                     position: absolute;
                     bottom: 0;
-                    left: 8%;
-                    right: 8%;
+                    left: 14%;
+                    right: 14%;
                     height: 1px;
-                    background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.22) 16%, rgba(212, 175, 55, 0.62) 50%, rgba(212, 175, 55, 0.22) 84%, transparent 100%);
+                    background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.2) 20%, rgba(212, 175, 55, 0.56) 50%, rgba(212, 175, 55, 0.2) 80%, transparent 100%);
                     pointer-events: none;
                 }
                 /* 战役背景播报流式呈现：宽屏电影对称双行字幕带，144 字内稳控两行，避开左下/右下角 HUD
-                   🔴 [2026-11-18 主人定「一幕、两行、放 144 个字」] 盒宽 1400 → 1500（1080p/1600 屏每行 74 字、两行 148），
-                   字号随屏宽微缩（1440 屏 16.3px、1366 屏 15.4px、1280 屏 15px），1280~2560 全档 144 字都排两行。 */
+                   🔴 [2026-11-18 主人定「一幕、两行、放 144 个字」] 1280~2560 全档 144 字均稳排两行，
+                   🔴 [2026-11-25 主人定优化] 对称居中无缩进、收窄留呼吸感、加大行距与两端羽化。 */
                 #${BANNER_ID}.multiline {
-                    max-width: min(1500px, calc(100vw - 48px));
+                    max-width: min(1360px, calc(100vw - 96px));
                     white-space: normal;
-                    letter-spacing: 0.45px;
-                    line-height: 1.65;
-                    font-size: clamp(15px, 1.13vw, 18px);
+                    letter-spacing: 0.5px;
+                    line-height: 1.75;
+                    font-size: clamp(15px, 1.1vw, 17.5px);
                     font-weight: 600;
-                    padding: 11px clamp(36px, 4vw, 60px) 10px;
+                    padding: 14px clamp(52px, 5.5vw, 88px) 13px;
                     text-align: center;
+                    text-indent: 0;
                     text-wrap: balance;
                 }
                 #${BANNER_ID} .sub-content {

@@ -1165,14 +1165,14 @@ export class GameApp {
         const candidateEdges = landEdges.length > 0 ? landEdges : (edges?.filter((e) => e.coordinates && e.coordinates.length > 1) ?? []);
 
         if (fixedStartCity) {
-            // 🔴 [2026-11-25 主人令「把玩家的开局出现地改为君士坦丁堡附近」] 出生在君士坦丁堡城东安卡拉官道节点上
-            //    （偏移即 `PLAYER_START_OFFSET`＝君士坦丁堡-安卡拉官道首节点，城东约 18 公里）。
+            // 🔴 [2026-11-25 主人令「开局，你把玩家放到君士坦丁堡，不要总是找不到路」] 直接落在君士坦丁堡据点本身
+            //    （`PLAYER_START_OFFSET` 为 0,0，避免海峡东岸偏移触发 `straightCrossesSea` 导致入路失败）。
             //    出生点与开局镜头同源：后文 `setView` 用的就是这个 `spawnPos`。
             spawnPos = {
                 lat: startCity.latitude + PLAYER_START_OFFSET.lat,
                 lng: startCity.longitude + PLAYER_START_OFFSET.lng,
             };
-            gameLog('expedition', `[编年史] 开局出生于【${startCity.name}】城东官道，东出安纳托利亚奔赴首战`);
+            gameLog('expedition', `[编年史] 开局出生于【${startCity.name}】，东出安纳托利亚奔赴首战`);
         } else if (farSpawn) {
             spawnPos = { lat: farSpawn.latitude + PLAYER_CITY_ARRIVE_DIST + 0.02, lng: farSpawn.longitude };
         } else if (candidateEdges.length > 0) {
