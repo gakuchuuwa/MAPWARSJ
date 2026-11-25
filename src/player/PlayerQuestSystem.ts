@@ -42,6 +42,7 @@ import { isBattlefieldFought } from '../events/battlefieldState';
 import { getScriptEventStart, isScriptPeriod } from '../events/scriptPeriod';
 import { journeyBriefingDuration, journeyBriefingParagraphs, briefingAnchors } from './JourneyBriefing';
 import { CITY_DISPLAY_NAMES } from '../data/cityDisplayNames';
+import { CITY_NAME_BY_ERA } from '../data/cityNameByEra';
 // 🔴 [2026-09-25 主人「一段一条播报」×3] 段的划分（段表）进游戏侧：军团走到一段起点就念那一段的旁白
 import { SCRIPT_ROAD_SEGMENTS } from '../battlefield-editor/scriptSegments';
 import {
@@ -4667,8 +4668,10 @@ export class PlayerQuestSystem {
         const cities = this.deps.cityManager.getCities();
         // 🔴 [2026-09-28 主人令「一路一句」复查 · 真机实测]「挂点名要两种写法都认」；
         //    🔴 [2026-09-30 主人定「战略地图上只显示一种名字（最知名的那个），不按年代显示名字」]
-        //    地图上现在是一处一名（`cityDisplayNames.ts`），而播报/段表里可能还写着库里原名
+        //    地图默认一处一名（`cityDisplayNames.ts`），而播报/段表里可能还写着库里原名
         //    → 显示名与库名**两种都登记**（如 萨迪斯 ⇄ 斯法尔德、亚历山大城 ⇄ 亚历山大）。
+        //    [2026-11-25] 历史/剧本模式另按年代切名（`cityNameByEra.ts`），**当年旧名也登记**，
+        //    免得段表写「酒泉」「拜占庭」时找不到挂点。
         const byName = new Map<string, (typeof cities)[number]>();
         for (const c of cities) byName.set(c.name, c);
         for (const row of CITY_DISPLAY_NAMES) {
@@ -4676,6 +4679,11 @@ export class PlayerQuestSystem {
             if (!c) continue;
             byName.set(row.dbName, c);
             byName.set(row.displayName, c);
+        }
+        for (const [cityId, segs] of Object.entries(CITY_NAME_BY_ERA)) {
+            const c = cities.find((x) => x.id === cityId);
+            if (!c) continue;
+            for (const [, name] of segs) if (!byName.has(name)) byName.set(name, c);
         }
         const findByName = (raw: string): { latitude: number; longitude: number; name: string } | undefined => {
             const s = String(raw);

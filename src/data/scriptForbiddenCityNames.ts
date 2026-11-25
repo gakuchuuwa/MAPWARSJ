@@ -13,6 +13,7 @@
  * 🔴 只列**考证点过名**的；不确定的不进表（宁缺勿滥，别自己发明）。
  */
 import { CITIES_V2 } from './cities_v2';
+import { CITY_NAME_BY_ERA, cityNameInYear } from './cityNameByEra';
 import { cityExistsInYear } from '../events/cityInYear';
 
 /** 同名豁免：文案里出现的这些名字**不是那座城**（是人名／河名／战役名），闸门会误报，一律放行 */
@@ -62,6 +63,21 @@ export function cityNameHiddenInYear(cityId: string, year: number): boolean {
     return !cityExistsInYear(cityId, year);
 }
 
+const CITY_BY_ID = new Map<string, { id: string; name: string }>(
+    CITIES_V2.map((c) => [c.id, { id: c.id, name: c.name }]),
+);
+
+/**
+ * 该据点在指定年份**应当显示的名字**：命中分年代改名白名单就用当年段名，否则用库名。
+ * 供闸门与文案自查共用，保证「地图显示什么名」与「播报该念什么名」同一口径。
+ */
+export function cityDisplayNameInYear(cityId: string, year: number): string | null {
+    const city = CITY_BY_ID.get(cityId);
+    const eraName = cityNameInYear(cityId, year);
+    if (eraName) return eraName;
+    return city ? city.name : null;
+}
+
 /**
  * 扫一段文案，返回命中的**禁念名**（去重）。
  * @param year 这一场的年份（负数表公元前）
@@ -86,13 +102,49 @@ export function forbiddenCityNamesIn(text: string, year: number, roadStations?: 
     const exempt = new Set(SCRIPT_SPOKEN_NAME_EXEMPTIONS.map((e) => e.name));
     const stations = roadStations ? new Set(roadStations.map((s) => s.replace(/^⚔/, ''))) : null;
     for (const c of CITIES_V2 as Array<{ id: string; name: string }>) {
+        const yearName = cityDisplayNameInYear(c.id, year) ?? c.name;
         if (seen.has(c.name) || exempt.has(c.name)) continue;
-        if (stations && !stations.has(c.name)) continue;
+        // 段表里的站名可能是**当年旧名**（如酒泉、拜占庭），也可能是库名，两种都认
+        if (stations && !stations.has(yearName) && !stations.has(c.name)) continue;
         if (!stations) continue;
-        if (!text.includes(c.name)) continue;
+        if (!text.includes(yearName)) continue;
         if (!cityNameHiddenInYear(c.id, year)) continue;
         seen.add(c.name);
-        hit.push({ name: c.name, cityId: c.id, instead: '那年的河、山、隘口或部族名', why: `库里年代闸：这座城在 ${year < 0 ? '前' + -year : year} 年还不存在，图上不画、播报也不念` });
+        hit.push({ name: yearName, cityId: c.id, instead: '那年的河、山、隘口或部族名', why: `库里年代闸：这座城在 ${year < 0 ? '前' + -year : year} 年还不存在，图上不画、播报也不念` });
+    }
+    // ③ 分年代改名白名单：文案用了「还没启用」的名字（例：前 121 年写「嘉峪关」、唐写「西安」、622 年前写「麦地那」）。
+    //    与 ① 的手抄表互补：① 管库名恒定的考证点，③ 管白名单里按年代切换的城。
+    for (const [cityId, segs] of Object.entries(CITY_NAME_BY_ERA)) {
+        const city = CITY_BY_ID.get(cityId);
+        if (!city) continue;
+        const proper = cityDisplayNameInYear(cityId, year);
+        if (!proper) continue;
+        for (let i = 0; i < segs.length; i++) {
+            const [from, name] = segs[i];
+            const to = i + 1 < segs.length ? segs[i + 1][0] : null;
+            if (name === proper || exempt.has(name) || seen.has(name) || !text.includes(name)) continue;
+            seen.add(name);
+            if (from > year) {
+                hit.push({
+                    name, cityId, fromYear: from, instead: proper,
+                    why: `分年代改名：这个名字要到 ${from < 0 ? '前' + -from : from} 年才启用；这一年此地叫「${proper}」`,
+                });
+            } else if (to !== null) {
+                hit.push({
+                    name, cityId, untilYear: to - 1, instead: proper,
+                    why: `分年代改名：这个旧称只用到 ${to < 0 ? '前' + -to : to} 年；这一年此地已叫「${proper}」`,
+                });
+            }
+        }
+        if (city.name !== proper && !segs.some(([, n]) => n === city.name) && !exempt.has(city.name) && !seen.has(city.name) && text.includes(city.name)) {
+            seen.add(city.name);
+            hit.push({
+                name: city.name,
+                cityId,
+                instead: proper,
+                why: `分年代改名：库里名是后世的叫法；这一年此地叫「${proper}」`,
+            });
+        }
     }
     return hit;
 }

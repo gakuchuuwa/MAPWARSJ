@@ -35,6 +35,7 @@ import { roadRegistry } from '../roads/RoadRegistry';
 // 🔴 [2026-09-25 主人令「设计到的据点都要显示」] 段表里的途经点也是**点名用到**的据点（如 1-2 段的索非亚）
 import { SCRIPT_SEGMENTS } from '../battlefield-editor/scriptSegments';
 import { CITY_DISPLAY_NAMES } from '../data/cityDisplayNames';
+import { CITY_NAME_BY_ERA } from '../data/cityNameByEra';
 
 /** 年份 → 时代（四时代：古典 起始~400 / 封建 400~1050 / 城堡 1050~1500 / 帝国 1500~1900） */
 function eraOfYear(year: number): GeneralEra {
@@ -142,11 +143,18 @@ export class ScriptCityVisibility {
         { 
             const byName = new Map(cities.map((c) => [c.name, c.id]));
             // 🔴 [2026-09-25 主人令「据点的名字，文案要和图上的统一」→ 2026-09-30 改口径：一处一名]
-            //    地图上现在只显示**一个名字**（最知名的那个，`cityDisplayNames.ts`），
-            //    而段表里可能还写着库里原名 → **两个名字都认**，改名前后都能落到同一座据点。
+            //    地图上默认只显示**一个名字**（最知名的那个，`cityDisplayNames.ts`）；
+            //    [2026-11-25] 历史/剧本模式另按年代切名（`cityNameByEra.ts` 白名单），
+            //    段表里可能写库名、固定显示名或**当年旧名** → 三种都认，改名前后都能落到同一座据点。
             for (const row of CITY_DISPLAY_NAMES) {
                 byName.set(row.dbName, row.cityId);
                 byName.set(row.displayName, row.cityId);
+            }
+            // 分年代改名白名单：每个段名都登记（酒泉、拜占庭、燕京…），段表写当年名也能落到同一据点
+            for (const [cityId, segs] of Object.entries(CITY_NAME_BY_ERA)) {
+                for (const [, name] of segs) {
+                    if (!byName.has(name)) byName.set(name, cityId);
+                }
             }
             const norm = (s: string) => String(s).replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '').replace(/战争点\s*\d*/g, '').replace(/战场|一带|过冬/g, '').trim();
             for (const seg of SCRIPT_SEGMENTS) {

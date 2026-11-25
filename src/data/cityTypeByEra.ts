@@ -197,7 +197,7 @@ export const CITY_TYPE_BY_ERA: Record<string, Array<[fromYear: number, type: Cit
     city_anulade: [[-543, 'stockade'], [-430, 'small_city'], [100, 'medium_city'], [1017, 'stockade']], // 阿努拉德（2026-11-25 全时段五阶段定稿）
     city_tunwuli: [[1557, 'stockade'], [1685, 'small_city'], [1850, 'medium_city']], // 吞武里（后接曼谷）（2026-11-25 全时段五阶段定稿）
     city_bijiabuer: [[900, 'stockade'], [1490, 'small_city'], [1566, 'medium_city'], [1686, 'small_city']], // 比贾布尔（2026-11-25 全时段五阶段定稿）
-    city_aidiernei: [[1365, 'small_city'], [1500, 'medium_city'], [1700, 'small_city']], // 埃迪尔内（2026-11-25 全时段五阶段定稿）
+    city_aidiernei: [[125, 'small_city'], [1500, 'medium_city'], [1700, 'small_city']], // 埃迪尔内／阿德里安堡（125哈德良建城至1499小城，1500奥斯曼旧都中城，1700回落小城）
     city_gwalior_fort: [[100, 'stockade'], [525, 'small_city']], // 瓜廖尔堡（2026-11-25 全时段五阶段定稿）
     city_miaowu: [[1430, 'small_city'], [1580, 'medium_city'], [1666, 'small_city'], [1785, 'stockade']], // 妙乌（2026-11-25 全时段五阶段定稿）
     city_batavia: [[400, 'stockade'], [1619, 'small_city']], // 巴达维亚（2026-11-25 全时段五阶段定稿）
@@ -902,6 +902,8 @@ export const CITY_TYPE_BY_ERA: Record<string, Array<[fromYear: number, type: Cit
     city_wutucheng: [[1755, 'stockade'], [1772, 'small_city']], // 迪化城：1755—1771城寨：1755 年清军定准噶尔后筑迪化土城（夯土城垣，今乌鲁木齐）；1772—1870小城：1772 年筑巩宁城（满城，砖石）并扩迪化新城，新疆北路军政、屯田与商路枢纽，19 世纪约 2 万—3 万人。
     city_yili: [[1762, 'small_city']], // 固尔札：1762—1870小城：1762年清筑宁远城（固尔札）为回屯城，与惠远城等同列伊犁九城砖石城群，19世纪本址城区约1.5万—2万人（1871年俄占、1881年收回）。注：伊犁将军驻节的惠远城在本址西南约20km，其人口按50km口径由 570 阿力麻里条目承续计入，本址不重复计。
     city_kulun: [[1778, 'stockade'], [1800, 'small_city']], // 库伦：1778—1799城寨：1778 年哲布尊丹巴呼图克图驻锡定址图拉河北岸不再迁徙，木构寺库伦与帐篷、木院聚落；1800—1870小城：嘉道年间甘丹大寺僧侣逾万、汉蒙商民买卖城区常住 1.8 万—2.5 万人（《蒙古游牧记》与季姆科夫斯基 1820 使华实录）；50 km 内最近为卜古罕城 51.0 km，无重复计。
+    // ---- 跨形态特例（居民城 ↔ 险要，2026-11-25 补齐） ----
+    city_jiuquan: [[-121, 'small_city'], [1372, 'pass']], // 酒泉／嘉峪关：前121汉置酒泉郡至元肃州为河西重镇小城；1372明洪武五年筑嘉峪关后切为险要。
 };
 
 /**

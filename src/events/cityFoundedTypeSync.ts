@@ -49,9 +49,9 @@ export function resolveEffectiveCityType(
     year: number | null,
 ): CityType {
     if (mode === 'melee' || year === null) return baseType;
-    if (baseType === 'stockade' || baseType === 'pass') return baseType;
     const eraType = cityTypeInYear(cityId, year);
     if (eraType !== null) return eraType;
+    if (baseType === 'stockade' || baseType === 'pass') return baseType;
     const founded = CITY_FOUNDED_YEAR[cityId];
     if (founded !== undefined && year < founded) {
         return 'stockade';
