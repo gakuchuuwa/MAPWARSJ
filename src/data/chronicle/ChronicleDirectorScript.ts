@@ -101,7 +101,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0128', '6B', 'lagoniya_archidamus_ii', 'attacker', 'plataea', 'attacker', { enemyGeneralId: 'plataea_eupompides', from: 'city_sparta', city: at('city_thebes', 'boootiya', 'boootiya'), route: [p('科林斯', 37.906, 22.88)], troops: 5000, loserTroops: 1000 }),
     // ── 第 7A 棒 · 克里昂与尼西亚斯 ──
     // 兵力：雅典 3000 攻，岛上斯巴达守军修昔底德记约 420 人（阵亡 128、被俘 292）→ 败方 420（保底 1000）
-    B('evt_0131', '7A', 'xila_demosthenes', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_epitadas', from: 'city_yadian', route: [p('扎金索斯', 37.78, 20.9)], troops: 11000, loserTroops: 1000 }),
+    B('evt_0131', '7A', 'xila_demosthenes', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_epitadas', from: 'city_yadian', route: [], troops: 11000, loserTroops: 1000 }),
     B('evt_0134', '7A', 'gen_brasidas', 'defender', 'xila', 'defender', { enemyGeneralId: 'bfe2_cleon', from: 'city_anfeibolisi', troops: 2500, loserTroops: 2000 }),
     B('evt_0137', '7A', 'lagoniya_agis_ii', 'attacker', 'argos', 'attacker', { enemyGeneralId: 'argos_thrasyllus', from: 'city_sparta', route: [], troops: 9200 }),
     B('evt_0142', '7A', 'syracuse_gylippus', 'defender', 'xila', 'defender', { enemyGeneralId: 'xila_nixiyasi', from: 'city_syracuse', troops: 15200, loserTroops: 22000 }),

@@ -94,19 +94,19 @@ export class SubtitleBanner {
                     pointer-events: none;
                 }
                 /* 战役背景播报流式呈现：宽屏电影对称双行字幕带，144 字内稳控两行，避开左下/右下角 HUD
-                   🔴 [2026-11-18 主人定「一幕、两行、放 144 个字」] 1280~2560 全档 144 字均稳排两行，
-                   🔴 [2026-11-25 主人定优化] 对称居中无缩进、收窄留呼吸感、加大行距与两端羽化。 */
+                   🔴 [2026-11-18 主人定「一幕、两行、放 144 个字」] 1280~2560 全档实算净宽每行 76~81 字（两行 152~163 字，留足标点禁则余量），
+                   🔴 [2026-11-25 修] 刚才 14:15 美化误把 max-width 缩到 1360px 且左右 padding 加到 88px、加了 text-wrap:balance，
+                      导致净宽降到 1184px（两行只剩 ~130 字），把 131 字的优卑亚战役切成了两屏；现恢复 1500px 盒宽并去 balance，保留居中/羽化/1.75 行距。 */
                 #${BANNER_ID}.multiline {
-                    max-width: min(1360px, calc(100vw - 96px));
+                    max-width: min(1500px, calc(100vw - 48px));
                     white-space: normal;
-                    letter-spacing: 0.5px;
+                    letter-spacing: 0.4px;
                     line-height: 1.75;
-                    font-size: clamp(15px, 1.1vw, 17.5px);
+                    font-size: clamp(14.5px, 1.06vw, 17.5px);
                     font-weight: 600;
-                    padding: 14px clamp(52px, 5.5vw, 88px) 13px;
+                    padding: 14px clamp(36px, 3.8vw, 60px) 13px;
                     text-align: center;
                     text-indent: 0;
-                    text-wrap: balance;
                 }
                 #${BANNER_ID} .sub-content {
                     color: #faf1dc;

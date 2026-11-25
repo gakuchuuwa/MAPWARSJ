@@ -2544,39 +2544,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "role": "attacker",
             "targetName": "派洛斯湾口斯法克特里亚岛",
-            "routeVia": [
-                {
-                    "name": "扎金索斯",
-                    "lat": 37.78,
-                    "lng": 20.9,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_corinth",
-                                "name": "科林斯",
-                                "lat": 37.906,
-                                "lng": 22.88
-                            },
-                            {
-                                "id": "city_patras",
-                                "name": "帕特雷",
-                                "lat": 38.25,
-                                "lng": 21.73
-                            },
-                            {
-                                "id": "city_zakynthos",
-                                "name": "扎金索斯",
-                                "lat": 37.78,
-                                "lng": 20.9
-                            }
-                        ]
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [
+                    {
+                        "id": "city_melos",
+                        "name": "米洛斯",
+                        "lat": 36.725,
+                        "lng": 24.423
+                    },
                     {
                         "id": "city_pylos",
                         "name": "皮洛斯",

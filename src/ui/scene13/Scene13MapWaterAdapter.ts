@@ -8,7 +8,7 @@ import { TAC_TILE_W } from './Scene13GroundLayerGL';
  * 🔴 [2026-10-13 主人令「把这条河换到城市旁边」] 通用模板图（如 vienna_danube、各种 theme 图）的水在图角（距城心约 39 格 = 2500px，
  * 在 1080p 首屏视野之外）；攻城战有水时，把模板上的河/湖**搬到城池旁边**，进场一眼能看到城和河在一起：
  *   · 河：方向取战略地图 Natural Earth 河道（nearestStrategicRiver，30km 内最近一段的走向；河在城的哪一侧也照真实），
- *         取不到就按种子随机；中心线离城心 = 城半径 + 7 格（护城河外约 5~10 格），宽约 3.5 格，正弦弯曲，两岸 1 格沙岸，贯穿全图；
+ *         取不到就按种子随机；中心线离城心 = 城半径 + 7 格（护城河外约 5~10 格），按种子随机基础宽度并沿河道多频随机宽窄，正弦弯曲，两岸 1 格沙岸，贯穿全图；
  *   · 湖：城的一侧（种子随机方位），湖心离城心 = 城半径 + 14 格，半径约 6 格、边缘起伏；
  *   · 海（_sea）不动（海岸方向由 adaptMapDataSeaOrientation 校正）。
  * 只改地形数组（terrain / passable / speed），旧水面上的水生物件与压在新水面/沙岸上的树石一并去掉。
@@ -92,11 +92,26 @@ export function relocateTemplateWater(
             if (rnd() < 0.5) { nx = -nx; ny = -ny; }
             how = '无河道数据，随机方向';
         }
-        const D = cityR + 7, HALF = 1.75, AMP = 1.5, WAVE = 2 * Math.PI / (24 + rnd() * 12), PH = rnd() * Math.PI * 2;
+        const D = cityR + 7, AMP = 1.5, WAVE = 2 * Math.PI / (24 + rnd() * 12), PH = rnd() * Math.PI * 2;
+        const baseHalf = 1.25 + rnd() * 1.15;
+        const wFreq1 = 2 * Math.PI / (26 + rnd() * 18);
+        const wAmp1 = 0.45 + rnd() * 0.40;
+        const wPh1 = rnd() * Math.PI * 2;
+        const wFreqP = 2 * Math.PI / (12 + rnd() * 10);
+        const wAmpP = 0.25 + rnd() * 0.30;
+        const wPhP = rnd() * Math.PI * 2;
+        const wFreqN = 2 * Math.PI / (12 + rnd() * 10);
+        const wAmpN = 0.25 + rnd() * 0.30;
+        const wPhN = rnd() * Math.PI * 2;
         field = (sx, sy) => {
             const dx = sx - cS, dy = sy - cT;
             const along = dx * tx + dy * ty, across = dx * nx + dy * ny;
-            return Math.abs(across - (D + AMP * Math.sin(along * WAVE + PH))) - HALF;
+            const center = D + AMP * Math.sin(along * WAVE + PH);
+            const shared = wAmp1 * Math.sin(along * wFreq1 + wPh1);
+            const halfPos = Math.max(0.9, Math.min(3.3, baseHalf + shared + wAmpP * Math.sin(along * wFreqP + wPhP)));
+            const halfNeg = Math.max(0.9, Math.min(3.3, baseHalf + shared + wAmpN * Math.sin(along * wFreqN + wPhN)));
+            const off = across - center;
+            return off >= 0 ? off - halfPos : -off - halfNeg;
         };
     } else {
         const a = rnd() * Math.PI * 2, R = 6, D = cityR + 14;

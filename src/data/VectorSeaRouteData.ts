@@ -16251,5 +16251,207 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                 ]
             }
         },
+        {
+            type: "Feature",
+            properties: {
+                name: "佩林索斯-君士坦丁堡",
+                type: "sea",
+                id: "sea_city_perinthus_city_junshitandingbao_20261125",
+                startConnection: "city_perinthus",
+                endConnection: "city_junshitandingbao"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [27.96, 40.98],
+                    [28.25, 40.88],
+                    [28.60, 40.88],
+                    [28.88, 40.94],
+                    [28.97, 41.01],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "巴勒莫-利利拜乌姆",
+                type: "sea",
+                id: "sea_city_palermo_city_lilybaeum_20261125",
+                startConnection: "city_palermo",
+                endConnection: "city_lilybaeum"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [13.36, 38.11],
+                    [13.20, 38.25],
+                    [12.74, 38.24],
+                    [12.35, 38.05],
+                    [12.32, 37.85],
+                    [12.43, 37.8],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "以弗所-米利都",
+                type: "sea",
+                id: "sea_city_yifusuo_city_miletus_20261125",
+                startConnection: "city_yifusuo",
+                endConnection: "city_miletus"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [27.34, 37.94],
+                    [27.15, 37.85],
+                    [27.02, 37.65],
+                    [27.12, 37.53],
+                    [27.2783, 37.5303],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "米利都-哈利卡纳苏斯",
+                type: "sea",
+                id: "sea_city_miletus_city_halikanasu_20261125",
+                startConnection: "city_miletus",
+                endConnection: "city_halikanasu"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [27.2783, 37.5303],
+                    [27.12, 37.42],
+                    [27.08, 37.22],
+                    [27.22, 37.04],
+                    [27.43, 37.03],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "推罗-贝鲁特",
+                type: "sea",
+                id: "sea_city_tuile_city_beirut_20261125",
+                startConnection: "city_tuile",
+                endConnection: "city_beirut"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [35.1962, 33.2709],
+                    [35.12, 33.50],
+                    [35.25, 33.75],
+                    [35.38, 33.90],
+                    [35.5, 33.89],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "巴塞罗那-塔拉科",
+                type: "sea",
+                id: "sea_city_barcelona_city_tarraco_20261125",
+                startConnection: "city_barcelona",
+                endConnection: "city_tarraco"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [2.17, 41.38],
+                    [2.05, 41.18],
+                    [1.68, 41.05],
+                    [1.35, 41.03],
+                    [1.25, 41.12],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "科林斯-帕特雷",
+                type: "sea",
+                id: "sea_city_corinth_city_patras_20261125",
+                startConnection: "city_corinth",
+                endConnection: "city_patras"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [22.88, 37.906],
+                    [22.72, 38.06],
+                    [22.38, 38.23],
+                    [22.02, 38.30],
+                    [21.78, 38.31],
+                    [21.73, 38.25],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "那不勒斯-罗马",
+                type: "sea",
+                id: "sea_city_naples_city_luoma_20261125",
+                startConnection: "city_naples",
+                endConnection: "city_luoma"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [14.26, 40.85],
+                    [13.85, 40.72],
+                    [13.20, 41.05],
+                    [12.60, 41.35],
+                    [12.22, 41.68],
+                    [12.49, 41.9],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "亚齐-佩迪尔",
+                type: "sea",
+                id: "sea_city_yaqi_city_pidie_20261125",
+                startConnection: "city_yaqi",
+                endConnection: "city_pidie"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [95.32, 5.55],
+                    [95.48, 5.68],
+                    [95.80, 5.62],
+                    [96.02, 5.48],
+                    [95.96, 5.38],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "舟山-宁波",
+                type: "sea",
+                id: "sea_city_zhoushan_city_qingyuan_zj_20261125",
+                startConnection: "city_zhoushan",
+                endConnection: "city_qingyuan_zj"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [122.11, 30.02],
+                    [121.92, 29.98],
+                    [121.74, 29.96],
+                    [121.54, 29.87],
+                ]
+            }
+        },
     ]
 };
