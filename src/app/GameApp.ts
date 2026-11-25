@@ -88,7 +88,7 @@ import { chronicleOwnershipAt, firstChronicleEvent, isChronicleActive, onChronic
 import { cityExistsInYear } from '../events/cityInYear';
 import { armChronicleOpening, releaseChronicleOpeningBootHold } from '../data/chronicle/ChronicleOpening';
 import { setWonderGateYearProvider } from '../data/wonderFoundedYears';
-import { applyCityDisplayNames } from '../events/cityDisplayNamesSync';
+import { applyCityDisplayNames, syncCityEraDisplayNames } from '../events/cityDisplayNamesSync';
 import { onBattlefieldFought } from '../events/battlefieldState';
 import { setScriptPeriodProvider, setScriptCommanderUnitResolver, setScriptEventStartResolver, setScriptSiegeDefenderResolver, isScriptPeriod } from '../events/scriptPeriod';
 import { setCityStyleSessionSeed } from '../systems/cityWallShared';
@@ -992,6 +992,7 @@ export class GameApp {
         if (syncCityFoundedTypes(this.cityManager, mode, year)) {
             this.cityManager.refreshCityVisibility();
         }
+        syncCityEraDisplayNames(this.cityManager, mode, year);
     }
 
     /** 上一次套用旗面口径的玩法模式（切换时重挂无主据点旗面，见 syncEraFactionDisplays） */

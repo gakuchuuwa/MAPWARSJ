@@ -345,6 +345,7 @@ for (const s of orderedScript) {
             );
         }
         if (!from || !cityIds.has(from)) errors.push(`${s.eventId} 出发据点 ${from} 不在库`);
+        if (s.departTo && !cityIds.has(s.departTo)) errors.push(`${s.eventId} 离队去向据点 ${s.departTo} 不在库`);
         if (!s.enemyFactionId || !factionName.has(s.enemyFactionId)) errors.push(`${s.eventId} 对手势力 ${s.enemyFactionId} 不在库`);
         if (s.enemyGeneralId && !generals.has(s.enemyGeneralId)) errors.push(`${s.eventId} 对手武将 ${s.enemyGeneralId} 不在库`);
         if (!s.winner) errors.push(`${s.eventId} 缺史载胜方`);
@@ -385,6 +386,7 @@ for (const s of orderedScript) {
                 ? { ...(viaPrefix.length + ROUTE_LEGS[s.eventId].via.length ? { routeVia: [...viaPrefix, ...ROUTE_LEGS[s.eventId].via] } : {}), ...(ROUTE_LEGS[s.eventId].final ? { routeFinalLeg: ROUTE_LEGS[s.eventId].final } : {}) }
                 : s.route?.length && !defendsCity ? { routeVia: s.route } : {}),
             chronicleFrom: from,
+            ...(s.departTo ? { chronicleDepartTo: s.departTo } : {}),
             targetLat: lat,
             targetLng: lng,
             myTroops,

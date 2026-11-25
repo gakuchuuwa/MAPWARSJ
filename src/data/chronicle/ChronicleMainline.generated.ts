@@ -1224,13 +1224,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [],
                 "seaApproach": {
                     "edge": [
-                        "city_halikanasu",
-                        "city_yifusuo"
+                        "city_yifusuo",
+                        "city_miletus"
                     ],
                     "coords": [
                         {
-                            "lat": 37.4767,
-                            "lng": 26.7305
+                            "lat": 37.55,
+                            "lng": 27.1033
                         },
                         {
                             "lat": 37.53,
@@ -3359,6 +3359,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_babilun",
+            "chronicleDepartTo": "city_telabuzong",
             "targetLat": 38,
             "targetLng": 41.9,
             "myTroops": 8600,
@@ -63290,8 +63291,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 }
             ],
             "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
+                "mode": "sea",
+                "hops": [
+                    {
+                        "id": "city_calais",
+                        "name": "加莱",
+                        "lat": 50.95,
+                        "lng": 1.85
+                    }
+                ]
             },
             "chronicleFrom": "city_winchester",
             "targetLat": 50.958,

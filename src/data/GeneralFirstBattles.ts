@@ -84,6 +84,8 @@ export interface GeneralFirstBattle {
     chronicleCitiesAfter?: { cityId: string; after: string }[];
     /** 🔴 [2026-11-13 编年史] 这一场的出发据点：玩家到此与随行主将会合，军团自此起兵 */
     chronicleFrom?: string;
+    /** 编年史战后班师／离队去向据点：换人后旧军团朝此开拔（不填则默认回出发据点） */
+    chronicleDepartTo?: string;
     /** 史实战场特殊天气（有值则强制锁定该天气；编年史战斗缺省则保持晴朗） */
     weatherKind?: import('../world/environment/weatherCatalog').WeatherKind | null;
     /** 史实明确夜战 / 夜袭 / 夜渡突袭（战术与海战场面开启夜晚滤镜） */

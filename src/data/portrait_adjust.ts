@@ -7122,11 +7122,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/GREECE/gen_epaminondas.png": {
-            "scale": 1.12,
-            "offsetX": 0,
-            "offsetY": 17
-        },
         "/assets/GREEK/gen_epaminondas.png": {
             "scale": 1.1,
             "offsetX": 0,
@@ -9847,11 +9842,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/GREECE/__闲置__LATIN_04.png": {
-            "scale": 1,
-            "offsetX": 0,
-            "offsetY": -8
-        },
         "/assets/GREECE/__闲置__WEST_ASIA_07.png": {
             "scale": 1.34,
             "offsetX": 0,
@@ -12541,6 +12531,16 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -16
+        },
+        "/assets/GREECE/__闲置__GREECE_10.png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": 17
+        },
+        "/assets/GREECE/gen_epaminondas.png": {
+            "scale": 1.1,
+            "offsetX": 0,
+            "offsetY": -8
         }
     },
     "folderGuides": {

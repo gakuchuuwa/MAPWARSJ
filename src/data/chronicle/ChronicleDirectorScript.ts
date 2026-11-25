@@ -35,6 +35,8 @@ export interface ChronicleScriptEntry {
     city?: { cityId: string; before: string; after: string };
     /** 出发据点：玩家到此与随行主将会合、军团自此起兵（不填＝主将所挂据点）；同一主将连战时军团自上一战场续行，不用此项 */
     from?: string;
+    /** 战后班师／离队去向据点：换人后旧军团朝此开拔（不填则默认回出发据点） */
+    departTo?: string;
     /** 守方援军：主将从城外赶来救被围之城（史载回救/驰援），不套「就地守城」，照 from 与 route 行军 */
     relief?: true;
     /** 史载行军途经地（按先后，不含出发据点与战场本身）；每站须有史料出处（写在注释） */
@@ -115,8 +117,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0157', '8A', 'aqimeinide_cyrus_younger', 'attacker', 'aqimeinide', 'defender', { enemyGeneralId: 'aqimeinide_artaxerxes_ii', from: 'city_sifaerde', route: [p('凯莱奈', 38.06, 30.16), p('伊科尼乌姆', 37.8744, 32.4931), p('提亚纳', 37.848, 34.611), p('阿达纳', 37.0, 35.3213), p('塔普萨库斯', 35.91, 38.53)], troops: 30000, loserTroops: 12900 }),
     // 关隘战：json 战斗类型为「关隘战」，不写被攻之城 → 按野战／隘口战打。
     // 特拉布宗当时是锡诺普的希腊殖民城、非波斯属地，色诺芬抵该城为受接济、未攻城（《长征记》IV.8）；
-    // 截击实际发生在肯特里特斯河北岸关隘（《长征记》IV.3），故本场不写 at()。
-    B('evt_0158', '8A', 'xila_xenophon', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_orontes', from: 'city_babilun', route: [p('肯特里特斯河渡口', 37.93, 41.88)], troops: 8600 }),
+    // 截击实际发生在肯特里特斯河北岸关隘（《长征记》IV.3），故本场不写 at()；战后离队继续北上黑海特拉布宗（departTo）。
+    B('evt_0158', '8A', 'xila_xenophon', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_orontes', from: 'city_babilun', departTo: 'city_telabuzong', route: [p('肯特里特斯河渡口', 37.93, 41.88)], troops: 8600 }),
     // ── 第 8B 棒 · 科林斯战争 ──
     B('evt_0165', '8B', 'bfe2_conon', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_peisander', from: 'city_rhodes', troops: 18000, loserTroops: 17000 }),
     B('evt_0168', '8B', 'xila_iphicrates', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_lechaeum_shouling', from: 'city_yadian', troops: 1500 }),

@@ -3513,29 +3513,30 @@ export class PlayerQuestSystem {
      *   途中免战（不被 ZOC 拉去攻城、不野战、不扣兵、行为树不接管）；
      *   15 秒内抵达/停下 → 原地渐隐解散；满 15 秒仍未抵达 → 移动中渐隐后收起。兵力并回出发据点（同势力才并）。
      */
-    private departChronicleHost(host: Army): void {
+    private departChronicleHost(host: Army, departToCityId?: string): void {
         host.clearPostBattleRest();
         host.isRetreatingHome = true;
         host.scriptMarchExempt = true;
         (host as Army & { __scriptPinned?: boolean }).__scriptPinned = true;
-        const homeId = host.homeCityId ?? host.getSourceCityId?.() ?? null;
+        const targetId = departToCityId ?? host.homeCityId ?? host.getSourceCityId?.() ?? null;
         const pos = host.getPosition();
         const fromId = roadRegistry.getNearestCityId(pos.lat, pos.lng)
             ?? roadRegistry.getNearestCityId(pos.lat, pos.lng, 5.0)
             ?? undefined;
         let marched = false;
-        if (homeId && homeId !== fromId) {
-            marched = this.deps.legionManager.moveLegionToCity(host, homeId, fromId);
+        if (targetId && targetId !== fromId) {
+            marched = this.deps.legionManager.moveLegionToCity(host, targetId, fromId);
         }
-        if (!marched && homeId) {
-            const home = this.deps.cityManager.getCity(homeId);
-            if (home && Math.hypot(pos.lat - home.latitude, pos.lng - home.longitude) > 0.02) {
-                host.moveAlongPath([{ lat: home.latitude, lng: home.longitude }]);
+        if (!marched && targetId) {
+            const target = this.deps.cityManager.getCity(targetId);
+            if (target && Math.hypot(pos.lat - target.latitude, pos.lng - target.longitude) > 0.02) {
+                host.moveAlongPath([{ lat: target.latitude, lng: target.longitude }]);
             }
         }
         host.setTargetCity(null);   // 只走路：到了不触发攻城
         this.chronicleDeparting.set(host.id, Date.now());
-        gameLog('expedition', `[编年史] ${host.name} 班师，朝出发据点开拔（满 15 秒未抵达则移动中渐隐）`);
+        const targetLabel = departToCityId ? `【${this.deps.cityManager.getCity(departToCityId)?.name ?? departToCityId}】` : '出发据点';
+        gameLog('expedition', `[编年史] ${host.name} 班师，朝${targetLabel}开拔（满 15 秒未抵达则移动中渐隐）`);
     }
 
     private tickChronicleDeparting(): void {
@@ -4087,8 +4088,9 @@ export class PlayerQuestSystem {
             return;
         }
         // 换人：辞别离营，旧军团班师（满 15 秒未抵达则移动中渐隐解散），去找下一位随行主将
+        const departTo = getClassicBattleById(last?.q.firstBattle?.battleId)?.chronicleDepartTo;
         if (this.deps.hero.isAttached()) this.deps.hero.detach();
-        if (host && !host.isDestroyed) this.departChronicleHost(host);
+        if (host && !host.isDestroyed) this.departChronicleHost(host, departTo);
         gameLog('expedition', `[编年史] 下一场【${ev.title}】随行主将 ${ev.leadGeneralId} → 前往会合`);
         this.findNextGeneralNow();
     }
