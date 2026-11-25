@@ -91,6 +91,14 @@ const BROADCAST_GATE_EVENTS: ReadonlySet<string> = new Set([
     'evt_0484', 'evt_0487', 'evt_0490', 'evt_0491', 'evt_0493', 'evt_0500', 'evt_0520',
     'evt_0524', 'evt_0526', 'evt_0530', 'evt_0538', 'evt_0543', 'evt_0544', 'evt_0545',
     'evt_0546', 'evt_0547', 'evt_0548',
+    // 第二幕第 12 章（18 场，2026-11-25 定稿）
+    'evt_0549', 'evt_0550', 'evt_0551', 'evt_0552', 'evt_0553', 'evt_0554', 'evt_0555',
+    'evt_0556', 'evt_0557', 'evt_0558', 'evt_0560', 'evt_0565', 'evt_0566', 'evt_0567',
+    'evt_0568', 'evt_0576', 'evt_0575', 'evt_0579',
+    // 第二幕第 13 章（18 场，2026-11-25 定稿）—— 第二幕共 87 场全部锁定（累计 199 场）
+    'evt_0580', 'evt_0582', 'evt_0583', 'evt_0584', 'evt_0586', 'evt_0592', 'evt_0596',
+    'evt_0597', 'evt_0599', 'evt_0600', 'evt_0606', 'evt_0610', 'evt_0613', 'evt_0614',
+    'evt_0615', 'evt_0616', 'evt_0617', 'evt_0619',
 ]);
 
 function checkBroadcastScreen(label: string, text: string): string[] {

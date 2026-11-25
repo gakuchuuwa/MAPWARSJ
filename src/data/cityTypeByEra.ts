@@ -10,6 +10,7 @@
  *   - 收官口径对账（不动 cities_v2.ts 乱斗峰值）：
  *     · 7 座底表大城在 1870 前未实破 50 万、数组最高为 medium_city：迦太基、那不勒斯、科尔多瓦、成都、京都、大阪、艾哈迈达巴德；
  *     · 4 座底表中城历史上实破 50 万、数组含 big_city 段：大同（398–493）、临淄（前140–24）、冶城/福州（1850–1870）、武昌（1840–1852、1870）。
+ *     · 小城含 medium_city 段（截至第三批 A）：塔德莫尔（200–272）、新郑（前375–前231）、佩尔加蒙（100–261）、佩拉/塞萨洛尼基（1100–1429）。
  */
 import type { CityType } from '../types/core';
 
@@ -197,6 +198,87 @@ export const CITY_TYPE_BY_ERA: Record<string, Array<[fromYear: number, type: Cit
     city_sanaa: [[-200, 'stockade'], [200, 'small_city']], // 萨那（2026-11-25 全时段五阶段定稿）
     city_turin: [[-28, 'small_city'], [1830, 'medium_city']], // 都灵（2026-11-25 全时段五阶段定稿）
     city_tigranocerta: [[-77, 'medium_city'], [-69, 'small_city'], [1260, 'stockade']], // 提格拉诺塞塔（2026-11-25 全时段五阶段定稿）
+    // ---- 第三批 A：小城第 1–80 座全时段五阶段（2026-11-25 定稿） ----
+    city_knossos: [[-550, 'small_city']], // 干地亚要塞（前550克诺索斯古典石墙，824起衔接5km赫拉克利翁/干地亚）
+    city_susa: [[-550, 'small_city']], // 苏萨（阿契美尼德冬都3–8万未破10万，13世纪后25km迪兹富勒承续）
+    city_ake: [[-550, 'small_city']], // 阿卡（2026-11-25 全时段五阶段定稿）
+    city_tuile: [[-550, 'small_city'], [1291, 'stockade'], [1750, 'small_city']], // 推罗（2026-11-25 全时段五阶段定稿）
+    city_wuer: [[-550, 'small_city'], [-450, 'stockade']], // 乌尔城（2026-11-25 全时段五阶段定稿）
+    city_yashucheng: [[-550, 'stockade'], [-100, 'small_city'], [241, 'stockade']], // 亚述城（2026-11-25 全时段五阶段定稿）
+    city_aerbeila: [[-550, 'small_city']], // 阿尔贝拉（2026-11-25 全时段五阶段定稿）
+    city_amaxiya: [[-550, 'small_city']], // 阿马西亚（2026-11-25 全时段五阶段定稿）
+    city_hit: [[-550, 'small_city']], // 希特（2026-11-25 全时段五阶段定稿）
+    city_kamanniya: [[-550, 'small_city'], [1300, 'stockade']], // 卡曼尼亚（2026-11-25 全时段五阶段定稿）
+    city_latajiya: [[-550, 'small_city']], // 拉塔基亚（2026-11-25 全时段五阶段定稿）
+    city_nixibisi: [[-550, 'small_city'], [1400, 'stockade']], // 尼西比斯（2026-11-25 全时段五阶段定稿）
+    city_peierge: [[-550, 'small_city'], [1300, 'stockade']], // 阿斯彭杜斯（2026-11-25 全时段五阶段定稿）
+    city_tiyana: [[-550, 'small_city']], // 提亚纳（2026-11-25 全时段五阶段定稿）
+    city_yikeniwumu: [[-550, 'small_city']], // 伊科尼乌姆（2026-11-25 全时段五阶段定稿）
+    city_zhalange: [[-550, 'small_city'], [1383, 'stockade']], // 扎兰格（2026-11-25 全时段五阶段定稿）
+    city_tademoer: [[-550, 'small_city'], [200, 'medium_city'], [273, 'small_city'], [1400, 'stockade']], // 塔德莫尔（3世纪帕尔米拉10–20万含 medium_city 段）
+    city_hatusha: [[-550, 'stockade']], // 哈图沙（2026-11-25 全时段五阶段定稿）
+    city_aswan: [[-550, 'small_city']], // 阿斯旺（2026-11-25 全时段五阶段定稿）
+    city_jiasa: [[-550, 'small_city']], // 加沙（2026-11-25 全时段五阶段定稿）
+    city_thebes: [[-550, 'small_city'], [-335, 'stockade'], [-316, 'small_city']], // 底比斯（2026-11-25 全时段五阶段定稿）
+    city_melitene: [[-550, 'small_city']], // 马拉蒂亚（2026-11-25 全时段五阶段定稿）
+    city_amida: [[-550, 'small_city']], // 阿米达（2026-11-25 全时段五阶段定稿）
+    city_xanthos: [[-550, 'small_city'], [650, 'stockade']], // 克桑托斯（2026-11-25 全时段五阶段定稿）
+    city_sifaerde: [[-550, 'small_city'], [1402, 'stockade']], // 斯法尔德（2026-11-25 全时段五阶段定稿）
+    city_xibo: [[-550, 'small_city']], // 希波（2026-11-25 全时段五阶段定稿）
+    city_jiadisi: [[-550, 'small_city']], // 加的斯（2026-11-25 全时段五阶段定稿）
+    city_ju: [[-550, 'small_city']], // 莒城（2026-11-25 全时段五阶段定稿）
+    city_qishan: [[-550, 'small_city']], // 岐山（2026-11-25 全时段五阶段定稿）
+    city_zhaoge: [[-550, 'small_city']], // 朝歌（2026-11-25 全时段五阶段定稿）
+    city_huaiyang: [[-550, 'small_city']], // 宛丘（2026-11-25 全时段五阶段定稿）
+    city_xingtai: [[-550, 'small_city']], // 邢台（2026-11-25 全时段五阶段定稿）
+    city_xuchang: [[-550, 'small_city']], // 许昌（2026-11-25 全时段五阶段定稿）
+    city_adana: [[-550, 'small_city']], // 阿达纳（2026-11-25 全时段五阶段定稿）
+    city_ankala: [[-550, 'small_city']], // 安卡拉（2026-11-25 全时段五阶段定稿）
+    city_aoshen: [[-550, 'small_city']], // 奥什（2026-11-25 全时段五阶段定稿）
+    city_beirut: [[-550, 'small_city']], // 贝鲁特（2026-11-25 全时段五阶段定稿）
+    city_bosite: [[-550, 'small_city'], [1221, 'stockade']], // 博斯特（2026-11-25 全时段五阶段定稿）
+    city_damugan: [[-550, 'small_city']], // 达姆甘（2026-11-25 全时段五阶段定稿）
+    city_dingtao: [[-550, 'small_city']], // 定陶（2026-11-25 全时段五阶段定稿）
+    city_gaofu: [[-550, 'small_city']], // 喀布尔（2026-11-25 全时段五阶段定稿）
+    city_geerdiweng: [[-550, 'small_city'], [-189, 'stockade']], // 戈尔迪乌姆（2026-11-25 全时段五阶段定稿）
+    city_halikanasu: [[-550, 'small_city']], // 哈利卡纳苏斯（2026-11-25 全时段五阶段定稿）
+    city_malisi: [[-550, 'small_city']], // 马里斯（2026-11-25 全时段五阶段定稿）
+    city_miletus: [[-550, 'small_city'], [1600, 'stockade']], // 米利都（2026-11-25 全时段五阶段定稿）
+    city_nikexiya: [[-550, 'small_city']], // 尼科西亚（2026-11-25 全时段五阶段定稿）
+    city_pelina: [[-550, 'small_city']], // 佩利纳（2026-11-25 全时段五阶段定稿）
+    city_qufu: [[-550, 'small_city']], // 曲阜（2026-11-25 全时段五阶段定稿）
+    city_shangdang: [[-550, 'small_city']], // 长子（2026-11-25 全时段五阶段定稿）
+    city_sparta: [[-550, 'small_city']], // 斯巴达（2026-11-25 全时段五阶段定稿）
+    city_suizhou: [[-550, 'small_city']], // 随州（2026-11-25 全时段五阶段定稿）
+    city_tancheng: [[-550, 'small_city']], // 郯城（2026-11-25 全时段五阶段定稿）
+    city_tusi: [[-550, 'small_city']], // 图斯（2026-11-25 全时段五阶段定稿）
+    city_zhanbo: [[-550, 'small_city']], // 瞻波（2026-11-25 全时段五阶段定稿）
+    city_maidina: [[-550, 'small_city']], // 麦地那（2026-11-25 全时段五阶段定稿）
+    city_tushpa: [[-550, 'small_city']], // 图什帕（2026-11-25 全时段五阶段定稿）
+    city_resaina: [[-550, 'small_city'], [1400, 'stockade']], // 雷萨伊纳（2026-11-25 全时段五阶段定稿）
+    city_bengbu: [[-550, 'small_city']], // 钟离（2026-11-25 全时段五阶段定稿）
+    city_ailiwen: [[-550, 'small_city']], // 埃里温（2026-11-25 全时段五阶段定稿）
+    city_xinzheng: [[-550, 'small_city'], [-375, 'medium_city'], [-230, 'small_city']], // 新郑（韩迁都郑韩故城，考古面积推算10万+含 medium_city 段）
+    city_telabuzong: [[-550, 'small_city']], // 特拉布宗（2026-11-25 全时段五阶段定稿）
+    city_quwo: [[-550, 'small_city']], // 曲沃（2026-11-25 全时段五阶段定稿）
+    city_kefu: [[-550, 'small_city']], // 科孚（2026-11-25 全时段五阶段定稿）
+    city_catania: [[-550, 'small_city']], // 卡塔纳（2026-11-25 全时段五阶段定稿）
+    city_dongping: [[-550, 'small_city']], // 东平（2026-11-25 全时段五阶段定稿）
+    city_liyang: [[-550, 'small_city']], // 巨鹿（2026-11-25 全时段五阶段定稿）
+    city_aden: [[-550, 'small_city'], [1650, 'stockade'], [1839, 'small_city']], // 亚丁（2026-11-25 全时段五阶段定稿）
+    city_aolinsuosi: [[-550, 'small_city'], [-348, 'stockade']], // 奥林索斯（2026-11-25 全时段五阶段定稿）
+    city_bosibolisi: [[-550, 'small_city'], [1050, 'stockade']], // 波斯波利斯（前550以帕萨尔加德/安善代填，前518波斯波利斯，前330后5km伊什塔赫尔，1050荒废）
+    city_cagliari: [[-550, 'small_city']], // 卡利亚里（2026-11-25 全时段五阶段定稿）
+    city_chios: [[-550, 'small_city']], // 希俄斯（2026-11-25 全时段五阶段定稿）
+    city_deliboli: [[-550, 'small_city']], // 的黎波里（2026-11-25 全时段五阶段定稿）
+    city_kalisituosi: [[-550, 'small_city']], // 卡里斯托斯（2026-11-25 全时段五阶段定稿）
+    city_lemnos: [[-550, 'small_city']], // 莱姆诺斯（2026-11-25 全时段五阶段定稿）
+    city_peierjiameng: [[-550, 'small_city'], [100, 'medium_city'], [262, 'small_city']], // 佩尔加蒙（罗马哈德良亚细亚都会10–15万含 medium_city 段）
+    city_salonica: [[-550, 'small_city'], [1100, 'medium_city'], [1430, 'small_city']], // 佩拉（前315起衔接38km塞萨洛尼基，12世纪约15万含 medium_city 段）
+    city_xiuta: [[-550, 'small_city']], // 休达（2026-11-25 全时段五阶段定稿）
+    city_phaselis: [[-550, 'small_city'], [1250, 'stockade']], // 法塞利斯（2026-11-25 全时段五阶段定稿）
+    city_tianshui: [[-550, 'small_city']], // 天水（2026-11-25 全时段五阶段定稿）
+    city_thasos: [[-550, 'small_city']], // 萨索斯（2026-11-25 全时段五阶段定稿）
 };
 
 /**
