@@ -168,6 +168,8 @@ export interface PlayerQuest {
         battleId: string;
         battleName: string;
         battleType: 'field' | 'siege';
+        /** 战役四类属性：野战 / 攻城 / 守城 / 海战（按史写死） */
+        battleCategory: '野战' | '攻城' | '守城' | '海战';
         role: 'attacker' | 'defender';
         myTroops: number;
         targetLat: number;
@@ -2510,6 +2512,12 @@ export class PlayerQuestSystem {
                 battleId: battleIdOf(fb),
                 battleName: fb.battleName,
                 battleType: effectiveBattleType,
+                battleCategory: fb.battleCategory
+                    ?? (findNavalBattleParam(battleIdOf(fb).replace(/^chron:/, ''), fb.battleName)
+                        ? '海战'
+                        : effectiveBattleType === 'siege'
+                            ? (role === 'defender' ? '守城' : '攻城')
+                            : '野战'),
                 role,
                 myTroops,
                 targetLat: targetPos.lat,
@@ -2753,12 +2761,7 @@ export class PlayerQuestSystem {
         }
         if (host.isMarching()) return;
         const hPos = host.getPosition();
-        const evId = fbState.battleId?.replace(/^chron:/, '') ?? null;
-        const isChronicle = !!fbState.battleId?.startsWith('chron:');
-        const isNavalStandby = isChronicle
-            ? !!findNavalBattleParam(evId, fbState.battleName)
-            : (!!findNavalBattleParam(evId, fbState.battleName)
-                || (host.isOnSea && LandSeaSystem.probeLandSea(hPos.lat, hPos.lng) === 'sea'));
+        const isNavalStandby = fbState.battleCategory === '海战';
         if (isNavalStandby) {
             host.isOnSea = true;
             if (enemyAlive) enemyArmy.isOnSea = true;
@@ -2788,27 +2791,25 @@ export class PlayerQuestSystem {
         if (!host || host.isDestroyed) return;
         const fbState = q.firstBattle;
         if (fbState.engaged) return;
-        // 野战敌军尚未在战场准点刷出时（如跨海登陆的马拉松之战），即使玩家已随军入伍，也须走完折线抵准点再刷敌开战，
-        // 禁止在 update 的 distToTarget <= 0.2（距岸约 22km 海面）就提前截停并把登陆陆战刷在海里。
-        if (fbState.battleType === 'field' && fbState.enemySpawnPending) {
-            if (host.isMarching()) return;
-            if (!this.isHostAtChronicleBattlefield(host, fbState)) {
-                host.scriptMarchExempt = false;
-                if (!host.getIsInCombat()) host.setVisualCombatPose(false);
-                this.marchHostToFirstBattle(host, { lat: fbState.targetLat, lng: fbState.targetLng });
-                return;
-            }
+        // 野战敌军尚未刷出且军团仍在沿折线行军时，等军团走完当前路径自然抵达（onArrive），不在距目标 0.2° 时提前截停；
+        // 一旦军团已走完路径停下（!host.isMarching()），直接就地刷敌开战，禁止因船只最小转弯半径掠过末点略大于 0.06° 而反复重发寻路绕圈。
+        if (fbState.battleType === 'field' && fbState.enemySpawnPending && host.isMarching()) {
+            return;
         }
         if (this.awaitingPlayerLegionId === host.id) {
             // 军团还在行军途中（未到站）→ 保持移动形态；真正贴到战场准点后再停等会合
             if (host.isMarching()) return;
             // 🔴 [2026-11-20] 未贴准点（≤PLAYER_CITY_ARRIVE_DIST）禁止提前停等——
-            //    旧逻辑在 0.2° 就停，玩家在准点等、互距 >0.06° 永远入不了伍。
+            //    若军团在远处（>0.2°）中途停步则重发寻路；若已走完路径停在战场近旁（≤0.2°），直接收齐到准点，避免海路重发寻路绕圈。
             if (!this.isHostAtChronicleBattlefield(host, fbState)) {
-                host.scriptMarchExempt = false;
-                if (!host.getIsInCombat()) host.setVisualCombatPose(false);
-                this.marchHostToFirstBattle(host, { lat: fbState.targetLat, lng: fbState.targetLng });
-                return;
+                const distNow = getEuclideanDistance(host.getPosition(), { lat: fbState.targetLat, lng: fbState.targetLng });
+                if (distNow > 0.2) {
+                    host.scriptMarchExempt = false;
+                    if (!host.getIsInCombat()) host.setVisualCombatPose(false);
+                    this.marchHostToFirstBattle(host, { lat: fbState.targetLat, lng: fbState.targetLng });
+                    return;
+                }
+                host.setPosition(fbState.targetLat, fbState.targetLng);
             }
             // 🔴 [2026-11-18 主人「只有己方军团，没有敌方军团」] 野战敌军按旧口径「攻方抵达战场才生成」——
             //    先到战场等玩家也算抵达，此刻就生成，双方一起摆战斗形态对峙（真实＝战场上已对阵，不是空等）
@@ -2886,8 +2887,14 @@ export class PlayerQuestSystem {
                 enemyArmy.scriptMarchExempt = false;
                 const hPos = host.getPosition();
                 const ePos = enemyArmy.getPosition();
-                // 海上接战的直线收拢也带 sea，避免末段丢海标变成陆军「走」海
-                const sea = !!(host.isOnSea || enemyArmy.isOnSea);
+                // 是否海战只看事件的战役属性（battleCategory === '海战'），禁靠坐标或船态猜测
+                const sea = fbState.battleCategory === '海战';
+                host.isOnSea = sea;
+                enemyArmy.isOnSea = sea;
+                const hr = host.getRenderer();
+                const er = enemyArmy.getRenderer();
+                if (hr) hr.isOnSea = sea;
+                if (er) er.isOnSea = sea;
                 const toHost = [{ lat: hPos.lat, lng: hPos.lng, sea }];
                 const toEnemy = [{ lat: ePos.lat, lng: ePos.lng, sea }];
                 if (fbState.role === 'defender') {
@@ -3031,12 +3038,7 @@ export class PlayerQuestSystem {
         if (enemyElite) enemyArmy.eliteOverride = enemyElite;
         if (fbState.enemyGeneralId) enemyArmy.generalId = fbState.enemyGeneralId;
         if (fbState.enemyPortrait) enemyArmy.portraitPath = fbState.enemyPortrait;
-        const evId = fbState.battleId?.replace(/^chron:/, '') ?? null;
-        const isChronicle = !!fbState.battleId?.startsWith('chron:');
-        const isNavalBattle = isChronicle
-            ? !!findNavalBattleParam(evId, fbState.battleName)
-            : (!!findNavalBattleParam(evId, fbState.battleName)
-                || (host.isOnSea && LandSeaSystem.probeLandSea(hPos.lat, hPos.lng) === 'sea'));
+        const isNavalBattle = fbState.battleCategory === '海战';
         if (isNavalBattle) {
             host.isOnSea = true;
             enemyArmy.isOnSea = true;

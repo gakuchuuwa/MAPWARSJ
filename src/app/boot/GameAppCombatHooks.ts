@@ -234,6 +234,24 @@ function isNavalFleetBattle(attackers: { getEntity?(): any; unitType?: string }[
 }
 
 /**
+ * 读取编年史／经典战事件上明确标注的战役属性（'野战' | '攻城' | '守城' | '海战'）。
+ * 历史事件一律按此属性决定进海战还是陆战，绝不靠海滩坐标或单位船态（isOnSea）猜测。
+ */
+function resolveEventBattleCategory(units: { getEntity?(): any }[]): '野战' | '攻城' | '守城' | '海战' | null {
+    for (const u of units) {
+        const ent = u?.getEntity?.();
+        if (!ent || ent.__quickBattleRandom) continue;
+        const battleId = (ent.classicBattleId as string | undefined) ?? (ent.classicBattleGeneralId as string | undefined) ?? null;
+        if (!battleId) continue;
+        const ev = getChronicleEventByBattleId(battleId);
+        if (ev?.battleCategory) return ev.battleCategory;
+        const fb = getClassicBattleById(battleId);
+        if (fb?.battleCategory) return fb.battleCategory;
+    }
+    return null;
+}
+
+/**
  * 这场仗对应哪一行核定海战参数。
  * 编年史战役按事件编号查（参数表里「萨拉米斯海战」「蓬扎海战」等同名不同年，只按名字会套错场）；
  * 编号查不到再按名字查，但年份要对得上。不是编年史战役：只按名字查，名字有重名就不认。
@@ -769,9 +787,13 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
         //    那条写的是「玩家入伍的仗不进 13，改弹大地图战斗面板观战」，但玩家开自动模式后
         //    基本一直在伍，等于战术模式永远进不去；与「随军必进 13」的定案也相冲。
         //    现在玩家入伍的仗照常进 13，其余门槛（双方兵力 ≥5000 / 不都是海军 / 双方都有将+精锐）不变。
-        // 🔴 [2026-11-16 主人定] 舰队对舰队或命中 103 场核定海战 → 海战场面，不进战术模式
+        // 🔴 [2026-11-25 主人令] 每个事件都有明确的战役属性（野战 / 攻城 / 守城 / 海战）：
+        //    历史事件只认 battleCategory === '海战' 才进海战场面；野战/攻城/守城一律进陆战战术场景（绝不按海滩点或船态判海战）。
+        const eventCategory1 = resolveEventBattleCategory([battle.attacker, battle.defender] as any[]);
         const navalParam1 = findNavalParamForBattle([battle.attacker, battle.defender] as any[], (battle as any).title ?? (battle as any).customTitle ?? null);
-        const navalFleet = (!isNavalVsFortress && !!navalParam1) || isNavalFleetBattle([battle.attacker], [battle.defender]);
+        const navalFleet = eventCategory1
+            ? eventCategory1 === '海战'
+            : ((!isNavalVsFortress && !!navalParam1) || isNavalFleetBattle([battle.attacker], [battle.defender]));
         if (navalFleet) {
             // 🔴 [2026-11-19] 编年史／经典战／核定海战：必进海战场面，不再因战术开关关着而 `return` 空转
             //    （纳克索斯等场会卡在战略图 CombatUI、船队不动）。
@@ -851,7 +873,7 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
                 battle.forceScene13Result(finalWinner, finalWinner === 'attacker' ? sv.attacker : sv.defender);
             }, undefined, t.center,
                 `${battle.attacker.id}|${battle.defender.id}|${app.timeSystem.getElapsedGameSeconds()}|${app.timeSystem.getYear()}`,
-                isNavalVsFortress ? 'siege' : battle.type, isNavalBattle,
+                isNavalVsFortress ? 'siege' : battle.type, eventCategory1 ? false : isNavalBattle,
                 battle.defender.id === followedId,
                 (battle as any).title ?? (battle as any).customTitle ?? null,
                 (battle as any).battleBriefing ?? (battle as any).siegeData?.battleBriefing ?? (battle as any).fieldBattleData?.battleBriefing ?? null,
@@ -945,8 +967,12 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
                     ?? defenders.find((u) => !!u.generalId)?.generalId
                     ?? defEntity?.getEntity?.()?._firstBattleDefenderGeneralId
                     ?? defEntity?.getEntity?.()?._siegeGarrisonGeneralId;
+                const eventCategory2 = resolveEventBattleCategory([...attackers, ...defenders]);
                 const navalParam2 = findNavalParamForBattle([...attackers, ...defenders], title ?? null);
-                if (att && def && ((!isNavalVsFortress && !!navalParam2) || isNavalFleetBattle(attackers, defenders))) {
+                const isEventNaval2 = eventCategory2
+                    ? eventCategory2 === '海战'
+                    : ((!isNavalVsFortress && !!navalParam2) || isNavalFleetBattle(attackers, defenders));
+                if (att && def && isEventNaval2) {
                     // 🔴 [2026-11-16 主人定] 舰队对舰队或命中核定海战 → 海战场面（双方兵力含援军合计）
                     startNavalWar(
                         app,
@@ -989,7 +1015,7 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
                         t.center,
                         `${battleField.id}|${app.timeSystem.getElapsedGameSeconds()}|${app.timeSystem.getYear()}`,
                         isNavalVsFortress ? 'siege' : battleField.type,
-                        isNavalBattle,
+                        eventCategory2 ? false : isNavalBattle,
                         defenders.some((u) => u.id === followedId),
                         title,
                         (battleField as any)?.battleBriefing ?? null,

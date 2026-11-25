@@ -13,7 +13,7 @@
 import { CHRONICLE_ROUTE_LEGS as ROUTE_LEGS } from '../../src/data/chronicle/ChronicleRouteLegs.generated';
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { CHRONICLE_SCRIPT } from '../../src/data/chronicle/ChronicleDirectorScript';
-import type { ChronicleMainlineEvent, ChronicleStrategicAnchor } from '../../src/data/chronicle/ChronicleTypes';
+import type { ChronicleBattleCategory, ChronicleMainlineEvent, ChronicleStrategicAnchor } from '../../src/data/chronicle/ChronicleTypes';
 import type { WeatherKind } from '../../src/world/environment/weatherCatalog';
 import { FACTION_GENERALS } from '../../src/data/FactionGenerals';
 import { BATTLEFIELD_CHARACTERS } from '../../src/data/BattlefieldCharacters';
@@ -320,9 +320,13 @@ for (const s of orderedScript) {
     };
     if (s.kind !== 'battle') errors.push(`${s.eventId} 主线每场都要开战（不收只播报的场）`);
     if (s.kind === 'battle') {
-        // 按史：战斗类型照 json 原文（攻城战／守城战／标有据点的关隘战按攻城管线走），攻城战必须写明被攻的城
-        // 守方援军（relief）：自城外赶来，在城下与围城之敌野战（按野战开拔行军），被围城的归属仍照 city 记
-        const isSiege = !s.relief && (e['战斗类型'] === '攻城战' || e['战斗类型'] === '守城战' || (e['战斗类型'] === '关隘战' && Boolean(s.city)));
+        // 🔴 [2026-11-25 主人令] 每个事件都在主库 JSON 明确标注「战役属性」（野战 / 攻城 / 守城 / 海战），
+        //    以此为唯一真源决定 isSiege / isNaval / battleCategory，彻底废除「关隘战 && s.city」机械判攻城。
+        const rawCat = e['战役属性'] as ChronicleBattleCategory | undefined;
+        const VALID_CATS = new Set<ChronicleBattleCategory>(['野战', '攻城', '守城', '海战']);
+        if (!rawCat || !VALID_CATS.has(rawCat)) errors.push(`${s.eventId} 缺或非法战役属性：${String(rawCat)}`);
+        const battleCategory: ChronicleBattleCategory = (rawCat && VALID_CATS.has(rawCat)) ? rawCat : '野战';
+        const isSiege = battleCategory === '攻城' || battleCategory === '守城';
         // 🔴 [2026-11-18] 战后据点修正（GG 史料核查 → CC 定案）：cityId＝换成离战场更近的据点；before/after＝改开战前/战后归属；extra＝战后另外易手
         const fx = cityFixes.get(s.eventId);
         if ((fx?.cityId || fx?.after || fx?.before) && !s.city) errors.push(`${s.eventId} 战后据点修正改 cityId/before/after，但这一场没有被攻城`);
@@ -368,6 +372,8 @@ for (const s of orderedScript) {
         const leadWins = s.winner === (s.role ?? 'attacker');
         const myTroops = s.winner === 'draw' ? winnerTroops : (leadWins ? winnerTroops : loserTroops);
         const enemyTroops = s.winner === 'draw' ? winnerTroops : (leadWins ? loserTroops : winnerTroops);
+        const role = s.role ?? 'attacker';
+        ev.battleCategory = battleCategory;
         ev.winner = s.winner;
         ev.battle = {
             generalId: s.leadGeneralId,
@@ -375,7 +381,8 @@ for (const s of orderedScript) {
             battleName: e['事件名称'],
             battleYear: year,
             battleType: isSiege ? 'siege' : 'field',
-            role: s.role ?? 'attacker',
+            battleCategory,
+            role,
             targetName: e['战场地点'],
             ...(isSiege && city ? { targetCityId: city.cityId } : {}),
             ...(city ? { chronicleCity: city } : {}),
@@ -403,7 +410,7 @@ for (const s of orderedScript) {
     //    游戏只在开打时双方都在海上才进海战场面（GameAppCombatHooks.isNavalFleetBattle），对手是在我方到达时于身边生成的。
     //    核定真海战表（NavalBattleParams）里的野战：战场取表里的水面坐标、最后一段走海路；否则军团到岸上，海战全打成陆战
     //    （审计 tools/chronicle/audit-naval-arrival.mts：改前主线 32 场海战的战场点全在陆上）。
-    const naval = NAVAL_BATTLE_PARAMS.find((p) => p.eventId === s.eventId);
+    const naval = ev.battleCategory === '海战' ? NAVAL_BATTLE_PARAMS.find((p) => p.eventId === s.eventId) : undefined;
     if (naval && ev.battle && ev.battle.battleType === 'field') {
         ev.battle.targetLat = naval.waterLat;
         ev.battle.targetLng = naval.waterLng;
@@ -566,6 +573,7 @@ const snapshot = {
             公历决战日: q?.公历决战日 ?? '',
             年份: ev.year,
             季节: SEASON_NAME[ev.season] ?? raw?.['季节'] ?? '',
+            战役属性: ev.battleCategory ?? '野战',
             战略播报: [...ev.strategic],
             ...(ev.strategicAnchors?.length
                 ? {

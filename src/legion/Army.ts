@@ -945,16 +945,24 @@ export class Army implements IBattleUnit {
 
         // 「掠过」判定取代旧的瞬移：船受最小转弯半径限制，本来就进不了路点那么近，
         //  但只要它已经贴到半径以内又开始**远离**，这个路点在航海意义上就是已经过了 ——
-        //  换下一个路点继续开，位置一寸不挪（旧实现在这里把船瞬移到点上）。
+        //  中间路点换下一个路点继续开、位置一寸不挪；若是**最终目的地**（isFinalWaypoint），
+        //  贴齐至 destination 再判到达，避免停在 0.08°–0.15° 处导致上层 ≤0.06° 准点校验反复重发寻路绕圈。
+        const completeWaypoint = () => {
+            if (isFinalWaypoint) {
+                this.position.lat = this.destination.lat;
+                this.position.lng = normalizeLongitude(this.destination.lng);
+            }
+            this.reachCurrentWaypoint();
+        };
         const receding =
             this.navalPrevDistToNext !== null && distToNext > this.navalPrevDistToNext;
         if (Math.abs(this.navalOrbitAngle) >= Army.NAVAL_ORBIT_ANGLE_LIMIT) {
             // 🔴 [2026-09-05] 绕圈的**主**判据：已经绕着这个路点转过 3/4 圈 —— 不管此刻离它多远、
             //    也不管这一帧是在靠近还是远离，都算过点。下面那两条基于距离的判据留着兜别的情形，
             //    但它们对「绕圈」本身是失灵的（绕圈时距离忽近忽远，见 navalOrbitAngle 说明）。
-            this.reachCurrentWaypoint();
+            completeWaypoint();
         } else if (receding && distToNext <= minTurnRadius) {
-            this.reachCurrentWaypoint();
+            completeWaypoint();
         } else {
             // 🔴 [2026-08-31] 兜底：只要「离路点没变近」就累计计时，超过 NAVAL_ORBIT_BAILOUT_SEC
             //    换下一个路点脱出。转弯半径公式再准也只是模型，真实里还有速度倍率、路点贴着
@@ -965,7 +973,7 @@ export class Army implements IBattleUnit {
             if (notCloser && this.navalOrbitSec + deltaTime >= Army.NAVAL_ORBIT_BAILOUT_SEC) {
                 // 换点，且**不要**再写 navalPrevDistToNext —— 上一段的距离会被当成新路点的
                 // 基准，下一帧第一时间误判成「没靠近」（reachCurrentWaypoint 已把它清空）。
-                this.reachCurrentWaypoint();
+                completeWaypoint();
             } else {
                 this.navalOrbitSec = notCloser ? this.navalOrbitSec + deltaTime : 0;
                 this.navalPrevDistToNext = distToNext;

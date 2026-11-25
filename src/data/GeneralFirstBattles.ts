@@ -50,6 +50,8 @@ export interface GeneralFirstBattle {
     battleMonth?: number;
     /** 战斗形态：'field' 野战（含据点位置野战） | 'siege' 攻城战 */
     battleType: 'field' | 'siege';
+    /** 战役四类属性：野战 / 攻城 / 守城 / 海战（按史写死，禁运行时靠海陆掩膜或船态猜测） */
+    battleCategory?: '野战' | '攻城' | '守城' | '海战';
     /** 我方在此战中的攻守身份：'attacker' 进攻方（默认） | 'defender' 防守方（本地迎击/保卫战） */
     role?: 'attacker' | 'defender';
     /** 战场或目标据点显示名称 */

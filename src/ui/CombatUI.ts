@@ -4618,13 +4618,14 @@ export class CombatUI {
         const classicHeroId = (classicHeroU?.getEntity?.()?.classicBattleGeneralId as string | undefined) ?? classicHeroU?.generalId ?? null;
         const classicFb = getClassicBattleById((classicHeroU?.getEntity?.()?.classicBattleId as string | undefined) ?? classicHeroId) ?? undefined;
         const followedOnDef = followedId ? defenders.some(u => u.id === followedId) : false;
-        const regionalKind: '野战' | '攻城' | '守城' | '海战' = isNavalWar
-            ? '海战'
-            : isSiegeRegional
-                ? (classicFb?.battleType === 'siege'
-                    ? (classicFb.role === 'defender' ? '守城' : '攻城')
-                    : (followedOnDef ? '守城' : '攻城'))
-                : '野战';
+        const regionalKind: '野战' | '攻城' | '守城' | '海战' = classicFb?.battleCategory
+            ?? (isNavalWar
+                ? '海战'
+                : isSiegeRegional
+                    ? (classicFb?.battleType === 'siege'
+                        ? (classicFb.role === 'defender' ? '守城' : '攻城')
+                        : (followedOnDef ? '守城' : '攻城'))
+                    : '野战');
         this.syncBattleKindUI(regionalKind);
 
         this.updateMultiplierBadges(attacker, defender);

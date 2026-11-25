@@ -30,6 +30,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": true
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "ailan_julushi",
@@ -37,6 +38,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "帕萨尔加德之战",
             "battleYear": -550,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "帕萨尔加德",
             "routeVia": [
@@ -91,6 +93,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "draw",
         "battle": {
             "generalId": "ailan_julushi",
@@ -98,6 +101,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "普特里亚之战",
             "battleYear": -547,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "普特里亚",
             "routeVia": [
@@ -174,6 +178,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "ailan_julushi",
@@ -181,6 +186,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "提姆布拉战役",
             "battleYear": -547,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "撒狄提姆布拉平原",
             "chronicleCity": {
@@ -258,6 +264,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "aqimeinide_harpagus",
@@ -265,6 +272,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "福西亚战役",
             "battleYear": -545,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "福西亚港城",
             "targetCityId": "city_kelazuomeinai",
@@ -327,6 +335,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "aqimeinide_harpagus",
@@ -334,6 +343,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "克桑托斯战役",
             "battleYear": -544,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "克桑托斯城",
             "targetCityId": "city_xanthos",
@@ -414,6 +424,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "ailan_julushi",
@@ -421,6 +432,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "俄庇斯河岸会战",
             "battleYear": -539,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "底格里斯河畔俄庇斯",
             "chronicleCity": {
@@ -479,6 +491,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "ailan_julushi",
@@ -486,6 +499,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "巴比伦战役",
             "battleYear": -539,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "巴比伦都城",
             "targetCityId": "city_babilun",
@@ -541,6 +555,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "ailan_julushi",
@@ -548,6 +563,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "药杀水战役",
             "battleYear": -530,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "药杀水北岸草原",
             "routeVia": [
@@ -813,6 +829,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_cambyses",
@@ -820,6 +837,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "佩鲁西姆战役",
             "battleYear": -525,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "佩卢西姆至孟菲斯",
             "chronicleCity": {
@@ -1002,6 +1020,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "aqimeinide_daliushi",
@@ -1009,6 +1028,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "扎扎纳战役",
             "battleYear": -522,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "幼发拉底河畔扎扎纳与巴比伦",
             "chronicleCity": {
@@ -1070,6 +1090,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "aqimeinide_daliushi",
@@ -1077,6 +1098,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "昆杜鲁什战役",
             "battleYear": -521,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "米底昆杜鲁什与埃克巴坦那",
             "chronicleCity": {
@@ -1145,6 +1167,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "gen_artaphernes",
@@ -1152,6 +1175,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "撒狄战役",
             "battleYear": -498,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "吕底亚首府撒狄",
             "targetCityId": "city_sifaerde",
@@ -1199,6 +1223,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_artaphernes",
@@ -1206,6 +1231,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "拉德海战",
             "battleYear": -494,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "米利都港外拉德岛海域",
             "routeVia": [
@@ -1278,6 +1304,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_artaphernes",
@@ -1285,6 +1312,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "米利都围城战",
             "battleYear": -494,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "伊奥尼亚首府米利都",
             "targetCityId": "city_miletus",
@@ -1337,6 +1365,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "gen_datis",
@@ -1344,6 +1373,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "马拉松之战",
             "battleYear": -490,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "阿提卡东岸马拉松平原",
             "routeVia": [
@@ -1462,6 +1492,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe2_xerxes_i",
@@ -1469,6 +1500,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "温泉关之战",
             "battleYear": -480,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "中希腊门户温泉关隘口",
             "routeVia": [
@@ -1525,6 +1557,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "海战",
         "winner": "defender",
         "battle": {
             "generalId": "bfe2_xerxes_i",
@@ -1532,6 +1565,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "萨拉米斯海战",
             "battleYear": -480,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "雅典西侧萨拉米斯海峡",
             "chronicleCity": {
@@ -1610,6 +1644,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "gen_aristides",
@@ -1617,6 +1652,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "普拉提亚之战",
             "battleYear": -479,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "维奥蒂亚南境普拉提亚原野",
             "routeFinalLeg": {
@@ -1662,6 +1698,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "lagoniya_leotychidas",
@@ -1669,6 +1706,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "米卡列之战",
             "battleYear": -479,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "小亚细亚西岸米卡列海角",
             "routeVia": [
@@ -1725,6 +1763,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_aristides",
@@ -1732,6 +1771,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "拜占庭战役",
             "battleYear": -478,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "博斯普鲁斯海峡要塞拜占庭",
             "targetCityId": "city_junshitandingbao",
@@ -1848,6 +1888,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xila_cimon",
@@ -1855,6 +1896,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "埃伊翁围城战",
             "battleYear": -476,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "斯特鲁马河口重镇埃伊翁",
             "targetCityId": "city_anfeibolisi",
@@ -1934,6 +1976,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
             "generalId": "xila_cimon",
@@ -1941,6 +1984,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "欧律墨冬水陆会战",
             "battleYear": -466,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "潘菲利亚欧律墨冬河口",
             "routeVia": [
@@ -2047,6 +2091,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xila_cimon",
@@ -2054,6 +2099,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "萨索斯围城战",
             "battleYear": -463,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "北爱琴海萨索斯岛主城",
             "targetCityId": "city_thasos",
@@ -2146,6 +2192,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "xila_pericles",
@@ -2153,6 +2200,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "塔纳格拉之战",
             "battleYear": -457,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "维奥蒂亚东南塔纳格拉原野",
             "routeFinalLeg": {
@@ -2199,6 +2247,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
             "generalId": "xila_cimon",
@@ -2206,6 +2255,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "塞浦路斯萨拉米斯之战",
             "battleYear": -450,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "塞浦路斯东岸萨拉米斯海域",
             "routeVia": [
@@ -2349,15 +2399,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xila_pericles",
             "battleId": "chron:evt_0112",
             "battleName": "优卑亚战役",
             "battleYear": -446,
-            "battleType": "field",
+            "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "优卑亚岛卡尔基斯至希斯提亚亚",
+            "targetCityId": "city_kalisituosi",
+            "chronicleCity": {
+                "cityId": "city_kalisituosi",
+                "before": "chalcis",
+                "after": "xila"
+            },
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -2401,6 +2459,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xila_pericles",
@@ -2408,6 +2467,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "萨摩斯围城战",
             "battleYear": -439,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "爱琴海东岸萨摩斯城",
             "targetCityId": "city_miletus",
@@ -2459,6 +2519,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "lagoniya_archidamus_ii",
@@ -2466,6 +2527,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "普拉提亚围城战",
             "battleYear": -429,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "基泰龙山麓普拉提亚",
             "targetCityId": "city_thebes",
@@ -2535,6 +2597,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xila_demosthenes",
@@ -2542,6 +2605,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "斯法克特里亚战役",
             "battleYear": -425,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "派洛斯湾口斯法克特里亚岛",
             "routeFinalLeg": {
@@ -2600,6 +2664,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "gen_brasidas",
@@ -2607,6 +2672,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "安菲波利斯战役",
             "battleYear": -422,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "斯特里蒙河东岸安菲波利斯",
             "routeFinalLeg": {
@@ -2652,6 +2718,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "lagoniya_agis_ii",
@@ -2659,6 +2726,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "曼丁尼亚平原战役",
             "battleYear": -418,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "阿卡迪亚曼丁尼亚平原",
             "routeVia": [
@@ -2715,6 +2783,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "海战",
         "winner": "defender",
         "battle": {
             "generalId": "syracuse_gylippus",
@@ -2722,6 +2791,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "叙拉古大港海战",
             "battleYear": -413,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "defender",
             "targetName": "叙拉古大港与阿西纳罗斯河",
             "routeFinalLeg": {
@@ -2784,6 +2854,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "MONSOON_SQUALL",
+        "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
             "generalId": "xila_alcibiades",
@@ -2791,6 +2862,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "库梓库斯战役",
             "battleYear": -410,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "普罗滂提斯海库梓库斯湾",
             "routeFinalLeg": {
@@ -2858,6 +2930,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xila_alcibiades",
@@ -2865,6 +2938,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "拜占庭围城战",
             "battleYear": -408,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "博斯普鲁斯海峡拜占庭",
             "targetCityId": "city_junshitandingbao",
@@ -2960,6 +3034,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_lysander",
@@ -2967,6 +3042,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "羊河口海战",
             "battleYear": -405,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "赫勒斯滂海峡羊河口滩头",
             "chronicleCitiesAfter": [
@@ -3031,12 +3107,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     ],
                     "coords": [
                         {
-                            "lat": 40.3109,
-                            "lng": 26.5517
-                        },
-                        {
-                            "lat": 40.275,
-                            "lng": 26.535
+                            "lat": 40.255,
+                            "lng": 26.49
                         },
                         {
                             "lat": 40.247,
@@ -3084,6 +3156,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_lysander",
@@ -3091,6 +3164,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "雅典围城战",
             "battleYear": -404,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "雅典长墙与比雷埃夫斯港",
             "targetCityId": "city_yadian",
@@ -3187,6 +3261,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "aqimeinide_cyrus_younger",
@@ -3194,6 +3269,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "库纳克萨战役",
             "battleYear": -401,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "幼发拉底河左岸库纳克萨",
             "routeVia": [
@@ -3306,6 +3382,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xila_xenophon",
@@ -3313,6 +3390,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "亚美尼亚高原战役",
             "battleYear": -400,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "亚美尼亚高原至特拉佩祖斯山隘",
             "routeVia": [
@@ -3398,6 +3476,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe2_conon",
@@ -3405,6 +3484,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "克尼多斯海战",
             "battleYear": -394,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "卡里亚西南端克尼多斯外海",
             "routeVia": [
@@ -3484,6 +3564,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xila_iphicrates",
@@ -3491,6 +3572,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "勒卡乌姆战役",
             "battleYear": -390,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "科林斯西港勒卡乌姆平原",
             "routeFinalLeg": {
@@ -3537,6 +3619,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SNOW",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "boootiya_pelopidas",
@@ -3544,6 +3627,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "底比斯解放卡德米亚之战",
             "battleYear": -379,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "底比斯卡德米亚卫城",
             "targetCityId": "city_thebes",
@@ -3596,6 +3680,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "boootiya_pelopidas",
@@ -3603,6 +3688,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "泰吉拉之战",
             "battleYear": -375,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "维奥蒂亚泰吉拉山口",
             "routeFinalLeg": {
@@ -3648,6 +3734,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "gen_epaminondas",
@@ -3655,6 +3742,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "留克特拉会战",
             "battleYear": -371,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "维奥蒂亚留克特拉平原",
             "routeFinalLeg": {
@@ -3700,6 +3788,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_epaminondas",
@@ -3707,6 +3796,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "曼丁尼亚会战",
             "battleYear": -362,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "阿卡迪亚曼丁尼亚平原",
             "routeVia": [
@@ -3772,6 +3862,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_philip_ii",
@@ -3779,6 +3870,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "埃里贡河谷会战",
             "battleYear": -358,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "上马其顿埃里贡河谷平原",
             "routeVia": [
@@ -3831,6 +3923,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_philip_ii",
@@ -3838,6 +3931,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "梅托涅围城战",
             "battleYear": -354,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "塞尔迈湾西岸梅托涅城",
             "targetCityId": "city_salonica",
@@ -3889,6 +3983,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_philip_ii",
@@ -3896,6 +3991,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "番红花原野会战",
             "battleYear": -352,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "色萨利帕加塞湾畔番红花原野",
             "routeVia": [
@@ -3952,6 +4048,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_philip_ii",
@@ -3959,6 +4056,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "奥林索斯围城战",
             "battleYear": -348,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "卡尔基斯半岛首府奥林索斯",
             "targetCityId": "city_aolinsuosi",
@@ -4021,6 +4119,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_philip_ii",
@@ -4028,6 +4127,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "喀罗尼亚会战",
             "battleYear": -338,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "维奥蒂亚喀罗尼亚平原",
             "chronicleCitiesAfter": [
@@ -4104,6 +4204,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -4111,6 +4212,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "底比斯战役",
             "battleYear": -335,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "维奥蒂亚底比斯城外及城区",
             "targetCityId": "city_thebes",
@@ -4173,6 +4275,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -4180,6 +4283,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "格拉尼库斯河会战",
             "battleYear": -334,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "小亚细亚西北格拉尼库斯河畔",
             "chronicleCitiesAfter": [
@@ -4269,6 +4373,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -4276,6 +4381,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "哈利卡纳苏斯围城战",
             "battleYear": -334,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "卡里亚海防首府哈利卡纳苏斯",
             "targetCityId": "city_halikanasu",
@@ -4365,6 +4471,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -4372,6 +4479,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "伊苏斯会战",
             "battleYear": -333,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "奇里乞亚海湾伊苏斯皮纳罗斯河原",
             "routeVia": [
@@ -4513,6 +4621,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -4520,6 +4629,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "推罗围城战",
             "battleYear": -332,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "腓尼基海岸推罗海岛坚城",
             "targetCityId": "city_tuile",
@@ -4583,6 +4693,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -4590,6 +4701,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "加沙围城战",
             "battleYear": -332,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "巴勒斯坦南端沙漠门户加沙城",
             "targetCityId": "city_jiasa",
@@ -4655,6 +4767,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -4662,6 +4775,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "高加米拉会战",
             "battleYear": -331,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "亚述底格里斯河东岸高加米拉平原",
             "routeVia": [
@@ -4805,6 +4919,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SNOW",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -4812,6 +4927,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "波斯门之战",
             "battleYear": -330,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "扎格罗斯山脉波斯门险隘",
             "chronicleCitiesAfter": [
@@ -4901,6 +5017,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -4908,6 +5025,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "药杀水之战",
             "battleYear": -329,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "中亚药杀水渡口与北岸草原",
             "routeVia": [
@@ -5143,6 +5261,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "maqidun_coenus",
@@ -5150,6 +5269,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "加拜之战",
             "battleYear": -328,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "索格狄亚那西境加拜荒原",
             "routeVia": [
@@ -5207,6 +5327,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "FREEZE",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -5214,6 +5335,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "粟特岩战役",
             "battleYear": -327,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "索格狄亚那天险粟特岩堡",
             "targetCityId": "city_suogediyanayan",
@@ -5268,6 +5390,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_STORM",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -5275,6 +5398,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "海达斯佩斯河战役",
             "battleYear": -326,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "旁遮普希达斯皮斯河东岸泥原",
             "routeVia": [
@@ -5390,6 +5514,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alexander_great",
@@ -5397,6 +5522,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "木尔坦围城战",
             "battleYear": -325,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "旁遮普南部马利亚人主城木尔坦",
             "targetCityId": "city_malisi",
@@ -5480,6 +5606,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "lingqiu_zhaowuling",
@@ -5487,6 +5614,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "丹丘之战",
             "battleYear": -305,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "太行东麓中山丹丘与鸱之塞",
             "targetCityId": "city_daomaguan",
@@ -5564,6 +5692,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "lingqiu_zhaowuling",
@@ -5571,6 +5700,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "云中之战",
             "battleYear": -300,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "阴山南麓与河套东缘云中原野",
             "routeVia": [
@@ -5645,6 +5775,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "lingqiu_zhaowuling",
@@ -5652,6 +5783,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "灵寿灭中山之战",
             "battleYear": -296,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "太行山东麓中山王都灵寿",
             "targetCityId": "city_zhending",
@@ -5743,6 +5875,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xin_baiqi",
@@ -5750,6 +5883,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "伊阙之战",
             "battleYear": -293,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "洛阳南郊伊水龙门山口伊阙",
             "routeVia": [
@@ -5806,6 +5940,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xin_baiqi",
@@ -5813,6 +5948,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "垣城攻魏之战",
             "battleYear": -292,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "中条山南麓黄河北岸垣城",
             "targetCityId": "city_zhiguan",
@@ -5864,6 +6000,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yan_leyi",
@@ -5871,6 +6008,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "济西之战",
             "battleYear": -284,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "山东济水西岸平原",
             "routeVia": [
@@ -5937,6 +6075,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xin_baiqi",
@@ -5944,6 +6083,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "鄢郢破都之战",
             "battleYear": -278,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "江汉平原楚国国都纪南郢城",
             "targetCityId": "city_ying",
@@ -6054,6 +6194,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xin_baiqi",
@@ -6061,6 +6202,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "华阳之战",
             "battleYear": -273,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "新郑北郊韩国重镇华阳",
             "routeVia": [
@@ -6141,6 +6283,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "liguo_zhaoshe",
@@ -6148,6 +6291,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阏与之战",
             "battleYear": -269,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "太行山腹地险塞阏与",
             "routeFinalLeg": {
@@ -6193,6 +6337,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xin_baiqi",
@@ -6200,6 +6345,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "南阳绝太行道之战",
             "battleYear": -263,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "太行山南麓南阳与羊肠坂陉道",
             "targetCityId": "city_tianjinguan",
@@ -6289,6 +6435,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xin_baiqi",
@@ -6296,6 +6443,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "长平之战",
             "battleYear": -260,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "上党长平丹水河谷",
             "chronicleFrom": "city_tianjinguan",
@@ -6337,6 +6485,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shang_weiwuji",
@@ -6344,6 +6493,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "邯郸之战",
             "battleYear": -257,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "赵都邯郸城外",
             "routeVia": [
@@ -6407,6 +6557,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "qin_jiu",
@@ -6414,6 +6565,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "秦灭西周国之战",
             "battleYear": -256,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "洛阳王城与伊阙",
             "targetCityId": "city_luoyang",
@@ -6496,6 +6648,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "qin_lvbuwei",
@@ -6503,6 +6656,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "秦灭东周国之战",
             "battleYear": -249,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河南巩邑与洛阳",
             "targetCityId": "city_hulaoguan",
@@ -6594,6 +6748,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "qin_mengao",
@@ -6601,6 +6756,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "蒙骜攻赵定太原之战",
             "battleYear": -248,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "晋阳及榆次狼孟",
             "targetCityId": "city_taiyuan",
@@ -6679,6 +6835,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shang_weiwuji",
@@ -6686,6 +6843,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "河外之战",
             "battleYear": -247,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "黄河以南陕华河外至函谷关",
             "routeVia": [
@@ -6758,6 +6916,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "wuzhou_limu",
@@ -6765,6 +6924,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "赵破匈奴雁门之战",
             "battleYear": -244,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "代郡与雁门塞外草原",
             "routeFinalLeg": {
@@ -6811,6 +6971,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "qin_lvbuwei",
@@ -6818,6 +6979,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "蕞之战",
             "battleYear": -241,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "咸阳东翼临潼蕞城",
             "targetCityId": "city_changan",
@@ -6866,6 +7028,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "ruo_wangjian",
@@ -6873,6 +7036,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "邺之战",
             "battleYear": -236,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "赵境邺城与太行阏与",
             "targetCityId": "city_anyang",
@@ -6958,6 +7122,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "qin_hengyi",
@@ -6965,6 +7130,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "平阳之战",
             "battleYear": -234,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漳水北岸平阳与武城",
             "routeFinalLeg": {
@@ -7010,6 +7176,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "wuzhou_limu",
@@ -7017,6 +7184,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "肥之战",
             "battleYear": -233,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "太行东麓宜安与肥累",
             "routeVia": [
@@ -7089,6 +7257,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "qin_teng",
@@ -7096,6 +7265,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "秦灭韩之战",
             "battleYear": -230,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "韩国都城新郑",
             "targetCityId": "city_xinzheng",
@@ -7159,16 +7329,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "ruo_wangjian",
             "battleId": "chron:evt_0340",
             "battleName": "东阳之战",
             "battleYear": -228,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "赵都邯郸与东阳",
-            "targetCityId": "city_handan",
             "chronicleCity": {
                 "cityId": "city_handan",
                 "before": "zhao",
@@ -7269,16 +7440,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "ruo_wangjian",
             "battleId": "chron:evt_0342",
             "battleName": "易水之战",
             "battleYear": -226,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "易水西岸至燕都蓟城",
-            "targetCityId": "city_beijing",
             "chronicleCity": {
                 "cityId": "city_beijing",
                 "before": "yan",
@@ -7360,6 +7532,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "qin_wangben",
@@ -7367,6 +7540,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "大梁之战",
             "battleYear": -225,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "魏都大梁",
             "targetCityId": "city_bianliang",
@@ -7456,6 +7630,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_li_xin",
@@ -7463,6 +7638,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "城父之战",
             "battleYear": -225,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "淮北重镇城父",
             "routeVia": [
@@ -7554,6 +7730,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "ruo_wangjian",
@@ -7561,6 +7738,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "蕲南之战",
             "battleYear": -224,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "淮北平舆至蕲南原野",
             "chronicleCitiesAfter": [
@@ -7676,6 +7854,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "ruo_wangjian",
@@ -7683,6 +7862,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "秦灭楚寿春淮南之战",
             "battleYear": -223,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "楚都寿春与淮南",
             "targetCityId": "city_shouxian",
@@ -7745,6 +7925,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "qin_wangben",
@@ -7752,6 +7933,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "秦灭燕辽东襄平之战",
             "battleYear": -222,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "辽东郡治襄平",
             "targetCityId": "city_liaoyang",
@@ -7838,6 +8020,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "qin_wangben",
@@ -7845,6 +8028,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "秦灭齐临淄之战",
             "battleYear": -221,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "齐都临淄",
             "targetCityId": "city_linzi",
@@ -7971,6 +8155,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_14",
@@ -7978,6 +8163,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "越城岭之战",
             "battleYear": -218,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "岭南越城岭与桂北山林",
             "routeVia": [
@@ -8055,6 +8241,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "baiyang_mengtian",
@@ -8062,6 +8249,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "蒙恬北击匈奴高阙河套之战",
             "battleYear": -215,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河套河南地至阴山高阙",
             "routeVia": [
@@ -8155,6 +8343,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "nanyue_zhaotuo",
@@ -8162,6 +8351,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "秦平定岭南番禺之战",
             "battleYear": -214,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "岭南珠江口番禺及桂林",
             "targetCityId": "city_panyu",
@@ -8231,16 +8421,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "zhangchu_chensheng",
             "battleId": "chron:evt_0365",
             "battleName": "大泽乡之战",
             "battleYear": -209,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "蕲县大泽乡至淮阳陈县",
-            "targetCityId": "city_huaiyang",
             "chronicleCity": {
                 "cityId": "city_huaiyang",
                 "before": "qin",
@@ -8307,6 +8498,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "zhangchu_zhouwen",
@@ -8314,6 +8506,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "戏水之战",
             "battleYear": -209,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "咸阳东郊临潼戏水",
             "routeVia": [
@@ -8371,6 +8564,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "MONSOON_SQUALL",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "wazhai_zhanghan",
@@ -8378,6 +8572,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "定陶之战",
             "battleYear": -208,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "山东定陶城下",
             "routeVia": [
@@ -8475,6 +8670,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_17",
@@ -8482,6 +8678,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "巨鹿之战",
             "battleYear": -207,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "河北巨鹿城外与漳水",
             "routeVia": [
@@ -8547,6 +8744,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_liubang",
@@ -8554,6 +8752,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "还定三秦陈仓之战",
             "battleYear": -206,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "秦岭北口陈仓与关中好畤",
             "targetCityId": "city_dasanguan",
@@ -8633,6 +8832,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_liubang",
@@ -8640,6 +8840,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "彭城之战",
             "battleYear": -205,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "西楚都城彭城与睢水",
             "routeVia": [
@@ -8720,16 +8921,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xianyu_hanxin",
             "battleId": "chron:evt_0373",
             "battleName": "井陉之战",
             "battleYear": -205,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "太行井陉口与绵蔓水",
-            "targetCityId": "city_jingxingguan",
             "chronicleCity": {
                 "cityId": "city_jingxingguan",
                 "before": "zhao",
@@ -8811,6 +9013,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xianyu_hanxin",
@@ -8818,6 +9021,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "潍水之战",
             "battleYear": -204,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "山东高密潍水河岸",
             "routeVia": [
@@ -8919,16 +9123,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_liubang",
             "battleId": "chron:evt_0375",
             "battleName": "成皋汜水之战",
             "battleYear": -203,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河南荥阳西成皋关与汜水",
-            "targetCityId": "city_hulaoguan",
             "chronicleCity": {
                 "cityId": "city_hulaoguan",
                 "before": "chuguo",
@@ -8977,6 +9182,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xianyu_hanxin",
@@ -8984,6 +9190,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "垓下之战",
             "battleYear": -202,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "安徽灵璧垓下至乌江",
             "routeVia": [
@@ -9038,7 +9245,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 39.05,
             "lng": 112.24
         },
-        "leadGeneralId": "xiongnu_gen_42",
+        "leadGeneralId": "xiongnu_maodun",
         "strategic": [
             "垓下合围定鼎天下，楚霸王自刎乌江，汉帝建国后中原百废待兴。漠北草原却在此时崛起雄主冒顿，弑父称单于后控弦之士遍布塞外。公元前二〇一年秋，冒顿趁大汉初定国力未复，率铁骑南下围马邑。镇守北疆的韩王信孤军难敌，塞北战火骤然点燃。"
         ],
@@ -9054,14 +9261,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
-            "generalId": "xiongnu_gen_42",
+            "generalId": "xiongnu_maodun",
             "battleId": "chron:evt_0378",
             "battleName": "马邑围城战",
             "battleYear": -201,
             "battleType": "siege",
-            "role": "defender",
+            "battleCategory": "攻城",
+            "role": "attacker",
             "targetName": "代北边塞重镇马邑",
             "targetCityId": "city_ningwuguan",
             "chronicleCity": {
@@ -9069,13 +9278,72 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "han_d",
                 "after": "xiongnu"
             },
-            "chronicleFrom": "city_ningwuguan",
+            "routeVia": [
+                {
+                    "name": "君子津",
+                    "lat": 40.2732,
+                    "lng": 111.1404,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_shuofang",
+                                "name": "朔方",
+                                "lat": 40.75,
+                                "lng": 108.65
+                            },
+                            {
+                                "id": "city_chilechuan",
+                                "name": "九原",
+                                "lat": 40.591029,
+                                "lng": 110.044556
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "善无",
+                    "lat": 39.998214,
+                    "lng": 112.420349,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_shengle",
+                                "name": "盛乐",
+                                "lat": 40.38,
+                                "lng": 111.82
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "偏头关",
+                    "lat": 39.43,
+                    "lng": 111.5,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_eyangling",
+                                "name": "恶阳岭",
+                                "lat": 39.91,
+                                "lng": 111.65
+                            }
+                        ]
+                    }
+                }
+            ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
+            "chronicleFrom": "city_toumancheng",
             "targetLat": 39.05,
             "targetLng": 112.24,
             "myTroops": 20000,
-            "enemyFactionId": "xiongnu",
-            "enemyFactionName": "匈奴",
-            "enemyGeneralId": "xiongnu_maodun",
+            "enemyFactionId": "han_d",
+            "enemyFactionName": "刘汉",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -9109,6 +9377,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_FOG",
+        "battleCategory": "野战",
         "winner": "draw",
         "battle": {
             "generalId": "xiongnu_maodun",
@@ -9116,6 +9385,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "白登之战",
             "battleYear": -200,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "山西大同东北平城白登山",
             "routeVia": [
@@ -9173,6 +9443,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_liubang",
@@ -9180,6 +9451,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "东垣讨击韩王信余部之战",
             "battleYear": -199,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "赵地东垣城",
             "targetCityId": "city_zhending",
@@ -9263,7 +9535,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "东垣平定不久，以赵相国监守赵代边兵的陈豨于公元前一九七年秋反叛。陈豨勾结匈奴与北疆叛部，连陷代地诸城，声势震动关东。汉帝决定亲征平乱，并召忠厚沉稳的周勃随行主战。汉军主力进抵曲逆一带，准备迎头痛击叛军锋锐。"
         ],
         "tactical": [
-            "曲逆地处太行东麓要道，陈豨叛军企图凭借城邑与游骑阻挡汉军北上。汉帝坐镇邯郸以重赏瓦解叛将，同时命周勃率精锐正面攻城破阵。周勃用兵沉稳扎实，步步收紧包围圈、专打叛军精锐核心。刘邦已将稳疆重任渐次交到周勃肩上，曲逆城下杀机四起。"
+            "曲逆地处太行东麓要道，陈豨叛军企图凭借城邑与游骑阻挡汉军北上。汉帝坐镇邯郸以重赏瓦解叛将，同时命周勃率精锐正面突阵破敌。周勃用兵沉稳扎实，步步收紧包围圈、专打叛军精锐核心。刘邦已将稳疆重任渐次交到周勃肩上，曲逆城下杀机四起。"
         ],
         "source": "史记·高祖本纪；史记·韩信卢绾列传；史记·绛侯周勃世家",
         "chapter": {
@@ -9274,6 +9546,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_liubang",
@@ -9281,6 +9554,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "曲逆之战",
             "battleYear": -197,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "邯郸北境与曲逆原野",
             "chronicleCity": {
@@ -9349,6 +9623,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_48",
@@ -9356,6 +9631,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "参合斩韩王信之战",
             "battleYear": -196,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "代北参合城",
             "targetCityId": "city_canhe",
@@ -9462,6 +9738,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_liubang",
@@ -9469,6 +9746,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "蕲西之战",
             "battleYear": -196,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "淮北蕲西会甄原野",
             "chronicleCity": {
@@ -9585,6 +9863,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "yangshao_zhoubo",
@@ -9592,6 +9871,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "上兰之战",
             "battleYear": -195,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "燕北上兰与沮阳",
             "targetCityId": "city_juyongguan",
@@ -9755,16 +10035,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": true
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_gongheguo_gen_51",
             "battleId": "chron:evt_0392",
             "battleName": "温泉关破塞琉古之战",
             "battleYear": -191,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "中希腊温泉关隘口",
-            "targetCityId": "city_deerfei",
             "chronicleCity": {
                 "cityId": "city_deerfei",
                 "before": "sailiugu",
@@ -9853,6 +10134,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_cb_luoma_diguo_5",
@@ -9860,6 +10142,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "马格尼西亚会战",
             "battleYear": -190,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "吕底亚马格尼西亚平原",
             "chronicleCity": {
@@ -9957,6 +10240,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_gongheguo_gen_1",
@@ -9964,6 +10248,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "加拉太奥林匹斯山之战",
             "battleYear": -189,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "弗里吉亚东境奥林匹斯山",
             "chronicleCity": {
@@ -10049,6 +10334,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "draw",
         "battle": {
             "generalId": "luoma_gongheguo_gen_1",
@@ -10056,6 +10342,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "库普塞拉战役",
             "battleYear": -188,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "色雷斯库普塞拉林谷隘道",
             "chronicleCity": {
@@ -10150,6 +10437,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "luoma_gongheguo_gen_59",
@@ -10157,6 +10445,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "埃布拉战役",
             "battleYear": -181,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "卡尔佩塔尼亚埃布拉城郊",
             "chronicleCity": {
@@ -10241,6 +10530,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "luoma_gongheguo_gen_59",
@@ -10248,6 +10538,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "曼利亚努斯战役",
             "battleYear": -180,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "近西班牙曼利亚努斯山隘",
             "chronicleCity": {
@@ -10309,6 +10600,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_gongheguo_shouling",
@@ -10316,6 +10608,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "孔普莱加战役",
             "battleYear": -179,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "埃布罗高原孔普莱加城",
             "targetCityId": "city_numantia",
@@ -10388,6 +10681,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_gongheguo_gen_63",
@@ -10395,6 +10689,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "卡利尼库斯骑兵会战",
             "battleYear": -171,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "色萨利拉里萨北郊卡利尼库斯丘",
             "routeVia": [
@@ -10462,6 +10757,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SNOW",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "maqidun_gen_61",
@@ -10469,6 +10765,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "乌斯卡纳战役",
             "battleYear": -169,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "伊利里亚东境乌斯卡纳要塞",
             "targetCityId": "city_prilep",
@@ -10522,6 +10819,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "maqidun_gen_61",
@@ -10529,6 +10827,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "皮德纳战役",
             "battleYear": -168,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "马其顿南境皮德纳平原",
             "chronicleCity": {
@@ -10597,6 +10896,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "arevaci_gen_66",
@@ -10604,6 +10904,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "努曼提亚战役",
             "battleYear": -153,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "杜罗河上游森林与努曼提亚城外",
             "chronicleCity": {
@@ -10665,6 +10966,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "arevaci_shouling",
@@ -10672,6 +10974,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "奥基利斯战役",
             "battleYear": -152,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "近西班牙哈隆河谷奥基利斯与内尔托布里加",
             "targetCityId": "city_zaragoza",
@@ -10719,6 +11022,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "draw",
         "battle": {
             "generalId": "luoma_gongheguo_gen_3",
@@ -10726,6 +11030,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "因泰尔卡蒂亚战役",
             "battleYear": -151,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "杜罗河平原因泰尔卡蒂亚城",
             "targetCityId": "city_la_mota",
@@ -10791,6 +11096,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "numidia_gen_69",
@@ -10798,6 +11104,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "奥罗斯科帕战役",
             "battleYear": -150,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "北非突尼斯西北奥罗斯科帕丘陵",
             "routeVia": [
@@ -10856,6 +11163,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "ansxi_gen_4",
@@ -10863,6 +11171,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "埃克巴坦那战役",
             "battleYear": -148,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "伊朗高原米底夏都埃克巴坦那",
             "targetCityId": "city_hamadan",
@@ -10981,16 +11290,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luxitaniya_viriathus",
             "battleId": "chron:evt_0437",
             "battleName": "特里博拉战役",
             "battleYear": -147,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "远西班牙南部特里博拉峡谷",
-            "targetCityId": "city_lisiben",
             "chronicleCity": {
                 "cityId": "city_lisiben",
                 "before": "luoma_gongheguo",
@@ -11067,6 +11377,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_gongheguo_gen_3",
@@ -11074,6 +11385,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "迦太基围城战",
             "battleYear": -146,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "迦太基军港与比尔萨卫城",
             "targetCityId": "city_jiataji",
@@ -11167,6 +11479,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "ansxi_gen_4",
@@ -11174,6 +11487,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "塞琉西亚战役",
             "battleYear": -141,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "两河流域塞琉西亚与巴比伦",
             "targetCityId": "city_babilun",
@@ -11270,6 +11584,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "ansxi_gen_4",
@@ -11277,6 +11592,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "苏萨西原战役",
             "battleYear": -140,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "美索不达米亚与埃兰苏萨西原",
             "chronicleCity": {
@@ -11339,6 +11655,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shuofang_weiqing",
@@ -11346,6 +11663,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "龙城之战",
             "battleYear": -129,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠南塞北龙城祭所",
             "routeVia": [
@@ -11455,6 +11773,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shuofang_weiqing",
@@ -11462,6 +11781,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "雁门之战",
             "battleYear": -128,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "雁门郡善无塞外草原",
             "routeVia": [
@@ -11535,6 +11855,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shuofang_weiqing",
@@ -11542,6 +11863,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "河南之战",
             "battleYear": -127,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河套高阙至陇西河南地",
             "chronicleCity": {
@@ -11606,6 +11928,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xiongnu_yizhixie",
@@ -11613,6 +11936,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "单于王庭之战",
             "battleYear": -126,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠北单于王庭草场",
             "chronicleCity": {
@@ -11714,6 +12038,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shuofang_weiqing",
@@ -11721,6 +12046,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "高阙夜袭右贤王庭之战",
             "battleYear": -124,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "高阙塞北右贤王牙帐",
             "routeVia": [
@@ -11774,6 +12100,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "draw",
         "battle": {
             "generalId": "shuofang_weiqing",
@@ -11781,6 +12108,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "漠南之战",
             "battleYear": -123,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "定襄塞北漠南草原",
             "routeVia": [
@@ -11835,6 +12163,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "suzhou_huoqubing",
@@ -11842,6 +12171,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "第一次河西之战",
             "battleYear": -121,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "焉支山与皋兰山河谷",
             "chronicleCity": {
@@ -11936,6 +12266,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "suzhou_huoqubing",
@@ -11943,6 +12274,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "第二次河西之战",
             "battleYear": -121,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "居延泽至祁连山北麓",
             "chronicleCity": {
@@ -11994,6 +12326,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "draw",
         "battle": {
             "generalId": "li_lx_d_liguang",
@@ -12001,6 +12334,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "右北平之战",
             "battleYear": -120,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "右北平与定襄长城边塞",
             "targetCityId": "city_bailangshan",
@@ -12050,6 +12384,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shuofang_weiqing",
@@ -12057,6 +12392,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "漠北之战",
             "battleYear": -119,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠北阗颜山赵信城原野",
             "chronicleCity": {
@@ -12143,6 +12479,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "suzhou_huoqubing",
@@ -12150,6 +12487,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "漠北东路封狼居胥之战",
             "battleYear": -119,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠北狼居胥山至瀚海",
             "routeVia": [
@@ -12231,6 +12569,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_lubode",
@@ -12238,6 +12577,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "番禺水陆灭南越之战",
             "battleYear": -111,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "岭南番禺城与珠江水寨",
             "targetCityId": "city_panyu",
@@ -12324,6 +12664,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_78",
@@ -12331,6 +12672,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "东冶之战",
             "battleYear": -110,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "武夷山隘与东冶港城",
             "targetCityId": "city_fuzhou",
@@ -12419,6 +12761,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_74",
@@ -12426,6 +12769,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "罗布泊奇袭破楼兰之战",
             "battleYear": -108,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "罗布泊西岸扜泥城",
             "targetCityId": "city_loulan",
@@ -12519,6 +12863,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_81",
@@ -12526,6 +12871,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "王险城灭卫氏朝鲜之战",
             "battleYear": -108,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "浿水南岸王险城",
             "targetCityId": "city_pyongyang",
@@ -12597,6 +12943,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "bfe3_36",
@@ -12604,6 +12951,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "郁成城战役",
             "battleYear": -104,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "费尔干纳东口郁成城",
             "targetCityId": "city_aoshen",
@@ -12802,6 +13150,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_36",
@@ -12809,6 +13158,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "贰师贵山城灭宛王之战",
             "battleYear": -101,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "费尔干纳大宛都城贵山城",
             "targetCityId": "city_guishancheng",
@@ -12862,6 +13212,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "draw",
         "battle": {
             "generalId": "bfe3_36",
@@ -12869,6 +13220,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "天山破围之战",
             "battleYear": -99,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "东天山巴里坤右贤王庭",
             "routeVia": [
@@ -13035,6 +13387,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "ningkou_liling",
@@ -13042,6 +13395,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "浚稽山之战",
             "battleYear": -99,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "居延北境浚稽山至鞮汗山",
             "routeVia": [
@@ -13113,6 +13467,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "draw",
         "battle": {
             "generalId": "bfe3_36",
@@ -13120,6 +13475,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "余吾水会战",
             "battleYear": -97,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠北余吾水南岸草原",
             "routeVia": [
@@ -13229,6 +13585,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_36",
@@ -13236,6 +13593,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "燕然山之战",
             "battleYear": -90,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "漠北郅居水与燕然山谷",
             "routeVia": [
@@ -13294,6 +13652,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_84",
@@ -13301,6 +13660,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "天山北麓之战",
             "battleYear": -71,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "天山北麓匈奴右谷蠡王庭",
             "routeVia": [
@@ -13414,6 +13774,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_45",
@@ -13421,6 +13782,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "交河破车师之战",
             "battleYear": -67,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "吐鲁番盆地车师交河城",
             "targetCityId": "city_tuokexun",
@@ -13496,6 +13858,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_88",
@@ -13503,6 +13866,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "奇袭莎车城之战",
             "battleYear": -65,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "塔里木西南缘莎车城",
             "targetCityId": "city_shache",
@@ -13611,6 +13975,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "lanzhou_zhaochongguo",
@@ -13618,6 +13983,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "金城渡河破先零羌之战",
             "battleYear": -61,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "金城西北黄河渡口与四望峡",
             "chronicleCity": {
@@ -13735,6 +14101,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "delan_sulun",
@@ -13742,6 +14109,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "卡莱会战",
             "battleYear": -53,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "上美索不达米亚卡莱荒原",
             "chronicleCity": {
@@ -13830,6 +14198,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_julius_caesar",
@@ -13837,6 +14206,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "伊莱尔达战役",
             "battleYear": -49,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "近西班牙塞格雷河畔伊莱尔达",
             "chronicleCity": {
@@ -13959,6 +14329,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "gen_julius_caesar",
@@ -13966,6 +14337,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "迪拉基乌姆战役",
             "battleYear": -48,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "伊利里亚海岸迪拉基乌姆",
             "targetCityId": "city_dyrrachium",
@@ -14134,6 +14506,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_julius_caesar",
@@ -14141,6 +14514,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "法萨卢斯战役",
             "battleYear": -48,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "色萨利埃尼佩乌斯河法萨卢斯平原",
             "routeVia": [
@@ -14210,6 +14584,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "gen_julius_caesar",
@@ -14217,6 +14592,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "亚历山大港战役",
             "battleYear": -47,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "埃及都城亚历山大里亚港湾",
             "chronicleCity": {
@@ -14347,6 +14723,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "gen_julius_caesar",
@@ -14354,6 +14731,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "泽拉战役",
             "battleYear": -47,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "本都腹地泽拉古战场丘陵",
             "chronicleCity": {
@@ -14483,6 +14861,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_julius_caesar",
@@ -14490,6 +14869,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "塔普苏斯会战",
             "battleYear": -46,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "阿非利加海岸塔普苏斯地峡",
             "chronicleCity": {
@@ -14596,6 +14976,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_julius_caesar",
@@ -14603,6 +14984,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "穆达会战",
             "battleYear": -45,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "远西班牙贝提卡穆达原野",
             "chronicleCity": {
@@ -14709,6 +15091,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_gongheguo_gen_101",
@@ -14716,6 +15099,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "贝提斯河谷战役",
             "battleYear": -44,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "远西班牙贝提斯河谷",
             "chronicleCity": {
@@ -14767,6 +15151,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_8",
@@ -14774,6 +15159,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "穆蒂纳会战",
             "battleYear": -43,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "山南高卢重镇穆蒂纳",
             "targetCityId": "city_bologna",
@@ -14852,6 +15238,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "antonians_gen_5",
@@ -14859,6 +15246,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "腓立比会战",
             "battleYear": -42,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "马其顿腓立比西郊沼泽平原",
             "routeVia": [
@@ -14977,6 +15365,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "antonians_gen_105",
@@ -14984,6 +15373,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "佩鲁西亚围城战",
             "battleYear": -41,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "翁布里亚山城佩鲁西亚",
             "targetCityId": "city_perusia",
@@ -15033,6 +15423,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "ansxi_gen_106",
@@ -15040,6 +15431,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "帕提亚入侵叙利亚之战",
             "battleYear": -40,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "北叙利亚阿帕梅亚至安条克",
             "chronicleCity": {
@@ -15125,16 +15517,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "ansxi_gen_109",
             "battleId": "chron:evt_0555",
             "battleName": "奇里乞亚山门之战",
             "battleYear": -39,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "托罗斯山脉奇里乞亚山门",
-            "targetCityId": "city_adana",
             "chronicleCity": {
                 "cityId": "city_adana",
                 "before": "luoma_gongheguo",
@@ -15204,6 +15597,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "luoma_gongheguo_gen_6",
@@ -15211,6 +15605,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "金达鲁斯山之战",
             "battleYear": -38,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "北叙利亚金达鲁斯山营垒",
             "routeVia": [
@@ -15267,6 +15662,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_gongheguo_gen_110",
@@ -15274,6 +15670,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "耶路撒冷北城战役",
             "battleYear": -37,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "耶路撒冷北城双墙与圣殿山",
             "targetCityId": "city_yelusaleng",
@@ -15355,6 +15752,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "ansxi_gen_113",
@@ -15362,6 +15760,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "普拉斯帕围城战",
             "battleYear": -36,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "米底阿特罗帕特尼都城普拉斯帕",
             "routeFinalLeg": {
@@ -15420,6 +15819,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "quli_chentang",
@@ -15427,6 +15827,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "奇袭康居郅支城之战",
             "battleYear": -36,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "都赖水畔康居郅支城",
             "targetCityId": "city_talas",
@@ -15536,6 +15937,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_8",
@@ -15543,6 +15945,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阿克兴海战",
             "battleYear": -31,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "希腊西岸安布拉基亚湾口阿克兴海域",
             "chronicleCity": {
@@ -15643,6 +16046,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_8",
@@ -15650,6 +16054,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "亚历山大里亚战役",
             "battleYear": -30,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "埃及王都亚历山大里亚东郊赛马场",
             "targetCityId": "city_yalishanda",
@@ -15791,6 +16196,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_gongheguo_gen_116",
@@ -15798,6 +16204,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "基亚布鲁斯河之战",
             "battleYear": -29,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "多瑙河南岸默西亚基亚布鲁斯河",
             "routeVia": [
@@ -15867,6 +16274,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_gongheguo_gen_118",
@@ -15874,6 +16282,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "加龙河战役",
             "battleYear": -28,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "西南高卢加龙河与阿杜尔河谷",
             "chronicleCity": {
@@ -15961,6 +16370,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_9",
@@ -15968,6 +16378,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "坎塔布里亚战役",
             "battleYear": -19,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "伊比利亚坎塔布里亚山脉",
             "targetCityId": "city_vellica",
@@ -16051,6 +16462,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_119",
@@ -16058,6 +16470,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "卡莫尼卡河谷战役",
             "battleYear": -16,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "中阿尔卑斯南麓卡莫尼卡河谷",
             "routeVia": [
@@ -16114,6 +16527,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_121",
@@ -16121,6 +16535,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "莱茵河下游战役",
             "battleYear": -16,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "莱茵河下游西岸原野",
             "routeVia": [
@@ -16180,16 +16595,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_122",
             "battleId": "chron:evt_0580",
             "battleName": "雷蒂亚战役",
             "battleYear": -15,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "雷蒂亚与博登湖畔",
-            "targetCityId": "city_aogesibao",
             "chronicleCity": {
                 "cityId": "city_aogesibao",
                 "before": "raeti",
@@ -16265,6 +16681,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_9",
@@ -16272,6 +16689,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "萨瓦河战役",
             "battleYear": -13,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "萨瓦河与德拉瓦河间平原",
             "routeVia": [
@@ -16324,6 +16742,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_122",
@@ -16331,6 +16750,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "莱茵河口战役",
             "battleYear": -12,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "莱茵河口与埃姆斯河湾",
             "routeVia": [
@@ -16407,16 +16827,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_122",
             "battleId": "chron:evt_0584",
             "battleName": "阿尔巴洛战役",
             "battleYear": -11,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "利珀河畔阿尔巴洛山隘",
-            "targetCityId": "city_kelong",
             "chronicleCity": {
                 "cityId": "city_kelong",
                 "before": "cherusci",
@@ -16488,6 +16909,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_122",
@@ -16495,6 +16917,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "德鲁苏斯远征易北河之战",
             "battleYear": -9,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "美因河谷至易北河西岸",
             "chronicleCity": {
@@ -16563,6 +16986,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_123",
@@ -16570,6 +16994,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "利珀河战役",
             "battleYear": 1,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "利珀河与威悉河间原野",
             "routeVia": [
@@ -16631,6 +17056,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "luoma_diguo_gen_124",
@@ -16638,6 +17064,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "西尔米乌姆围城战",
             "battleYear": 6,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "萨瓦河畔西尔米乌姆",
             "targetCityId": "city_belgrade",
@@ -16685,6 +17112,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "luoma_diguo_gen_124",
@@ -16692,6 +17120,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "沃尔凯亚沼泽会战",
             "battleYear": 7,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "萨瓦河谷沃尔凯亚沼泽",
             "routeVia": [
@@ -16749,6 +17178,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_10",
@@ -16756,6 +17186,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "安德特里乌姆战役",
             "battleYear": 9,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "达尔马提亚安德特里乌姆山城",
             "targetCityId": "city_salona",
@@ -16829,6 +17260,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_STORM",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_127",
@@ -16836,6 +17268,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "条顿堡森林战役",
             "battleYear": 9,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "条顿堡森林卡尔克里泽隘道",
             "routeFinalLeg": {
@@ -16882,6 +17315,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_11",
@@ -16889,6 +17323,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "伊迪斯塔维索平原会战",
             "battleYear": 16,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "威悉河东岸伊迪斯塔维索平原",
             "routeVia": [
@@ -16953,6 +17388,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "chimei_fanchong",
@@ -16960,6 +17396,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "莒县之战",
             "battleYear": 18,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "琅邪莒县至泰山南麓",
             "chronicleCity": {
@@ -17021,6 +17458,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "lvlin_gen_128",
@@ -17028,6 +17466,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "云杜之战",
             "battleYear": 21,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "江夏郡云杜原野",
             "chronicleCity": {
@@ -17089,6 +17528,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "chimei_fanchong",
@@ -17096,6 +17536,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "成昌之战",
             "battleYear": 22,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "东平郡无盐与成昌",
             "chronicleCity": {
@@ -17167,6 +17608,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_STORM",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "lulin_liuxiu",
@@ -17174,6 +17616,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "昆阳之战",
             "battleYear": 23,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "颍川昆阳城与昆水畔",
             "chronicleCity": {
@@ -17225,6 +17668,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "lulin_liuxiu",
@@ -17232,6 +17676,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "邯郸攻灭王郎之战",
             "battleYear": 24,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "赵国都城邯郸",
             "targetCityId": "city_handan",
@@ -17317,6 +17762,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "lulin_liuxiu",
@@ -17324,6 +17770,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "清阳馆陶平收铜马之战",
             "battleYear": 24,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "清河清阳至魏郡馆陶",
             "routeFinalLeg": {
@@ -17369,6 +17816,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "lulin_liuxiu",
@@ -17376,6 +17824,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "洛阳合围迫降朱鲔之战",
             "battleYear": 25,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河南洛阳都城",
             "targetCityId": "city_luoyang",
@@ -17451,6 +17900,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": true
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_142",
@@ -17458,6 +17908,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "睢阳之战",
             "battleYear": 26,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "梁郡都城睢阳",
             "targetCityId": "city_shangqiu",
@@ -17542,6 +17993,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xiayang_d_dengyu",
@@ -17549,6 +18001,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "湖县赤眉诱败邓禹冯异之战",
             "battleYear": 27,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "弘农郡湖县原野",
             "routeVia": [
@@ -17605,16 +18058,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_144",
             "battleId": "chron:evt_0622",
             "battleName": "崤底之战",
             "battleYear": 27,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "弘农渑池崤底至宜阳",
-            "targetCityId": "city_mianchi",
             "chronicleCity": {
                 "cityId": "city_mianchi",
                 "before": "chimei",
@@ -17664,6 +18118,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_145",
@@ -17671,6 +18126,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "雍奴之战",
             "battleYear": 28,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "渔阳郡雍奴与泉州原野",
             "chronicleCity": {
@@ -17790,6 +18246,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "you_gengyan",
@@ -17797,6 +18254,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "耿弇临淄大破张步之战",
             "battleYear": 29,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "齐郡都城临淄",
             "targetCityId": "city_linzi",
@@ -17901,6 +18359,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_144",
@@ -17908,6 +18367,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "陇坻之战",
             "battleYear": 30,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "陇山陇坻至右扶风栒邑",
             "targetCityId": "city_binzhou2",
@@ -17970,6 +18430,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_150",
@@ -17977,6 +18438,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "略阳之战",
             "battleYear": 32,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "天水郡略阳城",
             "targetCityId": "city_longcheng",
@@ -18051,6 +18513,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "you_gengyan",
@@ -18058,6 +18521,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "落门之战",
             "battleYear": 34,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "天水冀县落门聚",
             "targetCityId": "city_longxi",
@@ -18139,6 +18603,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_153",
@@ -18146,6 +18611,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "荆门之战",
             "battleYear": 35,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "南郡夷陵荆门虎牙江面",
             "chronicleCity": {
@@ -18197,6 +18663,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_156",
@@ -18204,6 +18671,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "成都之战",
             "battleYear": 36,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "蜀郡都城成都",
             "targetCityId": "city_chengdu",
@@ -18300,16 +18768,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "li_s_mayuan",
             "battleId": "chron:evt_0632",
             "battleName": "氐道之战",
             "battleYear": 37,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "武都郡氐道山谷",
-            "targetCityId": "city_ganquanyi",
             "chronicleCity": {
                 "cityId": "city_ganquanyi",
                 "before": "canlang_qiang",
@@ -18392,6 +18861,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_158",
@@ -18399,6 +18869,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "高柳之战",
             "battleYear": 39,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "代郡高柳城北原野",
             "routeVia": [
@@ -18452,6 +18923,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "li_s_mayuan",
@@ -18459,6 +18931,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "浪泊之战",
             "battleYear": 42,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "交趾浪泊",
             "chronicleCity": {
@@ -18529,6 +19002,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "li_s_mayuan",
@@ -18536,6 +19010,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "高柳出塞击乌桓之战",
             "battleYear": 45,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "代郡高柳塞外",
             "routeVia": [
@@ -18612,6 +19087,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_liu_shang",
@@ -18619,6 +19095,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "沅水武溪覆师之战",
             "battleYear": 47,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "沅水上游武溪峡谷",
             "routeVia": [
@@ -18675,6 +19152,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "han_d_gen_162",
@@ -18682,6 +19160,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "临沅之战",
             "battleYear": 48,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "武陵郡治临沅城",
             "targetCityId": "city_wuling",
@@ -18729,6 +19208,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "nan_xiongnu_gen_164",
@@ -18736,6 +19216,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "漠南破北庭左贤王之战",
             "battleYear": 49,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠南阴山北原",
             "routeVia": [
@@ -18818,16 +19299,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "HEATWAVE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "li_s_mayuan",
             "battleId": "chron:evt_0646",
             "battleName": "壶头山之战",
             "battleYear": 49,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "沅陵东北壶头山",
-            "targetCityId": "city_wulingshan",
             "chronicleCity": {
                 "cityId": "city_wulingshan",
                 "before": "wuling",
@@ -18960,6 +19442,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_12",
@@ -18967,6 +19450,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阿尔塔克萨塔战役",
             "battleYear": 58,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "亚美尼亚王都阿尔塔克萨塔",
             "targetCityId": "city_ailiwen",
@@ -19029,6 +19513,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_12",
@@ -19036,6 +19521,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "提格拉诺塞塔战役",
             "battleYear": 59,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "亚美尼亚南都提格拉诺塞塔",
             "targetCityId": "city_tigranocerta",
@@ -19098,6 +19584,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_168",
@@ -19105,6 +19592,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "兰德亚战役",
             "battleYear": 62,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "阿尔萨尼亚斯河畔兰德亚",
             "targetCityId": "city_rhandeia",
@@ -19154,6 +19642,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "pulei_dougu",
@@ -19161,6 +19650,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "天山蒲类海破呼衍王之战",
             "battleYear": 73,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "东天山蒲类海",
             "chronicleCity": {
@@ -19254,6 +19744,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "GALE",
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xiyuduhu_banchao",
@@ -19261,6 +19752,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "扜泥城之战",
             "battleYear": 73,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "鄯善都城扜泥城外虏营",
             "targetCityId": "city_loulan",
@@ -19340,6 +19832,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xiyuduhu_banchao",
@@ -19347,6 +19840,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "于阗之战",
             "battleYear": 73,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "于阗都城西城",
             "targetCityId": "city_yutian2",
@@ -19416,6 +19910,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "chagatai_genggong",
@@ -19423,6 +19918,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "疏勒城之战",
             "battleYear": 75,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "天山北麓车师后部疏勒城",
             "targetCityId": "city_bieshibali",
@@ -19472,6 +19968,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SNOW",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_170",
@@ -19479,6 +19976,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "交河之战",
             "battleYear": 76,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "交河城至东天山雪岭",
             "targetCityId": "city_tuokexun",
@@ -19555,6 +20053,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xiyuduhu_banchao",
@@ -19562,6 +20061,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "姑墨之战",
             "battleYear": 78,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "姑墨国石城",
             "targetCityId": "city_kungang",
@@ -19633,6 +20133,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xiyuduhu_banchao",
@@ -19640,6 +20141,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "疏勒平定番辰叛乱之战",
             "battleYear": 80,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "疏勒乌即城与盘橐城郊",
             "targetCityId": "city_shule",
@@ -19705,6 +20207,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xiyuduhu_banchao",
@@ -19712,6 +20215,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "损中之战",
             "battleYear": 86,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "疏勒西境损中城",
             "targetCityId": "city_sunzhong",
@@ -19764,6 +20268,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xiyuduhu_banchao",
@@ -19771,6 +20276,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "莎车之战",
             "battleYear": 87,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "莎车渠莎城外荒原",
             "chronicleCity": {
@@ -19846,6 +20352,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "jiluo_d_douxian",
@@ -19853,6 +20360,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "稽落山之战",
             "battleYear": 89,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠北稽落山与燕然山",
             "routeVia": [
@@ -19918,6 +20426,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gengkui",
@@ -19925,6 +20434,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "金微山之战",
             "battleYear": 91,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "西北塞外金微山王庭",
             "routeVia": [
@@ -20032,6 +20542,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_175",
@@ -20039,6 +20550,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "蒲类海北之战",
             "battleYear": 93,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "蒲类海北塞荒原",
             "routeVia": [
@@ -20092,6 +20604,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_179",
@@ -20099,6 +20612,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "涿邪山鲜卑击破逢侯之战",
             "battleYear": 94,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠南塞外涿邪山",
             "routeVia": [
@@ -20162,6 +20676,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_181",
@@ -20169,6 +20684,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "固阳之战",
             "battleYear": 96,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "五原固阳塞外荒原",
             "routeFinalLeg": {
@@ -20214,6 +20730,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "nan_xiongnu_gen_184",
@@ -20221,6 +20738,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "南单于檀出塞讨击逢侯之战",
             "battleYear": 99,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "美稷塞北荒原",
             "routeVia": [
@@ -20300,6 +20818,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_13",
@@ -20307,6 +20826,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "萨尔米泽围城战",
             "battleYear": 106,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "达契亚王都萨尔米泽杰图萨",
             "targetCityId": "city_huneiduolala",
@@ -20386,6 +20906,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_13",
@@ -20393,6 +20914,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "埃莱吉亚并吞亚美尼亚之战",
             "battleYear": 114,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "亚美尼亚上游埃莱吉亚大营",
             "chronicleCity": {
@@ -20464,6 +20986,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_13",
@@ -20471,6 +20994,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "泰西封战役",
             "battleYear": 116,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "底格里斯河畔安息都城泰西封",
             "targetCityId": "city_bageda",
@@ -20574,6 +21098,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_STORM",
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "luoma_diguo_gen_13",
@@ -20581,6 +21106,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "哈特拉围城战",
             "battleYear": 117,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "美索不达米亚荒漠哈特拉城",
             "targetCityId": "city_hatra",
@@ -20658,6 +21184,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "chagatai_gen_190",
@@ -20665,6 +21192,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "伊吾之战",
             "battleYear": 120,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "天山东麓伊吾卢屯城",
             "targetCityId": "city_hamiwei",
@@ -20717,16 +21245,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_14",
             "battleId": "chron:evt_0726",
             "battleName": "伊尔王谷之战",
             "battleYear": 124,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "龟兹北山伊尔王谷",
-            "targetCityId": "city_yiluolucheng",
             "chronicleCity": {
                 "cityId": "city_yiluolucheng",
                 "before": "xiongnu",
@@ -20830,6 +21359,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_14",
@@ -20837,6 +21367,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "车师后部务涂谷诛军就之战",
             "battleYear": 125,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "东天山北麓车师后王庭务涂谷",
             "targetCityId": "city_bieshibali",
@@ -20907,6 +21438,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_14",
@@ -20914,6 +21446,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "蒲类海西之战",
             "battleYear": 126,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "蒲类海西岸戈壁牧原",
             "routeVia": [
@@ -20971,6 +21504,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_14",
@@ -20978,6 +21512,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "爵离关之战",
             "battleYear": 127,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "焉耆铁门爵离关至员渠城",
             "targetCityId": "city_yanqi",
@@ -21060,6 +21595,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_15",
@@ -21067,6 +21603,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "闾吾谷之战",
             "battleYear": 134,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "陇西郡临洮闾吾谷",
             "routeVia": [
@@ -21132,6 +21669,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_195",
@@ -21139,6 +21677,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "令居之战",
             "battleYear": 138,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "金城郡浩亹与令居塞垣",
             "targetCityId": "city_lingju",
@@ -21186,6 +21725,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_15",
@@ -21193,6 +21733,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "湟中之战",
             "battleYear": 139,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "金城湟中河谷",
             "routeFinalLeg": {
@@ -21239,6 +21780,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "han_d_gen_15",
@@ -21246,6 +21788,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "美稷之战",
             "battleYear": 140,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "西河美稷与朔方云中诸城",
             "targetCityId": "city_eyangling",
@@ -21293,22 +21836,43 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_195",
             "battleId": "chron:evt_0747",
             "battleName": "射姑山之战",
             "battleYear": 141,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "北地郡射姑山险谷",
-            "targetCityId": "city_binzhou2",
             "chronicleCity": {
                 "cityId": "city_binzhou2",
                 "before": "han_d",
                 "after": "qiedong_qiang"
             },
-            "chronicleFrom": "city_binzhou2",
+            "routeVia": [
+                {
+                    "name": "萧关",
+                    "lat": 35.657289,
+                    "lng": 106.32019,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "安定",
+                    "lat": 35.327451,
+                    "lng": 107.358398,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
+            "chronicleFrom": "city_tianshui",
             "targetLat": 35.65,
             "targetLng": 107.62,
             "myTroops": 20000,
@@ -21347,6 +21911,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_201",
@@ -21354,6 +21919,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "马邑塞外之战",
             "battleYear": 143,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "雁门郡马邑塞外原野",
             "routeVia": [
@@ -21415,16 +21981,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "han_d_gen_202",
             "battleId": "chron:evt_0749",
             "battleName": "阿阳之战",
             "battleYear": 144,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "安定与北地交界阿阳山谷",
-            "targetCityId": "city_tianshui",
             "chronicleCity": {
                 "cityId": "city_tianshui",
                 "before": "shaodang",
@@ -21489,6 +22056,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_16",
@@ -21496,6 +22064,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "西河美稷之战",
             "battleYear": 155,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "西河美稷外围长城要冲",
             "routeVia": [
@@ -21548,6 +22117,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_16",
@@ -21555,6 +22125,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "美稷荒原之战",
             "battleYear": 158,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "并州北塞与美稷荒原",
             "routeVia": [
@@ -21611,16 +22182,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_17",
             "battleId": "chron:evt_0761",
             "battleName": "罗亭之战",
             "battleYear": 159,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "陇西塞外罗亭山谷",
-            "targetCityId": "city_fuhan",
             "chronicleCity": {
                 "cityId": "city_fuhan",
                 "before": "shaodang",
@@ -21677,16 +22249,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SNOW",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_17",
             "battleId": "chron:evt_0762",
             "battleName": "积石山之战",
             "battleYear": 160,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "金城西南积石山雪岭",
-            "targetCityId": "city_fuhan",
             "chronicleCity": {
                 "cityId": "city_fuhan",
                 "before": "shaodang",
@@ -21743,6 +22316,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_17",
@@ -21750,6 +22324,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "鸾鸟之战",
             "battleYear": 167,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "武威郡鸾鸟原野",
             "routeVia": [
@@ -21827,16 +22402,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_17",
             "battleId": "chron:evt_0770",
             "battleName": "逢义山之战",
             "battleYear": 168,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "安定郡高平逢义山",
-            "targetCityId": "city_xiaoguan",
             "chronicleCity": {
                 "cityId": "city_xiaoguan",
                 "before": "xianlian_qiang",
@@ -21892,16 +22468,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_17",
             "battleId": "chron:evt_0771",
             "battleName": "射虎谷之战",
             "battleYear": 169,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "安定泾阳凡亭山至射虎谷",
-            "targetCityId": "city_xiaoguan",
             "chronicleCity": {
                 "cityId": "city_xiaoguan",
                 "before": "xianlian_qiang",
@@ -21957,6 +22534,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "han_d_gen_206",
@@ -21964,6 +22542,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "北地之战",
             "battleYear": 174,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "北地郡塞外河套南缘",
             "routeVia": [
@@ -22012,6 +22591,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_206",
@@ -22019,6 +22599,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "弹汗山之战",
             "battleYear": 177,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "高柳塞外弹汗山南大漠",
             "routeVia": [
@@ -22102,6 +22683,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "GALE",
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "jingzhou_gs_huangfusong",
@@ -22109,6 +22691,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "长社之战",
             "battleYear": 184,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "颍川长社至巨鹿广宗下曲阳",
             "chronicleCity": {
@@ -22168,6 +22751,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_gen_212",
@@ -22175,6 +22759,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "宛城围城战",
             "battleYear": 184,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "南阳郡治宛城",
             "targetCityId": "city_nanyang",
@@ -22264,6 +22849,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "lushui_dongzhuo",
@@ -22271,6 +22857,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "美阳之战",
             "battleYear": 185,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "右扶风美阳渭北原野",
             "routeVia": [
@@ -22324,6 +22911,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "xianbei_gen_217",
@@ -22331,6 +22919,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "廉县之战",
             "battleYear": 186,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "北地郡廉县黄河边塞",
             "targetCityId": "city_lingzhou",
@@ -22385,6 +22974,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_67",
@@ -22392,6 +22982,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "狄道之战",
             "battleYear": 187,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "陇西狄道至汉阳冀城",
             "targetCityId": "city_tianshui",
@@ -22450,6 +23041,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_67",
@@ -22457,6 +23049,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "陈仓之战",
             "battleYear": 189,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "右扶风陈仓城外渭水谷口",
             "targetCityId": "city_qishan",
@@ -22504,6 +23097,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "baibo_guotai",
@@ -22511,6 +23105,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "白波谷之战",
             "battleYear": 189,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河东郡襄陵与白波谷",
             "routeVia": [
@@ -22604,6 +23199,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xiliangjun_gen_221",
@@ -22611,6 +23207,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "汴水之战",
             "battleYear": 190,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河南尹荥阳汴水原野",
             "routeVia": [
@@ -22663,6 +23260,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xiliangjun_gen_222",
@@ -22670,6 +23268,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阳人聚之战",
             "battleYear": 191,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "河南尹梁县阳人聚",
             "routeFinalLeg": {
@@ -22715,6 +23314,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_71",
@@ -22722,6 +23322,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "界桥之战",
             "battleYear": 191,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "巨鹿郡广宗南界桥清河岸",
             "routeFinalLeg": {
@@ -22767,6 +23368,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xiliangjun_gen_223",
@@ -22774,6 +23376,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "长安之战",
             "battleYear": 192,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "京师长安城垣与平朔门",
             "targetCityId": "city_changan",
@@ -22848,6 +23451,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -22855,6 +23459,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "寿张之战",
             "battleYear": 192,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "东平寿张至济北原野",
             "routeVia": [
@@ -22903,6 +23508,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -22910,6 +23516,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "匡亭之战",
             "battleYear": 193,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "陈留封丘至匡亭原野",
             "routeVia": [
@@ -22972,6 +23579,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "draw",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -22979,6 +23587,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "濮阳之战",
             "battleYear": 194,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "东郡濮阳城内外",
             "targetCityId": "city_puyang",
@@ -23038,6 +23647,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -23045,6 +23655,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "定陶之战",
             "battleYear": 195,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "济阴定陶与巨野城郊",
             "chronicleCity": {
@@ -23111,6 +23722,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shanyue_sunce",
@@ -23118,6 +23730,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "曲阿之战",
             "battleYear": 195,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "历阳牛渚矶至丹阳曲阿",
             "chronicleCity": {
@@ -23192,6 +23805,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xiliangjun_gen_229",
@@ -23199,6 +23813,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "宛城之战",
             "battleYear": 197,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "南阳郡宛城淯水大营",
             "targetCityId": "city_nanyang",
@@ -23251,6 +23866,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -23258,6 +23874,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "下邳之战",
             "battleYear": 198,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "下邳国治下邳城泗沂交汇处",
             "chronicleCity": {
@@ -23331,6 +23948,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_71",
@@ -23338,6 +23956,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "易京之战",
             "battleYear": 199,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河间国易县易京重楼",
             "targetCityId": "city_fanyang",
@@ -23400,6 +24019,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shanyue_sunce",
@@ -23407,6 +24027,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "沙羡之战",
             "battleYear": 199,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "江夏郡沙羡长江水寨",
             "routeVia": [
@@ -23486,6 +24107,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -23493,6 +24115,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "白马之战",
             "battleYear": 200,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "东郡白马城至延津河南岸",
             "routeVia": [
@@ -23555,6 +24178,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -23562,6 +24186,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "官渡之战",
             "battleYear": 200,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河南尹中牟官渡至酸枣乌巢",
             "routeVia": [
@@ -23615,6 +24240,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -23622,6 +24248,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "仓亭之战",
             "battleYear": 201,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "东郡平丘仓亭河津",
             "routeVia": [
@@ -23711,6 +24338,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bozhou_d_yujin",
@@ -23718,6 +24346,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "博望坡之战",
             "battleYear": 202,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "南阳郡博望坡林隘",
             "chronicleFrom": "city_xuchang",
@@ -23760,6 +24389,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -23767,6 +24397,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "邺城之战",
             "battleYear": 204,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "冀州治所魏郡邺城",
             "targetCityId": "city_anyang",
@@ -23826,6 +24457,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -23833,6 +24465,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "南皮之战",
             "battleYear": 205,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "勃海郡治南皮城郊",
             "targetCityId": "city_qingchi",
@@ -23907,6 +24540,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -23914,6 +24548,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "壶关之战",
             "battleYear": 206,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "上党郡太行山巅壶关城",
             "targetCityId": "city_shangdang",
@@ -24016,6 +24651,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -24023,6 +24659,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "白狼山之战",
             "battleYear": 207,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "辽西柳城西白狼山隘",
             "chronicleCity": {
@@ -24098,6 +24735,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "jiujiang_zhouyu",
@@ -24105,6 +24743,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "夏口之战",
             "battleYear": 208,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "江夏郡夏口与沔口水寨",
             "chronicleCity": {
@@ -24175,6 +24814,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -24182,6 +24822,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "长坂坡之战",
             "battleYear": 208,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "南郡当阳长坂坡与长坂桥",
             "routeVia": [
@@ -24242,6 +24883,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -24249,6 +24891,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "赤壁之战",
             "battleYear": 208,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "江夏赤壁与长江北岸乌林水营",
             "routeVia": [
@@ -24306,6 +24949,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "jiujiang_zhouyu",
@@ -24313,6 +24957,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "江陵之战",
             "battleYear": 209,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "南郡治所江陵城与夷陵",
             "targetCityId": "city_ying",
@@ -24385,16 +25030,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "FREEZE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0822",
             "battleName": "潼关之战",
             "battleYear": 211,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "弘农潼关与渭水南岸沙原",
-            "targetCityId": "city_tongguan",
             "chronicleCity": {
                 "cityId": "city_tongguan",
                 "before": "xiliangjun",
@@ -24473,6 +25119,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "shu_liubei",
@@ -24480,6 +25127,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "白水关之战",
             "battleYear": 212,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "广汉白水关至涪城水陆道",
             "targetCityId": "city_mianyang",
@@ -24531,6 +25179,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "shu_liubei",
@@ -24538,6 +25187,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "雒城之战",
             "battleYear": 214,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "广汉雒城雁桥至蜀郡成都",
             "targetCityId": "city_chengdu",
@@ -24601,6 +25251,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -24608,6 +25259,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阳平关之战",
             "battleYear": 215,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "汉中郡阳平关横山险寨",
             "targetCityId": "city_lueyang",
@@ -24676,6 +25328,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "lu_zhangliao",
@@ -24683,6 +25336,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "逍遥津之战",
             "battleYear": 215,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "庐江合肥城外与肥水逍遥津",
             "routeFinalLeg": {
@@ -24729,21 +25383,33 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_zhanghe",
             "battleId": "chron:evt_0831",
             "battleName": "定军山之战",
             "battleYear": 219,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "汉中郡沔阳南定军山",
-            "targetCityId": "city_hanzhong",
             "chronicleCity": {
                 "cityId": "city_hanzhong",
                 "before": "caowei",
                 "after": "shu"
             },
+            "routeVia": [
+                {
+                    "name": "南郑",
+                    "lat": 33.07,
+                    "lng": 107.02,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_hanzhong",
             "targetLat": 33.058,
             "targetLng": 106.666,
@@ -24784,6 +25450,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "chu_guanyu",
@@ -24791,6 +25458,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "襄樊水淹七军之战",
             "battleYear": 219,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "襄阳樊城汉水至南郡江陵",
             "routeVia": [
@@ -24859,6 +25527,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "shu_gen_255",
@@ -24866,6 +25535,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "上庸之战",
             "battleYear": 220,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "汉中东境房陵与上庸城",
             "targetCityId": "city_shangyong",
@@ -24913,6 +25583,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yidou_luxun",
@@ -24920,6 +25591,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "夷陵之战",
             "battleYear": 222,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "宜都夷陵至猇亭绵延山谷",
             "chronicleCity": {
@@ -24970,6 +25642,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "sunwu_d_gen_256",
@@ -24977,6 +25650,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "江陵围城战",
             "battleYear": 223,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "南郡江陵中洲与濡须口洞口",
             "targetCityId": "city_ying",
@@ -25025,6 +25699,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "huizhou_zhugeliang",
@@ -25032,6 +25707,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "滇池之战",
             "battleYear": 225,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "越嶲卑水至益州滇池盘江",
             "chronicleCity": {
@@ -25090,6 +25766,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "sima_d_simayi",
@@ -25097,6 +25774,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "石阳之战",
             "battleYear": 226,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "江夏石阳城与襄阳外围",
             "chronicleCity": {
@@ -25193,6 +25871,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "sima_d_simayi",
@@ -25200,6 +25879,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "新城之战",
             "battleYear": 228,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "上庸新城郡治房陵西城",
             "targetCityId": "city_shangyong",
@@ -25267,16 +25947,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_zhanghe",
             "battleId": "chron:evt_0842",
             "battleName": "街亭之战",
             "battleYear": 228,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "天水略阳街亭山与右扶风陈仓",
-            "targetCityId": "city_longcheng",
             "chronicleCity": {
                 "cityId": "city_longcheng",
                 "before": "shu",
@@ -25345,6 +26026,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "huang_d_sunshuao",
@@ -25352,6 +26034,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "石亭之战",
             "battleYear": 228,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "庐江郡皖城北石亭夹道",
             "routeVia": [
@@ -25442,16 +26125,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "huizhou_zhugeliang",
             "battleId": "chron:evt_0844",
             "battleName": "武都之战",
             "battleYear": 229,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "武都郡沮水至建威山原",
-            "targetCityId": "city_ganquanyi",
             "chronicleCity": {
                 "cityId": "city_ganquanyi",
                 "before": "caowei",
@@ -25520,6 +26204,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shu_gen_273",
@@ -25527,6 +26212,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阳溪之战",
             "battleYear": 230,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "陇西南安阳溪河谷",
             "routeVia": [
@@ -25613,16 +26299,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "huizhou_zhugeliang",
             "battleId": "chron:evt_0846",
             "battleName": "卤城之战",
             "battleYear": 231,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "天水卤城麦田与木门道狭谷",
-            "targetCityId": "city_tianshui",
             "chronicleCity": {
                 "cityId": "city_tianshui",
                 "before": "caowei",
@@ -25696,6 +26383,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "guzhu_tianyu",
@@ -25703,6 +26391,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "马城之战",
             "battleYear": 233,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "代郡马城至雁门平城塞",
             "targetCityId": "city_macheng",
@@ -25751,6 +26440,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "DRIZZLE_MIST",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "caowei_gen_18",
@@ -25758,6 +26448,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "辽隧之战",
             "battleYear": 237,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "辽东郡辽隧辽水西岸",
             "routeVia": [
@@ -25835,6 +26526,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "MONSOON_SQUALL",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "sima_d_simayi",
@@ -25842,6 +26534,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "襄平之战",
             "battleYear": 238,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "辽东辽隧至都城襄平",
             "targetCityId": "city_liaoyang",
@@ -26020,6 +26713,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "aba_shapuer",
@@ -26027,6 +26721,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "萨珊攻陷哈特拉之战",
             "battleYear": 240,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "美索不达米亚荒漠都城哈特拉",
             "targetCityId": "city_hatra",
@@ -26105,6 +26800,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "HEATWAVE",
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "sima_d_simayi",
@@ -26112,6 +26808,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "芍陂之战",
             "battleYear": 241,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "荆北樊城汉水北岸与淮南芍陂",
             "chronicleCity": {
@@ -26183,6 +26880,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gaogouli_gen_284",
@@ -26190,6 +26888,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "西安平之战",
             "battleYear": 242,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "辽东郡鸭绿江口西安平城",
             "targetCityId": "city_longwan",
@@ -26259,6 +26958,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_294",
@@ -26266,6 +26966,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "雷萨伊纳战役",
             "battleYear": 243,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "美索不达米亚哈布尔河源雷萨伊纳",
             "chronicleCity": {
@@ -26326,20 +27027,36 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "yangzhou_wangping",
             "battleId": "chron:evt_0858",
             "battleName": "兴势山拒曹爽之战",
             "battleYear": 244,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "洋县北秦岭骆谷口兴势山",
-            "targetCityId": "city_yangxian",
             "chronicleCity": {
                 "cityId": "city_yangxian",
                 "before": "shu",
                 "after": "shu"
+            },
+            "routeVia": [
+                {
+                    "name": "傥谷",
+                    "lat": 33.82,
+                    "lng": 107.68,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
             },
             "chronicleFrom": "city_yangxian",
             "targetLat": 33.36,
@@ -26381,16 +27098,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "caowei_gen_18",
             "battleId": "chron:evt_0859",
             "battleName": "沸流水之战",
             "battleYear": 244,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "浑江沸流水至鸭绿江梁口",
-            "targetCityId": "city_tongjiajiang",
             "chronicleCity": {
                 "cityId": "city_tongjiajiang",
                 "before": "gaogouli",
@@ -26457,6 +27175,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "caowei_gen_18",
@@ -26464,6 +27183,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "丸都山城之战",
             "battleYear": 245,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "高句丽王都丸都山城至沃沮东海",
             "targetCityId": "city_guoneicheng",
@@ -26517,6 +27237,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "caowei_gen_272",
@@ -26524,6 +27245,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "洮西之战",
             "battleYear": 247,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "陇西郡枹罕与洮西为翅",
             "routeVia": [
@@ -26610,6 +27332,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "wudu_dengai",
@@ -26617,6 +27340,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "曲城之战",
             "battleYear": 249,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "陇西郡洮水曲城与牛头山",
             "targetCityId": "city_longxi",
@@ -26679,6 +27403,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "HEATWAVE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "aba_shapuer",
@@ -26686,6 +27411,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "埃德萨战役",
             "battleYear": 260,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "奥斯若恩卡莱与埃德萨之间荒原",
             "chronicleCity": {
@@ -26737,6 +27463,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "aba_shapuer",
@@ -26744,6 +27471,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "幼发拉底河战役",
             "battleYear": 261,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "幼发拉底河中游渡津",
             "routeVia": [
@@ -26796,6 +27524,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "goths_migration_gen_297",
@@ -26803,6 +27532,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "雅典战役",
             "battleYear": 267,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "希腊名城雅典卫城与阿提卡北山",
             "targetCityId": "city_yadian",
@@ -26874,6 +27604,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_79",
@@ -26881,6 +27612,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "加尔达湖破阿勒曼尼之战",
             "battleYear": 268,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "北意大利加尔达湖西岸山地",
             "routeVia": [
@@ -26934,6 +27666,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_79",
@@ -26941,6 +27674,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "奈苏斯战役",
             "battleYear": 269,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "上莫伊西亚摩拉瓦河谷奈苏斯",
             "routeVia": [
@@ -27060,6 +27794,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xianbei_gen_307",
@@ -27067,6 +27802,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "万斛堆之战",
             "battleYear": 270,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "高平川北万斛堆沙梁",
             "routeVia": [
@@ -27149,6 +27885,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_79",
@@ -27156,6 +27893,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "法诺战役",
             "battleYear": 271,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "意大利梅陶罗河法诺至帕维亚原野",
             "routeVia": [
@@ -27247,6 +27985,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "HEATWAVE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_79",
@@ -27254,6 +27993,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "埃梅萨战役",
             "battleYear": 272,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "安条克伊姆迈至埃梅萨原野",
             "chronicleCity": {
@@ -27450,6 +28190,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_79",
@@ -27457,6 +28198,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "帕尔米拉战役",
             "battleYear": 273,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "叙利亚绿洲帕尔米拉至埃及亚历山大港",
             "targetCityId": "city_yalishanda",
@@ -27573,6 +28315,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_79",
@@ -27580,6 +28323,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "沙隆战役",
             "battleYear": 274,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "高卢马恩河畔沙隆原野",
             "chronicleCity": {
@@ -27730,6 +28474,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dongjin_gen_310",
@@ -27737,6 +28482,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "金城之战",
             "battleYear": 275,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "金城与武威塞外草滩",
             "routeVia": [
@@ -27845,6 +28591,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_304",
@@ -27852,6 +28599,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "摩泽尔河战役",
             "battleYear": 277,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "高卢摩泽尔河与内卡河谷",
             "chronicleCity": {
@@ -27934,6 +28682,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_304",
@@ -27941,6 +28690,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "莱希河战役",
             "battleYear": 278,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "雷蒂亚行省莱希河两岸",
             "routeVia": [
@@ -28013,6 +28763,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dongjin_gen_19",
@@ -28020,6 +28771,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "马隆平凉州武威之战",
             "battleYear": 279,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "温水渡口至武威姑臧原野",
             "chronicleCity": {
@@ -28177,6 +28929,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dongjin_gen_314",
@@ -28184,6 +28937,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "西陵之战",
             "battleYear": 280,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "三峡西陵铁锁江面至都城建业",
             "chronicleCity": {
@@ -28368,22 +29122,38 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dongjin_gen_321",
             "battleId": "chron:evt_0907",
             "battleName": "六陌山之战",
             "battleYear": 297,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "新平郡东南梁山六陌山谷",
-            "targetCityId": "city_binzhou2",
             "chronicleCity": {
                 "cityId": "city_binzhou2",
                 "before": "dongjin",
                 "after": "qiwanyian_jun"
             },
-            "chronicleFrom": "city_binzhou2",
+            "routeVia": [
+                {
+                    "name": "奉天",
+                    "lat": 34.53,
+                    "lng": 108.24,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
+            "chronicleFrom": "city_changan",
             "targetLat": 35.03,
             "targetLng": 108.08,
             "myTroops": 5000,
@@ -28422,6 +29192,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "dongjin_gen_324",
@@ -28429,6 +29200,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "中亭孟观平齐万年之战",
             "battleYear": 299,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "扶风美阳中亭川坚寨",
             "targetCityId": "city_qishan",
@@ -28505,6 +29277,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dongjin_gen_325",
@@ -28512,6 +29285,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "黄桥之战",
             "battleYear": 301,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "司州温县黄桥",
             "routeVia": [
@@ -28573,6 +29347,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "dongjin_gen_328",
@@ -28580,6 +29355,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "洛阳河桥之战",
             "battleYear": 303,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "司州洛阳建春门河桥",
             "chronicleCity": {
@@ -28630,6 +29406,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "bfe_cb_dongjin_2",
@@ -28637,6 +29414,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "荡阴之战",
             "battleYear": 304,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "司州魏郡荡阴",
             "routeVia": [
@@ -28712,6 +29490,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "yao_liuyuan",
@@ -28719,6 +29498,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "离石左国城之战",
             "battleYear": 304,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "并州西河左国城",
             "chronicleCity": {
@@ -28780,6 +29560,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "dongjin_gen_332",
@@ -28787,6 +29568,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "长安迎驾终结八王之战",
             "battleYear": 306,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "雍州京兆长安",
             "targetCityId": "city_changan",
@@ -28884,6 +29666,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "dongjin_gen_331",
@@ -28891,6 +29674,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "魏郡邺城之战",
             "battleYear": 307,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "司州魏郡邺城",
             "targetCityId": "city_anyang",
@@ -28938,6 +29722,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "cai_lishuo",
@@ -28945,6 +29730,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "怀城之战",
             "battleYear": 310,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "司州河内怀城",
             "targetCityId": "city_huojia",
@@ -29012,6 +29798,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "cai_lishuo",
@@ -29019,6 +29806,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "苦县宁平城之战",
             "battleYear": 311,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "豫州梁国苦县宁平城",
             "routeVia": [
@@ -29081,6 +29869,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_zhao_liuyao",
@@ -29088,6 +29877,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "洛阳之战",
             "battleYear": 311,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "司州河南洛阳",
             "targetCityId": "city_luoyang",
@@ -29155,6 +29945,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_zhao_liuyao",
@@ -29162,6 +29953,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "北地泥阳之战",
             "battleYear": 315,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "雍州北地泥阳",
             "targetCityId": "city_jinsuoguan",
@@ -29242,6 +30034,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_zhao_liuyao",
@@ -29249,6 +30042,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "长安西晋覆亡之战",
             "battleYear": 316,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "雍州京兆长安",
             "targetCityId": "city_changan",
@@ -29301,6 +30095,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "yuzhou_zuti",
@@ -29308,6 +30103,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "谯城祖逖平樊雅之战",
             "battleYear": 317,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "豫州沛国谯城",
             "targetCityId": "city_qiaojun",
@@ -29389,6 +30185,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "han_zhao_liuyao",
@@ -29396,6 +30193,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "平阳讨灭靳准之战",
             "battleYear": 318,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "司州平阳城",
             "targetCityId": "city_linfen",
@@ -29491,6 +30289,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "shizhao_d_shihu",
@@ -29498,6 +30297,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "浚仪之战",
             "battleYear": 319,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "兖州陈留浚仪",
             "chronicleCity": {
@@ -29580,6 +30380,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_taobao",
@@ -29587,6 +30388,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "雍丘之战",
             "battleYear": 320,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "兖州陈留雍丘",
             "targetCityId": "city_yongqiu",
@@ -29634,6 +30436,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "shizhao_d_shihu",
@@ -29641,6 +30444,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "厌次破段匹磾之战",
             "battleYear": 321,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "冀州乐陵厌次",
             "targetCityId": "city_wudingzhou",
@@ -29731,6 +30535,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "shizhao_d_shihu",
@@ -29738,6 +30543,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "广固平曹嶷之战",
             "battleYear": 323,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "青州齐郡广固",
             "targetCityId": "city_linzi",
@@ -29796,6 +30602,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "hou_zhao_gen_341",
@@ -29803,6 +30610,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "寿春之战",
             "battleYear": 326,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "扬州淮南寿春",
             "targetCityId": "city_shouxian",
@@ -29905,6 +30713,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "cai_lishuo",
@@ -29912,6 +30721,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "洛阳西阳门擒刘曜之战",
             "battleYear": 328,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "司州洛阳西阳门",
             "targetCityId": "city_luoyang",
@@ -29992,6 +30802,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "shizhao_d_shihu",
@@ -29999,6 +30810,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "上邽灭前赵之战",
             "battleYear": 329,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "秦州陇西上邽",
             "targetCityId": "city_tianshui",
@@ -30148,6 +30960,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "shizhao_d_shihu",
@@ -30155,6 +30968,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "洛阳平石朗之战",
             "battleYear": 333,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "司州河南洛阳",
             "targetCityId": "city_luoyang",
@@ -30248,6 +31062,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "yingzhou_ying_d_muronghuang",
@@ -30255,6 +31070,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "柳城抗击段兰之战",
             "battleYear": 334,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "平州昌黎柳城",
             "targetCityId": "city_chaoyang",
@@ -30302,6 +31118,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "yingzhou_ying_d_muronghuang",
@@ -30309,6 +31126,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "平郭踏冰讨慕容仁之战",
             "battleYear": 336,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "平州辽东平郭",
             "targetCityId": "city_pingguo",
@@ -30380,6 +31198,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "yingzhou_ying_d_muronghuang",
@@ -30387,6 +31206,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "棘城之战",
             "battleYear": 338,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "平州昌黎棘城",
             "targetCityId": "city_jicheng",
@@ -30434,6 +31254,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "yingzhou_ying_d_muronghuang",
@@ -30441,6 +31262,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "丸都之战",
             "battleYear": 342,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "高句丽丸都城",
             "targetCityId": "city_guoneicheng",
@@ -30531,6 +31353,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "luoma_diguo_gen_349",
@@ -30538,6 +31361,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "尼西比斯第三次围城战",
             "battleYear": 350,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "美索不达米亚尼西比斯",
             "targetCityId": "city_nixibisi",
@@ -30589,6 +31413,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "murong_murongke",
@@ -30596,6 +31421,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "魏昌廉台之战",
             "battleYear": 352,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "冀州中山魏昌廉台",
             "routeVia": [
@@ -30645,6 +31471,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "murong_murongke",
@@ -30652,6 +31479,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "广固慕容恪围段龛之战",
             "battleYear": 356,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "青州齐郡广固",
             "targetCityId": "city_linzi",
@@ -30752,6 +31580,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_cb_sashan_2",
@@ -30759,6 +31588,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阿米达围城战",
             "battleYear": 359,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "美索不达米亚底格里斯河畔阿米达",
             "targetCityId": "city_amida",
@@ -30822,6 +31652,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_cb_sashan_2",
@@ -30829,6 +31660,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "辛加拉围城战",
             "battleYear": 360,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "美索不达米亚辛加拉要塞",
             "targetCityId": "city_singara",
@@ -30913,6 +31745,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": true
         },
         "weatherKind": "SANDSTORM",
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "bfe_cb_sashan_2",
@@ -30920,6 +31753,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "萨马拉之战",
             "battleYear": 363,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "美索不达米亚底格里斯河东岸萨马拉",
             "routeVia": [
@@ -30990,6 +31824,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "fushi_wangmeng",
@@ -30997,6 +31832,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "蒲坂平定四公叛乱之战",
             "battleYear": 368,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "司州河东蒲坂",
             "targetCityId": "city_tongguan",
@@ -31063,6 +31899,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "dingzhou_d_murongchui",
@@ -31070,6 +31907,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "枋头襄邑之战",
             "battleYear": 369,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "司州汲郡枋头至豫州襄邑",
             "routeVia": [
@@ -31123,6 +31961,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe3_87",
@@ -31130,6 +31969,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "潞川灭前燕之战",
             "battleYear": 370,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "并州上党潞川",
             "chronicleCity": {
@@ -31181,20 +32021,25 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dongjin_gen_355",
             "battleId": "chron:evt_0988",
             "battleName": "剑阁绵竹前秦取蜀之战",
             "battleYear": 373,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "梁州梓潼剑阁与益州绵竹",
-            "targetCityId": "city_jianmenguan",
             "chronicleCity": {
                 "cityId": "city_jianmenguan",
                 "before": "dongjin",
                 "after": "fushi"
+            },
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
             },
             "chronicleFrom": "city_jianmenguan",
             "targetLat": 32.28,
@@ -31236,6 +32081,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "fushi_gen_356",
@@ -31243,6 +32089,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "姑臧前秦灭前凉之战",
             "battleYear": 376,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "凉州武威姑臧",
             "targetCityId": "city_wuwei",
@@ -31360,6 +32207,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "draw",
         "battle": {
             "generalId": "luoma_diguo_gen_351",
@@ -31367,6 +32215,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "柳林之战",
             "battleYear": 377,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "小斯基泰阿德萨利克斯柳林",
             "chronicleFrom": "city_junshitandingbao",
@@ -31408,6 +32257,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "luoma_diguo_gen_352",
@@ -31415,6 +32265,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阿德里安堡之战",
             "battleYear": 378,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "色雷斯阿德里安堡北郊",
             "routeVia": [
@@ -31482,6 +32333,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_cb_fushi_2",
@@ -31489,6 +32341,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "襄阳之战",
             "battleYear": 379,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "荆州襄阳城",
             "targetCityId": "city_xiangyang",
@@ -31589,6 +32442,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "goths_migration_gen_21",
@@ -31596,6 +32450,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "帖撒罗尼迦之战",
             "battleYear": 380,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "马其顿帖撒罗尼迦近郊",
             "routeVia": [
@@ -31665,6 +32520,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "zhong_xiexuan",
@@ -31672,6 +32528,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "淝水之战",
             "battleYear": 383,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "扬州淮南寿阳淝水",
             "chronicleCity": {
@@ -31754,6 +32611,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "dingzhou_d_murongchui",
@@ -31761,6 +32619,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "邺城围城战",
             "battleYear": 384,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "冀州魏郡邺城",
             "targetCityId": "city_anyang",
@@ -31823,6 +32682,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "murong_gen_360",
@@ -31830,6 +32690,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "长安围城战",
             "battleYear": 385,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "雍州京兆长安",
             "targetCityId": "city_changan",
@@ -31888,6 +32749,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xiongding_murongyong",
@@ -31895,6 +32757,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "晋阳慕容永败苻丕之战",
             "battleYear": 386,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "并州太原襄陵",
             "routeVia": [
@@ -31963,6 +32826,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "beidi_yaochang",
@@ -31970,6 +32834,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "大界姚苌夜袭苻登之战",
             "battleYear": 389,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "雍州安定新平大界营",
             "routeVia": [
@@ -32022,6 +32887,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_tuobagui",
@@ -32029,6 +32895,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "贺兰山拓跋珪破高车之战",
             "battleYear": 390,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "朔方贺兰山至鹿浑海",
             "routeVia": [
@@ -32118,6 +32985,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_tuobagui",
@@ -32125,6 +32993,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "铁岐山灭刘卫辰之战",
             "battleYear": 391,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "朔方河套南岸铁岐山",
             "chronicleCity": {
@@ -32221,6 +33090,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "HEATWAVE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dingzhou_d_murongchui",
@@ -32228,6 +33098,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "黎阳慕容垂灭翟魏之战",
             "battleYear": 392,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "司州汲郡黎阳津与滑台",
             "chronicleCity": {
@@ -32318,6 +33189,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "FREEZE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_murongbao",
@@ -32325,6 +33197,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "参合陂之战",
             "battleYear": 395,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "朔方盛乐东参合陂",
             "routeVia": [
@@ -32437,6 +33310,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_tuobagui",
@@ -32444,6 +33318,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "晋阳北魏夺取并州之战",
             "battleYear": 396,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "并州太原晋阳",
             "targetCityId": "city_taiyuan",
@@ -32530,6 +33405,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "tuoba_tuobagui",
@@ -32537,6 +33413,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "柏肆之战",
             "battleYear": 397,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "冀州常山滹沱河北岸柏肆",
             "routeVia": [
@@ -32603,6 +33480,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "sunen_jun_gen_366",
@@ -32610,6 +33488,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "会稽之战",
             "battleYear": 399,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "扬州会稽山阴",
             "targetCityId": "city_kuaiji",
@@ -32679,6 +33558,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "sunen_jun_gen_366",
@@ -32686,6 +33566,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "海盐句章刘裕破孙恩之战",
             "battleYear": 401,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "扬州吴郡海盐与会稽句章",
             "chronicleCity": {
@@ -32760,6 +33641,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "wang_d_liuyu",
@@ -32767,6 +33649,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "京口覆舟山讨桓玄之战",
             "battleYear": 404,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "扬州建康城北覆舟山",
             "chronicleCity": {
@@ -32852,6 +33735,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "wang_d_liuyu",
@@ -32859,6 +33743,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "临朐大岘之战",
             "battleYear": 409,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "青州齐郡大岘山至临朐",
             "chronicleCity": {
@@ -32958,6 +33843,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "wang_d_liuyu",
@@ -32965,6 +33851,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "广固灭南燕之战",
             "battleYear": 410,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "青州齐郡广固城",
             "targetCityId": "city_linzi",
@@ -33025,6 +33912,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "wang_d_liuyu",
@@ -33032,6 +33920,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "左里之战",
             "battleYear": 411,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "江州寻阳彭蠡湖口左里",
             "routeVia": [
@@ -33175,6 +34064,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "wang_d_liuyu",
@@ -33182,6 +34072,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "江陵讨灭刘毅之战",
             "battleYear": 412,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "荆州南郡江陵",
             "targetCityId": "city_ying",
@@ -33274,6 +34165,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dongjin_gen_371",
@@ -33281,6 +34173,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "成都平模灭谯蜀之战",
             "battleYear": 413,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "益州岷江平模至成都",
             "chronicleCity": {
@@ -33371,6 +34264,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dongjin_gen_373",
@@ -33378,6 +34272,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "江陵赤圻洲讨司马休之战",
             "battleYear": 415,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "荆州江陵赤圻洲马头峭岸",
             "chronicleCity": {
@@ -33428,6 +34323,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "jinling_tandaoji",
@@ -33435,6 +34331,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "金墉城之战",
             "battleYear": 416,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "司州河南洛阳金墉城",
             "targetCityId": "city_luoyang",
@@ -33525,6 +34422,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "wang_d_liuyu",
@@ -33532,6 +34430,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "潼关长安灭后秦之战",
             "battleYear": 417,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "司州弘农潼关至雍州长安",
             "targetCityId": "city_tongguan",
@@ -33603,6 +34502,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "helian_helianbobo",
@@ -33610,6 +34510,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "青泥青石原破晋军之战",
             "battleYear": 418,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "雍州京兆蓝田青泥原",
             "chronicleCity": {
@@ -33656,6 +34557,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_376",
@@ -33663,6 +34565,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "滑台之战",
             "battleYear": 422,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "兖州东郡滑台",
             "targetCityId": "city_zhaoge",
@@ -33722,6 +34625,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_376",
@@ -33729,6 +34633,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "虎牢之战",
             "battleYear": 423,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "司州荥阳虎牢关城",
             "targetCityId": "city_hulaoguan",
@@ -33781,6 +34686,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "tuoba_gen_22",
@@ -33788,6 +34694,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "盛乐之战",
             "battleYear": 424,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "代北云中盛乐原野",
             "routeVia": [
@@ -33845,6 +34752,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_22",
@@ -33852,6 +34760,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "统万城之战",
             "battleYear": 427,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "朔方奢延水北统万城",
             "targetCityId": "city_tongwancheng",
@@ -33937,6 +34846,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_380",
@@ -33944,6 +34854,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "安定平凉生擒赫连昌之战",
             "battleYear": 428,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "雍州安定城下",
             "chronicleCity": {
@@ -34017,6 +34928,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_22",
@@ -34024,6 +34936,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "漠北栗水大破柔然之战",
             "battleYear": 429,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠北杭爱山麓栗水",
             "routeVia": [
@@ -34109,6 +35022,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_380",
@@ -34116,6 +35030,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "洛阳金墉城之战",
             "battleYear": 430,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "司州洛阳金墉城与虎牢",
             "targetCityId": "city_luoyang",
@@ -34202,6 +35117,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_cb_tuoba_1",
@@ -34209,6 +35125,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "滑台历城唱筹量沙之战",
             "battleYear": 431,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "兖州东郡滑台至青州历城",
             "routeVia": [
@@ -34298,6 +35215,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_383",
@@ -34305,6 +35223,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "和龙灭北燕之战",
             "battleYear": 436,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "营州昌黎龙城和龙",
             "targetCityId": "city_chaoyang",
@@ -34402,6 +35321,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_22",
@@ -34409,6 +35329,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "姑臧之战",
             "battleYear": 439,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "凉州武威姑臧城",
             "targetCityId": "city_wuwei",
@@ -34536,6 +35457,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_386",
@@ -34543,6 +35465,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "酒泉之战",
             "battleYear": 441,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "凉州酒泉城",
             "targetCityId": "city_jiuquan",
@@ -34612,6 +35535,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xiongren_atila",
@@ -34619,6 +35543,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "奈苏斯围城战",
             "battleYear": 443,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "达契亚地中海行省奈苏斯",
             "targetCityId": "city_nis",
@@ -34694,6 +35619,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gaiwu_jun_gen_388",
@@ -34701,6 +35627,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "杏城之战",
             "battleYear": 445,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "雍州北地杏城",
             "chronicleCity": {
@@ -34762,6 +35689,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xiongren_atila",
@@ -34769,6 +35697,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "乌图斯河之战",
             "battleYear": 447,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "下默西亚乌图斯河畔",
             "routeVia": [
@@ -34822,6 +35751,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "aitiliusi",
@@ -34829,6 +35759,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "海伦娜镇之战",
             "battleYear": 448,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "高卢北部阿图瓦海伦娜镇",
             "routeVia": [
@@ -34895,6 +35826,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_22",
@@ -34902,6 +35834,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "涿邪山之战",
             "battleYear": 449,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠北地弗池至涿邪山",
             "routeVia": [
@@ -34990,6 +35923,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_22",
@@ -34997,6 +35931,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "滑台围城战",
             "battleYear": 450,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "兖州滑台至南兖州长江北岸瓜步",
             "targetCityId": "city_nanjing",
@@ -35225,6 +36160,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "aitiliusi",
@@ -35232,6 +36168,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "沙隆会战",
             "battleYear": 451,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "高卢香槟卡塔劳努姆沙隆平原",
             "routeVia": [
@@ -35284,6 +36221,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xiongren_atila",
@@ -35291,6 +36229,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阿奎莱亚围城战",
             "battleYear": 452,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "北意大利威尼托首府阿奎莱亚",
             "targetCityId": "city_aquileia",
@@ -35385,6 +36324,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xiongren_gen_395",
@@ -35392,6 +36332,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "内达奥河之战",
             "battleYear": 454,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "潘诺尼亚萨瓦河流域内达奥河",
             "routeVia": [
@@ -35445,6 +36386,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "mayuelian",
@@ -35452,6 +36394,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阿尔勒战役",
             "battleYear": 458,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "高卢南部阿尔勒城郊",
             "chronicleCity": {
@@ -35551,6 +36494,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "mayuelian",
@@ -35558,6 +36502,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "托尔托纳战役",
             "battleYear": 461,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "北意大利托尔托纳河谷",
             "routeVia": [
@@ -35626,6 +36571,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "aijidiusi",
@@ -35633,6 +36579,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "奥尔良卢瓦尔会战",
             "battleYear": 463,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "卢瓦尔河畔重镇奥尔良",
             "routeVia": [
@@ -35685,6 +36632,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "ricimer_jun_gen_398",
@@ -35692,6 +36640,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "贝尔加莫战役",
             "battleYear": 464,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "北意大利贝尔加莫山麓",
             "routeVia": [
@@ -35753,6 +36702,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "yada_ahexiong",
@@ -35760,6 +36710,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "赫拉特战役",
             "battleYear": 484,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "呼罗珊东疆赫拉特荒原",
             "routeVia": [
@@ -35860,6 +36811,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "yada_ahexiong",
@@ -35867,6 +36819,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "木鹿反击阻嚈哒之战",
             "battleYear": 485,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "呼罗珊绿洲门户木鹿郊野",
             "routeVia": [
@@ -35948,6 +36901,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_yuanying",
@@ -35955,6 +36909,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "义阳三关之战",
             "battleYear": 504,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "大别山西端义阳三关与义阳城",
             "targetCityId": "city_wushengguan",
@@ -36018,6 +36973,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "tuoba_yuanying",
@@ -36025,6 +36981,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "钟离之战",
             "battleYear": 507,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "淮水邵阳洲与钟离城下",
             "chronicleCity": {
@@ -36084,6 +37041,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "FREEZE",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_403",
@@ -36091,6 +37049,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "悬瓠之战",
             "battleYear": 509,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "汝水之滨豫州治所悬瓠城",
             "targetCityId": "city_xuanhu",
@@ -36144,6 +37103,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SNOW",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_406",
@@ -36151,6 +37111,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "朐山之战",
             "battleYear": 511,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "黄海之滨青冀治所朐山城",
             "chronicleCity": {
@@ -36202,6 +37163,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tuoba_gen_407",
@@ -36209,6 +37171,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "硖石之战",
             "battleYear": 516,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "寿阳西北淮水咽喉硖石城",
             "targetCityId": "city_shouxian",
@@ -36271,6 +37234,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "rouran_anagui",
@@ -36278,6 +37242,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "怀朔之战",
             "battleYear": 520,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "怀朔镇北漠南草原",
             "routeFinalLeg": {
@@ -36323,6 +37288,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "liuzhen_gen_409",
@@ -36330,6 +37296,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "白道之战",
             "battleYear": 524,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "阴山南口要冲白道原野",
             "chronicleCity": {
@@ -36381,6 +37348,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "liuzhen_gen_409",
@@ -36388,6 +37356,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "五原之战",
             "battleYear": 525,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "黄河河套北岸五原塞下",
             "routeVia": [
@@ -36451,6 +37420,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "zhao_gerong",
@@ -36458,6 +37428,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "博野白牛逻之战",
             "battleYear": 526,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河北平原博野白牛逻",
             "routeFinalLeg": {
@@ -36505,6 +37476,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "MONSOON_SQUALL",
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "zhengzhou_chenqingzhi",
@@ -36512,6 +37484,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "涡阳之战",
             "battleYear": 527,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "淮北涡水要塞涡阳城",
             "targetCityId": "city_mengcheng",
@@ -36597,16 +37570,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "erzhu_erzhurong",
             "battleId": "chron:evt_1147",
             "battleName": "滏口之战",
             "battleYear": 528,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "太行东麓邺城西北滏口山隘",
-            "targetCityId": "city_handan",
             "chronicleCity": {
                 "cityId": "city_handan",
                 "before": "liuzhen",
@@ -36699,6 +37673,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "zhengzhou_chenqingzhi",
@@ -36706,6 +37681,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "荥阳之战",
             "battleYear": 529,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "洛阳东翼咽喉荥阳坚城",
             "targetCityId": "city_hulaoguan",
@@ -36787,6 +37763,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "gaoqi_d_gaohuan",
@@ -36794,6 +37771,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "韩陵之战",
             "battleYear": 532,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "相州邺城东北韩陵山麓",
             "routeVia": [
@@ -36874,6 +37852,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "yuwen_yuwentai",
@@ -36881,6 +37860,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "水洛城之战",
             "battleYear": 534,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "陇山以西略阳水洛城",
             "targetCityId": "city_longcheng",
@@ -36949,22 +37929,72 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "yuwen_yuwentai",
             "battleId": "chron:evt_1156",
             "battleName": "小关之战",
             "battleYear": 537,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "黄河风陵渡与潼关南侧小关",
-            "targetCityId": "city_tongguan",
             "chronicleCity": {
                 "cityId": "city_tongguan",
                 "before": "yuwen",
                 "after": "yuwen"
             },
-            "chronicleFrom": "city_tongguan",
+            "routeVia": [
+                {
+                    "name": "汧源",
+                    "lat": 34.89,
+                    "lng": 106.86
+                },
+                {
+                    "name": "岐山",
+                    "lat": 34.506539,
+                    "lng": 107.487488
+                },
+                {
+                    "name": "长安",
+                    "lat": 34.27,
+                    "lng": 108.93
+                },
+                {
+                    "name": "渭南",
+                    "lat": 34.5,
+                    "lng": 109.51,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_longzhou",
+                                "name": "汧源",
+                                "lat": 34.89,
+                                "lng": 106.86
+                            },
+                            {
+                                "id": "city_qishan",
+                                "name": "岐山",
+                                "lat": 34.506539,
+                                "lng": 107.487488
+                            },
+                            {
+                                "id": "city_changan",
+                                "name": "长安",
+                                "lat": 34.27,
+                                "lng": 108.93
+                            }
+                        ]
+                    }
+                }
+            ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
+            "chronicleFrom": "city_longcheng",
             "targetLat": 34.54,
             "targetLng": 110.29,
             "myTroops": 6000,
@@ -37004,6 +38034,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "yuwen_yuwentai",
@@ -37011,6 +38042,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "沙苑之战",
             "battleYear": 537,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "渭水北岸大荔沙苑芦苇滩",
             "routeVia": [
@@ -37067,6 +38099,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "yuwen_yuwentai",
@@ -37074,6 +38107,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "邙山之战",
             "battleYear": 543,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "洛阳城北邙山高原",
             "chronicleCity": {
@@ -37167,6 +38201,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "long2_weixiaokuan",
@@ -37174,6 +38209,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "玉壁之战",
             "battleYear": 546,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "河东汾水曲流咽喉玉壁城",
             "targetCityId": "city_xiayangdu",
@@ -37221,6 +38257,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gaoqi_d_gen_415",
@@ -37228,6 +38265,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "寒山堰之战",
             "battleYear": 547,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "彭城东南泗水寒山堰",
             "routeVia": [
@@ -37326,6 +38364,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tujue_ashinatumen",
@@ -37333,6 +38372,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "怀荒之战",
             "battleYear": 552,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "张家口怀荒镇北漠南草原",
             "routeVia": [
@@ -37461,6 +38501,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xiangzhou_jun_gen_417",
@@ -37468,6 +38509,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "成都围城战",
             "battleYear": 553,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "川蜀核心重镇益州治所成都",
             "targetCityId": "city_chengdu",
@@ -37585,6 +38627,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "yuwen_gen_419",
@@ -37592,6 +38635,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "江陵城之战",
             "battleYear": 554,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "荆州大江北岸帝都江陵城",
             "targetCityId": "city_ying",
@@ -37702,16 +38746,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "draw",
         "battle": {
             "generalId": "long2_weixiaokuan",
             "battleId": "chron:evt_1184",
             "battleName": "宜阳之战",
             "battleYear": 561,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河东勋州南翼汾川与宜阳防线",
-            "targetCityId": "city_xiayangdu",
             "chronicleCity": {
                 "cityId": "city_xiayangdu",
                 "before": "yuwen",
@@ -37790,6 +38835,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "sashan_khosrow",
@@ -37797,6 +38843,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "布哈拉战役",
             "battleYear": 563,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "中亚河中绿洲重镇布哈拉原野",
             "chronicleCity": {
@@ -37882,6 +38929,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "jiyuan_huluguang",
@@ -37889,6 +38937,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "北邙山之战",
             "battleYear": 564,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "东都洛阳金墉城与北邙山",
             "chronicleCity": {
@@ -37946,6 +38995,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "jiyuan_huluguang",
@@ -37953,6 +39003,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "汾北轵关筑城破周之战",
             "battleYear": 570,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "河东汾水北岸与太行轵关陉",
             "chronicleCity": {
@@ -38003,6 +39054,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "jiyuan_huluguang",
@@ -38010,6 +39062,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "定陇之战",
             "battleYear": 571,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "崤山南道宜阳与汾州定陇原野",
             "routeFinalLeg": {
@@ -38063,6 +39116,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "chen_gen_422",
@@ -38070,6 +39124,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "寿阳之战",
             "battleYear": 573,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "淮南中枢重镇寿阳城",
             "targetCityId": "city_shouxian",
@@ -38141,6 +39196,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "chen_gen_423",
@@ -38148,6 +39204,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "广陵之战",
             "battleYear": 574,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "江淮东路重镇广陵城",
             "targetCityId": "city_yangzhou",
@@ -38199,6 +39256,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yuwen_gen_24",
@@ -38206,6 +39264,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "平阳之战",
             "battleYear": 576,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河东晋州平阳城南高梁桥",
             "chronicleCity": {
@@ -38285,6 +39344,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "yuwen_gen_24",
@@ -38292,6 +39352,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "相州之战",
             "battleYear": 577,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河北相州北齐帝都邺城",
             "targetCityId": "city_anyang",
@@ -38384,6 +39445,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yuwen_gen_426",
@@ -38391,6 +39453,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "吕梁之战",
             "battleYear": 578,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "彭城东南泗水吕梁至淮口清口",
             "chronicleCity": {
@@ -38496,6 +39559,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "long2_weixiaokuan",
@@ -38503,6 +39567,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "寿阳广陵席卷江北之战",
             "battleYear": 579,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "淮南重镇寿阳与江北广陵",
             "targetCityId": "city_shouxian",
@@ -38609,6 +39674,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "long2_weixiaokuan",
@@ -38616,6 +39682,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "相州邺城讨灭尉迟迥之战",
             "battleYear": 580,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河北相州邺城漳水南郊",
             "chronicleCity": {
@@ -38705,6 +39772,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_FOG",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "sui_yangjian",
@@ -38712,6 +39780,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "白道塞外之战",
             "battleYear": 583,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "阴山北麓白道塞外草原",
             "routeVia": [
@@ -38795,6 +39864,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "hongnong_jun_yangsu",
@@ -38802,6 +39872,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "狼尾滩之战",
             "battleYear": 588,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "长江三峡西陵峡狼尾滩",
             "chronicleCity": {
@@ -38864,6 +39935,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "sui_gen_429",
@@ -38871,6 +39943,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "白土岗之战",
             "battleYear": 589,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "建康钟山白土岗与台城朱雀门",
             "targetCityId": "city_nanjing",
@@ -38923,6 +39996,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "hongnong_jun_yangsu",
@@ -38930,6 +40004,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "浙江之战",
             "battleYear": 590,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "钱塘江口浙江东岸与会稽山城",
             "chronicleCity": {
@@ -39026,6 +40101,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "hongnong_jun_yangsu",
@@ -39033,6 +40109,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "灵州之战",
             "battleYear": 599,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "河套西南灵州塞外草原",
             "routeVia": [
@@ -39118,6 +40195,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "sui_gen_433",
@@ -39125,6 +40203,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "大斤山之战",
             "battleYear": 600,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "马邑塞北大漠大斤山",
             "routeVia": [
@@ -39212,6 +40291,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "hongnong_jun_yangsu",
@@ -39219,6 +40299,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "介休清源平定汉王杨谅之战",
             "battleYear": 604,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "山西汾水东岸介休与清源原野",
             "chronicleCity": {
@@ -39320,6 +40401,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "sui_yuwenshu",
@@ -39327,6 +40409,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "覆袁川之战",
             "battleYear": 609,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "青海湖西北覆袁川与仙海草原",
             "chronicleCity": {
@@ -39389,6 +40472,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "sui_gen_435",
@@ -39396,6 +40480,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "辽东城之战",
             "battleYear": 612,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "辽水东岸要塞辽东城",
             "targetCityId": "city_liaoyang",
@@ -39482,6 +40567,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "gaogouli_yizhiwende",
@@ -39489,6 +40575,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "萨水之战",
             "battleYear": 612,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "朝鲜半岛北部清川江萨水渡口",
             "routeVia": [
@@ -39562,6 +40649,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "sui_yuwenshu",
@@ -39569,6 +40657,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "黎阳之战",
             "battleYear": 613,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "黎阳大仓与东都洛阳上春门",
             "chronicleCity": {
@@ -39701,6 +40790,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "pinghai_laihuer",
@@ -39708,6 +40798,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "卑奢城之战",
             "battleYear": 614,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "辽东半岛南端海港卑奢城与怀远镇",
             "chronicleCity": {
@@ -39788,6 +40879,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "sui_gen_435",
@@ -39795,6 +40887,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "雁门围城战",
             "battleYear": 615,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "雁门郡城",
             "targetCityId": "city_yanmenguan",
@@ -39842,6 +40935,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "sui_gen_440",
@@ -39849,6 +40943,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "洛口仓之战",
             "battleYear": 617,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "巩县兴洛仓",
             "chronicleCity": {
@@ -39923,6 +41018,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_441",
@@ -39930,6 +41026,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "霍邑之战",
             "battleYear": 617,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "霍邑城郊",
             "chronicleCity": {
@@ -39994,6 +41091,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_lishimin",
@@ -40001,6 +41099,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "浅水原之战",
             "battleYear": 618,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "高墌浅水原",
             "chronicleCity": {
@@ -40058,6 +41157,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_dou_jiande",
@@ -40065,6 +41165,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "聊城之战",
             "battleYear": 619,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "博州聊城",
             "targetCityId": "city_liaocheng",
@@ -40116,6 +41217,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_lishimin",
@@ -40123,6 +41225,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "柏壁之战",
             "battleYear": 620,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "绛州柏壁与介休",
             "routeVia": [
@@ -40184,16 +41287,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_lishimin",
             "battleId": "chron:evt_1248",
             "battleName": "虎牢关之战",
             "battleYear": 621,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "汜水虎牢关",
-            "targetCityId": "city_hulaoguan",
             "chronicleCity": {
                 "cityId": "city_hulaoguan",
                 "before": "tang",
@@ -40269,6 +41373,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dingxiang_d_lijing",
@@ -40276,6 +41381,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "江陵灭梁之战",
             "battleYear": 621,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "荆州江陵",
             "chronicleCity": {
@@ -40349,6 +41455,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_lishimin",
@@ -40356,6 +41463,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "洺水之战",
             "battleYear": 622,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "洺州洺水南岸",
             "routeVia": [
@@ -40422,6 +41530,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_445",
@@ -40429,6 +41538,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "馆陶之战",
             "battleYear": 623,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "魏州馆陶",
             "routeVia": [
@@ -40519,6 +41629,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "dingxiang_d_lijing",
@@ -40526,6 +41637,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "丹阳平宋之战",
             "battleYear": 624,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "博望山与丹阳",
             "targetCityId": "city_nanjing",
@@ -40620,6 +41732,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_447",
@@ -40627,6 +41740,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "朔方平梁之战",
             "battleYear": 628,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "朔方夏州城",
             "targetCityId": "city_tongwancheng",
@@ -40709,6 +41823,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_FOG",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dingxiang_d_lijing",
@@ -40716,6 +41831,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阴山灭突厥之战",
             "battleYear": 630,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "阴山铁山牙帐",
             "routeVia": [
@@ -40783,6 +41899,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dingxiang_d_lijing",
@@ -40790,6 +41907,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "突沦川平吐谷浑之战",
             "battleYear": 635,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "且末西境突沦川",
             "chronicleCity": {
@@ -40956,6 +42074,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "song2_houjunji",
@@ -40963,6 +42082,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "松州之战",
             "battleYear": 638,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "松州嘉诚",
             "targetCityId": "city_songzhou",
@@ -41013,6 +42133,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "song2_houjunji",
@@ -41020,6 +42141,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "高昌之战",
             "battleYear": 640,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "吐鲁番高昌都城",
             "targetCityId": "city_gaochangcheng",
@@ -41136,6 +42258,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xingxingxia_guoxiaoke",
@@ -41143,6 +42266,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "焉耆之战",
             "battleYear": 644,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "焉耆员渠城",
             "targetCityId": "city_yanqi",
@@ -41218,6 +42342,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "tang_lishimin",
@@ -41225,6 +42350,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "安市城之战",
             "battleYear": 645,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "辽东安市城",
             "targetCityId": "city_anshicheng",
@@ -41277,6 +42403,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bing_liji",
@@ -41284,6 +42411,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "郁督军山灭薛延陀之战",
             "battleYear": 646,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠北郁督军山",
             "routeVia": [
@@ -41373,6 +42501,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_449",
@@ -41380,6 +42509,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "金山擒车鼻可汗之战",
             "battleYear": 650,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "阿尔泰山金微山麓",
             "routeVia": [
@@ -41510,6 +42640,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SNOW",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "weihaiwei_sudingfang",
@@ -41517,6 +42648,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "拽咥河灭西突厥之战",
             "battleYear": 657,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "伊犁拽咥河荒原",
             "routeVia": [
@@ -41587,6 +42719,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "weihaiwei_sudingfang",
@@ -41594,6 +42727,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "熊津灭百济之战",
             "battleYear": 660,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "伎伐浦与泗沘都城",
             "targetCityId": "city_sabi",
@@ -41677,6 +42811,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "loufan_xuerengui",
@@ -41684,6 +42819,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "天山定铁勒之战",
             "battleYear": 662,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "天山南麓旷野",
             "routeVia": [
@@ -41767,6 +42903,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_452",
@@ -41774,6 +42911,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "白江口海战",
             "battleYear": 663,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "熊津白江口",
             "routeVia": [
@@ -41848,6 +42986,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "keliya_fuduxin",
@@ -41855,6 +42994,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "于阗城之战",
             "battleYear": 665,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "塔里木南缘于阗城",
             "targetCityId": "city_yutian2",
@@ -41904,6 +43044,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "bing_liji",
@@ -41911,6 +43052,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "新城围城战",
             "battleYear": 667,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "抚顺浑河北岸新城",
             "targetCityId": "city_salhu",
@@ -42009,6 +43151,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "bing_liji",
@@ -42016,6 +43159,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "平壤灭高句丽之战",
             "battleYear": 668,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "大同江畔平壤王都",
             "targetCityId": "city_pyongyang",
@@ -42108,6 +43252,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "loufan_xuerengui",
@@ -42115,6 +43260,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "大非川之战",
             "battleYear": 670,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "青海湖西南大非川",
             "routeVia": [
@@ -42168,6 +43314,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_449",
@@ -42175,6 +43322,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "白水山之战",
             "battleYear": 672,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "平壤郊外白水山",
             "routeVia": [
@@ -42239,6 +43387,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "tang_gen_457",
@@ -42246,6 +43395,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "买肖城之战",
             "battleYear": 675,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "京畿涟川买肖城",
             "targetCityId": "city_kaesong",
@@ -42312,6 +43462,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "海战",
         "winner": "defender",
         "battle": {
             "generalId": "xinluo_gen_459",
@@ -42319,6 +43470,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "伎伐浦海战",
             "battleYear": 676,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "defender",
             "targetName": "锦江入海口伎伐浦",
             "routeFinalLeg": {
@@ -42382,6 +43534,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gar_lunqinling",
@@ -42389,6 +43542,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "青海承风岭之战",
             "battleYear": 678,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "青海湖畔承风岭",
             "routeVia": [
@@ -42446,6 +43600,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "juandu_peixingjian",
@@ -42453,6 +43608,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "黑山破突厥之战",
             "battleYear": 680,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "呼和浩特北境黑山",
             "routeVia": [
@@ -42518,6 +43674,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "juandu_peixingjian",
@@ -42525,6 +43682,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "金牙山擒匐念之战",
             "battleYear": 681,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "朔州北境金牙山",
             "routeVia": [
@@ -42577,6 +43735,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "loufan_xuerengui",
@@ -42584,6 +43743,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "云中破骨咄禄之战",
             "battleYear": 682,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "云州云中川原野",
             "routeVia": [
@@ -42652,6 +43812,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "BLIZZARD",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_461",
@@ -42659,6 +43820,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "寅识迦河之战",
             "battleYear": 689,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "伊塞克湖畔寅识迦河",
             "routeVia": [
@@ -42723,6 +43885,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "FREEZE",
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "wuzhou_d_gen_463",
@@ -42730,6 +43893,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "灵州塞下御突厥之战",
             "battleYear": 693,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "朔方灵州塞垣",
             "routeVia": [
@@ -42833,6 +43997,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SNOW",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "wuzhou_d_gen_25",
@@ -42840,6 +44005,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "青海冷泉破吐蕃之战",
             "battleYear": 694,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "青海湖畔冷泉与大岭",
             "routeVia": [
@@ -42896,22 +44062,47 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "wuzhou_d_gen_25",
             "battleId": "chron:evt_1330",
             "battleName": "东硖石谷之战",
             "battleYear": 697,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "平州东硖石谷",
-            "targetCityId": "city_feiru",
             "chronicleCity": {
                 "cityId": "city_feiru",
                 "before": "wuzhou_d",
                 "after": "qidan_tang"
             },
-            "chronicleFrom": "city_feiru",
+            "routeVia": [
+                {
+                    "name": "无终",
+                    "lat": 39.95,
+                    "lng": 117.4,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "石城",
+                    "lat": 39.65,
+                    "lng": 118.18,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
+            "chronicleFrom": "city_beijing",
             "targetLat": 39.88,
             "targetLng": 118.78,
             "myTroops": 20000,
@@ -42950,16 +44141,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bohai_dazuorong",
             "battleId": "chron:evt_1331",
             "battleName": "天门岭之战",
             "battleYear": 698,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "辽东东境天门岭",
-            "targetCityId": "city_chaoyang",
             "chronicleCity": {
                 "cityId": "city_chaoyang",
                 "before": "wuzhou_d",
@@ -43005,6 +44197,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "wuzhou_d_gen_26",
@@ -43012,6 +44205,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "洪源谷之战",
             "battleYear": 700,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "凉州昌松洪源谷",
             "routeFinalLeg": {
@@ -43060,6 +44254,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "womaya_gen_472",
@@ -43067,6 +44262,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "怛蜜战役",
             "battleYear": 704,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "阿姆河北岸怛蜜要塞",
             "targetCityId": "city_tamid",
@@ -43146,6 +44342,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tujue_gen_462",
@@ -43153,6 +44350,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "鸣沙之战",
             "battleYear": 706,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "灵州鸣沙原野",
             "chronicleFrom": "city_saiyinsanda",
@@ -43197,6 +44395,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "womaya_gen_474",
@@ -43204,6 +44403,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "布哈拉围城战",
             "battleYear": 709,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "泽拉夫善河下游布哈拉",
             "targetCityId": "city_bukhara",
@@ -43266,6 +44466,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "womaya_gen_474",
@@ -43273,6 +44474,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "舒曼铁门关之战",
             "battleYear": 710,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "希萨尔山麓舒曼要塞",
             "targetCityId": "city_shuman",
@@ -43346,6 +44548,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "tang_gen_477",
@@ -43353,6 +44556,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "北庭斩同俄之战",
             "battleYear": 714,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "天山北麓北庭都护府",
             "targetCityId": "city_bieshibali",
@@ -43401,6 +44605,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_468",
@@ -43408,6 +44613,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "武街破吐蕃之战",
             "battleYear": 714,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "渭州武街谷与长城堡",
             "routeVia": [
@@ -43462,6 +44668,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_478",
@@ -43469,6 +44676,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "拔汗那连城之战",
             "battleYear": 715,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "费尔干纳盆地连城",
             "targetCityId": "city_kokand",
@@ -43595,6 +44803,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_470",
@@ -43602,6 +44811,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "黄河九曲破吐蕃之战",
             "battleYear": 718,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "青海黄河九曲草场",
             "routeVia": [
@@ -43682,6 +44892,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "HEATWAVE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tujishi_sulukehan",
@@ -43689,6 +44900,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "锡尔河渴水日之战",
             "battleYear": 724,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "费尔干纳锡尔河北岸",
             "routeVia": [
@@ -43771,16 +44983,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "BLIZZARD",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_471",
             "battleId": "chron:evt_1360",
             "battleName": "大斗拔谷之战",
             "battleYear": 726,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "祁连山大斗拔谷与青海",
-            "targetCityId": "city_dadoubagu",
             "chronicleCity": {
                 "cityId": "city_dadoubagu",
                 "before": "tubo",
@@ -43837,6 +45050,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "guazhou_zhangshougui",
@@ -43844,6 +45058,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "瓜州渴波谷之战",
             "battleYear": 728,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "瓜州城下与祁连渴波谷",
             "routeVia": [
@@ -43896,6 +45111,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_481",
@@ -43903,6 +45119,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "朔方拔石堡城之战",
             "battleYear": 729,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "日月山南石堡城",
             "targetCityId": "city_qingtang",
@@ -43962,16 +45179,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tujishi_sulukehan",
             "battleId": "chron:evt_1365",
             "battleName": "铁门山口隘道之战",
             "battleYear": 731,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "撒马尔罕南塔赫塔卡拉恰山口",
-            "targetCityId": "city_nuotaka",
             "chronicleCity": {
                 "cityId": "city_nuotaka",
                 "before": "womaya",
@@ -44018,6 +45236,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "qidan_tang_gen_482",
@@ -44025,6 +45244,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "都山之战",
             "battleYear": 733,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "平州西北都山",
             "routeVia": [
@@ -44091,6 +45311,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "sai_gaijiayun",
@@ -44098,6 +45319,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "北庭之战",
             "battleYear": 735,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "天山北麓北庭与瀚海军",
             "targetCityId": "city_bieshibali",
@@ -44146,6 +45368,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "sai_gaijiayun",
@@ -44153,6 +45376,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "伊塞克湖破突骑施之战",
             "battleYear": 736,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "热海伊塞克湖东原",
             "routeVia": [
@@ -44219,6 +45443,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "BLIZZARD",
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "womaya_gen_490",
@@ -44226,6 +45451,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "哈里斯坦战役",
             "battleYear": 737,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "朱兹詹哈里斯坦原野",
             "routeVia": [
@@ -44286,6 +45512,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shanzhou_wangzhongsi",
@@ -44293,6 +45520,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "桑乾河三捷之战",
             "battleYear": 738,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "代北桑乾河谷",
             "routeVia": [
@@ -44357,6 +45585,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "sai_gaijiayun",
@@ -44364,6 +45593,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "碎叶贺逻岭之战",
             "battleYear": 739,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "碎叶城与贺逻岭",
             "targetCityId": "city_suiye",
@@ -44451,6 +45681,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shanzhou_wangzhongsi",
@@ -44458,6 +45689,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "青海湖破吐蕃会战",
             "battleYear": 742,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "青海湖与渔海原野",
             "routeVia": [
@@ -44569,6 +45801,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_485",
@@ -44576,6 +45809,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "洪济城之战",
             "battleYear": 743,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "青海贵南西境洪济城",
             "targetCityId": "city_ledu",
@@ -44651,6 +45885,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shanzhou_wangzhongsi",
@@ -44658,6 +45893,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "萨河内山灭突厥之战",
             "battleYear": 745,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "阴山北境萨河内山",
             "routeVia": [
@@ -44743,6 +45979,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shanzhou_wangzhongsi",
@@ -44750,6 +45987,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "青海积石破吐蕃之战",
             "battleYear": 746,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "青海积石军与墨离军",
             "routeVia": [
@@ -44885,6 +46123,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "hepan_gaoxianzhi",
@@ -44892,6 +46131,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "连云堡平小勃律之战",
             "battleYear": 747,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "帕米尔娑勒川连云堡",
             "targetCityId": "city_lianyun",
@@ -45000,6 +46240,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gaoliang_geshuhan",
@@ -45007,6 +46248,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "石堡城之战",
             "battleYear": 749,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "青海日月山石堡城",
             "targetCityId": "city_qingtang",
@@ -45066,6 +46308,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "hepan_gaoxianzhi",
@@ -45073,6 +46316,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "怛罗斯之战",
             "battleYear": 751,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "怛罗斯河谷阿特拉赫",
             "routeVia": [
@@ -45152,6 +46396,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_487",
@@ -45159,6 +46404,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "碛北破阿布思之战",
             "battleYear": 752,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "燕北瀚海塞外草原",
             "routeVia": [
@@ -45238,6 +46484,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_492",
@@ -45245,6 +46492,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "贺萨劳城平大勃律之战",
             "battleYear": 753,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "克什米尔北境菩萨劳城",
             "targetCityId": "city_nieduo",
@@ -45359,6 +46607,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "zhongshan_yangaoqing",
@@ -45366,6 +46615,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "常山之战",
             "battleYear": 756,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "河北常山郡城",
             "targetCityId": "city_zhending",
@@ -45414,16 +46664,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dayan_cuiqianyou",
             "battleId": "chron:evt_1391",
             "battleName": "灵宝潼关之战",
             "battleYear": 756,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "潼关东原灵宝西原",
-            "targetCityId": "city_tongguan",
             "chronicleCity": {
                 "cityId": "city_tongguan",
                 "before": "tang",
@@ -45481,6 +46732,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "zhuozhou_shisiming",
@@ -45488,6 +46740,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "太原晋阳围城战",
             "battleYear": 757,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "北都太原晋阳城",
             "targetCityId": "city_taiyuan",
@@ -45551,6 +46804,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "lingwu_guoziyi",
@@ -45558,6 +46812,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "香积寺收复长安之战",
             "battleYear": 757,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "长安城南沣水香积寺",
             "chronicleCity": {
@@ -45620,6 +46875,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "liang_d_zhangxun",
@@ -45627,6 +46883,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "睢阳围城战",
             "battleYear": 757,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "河南睢阳郡城",
             "targetCityId": "city_shangqiu",
@@ -45676,6 +46933,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "zhuozhou_shisiming",
@@ -45683,6 +46941,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "相州安阳河之战",
             "battleYear": 759,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "相州城北安阳河原",
             "chronicleCity": {
@@ -45734,6 +46993,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_shi_chaoyi",
@@ -45741,6 +47001,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "洛阳灭史朝义之战",
             "battleYear": 762,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "洛阳昭觉寺与孟州横水",
             "chronicleCity": {
@@ -45833,6 +47094,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "lingwu_guoziyi",
@@ -45840,6 +47102,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "泾阳单骑退回纥之战",
             "battleYear": 765,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "京兆泾阳与灵台白渠",
             "routeVia": [
@@ -45892,6 +47155,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "lingwu_guoziyi",
@@ -45899,6 +47163,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "灵州围城战",
             "battleYear": 767,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "朔方军镇治所灵州",
             "chronicleCity": {
@@ -45978,6 +47243,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_malin",
@@ -45985,6 +47251,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "灵武邠州破吐蕃之战",
             "battleYear": 768,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "灵武塞外与邠州原野",
             "routeVia": [
@@ -46046,6 +47313,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_charlemagne",
@@ -46053,6 +47321,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "埃雷斯堡战役",
             "battleYear": 772,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "萨克森埃雷斯堡",
             "targetCityId": "city_eresburg",
@@ -46105,6 +47374,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_charlemagne",
@@ -46112,6 +47382,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "帕维亚围城战",
             "battleYear": 774,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "北意大利帕维亚城",
             "targetCityId": "city_milan",
@@ -46232,6 +47503,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tianxiong_tianchengsi",
@@ -46239,6 +47511,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "安阳之战",
             "battleYear": 775,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河北道相州安阳城",
             "targetCityId": "city_anyang",
@@ -46295,6 +47568,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_charlemagne",
@@ -46302,6 +47576,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "皮亚韦河战役",
             "battleYear": 776,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "东北意大利皮亚韦河畔",
             "routeVia": [
@@ -46372,6 +47647,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "MONSOON_SQUALL",
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "lingwu_guoziyi",
@@ -46379,6 +47655,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "潘原之战",
             "battleYear": 777,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "关内道潘原险地",
             "routeVia": [
@@ -46432,6 +47709,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_xianyushuming",
@@ -46439,6 +47717,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "剑南之战",
             "battleYear": 779,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "剑南道茂州文川山谷",
             "routeVia": [
@@ -46525,6 +47804,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_496",
@@ -46532,6 +47812,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "临洺之战",
             "battleYear": 781,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河北道洺州临洺城郊",
             "chronicleCity": {
@@ -46594,6 +47875,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_charlemagne",
@@ -46601,6 +47883,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "哈泽河战役",
             "battleYear": 783,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "威斯特法伦奥斯纳布吕克哈泽河畔",
             "routeVia": [
@@ -46732,6 +48015,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "wei2_hunjian",
@@ -46739,6 +48023,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "奉天围城战",
             "battleYear": 783,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "关内道京畿奉天城",
             "targetCityId": "city_fengtian",
@@ -46788,6 +48073,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "qianzhou_lisheng",
@@ -46795,6 +48081,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "光泰门之战",
             "battleYear": 784,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "关内道长安城东北光泰门",
             "targetCityId": "city_changan",
@@ -46847,6 +48134,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "wei2_hunjian",
@@ -46854,6 +48142,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "河中之战",
             "battleYear": 785,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河东道蒲州河中城",
             "targetCityId": "city_tongguan",
@@ -46939,6 +48228,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "qianzhou_lisheng",
@@ -46946,6 +48236,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "汧阳之战",
             "battleYear": 786,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "关内道陇州汧阳城郊",
             "routeVia": [
@@ -46998,6 +48289,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_501",
@@ -47005,6 +48297,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "敦煌之战",
             "battleYear": 787,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "陇右道沙州敦煌城",
             "targetCityId": "city_dunhuang",
@@ -47056,6 +48349,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_charlemagne",
@@ -47063,6 +48357,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "沃尔加斯特战役",
             "battleYear": 789,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "波拉比亚佩内河畔沃尔加斯特要塞",
             "targetCityId": "city_wolgast",
@@ -47142,6 +48437,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_charlemagne",
@@ -47149,6 +48445,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "坎普河战役",
             "battleYear": 791,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "潘诺尼亚维也纳森林坎普河防线",
             "targetCityId": "city_kamba",
@@ -47261,6 +48558,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "nanzhao_gen_502",
@@ -47268,6 +48566,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "神川铁桥之战",
             "battleYear": 794,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "滇西北金沙江神川铁桥城",
             "targetCityId": "city_dayan",
@@ -47331,6 +48630,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "falanji_shouling",
@@ -47338,6 +48638,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阿瓦尔环城战役",
             "battleYear": 795,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "潘诺尼亚多瑙蒂萨河间阿瓦尔环城",
             "targetCityId": "city_saigede",
@@ -47431,6 +48732,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": true
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "falanji_gen_508",
@@ -47438,6 +48740,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "巴塞罗那围城战",
             "battleYear": 801,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "加泰罗尼亚海岸巴塞罗那城",
             "targetCityId": "city_barcelona",
@@ -47521,6 +48824,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "falanji_gen_510",
@@ -47528,6 +48832,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "卡努尔格堡战役",
             "battleYear": 805,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "波希米亚奥赫热河畔卡努尔格堡",
             "targetCityId": "city_canburg",
@@ -47611,6 +48916,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_krum",
@@ -47618,6 +48924,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "塞尔迪卡战役",
             "battleYear": 809,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "巴尔干交通枢纽塞尔迪卡索非亚城",
             "targetCityId": "city_sofia",
@@ -47670,6 +48977,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "HEATWAVE",
+        "battleCategory": "海战",
         "winner": "defender",
         "battle": {
             "generalId": "kelite_gen_513",
@@ -47677,6 +48985,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "威尼斯泻湖战役",
             "battleYear": 810,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "defender",
             "targetName": "亚得里亚海北端威尼斯泻湖马拉莫科",
             "chronicleCity": {
@@ -47755,16 +49064,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_krum",
             "battleId": "chron:evt_1449",
             "battleName": "弗尔比察山口战役",
             "battleYear": 811,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "巴尔干山脉弗尔比察山口",
-            "targetCityId": "city_puleisilafu",
             "chronicleCity": {
                 "cityId": "city_puleisilafu",
                 "before": "baizanting",
@@ -47845,6 +49155,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "baojialiya_gen_515",
@@ -47852,6 +49163,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "巴巴埃斯基战役",
             "battleYear": 814,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "色雷斯巴巴埃斯基郊野",
             "routeFinalLeg": {
@@ -47902,6 +49214,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_516",
@@ -47909,6 +49222,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "小溵水之战",
             "battleYear": 815,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河南道蔡州小溵水南岸",
             "targetCityId": "city_yancheng2",
@@ -47963,6 +49277,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gurjara_nagabhata_ii",
@@ -47970,6 +49285,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "曲女城战役",
             "battleYear": 816,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "北印度恒河中游曲女城",
             "targetCityId": "city_qunvcheng",
@@ -48059,6 +49375,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "BLIZZARD",
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "yuan_cj_d_lishuo",
@@ -48066,6 +49383,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "雪夜袭蔡州之战",
             "battleYear": 817,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河南道蔡州汝南悬瓠城",
             "targetCityId": "city_xuanhu",
@@ -48140,6 +49458,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_517",
@@ -48147,6 +49466,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "郓州之战",
             "battleYear": 819,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河南道郓州东平城",
             "targetCityId": "city_dongping",
@@ -48212,6 +49532,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "MONSOON_SQUALL",
         "isNightBattle": true,
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_520",
@@ -48219,6 +49540,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "深州之战",
             "battleYear": 822,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "河北道深州陆泽城",
             "targetCityId": "city_luze",
@@ -48268,6 +49590,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_521",
@@ -48275,6 +49598,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "沧州之战",
             "battleYear": 829,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河北道沧州清池城",
             "targetCityId": "city_qingchi",
@@ -48351,6 +49675,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SNOW",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xiajiasi_are",
@@ -48358,6 +49683,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "窝鲁朵八里之战",
             "battleYear": 840,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "漠北鄂尔浑河畔回鹘窝鲁朵八里",
             "targetCityId": "city_woluduocheng",
@@ -48418,6 +49744,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "tubo_gen_525",
@@ -48425,6 +49752,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "鄯州之战",
             "battleYear": 842,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "陇右道鄯州湟水河谷",
             "routeFinalLeg": {
@@ -48470,6 +49798,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_522",
@@ -48477,6 +49806,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "杀胡山之战",
             "battleYear": 843,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "关内道振武塞北黑山杀胡山",
             "routeVia": [
@@ -48559,6 +49889,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_522",
@@ -48566,6 +49897,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "潞州之战",
             "battleYear": 844,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河东道潞州上党城",
             "targetCityId": "city_shangdang",
@@ -48676,6 +50008,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "shazhou_zhangyichao",
@@ -48683,6 +50016,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "沙州之战",
             "battleYear": 848,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "陇右道沙州敦煌城",
             "targetCityId": "city_dunhuang",
@@ -48734,6 +50068,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "tang_gen_527",
@@ -48741,6 +50076,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "萧关之战",
             "battleYear": 849,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "关内道原州与萧关石门七关",
             "targetCityId": "city_xiaoguan",
@@ -48799,6 +50135,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "shazhou_zhangyichao",
@@ -48806,6 +50143,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "伊州之战",
             "battleYear": 850,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "陇右道伊州伊吾纳职城",
             "targetCityId": "city_hamiwei",
@@ -48880,6 +50218,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "baizanting_peiteluonasi",
@@ -48887,6 +50226,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "特夫里克战役",
             "battleYear": 855,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "东安纳托利亚幼发拉底河上游特夫里克",
             "targetCityId": "city_tephrike",
@@ -48962,6 +50302,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "tang_gen_528",
@@ -48969,6 +50310,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "渭州之战",
             "battleYear": 857,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "陇右道渭州襄武城郊",
             "routeVia": [
@@ -49055,6 +50397,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "shazhou_zhangyichao",
@@ -49062,6 +50405,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "凉州之战",
             "battleYear": 861,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "陇右道凉州姑臧城",
             "targetCityId": "city_wuwei",
@@ -49133,6 +50477,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "baizanting_peiteluonasi",
@@ -49140,6 +50485,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "拉拉卡翁战役",
             "battleYear": 863,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "小亚细亚帕夫拉戈尼亚拉拉卡翁河谷",
             "routeVia": [
@@ -49194,6 +50540,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "danmai_gen_531",
@@ -49201,6 +50548,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "东盎格利亚战役",
             "battleYear": 865,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "英格兰东海岸东盎格利亚塞特福德",
             "routeVia": [
@@ -49287,6 +50635,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "danmai_gen_531",
@@ -49294,6 +50643,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "约维克战役",
             "battleYear": 867,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "英格兰北部约维克约克城内",
             "targetCityId": "city_york",
@@ -49368,6 +50718,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "danmai_gen_534",
@@ -49375,6 +50726,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阿什当战役",
             "battleYear": 871,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "英格兰伯克郡阿什当白垩山脊",
             "routeVia": [
@@ -49427,6 +50779,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_alfred_great",
@@ -49434,6 +50787,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "埃丁顿战役",
             "battleYear": 878,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "英格兰威尔特郡埃丁顿高地",
             "routeFinalLeg": {
@@ -49484,6 +50838,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "huangwang_huangchao",
@@ -49491,6 +50846,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "潼关禁沟之战",
             "battleYear": 880,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "关内道潼关禁沟与长安城",
             "targetCityId": "city_tongguan",
@@ -49567,6 +50923,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "falanji_shouling_2",
@@ -49574,6 +50931,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "索库尔昂维默战役",
             "battleYear": 881,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "西法兰克皮卡第索库尔昂维默原野",
             "routeVia": [
@@ -49635,6 +50993,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shatuo_likeyong",
@@ -49642,6 +51001,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "梁田陂之战",
             "battleYear": 883,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "关内道华州渭南梁田陂",
             "routeVia": [
@@ -49717,6 +51077,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "MONSOON_SQUALL",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shatuo_likeyong",
@@ -49724,6 +51085,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "王满渡之战",
             "battleYear": 884,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河南道陈州宛丘至中牟王满渡",
             "routeVia": [
@@ -49833,6 +51195,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "SEA_STORM",
         "isNightBattle": true,
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "shatuo_likeyong",
@@ -49840,6 +51203,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "上源驿之战",
             "battleYear": 884,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "河南道汴州开封城内上源驿",
             "targetCityId": "city_bianliang",
@@ -49889,16 +51253,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shatuo_likeyong",
             "battleId": "chron:evt_1529",
             "battleName": "阴地关之战",
             "battleYear": 890,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河东道汾州灵石阴地关与晋州",
-            "targetCityId": "city_lingshiguan",
             "chronicleCity": {
                 "cityId": "city_lingshiguan",
                 "before": "tang",
@@ -49978,6 +51343,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "shatuo_likeyong",
@@ -49985,6 +51351,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "幽州之战",
             "battleYear": 894,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河北道居庸关至幽州蓟城",
             "targetCityId": "city_beijing",
@@ -50104,6 +51471,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "FREEZE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yang_zhou_yangxingmi",
@@ -50111,6 +51479,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "清口之战",
             "battleYear": 897,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "淮南道楚州泗口清口淮水营盘",
             "routeVia": [
@@ -50191,6 +51560,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "cangzhou_liurengong",
@@ -50198,6 +51568,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "清池之战",
             "battleYear": 898,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河北道沧州清池城",
             "targetCityId": "city_qingchi",
@@ -50251,6 +51622,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "MONSOON_SQUALL",
         "isNightBattle": true,
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "shatuo_likeyong",
@@ -50258,6 +51630,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "太原晋阳五路围城战",
             "battleYear": 901,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "河东道太原府晋阳城",
             "targetCityId": "city_taiyuan",
@@ -50309,6 +51682,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "SNOW",
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "dang_d_zhuwen",
@@ -50316,6 +51690,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "凤翔围城战",
             "battleYear": 903,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "关内道凤翔府天兴城",
             "targetCityId": "city_qishan",
@@ -50381,6 +51756,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dang_d_zhuwen",
@@ -50388,6 +51764,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "博昌之战",
             "battleYear": 903,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河南道青州临淄与博昌马岭",
             "chronicleCity": {
@@ -50478,6 +51855,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "dang_d_zhuwen",
@@ -50485,6 +51863,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "沧州围城战",
             "battleYear": 906,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河北道沧州清池与长芦粮仓",
             "targetCityId": "city_qingchi",
@@ -50548,6 +51927,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_FOG",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "yingzhou_d2_licunxu",
@@ -50555,6 +51935,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "三垂冈之战",
             "battleYear": 908,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河东道潞州上党三垂冈夹寨",
             "targetCityId": "city_shangdang",
@@ -50618,6 +51999,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "hou_liang_liuzhijun",
@@ -50625,6 +52007,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "定边之战",
             "battleYear": 909,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "关内道鄜州坊州至庆州定边原野",
             "routeVia": [
@@ -50690,6 +52073,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "liang_d_wangjingren",
@@ -50697,6 +52081,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "柏乡之战",
             "battleYear": 911,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "河北道赵州柏乡南野河平原",
             "chronicleFrom": "city_bianliang",
@@ -50738,6 +52123,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shatuo_gen_542",
@@ -50745,6 +52131,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "蓨县之战",
             "battleYear": 912,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河北道冀州蓨县景城原野",
             "routeVia": [
@@ -50849,6 +52236,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "yingzhou_d2_licunxu",
@@ -50856,6 +52244,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "幽州围城战",
             "battleYear": 913,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河北道幽州蓟城与檀州山北",
             "targetCityId": "city_beijing",
@@ -50951,6 +52340,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yingzhou_d2_licunxu",
@@ -50958,6 +52348,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "故元城之战",
             "battleYear": 916,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河北道魏州大名东郊故元城",
             "routeVia": [
@@ -51033,6 +52424,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yingzhou_d2_licunxu",
@@ -51040,6 +52432,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "胡柳陂之战",
             "battleYear": 918,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河南道濮州濮阳东郊胡柳陂土山",
             "routeVia": [
@@ -51104,6 +52497,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "FREEZE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yingzhou_d2_licunxu",
@@ -51111,6 +52505,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "望都之战",
             "battleYear": 922,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河北道定州新乐沙河至望都原野",
             "routeVia": [
@@ -51201,6 +52596,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "yingzhou_d2_licunxu",
@@ -51208,6 +52604,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "中都之战",
             "battleYear": 923,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河南道郓州中都至大梁开封城",
             "targetCityId": "city_qufu",
@@ -51307,6 +52704,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "liao_d_yelvabaoji",
@@ -51314,6 +52712,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "鄂尔浑之战",
             "battleYear": 924,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠北鄂尔浑河故回鹘窝鲁朵城",
             "routeVia": [
@@ -51408,6 +52807,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "liao_d_yelvabaoji",
@@ -51415,6 +52815,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "龙泉府之战",
             "battleYear": 926,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "东北忽汗河畔渤海上京龙泉府",
             "targetCityId": "city_ningan",
@@ -51510,6 +52911,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "liao_d_gen_546",
@@ -51517,6 +52919,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "嘉山之战",
             "battleYear": 928,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "河北道定州曲阳嘉山脚下",
             "routeVia": [
@@ -51619,6 +53022,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "hou_tang_gen_545",
@@ -51626,6 +53030,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "定州之战",
             "battleYear": 929,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河北定州城",
             "targetCityId": "city_zhongshan",
@@ -51682,6 +53087,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "wende_gen_27",
@@ -51689,6 +53095,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "里亚德之战",
             "battleYear": 933,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "图林根温斯特鲁特河畔里亚德",
             "routeFinalLeg": {
@@ -51739,6 +53146,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dai_d_shijingtang",
@@ -51746,6 +53154,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "晋安寨之战",
             "battleYear": 936,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "山西太原城北虎北口及晋安寨",
             "chronicleCity": {
@@ -51797,6 +53206,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "FREEZE",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "hou_jin_gen_549",
@@ -51804,6 +53214,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "镇州之战",
             "battleYear": 942,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河北正定成德军牙城镇州城",
             "targetCityId": "city_zhending",
@@ -51886,6 +53297,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "hou_jin_gen_551",
@@ -51893,6 +53305,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "戚城之战",
             "battleYear": 944,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "河南濮阳澶州城北戚城",
             "routeFinalLeg": {
@@ -51939,6 +53352,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "hou_jin_gen_29",
@@ -51946,6 +53360,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阳城之战",
             "battleYear": 945,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "河北清苑保定西南阳城白团卫村",
             "chronicleFrom": "city_bianliang",
@@ -51988,6 +53403,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "hou_jin_gen_549",
@@ -51995,6 +53411,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "中渡桥灭后晋之战",
             "battleYear": 946,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "河北正定东南滹沱河中渡桥",
             "routeFinalLeg": {
@@ -52040,6 +53457,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "hou_zhou_guowei",
@@ -52047,6 +53465,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "河中之战",
             "battleYear": 949,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "山西永济蒲州河中府城",
             "targetCityId": "city_tongguan",
@@ -52137,6 +53556,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "hou_zhou_guowei",
@@ -52144,6 +53564,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "刘子陂之战",
             "battleYear": 950,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河南开封西北封丘刘子陂",
             "routeVia": [
@@ -52218,6 +53639,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "hou_zhou_guowei",
@@ -52225,6 +53647,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "兖州之战",
             "battleYear": 952,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "山东济宁兖州城",
             "targetCityId": "city_qufu",
@@ -52296,6 +53719,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "chanzhou_chairong",
@@ -52303,6 +53727,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "高平之战",
             "battleYear": 954,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "山西晋城高平南巴公原",
             "routeVia": [
@@ -52365,6 +53790,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "gen_otto_great",
@@ -52372,6 +53798,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "莱希菲尔德之战",
             "battleYear": 955,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "巴伐利亚奥格斯堡南莱希河原野",
             "routeVia": [
@@ -52450,6 +53877,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "song_zhaokuangyin",
@@ -52457,6 +53885,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "清流关之战",
             "battleYear": 956,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "安徽滁州西北清流关及滁州城",
             "targetCityId": "city_qingliuguan",
@@ -52532,6 +53961,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "chanzhou_chairong",
@@ -52539,6 +53969,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "紫金山寿春之战",
             "battleYear": 957,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "安徽寿县寿春城及城北紫金山",
             "targetCityId": "city_shouxian",
@@ -52634,6 +54065,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "chanzhou_chairong",
@@ -52641,6 +54073,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "迎銮镇之战",
             "battleYear": 958,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "江苏扬州仪征迎銮镇长江水面",
             "chronicleCity": {
@@ -52716,6 +54149,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "song_zhaokuangyin",
@@ -52723,6 +54157,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "泽州平李筠之战",
             "battleYear": 960,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "山西晋城泽州城及高平南大会砦",
             "targetCityId": "city_tianjinguan",
@@ -52791,6 +54226,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_556",
@@ -52798,6 +54234,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "荆湖之战",
             "battleYear": 963,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "湖南洞庭湖三江口至常德朗州城",
             "chronicleCity": {
@@ -52924,6 +54361,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_558",
@@ -52931,6 +54369,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "夔州锁江之战",
             "battleYear": 964,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "重庆奉节长江巫峡西口夔州锁江津",
             "chronicleCity": {
@@ -53002,6 +54441,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_560",
@@ -53009,6 +54449,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "剑门灭后蜀之战",
             "battleYear": 965,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "四川广元剑阁县北剑门关",
             "targetCityId": "city_jianmenguan",
@@ -53076,6 +54517,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_562",
@@ -53083,6 +54525,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "灌口平蜀乱之战",
             "battleYear": 966,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "四川成都都江堰灌口寨",
             "targetCityId": "city_chengdu",
@@ -53159,6 +54602,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "SEA_STORM",
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_564",
@@ -53166,6 +54610,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "马径灭南汉之战",
             "battleYear": 971,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "广东广州番禺城北双女山马径",
             "chronicleCity": {
@@ -53253,6 +54698,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "duonaobaojia_tzimiskes",
@@ -53260,6 +54706,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "多罗斯托隆围城战",
             "battleYear": 971,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "保加利亚东北多瑙河岸锡利斯特拉",
             "targetCityId": "city_delusitaer",
@@ -53351,6 +54798,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_562",
@@ -53358,6 +54806,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "采石矶浮桥之战",
             "battleYear": 974,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "安徽马鞍山当涂长江采石矶江面",
             "routeVia": [
@@ -53455,6 +54904,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_562",
@@ -53462,6 +54912,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "金陵灭南唐之战",
             "battleYear": 975,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "江苏南京金陵城及秦淮河水域",
             "targetCityId": "city_nanjing",
@@ -53514,6 +54965,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "song_zhaoguangyi",
@@ -53521,6 +54973,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "太原灭北汉之战",
             "battleYear": 979,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "山西太原晋阳坚城",
             "targetCityId": "city_taiyuan",
@@ -53613,6 +55066,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "song_zhaoguangyi",
@@ -53620,6 +55074,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "高梁河之战",
             "battleYear": 979,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "北京西直门外辽南京幽州高梁河",
             "chronicleCity": {
@@ -53710,20 +55165,25 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "heng1_yangye",
             "battleId": "chron:evt_1624",
             "battleName": "雁门之战",
             "battleYear": 980,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "山西忻州代县北勾注山雁门关",
-            "targetCityId": "city_yanmenguan",
             "chronicleCity": {
                 "cityId": "city_yanmenguan",
                 "before": "song",
                 "after": "song"
+            },
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
             },
             "chronicleFrom": "city_yanmenguan",
             "targetLat": 39.193,
@@ -53765,6 +55225,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_569",
@@ -53772,6 +55233,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "地斤泽之战",
             "battleYear": 984,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "陕西榆林靖边北毛乌素沙漠地斤泽",
             "routeVia": [
@@ -53835,6 +55297,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "HEATWAVE",
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "song_gen_562",
@@ -53842,6 +55305,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "岐沟关之战",
             "battleYear": 986,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河北涿州西南拒马河北岸岐沟关",
             "routeVia": [
@@ -53895,6 +55359,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_xiaotalin",
@@ -53902,6 +55367,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "陈家谷之战",
             "battleYear": 986,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "山西朔州南狼牙村陈家谷口",
             "routeVia": [
@@ -53967,6 +55433,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "yel_yelvxiuge",
@@ -53974,6 +55441,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "唐河之战",
             "battleYear": 988,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河北定州城北唐河原野",
             "routeFinalLeg": {
@@ -54019,6 +55487,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "goryeo_gen_571",
@@ -54026,6 +55495,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "安戎镇之战",
             "battleYear": 993,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "平安南道安州清川江南岸安戎镇",
             "targetCityId": "city_xicheng",
@@ -54073,20 +55543,52 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "zhe_d_zheyuqing",
             "battleId": "chron:evt_1639",
             "battleName": "子河汊之战",
             "battleYear": 995,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "陕西榆林府谷北子河汊山谷",
-            "targetCityId": "city_fuzhou_fugu",
             "chronicleCity": {
                 "cityId": "city_fuzhou_fugu",
                 "before": "song",
                 "after": "song"
+            },
+            "routeVia": [
+                {
+                    "name": "恶阳岭",
+                    "lat": 39.91,
+                    "lng": 111.65,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_wuzhousai",
+                                "name": "善无",
+                                "lat": 39.998214,
+                                "lng": 112.420349
+                            }
+                        ]
+                    }
+                },
+                {
+                    "name": "偏头关",
+                    "lat": 39.43,
+                    "lng": 111.5,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
             },
             "chronicleFrom": "city_fuzhou_fugu",
             "targetLat": 39.125,
@@ -54128,6 +55630,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "FREEZE",
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "changshan_yangyanzhao",
@@ -54135,6 +55638,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "遂城之战",
             "battleYear": 999,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "河北保定徐水西遂城",
             "targetCityId": "city_baoding",
@@ -54183,6 +55687,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "song_peiji",
@@ -54190,6 +55695,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "灵州城之战",
             "battleYear": 1002,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "宁夏灵武西南古灵州城",
             "targetCityId": "city_lingzhou",
@@ -54238,6 +55744,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "liugubu_gen_572",
@@ -54245,6 +55752,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "西凉府六谷部之战",
             "battleYear": 1003,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "甘肃武威西凉府三十里吉原野",
             "chronicleCity": {
@@ -54307,6 +55815,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "song_lijilong",
@@ -54314,6 +55823,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "澶渊之战",
             "battleYear": 1004,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "河南濮阳黄河渡口澶州南北城",
             "targetCityId": "city_puyang",
@@ -54361,6 +55871,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "liao_d_gen_31",
@@ -54368,6 +55879,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "通州剑车之战",
             "battleYear": 1010,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "平安北道宣川西北通州城外三水砦",
             "routeVia": [
@@ -54432,16 +55944,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "liao_d_xiaopaiya",
             "battleId": "chron:evt_1662",
             "battleName": "兴化镇三桥川之战",
             "battleYear": 1018,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "平安北道义州东南兴化镇三桥川",
-            "targetCityId": "city_longwan",
             "chronicleCity": {
                 "cityId": "city_longwan",
                 "before": "goryeo",
@@ -54502,6 +56015,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_STORM",
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "goryeo_jianghanzan",
@@ -54509,6 +56023,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "龟州之战",
             "battleYear": 1019,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "平安北道龟城原野东郊盘岭",
             "routeFinalLeg": {
@@ -54560,6 +56075,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "zhuluo_lajindela",
@@ -54567,6 +56083,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "巨港战役",
             "battleYear": 1025,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "苏门答腊南部穆西河口巨港水域",
             "routeVia": [
@@ -54667,6 +56184,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "dangxiang_liyuanhao",
@@ -54674,6 +56192,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "甘州之战",
             "battleYear": 1028,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "甘肃张掖甘州回鹘王城",
             "targetCityId": "city_zhangye",
@@ -54729,6 +56248,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "HEATWAVE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "wugu_d_tugelile",
@@ -54736,6 +56256,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "萨拉赫斯之战",
             "battleYear": 1038,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "土库曼与伊朗交界捷詹河畔萨拉赫斯",
             "chronicleCity": {
@@ -54800,6 +56321,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "zhai_han_diqing",
@@ -54807,6 +56329,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "保安军之战",
             "battleYear": 1039,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "陕西延安志丹保安军边砦",
             "chronicleCity": {
@@ -54859,6 +56382,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "SNOW",
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_liuping",
@@ -54866,6 +56390,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "三川口之战",
             "battleYear": 1040,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "陕西延安西北安塞三川口山原",
             "routeVia": [
@@ -54922,6 +56447,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "wugu_d_tugelile",
@@ -54929,6 +56455,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "丹丹纳坎之战",
             "battleYear": 1040,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "土库曼卡拉库姆沙漠梅尔夫西南丹丹纳坎",
             "routeFinalLeg": {
@@ -54976,6 +56503,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yeli_yeliwangrong",
@@ -54983,6 +56511,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "好水川之战",
             "battleYear": 1041,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "宁夏固原隆德东六盘山麓好水川",
             "routeVia": [
@@ -55045,6 +56574,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dangxiang_liyuanhao",
@@ -55052,6 +56582,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "定川寨之战",
             "battleYear": 1042,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "宁夏固原西北泾原边塞定川寨",
             "routeVia": [
@@ -55118,16 +56649,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "dangxiang_liyuanhao",
             "battleId": "chron:evt_1688",
             "battleName": "彭阳之战",
             "battleYear": 1042,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "甘肃平凉潘原外彭阳西山麓",
-            "targetCityId": "city_xiaoguan",
             "chronicleCity": {
                 "cityId": "city_xiaoguan",
                 "before": "song",
@@ -55185,6 +56717,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "dangxiang_liyuanhao",
@@ -55192,6 +56725,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "河曲之战",
             "battleYear": 1044,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "内蒙古鄂尔多斯黄河河曲得胜寺南壁",
             "routeVia": [
@@ -55278,6 +56812,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gaolu_conqueror",
@@ -55285,6 +56820,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "瓦尔埃斯沙丘之战",
             "battleYear": 1047,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "诺曼底卡昂东南瓦尔埃斯沙丘平原",
             "routeVia": [
@@ -55338,6 +56874,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "liao_d_gen_578",
@@ -55345,6 +56882,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "贺兰山之战",
             "battleYear": 1049,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "宁夏银川西贺兰山北段山麓",
             "routeFinalLeg": {
@@ -55393,6 +56931,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "wugu_d_tugelile",
@@ -55400,6 +56939,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "伊斯法罕围城战",
             "battleYear": 1051,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "伊朗中部扎因代河畔伊斯法罕坚城",
             "targetCityId": "city_yisifahan",
@@ -55523,6 +57063,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "nong2_nongzhigao",
@@ -55530,6 +57071,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "邕州之战",
             "battleYear": 1052,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "广西南宁邕江北岸邕州城",
             "targetCityId": "city_yongzhou",
@@ -55583,22 +57125,43 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "SEA_STORM",
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "nong2_nongzhigao",
             "battleId": "chron:evt_1699",
             "battleName": "昆仑关之战",
             "battleYear": 1053,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "广西南宁东北宾阳昆仑关及归仁铺",
-            "targetCityId": "city_binzhou_gx",
             "chronicleCity": {
                 "cityId": "city_binzhou_gx",
                 "before": "nongzhigao",
                 "after": "song"
             },
-            "chronicleFrom": "city_binzhou_gx",
+            "routeVia": [
+                {
+                    "name": "潭中",
+                    "lat": 24.28,
+                    "lng": 109.41,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "宾州",
+                    "lat": 23.22,
+                    "lng": 108.8,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
+            "chronicleFrom": "city_yongzhou",
             "targetLat": 22.956,
             "targetLng": 108.645,
             "myTroops": 30000,
@@ -55644,6 +57207,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_robert_guiscard",
@@ -55651,6 +57215,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "奇维塔特之战",
             "battleYear": 1053,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "南意大利阿普利亚福尔托雷河畔奇维塔特",
             "routeVia": [
@@ -55708,6 +57273,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gwynedd_gen_587",
@@ -55715,6 +57281,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "赫里福德战役",
             "battleYear": 1055,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "英格兰西部威尔士边区怀河畔赫里福德城",
             "targetCityId": "city_geluosite",
@@ -55775,6 +57342,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "basasiri_jun_gen_582",
@@ -55782,6 +57350,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "巴格达战役",
             "battleYear": 1058,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "美索不达米亚底格里斯河东岸哈里发宫城巴格达",
             "targetCityId": "city_bageda",
@@ -55865,6 +57434,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "kumisi_aerpu",
@@ -55872,6 +57442,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "雷伊战役",
             "battleYear": 1059,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "雷伊城外原野",
             "routeVia": [
@@ -55949,6 +57520,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "HEATWAVE",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_robert_guiscard",
@@ -55956,6 +57528,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "雷焦战役",
             "battleYear": 1060,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "南意大利墨西拿海峡东岸重镇雷焦卡拉布里亚",
             "targetCityId": "city_messina",
@@ -56029,6 +57602,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_roger_i",
@@ -56036,6 +57610,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "墨西拿战役",
             "battleYear": 1061,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "西西里岛东北角墨西拿海峡港口要塞",
             "chronicleCity": {
@@ -56116,6 +57691,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
             "generalId": "nuowei_hardrada",
@@ -56123,6 +57699,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "尼萨河海战",
             "battleYear": 1062,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "卡特加特海峡哈兰海岸尼萨河入海口",
             "routeVia": [
@@ -56206,6 +57783,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "gen_roger_i",
@@ -56213,6 +57791,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "切拉米之战",
             "battleYear": 1063,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "西西里岛内陆内布罗迪山麓切拉米河谷",
             "routeVia": [
@@ -56266,6 +57845,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "kumisi_aerpu",
@@ -56273,6 +57853,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "安尼围城战",
             "battleYear": 1064,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "亚美尼亚高原阿胡良河峡谷坚城安尼",
             "targetCityId": "city_ani",
@@ -56371,6 +57952,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gaolu_conqueror",
@@ -56378,6 +57960,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "黑斯廷斯之战",
             "battleYear": 1066,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "英格兰东南萨塞克斯黑斯廷斯森拉克山脊",
             "routeVia": [
@@ -56437,6 +58020,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gaolu_conqueror",
@@ -56444,6 +58028,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "约克战役",
             "battleYear": 1069,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "英格兰北部乌斯河畔重镇约克城",
             "targetCityId": "city_york",
@@ -56517,6 +58102,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "seljuq_gen_592",
@@ -56524,6 +58110,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "塞巴斯蒂亚之战",
             "battleYear": 1070,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "中东安纳托利亚克孜勒河上游塞巴斯蒂亚锡瓦斯",
             "routeVia": [
@@ -56603,6 +58190,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "kumisi_aerpu",
@@ -56610,6 +58198,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "曼齐刻尔特之战",
             "battleYear": 1071,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "东安纳托利亚凡湖西北穆拉特河谷曼齐刻尔特",
             "routeVia": [
@@ -56701,6 +58290,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "didao_wangshao",
@@ -56708,6 +58298,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "古渭抹邦山之战",
             "battleYear": 1072,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "甘肃陇西通渭古渭寨西抹邦山竹牛岭",
             "routeVia": [
@@ -56787,6 +58378,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "didao_wangshao",
@@ -56794,6 +58386,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "河州踏白城之战",
             "battleYear": 1073,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "甘肃临夏河州城及康乐露骨山踏白城",
             "targetCityId": "city_fuhan",
@@ -56856,6 +58449,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "didao_wangshao",
@@ -56863,6 +58457,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "宁河寨之战",
             "battleYear": 1074,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "甘肃广河定羌城至临夏河州宁河寨",
             "routeVia": [
@@ -56915,6 +58510,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "song_gen_32",
@@ -56922,6 +58518,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "灵州五路伐夏之战",
             "battleYear": 1081,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "宁夏灵武西南黄河东岸灵州坚城",
             "targetCityId": "city_lingzhou",
@@ -56986,6 +58583,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "MONSOON_SQUALL",
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "dangxiang_gen_597",
@@ -56993,6 +58591,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "永乐城之战",
             "battleYear": 1082,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "陕西榆林米脂西北无定河支流永乐城",
             "targetCityId": "city_yinzhou",
@@ -57043,6 +58642,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_33",
@@ -57050,6 +58650,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "湟州之战",
             "battleYear": 1103,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河湟谷地湟水畔湟州城",
             "targetCityId": "city_ledou",
@@ -57123,6 +58724,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "woju_yinguan",
@@ -57130,6 +58732,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "曷懒甸九城之战",
             "battleYear": 1107,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "朝鲜东北咸州曷懒甸",
             "targetCityId": "city_hamhung",
@@ -57182,6 +58785,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dajin_wanyanaguda",
@@ -57189,6 +58793,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "出河店之战",
             "battleYear": 1114,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "鸭子河北岸出河店冰原",
             "routeVia": [
@@ -57249,6 +58854,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dajin_wanyanaguda",
@@ -57256,6 +58862,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "护步达冈之战",
             "battleYear": 1115,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "松花江东护步达冈丘陵",
             "routeVia": [
@@ -57314,6 +58921,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "dangxiang_gen_601",
@@ -57321,6 +58929,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "统安城之战",
             "battleYear": 1119,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "河湟东北统安城外原野",
             "chronicleFrom": "city_xingqingfu2",
@@ -57364,6 +58973,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "fangla_fangla",
@@ -57371,6 +58981,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "杭州之战",
             "battleYear": 1120,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "钱塘江北岸杭州城",
             "targetCityId": "city_hangzhou",
@@ -57422,6 +59033,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_605",
@@ -57429,6 +59041,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "海州之战",
             "battleYear": 1121,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "淮南海滨海州城外滩涂水道",
             "routeVia": [
@@ -57495,6 +59108,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "BLIZZARD",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yizhou_wanyanloushi",
@@ -57502,6 +59116,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "应州灭辽之战",
             "battleYear": 1125,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "雁北应州新城东原野",
             "routeFinalLeg": {
@@ -57548,6 +59163,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "mohe_wanyanzonghan",
@@ -57555,6 +59171,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "太原府围城战",
             "battleYear": 1126,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河东太原府城",
             "targetCityId": "city_taiyuan",
@@ -57639,6 +59256,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "BLIZZARD",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "mohe_wanyanzonghan",
@@ -57646,6 +59264,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "汴梁围城战",
             "battleYear": 1127,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "中原东京汴梁城",
             "targetCityId": "city_bianliang",
@@ -57742,6 +59361,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "draw",
         "battle": {
             "generalId": "jurchen_wanyanzongbi",
@@ -57749,6 +59369,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "黄天荡之战",
             "battleYear": 1130,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "镇江东北长江黄天荡水域",
             "routeVia": [
@@ -57802,6 +59423,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yizhou_wanyanloushi",
@@ -57809,6 +59431,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "富平之战",
             "battleYear": 1130,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "关中耀州富平北原",
             "routeVia": [
@@ -57871,16 +59494,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "jurchen_wanyanzongbi",
             "battleId": "chron:evt_1782",
             "battleName": "和尚原之战",
             "battleYear": 1131,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "凤翔宝鸡西南和尚原险隘",
-            "targetCityId": "city_dasanguan",
             "chronicleCity": {
                 "cityId": "city_dasanguan",
                 "before": "song",
@@ -57938,16 +59562,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dajin_gen_607",
             "battleId": "chron:evt_1784",
             "battleName": "饶风关之战",
             "battleYear": 1133,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "汉中石泉西饶风关山隘",
-            "targetCityId": "city_ziwu",
             "chronicleCity": {
                 "cityId": "city_ziwu",
                 "before": "song",
@@ -57994,6 +59619,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "jurchen_wanyanzongbi",
@@ -58001,6 +59627,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "仙人关之战",
             "battleYear": 1134,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "凤州兴州交界仙人关险要",
             "targetCityId": "city_huixian",
@@ -58053,6 +59680,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "yanchuan_d_yuefei",
@@ -58060,6 +59688,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "襄阳府之战",
             "battleYear": 1134,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "汉水南岸襄阳府城",
             "targetCityId": "city_xiangyang",
@@ -58131,6 +59760,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yanchuan_d_yuefei",
@@ -58138,6 +59768,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "洞庭湖之战",
             "battleYear": 1135,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "鼎州洞庭湖水寨港汊",
             "chronicleCity": {
@@ -58211,6 +59842,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "SEA_STORM",
         "isNightBattle": true,
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "yingzhou_d_liuqi",
@@ -58218,6 +59850,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "顺昌之战",
             "battleYear": 1140,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "淮西颍水畔顺昌府城",
             "targetCityId": "city_shunchang",
@@ -58267,6 +59900,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "yanchuan_d_yuefei",
@@ -58274,6 +59908,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "郾城之战",
             "battleYear": 1140,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "河南郾城北郊旷野",
             "routeVia": [
@@ -58339,6 +59974,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "song_gen_610",
@@ -58346,6 +59982,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "颍昌之战",
             "battleYear": 1140,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "河南颍昌府西郊原野",
             "chronicleCity": {
@@ -58401,6 +60038,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "shiwaben_barbarossa",
@@ -58408,6 +60046,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "托尔托纳围城战",
             "battleYear": 1155,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "北意大利皮埃蒙特托尔托纳卫城",
             "targetCityId": "city_tortona",
@@ -58508,6 +60147,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "shiwaben_barbarossa",
@@ -58515,6 +60155,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "克雷马围城战",
             "battleYear": 1160,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "伦巴第塞里奥河畔克雷马城",
             "targetCityId": "city_milan",
@@ -58579,6 +60220,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_611",
@@ -58586,6 +60228,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "唐岛海战",
             "battleYear": 1161,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "胶州湾外黄海唐岛海域",
             "routeVia": [
@@ -58659,6 +60302,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "song_gen_35",
@@ -58666,6 +60310,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "采石之战",
             "battleYear": 1161,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "当涂北长江采石矶江面",
             "routeFinalLeg": {
@@ -58712,6 +60357,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "changshaguo_xinqiji",
@@ -58719,6 +60365,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "济州灵山之战",
             "battleYear": 1162,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "山东济州灵山大营",
             "routeVia": [
@@ -58781,6 +60428,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "song_lixianzhong",
@@ -58788,6 +60436,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "符离之战",
             "battleYear": 1163,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "淮北宿州符离城下",
             "chronicleCity": {
@@ -58854,6 +60503,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "draw",
         "battle": {
             "generalId": "yelusalengwg_amalric",
@@ -58861,6 +60511,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "亚历山大围城战",
             "battleYear": 1167,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "尼罗河三角洲西端亚历山大港",
             "targetCityId": "city_yalishanda",
@@ -58920,6 +60571,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "ayoubu_salaheding",
@@ -58927,6 +60579,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "哈马角之战",
             "battleYear": 1175,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "叙利亚哈马城北哈马角山地",
             "routeVia": [
@@ -58994,6 +60647,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "lombard_league_gen_617",
@@ -59001,6 +60655,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "莱尼亚诺之战",
             "battleYear": 1176,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "伦巴第米兰西北莱尼亚诺平原",
             "routeFinalLeg": {
@@ -59047,16 +60702,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "baizanting_gen_36",
             "battleId": "chron:evt_1831",
             "battleName": "密列奥塞法隆之战",
             "battleYear": 1176,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "弗里吉亚齐夫里茨山口密列奥塞法隆",
-            "targetCityId": "city_kailaina",
             "chronicleCity": {
                 "cityId": "city_kailaina",
                 "before": "luomu",
@@ -59135,6 +60791,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "gen_baodewen_iv",
@@ -59142,6 +60799,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "蒙吉萨之战",
             "battleYear": 1177,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "巴勒斯坦拉姆拉东南蒙吉萨丘陵",
             "chronicleFrom": "city_yelusaleng",
@@ -59183,6 +60841,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "ayoubu_gen_619",
@@ -59190,6 +60849,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "哈马战役",
             "battleYear": 1178,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "叙利亚奥龙特斯河畔哈马城郊",
             "routeFinalLeg": {
@@ -59235,6 +60895,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "ayoubu_salaheding",
@@ -59242,6 +60903,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "马尔贾阿尤恩之战",
             "battleYear": 1179,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "黎巴嫩利塔尼河谷马尔贾阿尤恩平原",
             "routeVia": [
@@ -59295,6 +60957,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "HEATWAVE",
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "ayoubu_salaheding",
@@ -59302,6 +60965,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "贝尔沃堡之战",
             "battleYear": 1182,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "加利利太巴列南贝尔沃高地",
             "routeVia": [
@@ -59360,6 +61024,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "ayoubu_salaheding",
@@ -59367,6 +61032,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "哈丁之战",
             "battleYear": 1187,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "加利利太巴列西哈丁双角火山荒原",
             "routeVia": [
@@ -59420,6 +61086,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "ayoubu_salaheding",
@@ -59427,6 +61094,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "拉塔基亚战役",
             "battleYear": 1188,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "叙利亚地中海岸拉塔基亚港城",
             "targetCityId": "city_latajiya",
@@ -59511,6 +61179,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "zhadalan_zhamuhe",
@@ -59518,6 +61187,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "十三翼之战",
             "battleYear": 1190,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "斡难河上游答兰版朱思草原",
             "routeVia": [
@@ -59578,6 +61248,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "yinggelan_lionheart",
@@ -59585,6 +61256,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阿苏夫之战",
             "battleYear": 1191,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "巴勒斯坦海岸阿苏夫林地平原",
             "chronicleFrom": "city_ake",
@@ -59628,6 +61300,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_muhammad_ghur",
@@ -59635,6 +61308,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "第二次塔兰之战",
             "battleYear": 1192,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "北印度德里北塔兰平原",
             "routeVia": [
@@ -59757,6 +61431,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "menggu_d_chengjisihan",
@@ -59764,6 +61439,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "斡里札河之战",
             "battleYear": 1196,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "呼伦贝尔西南斡里札河林寨",
             "routeVia": [
@@ -59830,6 +61506,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "MONSOON_SQUALL",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "menggu_d_chengjisihan",
@@ -59837,6 +61514,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "刊木连河之战",
             "battleYear": 1201,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "呼伦贝尔额尔古纳河支流刊木连河",
             "routeVia": [
@@ -59900,6 +61578,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "menggu_d_chengjisihan",
@@ -59907,6 +61586,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "折折运都山之战",
             "battleYear": 1203,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "怯绿连河折折运都山隘口",
             "routeVia": [
@@ -59967,16 +61647,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": true
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "menggu_d_chengjisihan",
             "battleId": "chron:evt_1867",
             "battleName": "野狐岭之战",
             "battleYear": 1211,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "阴山南麓抚州北野狐岭獾儿嘴",
-            "targetCityId": "city_xinghe",
             "chronicleCity": {
                 "cityId": "city_xinghe",
                 "before": "dajin",
@@ -60078,6 +61759,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "menggu_d_gen_620",
@@ -60085,6 +61767,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "中都围城战",
             "battleYear": 1215,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "燕山大金中都析津城",
             "targetCityId": "city_beijing",
@@ -60157,6 +61840,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "yiyang_d_mengzongzheng",
@@ -60164,6 +61848,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "枣阳之战",
             "battleYear": 1217,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "京西随枣走廊枣阳城",
             "targetCityId": "city_zaoyang",
@@ -60215,6 +61900,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_chagatai",
@@ -60222,6 +61908,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "讹答剌围城战",
             "battleYear": 1219,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "锡尔河中游讹答剌边防坚城",
             "targetCityId": "city_turkestan",
@@ -60290,6 +61977,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "menggu_d_chengjisihan",
@@ -60297,6 +61985,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "布哈拉城战役",
             "battleYear": 1220,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河中泽拉夫善河下游布哈拉城",
             "targetCityId": "city_bukhara",
@@ -60391,6 +62080,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "wuliangha_subutai",
@@ -60398,6 +62088,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "库南之战",
             "battleYear": 1222,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "外高加索库拉河支流库南河谷",
             "routeVia": [
@@ -60467,6 +62158,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "wuliangha_subutai",
@@ -60474,6 +62166,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "迦尔迦河之战",
             "battleYear": 1223,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "亚速海北岸迦尔迦河草原",
             "routeVia": [
@@ -60539,6 +62232,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "huarazim_jalal",
@@ -60546,6 +62240,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "加尔尼之战",
             "battleYear": 1225,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "亚美尼亚高原加尔尼山谷",
             "routeVia": [
@@ -60611,6 +62306,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "FREEZE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "menggu_d_chengjisihan",
@@ -60618,6 +62314,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "灵州之战",
             "battleYear": 1226,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河套黄河冰面灵州城西",
             "chronicleCity": {
@@ -60715,6 +62412,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "menggu_d_chengjisihan",
@@ -60722,6 +62420,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "中兴府灭夏之战",
             "battleYear": 1227,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "贺兰山东麓西夏都城中兴府",
             "targetCityId": "city_xingqingfu2",
@@ -60773,6 +62472,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "menggu_d_gen_623",
@@ -60780,6 +62480,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "大昌原之战",
             "battleYear": 1228,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "陇右庆阳宁州大昌原",
             "routeFinalLeg": {
@@ -60827,6 +62528,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "BLIZZARD",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "borjigin_tuolei",
@@ -60834,6 +62536,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "三峰山之战",
             "battleYear": 1232,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河南钧州西南三峰山雪原",
             "chronicleCity": {
@@ -60926,6 +62629,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "wuliangha_subutai",
@@ -60933,6 +62637,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "汴京围城战",
             "battleYear": 1233,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河南开封南京汴梁城",
             "targetCityId": "city_bianliang",
@@ -60995,6 +62700,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "zaoyang_d_menggong",
@@ -61002,6 +62708,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "蔡州灭金之战",
             "battleYear": 1234,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "淮北汝水畔蔡州孤城",
             "targetCityId": "city_xuanhu",
@@ -61076,6 +62783,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_626",
@@ -61083,6 +62791,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "洛阳端平之战",
             "battleYear": 1234,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "中原西京洛阳东郊龙门",
             "chronicleCity": {
@@ -61156,6 +62865,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_sundjata",
@@ -61163,6 +62873,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "基里纳之战",
             "battleYear": 1235,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "西非尼日尔河上游库利科罗基里纳原野",
             "routeVia": [
@@ -61221,6 +62932,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "zaoyang_d_menggong",
@@ -61228,6 +62940,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "荆襄之战",
             "battleYear": 1239,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "荆襄汉水南岸襄阳坚城",
             "targetCityId": "city_xiangyang",
@@ -61305,6 +63018,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "mayapan_hunac_ceel",
@@ -61312,6 +63026,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "奇琴伊察战役",
             "battleYear": 1242,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "尤卡坦半岛北部重镇奇琴伊察",
             "targetCityId": "city_chichenitza",
@@ -61375,6 +63090,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "mamuluke_baibaisi",
@@ -61382,6 +63098,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "拉福尔比战役",
             "battleYear": 1244,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "加沙东北希尔比亚原野",
             "routeVia": [
@@ -61459,6 +63176,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "mamuluke_baibaisi",
@@ -61466,6 +63184,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "曼苏拉战役",
             "battleYear": 1250,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "尼罗河支流曼苏拉城",
             "targetCityId": "city_mansoura",
@@ -61513,6 +63232,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "mamuluke_gen_630",
@@ -61520,6 +63240,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "库拉原野战役",
             "battleYear": 1251,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "尼罗河三角洲东缘萨利希耶库拉原野",
             "routeVia": [
@@ -61576,6 +63297,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "yuan_d_hubilie",
@@ -61583,6 +63305,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "大理之战",
             "battleYear": 1253,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "云南点苍山麓大理阳苴咩城",
             "targetCityId": "city_dali_city",
@@ -61654,6 +63377,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "asaibaijiang_xuliewu",
@@ -61661,6 +63385,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阿剌模忒战役",
             "battleYear": 1256,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "厄尔布尔士山脉阿剌模忒鹰巢堡",
             "targetCityId": "city_alamut",
@@ -61758,6 +63483,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "asaibaijiang_xuliewu",
@@ -61765,6 +63491,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "巴格达围城战",
             "battleYear": 1258,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "美索不达米亚底格里斯河畔巴格达城",
             "targetCityId": "city_bageda",
@@ -61841,6 +63568,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "HEATWAVE",
         "isNightBattle": true,
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "hezhou_wangjian",
@@ -61848,6 +63576,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "钓鱼城之战",
             "battleYear": 1259,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "合州嘉陵江畔钓鱼山城",
             "targetCityId": "city_diaoyucheng",
@@ -61898,6 +63627,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "song_gen_634",
@@ -61905,6 +63635,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "忽必烈围攻鄂州之战",
             "battleYear": 1259,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "荆湖北路长江南岸鄂州城",
             "targetCityId": "city_wuchang",
@@ -61956,6 +63687,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "mamuluke_baibaisi",
@@ -61963,6 +63695,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阿音札鲁特战役",
             "battleYear": 1260,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "巴勒斯坦加利利阿音札鲁特泉谷",
             "routeVia": [
@@ -62058,6 +63791,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "FREEZE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yuan_d_hubilie",
@@ -62065,6 +63799,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "昔木土脑儿之战",
             "battleYear": 1261,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠南草原昔木土脑儿湖畔",
             "routeVia": [
@@ -62122,6 +63857,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "asaibaijiang_xuliewu",
@@ -62129,6 +63865,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "打耳班铁门关之战",
             "battleYear": 1262,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "高加索里海西岸打耳班关隘",
             "targetCityId": "city_daerban",
@@ -62201,6 +63938,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "mamuluke_baibaisi",
@@ -62208,6 +63946,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "安条克围城战",
             "battleYear": 1268,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "北叙利亚奥龙特斯河畔安条克城",
             "targetCityId": "city_antiejiya",
@@ -62279,6 +64018,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "draw",
         "battle": {
             "generalId": "mamuluke_baibaisi",
@@ -62286,6 +64026,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "卡昆战役",
             "battleYear": 1271,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "巴勒斯坦沙仑平原卡昆堡郊",
             "routeVia": [
@@ -62369,6 +64110,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "yuan_d_gen_636",
@@ -62376,6 +64118,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "襄阳围城战",
             "battleYear": 1273,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "湖北汉水南北岸襄阳与樊城",
             "targetCityId": "city_xiangyang",
@@ -62477,6 +64220,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "merkit_boyan",
@@ -62484,6 +64228,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "丁家洲水陆会战",
             "battleYear": 1275,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "江南东路池州铜陵丁家洲江面",
             "routeVia": [
@@ -62565,6 +64310,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yuan_d_gen_637",
@@ -62572,6 +64318,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "焦山之战",
             "battleYear": 1275,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "镇江东侧长江焦山江面",
             "routeVia": [
@@ -62625,6 +64372,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
             "generalId": "yuan_d_gen_638",
@@ -62632,6 +64380,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "崖山海战",
             "battleYear": 1279,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "广东新会崖门内海",
             "chronicleCity": {
@@ -62715,6 +64464,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yuan_d_hubilie",
@@ -62722,6 +64472,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "撒儿都鲁平定乃颜之战",
             "battleYear": 1287,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "呼伦贝尔辽河上游撒儿都鲁草原",
             "routeVia": [
@@ -62790,6 +64541,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yuan_d_gen_738",
@@ -62797,6 +64549,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "特罗武兰战役",
             "battleYear": 1293,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "东爪哇布兰塔斯河谷特罗武兰林地",
             "routeFinalLeg": {
@@ -62845,6 +64598,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "yuan_d_gen_37",
@@ -62852,6 +64606,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "铁坚古山之战",
             "battleYear": 1301,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "漠北哈拉和林以西铁坚古山与合剌合塔",
             "routeVia": [
@@ -62905,6 +64660,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "chahar_yantiemuer",
@@ -62912,6 +64668,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "居庸关之战",
             "battleYear": 1328,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "大都西北太行咽喉居庸关与榆林",
             "targetCityId": "city_juyongguan",
@@ -62966,6 +64723,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
             "generalId": "yinggelan_gen_641",
@@ -62973,6 +64731,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "斯勒伊斯海战",
             "battleYear": 1340,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "佛兰德海岸兹温湾斯勒伊斯锚地",
             "routeVia": [
@@ -63046,6 +64805,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "yinggelan_gen_644",
@@ -63053,6 +64813,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "莫尔莱壕沟战役",
             "battleYear": 1342,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "法国布列塔尼莫尔莱近郊兰默尔林缘",
             "routeVia": [
@@ -63109,6 +64870,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yinggelan_gen_645",
@@ -63116,6 +64878,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "奥贝罗什战役",
             "battleYear": 1345,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "法国西南部佩里格近郊奥贝罗什河谷",
             "routeVia": [
@@ -63174,6 +64937,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "MONSOON_SQUALL",
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "gen_black_prince",
@@ -63181,6 +64945,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "克雷西长弓会战",
             "battleYear": 1346,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "法国北部皮卡第克雷西风车山坡",
             "routeVia": [
@@ -63264,6 +65029,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "yinggelan_gen_641",
@@ -63271,6 +65037,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "加来海港围城战",
             "battleYear": 1347,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "多佛尔海峡南岸加来要塞港",
             "targetCityId": "city_calais",
@@ -63340,6 +65107,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "yinggelan_gen_650",
@@ -63347,6 +65115,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "吕纳隆热战役",
             "battleYear": 1349,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "法国西部普瓦图吕纳隆热原野",
             "routeFinalLeg": {
@@ -63397,6 +65166,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "hansong_gen_654",
@@ -63404,6 +65174,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "颍州之战",
             "battleYear": 1351,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河南江北行省颍州与汝宁府",
             "targetCityId": "city_shunchang",
@@ -63455,6 +65226,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "yuan_d_tuotuo",
@@ -63462,6 +65234,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "徐州之战",
             "battleYear": 1352,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河南江北行省南北漕运枢纽徐州城",
             "targetCityId": "city_pengcheng",
@@ -63565,6 +65338,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "yuan_d_tuotuo",
@@ -63572,6 +65346,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "高邮围城战",
             "battleYear": 1354,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "扬州路大运河畔高邮城",
             "targetCityId": "city_yangzhou",
@@ -63638,6 +65413,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "chizhou_changyuchun",
@@ -63645,6 +65421,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "采石矶抢渡长江之战",
             "battleYear": 1355,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "安徽当涂长江东岸采石矶与牛渚矶",
             "chronicleCity": {
@@ -63712,6 +65489,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "gen_black_prince",
@@ -63719,6 +65497,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "普瓦捷会战",
             "battleYear": 1356,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "法国西部普瓦捷南郊莫佩尔蒂灌木坡",
             "routeVia": [
@@ -63785,6 +65564,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "yinggelan_gen_645",
@@ -63792,6 +65572,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "雷恩围城战",
             "battleYear": 1357,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "法国布列塔尼东部首府雷恩城",
             "targetCityId": "city_rennes",
@@ -63889,6 +65670,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "gaolu_gen_653",
@@ -63896,6 +65678,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "扎克雷起义莫城之战",
             "battleYear": 1358,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "巴黎以东马恩河畔莫城集市堡",
             "chronicleCity": {
@@ -63959,6 +65742,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "MONSOON_SQUALL",
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "huai_zhuyuanzhang",
@@ -63966,6 +65750,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "龙湾之战",
             "battleYear": 1360,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "应天府西郊秦淮河口龙湾与石灰山",
             "chronicleCity": {
@@ -64017,6 +65802,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "hongzhou_zhuwenzheng",
@@ -64024,6 +65810,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "洪都之战",
             "battleYear": 1363,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "江西行省赣江咽喉洪都坚城",
             "targetCityId": "city_hongzhou",
@@ -64072,6 +65859,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "huai_zhuyuanzhang",
@@ -64079,6 +65867,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "鄱阳湖之战",
             "battleYear": 1363,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "江西鄱阳湖康郎山至湖口水域",
             "routeVia": [
@@ -64157,6 +65946,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xuan_xuda",
@@ -64164,6 +65954,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "平江攻克灭张吴之战",
             "battleYear": 1367,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "江南重镇平江府苏州外郭",
             "targetCityId": "city_gusu",
@@ -64239,6 +66030,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xuan_xuda",
@@ -64246,6 +66038,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "大都之战",
             "battleYear": 1368,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "大元国都大都齐化门与健德门",
             "targetCityId": "city_beijing",
@@ -64361,6 +66154,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "FREEZE",
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "chizhou_changyuchun",
@@ -64368,6 +66162,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "太原之战",
             "battleYear": 1368,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "山西行省太原府城西原野",
             "chronicleCity": {
@@ -64434,6 +66229,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "xuan_xuda",
@@ -64441,6 +66237,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "岭北土剌河战役",
             "battleYear": 1372,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠北土剌河与哈拉和林北原",
             "routeVia": [
@@ -64496,6 +66293,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_dmitry_donskoy",
@@ -64503,6 +66301,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "沃扎河战役",
             "battleYear": 1378,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "梁赞公国境内奥卡河支流沃扎河渡口",
             "routeVia": [
@@ -64556,6 +66355,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_FOG",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_dmitry_donskoy",
@@ -64563,6 +66363,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "库利科沃战役",
             "battleYear": 1380,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "顿河与涅普里亚德瓦河交汇库利科沃原野",
             "routeFinalLeg": {
@@ -64614,6 +66415,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_FOG",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "pingnan_muying",
@@ -64621,6 +66423,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "曲靖白石江平滇之战",
             "battleYear": 1381,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "云南门户曲靖城北白石江畔",
             "chronicleCity": {
@@ -64771,6 +66574,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "jinzhang_tokhtamysh",
@@ -64778,6 +66582,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "莫斯科围城战",
             "battleYear": 1382,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "莫斯科河畔克里姆林白石城堡",
             "targetCityId": "city_mosike",
@@ -64882,6 +66687,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "shanrong_lanyu",
@@ -64889,6 +66695,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "捕鱼儿海破北元之战",
             "battleYear": 1388,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠北呼伦贝尔草原捕鱼儿海南岸",
             "routeVia": [
@@ -64975,6 +66782,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "ming_d_zhudi",
@@ -64982,6 +66790,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "白沟河之战",
             "battleYear": 1400,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "保定雄县白沟河原野",
             "routeVia": [
@@ -65035,6 +66844,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "ming_d_zhudi",
@@ -65042,6 +66852,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "东昌之战",
             "battleYear": 1401,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "山东聊城东昌府城外",
             "targetCityId": "city_liaocheng",
@@ -65116,6 +66927,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "ming_d_zhudi",
@@ -65123,6 +66935,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "灵璧之战",
             "battleYear": 1402,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "南直隶宿州灵璧县郊",
             "routeVia": [
@@ -65188,6 +67001,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "ming_d_zhudi",
@@ -65195,6 +67009,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "金川门渡江之战",
             "battleYear": 1402,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "应天府长江口至金川门",
             "targetCityId": "city_nanjing",
@@ -65276,6 +67091,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "ming_d_gen_663",
@@ -65283,6 +67099,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "多邦城之战",
             "battleYear": 1407,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "交趾红河沿岸多邦坚城",
             "targetCityId": "city_shenglong",
@@ -65351,6 +67168,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_john_fearless",
@@ -65358,6 +67176,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "奥泰之战",
             "battleYear": 1408,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "低地列日近郊奥泰原野",
             "routeVia": [
@@ -65411,6 +67230,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "dada_ming_gen_666",
@@ -65418,6 +67238,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "胪胸河之战",
             "battleYear": 1409,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "漠北克鲁伦河胪胸河畔",
             "routeVia": [
@@ -65550,6 +67371,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dada_ming_gen_666",
@@ -65557,6 +67379,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "斡难河之战",
             "battleYear": 1410,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "漠北鄂嫩河斡难河畔",
             "routeVia": [
@@ -65670,6 +67493,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_jogaila",
@@ -65677,6 +67501,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "格伦瓦尔德之战",
             "battleYear": 1410,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "普鲁士坦能堡格伦瓦尔德原野",
             "routeVia": [
@@ -65746,6 +67571,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "ming_d_zhudi",
@@ -65753,6 +67579,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "忽兰忽失温之战",
             "battleYear": 1414,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠北土拉河东岸忽兰忽失温山谷",
             "routeVia": [
@@ -65827,6 +67654,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "MONSOON_SQUALL",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_henry_v",
@@ -65834,6 +67662,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阿金库尔之战",
             "battleYear": 1415,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "法兰西阿图瓦阿金库尔林间窄地",
             "routeVia": [
@@ -65903,6 +67732,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_henry_v",
@@ -65910,6 +67740,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "卡昂围城战",
             "battleYear": 1417,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "法兰西下诺曼底重镇卡昂城",
             "targetCityId": "city_caen",
@@ -65979,6 +67810,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_henry_v",
@@ -65986,6 +67818,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "鲁昂围城战",
             "battleYear": 1419,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "法兰西诺曼底首府鲁昂城",
             "targetCityId": "city_rouen",
@@ -66044,6 +67877,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "gen_jan_zizka",
@@ -66051,6 +67885,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "维特科夫山之战",
             "battleYear": 1420,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "波西米亚布拉格东郊维特科夫山",
             "targetCityId": "city_bulage",
@@ -66099,6 +67934,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "gen_jan_zizka",
@@ -66106,6 +67942,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "库特纳霍拉之战",
             "battleYear": 1421,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "波西米亚银矿重镇库特纳霍拉城西",
             "routeFinalLeg": {
@@ -66157,6 +67994,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "ming_d_zhudi",
@@ -66164,6 +68002,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "阔滦海之战",
             "battleYear": 1422,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠北呼伦湖阔滦海至屈裂儿河",
             "routeVia": [
@@ -66222,6 +68061,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "boximiya_gen_670",
@@ -66229,6 +68069,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "利帕尼之战",
             "battleYear": 1434,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "波西米亚布拉格以东利帕尼高地",
             "routeVia": [
@@ -66295,6 +68136,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "gen_pachacuti",
@@ -66302,6 +68144,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "库斯科战役",
             "battleYear": 1438,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "安第斯高原库斯科城郊查查潘帕",
             "targetCityId": "city_cusco",
@@ -66355,6 +68198,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_wang_ji",
@@ -66362,6 +68206,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "一征麓川勐卯之战",
             "battleYear": 1441,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "云南瑞丽江畔麓川王城勐卯大寨",
             "targetCityId": "city_mengmao",
@@ -66454,21 +68299,33 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "xiongyati_yannuoshi",
             "battleId": "chron:evt_2113",
             "battleName": "铁门关之战",
             "battleYear": 1442,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "特兰西瓦尼亚南喀尔巴阡铁门关隘口",
-            "targetCityId": "city_huneiduolala",
             "chronicleCity": {
                 "cityId": "city_huneiduolala",
                 "before": "mazhaer",
                 "after": "mazhaer"
             },
+            "routeVia": [
+                {
+                    "name": "胡内多阿拉",
+                    "lat": 45.749,
+                    "lng": 22.888,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "chronicleFrom": "city_huneiduolala",
             "targetLat": 45.552,
             "targetLng": 22.758,
@@ -66509,6 +68366,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "FREEZE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xiongyati_yannuoshi",
@@ -66516,6 +68374,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "尼什之战",
             "battleYear": 1443,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "塞尔维亚南部摩拉瓦河畔尼什平原",
             "chronicleCity": {
@@ -66595,6 +68454,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "xiongyati_yannuoshi",
@@ -66602,6 +68462,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "瓦尔纳之战",
             "battleYear": 1444,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "保加利亚黑海西岸瓦尔纳湖畔原野",
             "routeVia": [
@@ -66667,6 +68528,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "osman_gen_674",
@@ -66674,6 +68536,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "第二次科索沃之战",
             "battleYear": 1448,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "巴尔干中枢科索沃黑鸟平原",
             "routeVia": [
@@ -66741,6 +68604,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_wang_ji",
@@ -66748,6 +68612,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "三征麓川鬼哭山之战",
             "battleYear": 1448,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "滇西金沙江西岸鬼哭山险峰大寨",
             "targetCityId": "city_guikushan",
@@ -66832,6 +68697,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_wangzhen",
@@ -66839,6 +68705,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "土木堡之战",
             "battleYear": 1449,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "北直隶怀来城东土木堡高地",
             "chronicleFrom": "city_beijing",
@@ -66880,6 +68747,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "yi_yuqian",
@@ -66887,6 +68755,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "北京之战",
             "battleYear": 1449,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "大明京师北京德胜门与西直门外",
             "targetCityId": "city_beijing",
@@ -66938,6 +68807,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "osman_mehmed_ii",
@@ -66945,6 +68815,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "君士坦丁堡围城战",
             "battleYear": 1453,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "博斯普鲁斯海峡君士坦丁堡狄奥多西墙",
             "targetCityId": "city_junshitandingbao",
@@ -67017,6 +68888,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "osman_mehmed_ii",
@@ -67024,6 +68896,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "贝尔格莱德围城战",
             "battleYear": 1456,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "多瑙河与萨瓦河交汇贝尔格莱德要塞",
             "targetCityId": "city_belgrade",
@@ -67120,6 +68993,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "osman_mehmed_ii",
@@ -67127,6 +69001,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "科林斯战役",
             "battleYear": 1458,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "伯罗奔尼撒半岛地峡卫城阿克罗科林斯",
             "targetCityId": "city_corinth",
@@ -67233,6 +69108,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "osman_mehmed_ii",
@@ -67240,6 +69116,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "特尔戈维什泰战役",
             "battleYear": 1462,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "瓦拉几亚都城特尔戈维什泰近郊军营",
             "routeVia": [
@@ -67344,6 +69221,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "osman_mehmed_ii",
@@ -67351,6 +69229,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "克柳奇之战",
             "battleYear": 1463,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "波斯尼亚西部萨纳河畔克柳奇山城",
             "targetCityId": "city_kljuc",
@@ -67431,6 +69310,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "draw",
         "battle": {
             "generalId": "bogendi_chali",
@@ -67438,6 +69318,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "蒙特莱里之战",
             "battleYear": 1465,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "法兰西巴黎南郊蒙特莱里山岗原野",
             "routeVia": [
@@ -67508,6 +69389,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "lezhe_gen_676",
@@ -67515,6 +69397,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "克鲁亚围城战",
             "battleYear": 1467,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "阿尔巴尼亚中部群山之巅克鲁亚要塞",
             "chronicleCity": {
@@ -67568,6 +69451,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "bogendi_chali",
@@ -67575,6 +69459,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "列日战役",
             "battleYear": 1468,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "尼德兰默兹河畔列日坚城圣瓦尔堡高地",
             "targetCityId": "city_yachen",
@@ -67660,6 +69545,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "FREEZE",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_cb_aq_qoyunlu_1",
@@ -67667,6 +69553,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "卡拉巴赫之战",
             "battleYear": 1469,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "阿塞拜疆穆甘草原卡拉巴赫林地",
             "routeVia": [
@@ -67722,6 +69609,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "osman_mehmed_ii",
@@ -67729,6 +69617,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "内格罗蓬特围城战",
             "battleYear": 1470,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "爱琴海优卑亚岛首府哈尔基斯海港",
             "targetCityId": "city_thebes",
@@ -67812,6 +69701,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "gaolu_jeannehachette",
@@ -67819,6 +69709,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "博韦围城战",
             "battleYear": 1472,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "法兰西皮卡第南部重镇博韦城垣",
             "targetCityId": "city_beauvais",
@@ -67872,6 +69763,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dongshengwei_wangyue",
@@ -67879,6 +69771,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "红盐池之战",
             "battleYear": 1473,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河套鄂尔多斯南境红盐池大营",
             "routeVia": [
@@ -67937,6 +69830,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "ruishi_gen_682",
@@ -67944,6 +69838,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "埃里库尔之战",
             "battleYear": 1474,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "上勃艮第贝尔福西南埃里库尔城外",
             "chronicleCity": {
@@ -67996,6 +69891,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_FOG",
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "gen_stephen_great",
@@ -68003,6 +69899,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "瓦斯卢伊之战",
             "battleYear": 1475,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "摩尔达维亚巴尔拉德河谷瓦斯卢伊沼泽",
             "routeFinalLeg": {
@@ -68051,6 +69948,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "MONSOON_SQUALL",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "ruishi_gen_684",
@@ -68058,6 +69956,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "莫拉特之战",
             "battleYear": 1476,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "瑞士西部莫拉特湖畔绿篱高地",
             "chronicleFrom": "city_basaier",
@@ -68101,6 +70000,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SNOW",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "lorraine_gen_685",
@@ -68108,6 +70008,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "南锡之战",
             "battleYear": 1477,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "洛林公国首府南锡南郊冰封溪谷",
             "chronicleCity": {
@@ -68180,6 +70081,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "osman_mehmed_ii",
@@ -68187,6 +70089,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "斯库台围城战",
             "battleYear": 1479,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "阿尔巴尼亚北部斯库台湖口罗扎法山城",
             "targetCityId": "city_antiwali",
@@ -68279,6 +70182,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "osman_gen_679",
@@ -68286,6 +70190,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "面包原野之战",
             "battleYear": 1479,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "特兰西瓦尼亚穆列什河畔面包原野",
             "routeVia": [
@@ -68361,6 +70266,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dada_ming_gen_132",
@@ -68368,6 +70274,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "讨诛太师亦思马因之战",
             "battleYear": 1483,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠南东境应昌外围永谢布牧地",
             "routeVia": [
@@ -68432,6 +70339,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dada_ming_dayanhan",
@@ -68439,6 +70347,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "贤义王庭破瓦剌之战",
             "battleYear": 1487,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠北杭爱山东麓贤义王庭草场",
             "routeVia": [
@@ -68528,6 +70437,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yilihanguo_yisimeier",
@@ -68535,6 +70445,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "沙鲁尔之战",
             "battleYear": 1501,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "外高加索纳希切温沙鲁尔平原",
             "routeVia": [
@@ -68603,6 +70514,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dada_ming_dayanhan",
@@ -68610,6 +70522,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "达兰特哩衮之战",
             "battleYear": 1510,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "漠南河套达兰特哩衮原野",
             "routeVia": [
@@ -68692,6 +70605,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yilihanguo_yisimeier",
@@ -68699,6 +70613,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "梅尔夫之战",
             "battleYear": 1510,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "呼罗珊绿洲梅尔夫城北马哈茂达巴德河岸",
             "chronicleCity": {
@@ -68772,6 +70687,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "puxiangyindu_albukeerke",
@@ -68779,6 +70695,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "马六甲战役",
             "battleYear": 1511,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "马来半岛咽喉马六甲河口跨河大桥",
             "targetCityId": "city_malacca",
@@ -68885,6 +70802,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "osman_selim",
@@ -68892,6 +70810,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "查尔迪兰之战",
             "battleYear": 1514,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "西北伊朗与东安纳托利亚交界查尔迪兰平原",
             "routeVia": [
@@ -68959,6 +70878,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_francis_i",
@@ -68966,6 +70886,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "马里尼亚诺之战",
             "battleYear": 1515,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "伦巴第米兰东南马里尼亚诺沟渠平原",
             "chronicleCity": {
@@ -69050,6 +70971,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "osman_selim",
@@ -69057,6 +70979,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "达比克草原之战",
             "battleYear": 1516,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "北叙利亚阿勒颇以北达比克草原",
             "chronicleCity": {
@@ -69133,6 +71056,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "osman_selim",
@@ -69140,6 +71064,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "里达尼亚之战",
             "battleYear": 1517,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "埃及开罗东北郊穆卡塔姆山麓里达尼亚",
             "chronicleCity": {
@@ -69238,6 +71163,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "gen_cortes",
@@ -69245,6 +71171,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "奥图巴之战",
             "battleYear": 1520,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "墨西哥谷地东北部奥图巴平原",
             "routeVia": [
@@ -69297,6 +71224,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_cortes",
@@ -69304,6 +71232,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "特诺奇蒂特兰围城战",
             "battleYear": 1521,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "特斯科科湖心岛都特诺奇蒂特兰堤道",
             "targetCityId": "city_tenochtitlan",
@@ -69371,6 +71300,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_suleiman",
@@ -69378,6 +71308,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "第二次罗得岛围城战",
             "battleYear": 1522,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "爱琴海东南要塞罗得岛棱堡外墙",
             "targetCityId": "city_rhodes",
@@ -69500,6 +71431,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "habusibao_gen_690",
@@ -69507,6 +71439,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "塞西亚河之战",
             "battleYear": 1524,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "北意大利皮埃蒙特塞西亚河畔罗马尼亚诺",
             "routeVia": [
@@ -69559,6 +71492,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "habusibao_gen_692",
@@ -69566,6 +71500,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "帕维亚之战",
             "battleYear": 1525,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "伦巴第帕维亚城北米拉贝洛皇家猎苑",
             "chronicleCity": {
@@ -69660,6 +71595,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "babuer_babuer",
@@ -69667,6 +71603,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "第一次帕尼帕特之战",
             "battleYear": 1526,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "北印度德里以北亚穆纳河西帕尼帕特平原",
             "routeVia": [
@@ -69776,6 +71713,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_suleiman",
@@ -69783,6 +71721,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "莫哈奇之战",
             "battleYear": 1526,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "匈牙利南部多瑙河西岸莫哈奇沼泽平原",
             "routeVia": [
@@ -69907,6 +71846,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "BLIZZARD",
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "gen_suleiman",
@@ -69914,6 +71854,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "维也纳围城战",
             "battleYear": 1529,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "奥地利多瑙河南岸维也纳克恩顿城门",
             "targetCityId": "city_weiyeena",
@@ -69993,6 +71934,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "bolan_gen_696",
@@ -70000,6 +71942,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "奥别尔廷之战",
             "battleYear": 1531,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "加利西亚德涅斯特河以南奥别尔廷高地",
             "routeVia": [
@@ -70070,6 +72013,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xibanya_pisaluo",
@@ -70077,6 +72021,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "卡哈马卡之战",
             "battleYear": 1532,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "秘鲁北安第斯高原卡哈马卡中心石广场",
             "routeVia": [
@@ -70139,6 +72084,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "HEATWAVE",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_andrea_doria",
@@ -70146,6 +72092,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "突尼斯战役",
             "battleYear": 1535,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "北非突尼斯海口拉古莱特要塞至突尼斯城",
             "targetCityId": "city_jiataji",
@@ -70206,6 +72153,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "海战",
         "winner": "defender",
         "battle": {
             "generalId": "gen_andrea_doria",
@@ -70213,6 +72161,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "普雷韦扎海战",
             "battleYear": 1538,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "希腊西北部伊奥尼亚海阿克提乌姆普雷韦扎湾",
             "routeVia": [
@@ -70301,6 +72250,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xibanya_gen_741",
@@ -70308,6 +72258,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "邦萨沼泽战役",
             "battleYear": 1540,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "新格拉纳达索加莫索西郊邦萨沼泽高地",
             "routeVia": [
@@ -70366,6 +72317,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_suleiman",
@@ -70373,6 +72325,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "布达围城战",
             "battleYear": 1541,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "匈牙利多瑙河西岸王都布达城堡山",
             "targetCityId": "city_budapeisi",
@@ -70487,6 +72440,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "SEA_FOG",
         "isNightBattle": true,
+        "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
             "generalId": "fang_guozhen_fangguozhen",
@@ -70494,6 +72448,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "双屿港破巢之战",
             "battleYear": 1548,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "浙江舟山群岛六横岛双屿天然深水港",
             "routeVia": [
@@ -70573,6 +72528,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": true
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_lautaro",
@@ -70580,6 +72536,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "图卡佩尔之战",
             "battleYear": 1553,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "南美智利中南部海岸山脉图卡佩尔废堡",
             "routeFinalLeg": {
@@ -70630,6 +72587,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "qian_d_yudayou",
@@ -70637,6 +72595,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "王江泾之战",
             "battleYear": 1555,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "浙江嘉兴北境大运河畔王江泾水网",
             "routeVia": [
@@ -70688,8 +72647,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "日本安艺国濑户内海严岛宫尾城与塔之冈",
-            "lat": 34.295,
-            "lng": 132.36
+            "lat": 34.296,
+            "lng": 132.32
         },
         "leadGeneralId": "aki_maoliyuanjiu",
         "strategic": [
@@ -70709,6 +72668,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "SEA_STORM",
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "aki_maoliyuanjiu",
@@ -70716,6 +72676,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "严岛之战",
             "battleYear": 1555,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "日本安艺国濑户内海严岛宫尾城与塔之冈",
             "routeVia": [
@@ -70730,8 +72691,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 }
             ],
             "chronicleFrom": "city_yoshida",
-            "targetLat": 34.295,
-            "targetLng": 132.36,
+            "targetLat": 34.296,
+            "targetLng": 132.32,
             "myTroops": 7000,
             "enemyFactionId": "ouchi",
             "enemyFactionName": "大内",
@@ -70739,39 +72700,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 7000,
             "weatherKind": "SEA_STORM",
             "isNightBattle": true,
-            "introLines": [],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [],
-                "seaApproach": {
-                    "edge": [
-                        "city_chijianguan",
-                        "city_songshan"
-                    ],
-                    "coords": [
-                        {
-                            "lat": 33.7635,
-                            "lng": 132.5099
-                        },
-                        {
-                            "lat": 34.065,
-                            "lng": 132.465
-                        },
-                        {
-                            "lat": 34.095,
-                            "lng": 132.435
-                        },
-                        {
-                            "lat": 34.215,
-                            "lng": 132.435
-                        },
-                        {
-                            "lat": 34.295,
-                            "lng": 132.36
-                        }
-                    ]
-                }
-            }
+            "introLines": []
         }
     },
     {
@@ -70805,6 +72734,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xindu_bahelamuhan",
@@ -70812,6 +72742,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "第二次帕尼帕特之战",
             "battleYear": 1556,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "北印度德里以北帕尼帕特古战场平原",
             "routeVia": [
@@ -70881,6 +72812,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_STORM",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "owari_zhitianxinchang",
@@ -70888,6 +72820,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "桶狭间之战",
             "battleYear": 1560,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "尾张国桶狭间田乐狭间山谷",
             "routeFinalLeg": {
@@ -70934,6 +72867,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "qi_d_qijiguang",
@@ -70941,6 +72875,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "台州之战",
             "battleYear": 1561,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "浙江台州府新河与花街平野",
             "routeVia": [
@@ -70994,6 +72929,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_FOG",
+        "battleCategory": "野战",
         "winner": "draw",
         "battle": {
             "generalId": "echigo_shangshanqianxin",
@@ -71001,6 +72937,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "川中岛之战",
             "battleYear": 1561,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "信浓国川中岛八幡原平原",
             "routeVia": [
@@ -71064,6 +73001,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "qi_d_qijiguang",
@@ -71071,6 +73009,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "平海卫之战",
             "battleYear": 1563,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "福建兴化府莆田平海卫海滨",
             "targetCityId": "city_pinghaiwei",
@@ -71147,6 +73086,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_arariboia",
@@ -71154,6 +73094,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "瓜纳巴拉湾战役",
             "battleYear": 1567,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "巴西东南瓜纳巴拉湾西岸乌鲁苏米林木栅高岗",
             "targetCityId": "city_guanabara",
@@ -71221,6 +73162,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "owari_zhitianxinchang",
@@ -71228,6 +73170,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "姊川之战",
             "battleYear": 1570,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "近江国琵琶湖畔姊川河滩",
             "routeFinalLeg": {
@@ -71274,6 +73217,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SNOW",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "kai_wutianxinxuan",
@@ -71281,6 +73225,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "三方原之战",
             "battleYear": 1573,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "远江国滨松城北三方原台地",
             "chronicleCity": {
@@ -71353,6 +73298,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "takeda_gen_700",
@@ -71360,6 +73306,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "长筱之战",
             "battleYear": 1575,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "三河国长筱城西设乐原连吾川",
             "routeVia": [
@@ -71411,6 +73358,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "MONSOON_SQUALL",
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "echigo_shangshanqianxin",
@@ -71418,6 +73366,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "手取川之战",
             "battleYear": 1577,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "加贺国手取川渡口平原",
             "routeFinalLeg": {
@@ -71465,6 +73414,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_akechi_mitsuhide",
@@ -71472,6 +73422,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "本能寺之战",
             "battleYear": 1582,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "山城国京都本能寺与二条新御所",
             "targetCityId": "city_kyoto",
@@ -71523,6 +73474,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_akechi_mitsuhide",
@@ -71530,6 +73482,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "山崎之战",
             "battleYear": 1582,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "山城与摄津交界山崎天王山隘口",
             "chronicleCity": {
@@ -71592,6 +73545,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "manzhou_nuerhachi",
@@ -71599,6 +73553,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "图伦城之战",
             "battleYear": 1583,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "辽东建州苏克苏浒河畔图伦城",
             "targetCityId": "city_hetuala",
@@ -71658,6 +73613,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "edo_dechuanjiakang",
@@ -71665,6 +73621,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "长久手之战",
             "battleYear": 1584,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "尾张国小牧山与长久手丘陵",
             "routeVia": [
@@ -71728,6 +73685,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "hashiba_fengchenxiuji",
@@ -71735,6 +73693,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "小田原之战",
             "battleYear": 1590,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "相模国酒匂川西岸小田原巨城",
             "targetCityId": "city_hakone",
@@ -71805,6 +73764,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
             "generalId": "toyotomi_gen_704",
@@ -71812,6 +73772,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "闲山岛海战",
             "battleYear": 1592,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "defender",
             "targetName": "朝鲜庆尚道统营闲山岛开阔洋面",
             "routeFinalLeg": {
@@ -71874,6 +73835,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "ming_d_gen_39",
@@ -71881,6 +73843,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "宁夏之战",
             "battleYear": 1592,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "陕西宁夏卫镇城与黄河护堤",
             "targetCityId": "city_xingqingfu2",
@@ -71954,6 +73917,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "ming_d_gen_39",
@@ -71961,6 +73925,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "平壤之战",
             "battleYear": 1593,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "朝鲜平安道大同江畔平壤城",
             "targetCityId": "city_pyongyang",
@@ -72133,6 +74098,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "海战",
         "winner": "defender",
         "battle": {
             "generalId": "sambyeol_lishunchen",
@@ -72140,6 +74106,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "鸣梁海战",
             "battleYear": 1597,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "defender",
             "targetName": "朝鲜全罗道珍岛与海南郡间鸣梁海峡",
             "routeVia": [
@@ -72231,6 +74198,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
             "generalId": "sambyeol_lishunchen",
@@ -72238,6 +74206,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "露梁海战",
             "battleYear": 1598,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "朝鲜庆尚道南海郡与河东郡间露梁海峡",
             "routeVia": [
@@ -72321,6 +74290,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_FOG",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "edo_dechuanjiakang",
@@ -72328,6 +74298,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "关原之战",
             "battleYear": 1600,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "美浓国不破郡关原盆地",
             "routeVia": [
@@ -72406,6 +74377,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "edo_dechuanjiakang",
@@ -72413,6 +74385,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "天王寺之战",
             "battleYear": 1615,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "摄津国大坂城南天王寺与冈山口原野",
             "chronicleCity": {
@@ -72464,6 +74437,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SNOW",
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "manzhou_nuerhachi",
@@ -72471,6 +74445,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "萨尔浒之战",
             "battleYear": 1619,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "辽东浑河畔萨尔浒山与阿布达里冈",
             "routeVia": [
@@ -72524,6 +74499,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "manzhou_nuerhachi",
@@ -72531,6 +74507,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "宁远之战",
             "battleYear": 1626,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "辽西走廊宁远卫城与觉华岛",
             "targetCityId": "city_ningyuan",
@@ -72615,6 +74592,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "zu_d_yuanchonghuan",
@@ -72622,6 +74600,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "广渠门之战",
             "battleYear": 1629,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "顺天府北京外城广渠门与左安门外",
             "chronicleCity": {
@@ -72680,6 +74659,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_hong_chengchou",
@@ -72687,6 +74667,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "松山之战",
             "battleYear": 1641,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "辽西走廊锦州南侧松山与乳峰山及笔架山",
             "routeVia": [
@@ -72766,6 +74747,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "dashun_lizicheng",
@@ -72773,6 +74755,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "潼关会战",
             "battleYear": 1643,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "陕西华阴黄河与秦岭间潼关雄隘",
             "targetCityId": "city_tongguan",
@@ -72852,6 +74835,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "dashun_lizicheng",
@@ -72859,6 +74843,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "北京围城战",
             "battleYear": 1644,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "顺天府北京外城彰义门与煤山皇城",
             "targetCityId": "city_beijing",
@@ -73016,16 +75001,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "dashun_lizicheng",
             "battleId": "chron:evt_2327",
             "battleName": "山海关之战",
             "battleYear": 1644,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "直隶山海关石河西岸与北翼一片石关口",
-            "targetCityId": "city_shanhaiguan",
             "chronicleCity": {
                 "cityId": "city_shanhaiguan",
                 "before": "manzhou_d",
@@ -73095,6 +75081,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "manzhou_d_gen_709",
@@ -73102,6 +75089,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "扬州之战",
             "battleYear": 1645,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "南直隶江北重镇扬州府城钞关门与西门",
             "targetCityId": "city_yangzhou",
@@ -73207,6 +75195,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gesake_khmelnytsky",
@@ -73214,6 +75203,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "黄水之战",
             "battleYear": 1648,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "第聂伯河西岸黄水河湾",
             "routeVia": [
@@ -73270,6 +75260,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gesake_khmelnytsky",
@@ -73277,6 +75268,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "科尔孙之战",
             "battleYear": 1648,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "罗斯河畔科尔孙白桦林泥沟",
             "routeVia": [
@@ -73334,6 +75326,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_FOG",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gesake_khmelnytsky",
@@ -73341,6 +75334,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "兹博里夫之战",
             "battleYear": 1649,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "加利西亚斯特雷帕河渡口兹博里夫",
             "routeVia": [
@@ -73407,6 +75401,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gesake_khmelnytsky",
@@ -73414,6 +75409,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "别列斯特奇科会战",
             "battleYear": 1651,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "沃里尼亚斯特里河与普利亚舍夫卡河湿地",
             "routeVia": [
@@ -73479,6 +75475,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "MONSOON_SQUALL",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "guizhou_lidingguo",
@@ -73486,6 +75483,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "桂林之战",
             "battleYear": 1652,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "广西桂林府严关与桂林府城武胜门",
             "targetCityId": "city_lingqu",
@@ -73539,6 +75537,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "guizhou_lidingguo",
@@ -73546,6 +75545,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "衡州之战",
             "battleYear": 1652,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "湖广衡州府城北蒸水演武亭密林",
             "chronicleCity": {
@@ -73754,6 +75754,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "ming_zheng_zhengchenggong",
@@ -73761,6 +75762,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "热兰遮围城战",
             "battleYear": 1662,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "台湾安平鲲身沙洲热兰遮棱堡与乌特勒支碉堡",
             "targetCityId": "city_tainan",
@@ -73842,6 +75844,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "habusibao_gen_41",
@@ -73849,6 +75852,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "圣哥达会战",
             "battleYear": 1664,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "匈牙利西部拉巴河畔圣哥达修道院河湾",
             "routeVia": [
@@ -73914,6 +75918,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "ahaomu_laqite",
@@ -73921,6 +75926,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "萨莱哈特战役",
             "battleYear": 1671,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "阿萨姆布拉马普特拉河古瓦哈提萨莱哈特峡江",
             "routeVia": [
@@ -73981,6 +75987,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "BLIZZARD",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "bolan_suobiesiji",
@@ -73988,6 +75995,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "霍京战役",
             "battleYear": 1673,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "摩尔达维亚德涅斯特河曲霍京古垒营",
             "targetCityId": "city_khotyn",
@@ -74052,6 +76060,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bolan_suobiesiji",
@@ -74059,6 +76068,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "维也纳战役",
             "battleYear": 1683,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "奥地利维也纳西郊卡伦贝格山麓与多瑙河平原",
             "chronicleCity": {
@@ -74134,6 +76144,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "manzhou_d_sabusu",
@@ -74141,6 +76152,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "第二次雅克萨之战",
             "battleYear": 1686,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "黑龙江上游北岸重筑泥土棱堡雅克萨城",
             "targetCityId": "city_yakesa",
@@ -74226,6 +76238,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "habusibao_gen_718",
@@ -74233,6 +76246,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "第二次莫哈奇会战",
             "battleYear": 1687,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "南匈牙利莫哈奇西南哈尔沙尼山林原野",
             "routeVia": [
@@ -74286,6 +76300,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "bafaliya_gen_719",
@@ -74293,6 +76308,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "贝尔格莱德战役",
             "battleYear": 1688,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "塞尔维亚多瑙河与萨瓦河交汇贝尔格莱德卡莱梅格丹堡",
             "targetCityId": "city_belgrade",
@@ -74382,6 +76398,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_fuquan",
@@ -74389,6 +76406,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "乌兰布通之战",
             "battleYear": 1690,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "内蒙古克什克腾旗红山嘴乌兰布通河沼山林",
             "routeVia": [
@@ -74459,6 +76477,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "habusibao_gen_721",
@@ -74466,6 +76485,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "斯兰卡曼会战",
             "battleYear": 1691,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "伏伊伏丁那多瑙河与蒂萨河交汇斯兰卡曼高地",
             "routeVia": [
@@ -74543,6 +76563,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "manzhou_d_gen_726",
@@ -74550,6 +76571,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "昭莫多之战",
             "battleYear": 1696,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "外蒙古肯特山南麓土拉河上游昭莫多林原",
             "routeVia": [
@@ -74619,6 +76641,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "habusibao_eugene",
@@ -74626,6 +76649,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "曾塔会战",
             "battleYear": 1697,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "南匈牙利蒂萨河西岸曾塔渡口浮桥阵地",
             "routeVia": [
@@ -74678,6 +76702,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "bolan_gen_724",
@@ -74685,6 +76710,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "波德盖齐战役",
             "battleYear": 1698,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "鲁塞尼亚省波德盖齐科罗佩茨河谷古堡",
             "routeVia": [
@@ -74742,6 +76768,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_tsering_dondub",
@@ -74749,6 +76776,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "准噶尔奇袭拉萨之战",
             "battleYear": 1717,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "卫藏拉萨城与布达拉宫门前原野",
             "targetCityId": "city_luoxie",
@@ -74847,6 +76875,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_tsering_dondub",
@@ -74854,6 +76883,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "清军入藏驱准之战",
             "battleYear": 1720,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "卫藏墨竹工卡至藏北当雄草原山口",
             "chronicleCity": {
@@ -75014,6 +77044,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_FOG",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "qinghai_yuezhongqi",
@@ -75021,6 +77052,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "柴达木之战",
             "battleYear": 1724,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "青海柴达木盆地乌兰木呼儿荒原大帐",
             "routeVia": [
@@ -75081,6 +77113,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_STORM",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_furdan",
@@ -75088,6 +77121,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "和通泊之战",
             "battleYear": 1731,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "外蒙古阿尔泰山东麓科布多西境和通泊湖谷",
             "routeVia": [
@@ -75142,6 +77176,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "defender",
         "battle": {
             "generalId": "wuli_d_celeng",
@@ -75149,6 +77184,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "光显寺之战",
             "battleYear": 1732,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "漠北杭爱山南麓鄂尔浑河畔额尔德尼召即光显寺山谷",
             "routeVia": [
@@ -75216,6 +77252,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "huite_amuersana",
@@ -75223,6 +77260,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "格登山之战",
             "battleYear": 1755,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "新疆伊犁昭苏西境苏木拜河畔格登山沼泽大营",
             "routeVia": [
@@ -75304,6 +77342,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "konbaung_yongjiya",
@@ -75311,6 +77350,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "勃固战役",
             "battleYear": 1757,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "下缅甸勃固河畔汉达瓦底王都勃固棱垣",
             "targetCityId": "city_bago",
@@ -75398,6 +77438,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "agui",
@@ -75405,6 +77446,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "黑水营之战",
             "battleYear": 1759,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "新疆天山南路叶尔羌城外喀喇乌苏河即黑水营林地",
             "chronicleCity": {
@@ -75489,6 +77531,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "dulan_d_aihamaide",
@@ -75496,6 +77539,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "第三次帕尼帕特会战",
             "battleYear": 1761,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "北印度德里以北亚穆纳河西岸帕尼帕特古战场",
             "routeVia": [
@@ -75621,6 +77665,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "siam_zhengxin",
@@ -75628,6 +77673,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "吞武里战役",
             "battleYear": 1767,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "暹罗昭披耶河下游吞武里城与阿瑜陀耶三菩提树水陆大营",
             "chronicleCity": {
@@ -75699,6 +77745,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_maha_thiha_thura",
@@ -75706,6 +77753,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "蛮结之战",
             "battleYear": 1768,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "缅甸掸邦木邦西南蛮结至小猛育山林隘口",
             "routeVia": [
@@ -75779,6 +77827,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "draw",
         "battle": {
             "generalId": "gen_maha_thiha_thura",
@@ -75786,6 +77835,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "老官屯之战",
             "battleYear": 1769,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "缅甸北部伊洛瓦底江东岸八莫以南老官屯双水栅要塞",
             "chronicleCity": {
@@ -75858,6 +77908,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "tuerhute_wobaxi",
@@ -75865,6 +77916,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "巴尔喀什湖战役",
             "battleYear": 1771,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "中亚哈萨克荒原琴吉斯山至巴尔喀什湖畔戈壁",
             "routeVia": [
@@ -75940,6 +77992,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "agui",
@@ -75947,6 +78000,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "噶尔崖之战",
             "battleYear": 1776,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "四川阿坝大金川河东岸噶尔崖即刮耳崖石碉王寨",
             "targetCityId": "city_leweizhai",
@@ -76016,6 +78070,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "MONSOON_SQUALL",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xingan_hailancha",
@@ -76023,6 +78078,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "诸罗之战",
             "battleYear": 1787,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "台湾中部诸罗县城即嘉义至彰化大里杙山寨",
             "targetCityId": "city_zhuluo",
@@ -76106,6 +78162,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "MONSOON_SQUALL",
         "isNightBattle": true,
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xingan_hailancha",
@@ -76113,6 +78170,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "堆补木之战",
             "battleYear": 1792,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "尼泊尔加德满都北郊帕朗古堆补木吊桥高山峡谷",
             "targetCityId": "city_kathmandu",
@@ -76275,16 +78333,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bolinixiya_kameihameiha",
             "battleId": "chron:evt_2463",
             "battleName": "努阿努战役",
             "battleYear": 1795,
-            "battleType": "siege",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "太平洋夏威夷瓦胡岛火奴鲁鲁北侧努阿努帕利火山悬崖口",
-            "targetCityId": "city_honolulu",
             "chronicleCity": {
                 "cityId": "city_honolulu",
                 "before": "maoyi",
@@ -76345,6 +78404,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_agha_mohammad",
@@ -76352,6 +78412,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "克尔察尼西峡谷会战",
             "battleYear": 1795,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "外高加索第比利斯南郊库拉河西岸克尔察尼西峡谷",
             "chronicleCity": {
@@ -76414,6 +78475,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
+        "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
             "generalId": "nguyen_guangnan_ruanfuying",
@@ -76421,6 +78483,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "施耐海口之战",
             "battleYear": 1801,
             "battleType": "field",
+            "battleCategory": "海战",
             "role": "attacker",
             "targetName": "越南中部归仁施耐海口至顺安海口与都城富春即顺化",
             "chronicleCity": {
@@ -76502,6 +78565,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "HEATWAVE",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xike_lanjite",
@@ -76509,6 +78573,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "木尔坦战役",
             "battleYear": 1818,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "旁遮普南部陈纳布河东岸木尔坦红砖高墙内堡",
             "targetCityId": "city_malisi",
@@ -76581,6 +78646,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "pangzha_halixinge",
@@ -76588,6 +78654,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "瑙谢拉渡河会战",
             "battleYear": 1823,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "白沙瓦以东喀布尔河北岸瑙谢拉皮尔萨巴克山丘",
             "chronicleCity": {
@@ -76663,6 +78730,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xike_gen_732",
@@ -76670,6 +78738,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "索布拉昂战役",
             "battleYear": 1846,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "旁遮普萨特莱杰河南岸索布拉昂半圆形桥头棱堡",
             "routeVia": [
@@ -76724,6 +78793,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "taiping_yangxiuqing",
@@ -76731,6 +78801,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "武昌之战",
             "battleYear": 1853,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "湖北长江与汉水交汇武昌省城文昌门及江宁仪凤门",
             "targetCityId": "city_wuchang",
@@ -76812,6 +78883,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "taiping_shidakai",
@@ -76819,6 +78891,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "湖口之战",
             "battleYear": 1855,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "江西九江长江段与鄱阳湖入江咽喉湖口石钟山梅家洲",
             "routeVia": [
@@ -76873,6 +78946,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_FOG",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "taiping_gen_734",
@@ -76880,6 +78954,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "三河之战",
             "battleYear": 1858,
             "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "安徽庐州肥西巢湖西岸三河镇砖垒浓雾圩田",
             "routeVia": [
@@ -76945,6 +79020,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "taiping_gen_736",
@@ -76952,6 +79028,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "安庆之战",
             "battleYear": 1861,
             "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "安徽长江北岸省会安庆城垣与集贤关菱湖壕垒",
             "targetCityId": "city_wancheng",
@@ -77000,6 +79077,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "bfe_zengguoquan",
@@ -77007,6 +79085,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "天京之战",
             "battleYear": 1864,
             "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "江苏江宁即天京紫金山麓富贵山炮台与太平门龙脖子城垣",
             "targetCityId": "city_nanjing",

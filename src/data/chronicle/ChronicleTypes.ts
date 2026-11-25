@@ -14,6 +14,9 @@
 /** battle：本事件有可打的经典战；operation：只有叙事推进 */
 export type ChronicleKind = 'battle' | 'operation';
 
+/** 战役四类属性：野战 / 攻城 / 守城 / 海战（按史写死，禁运行时按海滩/海陆坐标猜测） */
+export type ChronicleBattleCategory = '野战' | '攻城' | '守城' | '海战';
+
 /** 事件内的一场仗（同一事件可含多场，按 order 先后） */
 export interface ChronicleBattleStep {
     /** 事件内顺序，从 1 起 */
@@ -128,6 +131,8 @@ export interface ChronicleMainlineEvent {
     season: 0 | 1 | 2 | 3;
     title: string;
     kind: 'battle' | 'narrative';
+    /** 战役四类属性：野战 / 攻城 / 守城 / 海战（按史写死） */
+    battleCategory?: ChronicleBattleCategory;
     place: { name: string; lat: number; lng: number };
     /** 随行主将 */
     leadGeneralId: string;
