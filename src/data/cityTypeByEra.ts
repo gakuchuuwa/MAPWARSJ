@@ -6,7 +6,10 @@
  * 口径：每项为按 `fromYear` 升序排列的 `[fromYear, type]` 段列表（建城前不显示由 `CITY_FOUNDED_YEAR` 控制）。
  *   门槛：≥50 万大城 / ≥10 万中城 / ≥1 万或石砖墙小城 / 其余城寨；险要只分显隐不入本表。
  *   - 第一批 33 座大城：2026-11-25 GG 全时段交付、BB 机检通过、复核落库。
- *   - 中城 146 座：待第二批 A/B/C 核定后逐批替换下方暂存段。
+ *   - 全库 179 座大城（33）＋中城（146）：2026-11-25 全部定稿收官（0 暂存段）。
+ *   - 收官口径对账（不动 cities_v2.ts 乱斗峰值）：
+ *     · 7 座底表大城在 1870 前未实破 50 万、数组最高为 medium_city：迦太基、那不勒斯、科尔多瓦、成都、京都、大阪、艾哈迈达巴德；
+ *     · 4 座底表中城历史上实破 50 万、数组含 big_city 段：大同（398–493）、临淄（前140–24）、冶城/福州（1850–1870）、武昌（1840–1852、1870）。
  */
 import type { CityType } from '../types/core';
 
@@ -96,45 +99,104 @@ export const CITY_TYPE_BY_ERA: Record<string, Array<[fromYear: number, type: Cit
     city_ying: [[-550, 'medium_city'], [-278, 'small_city'], [389, 'medium_city'], [555, 'small_city'], [1750, 'medium_city']], // 江陵（2026-11-25 全时段五阶段定稿）
     city_changsha: [[-221, 'small_city'], [907, 'medium_city'], [1276, 'small_city'], [1664, 'medium_city']], // 长沙（2026-11-25 全时段五阶段定稿）
     city_lanzhou: [[-81, 'stockade'], [583, 'small_city']], // 皋兰（2026-11-25 全时段五阶段定稿）
-    // ---- 暂存中城（待第二批 A/B/C 全时段五阶段替换） ----
-    city_huaiyin: [[-550, 'stockade']], // 淮安：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_lanshi: [[-550, 'stockade']], // 蓝氏城：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_urgench: [[-550, 'stockade']], // 玉龙杰赤：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_merv: [[-550, 'stockade']], // 木鹿：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_shenyang: [[-550, 'stockade']], // 沈阳：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_bukhara: [[-550, 'stockade']], // 布哈拉：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_tashkent: [[-550, 'stockade']], // 柘折城：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_samaerhan: [[-550, 'stockade']], // 撒马尔罕：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_daming: [[-550, 'stockade']], // 大名：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_tuodongcheng: [[-550, 'stockade']], // 滇池：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_kuaiji: [[-550, 'stockade']], // 会稽：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_hongzhou: [[-550, 'stockade']], // 豫章：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_jiaseni: [[-550, 'stockade']], // 哥疾宁：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_baishawa: [[-550, 'stockade']], // 白沙瓦：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_helate_city: [[-550, 'stockade']], // 赫拉特：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_leiyi: [[-550, 'stockade']], // 雷伊：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_dibilisi: [[-550, 'stockade']], // 第比利斯：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_corinth: [[-550, 'small_city']], // 科林斯：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_damasikusi: [[-550, 'stockade']], // 大马士革：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_yelusaleng: [[-550, 'small_city']], // 耶路撒冷：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_mengfeisi: [[-550, 'medium_city']], // 孟菲斯：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_wasaite: [[-550, 'stockade']], // 瓦塞特：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_babilun: [[-550, 'medium_city'], [-300, 'stockade']], // 巴比伦：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_awalisi: [[-550, 'stockade']], // 阿瓦里斯：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_niniwei: [[-550, 'stockade']], // 尼尼微：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_hamadan: [[-550, 'stockade']], // 哈马丹：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_wuluke: [[-550, 'stockade'], [-312, 'small_city']], // 乌鲁克：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_alepo: [[-550, 'stockade']], // 阿勒颇：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_yifusuo: [[-550, 'stockade'], [-294, 'small_city']], // 以弗所：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_buersa: [[-550, 'stockade']], // 布尔萨：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_qunvcheng: [[-550, 'stockade']], // 曲女城：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_walanaxi: [[-550, 'stockade']], // 瓦拉纳西：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_huashicheng: [[-550, 'stockade'], [-321, 'big_city']], // 华氏城：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_boertu: [[-550, 'stockade']], // 波尔图：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_tanjiawuer: [[-550, 'stockade']], // 坦贾武尔：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_madula: [[-550, 'stockade']], // 马杜赖：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_anulade: [[-550, 'stockade']], // 阿努拉德：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
-    city_sanaa: [[-550, 'stockade']], // 萨那：GG 2026-11-25 查第一幕年间城级，CC 核定；已撤前194回峰值占位，暂沿用前段待全时段补齐
+    // ---- 第二批 B：中城第 51–100 座全时段五阶段（2026-11-25 定稿） ----
+    city_linhuang: [[918, 'small_city'], [938, 'medium_city'], [1120, 'small_city'], [1214, 'stockade']], // 临潢府（2026-11-25 全时段五阶段定稿）
+    city_huaiyin: [[-221, 'stockade'], [610, 'small_city'], [1600, 'medium_city']], // 淮安（2026-11-25 全时段五阶段定稿）
+    city_dali_city: [[764, 'small_city'], [937, 'medium_city'], [1276, 'small_city']], // 羊苴咩（2026-11-25 全时段五阶段定稿）
+    city_hanseong: [[-18, 'stockade'], [300, 'small_city'], [1428, 'medium_city']], // 汉城（2026-11-25 全时段五阶段定稿）
+    city_kaesong: [[898, 'small_city'], [1030, 'medium_city'], [1394, 'small_city']], // 开城（2026-11-25 全时段五阶段定稿）
+    city_jincheng_silla: [[-57, 'stockade'], [350, 'small_city'], [668, 'medium_city'], [935, 'small_city'], [1601, 'stockade']], // 金城（2026-11-25 全时段五阶段定稿）
+    city_huining: [[1115, 'stockade'], [1124, 'small_city'], [1138, 'medium_city'], [1153, 'small_city'], [1214, 'stockade']], // 会宁府（2026-11-25 全时段五阶段定稿）
+    city_luoxie: [[633, 'small_city'], [842, 'stockade'], [1642, 'small_city']], // 逻些（2026-11-25 全时段五阶段定稿）
+    city_lanshi: [[-550, 'small_city'], [1, 'medium_city'], [400, 'small_city'], [900, 'medium_city'], [1221, 'stockade'], [1400, 'small_city']], // 蓝氏城（2026-11-25 全时段五阶段定稿）
+    city_jianghu: [[1546, 'stockade'], [1583, 'small_city'], [1650, 'medium_city']], // 金泽（2026-11-25 全时段五阶段定稿）
+    city_urgench: [[-500, 'stockade'], [995, 'small_city'], [1150, 'medium_city'], [1221, 'stockade'], [1280, 'small_city'], [1388, 'stockade']], // 玉龙杰赤（2026-11-25 全时段五阶段定稿）
+    city_merv: [[-550, 'small_city'], [750, 'medium_city'], [1221, 'stockade'], [1410, 'small_city'], [1789, 'stockade']], // 木鹿（阿契美尼德至萨珊有墙重镇）（2026-11-25 全时段五阶段定稿）
+    city_pagan: [[849, 'small_city'], [1050, 'medium_city'], [1300, 'small_city'], [1400, 'stockade']], // 蒲甘（2026-11-25 全时段五阶段定稿）
+    city_qingyuan_zj: [[821, 'small_city']], // 宁波（2026-11-25 全时段五阶段定稿）
+    city_ayutthaya: [[1350, 'small_city'], [1450, 'medium_city'], [1767, 'stockade'], [1850, 'small_city']], // 阿瑜陀耶（2026-11-25 全时段五阶段定稿）
+    city_angkor: [[802, 'small_city'], [1000, 'medium_city'], [1350, 'small_city'], [1431, 'stockade']], // 吴哥（2026-11-25 全时段五阶段定稿）
+    city_shenyang: [[-300, 'stockade'], [1388, 'small_city'], [1800, 'medium_city']], // 沈阳（2026-11-25 全时段五阶段定稿）
+    city_shanghai: [[1000, 'stockade'], [1553, 'small_city'], [1800, 'medium_city']], // 上海（2026-11-25 全时段五阶段定稿）
+    city_bukhara: [[-500, 'stockade'], [400, 'small_city'], [892, 'medium_city'], [1050, 'small_city'], [1220, 'stockade'], [1370, 'small_city']], // 布哈拉（2026-11-25 全时段五阶段定稿）
+    city_tashkent: [[-500, 'stockade'], [500, 'small_city'], [1219, 'stockade'], [1380, 'small_city'], [1809, 'medium_city'], [1865, 'small_city']], // 柘折城（2026-11-25 全时段五阶段定稿）
+    city_bago: [[573, 'stockade'], [1369, 'small_city'], [1550, 'medium_city'], [1600, 'small_city'], [1757, 'stockade']], // 勃固（2026-11-25 全时段五阶段定稿）
+    city_fuchun: [[1600, 'stockade'], [1687, 'small_city']], // 富春（2026-11-25 全时段五阶段定稿）
+    city_qingjingsi: [[700, 'stockade'], [750, 'small_city'], [1200, 'medium_city'], [1370, 'small_city']], // 刺桐（2026-11-25 全时段五阶段定稿）
+    city_shenglong: [[866, 'small_city'], [1600, 'medium_city'], [1802, 'small_city']], // 昇龙（2026-11-25 全时段五阶段定稿）
+    city_buenosaires: [[1536, 'stockade'], [1776, 'small_city'], [1860, 'medium_city']], // 布宜诺斯艾利斯（2026-11-25 全时段五阶段定稿）
+    city_samaerhan: [[-550, 'small_city'], [820, 'medium_city'], [1220, 'small_city'], [1370, 'medium_city'], [1510, 'small_city'], [1723, 'stockade'], [1760, 'small_city']], // 撒马尔罕（2026-11-25 全时段五阶段定稿）
+    city_junfucheng: [[700, 'stockade'], [1500, 'small_city']], // 骏府（2026-11-25 全时段五阶段定稿）
+    city_xingqingfu2: [[678, 'stockade'], [1020, 'small_city'], [1038, 'medium_city'], [1227, 'small_city']], // 兴庆府（2026-11-25 全时段五阶段定稿）
+    city_daming: [[-201, 'stockade'], [580, 'small_city'], [782, 'medium_city'], [1127, 'small_city']], // 大名（2026-11-25 全时段五阶段定稿）
+    city_wuchang: [[223, 'stockade'], [589, 'small_city'], [1600, 'medium_city'], [1840, 'big_city'], [1853, 'medium_city'], [1870, 'big_city']], // 武昌（武汉三镇连片含 big_city 段）（2026-11-25 全时段五阶段定稿）
+    city_tuodongcheng: [[-330, 'stockade'], [765, 'small_city']], // 滇池（2026-11-25 全时段五阶段定稿）
+    city_kuaiji: [[-510, 'stockade'], [317, 'small_city'], [1810, 'medium_city'], [1861, 'small_city']], // 会稽（2026-11-25 全时段五阶段定稿）
+    city_hongzhou: [[-201, 'stockade'], [589, 'small_city'], [1720, 'medium_city']], // 豫章（2026-11-25 全时段五阶段定稿）
+    city_karakorum: [[1220, 'stockade'], [1235, 'small_city'], [1388, 'stockade']], // 哈拉和林（2026-11-25 全时段五阶段定稿）
+    city_jiaseni: [[-550, 'stockade'], [600, 'small_city'], [998, 'medium_city'], [1151, 'small_city'], [1221, 'stockade']], // 哥疾宁（2026-11-25 全时段五阶段定稿）
+    city_baishawa: [[-500, 'small_city'], [100, 'medium_city'], [260, 'small_city'], [460, 'stockade'], [1001, 'small_city']], // 白沙瓦（2026-11-25 全时段五阶段定稿）
+    city_helate_city: [[-550, 'small_city'], [1222, 'stockade'], [1244, 'small_city'], [1405, 'medium_city'], [1510, 'small_city']], // 赫拉特（2026-11-25 全时段五阶段定稿）
+    city_nishabuer: [[260, 'small_city'], [830, 'medium_city'], [1154, 'small_city'], [1221, 'stockade'], [1300, 'small_city']], // 尼沙布尔（2026-11-25 全时段五阶段定稿）
+    city_kamakura: [[1180, 'small_city'], [1220, 'medium_city'], [1333, 'small_city'], [1526, 'stockade']], // 镰仓（2026-11-25 全时段五阶段定稿）
+    city_leiyi: [[-550, 'small_city'], [950, 'medium_city'], [1220, 'stockade'], [1554, 'small_city'], [1850, 'medium_city']], // 雷伊（1220后衔接10km外德黑兰）（2026-11-25 全时段五阶段定稿）
+    city_dabulishi: [[300, 'stockade'], [791, 'small_city'], [1295, 'medium_city'], [1780, 'small_city'], [1825, 'medium_city']], // 大不里士（2026-11-25 全时段五阶段定稿）
+    city_ani: [[450, 'small_city'], [990, 'medium_city'], [1064, 'small_city'], [1650, 'stockade']], // 阿尼（2026-11-25 全时段五阶段定稿）
+    city_dibilisi: [[-325, 'small_city'], [1180, 'medium_city'], [1226, 'small_city']], // 第比利斯（前段衔接20km外姆茨赫塔）（2026-11-25 全时段五阶段定稿）
+    city_teluowulan: [[1293, 'small_city'], [1350, 'medium_city'], [1478, 'small_city'], [1527, 'stockade']], // 特罗武兰（2026-11-25 全时段五阶段定稿）
+    city_corinth: [[-550, 'small_city'], [-146, 'stockade'], [-44, 'small_city'], [1858, 'stockade']], // 科林斯（2026-11-25 全时段五阶段定稿）
+    city_rouen: [[150, 'small_city'], [1851, 'medium_city']], // 鲁昂（2026-11-25 全时段五阶段定稿）
+    city_aquileia: [[-181, 'small_city'], [168, 'medium_city'], [452, 'stockade']], // 阿奎莱亚（2026-11-25 全时段五阶段定稿）
+    city_lier: [[1000, 'stockade'], [1200, 'small_city'], [1851, 'medium_city']], // 里尔（2026-11-25 全时段五阶段定稿）
+    city_damasikusi: [[-550, 'small_city'], [661, 'medium_city'], [750, 'small_city'], [1300, 'medium_city'], [1401, 'small_city'], [1800, 'medium_city']], // 大马士革（2026-11-25 全时段五阶段定稿）
+    city_yelusaleng: [[-550, 'stockade'], [-445, 'small_city'], [70, 'stockade'], [135, 'small_city'], [1219, 'stockade'], [1538, 'small_city']], // 耶路撒冷（2026-11-25 全时段五阶段定稿）
+    // ---- 第二批 C：中城第 101–146 座全时段五阶段（2026-11-25 收官定稿） ----
+    city_mengfeisi: [[-550, 'medium_city'], [-300, 'small_city'], [641, 'stockade']], // 孟菲斯（前550波斯行省首府10–15万，前300后次于亚历山大城）（2026-11-25 全时段五阶段定稿）
+    city_wasaite: [[-550, 'small_city'], [-88, 'stockade']], // 瓦塞特（2026-11-25 全时段五阶段定稿）
+    city_babilun: [[-550, 'medium_city'], [-275, 'small_city'], [100, 'stockade'], [1101, 'small_city']], // 巴比伦（1101衔接5km外希拉）（2026-11-25 全时段五阶段定稿）
+    city_samaila: [[836, 'medium_city'], [892, 'small_city'], [1300, 'stockade']], // 萨迈拉（2026-11-25 全时段五阶段定稿）
+    city_awalisi: [[-550, 'small_city'], [600, 'stockade']], // 阿瓦里斯（前550起衔接24km外塔尼斯）（2026-11-25 全时段五阶段定稿）
+    city_niniwei: [[-550, 'stockade'], [641, 'small_city']], // 尼尼微（641起衔接对岸摩苏尔）（2026-11-25 全时段五阶段定稿）
+    city_hamadan: [[-550, 'small_city']], // 哈马丹（阿契美尼德夏都及后世均维持4–7万未破10万）（2026-11-25 全时段五阶段定稿）
+    city_wuluke: [[-550, 'small_city'], [300, 'stockade']], // 乌鲁克（2026-11-25 全时段五阶段定稿）
+    city_alepo: [[-550, 'small_city'], [1620, 'medium_city'], [1830, 'small_city']], // 阿勒颇（2026-11-25 全时段五阶段定稿）
+    city_yifusuo: [[-550, 'small_city'], [1, 'medium_city'], [263, 'small_city']], // 以弗所（7世纪起衔接3km外塞尔丘克）（2026-11-25 全时段五阶段定稿）
+    city_buersa: [[-202, 'small_city']], // 布尔萨（2026-11-25 全时段五阶段定稿）
+    city_laheer: [[982, 'stockade'], [1040, 'small_city'], [1241, 'stockade'], [1450, 'small_city'], [1585, 'medium_city'], [1760, 'small_city']], // 拉合尔（2026-11-25 全时段五阶段定稿）
+    city_qunvcheng: [[-303, 'stockade'], [550, 'small_city'], [620, 'medium_city'], [1018, 'small_city']], // 曲女城（2026-11-25 全时段五阶段定稿）
+    city_walanaxi: [[-550, 'small_city'], [1750, 'medium_city']], // 瓦拉纳西（2026-11-25 全时段五阶段定稿）
+    city_huashicheng: [[-490, 'stockade'], [-450, 'small_city'], [-320, 'medium_city'], [-180, 'small_city'], [600, 'stockade'], [1541, 'small_city'], [1630, 'medium_city']], // 华氏城（主流15–40万未稳破50万，旧表大城已纠正）（2026-11-25 全时段五阶段定稿）
+    city_gaodacheng: [[600, 'stockade'], [1180, 'small_city'], [1453, 'medium_city'], [1565, 'small_city'], [1575, 'stockade']], // 高达城（2026-11-25 全时段五阶段定稿）
+    city_gebenhagen: [[1167, 'stockade'], [1250, 'small_city'], [1801, 'medium_city']], // 哥本哈根（2026-11-25 全时段五阶段定稿）
+    city_sidedegelmo: [[1252, 'small_city'], [1855, 'medium_city']], // 斯德哥尔摩（2026-11-25 全时段五阶段定稿）
+    city_madeli: [[850, 'small_city'], [1610, 'medium_city']], // 马德里（2026-11-25 全时段五阶段定稿）
+    city_boertu: [[-300, 'stockade'], [250, 'small_city']], // 波尔图（2026-11-25 全时段五阶段定稿）
+    city_bashila: [[636, 'small_city'], [750, 'medium_city'], [923, 'small_city']], // 巴士拉（2026-11-25 全时段五阶段定稿）
+    city_tenochtitlan: [[1325, 'stockade'], [1428, 'small_city'], [1473, 'medium_city'], [1521, 'small_city'], [1790, 'medium_city']], // 特诺奇提特兰（后接墨西哥城）（2026-11-25 全时段五阶段定稿）
+    city_cusco: [[1200, 'stockade'], [1438, 'small_city']], // 库斯科（核心城区约4万，宽口径估8–10万未稳破10万）（2026-11-25 全时段五阶段定稿）
+    city_guanabara: [[1475, 'stockade'], [1705, 'small_city'], [1815, 'medium_city']], // 瓜纳巴拉（2026-11-25 全时段五阶段定稿）
+    city_salvador: [[1549, 'stockade'], [1600, 'small_city'], [1850, 'medium_city']], // 萨尔瓦多（2026-11-25 全时段五阶段定稿）
+    city_havana: [[1519, 'stockade'], [1577, 'small_city'], [1825, 'medium_city']], // 哈瓦那（2026-11-25 全时段五阶段定稿）
+    city_lima: [[1535, 'stockade'], [1585, 'small_city'], [1861, 'medium_city']], // 利马（2026-11-25 全时段五阶段定稿）
+    city_malacca: [[1400, 'stockade'], [1450, 'small_city']], // 马六甲（2026-11-25 全时段五阶段定稿）
+    city_manila: [[1500, 'stockade'], [1590, 'small_city']], // 马尼拉（2026-11-25 全时段五阶段定稿）
+    city_patan: [[746, 'small_city'], [1000, 'medium_city'], [1299, 'small_city']], // 帕坦（2026-11-25 全时段五阶段定稿）
+    city_surat: [[1000, 'stockade'], [1515, 'small_city'], [1660, 'medium_city'], [1837, 'small_city'], [1870, 'medium_city']], // 苏拉特（2026-11-25 全时段五阶段定稿）
+    city_madras: [[1600, 'stockade'], [1646, 'small_city'], [1750, 'medium_city']], // 马德拉斯（2026-11-25 全时段五阶段定稿）
+    city_guoa: [[1400, 'small_city'], [1540, 'medium_city'], [1660, 'small_city'], [1760, 'stockade']], // 果阿（2026-11-25 全时段五阶段定稿）
+    city_guli: [[1124, 'stockade'], [1300, 'small_city']], // 古里（2026-11-25 全时段五阶段定稿）
+    city_tanjiawuer: [[-256, 'stockade'], [850, 'small_city']], // 坦贾武尔（2026-11-25 全时段五阶段定稿）
+    city_madula: [[-300, 'small_city']], // 马杜赖（2026-11-25 全时段五阶段定稿）
+    city_anulade: [[-543, 'stockade'], [-430, 'small_city'], [100, 'medium_city'], [1017, 'stockade']], // 阿努拉德（2026-11-25 全时段五阶段定稿）
+    city_tunwuli: [[1557, 'stockade'], [1685, 'small_city'], [1850, 'medium_city']], // 吞武里（后接曼谷）（2026-11-25 全时段五阶段定稿）
+    city_bijiabuer: [[900, 'stockade'], [1490, 'small_city'], [1566, 'medium_city'], [1686, 'small_city']], // 比贾布尔（2026-11-25 全时段五阶段定稿）
+    city_aidiernei: [[1365, 'small_city'], [1500, 'medium_city'], [1700, 'small_city']], // 埃迪尔内（2026-11-25 全时段五阶段定稿）
+    city_gwalior_fort: [[100, 'stockade'], [525, 'small_city']], // 瓜廖尔堡（2026-11-25 全时段五阶段定稿）
+    city_miaowu: [[1430, 'small_city'], [1580, 'medium_city'], [1666, 'small_city'], [1785, 'stockade']], // 妙乌（2026-11-25 全时段五阶段定稿）
+    city_batavia: [[400, 'stockade'], [1619, 'small_city']], // 巴达维亚（2026-11-25 全时段五阶段定稿）
+    city_sanaa: [[-200, 'stockade'], [200, 'small_city']], // 萨那（2026-11-25 全时段五阶段定稿）
+    city_turin: [[-28, 'small_city'], [1830, 'medium_city']], // 都灵（2026-11-25 全时段五阶段定稿）
+    city_tigranocerta: [[-77, 'medium_city'], [-69, 'small_city'], [1260, 'stockade']], // 提格拉诺塞塔（2026-11-25 全时段五阶段定稿）
 };
 
 /**

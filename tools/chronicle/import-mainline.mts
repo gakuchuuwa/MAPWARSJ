@@ -79,6 +79,14 @@ const BROADCAST_GATE_EVENTS: ReadonlySet<string> = new Set([
     'evt_0352', 'evt_0357', 'evt_0359', 'evt_0365', 'evt_0366', 'evt_0367', 'evt_0368',
     'evt_0371', 'evt_0372', 'evt_0373', 'evt_0374', 'evt_0375', 'evt_0377', 'evt_0378',
     'evt_0380', 'evt_0381', 'evt_0384', 'evt_0385', 'evt_0386', 'evt_0387',
+    // 第二幕第 9 章（16 场，2026-11-25 定稿）
+    'evt_0392', 'evt_0393', 'evt_0394', 'evt_0395', 'evt_0402', 'evt_0403', 'evt_0404',
+    'evt_0411', 'evt_0413', 'evt_0414', 'evt_0431', 'evt_0432', 'evt_0433', 'evt_0434',
+    'evt_0436', 'evt_0437',
+    // 第二幕第 10 章（18 场，2026-11-25 定稿）
+    'evt_0438', 'evt_0443', 'evt_0444', 'evt_0456', 'evt_0457', 'evt_0458', 'evt_0459',
+    'evt_0461', 'evt_0462', 'evt_0464', 'evt_0465', 'evt_0466', 'evt_0467', 'evt_0468',
+    'evt_0476', 'evt_0477', 'evt_0479', 'evt_0480',
 ]);
 
 function checkBroadcastScreen(label: string, text: string): string[] {
