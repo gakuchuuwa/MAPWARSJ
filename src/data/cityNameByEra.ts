@@ -90,6 +90,7 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_aerjier: [[-300, '伊科西乌姆'], [972, '阿尔及尔']],
     city_talin: [[1219, '列瓦尔']],
     city_oslo: [[1040, '奥斯陆'], [1624, '克里斯蒂安尼亚']],
+    city_zhending: [[-550, '东垣'], [-196, '真定']], // 2026-11-25 补录：前196年汉高祖平东垣改置真定（《史记·高祖本纪》）
 };
 
 /**
