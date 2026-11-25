@@ -808,12 +808,11 @@ export function tickGameAppFrame(app: GameApp, timestamp: number): void {
                 syncFollowedLegionAudioFor(app);
             }
             app.cameraFollowUI.update();
-            // 离开军团不换曲；每次加入新军团（或势力变化）时，按该武将所处势力的 67 文化曲池换播对应文化曲目
+            // 离开军团不换曲；同文化换军团不切歌（继续播完当前曲目后自然轮播下一首），跨文化时才立即换播新文化曲目
             const followedTarget = followedId ? resolveFollowTarget(app, followedId) : null;
             const hostLegionId = app.playerHero?.getHostLegionId() ?? null;
             const bgmFactionId = app.playerHero?.factionId ?? followedTarget?.getFactionId() ?? null;
-            const joinedNewLegion = hostLegionId !== null && hostLegionId !== lastBgmHostLegionId;
-            if (joinedNewLegion || bgmFactionId !== lastBgmFactionId || hostLegionId !== lastBgmHostLegionId) {
+            if (bgmFactionId !== lastBgmFactionId || hostLegionId !== lastBgmHostLegionId) {
                 lastBgmHostLegionId = hostLegionId;
                 lastBgmFactionId = bgmFactionId;
                 const pos = app.playerHero?.getPosition() ?? followedTarget?.getPosition() ?? { lat: 0, lng: 0 };
@@ -822,7 +821,6 @@ export function tickGameAppFrame(app: GameApp, timestamp: number): void {
                     pos.lat,
                     pos.lng,
                     resolveFactionCulture66(bgmFactionId),
-                    joinedNewLegion,
                 );
             }
             perfMonitor.endTimer('camera');

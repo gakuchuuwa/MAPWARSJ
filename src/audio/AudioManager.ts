@@ -10978,8 +10978,8 @@ export class AudioManager {
 
 
 
-        // 🔴 [2026-11-22 主人定] 离开军团不再随机换曲；每次加入新军团时，切到该武将所处势力的文化曲池并换曲：
-        //   · 有势力文化（branch 非空）→ 更新 currentBgmPool 为该文化曲池；若加入新军团（forceSwitch）或当前曲不在池内，立即交叉淡入换曲；
+        // 🔴 [2026-11-25 主人定] 同文化换军团不切歌，继续把当前这首播完再自然轮播下一首；只有跨文化（曲池变化或当前曲不在新文化曲池内）才立即换歌：
+        //   · 有势力文化（branch 非空）→ 更新 currentBgmPool 为该文化曲池；仅跨文化（或显式 forceSwitch）时立即交叉淡入换曲；
         //   · 无势力（branch 为空，如离开军团）→ 保留当前曲子与当前文化曲池不打断、不跳全库随机（仅尚未起播时照常开播）。
         const prevPool = this.currentBgmPool;
         const branch = resolveBranch(cultureRegion);
@@ -10987,8 +10987,9 @@ export class AudioManager {
             this.currentBgmPool = branchPool(branch);
         }
         if (this.tacticalBgmPool.length > 0) return;
+        const poolChanged = !this.sameBgmPool(prevPool, this.currentBgmPool);
         // 仅曲池真变才清洗牌袋；同池换将保留未抽完的洗牌顺序
-        if (!this.sameBgmPool(prevPool, this.currentBgmPool)) {
+        if (poolChanged) {
             this.bgmShuffleQueue = [];
         }
 
@@ -11001,11 +11002,11 @@ export class AudioManager {
         // 开局优先播放主题曲（age_of_kings_bgm.aud），播完后由 ended 自动切入当前势力曲池
         if (this.tryPlayOpeningBgm() || this.isOpeningBgmActive()) return;
 
-        // 加入新军团（forceSwitch）或当前曲目不在新势力文化曲池内 → 立即换一首该势力文化的曲子
+        // 仅跨文化（曲池变化 / 当前曲目不在新文化曲池内）或显式 forceSwitch 时，才立即切到新文化曲池的下一首
         if (
             branch &&
             this.currentBgmPool.length > 0 &&
-            (forceSwitch || (this.currentBgmFolder !== '' && !this.currentBgmPool.includes(this.currentBgmFolder)))
+            (forceSwitch || (this.currentBgmFolder !== '' && (poolChanged || !this.currentBgmPool.includes(this.currentBgmFolder))))
         ) {
             this.playBgmFolder(this.nextRotationFolder(this.currentBgmFolder));
             return;

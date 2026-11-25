@@ -2754,11 +2754,23 @@ export class PlayerQuestSystem {
         if (host.isMarching()) return;
         const hPos = host.getPosition();
         const evId = fbState.battleId?.replace(/^chron:/, '') ?? null;
-        const isNavalStandby = !!findNavalBattleParam(evId, fbState.battleName)
-            || (host.isOnSea && LandSeaSystem.probeLandSea(hPos.lat, hPos.lng) === 'sea');
+        const isChronicle = !!fbState.battleId?.startsWith('chron:');
+        const isNavalStandby = isChronicle
+            ? !!findNavalBattleParam(evId, fbState.battleName)
+            : (!!findNavalBattleParam(evId, fbState.battleName)
+                || (host.isOnSea && LandSeaSystem.probeLandSea(hPos.lat, hPos.lng) === 'sea'));
         if (isNavalStandby) {
             host.isOnSea = true;
             if (enemyAlive) enemyArmy.isOnSea = true;
+        } else {
+            host.isOnSea = false;
+            const hr = host.getRenderer();
+            if (hr) hr.isOnSea = false;
+            if (enemyAlive) {
+                enemyArmy.isOnSea = false;
+                const er = enemyArmy.getRenderer();
+                if (er) er.isOnSea = false;
+            }
         }
         const hostTarget = enemyAlive
             ? enemyArmy.getPosition()
@@ -2776,6 +2788,17 @@ export class PlayerQuestSystem {
         if (!host || host.isDestroyed) return;
         const fbState = q.firstBattle;
         if (fbState.engaged) return;
+        // 野战敌军尚未在战场准点刷出时（如跨海登陆的马拉松之战），即使玩家已随军入伍，也须走完折线抵准点再刷敌开战，
+        // 禁止在 update 的 distToTarget <= 0.2（距岸约 22km 海面）就提前截停并把登陆陆战刷在海里。
+        if (fbState.battleType === 'field' && fbState.enemySpawnPending) {
+            if (host.isMarching()) return;
+            if (!this.isHostAtChronicleBattlefield(host, fbState)) {
+                host.scriptMarchExempt = false;
+                if (!host.getIsInCombat()) host.setVisualCombatPose(false);
+                this.marchHostToFirstBattle(host, { lat: fbState.targetLat, lng: fbState.targetLng });
+                return;
+            }
+        }
         if (this.awaitingPlayerLegionId === host.id) {
             // 军团还在行军途中（未到站）→ 保持移动形态；真正贴到战场准点后再停等会合
             if (host.isMarching()) return;
@@ -3009,11 +3032,21 @@ export class PlayerQuestSystem {
         if (fbState.enemyGeneralId) enemyArmy.generalId = fbState.enemyGeneralId;
         if (fbState.enemyPortrait) enemyArmy.portraitPath = fbState.enemyPortrait;
         const evId = fbState.battleId?.replace(/^chron:/, '') ?? null;
-        const isNavalBattle = !!findNavalBattleParam(evId, fbState.battleName)
-            || (host.isOnSea && LandSeaSystem.probeLandSea(hPos.lat, hPos.lng) === 'sea');
+        const isChronicle = !!fbState.battleId?.startsWith('chron:');
+        const isNavalBattle = isChronicle
+            ? !!findNavalBattleParam(evId, fbState.battleName)
+            : (!!findNavalBattleParam(evId, fbState.battleName)
+                || (host.isOnSea && LandSeaSystem.probeLandSea(hPos.lat, hPos.lng) === 'sea'));
         if (isNavalBattle) {
             host.isOnSea = true;
             enemyArmy.isOnSea = true;
+        } else {
+            host.isOnSea = false;
+            enemyArmy.isOnSea = false;
+            const hr = host.getRenderer();
+            const er = enemyArmy.getRenderer();
+            if (hr) hr.isOnSea = false;
+            if (er) er.isOnSea = false;
         }
         enemyArmy.setPosition(spawnPos.lat, spawnPos.lng);
         enemyArmy.lastPath = isNavalBattle
