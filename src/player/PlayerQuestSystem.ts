@@ -314,7 +314,7 @@ export interface PlayerQuestDeps {
      */
     announceBriefing?: (text: string, onDone?: () => void, onStart?: () => void, minBannerMs?: number) => void;
     kickLegionAi: (armyId: string) => void;
-    /** 某点是否在当前战略地图画面内（可选；班师解散已改为移动中渐隐，暂未再读） */
+    /** 某点是否在当前战略地图画面内（可选；班师解散已改为原地渐隐，暂未再读） */
     isOnScreen?: (pos: { lat: number; lng: number }) => boolean;
     getArmyTargetInfo?: (armyId: string) => { strategicCityId: string | null; strategicArmyId: string | null };
     ensureUnpaused: () => void;
@@ -3536,43 +3536,26 @@ export class PlayerQuestSystem {
     } | null = null;
     /** 编年史会面对话已在此据点弹出（等接任务／告辞）：寻将逻辑不再重复下「前往」，否则对话每拍重建、倒计时永远归零 */
     private chronicleMeetCityId: string | null = null;
-    /** 编年史换人后正在班师的旧军团：id → 开拔时刻 */
+    /** 编年史换人后正在班师的旧军团：id → 停步时刻 */
     private chronicleDeparting = new Map<string, number>();
-    /** 未抵达班师军：已启动「移动中渐隐」的 id */
-    private chronicleDepartingFading = new Set<string>();
-    /** 班师开拔后满此时长仍未抵达，才开始移动渐隐 */
-    private static readonly CHRONICLE_DEPART_FADE_DELAY_MS = 15000;
+    /** 原地停满此时长后渐隐解散 */
+    private static readonly CHRONICLE_DEPART_FADE_DELAY_MS = 5000;
 
     /**
      * 换人后旧军团班师：
-     *   编年史期间 AI 行为树不跑（AIController 剧本期闸），这里直接下行军令朝出发据点走，
-     *   途中免战（不被 ZOC 拉去攻城、不野战、不扣兵、行为树不接管）；
-     *   15 秒内抵达/停下 → 原地渐隐解散；满 15 秒仍未抵达 → 移动中渐隐后收起。兵力并回出发据点（同势力才并）。
+     *   原地停步、途中免战（不被 ZOC 拉去攻城、不野战、不扣兵、行为树不接管）；
+     *   满 5 秒后原地渐隐解散。兵力并回出发据点（同势力才并）。
+     *   🔴 [2026-11-26 主人定] 不再朝出发据点开拔（路向常错），改为原地 5 秒后渐隐。
      */
-    private departChronicleHost(host: Army, departToCityId?: string): void {
+    private departChronicleHost(host: Army, _departToCityId?: string): void {
         host.clearPostBattleRest();
         host.isRetreatingHome = true;
         host.scriptMarchExempt = true;
         (host as Army & { __scriptPinned?: boolean }).__scriptPinned = true;
-        const targetId = departToCityId ?? host.homeCityId ?? host.getSourceCityId?.() ?? null;
-        const pos = host.getPosition();
-        const fromId = roadRegistry.getNearestCityId(pos.lat, pos.lng)
-            ?? roadRegistry.getNearestCityId(pos.lat, pos.lng, 5.0)
-            ?? undefined;
-        let marched = false;
-        if (targetId && targetId !== fromId) {
-            marched = this.deps.legionManager.moveLegionToCity(host, targetId, fromId);
-        }
-        if (!marched && targetId) {
-            const target = this.deps.cityManager.getCity(targetId);
-            if (target && Math.hypot(pos.lat - target.latitude, pos.lng - target.longitude) > 0.02) {
-                host.moveAlongPath([{ lat: target.latitude, lng: target.longitude }]);
-            }
-        }
-        host.setTargetCity(null);   // 只走路：到了不触发攻城
+        host.stopMovement();
+        host.setTargetCity(null);
         this.chronicleDeparting.set(host.id, Date.now());
-        const targetLabel = departToCityId ? `【${this.deps.cityManager.getCity(departToCityId)?.name ?? departToCityId}】` : '出发据点';
-        gameLog('expedition', `[编年史] ${host.name} 班师，朝${targetLabel}开拔（满 15 秒未抵达则移动中渐隐）`);
+        gameLog('expedition', `[编年史] ${host.name} 班师，原地停步（满 5 秒后渐隐解散）`);
     }
 
     private tickChronicleDeparting(): void {
@@ -3582,30 +3565,11 @@ export class PlayerQuestSystem {
             const a = this.deps.legionManager.getLegionById(id);
             if (!a || a.isDestroyed) {
                 this.chronicleDeparting.delete(id);
-                this.chronicleDepartingFading.delete(id);
                 continue;
             }
-            const arrived = a.isIdle();
-            if (!arrived) {
-                // 未抵达：先走满 15 秒，再边走边渐隐；渐隐结束后 silent 收起
-                if (!this.chronicleDepartingFading.has(id)) {
-                    const startedAt = this.chronicleDeparting.get(id) ?? now;
-                    if (now - startedAt < PlayerQuestSystem.CHRONICLE_DEPART_FADE_DELAY_MS) continue;
-                    if (a.beginMovingDespawnFade()) {
-                        this.chronicleDepartingFading.add(id);
-                        continue;
-                    }
-                    // 无 renderer：直接收起
-                } else if (a.isDespawnFading()) {
-                    continue;
-                }
-            } else if (this.chronicleDepartingFading.has(id) && a.isDespawnFading()) {
-                // 渐隐途中刚好抵达：等移动渐隐播完，勿再开原地渐隐
-                continue;
-            }
-            const usedMovingFade = this.chronicleDepartingFading.has(id);
+            const startedAt = this.chronicleDeparting.get(id) ?? now;
+            if (now - startedAt < PlayerQuestSystem.CHRONICLE_DEPART_FADE_DELAY_MS) continue;
             this.chronicleDeparting.delete(id);
-            this.chronicleDepartingFading.delete(id);
             const homeId = a.homeCityId ?? a.getSourceCityId?.() ?? null;
             const home = homeId ? this.deps.cityManager.getCity(homeId) : undefined;
             if (home && home.factionId === a.getFactionId()) {
@@ -3614,9 +3578,8 @@ export class PlayerQuestSystem {
                 }, { skipCaptureLog: true });
             }
             a.isRetreatingHome = false;
-            // 已抵达且未走过移动渐隐：原地渐隐；其余（移动渐隐已结束 / 无 renderer）：直接收起
-            a.disband({ silent: usedMovingFade || !arrived });
-            gameLog('expedition', `[编年史] ${a.name} 班师解散${home ? `（出发据点【${home.name}】）` : ''}${usedMovingFade || !arrived ? '（移动中渐隐）' : ''}`);
+            a.disband();   // 原地渐隐
+            gameLog('expedition', `[编年史] ${a.name} 班师解散${home ? `（出发据点【${home.name}】）` : ''}（原地渐隐）`);
         }
     }
 
@@ -4123,7 +4086,7 @@ export class PlayerQuestSystem {
             this.startClassicChain(last.q, null, ev.battle, city, last.lastPos);
             return;
         }
-        // 换人：辞别离营，旧军团班师（满 15 秒未抵达则移动中渐隐解散），去找下一位随行主将
+        // 换人：辞别离营，旧军团班师（原地 5 秒后渐隐解散），去找下一位随行主将
         const departTo = getClassicBattleById(last?.q.firstBattle?.battleId)?.chronicleDepartTo;
         if (this.deps.hero.isAttached()) this.deps.hero.detach();
         if (host && !host.isDestroyed) this.departChronicleHost(host, departTo);

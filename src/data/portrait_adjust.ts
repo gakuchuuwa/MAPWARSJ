@@ -703,7 +703,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -16
         },
         "/assets/CENTRAL/xin_baiqi.png": {
-            "scale": 1.05,
+            "scale": 1.03,
             "offsetX": 4,
             "offsetY": 13
         },
@@ -8932,11 +8932,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -13,
             "offsetY": 11
         },
-        "/assets/CENTRAL/qin_hengyi.png": {
-            "scale": 1.03,
-            "offsetX": 0,
-            "offsetY": -21
-        },
         "/assets/XIANBEI/yuan_d_daulashah.png": {
             "scale": 1.18,
             "offsetX": 0,
@@ -11323,7 +11318,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 7
         },
         "/assets/WEI/zhao_zhaokuo.png": {
-            "scale": 1.14,
+            "scale": 1.16,
             "offsetX": 9,
             "offsetY": -22
         },
@@ -12237,18 +12232,13 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 6,
             "offsetY": -15
         },
-        "/assets/CENTRAL/qin_mengao.png": {
-            "scale": 1.05,
-            "offsetX": 7,
-            "offsetY": -6
-        },
         "/assets/CENTRAL/zhou_dongzhoujun.png": {
             "scale": 1.01,
             "offsetX": 9,
             "offsetY": -41
         },
         "/assets/WEI/zhao_taiyuan_shoujiang.png": {
-            "scale": 0.96,
+            "scale": 0.94,
             "offsetX": 19,
             "offsetY": -21
         },
@@ -12321,11 +12311,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.15,
             "offsetX": 9,
             "offsetY": -16
-        },
-        "/assets/CENTRAL/qin_jiu.png": {
-            "scale": 1.05,
-            "offsetX": 0,
-            "offsetY": 5
         },
         "/assets/MONGOL/xiongnu_early_chanyu.png": {
             "scale": 0.95,
@@ -12541,6 +12526,41 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -8
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_91.png": {
+            "scale": 1.05,
+            "offsetX": 0,
+            "offsetY": 5
+        },
+        "/assets/CENTRAL/qin_jiu.png": {
+            "scale": 1.11,
+            "offsetX": 4,
+            "offsetY": 12
+        },
+        "/assets/CENTRAL/qin_lvbuwei.png": {
+            "scale": 1.21,
+            "offsetX": 0,
+            "offsetY": 3
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_93.png": {
+            "scale": 1.05,
+            "offsetX": 7,
+            "offsetY": -6
+        },
+        "/assets/CENTRAL/qin_mengao.png": {
+            "scale": 1.03,
+            "offsetX": 10,
+            "offsetY": 18
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_94.png": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": -21
+        },
+        "/assets/CENTRAL/qin_hengyi.png": {
+            "scale": 1.31,
+            "offsetX": 29,
+            "offsetY": 36
         }
     },
     "folderGuides": {
