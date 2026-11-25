@@ -13,16 +13,16 @@ import { clampCityTroopsForCity } from '../config/CityConfig';
 import type { CityType } from '../types/core';
 import type { CityManager } from '../world/CityManager';
 
-type DowngradableCityType = Exclude<CityType, 'stockade'>;
+type DowngradableCityType = Exclude<CityType, 'stockade' | 'pass'>;
 
 /** 全库据点原始城级表（cityId → cities_v2 的峰值城级） */
 const BASE_CITY_TYPE = new Map<string, CityType>(CITIES_V2.map((c) => [c.id, c.type]));
 
-/** 原始等级为大城、中城、小城或险要（关隘）的据点表（cityId → 原始城级） */
+/** 原始等级为大城、中城或小城的据点表（cityId → 原始城级；险要只分建城前不显示/建城后显示，不降级） */
 const BASE_DOWNGRADABLE_TYPE = new Map<string, DowngradableCityType>(
     CITIES_V2
         .filter((c): c is typeof c & { type: DowngradableCityType } =>
-            c.type === 'big_city' || c.type === 'medium_city' || c.type === 'small_city' || c.type === 'pass',
+            c.type === 'big_city' || c.type === 'medium_city' || c.type === 'small_city',
         )
         .map((c) => [c.id, c.type]),
 );
@@ -38,8 +38,9 @@ export function getBaseBigOrMediumCityType(cityId: string): DowngradableCityType
 /**
  * 计算某座据点在指定模式与年份下的有效城级：
  * 1. 乱斗模式或无年份：保持原城级；
- * 2. 剧本 / 历史模式：若 `CITY_TYPE_BY_ERA` 有当年城级，优先采用；
- * 3. 否则大城、中城、小城、险要若未到建城年则为 `stockade`（城寨），到年恢复原城级。
+ * 2. 城寨（stockade）与险要（pass）：不降级（险要只分建城前不显示 / 建城后显示，2026-11-25 主人定）；
+ * 3. 剧本 / 历史模式：若 `CITY_TYPE_BY_ERA` 有当年城级，优先采用；
+ * 4. 否则大城、中城、小城若未到建城年则为 `stockade`（城寨），到年恢复原城级。
  */
 export function resolveEffectiveCityType(
     cityId: string,
@@ -48,9 +49,9 @@ export function resolveEffectiveCityType(
     year: number | null,
 ): CityType {
     if (mode === 'melee' || year === null) return baseType;
+    if (baseType === 'stockade' || baseType === 'pass') return baseType;
     const eraType = cityTypeInYear(cityId, year);
     if (eraType !== null) return eraType;
-    if (baseType === 'stockade') return baseType;
     const founded = CITY_FOUNDED_YEAR[cityId];
     if (founded !== undefined && year < founded) {
         return 'stockade';
