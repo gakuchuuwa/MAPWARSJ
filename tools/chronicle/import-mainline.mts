@@ -452,16 +452,19 @@ for (const s of orderedScript) {
             ...(seaApproach ? { seaApproach: { ...seaApproach, landing: true } } : {}),
         };
     }
-    // 🔴 [2026-11-26 挂屏单一口径] 战略播报逐屏挂点（全库字段 `战略锚点`）
-    //    见 docs/02-design/systems/战略播报据点挂屏-单一口径-2026-11-26.md
-    //    新写只许：`开拔` ＋ 真实途经据点名（第2屏起须距出发>700km 且距战场>500km）；禁止 `战场`、禁止 `等距`
-    //    未填＝单屏，按时间连念；含「战场」的旧脏数据整段视作不挂点
+    // 🔴 [2026-11-26 定案] 战略播报挂屏 · docs/02-design/systems/战略播报据点挂屏-单一口径-2026-11-26.md
+    //    只许：开拔 ＋ 真实途经据点名；禁止战场、禁止等距；相邻>700km 且距战场>500km；建城年≤事件年；未填＝单屏
     const anchorRaw = typeof e['战略锚点'] === 'string' ? e['战略锚点'].trim() : '';
     if (anchorRaw) {
         const tokens = anchorRaw.split(/[;；]/).map((t) => t.trim()).filter(Boolean);
-        // 🔴 含「战场」＝旧口径脏数据，一律不挂点（不生成 strategicAnchors）
-        if (tokens.includes('战场')) {
-            fieldAnchorIgnored.push(`${s.eventId} ${ev.title}（原锚点：${anchorRaw}）`);
+        const banned = tokens.filter((t) => t === '战场' || t === '等距');
+        if (banned.length) {
+            // 战场／等距＝旧口径脏数据：不生成 strategicAnchors
+            // 🔴 第一幕（年≤前195）已按 2026-11-26 定案清完 → 硬报错；后幕未清完仅登记，避免堵导入
+            const msg = `${s.eventId} ${ev.title} 战略锚点含禁词「${[...new Set(banned)].join('、')}」（原：${anchorRaw}）`;
+            fieldAnchorIgnored.push(msg);
+            const act1Cleared = year <= -195;
+            if (gateAll || (act1Cleared && BROADCAST_GATE_EVENTS.has(s.eventId))) errors.push(msg);
         } else {
         const resolved: ChronicleStrategicAnchor[] = [];
         for (const t of tokens) {
@@ -469,12 +472,10 @@ for (const s of orderedScript) {
                 const c = ev.battle?.chronicleFrom ? cityById.get(ev.battle.chronicleFrom) : undefined;
                 if (!c) { errors.push(`${s.eventId} 战略锚点「开拔」查不到出发据点`); continue; }
                 resolved.push({ kind: 'depart', name: c.name, lat: c.lat, lng: c.lng });
-            } else if (t === '等距') {
-                resolved.push({ kind: 'even' });
             } else {
                 const c = cityByName.get(t);
                 if (!c) { errors.push(`${s.eventId} 战略锚点据点「${t}」不在库`); continue; }
-                // 🔴 [2026-11-24 CC定稿] 挂点城建城年不得晚于本场年份（已定稿场次硬阻断，旧章汇总告警）
+                // 建城年闸：挂点城不得晚于事件年（已锁章次硬阻断）
                 const foundedYear = CITY_FOUNDED_YEAR[c.id];
                 if (typeof foundedYear === 'number' && foundedYear > year) {
                     const msg = `${s.eventId} 战略锚点「${t}」(${c.id}) 建城年 ${foundedYear} 晚于事件年 ${year}`;
