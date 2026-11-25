@@ -435,7 +435,7 @@ export class PlayerQuestSystem {
                 // 切换到环球/航行：若当前已随军入伍或有在途追赶任务，先自动离队并清除离队 9 秒停顿，立即启程环游
                 if (mode === 'globe') {
                     this.abortScriptJourney();
-                    if (deps.hero.isAttached() || this.quest || this.awaitingPlayerLegionId) this.leaveHost();
+                    if (deps.hero.isAttached() || this.quest || this.awaitingPlayerLegionId) this.leaveHost({ forceAbort: true });
                     deps.hero.clearHold();
                     this.deps.ensureUnpaused();
                     deps.hero.kickTourNow();
@@ -448,7 +448,7 @@ export class PlayerQuestSystem {
                 }
             }
             if (toMelee && (deps.hero.isAttached() || this.quest || this.awaitingPlayerLegionId)) {
-                this.leaveHost();
+                this.leaveHost({ forceAbort: true });
             }
             if (turnedOffAuto || toMelee) this.abortScriptJourney();
             // 🔴 切玩法 = 「告辞过谁」这一轮作废（新玩法下重新按规矩找下一位）；编年史同步启停
@@ -2826,7 +2826,7 @@ export class PlayerQuestSystem {
             // 🔴 [2026-11-20 主人定] 同路跟进；双方都到战场 或 贴军团 → 入伍；未到则续发同路行程
             const hero = this.deps.hero;
             if (!hero.isAttached()) {
-                if (this.canJoinAwaitingChronicleLegion(host, fbState)) {
+                if (!hero.isHeld?.() && this.canJoinAwaitingChronicleLegion(host, fbState)) {
                     this.onMeetArmy(host);
                 }
                 if (!hero.isAttached()) {
@@ -3970,7 +3970,7 @@ export class PlayerQuestSystem {
         const q = this.quest;
         if (!q || q.kind !== 'first_battle' || !this.awaitingPlayerLegionId || !q.firstBattle) return false;
         const hero = this.deps.hero;
-        if (hero.isAttached()) return false;
+        if (hero.isAttached() || hero.isHeld?.()) return false;
         const host = this.deps.legionManager.getLegionById(this.awaitingPlayerLegionId);
         if (!host || host.isDestroyed || host.id !== q.legionId) return false;
         if (!this.canJoinAwaitingChronicleLegion(host, q.firstBattle)) return false;
@@ -4967,7 +4967,7 @@ export class PlayerQuestSystem {
             const hero = this.deps.hero;
             // 🔴 [2026-11-20 主人定] 追上一站：贴军入伍；站变更或停下则改道／续发（不追活坐标）
             if (this.awaitingPlayerLegionId === q.legionId && !hero.isAttached() && q.firstBattle) {
-                if (!this.tryJoinAwaitingChronicleLegion() && !hero.isHeld?.()) {
+                if (!this.tryJoinAwaitingChronicleLegion() && !hero.isHeld?.() && hero.playMode === 'auto') {
                     this.sendPlayerAlongChronicleRoute(q.firstBattle);
                 }
             }
@@ -5867,7 +5867,7 @@ export class PlayerQuestSystem {
             return year;
         }
         if (!seekChronicleToYear(year)) return year;
-        this.leaveHost();
+        this.leaveHost({ forceAbort: true });
         this.pendingFrontGeneralId = null;
         this.clearJourneyBriefing();
         this.classicBriefing.reset();
@@ -5892,10 +5892,33 @@ export class PlayerQuestSystem {
         return this.deps.getYear?.() ?? year;
     }
 
-    public leaveHost(): void {
+    public leaveHost(opts?: { forceAbort?: boolean }): void {
         const hero = this.deps.hero;
         if (!hero.isAttached() && !this.quest && !this.awaitingPlayerLegionId) return;
         const q = this.quest;
+        // 编年史／经典战／武将史实战役行军中玩家主动离队：只解绑玩家，军团继续按剧本路线进发，绝不交回普通 AI 返城
+        if (!opts?.forceAbort && (q?.kind === 'first_battle' || q?.kind === 'general_event')) {
+            const host = this.deps.legionManager.getLegionById(q.legionId);
+            if (host && !host.isDestroyed) {
+                const isChronicle = q.kind === 'first_battle' && isChronicleBattleId(q.firstBattle?.battleId);
+                this.awaitingPlayerLegionId = isChronicle ? host.id : null;
+                this.awaitingArriveNotified = false;
+                this.awaitingBattlefieldNotified = false;
+                this.chronicleHeadingBattlefield = false;
+                this.chronicleFollowMode = null;
+                this.chronicleFollowStopKey = null;
+                if (hero.isAttached()) {
+                    hero.detach();
+                } else {
+                    hero.cancelChase();
+                    hero.cancelTravel();
+                }
+                const targetName = q.targetCityName || q.event?.title || '目标';
+                this.deps.notify(`离队（军团继续按剧本路线进发【${targetName}】）`);
+                this.emitChange();
+                return;
+            }
+        }
         this.awaitingPlayerLegionId = null;
         this.awaitingArriveNotified = false;
         this.awaitingBattlefieldNotified = false;
@@ -6259,7 +6282,7 @@ export class PlayerQuestSystem {
         }
         // 若此前已在某势力随军（或有在途追赶任务）且当前未在交战，高价竞拍改投时先脱离原军团再奔赴新目标
         if (hero.isAttached() || this.quest || this.awaitingPlayerLegionId) {
-            this.leaveHost();
+            this.leaveHost({ forceAbort: true });
         }
         const finalCandidate: LiveJoinCandidate = {
             ...chosen,
@@ -6343,7 +6366,7 @@ export class PlayerQuestSystem {
                 - PlayerQuestSystem.distKm(me, { lat: b.city.latitude, lng: b.city.longitude }));
         }
         const pick = ready[0];
-        if (hero.isAttached() || this.quest || this.awaitingPlayerLegionId) this.leaveHost();
+        if (hero.isAttached() || this.quest || this.awaitingPlayerLegionId) this.leaveHost({ forceAbort: true });
         // 观众竞价选的目标还没入伍就被主人改投：当场退回那位观众的积分（不然入伍成功会被算成他竞价成功）
         if (this.preferredLiveGeneralId) {
             const overriddenId = this.preferredLiveGeneralId;

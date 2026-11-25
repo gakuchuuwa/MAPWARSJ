@@ -653,10 +653,10 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'yuenan_luunhanchu', factionId: 'houli', cityId: 'city_shenglong', generalName: '刘仁澍', portrait: '/assets/VIETNAMESE/yuenan_luunhanchu.png', eliteName: '越南弓手', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 later_le 块
         { generalId: 'gen_dinhle', factionId: 'houli', cityId: 'city_yian', generalName: '丁礼', portrait: '/assets/VIETNAMESE/gen_dinhle.png', eliteName: '瞿越护卫', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 later_le 块
     ],
-    jiangqi: [   // 🔴 [2026-11-13] 姜齐
-        { generalId: 'bfe2_bao_shuya', factionId: 'jiangqi', cityId: 'city_linzi', generalName: '鲍叔牙', portrait: '/assets/CENTRAL/bfe2_bao_shuya.png', eliteName: '齐国甲士', eliteTier: 4 },
+    jiangqi: [   // 🔴 [2026-11-13] 姜齐｜🔴 [2026-11-26] 先秦武将一律手写先秦军团（防时代×文化格落到古典华夏）
+        { generalId: 'bfe2_bao_shuya', factionId: 'jiangqi', cityId: 'city_linzi', generalName: '鲍叔牙', portrait: '/assets/CENTRAL/bfe2_bao_shuya.png', legionName: '先秦军团', eliteName: '齐国甲士', eliteTier: 4 },
         { generalId: 'qi_simarangju', factionId: 'jiangqi', cityId: 'city_linzi', generalName: '司马穰苴', portrait: '/assets/CENTRAL/qi_simarangju.png' , legionName: '先秦军团', eliteName: '齐申明军甲士', eliteTier: 2 },
-        { generalId: 'bfe2_qi_qinggong', factionId: 'jiangqi', cityId: 'city_linzi', generalName: '齐顷公', portrait: '/assets/CENTRAL/bfe2_qi_qinggong.png', eliteName: '齐国甲士', eliteTier: 4 },
+        { generalId: 'bfe2_qi_qinggong', factionId: 'jiangqi', cityId: 'city_linzi', generalName: '齐顷公', portrait: '/assets/CENTRAL/bfe2_qi_qinggong.png', legionName: '先秦军团', eliteName: '齐国甲士', eliteTier: 4 },
     ],
     daiguo: [   // 🔴 [2026-11-13] 代国
         { generalId: 'yunzhong_tuobaliwei', factionId: 'daiguo', cityId: 'city_shengle', generalName: '拓跋力微', portrait: '/assets/XIANBEI/yunzhong_tuobaliwei.png', eliteName: '拓跋魏骑手', eliteTier: 4 },
@@ -2444,7 +2444,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     wuzhou_d: [
         { generalId: 'bfe3_76', cityId: 'city_luoyang', generalName: '曹爽', portrait: '/assets/WEI/bfe3_76.png', factionId: 'caowei', eliteName: '武卫营', eliteTier: 4  },   // 按史：曹爽弟曹训为武卫将军，尽据禁兵（《三国志·卷九·曹爽传》）
         { generalId: 'wuzhou_d_wuzetian', factionId: 'wuzhou_d', cityId: 'city_luoyang', generalName: '武则天', portrait: '/assets/CENTRAL/wuzhou_d_wuzetian.png', eliteName: '神都千骑羽林', eliteTier: 3 },
-        { generalId: 'bfe_prince_chao', cityId: 'city_luoyang', generalName: '王子朝', portrait: '/assets/CENTRAL/bfe_prince_chao.png', factionId: 'zhou', eliteName: '姬周骑兵', eliteTier: 4 },
+        { generalId: 'bfe_prince_chao', cityId: 'city_luoyang', generalName: '王子朝', portrait: '/assets/CENTRAL/bfe_prince_chao.png', factionId: 'zhou', legionName: '先秦军团', eliteName: '姬周骑兵', eliteTier: 4 },   // 🔴 [2026-11-26] 姬周先秦
         // 🔴 [2026-10-20 主人令「遇到问题先看符合历史，下结论再动手」] 经典战回补安置按史实复核：元英＝北魏中山王，507 钟离之战时北魏已于 494 年迁都洛阳，大同（平城）已非都城 → 放洛阳（wuzhou_d，风格 CENTRAL）；仍挂本政权 tuoba
         { generalId: 'tuoba_yuanying', cityId: 'city_zhongshan', factionId: 'tuoba', generalName: '元英', portrait: '/assets/WEI/tuoba_yuanying.png', eliteName: '拓跋魏骑兵', eliteTier: 4 },
         { generalId: 'gen_shi_chaoyi', factionId: 'da_yan', cityId: 'city_luoyang', generalName: '史朝义', portrait: '/assets/WEI/gen_shi_chaoyi.png' , eliteName: '同罗骑', eliteTier: 4},
@@ -4476,21 +4476,21 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     chimei: { generalId: 'chimei_fanchong', cityId: 'city_ju', generalName: '樊崇', portrait: '/assets/CENTRAL/chimei_fanchong.png', eliteName: '赤眉骑兵', eliteTier: 4 },
 
-    qi: [
-        { generalId: 'qi_tianji', factionId: 'qi', cityId: 'city_linzi', generalName: '田忌', portrait: '/assets/CENTRAL/qi_tianji.png', eliteName: '齐技击', eliteTier: 2 },   // 🔴 [2026-10-25 按史] 经典战敌将；齐主将，前341 马陵之战；据点临淄（CENTRAL）；库已有孙膑为军师，敌将取主帅田忌（敌方主帅口径更硬）；用势力精锐齐之技击
+    qi: [   // 🔴 [2026-11-26] 田齐先秦武将一律手写先秦军团（势力指针本已是先秦；张步/公孙五楼/太史慈非先秦，不写）
+        { generalId: 'qi_tianji', factionId: 'qi', cityId: 'city_linzi', generalName: '田忌', portrait: '/assets/CENTRAL/qi_tianji.png', legionName: '先秦军团', eliteName: '齐技击', eliteTier: 2 },   // 🔴 [2026-10-25 按史] 经典战敌将；齐主将，前341 马陵之战；据点临淄（CENTRAL）；库已有孙膑为军师，敌将取主帅田忌（敌方主帅口径更硬）；用势力精锐齐之技击
         { generalId: 'bfe3_58', factionId: 'qi_zhangbu', cityId: 'city_linzi', generalName: '张步', portrait: '/assets/CENTRAL/bfe3_58.png', eliteName: '齐地部曲', eliteTier: 4 },
 
-        { generalId: 'jiaodong_tiandan', factionId: 'qi', cityId: 'city_jimo', generalName: '田单', portrait: '/assets/CENTRAL/jiaodong_tiandan.png', eliteName: '火牛锐阵', eliteTier: 2 },
+        { generalId: 'jiaodong_tiandan', factionId: 'qi', cityId: 'city_jimo', generalName: '田单', portrait: '/assets/CENTRAL/jiaodong_tiandan.png', legionName: '先秦军团', eliteName: '火牛锐阵', eliteTier: 2 },
 
-        { generalId: 'dongxian_sunbin', factionId: 'qi', cityId: 'city_linzi', generalName: '孙膑', portrait: '/assets/CENTRAL/dongxian_sunbin.png', eliteName: '齐技击', eliteTier: 2 },
+        { generalId: 'dongxian_sunbin', factionId: 'qi', cityId: 'city_linzi', generalName: '孙膑', portrait: '/assets/CENTRAL/dongxian_sunbin.png', legionName: '先秦军团', eliteName: '齐技击', eliteTier: 2 },
 
         { generalId: 'mushi_muchong', factionId: 'murong', cityId: 'city_linzi', generalName: '公孙五楼', portrait: '/assets/XIANBEI/mushi_muchong.png', eliteName: '慕容燕骑兵', eliteTier: 4 },
 
         { generalId: 'tongma_taishici', factionId: 'sunwu_d', cityId: 'city_hongzhou', generalName: '太史慈', portrait: '/assets/JIANGNAN/tongma_taishici.png', eliteName: '东莱神亭骁骑', eliteTier: 3 },
 
-        { generalId: 'bfe_chuzi', factionId: 'qi', cityId: 'city_linzi', generalName: '触子', portrait: '/assets/CENTRAL/bfe_chuzi.png', eliteName: '齐国甲士', eliteTier: 4 },
-        { generalId: 'qi_luzhonglian', factionId: 'qi', cityId: 'city_liaocheng', generalName: '鲁仲连', portrait: '/assets/CENTRAL/qi_luzhonglian.png', eliteName: '聊城守军', eliteTier: 4 },   // 燕将据聊城不下，他作书射入城中劝降，聊城复归于齐（居聊城）
-        { generalId: 'qi_wangjian', factionId: 'qi', cityId: 'city_linzi', generalName: '齐王建', portrait: '/assets/CENTRAL/qi_wangjian.png', eliteName: '齐国甲士', eliteTier: 4 },   // [2026-11-18 编年史补将] 齐国末代国君，前221年降秦
+        { generalId: 'bfe_chuzi', factionId: 'qi', cityId: 'city_linzi', generalName: '触子', portrait: '/assets/CENTRAL/bfe_chuzi.png', legionName: '先秦军团', eliteName: '齐国甲士', eliteTier: 4 },
+        { generalId: 'qi_luzhonglian', factionId: 'qi', cityId: 'city_liaocheng', generalName: '鲁仲连', portrait: '/assets/CENTRAL/qi_luzhonglian.png', legionName: '先秦军团', eliteName: '聊城守军', eliteTier: 4 },   // 燕将据聊城不下，他作书射入城中劝降，聊城复归于齐（居聊城）
+        { generalId: 'qi_wangjian', factionId: 'qi', cityId: 'city_linzi', generalName: '齐王建', portrait: '/assets/CENTRAL/qi_wangjian.png', legionName: '先秦军团', eliteName: '齐国甲士', eliteTier: 4 },   // [2026-11-18 编年史补将] 齐国末代国君，前221年降秦
     ],
 
     baibo: [
@@ -4519,8 +4519,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'zhou_jifa', cityId: 'city_qishan', generalName: '姬发', portrait: '/assets/CENTRAL/zhou_jifa.png' , legionName: '先秦军团', eliteName: '虎贲三千', eliteTier: 1 },
 
-        { generalId: 'zhou_xizhouwengong', factionId: 'zhou', cityId: 'city_luoyang', generalName: '西周文公', portrait: '/assets/CENTRAL/zhou_xizhouwengong.png', eliteName: '姬周骑兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 前256年西周国末代国君
-        { generalId: 'zhou_dongzhoujun', factionId: 'zhou', cityId: 'city_hulaoguan', generalName: '东周君', portrait: '/assets/CENTRAL/zhou_dongzhoujun.png', eliteName: '姬周骑兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 前249年东周国末代国君
+        { generalId: 'zhou_xizhouwengong', factionId: 'zhou', cityId: 'city_luoyang', generalName: '西周文公', portrait: '/assets/CENTRAL/zhou_xizhouwengong.png', legionName: '先秦军团', eliteName: '姬周骑兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 前256年西周国末代国君｜🔴 [2026-11-26] 先秦
+        { generalId: 'zhou_dongzhoujun', factionId: 'zhou', cityId: 'city_hulaoguan', generalName: '东周君', portrait: '/assets/CENTRAL/zhou_dongzhoujun.png', legionName: '先秦军团', eliteName: '姬周骑兵', eliteTier: 4 },   // [2026-11-18 编年史补将] 前249年东周国末代国君｜🔴 [2026-11-26] 先秦
     ],
 
     yun: { generalId: 'yun_wuli', cityId: 'city_lushi', generalName: '吾离', portrait: '/assets/HEXI/yun_wuli.png' , legionName: '先秦军团', eliteName: '允戎骑兵', eliteTier: 4 },

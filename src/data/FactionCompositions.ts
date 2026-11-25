@@ -178,9 +178,9 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     legionType: "region",
 },   // 米蒂利尼｜无名将
 "jiangqi": {
-    legionName: "古典时代华夏军团",
-    legionType: "region",
-},   // 姜齐
+    legionName: "先秦军团",
+    legionType: "sub",
+},   // 姜齐｜🔴 [2026-11-26] 与田齐同指三级先秦军团（原错指古典时代华夏军团）
 "luoma_gongheguo": {
     legionName: "古典时代罗马军团",
     legionType: "region",

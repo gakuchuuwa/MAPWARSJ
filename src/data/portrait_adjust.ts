@@ -12213,7 +12213,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 1
         },
         "/assets/WEI/wei_mangmao.png": {
-            "scale": 1.18,
+            "scale": 1.12,
             "offsetX": 10,
             "offsetY": -22
         },
