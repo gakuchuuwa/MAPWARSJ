@@ -2868,6 +2868,7 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'khokhar_jasrat': 'castle',
     'suiones_king': 'antiquity',
     'chuguo_qingxiangwang': 'antiquity',
+    'chuguo_fuchu': 'antiquity',
     'chuguo_longju': 'antiquity',
     'zhao_huzhe': 'antiquity',
     'zhao_zhaocong': 'antiquity',

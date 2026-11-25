@@ -2516,6 +2516,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'khokhar_jasrat': 15,
     'suiones_king': 1,
     'chuguo_qingxiangwang': -3,
+    'chuguo_fuchu': -3,
     'chuguo_longju': -3,
     'zhao_huzhe': -3,
     'zhao_zhaocong': -3,

@@ -2209,7 +2209,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'qin_mengao', factionId: 'qin', cityId: 'city_changan', generalName: '蒙骜', portrait: '/assets/CENTRAL/qin_mengao.png', eliteName: '秦关中甲士', eliteTier: 3 },
         // 🔴 [2026-11-13 编年史第二段补将]
         { generalId: 'qin_jiu', factionId: 'qin', cityId: 'city_changan', generalName: '摎', portrait: '/assets/CENTRAL/qin_jiu.png', eliteName: '秦军甲士', eliteTier: 3 },   // 秦昭王五十一年（前256）将军摎攻西周，西周君献邑三十六（《史记·秦本纪》《周本纪》）
-        { generalId: 'qin_teng', factionId: 'qin', cityId: 'city_nanyang', generalName: '腾', portrait: '/assets/CENTRAL/qin_teng.png', eliteName: '秦军甲士', eliteTier: 3 },   // 始皇十六年为南阳假守，十七年以内史攻韩，得韩王安（《史记·秦始皇本纪》）
+        { generalId: 'qin_teng', factionId: 'qin', cityId: 'city_huojia', generalName: '腾', portrait: '/assets/CENTRAL/qin_teng.png', eliteName: '秦军甲士', eliteTier: 3 },   // 始皇十六年受韩南阳（河内获嘉一带，非宛城），十七年以内史自河北南下攻韩，得韩王安（《史记·秦始皇本纪》《括地志》）
         { generalId: 'qin_wangben', factionId: 'qin', cityId: 'city_changan', generalName: '王贲', portrait: '/assets/CENTRAL/qin_wangben.png', eliteName: '秦锐士', eliteTier: 1 },   // 王翦之子；始皇二十二年攻魏，引河沟灌大梁（《史记·秦始皇本纪》）
         { generalId: 'qin_huigong', factionId: 'qin', cityId: 'city_changan', generalName: '秦惠公', portrait: '/assets/CENTRAL/qin_huigong.png', eliteName: '秦关中甲士', eliteTier: 3 },
         { generalId: 'qin_hengyi', factionId: 'qin', cityId: 'city_changan', generalName: '桓齮', portrait: '/assets/CENTRAL/qin_hengyi.png', eliteName: '咸阳锐甲铁骑', eliteTier: 2 },   // 🔴 [2026-10-25 按史] 经典战敌将；秦将，前233 肥下败走桓齮；据点长安（CENTRAL，秦本部同文化）；用势力精锐铁鹰锐士
@@ -6296,6 +6296,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'dongjin_simachi', factionId: 'dongjin', cityId: 'city_luoyang', generalName: '司马炽', portrait: '/assets/JIANGNAN/dongjin_simachi.png', eliteName: '洛阳宿卫', eliteTier: 4 },   // 🔴 [2026-11-11 按史补将] 晋怀帝，311 永嘉之乱洛阳城破为刘聪、刘曜所俘，313 遇害平阳（《晋书·孝怀帝纪》）；经典战当场敌将，普将，立绘留空
 
         { generalId: 'bfe3_13', factionId: 'chuguo', cityId: 'city_shouxian', generalName: '项燕', portrait: '/assets/HUGUANG/bfe3_13.png' , eliteName: '楚甲锐士', eliteTier: 1},
+        { generalId: 'chuguo_fuchu', factionId: 'chuguo', cityId: 'city_shouxian', generalName: '楚王负刍', portrait: '/assets/HUGUANG/chuguo_fuchu.png', eliteName: '楚国亲卫', eliteTier: 4 },   // [2026-11-26 编年史补将] 楚末代国君，前223年寿春破被俘（《史记·楚世家》《六国年表》）
         { generalId: 'yuan_d_manzihaiya', factionId: 'yuan_d', cityId: 'city_shangdu', generalName: '蛮子海牙', portrait: '/assets/XIANBEI/yuan_d_manzihaiya.png', eliteName: '上都虎贲骑手', eliteTier: 4 },
 
         { generalId: 'bailong_suomai', factionId: 'dongjin', cityId: 'city_sanlongsha', generalName: '索劢', portrait: '/assets/JIANGNAN/bailong_suomai.png', eliteName: '白龙步兵', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 bailong 块

@@ -7236,7 +7236,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "qin_teng",
         "strategic": [
-            "肥地一战赵军重创秦军、续命三年，秦国遂改采先弱后强方略。紧邻关中的韩国国小力微，早已在连年蚕食中失去还手之力。公元前二三〇年秋，秦将内史腾自南阳北上，直扑韩国国都新郑。韩王安仓促闭城自守，韩国社稷已悬于新郑一城。"
+            "肥地一战赵军重创秦军、续命三年，秦国遂改采先弱后强方略。紧邻关中的韩国国小力微，早已在连年蚕食中失去还手之力。公元前二三〇年秋，内史腾自河内南阳获嘉一带南下渡河，直扑韩都新郑。韩王安仓促闭城自守，韩国社稷已悬于新郑一城。"
         ],
         "tactical": [
             "新郑四周平阔无险可守，韩国精兵良将早已在历年对秦消耗中殆尽。内史腾率秦军多路合围，迅速切断新郑与魏楚两国的全部联络。城外秦军战车与步卒如铁壁合拢，城内军民早已无心死战。攻城器械尚未全面架起，韩国数百年社稷已站在崩塌边缘。"
@@ -7267,22 +7267,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "han",
                 "after": "qin"
             },
-            "routeVia": [
-                {
-                    "name": "许昌",
-                    "lat": 34.02,
-                    "lng": 113.85,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_nanyang",
+            "chronicleFrom": "city_huojia",
             "targetLat": 34.4,
             "targetLng": 113.74,
             "myTroops": 30000,
@@ -7301,9 +7290,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "title": "东阳之战",
         "kind": "battle",
         "place": {
-            "name": "赵都邯郸与东阳",
-            "lat": 36.61,
-            "lng": 114.49
+            "name": "邢台一带东阳",
+            "lat": 37.07,
+            "lng": 114.5
         },
         "leadGeneralId": "ruo_wangjian",
         "strategic": [
@@ -7332,17 +7321,27 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "battleCategory": "野战",
             "role": "attacker",
-            "targetName": "赵都邯郸与东阳",
+            "targetName": "邢台一带东阳",
             "chronicleCity": {
-                "cityId": "city_handan",
+                "cityId": "city_xingtai",
                 "before": "zhao",
                 "after": "qin"
             },
+            "chronicleCitiesAfter": [
+                {
+                    "cityId": "city_handan",
+                    "after": "qin"
+                }
+            ],
             "routeVia": [
                 {
                     "name": "临汾",
                     "lat": 36.088,
-                    "lng": 111.516724
+                    "lng": 111.516724,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "晋阳",
@@ -7371,18 +7370,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "name": "房子",
                         "lat": 37.65,
                         "lng": 114.43
-                    },
-                    {
-                        "id": "city_xingtai",
-                        "name": "邢台",
-                        "lat": 37.07,
-                        "lng": 114.5
                     }
                 ]
             },
             "chronicleFrom": "city_changan",
-            "targetLat": 36.61,
-            "targetLng": 114.49,
+            "targetLat": 37.07,
+            "targetLng": 114.5,
             "myTroops": 30000,
             "enemyFactionId": "zhao",
             "enemyFactionName": "赵国",
@@ -7833,7 +7826,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "ruo_wangjian",
         "strategic": [
-            "蕲南一战大破楚军主力，楚国精锐折损殆尽，项燕退保淮南。公元前二二三年夏，王翦乘胜追击，率秦军长驱直入淮南腹地。楚王负刍退守国都寿春，然而四方救兵已绝、人心涣散。秦军步骑合围寿春城下，楚国存亡系于此城一战。"
+            "蕲南一战大破楚军主力，将军项燕阵亡，楚国精锐折损殆尽。公元前二二三年夏，王翦乘胜长驱直入淮南腹地。楚王负刍退守国都寿春，然而四方救兵已绝、人心涣散。秦军步骑合围寿春城下，楚国存亡系于此城一战。"
         ],
         "tactical": [
             "寿春背靠淮河、城池宽广，却是楚国多次迁都后最后的孤堡。王翦不给楚人喘息之机，分兵封锁淮河水路与四面城门，彻底孤立寿春。秦军步步逼近城垣，攻城器械与云梯已悉数展开。楚军连战受挫、士气低落，寿春城垣在合围下摇摇欲坠。"
@@ -7885,7 +7878,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 30000,
             "enemyFactionId": "chuguo",
             "enemyFactionName": "楚国",
-            "enemyGeneralId": "bfe3_13",
+            "enemyGeneralId": "chuguo_fuchu",
             "enemyTroops": 30000,
             "introLines": []
         }
@@ -7946,32 +7939,36 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "徒河",
-                    "lat": 41.12,
-                    "lng": 121.14,
+                    "name": "卢龙塞",
+                    "lat": 40.42,
+                    "lng": 118.35,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_ningyuan",
-                                "name": "宁远城",
-                                "lat": 40.618,
-                                "lng": 120.72
-                            }
-                        ]
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "白狼山",
+                    "lat": 41.4,
+                    "lng": 119.64,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "朝阳",
+                    "lat": 41.57,
+                    "lng": 120.45,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
                     }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_anshicheng",
-                        "name": "安市城",
-                        "lat": 40.8,
-                        "lng": 122.75
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_beijing",
             "targetLat": 41.27,

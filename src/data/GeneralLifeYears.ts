@@ -1688,7 +1688,8 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     aitiliusi: { birth: 391, death: 454, kaoju: '异说' },  // 埃提乌斯（沙隆战役西罗马名将弗拉维乌斯·埃提乌斯）
     gen_aristobulus_ii: { birth: -100, death: -49, kaoju: '推定' },  // 阿里斯托布鲁斯二世（哈斯蒙尼王，约前100–前49）
     bfe3_1: { birth: -630, death: -586, kaoju: '推定' },  // 西底家
-    bfe3_13: { birth: -300, death: -223, kaoju: '推定' },  // 项燕（前225–223抗秦，推定生前300）
+    bfe3_13: { birth: -300, death: -224, kaoju: '推定' },  // 项燕（前225城父、前224蕲南战死；《楚世家》《六国年表》）
+    chuguo_fuchu: { birth: -265, death: -223, kaoju: '推定' },  // 楚王负刍（前223寿春被俘）
     bfe3_28: { birth: -215, death: -154, kaoju: '推定' },  // 刘濞
     bfe3_77: { birth: 200, death: 260, kaoju: '异说' },  // 瓦勒良
     bfe3_79: { birth: 214, death: 275, kaoju: '推定' },  // 奥勒良

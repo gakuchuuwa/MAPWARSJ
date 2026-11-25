@@ -450,6 +450,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'bfe2_ziyu': 'HUGUANG',   // 楚国｜子玉｜据点 江陵
     'bfe3_1': 'ORIE',   // 以色列｜西底家｜据点 耶路撒冷
     'bfe3_13': 'HUGUANG',   // 楚国｜项燕｜据点 寿春
+    'chuguo_fuchu': 'HUGUANG',   // 楚国｜楚王负刍｜据点 寿春
     'bfe3_14': 'CENTRAL',   // 秦国｜屠睢｜据点 长安
     'bfe3_16': 'HUGUANG',   // 西瓯｜桀骏｜据点 布山
     'bfe3_17': 'CENTRAL',   // 秦国｜王离｜据点 肤施

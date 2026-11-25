@@ -1795,6 +1795,7 @@ export class Army implements IBattleUnit {
             : { ...this.savedPathQueue.shift()! };
         this.pathQueue = this.savedPathQueue.map((p) => ({ ...p }));
         this.hasArrived = false;
+        if (!this.isExternalCombat) this.renderer?.stopAttack();
 
         this.savedDestination = null;
         this.savedPathQueue = [];
@@ -1834,6 +1835,8 @@ export class Army implements IBattleUnit {
         this.destination = newPath.shift()!;
         this.pathQueue = newPath;
         this.hasArrived = false;
+        // 上路即收起「只摆姿态」的攻击形态（setVisualCombatPose 残留会让军团边走边摆攻击兵模）
+        if (!this.isExternalCombat) this.renderer?.stopAttack();
 
         // 三种视野技统一于开始行军时起效并 pulse
         if (generalHasStrategicEffect(this, 'hide_during_peacetime')) {

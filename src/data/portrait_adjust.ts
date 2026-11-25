@@ -12327,18 +12327,13 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 13,
             "offsetY": -23
         },
-        "/assets/CENTRAL/qin_teng.png": {
-            "scale": 1.29,
-            "offsetX": 3,
-            "offsetY": 3
-        },
         "/assets/CENTRAL/han_wangan.png": {
             "scale": 1.15,
             "offsetX": 24,
             "offsetY": -6
         },
         "/assets/WEI/zhao_zhaocong.png": {
-            "scale": 1.26,
+            "scale": 1.22,
             "offsetX": 13,
             "offsetY": -31
         },
@@ -12347,20 +12342,10 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 16,
             "offsetY": -23
         },
-        "/assets/CENTRAL/qin_wangben.png": {
-            "scale": 1.31,
-            "offsetX": 17,
-            "offsetY": 0
-        },
         "/assets/WEI/wei_wangjia.png": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -11
-        },
-        "/assets/CENTRAL/gen_li_xin.png": {
-            "scale": 1.11,
-            "offsetX": 18,
-            "offsetY": 2
         },
         "/assets/NORTHEAST/__闲置__NORTHEAST_56.png": {
             "scale": 0.94,
@@ -12527,11 +12512,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_91.png": {
-            "scale": 1.05,
-            "offsetX": 0,
-            "offsetY": 5
-        },
         "/assets/CENTRAL/qin_jiu.png": {
             "scale": 1.11,
             "offsetX": 4,
@@ -12557,10 +12537,55 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/CENTRAL/qin_hengyi.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_95.png": {
             "scale": 1.31,
             "offsetX": 29,
             "offsetY": 36
+        },
+        "/assets/CENTRAL/qin_hengyi.png": {
+            "scale": 1.07,
+            "offsetX": 0,
+            "offsetY": 10
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_96.png": {
+            "scale": 1.29,
+            "offsetX": 3,
+            "offsetY": 3
+        },
+        "/assets/CENTRAL/qin_teng.png": {
+            "scale": 1.17,
+            "offsetX": 5,
+            "offsetY": 27
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_97.png": {
+            "scale": 1.31,
+            "offsetX": 17,
+            "offsetY": 0
+        },
+        "/assets/CENTRAL/qin_wangben.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": 10
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_98.png": {
+            "scale": 1.11,
+            "offsetX": 18,
+            "offsetY": 2
+        },
+        "/assets/CENTRAL/gen_li_xin.png": {
+            "scale": 1.05,
+            "offsetX": 0,
+            "offsetY": 5
+        },
+        "/assets/WEI/yan_wangxi.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -30
+        },
+        "/assets/CENTRAL/qi_wangjian.png": {
+            "scale": 0.95,
+            "offsetX": 0,
+            "offsetY": -11
         }
     },
     "folderGuides": {
