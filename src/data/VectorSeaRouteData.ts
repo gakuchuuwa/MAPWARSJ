@@ -1422,8 +1422,12 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                         -3.6954
                     ],
                     [
-                        129,
-                        -4.08333
+                        127.95,
+                        -3.85
+                    ],
+                    [
+                        127.3,
+                        -4.08
                     ],
                     [
                         126.16667,
@@ -4607,8 +4611,8 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                         1.1
                     ],
                     [
-                        44.83333,
-                        1.25
+                        44.12,
+                        0.92
                     ],
                     [
                         42.58333,
@@ -12756,16 +12760,16 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                         38.03
                     ],
                     [
-                        125.91156,
-                        36.89719
-                    ],
-                    [
-                        125.5,
-                        37.4
+                        125.55,
+                        37.66
                     ],
                     [
                         125.25,
-                        37.33333
+                        37.52
+                    ],
+                    [
+                        124.75,
+                        37.52
                     ],
                     [
                         124.33333,
@@ -17624,12 +17628,12 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                         41.36364
                     ],
                     [
-                        139.74422,
-                        41.25918
+                        139.92,
+                        41.34
                     ],
                     [
-                        138.91667,
-                        41.16667
+                        139.84,
+                        41.56
                     ],
                     [
                         140.0994,
@@ -18800,8 +18804,8 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                         -1
                     ],
                     [
-                        44.83333,
-                        1.25
+                        44.12,
+                        0.92
                     ],
                     [
                         44.03,
@@ -19290,8 +19294,8 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                         20.89
                     ],
                     [
-                        -156.84906,
-                        20.98965
+                        -156.72,
+                        20.81
                     ],
                     [
                         -156.57165,
@@ -23244,8 +23248,8 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                         -1
                     ],
                     [
-                        44.83333,
-                        1.25
+                        44.12,
+                        0.92
                     ],
                     [
                         44.03,
@@ -29794,12 +29798,12 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                         29.87
                     ],
                     [
-                        121.92627,
-                        30.25432
+                        121.86,
+                        30.06
                     ],
                     [
-                        121.61333,
-                        30.42956
+                        122.25,
+                        30.22
                     ],
                     [
                         122.87891,
@@ -33618,12 +33622,12 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                         30.34936
                     ],
                     [
-                        121.61333,
-                        30.42956
+                        122.25,
+                        30.22
                     ],
                     [
-                        121.92627,
-                        30.25432
+                        121.86,
+                        30.06
                     ],
                     [
                         121.54,
@@ -35309,8 +35313,12 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                         35.95
                     ],
                     [
-                        -6.6,
-                        36.6
+                        -6.18,
+                        36.15
+                    ],
+                    [
+                        -6.36,
+                        36.42
                     ],
                     [
                         -6.28,

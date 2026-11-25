@@ -66,6 +66,7 @@ land_pairs = {frozenset(x) for x in D['land']}
 old = {}
 for e in D['sea']:
     old[frozenset((e['startConnection'], e['endConnection']))] = e
+cur_geo = {frozenset((e['startConnection'], e['endConnection'])): e for e in D.get('curSea', [])}
 g = core.SeaGraph()
 lo = lambda p: CAP[ports[p]['type']][0]
 hi = lambda p: CAP[ports[p]['type']][1]
@@ -152,8 +153,14 @@ edges = {}   # frozenset -> dict
 
 def coords_for(a, b):
     e = old.get(frozenset((a, b)))
+    cg = cur_geo.get(frozenset((a, b)))
+    if cg:   # 当前文件已有这对港口：沿用其折线（保住手工修复），属性仍取基线 e
+        c = cg['coords'] if cg['startConnection'] == a else list(reversed(cg['coords']))
+        c = core.straighten(c)
+        return c, core.path_km(c), core.route_land_km(c), e
     if e:
         c = e['coords'] if e['startConnection'] == a else list(reversed(e['coords']))
+        c = core.straighten(c)
         return c, core.path_km(c), core.route_land_km(c), e
     hit = route_cache.get(frozenset((a, b)))
     if hit:
@@ -413,7 +420,7 @@ for e in edges.values():
     oe = e['old']
     a, b = e['a'], e['b']
     if oe:
-        f = {'name': oe['name'], 'id': oe['id'], 'a': oe['startConnection'], 'b': oe['endConnection'], 'coords': oe['coords'],
+        f = {'name': oe['name'], 'id': oe['id'], 'a': oe['startConnection'], 'b': oe['endConnection'], 'coords': e['coords'] if oe['startConnection'] == a else list(reversed(e['coords'])),
              'startYear': oe.get('startYear'), 'endYear': oe.get('endYear')}
     else:
         f = {'name': f"{ports[a]['name']}-{ports[b]['name']}", 'id': f'sea_{a}_{b}_20261117', 'a': a, 'b': b, 'coords': e['coords']}

@@ -778,6 +778,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_malulude: 800, // 约9世纪木鹿卢德城（塔希尔—萨曼时期）
     city_zanzhan: 1200, // 约13世纪初阿塞拜疆赞詹城
     city_malagai: 1256, // 1256旭烈兀于马拉盖设伊儿汗国根据地
+    city_phraaspa: -323, // 约前323年阿特罗帕特斯立米底阿特罗帕特尼王国，普拉斯帕为王都（前36年见载于斯特拉波与普鲁塔克）
     city_wuer: -2600, // 约前2600乌尔第三王朝前身（苏美尔月神城成城）
     city_hatusha: -1600, // 约前1600赫梯建都哈图沙（青铜时代都城）
     city_yashucheng: -2500, // 约前2500亚述城成城（底格里斯河古都）

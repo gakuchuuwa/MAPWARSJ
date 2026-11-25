@@ -40,6 +40,8 @@ for (const e of CHRONICLE_MAINLINE) {
     }
 }
 const ggSeaPairs = [...ggSea.values()];
-writeFileSync(process.argv[2], JSON.stringify({ ports, land, sea, tourSea, ggSeaPairs }));
+// 当前海路的折线（含手工修过的绕岬弧线）：重排时同一对港口优先沿用这份几何，选线与年份仍按基线
+const curSea = SEA_ROUTE_DATA.features.map((f) => ({ startConnection: f.properties.startConnection, endConnection: f.properties.endConnection, coords: f.geometry.coordinates }));
+writeFileSync(process.argv[2], JSON.stringify({ ports, land, sea, curSea, tourSea, ggSeaPairs }));
 console.log('编年史史实海路段', ggSeaPairs.length, '对');
 console.log(ports.length, land.length, sea.length, tourSea.length);

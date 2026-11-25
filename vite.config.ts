@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import * as fs from 'fs';
+import * as os from 'os';
 import * as path from 'path';
 import * as crypto from 'crypto';
 import ts from 'typescript';
@@ -939,6 +940,73 @@ export default defineConfig({
                             res.end(JSON.stringify({ ok: false, error: err.message }));
                         }
                     });
+                });
+
+                // 海路编辑器「⚡ 一键连接海路」（/api/rebuild-sea-routes）：按港口分级上限＋先近后远＋保留跨洋商道＋去折返尖刺重算全图海路
+                server.middlewares.use('/api/rebuild-sea-routes', (req, res) => {
+                    if (req.method !== 'POST') {
+                        res.statusCode = 405;
+                        res.end(JSON.stringify({ ok: false, error: 'Method not allowed' }));
+                        return;
+                    }
+                    const tmpDir = os.tmpdir();
+                    const stamp = Date.now();
+                    const inpJson = path.join(tmpDir, `agy_sea_inputs_${stamp}.json`);
+                    const outTs = path.join(tmpDir, `agy_sea_out_${stamp}.ts`);
+                    const repJson = path.join(tmpDir, `agy_sea_rep_${stamp}.json`);
+                    const cleanup = () => {
+                        for (const p of [inpJson, outTs, repJson]) {
+                            try { if (fs.existsSync(p)) fs.unlinkSync(p); } catch { /* ignore */ }
+                        }
+                    };
+                    const npxCmd = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+                    const pyCmd = process.platform === 'win32' ? 'py' : 'python3';
+                    execFile(
+                        npxCmd,
+                        ['tsx', '--import', './tools/sim-preload.mjs', 'tools/export-sea-inputs.mts', inpJson],
+                        { cwd: __dirname, shell: process.platform === 'win32', maxBuffer: 32 * 1024 * 1024 },
+                        (err1, _stdout1, stderr1) => {
+                            if (err1) {
+                                cleanup();
+                                res.statusCode = 500;
+                                res.setHeader('Content-Type', 'application/json');
+                                res.end(JSON.stringify({ ok: false, error: `导出港口输入失败: ${stderr1 || err1.message}` }));
+                                return;
+                            }
+                            execFile(
+                                pyCmd,
+                                ['tools/rebuild-sea-network-near-first-2026-11-17.py', inpJson, outTs, repJson],
+                                { cwd: __dirname, maxBuffer: 64 * 1024 * 1024 },
+                                (err2, stdout2, stderr2) => {
+                                    if (err2) {
+                                        cleanup();
+                                        res.statusCode = 500;
+                                        res.setHeader('Content-Type', 'application/json');
+                                        res.end(JSON.stringify({ ok: false, error: `海路重排失败: ${stderr2 || err2.message}` }));
+                                        return;
+                                    }
+                                    try {
+                                        const tsText = fs.readFileSync(outTs, 'utf-8');
+                                        const idx = tsText.indexOf('export const SEA_ROUTE_DATA');
+                                        const braceIdx = idx >= 0 ? tsText.indexOf('{', tsText.indexOf('=', idx)) : -1;
+                                        const jsonStr = braceIdx >= 0 ? tsText.slice(braceIdx).trim().replace(/;\s*$/, '') : '';
+                                        // 重排脚本输出的是 TS 对象字面量（键名无引号、单引号、尾逗号），不是 JSON；文件是本机脚本刚生成的，可直接求值
+                                        const parsed = new Function(`return (${jsonStr});`)();
+                                        const report = fs.existsSync(repJson) ? JSON.parse(fs.readFileSync(repJson, 'utf-8')) : null;
+                                        cleanup();
+                                        console.log(`✅ [RebuildSeaRoutes] Generated ${parsed.features?.length ?? 0} sea routes\n${stdout2}`);
+                                        res.setHeader('Content-Type', 'application/json');
+                                        res.end(JSON.stringify({ ok: true, features: parsed.features ?? [], report }));
+                                    } catch (parseErr: any) {
+                                        cleanup();
+                                        res.statusCode = 500;
+                                        res.setHeader('Content-Type', 'application/json');
+                                        res.end(JSON.stringify({ ok: false, error: `解析生成海路失败: ${parseErr.message}` }));
+                                    }
+                                },
+                            );
+                        },
+                    );
                 });
 
                 // 海路编辑器保存（/api/save-sea-routes）：写入 src/data/VectorSeaRouteData.ts

@@ -11163,18 +11163,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "攻城",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "ansxi_gen_4",
             "battleId": "chron:evt_0436",
             "battleName": "埃克巴坦那战役",
             "battleYear": -148,
-            "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "伊朗高原米底夏都埃克巴坦那",
-            "targetCityId": "city_hamadan",
             "chronicleCity": {
                 "cityId": "city_hamadan",
                 "before": "sailiugu",
@@ -14573,7 +14572,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "公元前四十七年春，恺撒在王宫扶持女王，激起宫廷敌对阵营强烈反抗。埃及统帅阿基拉斯自佩卢西姆回师，督海陆劲旅猛扑罗马防区。埃及守军更引灌海水污毁地下淡水渠，企图将罗马孤军困毙港湾。"
         ],
         "tactical": [
-            "亚历山大里亚港湾烽火连天，阿基拉斯水陆猛攻王宫防区并切断淡水。恺撒命士卒掘井取水、纵火焚毁港内敌船，死守法罗斯灯塔与濒海阵地。佩加蒙援兵攻克佩卢西姆赶至三角洲，恺撒趁机乘船绕出港湾会师。水陆两路正合扑尼罗河畔的埃及大营。"
+            "亚历山大里亚港湾烽火连天，阿基拉斯水陆猛攻王宫防区并切断淡水。恺撒命士卒掘井取水、纵火焚毁港内敌船，死守法罗斯灯塔与濒海阵地。佩加蒙援兵正急扑尼罗河三角洲，恺撒一面死守濒海王宫防区，一面稳守街垒等候援军破围。"
         ],
         "source": "《亚历山大里亚战记》；卡西乌斯·狄奥《罗马史》第四十二卷",
         "chapter": {
@@ -14584,92 +14583,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "野战",
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "gen_julius_caesar",
             "battleId": "chron:evt_0546",
             "battleName": "亚历山大港战役",
             "battleYear": -47,
-            "battleType": "field",
-            "battleCategory": "野战",
+            "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "埃及都城亚历山大里亚港湾",
+            "targetCityId": "city_yalishanda",
             "chronicleCity": {
                 "cityId": "city_yalishanda",
-                "before": "tuolemi",
+                "before": "luoma_gongheguo",
                 "after": "tuolemi"
             },
-            "routeVia": [
-                {
-                    "name": "以弗所",
-                    "lat": 37.94,
-                    "lng": 27.34,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_chios",
-                                "name": "希俄斯",
-                                "lat": 38.37,
-                                "lng": 26.14
-                            },
-                            {
-                                "id": "city_yifusuo",
-                                "name": "以弗所",
-                                "lat": 37.94,
-                                "lng": 27.34
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "罗得城",
-                    "lat": 36.44,
-                    "lng": 28.22,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_miletus",
-                                "name": "米利都",
-                                "lat": 37.5303,
-                                "lng": 27.2783
-                            },
-                            {
-                                "id": "city_halikanasu",
-                                "name": "哈利卡纳苏斯",
-                                "lat": 37.03,
-                                "lng": 27.43
-                            },
-                            {
-                                "id": "city_rhodes",
-                                "name": "罗得城",
-                                "lat": 36.44,
-                                "lng": 28.22
-                            }
-                        ]
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [
-                    {
-                        "id": "city_knossos",
-                        "name": "干地亚要塞",
-                        "lat": 35.33,
-                        "lng": 25.13
-                    },
-                    {
-                        "id": "city_yalishanda",
-                        "name": "亚历山大",
-                        "lat": 31.1975,
-                        "lng": 29.8925
-                    }
-                ]
-            },
-            "chronicleFrom": "city_pelina",
+            "chronicleFrom": "city_yalishanda",
             "targetLat": 31.198,
             "targetLng": 29.892,
             "myTroops": 21000,
@@ -14682,9 +14613,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "佩利纳",
-                "lat": 39.57,
-                "lng": 21.93
+                "name": "亚历山大",
+                "lat": 31.1975,
+                "lng": 29.8925
             },
             {
                 "kind": "city",
@@ -15151,18 +15082,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "攻城",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_8",
             "battleId": "chron:evt_0551",
             "battleName": "穆蒂纳会战",
             "battleYear": -43,
-            "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "山南高卢重镇穆蒂纳",
-            "targetCityId": "city_bologna",
             "chronicleCity": {
                 "cityId": "city_bologna",
                 "before": "antonians",
@@ -15735,13 +15665,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 36.4,
             "lng": 46.23
         },
-        "leadGeneralId": "ansxi_gen_113",
+        "leadGeneralId": "atropatene_gen_114",
         "strategic": [
             "黎凡特防线稳固，马克·安东尼见弗拉特斯四世借宫变即位，决意东征。安东尼携埃及钱粮大举进兵，企图一战定鼎两河。面对来势汹汹的罗马军团与攻城重械，弗拉特斯四世集结游骑。帕提亚军准备在高原腹地迎头痛击。",
-            "公元前三十六年夏，安东尼绕道亚美尼亚，扑向米底重地普拉斯帕。安东尼贪图疾进，竟将攻城重器与辎重留于后队。弗拉特斯四世察知敌后空虚，自哈马丹北上驰援。帕提亚铁骑昼夜兼程、迅速直插罗马后路。"
+            "公元前三十六年夏，安东尼绕道亚美尼亚，直扑米底重镇普拉斯帕。城主阿尔塔瓦斯德斯一世据守高原坚城，以高墙深壕迎战罗马军团。安东尼贪图疾进将攻城重器留于后队，帕提亚王弗拉特斯四世旋即北上驰援。城内守军与城外铁骑形成内外呼应之势。"
         ],
         "tactical": [
-            "高原都城之外，安东尼抢先合围城垣并堆土堤强攻。弗拉特斯四世率骑兵绕开主城，骤然突袭罗马后队并焚毁攻城槌。失去重器的罗马军攻城受挫，城内守军频频出击破坏土堤。帕提亚弓骑遍布归途群山，罗马大营正陷入缺粮绝境。"
+            "高原都城之外，安东尼合围城垣并昼夜堆筑土堤强攻。阿尔塔瓦斯德斯一世亲登城头督战，频频遣守军出城奇袭、焚毁罗马土堤。城外弗拉特斯四世同步率帕提亚骑兵突袭敌后，烧毁罗马攻城槌并截断粮道。内外夹击之下，安东尼攻城受挫、大营渐陷缺粮困境。"
         ],
         "source": "普鲁塔克《安东尼传》；卡西乌斯·狄奥《罗马史》第四十九卷",
         "chapter": {
@@ -15752,22 +15682,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "野战",
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
-            "generalId": "ansxi_gen_113",
+            "generalId": "atropatene_gen_114",
             "battleId": "chron:evt_0558",
             "battleName": "普拉斯帕围城战",
             "battleYear": -36,
-            "battleType": "field",
-            "battleCategory": "野战",
+            "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "米底阿特罗帕特尼都城普拉斯帕",
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
+            "targetCityId": "city_phraaspa",
+            "chronicleCity": {
+                "cityId": "city_phraaspa",
+                "before": "atropatene",
+                "after": "atropatene"
             },
-            "chronicleFrom": "city_hamadan",
+            "chronicleFrom": "city_phraaspa",
             "targetLat": 36.4,
             "targetLng": 46.23,
             "myTroops": 24000,
@@ -15780,9 +15712,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "哈马丹",
-                "lat": 34.8,
-                "lng": 48.51
+                "name": "普拉斯帕",
+                "lat": 36.4,
+                "lng": 46.23
             },
             {
                 "kind": "even"
@@ -16046,18 +15978,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "攻城",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "luoma_diguo_gen_8",
             "battleId": "chron:evt_0566",
             "battleName": "亚历山大里亚战役",
             "battleYear": -30,
-            "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "埃及王都亚历山大里亚东郊赛马场",
-            "targetCityId": "city_yalishanda",
             "chronicleCity": {
                 "cityId": "city_yalishanda",
                 "before": "tuolemi",
@@ -17067,13 +16998,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "守城",
             "role": "defender",
             "targetName": "萨瓦河畔西尔米乌姆",
-            "targetCityId": "city_belgrade",
+            "targetCityId": "city_sirmium",
             "chronicleCity": {
-                "cityId": "city_belgrade",
+                "cityId": "city_sirmium",
                 "before": "luoma_diguo",
                 "after": "luoma_diguo"
             },
-            "chronicleFrom": "city_belgrade",
+            "chronicleFrom": "city_sirmium",
             "targetLat": 44.969,
             "targetLng": 19.61,
             "myTroops": 20000,

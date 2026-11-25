@@ -372,6 +372,7 @@ export class SeaRouteEditor implements IEditor {
         this.panel.appendChild(this.createButton('📋 导出', '#2196f3', () => this.exportToClipboard()));
         this.panel.appendChild(this.createButton('💾 保存', '#4caf50', () => this.saveToFile()));
         this.panel.appendChild(this.createButton('🗑️ 删除', '#f44336', () => this.deleteSelectedRoute()));
+        this.panel.appendChild(this.createButton('⚡ 一键连接海路', '#7c4dff', () => this.autoConnectAllSeaRoutes()));
         this.panel.appendChild(this.createButton('🔍 海路审查', '#00bcd4', () => this.showAuditModal()));
 
         (host ?? document.body).appendChild(this.panel);
@@ -812,9 +813,72 @@ export class SeaRouteEditor implements IEditor {
         return { coordinates, totalDistance: this.calculatePathLength(coordinates), edgeKeys };
     }
 
-    /** 视线拉直（只动航线网那一段，两端接驳线不动）：从每个点跳到最远的「直线全在水上、≤SHORTCUT_MAX_KM」的点 */
+    /**
+     * 消除港口接驳或航线网拼接产生的反折尖刺（与 tools/sea_route_core.py 同算法，不增加穿陆）：
+     *  1) 折角 cos < -0.75 且直接连前后的穿陆采样点不增 → 剔除多余回折顶点；
+     *  2) 剩余绕岬针尖角（cos < -0.80）若存在纯水双点倒角 → 替换为平顺双点弧。
+     */
     private straighten(coords: [number, number][]): [number, number][] {
-        return coords;
+        const cs: [number, number][] = coords.map(p => [p[0], p[1]]);
+        if (cs.length < 3 || !landMask) return cs;
+        for (let k = 1; k < cs.length; k++) {
+            if (Math.abs(cs[k][0] - cs[k - 1][0]) > 180) return cs;
+        }
+        const cosAt = (p0: [number, number], p1: [number, number], p2: [number, number]): number => {
+            const cosLat = Math.max(0.2, Math.cos((p1[1] * Math.PI) / 180));
+            const v1x = (nearLng(p1[0], p0[0]) - p0[0]) * cosLat;
+            const v1y = p1[1] - p0[1];
+            const v2x = (nearLng(p2[0], p1[0]) - p1[0]) * cosLat;
+            const v2y = p2[1] - p1[1];
+            const l1 = Math.hypot(v1x, v1y), l2 = Math.hypot(v2x, v2y);
+            if (l1 < 1e-4 || l2 < 1e-4) return -1;
+            return (v1x * v2x + v1y * v2y) / (l1 * l2);
+        };
+        const segLandPts = (a: [number, number], b: [number, number]): number => {
+            const dl = nearLng(b[0], a[0]) - a[0];
+            const dlat = b[1] - a[1];
+            const steps = Math.max(24, Math.ceil(Math.hypot(dl, dlat) / 0.012));
+            let bad = 0;
+            for (let k = 1; k < steps; k++) {
+                const t = k / steps;
+                if (isLand(a[1] + dlat * t, a[0] + dl * t)) bad++;
+            }
+            return bad;
+        };
+        const r5 = (v: number) => Math.round(v * 1e5) / 1e5;
+        for (let guard = 0; guard < 30 && cs.length >= 3; guard++) {
+            let did = false;
+            for (let i = 1; i < cs.length - 1; i++) {
+                if (cosAt(cs[i - 1], cs[i], cs[i + 1]) < -0.75) {
+                    const oldBad = segLandPts(cs[i - 1], cs[i]) + segLandPts(cs[i], cs[i + 1]);
+                    const newBad = segLandPts(cs[i - 1], cs[i + 1]);
+                    if (newBad <= oldBad) {
+                        cs.splice(i, 1);
+                        did = true;
+                        break;
+                    }
+                }
+            }
+            if (!did) break;
+        }
+        for (let i = 1; i < cs.length - 1; i++) {
+            if (cosAt(cs[i - 1], cs[i], cs[i + 1]) < -0.80) {
+                const p0 = cs[i - 1], p1 = cs[i], p2 = cs[i + 1];
+                const oldBad = segLandPts(p0, p1) + segLandPts(p1, p2);
+                for (const t of [0.22, 0.32, 0.14, 0.08]) {
+                    const a: [number, number] = [r5(p1[0] + (nearLng(p0[0], p1[0]) - p1[0]) * t), r5(p1[1] + (p0[1] - p1[1]) * t)];
+                    const b: [number, number] = [r5(p1[0] + (nearLng(p2[0], p1[0]) - p1[0]) * t), r5(p1[1] + (p2[1] - p1[1]) * t)];
+                    if (isLand(a[1], a[0]) || isLand(b[1], b[0])) continue;
+                    const nb = segLandPts(p0, a) + segLandPts(a, b) + segLandPts(b, p2);
+                    if (nb <= oldBad && cosAt(p0, a, b) > -0.55 && cosAt(a, b, p2) > -0.55) {
+                        cs.splice(i, 1, a, b);
+                        i++;
+                        break;
+                    }
+                }
+            }
+        }
+        return cs;
     }
 
     /** 生成两港之间的多条候选海路（沿岸/海峡主航线、备选航道、远洋直航、大圆弧线），自动去重 */
@@ -1145,6 +1209,42 @@ export class SeaRouteEditor implements IEditor {
         this.updateRouteSelect();
         this.setStatus(`🗑️ 已删除 "${name}"，请点击保存以持久化`);
         return true;
+    }
+
+    /** ⚡ 一键连接全图海路：调用后端单一口径重排引擎，生成后直接刷新地图预览，确认后点 💾 保存落盘 */
+    private async autoConnectAllSeaRoutes(): Promise<void> {
+        const msg = [
+            '确定要按现行规则【一键重新连接全图海路】吗？',
+            '',
+            '· 分级条数：大城 6–9、中城 3–6、小城与险要 2–6、城寨 2–4（先连近港，满不了不拿远线硬凑）',
+            '· 史实保留：完整保留跨洋商道、知名航海链与编年史史实航线，禁穿苏伊士/巴拿马运河',
+            '· 拓扑约束：315 座 isPort 港口全球单连通、0 陆海重复、自动消除 180° 折返尖刺',
+            '',
+            '生成后将先在地图上更新预览（约需 8–15 秒），确认满意再点「💾 保存」写入文件。',
+        ].join('\n');
+        if (!confirm(msg)) return;
+        this.setStatus('⏳ 正在全图自动连接海路（按港口分级＋保留跨洋商道＋去折返尖刺），约需 8–15 秒...');
+        try {
+            const res = await fetch('/api/rebuild-sea-routes', { method: 'POST' });
+            const data = await res.json();
+            if (!data?.ok || !Array.isArray(data.features)) {
+                throw new Error(data?.error || '重排接口未返回有效海路数据');
+            }
+            SEA_ROUTE_DATA.features.splice(0, SEA_ROUTE_DATA.features.length, ...data.features);
+            this.selectedRouteId = null;
+            this.clearCitySelection();
+            this.renderAllRoutes();
+            this.updateRouteSelect();
+            const rep = data.report;
+            const summary = rep
+                ? `${rep.ports ?? '?'} 港 · ${data.features.length} 条海路 · 连通分量 ${JSON.stringify(rep.components ?? [])}`
+                : `${data.features.length} 条海路`;
+            this.setStatus(`⚡ 一键连接完成（${summary}）｜请预览检查，确认后点 💾 保存`);
+        } catch (err: any) {
+            console.error('[SeaRouteEditor] 一键连接海路失败:', err);
+            this.setStatus(`❌ 一键连接失败：${err?.message || err}`);
+            alert(`一键连接海路失败：\n${err?.message || err}`);
+        }
     }
 
     // ===== 海路审查 =====

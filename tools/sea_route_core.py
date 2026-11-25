@@ -108,9 +108,69 @@ def route_land_km(coords):
     return tot
 
 
+def _cos_at(p0, p1, p2):
+    cos_lat = max(0.2, math.cos(math.radians(p1[1])))
+    v1x = (_near_lng(p1[0], p0[0]) - p0[0]) * cos_lat
+    v1y = p1[1] - p0[1]
+    v2x = (_near_lng(p2[0], p1[0]) - p1[0]) * cos_lat
+    v2y = p2[1] - p1[1]
+    l1 = math.hypot(v1x, v1y)
+    l2 = math.hypot(v2x, v2y)
+    if l1 < 1e-4 or l2 < 1e-4:
+        return -1.0
+    return (v1x * v2x + v1y * v2y) / (l1 * l2)
+
+
+def _seg_land_pts(a, b):
+    dl = _near_lng(b[0], a[0]) - a[0]
+    dlat = b[1] - a[1]
+    steps = max(24, math.ceil(math.hypot(dl, dlat) / 0.012))
+    bad = 0
+    for k in range(1, steps):
+        t = k / steps
+        if is_land(a[1] + dlat * t, a[0] + dl * t):
+            bad += 1
+    return bad
+
+
 def straighten(coords):
-    """严格贴合编辑器「🌊 航线网」底图节点与边，不做切弦拉直简化"""
-    return coords
+    """消除港口接驳或航线网拼接产生的反折尖刺（如过羊河先倒开 18km 再 180° 掉头），不增加穿陆：
+    1) 折角 cos < -0.75 且直接连前后的穿陆采样点不增 → 剔除多余回折顶点；
+    2) 剩余绕岬针尖角（cos < -0.80）若存在纯水双点倒角 → 替换为平顺双点弧。"""
+    cs = [list(p) for p in coords]
+    if len(cs) < 3:
+        return cs
+    if any(abs(cs[k][0] - cs[k - 1][0]) > 180 for k in range(1, len(cs))):
+        return cs
+    for _ in range(30):
+        did = False
+        for i in range(1, len(cs) - 1):
+            if _cos_at(cs[i - 1], cs[i], cs[i + 1]) < -0.75:
+                old_bad = _seg_land_pts(cs[i - 1], cs[i]) + _seg_land_pts(cs[i], cs[i + 1])
+                new_bad = _seg_land_pts(cs[i - 1], cs[i + 1])
+                if new_bad <= old_bad:
+                    cs.pop(i)
+                    did = True
+                    break
+        if not did or len(cs) < 3:
+            break
+    i = 1
+    while i < len(cs) - 1:
+        if _cos_at(cs[i - 1], cs[i], cs[i + 1]) < -0.80:
+            p0, p1, p2 = cs[i - 1], cs[i], cs[i + 1]
+            old_bad = _seg_land_pts(p0, p1) + _seg_land_pts(p1, p2)
+            for t in (0.22, 0.32, 0.14, 0.08):
+                a = [round(p1[0] + (_near_lng(p0[0], p1[0]) - p1[0]) * t, 5), round(p1[1] + (p0[1] - p1[1]) * t, 5)]
+                b = [round(p1[0] + (_near_lng(p2[0], p1[0]) - p1[0]) * t, 5), round(p1[1] + (p2[1] - p1[1]) * t, 5)]
+                if is_land(a[1], a[0]) or is_land(b[1], b[0]):
+                    continue
+                nb = _seg_land_pts(p0, a) + _seg_land_pts(a, b) + _seg_land_pts(b, p2)
+                if nb <= old_bad and _cos_at(p0, a, b) > -0.55 and _cos_at(a, b, p2) > -0.55:
+                    cs[i:i + 1] = [a, b]
+                    i += 1
+                    break
+        i += 1
+    return cs
 
 
 def path_km(coords):

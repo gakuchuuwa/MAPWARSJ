@@ -4442,6 +4442,8 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_guikushan', name: '鬼哭山', factionId: 'luchuan', lat: 24.85, lng: 96.82, type: 'stockade', troops: 10000, region: 'BURMESE', buildingStyle: 'BURMESE', note: '[明正统麓川之役·山巅木栅营寨] 《明史·王骥传》载正统十三年麓川思陆发据孟养鬼哭山立木栅大寨；木栅不算墙且名不带关隘堡戍，非正式关塞，人口<1万，定城寨。' },
     { id: 'city_orenburg', name: '奥伦堡', factionId: 'eluosi_diguo', lat: 51.77, lng: 55.1, type: 'small_city', troops: 10000, region: 'SLAVIC', buildingStyle: 'SLAVIC', note: '[18至19世纪中叶俄罗斯帝国经略哈萨克与中亚总督首府奥伦堡·乌拉尔河十棱砖石星形要塞城] 1743年涅普柳耶夫督建完整十座砖石棱堡环城防线与中亚互市石砌商栈（1773年抗普加乔夫半年围攻），1850年俄国官方统计城居达1.5–1.8万且具完整砖石棱堡城墙，定小城（《罗斯编年史》及 Chandler 城市史料）。' },
     { id: 'city_vellica', name: '韦利卡', factionId: 'cantabri', lat: 42.79, lng: -4.27, type: 'stockade', troops: 10000, region: 'SPANISH', buildingStyle: 'CELTS', note: '[前1世纪罗马坎塔布里亚战争·伊比利亚北麓山地干石木栅部族主寨] 弗罗鲁斯《罗马史纲》II.33载前25年奥古斯都亲征于韦利卡山寨下击破坎塔布里人，系铁器时代山地部族丘寨而非石墙城市，人口<1万，定城寨。' },
+    // 🔴 [2026-11-25 主人批准：>50km 直接建据点] 普拉斯帕（距最近据点马拉盖 109.9 km，米底阿特罗帕特尼王国王都）
+    { id: 'city_phraaspa', name: '普拉斯帕', factionId: 'atropatene', lat: 36.4, lng: 46.23, type: 'small_city', troops: 10000, region: 'PERSIAN', buildingStyle: 'PERSIAN', note: '[前4至前1世纪米底阿特罗帕特尼王国冬都普拉斯帕·砖石高垣高原王城] 斯特拉波《地理志》XI.13.3与普鲁塔克《安东尼传》38载为设防坚固之王都（前36年凭城垣硬抗安东尼围攻不破），具完整石砖城垣，定小城。' },
 ].map((city): CityDataV2 => { const base = city as CityDataV2; return HUGUANG_CITY_IDS.has(base.id) ? { ...base, buildingStyle: 'HUGUANG' as const } : base; });
 // ── 14 文化区（RegionType）────────────────────────────────
 // region: 'JAPAN',         // 日本

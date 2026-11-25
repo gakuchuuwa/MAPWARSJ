@@ -6682,7 +6682,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'asai_gen_699', factionId: 'asai', cityId: 'city_fuwa', generalName: '浅井长政', portrait: '/assets/JAPAN/asai_gen_699.png', eliteName: '浅井中军精骑', eliteTier: 3 },
     ],
     atropatene: [
-        { generalId: 'atropatene_gen_114', factionId: 'atropatene', cityId: 'city_malagai', generalName: '阿尔塔瓦斯德斯一世', portrait: '/assets/PERSIAN/atropatene_gen_114.png', eliteName: '阿特征战锐卒', eliteTier: 4 },
+        { generalId: 'atropatene_gen_114', factionId: 'atropatene', cityId: 'city_phraaspa', generalName: '阿尔塔瓦斯德斯一世', portrait: '/assets/PERSIAN/atropatene_gen_114.png', eliteName: '阿特征战锐卒', eliteTier: 4 },
     ],
     bactria: [
         { generalId: 'bactria_shouling', factionId: 'bactria', cityId: 'city_lanshi', generalName: '巴克特里亚将军', portrait: '/assets/MACEDONIAN/bactria_shouling.png', eliteName: '巴克卫戍锐卒', eliteTier: 4 },
