@@ -2395,8 +2395,9 @@ export class LegionPhalanxDrawer {
         legionName?: string,
     ): void {
         // 兵力驱动纵队舰队（2026-08-19 主人定）：船数随兵力、旗舰领航、后随成列。
-        // 海军船贴图略微缩小（baseHeight 72），避免靠港/围城时遮挡过重。
-        const baseHeight = 72;
+        // 🔴 [2026-11-25 主人令「船有点大…一点一点来，不要太极端」] 战略图战船 baseHeight 72 → 60（约缩 17%，等效系数 0.90 → 0.75），
+        //    海战场面 NavalWarLayer 的 HULL_BASE(72/64) 保持不动。后续若还需微调只改此值。
+        const baseHeight = 60;
         // 海军阵型来自军团编辑器的势力配置；没配过 = 'auto'（旧行为，逐像素不变）
         const navalMode: NavalFormationMode =
             (FACTION_COMPOSITIONS as any)[factionId]?.navalFormation ?? 'auto';
