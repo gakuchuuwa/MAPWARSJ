@@ -192,9 +192,10 @@ export class SubtitleBanner {
         if (chunks.length <= 1) {
             // 单条模式
             el.classList.toggle('multiline', multiline);
+            const singleText = chunks[0] || text;
             el.innerHTML = multiline
-                ? `<div class="sub-content">${chunks[0] || text}</div>`
-                : (chunks[0] || text);
+                ? `<div class="sub-content">${this.balanceTwoLineHtml(el, singleText)}</div>`
+                : singleText;
             void el.offsetWidth;
             el.style.opacity = '1';
             el.style.transform = 'translateY(0)';
@@ -220,7 +221,7 @@ export class SubtitleBanner {
             const holdMs = Math.max(2000, chunkTotalMs - FADE_MS);
 
             currentIndex++;
-            el.innerHTML = `<div class="sub-content">${currentChunk}</div>`;
+            el.innerHTML = `<div class="sub-content">${this.balanceTwoLineHtml(el, currentChunk)}</div>`;
             void el.offsetWidth;
 
             // 1. 优雅渐显
@@ -299,6 +300,41 @@ export class SubtitleBanner {
         return out.length ? out : chunks;
     }
 
+    /**
+     * 双行字幕对称断句：当一段字幕排成 2 行时，优先在正中附近的标点处换行（句末标点小幅优先于逗号），
+     * 消除浏览器默认贪心折行造成的「上行顶满、下行悬空」及行尾孤字劈词，且实测严控 <= 2 行（不损 144 字容量）。
+     */
+    private static balanceTwoLineHtml(el: HTMLDivElement, text: string): string {
+        const s = text.trim();
+        if (!s || s.includes('<br') || s.includes('\n')) return s;
+        if (this.measureLines(el, s) <= 1) return s;
+
+        const len = s.length;
+        const mid = len / 2;
+        const candidates: { cut: number; score: number }[] = [];
+        const re = /[。！？；，、：,!?;:]+[”’）)]*/g;
+        let m: RegExpExecArray | null;
+        while ((m = re.exec(s)) !== null) {
+            const cut = m.index + m[0].length;
+            if (cut < 8 || cut > len - 8) continue;
+            const isFullStop = /[。！？；!?;]/.test(m[0]);
+            const dist = Math.abs(cut - mid);
+            candidates.push({ cut, score: dist - (isFullStop ? 4 : 0) });
+        }
+        candidates.sort((a, b) => a.score - b.score);
+
+        for (const { cut } of candidates) {
+            const l1 = s.slice(0, cut).trim();
+            const l2 = s.slice(cut).trim();
+            if (!l1 || !l2) continue;
+            const html = `${l1}<br>${l2}`;
+            if (this.measureLines(el, html) <= SubtitleBanner.MAX_LINES) {
+                return html;
+            }
+        }
+        return s;
+    }
+
     /** 切出来的几屏按字数分摊语音时长依次换；最后一屏留到语音念完收字幕（hide）或兜底时长到 */
     private static playPacedChunks(el: HTMLDivElement, chunks: string[], speechMs: number, fallbackHoldMs: number): void {
         el.classList.add('multiline');
@@ -307,7 +343,7 @@ export class SubtitleBanner {
         let elapsed = 0;
         const next = () => {
             const chunk = chunks[i++];
-            el.innerHTML = `<div class="sub-content">${chunk}</div>`;
+            el.innerHTML = `<div class="sub-content">${this.balanceTwoLineHtml(el, chunk)}</div>`;
             void el.offsetWidth;
             el.style.opacity = '1';
             el.style.transform = 'translateY(0)';
