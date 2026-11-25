@@ -53,6 +53,7 @@ import type { Scene13PlayerSetup } from '../player/PlayerHero';
 import { withPlayerPeakStats } from '../player/PlayerGrowth';
 import { playerLiveSkillAffects } from '../player/PlayerLiveSkill';
 import { withCommander } from '../data/generalHeroUnits';
+import { currentChronicleEvent } from '../data/chronicle/ChronicleDirector';
 import { isGeneralOnStage } from '../data/generalOnStage';
 import { isBattlefieldCharacter } from '../data/BattlefieldCharacters';
 import { getGeneralProfile } from '../data/GeneralSkills';
@@ -4369,7 +4370,12 @@ export class Scene13WarLayer {
                         ? garrison.commanderUnit
                         : ((factionId ? getFactionLegionComposition(factionId, generalId)?.commanderUnit : undefined)
                             ?? getRegionLegionComposition(region as any)?.commanderUnit);
-                    return withCommander(generalId, types, { factionId, seedKey: region, hasElite, legionCommanderUnit }).map((key) => ({
+                    const out = withCommander(generalId, types, { factionId, seedKey: region, hasElite, legionCommanderUnit });
+                    // 🔴 [2026-11-25 主人令] 仅前 547 年提姆布拉战役（evt_0006）：战术模式阿契美尼德主将队改用巴布尔（hero_babur，骆驼骑兵兵模）
+                    if (out.length === 10 && factionId === 'aqimeinide' && currentChronicleEvent()?.id === 'evt_0006') {
+                        out[9] = 'hero_babur';
+                    }
+                    return out.map((key) => ({
                         key: WAR_TYPES[key] ? key : 'light_infantry',
                     }));
                 }

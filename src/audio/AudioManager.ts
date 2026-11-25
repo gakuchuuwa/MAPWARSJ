@@ -939,6 +939,9 @@ const DUCK = {
     // 🔴 [2026-11-20 主人定] 陆战 land_contact / 海战 naval_battle_loop：播报重叠时压到 0.35（不停轨）
     battleAmbienceUnderSpeech: 0.35,
 
+    // 🔴 [2026-11-25 主人令「天气的音效的音量有点大，会影响播报」] 天气循环音与雷声：播报重叠时同步压到 0.40（不停轨）
+    weatherUnderSpeech: 0.40,
+
 
 
 
@@ -2041,72 +2044,15 @@ const SOUND_DEFINITIONS: Record<SoundKey, SoundDefinition> = {
 
 
 
-    // 🔴 [2026-11-04 主人令「天气音整体调大，战术也响」] 原 0.32~0.46：乘上主音量 0.5 × 音效层 0.7 后最响只有 BGM 的一半。
-
-
-
-
-
-
-
-    //    现约翻倍，天气最强时与 BGM 0.30 同档（暴风雨最响、雾与风最轻）。
-
-
-
-
-
-
-
+    // 🔴 [2026-11-04 主人令「天气音整体调大，战术也响」→ 2026-11-25 保留平时音量，接入播报闪避 DUCK.weatherUnderSpeech = 0.40]
     weather_storm_loop: sound('battle', 'weather_storm_loop', 0.90, 0),
-
-
-
-
-
-
-
     weather_rain_loop: sound('battle', 'weather_rain_loop', 0.80, 0),
-
-
-
-
-
-
-
     weather_blizzard_loop: sound('battle', 'weather_blizzard_loop', 0.90, 0),
-
-
-
-
-
-
-
     weather_sandstorm_loop: sound('battle', 'weather_sandstorm_loop', 0.95, 0),
-
-
-
-
-
-
-
     weather_fog_loop: sound('battle', 'weather_fog_loop', 0.70, 0),
-
-
-
-
-
-
-
     weather_wind_loop: sound('battle', 'weather_wind_loop', 0.75, 0),
     // [2026-11-09 主人令] 信风航段（阿卡普尔科→关岛）持续风声：复用风声素材，独立于天气声道，不与天气互抢
     tradewind_sail_loop: sound('battle', 'weather_wind_loop', 0.6, 0),
-
-
-
-
-
-
-
     weather_thunder: sounds('battle', ['weather_thunder_1', 'weather_thunder_2', 'weather_thunder_3'], 0.85, 2200),
 
 
@@ -13968,6 +13914,7 @@ export class AudioManager {
 
 
         if ((key === 'land_contact' || key === 'naval_battle_loop') && this.speechDucking) return DUCK.battleAmbienceUnderSpeech;
+        if (key && key.startsWith('weather_') && this.speechDucking) return DUCK.weatherUnderSpeech;
 
 
 

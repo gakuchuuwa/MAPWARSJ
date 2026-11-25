@@ -1165,14 +1165,14 @@ export class GameApp {
         const candidateEdges = landEdges.length > 0 ? landEdges : (edges?.filter((e) => e.coordinates && e.coordinates.length > 1) ?? []);
 
         if (fixedStartCity) {
-            // 🔴 [2026-11-14 主人令「把人物起始位置设计到阿纳达一带」] 出生在阿达纳城东官道节点上
-            //    （偏移即 `PLAYER_START_OFFSET`＝伊苏斯道入城前最后一个路网节点，城东约 27 公里，奇里乞亚平原）。
+            // 🔴 [2026-11-25 主人令「把玩家的开局出现地改为君士坦丁堡附近」] 出生在君士坦丁堡城东安卡拉官道节点上
+            //    （偏移即 `PLAYER_START_OFFSET`＝君士坦丁堡-安卡拉官道首节点，城东约 18 公里）。
             //    出生点与开局镜头同源：后文 `setView` 用的就是这个 `spawnPos`。
             spawnPos = {
                 lat: startCity.latitude + PLAYER_START_OFFSET.lat,
                 lng: startCity.longitude + PLAYER_START_OFFSET.lng,
             };
-            gameLog('expedition', `[编年史] 开局出生于【${startCity.name}】城东官道，东出叙利亚奔赴首战`);
+            gameLog('expedition', `[编年史] 开局出生于【${startCity.name}】城东官道，东出安纳托利亚奔赴首战`);
         } else if (farSpawn) {
             spawnPos = { lat: farSpawn.latitude + PLAYER_CITY_ARRIVE_DIST + 0.02, lng: farSpawn.longitude };
         } else if (candidateEdges.length > 0) {
