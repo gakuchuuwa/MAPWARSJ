@@ -190,7 +190,7 @@ export function showLoadingOverlay(message?: string): void {
     `;
 
     // 标题逐字：升起入场 + 错峰流光（光从左向右扫过鎏金大字）
-    const title = '历史模拟器';
+    const title = '战争史模拟器';
     const charSpans = [...title].map((ch, i) => {
         const rise = (i * 0.1).toFixed(2);
         const glow = (0.7 + i * 0.22).toFixed(2);

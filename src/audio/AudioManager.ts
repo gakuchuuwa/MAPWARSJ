@@ -13495,6 +13495,10 @@ export class AudioManager {
             //    继续降/回升只改此行系数。
             if (key === 'skill_baizhan') return clamp01(this.getSpeechVolume() * 0.85);
 
+            // 🔴 [2026-11-25 主人令「战术模式中，降低敌战计音效音量，妨碍播报了。一点一点来不要太极端」]
+            //    敌战计先温和降一档到 ×0.85（约 -1.4 dB），其余四计仍 ×1.0 不动；后续再按听感微调。
+            if (key === 'skill_dizhan') return clamp01(this.getSpeechVolume() * 0.85);
+
             // 战术六计释放音效：与播报同量级（默认主音量 0.5 时 0.50）；原 ×1.2（0.60）偏响，2026-11-19 略降
 
 

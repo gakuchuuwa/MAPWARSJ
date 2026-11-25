@@ -1954,8 +1954,13 @@ export class PlayerHero {
             onArrive?.();       // 已经站在跟前了
             return true;
         }
-        let path = roadRegistry.findPathOnRoad(pos, target);
-        if (!path || path.length < 2) {
+        // 🔴 [2026-11-25 主人报「开局，为什么玩家总是不在路上」→「请修复」]
+        //    原先先用 findPathOnRoad：它从「1° 内最近的城」起算，再从玩家脚下**直线**接到那座城；
+        //    半路改道（如居鲁士先到帕萨尔加德、玩家改赴战场）时那座城常不在脚下这条路上，玩家斜穿野地 50–120 公里
+        //    （无头实测君士坦丁堡→波斯沿线 99 个点 79 处离路）。改为先走下面「就近贴路」的 getFullPathToCity 口径
+        //    （同一实测仅 2 处），findPathOnRoad 退为最后兜底。
+        let path: Array<{ lat: number; lng: number }> | null = null;
+        {
             // 🔴 [2026-09-16 主人报障「无路可达【波斯门战役】」]
             //    战场**不在路网上**（见 Battlefields.ts）。`findPathOnRoad` 要求
             //    起终点各自 1.0° 内有据点，而波斯门深在扎格罗斯山里，最近的波斯波利斯都有
@@ -1989,6 +1994,7 @@ export class PlayerHero {
                 }
             }
         }
+        if (!path || path.length < 2) path = roadRegistry.findPathOnRoad(pos, target);
         if (!path || path.length < 2) {
             this.travelPointLabel = null;
             this.deps.notify(`无路可达【${label}】`);
