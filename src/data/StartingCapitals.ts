@@ -307,7 +307,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
 'rouran': 'city_saierwusu',
     'baiji': 'city_sabi',
 'tubo': 'city_luoxie',
-'tujue': 'bf_otuken',
+'tujue': 'city_hangai',
 
 'dayue': 'city_shenglong',
     'ryukyu': 'city_shuri',
@@ -342,8 +342,8 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'yizhi': 'city_yuanzhishi',
 'xingliao': 'city_longwan',
 'cen_d': 'city_cen',
-    'baibo': 'bf_baibogu',
-    'wuhuan': 'bf_bailangshan',
+    'baibo': 'city_quwo',
+    'wuhuan': 'city_youbeiping',
 'wensu': 'city_dawushenkate',
 'yelang': 'city_puding',
 'ailao': 'city_baoshan',
@@ -390,7 +390,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'champa': 'city_myson',
     'dongxia': 'city_longtanshancheng',
 'chagatai': 'city_bieshibali',
-'kereyid': 'bf_kereyid',
+'kereyid': 'city_karakorum',
     'naiman': 'city_fuhai',
     'tatar': 'city_tatar',
     'ongut': 'city_jingzhou',
@@ -398,7 +398,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
 'nanyue': 'city_longchuan',
     'dixiang': 'city_nanyang',
     'dengmaoqi': 'city_shaxian',
-'dada_ming': 'bf_hetao',
+'dada_ming': 'city_chilechuan',
 'oirat_ming': 'city_kobdo',
 'haixi_nvzhen': 'city_huifa',
 'yeren_nvzhen': 'city_yeren_base',
@@ -408,7 +408,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'joseon': 'city_hanseong',
     'siam': 'city_ayutthaya',
 'chenla': 'city_angkor',
-'dashun': 'bf_ziwu',
+'dashun': 'city_changan',
 'daxi_ming': 'city_mianyang',
 'chenghan': 'city_mianzhuguan',
 'longwu': 'city_jianning',
@@ -435,7 +435,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'wuji': 'city_boduo',
 
 
-    'gaoche': 'bf_junjishan',
+    'gaoche': 'city_duluohe',
 
 'hongirad': 'city_erguna',
 
@@ -471,7 +471,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
 
     'she_ethnic': 'city_chimushan',
 
-'wuling': 'bf_wulingshan',
+'wuling': 'city_chenzhou2',
     'seljuq': 'city_merv',
     'osman': 'city_buersa',
 'bandun': 'city_hanchang',
@@ -548,7 +548,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
 'yiwu': 'city_hamiwei',
     'duerbote': 'city_tuokexun',
     'kaerka': 'city_duluohe',
-'huihu': 'bf_woluduocheng',
+'huihu': 'city_karakorum',
 'wuzhumuqin': 'city_wuliyasitai',
 'zhadalan': 'city_kuoyitian',
     'zhuerqi': 'city_sangguer',
@@ -602,7 +602,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'huangwang': 'city_xianxia',
 'yehe': 'city_bamiancheng',
 'wula': 'city_wushecheng',
-'bayegu': 'bf_jiluoshan',
+'bayegu': 'city_baidalik',
     'ketagalan': 'city_mengjia',
 'suke': 'city_shuanghe',
 'gaochang': 'city_chiting',
@@ -841,7 +841,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
   'messenia': 'city_sparta',   // 美塞尼亚（伊托美山在斯巴达据点 50 km 内）
   'rhodes': 'city_rhodes',   // 罗得
   'zhongshan': 'city_zhongshan',   // 中山（中山武公居顾，即定州）
-  'linhu': 'bf_yunzhongcheng',   // 林胡（云中一带）
+  'linhu': 'city_meiji',   // 林胡（云中一带）
   'chalcis': 'city_thebes',   // 卡尔基斯（在底比斯据点 50km 内）
   'plataea': 'city_thebes',   // 普拉提亚（在底比斯据点 50km 内）
   'methone': 'city_salonica',   // 梅托涅（在佩拉据点 50km 内）
@@ -1050,7 +1050,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
   'tbilisi_emirate': 'city_dibilisi',
   'hafsids': 'city_jiataji',
   'lorraine': 'city_nancy',
-  'nan_xiongnu': 'bf_eyangling',
+  'nan_xiongnu': 'city_meiji',
   'yudan_xiongnu': 'city_karakorum',
   'shifa_rouran': 'city_karakorum',
   'maoyi': 'city_honolulu',

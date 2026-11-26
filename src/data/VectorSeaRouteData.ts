@@ -468,26 +468,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "阿卡-法马古斯塔",
-                type: "sea",
-                id: "sea_city_ake_city_famagusta_20261117",
-                startConnection: "city_ake",
-                endConnection: "city_famagusta"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [35.06889, 32.92139],
-                    [34.8, 33],
-                    [34.34367, 33.49617],
-                    [33.98256, 34.29017],
-                    [33.94, 35.12],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "阿卡-加沙",
                 type: "sea",
                 id: "sea_city_ake_city_jiasa_20261117",
@@ -889,6 +869,61 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
+                name: "安布拉基亚-哈利卡纳苏斯",
+                type: "sea",
+                id: "sea_city_anbulajiya_city_halikanasu_20261117",
+                startConnection: "city_anbulajiya",
+                endConnection: "city_halikanasu"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [20.98, 39.16],
+                    [20.8454, 38.95506],
+                    [20.77744, 38.9494],
+                    [20.73133, 38.92297],
+                    [20.3557, 39.1144],
+                    [20.45858, 38.67378],
+                    [20.33316, 38.70034],
+                    [19.78558, 39.23512],
+                    [19.48919, 39.11802],
+                    [19.8, 38.6],
+                    [20.31918, 37.97152],
+                    [20.39312, 37.88201],
+                    [21.5038, 36.8502],
+                    [21.93546, 36.48611],
+                    [22.119, 36.4492],
+                    [22.39158, 36.3728],
+                    [22.83815, 36.09734],
+                    [23.44932, 36.07632],
+                    [23.6, 36.5],
+                    [23.923, 36.70719],
+                    [24.10253, 36.82236],
+                    [24.2489, 36.91625],
+                    [24.32819, 36.96711],
+                    [24.46665, 37.0503],
+                    [24.63662, 37.15241],
+                    [24.7035, 37.1926],
+                    [24.83076, 37.26906],
+                    [24.95974, 37.34657],
+                    [25.01586, 37.33031],
+                    [25.16928, 37.45968],
+                    [25.17263, 37.48348],
+                    [25.42036, 37.64279],
+                    [25.65789, 37.82153],
+                    [25.76963, 37.90562],
+                    [25.93489, 38.02998],
+                    [25.98914, 38.08091],
+                    [26.36622, 37.81339],
+                    [26.54165, 37.6889],
+                    [26.93833, 37.24336],
+                    [27.43, 37.03],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
                 name: "安布拉基亚-罗马",
                 type: "sea",
                 id: "sea_city_anbulajiya_city_luoma_1794826077417",
@@ -1027,6 +1062,30 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
+                name: "安菲波利斯-斯基亚索斯",
+                type: "sea",
+                id: "sea_city_anfeibolisi_city_skiathos_1794826077252",
+                startConnection: "city_anfeibolisi",
+                endConnection: "city_skiathos",
+                startYear: -3000,
+                endYear: 2000
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [23.85, 40.82],
+                    [24.58785, 40.51203],
+                    [24.95604, 39.99433],
+                    [24.4893, 39.94452],
+                    [23.87919, 39.87941],
+                    [23.38416, 39.9129],
+                    [23.49, 39.16],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
                 name: "安格拉-里斯本",
                 type: "sea",
                 id: "sea_city_angra_city_lisiben_1793854363061",
@@ -1102,6 +1161,33 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
+                name: "安提俄基亚-阿卡",
+                type: "sea",
+                id: "sea_city_antiejiya_city_ake_20261114",
+                startConnection: "city_antiejiya",
+                endConnection: "city_ake"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [36.16, 36.2],
+                    [35.7, 35.9],
+                    [35.59215, 35.53331],
+                    [35.39964, 34.87877],
+                    [35.36502, 34.76107],
+                    [35.29151, 34.51115],
+                    [35.02537, 34.51063],
+                    [35.0516, 34.3484],
+                    [34.91667, 34.33333],
+                    [34.91667, 34],
+                    [34.41667, 33.16667],
+                    [35.06889, 32.92139],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
                 name: "安提俄基亚-贝鲁特",
                 type: "sea",
                 id: "sea_city_antiejiya_city_beirut_20261114",
@@ -1143,27 +1229,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [34.6809, 34.7191],
                     [33.87014, 34.53733],
                     [32.934, 34.664],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "安提俄基亚-马拉托斯",
-                type: "sea",
-                id: "sea_city_antiejiya_city_marathus_1794826077231",
-                startConnection: "city_antiejiya",
-                endConnection: "city_marathus",
-                startYear: -3000,
-                endYear: 2000
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [36.16, 36.2],
-                    [35.7, 35.9],
-                    [35.59215, 35.53331],
-                    [35.9, 34.84],
                 ]
             }
         },
@@ -1460,6 +1525,30 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
+                name: "阿波罗尼亚-凯法利尼亚",
+                type: "sea",
+                id: "sea_city_apollonia_illyria_city_kefalonia_20261117",
+                startConnection: "city_apollonia_illyria",
+                endConnection: "city_kefalonia"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [19.47, 40.72],
+                    [19.01129, 40.3617],
+                    [18.9, 40.1],
+                    [18.82344, 39.77362],
+                    [18.83333, 39.75],
+                    [19, 39.41667],
+                    [19.16667, 39.41667],
+                    [19.91667, 38.66667],
+                    [20.65, 38.25],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
                 name: "阿波罗尼亚-科孚",
                 type: "sea",
                 id: "sea_city_apollonia_illyria_city_kefu_1794826077213",
@@ -1646,6 +1735,31 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [32.27253, 44.12585],
                     [32.91667, 44.66667],
                     [33.49, 44.61],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "塔纳伊斯-君士坦丁堡",
+                type: "sea",
+                id: "sea_city_asu_city_junshitandingbao_20261117",
+                startConnection: "city_asu",
+                endConnection: "city_junshitandingbao"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [39.7, 47.23],
+                    [39.6958, 47.1953],
+                    [39.26733, 47.07567],
+                    [39.0431, 47.104],
+                    [37.6629, 46.8238],
+                    [36.8592, 45.6212],
+                    [36.4, 45],
+                    [33, 43],
+                    [29.13243, 41.24245],
+                    [28.97, 41.01],
                 ]
             }
         },
@@ -2015,44 +2129,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "班加西-法塞利斯",
-                type: "sea",
-                id: "sea_city_banjiaxi_city_phaselis_1794826077435",
-                startConnection: "city_banjiaxi",
-                endConnection: "city_phaselis",
-                startYear: -3000,
-                endYear: 2000
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [20.06, 32.11],
-                    [19.9, 32.5],
-                    [22, 33.3],
-                    [23.43192, 33.73419],
-                    [23.94214, 33.8889],
-                    [24.92666, 34.18744],
-                    [25.77685, 34.44523],
-                    [26.652, 34.71059],
-                    [26.86193, 34.79145],
-                    [27.13354, 34.89605],
-                    [27.49113, 35.03377],
-                    [27.74596, 35.13191],
-                    [28.18071, 35.29935],
-                    [28.35828, 35.36773],
-                    [28.57393, 35.45078],
-                    [28.77178, 35.52698],
-                    [29.63556, 35.85965],
-                    [30, 36],
-                    [30.48431, 36.18444],
-                    [30.63986, 36.3576],
-                    [30.55, 36.52],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "班加西-扎金索斯",
                 type: "sea",
                 id: "sea_city_banjiaxi_city_zakynthos_1794826077389",
@@ -2106,6 +2182,27 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [41, -2.91667],
                     [40.58333, -3],
                     [40.1169, -3.2192],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "巴塞罗那-马西利亚",
+                type: "sea",
+                id: "sea_city_barcelona_city_masailiya_20261117",
+                startConnection: "city_barcelona",
+                endConnection: "city_masailiya"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [2.17, 41.38],
+                    [2.5, 41.3],
+                    [3.3104, 41.7972],
+                    [4.35659, 42.54197],
+                    [5, 43],
+                    [5.37, 43.3],
                 ]
             }
         },
@@ -2778,6 +2875,35 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [19.21967, 39.7878],
                     [19.78558, 39.23512],
                     [19.92, 39.62],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "布林迪西-萨洛纳",
+                type: "sea",
+                id: "sea_city_brundisium_city_salona_20261117",
+                startConnection: "city_brundisium",
+                endConnection: "city_salona"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [17.94, 40.63],
+                    [17.55304, 41.19441],
+                    [17.33802, 41.38099],
+                    [17.3, 41.4],
+                    [17.12631, 41.53661],
+                    [16.89952, 41.86723],
+                    [16.73531, 42.0588],
+                    [16.79593, 42.55981],
+                    [16.61125, 42.76362],
+                    [16.3202, 43.08481],
+                    [16.3457, 43.2385],
+                    [16.41849, 43.34217],
+                    [16.41606, 43.4885],
+                    [16.48, 43.54],
                 ]
             }
         },
@@ -3548,6 +3674,24 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
+                name: "希马鲁塔-伊卡里亚",
+                type: "sea",
+                id: "sea_city_chimarros_city_ikaria_20261117",
+                startConnection: "city_chimarros",
+                endConnection: "city_ikaria"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [25.53, 36.965],
+                    [25.94945, 37.4041],
+                    [26.15, 37.6],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
                 name: "希马鲁塔-罗得城",
                 type: "sea",
                 id: "sea_city_chimarros_city_rhodes_20261117",
@@ -3562,6 +3706,44 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [27.00278, 36.54711],
                     [27.40186, 36.52023],
                     [28.22, 36.44],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "希俄斯-哈利卡纳苏斯",
+                type: "sea",
+                id: "sea_city_chios_city_halikanasu_20261117",
+                startConnection: "city_chios",
+                endConnection: "city_halikanasu"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [26.14, 38.37],
+                    [26.54165, 37.6889],
+                    [26.93833, 37.24336],
+                    [27.43, 37.03],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "希俄斯-卡里斯托斯",
+                type: "sea",
+                id: "sea_city_chios_city_kalisituosi_20261117",
+                startConnection: "city_chios",
+                endConnection: "city_kalisituosi"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [26.14, 38.37],
+                    [25.43244, 38.32716],
+                    [24.6863, 38.0741],
+                    [24.42, 38.01],
                 ]
             }
         },
@@ -3762,28 +3944,19 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "科林斯-希马鲁塔",
+                name: "科林斯-基斯诺斯",
                 type: "sea",
-                id: "sea_city_corinth_city_chimarros_20261117",
+                id: "sea_city_corinth_city_kythnos_20261117",
                 startConnection: "city_corinth",
-                endConnection: "city_chimarros"
+                endConnection: "city_kythnos"
             },
             geometry: {
                 type: "LineString",
                 coordinates: [
                     [22.88, 37.906],
                     [23.6425, 37.8192],
-                    [23.77168, 37.62684],
-                    [23.88591, 37.61615],
-                    [23.9657, 37.5496],
-                    [24.15979, 37.35615],
-                    [24.23668, 37.27952],
-                    [24.45763, 37.27678],
-                    [24.7035, 37.1926],
-                    [24.63662, 37.15241],
-                    [24.91796, 36.94176],
-                    [25.09028, 36.88354],
-                    [25.53, 36.965],
+                    [23.7233, 37.63137],
+                    [24.42, 37.39],
                 ]
             }
         },
@@ -3811,40 +3984,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [18.12396, 36.79162],
                     [15.58584, 37.11657],
                     [15.28, 37.07],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "科林斯-以弗所",
-                type: "sea",
-                id: "sea_city_corinth_city_yifusuo_1794568212773",
-                startConnection: "city_corinth",
-                endConnection: "city_yifusuo"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [22.88, 37.906],
-                    [23.6425, 37.8192],
-                    [23.77168, 37.62684],
-                    [23.88591, 37.61615],
-                    [23.9657, 37.5496],
-                    [24.15979, 37.35615],
-                    [24.23668, 37.27952],
-                    [24.45763, 37.27678],
-                    [24.7035, 37.1926],
-                    [24.83077, 37.26906],
-                    [24.95974, 37.34657],
-                    [25.01586, 37.33031],
-                    [25.16928, 37.45968],
-                    [25.17264, 37.48348],
-                    [25.42036, 37.64279],
-                    [25.65789, 37.82153],
-                    [25.76963, 37.90562],
-                    [25.93489, 38.02998],
-                    [27.34, 37.94],
                 ]
             }
         },
@@ -5116,6 +5255,30 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
+                name: "哥本哈根-哥德堡",
+                type: "sea",
+                id: "sea_city_gebenhagen_city_gothenburg_1794826077269",
+                startConnection: "city_gebenhagen",
+                endConnection: "city_gothenburg",
+                startYear: -3000,
+                endYear: 2000
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [12.57, 55.68],
+                    [12.75, 55.9],
+                    [12.62973, 56.06389],
+                    [12.40912, 56.33738],
+                    [11.98857, 56.90525],
+                    [11.4, 57.7],
+                    [11.97, 57.7],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
                 name: "哥本哈根-海瑟比",
                 type: "sea",
                 id: "sea_city_gebenhagen_city_hedeby_20261117",
@@ -5151,37 +5314,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [12.2, 54.5],
                     [11.66199, 54.43491],
                     [10.69, 53.87],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "哥本哈根-里伯",
-                type: "sea",
-                id: "sea_city_gebenhagen_city_ribe_20261117",
-                startConnection: "city_gebenhagen",
-                endConnection: "city_ribe"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [12.57, 55.68],
-                    [12.75, 55.9],
-                    [12.62973, 56.06389],
-                    [12.40912, 56.33738],
-                    [11.98857, 56.90525],
-                    [11.4, 57.7],
-                    [10.7333, 57.8],
-                    [9.97367, 57.86106],
-                    [9.91611, 57.86569],
-                    [9.75477, 57.87865],
-                    [8.01733, 57.3946],
-                    [7.5683, 57.2695],
-                    [7.58333, 57],
-                    [7.58333, 55.33333],
-                    [7.75, 55.16667],
-                    [8.76, 55.33],
                 ]
             }
         },
@@ -5325,27 +5457,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "古今岛-五岛",
-                type: "sea",
-                id: "sea_city_gogeumdo_city_goto_20261117",
-                startConnection: "city_gogeumdo",
-                endConnection: "city_goto"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [126.85, 34.42],
-                    [126.64315, 33.73542],
-                    [127.10358, 33.55513],
-                    [127.63316, 32.92518],
-                    [128.0145, 33.05486],
-                    [128.841, 32.6955],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "古今岛-石臼岛",
                 type: "sea",
                 id: "sea_city_gogeumdo_city_shijiudao_1794826077176",
@@ -5439,6 +5550,27 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [7.58333, 55.33333],
                     [7.75, 55.16667],
                     [8.76, 55.33],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "五岛-鹿儿岛城",
+                type: "sea",
+                id: "sea_city_goto_city_satsuma_20261117",
+                startConnection: "city_goto",
+                endConnection: "city_satsuma"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [128.841, 32.6955],
+                    [129.35303, 32.50976],
+                    [129.74304, 32.46111],
+                    [130.08637, 31.8449],
+                    [129.982, 31.49192],
+                    [130.5583, 31.6003],
                 ]
             }
         },
@@ -5668,6 +5800,65 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [125.18921, 25.02588],
                     [127.37571, 25.98507],
                     [127.72, 26.22],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "古里-马林迪",
+                type: "sea",
+                id: "sea_city_guli_city_malindi_1793865726446",
+                startConnection: "city_guli",
+                endConnection: "city_malindi"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [75.78, 11.25],
+                    [75.08333, 11.33333],
+                    [74.41667, 12.16667],
+                    [74.77844, 12.81716],
+                    [74.13352, 12.77336],
+                    [75.3, 9.7],
+                    [70, 10],
+                    [65.12677, 10.03577],
+                    [65.0002, 10.0367],
+                    [64.69686, 10.03447],
+                    [64.30325, 10.03158],
+                    [62.0601, 10.5802],
+                    [60.82573, 10.86698],
+                    [59.894, 11.08346],
+                    [55.0415, 12.74752],
+                    [54.91667, 12.33333],
+                    [54.66667, 12.08333],
+                    [53.66667, 11.91667],
+                    [53.5, 11.75],
+                    [51.83333, 11.75],
+                    [51.66667, 11.91667],
+                    [51.58333, 11.83333],
+                    [51.75, 10.16667],
+                    [51.25, 10],
+                    [51.25, 9.16667],
+                    [50.91667, 8.83333],
+                    [50.58333, 8],
+                    [50.08333, 7.5],
+                    [50.08333, 7.16667],
+                    [49.75, 6.83333],
+                    [49.25, 5.5],
+                    [48.41667, 4.5],
+                    [48.08333, 3.83333],
+                    [46.16667, 1.91667],
+                    [44.83333, 1.25],
+                    [42.58333, -1],
+                    [42.58333, -1.16667],
+                    [42.08333, -1.66667],
+                    [42.08333, -1.83333],
+                    [41.33333, -2.58333],
+                    [41.16667, -2.58333],
+                    [41, -2.91667],
+                    [40.58333, -3],
+                    [40.1169, -3.2192],
                 ]
             }
         },
@@ -6095,37 +6286,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "哈利卡纳苏斯-米洛斯",
-                type: "sea",
-                id: "sea_city_halikanasu_city_melos_20261117",
-                startConnection: "city_halikanasu",
-                endConnection: "city_melos"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [27.43, 37.03],
-                    [26.93833, 37.24336],
-                    [26.54165, 37.6889],
-                    [26.36622, 37.81339],
-                    [25.98914, 38.08091],
-                    [25.93489, 38.02998],
-                    [25.76963, 37.90562],
-                    [25.65789, 37.82153],
-                    [25.42036, 37.64279],
-                    [25.17263, 37.48348],
-                    [25.16928, 37.45968],
-                    [25.01586, 37.33031],
-                    [24.95974, 37.34657],
-                    [24.83076, 37.26906],
-                    [24.7035, 37.1926],
-                    [24.423, 36.725],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "哈利卡纳苏斯-法塞利斯",
                 type: "sea",
                 id: "sea_city_halikanasu_city_phaselis_1794826077303",
@@ -6148,28 +6308,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [30.48431, 36.18444],
                     [30.63986, 36.3576],
                     [30.55, 36.52],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "哈利卡纳苏斯-以弗所",
-                type: "sea",
-                id: "sea_city_halikanasu_city_yifusuo_1794826077200",
-                startConnection: "city_halikanasu",
-                endConnection: "city_yifusuo",
-                startYear: -3000,
-                endYear: 2000
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [27.43, 37.03],
-                    [26.93833, 37.24336],
-                    [26.54165, 37.6889],
-                    [26.36622, 37.81339],
-                    [27.34, 37.94],
                 ]
             }
         },
@@ -6807,24 +6945,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "伊卡里亚-希马鲁塔",
-                type: "sea",
-                id: "sea_city_ikaria_city_chimarros_20261117",
-                startConnection: "city_ikaria",
-                endConnection: "city_chimarros"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [26.15, 37.6],
-                    [25.94945, 37.4041],
-                    [25.53, 36.965],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "伊卡里亚-希俄斯",
                 type: "sea",
                 id: "sea_city_ikaria_city_chios_1794822589266",
@@ -6837,6 +6957,28 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [26.15, 37.6],
                     [26.12677, 38.21014],
                     [26.14, 38.37],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "占卑-马六甲",
+                type: "sea",
+                id: "sea_city_jambi_city_malacca_20261117",
+                startConnection: "city_jambi",
+                endConnection: "city_malacca"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [103.61, -1.59],
+                    [104.1371, -0.58662],
+                    [103.84277, 0.56853],
+                    [103.62305, 0.73881],
+                    [103.6, 1.1],
+                    [102, 2],
+                    [102.25, 2.19],
                 ]
             }
         },
@@ -7122,42 +7264,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "迦太基-热那亚",
-                type: "sea",
-                id: "sea_city_jiataji_city_genoa_20261117",
-                startConnection: "city_jiataji",
-                endConnection: "city_genoa"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [10.32, 36.85],
-                    [10.37303, 37.48209],
-                    [10.35893, 37.61585],
-                    [10.34115, 37.78447],
-                    [10.31916, 37.99304],
-                    [10.31151, 38.06561],
-                    [10.29394, 38.23221],
-                    [10.23353, 38.80518],
-                    [10.22458, 38.89001],
-                    [10.20007, 39.1225],
-                    [10.14268, 39.66677],
-                    [10, 41.02],
-                    [10.25785, 41.29661],
-                    [10.12195, 41.59993],
-                    [10.09003, 41.67119],
-                    [9.94725, 41.98988],
-                    [9.8437, 42.221],
-                    [9.61827, 42.81096],
-                    [9.49526, 43.13287],
-                    [9.1674, 43.9909],
-                    [8.94, 44.4],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "迦太基-巴勒莫",
                 type: "sea",
                 id: "sea_city_jiataji_city_palermo_1793846077370",
@@ -7389,31 +7495,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [138.5, 34.25],
                     [137.33333, 34.25],
                     [136.84, 34.48],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "君士坦丁堡-阿克曼",
-                type: "sea",
-                id: "sea_city_junshitandingbao_city_akeman_20261114",
-                startConnection: "city_junshitandingbao",
-                endConnection: "city_akeman"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [28.97, 41.01],
-                    [29.13243, 41.24245],
-                    [29.59641, 42.5965],
-                    [30.01163, 43.80814],
-                    [30.11441, 44.09065],
-                    [29.83333, 44.41667],
-                    [30.16667, 44.91667],
-                    [30.58333, 45],
-                    [30.58333, 45.5],
-                    [30.34, 46.19],
                 ]
             }
         },
@@ -7772,25 +7853,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "卡里斯托斯-希俄斯",
-                type: "sea",
-                id: "sea_city_kalisituosi_city_chios_20261117",
-                startConnection: "city_kalisituosi",
-                endConnection: "city_chios"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [24.42, 38.01],
-                    [24.6863, 38.0741],
-                    [25.43244, 38.32716],
-                    [26.14, 38.37],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "卡里斯托斯-基斯诺斯",
                 type: "sea",
                 id: "sea_city_kalisituosi_city_kythnos_1794820618957",
@@ -7803,6 +7865,25 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [24.42, 38.01],
                     [24.43799, 37.69038],
                     [24.42, 37.39],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "卡里斯托斯-斯基亚索斯",
+                type: "sea",
+                id: "sea_city_kalisituosi_city_skiathos_20261117",
+                startConnection: "city_kalisituosi",
+                endConnection: "city_skiathos"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [24.42, 38.01],
+                    [24.35041, 38.55755],
+                    [24.1753, 38.8096],
+                    [23.49, 39.16],
                 ]
             }
         },
@@ -8245,33 +8326,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "凯法利尼亚-安布拉基亚",
-                type: "sea",
-                id: "sea_city_kefalonia_city_anbulajiya_20261117",
-                startConnection: "city_kefalonia",
-                endConnection: "city_anbulajiya"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [20.65, 38.25],
-                    [20.31918, 37.97152],
-                    [19.8, 38.6],
-                    [19.48919, 39.11802],
-                    [19.78558, 39.23512],
-                    [20.33316, 38.70034],
-                    [20.45858, 38.67378],
-                    [20.3557, 39.1144],
-                    [20.73133, 38.92297],
-                    [20.77744, 38.9494],
-                    [20.8454, 38.95506],
-                    [20.98, 39.16],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "凯法利尼亚-科孚",
                 type: "sea",
                 id: "sea_city_kefalonia_city_kefu_1794822067184",
@@ -8324,33 +8378,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [20.65, 38.25],
                     [20.68049, 37.97709],
                     [20.9, 37.78],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "科孚-梅西纳",
-                type: "sea",
-                id: "sea_city_kefu_city_messina_20261117",
-                startConnection: "city_kefu",
-                endConnection: "city_messina"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [19.92, 39.62],
-                    [18.83333, 39.75],
-                    [18.66667, 39.41667],
-                    [17.83333, 39.41667],
-                    [17.66667, 39.58333],
-                    [17.58333, 38.83333],
-                    [17.41667, 38.66667],
-                    [17, 38.58333],
-                    [16.91667, 38.16667],
-                    [16.33333, 37.58333],
-                    [15.58333, 37.5],
-                    [15.55, 38.19],
                 ]
             }
         },
@@ -8557,6 +8584,27 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
+                name: "干地亚要塞-罗得城",
+                type: "sea",
+                id: "sea_city_knossos_city_rhodes_20261117",
+                startConnection: "city_knossos",
+                endConnection: "city_rhodes"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [25.13, 35.33],
+                    [25.82673, 35.71936],
+                    [26.80425, 36.06149],
+                    [26.91887, 36.10161],
+                    [27.2, 36.2],
+                    [28.22, 36.44],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
                 name: "科洛西-马拉托斯",
                 type: "sea",
                 id: "sea_city_kolossi_city_marathus_20261117",
@@ -8572,6 +8620,29 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [34.9808, 34.78634],
                     [35.2934, 34.85642],
                     [35.9, 34.84],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "科洛西-法塞利斯",
+                type: "sea",
+                id: "sea_city_kolossi_city_phaselis_20261117",
+                startConnection: "city_kolossi",
+                endConnection: "city_phaselis"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [32.934, 34.664],
+                    [32.8814, 34.5083],
+                    [32.42426, 34.62214],
+                    [31.96397, 34.8264],
+                    [31.57014, 35.00116],
+                    [30.82899, 35.33005],
+                    [30.90509, 35.93966],
+                    [30.55, 36.52],
                 ]
             }
         },
@@ -8767,30 +8838,21 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "拉塔基亚-罗得城",
+                name: "莱姆诺斯-米蒂利尼",
                 type: "sea",
-                id: "sea_city_latajiya_city_rhodes_1793850826048",
-                startConnection: "city_latajiya",
-                endConnection: "city_rhodes"
+                id: "sea_city_lemnos_city_mytilene_20261117",
+                startConnection: "city_lemnos",
+                endConnection: "city_mytilene"
             },
             geometry: {
                 type: "LineString",
                 coordinates: [
-                    [35.79, 35.52],
-                    [34.99157, 35.87376],
-                    [34.80612, 35.86689],
-                    [34.67849, 35.86217],
-                    [34.40477, 35.85203],
-                    [33.79933, 35.82961],
-                    [33.61787, 35.82288],
-                    [33, 35.8],
-                    [31.53935, 35.89738],
-                    [30.90509, 35.93966],
-                    [30.16667, 35.91667],
-                    [30, 35.75],
-                    [29, 35.75],
-                    [28.66667, 36.08333],
-                    [28.22, 36.44],
+                    [25.06, 39.88],
+                    [26.0344, 39.47593],
+                    [26.08051, 39.4422],
+                    [26.34506, 39.42346],
+                    [26.41787, 39.37657],
+                    [26.555, 39.11],
                 ]
             }
         },
@@ -9328,46 +9390,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "吕贝克-奥斯陆",
-                type: "sea",
-                id: "sea_city_lubeck_city_oslo_1794826077396",
-                startConnection: "city_lubeck",
-                endConnection: "city_oslo",
-                startYear: -3000,
-                endYear: 2000
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [10.69, 53.87],
-                    [11.66199, 54.43491],
-                    [11.14295, 54.5945],
-                    [10.82988, 54.6793],
-                    [11.09455, 55.04684],
-                    [10.9, 55.6],
-                    [10.92327, 55.83884],
-                    [10.95062, 56.11953],
-                    [11.13509, 56.71456],
-                    [10.77316, 57.13748],
-                    [10.69437, 57.37065],
-                    [10.7333, 57.8],
-                    [10.72464, 58.13806],
-                    [10.72231, 58.22924],
-                    [10.70164, 59.03711],
-                    [10.7, 59.1],
-                    [10.58395, 59.26588],
-                    [10.56267, 59.44577],
-                    [10.64129, 59.57451],
-                    [10.60421, 59.68213],
-                    [10.54604, 59.80694],
-                    [10.64987, 59.88532],
-                    [10.75, 59.91],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "吕贝克-什切青",
                 type: "sea",
                 id: "sea_city_lubeck_city_shiqieqing_1794826077287",
@@ -9427,42 +9449,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "罗马-巴塞罗那",
-                type: "sea",
-                id: "sea_city_luoma_city_barcelona_20261114",
-                startConnection: "city_luoma",
-                endConnection: "city_barcelona"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [12.49, 41.9],
-                    [11.0842, 41.45723],
-                    [10.83087, 41.6132],
-                    [10.54131, 41.44926],
-                    [10.25785, 41.29661],
-                    [9.88739, 41.335],
-                    [9.71343, 41.35325],
-                    [9.4091, 41.38454],
-                    [9.26216, 41.30928],
-                    [8.9676, 41.29586],
-                    [8.42477, 41.29621],
-                    [7.57645, 41.29675],
-                    [6.40138, 41.29751],
-                    [6.33008, 41.29755],
-                    [5.61628, 41.29801],
-                    [5.03705, 41.29838],
-                    [4.853, 41.2985],
-                    [4.07014, 41.299],
-                    [3.23732, 41.29953],
-                    [2.5, 41.3],
-                    [2.17, 41.38],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "罗马-卡利亚里",
                 type: "sea",
                 id: "sea_city_luoma_city_cagliari_1788228676707",
@@ -9483,6 +9469,33 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [10.14268, 39.66677],
                     [9.65, 38.9],
                     [9.12, 39.22],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "罗马-梅西纳",
+                type: "sea",
+                id: "sea_city_luoma_city_messina_1794826077359",
+                startConnection: "city_luoma",
+                endConnection: "city_messina",
+                startYear: -3000,
+                endYear: 2000
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [12.49, 41.9],
+                    [11.87203, 40.97216],
+                    [12.36045, 40.67144],
+                    [12.61019, 40.09738],
+                    [12.66742, 39.96583],
+                    [12.6899, 39.91415],
+                    [13.74365, 39.48094],
+                    [14.00827, 39.33881],
+                    [14.94698, 38.80788],
+                    [15.55, 38.19],
                 ]
             }
         },
@@ -9618,28 +9631,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "马六甲-占卑",
-                type: "sea",
-                id: "sea_city_malacca_city_jambi_20261117",
-                startConnection: "city_malacca",
-                endConnection: "city_jambi"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [102.25, 2.19],
-                    [102, 2],
-                    [103.6, 1.1],
-                    [103.62305, 0.73881],
-                    [103.84277, 0.56853],
-                    [104.1371, -0.58662],
-                    [103.61, -1.59],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "马六甲-昆仑岛",
                 type: "sea",
                 id: "sea_city_malacca_city_kunlundao_1793853908735",
@@ -9715,39 +9706,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [96.5, 5.75],
                     [96.16667, 6.08333],
                     [95.32, 5.55],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "马林迪-柯枝",
-                type: "sea",
-                id: "sea_city_malindi_city_cochin_1793650000001",
-                startConnection: "city_malindi",
-                endConnection: "city_cochin"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [40.1169, -3.2192],
-                    [40.58333, -3.33333],
-                    [40.08333, -4.16667],
-                    [40.3, -4.2],
-                    [47.05822, -1.28],
-                    [50, -0.00001],
-                    [53.07862, 3.11951],
-                    [56.17013, 6.2239],
-                    [57.13337, 7.18448],
-                    [60, 10],
-                    [64.30325, 10.03158],
-                    [64.69686, 10.03447],
-                    [65.0002, 10.0367],
-                    [65.12677, 10.03577],
-                    [70, 10],
-                    [75.3, 9.7],
-                    [76.19568, 9.87686],
-                    [76.24, 9.97],
                 ]
             }
         },
@@ -10110,27 +10068,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "马西利亚-巴塞罗那",
-                type: "sea",
-                id: "sea_city_masailiya_city_barcelona_20261117",
-                startConnection: "city_masailiya",
-                endConnection: "city_barcelona"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [5.37, 43.3],
-                    [5, 43],
-                    [4.35659, 42.54197],
-                    [3.3104, 41.7972],
-                    [2.5, 41.3],
-                    [2.17, 41.38],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "马西利亚-纳博讷",
                 type: "sea",
                 id: "sea_city_masailiya_city_nabone_1794826077255",
@@ -10191,6 +10128,26 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [24.46665, 37.0503],
                     [24.64371, 36.87383],
                     [25.53, 36.965],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "米洛斯-科林斯",
+                type: "sea",
+                id: "sea_city_melos_city_corinth_1794568049751",
+                startConnection: "city_melos",
+                endConnection: "city_corinth"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [24.423, 36.725],
+                    [24.05801, 37.20049],
+                    [23.77168, 37.62684],
+                    [23.6425, 37.8192],
+                    [22.88, 37.906],
                 ]
             }
         },
@@ -10364,6 +10321,25 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [25.76963, 37.90562],
                     [25.94945, 37.4041],
                     [25.53, 36.965],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "米利都-伊卡里亚",
+                type: "sea",
+                id: "sea_city_miletus_city_ikaria_1794822599026",
+                startConnection: "city_miletus",
+                endConnection: "city_ikaria"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [27.2783, 37.5303],
+                    [26.93833, 37.24336],
+                    [26.54165, 37.6889],
+                    [26.15, 37.6],
                 ]
             }
         },
@@ -12106,6 +12082,38 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
+                name: "奥斯陆-哥本哈根",
+                type: "sea",
+                id: "sea_city_oslo_city_gebenhagen_1794821593885",
+                startConnection: "city_oslo",
+                endConnection: "city_gebenhagen"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [10.75, 59.91],
+                    [10.64987, 59.88532],
+                    [10.54604, 59.80694],
+                    [10.60421, 59.68213],
+                    [10.64129, 59.57451],
+                    [10.56267, 59.44577],
+                    [10.58395, 59.26588],
+                    [10.7, 59.1],
+                    [10.70164, 59.03711],
+                    [10.88745, 58.6855],
+                    [11.11647, 58.24286],
+                    [11.4, 57.7],
+                    [11.98857, 56.90525],
+                    [12.40912, 56.33738],
+                    [12.62973, 56.06389],
+                    [12.75, 55.9],
+                    [12.57, 55.68],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
                 name: "奥斯陆-塔林",
                 type: "sea",
                 id: "sea_city_oslo_city_talin_1794826077418",
@@ -12562,45 +12570,25 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "法塞利斯-科洛西",
+                name: "法塞利斯-法马古斯塔",
                 type: "sea",
-                id: "sea_city_phaselis_city_kolossi_20261117",
+                id: "sea_city_phaselis_city_famagusta_20261117",
                 startConnection: "city_phaselis",
-                endConnection: "city_kolossi"
+                endConnection: "city_famagusta"
             },
             geometry: {
                 type: "LineString",
                 coordinates: [
                     [30.55, 36.52],
-                    [30.90509, 35.93966],
-                    [30.82899, 35.33005],
-                    [31.57014, 35.00116],
-                    [31.96397, 34.8264],
-                    [32.42426, 34.62214],
-                    [32.8814, 34.5083],
-                    [32.934, 34.664],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "法塞利斯-罗得城",
-                type: "sea",
-                id: "sea_city_phaselis_city_rhodes_20261117",
-                startConnection: "city_phaselis",
-                endConnection: "city_rhodes"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [30.55, 36.52],
-                    [30.83333, 35.91667],
-                    [30.16667, 35.91667],
-                    [30, 35.75],
-                    [29, 35.75],
-                    [28.66667, 36.08333],
-                    [28.22, 36.44],
+                    [31.16667, 36.25],
+                    [31.5, 36.25],
+                    [32.08333, 35.66667],
+                    [31.75, 35.5],
+                    [31.75, 34.66667],
+                    [32.16667, 34.25],
+                    [33.33333, 34.25],
+                    [33.5, 34.41667],
+                    [33.94, 35.12],
                 ]
             }
         },
@@ -12683,32 +12671,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [121.83333, 38.41667],
                     [121.33333, 38.41667],
                     [120.72, 37.82],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "皮岛-开城",
-                type: "sea",
-                id: "sea_city_pidao_city_kaesong_20261024",
-                startConnection: "city_pidao",
-                endConnection: "city_kaesong",
-                startYear: -3000,
-                endYear: 2000
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [124.6611, 39.5539],
-                    [124.08333, 39.33333],
-                    [124.25, 38.66667],
-                    [124.08333, 38.5],
-                    [124.08333, 37.66667],
-                    [124.33333, 37.41667],
-                    [125.25, 37.33333],
-                    [125.5, 37.4],
-                    [126.55, 37.97],
                 ]
             }
         },
@@ -12985,6 +12947,38 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
+                name: "皮洛斯-伊卡里亚",
+                type: "sea",
+                id: "sea_city_pylos_city_ikaria_20261117",
+                startConnection: "city_pylos",
+                endConnection: "city_ikaria"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [21.7, 36.91],
+                    [22.39158, 36.3728],
+                    [22.83815, 36.09734],
+                    [23.44932, 36.07632],
+                    [23.6, 36.5],
+                    [23.923, 36.70719],
+                    [24.10253, 36.82236],
+                    [24.2489, 36.91625],
+                    [24.32819, 36.96711],
+                    [24.46665, 37.0503],
+                    [24.63662, 37.15241],
+                    [24.7035, 37.1926],
+                    [24.83076, 37.26906],
+                    [24.95974, 37.34657],
+                    [25.01586, 37.33031],
+                    [25.14568, 37.29271],
+                    [26.15, 37.6],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
                 name: "皮洛斯-扎金索斯",
                 type: "sea",
                 id: "sea_city_pylos_city_zakynthos_1794822059164",
@@ -13055,26 +13049,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [113.75341, 22.47214],
                     [113.68515, 22.70399],
                     [113.26, 23.12],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "刺桐-承天",
-                type: "sea",
-                id: "sea_city_qingjingsi_city_tainan_20261117",
-                startConnection: "city_qingjingsi",
-                endConnection: "city_tainan"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [118.5833, 24.9],
-                    [119.33882, 24.44886],
-                    [120, 23.91253],
-                    [119.87732, 23.01402],
-                    [120.2, 22.99],
                 ]
             }
         },
@@ -13422,21 +13396,22 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "罗得城-干地亚要塞",
+                name: "罗得城-法塞利斯",
                 type: "sea",
-                id: "sea_city_rhodes_city_knossos_20261117",
+                id: "sea_city_rhodes_city_phaselis_20261117",
                 startConnection: "city_rhodes",
-                endConnection: "city_knossos"
+                endConnection: "city_phaselis"
             },
             geometry: {
                 type: "LineString",
                 coordinates: [
                     [28.22, 36.44],
-                    [27.2, 36.2],
-                    [26.91887, 36.10161],
-                    [26.80425, 36.06149],
-                    [25.82673, 35.71936],
-                    [25.13, 35.33],
+                    [28.66667, 36.08333],
+                    [29, 35.75],
+                    [30, 35.75],
+                    [30.16667, 35.91667],
+                    [30.83333, 35.91667],
+                    [30.55, 36.52],
                 ]
             }
         },
@@ -13583,6 +13558,39 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
+                name: "鲁斯皮纳-巴塞罗那",
+                type: "sea",
+                id: "sea_city_ruspina_city_barcelona_20261117",
+                startConnection: "city_ruspina",
+                endConnection: "city_barcelona"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [10.82, 35.76],
+                    [11.25, 36.33333],
+                    [11.21521, 36.60331],
+                    [11.3579, 36.7887],
+                    [11.03681, 37.34663],
+                    [11, 37.5],
+                    [10.34115, 37.78447],
+                    [9.78007, 38.02673],
+                    [8.92653, 38.39526],
+                    [8.4301, 38.6096],
+                    [7.531, 38.98023],
+                    [6.26684, 39.50134],
+                    [5.0654, 39.9966],
+                    [4.66177, 40.20167],
+                    [4.0018, 40.53698],
+                    [3.45052, 40.81707],
+                    [2.98328, 41.05446],
+                    [2.17, 41.38],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
                 name: "圣瓦莱里-伦敦",
                 type: "sea",
                 id: "sea_city_saint_valery_city_lundun_20261114",
@@ -13717,35 +13725,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [14.66401, 43.60154],
                     [14.52538, 43.61558],
                     [13.52, 43.62],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "萨洛纳-布林迪西",
-                type: "sea",
-                id: "sea_city_salona_city_brundisium_20261117",
-                startConnection: "city_salona",
-                endConnection: "city_brundisium"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [16.48, 43.54],
-                    [16.41606, 43.4885],
-                    [16.41849, 43.34217],
-                    [16.3457, 43.2385],
-                    [16.3202, 43.08481],
-                    [16.61125, 42.76362],
-                    [16.79593, 42.55981],
-                    [16.73531, 42.0588],
-                    [16.89952, 41.86723],
-                    [17.12631, 41.53661],
-                    [17.3, 41.4],
-                    [17.33802, 41.38099],
-                    [17.55304, 41.19441],
-                    [17.94, 40.63],
                 ]
             }
         },
@@ -13909,23 +13888,23 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "上海-石臼岛",
+                name: "上海-星主厅",
                 type: "sea",
-                id: "sea_city_shanghai_city_shijiudao_20261117",
+                id: "sea_city_shanghai_city_xingzhuting_1793609800024",
                 startConnection: "city_shanghai",
-                endConnection: "city_shijiudao"
+                endConnection: "city_xingzhuting",
+                startYear: -3000,
+                endYear: 2000
             },
             geometry: {
                 type: "LineString",
                 coordinates: [
                     [121.47, 31.23],
-                    [122.25, 31.5],
-                    [122.25, 32.33333],
-                    [121.25, 33.16667],
-                    [121.25, 33.5],
-                    [120.58333, 34.83333],
-                    [120.08333, 35],
-                    [119.55, 35.42],
+                    [121.83975, 31.2586],
+                    [122.9, 31.3],
+                    [125.34383, 32.98374],
+                    [126.03516, 33.45436],
+                    [126.5215, 33.5131],
                 ]
             }
         },
@@ -14234,6 +14213,37 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
+                name: "石臼岛-乌骨岛",
+                type: "sea",
+                id: "sea_city_shijiudao_city_wugudao_20261117",
+                startConnection: "city_shijiudao",
+                endConnection: "city_wugudao"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [119.55, 35.42],
+                    [120.33333, 35.41667],
+                    [120.66667, 35.58333],
+                    [121.16667, 35.58333],
+                    [121.33333, 35.91667],
+                    [121.66667, 35.91667],
+                    [121.83333, 36.41667],
+                    [122.5, 36.41667],
+                    [122.91667, 36.66667],
+                    [122.91667, 37],
+                    [123.08333, 37.16667],
+                    [123.08333, 37.83333],
+                    [122.66667, 37.91667],
+                    [122.5, 38.08333],
+                    [121.5, 38.08333],
+                    [120.9, 38.35],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
                 name: "下田-鸟羽",
                 type: "sea",
                 id: "sea_city_shimoda_city_toba_1793853627188",
@@ -14527,27 +14537,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "顺天-鸣梁",
-                type: "sea",
-                id: "sea_city_suncheon_k_city_jindo_20261117",
-                startConnection: "city_suncheon_k",
-                endConnection: "city_jindo"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [127.4991, 34.9652],
-                    [128.16667, 34.25],
-                    [127.83333, 33.75],
-                    [127.10358, 33.55513],
-                    [126.64315, 33.73542],
-                    [126.263, 34.487],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "顺天-金石馆",
                 type: "sea",
                 id: "sea_city_suncheon_k_city_tsushima_20261024",
@@ -14586,34 +14575,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [71.5, 20.41667],
                     [70, 20.41667],
                     [70.4014, 20.8878],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "锡拉库萨-雅典",
-                type: "sea",
-                id: "sea_city_syracuse_city_yadian_1793609800034",
-                startConnection: "city_syracuse",
-                endConnection: "city_yadian",
-                startYear: -3000,
-                endYear: 2000
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [15.28, 37.07],
-                    [15.58584, 37.11657],
-                    [18.12396, 36.79162],
-                    [21.7, 36.3],
-                    [21.84608, 36.13144],
-                    [22.37763, 36.11317],
-                    [22.83815, 36.09734],
-                    [23.44932, 36.07632],
-                    [23.6, 36.5],
-                    [23.63671, 37.63947],
-                    [23.72, 37.98],
                 ]
             }
         },
@@ -14674,6 +14635,51 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [120.95123, 25.10974],
                     [121.27533, 25.24394],
                     [121.5, 25.03],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "承天-北大年",
+                type: "sea",
+                id: "sea_city_tainan_city_pattani_1793630766053",
+                startConnection: "city_tainan",
+                endConnection: "city_pattani",
+                startYear: 1604,
+                endYear: 2000
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [120.2, 22.99],
+                    [120.14099, 22.70211],
+                    [120, 22.1],
+                    [117.43799, 21.92254],
+                    [116.5017, 20.60111],
+                    [115.84106, 19.66628],
+                    [114.33833, 17.57013],
+                    [112.965, 15.7278],
+                    [111.47835, 12.52398],
+                    [110.61863, 12.33543],
+                    [109.75891, 12.14675],
+                    [109.58333, 11.83333],
+                    [109.58333, 11.33333],
+                    [109.25, 11],
+                    [109.25, 10.16667],
+                    [108.5, 10.08333],
+                    [108.41667, 10.33333],
+                    [108.16667, 10.41667],
+                    [107.16667, 9.91667],
+                    [106.91667, 9.5],
+                    [107.08333, 9.16667],
+                    [107, 8.25],
+                    [107.3207, 7.6091],
+                    [104.76456, 6.12006],
+                    [103.53364, 5.51118],
+                    [102.42416, 6.32349],
+                    [101.60568, 6.96323],
+                    [101.25, 6.867],
                 ]
             }
         },
@@ -14884,21 +14890,21 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "沓氏-乌骨岛",
+                name: "沓氏-蓬莱",
                 type: "sea",
-                id: "sea_city_tashi_city_wugudao_1794826077246",
+                id: "sea_city_tashi_city_dengzhou_20261117",
                 startConnection: "city_tashi",
-                endConnection: "city_wugudao",
-                startYear: -3000,
-                endYear: 2000
+                endConnection: "city_dengzhou"
             },
             geometry: {
                 type: "LineString",
                 coordinates: [
                     [121.65, 39.85],
-                    [120.9411, 39.5054],
-                    [120.8861, 38.6268],
-                    [120.9, 38.35],
+                    [120.75, 39.66667],
+                    [120.41667, 39.33333],
+                    [120.41667, 38.83333],
+                    [120, 38.25],
+                    [120.72, 37.82],
                 ]
             }
         },
@@ -14977,6 +14983,27 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
+                name: "特洛伊-羊河",
+                type: "sea",
+                id: "sea_city_teluoyi_city_yanghe_20261117",
+                startConnection: "city_teluoyi",
+                endConnection: "city_yanghe"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [26.2389, 39.9575],
+                    [26.14362, 39.99293],
+                    [26.27, 40.07],
+                    [26.38, 40.15],
+                    [26.49, 40.255],
+                    [26.6, 40.332],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
                 name: "萨索斯-特洛伊",
                 type: "sea",
                 id: "sea_city_thasos_city_teluoyi_1794568294815",
@@ -14996,37 +15023,26 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "提洛-希马鲁塔",
+                name: "提洛-米利都",
                 type: "sea",
-                id: "sea_city_tiluo_city_chimarros_1788854828374",
+                id: "sea_city_tiluo_city_miletus_20261117",
                 startConnection: "city_tiluo",
-                endConnection: "city_chimarros",
-                startYear: -3000,
-                endYear: 2000
+                endConnection: "city_miletus"
             },
             geometry: {
                 type: "LineString",
                 coordinates: [
                     [25.27, 37.39],
-                    [25.53, 36.965],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "提洛-伊卡里亚",
-                type: "sea",
-                id: "sea_city_tiluo_city_ikaria_20261117",
-                startConnection: "city_tiluo",
-                endConnection: "city_ikaria"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [25.27, 37.39],
-                    [25.94945, 37.4041],
-                    [26.15, 37.6],
+                    [25.17263, 37.48348],
+                    [25.42036, 37.64279],
+                    [25.65789, 37.82153],
+                    [25.76963, 37.90562],
+                    [25.93489, 38.02998],
+                    [25.98914, 38.08091],
+                    [26.36622, 37.81339],
+                    [26.54165, 37.6889],
+                    [26.93833, 37.24336],
+                    [27.2783, 37.5303],
                 ]
             }
         },
@@ -15050,26 +15066,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [134.85992, 34.09816],
                     [135.1, 34.37745],
                     [135.5262, 34.6873],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "托罗尼-安菲波利斯",
-                type: "sea",
-                id: "sea_city_torone_city_anfeibolisi_1794568150897",
-                startConnection: "city_torone",
-                endConnection: "city_anfeibolisi"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [23.888, 39.977],
-                    [24.4893, 39.94452],
-                    [24.95604, 39.99433],
-                    [24.58785, 40.51203],
-                    [23.85, 40.82],
                 ]
             }
         },
@@ -15387,11 +15383,37 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "文登-德物岛",
+                name: "文登-鸣梁",
                 type: "sea",
-                id: "sea_city_wendeng_city_dewudao_20261117",
+                id: "sea_city_wendeng_city_jindo_1788088162610",
                 startConnection: "city_wendeng",
-                endConnection: "city_dewudao"
+                endConnection: "city_jindo",
+                startYear: -3000,
+                endYear: 2000
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [122.05, 37.2],
+                    [121.83333, 36.41667],
+                    [122.72342, 36.84163],
+                    [122.78393, 35.31884],
+                    [123.25249, 35.16549],
+                    [125.57373, 34.15273],
+                    [126.263, 34.487],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "文登-开城",
+                type: "sea",
+                id: "sea_city_wendeng_city_kaesong_1788088151382",
+                startConnection: "city_wendeng",
+                endConnection: "city_kaesong",
+                startYear: -3000,
+                endYear: 2000
             },
             geometry: {
                 type: "LineString",
@@ -15401,7 +15423,7 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [122.72342, 36.84163],
                     [123.38706, 37.22935],
                     [125.5, 37.4],
-                    [126.1, 37.05],
+                    [126.55, 37.97],
                 ]
             }
         },
@@ -15566,29 +15588,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "星主厅-顺天",
-                type: "sea",
-                id: "sea_city_xingzhuting_city_suncheon_k_1788088180781",
-                startConnection: "city_xingzhuting",
-                endConnection: "city_suncheon_k",
-                startYear: -3000,
-                endYear: 2000
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [126.5215, 33.5131],
-                    [126.64315, 33.73542],
-                    [127.10358, 33.55513],
-                    [127.83333, 33.75],
-                    [128.16667, 34.25],
-                    [127.4991, 34.9652],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "休达-加的斯",
                 type: "sea",
                 id: "sea_city_xiuta_city_jiadisi_1788228414421",
@@ -15634,39 +15633,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "雅典-科孚",
-                type: "sea",
-                id: "sea_city_yadian_city_kefu_20261117",
-                startConnection: "city_yadian",
-                endConnection: "city_kefu"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [23.72, 37.98],
-                    [23.63671, 37.63947],
-                    [23.6, 36.5],
-                    [23.44932, 36.07632],
-                    [22.83815, 36.09734],
-                    [22.39158, 36.3728],
-                    [22.119, 36.4492],
-                    [21.93546, 36.48611],
-                    [21.4687, 36.57999],
-                    [21.33333, 36.41667],
-                    [21, 36.91667],
-                    [20.66667, 36.91667],
-                    [20.58333, 37.16667],
-                    [20.08333, 37.5],
-                    [19.91667, 37.83333],
-                    [19.91667, 38.66667],
-                    [19.16667, 39.41667],
-                    [19.92, 39.62],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "雅典-干地亚要塞",
                 type: "sea",
                 id: "sea_city_yadian_city_knossos_1788082742241",
@@ -15690,6 +15656,84 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [24.7862, 36.11617],
                     [24.75, 36],
                     [25.13, 35.33],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "雅典-罗得城",
+                type: "sea",
+                id: "sea_city_yadian_city_rhodes_20261117",
+                startConnection: "city_yadian",
+                endConnection: "city_rhodes"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [23.72, 37.98],
+                    [23.88591, 37.61615],
+                    [23.9657, 37.5496],
+                    [24.15979, 37.35615],
+                    [24.23668, 37.27952],
+                    [24.45763, 37.27678],
+                    [24.7035, 37.1926],
+                    [24.83076, 37.26906],
+                    [24.95974, 37.34657],
+                    [25.01586, 37.33031],
+                    [25.14568, 37.29271],
+                    [25.53844, 37.28502],
+                    [26.02335, 37.28312],
+                    [26.21885, 36.96309],
+                    [27.00278, 36.54711],
+                    [27.40186, 36.52023],
+                    [28.22, 36.44],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "雅典-斯库罗斯",
+                type: "sea",
+                id: "sea_city_yadian_city_skyros_20261117",
+                startConnection: "city_yadian",
+                endConnection: "city_skyros"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [23.72, 37.98],
+                    [23.88591, 37.61615],
+                    [24.06365, 37.6215],
+                    [24.1578, 37.5703],
+                    [24.45, 37.8],
+                    [24.53795, 37.90202],
+                    [24.61209, 37.98802],
+                    [24.6863, 38.0741],
+                    [24.563, 38.904],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "雅典-提洛",
+                type: "sea",
+                id: "sea_city_yadian_city_tiluo_20261117",
+                startConnection: "city_yadian",
+                endConnection: "city_tiluo"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [23.72, 37.98],
+                    [23.88591, 37.61615],
+                    [23.9657, 37.5496],
+                    [24.15979, 37.35615],
+                    [24.23668, 37.27952],
+                    [24.45763, 37.27678],
+                    [25.27, 37.39],
                 ]
             }
         },
@@ -15749,27 +15793,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "亚历山大-加沙",
-                type: "sea",
-                id: "sea_city_yalishanda_city_jiasa_20261117",
-                startConnection: "city_yalishanda",
-                endConnection: "city_jiasa"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [29.8925, 31.1975],
-                    [30.07251, 31.74408],
-                    [32.1, 31.7],
-                    [32.39076, 31.72772],
-                    [33.74144, 31.43903],
-                    [34.4668, 31.5017],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "亚历山大-干地亚要塞",
                 type: "sea",
                 id: "sea_city_yalishanda_city_knossos_1788082853199",
@@ -15800,23 +15823,23 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
         {
             type: "Feature",
             properties: {
-                name: "羊河-莱姆诺斯",
+                name: "亚历山大-推罗",
                 type: "sea",
-                id: "sea_city_yanghe_city_lemnos_20261117",
-                startConnection: "city_yanghe",
-                endConnection: "city_lemnos"
+                id: "sea_city_yalishanda_city_tuile_20261117",
+                startConnection: "city_yalishanda",
+                endConnection: "city_tuile"
             },
             geometry: {
                 type: "LineString",
                 coordinates: [
-                    [26.6, 40.332],
-                    [26.49, 40.255],
-                    [26.38, 40.15],
-                    [26.27, 40.07],
-                    [26.15, 40.02],
-                    [25.76672, 39.66672],
-                    [25.70021, 39.60021],
-                    [25.06, 39.88],
+                    [29.8925, 31.1975],
+                    [30.07251, 31.74408],
+                    [32.1, 31.7],
+                    [32.88603, 32.33766],
+                    [33.13818, 32.54221],
+                    [33.8998, 33.16007],
+                    [34.8, 33],
+                    [35.1962, 33.2709],
                 ]
             }
         },
@@ -15930,6 +15953,50 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [106.83333, 19.91667],
                     [107, 20.25],
                     [106.68, 20.86],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "以弗所-希马鲁塔",
+                type: "sea",
+                id: "sea_city_yifusuo_city_chimarros_1788854801970",
+                startConnection: "city_yifusuo",
+                endConnection: "city_chimarros",
+                startYear: -3000,
+                endYear: 2000
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [27.34, 37.94],
+                    [25.93489, 38.02998],
+                    [25.76963, 37.90562],
+                    [25.94945, 37.4041],
+                    [25.53, 36.965],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "以弗所-米蒂利尼",
+                type: "sea",
+                id: "sea_city_yifusuo_city_mytilene_20261117",
+                startConnection: "city_yifusuo",
+                endConnection: "city_mytilene"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [27.34, 37.94],
+                    [25.91685, 38.13221],
+                    [25.76482, 38.11541],
+                    [25.76444, 38.13215],
+                    [25.753, 38.63658],
+                    [25.74604, 38.70373],
+                    [26.555, 39.11],
                 ]
             }
         },
@@ -16133,88 +16200,6 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                     [124.60555, 25.9109],
                     [123.83333, 25.41667],
                     [123.5, 25.75],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "克拉佐美奈-希俄斯",
-                type: "sea",
-                id: "sea_city_kelazuomeinai_city_chios_1795083677171",
-                startConnection: "city_kelazuomeinai",
-                endConnection: "city_chios"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [26.77, 38.36],
-                    [26.53194, 38.69413],
-                    [26.28903, 38.78757],
-                    [26.15799, 38.71648],
-                    [26.14, 38.37],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "羊河-特洛伊",
-                type: "sea",
-                id: "sea_city_yanghe_city_teluoyi_1795083717345",
-                startConnection: "city_yanghe",
-                endConnection: "city_teluoyi"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [26.6, 40.332],
-                    [26.49, 40.255],
-                    [26.38, 40.15],
-                    [26.27, 40.07],
-                    [26.14362, 39.99293],
-                    [26.2389, 39.9575],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "舟山-宁波",
-                type: "sea",
-                id: "sea_city_zhoushan_city_qingyuan_zj_20261125",
-                startConnection: "city_zhoushan",
-                endConnection: "city_qingyuan_zj"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [122.11, 30.02],
-                    [121.92, 29.98],
-                    [121.74, 29.96],
-                    [121.54, 29.87],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "哥本哈根-哥德堡",
-                type: "sea",
-                id: "sea_city_gebenhagen_city_gothenburg_1795720815441",
-                startConnection: "city_gebenhagen",
-                endConnection: "city_gothenburg"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [12.57, 55.68],
-                    [12.75, 55.9],
-                    [12.62973, 56.06389],
-                    [12.40912, 56.33738],
-                    [11.98857, 56.90525],
-                    [11.4, 57.7],
-                    [11.97, 57.7],
                 ]
             }
         },

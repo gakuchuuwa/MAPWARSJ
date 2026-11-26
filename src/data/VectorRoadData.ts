@@ -43050,24 +43050,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "格拉尼库斯-⚔格拉尼库斯河",
-                type: "road",
-                id: "road_city_gelanikusi_bf_gelanikusihe_1790261902120",
-                startConnection: "city_gelanikusi",
-                endConnection: "bf_gelanikusihe"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [27.28, 40.32],
-                    [27.183072, 40.261877],
-                    [27.2811, 40.3167],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "⚔伊苏斯-阿达纳",
                 type: "road",
                 id: "road_bf_yisusi_city_adana_1790261961858",
@@ -43255,24 +43237,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [73.50914, 32.64744],
                     [73.549917, 32.816433],
                     [73.7129, 32.9158],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "⚔锡尔河-忽毡",
-                type: "road",
-                id: "road_bf_xierhe_city_huzhan_1790263069002",
-                startConnection: "bf_xierhe",
-                endConnection: "city_huzhan"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [69.6167, 40.2833],
-                    [69.615733, 40.300482],
-                    [69.658813, 40.248096],
                 ]
             }
         },
@@ -43568,25 +43532,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [69.446117, 40.133158],
                     [69.487362, 40.149656],
                     [69.658813, 40.248096],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "塞乌托波利-⚔海姆斯山",
-                type: "road",
-                id: "road_city_seuthopolis_bf_haimusishan_1790271628587",
-                startConnection: "city_seuthopolis",
-                endConnection: "bf_haimusishan"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [25.305556, 42.618056],
-                    [25.316442, 42.723464],
-                    [25.312422, 42.735084],
-                    [25.317, 42.767],
                 ]
             }
         },
@@ -52428,25 +52373,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "昇龙-⚔崒洞战役",
-                type: "road",
-                id: "road_city_shenglong_bf_rcam4_4_1793174865111",
-                startConnection: "city_shenglong",
-                endConnection: "bf_rcam4_4"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [105.85, 21.03],
-                    [105.802899, 20.979341],
-                    [105.749282, 20.942222],
-                    [105.7, 20.9167],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "里尔-⚔鲁斯贝克战役",
                 type: "road",
                 id: "road_city_lier_bf_wecam2_1_1793174897726",
@@ -52671,25 +52597,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "金泽-⚔俱利伽罗战役",
-                type: "road",
-                id: "road_city_jianghu_bf_fcam7_13_1793175227912",
-                startConnection: "city_jianghu",
-                endConnection: "bf_fcam7_13"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [136.65, 36.56],
-                    [136.698946, 36.582031],
-                    [136.727817, 36.627399],
-                    [136.8, 36.6667],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "米兰-⚔莱尼亚诺战役",
                 type: "road",
                 id: "road_city_milan_bf_cam5_4_1793175268864",
@@ -52755,24 +52662,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [42.56544, 39.365343],
                     [42.538585, 39.294013],
                     [42.5417, 39.1444],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "京都-⚔山崎战役",
-                type: "road",
-                id: "road_city_kyoto_bf_fcam7_7_1793182979342",
-                startConnection: "city_kyoto",
-                endConnection: "bf_fcam7_7"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [135.77, 35.01],
-                    [135.754453, 34.940511],
-                    [135.6811, 34.8925],
                 ]
             }
         },
@@ -64894,25 +64783,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "伊莱尔达-⚔阿尔梅纳尔战役",
-                type: "road",
-                id: "road_city_ilerda_bf_xcam2_2_1794629078936",
-                startConnection: "city_ilerda",
-                endConnection: "bf_xcam2_2"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [0.62, 41.62],
-                    [0.5431333333333334, 41.661699999999996],
-                    [0.4662666666666667, 41.7034],
-                    [0.3894, 41.7451],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "萨拉戈萨-伊莱尔达",
                 type: "road",
                 id: "road_city_zaragoza_city_ilerda_1794629093769",
@@ -68455,23 +68325,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [-5.131332, 37.495719],
                     [-5.176745, 37.483124],
                     [-5.22, 37.35],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "加的斯-⚔瓜达莱特河战役",
-                type: "road",
-                id: "road_city_jiadisi_bf_acam1_1_1794743891426",
-                startConnection: "city_jiadisi",
-                endConnection: "bf_acam1_1"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [-6.28, 36.52],
-                    [-6.0953, 36.6389],
                 ]
             }
         },
@@ -72564,23 +72417,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "卢龙塞-⚔都山之战",
-                type: "road",
-                id: "road_city_lulong_pass_bf_dushan_1794805495614",
-                startConnection: "city_lulong_pass",
-                endConnection: "bf_dushan"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [118.35, 40.42],
-                    [118.6, 40.42],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "纳博讷-比利牛斯隘",
                 type: "road",
                 id: "road_city_nabone_city_biliniusi_pass_1794805544801",
@@ -76486,24 +76322,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "佩文西-⚔黑斯廷斯战役",
-                type: "road",
-                id: "road_city_pevensey_bf_fcam7_3_1794810034426",
-                startConnection: "city_pevensey",
-                endConnection: "bf_fcam7_3"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [0.28, 50.82],
-                    [0.358001, 50.850505],
-                    [0.4878, 50.9147],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "伦敦-牛津",
                 type: "road",
                 id: "road_city_lundun_city_oxford_1794810048332",
@@ -76937,25 +76755,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [-2.478385, 41.360636],
                     [-2.479394, 41.270363],
                     [-2.43, 41.17],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "克尔蒂马-⚔曼利亚努斯山隘战役",
-                type: "road",
-                id: "road_city_certima_bf_manliyanusi_1794810305511",
-                startConnection: "city_certima",
-                endConnection: "bf_manliyanusi"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [-1.8, 41.35],
-                    [-1.674316, 41.321406],
-                    [-1.658926, 41.326796],
-                    [-1.64, 41.35],
                 ]
             }
         },
@@ -80829,25 +80628,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "商都-⚔塞外三路征鲜卑之战",
-                type: "road",
-                id: "road_city_shangdu_nm_bf_tanhanshan_nan_1794815136255",
-                startConnection: "city_shangdu_nm",
-                endConnection: "bf_tanhanshan_nan"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [113.56, 41.56],
-                    [113.60706666666667, 41.61506666666667],
-                    [113.65413333333333, 41.67013333333333],
-                    [113.7012, 41.7252],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "大名-巨野",
                 type: "road",
                 id: "road_city_daming_city_juye_1794815184420",
@@ -81129,23 +80909,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [27.559401, 41.295896],
                     [27.517406, 41.314586],
                     [27.35, 41.4],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "阿卡迪奥波利斯-⚔布尔图迪佐斯战役",
-                type: "road",
-                id: "road_city_arcadiopolis_bf_buertudizuosi_1794815372703",
-                startConnection: "city_arcadiopolis",
-                endConnection: "bf_buertudizuosi"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [27.35, 41.4],
-                    [27.093, 41.432],
                 ]
             }
         },
@@ -82719,23 +82482,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [115.788125, 36.676892],
                     [115.763379, 36.681017],
                     [115.7, 36.84],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "临清-⚔界桥",
-                type: "road",
-                id: "road_city_linqing_bf_jieqiao_1794816740501",
-                startConnection: "city_linqing",
-                endConnection: "bf_jieqiao"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [115.7, 36.84],
-                    [115.5, 36.95],
                 ]
             }
         },
@@ -95220,6 +94966,161 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [96.890023, 25.289363],
                     [96.927143, 25.351229],
                     [97.4, 25.38],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "孟菲斯-苏伊士",
+                type: "road",
+                id: "road_city_mengfeisi_city_suez_1795721408890",
+                startConnection: "city_mengfeisi",
+                endConnection: "city_suez"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [31.25, 29.85],
+                    [31.27459, 29.991204],
+                    [31.328207, 30.081941],
+                    [31.435442, 30.077817],
+                    [31.480811, 30.086066],
+                    [31.538553, 30.09019],
+                    [31.575673, 30.106688],
+                    [31.641663, 30.119061],
+                    [31.720027, 30.114937],
+                    [31.876755, 30.09019],
+                    [32.049981, 30.077817],
+                    [32.107723, 30.061319],
+                    [32.13247, 30.061319],
+                    [32.186087, 30.069568],
+                    [32.210834, 30.081941],
+                    [32.252078, 30.094315],
+                    [32.280949, 30.098439],
+                    [32.338691, 30.086066],
+                    [32.400557, 30.061319],
+                    [32.55, 29.97],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "苏伊士-佩特拉",
+                type: "road",
+                id: "road_city_suez_city_peitra_1795721417068",
+                startConnection: "city_suez",
+                endConnection: "city_peitra"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [32.55, 29.97],
+                    [32.726386, 30.044822],
+                    [32.84187, 30.036573],
+                    [32.907861, 30.007702],
+                    [32.936732, 30.011826],
+                    [32.986225, 30.028324],
+                    [33.039842, 30.048946],
+                    [33.085211, 30.073692],
+                    [33.151202, 30.05307],
+                    [33.254312, 30.032448],
+                    [33.320303, 30.007702],
+                    [33.336801, 29.995328],
+                    [33.390418, 29.978831],
+                    [33.44816, 29.970582],
+                    [33.576017, 29.941711],
+                    [33.642008, 29.91284],
+                    [33.687377, 29.904591],
+                    [33.745119, 29.91284],
+                    [33.786363, 29.883969],
+                    [33.872976, 29.8386],
+                    [33.980211, 29.805605],
+                    [34.141063, 29.723117],
+                    [34.194681, 29.706619],
+                    [34.260671, 29.677748],
+                    [34.334911, 29.681872],
+                    [34.442146, 29.710743],
+                    [34.491639, 29.694246],
+                    [34.598874, 29.685997],
+                    [34.652491, 29.673624],
+                    [34.726731, 29.632379],
+                    [34.80922, 29.611757],
+                    [34.833966, 29.611757],
+                    [34.879335, 29.591135],
+                    [34.904081, 29.545766],
+                    [34.932952, 29.554015],
+                    [34.982445, 29.607633],
+                    [34.990694, 29.632379],
+                    [34.98657, 29.685997],
+                    [35.031938, 29.822103],
+                    [35.102054, 29.817978],
+                    [35.1268, 29.883969],
+                    [35.122676, 29.91284],
+                    [35.130924, 29.954084],
+                    [35.147422, 29.991204],
+                    [35.151547, 30.044822],
+                    [35.192791, 30.09019],
+                    [35.205164, 30.156181],
+                    [35.209288, 30.238669],
+                    [35.4, 30.3],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "佩鲁西姆-苏伊士",
+                type: "road",
+                id: "road_city_peiluximu_city_suez_1795721425021",
+                startConnection: "city_peiluximu",
+                endConnection: "city_suez"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [32.55, 31.04],
+                    [32.6274, 30.882079],
+                    [32.631525, 30.861457],
+                    [32.623276, 30.844959],
+                    [32.652147, 30.745973],
+                    [32.635649, 30.671734],
+                    [32.643898, 30.618116],
+                    [32.631525, 30.560374],
+                    [32.606778, 30.523254],
+                    [32.503668, 30.498508],
+                    [32.458299, 30.465513],
+                    [32.441801, 30.362402],
+                    [32.462423, 30.308785],
+                    [32.506928, 30.266425],
+                    [32.538015, 30.242621],
+                    [32.554698, 30.209296],
+                    [32.577729, 30.01142],
+                    [32.55, 29.97],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "宁波-舟山",
+                type: "road",
+                id: "road_city_qingyuan_zj_city_zhoushan_1795721449189",
+                startConnection: "city_qingyuan_zj",
+                endConnection: "city_zhoushan"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [121.54, 29.87],
+                    [121.694298, 29.834476],
+                    [121.764413, 29.863347],
+                    [121.793284, 29.867471],
+                    [121.875773, 29.871596],
+                    [121.958261, 29.855098],
+                    [122.06962, 30.024199],
+                    [122.11, 30.02],
                 ]
             }
         },

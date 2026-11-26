@@ -2043,7 +2043,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'putaoya_afonso': 'PORTUGUESE',   // 葡萄牙｜阿方索｜据点 布拉干萨
     'putaoya_almeida': 'PORTUGUESE',   // 葡萄牙｜阿尔梅达｜据点 科伦坡
     'putaoya_azanbuya': 'PORTUGUESE',   // 葡萄牙｜阿赞布雅｜据点 埃尔米纳
-    'putaoya_danuowa': 'PORTUGUESE',   // 葡萄牙｜若昂达诺瓦｜据点 圣赫勒拿
+    'putaoya_danuowa': 'PORTUGUESE',   // 葡萄牙｜若昂达诺瓦｜据点 里斯本
     'putaoya_duarte_coelho': 'PORTUGUESE',   // 葡萄牙｜杜阿尔特·科埃略｜据点 奥林达
     'putaoya_meineisaisi': 'PORTUGUESE',   // 葡萄牙｜梅内塞斯｜据点 休达
     'putaoya_raposo': 'PORTUGUESE',   // 葡萄牙｜拉波索｜据点 圣保罗
@@ -3036,6 +3036,14 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'taifa_sevilla_abbad_i': 'SPANISH',   // taifa_sevilla｜阿巴德一世｜据点 city_seville（据点文化 SPANISH）
     'taifa_zaragoza_mutaman': 'SPANISH',   // taifa_zaragoza｜穆塔曼｜据点 city_zaragoza（据点文化 SPANISH）
 
+    // ── 2026-11-27 补齐主线出场武将显式文化（武将文化＝势力文化）──
+    'aqimeinide_cyrus_younger': 'PERSIAN',   // sardis_satrapy｜小居鲁士
+    'menggu_d_salita': 'MONGOL',   // menggu_d｜撒礼塔
+    'jinzhang_baidaer': 'CENTRAL_ASIA',   // jinzhang｜拜答儿
+    'menggu_d_baiju': 'MONGOL',   // menggu_d｜拜住
+    'menggu_d_wulianghetai': 'MONGOL',   // menggu_d｜兀良合台
+    'yuan_d_hudu': 'XIANBEI',   // yuan_d｜忽都（大元＝漠南）
+    'yuan_d_xindu': 'XIANBEI',   // yuan_d｜忻都（大元＝漠南）
 };
 
 /** 武将所属势力的文化（由 FactionEra 注入，避免与武将名单循环引用） */

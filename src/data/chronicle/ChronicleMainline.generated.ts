@@ -77,8 +77,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "ailan_julushi",
         "strategic": [
-            "帕萨尔加德战后，居鲁士二世俘获米底旧主，波斯称雄高原西部。西面吕底亚王克罗伊索斯坐卧难安，暗联巴比伦、埃及与斯巴达谋划东进。居鲁士二世留兵安抚安善故地，亲率步骑北上，先收稳米底腹地，再迎西线劲敌。",
-            "波斯主力北抵米底都城埃克巴坦那一带，高原西部已尽换波斯王旗。居鲁士二世大开府库清点粮秣与甲械，将波斯弓手与米底枪骑合编一处。西线探马来报，克罗伊索斯得了德尔斐神谕正逼向哈吕斯河，波斯军当即拔营西出扎格罗斯山隘。",
+            "帕萨尔加德战后，波斯尽收高原西部，与小亚细亚强邦吕底亚隔河对峙，巴比伦、埃及与斯巴达暗中结盟牵制东进。居鲁士二世进驻埃克巴坦那，将波斯弓手与米底枪骑合编一处。闻报克罗伊索斯得德尔斐神谕正逼向哈吕斯河，随即拔营西出扎格罗斯山隘迎敌。",
             "公元前五四七年秋，波斯兵马西进途经两河北缘尼西比斯一带，沿途诸部望风归附。克罗伊索斯不等盟国援兵齐集，已渡过哈吕斯河占领普特里亚。居鲁士二世在帐中摊开舆图，决意不等入冬即刻越山疾趋河西，直取小亚细亚门户。"
         ],
         "tactical": [
@@ -144,12 +143,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "name": "波斯波利斯",
                 "lat": 29.93,
                 "lng": 52.89
-            },
-            {
-                "kind": "city",
-                "name": "埃克巴坦那",
-                "lat": 34.8,
-                "lng": 48.51
             },
             {
                 "kind": "city",
@@ -1115,13 +1108,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [],
                 "seaApproach": {
                     "edge": [
-                        "city_yifusuo",
+                        "city_chios",
                         "city_miletus"
                     ],
                     "coords": [
                         {
-                            "lat": 37.55,
-                            "lng": 27.1033
+                            "lat": 37.4155,
+                            "lng": 27.1423
                         },
                         {
                             "lat": 37.53,
@@ -1376,13 +1369,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [],
                 "seaApproach": {
                     "edge": [
-                        "city_syracuse",
-                        "city_yadian"
+                        "city_yadian",
+                        "city_knossos"
                     ],
                     "coords": [
                         {
-                            "lat": 37.8752,
-                            "lng": 23.6944
+                            "lat": 37.8995,
+                            "lng": 23.7208
+                        },
+                        {
+                            "lat": 37.905,
+                            "lng": 23.595
                         },
                         {
                             "lat": 37.935,
@@ -2321,7 +2318,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_thebes",
             "chronicleCity": {
                 "cityId": "city_thebes",
-                "before": "boootiya",
+                "before": "plataea",
                 "after": "boootiya"
             },
             "routeVia": [
@@ -2588,8 +2585,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [],
                 "seaApproach": {
                     "edge": [
-                        "city_syracuse",
-                        "city_yadian"
+                        "city_corinth",
+                        "city_syracuse"
                     ],
                     "coords": [
                         {
@@ -2863,8 +2860,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [],
                 "seaApproach": {
                     "edge": [
-                        "city_yanghe",
-                        "city_teluoyi"
+                        "city_teluoyi",
+                        "city_yanghe"
                     ],
                     "coords": [
                         {
@@ -3007,7 +3004,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "leadGeneralId": "aqimeinide_cyrus_younger",
         "strategic": [
             "雅典终告屈服，长墙在笛声中倒塌，希腊诸邦陷入短暂沉寂。大批希腊老兵正寻生路，小亚总督小居鲁士悄然在撒狄招募重步兵。小居鲁士暗谋夺取波斯王位，对外只称讨伐皮西迪亚山地部族。整军既毕，这支由希腊雇佣军与东方步骑组成的兵马东出撒狄。",
-            "公元前四〇一年秋，队伍翻越安纳托利亚高原。沿途经过提亚纳，穿出奇里乞亚山口。希腊老兵识破东征真相一度哗变，克莱阿库斯加薪安抚方才稳住军心。队伍重整后渡过幼发拉底河，沿河岸南下。行至巴比伦北郊库纳克萨，阿尔塔薛西斯二世主力迎面列阵。"
+            "公元前四〇一年秋，队伍翻越安纳托利亚高原，穿出奇里乞亚山口抵幼发拉底河渡口塔普萨库斯。希腊老兵识破东征真相一度哗变，克莱阿库斯加薪安抚方才稳住军心。全军渡河沿东岸南下，行至巴比伦北郊库纳克萨，阿尔塔薛西斯二世主力迎面列阵。"
         ],
         "tactical": [
             "库纳克萨平原开阔，希腊重步兵紧贴幼发拉底河岸排开右翼防敌包抄。小居鲁士亲率精锐重骑居于中军，直指阿尔塔薛西斯二世本人，左翼由东方步骑掩护。波斯王阵线极为宽广，阵前更列有镰刀战车，两翼足以包卷敌阵。小居鲁士决意直取波斯中军，孤注一掷的冲阵就在眼前。"
@@ -3102,9 +3099,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             {
                 "kind": "city",
-                "name": "提亚纳",
-                "lat": 37.848,
-                "lng": 34.611
+                "name": "塔普萨库斯",
+                "lat": 35.91,
+                "lng": 38.53
             }
         ]
     },
@@ -4506,8 +4503,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_alexander_great",
         "strategic": [
-            "加沙城破后，通往尼罗河的门户洞开，埃及总督不战献城归降。亚历山大进驻孟菲斯受尊为法老，又远赴沙漠锡瓦绿洲问卜神谕。埃及全境既定，马其顿远征军休整已毕。探马来报，大流士三世已在两河平原重聚步骑。东征战鼓再度敲响。",
-            "公元前三三一年秋，远征军沿地中海东岸北返推罗。马其顿军在港检阅舰队，补齐援兵军械。亚历山大祭海犒军后折向内陆。队伍接连渡过幼发拉底河与底格里斯河，踏入亚述平原。大流士三世已在高加米拉择定宽阔荒原静候，两军正面对峙。"
+            "加沙城破后尼罗河门户洞开，埃及全境归附，地中海东岸尽入马其顿掌控，两河平原成为波斯最后屏障。公元前三三一年秋，亚历山大自埃及北返推罗检阅舰队、补齐军械，祭海犒军后折向内陆，接连渡过幼发拉底河与底格里斯河踏入亚述平原，大流士三世已在高加米拉荒原静候。"
         ],
         "tactical": [
             "高加米拉荒原坦荡无垠，大流士三世更铲平地面，专利战车与骑兵包抄。面对漫长波斯阵线，亚历山大摆出斜向纵深阵型防备两翼合围。开战后马其顿右翼刻意斜向右移，逼迫波斯左翼骑兵跟着拉长阵线。波斯中左衔接处裂口渐露，伙伴骑兵已结成尖楔紧盯缺口。"
@@ -4622,12 +4618,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "name": "加沙",
                 "lat": 31.5017,
                 "lng": 34.4668
-            },
-            {
-                "kind": "city",
-                "name": "推罗",
-                "lat": 33.2709,
-                "lng": 35.1962
             }
         ]
     },
@@ -4727,9 +4717,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_alexander_great",
         "strategic": [
-            "雪夜绕后攻破波斯门，亚历山大踏入波斯波利斯，火光吞没了波斯王宫。波斯王都虽已易主，大流士三世仍在北方米底收拢残部。开春雪融之际，马其顿军离开波斯波利斯疾驰北追。不擒获大流士三世，东方诸省便不会真正臣服。",
-            "队伍昼夜兼程穿出险峻的里海门，却在前方荒野撞见一辆孤零零的马车。大流士三世已被巴克特里亚总督贝苏斯弑杀，弃尸荒野路旁。叛徒逃往高原东疆自立为王，号召东方诸省继续抵抗。亚历山大以替大流士三世复仇为名，挥兵继续东追。",
-            "公元前三二九年秋，马其顿军途经图斯一带翻越兴都库什山，擒杀贝苏斯后北抵帝国极边药杀水。大河宽阔湍急，对岸游牧塞人骑射手成群集结、隔河叫阵。身后粟特绿洲暗流涌动，若不震慑北岸骑群边疆难安，亚历山大下令全军备好皮囊准备强渡。"
+            "波斯波利斯化为焦土后，波斯腹地虽已易主，高原北部与东方诸省仍暗潮涌动，远征战火继续向中亚腹地延烧。开春雪融之际，亚历山大率军昼夜兼程穿出里海门北追，却见大流士三世已被巴克特里亚总督贝苏斯弑杀弃尸。贝苏斯东逃自立号召抵抗，马其顿军以复仇为名继续东追。",
+            "公元前三二九年秋，马其顿军抵赫拉特整军东进，翻越兴都库什山擒杀贝苏斯，随即北抵帝国极边药杀水。大河宽阔湍急，对岸游牧塞人骑射手成群集结、隔河叫阵。身后粟特绿洲暗流涌动，亚历山大下令全军备好皮囊准备强渡。"
         ],
         "tactical": [
             "药杀水对岸塞人骑兵惯于驰射游斗，见马其顿人渡河便准备半渡而击。亚历山大在南岸排开远程投射器械，用密集箭石将对岸骑兵逼离水际。士兵抱紧塞满干草的充气皮囊与木筏强渡，登陆后立刻遣轻骑诱敌。待塞人骑兵习惯性兜圈合围，马其顿重骑与步兵正准备反手锁死口袋。"
@@ -4874,15 +4863,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             {
                 "kind": "city",
-                "name": "里海门",
-                "lat": 35.25,
-                "lng": 52.34
-            },
-            {
-                "kind": "city",
-                "name": "图斯",
-                "lat": 36.45,
-                "lng": 59.57
+                "name": "赫拉特",
+                "lat": 34.34,
+                "lng": 62.19
             }
         ]
     },
@@ -6258,7 +6241,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_hulaoguan",
             "chronicleCity": {
                 "cityId": "city_hulaoguan",
-                "before": "han",
+                "before": "zhou",
                 "after": "qin"
             },
             "routeVia": [
@@ -11760,8 +11743,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "浚稽山",
-                    "lat": 45.767504,
-                    "lng": 106.284485,
+                    "lat": 45.2,
+                    "lng": 100.8,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -12703,8 +12686,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "浚稽山",
-                    "lat": 45.767504,
-                    "lng": 106.284485,
+                    "lat": 45.2,
+                    "lng": 100.8,
                     "leg": {
                         "mode": "land",
                         "hops": [
@@ -12828,8 +12811,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "han_d_gen_84",
         "strategic": [
-            "历经十余载休养生息，西汉府库钱粮日渐充盈，汉帝刘询与霍光紧盯塞外动向。漠北匈奴连年西侵乌孙并胁迫车师合兵进逼，乌孙昆弥翁归靡驰书长安告急。公元前七十一年春，汉廷命五路将军出塞牵制匈奴本部，遣常惠持节西赴赤谷城督护乌孙精骑出击。",
-            "汉使常惠统领乌孙主力轻骑沿天山北麓东进，途经匈奴属境绿洲小邑乌贪訾离一带，此处扼守天山北道咽喉、水草可济人马。联军在此侦明匈奴牧帐虚实，昼夜兼程疾趋天山北麓腹地，直扑匈奴右谷蠡王庭。"
+            "十余载休养生息后西汉府库充盈，漠北匈奴却连年西侵乌孙并胁迫车师合兵进逼，西域局势骤然吃紧。乌孙昆弥翁归靡驰书长安告急，公元前七十一年春，汉帝刘询与霍光命五路将军出塞牵制匈奴本部，遣常惠持节西赴赤谷城，督护乌孙精骑沿天山北麓东进，直扑右谷蠡王庭。"
         ],
         "tactical": [
             "天山北麓草场辽阔，匈奴主力听闻汉军五路出塞，急忙驱畜远遁避锋。西部右谷蠡王庭全无防备，万料不到西面竟杀出奇兵。常惠持节督护翁归靡亲统乌孙铁骑疾驰而至，骤然冲入王庭营帐。马蹄声震碎宁静草原，乌孙骑兵正纵横掩杀、直取贵人。"
@@ -12916,12 +12898,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "name": "赤谷城",
                 "lat": 42.153304,
                 "lng": 77.585449
-            },
-            {
-                "kind": "city",
-                "name": "乌贪訾离",
-                "lat": 44.15,
-                "lng": 86.85
             }
         ]
     },
@@ -14758,8 +14734,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "quli_chentang",
         "strategic": [
-            "北匈奴郅支单于西走康居，在都赖水畔筑起双重木土坚城，屡掠乌孙并残杀汉使，成为西域心腹大患。驻军轮台的副校尉陈汤趁西域都护甘延寿卧病按剑矫制，调发屯田吏士与西域城郭联军，两将决意抢在隆冬合击康居。",
-            "公元前三十六年冬，甘延寿与陈汤统领汉军与西域联军分南北两道顶着严寒翻越葱岭，穿过大宛与乌孙赤谷城长途奔袭。西汉铁骑克服冰雪险阻步步逼近都赖水畔，康居郅支城外的战鼓已然擂响，大战迫在眉睫。"
+            "北匈奴残部西走康居后在都赖水畔筑起双重木土坚城，屡掠乌孙并残杀汉使，成为西域心腹大患。驻军轮台的副校尉陈汤趁西域都护甘延寿卧病按剑矫制，调发屯田吏士与西域城郭联军。公元前三十六年冬，两将率部顶寒翻越葱岭长途奔袭，直逼郅支城外，大战一触即发。"
         ],
         "tactical": [
             "都赖水畔寒风凛冽，康居骑兵环冲汉营，甘延寿与陈汤令强弩齐射压退。汉军进至城下穿外壕、塞城门，步兵结鱼鳞阵持大盾在前、戟弩在后仰射。干柴迅速填入木城之下纵火引燃，烈焰冲天而起。天明火势大作，西汉步兵正呐喊攀登城墙。"
@@ -14844,12 +14819,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "name": "轮台",
                 "lat": 41.77,
                 "lng": 84.25
-            },
-            {
-                "kind": "city",
-                "name": "赤谷城",
-                "lat": 42.153304,
-                "lng": 77.585449
             }
         ]
     },
@@ -15695,10 +15664,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "莱茵河口与埃姆斯河湾",
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": [],
+                "hops": [
+                    {
+                        "id": "city_amsterdam",
+                        "name": "阿姆斯特丹",
+                        "lat": 52.3676,
+                        "lng": 4.9041
+                    }
+                ],
                 "seaApproach": {
                     "edge": [
-                        "city_bruges",
+                        "city_amsterdam",
                         "city_hamburg"
                     ],
                     "coords": [
@@ -18885,8 +18861,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_tuokexun",
             "chronicleCity": {
                 "cityId": "city_tuokexun",
-                "before": "chagatai",
-                "after": "chagatai"
+                "before": "shanshan",
+                "after": "shanshan"
             },
             "routeVia": [
                 {
@@ -19344,8 +19320,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "han_d_gengkui",
         "strategic": [
-            "窦宪燕然勒石之后，东汉趁势收复伊吾卢屯区，打通西域北道东门。北匈奴单于本欲遣使称臣，却因南匈奴奇袭北庭而彻底决裂。公元九十一年春，窦宪遣左校尉耿夔与任尚自遮虏障出塞，率汉军精骑直指漠北残余单于王庭。",
-            "汉军大队穿越大漠戈壁进抵巴里坤一带，此处扼天山北麓与阿尔泰山之间水草要冲，正是向北直插金微山的最后补给咽喉。耿夔与任尚在此整肃骑队、筹备粮水，随即挥师北上逼近北单于盘踞的金微山营地，决战一触即发。"
+            "燕然勒石之后东汉趁势收复伊吾卢屯区，打通西域北道东门，北匈奴遭南匈奴奇袭北庭后彻底与汉廷决裂。公元九十一年春，窦宪遣左校尉耿夔与任尚自遮虏障出塞，率汉军精骑穿越大漠戈壁星夜北上，直扑北单于盘踞的金微山营地，漠北残余势力的最终决战一触即发。"
         ],
         "tactical": [
             "金微山远在西北塞外，山岭险峻，北单于余部退保于此。左校尉耿夔与任尚率精锐轻骑出居延塞，轻装急行直抵金微山王庭。汉军不待北匈奴集结完毕，便分翼直扑山谷营帐，弓矢齐发，漠北荒山之间骤然响起急促蹄声与厮杀。"
@@ -19451,12 +19426,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "name": "遮虏障",
                 "lat": 41.8942,
                 "lng": 101.044
-            },
-            {
-                "kind": "city",
-                "name": "巴里坤",
-                "lat": 43.6,
-                "lng": 93
             }
         ]
     },
@@ -19794,7 +19763,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "攻城",
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "yumen_suoban",
@@ -19802,7 +19771,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "伊吾之战",
             "battleYear": 120,
             "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "天山东麓伊吾卢屯城",
             "targetCityId": "city_hamiwei",
@@ -19993,8 +19962,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_bieshibali",
             "chronicleCity": {
                 "cityId": "city_bieshibali",
-                "before": "chagatai",
-                "after": "chagatai"
+                "before": "shanshan",
+                "after": "shanshan"
             },
             "routeVia": [
                 {
@@ -22667,7 +22636,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "battleCategory": "攻城",
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
@@ -22675,7 +22644,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "宛城之战",
             "battleYear": 197,
             "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "南阳郡宛城淯水大营",
             "targetCityId": "city_nanyang",
@@ -22732,17 +22701,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "野战",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0806",
             "battleName": "下邳之战",
             "battleYear": 198,
-            "battleType": "field",
-            "battleCategory": "野战",
+            "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "下邳国治下邳城泗沂交汇处",
+            "targetCityId": "city_xiapi",
             "chronicleCity": {
                 "cityId": "city_xiapi",
                 "before": "lvbu",
@@ -23901,7 +23871,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "攻城",
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "caoren",
@@ -23909,7 +23879,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "江陵之战",
             "battleYear": 209,
             "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "南郡治所江陵城与夷陵",
             "targetCityId": "city_ying",
@@ -24510,7 +24480,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "守城",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "caowei_gen_254",
@@ -24518,7 +24488,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "上庸之战",
             "battleYear": 220,
             "battleType": "siege",
-            "battleCategory": "守城",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "汉中东境房陵与上庸城",
             "targetCityId": "city_shangyong",
@@ -27436,8 +27406,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "dongjin_gen_314",
         "strategic": [
-            "西晋荡平河西秃发树机能之乱后，终于得以倾全力南下灭吴。益州刺史王濬在成都耗时数载监造连舫大楼船，木屑蔽江而下以震慑江南。公元二八〇年春，晋武帝司马炎下诏六路伐吴，王濬奉命自成都发兵顺流东下。",
-            "益州水师浩荡驶抵三峡咽喉白帝城一带，此处江流湍急、两岸绝壁如削，正是巴蜀顺江直插荆州的最后雄关。王濬在此集结水陆精锐，面对孙吴在西陵江面布设的铁锁与铁锥，已备好火炬麻油大筏，直扑三峡险关。"
+            "河西叛乱荡平后西晋后顾之忧尽去，南北对峙进入最后关头，巴蜀上游水师与长江防线成为灭吴决胜关键。益州刺史王濬在成都耗时数载监造连舫大楼船，木屑蔽江而下震慑江南。公元二八〇年春，晋武帝司马炎下诏六路伐吴，王濬奉命自成都发兵顺流东下。",
+            "益州水师浩荡东进，遥指荆楚会师之枢江陵一带，意欲打通三峡水路，与陆上诸军南北合围长江上游江防。面对孙吴在西陵江面布设的铁锁与铁锥，王濬已备好火炬麻油大筏，誓破三峡险关顺流直插江陵腹地。"
         ],
         "tactical": [
             "长江三峡西陵峡口水流湍急，孙吴沿江要冲横拉铁锁、水底暗置铁锥阻截船队。王濬自成都浮江东下，先作大筏载草人顺流冲走铁锥，再以巨型火炬灌麻油焚烧铁锁，楼船巨舰乘势冲开江防。同时杜预自襄阳压迫江陵，王浑自扬州直逼横江，三路水陆并进。"
@@ -27625,9 +27595,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             {
                 "kind": "city",
-                "name": "白帝城",
-                "lat": 31.043,
-                "lng": 109.57
+                "name": "荆州",
+                "lat": 30.35,
+                "lng": 112.18
             }
         ]
     },
@@ -28259,7 +28229,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "守城",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "cai_lishuo",
@@ -28267,7 +28237,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "魏郡邺城之战",
             "battleYear": 307,
             "battleType": "siege",
-            "battleCategory": "守城",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "司州魏郡邺城",
             "targetCityId": "city_anyang",
@@ -33361,8 +33331,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "浚稽山",
-                    "lat": 45.767504,
-                    "lng": 106.284485,
+                    "lat": 45.2,
+                    "lng": 100.8,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -34131,14 +34101,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "title": "滑台围城战",
         "kind": "battle",
         "place": {
-            "name": "兖州滑台至南兖州长江北岸瓜步",
-            "lat": 32.24,
-            "lng": 118.92
+            "name": "兖州滑台",
+            "lat": 35.58,
+            "lng": 114.52
         },
         "leadGeneralId": "tuoba_gen_22",
         "strategic": [
-            "刘宋文帝刘义隆仗着元嘉年间仓廪充盈，不顾宿将沈庆之苦谏，于公元四五〇年秋大举北伐中原，王玄谟所部围攻黄河渡口滑台。太武帝拓跋焘闻讯震怒，冬日自漠北还师平城，亲率北魏铁骑主力南下，决意渡河痛击南朝北伐之师。",
-            "魏军南出太行进抵淇水之畔的朝歌一带，此处地处太行东麓与黄河冲积平原交界，向南便是滑台渡口。拓跋焘在此集结各路鲜卑骑兵，趁寒冬河水结冰之际准备强渡黄河，既解滑台之围，更图顺势南下直饮长江。"
+            "元嘉年间江南仓廪充盈，南北朝对峙骤起波澜，南朝大举北伐中原，黄河渡口滑台顿成双方必争焦点。公元四五〇年秋，刘宋文帝刘义隆不顾宿将沈庆之苦谏发兵，王玄谟所部围攻滑台。太武帝拓跋焘冬日自漠北还师平城，亲率北魏铁骑南下强渡冰河，既解滑台之围，更图直逼江北瓜步。"
         ],
         "tactical": [
             "兖州滑台城临黄河，刘宋王玄谟北伐围城不下，城防稳固。拓跋焘亲率北魏铁骑渡河驰援，旌旗鼓角绵延数十里。王玄谟仓促退兵，魏军铁骑纵横追杀，继而长驱直下淮南，直抵长江北岸瓜步山，伐苇作筏声言渡江，江北与滑台一线烽烟遍野。"
@@ -34162,12 +34131,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "siege",
             "battleCategory": "攻城",
             "role": "attacker",
-            "targetName": "兖州滑台至南兖州长江北岸瓜步",
-            "targetCityId": "city_nanjing",
+            "targetName": "兖州滑台",
+            "targetCityId": "city_zhaoge",
             "chronicleCity": {
-                "cityId": "city_nanjing",
-                "before": "liusong",
-                "after": "liusong"
+                "cityId": "city_zhaoge",
+                "before": "tuoba",
+                "after": "tuoba"
             },
             "routeVia": [
                 {
@@ -34230,81 +34199,58 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": []
                     }
-                },
-                {
-                    "name": "朝歌",
-                    "lat": 35.6,
-                    "lng": 114.18,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_zhangguojuncheng",
-                                "name": "彰国军城",
-                                "lat": 39.5761,
-                                "lng": 113.1894
-                            },
-                            {
-                                "id": "city_yanmenguan",
-                                "name": "雁门关",
-                                "lat": 39.19,
-                                "lng": 112.87
-                            },
-                            {
-                                "id": "city_xiurongchuan",
-                                "name": "秀容川",
-                                "lat": 38.42,
-                                "lng": 112.73
-                            },
-                            {
-                                "id": "city_taiyuan",
-                                "name": "晋阳",
-                                "lat": 37.87,
-                                "lng": 112.55
-                            },
-                            {
-                                "id": "city_tongdi",
-                                "name": "铜鞮",
-                                "lat": 36.7741,
-                                "lng": 112.6675
-                            },
-                            {
-                                "id": "city_shangdang",
-                                "name": "长子",
-                                "lat": 36.148974,
-                                "lng": 113.008118
-                            },
-                            {
-                                "id": "city_huojia",
-                                "name": "获嘉",
-                                "lat": 35.26,
-                                "lng": 113.66
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "安阳",
-                    "lat": 36.1,
-                    "lng": 114.39,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "濮阳",
-                    "lat": 35.7621,
-                    "lng": 115.0291,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
                 }
             ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": [
+                    {
+                        "id": "city_zhangguojuncheng",
+                        "name": "彰国军城",
+                        "lat": 39.5761,
+                        "lng": 113.1894
+                    },
+                    {
+                        "id": "city_yanmenguan",
+                        "name": "雁门关",
+                        "lat": 39.19,
+                        "lng": 112.87
+                    },
+                    {
+                        "id": "city_xiurongchuan",
+                        "name": "秀容川",
+                        "lat": 38.42,
+                        "lng": 112.73
+                    },
+                    {
+                        "id": "city_taiyuan",
+                        "name": "晋阳",
+                        "lat": 37.87,
+                        "lng": 112.55
+                    },
+                    {
+                        "id": "city_tongdi",
+                        "name": "铜鞮",
+                        "lat": 36.7741,
+                        "lng": 112.6675
+                    },
+                    {
+                        "id": "city_shangdang",
+                        "name": "长子",
+                        "lat": 36.148974,
+                        "lng": 113.008118
+                    },
+                    {
+                        "id": "city_huojia",
+                        "name": "获嘉",
+                        "lat": 35.26,
+                        "lng": 113.66
+                    }
+                ]
+            },
             "chronicleFrom": "city_datong",
-            "targetLat": 32.24,
-            "targetLng": 118.92,
+            "targetLat": 35.58,
+            "targetLng": 114.52,
             "myTroops": 30000,
             "enemyFactionId": "liusong",
             "enemyFactionName": "刘宋",
@@ -34318,12 +34264,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "name": "大同",
                 "lat": 40.08,
                 "lng": 113.3
-            },
-            {
-                "kind": "city",
-                "name": "河内",
-                "lat": 35.6,
-                "lng": 114.18
             }
         ]
     },
@@ -35407,20 +35347,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SNOW",
-        "battleCategory": "野战",
-        "winner": "attacker",
+        "battleCategory": "攻城",
+        "winner": "defender",
         "battle": {
             "generalId": "tuoba_gen_406",
             "battleId": "chron:evt_1130",
             "battleName": "朐山之战",
             "battleYear": 511,
-            "battleType": "field",
-            "battleCategory": "野战",
-            "role": "defender",
+            "battleType": "siege",
+            "battleCategory": "攻城",
+            "role": "attacker",
             "targetName": "黄海之滨青冀治所朐山城",
+            "targetCityId": "city_qucheng",
             "chronicleCity": {
                 "cityId": "city_qucheng",
-                "before": "tuoba",
+                "before": "nan_liang",
                 "after": "nan_liang"
             },
             "routeFinalLeg": {
@@ -36048,7 +35989,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_hulaoguan",
                 "before": "tuoba",
-                "after": "tuoba"
+                "after": "nan_liang"
             },
             "routeVia": [
                 {
@@ -36570,7 +36511,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "守城",
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "gaoqi_d_gaohuan",
@@ -36578,7 +36519,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "玉壁之战",
             "battleYear": 546,
             "battleType": "siege",
-            "battleCategory": "守城",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河东汾水曲流咽喉玉壁城",
             "targetCityId": "city_xiayangdu",
@@ -37748,8 +37689,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "routeVia": [
                 {
                     "name": "白波谷",
-                    "lat": 36.135621,
-                    "lng": 112.206116
+                    "lat": 35.78,
+                    "lng": 111.41
                 },
                 {
                     "name": "长子",
@@ -39866,17 +39807,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "野战",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "dingxiang_d_lijing",
             "battleId": "chron:evt_1249",
             "battleName": "江陵灭梁之战",
             "battleYear": 621,
-            "battleType": "field",
-            "battleCategory": "野战",
+            "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "荆州江陵",
+            "targetCityId": "city_ying",
             "chronicleCity": {
                 "cityId": "city_ying",
                 "before": "liang_shuofang",
@@ -40653,8 +40595,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "song2_houjunji",
         "strategic": [
-            "松州解围后，唐太宗李世民将战略重心转向西陲。麴氏高昌王麴文泰依仗西突厥强援，屡屡截断西域贡路并侵掠亲唐的伊吾与焉耆，拒不入朝。公元六四〇年秋，侯君集自松州还朝，受命为交河道行军大总管，自长安西征高昌。",
-            "唐军主力西出陇坂进抵河西姑臧一带，此处扼守河西走廊咽喉，南倚祁连雪山、北控大漠戈壁，是中原经略西域的必经转运中枢。侯君集与副帅薛万均、契苾何力在此整备驼马干粮，出玉门、越流沙直扑高昌都城。"
+            "松州解围后关中边境暂安，中原战略重心转向西陲，高昌依仗西突厥强援屡截西域贡路并侵掠伊吾与焉耆。高昌王麴文泰拒不入朝，公元六四〇年秋，唐太宗李世民命侯君集自松州还朝，拜为交河道行军大总管，率军自长安西征高昌。",
+            "唐军主力西出河西走廊进抵沙州敦煌一带，此处南倚祁连余脉、北接大漠戈壁，是中原西出塞外的最后转运中枢。侯君集与副帅薛万均、契苾何力在此集结驼马干粮、整肃行伍，出玉门越流沙直扑高昌都城。"
         ],
         "tactical": [
             "唐侯君集先攻拔高昌田地城，进围高昌都城。高昌王麴智盛拒不出降，侯君集命诸军伐木填堑，推撞车撞其埤堄，又造高大巢车俯瞰城中，以抛石飞车猛投巨石，飞石如雨，城中人皆室处。屯于可汗浮图城的西突厥欲谷设惧唐兵威西走，高昌外援断绝，麴智盛遂出城流汗泣拜请降。"
@@ -40692,50 +40634,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 102.64,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_fengtian",
-                                "name": "奉天",
-                                "lat": 34.53,
-                                "lng": 108.24
-                            },
-                            {
-                                "id": "city_binzhou2",
-                                "name": "新平",
-                                "lat": 35.03,
-                                "lng": 108.08
-                            },
-                            {
-                                "id": "city_anding",
-                                "name": "安定",
-                                "lat": 35.327451,
-                                "lng": 107.358398
-                            },
-                            {
-                                "id": "city_xiaoguan",
-                                "name": "萧关",
-                                "lat": 35.657289,
-                                "lng": 106.32019
-                            },
-                            {
-                                "id": "city_mingsha",
-                                "name": "鸣沙",
-                                "lat": 37.51,
-                                "lng": 105.18
-                            },
-                            {
-                                "id": "city_aowei",
-                                "name": "媪围",
-                                "lat": 37.396289,
-                                "lng": 104.111938
-                            },
-                            {
-                                "id": "city_chiwubao",
-                                "name": "赤乌堡",
-                                "lat": 37.477,
-                                "lng": 102.8815
-                            }
-                        ]
+                        "hops": []
                     }
                 },
                 {
@@ -40789,9 +40688,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             {
                 "kind": "city",
-                "name": "凉州",
-                "lat": 37.93,
-                "lng": 102.64
+                "name": "敦煌",
+                "lat": 40.14,
+                "lng": 94.66
             }
         ]
     },
@@ -41017,8 +40916,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 },
                 {
                     "name": "浚稽山",
-                    "lat": 45.767504,
-                    "lng": 106.284485
+                    "lat": 45.2,
+                    "lng": 100.8
                 }
             ],
             "routeFinalLeg": {
@@ -43850,7 +43749,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "守城",
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "tujishi_sulukehan",
@@ -43858,7 +43757,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "北庭之战",
             "battleYear": 735,
             "battleType": "siege",
-            "battleCategory": "守城",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "天山北麓北庭与瀚海军",
             "targetCityId": "city_bieshibali",
@@ -44371,7 +44270,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_ledu",
                 "before": "tubo",
-                "after": "tubo"
+                "after": "tang"
             },
             "routeVia": [
                 {
@@ -45255,7 +45154,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "battleCategory": "攻城",
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "liwang_liguangbi",
@@ -45263,7 +45162,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "太原晋阳围城战",
             "battleYear": 757,
             "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "北都太原晋阳城",
             "targetCityId": "city_taiyuan",
@@ -49578,9 +49477,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "title": "中都之战",
         "kind": "battle",
         "place": {
-            "name": "晋阳",
-            "lat": 37.87,
-            "lng": 112.55
+            "name": "兖州东平中都城",
+            "lat": 35.92,
+            "lng": 116.3
         },
         "leadGeneralId": "yingzhou_d2_licunxu",
         "strategic": [
@@ -49608,10 +49507,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "siege",
             "battleCategory": "攻城",
             "role": "attacker",
-            "targetName": "晋阳",
-            "targetCityId": "city_taiyuan",
+            "targetName": "兖州东平中都城",
+            "targetCityId": "city_dongping",
             "chronicleCity": {
-                "cityId": "city_taiyuan",
+                "cityId": "city_dongping",
                 "before": "hou_liang",
                 "after": "shatuo"
             },
@@ -49654,20 +49553,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             }
                         ]
                     }
-                },
-                {
-                    "name": "东平",
-                    "lat": 35.92,
-                    "lng": 116.3,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
                 }
             ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
             "chronicleFrom": "city_zhongshan",
-            "targetLat": 37.87,
-            "targetLng": 112.55,
+            "targetLat": 35.92,
+            "targetLng": 116.3,
             "myTroops": 20000,
             "enemyFactionId": "hou_liang",
             "enemyFactionName": "朱梁",
@@ -52693,7 +52587,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "守城",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xiazhou_lijiqian",
@@ -52701,7 +52595,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "灵州城之战",
             "battleYear": 1002,
             "battleType": "siege",
-            "battleCategory": "守城",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "宁夏灵武西南古灵州城",
             "targetCityId": "city_lingzhou",
@@ -52841,7 +52735,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "守城",
+        "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
             "generalId": "bfe_xiaotalin",
@@ -52849,7 +52743,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "澶渊之战",
             "battleYear": 1004,
             "battleType": "siege",
-            "battleCategory": "守城",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "河南濮阳黄河渡口澶州南北城",
             "targetCityId": "city_puyang",
@@ -54084,7 +53978,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "seaApproach": {
                     "edge": [
                         "city_oslo",
-                        "city_talin"
+                        "city_gebenhagen"
                     ],
                     "coords": [
                         {
@@ -55667,7 +55561,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_bianliang",
                 "before": "song",
-                "after": "song"
+                "after": "dajin"
             },
             "routeVia": [
                 {
@@ -56085,7 +55979,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "battleCategory": "攻城",
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "fengzhou_wujie",
@@ -56093,7 +55987,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "仙人关之战",
             "battleYear": 1134,
             "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "凤州兴州交界仙人关险要",
             "targetCityId": "city_huixian",
@@ -56855,7 +56749,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "battleCategory": "攻城",
+        "battleCategory": "守城",
         "winner": "draw",
         "battle": {
             "generalId": "ayoubu_salaheding",
@@ -56863,13 +56757,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "亚历山大围城战",
             "battleYear": 1167,
             "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "尼罗河三角洲西端亚历山大港",
             "targetCityId": "city_yalishanda",
             "chronicleCity": {
                 "cityId": "city_yalishanda",
-                "before": "antiaokegongguo",
+                "before": "fatimids",
                 "after": "fatimids"
             },
             "chronicleFrom": "city_yalishanda",
@@ -63487,7 +63381,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_guikushan",
                 "before": "luchuan",
-                "after": "luchuan"
+                "after": "ming_d"
             },
             "routeVia": [
                 {
@@ -66378,7 +66272,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "HEATWAVE",
-        "battleCategory": "攻城",
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_barbarossa",
@@ -66386,7 +66280,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "突尼斯战役",
             "battleYear": 1535,
             "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "北非突尼斯海口拉古莱特要塞至突尼斯城",
             "targetCityId": "city_jiataji",
@@ -66459,8 +66353,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [],
                 "seaApproach": {
                     "edge": [
-                        "city_kefalonia",
-                        "city_anbulajiya"
+                        "city_anbulajiya",
+                        "city_halikanasu"
                     ],
                     "coords": [
                         {
@@ -68251,12 +68145,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "seaApproach": {
                     "edge": [
                         "city_suncheon_k",
-                        "city_jindo"
+                        "city_tsushima"
                     ],
                     "coords": [
                         {
-                            "lat": 34.5445,
-                            "lng": 127.8918
+                            "lat": 34.5963,
+                            "lng": 127.9512
                         },
                         {
                             "lat": 34.62,
@@ -68543,7 +68437,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "攻城",
+        "battleCategory": "守城",
         "winner": "defender",
         "battle": {
             "generalId": "zu_d_yuanchonghuan",
@@ -68551,7 +68445,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "宁远之战",
             "battleYear": 1626,
             "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "辽西走廊宁远卫城与觉华岛",
             "targetCityId": "city_ningyuan",
@@ -69506,7 +69400,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_yakesa",
                 "before": "eluosi_diguo",
-                "after": "eluosi_diguo"
+                "after": "manzhou_d"
             },
             "routeVia": [
                 {
@@ -69997,15 +69891,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "name": "布隆吉尔",
                     "lat": 36.95,
                     "lng": 98.1,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "马海台",
-                    "lat": 38.045995,
-                    "lng": 94.622498,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -70776,8 +70661,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "tuerhute_wobaxi",
         "strategic": [
-            "客居伏尔加河下游百余载的卫拉特蒙古土尔扈特部众，因不堪沙俄宫廷连年征丁充军与信仰侵逼，在汗王渥巴锡率领下毅然决定焚帐东归故土。公元一七七一年夏，部众自伏尔加河畔察里津一带踏上万里归途，直面沙俄铁骑围追堵截。",
-            "东归部众冒着严寒风雪渡过雅伊克河畔重镇一带，此处是沙俄哥萨克军团扼守雅伊克河防线的军事要塞，追兵与炮火如影随形。土尔扈特青壮骑兵拼死断后，掩护老弱妇孺与驼马牲畜冲破防线，踏入广袤无垠的哈萨克草原。",
+            "客居伏尔加河下游百余载的卫拉特蒙古土尔扈特部众，因不堪沙俄连年征丁充军与信仰侵逼，决意焚帐举族东归故土。公元一七七一年，汗王渥巴锡率部众自察里津踏上万里归途，青壮骑兵拼死断后冲破沙俄雅伊克河防线，掩护老弱牲畜踏入哈萨克草原。",
             "大队人马顶着酷暑干渴穿越中亚荒原图尔盖一带，此处地处哈萨克草原腹地，水草稀少且四面皆有沙俄唆使的哈萨克与巴什基尔骑兵层层截杀。渥巴锡率部在琴吉斯山与巴尔喀什湖畔戈壁血战突围，全力冲向大清伊犁边卡。"
         ],
         "tactical": [
@@ -70855,12 +70739,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "name": "察里津",
                 "lat": 48.7,
                 "lng": 44.51
-            },
-            {
-                "kind": "city",
-                "name": "乌拉尔斯克",
-                "lat": 51.23,
-                "lng": 51.37
             },
             {
                 "kind": "city",
@@ -71917,7 +71795,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "攻城",
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "gen_li_xiucheng",
@@ -71925,7 +71803,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleName": "天京之战",
             "battleYear": 1864,
             "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "江苏江宁即天京紫金山麓富贵山炮台与太平门龙脖子城垣",
             "targetCityId": "city_nanjing",

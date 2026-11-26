@@ -1601,7 +1601,7 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_kabufoliwu: [[-550, 'panshu'], [1553, 'tamoyue'], [1567, 'putaoya']], // GG开局全量补｜GG第7幕第57章_1553｜AA第6至7幕A档2026-11-21
     city_salvador: [[-550, 'panshu']],   // GG开局全量补
     city_olinda: [[-550, 'panshu']],   // GG开局全量补
-    city_sainthelena: [[-550, 'panshu']],   // GG开局全量补
+    city_sainthelena: [[-550, 'panshu'], [1502, 'putaoya'], [1659, 'yinggelan'], [1707, 'buliedian']], // 1502 葡发现补给岛｜1659 英东印度公司建詹姆斯堡｜1707 大不列颠王国
     city_luanda: [[-550, 'panshu']],   // GG开局全量补
     city_cape_town: [[-550, 'panshu']],   // GG开局全量补
     city_sofala: [[-550, 'panshu']],   // GG开局全量补
@@ -1609,5 +1609,8 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_mombasa: [[-550, 'panshu']],   // GG开局全量补
     city_malindi: [[-550, 'panshu']],   // GG开局全量补
     city_mozambique: [[-550, 'panshu']],   // GG开局全量补
-    city_mauritius: [[-550, 'panshu']],   // GG开局全量补
+    city_mauritius: [[-550, 'panshu'], [1700, 'nidelan'], [1715, 'gaolu'], [1810, 'buliedian']], // 1700 荷兰商站｜1715 法属法兰西岛｜1810 英国攻占毛里求斯
+    city_xicheng: [[-550, 'panshu'], [-146, 'wiman_joseon'], [-108, 'han_d'], [-15, 'han_d'], [190, 'gongsun_d'], [238, 'caowei'], [245, 'caowei'], [265, 'dongjin'], [313, 'gaogouli'], [319, 'gaogouli'], [668, 'tang'], [675, 'tang'], [897, 'bohai'], [918, 'goryeo'], [928, 'liao_d'], [1125, 'dajin'], [1130, 'dajin'], [1242, 'menggu_d'], [1279, 'yuan_d'], [1392, 'joseon'], [1442, 'ming_d'], [1645, 'manzhou_d']], // 恢复原已审校归属链（息谷／安州）
+    city_guikushan: [[-550, 'panshu'], [1357, 'luchuan'], [1449, 'ming_d'], [1527, 'jingpozu'], [1752, 'konbaung']], // 恢复原已审校归属链并补 1357 麓川（与木邦一致）
+    city_intercatia: [[-550, 'vaccaei'], [-133, 'luoma_gongheguo'], [409, 'vandali_tribes'], [418, 'xigete'], [711, 'womaya'], [1087, 'kasidiliya']], // 对照邻近 city_salamanca 与 cities_v2（瓦凯伊部→罗马→汪达尔→西哥特→倭马亚→卡斯蒂利亚）
 };
