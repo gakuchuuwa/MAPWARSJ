@@ -436,6 +436,30 @@ function nearestPortId(p: P): string | undefined {
 }
 
 /**
+ * 海转陆续行：从海上战场沿 `seaApproach` 反折回切入点，再走正式海路进登陆港（末点 sea:false）。
+ * 实现＝`attachToSeaEdge` 正路径的逆序；要求起点贴战场末点（≤25 km）。
+ */
+function detachFromSeaEdge(
+    toPortId: string,
+    approach: SeaApproach,
+    fromWater: P,
+): Array<P & { sea?: boolean }> | null {
+    const field = approach.coords[approach.coords.length - 1];
+    if (!field || straightKm(fromWater, field) > 25) return null;
+    const forward = attachToSeaEdge(toPortId, approach);
+    if (!forward || forward.length < 2) return null;
+    const tip = forward[forward.length - 1];
+    if (straightKm(tip, field) > 25) return null;
+    const rev = [...forward].reverse().map((p, i, arr) => ({
+        lat: i === 0 ? fromWater.lat : p.lat,
+        lng: i === 0 ? fromWater.lng : p.lng,
+        // 末点＝登陆港上岸；其余全程坐船
+        sea: i === arr.length - 1 ? false : true,
+    }));
+    return rev.length >= 2 ? rev : null;
+}
+
+/**
  * 从当前港口沿纯海路顺路驶入 `approach.edge`，在切入点下海路并沿纯水折线抵达海上战场。
  * 分别试两个方向（fromPort→u→v 与 fromPort→v→u），并在路径上离切入点最近处截断（避免绕过头再回头），取总长最短者。
  */
@@ -496,8 +520,30 @@ function attachToSeaEdge(fromPortId: string, approach: SeaApproach): Array<P & {
  */
 export function buildChronicleLeg(from: P, to: P, leg: ChronicleLeg): Array<P & { sea?: boolean }> | null {
     const want = leg.mode === 'sea';
+    const fromId = nodeIdNear(from);
+    // 🔴 [2026-11-27] 纯海战接陆战：起点在海上战场、leg 带 landing 海段 → 反折 seaApproach 坐船进登陆港（不直线跨海）
+    if (want && leg.seaApproach?.landing && !fromId) {
+        const landingPort =
+            leg.hops.map((h) => h.id).find((id) => isPortNode(id))
+            ?? (() => { const id = nodeIdNear(to); return id && isPortNode(id) ? id : undefined; })()
+            ?? nearestPortId(to);
+        if (landingPort) {
+            const departed = detachFromSeaEdge(landingPort, leg.seaApproach, from);
+            if (departed && departed.length >= 2) {
+                const portPos = roadRegistry.getNodePos(landingPort);
+                if (portPos && straightKm(portPos, to) <= 5) return departed;
+                if (portPos) {
+                    const landTail = findPathFromPoint(portPos, to);
+                    if (landTail && landTail.length >= 2) {
+                        return [...departed, ...landTail.slice(1)];
+                    }
+                }
+                return departed;
+            }
+        }
+    }
     // 海战终点（带 seaApproach）本身是海上坐标，即使离岸港 < 0.05°（如叙拉古大港）也不得吸附成港口城而跳过海面进场
-    const fromId = nodeIdNear(from), toId = want && leg.seaApproach ? undefined : nodeIdNear(to);
+    const toId = want && leg.seaApproach && !leg.seaApproach.landing ? undefined : nodeIdNear(to);
     const chain: string[] = [];
     const push = (id: string | undefined) => { if (id && chain[chain.length - 1] !== id) chain.push(id); };
     if (fromId && (!want || isPortNode(fromId))) push(fromId);

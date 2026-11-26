@@ -597,8 +597,27 @@ export class SpeechAnnouncer {
   }
 
   /**
-   * 🔴 [2026-10-02 主人定] 判断当前是否有 S 级播报（行军解说/重要背景）正在进行
+   * 🔴 [2026-11-27] 强制掐断当前战略／战术播报（含 Web Speech 与云健 Audio），防 forceComplete 后与战术叠音。
+   * 不清全局开关；只停正在播的旁白通道并 settle 回调。
    */
+  public stopBriefing(): void {
+    if (this.briefingBgmReleaseTimer) {
+      window.clearTimeout(this.briefingBgmReleaseTimer);
+      this.briefingBgmReleaseTimer = 0;
+    }
+    audioManager.setBriefingBgmDuck(false);
+    this.sTierBusyUntilMs = 0;
+    this.currentSpeech = null;
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch { /* ignore */ }
+    }
+    this.stopActiveEdgeAudio();
+    const curSettle = this.activeSettleCallback;
+    this.activeSettleCallback = null;
+    try { curSettle?.(); } catch { /* ignore */ }
+  }
+
+  /** 🔴 [2026-10-02 主人定] 判断当前是否有 S 级播报（行军解说/重要背景）正在进行 */
   public isSTierBusy(): boolean {
     return Date.now() < this.sTierBusyUntilMs;
   }

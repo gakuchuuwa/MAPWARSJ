@@ -2903,16 +2903,19 @@ export class PlayerQuestSystem {
         this.classicBriefing.onReachBattlefield();
         if (this.classicBriefing.isBusy()) {
             const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+            // 🔴 [2026-11-27 DD 报／UU 修] 抵达战场瞬间冻结总预算，禁止随 remaining 递减倒缩误掐末屏
             if (this.classicBriefingWaitSinceMs == null) {
                 this.classicBriefingWaitSinceMs = now;
+                const remainingAtArrive = Math.max(1, this.classicBriefing.remainingScreenCount());
+                this.classicBriefingWaitBudgetMs = remainingAtArrive * 60_000 + 30_000;
             }
-            const remaining = Math.max(1, this.classicBriefing.remainingScreenCount());
-            // 每屏按最长约 60s 估算 + 30s 缓冲；超时则 forceComplete 立刻开战（防 announce 卡死）
-            const timeoutMs = remaining * 60_000 + 30_000;
+            const timeoutMs = this.classicBriefingWaitBudgetMs ?? 90_000;
             if (now - this.classicBriefingWaitSinceMs >= timeoutMs) {
-                gameLog('expedition', `[编年史] 战略播报防假死超时（剩 ${remaining} 屏 / ${timeoutMs}ms）→ forceComplete 开战`);
+                gameLog('expedition', `[编年史] 战略播报防假死超时（冻结预算 ${timeoutMs}ms）→ forceComplete 开战`);
                 this.classicBriefing.forceComplete();
+                speechAnnouncer.stopBriefing();
                 this.classicBriefingWaitSinceMs = null;
+                this.classicBriefingWaitBudgetMs = null;
             } else {
                 host.scriptMarchExempt = true;
                 host.stopMovement(false);
@@ -2921,6 +2924,7 @@ export class PlayerQuestSystem {
             }
         } else {
             this.classicBriefingWaitSinceMs = null;
+            this.classicBriefingWaitBudgetMs = null;
         }
         host.scriptMarchExempt = false;
         if (fbState.targetCityId) this.deps.cityManager.stopSiegeStandbyVolley?.(fbState.targetCityId);
@@ -3120,6 +3124,7 @@ export class PlayerQuestSystem {
     private cleanupFirstBattleState(q: PlayerQuest | null, kickAi: boolean = true): void {
         if (!q || q.kind !== 'first_battle' || !q.firstBattle) return;
         this.classicBriefingWaitSinceMs = null;
+        this.classicBriefingWaitBudgetMs = null;
         // 🔴 [2026-11-11 主人令「经典战役都应该是真实武将」] 经典战结束：撤销攻守双方「算在场」的登记
         clearClassicBattleForcedOnStage();
         const host = this.deps.legionManager.getLegionById(q.legionId);
@@ -5226,6 +5231,8 @@ export class PlayerQuestSystem {
     private readonly classicBriefing = new ClassicBattleBriefingRunner(() => this.deps.announceBriefing);
     /** 抵战场前沿后开始等战略播报念完的时刻（performance.now）；防假死超时用；开战或离场清零 */
     private classicBriefingWaitSinceMs: number | null = null;
+    /** 抵达战场瞬间按当时剩余屏数冻结的超时总预算（ms）；禁止每帧按 remaining 重算倒缩 */
+    private classicBriefingWaitBudgetMs: number | null = null;
 
     /**
      * 🔴 [2026-11-11 主人定「历史上相差一年以上的，改为下一年执行」]
@@ -5952,6 +5959,7 @@ export class PlayerQuestSystem {
         this.clearJourneyBriefing();
         this.classicBriefing.reset();
         this.classicBriefingWaitSinceMs = null;
+        this.classicBriefingWaitBudgetMs = null;
         marchTimeRecorder.reset();
         cancelChronicleOpening();
         this.chronicleNarrativeSeq++;
@@ -6479,6 +6487,7 @@ export class PlayerQuestSystem {
         this.briefedBattlefields.clear();   // 读档后重走的场次照常播报
         this.classicBriefing.reset();        // 经典战战略播报同理
         this.classicBriefingWaitSinceMs = null;
+        this.classicBriefingWaitBudgetMs = null;
         marchTimeRecorder.reset();
         cancelChronicleOpening();
         this.chronicleNarrativeSeq++;

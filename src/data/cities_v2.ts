@@ -1378,7 +1378,8 @@ buildingStyle: 'BASHU', troops: 10000,
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「VIETNAMESE」推出的二级与史实不符 → 归 CENTRAL：晋兴（广西南宁）：晋置晋兴郡，汉地州郡
     { id: 'city_yongzhou', name: '晋兴', factionId: 'nongzhigao', lat: 22.81, lng: 108.31, type: 'small_city', region: 'JIANGNAN', buildingStyle: 'JIANGNAN', troops: 10000, note: '[东晋晋兴郡至唐邕州经略军、北宋皇祐侬智高建大南国都及明南宁府·邕江北岸包砖城垣] 皇祐四年侬智高破邕州称仁惠皇帝改号南天国、次年狄青昆仑关破之（《宋史·狄青传》《广源州蛮传》），明洪武包砖扩筑南宁府城控左江右江总汇，城关商民约2–3万，>1万定小城。' },
 
-    { id: 'city_qingxi', name: '帮源洞', factionId: 'fangla', lat: 29.6, lng: 119.04, type: 'stockade', troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN', note: '[北宋宣和二年方腊起义誓师大本营睦州青溪帮源洞·浙西淳安深山木石溪谷山寨] 方腊托摩尼教聚众于青溪县漆园帮源洞起兵连破六州（方勺《青溪寇轨》《宋史·童贯传》），系深山溪峒村落营寨无城墙且常住不足3000人，定城寨。' },
+    // 🔴 [2026-11-27 BB] 帮源洞＝方腊据险洞穴，改险要、不填建城年
+    { id: 'city_qingxi', name: '帮源洞', factionId: 'fangla', lat: 29.6, lng: 119.04, type: 'pass', troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN', note: '[北宋宣和二年方腊起义誓师大本营睦州青溪帮源洞·浙西淳安深山木石溪谷山寨] 方腊托摩尼教聚众于青溪县漆园帮源洞起兵连破六州（方勺《青溪寇轨》《宋史·童贯传》），系深山溪峒据险洞穴营寨无万人城，定险要。' },
 
 
     // ── 2026-05-25 北宋辽金势力 v2 ──
@@ -2439,7 +2440,7 @@ export const CITIES_V2: CityDataV2[] = [
     { id: 'city_labate', name: '拉巴特', factionId: 'muwaxide', lat: 34.024, lng: -6.822, type: 'pass', isPort: true, troops: 10000, region: 'ALMOHAD', buildingStyle: 'BERBER', note: '[12世纪穆瓦希德王朝·石砌夯土圣战集结要塞（里巴特）] 雅库布·曼苏尔营建「胜利之堡」（Ribat al-Fath）及乌达亚石堡扼布雷格雷格河口（马马拉库希《马格里布志》），最著名穆瓦希德阶段为对伊比利亚圣战军事要塞且未成万人城，定险要。' },
 
     { id: 'city_oxford', name: '牛津', factionId: 'maixiya', lat: 51.75, lng: -1.25, type: 'small_city', troops: 10000, region: 'ANGLO_SAXON', buildingStyle: 'BRITONS' , note: '[13至17世纪英格兰大学名城与查理一世行都·中世纪石灰岩环城墙] 亨利三世拨税重修完整双层石灰岩环城墙与半圆石塔（新学院段石墙至今完好），1640年代内战期及1660年代炉灶税册载城居约8000–10000人，<1万具完整石墙，定小城（区域历史地理志及考古实录）。' },
-    { id: 'city_hague', name: '海牙', factionId: 'nidelan', lat: 52.07, lng: 4.3, type: 'small_city', isPort: true, troops: 10000, region: 'GERMANIC_IMPERIAL', buildingStyle: 'GERMANIC' , note: '[17世纪荷兰共和国三级会议与执政驻都·运河环壕建成区海牙] 荷兰政治中枢内庭（Binnenhof）所在地，虽无外郭高墙但按连片建成区计，1622年普查1.58万、1700年实居达3万（de Vries 1984 p.271荷兰官方人口统计），>1万定小城。' },
+    { id: 'city_hague', name: '海牙', factionId: 'nidelan', lat: 52.07, lng: 4.3, type: 'small_city', isPort: true, troops: 10000, region: 'GERMANIC_IMPERIAL', buildingStyle: 'GERMANIC' , note: '[17世纪荷兰共和国三级会议与执政驻都·运河环壕建成区海牙] 荷兰政治中枢内庭（Binnenhof）所在地，虽无外郭高墙但按连片建成区计，1622年普查1.58万、1700年实居达3万（de Vries 1984 p.271荷兰官方人口统计），>1万定小城。年代名：前12年罗马莱茵河口＝卢格杜努姆（Lugdunum Batavorum；德鲁苏斯筑要塞并开 Fossa Drusiana 通北海，今卡特韦克 Brittenburg 一带，海牙西北约15km；塔西佗《编年史》II）；1248 荷兰伯爵营建海牙城址。' },
     { id: 'city_gdansk', name: '格但斯克', factionId: 'bolan', lat: 54.35, lng: 18.64, type: 'small_city', isPort: true, troops: 10000, region: 'POLES', buildingStyle: 'POLES', note: '[16至17世纪波兰王室普鲁士第一海港·红砖哥特城墙与星形棱堡巨邑] 波罗的海谷物贸易总枢纽格但斯克（但泽），具红砖城门与巨型棱堡环墙，1600年城居5万、1650年峰值达7万（de Vries 1984 p.272、Bogucka波兰城市史），>1万（未满8万）定小城。' },
     { id: 'city_shiqieqing', name: '什切青', factionId: 'pomeilaniya', lat: 53.43, lng: 14.55, type: 'small_city', isPort: true, troops: 10000, region: 'HRE', buildingStyle: 'GERMANIC', note: '[13至17世纪波美拉尼亚公国都城与瑞属重镇·红砖石砌环城墙与星形棱堡] 奥得河口汉萨名城什切青，具中世纪红砖城墙与17世纪瑞典星形棱堡（1677年抗大选帝侯六月围攻），1600–1670年城居约1.2–1.8万（Bairoch 1988 p.30），>1万定小城。' },
     { id: 'city_toulouse', name: '图卢兹', factionId: 'gaolu', lat: 43.6, lng: 1.44, type: 'medium_city', troops: 10000, region: 'FRENCH', buildingStyle: 'FRANKS' , note: '[中世纪图卢兹伯国都城至19世纪中叶朗格多克首府·古罗马红砖石砌城垣与米迪运河商都] 加龙河红砖名城图卢兹，1851年法国官方普查本城常住人口达9.4万（Bairoch 1988载9.4万），≥8万容差线，定中城。' },
@@ -3582,9 +3583,10 @@ buildingStyle: 'HEXI', troops: 10000,
 
 
     // 黠戛斯（坚昆）汗庭漠北牧地
-    { id: 'city_wubusabo', name: '乌布萨泊', factionId: 'keerkezi', lat: 49.9762, lng: 92.0929, type: 'stockade', region: 'STEPPE_FEUDAL',
+    // 🔴 [2026-11-27 BB] 乌布萨泊＝湖／牧地非城，改险要、不填建城年
+    { id: 'city_wubusabo', name: '乌布萨泊', factionId: 'keerkezi', lat: 49.9762, lng: 92.0929, type: 'pass', region: 'STEPPE_FEUDAL',
 buildingStyle: 'MONGOL', troops: 10000,
-        note: '[唐回鹘西境与黠戛斯（坚昆）南拓牧地乌布萨泊·大湖盆地荒漠草原游牧毡帐营盘] 会昌年间黠戛斯阿热破回鹘后南控西北蒙古大湖盆地，17世纪为卫拉特杜尔伯特与辉特冬牧湖岸（《新唐书·黠戛斯传》《朔方备乘》），游牧湖岸无城郭，定城寨。',
+        note: '[唐回鹘西境与黠戛斯（坚昆）南拓牧地乌布萨泊·大湖盆地荒漠草原游牧毡帐营盘] 会昌年间黠戛斯阿热破回鹘后南控西北蒙古大湖盆地，17世纪为卫拉特杜尔伯特与辉特冬牧湖岸（《新唐书·黠戛斯传》《朔方备乘》），游牧湖岸无城郭，定险要。',
     },
     // 🔴 [2026-09-18 主人定「据点必须二级 62+3 选 1（套城堡素材）」] 原「CEAS」推出的二级与史实不符 → 归 CENTRAL_ASIA：真珠河：锡尔河上游，中亚
     { id: 'city_zhenzhuhe', name: '真珠河', factionId: 'xierhe', lat: 41.2773, lng: 67.9312, type: 'stockade', troops: 10000, region: 'CENTRAL_ASIA', buildingStyle: 'CENTRAL_ASIA', note: '[8至11世纪突厥碑铭与乌古斯叶护国南界真珠河（锡尔河中游药杀水）渡口牧营·河岸胡杨芦苇冬营聚落] 《暾欲谷碑》明载突厥西征远渡「真珠河（Yinčü ügüz，即锡尔河）」直抵铁门，10世纪为乌古斯人冬季沿河驻牧营地，无砖石城墙且单营<1万，定城寨。', mirror: true },
@@ -4162,7 +4164,8 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_shengaogusiding', name: '圣奥古斯丁', factionId: 'xibanya', lat: 29.897, lng: -81.313, type: 'stockade', isPort: true, troops: 10000, region: 'NORTHAM_IMPERIAL', buildingStyle: 'SPANISH', note: '[1565至1700年西班牙北美大陆最古据点佛罗里达圣奥古斯丁·1672年贝壳灰岩圣马可小星堡与木棕榈屋戍镇] 1565年梅嫩德斯灭法军卡罗琳堡建木砦，1672–1695年筑圣马可贝壳石堡（1702年英军摩尔焚毁堡外全镇），据1689–1700年西属驻军教区实名册全镇军民合计仅约1400–1500人且镇无环墙，定城寨（区域历史地理志及考古实录）。' },
     { id: 'city_deerfei', name: '德尔斐', factionId: 'xila', lat: 38.482, lng: 22.501, type: 'stockade', troops: 10000, region: 'GREEK', buildingStyle: 'GREECE', note: '[前6至前4世纪泛希腊阿波罗神谕圣地与第三次神圣战争福基斯菲洛墨洛斯据点德尔斐·帕尔纳索斯山坡圣域围垣小邦] 前356年菲洛墨洛斯占领神庙征雇佣兵（狄奥多罗斯XVI.24–30），圣域仅具神庙围墙（Temenos）而市民小邑无合围石城墙，Hansen（2004 p.412）考定德尔斐常住公民与家属仅约2000–3000人<1万，定城寨（《古典希腊城邦名录》Hansen & Nielsen）。' },
     { id: 'city_aolinpiya', name: '奥林匹亚', factionId: 'yilisi', lat: 37.639, lng: 21.631, type: 'stockade', troops: 10000, region: 'GREEK', buildingStyle: 'GREECE', note: '[前776年起古典希腊奥林匹克竞技与宙斯神庙圣地奥林匹亚·阿尔费奥斯河谷阿尔提斯圣林祭祀区（无常住城市）] 埃利斯城邦管辖之纯宗教竞技圣地（保萨尼亚斯《希腊志》卷五至六），除四年一度赛会短期云集数万观众外，平时全无市民街道与城墙，仅住祭司工匠数百人，定城寨。' },
-    { id: 'city_boergong', name: '博尔贡', factionId: 'nuowei', lat: 61.047, lng: 7.812, type: 'stockade', troops: 10000, region: 'VIKINGS', buildingStyle: 'VIKINGS', note: '[12世纪末挪威内战桦皮鞋党斯韦雷王时代松恩峡湾博尔贡·峡湾山谷全木构龙首木板教堂与散居农庄] 约1180年建挪威保存最完好全木构博尔贡木板教堂（Stavkirke），峡湾通东挪威山道小教区仅教堂与十余座分散自由农木庄无市镇城墙，人口不足500人，定城寨（de Vries《欧洲城市化》及 Chandler《四千年城市发展》）。' },
+    // 🔴 [2026-11-27 BB] 博尔贡改险要、建城年置空（1062 年地名史源不明，不硬填）
+    { id: 'city_boergong', name: '博尔贡', factionId: 'nuowei', lat: 61.047, lng: 7.812, type: 'pass', troops: 10000, region: 'VIKINGS', buildingStyle: 'VIKINGS', note: '[12世纪末挪威内战桦皮鞋党斯韦雷王时代松恩峡湾博尔贡·峡湾山谷全木构龙首木板教堂与散居农庄] 约1180年建挪威保存最完好全木构博尔贡木板教堂（Stavkirke），峡湾通东挪威山道小教区仅教堂与十余座分散自由农木庄无市镇城墙，人口不足500人，定险要（de Vries《欧洲城市化》及 Chandler《四千年城市发展》）。' },
     { id: 'city_beiergen', name: '卑尔根', factionId: 'nuowei', lat: 60.39, lng: 5.32, type: 'small_city', isPort: true, region: 'VIKINGS', buildingStyle: 'VIKINGS', troops: 10000, note: '[13至17世纪挪威王国最大城与汉萨商埠·石砌王堡与布吕根港市] 13世纪挪威王都，后为汉萨四大海外商站之一，1600–1700年连片港区常住人口稳定在1.4–1.5万（Bairoch 1988《欧洲城市人口》p.55载1600年1.5万），>1万定小城。' },
     { id: 'city_kanpeier', name: '坎佩尔', factionId: 'keernuwaye', lat: 47.995, lng: -4.103, type: 'small_city', isPort: true, troops: 10000, region: 'CELTS_FEUDAL', buildingStyle: 'BRITONS', note: '[中世纪布列塔尼科努瓦耶伯爵领与主教座城·奥代河与斯泰尔河交汇13世纪花岗岩环城石墙坎佩尔] 下布列塔尼宗教商贸首府坎佩尔，13世纪修筑完整高大花岗岩环城墙与戍塔（1344年布卢瓦的查理围攻石墙破城），15–17世纪城居约7000–9000人，<1万但具完整花岗岩石墙，定小城（区域历史地理志及考古实录）。' },
     { id: 'city_waerna', name: '瓦尔纳', factionId: 'baojialiya', lat: 43.214, lng: 27.915, type: 'small_city', isPort: true, troops: 10000, region: 'THRACIAN', buildingStyle: 'THRACIAN', note: '[古希腊奥德索斯至拜占庭保加利亚黑海要港·切石夹砖环城墙港市] 米利都殖民城奥德索斯，罗马拜占庭及保加利亚第二帝国时期筑坚固石砖环城港墙，1597年奥斯曼税册载城居约5500人，<1万但具古典至中世纪石砖城墙，定小城（区域历史地理志及考古实录）。' },

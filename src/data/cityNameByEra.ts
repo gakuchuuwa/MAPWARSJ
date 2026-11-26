@@ -174,6 +174,8 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_gusu: [[-584, '吴'], [-550, '姑苏'], [589, '苏州']],
     city_guyangsai: [[-200, '稒阳'], [443, '怀朔镇']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
+    // 🔴 [2026-11-27 BB] city_hague 前12年罗马莱茵河口＝卢格杜努姆（Lugdunum Batavorum）；1248 起用海牙
+    city_hague: [[-12, '卢格杜努姆'], [1248, '海牙']],
     city_hakone: [[1400, '箱根关']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_halikanasu: [[-1000, '哈利卡纳苏斯']],
@@ -544,6 +546,8 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_yidier: [[750, '伊蒂尔'], [1300, '阿斯特拉罕']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_yili: [[657, '弓月城'], [1700, '固尔札']],
+    // 🔴 [2026-11-27 UU26] BB：汉代龟兹王都＝延城；唐安西大都护府＝伊逻卢
+    city_yiluolucheng: [[-177, '延城'], [640, '伊逻卢']],
     city_ying: [[-550, '郢都'], [-278, '江陵'], [1368, '荆州']],
     city_yingchang: [[1273, '应昌']],
     city_yinzhou: [[-601, '绥德']],
@@ -563,7 +567,8 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_zhanda: [[1400, '盏达']],
     city_zhangguojuncheng: [[915, '彰国军']],
     city_zhangye: [[-121, '张掖'], [554, '甘州']],
-    city_zhangzhou: [[600, '龙溪'], [1650, '思明州'], [1680, '厦门']],
+    // 🔴 [2026-11-27 UU26] BB：city_zhangzhou 作漳州内渡港代理名（挂点／途经可解析）
+    city_zhangzhou: [[600, '龙溪'], [1368, '漳州'], [1650, '思明州'], [1680, '厦门']],
     city_zhedi: [[141, '真宁']],
     city_zhending: [[-550, '东垣'], [-196, '真定'], [618, '恒州'], [820, '镇州'], [1048, '真定府']],
     city_zhennanguan: [[1426, '镇南关']],

@@ -16148,11 +16148,48 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
+                    "name": "海牙",
+                    "lat": 52.07,
+                    "lng": 4.3,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": [
+                            {
+                                "id": "city_hague",
+                                "name": "海牙",
+                                "lat": 52.07,
+                                "lng": 4.3
+                            }
+                        ],
+                        "seaApproach": {
+                            "edge": [
+                                "city_hamburg",
+                                "city_hague"
+                            ],
+                            "coords": [
+                                {
+                                    "lat": 53.7264,
+                                    "lng": 6.7395
+                                },
+                                {
+                                    "lat": 53.625,
+                                    "lng": 6.825
+                                },
+                                {
+                                    "lat": 53.52,
+                                    "lng": 6.85
+                                }
+                            ],
+                            "landing": true
+                        }
+                    }
+                },
+                {
                     "name": "维特拉",
                     "lat": 51.65,
                     "lng": 6.45,
                     "leg": {
-                        "mode": "sea",
+                        "mode": "land",
                         "hops": []
                     }
                 }

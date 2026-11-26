@@ -165,7 +165,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_qingjingsi: 700,       // 刺桐（泉州），282 年西晋设晋安郡 🔴 [2026-10-19 复核] 唐久视元年（700）置武荣州、州治迁至今泉州址，为泉州建城之始（中文维基《泉州》；央视《泉州古城》）；旧值282 为晋安郡治侯官（福州），非泉州。
 
     // ── 东北亚（女真 / 新罗 / 日本）──
-    city_huining: 1115,         // 会宁府，1115 年完颜阿骨打建金上京
+    city_huining: 1114,         // 🔴 [2026-11-27 BB] 会宁府：完颜部按出虎水寨落，推算 1114（原 1115）
     city_jincheng_silla: -57,   // 金城（庆州），公元前57年新罗建国都城
     city_kyoto: 794,            // 京都（平安京），794 年桓武天皇迁都
     city_osaka: 645,            // 大阪（难波京/大坂城），645 年孝德天皇大化改新营筑难波京与难波宫（1583为秀吉筑大坂城）
@@ -650,7 +650,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_jining: -300, // 集宁：史书首见（方圆 50 公里一带，2026-11-25 GG 按一带最早重查、CC 导入）：《史记》卷一百一十《匈奴列传》载赵武灵王约前300年「筑长城，自代并阴山下，至高阙为塞」，集宁区白海子镇北战国赵长城遗址距坐标约 **7.5 公里**（新华网）
     city_temermen: 1200, // 约13世纪初漠北特尔门牧地（土拉支流）
     city_hanhai: -100, // 约前1世纪汉史记瀚海（汉军北追至大漠）
-    city_wubusabo: 1200, // 约13世纪初坚昆故地乌布苏湖
+    // city_wubusabo：🔴 [2026-11-27 BB] 改险要／置空建城年（湖／牧地非城）——条目已删
     city_shilekahe: 1689, // 1689尼布楚条约外贝加尔石勒喀堡
     city_qihe: 950, // 约10世纪乌古斯哲德冬牧营邑（巴托尔德《突厥斯坦史》）
     city_biaoshi: -111, // 前111汉武帝置张掖郡表氏县（高台）
@@ -912,7 +912,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_tainan: 1662, // 1662郑成功置承天府（台南）
     city_liuxian: -622, // 六安：史书首见（方圆 50 公里一带，2026-11-25 GG 按一带最早重查、CC 导入）：《春秋左氏传·文公五年》（前622年）载「秋，楚人灭六」，六国故城（今六安城北，维基百科）距坐标约 **10.2 公里**；《史记·夏本纪》亦追记「封皋陶之后于
     city_gaoliang: -111, // 前111汉置高凉县
-    city_qingxi: 1130, // 1130方腊居帮源洞（见于宋史）
+    // city_qingxi 帮源洞：🔴 [2026-11-27 BB] 改险要／置空建城年——条目已删
     city_ninghai: 620, // 隋末置白峤镇（宁海）
     city_zhenghe: 1000, // 约北宋置政和县（福建）
     city_zhangzhou: 600, // 六朝置龙溪县（漳州）
@@ -1439,7 +1439,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_wupusala: 500, // 约500年瑞典乌普萨拉
     city_weishibi: 900, // 约9世纪哥得兰维斯比
     city_york: 71, // 公元71年罗马建Eboracum（约克）
-    city_boergong: 1200, // 约1200年挪威博尔贡
+    // city_boergong：🔴 [2026-11-27 BB] 改险要／置空建城年——条目已删
     city_beiergen: 1070, // 约1070年挪威卑尔根（奥拉夫三世）
     city_oxford: 900, // 约871年阿尔弗雷德设牛津
     city_norwich: 1000, // 约1000年诺里奇
