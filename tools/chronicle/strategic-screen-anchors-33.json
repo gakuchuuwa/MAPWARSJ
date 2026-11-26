@@ -1,0 +1,1111 @@
+{
+  "generatedAt": "2026-11-26T08:05:30.924Z",
+  "note": "CC 同意提案后修订：法诺等回头路已查；改出发点的已重排。导入时「战略锚点」分号分隔，首项开拔。",
+  "screenSec": 28,
+  "events": {
+    "evt_0693": {
+      "title": "金微山之战",
+      "act": 3,
+      "chapter": 14,
+      "totalSec": 93.83,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_juyansai",
+          "label": "遮虏障",
+          "raw": "遮虏障（开拔／city_juyansai）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_balikun",
+          "label": "巴里坤",
+          "raw": "巴里坤（city_balikun）",
+          "anchorToken": "巴里坤"
+        }
+      ],
+      "战略锚点": "开拔；巴里坤",
+      "cityIds": [
+        "city_juyansai",
+        "city_balikun"
+      ]
+    },
+    "evt_0852": {
+      "title": "襄平之战",
+      "act": 3,
+      "chapter": 19,
+      "totalSec": 67.25,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_luoyang",
+          "label": "洛阳",
+          "raw": "洛阳（开拔／city_luoyang）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_beijing",
+          "label": "北京",
+          "raw": "北京（city_beijing）",
+          "anchorToken": "北京"
+        }
+      ],
+      "战略锚点": "开拔；北京",
+      "cityIds": [
+        "city_luoyang",
+        "city_beijing"
+      ]
+    },
+    "evt_0881": {
+      "title": "雅典战役",
+      "act": 4,
+      "chapter": 20,
+      "totalSec": 102.03,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_asu",
+          "label": "塔纳伊斯",
+          "raw": "塔纳伊斯（开拔／city_asu）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_junshitandingbao",
+          "label": "君士坦丁堡",
+          "raw": "君士坦丁堡（city_junshitandingbao）",
+          "anchorToken": "君士坦丁堡"
+        }
+      ],
+      "战略锚点": "开拔；君士坦丁堡",
+      "cityIds": [
+        "city_asu",
+        "city_junshitandingbao"
+      ]
+    },
+    "evt_0885": {
+      "title": "法诺战役",
+      "act": 4,
+      "chapter": 20,
+      "totalSec": 115.92,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_sirmium",
+          "label": "西尔米乌姆",
+          "raw": "西尔米乌姆（开拔／city_sirmium）",
+          "anchorToken": "开拔",
+          "distKm": 820
+        },
+        {
+          "screen": 2,
+          "cityId": "city_aquileia",
+          "label": "阿奎莱亚",
+          "raw": "阿奎莱亚（city_aquileia）",
+          "anchorToken": "阿奎莱亚",
+          "distKm": 335
+        },
+        {
+          "screen": 3,
+          "cityId": "city_ravenna",
+          "label": "拉文纳",
+          "raw": "拉文纳（city_ravenna）",
+          "anchorToken": "拉文纳",
+          "distKm": 255
+        },
+        {
+          "screen": 4,
+          "cityId": "city_milan",
+          "label": "米兰",
+          "raw": "米兰（city_milan）",
+          "anchorToken": "米兰",
+          "distKm": 31
+        }
+      ],
+      "战略锚点": "开拔；阿奎莱亚；拉文纳；米兰",
+      "cityIds": [
+        "city_sirmium",
+        "city_aquileia",
+        "city_ravenna",
+        "city_milan"
+      ],
+      "note": "出发点改西尔米乌姆；挂点阿奎莱亚→拉文纳→米兰（距战场递减）"
+    },
+    "evt_0886": {
+      "title": "埃梅萨战役",
+      "act": 4,
+      "chapter": 20,
+      "totalSec": 273.71,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_sirmium",
+          "label": "西尔米乌姆",
+          "raw": "西尔米乌姆（开拔／city_sirmium）",
+          "anchorToken": "开拔",
+          "distKm": 1845
+        },
+        {
+          "screen": 2,
+          "cityId": "city_junshitandingbao",
+          "label": "君士坦丁堡",
+          "raw": "君士坦丁堡（city_junshitandingbao）",
+          "anchorToken": "君士坦丁堡",
+          "distKm": 973
+        },
+        {
+          "screen": 3,
+          "cityId": "city_ankala",
+          "label": "安卡拉",
+          "raw": "安卡拉（city_ankala）",
+          "anchorToken": "安卡拉",
+          "distKm": 671
+        },
+        {
+          "screen": 4,
+          "cityId": "city_tiyana",
+          "label": "提亚纳",
+          "raw": "提亚纳（city_tiyana）",
+          "anchorToken": "提亚纳",
+          "distKm": 394
+        }
+      ],
+      "战略锚点": "开拔；君士坦丁堡；安卡拉；提亚纳",
+      "cityIds": [
+        "city_sirmium",
+        "city_junshitandingbao",
+        "city_ankala",
+        "city_tiyana"
+      ],
+      "note": "出发点改西尔米乌姆东征；途经君堡→安卡拉→提亚纳（递减）"
+    },
+    "evt_0894": {
+      "title": "西陵之战",
+      "act": 4,
+      "chapter": 20,
+      "totalSec": 89.87,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_chengdu",
+          "label": "成都",
+          "raw": "成都（开拔／city_chengdu）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_baidicheng2",
+          "label": "白帝城",
+          "raw": "白帝城（city_baidicheng2）",
+          "anchorToken": "白帝城"
+        }
+      ],
+      "战略锚点": "开拔；白帝城",
+      "cityIds": [
+        "city_chengdu",
+        "city_baidicheng2"
+      ]
+    },
+    "evt_1055": {
+      "title": "姑臧之战",
+      "act": 4,
+      "chapter": 24,
+      "totalSec": 68.18,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_datong",
+          "label": "大同",
+          "raw": "大同（开拔／city_datong）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_tongwancheng",
+          "label": "统万城",
+          "raw": "统万城（city_tongwancheng）",
+          "anchorToken": "统万城"
+        }
+      ],
+      "战略锚点": "开拔；统万城",
+      "cityIds": [
+        "city_datong",
+        "city_tongwancheng"
+      ]
+    },
+    "evt_1067": {
+      "title": "滑台围城战",
+      "act": 4,
+      "chapter": 24,
+      "totalSec": 74.32,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_datong",
+          "label": "大同",
+          "raw": "大同（开拔／city_datong）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_zhaoge",
+          "label": "朝歌",
+          "raw": "朝歌（city_zhaoge）",
+          "anchorToken": "朝歌"
+        }
+      ],
+      "战略锚点": "开拔；朝歌",
+      "cityIds": [
+        "city_datong",
+        "city_zhaoge"
+      ]
+    },
+    "evt_1070": {
+      "title": "沙隆会战",
+      "act": 4,
+      "chapter": 25,
+      "totalSec": 105.12,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_budapeisi",
+          "label": "布达佩斯",
+          "raw": "布达佩斯（开拔／city_budapeisi）",
+          "anchorToken": "开拔",
+          "distKm": 1103
+        },
+        {
+          "screen": 2,
+          "cityId": "city_langres",
+          "label": "朗格勒",
+          "raw": "朗格勒（city_langres）",
+          "anchorToken": "朗格勒",
+          "distKm": 148
+        }
+      ],
+      "战略锚点": "开拔；朗格勒",
+      "cityIds": [
+        "city_budapeisi",
+        "city_langres"
+      ],
+      "note": "奥尔良无专名，改挂巴黎／朗格勒（距沙隆递减）"
+    },
+    "evt_1173": {
+      "title": "怀荒之战",
+      "act": 4,
+      "chapter": 27,
+      "totalSec": 244.76,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_niuchuan",
+          "label": "牛川",
+          "raw": "牛川（开拔／city_niuchuan）",
+          "anchorToken": "开拔",
+          "distKm": 194
+        },
+        {
+          "screen": 2,
+          "cityId": "city_jining",
+          "label": "集宁",
+          "raw": "集宁（city_jining）",
+          "anchorToken": "集宁",
+          "distKm": 135
+        }
+      ],
+      "战略锚点": "开拔；集宁",
+      "cityIds": [
+        "city_niuchuan",
+        "city_jining"
+      ],
+      "note": "牛川近怀荒；删于都斤山回头"
+    },
+    "evt_1237": {
+      "title": "黎阳之战",
+      "act": 5,
+      "chapter": 28,
+      "totalSec": 80.7,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_liaoyang",
+          "label": "襄平",
+          "raw": "襄平（开拔／city_liaoyang）",
+          "anchorToken": "开拔",
+          "distKm": 1194
+        },
+        {
+          "screen": 2,
+          "cityId": "city_beijing",
+          "label": "北京",
+          "raw": "北京（city_beijing）",
+          "anchorToken": "北京",
+          "distKm": 684
+        },
+        {
+          "screen": 3,
+          "cityId": "city_anyang",
+          "label": "安阳",
+          "raw": "安阳（city_anyang）",
+          "anchorToken": "安阳",
+          "distKm": 241
+        }
+      ],
+      "战略锚点": "开拔；北京；安阳",
+      "cityIds": [
+        "city_liaoyang",
+        "city_beijing",
+        "city_anyang"
+      ],
+      "note": "开拔辽阳；北京→安阳递减趋黎阳／洛阳"
+    },
+    "evt_1269": {
+      "title": "高昌之战",
+      "act": 5,
+      "chapter": 29,
+      "totalSec": 102.72,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_changan",
+          "label": "长安",
+          "raw": "长安（开拔／city_changan）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_wuwei",
+          "label": "姑臧",
+          "raw": "姑臧（city_wuwei）",
+          "anchorToken": "姑臧"
+        }
+      ],
+      "战略锚点": "开拔；姑臧",
+      "cityIds": [
+        "city_changan",
+        "city_wuwei"
+      ]
+    },
+    "evt_1276": {
+      "title": "郁督军山灭薛延陀之战",
+      "act": 5,
+      "chapter": 29,
+      "totalSec": 69.36,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_shengle",
+          "label": "盛乐",
+          "raw": "盛乐（开拔／city_shengle）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_junjishan",
+          "label": "浚稽山",
+          "raw": "浚稽山（city_junjishan）",
+          "anchorToken": "浚稽山"
+        }
+      ],
+      "战略锚点": "开拔；浚稽山",
+      "cityIds": [
+        "city_shengle",
+        "city_junjishan"
+      ]
+    },
+    "evt_1280": {
+      "title": "金山擒车鼻可汗之战",
+      "act": 5,
+      "chapter": 29,
+      "totalSec": 231.84,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_bieshibali",
+          "label": "务涂城",
+          "raw": "务涂城（开拔／city_bieshibali）",
+          "anchorToken": "开拔",
+          "distKm": 418
+        },
+        {
+          "screen": 2,
+          "cityId": "city_kobdo",
+          "label": "科布多",
+          "raw": "科布多（city_kobdo）",
+          "anchorToken": "科布多",
+          "distKm": 253
+        }
+      ],
+      "战略锚点": "开拔；科布多",
+      "cityIds": [
+        "city_bieshibali",
+        "city_kobdo"
+      ],
+      "note": "务涂城→巴里坤／科布多趋金山；删归化／于都斤回头"
+    },
+    "evt_1373": {
+      "title": "碎叶贺逻岭之战",
+      "act": 5,
+      "chapter": 32,
+      "totalSec": 67.15,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_bieshibali",
+          "label": "务涂城",
+          "raw": "务涂城（开拔／city_bieshibali）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_alimalig_xj",
+          "label": "阿力麻里",
+          "raw": "阿力麻里（city_alimalig_xj）",
+          "anchorToken": "阿力麻里"
+        }
+      ],
+      "战略锚点": "开拔；阿力麻里",
+      "cityIds": [
+        "city_bieshibali",
+        "city_alimalig_xj"
+      ]
+    },
+    "evt_1376": {
+      "title": "青海湖破吐蕃会战",
+      "act": 5,
+      "chapter": 32,
+      "totalSec": 77.72,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_datong",
+          "label": "大同",
+          "raw": "大同（开拔／city_datong）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_lingzhou",
+          "label": "回乐",
+          "raw": "回乐（city_lingzhou）",
+          "anchorToken": "回乐"
+        }
+      ],
+      "战略锚点": "开拔；回乐",
+      "cityIds": [
+        "city_datong",
+        "city_lingzhou"
+      ]
+    },
+    "evt_1380": {
+      "title": "青海积石破吐蕃之战",
+      "act": 5,
+      "chapter": 32,
+      "totalSec": 82.14,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_shuofang",
+          "label": "朔方",
+          "raw": "朔方（开拔／city_shuofang）",
+          "anchorToken": "开拔",
+          "distKm": 818
+        },
+        {
+          "screen": 2,
+          "cityId": "city_lingzhou",
+          "label": "回乐",
+          "raw": "回乐（city_lingzhou）",
+          "anchorToken": "回乐",
+          "distKm": 484
+        },
+        {
+          "screen": 3,
+          "cityId": "city_ledou",
+          "label": "乐都",
+          "raw": "乐都（city_ledou）",
+          "anchorToken": "乐都",
+          "distKm": 98
+        }
+      ],
+      "战略锚点": "开拔；回乐；乐都",
+      "cityIds": [
+        "city_shuofang",
+        "city_lingzhou",
+        "city_ledou"
+      ],
+      "note": "开拔朔方；回乐趋积石"
+    },
+    "evt_1387": {
+      "title": "贺萨劳城平大勃律之战",
+      "act": 5,
+      "chapter": 32,
+      "totalSec": 81.48,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_yiluolucheng",
+          "label": "伊逻卢",
+          "raw": "伊逻卢（开拔／city_yiluolucheng）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_yutian2",
+          "label": "于阗",
+          "raw": "于阗（city_yutian2）",
+          "anchorToken": "于阗"
+        }
+      ],
+      "战略锚点": "开拔；于阗",
+      "cityIds": [
+        "city_yiluolucheng",
+        "city_yutian2"
+      ]
+    },
+    "evt_1564": {
+      "title": "鄂尔浑之战",
+      "act": 6,
+      "chapter": 36,
+      "totalSec": 99.92,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_linhuang",
+          "label": "临潢府",
+          "raw": "临潢府（开拔／city_linhuang）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_wuchuanzhen",
+          "label": "武川镇",
+          "raw": "武川镇（city_wuchuanzhen）",
+          "anchorToken": "武川镇"
+        }
+      ],
+      "战略锚点": "开拔；武川镇",
+      "cityIds": [
+        "city_linhuang",
+        "city_wuchuanzhen"
+      ]
+    },
+    "evt_1875": {
+      "title": "讹答剌围城战",
+      "act": 7,
+      "chapter": 42,
+      "totalSec": 121.5,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_kobdo",
+          "label": "科布多",
+          "raw": "科布多（开拔／city_kobdo）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_alimalig_xj",
+          "label": "阿力麻里",
+          "raw": "阿力麻里（city_alimalig_xj）",
+          "anchorToken": "阿力麻里"
+        },
+        {
+          "screen": 3,
+          "cityId": "city_suiye",
+          "label": "碎叶",
+          "raw": "碎叶（city_suiye）",
+          "anchorToken": "碎叶"
+        }
+      ],
+      "战略锚点": "开拔；阿力麻里；碎叶",
+      "cityIds": [
+        "city_kobdo",
+        "city_alimalig_xj",
+        "city_suiye"
+      ]
+    },
+    "evt_1888": {
+      "title": "三峰山之战",
+      "act": 7,
+      "chapter": 42,
+      "totalSec": 71.82,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_xinzheng",
+          "label": "新郑",
+          "raw": "新郑（开拔／city_xinzheng）",
+          "anchorToken": "开拔",
+          "distKm": 43
+        }
+      ],
+      "战略锚点": "开拔",
+      "cityIds": [
+        "city_xinzheng"
+      ],
+      "note": "新郑近三峰；删兴势山回头"
+    },
+    "evt_2048": {
+      "title": "曲靖白石江平滇之战",
+      "act": 8,
+      "chapter": 45,
+      "totalSec": 89.26,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_nanjing",
+          "label": "金陵",
+          "raw": "金陵（开拔／city_nanjing）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_wuling",
+          "label": "常德",
+          "raw": "常德（city_wuling）",
+          "anchorToken": "常德"
+        }
+      ],
+      "战略锚点": "开拔；常德",
+      "cityIds": [
+        "city_nanjing",
+        "city_wuling"
+      ]
+    },
+    "evt_2056": {
+      "title": "捕鱼儿海破北元之战",
+      "act": 8,
+      "chapter": 45,
+      "totalSec": 69.03,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_beijing",
+          "label": "北京",
+          "raw": "北京（开拔／city_beijing）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_yingchang",
+          "label": "应昌",
+          "raw": "应昌（city_yingchang）",
+          "anchorToken": "应昌"
+        }
+      ],
+      "战略锚点": "开拔；应昌",
+      "cityIds": [
+        "city_beijing",
+        "city_yingchang"
+      ]
+    },
+    "evt_2079": {
+      "title": "胪胸河之战",
+      "act": 8,
+      "chapter": 45,
+      "totalSec": 135.02,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_kerulen",
+          "label": "巴拉斯城",
+          "raw": "巴拉斯城（开拔／city_kerulen）",
+          "anchorToken": "开拔",
+          "distKm": 40
+        }
+      ],
+      "战略锚点": "开拔",
+      "cityIds": [
+        "city_kerulen"
+      ],
+      "note": "巴拉斯／克鲁伦就地；删宣化回头"
+    },
+    "evt_2190": {
+      "title": "达比克草原之战",
+      "act": 8,
+      "chapter": 47,
+      "totalSec": 71.88,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_junshitandingbao",
+          "label": "君士坦丁堡",
+          "raw": "君士坦丁堡（开拔／city_junshitandingbao）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_mazaka",
+          "label": "凯撒利亚马扎卡",
+          "raw": "凯撒利亚马扎卡（city_mazaka）",
+          "anchorToken": "凯撒利亚马扎卡"
+        }
+      ],
+      "战略锚点": "开拔；凯撒利亚马扎卡",
+      "cityIds": [
+        "city_junshitandingbao",
+        "city_mazaka"
+      ]
+    },
+    "evt_2213": {
+      "title": "普雷韦扎海战",
+      "act": 8,
+      "chapter": 47,
+      "totalSec": 72.14,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_junshitandingbao",
+          "label": "君士坦丁堡",
+          "raw": "君士坦丁堡（开拔／city_junshitandingbao）",
+          "anchorToken": "开拔",
+          "distKm": 736
+        },
+        {
+          "screen": 2,
+          "cityId": "city_corinth",
+          "label": "科林斯",
+          "raw": "科林斯（city_corinth）",
+          "anchorToken": "科林斯",
+          "distKm": 219
+        }
+      ],
+      "战略锚点": "开拔；科林斯",
+      "cityIds": [
+        "city_junshitandingbao",
+        "city_corinth"
+      ],
+      "note": "克里特无专名；改挂趋普雷韦扎的希腊城"
+    },
+    "evt_2273": {
+      "title": "平壤之战",
+      "act": 9,
+      "chapter": 49,
+      "totalSec": 182.37,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_longwan",
+          "label": "龙湾",
+          "raw": "龙湾（开拔／city_longwan）",
+          "anchorToken": "开拔",
+          "distKm": 168
+        }
+      ],
+      "战略锚点": "开拔",
+      "cityIds": [
+        "city_longwan"
+      ],
+      "note": "龙湾近平壤；删山海关回头"
+    },
+    "evt_2338": {
+      "title": "衡州之战",
+      "act": 9,
+      "chapter": 49,
+      "totalSec": 175.61,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_lingqu",
+          "label": "始安",
+          "raw": "始安（开拔／city_lingqu）",
+          "anchorToken": "开拔",
+          "distKm": 291
+        },
+        {
+          "screen": 2,
+          "cityId": "city_baling",
+          "label": "巴陵",
+          "raw": "巴陵（city_baling）",
+          "anchorToken": "巴陵",
+          "distKm": 279
+        },
+        {
+          "screen": 3,
+          "cityId": "city_changsha",
+          "label": "长沙",
+          "raw": "长沙（city_changsha）",
+          "anchorToken": "长沙",
+          "distKm": 149
+        }
+      ],
+      "战略锚点": "开拔；巴陵；长沙",
+      "cityIds": [
+        "city_lingqu",
+        "city_baling",
+        "city_changsha"
+      ],
+      "note": "开拔灵渠；长沙趋衡州；勿经襄阳北绕"
+    },
+    "evt_2406": {
+      "title": "准噶尔奇袭拉萨之战",
+      "act": 9,
+      "chapter": 50,
+      "totalSec": 166.67,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_yili",
+          "label": "固尔札",
+          "raw": "固尔札（开拔／city_yili）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_bohuancheng",
+          "label": "拨换城",
+          "raw": "拨换城（city_bohuancheng）",
+          "anchorToken": "拨换城"
+        }
+      ],
+      "战略锚点": "开拔；拨换城",
+      "cityIds": [
+        "city_yili",
+        "city_bohuancheng"
+      ]
+    },
+    "evt_2408": {
+      "title": "清军入藏驱准之战",
+      "act": 9,
+      "chapter": 50,
+      "totalSec": 100.72,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_dajianlu",
+          "label": "打箭炉",
+          "raw": "打箭炉（开拔／city_dajianlu）",
+          "anchorToken": "开拔",
+          "distKm": 986
+        },
+        {
+          "screen": 2,
+          "cityId": "city_batang",
+          "label": "巴塘",
+          "raw": "巴塘（city_batang）",
+          "anchorToken": "巴塘",
+          "distKm": 711
+        }
+      ],
+      "战略锚点": "开拔；巴塘",
+      "cityIds": [
+        "city_dajianlu",
+        "city_batang"
+      ],
+      "note": "洛隆／拉里无专名；改挂里塘→巴塘→察木多趋藏"
+    },
+    "evt_2431": {
+      "title": "格登山之战",
+      "act": 9,
+      "chapter": 50,
+      "totalSec": 109.02,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_emil",
+          "label": "也迷里",
+          "raw": "也迷里（开拔／city_emil）",
+          "anchorToken": "开拔",
+          "distKm": 452
+        },
+        {
+          "screen": 2,
+          "cityId": "city_yili",
+          "label": "固尔札",
+          "raw": "固尔札（city_yili）",
+          "anchorToken": "固尔札",
+          "distKm": 115
+        }
+      ],
+      "战略锚点": "开拔；固尔札",
+      "cityIds": [
+        "city_emil",
+        "city_yili"
+      ],
+      "note": "也迷里→固尔札趋格登；删布尔根／迪化东绕"
+    },
+    "evt_2440": {
+      "title": "第三次帕尼帕特会战",
+      "act": 9,
+      "chapter": 50,
+      "totalSec": 115,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_kandaha",
+          "label": "坎大哈",
+          "raw": "坎大哈（开拔／city_kandaha）",
+          "anchorToken": "开拔",
+          "distKm": 1104
+        },
+        {
+          "screen": 2,
+          "cityId": "city_gaofu",
+          "label": "喀布尔",
+          "raw": "喀布尔（city_gaofu）",
+          "anchorToken": "喀布尔",
+          "distKm": 930
+        },
+        {
+          "screen": 3,
+          "cityId": "city_deli",
+          "label": "德里",
+          "raw": "德里（city_deli）",
+          "anchorToken": "德里",
+          "distKm": 91
+        }
+      ],
+      "战略锚点": "开拔；喀布尔；德里",
+      "cityIds": [
+        "city_kandaha",
+        "city_gaofu",
+        "city_deli"
+      ],
+      "note": "出发点改坎大哈；喀布尔→拉合尔趋帕尼帕特"
+    },
+    "evt_2448": {
+      "title": "巴尔喀什湖战役",
+      "act": 9,
+      "chapter": 51,
+      "totalSec": 154.68,
+      "screens": [
+        {
+          "screen": 1,
+          "cityId": "city_chalijin",
+          "label": "察里津",
+          "raw": "察里津（开拔／city_chalijin）",
+          "anchorToken": "开拔"
+        },
+        {
+          "screen": 2,
+          "cityId": "city_uralsk",
+          "label": "乌拉尔斯克",
+          "raw": "乌拉尔斯克（city_uralsk）",
+          "anchorToken": "乌拉尔斯克"
+        },
+        {
+          "screen": 3,
+          "cityId": "city_turgay",
+          "label": "图尔盖",
+          "raw": "图尔盖（city_turgay）",
+          "anchorToken": "图尔盖"
+        }
+      ],
+      "战略锚点": "开拔；乌拉尔斯克；图尔盖",
+      "cityIds": [
+        "city_chalijin",
+        "city_uralsk",
+        "city_turgay"
+      ]
+    }
+  },
+  "backtrackFix": [
+    {
+      "id": "evt_0885",
+      "title": "法诺战役",
+      "from": "city_sirmium",
+      "战略锚点": "开拔；阿奎莱亚；拉文纳；米兰",
+      "why": "出发点错（原罗马→贝尔格莱德回头）"
+    },
+    {
+      "id": "evt_0886",
+      "title": "埃梅萨战役",
+      "from": "city_sirmium",
+      "战略锚点": "开拔；君士坦丁堡；安卡拉；提亚纳",
+      "why": "原从安条克却挂西尔米乌姆＝回头；史实自多瑙东征"
+    },
+    {
+      "id": "evt_1070",
+      "title": "沙隆会战",
+      "from": "city_budapeisi",
+      "战略锚点": "开拔；朗格勒",
+      "why": "奥尔良无法解析；重排递减挂点"
+    },
+    {
+      "id": "evt_1173",
+      "title": "怀荒之战",
+      "from": "city_niuchuan",
+      "战略锚点": "开拔；集宁",
+      "why": "于都斤山远离战场"
+    },
+    {
+      "id": "evt_1237",
+      "title": "黎阳之战",
+      "from": "city_liaoyang",
+      "战略锚点": "开拔；北京；安阳",
+      "why": "开拔 chron 无法解析；重排"
+    },
+    {
+      "id": "evt_1280",
+      "title": "金山擒车鼻",
+      "from": "city_bieshibali",
+      "战略锚点": "开拔；科布多",
+      "why": "经归化城回头"
+    },
+    {
+      "id": "evt_1380",
+      "title": "青海积石",
+      "from": "city_shuofang",
+      "战略锚点": "开拔；回乐；乐都",
+      "why": "开拔 chron 无法解析"
+    },
+    {
+      "id": "evt_1888",
+      "title": "三峰山之战",
+      "from": "city_xinzheng",
+      "战略锚点": "开拔",
+      "why": "兴势山远离战场"
+    },
+    {
+      "id": "evt_2079",
+      "title": "胪胸河之战",
+      "from": "city_kerulen",
+      "战略锚点": "开拔",
+      "why": "宣化远离战场"
+    },
+    {
+      "id": "evt_2213",
+      "title": "普雷韦扎海战",
+      "from": "city_junshitandingbao",
+      "战略锚点": "开拔；科林斯",
+      "why": "克里特无法解析"
+    },
+    {
+      "id": "evt_2273",
+      "title": "平壤之战",
+      "from": "city_longwan",
+      "战略锚点": "开拔",
+      "why": "山海关远离战场"
+    },
+    {
+      "id": "evt_2338",
+      "title": "衡州之战",
+      "from": "city_lingqu",
+      "战略锚点": "开拔；巴陵；长沙",
+      "why": "开拔 chron；重排南线"
+    },
+    {
+      "id": "evt_2408",
+      "title": "清军入藏",
+      "from": "city_dajianlu",
+      "战略锚点": "开拔；巴塘",
+      "why": "洛隆无法解析"
+    },
+    {
+      "id": "evt_2431",
+      "title": "格登山之战",
+      "from": "city_emil",
+      "战略锚点": "开拔；固尔札",
+      "why": "布尔根更远"
+    },
+    {
+      "id": "evt_2440",
+      "title": "第三次帕尼帕特",
+      "from": "city_kandaha",
+      "战略锚点": "开拔；喀布尔；德里",
+      "why": "原从德里却挂喀布尔＝回头；史实自阿富汗入印"
+    }
+  ]
+}

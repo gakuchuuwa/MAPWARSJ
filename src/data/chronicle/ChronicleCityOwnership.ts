@@ -821,7 +821,8 @@ export const CHRONICLE_CITY_OWNERSHIP: Readonly<Record<string, readonly (readonl
     city_braganca: [[-550, 'panshu']],   // GG开局全量补
     city_merida: [[-550, 'panshu']],   // GG开局全量补
     city_dublin: [[-550, 'panshu']],   // GG开局全量补
-    city_salamanca: [[-550, 'panshu'], [-195, 'vaccaei'], [-29, 'luoma_diguo'], [451, 'suweihui'], [585, 'xigete'], [712, 'womaya'], [756, 'hou_womaya'], [801, 'hou_womaya'], [1032, 'taifa_sevilla'], [1091, 'mulabite'], [1148, 'muwaxide'], [1279, 'kasidiliya'], [1479, 'xibanya']], // GG开局全量补｜GG第2幕第12章前195｜GG第4幕第30章公元451｜AA回修DD单清残留｜AA第4幕换代与死区2026-11-21｜GG第5幕第39章公元801｜AA第5幕A档补单2026-11-21｜AA第5幕A档补单v22026-11-21｜AA第5幕A档补单v2收尾2026-11-21｜GG第6幕第51章_1279｜AA第6至7幕A档2026-11-21
+    // 2026-11-26 UU第9轮：因泰尔卡蒂亚（前151）改挂萨拉曼卡，Vaccaei 段提前覆盖
+    city_salamanca: [[-550, 'panshu'], [-200, 'vaccaei'], [-29, 'luoma_diguo'], [451, 'suweihui'], [585, 'xigete'], [712, 'womaya'], [756, 'hou_womaya'], [801, 'hou_womaya'], [1032, 'taifa_sevilla'], [1091, 'mulabite'], [1148, 'muwaxide'], [1279, 'kasidiliya'], [1479, 'xibanya']],
     city_dunadd: [[-550, 'panshu'], [849, 'scotland'], [1707, 'buliedian']], // GG开局全量补｜GG第5幕第40章公元849｜AA第6至7幕A档2026-11-21
     city_kanafeng: [[-550, 'panshu'], [849, 'gwynedd'], [1216, 'weiershigongguo'], [1279, 'weiershigongguo'], [1283, 'yinggelan'], [1357, 'yinggelan'], [1707, 'buliedian']], // GG开局全量补｜GG第5幕第40章公元849｜GG第6幕第51章_1279｜GG第6幕第52章_1357｜AA第6至7幕A档2026-11-21｜AA第6至7幕A残余2026-11-21
     city_yinfeineisi: [[-550, 'panshu'], [849, 'scotland'], [1707, 'buliedian']], // GG开局全量补｜GG第5幕第40章公元849｜AA第6至7幕A档2026-11-21

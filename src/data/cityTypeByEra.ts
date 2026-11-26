@@ -22,7 +22,8 @@ import type { CityType } from '../types/core';
 
 export const CITY_TYPE_BY_ERA: Record<string, Array<[fromYear: number, type: CityType]>> = {
     // ---- 第一批：全库 33 座大城全时段五阶段（2026-11-25 定稿） ----
-    city_jiataji: [[-550, 'small_city'], [-300, 'medium_city'], [-146, 'stockade'], [-29, 'small_city'], [100, 'medium_city'], [550, 'small_city'], [1250, 'medium_city']], // 迦太基（2026-11-25 全时段五阶段定稿）
+    // 2026-11-26 BB第2幕：前5世纪西地中海第一大港，估40万 → 大城（斯特拉波卷十七）
+    city_jiataji: [[-550, 'big_city'], [-300, 'big_city'], [-146, 'stockade'], [-29, 'small_city'], [100, 'medium_city'], [550, 'small_city'], [1250, 'medium_city']],
     city_naples: [[-550, 'small_city'], [1480, 'medium_city']], // 那不勒斯（2026-11-25 全时段五阶段定稿）
     city_cordoba: [[-169, 'small_city'], [770, 'medium_city'], [1031, 'small_city']], // 科尔多瓦（2026-11-25 全时段五阶段定稿）
     city_lundun: [[47, 'stockade'], [80, 'small_city'], [450, 'stockade'], [750, 'small_city'], [1570, 'medium_city'], [1690, 'big_city']], // 伦敦（2026-11-25 全时段五阶段定稿）
@@ -909,6 +910,11 @@ export const CITY_TYPE_BY_ERA: Record<string, Array<[fromYear: number, type: Cit
     city_jiuquan: [[-121, 'small_city'], [1372, 'pass']], // 酒泉／嘉峪关：前121汉置酒泉郡至元肃州为河西重镇小城；1372明洪武五年筑嘉峪关后切为险要。
     // 2026-11-26 BB第1幕／CC裁定：白狼山是山，改险要（与卢龙塞、雁门关一致）
     city_bailangshan: [[-120, 'pass']],
+    // 2026-11-26 BB第2幕／CC采用：四座山改险要
+    city_luhun: [[-550, 'pass']], // 涿邪山
+    city_yanran: [[-550, 'pass']], // 燕然山
+    city_junjishan: [[-550, 'pass']], // 浚稽山
+    city_burhan: [[-550, 'pass']], // 不儿罕山
 };
 
 /**

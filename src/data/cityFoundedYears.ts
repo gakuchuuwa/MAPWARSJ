@@ -228,7 +228,8 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_pagan: 849,            // 蒲甘，849 年建
     city_ayutthaya: 1350,       // 阿瑜陀耶，1350 年建
     city_malacca: 1400,         // 马六甲，约 1400 年拜里米苏拉建
-    city_karakorum: -126,  // 按 evt_0459 单于王庭之战（前126）为这一带史书首次提到
+    // 2026-11-26 BB第2幕：成吉思汗 1220 定都；此前无城
+    city_karakorum: 1220,
     city_shenglong: 42,  // 按 evt_0637 浪泊之战（42）为这一带史书首次提到
     city_teluowulan: 1293,      // 特罗武兰，1293 年满者伯夷建
     city_luoxie: 633,           // 逻些（拉萨），633 年松赞干布迁都
@@ -237,7 +238,8 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     // ── 中国 / 东亚中城 ──
     city_xingqingfu2: 678,     // 兴庆府，1033 年西夏建兴庆府 🔴 [2026-10-19 复核] 唐仪凤三年（678）于怀远旧城西筑怀远新城（今银川兴庆区），为兴庆府城址之始（中文维基《银川市》）；1033 李元昊改兴庆府为名字年代。
     city_tongwancheng: 413,     // 统万城，413 年赫连勃勃建
-    city_guihua: -123,  // 按 evt_0462 漠南之战（前123）为这一带史书首次提到
+    // 2026-11-26 BB第2幕：俺答汗筑归化城（《明史·鞑靼传》）
+    city_guihua: 1572,
     city_shangdu: 1256,         // 上都，1256 年忽必烈建
     city_linhuang: 918,         // 临潢府，918 年辽建上京
     city_kaesong: 675,  // 按 evt_1306 买肖城之战（675）为这一带史书首次提到
@@ -668,7 +670,8 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_mangshilake: 1000, // 约11世纪乌古斯曼格什拉克港名初见（里海东岸）
     city_yingsuochuan: 650, // 约7世纪中叶西突厥鹰娑川（巴音布鲁克）
     city_kobdo: 1760, // 1760年前后清筑科布多城
-    city_kulun: -97,  // 按 evt_0493 余吾水会战（前97）为这一带史书首次提到
+    // 2026-11-26 BB第2幕：喀尔喀建城（《清史稿·地理志》）；前97 为牧地
+    city_kulun: 1639,
     city_turkestan: 1000, // 约11世纪突厥斯坦城（亚萨圣地）
     city_wuliyasutai: 1733, // 1733清置乌里雅苏台将军驻城
     city_baidalik: 1200, // 约13世纪初扎布汗河拜达里克牧地
@@ -799,7 +802,8 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_kolossi: 1210, // 1210圣殿骑士团建塞浦路斯科洛西堡
     city_kailaina: -500, // 约前5世纪弗里吉亚凯莱奈（马其顿殖民前）
     city_ravenna: -500, // 约前5世纪翁布里亚—伊特鲁里亚拉文纳城
-    city_nabone: -600, // 约前600年迦太基时期纳博讷城
+    // 2026-11-26 BB第2幕：罗马殖民 Narbo Martius 前118（李维）
+    city_nabone: -118,
     city_akeman: 600, // 约7世纪奥斯曼阿克曼
     city_seyute: 1299, // 约1299奥斯曼一世建瑟于特首个贝伊国都城
     city_aidiernei: 125, // 125年罗马皇帝哈德良建阿德里安堡；约1365年奥斯曼穆拉德一世迁都改称埃迪尔内（配合 cityNameByEra 分段显示）
@@ -1209,7 +1213,8 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_maras: -500, // 马拉什
     city_baja: 1308, // 巴亚
     city_contrebia: -200, // 孔特雷比亚
-    city_detmold: 1,  // 按 evt_0592 利珀河战役（1）为这一带史书首次提到
+    // 2026-11-26 BB第2幕：代特莫尔德首见 783
+    city_detmold: 783,
     city_autun: -15, // 奥古斯托杜努姆
     city_wurzburg: 704, // 维尔茨堡
     city_lincoln: 60, // 林肯
@@ -1256,7 +1261,8 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_neufchateau: 1094, // 讷沙托
     city_cuneo: 1198, // 库内奥
     city_vercelli: -100, // 韦尔切利
-    city_osijek: 131, // 奥西耶克
+    // 2026-11-26 BB第2幕：罗马 Mursa 前1世纪已置；取 -119
+    city_osijek: -119,
     city_gyor: 100, // 杰尔
     city_sopron: 100, // 肖普朗
     city_kormend: 1244, // 克尔门德
@@ -1401,7 +1407,8 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_shatteer: 1000, // 约1000年沙特尔主教城
     city_soissons: -20, // 苏瓦松，约前20年奥古斯都时代建罗马城 Augusta Suessionum（苏埃西奥奈斯人都会 Noviodunum，前57年为凯撒所取）
     city_chambord: 1519, // 1519弗朗索瓦一世立项建香波堡
-    city_bremen: -12,  // 按 evt_0583 莱茵河口战役（前12）为这一带史书首次提到
+    // 2026-11-26 BB第2幕：查理曼设不来梅主教座 787（《法兰克王家年代记》）
+    city_bremen: 787,
     city_yachen: 600, // 约7世纪法兰克王宫亚琛
     city_gothenburg: 1600, // 约1600年瑞典哥德堡
     city_rostock: 1200, // 约1200年梅克伦堡罗斯托克
@@ -1412,7 +1419,8 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_lubeck: 1143, // 1143年荷尔施坦因重设吕贝克
     city_bolandengbao: 1160, // 约1160年阿斯卡尼亚勃兰登堡
     city_niulunbao: 1050, // 约1050年纽伦堡
-    city_magedebao: -9,  // 按 evt_0586 德鲁苏斯远征易北河之战（前9）为这一带史书首次提到
+    // 2026-11-26 BB第2幕：奥托建马格德堡 805（《萨克森编年》）
+    city_magedebao: 805,
     city_leigensibao: 500, // 约500年罗马卡斯特拉雷根斯堡
     city_bulunruike: 800, // 约800年萨克森不伦瑞克
     city_gebenhagen: 1062,  // 按 evt_1709 尼萨河海战（1062）为这一带史书首次提到

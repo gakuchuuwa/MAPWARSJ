@@ -253,7 +253,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // ── 第 21B 棒 ──
     B('evt_0431', '21B', 'arevaci_gen_66', 'attacker', 'luoma_gongheguo', 'attacker', { enemyGeneralId: 'luoma_gongheguo_gen_65', from: 'city_numantia', city: at('city_numantia', 'arevaci', 'arevaci'), troops: 25000 }),
     B('evt_0432', '21B', 'arevaci_shouling', 'defender', 'luoma_gongheguo', 'attacker', { enemyGeneralId: 'luoma_gongheguo_gen_67', from: 'city_ocilis', city: at('city_zaragoza', 'arevaci', 'luoma_diguo'), troops: 18000 }),
-    B('evt_0433', '21B', 'luoma_gongheguo_gen_3', 'attacker', 'vaccaei', 'draw', { enemyGeneralId: 'vaccaei_shouling', from: 'city_cordoba', city: at('city_la_mota', 'vaccaei', 'vaccaei'), route: [p('托莱多', 39.86, -4.02)], troops: 20000 }),
+    // 2026-11-26 UU第9轮：拉莫塔堡前151年尚未建，改挂50km外最近已有城萨拉曼卡（BB：西班牙一线）
+    B('evt_0433', '21B', 'luoma_gongheguo_gen_3', 'attacker', 'vaccaei', 'draw', { enemyGeneralId: 'vaccaei_shouling', from: 'city_cordoba', city: at('city_salamanca', 'vaccaei', 'vaccaei'), route: [p('托莱多', 39.86, -4.02)], troops: 20000 }),
     B('evt_0434', '21B', 'numidia_gen_69', 'attacker', 'buni', 'attacker', { enemyGeneralId: 'buni_gen_70', from: 'city_cirta', route: [p('锡卡', 36.18, 8.71)], troops: 20000 }),
     B('evt_0437', '21B', 'bfe_vetilius', 'defender', 'luxitaniya', 'attacker', { city: at('city_lisiben', 'luoma_gongheguo', 'luxitaniya'), enemyGeneralId: 'luxitaniya_viriathus', from: 'city_seville', route: [], troops: 10000 }),
     B('evt_0438', '21B', 'luoma_gongheguo_gen_3', 'attacker', 'buni', 'attacker', { enemyGeneralId: 'buni_gen_70', from: 'city_xibo', city: at('city_jiataji', 'buni', 'luoma_diguo'), route: [], troops: 30000 }), // 2026-11-21：乌提卡间距不过 → 就近史地代理希波（不可用迦太基＝目标本身）
@@ -291,7 +292,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // 2026-11-26 BB续行72：燕然→五原（九原）
     B('evt_0500', '24B', 'bfe3_36', 'defender', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_gen_83', from: 'city_chilechuan', route: [p('汪吉河', 46.600064, 104.570618)], troops: 30000 , restart: true }), // 待查史书出发地
     // ── 第 25 棒 ──
-    B('evt_0520', '25', 'han_d_gen_84', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_shouling_2', from: 'city_chigucheng', route: [p('固尔札', 43.901854, 81.315308), p('迪化城', 43.735353, 87.574768)], troops: 30000 }),
+    // 2026-11-26 UU第9轮：前71 无迪化，途经改处月（迪化一带 50km 内已有点）
+    B('evt_0520', '25', 'han_d_gen_84', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_shouling_2', from: 'city_chigucheng', route: [p('固尔札', 43.901854, 81.315308), p('处月', 44.2, 87.95)], troops: 30000 }),
     B('evt_0524', '25', 'bfe3_45', 'attacker', 'chagatai', 'attacker', { enemyGeneralId: 'chagatai_gen_87', from: 'city_luntai', city: at('city_tuokexun', 'chagatai', 'han_d'), route: [p('库尔勒', 41.33, 86.26), p('危须', 42.26, 87.28)], troops: 11500 }),
     B('evt_0526', '25', 'han_d_gen_88', 'attacker', 'shache', 'attacker', { enemyGeneralId: 'shache_gen_89', from: 'city_ruoqiang', city: at('city_shache', 'shache', 'shache'), route: [p('精绝', 37.06, 82.69), p('于阗', 37.1, 79.92)], troops: 15000 }),
     B('evt_0530', '25', 'lanzhou_zhaochongguo', 'attacker', 'xianlingqiang', 'attacker', { enemyGeneralId: 'bfe3_43', from: 'city_changan', city: at('city_lanzhou', 'xianlingqiang', 'han_d'), route: [p('陇城', 35.03, 105.91), p('天水', 34.58, 105.73), p('狄道', 35.37, 103.86)], troops: 10000 }),
@@ -331,10 +333,11 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0582', '29A', 'luoma_diguo_gen_9', 'attacker', 'pannonii', 'attacker', { enemyGeneralId: 'pannonii_shouling', from: 'city_gradeci', troops: 18000 }),
     // ── 第 29B 棒 ──
     B('evt_0583', '29B', 'luoma_diguo_gen_122', 'attacker', 'cherusci', 'attacker', { enemyGeneralId: 'cherusci_shouling', from: 'city_vetera', route: [], troops: 15000, loserTroops: 10000 }),
-    B('evt_0584', '29B', 'luoma_diguo_gen_122', 'attacker', 'cherusci', 'attacker', { city: at('city_kelong', 'cherusci', 'luoma_diguo'), enemyGeneralId: 'cherusci_shouling', from: 'city_bremen', route: [p('代特莫尔德', 51.93, 8.88), p('埃雷斯堡', 51.46, 8.85)], troops: 30000, loserTroops: 15000 }),
-    // 2026-11-26 BB续行72：易北河→莫贡提亚库姆／美因茨
-    B('evt_0586', '29B', 'luoma_diguo_gen_122', 'attacker', 'marcomanni', 'attacker', { enemyGeneralId: 'bfe_maroboduus', from: 'city_meiyinci', city: at('city_magedebao', 'marcomanni', 'luoma_diguo'), route: [p('埃雷斯堡', 51.46, 8.85)], troops: 30000 , restart: true }), // 待查史书出发地
-    B('evt_0592', '29B', 'luoma_diguo_gen_123', 'attacker', 'cherusci', 'attacker', { enemyGeneralId: 'cherusci_shouling', from: 'city_vetera', route: [p('埃雷斯堡', 51.46, 8.85), p('代特莫尔德', 51.93, 8.88)], troops: 20000 }),
+    // 2026-11-26 UU第9轮：不莱梅／埃雷斯堡／代特莫尔德当年未建，from 改维特拉；途经改科隆（BB：莱茵线）
+    B('evt_0584', '29B', 'luoma_diguo_gen_122', 'attacker', 'cherusci', 'attacker', { city: at('city_kelong', 'cherusci', 'luoma_diguo'), enemyGeneralId: 'cherusci_shouling', from: 'city_vetera', route: [p('科隆', 50.93, 6.95)], troops: 30000, loserTroops: 15000 }),
+    // 2026-11-26 BB续行72：易北河→莫贡提亚库姆／美因茨；UU第9轮：马格德堡／埃雷斯堡当年未建，战场城改科隆
+    B('evt_0586', '29B', 'luoma_diguo_gen_122', 'attacker', 'marcomanni', 'attacker', { enemyGeneralId: 'bfe_maroboduus', from: 'city_meiyinci', city: at('city_kelong', 'marcomanni', 'luoma_diguo'), route: [], troops: 30000 , restart: true }),
+    B('evt_0592', '29B', 'luoma_diguo_gen_123', 'attacker', 'cherusci', 'attacker', { enemyGeneralId: 'cherusci_shouling', from: 'city_vetera', route: [p('科隆', 50.93, 6.95)], troops: 20000 }),
     B('evt_0596', '29B', 'luoma_diguo_gen_124', 'defender', 'yili', 'defender', { enemyGeneralId: 'yili_bato', from: 'city_sirmium', city: at('city_sirmium', 'luoma_diguo', 'luoma_diguo'), troops: 20000 }),
     B('evt_0597', '29B', 'luoma_diguo_gen_124', 'defender', 'yili', 'defender', { enemyGeneralId: 'yili_bato', from: 'city_belgrade', route: [p('西尔米乌姆', 44.97, 19.61)], troops: 30000, loserTroops: 20000 }),
     B('evt_0599', '29B', 'luoma_diguo_gen_10', 'attacker', 'yili', 'attacker', { enemyGeneralId: 'yili_bato', from: 'city_gradeci', city: at('city_sarajevo', 'yili', 'luoma_diguo'), route: [], troops: 20000 }),
@@ -497,11 +500,11 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0883', '39A', 'bfe3_79', 'attacker', 'goths_migration', 'attacker', { enemyGeneralId: 'goths_migration_shouling', from: 'city_verona', route: [p('阿奎莱亚', 45.77, 13.37), p('西尔米乌姆', 44.97, 19.61), p('贝尔格莱德', 44.78, 20.45)], troops: 20000 }),
     // 2026-11-26 BB续行72：史无明文挂罗马
     // 2026-11-26 BB续行72：史无明文 · 罗马
-    B('evt_0885', '39A', 'bfe3_79', 'attacker', 'juthungi', 'attacker', { enemyGeneralId: 'juthungi_shouling', from: 'city_luoma', route: [p('贝尔格莱德', 44.78, 20.45), p('阿奎莱亚', 45.77, 13.37), p('拉文纳', 44.41, 12.2)], troops: 20000 , restart: true }), // 待查史书出发地
+    // 2026-11-26 UU第10轮：奥勒良自多瑙称帝南下，出发点改西尔米乌姆（原罗马→贝尔格莱德回头）
+    B('evt_0885', '39A', 'bfe3_79', 'attacker', 'juthungi', 'attacker', { enemyGeneralId: 'juthungi_shouling', from: 'city_sirmium', route: [p('阿奎莱亚', 45.77, 13.37), p('拉文纳', 44.41, 12.2), p('米兰', 45.46, 9.19)], troops: 20000 , restart: true }),
     // ── 第 39B 棒 ──
-    // 2026-11-26 BB续行72：史无明文挂安条克
-    // 2026-11-26 BB续行72：史无明文 · 安条克
-    B('evt_0886', '39B', 'bfe3_79', 'attacker', 'paermila', 'attacker', { enemyGeneralId: 'paermila_gen_301', from: 'city_antiejiya', city: at('city_emesa', 'paermila', 'luoma_diguo'), route: [p('西尔米乌姆', 44.97, 19.61), p('君士坦丁堡', 41.01, 28.97), p('安卡拉', 39.9289, 32.8547), p('提亚纳', 37.848, 34.611), p('安提俄基亚', 36.2, 36.16)], troops: 30000 , restart: true }), // 待查史书出发地
+    // 2026-11-26 UU第10轮：法诺后东征，出发点改西尔米乌姆（原安条克却途经西尔米乌姆＝回头）
+    B('evt_0886', '39B', 'bfe3_79', 'attacker', 'paermila', 'attacker', { enemyGeneralId: 'paermila_gen_301', from: 'city_sirmium', city: at('city_emesa', 'paermila', 'luoma_diguo'), route: [p('君士坦丁堡', 41.01, 28.97), p('安卡拉', 39.9289, 32.8547), p('提亚纳', 37.848, 34.611), p('安提俄基亚', 36.2, 36.16)], troops: 30000 , restart: true }),
     B('evt_0888', '39B', 'bfe3_79', 'attacker', 'paermila', 'attacker', { enemyGeneralId: 'paermila_gen_302', from: 'city_emesa', city: at('city_yalishanda', 'paermila', 'luoma_diguo'), route: [p('大马士革', 33.5131, 36.3094), p('加沙', 31.5017, 34.4668), p('佩鲁西姆', 31.04, 32.55)], troops: 20000 }),
     // ── 第 39C 棒 ──
     // 2026-11-26 BB续行72：史无明文 · 罗马
@@ -1092,7 +1095,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // 2026-11-26 BB归属：城ID配错→埃里库尔
     B('evt_2149', '94B', 'ruishi_gen_682', 'attacker', 'bogendigongguo', 'attacker', { enemyGeneralId: 'bogendigongguo_gen_683', from: 'city_hericourt', city: at('city_hericourt', 'bogendigongguo', 'ruishi'), route: [p('波朗特吕', 47.42, 7.08)], troops: 18000, loserTroops: 12000 }),
     // 2026-11-26 BB归属：莫拉特无专名，洛桑≈61km 报缺保留
-    B('evt_2151', '94B', 'bogendi_chali', 'defender', 'ruishi', 'attacker', { enemyGeneralId: 'ruishi_gen_684', from: 'city_lausanne', route: [], troops: 25000, loserTroops: 16000 }),
+    // 2026-11-26 UU第9轮：莫拉特 50km 内无点；规矩8 挂最近本方埃里库尔（1474 起归勃艮第公国，≈77 km）
+    B('evt_2151', '94B', 'bogendi_chali', 'defender', 'ruishi', 'attacker', { enemyGeneralId: 'ruishi_gen_684', from: 'city_hericourt', route: [], troops: 25000, loserTroops: 16000 }),
     B('evt_2152', '94B', 'bogendi_chali', 'defender', 'lorraine', 'attacker', { enemyGeneralId: 'lorraine_gen_685', from: 'city_dijon', city: at('city_nancy', 'lorraine', 'lorraine'), troops: 20800, loserTroops: 5000 , route: [p('朗格勒', 47.86, 5.33), p('讷沙托', 48.35, 5.7)] , restart: true }),
     // ── 第 95 棒 ──
     // ── 第 96 棒 ──
