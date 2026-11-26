@@ -321,6 +321,7 @@ for (const s of orderedScript) {
         ...(wtag?.weather ? { weatherKind: wtag.weather } : {}),
         ...(wtag?.isNight ? { isNightBattle: true } : {}),
         ...(s.restart ? { restart: true as const } : {}),
+        ...(s.fromPrevField ? { fromPrevField: true as const } : {}),
     };
     if (s.kind !== 'battle') errors.push(`${s.eventId} 主线每场都要开战（不收只播报的场）`);
     if (s.kind === 'battle') {
@@ -342,8 +343,10 @@ for (const s of orderedScript) {
         // 路的规则 §三：事件写死的「出发据点」优先；段表不得改 from（不一致只报警，供 GG 改表）
         let from = defendsCity ? city!.cityId : (s.from ?? generals.get(s.leadGeneralId));
         const lg = ROUTE_LEGS[s.eventId];
-        // restart: true → 不视为同将续行（段表 from 警告也按「非连战」处理）
-        const chained = !s.restart && out.length > 0 && out[out.length - 1].leadGeneralId === s.leadGeneralId;
+        // restart: true → 不视为续行；fromPrevField: true → 换将也从上战场出发（段表 from 警告同连战）
+        const chained = !s.restart && out.length > 0 && (
+            out[out.length - 1].leadGeneralId === s.leadGeneralId || !!s.fromPrevField
+        );
         const viaPrefix: { name: string; lat: number; lng: number }[] = [];
         if (!defendsCity && lg?.from && from && lg.from.id !== from && !chained && cityIds.has(lg.from.id)) {
             const scriptCity = cityById.get(from);

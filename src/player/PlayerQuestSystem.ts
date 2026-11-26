@@ -4087,6 +4087,32 @@ export class PlayerQuestSystem {
             this.startClassicChain(last.q, null, ev.battle, city, last.lastPos);
             return;
         }
+        // 🔴 [2026-11-26] fromPrevField: true＝换将也从上一个战场出发；旧军团原地渐隐，新军团在上一战场坐标起兵
+        if (last && ev.fromPrevField && ev.battle && last.wasFollowing && !ev.restart) {
+            const departTo = getClassicBattleById(last.q.firstBattle?.battleId)?.chronicleDepartTo;
+            if (this.deps.hero.isAttached()) this.deps.hero.detach();
+            if (host && !host.isDestroyed) this.departChronicleHost(host, departTo);
+            const fromId = ev.battle.chronicleFrom;
+            const meetCity =
+                (fromId ? this.deps.cityManager.getCity(fromId) : null)
+                ?? this.generalHomeCity(ev.leadGeneralId)
+                ?? city;
+            const rec = getGeneralRecordByGeneralId(ev.leadGeneralId);
+            if (meetCity && rec) {
+                gameLog('expedition', `[编年史] 下一场【${ev.title}】换将 ${ev.leadGeneralId} → 自上一战场出发`);
+                this.startFirstBattle(
+                    meetCity,
+                    { generalId: ev.leadGeneralId, generalName: rec.generalName, portrait: rec.portrait ?? '' },
+                    ev.battle,
+                    null,
+                    { metAtFront: false, chained: true, spawnPos: last.lastPos },
+                );
+                return;
+            }
+            gameLog('expedition', `[编年史] 下一场【${ev.title}】fromPrevField 缺会合城／武将 → 回落找将`);
+            this.findNextGeneralNow();
+            return;
+        }
         // 换人：辞别离营，旧军团班师（原地 5 秒后渐隐解散），去找下一位随行主将
         const departTo = getClassicBattleById(last?.q.firstBattle?.battleId)?.chronicleDepartTo;
         if (this.deps.hero.isAttached()) this.deps.hero.detach();

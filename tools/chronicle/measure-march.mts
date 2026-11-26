@@ -118,8 +118,10 @@ for (let idx = 0; idx < evList.length; idx++) {
     if (!b) continue;
     const t = { lat: b.targetLat as number, lng: b.targetLng as number };
     const prev = idx > 0 ? evList[idx - 1] : null;
-    // restart: true → 不从上战场续行（与 import-mainline / PlayerQuestSystem 同口径）
-    const chained = !!(prev && prev.leadGeneralId === ev.leadGeneralId && prev.battle && !ev.restart);
+    // restart: true → 不续行；fromPrevField: true → 换将也从上战场出发（与 import / PlayerQuestSystem 同口径）
+    const chained = !!(prev && prev.battle && !ev.restart && (
+        prev.leadGeneralId === ev.leadGeneralId || !!ev.fromPrevField
+    ));
     const fromCity = b.chronicleFrom ? cityMap.get(b.chronicleFrom) : null;
     let from: EvOut['from'];
     if (chained) {

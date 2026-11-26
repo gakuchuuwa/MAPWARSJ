@@ -158,6 +158,10 @@ export interface ChronicleMainlineEvent {
      * （导演表 `restart: true` 导入）
      */
     restart?: true;
+    /**
+     * 🔴 [2026-11-26] 换将也从上一个战场出发（导演表 `fromPrevField: true` 导入）
+     */
+    fromPrevField?: true;
 }
 
 /** 章幕序号转中文数字（1–99）：1→一、10→十、21→二十一 */
