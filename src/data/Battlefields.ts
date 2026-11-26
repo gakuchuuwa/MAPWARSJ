@@ -1635,15 +1635,6 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         scriptYear: 916,
         note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=916（推算）。 马盂山在辽西奚地，该地首次可定位的兵事为契丹建国前后与奚、室韦相争（916前后）；950无据',
     },
-    // ── UU16 无人之地改战场：鬼哭山 ──
-    {
-        id: 'bf_guikushan',
-        name: '鬼哭山',
-        lat: 24.85,
-        lng: 96.82,
-        scriptYear: 1441,
-        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=1441。',
-    },
     // ── UU16 无人之地改战场：兴势山 ──
     {
         id: 'bf_yangxian',
@@ -1697,15 +1688,6 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lng: 100.9125,
         scriptYear: 609,
         note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=609（推算）。 BB年份核对未单列；沿用原表建城年（609隋炀帝西征经大斗拔谷）',
-    },
-    // ── UU16 无人之地改战场：息谷 ──
-    {
-        id: 'bf_xicheng',
-        name: '息谷',
-        lat: 39.62,
-        lng: 125.66,
-        scriptYear: 400,
-        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=400（推算）。 BB年份核对未单列；沿用原表建城年（约4世纪息谷聚落著录）',
     },
     // ── UU16 无人之地改战场：汪吉河 ──
     {

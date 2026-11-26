@@ -2995,7 +2995,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'huang_d_sunshuao', factionId: 'caowei', cityId: 'city_huangchuan', generalName: '贾逵', portrait: '/assets/WEI/huang_d_sunshuao.png', eliteName: '豫州锐士', eliteTier: 4  },   // 按史：贾逵为豫州刺史，石亭多设旗鼓（《三国志·卷一五·贾逵传》）
 
-        { generalId: 'lelang_wangqi', factionId: 'caowei', cityId: 'bf_xicheng', generalName: '王颀', portrait: '/assets/WEI/lelang_wangqi.png', eliteName: '乐浪锐士', eliteTier: 4  },   // 按史：王颀以玄菟太守从毌丘俭征高句丽，据点在乐浪境，取郡兵建制（《三国志·卷二八·毌丘俭传》）
+        { generalId: 'lelang_wangqi', factionId: 'caowei', cityId: 'city_xicheng', generalName: '王颀', portrait: '/assets/WEI/lelang_wangqi.png', eliteName: '乐浪锐士', eliteTier: 4  },   // 按史：王颀以玄菟太守从毌丘俭征高句丽，据点在乐浪境，取郡兵建制（《三国志·卷二八·毌丘俭传》）
 
         // 🔴 [2026-10-25 主人令「张郃、王经、强端（三国魏）、王衍（西晋）、项梁（秦末楚），请修复」]
         //    与战国魏／春秋晋／战国楚同名的势力编制指针是三级「先秦军团」，这三家后世武将不跟先秦指针，
@@ -4210,7 +4210,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_si_lunfa', cityId: 'city_mengmao', generalName: '思伦发', portrait: '/assets/BURMESE/gen_si_lunfa.png', eliteName: '勐卯象兵', eliteTier: 3 },
 
     
-        { generalId: 'luchuan_gen_671', factionId: 'luchuan', cityId: 'bf_guikushan', generalName: '思陆发', portrait: '/assets/BURMESE/luchuan_gen_671.png', eliteName: '麓川征战锐卒', eliteTier: 4 },
+        { generalId: 'luchuan_gen_671', factionId: 'luchuan', cityId: 'city_guikushan', generalName: '思陆发', portrait: '/assets/BURMESE/luchuan_gen_671.png', eliteName: '麓川征战锐卒', eliteTier: 4 },
     ],
 
     cuanshi: [

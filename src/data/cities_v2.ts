@@ -3416,7 +3416,7 @@ buildingStyle: 'JIANGNAN', troops: 10000,
     // ── 2026-05-30 新增：哈拉和林(蒙古帝国首都) ──
     { id: 'city_karakorum', name: '哈拉和林', factionId: 'menggu_d', lat: 47.137441, lng: 103.035278, type: 'medium_city', troops: 10000, region: 'STEPPE', buildingStyle: 'MONGOL', note: '[13世纪大蒙古国窝阔台至蒙哥期·夯土城垣与连片斡耳朵] 1235年窝阔台筑哈拉和林万安宫与夯土四门城垣，合城外回回、汉匠及诸王斡耳朵常住连片聚落峰值约8–10万（鲁布鲁克《东行记》及苏联—德国考古队聚落区测算），≥8万容差线，定中城。' },
     { id: 'city_xicheng', name: '息谷', factionId: 'caowei', lat: 39.62, lng: 125.66, type: 'stockade', troops: 10000, region: 'GOJOSEON', buildingStyle: 'KOREA', note: '[三国曹魏息谷至高丽清川江南岸安戎镇（安州）·高丽抗辽城塞] 《三国志·毌丘俭传》《高丽史·徐熙传》载993年高丽中郎将大道秀据安戎镇城垒大败辽军萧逊宁，夯土城塞常住<1万，定城寨。' },
-    { id: 'city_guikushan', name: '鬼哭山', factionId: 'luchuan', lat: 24.85, lng: 96.82, type: 'stockade', troops: 10000, region: 'BURMESE', buildingStyle: 'BURMESE', note: '[明正统麓川之役·山巅木栅大寨] 《明英宗实录》《明史·王骥传》载正统十三年麓川思机发据孟养鬼哭山立两重木栅大寨拒守，王骥纵火焚栅破寨，木栅营寨常住<1万，定城寨。' },
+    { id: 'city_guikushan', name: '鬼哭山', factionId: 'luchuan', lat: 25.013, lng: 96.5889, type: 'stockade', troops: 10000, region: 'BURMESE', buildingStyle: 'BURMESE', note: '[明正统麓川之役·山巅木栅大寨] 《明英宗实录》《明史·王骥传》载正统十三年麓川思机发据孟养鬼哭山立两重木栅大寨拒守，王骥纵火焚栅破寨，木栅营寨常住<1万，定城寨。' },
     // ── 2026-11-27 UU27：第27轮阶段二新建（>50km 真攻城；陆路待主人补）──
     { id: 'city_intercatia', name: '因泰尔卡蒂亚', factionId: 'vaccaei', lat: 41.76, lng: -5.18, type: 'stockade', troops: 10000, region: 'CASTILE', buildingStyle: 'SPANISH', note: '[前2世纪瓦卡埃人要塞 Intercatia·今巴利亚多利德省 Villalpando 一带] 阿庇安《罗马史·伊比利亚篇》6.2、李维《概要》48：前151年罗马执政官卢库卢斯围因泰尔卡蒂亚久攻不下、以条约收场；木石城寨常住<1万，定城寨。距拉莫塔堡≈55km，合新建门槛。🔴 入库后待主人补短陆路（未写 VectorRoadData）。' },
 

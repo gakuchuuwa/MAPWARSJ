@@ -824,7 +824,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_shangyong: -1000, // 商周庸国故地上庸（竹山）
     city_junzhou: -202, // 汉置武当县（丹江口）
     city_jinzhou_shanxi: -312, // 前312秦置西城县（今安康）
-    city_huojia: -111, // 前111汉武帝元鼎六年置获嘉县
+    city_huojia: -770, // 春秋已有修武邑；前111元鼎六年始改称获嘉县（年代名分段）
     city_eyu: -350, // 战国赵置阏与邑（和顺）
     city_shangluo: -491, // 商邑：史书首见（方圆 50 公里一带，2026-11-24 GG 重查、CC 导入）：《春秋左氏传·哀公四年》（前491年）载「司马起丰析与狄戎，以临上雒」（ctext），上雒（今商州区）距丹凤商邑约30km（50km内）
     city_binzhou2: -221, // 秦置漆县（邠州）

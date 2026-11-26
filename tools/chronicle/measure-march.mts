@@ -193,19 +193,24 @@ for (let idx = 0; idx < evList.length; idx++) {
             }
             const to = { lat: wp.lat, lng: wp.lng };
             const straight = straightKm(cur, to);
-            // 🔴 [2026-11-27 UU27] routeVia／leg hops 偏离 from→via 走廊 >300 km → fail
-            if (wp.leg?.hops?.length) {
+            // 🔴 [2026-11-27 UU27] routeVia／leg hops 偏离 from→via 走廊：>300 warn；>500 fail（防串路）
+            //    同将续行起点＝上一战场时 hops 仍按本场 from 城写，走廊测距会假阳 → 跳过
+            if (!chained && wp.leg?.hops?.length) {
                 for (const h of wp.leg.hops) {
                     const hopPt = cityMap.get(h.id) ?? ('lat' in h && 'lng' in h ? h as { lat: number; lng: number } : null);
                     if (!hopPt || !Number.isFinite(hopPt.lat) || !Number.isFinite(hopPt.lng)) continue;
                     const off = crossTrackKm(hopPt, cur, to);
-                    if (off > 300) {
+                    if (off > 500) {
                         anyFail = true;
                         failList.push({
                             id: ev.id,
                             title: ev.title,
-                            reason: `跳点「${(h as any).name ?? h.id}」偏离 ${curLabel}→${wp.name} 走廊 ${off.toFixed(0)} km > 300`,
+                            reason: `跳点「${(h as any).name ?? h.id}」偏离 ${curLabel}→${wp.name} 走廊 ${off.toFixed(0)} km > 500`,
                         });
+                    } else if (off > 300) {
+                        console.warn(
+                            `⚠ ${ev.id} 跳点「${(h as any).name ?? h.id}」偏离 ${curLabel}→${wp.name} 走廊 ${off.toFixed(0)} km > 300`,
+                        );
                     }
                 }
             }

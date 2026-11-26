@@ -4,7 +4,7 @@
  "size": 120,
  "cellMeters": 25,
  "passableAll": true,
- "generatedAt": "2026-11-26T18:21:50.326Z",
+ "generatedAt": "2026-11-26T18:44:37.707Z",
  "records": [
   {
    "id": "city_weiyeena",
@@ -18111,15 +18111,15 @@
   {
    "id": "city_guikushan",
    "file": "site_city_guikushan.json",
-   "bytes": 341046,
-   "koppen": "Aw",
-   "theme": "INDOMALAYAN_TROPICAL",
+   "bytes": 335375,
+   "koppen": "Cwa",
+   "theme": "PALAEARCTIC_ASIA_TEMPERATE",
    "water": "WorldCover",
-   "waterCells": 0,
-   "waterPct": 0,
-   "reliefM": 62,
+   "waterCells": 19,
+   "waterPct": 0.1,
+   "reliefM": 232,
    "cliffs": 0,
-   "top": "Dry Grass 91.7% · Forest, Lush Bamboo 5.7% · Bamboo 2.2% · Forest, Bush 0.3%",
+   "top": "Dry Grass 91.1% · Forest, Autumn 5% · Bamboo 2.2% · Forest 0.6%",
    "verify": "ok"
   },
   {

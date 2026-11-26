@@ -2979,7 +2979,7 @@ export class PlayerQuestSystem {
             if (!defendedCity) {
                 // 🔴 [2026-11-27 UU27] DD：守城缺城告警（避免只置 engaged 后未打判负）
                 gameLog('expedition', `[玩家] 守城缺城告警：targetCityId=${fbState.targetCityId} 不在库`);
-                console.warn(`[PlayerQuestSystem] 守城缺城：${fbState.targetCityId}（${q.id}/${fbState.battleName ?? ''}）`);
+                console.warn(`[PlayerQuestSystem] 守城缺城：${fbState.targetCityId}（${q.generalId}/${fbState.battleName ?? ''}）`);
             }
             if (defendedCity && enemyArmy && !enemyArmy.isDestroyed) {
                 const cityGarrison = Math.min(1000, Math.max(1, Math.floor(fbState.myTroops * 0.1)));
@@ -3403,7 +3403,7 @@ export class PlayerQuestSystem {
             if (!targetCity) {
                 // 🔴 [2026-11-27 UU27] DD：缺城须告警，避免静默「未打判完」
                 gameLog('expedition', `[玩家] 经典战缺城告警：targetCityId=${fbState.targetCityId ?? '∅'} 不在库，跳过收场`);
-                console.warn(`[PlayerQuestSystem] 经典战缺城：${fbState.targetCityId ?? '∅'}（${q.id}/${fbState.battleName ?? ''}）`);
+                console.warn(`[PlayerQuestSystem] 经典战缺城：${fbState.targetCityId ?? '∅'}（${q.generalId}/${fbState.battleName ?? ''}）`);
                 this.completeFirstBattleAndContinueCampaign(q, host);
                 return;
             }

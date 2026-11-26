@@ -205,7 +205,7 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_huma: [[1650, '呼玛']],
     city_huneiduolala: [[1300, '胡内多阿拉']],
-    city_huojia: [[-111, '获嘉']],
+    city_huojia: [[-770, '修武'], [-111, '获嘉']], // 🔴 [2026-11-27 UU27] GG/BB：秦灭韩出发地称修武，汉元鼎后改获嘉
     city_huzhou: [[-248, '菰城'], [602, '湖州']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_iida: [[1200, '饭田']],
