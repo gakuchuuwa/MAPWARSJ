@@ -2007,7 +2007,14 @@ export class PlayerQuestSystem {
         targetCityId: string,
         skipInitialMove = false,
     ): Army | null {
-        const eliteName = getCityEliteLegionName(city.id, general.generalId) ?? `${general.generalName}部`;
+        // 🔴 [2026-11-26 AA定案／DD方案①] bf_* 仅作出生坐标；homeCityId 与消耗标记挂主将真本城
+        const isBfSpawn = city.id.startsWith('bf_');
+        const homeCity = isBfSpawn ? this.generalHomeCity(general.generalId) : city;
+        const homeId = homeCity?.id ?? city.id;
+        const eliteName =
+            getCityEliteLegionName(homeId, general.generalId)
+            ?? getCityEliteLegionName(city.id, general.generalId)
+            ?? `${general.generalName}部`;
         // 🔴 [2026-09-10 主人定] 玩家起兵 = 势力本身的兵力（本城城防），不凭空造固定值；
         //    起兵即本城兵力转入军团（兵力守恒，和其他无关）。
         // 🔴 [2026-09-17 主人报障「有的军团出征后，据点留守兵力是0」] 原来这里是**带走全部、city.troops = 0**，
@@ -2024,23 +2031,26 @@ export class PlayerQuestSystem {
             eliteName,
             undefined,
             undefined,
-            city.id,
+            homeId,
             general.generalId,
             true,
         );
         if (!army || !this.deps.legionManager.getLegionById(army.id)) return null;
         army.setTroops(troops);
         // 扣掉带走的那部分，剩下的 10% 留城当驻军（兵力守恒不变，只是不再清零）
-        city.troops = Math.max(0, (city.troops || 0) - troops);
-        this.deps.cityManager.updateCityLabel?.(city.id);
+        // bf_* 假城不进城表：只改内存垫兵，不写回真城兵力
+        if (!isBfSpawn) {
+            city.troops = Math.max(0, (city.troops || 0) - troops);
+            this.deps.cityManager.updateCityLabel?.(city.id);
+        }
         army.isElite = true;
         army.name = eliteName;
-        army.homeCityId = city.id;
+        army.homeCityId = homeId;
         if (!army.generalId) army.generalId = general.generalId;
         const rec = getGeneralRecordByGeneralId(general.generalId);
         if (rec?.portrait) army.portraitPath = rec.portrait;
         // 将/精随军离城：据点档位标记消耗，城防不再影分身（与募兵同口径）
-        markSpawnTierConsumed(city, { general: true, elite: true });
+        markSpawnTierConsumed(homeCity ?? city, { general: true, elite: true });
         if (!skipInitialMove) {
             this.deps.legionManager.moveLegionToCity(army, targetCityId);
         }
@@ -3586,6 +3596,8 @@ export class PlayerQuestSystem {
     /**
      * 编年史出发点：城或战场点（bf_*）。
      * 🔴 [2026-11-26 UU20] bf_* 按 Battlefields 取坐标，不许回落主将本城。
+     * 🔴 [2026-11-26 AA定案／DD方案①] 本函数只提供会合／出生坐标；`raiseLegion` 内
+     *    `homeCityId` 与 `markSpawnTierConsumed` 一律挂主将真本城，不把 bf_* 当家。
      */
     private resolveChronicleFromCity(fromId: string | null | undefined): City | null {
         if (!fromId) return null;

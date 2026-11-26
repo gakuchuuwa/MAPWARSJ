@@ -231,7 +231,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         scriptYear: 1223,
         note: '迦勒迦河战役战场（DE 关卡 kcam3_1 · K3_Kotyan_1），1223 年蒙古与罗斯—库曼联军的野战：速不台、哲别击溃忽炭汗联军，战场在今乌克兰顿涅茨克州卡尔卡河（卡利奇克河）畔。本条即原拟的 bf_kcam3_1 合并而来（同一战役只保留一处）；坐标沿用既有 47.27,37.55，塞契—卡尔卡河、卡尔卡河—塔纳伊斯两条路连到本 id。本批只加战场点，未配剧本事件。',
     },
-    // ── 公元191年 界桥之战（袁绍 vs 公孙瓒） ── 🔴 [2026-10-25 主人令「改为战场」] 原据点 city_jieqiao 改为独立战场
+    // ── 公元191年 界桥之战（袁绍 vs 公孙瓒） ── 🔴 [2026-10-25 主人令「改为战场」] 原据点 改为独立战场
     {
         id: 'bf_jieqiao',
         name: '界桥',
@@ -241,7 +241,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         note: '界桥之战战场，公元191年（初平二年），袁绍与公孙瓒争冀州于界桥；麴义率八百先登死士伏强弩于盾下，破白马义从、阵斩严纲。坐标取原据点记录 36.95,115.5。战场无势力、无兵力、不可攻占。',
     },
 
-    // ── 公元1260年 阿音贾鲁特战役（马穆鲁克 vs 蒙古） ── 🔴 [2026-10-25 主人令「改为战场」] 原据点 city_ayinzhaluete 改为独立战场
+    // ── 公元1260年 阿音贾鲁特战役（马穆鲁克 vs 蒙古） ── 🔴 [2026-10-25 主人令「改为战场」] 原据点 改为独立战场
     {
         id: 'bf_ayinzhaluete',
         name: '阿音贾鲁特',
@@ -933,7 +933,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 45.767504,
         lng: 106.284485,
         scriptYear: -99,
-        note: 'UU16：与无人之地 city_junjishan 合并为战场点；坐标改用原据点（45.767504,106.284485）。编年史 evt_0491 浚稽山步骑血战（前99，西汉李陵 vs 匈奴）。',
+        note: 'UU16：与无人之地据点合并为战场点；坐标改用原据点（45.767504,106.284485）。编年史 evt_0491 浚稽山步骑血战（前99，西汉李陵 vs 匈奴）。',
     },
     {
         id: 'bf_youguliting',
@@ -1524,7 +1524,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 47.687578,
         lng: 108.528442,
         scriptYear: -119,
-        note: 'UU16：由 city_langjuxu 改战场点；坐标照旧。 scriptYear=-119。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=-119。',
     },
     // ── UU16 无人之地改战场：姑衍山 ──
     {
@@ -1533,7 +1533,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 48.6184,
         lng: 110.6488,
         scriptYear: -119,
-        note: 'UU16：由 city_guyanshan 改战场点；坐标照旧。 scriptYear=-119。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=-119。',
     },
     // ── UU16 无人之地改战场：燕然山 ──
     {
@@ -1542,7 +1542,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 46.276728,
         lng: 102.801819,
         scriptYear: 89,
-        note: 'UU16：由 city_yanran 改战场点；坐标照旧。 scriptYear=89。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=89。',
     },
     // ── UU16 无人之地改战场：稽落山 ──
     {
@@ -1551,7 +1551,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 44.97439,
         lng: 99.113159,
         scriptYear: 89,
-        note: 'UU16：由 city_jiluoshan 改战场点；坐标照旧。 scriptYear=89。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=89。',
     },
     // ── UU16 无人之地改战场：涿邪山 ──
     {
@@ -1560,7 +1560,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 43.58829,
         lng: 104.661255,
         scriptYear: -90,
-        note: 'UU16：由 city_luhun 改战场点；坐标照旧。 scriptYear=-90。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=-90。',
     },
     // ── UU16 无人之地改战场：金微山 ──
     {
@@ -1569,7 +1569,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 47.64,
         lng: 88.29,
         scriptYear: 91,
-        note: 'UU16：由 city_naiman 改战场点；坐标照旧。 scriptYear=91。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=91。',
     },
     // ── UU16 无人之地改战场：不儿罕山 ──
     {
@@ -1578,7 +1578,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 48.5,
         lng: 109,
         scriptYear: 1200,
-        note: 'UU16：由 city_burhan 改战场点；坐标照旧。 scriptYear=1200。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=1200。',
     },
     // ── UU16 无人之地改战场：于都斤山 ──
     {
@@ -1587,7 +1587,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 47.602542,
         lng: 101.230774,
         scriptYear: 550,
-        note: 'UU16：由 city_otuken 改战场点；坐标照旧。 scriptYear=550（推算）。 BB年份核对未单列；沿用原表建城年（约550突厥立牙于都斤山）',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=550（推算）。 BB年份核对未单列；沿用原表建城年（约550突厥立牙于都斤山）',
     },
     // ── UU16 无人之地改战场：弹汗山 ──
     {
@@ -1596,7 +1596,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 41.08,
         lng: 114.02,
         scriptYear: 156,
-        note: 'UU16：由 city_danhanshan 改战场点；坐标照旧。 scriptYear=156。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=156。',
     },
     // ── UU16 无人之地改战场：白狼山 ──
     {
@@ -1605,7 +1605,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 41.4,
         lng: 119.64,
         scriptYear: 207,
-        note: 'UU16：由 city_bailangshan 改战场点；坐标照旧。 scriptYear=207。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=207。',
     },
     // ── UU16 无人之地改战场：恶阳岭 ──
     {
@@ -1614,7 +1614,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 39.91,
         lng: 111.65,
         scriptYear: 630,
-        note: 'UU16：由 city_eyangling 改战场点；坐标照旧。 scriptYear=630。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=630。',
     },
     // ── UU16 无人之地改战场：马盂山 ──
     {
@@ -1623,7 +1623,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 41.01735,
         lng: 118.699036,
         scriptYear: 916,
-        note: 'UU16：由 city_songmo 改战场点；坐标照旧。 scriptYear=916（推算）。 马盂山在辽西奚地，该地首次可定位的兵事为契丹建国前后与奚、室韦相争（916前后）；950无据',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=916（推算）。 马盂山在辽西奚地，该地首次可定位的兵事为契丹建国前后与奚、室韦相争（916前后）；950无据',
     },
     // ── UU16 无人之地改战场：鬼哭山 ──
     {
@@ -1632,7 +1632,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 24.85,
         lng: 96.82,
         scriptYear: 1441,
-        note: 'UU16：由 city_guikushan 改战场点；坐标照旧。 scriptYear=1441。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=1441。',
     },
     // ── UU16 无人之地改战场：兴势山 ──
     {
@@ -1641,7 +1641,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 33.352,
         lng: 107.582,
         scriptYear: 244,
-        note: 'UU16：由 city_yangxian 改战场点；坐标照旧。 scriptYear=244。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=244。',
     },
     // ── UU16 无人之地改战场：壶头山 ──
     {
@@ -1650,7 +1650,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 29.1167,
         lng: 110.4667,
         scriptYear: 49,
-        note: 'UU16：由 city_wulingshan 改战场点；坐标照旧。 scriptYear=49。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=49。',
     },
     // ── UU16 无人之地改战场：厓山 ──
     {
@@ -1659,7 +1659,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 22.53,
         lng: 113.04,
         scriptYear: 1279,
-        note: 'UU16：由 city_xinhui 改战场点；坐标照旧。 scriptYear=1279。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=1279。',
     },
     // ── UU16 无人之地改战场：白波谷 ──
     {
@@ -1668,7 +1668,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 36.135621,
         lng: 112.206116,
         scriptYear: 188,
-        note: 'UU16：由 city_baibogu 改战场点；坐标照旧。 scriptYear=188。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=188。',
     },
     // ── UU16 无人之地改战场：子午谷 ──
     {
@@ -1677,7 +1677,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 33.31223,
         lng: 108.124695,
         scriptYear: 230,
-        note: 'UU16：由 city_ziwu 改战场点；坐标照旧。 scriptYear=230。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=230。',
     },
     // ── UU16 无人之地改战场：大斗拔谷 ──
     {
@@ -1686,7 +1686,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 38.0011,
         lng: 100.9125,
         scriptYear: 609,
-        note: 'UU16：由 city_dadoubagu 改战场点；坐标照旧。 scriptYear=609（推算）。 BB年份核对未单列；沿用原表建城年（609隋炀帝西征经大斗拔谷）',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=609（推算）。 BB年份核对未单列；沿用原表建城年（609隋炀帝西征经大斗拔谷）',
     },
     // ── UU16 无人之地改战场：息谷 ──
     {
@@ -1695,7 +1695,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 39.62,
         lng: 125.66,
         scriptYear: 400,
-        note: 'UU16：由 city_xicheng 改战场点；坐标照旧。 scriptYear=400（推算）。 BB年份核对未单列；沿用原表建城年（约4世纪息谷聚落著录）',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=400（推算）。 BB年份核对未单列；沿用原表建城年（约4世纪息谷聚落著录）',
     },
     // ── UU16 无人之地改战场：汪吉河 ──
     {
@@ -1704,7 +1704,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 46.600064,
         lng: 104.570618,
         scriptYear: 1200,
-        note: 'UU16：由 city_kereyid 改战场点；坐标照旧。 scriptYear=1200。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=1200。',
     },
     // ── UU16 无人之地改战场：斡难河 ──
     {
@@ -1713,7 +1713,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 49,
         lng: 112,
         scriptYear: 1201,
-        note: 'UU16：由 city_onon 改战场点；坐标照旧。 scriptYear=1201。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=1201。',
     },
     // ── UU16 无人之地改战场：河套 ──
     {
@@ -1722,7 +1722,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 40.442769,
         lng: 109.333191,
         scriptYear: -127,
-        note: 'UU16：由 city_hetao 改战场点；坐标照旧。 scriptYear=-127。',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=-127。',
     },
     // ── UU16 无人之地改战场：君子津 ──
     {
@@ -1731,7 +1731,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 40.2732,
         lng: 111.1404,
         scriptYear: 391,
-        note: 'UU16：由 city_yunzhongcheng 改战场点；坐标照旧。 scriptYear=391（推算）。 君子津为云中以南黄河渡口，见于北魏道武帝破刘卫辰一役（391前后）；前300年无战',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=391（推算）。 君子津为云中以南黄河渡口，见于北魏道武帝破刘卫辰一役（391前后）；前300年无战',
     },
     // ── UU16 无人之地改战场：青岭牙帐 ──
     {
@@ -1740,7 +1740,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 47.698601,
         lng: 102.631531,
         scriptYear: -119,
-        note: 'UU16：由 city_woluduocheng 改战场点；坐标照旧。 scriptYear=-119（推算）。 青岭为匈奴牙帐所在，汉军首次深入单于牙帐区域是前119年漠北决战；−129无据',
+        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=-119（推算）。 青岭为匈奴牙帐所在，汉军首次深入单于牙帐区域是前119年漠北决战；−129无据',
     },
 ];
 

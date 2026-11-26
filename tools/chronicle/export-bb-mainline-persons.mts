@@ -2,11 +2,15 @@
  * BB 要的「828 场双方点名人物」CSV（2026-11-26）
  * 跑法：npx tsx --import ./tools/sim-preload.mjs tools/chronicle/export-bb-mainline-persons.mts
  *
- * 口径：一行一人物；每场至少含随行主将＋对方主将；再从战略／战术播报里按库内 generalName 最长匹配抽点名之人。
+ * UU20 口径：
+ * - 播报人名串用顿号「、」隔开；「播报点名」桶只认一整段与 generalName 完全相等
+ * - evt_1777／evt_2348 年份以 CC盘点_九幕v3逐场现状_2026-11-26.json 为准
+ * - evt_0432／0592／2206 人名串空时，照导演编排表补随行主将＋对方主将名
+ *
  * UTF-8 无 BOM，逗号分隔。
  */
 (import.meta as { env?: unknown }).env ??= { DEV: false };
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { CHRONICLE_MAINLINE } from '../../src/data/chronicle/ChronicleMainline.generated.ts';
 import { FACTION_GENERALS, getGeneralRecordByGeneralId } from '../../src/data/FactionGenerals.ts';
 import { getBattlefieldCharacter } from '../../src/data/BattlefieldCharacters.ts';
@@ -14,6 +18,15 @@ import { GENERAL_LIFE_YEARS, getGeneralDebutYear } from '../../src/data/GeneralL
 import { FACTIONS } from '../../src/data/factions.ts';
 
 const OUT = '剧本模式/99_GG任务与交付/UU交付_BB用_828场双方点名人物_2026-11-26.csv';
+
+/** UU20：年份以 CC盘点为准（任务单写明） */
+const YEAR_FROM_CC: Record<string, number> = {
+  evt_1777: 1127,
+  evt_2348: 1662,
+};
+
+/** UU20：人名串空 → 照导演编排补双方主将 */
+const FORCE_LEAD_ENEMY_NAMES = new Set(['evt_0432', 'evt_0592', 'evt_2206']);
 
 const factionName = new Map(FACTIONS.map((f) => [f.id, f.name]));
 
@@ -36,7 +49,6 @@ for (const [fid, raw] of Object.entries(FACTION_GENERALS as Record<string, unkno
     });
   }
 }
-// 再补：主线里出现但只在战场人物表的
 for (const ev of CHRONICLE_MAINLINE as any[]) {
   for (const gid of [ev.leadGeneralId, ev.battle?.enemyGeneralId, ev.battle?.generalId]) {
     if (!gid) continue;
@@ -110,26 +122,32 @@ for (const ev of CHRONICLE_MAINLINE as any[]) {
   events++;
   const evt = String(ev.id);
   const act = String(ev.chapter?.act ?? '');
-  const year = String(ev.year ?? '');
+  const yearNum = YEAR_FROM_CC[evt] ?? ev.year;
+  const year = String(yearNum ?? '');
   const broadcast = [...(ev.strategic || []), ...(ev.tactical || [])].join('\n');
 
-  // 播报人名串：最长匹配
+  // 先按库内名最长匹配抽串，再用顿号拼接；「播报点名」只认顿号隔开的整段全等
   const foundNames: string[] = [];
   let rest = broadcast;
-  const matchedHits: NameHit[] = [];
   for (const hit of nameIndex) {
     if (!hit.generalName || hit.generalName.length < 2) continue;
     if (rest.includes(hit.generalName)) {
       foundNames.push(hit.generalName);
-      matchedHits.push(hit);
-      // 避免短名重复吃长名残片：替换为占位
       rest = rest.split(hit.generalName).join('　'.repeat(hit.generalName.length));
     }
   }
-  const namesInBroadcast = foundNames.join('；');
 
   const lead = resolvePerson(ev.leadGeneralId);
   const enemy = resolvePerson(ev.battle?.enemyGeneralId);
+
+  if (FORCE_LEAD_ENEMY_NAMES.has(evt) && foundNames.length === 0) {
+    if (lead?.generalName) foundNames.push(lead.generalName);
+    if (enemy?.generalName && enemy.generalName !== lead?.generalName) foundNames.push(enemy.generalName);
+  }
+
+  const namesInBroadcast = foundNames.join('、');
+  const exactSegments = new Set(namesInBroadcast.split('、').filter(Boolean));
+
   const done = new Set<string>();
 
   const push = (
@@ -161,8 +179,9 @@ for (const ev of CHRONICLE_MAINLINE as any[]) {
   if (lead) push(lead, '本方', true);
   if (enemy) push(enemy, '对方', true);
 
-  // 播报里点到、又不在双方主将里的库内人名
-  for (const hit of matchedHits) {
+  // 播报点名：顿号整段 === generalName
+  for (const hit of nameIndex) {
+    if (!exactSegments.has(hit.generalName)) continue;
     if (done.has(hit.generalId)) continue;
     const p = resolvePerson(hit.generalId) || {
       generalId: hit.generalId,
@@ -173,8 +192,7 @@ for (const ev of CHRONICLE_MAINLINE as any[]) {
     push(p, '播报点名', false);
   }
 
-  // 若连主将都解析不出，仍留一行占位（极少）
-  if (!lead && !enemy && matchedHits.length === 0) {
+  if (!lead && !enemy && exactSegments.size === 0) {
     rows.push({
       evt,
       act,
@@ -198,22 +216,22 @@ const header = [
   'evt_id',
   '幕',
   '年',
-  '阵营',
+  'side',
   'generalName',
-  '表字或别名',
+  'alias',
   'factionId',
-  '势力名',
-  '生年',
-  '卒年',
-  '登场年',
-  '本场是否为随行或出场主将',
+  'factionName',
+  'birth',
+  'death',
+  'debut',
+  'isLead',
   '播报人名串',
   'generalId',
 ];
 
-const lines = [header.join(',')];
-for (const r of rows) {
-  lines.push(
+const lines = [
+  header.join(','),
+  ...rows.map((r) =>
     [
       r.evt,
       r.act,
@@ -230,8 +248,21 @@ for (const r of rows) {
       csvEscape(r.namesInBroadcast),
       r.generalId,
     ].join(','),
-  );
-}
+  ),
+];
 
 writeFileSync(OUT, lines.join('\n') + '\n', 'utf8');
-console.log(`events=${events} rows=${rows.length} wrote ${OUT}`);
+console.log(`已写 ${OUT}：${events} 场 → ${rows.length} 行`);
+
+// 自检：CC 年份覆盖 + 三场强制人名
+try {
+  const cc = JSON.parse(readFileSync('剧本模式/99_GG任务与交付/CC盘点_九幕v3逐场现状_2026-11-26.json', 'utf8')) as Array<{ id: string; 年: number }>;
+  for (const [id, y] of Object.entries(YEAR_FROM_CC)) {
+    const row = cc.find((x) => x.id === id);
+    if (row && row.年 !== y) console.warn(`⚠ YEAR_FROM_CC ${id}=${y} 与盘点 ${row.年} 不一致`);
+  }
+} catch { /* ignore */ }
+for (const id of FORCE_LEAD_ENEMY_NAMES) {
+  const sample = rows.find((r) => r.evt === id);
+  console.log(`强制人名 ${id}: 「${sample?.namesInBroadcast || ''}」`);
+}
