@@ -92,24 +92,24 @@ export function relocateTemplateWater(
             if (rnd() < 0.5) { nx = -nx; ny = -ny; }
             how = '无河道数据，随机方向';
         }
-        const D = cityR + 7, AMP = 1.5, WAVE = 2 * Math.PI / (24 + rnd() * 12), PH = rnd() * Math.PI * 2;
-        const baseHalf = 1.25 + rnd() * 1.15;
+        const baseHalf = 2.4 + rnd() * 2.2;
+        const D = cityR + 5.2 + baseHalf, AMP = 1.5, WAVE = 2 * Math.PI / (24 + rnd() * 12), PH = rnd() * Math.PI * 2;
         const wFreq1 = 2 * Math.PI / (26 + rnd() * 18);
-        const wAmp1 = 0.45 + rnd() * 0.40;
+        const wAmp1 = 0.65 + rnd() * 0.55;
         const wPh1 = rnd() * Math.PI * 2;
         const wFreqP = 2 * Math.PI / (12 + rnd() * 10);
-        const wAmpP = 0.25 + rnd() * 0.30;
+        const wAmpP = 0.35 + rnd() * 0.40;
         const wPhP = rnd() * Math.PI * 2;
         const wFreqN = 2 * Math.PI / (12 + rnd() * 10);
-        const wAmpN = 0.25 + rnd() * 0.30;
+        const wAmpN = 0.35 + rnd() * 0.40;
         const wPhN = rnd() * Math.PI * 2;
         field = (sx, sy) => {
             const dx = sx - cS, dy = sy - cT;
             const along = dx * tx + dy * ty, across = dx * nx + dy * ny;
             const center = D + AMP * Math.sin(along * WAVE + PH);
             const shared = wAmp1 * Math.sin(along * wFreq1 + wPh1);
-            const halfPos = Math.max(0.9, Math.min(3.3, baseHalf + shared + wAmpP * Math.sin(along * wFreqP + wPhP)));
-            const halfNeg = Math.max(0.9, Math.min(3.3, baseHalf + shared + wAmpN * Math.sin(along * wFreqN + wPhN)));
+            const halfPos = Math.max(1.8, Math.min(5.5, baseHalf + shared + wAmpP * Math.sin(along * wFreqP + wPhP)));
+            const halfNeg = Math.max(1.8, Math.min(5.5, baseHalf + shared + wAmpN * Math.sin(along * wFreqN + wPhN)));
             const off = across - center;
             return off >= 0 ? off - halfPos : -off - halfNeg;
         };

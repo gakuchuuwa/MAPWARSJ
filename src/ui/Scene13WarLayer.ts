@@ -4567,12 +4567,12 @@ export class Scene13WarLayer {
         return false;
     }
 
-    /** 细分地形行军速度系数（2026-10-29 主人定案；11-18 水体改减40%）：水体 ×0.6、沼泽 ×0.8、树林减30%（×0.7）、平地 ×1.0 */
+    /** 细分地形行军速度系数：水体减65%（×0.35）、沼泽减20%（×0.8）、树林减30%（×0.7）、平地 ×1.0 */
     private terrainSpeedAt(screenX: number, screenY: number): number {
         if (this.groundLayerGL && this.canvas) {
             return this.groundLayerGL.terrainSpeedAt(screenX, screenY, this.worldCX * 2, this.worldCY * 2);
         }
-        return this.isWaterAt(screenX, screenY) ? 0.6 : 1.0;   // 2026-11-18 主人令水面减 40%
+        return this.isWaterAt(screenX, screenY) ? 0.35 : 1.0;   // 2026-11-26 水体减 65%
     }
 
     // 🔴 [2026-10-29 主人令「上坡40%」；2026-11-01 主人令「下坡 +20% 加速」]：上坡减速 40%（×0.6），下坡加速 20%（×1.2），平地 ×1.0
@@ -8889,7 +8889,7 @@ export class Scene13WarLayer {
             if (holdCmd || isGuard) { m.tx = m.x; m.ty = m.y; }
             const wt = this.statsFor(m.key, m.f, m.hero === true);
             const stats = wt;
-            // 地形细分减速（水域减20% ×0.8、树林减30% ×0.7、平地 ×1.0）；【攻】振己威狂暴移速 ×1.20
+            // 地形细分减速（水体减65% ×0.35、沼泽减20% ×0.8、树林减30% ×0.7、平地 ×1.0）；【攻】振己威狂暴移速 ×1.20
             const spdK = this.terrainSpeedAt(m.x, m.y) * (this.unitHasFrenzy(m) ? SKILL_FRENZY_MOVE : 1.0) * (m.hero ? HERO_SPEED_MULT : 1);
             // 【混】乱阵：处于混乱期的敌军胡乱走动 10 秒并持续掉血（期间停止攻击，受一切伤害 ×2.5）；
             //    守城站岗的兵原地发愣、不还手、不离岗，同样持续掉血

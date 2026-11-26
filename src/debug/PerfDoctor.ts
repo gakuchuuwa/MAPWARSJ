@@ -266,6 +266,8 @@ export class PerfDoctor {
     }
 
     private frameCostReport() {
+        // 没开 wrapJsEntryPoints 时 jsAcc 恒为 0，算出来「游戏JS 0、全是渲染」是假数，会把人引向渲染侧
+        if (!this.jsWrapped) return { 说明: '未开启：要量每帧游戏 JS 先在控制台跑 perfDoctor.wrapJsEntryPoints()，再复现后 dump（开启后 longFrames.按脚本 失真）' };
         const n = Math.min(this.frameGaps.length, this.frameJs.length);
         if (n < 30) return null;
         const gaps = this.frameGaps.slice(-n), js = this.frameJs.slice(-n);

@@ -12592,7 +12592,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/HUGUANG/楚王 (1).png": {
+        "/assets/HUGUANG/__多余__HUGUANG_01.png": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 27
@@ -12602,7 +12602,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 27
         },
-        "/assets/HUGUANG/楚王 (2).png": {
+        "/assets/HUGUANG/__多余__HUGUANG_02.png": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 10
@@ -12617,7 +12617,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/HUGUANG/楚王 (3).png": {
+        "/assets/HUGUANG/__闲置__HUGUANG_02.png": {
             "scale": 1.33,
             "offsetX": 36,
             "offsetY": -26

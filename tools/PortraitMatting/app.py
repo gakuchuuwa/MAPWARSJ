@@ -19,14 +19,21 @@ except Exception as _e:  # pragma: no cover
 
 models = [
     "birefnet-general",
+    "birefnet-portrait",
     "isnet-anime",
     "u2net",
     "u2net_human_seg",
     "silueta",
 ]
+# 如果本地已缓存人像专用模型 birefnet-portrait，优先默认使用；否则默认用已缓存的 birefnet-general
+DEFAULT_MODEL = (
+    "birefnet-portrait"
+    if os.path.exists(os.path.join(os.path.expanduser("~"), ".u2net", "birefnet-portrait.onnx"))
+    else "birefnet-general"
+)
 sessions = {}
 
-BG_MODES = ["自动识别", "绿幕", "蓝幕", "黑底", "白底", "纯色(取边缘色)", "仅用AI"]
+BG_MODES = ["通用人像 (仅用AI·不限背景)", "自动识别 (纯色优先色键)", "绿幕", "蓝幕", "黑底", "白底", "纯色(取边缘色)"]
 AI_MODES = ["自动 (色键搞不定时才用)", "强制开启", "关闭"]
 
 # 容差减半后翻回不透明的像素比例, 超过此值说明主体有颜色贴着背景, 该请 AI。
@@ -87,12 +94,45 @@ def _border_ring(img, frac=50):
     ]).astype(np.float32)
 
 
+def _has_edge_streaks(img, bg_bgr):
+    """
+    检测画框四边是否存在「边缘拉丝/异色坏边」（如一侧纯黑/纯绿，另一侧整片水平拉伸彩条）。
+    左/右边看行内水平梯度，上/下边看列内垂直梯度：若某条边大量行/列呈完全平坦拉伸，
+    且颜色明显偏离主背景色，说明不是纯色背景，不能交给色键，必须交 AI 语义分割。
+    """
+    h, w = img.shape[:2]
+    strip_w = max(12, min(32, w // 20))
+    strip_h = max(12, min(32, h // 20))
+
+    # 检查左右边缘的水平拉丝
+    for name, sl in (("左边缘", img[:, :strip_w, :]), ("右边缘", img[:, -strip_w:, :])):
+        sl_f = sl.astype(np.float32)
+        row_diff = np.abs(np.diff(sl_f, axis=1)).mean(axis=(1, 2))
+        row_dist = np.linalg.norm(sl_f.mean(axis=1) - bg_bgr[None, :], axis=1)
+        streak_rows = (row_diff < 2.0) & (row_dist > 32.0)
+        ratio = float(streak_rows.mean())
+        if ratio >= 0.20:
+            return True, f"{name}检测到 {ratio*100:.0f}% 水平拉丝异色条带"
+
+    # 检查上边缘的垂直拉丝（下边缘常被人物衣摆占满，不做硬判）
+    top_f = img[:strip_h, :, :].astype(np.float32)
+    col_diff = np.abs(np.diff(top_f, axis=0)).mean(axis=(0, 2))
+    col_dist = np.linalg.norm(top_f.mean(axis=0) - bg_bgr[None, :], axis=1)
+    streak_cols = (col_diff < 2.0) & (col_dist > 32.0)
+    ratio = float(streak_cols.mean())
+    if ratio >= 0.20:
+        return True, f"上边缘检测到 {ratio*100:.0f}% 垂直拉丝异色条带"
+
+    return False, ""
+
+
 def detect_background(img):
     """
     从边缘采样推断背景色与类型。
-    返回 (kind, bgr_color, uniformity)
+    返回 (kind, bgr_color, uniformity, reason)
       kind: green / blue / black / white / solid / complex
       uniformity: 边缘像素中属于背景色的比例, 越低说明背景越不干净
+      reason: 若因异常边缘强制判为 complex，附带说明
     """
     ring = _border_ring(img)
     med = np.median(ring, axis=0)
@@ -102,6 +142,20 @@ def detect_background(img):
     near = ring[d < 24]
     bg = (near.mean(axis=0) if len(near) > 32 else med)
     uniformity = float(np.mean(np.linalg.norm(ring - bg, axis=1) < 24))
+
+    # 额外检查：是否存在边缘拉丝坏边，或上/左/右某条边彻底偏离背景且色彩杂乱
+    has_streak, streak_reason = _has_edge_streaks(img, bg)
+    if has_streak:
+        return "complex", bg, uniformity, streak_reason
+
+    h, w = img.shape[:2]
+    b = max(3, min(h, w) // 50)
+    for side_name, sl in (("上边缘", img[:b, :, :]), ("左边缘", img[:, :b, :]), ("右边缘", img[:, -b:, :])):
+        sl_f = sl.reshape(-1, 3).astype(np.float32)
+        side_match = float(np.mean(np.linalg.norm(sl_f - bg[None, :], axis=1) < 28))
+        side_std = float(sl_f.std(axis=0).mean())
+        if side_match < 0.15 and side_std > 45.0:
+            return "complex", bg, uniformity, f"{side_name}杂色偏离主背景(匹配 {side_match*100:.0f}%)"
 
     hsv = cv2.cvtColor(np.uint8([[np.round(bg)]]), cv2.COLOR_BGR2HSV)[0, 0]
     hue, sat, val = int(hsv[0]), int(hsv[1]), int(hsv[2])
@@ -122,7 +176,7 @@ def detect_background(img):
     else:
         kind = "solid"
 
-    return kind, bg, uniformity
+    return kind, bg, uniformity, ""
 
 
 def _ring_spread(dist_map, cap):
@@ -206,7 +260,7 @@ def _island_mask(img, kind, bg_bgr, dist, tol_in, strength):
                            + (lab[:, :, 2] - bg_lab[2]) ** 2)
         return d_chroma <= tol_c, f"色度阈值 {tol_c:.0f}(背景色度 {bg_chroma:.0f})"
 
-    tol_d = tol_in * 0.4 * float(strength)
+    tol_d = tol_in * 0.75 * float(strength)
     return dist <= tol_d, f"亮度严容差 {tol_d:.1f}"
 
 
@@ -243,16 +297,34 @@ def _linear_alpha(img_f, bg_bgr, f_ref):
     return np.clip(a, 0.0, 1.0).astype(np.float32)
 
 
+def _apply_feather(alpha, feather, hard_zero_mask=None):
+    """按真实羽化半径平滑边缘，不再写死 3x3。"""
+    f = float(feather)
+    if f <= 0:
+        return alpha
+    k = max(3, int(round(f * 2.0)) * 2 + 1)
+    sigma = max(0.4, f * 0.5)
+    out = cv2.GaussianBlur(alpha, (k, k), sigmaX=sigma, sigmaY=sigma)
+    if hard_zero_mask is not None:
+        out[hard_zero_mask] = 0.0
+    return out
+
+
 def _despeckle(alpha, min_area):
-    """清掉背景里的零星残点, 以及主体内部的针孔。"""
+    """清掉背景里的零星残点/远离主体的微小碎渣, 以及主体内部的针孔。"""
     if min_area <= 0:
         return alpha
 
     opaque = (alpha > 0.5).astype(np.uint8)
     num, labels, stats, _ = cv2.connectedComponentsWithStats(opaque, 8)
-    for i in range(1, num):
-        if stats[i, cv2.CC_STAT_AREA] < min_area:
-            alpha[labels == i] = 0.0
+    if num > 1:
+        max_area = int(stats[1:, cv2.CC_STAT_AREA].max())
+        # 对高分辨率立绘，额外按主体的 0.25%（封顶 220px）清理漂浮游离碎渣
+        dyn_min = max(int(min_area), min(220, int(max_area * 0.0025)))
+        for i in range(1, num):
+            area = int(stats[i, cv2.CC_STAT_AREA])
+            if area < dyn_min and area < max_area:
+                alpha[labels == i] = 0.0
 
     holes = (alpha <= 0.5).astype(np.uint8)
     num, labels, stats, _ = cv2.connectedComponentsWithStats(holes, 8)
@@ -265,6 +337,115 @@ def _despeckle(alpha, min_area):
         if stats[i, cv2.CC_STAT_AREA] < min_area:
             alpha[labels == i] = 1.0
     return alpha
+
+
+def _decontaminate_ai(img_f, alpha):
+    """
+    纯 AI 语义分割结果的前景去色污染：
+    发丝/披风/毛领的半透明边缘混入了原背景色（白边/灰边/彩边）。
+    用最近的确定不透明前景像素（alpha >= 0.96）按比例替换半透明像素 RGB，
+    彻底洗掉边缘彩边与灰雾边，同时不改变主体内部像素。
+    """
+    solid = alpha >= 0.96
+    edge = (alpha > 0.02) & (~solid)
+    if not np.any(edge) or not np.any(solid):
+        return img_f
+    f_ref = _nearest_solid_color(img_f, solid)
+    if f_ref is None:
+        return img_f
+    out = img_f.copy()
+    # alpha 越低受背景污染越重，越向邻近确定前景色靠拢
+    a = alpha[edge][:, None]
+    blend = np.clip((0.96 - a) / 0.94, 0.0, 1.0)
+    out[edge] = img_f[edge] * (1.0 - blend) + f_ref[edge] * blend
+    return out
+
+
+def _keep_main_subject(alpha):
+    """
+    只保留主体人物：
+    1) 用低阈值(alpha > 0.15)配合小半径闭运算桥接，把紧贴人物的细发丝/红缨尖/剑穗
+       与身体连成同一连通域，避免误伤人物自身细节；
+    2) 选出面积最大的主体人物连通域，其余与主体不相连的杂物、边角装饰、路人、
+       漂浮拉丝碎块一律清零。
+    返回 (新alpha, 清掉的杂块数量)
+    """
+    fg_core = (alpha > 0.35).astype(np.uint8)
+    if not fg_core.any():
+        return alpha, 0
+
+    fg_loose = (alpha > 0.15).astype(np.uint8)
+    # 7x7 椭圆闭运算：桥接 <=3px 的细微断缝（发丝尖/红缨/细链），同时不会把远离主体的杂物连进来
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7))
+    bridged = cv2.morphologyEx(fg_loose, cv2.MORPH_CLOSE, k)
+
+    num, labels, stats, _ = cv2.connectedComponentsWithStats(bridged, connectivity=8)
+    if num <= 2:
+        return alpha, 0
+
+    # 按有效前景像素数（fg_core）选最大主体，避免半透明大雾块冒充主体
+    best_id = 1
+    best_score = -1
+    for i in range(1, num):
+        area = int(stats[i, cv2.CC_STAT_AREA])
+        if area < 32:
+            continue
+        score = int(np.count_nonzero(fg_core[labels == i]))
+        if score > best_score:
+            best_score = score
+            best_id = i
+
+    keep_mask = (labels == best_id)
+    # 略微向外扩 2px 以保住主体最外圈抗锯齿半透明像素
+    k_dil = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))
+    keep_mask = cv2.dilate(keep_mask.astype(np.uint8), k_dil, iterations=1).astype(bool)
+
+    removed = num - 2  # 除背景(0)和主体(best_id)外被清掉的独立块数
+    out = alpha.copy()
+    out[~keep_mask] = 0.0
+    return out, removed
+
+
+def _refine_ai_result(img_f, alpha, shrink, feather, despeckle_area,
+                      keep_main_subject=True, spill_kind=None, spill_radius=0):
+    """纯 AI 抠图后处理：极淡残雾截断 + 只保留主体人物 + 收边 + 羽化 + 去游离碎点 + 前景去污染。"""
+    a = np.clip(alpha.astype(np.float32), 0.0, 1.0)
+    # 极淡残雾归零，主体近实心归 1（避免深色底图上出现脏雾边）
+    a[a < 0.04] = 0.0
+    a[a > 0.98] = 1.0
+
+    removed_blocks = 0
+    if keep_main_subject:
+        a, removed_blocks = _keep_main_subject(a)
+
+    if shrink > 0:
+        fg = (a > 0.05).astype(np.uint8)
+        dpix = cv2.distanceTransform(fg, cv2.DIST_L2, 5)
+        a = np.minimum(a, np.clip(dpix - float(shrink), 0.0, 1.0))
+
+    if feather > 0:
+        a = _apply_feather(a, feather)
+        a[a < 0.03] = 0.0
+
+    a = _despeckle(a, int(despeckle_area))
+    a[a < 0.03] = 0.0
+    out_f = _decontaminate_ai(img_f, a)
+
+    # 若原图是绿/蓝幕，AI 抠完后顺手压一下边缘溢色，绝不留绿/蓝边
+    if spill_kind in ("green", "blue") and spill_radius > 0:
+        opaque = (a > 0.5).astype(np.uint8)
+        dist = cv2.distanceTransform(opaque, cv2.DIST_L2, 3)
+        w = np.clip((float(spill_radius) + 1.0 - dist) / float(spill_radius), 0.0, 1.0)
+        w = w * (a > 0.002)
+        b, g, r = out_f[:, :, 0], out_f[:, :, 1], out_f[:, :, 2]
+        if spill_kind == "green":
+            fixed = np.minimum(g, np.maximum(r, b))
+            out_f[:, :, 1] = g * (1 - w) + fixed * w
+        else:
+            fixed = np.minimum(b, np.maximum(r, g))
+            out_f[:, :, 0] = b * (1 - w) + fixed * w
+
+    return out_f, a, removed_blocks
 
 
 def _decontaminate(img_f, alpha, bg_bgr, f_ref, kind, spill_radius):
@@ -417,19 +598,20 @@ def _color_key(img, img_f, kind, bg_bgr, tolerance, feather, shrink, despeckle_a
         dpix = cv2.distanceTransform((~bg_region).astype(np.uint8), cv2.DIST_L2, 5)
         alpha = np.minimum(alpha, np.clip(dpix - float(shrink), 0.0, 1.0))
     if feather > 0:
-        alpha = cv2.GaussianBlur(alpha, (3, 3), 0)
-        alpha[bg_region] = 0.0
+        alpha = _apply_feather(alpha, feather, hard_zero_mask=bg_region)
 
+    alpha[alpha < 0.03] = 0.0
     alpha = _despeckle(alpha, int(despeckle_area))
     notes.append(f"容差 {tol_in:.0f}→{tol_out:.0f} (边缘离散度 {spread:.1f})")
     return alpha, f_ref, notes
 
 
-def smart_remove(img_bytes, bg_mode="自动识别", tolerance=22, feather=1.0,
-                 shrink=0.0, despeckle_area=48, spill=True, spill_radius=2,
-                 ai_mode=AI_MODES[0], model_name="birefnet-general",
+def smart_remove(img_bytes, bg_mode=BG_MODES[0], tolerance=22, feather=1.0,
+                 shrink=0.0, despeckle_area=48, spill=True, spill_radius=3,
+                 ai_mode=AI_MODES[0], model_name=DEFAULT_MODEL,
                  island_ratio=ISLAND_TOL_RATIO, bright_eq=False,
-                 bright_target=BRIGHT_TARGET, bright_strength=1.0):
+                 bright_target=BRIGHT_TARGET, bright_strength=1.0,
+                 keep_main_subject=True):
     """
     统一抠图入口。返回 (png_bytes, 诊断文本)
     """
@@ -440,26 +622,35 @@ def smart_remove(img_bytes, bg_mode="自动识别", tolerance=22, feather=1.0,
     h, w = img.shape[:2]
 
     # --- 背景判定 ---
-    det_kind, det_bg, uniformity = detect_background(img)
-    forced = {"绿幕": "green", "蓝幕": "blue", "黑底": "black",
-              "白底": "white", "纯色(取边缘色)": "solid", "仅用AI": "complex"}
+    det_kind, det_bg, uniformity, det_reason = detect_background(img)
+    forced = {
+        BG_MODES[0]: "complex",
+        "绿幕": "green",
+        "蓝幕": "blue",
+        "黑底": "black",
+        "白底": "white",
+        "纯色(取边缘色)": "solid",
+    }
     kind = forced.get(bg_mode, det_kind)
 
     # 手动指定了色相类型但边缘色对不上时, 用该类型的标准底色兜底
     bg_bgr = np.asarray(det_bg, dtype=np.float32)
-    if bg_mode != "自动识别" and kind != det_kind:
+    if bg_mode not in (BG_MODES[0], BG_MODES[1]) and kind != det_kind:
         fallback = {"green": (0, 255, 0), "blue": (255, 0, 0),
                     "black": (0, 0, 0), "white": (255, 255, 255)}
         if kind in fallback:
             bg_bgr = np.asarray(fallback[kind], dtype=np.float32)
 
-    notes = [f"检测: {KIND_LABEL.get(det_kind, det_kind)} "
+    reason_suffix = f" ({det_reason})" if det_reason else ""
+    notes = [f"检测: {KIND_LABEL.get(det_kind, det_kind)}{reason_suffix} "
              f"BGR={np.round(det_bg).astype(int).tolist()} 边缘纯净度={uniformity*100:.0f}%"]
-    if kind != det_kind:
+    if bg_mode == BG_MODES[0]:
+        notes.append("→ 通用人像模式 (不限背景，统一走 AI 主体分割)")
+    elif kind != det_kind:
         notes.append(f"→ 手动指定为 {KIND_LABEL.get(kind, kind)}")
 
     def load_ai():
-        """按需加载 AI —— 纯色底大多用不上, 不该让每张图都去等 1GB 模型。"""
+        """按需加载 AI 模型。"""
         try:
             session = get_session(model_name)
             out = rembg_remove(img_bytes, session=session)
@@ -477,14 +668,21 @@ def smart_remove(img_bytes, bg_mode="自动识别", tolerance=22, feather=1.0,
             return None
 
     if kind == "complex":
-        if ai_mode == AI_MODES[2]:
+        if bg_mode != BG_MODES[0] and ai_mode == AI_MODES[2]:
             raise ValueError("背景不是纯色, 但 AI 辅助被关闭了, 无法抠图")
         ai_a = load_ai()
         if ai_a is None:
-            raise ValueError("背景不是纯色, 且 AI 模型不可用, 无法抠图")
-        alpha = ai_a
-        img_f = img.astype(np.float32)
-        notes.append("模式: 纯 AI 语义分割")
+            raise ValueError("AI 模型不可用, 无法抠图")
+        img_f, alpha, removed_blocks = _refine_ai_result(
+            img.astype(np.float32), ai_a, shrink, feather, despeckle_area,
+            keep_main_subject=keep_main_subject,
+            spill_kind=det_kind if spill else None,
+            spill_radius=spill_radius if spill else 0,
+        )
+        mode_note = "模式: 通用 AI 主体人物分割 + 前景去污染精修"
+        if keep_main_subject:
+            mode_note += f" (已清主体外杂块 {removed_blocks} 处)"
+        notes.append(mode_note)
     else:
         img_f = img.astype(np.float32)
         alpha, f_ref, keynotes = _color_key(
@@ -493,10 +691,6 @@ def smart_remove(img_bytes, bg_mode="自动识别", tolerance=22, feather=1.0,
         notes.extend(keynotes)
 
         # --- 要不要请 AI 来救场 ---
-        # 黑底遇上黑发/黑衣时颜色上无从区分, 主体会被撕成碎片; 绿幕和城池图
-        # 则色键本来就够准, 上 AI 只是白等 50 秒。
-        # 判据: 把容差减半重跑一遍, 看有多少像素从透明翻回不透明。背景真的
-        # 可分时结果几乎不变; 主体有颜色贴着背景时, 被啃掉的部分会大片回来。
         need_ai = (ai_mode == AI_MODES[1])
         if ai_mode == AI_MODES[0]:
             probe, _, _ = _color_key(img, img_f, kind, bg_bgr, max(4, tolerance / 2.0),
@@ -509,14 +703,25 @@ def smart_remove(img_bytes, bg_mode="自动识别", tolerance=22, feather=1.0,
             notes.append(f"容差敏感度 {sens:.3f} (阈值 {SENS_THRESHOLD})")
             need_ai = sens > SENS_THRESHOLD
             if need_ai:
-                notes.append("→ 主体有颜色贴着背景, 自动启用 AI 补回")
+                notes.append("→ 主体有颜色贴着背景, 自动启用 AI 软融合补回")
 
         if need_ai:
             ai_a = load_ai()
             if ai_a is not None:
-                # AI 只负责把被误删的主体"救回来", 不允许它删东西
-                alpha = np.maximum(alpha, (ai_a > 0.85).astype(np.float32))
+                # 软融合：保留 AI 发丝/布料的连续半透明边缘，不再用 >0.85 硬切锯齿
+                ai_soft = np.where(ai_a > 0.15, ai_a, 0.0).astype(np.float32)
+                alpha = np.maximum(alpha, ai_soft)
+                alpha[alpha < 0.04] = 0.0
                 alpha = _despeckle(alpha, int(despeckle_area))
+                # 融合后按最新主体重新计算前景参考色，避免救回区域边缘去污染失真
+                new_f_ref = _nearest_solid_color(img_f, alpha >= 0.96)
+                if new_f_ref is not None:
+                    f_ref = new_f_ref
+
+        if keep_main_subject:
+            alpha, removed_blocks = _keep_main_subject(alpha)
+            if removed_blocks > 0:
+                notes.append(f"只保留主体人物: 已清主体外杂块 {removed_blocks} 处")
 
         img_f = _decontaminate(img_f, alpha, bg_bgr, f_ref, kind,
                                spill_radius if spill else 0)
@@ -544,7 +749,8 @@ def smart_remove(img_bytes, bg_mode="自动识别", tolerance=22, feather=1.0,
 
 def process_single_image(image_pil, bg_mode, tolerance, feather, shrink,
                          despeckle_area, spill, spill_radius, ai_mode, model_name,
-                         island_ratio, bright_eq, bright_target, bright_strength):
+                         island_ratio, bright_eq, bright_target, bright_strength,
+                         keep_main_subject):
     if image_pil is None:
         return None, "请先上传图片"
     try:
@@ -553,7 +759,7 @@ def process_single_image(image_pil, bg_mode, tolerance, feather, shrink,
         out_bytes, info = smart_remove(
             buf.getvalue(), bg_mode, tolerance, feather, shrink,
             despeckle_area, spill, spill_radius, ai_mode, model_name, island_ratio,
-            bright_eq, bright_target, bright_strength)
+            bright_eq, bright_target, bright_strength, keep_main_subject)
         return Image.open(io.BytesIO(out_bytes)), info
     except Exception as e:
         print(f"Error processing image: {e}")
@@ -563,7 +769,7 @@ def process_single_image(image_pil, bg_mode, tolerance, feather, shrink,
 def process_batch(input_dir, output_dir, bg_mode, tolerance, feather, shrink,
                   despeckle_area, spill, spill_radius, ai_mode, model_name,
                   island_ratio, bright_eq, bright_target, bright_strength,
-                  progress=gr.Progress()):
+                  keep_main_subject, progress=gr.Progress()):
     if not input_dir or not os.path.exists(input_dir):
         return f"❌ 错误：输入目录 '{input_dir}' 不存在。"
 
@@ -588,12 +794,12 @@ def process_batch(input_dir, output_dir, bg_mode, tolerance, feather, shrink,
             out_bytes, info = smart_remove(
                 data, bg_mode, tolerance, feather, shrink,
                 despeckle_area, spill, spill_radius, ai_mode, model_name, island_ratio,
-                bright_eq, bright_target, bright_strength)
+                bright_eq, bright_target, bright_strength, keep_main_subject)
             with open(output_path, 'wb') as f:
                 f.write(out_bytes)
             processed += 1
             # 亮度那行单独带出来: 批量的用途就是让整批看起来一致, 得能一眼核对
-            detail = [ln for ln in info.splitlines() if ln.startswith("亮度均衡")]
+            detail = [ln for ln in info.splitlines() if ln.startswith(("模式:", "亮度均衡"))]
             lines.append("  |  ".join([f"✔ {filename}", info.splitlines()[0]] + detail))
         except Exception as e:
             print(f"处理 {filename} 时出错: {e}")
@@ -609,37 +815,37 @@ def process_batch(input_dir, output_dir, bg_mode, tolerance, feather, shrink,
 # 5. UI
 # ---------------------------------------------------------------------------
 with gr.Blocks(title="智能抠图工具", theme=gr.themes.Soft()) as demo:
-    gr.Markdown("# 🎨 智能抠图工具 (自动识别背景)")
+    gr.Markdown("# 🎨 智能人物抠图工具 (不限背景 · 只留主体)")
     gr.Markdown(
-        "背景类型**自动识别**（绿幕 / 蓝幕 / 黑底 / 白底 / 任意纯色），无需手动勾选。\n\n"
-        "只删除**与画框边缘连通**的背景色 —— 城池里的绿树、人物的黑发不会被一起抠掉；"
-        "边缘按真实混合比解算，2px 宽的旗杆、弓弦都能保住。\n\n"
-        "AI 模型只在**色键搞不定时**（背景不是纯色，或主体有大片颜色贴着背景，"
-        "典型是黑底立绘的黑铠甲）才自动加载，其余情况约 0.2 秒出图。"
+        "默认 **通用人像模式**：无论原图是**复杂风景、战场、渐变、拉丝坏边、黑底、白底还是绿幕**，"
+        "统一走 AI 主体分割 + 前景去污染精修 + 只保留主体人物，打开即可直接一键批量处理文件夹。\n\n"
+        "如需抠城池/建筑纯色图，可将背景模式切回「自动识别 (纯色优先色键)」。"
     )
 
     with gr.Row():
-        bg_mode_r = gr.Radio(BG_MODES, value="自动识别", label="背景模式")
+        bg_mode_r = gr.Radio(BG_MODES, value=BG_MODES[0], label="抠图模式")
     with gr.Row():
-        ai_mode_r = gr.Radio(AI_MODES, value=AI_MODES[0], label="AI 辅助")
-        model_dd = gr.Dropdown(models, value="birefnet-general", label="AI 模型 (仅在用到 AI 时加载)")
+        keep_main_cb = gr.Checkbox(value=True, label="只保留主体人物（自动清除人物外的杂物、漂浮条纹、边角残块）")
+        model_dd = gr.Dropdown(models, value=DEFAULT_MODEL, label="AI 模型（birefnet-portrait 专精人像发丝）")
+        ai_mode_r = gr.Radio(AI_MODES, value=AI_MODES[0], label="色键模式下的 AI 辅助")
+    # 城池图常有不相连的塔楼/树, 切到色键模式时默认关掉"只留主体", 免得被删
+    bg_mode_r.change(lambda m: m == BG_MODES[0], bg_mode_r, keep_main_cb)
 
     with gr.Accordion("🔧 精细参数", open=False):
         with gr.Row():
-            tol_s = gr.Slider(5, 80, value=22, step=1, label="颜色容差 (背景与主体颜色接近时调小)")
+            tol_s = gr.Slider(5, 80, value=22, step=1, label="颜色容差 (仅色键模式生效)")
             feather_s = gr.Slider(0, 6, value=1.0, step=0.5, label="边缘羽化 (px)")
         with gr.Row():
             shrink_s = gr.Slider(0, 4, value=0.0, step=0.5,
                                  label="边缘收边 (px, 仍有残边时再往里啃; 会削掉细结构)")
             speck_s = gr.Slider(0, 500, value=48, step=8, label="杂点清理最小面积 (px)")
         with gr.Row():
-            spill_cb = gr.Checkbox(value=True, label="消除溢色 (仅绿/蓝幕，且只作用于边缘窄带)")
-            spill_r = gr.Slider(1, 8, value=2, step=1, label="溢色作用半径 (px)")
+            spill_cb = gr.Checkbox(value=True, label="消除绿/蓝幕溢色 (自动检测绿/蓝幕，仅作用于边缘窄带)")
+            spill_r = gr.Slider(1, 8, value=3, step=1, label="溢色作用半径 (px)")
         with gr.Row():
             island_s = gr.Slider(
                 0, 1, value=ISLAND_TOL_RATIO, step=0.05,
-                label="内部孤岛清除强度 (臂间缝隙等被主体包住的背景；调大更干净，"
-                      "但城池图的绿树可能被误删)")
+                label="内部孤岛清除强度 (仅色键模式生效)")
 
     with gr.Accordion("💡 亮度均衡 (让整批图亮度一致)", open=True):
         with gr.Row():
@@ -651,9 +857,21 @@ with gr.Blocks(title="智能抠图工具", theme=gr.themes.Soft()) as demo:
                                    label="强度 (1 = 完全对齐目标，0.5 = 只走一半、保留原图明暗风格)")
 
     params = [bg_mode_r, tol_s, feather_s, shrink_s, speck_s, spill_cb, spill_r,
-              ai_mode_r, model_dd, island_s, bright_cb, bright_t, bright_str]
+              ai_mode_r, model_dd, island_s, bright_cb, bright_t, bright_str,
+              keep_main_cb]
 
     with gr.Tabs():
+        with gr.TabItem("批量处理文件夹"):
+            with gr.Row():
+                in_dir = gr.Textbox(label="输入文件夹路径", value=r"C:\Users\GAKU\Downloads\koutu")
+                out_dir = gr.Textbox(label="输出文件夹路径", value=r"C:\Users\GAKU\Downloads\koutu")
+            batch_btn = gr.Button("⚡ 开始批量抠图", variant="primary")
+            batch_result = gr.Textbox(label="处理结果", interactive=False, lines=14)
+
+            batch_btn.click(fn=process_batch,
+                            inputs=[in_dir, out_dir] + params,
+                            outputs=batch_result)
+
         with gr.TabItem("单张处理 & 预览"):
             with gr.Row():
                 with gr.Column():
@@ -667,17 +885,6 @@ with gr.Blocks(title="智能抠图工具", theme=gr.themes.Soft()) as demo:
             submit_btn.click(fn=process_single_image,
                              inputs=[input_img] + params,
                              outputs=[output_img, diag_box])
-
-        with gr.TabItem("批量处理文件夹"):
-            with gr.Row():
-                in_dir = gr.Textbox(label="输入文件夹路径", value=r"C:\Users\GAKU\Downloads\koutu")
-                out_dir = gr.Textbox(label="输出文件夹路径", value=r"C:\Users\GAKU\Downloads\koutu")
-            batch_btn = gr.Button("⚡ 开始批量抠图", variant="primary")
-            batch_result = gr.Textbox(label="处理结果", interactive=False, lines=14)
-
-            batch_btn.click(fn=process_batch,
-                            inputs=[in_dir, out_dir] + params,
-                            outputs=batch_result)
 
 if __name__ == "__main__":
     # 固定端口 7861：gradio 默认抢 7860、被占才跳 7861，端口会漂，收藏的地址就失效。
