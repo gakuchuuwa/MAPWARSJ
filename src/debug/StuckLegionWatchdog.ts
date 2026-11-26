@@ -104,6 +104,11 @@ export function tickStuckLegionWatchdog(armies: readonly Army[], deltaSec: numbe
     for (const army of armies) {
         if (army.isDestroyed || army.getTroops() <= 0) continue;
         alive.add(army.id);
+        // 🔴 [2026-11-27 定稿 R3.4] 编年史在伍宿主：播报驻足／等玩家属正常，不进卡死诊断
+        if (army.chronicleKeep && army.playerHostPowerMult != null) {
+            samples.delete(army.id);
+            continue;
+        }
         const pos = army.getPosition();
         if (!Number.isFinite(pos.lat) || !Number.isFinite(pos.lng)) continue;
 

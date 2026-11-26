@@ -123,10 +123,11 @@ for (let idx = 0; idx < evList.length; idx++) {
     if (!b) continue;
     const t = { lat: b.targetLat as number, lng: b.targetLng as number };
     const prev = idx > 0 ? evList[idx - 1] : null;
-    // restart: true → 不续行；fromPrevField: true → 换将也从上战场出发（与 import / PlayerQuestSystem 同口径）
-    // UU20：同将年份差 ≥ 1 → 视同 restart
-    const yearGapRestart = !!(prev && prev.leadGeneralId === ev.leadGeneralId && Math.abs(ev.year - prev.year) >= 1);
-    const chained = !!(prev && prev.battle && !ev.restart && !yearGapRestart && (
+    // 🔴 [2026-11-27 定稿 R3.1] 同将或 fromPrevField → 续行；restart／年差断开已废除
+    if ((ev as { restart?: unknown }).restart) {
+        failList.push({ id: ev.id, title: ev.title, reason: '残留 restart 字段（已废除）' });
+    }
+    const chained = !!(prev && prev.battle && (
         prev.leadGeneralId === ev.leadGeneralId || !!ev.fromPrevField
     ));
     const fromCity = b.chronicleFrom ? cityMap.get(b.chronicleFrom) : null;

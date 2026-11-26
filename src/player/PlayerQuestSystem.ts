@@ -3235,10 +3235,12 @@ export class PlayerQuestSystem {
         const nextFb = this.nextClassicBattleForChaining(q.generalId);
         const chainCity = this.deps.cityManager.getCity(q.cityId);
         if (nextFb && chainCity) {
+            // 🔴 [2026-11-27 定稿 R3.1] 编年史主线禁用 pendingClassicChain；非编年史经典战仍可隔年排期
             const prevYear = fbState?.battleId ? getClassicBattleById(fbState.battleId)?.battleYear : undefined;
             const gapYears = prevYear != null ? nextFb.battleYear - prevYear : 0;
             const nowYear = this.deps.getYear?.();
-            if (gapYears >= 1 && nowYear != null) {
+            const nextIsChronicle = isChronicleBattleId(battleIdOf(nextFb));
+            if (gapYears >= 1 && nowYear != null && !nextIsChronicle) {
                 this.pendingClassicChain = { generalId: q.generalId, battleId: battleIdOf(nextFb), dueYear: nowYear + 1 };
                 gameLog('expedition', `[玩家] 连战排期：${q.generalName}下一场【${nextFb.battleName}】史实相差 ${gapYears} 年 → 游戏年 ${nowYear + 1} 开拔（这一年照常出征）`);
             } else {
@@ -3434,7 +3436,12 @@ export class PlayerQuestSystem {
      * 军团没了 / 人退场 / 场次没了 / 城池没了 → 这条排期作废，交给常规寻将。
      */
     private tickPendingClassicChain(): void {
+        // 🔴 [2026-11-27 定稿 R3.1] 编年史主线禁用 pendingClassicChain
         const pending = this.pendingClassicChain;
+        if (pending && isChronicleBattleId(pending.battleId)) {
+            this.pendingClassicChain = null;
+            return;
+        }
         if (!pending) return;
         if (this.deps.isScene13Active?.()) return;
         const nowYear = this.deps.getYear?.();
@@ -4136,15 +4143,8 @@ export class PlayerQuestSystem {
         }
         const city = last ? this.deps.cityManager.getCity(last.q.cityId) : null;
         this.chronicleLast = null;
-        // 🔴 [2026-11-26 UU20] 同将连战、两场年份差 ≥ 1 → 视同 restart，从 from 会合
-        const lastEvYear = last
-            ? (getChronicleEventByBattleId(last.q.firstBattle?.battleId)?.year
-                ?? (last.q.firstBattle as { year?: number } | undefined)?.year)
-            : undefined;
-        const yearGapRestart = lastEvYear != null && Math.abs(ev.year - lastEvYear) >= 1;
-        const treatRestart = !!(ev.restart || (last && last.q.generalId === ev.leadGeneralId && yearGapRestart));
-        // 🔴 [2026-11-26] restart: true＝史载中间回朝／另起兵，断开同将续行，改去 from 会合
-        if (last && last.q.generalId === ev.leadGeneralId && city && ev.battle && last.wasFollowing && !treatRestart) {
+        // 🔴 [2026-11-27 定稿 R3.1] 同将连战绝不断开：不论年差／回朝，一律 startClassicChain；restart／yearGapRestart 已废除
+        if (last && last.q.generalId === ev.leadGeneralId && city && ev.battle && last.wasFollowing) {
             if (host && !host.isDestroyed && host.getTroops() > 0) {
                 if (!this.deps.hero.isAttached()) {
                     this.recordJoinAndAttach(last.q.factionId, host, last.q.generalId, city);
@@ -4157,7 +4157,7 @@ export class PlayerQuestSystem {
             return;
         }
         // 🔴 [2026-11-26] fromPrevField: true＝换将也从上一个战场出发；旧军团原地渐隐，新军团在上一战场坐标起兵
-        if (last && ev.fromPrevField && ev.battle && last.wasFollowing && !treatRestart) {
+        if (last && ev.fromPrevField && ev.battle && last.wasFollowing) {
             const departTo = getClassicBattleById(last.q.firstBattle?.battleId)?.chronicleDepartTo;
             if (this.deps.hero.isAttached()) this.deps.hero.detach();
             if (host && !host.isDestroyed) this.departChronicleHost(host, departTo);

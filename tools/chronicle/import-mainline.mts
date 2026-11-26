@@ -1385,14 +1385,10 @@ for (const s of orderedScript) {
     const lat = Number(e['纬度lat']);
     const lng = Number(e['经度lng']);
     const wtag = weatherTags.get(s.eventId);
-    // UU20：同将连战、两场年份差 ≥ 1 → 视同 restart
-    const prevOut = out.length > 0 ? out[out.length - 1] : null;
-    const yearGapRestart = !!(
-        prevOut
-        && prevOut.leadGeneralId === s.leadGeneralId
-        && Math.abs(year - prevOut.year) >= 1
-    );
-    const effectiveRestart = !!(s.restart || yearGapRestart);
+    // 🔴 [2026-11-27 定稿 R3.1] restart / yearGapRestart 永久废除；残留即报错
+    if ((s as { restart?: unknown }).restart) {
+        errors.push(`${s.eventId} 导演表残留 restart（已废除，同将续行靠途经点，禁止断开）`);
+    }
     const ev: ChronicleMainlineEvent = {
         id: s.eventId,
         baton: s.baton,
@@ -1408,8 +1404,7 @@ for (const s of orderedScript) {
         ...(chapterById.get(s.eventId) ? { chapter: chapterById.get(s.eventId) } : {}),
         ...(wtag?.weather ? { weatherKind: wtag.weather } : {}),
         ...(wtag?.isNight ? { isNightBattle: true } : {}),
-        ...(effectiveRestart ? { restart: true as const } : {}),
-        ...(s.fromPrevField && !effectiveRestart ? { fromPrevField: true as const } : {}),
+        ...(s.fromPrevField ? { fromPrevField: true as const } : {}),
     };
     if (s.kind !== 'battle') errors.push(`${s.eventId} 主线每场都要开战（不收只播报的场）`);
     if (s.kind === 'battle') {
@@ -1431,14 +1426,8 @@ for (const s of orderedScript) {
         // 路的规则 §三：事件写死的「出发据点」优先；段表不得改 from（不一致只报警，供 GG 改表）
         let from = defendsCity ? city!.cityId : (s.from ?? generals.get(s.leadGeneralId));
         const lg = ROUTE_LEGS[s.eventId];
-        // restart: true／同将年差≥1 → 不视为续行；fromPrevField: true → 换将也从上战场出发（段表 from 警告同连战）
-        const prevForChain = out.length > 0 ? out[out.length - 1] : null;
-        const yearGapRestartBattle = !!(
-            prevForChain
-            && prevForChain.leadGeneralId === s.leadGeneralId
-            && Math.abs(year - prevForChain.year) >= 1
-        );
-        const chained = !s.restart && !yearGapRestartBattle && out.length > 0 && (
+        // 🔴 [2026-11-27 定稿 R3.1] 同将或 fromPrevField → 续行（不读年差／restart）
+        const chained = out.length > 0 && (
             out[out.length - 1].leadGeneralId === s.leadGeneralId || !!s.fromPrevField
         );
         const viaPrefix: { name: string; lat: number; lng: number }[] = [];
@@ -1714,16 +1703,18 @@ console.log(`已生成只读审读快照 ${SNAPSHOT_OUT}：${snapshot.events.len
     // 按字长降序，避免短名误伤
     const eraNames = [...eraNameIndex.keys()].sort((a, b) => b.length - a.length);
     for (const ev of out) {
+        // 定稿 R6.1：单屏允许 1 处关键途经地；≥2 处才软提示
         if (ev.strategic.length === 1) {
             const seg = ev.strategic[0] ?? '';
             viaRe.lastIndex = 0;
+            const found: string[] = [];
             let m: RegExpExecArray | null;
             while ((m = viaRe.exec(seg))) {
                 const hit = m[0];
-                // 过滤常见非地名「经」搭配
                 if (/^经(济|常|过|历|年|受|得|手|略|营|典|纶|费|度|验|管|由|纬|纶)/.test(hit)) continue;
-                softVia.push(`${ev.id} 1屏「${hit}」`);
+                found.push(hit);
             }
+            if (found.length >= 2) softVia.push(`${ev.id} 1屏途经表述 ${found.length} 处：${found.join('、')}`);
         }
         const year = ev.year;
         const blob = [...ev.strategic, ...ev.tactical].join('\n');

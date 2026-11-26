@@ -1186,6 +1186,10 @@ export const Idle = new Action('Idle', () => BTStatus.SUCCESS);
  */
 export const IsWeakLegion = new Condition('IsWeakLegion', (ctx) => {
     const army = ctx.army;
+    // 🔴 [2026-11-27 定稿 R3.4] 编年史在伍宿主：残兵逻辑硬豁免，绝不可误解散
+    if (army.chronicleKeep && army.playerHostPowerMult != null) {
+        return false;
+    }
     if (
         army.isScriptArmy ||
         army.scriptMarchExempt ||

@@ -154,12 +154,8 @@ export interface ChronicleMainlineEvent {
     /** 史实明确夜战 / 夜袭 / 夜渡突袭（125 场） */
     isNightBattle?: boolean;
     /**
-     * 🔴 [2026-11-26] 断开同将续行：true＝不接上一战场，从 chronicleFrom／编排 from 起兵
-     * （导演表 `restart: true` 导入）
-     */
-    restart?: true;
-    /**
      * 🔴 [2026-11-26] 换将也从上一个战场出发（导演表 `fromPrevField: true` 导入）
+     * 同将连战绝不断开；`restart` 字段已永久废除。
      */
     fromPrevField?: true;
 }

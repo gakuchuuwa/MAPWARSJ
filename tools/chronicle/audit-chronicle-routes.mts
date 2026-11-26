@@ -3,11 +3,11 @@
  * 跑法：npx tsx --import ./tools/sim-preload.mjs tools/chronicle/audit-chronicle-routes.mts
  *
  * 判据文件：
- * - 同将续行／restart：PlayerQuestSystem.ts:4077–4088；import-mainline.mts:346–349
- * - from／ROUTE_LEGS 覆盖：import-mainline.mts:343–402
+ * - 同将续行（定稿 R3.1，无 restart）：PlayerQuestSystem / import-mainline
+ * - from／ROUTE_LEGS 覆盖：import-mainline
  * - 归属表：ChronicleCityOwnership.ts + ChronicleDirector.chronicleOwnershipAt
  * - 建城年：cityFoundedYears.ts；武将登场：GeneralLifeYears.getGeneralDebutYear
- * - 行军秒数：UU交付_逐场行军实测_2026-11-26.json（每屏 28 秒）
+ * - 挂屏：锚点数＝战略屏数（废除每屏 28 秒）
  */
 (import.meta as { env?: unknown }).env ??= { DEV: false };
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -23,7 +23,6 @@ import { CHRONICLE_CITY_OWNERSHIP } from '../../src/data/chronicle/ChronicleCity
 const MEASURE = '剧本模式/99_GG任务与交付/UU交付_逐场行军实测_2026-11-26.json';
 const OUT_MD = '剧本模式/99_GG任务与交付/UU交付_审计复核与第二批落库_2026-11-26.md';
 const OUT_JSON = '剧本模式/99_GG任务与交付/UU交付_全书出发点与续行审计_2026-11-26.json';
-const SCREEN_SEC = 28;
 const YEAR_GAP = 1;
 const KM_GAP = 1500;
 
@@ -172,12 +171,11 @@ for (let i = 0; i < ml.length; i++) {
   const targetCityId = ev.battle?.targetCityId ?? ev.battle?.chronicleCity?.cityId;
   const targetCity = targetCityId ? cityMap.get(targetCityId) : null;
 
-  // UU20：同将年份差 ≥ 1 → 视同 restart（导入／运行时已断开）
-  const yearGapRestart = !!(prev && prev.leadGeneralId === ev.leadGeneralId && Math.abs(ev.year - prev.year) >= 1);
-  const treatRestart = !!(ev.restart || yearGapRestart);
-
-  // 1) 同将续行 gap（年差 ≥1 已自动断开，不再进 cont）
-  if (prev && prev.leadGeneralId === ev.leadGeneralId && !treatRestart) {
+  // 🔴 [2026-11-27 定稿 R3.1] 同将续行永不因年差断开；长跨度只作途经点缺口提示
+  if ((ev as { restart?: unknown }).restart) {
+    throw new Error(`${ev.id} 残留 restart（已废除）`);
+  }
+  if (prev && prev.leadGeneralId === ev.leadGeneralId) {
     const yearGap = ev.year - prev.year;
     const km = haversineKm(prev.place, place);
     if (yearGap > YEAR_GAP || km > KM_GAP) {
@@ -190,10 +188,9 @@ for (let i = 0; i < ml.length; i++) {
     }
   }
 
-  // 同将续行（无 restart／无年差断开）或 fromPrevField：运行时不用 from → 不计出发点误报
+  // 同将续行或 fromPrevField：运行时不用 from → 不计出发点误报
   const chainedSame = !!(
     prev
-    && !treatRestart
     && (prev.leadGeneralId === ev.leadGeneralId || !!ev.fromPrevField)
   );
   // 跟守方守城：就地 0 km 合法
@@ -268,28 +265,18 @@ for (let i = 0; i < ml.length; i++) {
     }
   }
 
-  // 6) 屏数
+  // 6) 屏数（定稿 R6.1：废除 28 秒；只记战略屏数与已写锚点名）
   const m = measureById.get(ev.id);
   const totalSec = m?.totalSec ?? 0;
-  const maxScreens = Math.max(1, Math.floor(totalSec / SCREEN_SEC) || (totalSec > 0 ? 1 : 1));
-  // 按段累计够 28s 的挂点
-  const anchors: string[] = [];
-  if (m) {
-    let acc = 0;
-    for (const seg of m.segments) {
-      acc += seg.sec;
-      if (acc >= SCREEN_SEC && anchors.length < maxScreens) {
-        anchors.push(seg.toLabel);
-        acc = 0;
-      }
-    }
-  }
-  if (anchors.length === 0) anchors.push('（开拔／就地）');
+  const written = ev.strategic?.length ?? 0;
+  const writtenAnchors = (ev.strategicAnchors ?? []).map((a: { kind?: string; name?: string }) =>
+    a.kind === 'depart' ? '开拔' : (a.name ?? a.kind ?? '?'),
+  );
   screens.push({
     id: ev.id, title: ev.title, totalSec: Math.round(totalSec * 10) / 10,
-    maxScreens: Math.min(maxScreens, Math.max(1, anchors.length)),
-    written: ev.strategic?.length ?? 0,
-    anchors,
+    maxScreens: Math.max(1, written),
+    written,
+    anchors: writtenAnchors.length ? writtenAnchors : ['（无锚／单屏）'],
   });
 }
 
@@ -300,13 +287,13 @@ const report = {
   generatedAt: new Date().toISOString(),
   mainlineCount: ml.length,
   rules: {
-    continue: 'PlayerQuestSystem.ts:4077–4088；import-mainline.mts:346–349（同将且 !restart → 续行）',
-    fromSkipChain: '同将续行无 restart → 运行时不用 from，不计未显示误报（CC 2026-11-26）',
+    continue: '定稿 R3.1：同将／fromPrevField → 续行（restart／年差断开已废除）',
+    fromSkipChain: '同将续行 → 运行时不用 from，不计未显示误报',
     sameSkipDefend: '守城就地／SAME_POINT_OK（泰吉拉等就地出动）→ 0 km 合法，剔出',
-    fromOwnerCheck: '已删（2026-11-26 主人：归属跟出发点无关；规矩总表第 10 条）',
-    fromOverride: 'import-mainline.mts:343–402',
+    fromOwnerCheck: '已删（2026-11-26 主人：归属跟出发点无关）',
+    fromOverride: 'import-mainline',
     displayYear: 'min(CITY_FOUNDED_YEAR, 最早挂将 getGeneralDebutYear)；出发据点只查当年显示不显示',
-    screen: 'UU交付_逐场行军实测 totalSec；每屏 28 秒',
+    screen: '定稿 R6.1：锚点数＝战略屏数（废除每屏 28 秒）',
   },
   counts: {
     continueGap: cont.length,

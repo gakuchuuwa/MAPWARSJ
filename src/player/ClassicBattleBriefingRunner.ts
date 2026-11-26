@@ -156,12 +156,8 @@ export class ClassicBattleBriefingRunner {
                     this.anchorRouteKm[idx] = this.routeCumKm[bestI];
                     searchFrom = bestI;
                 }
-            } else if (a.kind === 'field') {
-                this.anchorRouteKm[idx] = totalKm;
-            } else if (a.kind === 'even') {
-                const frac = idx / Math.max(1, this.anchoredItems.length - 1);
-                this.anchorRouteKm[idx] = totalKm * frac;
             }
+            // 🔴 [2026-11-27 定稿 R6.1] 禁挂战场／禁等距；field／even 分支已删除，非法 kind 不投影
         }
         this.maxRouteKm = 0;
         this.lastRouteVertex = 0;

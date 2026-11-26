@@ -93,7 +93,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "draw",
         "battle": {
@@ -336,7 +335,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -557,7 +555,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -1093,7 +1090,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -1227,7 +1223,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
@@ -1925,7 +1920,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
@@ -2026,7 +2020,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -2381,7 +2374,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -2854,7 +2846,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -3053,7 +3044,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -3572,7 +3562,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -3689,7 +3678,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -3825,7 +3813,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -3886,7 +3873,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -3952,7 +3938,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -4024,7 +4009,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -4181,7 +4165,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -4378,7 +4361,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -4529,7 +4511,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -4674,7 +4655,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -4814,7 +4794,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SNOW",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -4899,7 +4878,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
+        "fromPrevField": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -5272,7 +5251,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_STORM",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -5383,7 +5361,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -5554,7 +5531,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -5637,7 +5613,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -5789,7 +5764,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -6043,7 +6017,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -6267,7 +6240,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -6994,7 +6966,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -7237,7 +7208,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -7652,7 +7622,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -7822,7 +7791,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -8324,7 +8292,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "MONSOON_SQUALL",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -8592,7 +8559,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -8760,7 +8726,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -9109,7 +9074,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_FOG",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "draw",
         "battle": {
@@ -9279,7 +9243,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -10046,7 +10009,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "draw",
         "battle": {
@@ -10230,7 +10192,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -10532,7 +10493,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -11278,7 +11238,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -11467,7 +11426,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -11522,7 +11480,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -11761,7 +11718,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "draw",
         "battle": {
@@ -12777,7 +12733,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -12839,7 +12794,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "draw",
         "battle": {
@@ -13122,7 +13076,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -13842,7 +13795,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
@@ -14103,7 +14055,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "守城",
         "winner": "defender",
         "battle": {
@@ -14305,7 +14256,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -14409,7 +14359,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -15391,7 +15340,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -16182,7 +16130,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -16264,7 +16211,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -16457,7 +16403,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -17011,7 +16956,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -17160,7 +17104,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -18455,7 +18398,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -19467,7 +19409,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -19550,7 +19491,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -19620,7 +19560,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -20397,7 +20336,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -20485,7 +20423,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -20559,7 +20496,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -20866,7 +20802,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "守城",
         "winner": "defender",
         "battle": {
@@ -21240,7 +21175,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -21389,7 +21323,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SNOW",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -21458,7 +21391,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -21553,7 +21485,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -21663,7 +21594,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -21814,7 +21744,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -22312,7 +22241,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
@@ -22836,7 +22764,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -22916,7 +22843,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "draw",
         "battle": {
@@ -22993,7 +22919,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -23212,7 +23137,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -23627,7 +23551,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -23869,7 +23792,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -23945,7 +23867,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -24055,7 +23976,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -24616,7 +24536,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -25394,7 +25313,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -26312,7 +26230,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "HEATWAVE",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -26646,7 +26563,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -26964,7 +26880,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -27198,7 +27113,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -27332,7 +27246,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -27450,7 +27363,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "HEATWAVE",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -27617,7 +27529,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -27748,7 +27659,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -28987,7 +28897,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -29063,7 +28972,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -29227,7 +29135,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -29325,7 +29232,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -29875,7 +29781,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -30332,7 +30237,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -30507,7 +30411,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -30596,7 +30499,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "守城",
         "winner": "defender",
         "battle": {
@@ -30661,7 +30563,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -30832,7 +30733,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -31930,7 +31830,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -32266,7 +32165,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -32370,7 +32268,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -32631,7 +32528,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -32734,7 +32630,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -32842,7 +32737,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -32919,7 +32813,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -33080,7 +32973,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -33703,7 +33595,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -33843,7 +33734,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -34867,7 +34757,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -35183,7 +35072,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -35480,7 +35368,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -36029,7 +35916,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -36452,7 +36338,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -37074,7 +36959,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -37341,7 +37225,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "守城",
         "winner": "defender",
         "battle": {
@@ -38579,7 +38462,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -38934,7 +38816,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -39400,7 +39281,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -39970,7 +39850,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -40679,7 +40558,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -41337,7 +41215,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -41577,7 +41454,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -42222,7 +42098,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -42625,7 +42500,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -43190,7 +43064,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -43617,7 +43490,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -43909,7 +43781,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -44833,7 +44704,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -44957,7 +44827,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "BLIZZARD",
         "isNightBattle": true,
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -45461,7 +45330,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -46623,7 +46491,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -48244,7 +48111,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -48973,7 +48839,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "MONSOON_SQUALL",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -49166,7 +49031,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -49265,7 +49129,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -49825,7 +49688,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
@@ -50384,7 +50246,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -50477,7 +50338,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -50552,7 +50412,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "FREEZE",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -50660,7 +50519,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -50883,7 +50741,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -51630,7 +51487,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -51722,7 +51578,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -52090,7 +51945,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -52887,7 +52741,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -53828,7 +53681,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -54143,7 +53995,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_STORM",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -54277,7 +54128,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -54347,7 +54197,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "SNOW",
         "isNightBattle": true,
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -54408,7 +54257,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -54488,7 +54336,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -54647,7 +54494,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SANDSTORM",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -55395,7 +55241,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -55774,7 +55619,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -55854,7 +55698,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -56307,7 +56150,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -57094,7 +56936,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -57190,7 +57031,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
@@ -57344,7 +57184,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -58027,7 +57866,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -58478,7 +58316,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "HEATWAVE",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -58554,7 +58391,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "GALE",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -58618,7 +58454,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -58716,7 +58551,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -58981,7 +58815,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "MONSOON_SQUALL",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -59061,7 +58894,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -59167,7 +58999,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -59729,7 +59560,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -60005,7 +59835,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -60633,7 +60462,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -60698,7 +60526,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -61056,7 +60883,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "守城",
         "winner": "defender",
         "battle": {
@@ -61303,7 +61129,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -62608,7 +62433,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
@@ -63120,7 +62944,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -63831,7 +63654,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
@@ -63923,7 +63745,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -64404,7 +64225,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -64485,7 +64305,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -64705,7 +64524,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -65011,7 +64829,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
@@ -65130,7 +64947,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -65259,7 +65075,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -65419,7 +65234,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -66187,7 +66001,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SNOW",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -66525,7 +66338,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -66613,7 +66425,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -66874,7 +66685,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -67300,7 +67110,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -67426,7 +67235,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "BLIZZARD",
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "defender",
         "battle": {
@@ -67672,7 +67480,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "海战",
         "winner": "defender",
         "battle": {
@@ -67758,7 +67565,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -68334,7 +68140,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -68999,7 +68804,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -69258,7 +69062,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -69562,7 +69365,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "restart": true,
         "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
@@ -69758,7 +69560,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -69957,7 +69758,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "defender",
         "battle": {
@@ -70272,7 +70072,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -71528,7 +71327,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_FOG",
-        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -72336,7 +72134,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "restart": true,
         "battleCategory": "野战",
         "winner": "draw",
         "battle": {
@@ -72701,7 +72498,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "weatherKind": "MONSOON_SQUALL",
         "isNightBattle": true,
-        "restart": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
