@@ -1507,6 +1507,15 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         scriptYear: -260,
         note: '编年史 evt_0308 战国秦赵长平丹水河谷决战（前260，白起破赵括）。距最近据点长子 35.3km。',
     },
+    // ── 2026-11-26 UU 九幕 v3：补入场战场（不画路，待主人手画）；莫希挂 bf_cam4_6、第三次帕尼帕特挂 bf_incam1_4（同地旧点已有路，CC 删重复新点）──
+    {
+        id: 'bf_xijihe',
+        name: '锡季河之战',
+        lat: 57.952,
+        lng: 37.734,
+        scriptYear: 1238,
+        note: '编年史 evt_1895 锡季河之战（1238 春，拔都西征军破尤里二世）。坐标取全库；最近据点特维尔 164km。不画路。',
+    },
 
 ];
 

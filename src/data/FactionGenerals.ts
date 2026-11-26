@@ -1974,6 +1974,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     jinzhang: [
 
         { generalId: 'gen_batu', cityId: 'city_salai', generalName: '拔都', portrait: '/assets/CENTRAL_ASIA/gen_batu.png', eliteName: '金帐怯薛铁骑', eliteTier: 2 },   // 🔴 [2026-11-23 主人令] 按核定表「拔都、马麦、那海统一改挂金帐怯薛铁骑」落回；原「钦察怯薛铁骑」与另两将不同号
+        // 🔴 [2026-11-26 UU 九幕 v3] 拜答儿＝察合台系西征北路军统帅（1241 莱格尼察破亨里克二世）；挂萨莱便于与拔都西征线同势；立绘留空
+        { generalId: 'jinzhang_baidaer', factionId: 'jinzhang', cityId: 'city_salai', generalName: '拜答儿', portrait: '/assets/CENTRAL_ASIA/jinzhang_baidaer.png', eliteName: '金帐征战锐卒', eliteTier: 4 },
 
         // 🔴 [2026-10-20 经典战规则] 库特卢格＝金帐王公（1362 蓝水河三王之一，被阿尔吉尔达斯击败）→ 萨莱（CENTRAL_ASIA）；城堡×中部亚洲＝城堡时代察合台军团；立绘留空
 
@@ -2732,6 +2734,10 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'menggu_d_gen_620', factionId: 'menggu_d', cityId: 'city_xinghe', generalName: '石抹明安', portrait: '/assets/MONGOL/menggu_d_gen_620.png', eliteName: '蒙古中军精骑', eliteTier: 3 },
         { generalId: 'menggu_d_gen_623', factionId: 'menggu_d', cityId: 'city_zhedi', generalName: '赤老温', portrait: '/assets/MONGOL/menggu_d_gen_623.png', eliteName: '蒙古征战锐卒', eliteTier: 4 },
         { generalId: 'menggu_d_gen_625', factionId: 'menggu_d', cityId: 'city_zhaoge', generalName: '塔察儿', portrait: '/assets/MONGOL/menggu_d_gen_625.png', eliteName: '蒙古中军精骑', eliteTier: 3 },
+        // ── 2026-11-26 UU 九幕 v3 补将（立绘留空，走 67 文化池）──
+        { generalId: 'menggu_d_salita', factionId: 'menggu_d', cityId: 'city_guizhou', generalName: '撒礼塔', portrait: '/assets/MONGOL/menggu_d_salita.png', eliteName: '蒙古征战锐卒', eliteTier: 4 },   // 1231 征高丽都元帅，围龟州
+        { generalId: 'menggu_d_baiju', factionId: 'menggu_d', cityId: 'city_dabulishi', generalName: '拜住', portrait: '/assets/MONGOL/menggu_d_baiju.png', eliteName: '蒙古中军精骑', eliteTier: 3 },   // 1243 克塞山；驻波斯，挂大不里士
+        { generalId: 'menggu_d_wulianghetai', factionId: 'menggu_d', cityId: 'city_tuodongcheng', generalName: '兀良合台', portrait: '/assets/MONGOL/menggu_d_wulianghetai.png', eliteName: '兀良哈骑', eliteTier: 1 },   // 1258 洮江平厉原；自云南出师
     ],
 
     bohai: [
@@ -3541,6 +3547,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'yuan_d_gen_657', factionId: 'yuan_d', cityId: 'city_beijing', generalName: '妥懽贴睦尔', portrait: '/assets/XIANBEI/yuan_d_gen_657.png', eliteName: '大元征战锐卒', eliteTier: 4 },
         { generalId: 'yuan_d_gen_660', factionId: 'yuan_d', cityId: 'city_tuodongcheng', generalName: '达里麻', portrait: '/assets/XIANBEI/yuan_d_gen_660.png', eliteName: '大元征战锐卒', eliteTier: 4 },
         { generalId: 'yuan_d_gen_738', factionId: 'yuan_d', cityId: 'city_qingjingsi', generalName: '史弼', portrait: '/assets/XIANBEI/yuan_d_gen_738.png', eliteName: '征爪哇水师', eliteTier: 4 },
+        // 🔴 [2026-11-26 UU 九幕 v3] 忽都＝大理路蒙古万户（1277 牙嵩延破象）；挂老官屯（距牙嵩延 47km）
+        { generalId: 'yuan_d_hudu', factionId: 'yuan_d', cityId: 'city_kaungton', generalName: '忽都', portrait: '/assets/XIANBEI/yuan_d_hudu.png', eliteName: '大元征战锐卒', eliteTier: 4 },
     ],
 
     shaodang: [

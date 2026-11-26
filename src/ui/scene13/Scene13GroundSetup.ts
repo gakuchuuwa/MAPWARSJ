@@ -15,9 +15,9 @@ import { bareSandRejectsTree, deTerrainIsForest, deTerrainRollTreeAsset, isBareS
 import { deriveDeGroundTiles, mergeDeBakedGroundSlots } from './Scene13DeGround';
 import { animalNativeAt, animalDeOf, syncTradeCartAnimals } from './Scene13Animals';
 import { animalHerdSize } from '../../world/environment/animalCatalog';
-import { tacticalTreeKeepRatio } from '../../world/environment/forestModel';
+import { forestCoverAt, tacticalTreeKeepRatio } from '../../world/environment/forestModel';
 import { localSeasonAtLat } from '../../world/environment/seasonalGround';
-import { plantRegionalizeTree } from '../../world/environment/plantCatalog';
+import { plantRegionalizeTree, plantTreeAt } from '../../world/environment/plantCatalog';
 import { LandSeaSystem } from '../../world/land-sea/LandSeaSystem';
 import { canSpawnDeepSeaWhaleOrNessie } from '../../map/MarineLifeLayer';
 import { applyDeCityToGround, decloneBattlefieldRocks, getClimateMountainPool, spawnMountainFoothillTrees } from './Scene13CityLayout';
@@ -220,11 +220,10 @@ export function requestGroundLayerGL(this: Scene13WarLayer): void {
         const preLat = preCityRec?.lat ?? this.centerLat ?? 30;
         const preLng = preCityRec?.lng ?? this.centerLng ?? 110;
         const preYear = (window as any).game?.timeSystem?.getYear?.();
-        const preTreeKeep = tacticalTreeKeepRatio(
-            preLat, preLng,
-            typeof preYear === 'number' && Number.isFinite(preYear) ? preYear : 0,
-            LandSeaSystem.getSampler().getElevationSync(preLat, preLng),
-        );
+        const preElev = LandSeaSystem.getSampler().getElevationSync(preLat, preLng);
+        const preYearNum = typeof preYear === 'number' && Number.isFinite(preYear) ? preYear : 0;
+        const preTreeKeep = tacticalTreeKeepRatio(preLat, preLng, preYearNum, preElev);
+        const preForestCover = forestCoverAt(preLat, preLng, preYearNum, preElev);
         const mapData = rawMapData?.header?.preserveElev
             ? mapDataClamped
             : enrichDeBattlefieldMidfield(
@@ -234,6 +233,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer): void {
                 groundBaseTerrain,
                 this.environmentPlan?.deMapTheme,
                 preTreeKeep,
+                preForestCover,
             );
         // 🔴 [2026-10-21 主人令「请全部和DE保持一致」]
         //    地面 6 张贴图改由 **DE 烘焙地形直方图** 决定（见 Scene13DeGround.ts）：
@@ -388,11 +388,10 @@ export function requestGroundLayerGL(this: Scene13WarLayer): void {
                 // 🔴 2026-10-31 主人定森林口径 C：DE 模板的树按战场所在地「本该长的林 × 史实开垦」疏伐，
                 //    与战略植被层同查 forestModel（城边农耕区约留四成，深山老林全留；天然无林处不动）。
                 const gameYear = (window as any).game?.timeSystem?.getYear?.();
-                const treeKeep = tacticalTreeKeepRatio(
-                    mapLat, mapLng,
-                    typeof gameYear === 'number' && Number.isFinite(gameYear) ? gameYear : 0,
-                    LandSeaSystem.getSampler().getElevationSync(mapLat, mapLng),
-                );
+                const gameYearNum = typeof gameYear === 'number' && Number.isFinite(gameYear) ? gameYear : 0;
+                const mapElev = LandSeaSystem.getSampler().getElevationSync(mapLat, mapLng);
+                const treeKeep = tacticalTreeKeepRatio(mapLat, mapLng, gameYearNum, mapElev);
+                const mapForestCover = forestCoverAt(mapLat, mapLng, gameYearNum, mapElev);
                 const decorSet = groundDecorFor(baseTerrain);
                 // 冬雪判定已在上面（外层）算好：winterSnowArea＝当地冬季真积雪（1/2/3），4／0 一律按无雪
                 const isSnowBase = winterSnowArea && (baseTerrain === 'sno' || baseTerrain === 'sn2' || baseTerrain === 'snf'
@@ -401,8 +400,10 @@ export function requestGroundLayerGL(this: Scene13WarLayer): void {
                     lat: mapLat,
                     lng: mapLng,
                     season: this.sceneSeason,
+                    calSeason,
                     winterSnow: isSnowBase,
                     isSiege: this.battleType === 'siege',
+                    forestCover: mapForestCover,
                 };
                 const isBarrenBase = baseTerrain === 'pal1' || baseTerrain === 'qs' || baseTerrain === 'ds5' || baseTerrain === 'gravel_default' || baseTerrain === 'rck';
                 const isSparseTreelessBiome = baseTerrain === 'pal' || baseTerrain === 'des' || baseTerrain === 'ds5'
@@ -2411,13 +2412,53 @@ function populateBattlefieldMicroDecor(
     VH: number,
     baseTerrain: string,
     decorSet: { scatter: readonly string[]; flat: readonly string[]; solid: readonly string[] },
-    decorCtx: { lat: number; lng: number; season: 0 | 1 | 2; winterSnow: boolean; isSiege: boolean },
+    decorCtx: { lat: number; lng: number; season: 0 | 1 | 2; calSeason?: TreeSeason; winterSnow: boolean; isSiege: boolean; forestCover?: number | null },
     onFoundation: (x: number, y: number) => boolean,
 ): void {
-    const validFlat = decorSet.flat.filter((a) => decorFits(a, decorCtx));
+    const isField = !this.deCity;
+    const isArid = /^(des|pal|qs|ds5|pal1)/i.test(baseTerrain);
+    const isSteppe = /^(gr5|gr7|gr3|ds4|ds2)/i.test(baseTerrain);
+    const isLushJungle = /^(fo2|gr6|qs2|sh4|for|underbrush_leaves)/i.test(baseTerrain);
+    const calS: TreeSeason = decorCtx.calSeason ?? (decorCtx.season === 2 ? 3 : decorCtx.season === 1 ? 2 : 1);
+
+    // 按气候与四季微调野战地被池：春增花草、夏增灌木蕨类、秋去春花转枯草枯枝、冬雪区只留耐寒枯草枯枝
+    let rawFlat = [...decorSet.flat];
+    let rawScatter = [...decorSet.scatter];
+    if (isField) {
+        if (calS === 0 && !isArid && !decorCtx.winterSnow) {
+            if (!rawFlat.includes('FLOWER')) rawFlat.push('FLOWER');
+            if (!rawFlat.includes('SHRUB_GREEN')) rawFlat.push('SHRUB_GREEN');
+        } else if (calS === 1 && !isArid && !decorCtx.winterSnow) {
+            if (!rawFlat.includes('BUSH_GREEN')) rawFlat.push('BUSH_GREEN');
+            if (isLushJungle && !rawFlat.includes('FERNPATCH')) rawFlat.push('FERNPATCH');
+        } else if (calS === 2) {
+            rawFlat = rawFlat.filter((a) => !/^FLOWER/.test(a));
+            if (!rawFlat.includes('PLANT_DEAD')) rawFlat.push('PLANT_DEAD');
+            if (!rawScatter.includes('GRASS_DRY')) rawScatter = ['GRASS_DRY'];
+        } else if (calS === 3) {
+            rawFlat = rawFlat.filter((a) => !/^FLOWER/.test(a));
+            if (decorCtx.winterSnow) {
+                rawFlat = ['PLANT_DEAD'];
+                rawScatter = ['GRASS_DRY'];
+            } else {
+                rawScatter = isLushJungle ? rawScatter : ['GRASS_DRY'];
+            }
+        }
+    }
+
+    const validFlat = Array.from(new Set(rawFlat)).filter((a) => decorFits(a, decorCtx));
     const validSolid = decorSet.solid.filter((a) => decorFits(a, decorCtx));
-    const validScatter = decorSet.scatter.filter((a) => decorFits(a, decorCtx));
+    const validScatter = Array.from(new Set(rawScatter)).filter((a) => decorFits(a, decorCtx));
     if (validFlat.length === 0 && validSolid.length === 0 && validScatter.length === 0) return;
+
+    // 野战植被丰度系数 = 气候湿润度 × 当地季节（荒漠与严冬真积雪区保持克制，春夏湿润林区自然丰满）
+    const climateVegMult = !isField
+        ? 1.0
+        : (isArid ? 0.65 : isLushJungle ? 1.50 : isSteppe ? 1.15 : 1.35);
+    const seasonVegMult = !isField
+        ? 1.0
+        : (calS === 0 ? 1.25 : calS === 1 ? 1.35 : calS === 2 ? 1.10 : (decorCtx.winterSnow ? 0.55 : 0.95));
+    const fieldVegMult = Math.max(0.45, Math.min(1.85, climateVegMult * seasonVegMult));
 
     const seedStr = `${this.defenderCityId || 'field'}_${Math.round(decorCtx.lat * 100)}_${Math.round(decorCtx.lng * 100)}_micro`;
     let mSeed = 2166136261 >>> 0;
@@ -2430,7 +2471,6 @@ function populateBattlefieldMicroDecor(
         return ((mSeed ^ (mSeed >>> 16)) >>> 0) / 4294967296;
     };
 
-    const isField = !this.deCity;
     const cx = this.deCity ? this.deCityCenter.x : VW * 0.5;
     const cy = this.deCity ? this.deCityCenter.y : VH * 0.5;
     const cityRx = this.deCity ? this.deCity.width / 2 + 160 : 0;
@@ -2553,7 +2593,6 @@ function populateBattlefieldMicroDecor(
     const targetRocks = isField ? 36 : 26;
     const minRockGap = isField ? 350 : 380;
     const rockPool = validSolid.length > 0 ? validSolid : ['ROCK1', 'ROCK2'];
-    const isArid = /^(des|pal|qs|ds5|pal1)/i.test(baseTerrain);
 
     let microRocksAdded = 0;
     for (const rs of rockCands) {
@@ -2573,18 +2612,18 @@ function populateBattlefieldMicroDecor(
         }
     }
 
-    // 2. 全战场成簇花草灌木微景（③ 首屏与各方向行军视野均补齐低矮花草碎石微装饰，group_placement_radius 2~3）
+    // 2. 全战场成簇花草灌木微景（③ 首屏与各方向行军视野均补齐低矮花草灌木，野战按气候×季节加密）
     if (validFlat.length > 0) {
         const placedFlats: Array<{ x: number; y: number }> = [];
-        const targetFlats = isField ? 56 : 40;
-        const minFlatGap = isField ? 230 : 250;
+        const targetFlats = isField ? Math.round(56 * fieldVegMult) : 40;
+        const minFlatGap = isField ? Math.max(155, Math.round(230 / Math.sqrt(fieldVegMult))) : 250;
         for (const fs of flatCands) {
             if (placedFlats.length >= targetFlats) break;
             if (placedFlats.some((p) => Math.hypot(p.x - fs.x, (p.y - fs.y) * 1.5) < minFlatGap)) continue;
             const leadFlat = validFlat[Math.floor(mRnd() * validFlat.length)];
             if (pushMicro(leadFlat, fs.x, fs.y, 0.84 + mRnd() * 0.14, -1)) {
                 placedFlats.push({ x: fs.x, y: fs.y });
-                const subCount = 1 + Math.floor(mRnd() * 2);
+                const subCount = (isField && fieldVegMult >= 1.35 ? 2 : 1) + Math.floor(mRnd() * 2);
                 for (let s = 0; s < subCount; s++) {
                     const subAsset = validFlat[Math.floor(mRnd() * validFlat.length)];
                     const ang = mRnd() * Math.PI * 2;
@@ -2601,14 +2640,15 @@ function populateBattlefieldMicroDecor(
         }
     }
 
-    // 3. 全战场散生草丛（DE AESTHETIC_SCATTER，16 分块轮询铺开）
+    // 3. 全战场散生草丛（DE AESTHETIC_SCATTER，野战按气候×季节真实加密）
     if (validScatter.length > 0) {
-        const targetScatter = isField ? 88 : 60;
+        const targetScatter = isField ? Math.round(88 * fieldVegMult) : 60;
+        const minScatterGap = isField ? Math.max(105, Math.round(150 / Math.sqrt(fieldVegMult))) : 150;
         const placedScatters: Array<{ x: number; y: number }> = [];
         let scatterPlaced = 0;
         for (const sp of flatCands) {
             if (scatterPlaced >= targetScatter) break;
-            if (placedScatters.some((p) => Math.hypot(p.x - sp.x, (p.y - sp.y) * 1.5) < 150)) continue;
+            if (placedScatters.some((p) => Math.hypot(p.x - sp.x, (p.y - sp.y) * 1.5) < minScatterGap)) continue;
             const scAsset = validScatter[scatterPlaced % validScatter.length];
             const jx = (mRnd() - 0.5) * 42;
             const jy = (mRnd() - 0.5) * 22;
@@ -2650,16 +2690,45 @@ function populateBattlefieldMicroDecor(
             }
         }
         const edgeCands = interleaveBuckets(secOrder.map((s) => edgeSectorBuckets[s]));
-        const targetEdge = isField ? 32 : 24;
+        const targetEdge = isField ? Math.round(32 * Math.max(0.75, fieldVegMult)) : 24;
         const placedEdge: Array<{ x: number; y: number }> = [];
         for (const es of edgeCands) {
             if (placedEdge.length >= targetEdge) break;
-            if (placedEdge.some((p) => Math.hypot(p.x - es.x, (p.y - es.y) * 1.5) < 155)) continue;
+            if (placedEdge.some((p) => Math.hypot(p.x - es.x, (p.y - es.y) * 1.5) < 135)) continue;
             const bushAsset = edgePool[Math.floor(mRnd() * edgePool.length)];
             const jx = (mRnd() - 0.5) * 34;
             const jy = (mRnd() - 0.5) * 18;
             if (pushMicro(bushAsset, es.x + jx, es.y + jy, 0.78 + mRnd() * 0.16, -1)) {
                 placedEdge.push({ x: es.x, y: es.y });
+            }
+        }
+    }
+
+    // 5. 野战高地斜坡气候疏林带（避开中央交锋走廊，仅在非荒漠且具森林覆盖度的战场上顺高地斜坡点缀原生树种＋四季换装）
+    const slopeForestCover = typeof decorCtx.forestCover === 'number' && Number.isFinite(decorCtx.forestCover)
+        ? decorCtx.forestCover
+        : (isArid || isSteppe ? 0.15 : 0.60);
+    if (isField && !isArid && slopeForestCover >= 0.25 && !glLayer.data?.header?.preserveElev) {
+        const slopeTreeCands = interleaveBuckets([
+            ...secOrder.map((s) => shuffle(sectorSlopes[s])),
+            shuffle(centerSlopes),
+        ]);
+        const targetSlopeTrees = slopeForestCover >= 0.65 ? 16 : (slopeForestCover >= 0.42 ? 12 : 8);
+        const placedSlopeTrees: Array<{ x: number; y: number }> = [];
+        for (const st of slopeTreeCands) {
+            if (placedSlopeTrees.length >= targetSlopeTrees) break;
+            // 严格避开中央横向交战带（|y - cy| < 260 且 |x - cx| < 1200），不遮挡交锋士兵
+            if (Math.abs(st.y - cy) < 260 && Math.abs(st.x - cx) < 1200) continue;
+            if (placedSlopeTrees.some((p) => Math.hypot(p.x - st.x, (p.y - st.y) * 1.45) < 210)) continue;
+            const rawTree = plantTreeAt(decorCtx.lat, decorCtx.lng, mRnd());
+            const seasonalTree = seasonalDeTree(rawTree, calS, decorCtx.winterSnow);
+            if (!seasonalTree) continue;
+            if (pushMicro(seasonalTree, st.x, st.y, 0.90 + mRnd() * 0.16, 0)) {
+                placedSlopeTrees.push({ x: st.x, y: st.y });
+                if (edgePool.length > 0 && mRnd() < 0.7) {
+                    const bush = edgePool[Math.floor(mRnd() * edgePool.length)];
+                    pushMicro(bush, st.x + (mRnd() < 0.5 ? -26 : 26), st.y + 12, 0.76, -1);
+                }
             }
         }
     }

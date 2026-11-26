@@ -490,6 +490,7 @@ export function enrichDeBattlefieldMidfield(
     baseTerrain: string | undefined,
     deMapTheme: string | null | undefined,
     treeKeepRatio: number = 1.0,
+    forestCover?: number | null,
 ): any {
     if (!mapData || mapData.isDeCampaign || !mapData.terrain || !mapData.objects) return mapData;
     const w = mapData.width, h = mapData.height;
@@ -639,7 +640,7 @@ export function enrichDeBattlefieldMidfield(
         return grown;
     };
 
-    // 1. 检查外圈退水陆地（31 ~ 46 格）的 8 个方位扇区（不在近景/中圈/20×20 空旷交战区人工补种密林团，保持主战场视野开阔）
+    // 1. 检查外圈退水陆地（31 ~ 46 格）的 8 个方位扇区
     const outerSectorTrees = new Int32Array(8);
     const outerSectorLand = new Int32Array(8);
     for (let y = 6; y < h - 6; y++) {
@@ -670,6 +671,43 @@ export function enrichDeBattlefieldMidfield(
         const clumpSize = 8 + Math.floor(rnd() * 5);
         if (growDeForestClump(sx, sy, clumpSize, 32, 47) >= 4) {
             outerClumpsPlaced++;
+        }
+    }
+
+    // 1b. 野战气候两翼林丛（按当地森林覆盖度与气候分档：湿润林区补 3~4 处、地中海/疏林补 2~3 处、荒漠/纯草原不补林；
+    //     严格落在屏幕上下两翼 |rawX - cX| >= 10，绝不遮挡中央横向交战走廊）
+    const isColdBarrenTheme = /tundra|taiga|tibetan|salt_desert|steppe/i.test(String(deMapTheme || '') + ' ' + String(mapData?.header?.theme || ''));
+    const isBareGrassOrArid = /^(des|pal|qs|pal1|ds5|gr5|rck|gravel_default|sno|sn2|ic2|ic3|ice)$/i.test(String(baseTerrain || ''));
+    const effectiveCover = typeof forestCover === 'number' && Number.isFinite(forestCover)
+        ? forestCover
+        : (isDesertTheme || isBareGrassOrArid ? 0.08 : (isColdBarrenTheme ? 0.22 : (/mediterranean/i.test(String(deMapTheme || '')) ? 0.45 : 0.65)));
+
+    if (isField && !isDesertTheme && effectiveCover >= 0.25) {
+        const wantFlankClumps = effectiveCover >= 0.65 ? 4 : (effectiveCover >= 0.42 ? 3 : 2);
+        const minSize = effectiveCover >= 0.65 ? 6 : 4;
+        const maxSize = effectiveCover >= 0.65 ? 10 : 7;
+        const flankSides = rnd() < 0.5 ? [-1, 1, -1, 1] : [1, -1, 1, -1];
+        let flankPlaced = 0;
+        for (let attempt = 0; attempt < 48 && flankPlaced < wantFlankClumps; attempt++) {
+            const side = flankSides[flankPlaced % flankSides.length]; // -1 = 屏幕北翼, +1 = 屏幕南翼（转置后 sy = rawX）
+            const offScreenY = side * (11.5 + rnd() * 14.5);         // 距屏幕水平中轴 11.5~26 格
+            const offScreenX = (rnd() - 0.5) * 44.0;                 // 沿战场左右方向错落分布
+            const sx = Math.round(cX + offScreenY);                  // rawX → 屏幕 Y
+            const sy = Math.round(cY + offScreenX);                  // rawY → 屏幕 X
+            if (Math.abs(sx - cX) < 10.5) continue;
+            // 避免贴着已有大林团重复堆叠
+            let nearForest = 0;
+            for (let dy = -3; dy <= 3; dy++) {
+                for (let dx = -3; dx <= 3; dx++) {
+                    const nx = sx + dx, ny = sy + dy;
+                    if (nx >= 0 && nx < w && ny >= 0 && ny < h && hasTree[ny * w + nx]) nearForest++;
+                }
+            }
+            if (nearForest >= 4) continue;
+            const targetSz = minSize + Math.floor(rnd() * (maxSize - minSize + 1));
+            if (growDeForestClump(sx, sy, targetSz, 12, 31) >= 3) {
+                flankPlaced++;
+            }
         }
     }
 
@@ -738,16 +776,20 @@ export function enrichDeBattlefieldMidfield(
     }
 
     // 2. 照 DE includes/stragglers.inc & stragglers_neutral.inc：
-    //    在城郊与交战平原（半径 cityR+3.5 ~ 48 格）稀疏点缀 10 棵 DE 散树（间距 ≥ 5 格，绝不挡阵列）
-    const targetStragglers = 10;
+    //    在城郊与交战平原（半径 cityR+3.5 ~ 48 格）按气候森林覆盖度稀疏点缀散树（间距 ≥ 5 格，绝不挡阵列）
+    const targetStragglers = !isField
+        ? 10
+        : (effectiveCover >= 0.55 ? 18 : effectiveCover >= 0.25 ? 14 : 8);
     let stragglersPlaced = 0;
-    for (let attempt = 0; attempt < 180 && stragglersPlaced < targetStragglers; attempt++) {
+    for (let attempt = 0; attempt < 240 && stragglersPlaced < targetStragglers; attempt++) {
         const ang = rnd() * Math.PI * 2;
         const rad = isField
             ? (9.5 + rnd() * 36.0)
             : (cityR + 3.5 + rnd() * (48 - (cityR + 3.5)));
         const gx = Math.round(cX + Math.cos(ang) * rad);
         const gy = Math.round(cY + Math.sin(ang) * rad);
+        // 野战中轴冲锋区（屏幕 |sy - 60| < 7.5 且 |sx - 60| < 24）不插散树，避免遮挡交锋士兵
+        if (isField && Math.abs(gx - cX) < 7.5 && Math.abs(gy - cY) < 24) continue;
         if (!isSafeDryCell(gx, gy, 2) || inRoadOrCorridor(gx, gy)) continue;
         const idx = gy * w + gx;
         if (hasTree[idx] || hasObject[idx]) continue;

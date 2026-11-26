@@ -4,7 +4,7 @@
  "size": 120,
  "cellMeters": 25,
  "passableAll": true,
- "generatedAt": "2026-11-25T12:18:35.566Z",
+ "generatedAt": "2026-11-26T05:12:20.548Z",
  "records": [
   {
    "id": "city_weiyeena",
@@ -21410,6 +21410,20 @@
    "reliefM": 349,
    "cliffs": 0,
    "top": "Grass 3 91.6% · Forest, Mediterranean 5% · Pine Forest 2.2% · Forest, Autumn 0.8%",
+   "verify": "ok"
+  },
+  {
+   "id": "city_guizhou",
+   "file": "site_city_guizhou.json",
+   "bytes": 316004,
+   "koppen": "Dwa",
+   "theme": "PALAEARCTIC_ASIA_TEMPERATE",
+   "water": "WorldCover",
+   "waterCells": 20,
+   "waterPct": 0.1,
+   "reliefM": 130,
+   "cliffs": 0,
+   "top": "Dry Grass 91.2% · Forest, Autumn 5% · Bamboo 2.2% · Forest, Bush 0.7%",
    "verify": "ok"
   }
  ],

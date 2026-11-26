@@ -476,6 +476,12 @@ liang_d_zhuyouning: { birth: 865, death: 903, kaoju: '推定' },  // 朱友宁�
     zaoyang_d_menggong: { birth: 1195, death: 1246 },      // 孟珙
     gen_fernando_iii: { birth: 1201, death: 1252, kaoju: '异说' },        // 费尔南多三世
     gen_batu: { birth: 1207, death: 1256, kaoju: '异说' },                // 拔都
+    // ── 2026-11-26 UU 九幕 v3 补将生卒 ──
+    menggu_d_salita: { birth: 1190, death: 1232, kaoju: '异说' }, // 撒礼塔：1231 征高丽，1232 卒于军（生年估）
+    jinzhang_baidaer: { birth: 1200, death: 1250, kaoju: '异说' }, // 拜答儿：察合台子，1241 莱格尼察（生卒估）
+    menggu_d_baiju: { birth: 1200, death: 1260, kaoju: '异说' }, // 拜住：驻波斯万户，1243 克塞山（生卒估）
+    menggu_d_wulianghetai: { birth: 1201, death: 1272 }, // 兀良合台：速不台子
+    yuan_d_hudu: { birth: 1230, death: 1290, kaoju: '异说' }, // 忽都：1277 牙嵩延（生卒估）
     yuan_d_hubilie: { birth: 1215, death: 1294 },          // 忽必烈
     asaibaijiang_xuliewu: { birth: 1218, death: 1265, kaoju: '异说' },    // 旭烈兀
     gen_alexander_nef: { birth: 1221, death: 1263 },       // 涅夫斯基
