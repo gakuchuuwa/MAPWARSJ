@@ -10,6 +10,7 @@
  * 规则：
  * - 只写 json 里有的场次；写前备份全库到同目录 `.bak-YYYYMMDD-HHmmss`
  * - 战略 1 屏 → 引擎「战略锚点」写「开拔」（挂出发点）
+ * - 交付含「挂点」数组 → 按数组写入「战略锚点」（分号分隔；多屏以交付为准）
  * - 写过的 eventId 追加进 import-mainline.mts 的 BROADCAST_GATE_EVENTS
  */
 import { copyFileSync, readFileSync, writeFileSync } from 'node:fs';
@@ -28,7 +29,13 @@ if (!delPath) {
 }
 
 const doc = JSON.parse(readFileSync(delPath, 'utf8')) as Record<string, unknown>;
-const items: Array<{ id: string; tactical?: string; strategic?: string[] }> = [];
+const items: Array<{ id: string; tactical?: string; strategic?: string[]; anchors?: string }> = [];
+const parseAnchors = (r: Record<string, unknown>): string | undefined => {
+    const g = r['挂点'] ?? r['战略锚点'] ?? r.anchors;
+    if (Array.isArray(g) && g.length) return g.map(String).join('；');
+    if (typeof g === 'string' && g.trim()) return g.trim().replace(/[;；]/g, '；');
+    return undefined;
+};
 const rawList = Array.isArray(doc)
     ? doc
     : Array.isArray(doc.events)
@@ -48,7 +55,8 @@ if (rawList) {
             : typeof st === 'string'
               ? st.split(/\r?\n/).map((x) => x.trim()).filter(Boolean)
               : undefined;
-        if (tactical || strategic?.length) items.push({ id, tactical, strategic });
+        const anchors = parseAnchors(r);
+        if (tactical || strategic?.length) items.push({ id, tactical, strategic, anchors });
     }
 } else {
     for (const [k, v] of Object.entries(doc)) {
@@ -62,7 +70,8 @@ if (rawList) {
             : typeof st === 'string'
               ? st.split(/\r?\n/).map((x) => x.trim()).filter(Boolean)
               : undefined;
-        if (tactical || strategic?.length) items.push({ id: k, tactical, strategic });
+        const anchors = parseAnchors(r);
+        if (tactical || strategic?.length) items.push({ id: k, tactical, strategic, anchors });
     }
 }
 
@@ -73,7 +82,8 @@ for (const it of items) {
     if (it.tactical) bits.push(`战术 ${it.tactical.length} 字`);
     if (it.strategic?.length) {
         bits.push(`战略 ${it.strategic.length} 屏`);
-        if (it.strategic.length === 1) bits.push('锚点→开拔');
+        if (it.anchors) bits.push(`锚点→${it.anchors}`);
+        else if (it.strategic.length === 1) bits.push('锚点→开拔');
     }
     plan.push(`${it.id} ${bits.join('；')}`);
 }
@@ -102,7 +112,8 @@ for (const it of items) {
     if (it.tactical) e['战术播报'] = it.tactical;
     if (it.strategic?.length) {
         e['战略播报'] = it.strategic.join('\n');
-        if (it.strategic.length === 1) e['战略锚点'] = '开拔';
+        if (it.anchors) e['战略锚点'] = it.anchors;
+        else if (it.strategic.length === 1) e['战略锚点'] = '开拔';
     }
     written++;
     ids.push(it.id);

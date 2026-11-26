@@ -46,7 +46,7 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_tashkent: [[-500, '柘折城'], [1000, '塔什干']],
     city_shenglong: [[866, '大罗城'], [1010, '昇龙']],
     city_xingqingfu2: [[678, '怀远'], [1038, '兴庆府'], [1288, '宁夏']],
-    city_wuchang: [[223, '夏口'], [589, '鄂州'], [1281, '武昌']],
+    city_wuchang: [[-199, '鄂县'], [223, '夏口'], [589, '鄂州'], [1281, '武昌']],
     city_tuodongcheng: [[-330, '滇池'], [765, '拓东'], [1276, '昆明']],
     city_kuaiji: [[-510, '会稽'], [605, '越州'], [1131, '绍兴']],
     city_hongzhou: [[-201, '豫章'], [589, '洪州'], [959, '南昌']],
@@ -112,6 +112,9 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_pyongyang: [[-334, '王险城'], [427, '平壤']],
     // 2026-11-26 BB第2幕：迪化是1755名；前71无城。名段自唐轮台前后起（659）
     city_wutucheng: [[659, '乌鲁木齐']],
+    city_jinchangcheng: [[-121, '冥安'], [620, '晋昌']],
+    city_dasanguan: [[-206, '散关'], [738, '大散关']],
+    city_guyangsai: [[-200, '稒阳'], [443, '怀朔镇']],
 };
 
 /**

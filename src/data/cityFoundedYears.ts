@@ -133,7 +133,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_hefei: -221,           // 合肥，约公元前221年秦置合肥县
     city_lanzhou: -81,          // 皋兰（兰州），公元前81年汉昭帝始元六年置金城郡
     city_fuyu: 346,            // 黄龙府（夫余），约前 2 世纪夫余建国（公元前108年已立国） 🔴 [2026-10-19 复核] 346 年夫余为避高句丽迁都，后期王城一般认为在今农安（中文维基《农安县》）；旧值 -200 为夫余建国、且前期王城在吉林市，非本地。
-    city_wuchang: 199,  // 按 evt_0808 沙羡之战（199）为这一带史书首次提到
+    city_wuchang: 223, // BB第3幕：夏口城223筑；199称鄂县（年代名）
     city_chaoyang: -300,         // 朝阳（龙城），341 年慕容皝筑龙城 🔴 [2026-10-19 复核] 战国燕置辽西郡，柳城已在其地（今朝阳东南郊），约前300（中文维基《朝阳市》《柳城》）；341 慕容皝建龙城为今城址之始，非最早成城。
 
     // ── 欧洲（罗马古典 + 中世纪都城）──
@@ -230,7 +230,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_malacca: 1400,         // 马六甲，约 1400 年拜里米苏拉建
     // 2026-11-26 BB第2幕：成吉思汗 1220 定都；此前无城
     city_karakorum: 1220,
-    city_shenglong: 42,  // 按 evt_0637 浪泊之战（42）为这一带史书首次提到
+    city_shenglong: 42, // BB第3幕要866／龙编；龙编库无，浪泊战场豁免仍42（年代名866前不叫昇龙）
     city_teluowulan: 1293,      // 特罗武兰，1293 年满者伯夷建
     city_luoxie: 633,           // 逻些（拉萨），633 年松赞干布迁都
     city_dunhuang: -111,        // 敦煌，公元前111年汉武帝设敦煌郡
@@ -847,7 +847,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_kunyang: -300, // 战国秦置昆阳邑（叶县）
     city_yucheng: -655, // 虞国灭亡之年（春秋虞国故地虞城）
     city_shayuan: 537,  // 按 evt_1157 沙苑之战（537）为这一带史书首次提到
-    city_fengtian: 185,  // 按 evt_0787 美阳之战（185）为这一带史书首次提到
+    city_fengtian: 684, // BB第3幕：唐文明元年置奉天县
     city_yunzhongcheng: -300, // 君子津：史书首见（方圆 50 公里一带，2026-11-25 GG 按一带最早重查、CC 导入）：《史记》卷四十三《赵世家》（维基文库）记赵武灵王二十六年（前300年）「攘地北至燕、代，西至云中、九原」，云中故城（托克托古城乡）距坐标约 **13.5 公里*
     city_chiwubao: -100, // 西汉已见赤乌戍地（天祝）
     city_baoding: 945,  // 按 evt_1586 阳城之战（945）为这一带史书首次提到
@@ -857,7 +857,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_daomaguan: -305, // 《史记·赵世家》赵武灵王二十一年攻中山「取丹丘、华阳、鸱之塞」，《史记正义》注鸱（一作鸿）之塞即后之倒马关，为此隘首见史书（2026-11-24 CC 改；原 -200 取汉置关的名字年）
     city_yinzhou: -601, // 绥德：史书首见（方圆 50 公里一带，2026-11-25 GG 按一带最早重查、CC 导入）：《春秋》宣公八年（前601年）「晋师、白狄伐秦」及《左传》成公十三年记「白狄」（河西白狄分布于陕北近黄河西岸一带，距坐标约 **44.6–47.5 公里**）（
     city_wuzhousai: -300, // 善无：史书首见（方圆 50 公里一带，2026-11-24 GG 重查、CC 导入）：《史记》卷一百一十《匈奴列传》（维基文库）载赵武灵王约前300年置云中、雁门、代郡；《汉书》卷二十八下《地理志》（维基文库）雁门郡首县「善无」
-    city_eyangling: 140,  // 按 evt_0746 美稷之战（140）为这一带史书首次提到
+    city_eyangling: 99, // BB第3幕：99年已用，建城年对齐首次使用
     city_piaoyujin: -100, // 西汉已见漂渝津（海河入海口渡）
     city_daixian: -475, // 灵仙：史书首见（方圆 50 公里一带，2026-11-25 GG 按一带最早重查、CC 导入）：《史记》卷四十三《赵世家》（维基文库）记赵襄子元年（前475年；《通鉴》作前458年）诱杀代王「遂兴兵平代地」，战国代国都城即今蔚县代王城遗址，距坐标约 **2
     city_xingtai: -1046, // 西周初封邢侯于邢（邢台）
@@ -886,7 +886,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_xuanhu: -202, // 两汉汝南郡治平舆／安城一带，后北魏悬瓠（《汉书·地理志》《魏书》）
     city_yulin: 1471, // 明成化年间置榆林卫
     city_tongguan: 211, // 211潼关之战首见于史（汉末置关）
-    city_piantouguan: 1470, // 明成化年间置偏头关
+    city_piantouguan: 1390, // BB第3幕：明洪武十三年置关
     city_shanhaiguan: 1381, // 1381徐达筑山海关
     city_xucheng: -224,  // 按 evt_0345 蕲南之战（前224）为这一带史书首次提到
     city_ziwu: 15, // 新莽置子午关（子午谷道）
@@ -988,7 +988,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_guangnan: -111, // 前111汉置句町县（广南）
     city_hezhang: -200, // 汉置可乐砂ريف属县（夜郎可乐遗址）
     city_baoshan: 1000, // 宋代已见云南永昌（保山）
-    city_jianmenguan: 217, // 217蜀汉置剑阁县（剑门关）
+    city_jianmenguan: 700, // BB第3幕：唐置关；212年白水关之战改挂白水关
     city_baishuiguan: 200, // 汉末蜀汉置白水关（青川）
     city_mianzhuguan: 700, // 唐置鹿头关（白马关）
     city_diaoyucheng: 1243, // 1243南宋余玠建钓鱼城
@@ -1032,7 +1032,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_wanwen: -111, // 前111汉置宛温县（兴义）
     city_bodao: 1500, // 明代珙县僰人悬棺墓地群
     city_nanpu: -202, // 汉置朐忍县（万州）
-    city_baidicheng2: 300, // 约300公孙述故国白帝城（今奉节）
+    city_baidicheng2: 25, // BB第3幕：公孙述筑白帝城
     city_luobo: 1000, // 宋代已见罗博
     city_situo: 1300, // 约1300滇思陀部
     city_zizhou_d: 600, // 隋置郪县（三台）
@@ -1340,7 +1340,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_guizhou_hb: -400, // 归州
     city_sizhou: 580, // 泗州
     city_haiyuan: 1099, // 海原
-    city_puqi: 223, // 蒲圻
+    city_puqi: 208, // BB第3幕：赤壁战前已有蒲圻湖之名
     city_pengze: -201, // 彭泽
     city_fangzi: -400, // 房子
     city_qinqiu: -600, // 寝丘
@@ -1572,7 +1572,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_yunwu: -111, // 前111汉置金城郡允吾县（民和）
     city_huashixia: 680, // 680前后黑齿常之河源军破吐蕃于花石峡
     city_dadoubagu: 609, // 609隋炀帝西征经大斗拔谷（扁都口首见史）
-    city_jinchangcheng: 620, // 约620唐置瓜州晋昌县
+    city_jinchangcheng: -121, // BB第3幕：汉置冥安，唐改晋昌
     city_changze: -127, // 前127汉置朔方郡长泽县
     city_linrong: -127, // 前127汉置朔方郡临戎县
     city_aowei: -111, // 约前111汉置媪围县（景泰）
