@@ -19,6 +19,7 @@ import { FACTION_GENERALS } from '../../src/data/FactionGenerals';
 import { BATTLEFIELD_CHARACTERS } from '../../src/data/BattlefieldCharacters';
 import { FACTIONS } from '../../src/data/factions';
 import { CITIES_V2 } from '../../src/data/cities_v2';
+import { BATTLEFIELDS } from '../../src/data/Battlefields';
 import { CITY_FOUNDED_YEAR } from '../../src/data/cityFoundedYears';
 import { CITY_DISPLAY_NAMES } from '../../src/data/cityDisplayNames';
 import { CITY_NAME_BY_ERA, cityNameInYear } from '../../src/data/cityNameByEra';
@@ -1021,11 +1022,22 @@ const errors: string[] = [];
     }
 }
 const factionName = new Map(FACTIONS.map((f) => [f.id, f.name]));
-const cityIds = new Set(CITIES_V2.map((c) => c.id));
-const cityById = new Map(CITIES_V2.map((c) => [c.id, c]));
+// UU16：from／city／挂点可写 bf_*（战场点也是库内节点）
+const cityIds = new Set<string>([
+    ...CITIES_V2.map((c) => c.id),
+    ...BATTLEFIELDS.map((b) => b.id),
+]);
+type CityLike = { id: string; name: string; lat: number; lng: number };
+const cityById = new Map<string, CityLike>([
+    ...CITIES_V2.map((c) => [c.id, c] as [string, CityLike]),
+    ...BATTLEFIELDS.map((b) => [b.id, { id: b.id, name: b.name, lat: b.lat, lng: b.lng }] as [string, CityLike]),
+]);
 /** 据点名 → 据点：库名与地图显示名两种写法都认（口径同 PlayerQuestSystem.scriptSegmentStarts） */
-const cityByName = new Map<string, (typeof CITIES_V2)[number]>();
+const cityByName = new Map<string, CityLike>();
 for (const c of CITIES_V2) cityByName.set(c.name, c);
+for (const b of BATTLEFIELDS) {
+    if (!cityByName.has(b.name)) cityByName.set(b.name, { id: b.id, name: b.name, lat: b.lat, lng: b.lng });
+}
 for (const row of CITY_DISPLAY_NAMES) {
     const c = cityById.get(row.cityId);
     if (!c) continue;

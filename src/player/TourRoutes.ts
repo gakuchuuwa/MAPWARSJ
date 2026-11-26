@@ -43,7 +43,7 @@ export const GLOBE_CHAIN: TourStop[] = [
     S('city_nagasaki'), S('city_yuanzhishi'), S('city_tsushima'), S('city_gimhae'),
     // 朝鲜半岛官道与辽东辽西走廊（金海 → 晋州 → 全州 → 汉城 → 开城 → 平壤 → 辽阳 → 宁远 → 山海关）
     L('city_jinju'), L('city_suncheon_k'), L('city_jeonju'), L('city_sabi'), L('city_yuezhi'),
-    L('city_hanseong'), L('city_kaesong'), L('city_haeju'), L('city_pyongyang'), L('city_xicheng'),
+    L('city_hanseong'), L('city_kaesong'), L('city_haeju'), L('city_pyongyang'), L('bf_xicheng'),
     L('city_longwan'), L('city_wugucheng'), L('city_liaoyang'), L('city_anshicheng'), L('city_tuhe'),
     L('city_ningyuan'), L('city_shanhaiguan'),
     // 燕赵太行东麓官道与崤函古道（山海关 → 北京 → 真定 → 邯郸 → 安阳 → 洛阳 → 函谷关 → 潼关 → 长安）

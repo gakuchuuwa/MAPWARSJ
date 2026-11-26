@@ -2357,7 +2357,7 @@ export const REGION_CENTERS: Record<RegionType, string[]> = {
     SRIVIJAYA: ['city_sanfoqi'],        // 室利佛逝/三佛齐（巨港都城）
     KUSHAN: ['city_baishawa', 'city_lanshi'], // 贵霜（白沙瓦帝都、蓝氏城故都）
     KUSH: ['city_mailuoe'],             // 库施（麦罗埃黑金字塔都城）
-    UIGHUR:      ['city_woluduocheng'],
+    UIGHUR:      ['bf_woluduocheng'],
     MOHE:        ['city_lahasusu'],
     ANGLO_SAXON: ['city_lundun'],  // 伦敦 [2026-09-07] 本区据点(盎格鲁势力所据)；⚠️见 BRITONS 条的史实倒置说明
     GHANA:       ['city_jienei'],

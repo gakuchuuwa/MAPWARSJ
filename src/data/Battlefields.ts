@@ -929,11 +929,11 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     },
     {
         id: 'bf_junjishan',
-        name: '浚稽山之战',
-        lat: 45.2,
-        lng: 100.8,
+        name: '浚稽山',
+        lat: 45.767504,
+        lng: 106.284485,
         scriptYear: -99,
-        note: '编年史 evt_0491 浚稽山步骑血战（前99，西汉李陵 vs 匈奴）。距最近据点推河堡 109.21km。不画路。',
+        note: 'UU16：与无人之地 city_junjishan 合并为战场点；坐标改用原据点（45.767504,106.284485）。编年史 evt_0491 浚稽山步骑血战（前99，西汉李陵 vs 匈奴）。',
     },
     {
         id: 'bf_youguliting',

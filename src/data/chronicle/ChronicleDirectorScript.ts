@@ -370,7 +370,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0643', '31B', 'bfe_liu_shang', 'defender', 'wuling', 'attacker', { enemyGeneralId: 'wuling_xiangdancheng', from: 'city_ying', route: [p('常德', 29.03, 111.69)], troops: 10000 }),
     B('evt_0644', '31B', 'han_d_gen_162', 'defender', 'wuling', 'defender', { enemyGeneralId: 'wuling_xiangdancheng', from: 'city_wuling', city: at('city_wuling', 'han_d', 'han_d'), troops: 10000 }),
     // 2026-11-26 BB归属：城ID配错→漠南武川
-    B('evt_0645', '31B', 'nan_xiongnu_gen_164', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'huyan_peicen', from: 'bf_yunzhongcheng', route: [p('朔方', 40.75, 108.65), p('头曼城', 41.302589, 108.50647), p('光禄城', 41.9, 108.2)], troops: 10000 }),
+    B('evt_0645', '31B', 'nan_xiongnu_gen_164', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'huyan_peicen', from: 'city_loufan', route: [p('朔方', 40.75, 108.65), p('头曼城', 41.302589, 108.50647), p('光禄城', 41.9, 108.2)], troops: 10000 }), // UU16：美稷库无→离美稷最近且49年归东汉已显示=楼烦(91.2km)
     B('evt_0646', '31B', 'li_s_mayuan', 'attacker', 'wuling', 'attacker', { enemyGeneralId: 'wuling_xiangdancheng', from: 'city_luoyang', city: at('bf_wulingshan', 'wuling', 'han_d'), route: [p('宛城', 32.955682, 112.516479), p('襄阳', 32.01, 112.12), p('江陵', 30.35, 112.18), p('常德', 29.03, 111.69)], troops: 30000 }),
     // ── 第 32B 棒 ──
     // ── 第 33A 棒 ──
