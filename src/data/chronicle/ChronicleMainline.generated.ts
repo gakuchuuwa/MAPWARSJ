@@ -12544,15 +12544,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "长安",
-                    "lat": 34.27,
-                    "lng": 108.93,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
                     "name": "嘉峪关",
                     "lat": 39.7822,
                     "lng": 98.3414,
@@ -12574,15 +12565,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "name": "哈密卫",
                     "lat": 42.8,
                     "lng": 93.5,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "巴里坤",
-                    "lat": 43.6,
-                    "lng": 93,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -26061,7 +26043,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": [
                             {
-                                "id": "bf_xicheng",
+                                "id": "city_xicheng",
                                 "name": "息谷",
                                 "lat": 39.62,
                                 "lng": 125.66
@@ -31716,73 +31698,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "朔方盛乐东参合陂",
             "routeVia": [
                 {
-                    "name": "井陉关",
-                    "lat": 38.02,
-                    "lng": 114,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_zhending",
-                                "name": "真定",
-                                "lat": 38.130241,
-                                "lng": 114.590149
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "晋阳",
-                    "lat": 37.87,
-                    "lng": 112.55,
+                    "name": "盛乐",
+                    "lat": 40.38,
+                    "lng": 111.82,
                     "leg": {
                         "mode": "land",
                         "hops": []
-                    }
-                },
-                {
-                    "name": "雁门关",
-                    "lat": 39.19,
-                    "lng": 112.87,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_xiurongchuan",
-                                "name": "秀容川",
-                                "lat": 38.42,
-                                "lng": 112.73
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "大同",
-                    "lat": 40.08,
-                    "lng": 113.3,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_zhangguojuncheng",
-                                "name": "彰国军城",
-                                "lat": 39.5761,
-                                "lng": 113.1894
-                            }
-                        ]
                     }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_jining",
-                        "name": "集宁",
-                        "lat": 41.03,
-                        "lng": 113.1
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_chilechuan",
             "targetLat": 40.48,
@@ -37033,7 +36960,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "tujue_ashinatumen",
         "strategic": [
-            "世居金山南麓、长期为柔然锻铁的突厥阿史那部在土门率领下日益强盛，并收编西迁铁勒诸部。土门向柔然可汗阿那瓌求婚反遭辱骂，遂转与西魏结盟。公元五五二年春，土门自漠西牛川发兵东征，铁骑长驱穿越大漠骤压柔然南疆怀荒镇，阿那瓌仓促集结部众仓皇迎战。"
+            "世居金山南麓、长期为柔然锻铁的突厥阿史那部在土门率领下日益强盛，并收编西迁铁勒诸部。土门向柔然可汗阿那瓌求婚反遭辱骂，遂转与西魏结盟。公元五五二年春，土门自金山南麓发兵东征，铁骑长驱穿越大漠骤压柔然南疆怀荒镇，阿那瓌仓促集结部众仓皇迎战。"
         ],
         "tactical": [
             "张家口怀荒镇北漠南草原寒风凛冽，突厥首领阿史那土门因求婚柔然遭辱，积怨已久，趁机起兵东进。柔然可汗阿那瓌仓促集结草原骑兵于怀荒镇北迎战。突厥铁骑精于锻铁重甲与骑射，阿史那土门身先士卒直冲柔然王庭阵线，漠南旷野之上铁骑轰鸣对撞。"
@@ -37067,12 +36994,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": [
                             {
-                                "id": "city_sogok",
-                                "name": "索果克",
-                                "lat": 48.35,
-                                "lng": 89.65
-                            },
-                            {
                                 "id": "city_kobdo",
                                 "name": "科布多",
                                 "lat": 48.01,
@@ -37102,50 +37023,27 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 {
                     "name": "归化城",
                     "lat": 40.84,
-                    "lng": 111.68
+                    "lng": 111.68,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 },
                 {
                     "name": "集宁",
                     "lat": 41.03,
-                    "lng": 113.1
+                    "lng": 113.1,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_wuchuanzhen",
-                        "name": "武川镇",
-                        "lat": 41.2661,
-                        "lng": 111.1322
-                    },
-                    {
-                        "id": "city_guihua",
-                        "name": "归化城",
-                        "lat": 40.84,
-                        "lng": 111.68
-                    },
-                    {
-                        "id": "city_niuchuan",
-                        "name": "牛川",
-                        "lat": 40.95,
-                        "lng": 112.4
-                    },
-                    {
-                        "id": "city_jining",
-                        "name": "集宁",
-                        "lat": 41.03,
-                        "lng": 113.1
-                    },
-                    {
-                        "id": "bf_danhanshan",
-                        "name": "弹汗山",
-                        "lat": 41.08,
-                        "lng": 114.02
-                    }
-                ]
+                "hops": []
             },
-            "chronicleFrom": "city_niuchuan",
+            "chronicleFrom": "city_sogok",
             "targetLat": 41.15,
             "targetLng": 114.7,
             "myTroops": 20000,
@@ -37158,9 +37056,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "牛川",
-                "lat": 40.95,
-                "lng": 112.4
+                "name": "索果克",
+                "lat": 48.35,
+                "lng": 89.65
             }
         ]
     },
@@ -47365,9 +47263,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "漠北鄂尔浑河畔回鹘窝鲁朵八里",
-            "targetCityId": "bf_woluduocheng",
+            "targetCityId": "city_karakorum",
             "chronicleCity": {
-                "cityId": "bf_woluduocheng",
+                "cityId": "city_karakorum",
                 "before": "huihu",
                 "after": "keerkezi"
             },
@@ -48794,33 +48692,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "淮南道楚州泗口清口淮水营盘",
             "routeVia": [
                 {
-                    "name": "谯县",
-                    "lat": 33.88,
-                    "lng": 115.77,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "符离",
-                    "lat": 33.65,
-                    "lng": 116.97,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "泗州",
-                    "lat": 33.52,
-                    "lng": 118.25,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
                     "name": "淮安",
                     "lat": 33.5,
                     "lng": 119.13,
@@ -48830,6 +48701,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 }
             ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
             "chronicleFrom": "city_yangzhou",
             "targetLat": 33.595,
             "targetLng": 118.962,
@@ -52924,13 +52799,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "守城",
             "role": "defender",
             "targetName": "平安南道安州清川江南岸安戎镇",
-            "targetCityId": "bf_xicheng",
+            "targetCityId": "city_xicheng",
             "chronicleCity": {
-                "cityId": "bf_xicheng",
+                "cityId": "city_xicheng",
                 "before": "goryeo",
                 "after": "goryeo"
             },
-            "chronicleFrom": "bf_xicheng",
+            "chronicleFrom": "city_xicheng",
             "targetLat": 39.618,
             "targetLng": 125.664,
             "myTroops": 8000,
@@ -54438,36 +54313,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "kalbids",
                 "after": "xixiliwangguo"
             },
-            "routeVia": [
-                {
-                    "name": "那不勒斯",
-                    "lat": 40.85,
-                    "lng": 14.26,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "科森扎",
-                    "lat": 39.3,
-                    "lng": 16.25,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_mileto",
-                        "name": "米莱托",
-                        "lat": 38.61,
-                        "lng": 16.06
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_meierfei",
             "targetLat": 38.194,
@@ -59613,7 +59461,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 }
             ],
-            "chronicleFrom": "city_xinzheng",
+            "chronicleFrom": "city_hanzhong",
             "targetLat": 34.12,
             "targetLng": 113.42,
             "myTroops": 30000,
@@ -59627,9 +59475,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "新郑",
-                "lat": 34.4,
-                "lng": 113.74
+                "name": "南郑",
+                "lat": 33.07,
+                "lng": 107.02
             }
         ]
     },
@@ -60132,7 +59980,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 19.94
                 }
             ],
-            "chronicleFrom": "city_lugidunum",
+            "chronicleFrom": "city_jialiqi",
             "targetLat": 51.15,
             "targetLng": 16.22,
             "myTroops": 10000,
@@ -60144,9 +59992,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "卢吉杜努姆",
-                "lat": 51.21,
-                "lng": 16.16
+                "name": "加利奇",
+                "lat": 49.12,
+                "lng": 24.72
             }
         ]
     },
@@ -63524,95 +63372,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "defender",
             "targetName": "漠北克鲁伦河胪胸河畔",
-            "routeVia": [
-                {
-                    "name": "宣化",
-                    "lat": 40.609,
-                    "lng": 115.052,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_juyongguan",
-                                "name": "居庸关",
-                                "lat": 40.28,
-                                "lng": 116.06
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "上都",
-                    "lat": 42.275283,
-                    "lng": 115.760193,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_xinghe",
-                                "name": "兴和城",
-                                "lat": 41.15,
-                                "lng": 114.7
-                            },
-                            {
-                                "id": "city_changzhou_nm",
-                                "name": "昌州",
-                                "lat": 41.65,
-                                "lng": 115.25
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "应昌",
-                    "lat": 43.385052,
-                    "lng": 116.82312,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "巴拉斯城",
-                    "lat": 47.969654,
-                    "lng": 113.005371,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_bayanwula",
-                                "name": "巴彦乌拉",
-                                "lat": 44.53,
-                                "lng": 117.6
-                            },
-                            {
-                                "id": "city_wuliyasitai",
-                                "name": "乌里雅斯太",
-                                "lat": 45.519,
-                                "lng": 116.9604
-                            },
-                            {
-                                "id": "city_tatar",
-                                "name": "额布都格",
-                                "lat": 47.182253,
-                                "lng": 117.726746
-                            },
-                            {
-                                "id": "city_kuoyitian",
-                                "name": "阔亦田",
-                                "lat": 47.135705,
-                                "lng": 115.290527
-                            },
-                            {
-                                "id": "city_bayantumen",
-                                "name": "巴彦图门",
-                                "lat": 48.053,
-                                "lng": 114.538
-                            }
-                        ]
-                    }
-                }
-            ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
             "chronicleFrom": "city_kerulen",
             "targetLat": 48.065,
             "targetLng": 113.52,
@@ -64039,9 +63802,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "滇西金沙江西岸鬼哭山险峰大寨",
-            "targetCityId": "bf_guikushan",
+            "targetCityId": "city_guikushan",
             "chronicleCity": {
-                "cityId": "bf_guikushan",
+                "cityId": "city_guikushan",
                 "before": "luchuan",
                 "after": "luchuan"
             },
@@ -66064,7 +65827,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 }
             ],
-            "chronicleFrom": "city_milan",
+            "chronicleFrom": "city_lyon",
             "targetLat": 45.358,
             "targetLng": 9.324,
             "myTroops": 30000,
@@ -66078,9 +65841,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "米兰",
-                "lat": 45.46,
-                "lng": 9.19
+                "name": "里昂",
+                "lat": 45.76,
+                "lng": 4.83
             }
         ]
     },
@@ -69924,169 +69687,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "defender",
             "targetName": "湖广衡州府城北蒸水演武亭密林",
-            "chronicleCity": {
-                "cityId": "city_linzheng",
-                "before": "longwu",
-                "after": "longwu"
-            },
-            "routeVia": [
-                {
-                    "name": "襄阳",
-                    "lat": 32.01,
-                    "lng": 112.12,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_fanyang",
-                                "name": "范阳",
-                                "lat": 39.48,
-                                "lng": 115.98
-                            },
-                            {
-                                "id": "city_baoding",
-                                "name": "保定",
-                                "lat": 38.87,
-                                "lng": 115.48
-                            },
-                            {
-                                "id": "city_zhongshan",
-                                "name": "中山",
-                                "lat": 38.4708,
-                                "lng": 115.0626
-                            },
-                            {
-                                "id": "city_zhending",
-                                "name": "真定",
-                                "lat": 38.130241,
-                                "lng": 114.590149
-                            },
-                            {
-                                "id": "city_fangzi",
-                                "name": "房子",
-                                "lat": 37.65,
-                                "lng": 114.43
-                            },
-                            {
-                                "id": "city_xingtai",
-                                "name": "邢台",
-                                "lat": 37.07,
-                                "lng": 114.5
-                            },
-                            {
-                                "id": "city_handan",
-                                "name": "邯郸",
-                                "lat": 36.61,
-                                "lng": 114.49
-                            },
-                            {
-                                "id": "city_anyang",
-                                "name": "安阳",
-                                "lat": 36.1,
-                                "lng": 114.39
-                            },
-                            {
-                                "id": "city_zhaoge",
-                                "name": "朝歌",
-                                "lat": 35.6,
-                                "lng": 114.18
-                            },
-                            {
-                                "id": "city_huojia",
-                                "name": "获嘉",
-                                "lat": 35.26,
-                                "lng": 113.66
-                            },
-                            {
-                                "id": "city_hulaoguan",
-                                "name": "虎牢关",
-                                "lat": 34.81,
-                                "lng": 113.17
-                            },
-                            {
-                                "id": "city_luoyang",
-                                "name": "洛阳",
-                                "lat": 34.62,
-                                "lng": 112.45
-                            },
-                            {
-                                "id": "city_guangchengguan",
-                                "name": "广成关",
-                                "lat": 34.139089,
-                                "lng": 112.887268
-                            },
-                            {
-                                "id": "city_kunyang",
-                                "name": "昆阳",
-                                "lat": 33.22,
-                                "lng": 113.22
-                            },
-                            {
-                                "id": "city_nanyang",
-                                "name": "宛城",
-                                "lat": 32.955682,
-                                "lng": 112.516479
-                            },
-                            {
-                                "id": "city_xinye",
-                                "name": "新野",
-                                "lat": 32.52,
-                                "lng": 112.36
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "巴陵",
-                    "lat": 29.35,
-                    "lng": 113.13,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_shicheng",
-                                "name": "郊郢",
-                                "lat": 31.16,
-                                "lng": 112.58
-                            },
-                            {
-                                "id": "city_dangyang",
-                                "name": "当阳",
-                                "lat": 30.82,
-                                "lng": 111.79
-                            },
-                            {
-                                "id": "city_ying",
-                                "name": "江陵",
-                                "lat": 30.35,
-                                "lng": 112.18
-                            },
-                            {
-                                "id": "city_jianli",
-                                "name": "监利",
-                                "lat": 29.83,
-                                "lng": 112.91
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "长沙",
-                    "lat": 28.19,
-                    "lng": 112.97,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_xiangyin",
-                                "name": "湘阴",
-                                "lat": 28.69,
-                                "lng": 112.88
-                            }
-                        ]
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []

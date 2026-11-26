@@ -74,7 +74,8 @@ type EvOut = {
     landSec: number;
     seaSec: number;
     segments: SegOut[];
-    flags: { pathFailed: boolean; detourOver2x: boolean; backtrack: boolean };
+    flags: { pathFailed: boolean; detourOver2x: boolean; backtrack: boolean; wholeBacktrack?: boolean };
+    wholeJourney?: { straightKm: number; riseKm: number; ratio: number | null };
 };
 
 function pathModeStats(path: Array<{ lat: number; lng: number; sea?: boolean }>) {
@@ -116,6 +117,7 @@ const events: EvOut[] = [];
 const failList: Array<{ id: string; title: string; reason: string }> = [];
 const detourList: Array<{ id: string; title: string; ratio: number; km: number; straight: number }> = [];
 const backList: Array<{ id: string; title: string; seg: string }> = [];
+const wholeBackList: Array<{ id: string; title: string; totalKm: number; straightKm: number; riseKm: number }> = [];
 
 for (let idx = 0; idx < evList.length; idx++) {
     const ev = evList[idx];
@@ -166,6 +168,7 @@ for (let idx = 0; idx < evList.length; idx++) {
     let anyDetour = false;
     let anyBack = false;
     let worstDetour: { ratio: number; km: number; straight: number } | null = null;
+    const fullPath: Array<{ lat: number; lng: number }> = [];
 
     try {
         for (const wp of wps) {
@@ -234,6 +237,12 @@ for (let idx = 0; idx < evList.length; idx++) {
 
             totalLandDeg += landDeg;
             totalSeaDeg += seaDeg;
+            for (const pt of path) {
+                const last = fullPath[fullPath.length - 1];
+                if (!last || Math.abs(last.lat - pt.lat) > 1e-6 || Math.abs(last.lng - pt.lng) > 1e-6) {
+                    fullPath.push({ lat: pt.lat, lng: pt.lng });
+                }
+            }
             cur = to;
             curLabel = wp.name;
         }
@@ -254,6 +263,25 @@ for (let idx = 0; idx < evList.length; idx++) {
 
     const landKm = degToKm(totalLandDeg);
     const seaKm = degToKm(totalSeaDeg);
+    const totalKm = +(landKm + seaKm).toFixed(2);
+    const wholeStraightKm = straightKm(fromPt, t);
+    let minToEnd = Infinity;
+    let wholeRiseKm = 0;
+    for (const p of fullPath) {
+        const d = straightKm(p, t);
+        if (d < minToEnd) minToEnd = d;
+        else if (d - minToEnd > wholeRiseKm) wholeRiseKm = d - minToEnd;
+    }
+    const wholeBack = wholeRiseKm > 300 || (wholeStraightKm > 50 && totalKm > wholeStraightKm * 3 && totalKm - wholeStraightKm > 400);
+    if (wholeBack) {
+        wholeBackList.push({
+            id: ev.id,
+            title: ev.title,
+            totalKm,
+            straightKm: +wholeStraightKm.toFixed(1),
+            riseKm: +wholeRiseKm.toFixed(1),
+        });
+    }
     events.push({
         id: ev.id,
         title: ev.title,
@@ -264,14 +292,19 @@ for (let idx = 0; idx < evList.length; idx++) {
         leadGeneralId: ev.leadGeneralId,
         chained,
         from,
-        totalKm: +(landKm + seaKm).toFixed(2),
+        totalKm,
         landKm: +landKm.toFixed(2),
         seaKm: +seaKm.toFixed(2),
         totalSec: +((totalLandDeg / LAND_DEG_PER_SEC) + (totalSeaDeg / SEA_DEG_PER_SEC)).toFixed(2),
         landSec: +(totalLandDeg / LAND_DEG_PER_SEC).toFixed(2),
         seaSec: +(totalSeaDeg / SEA_DEG_PER_SEC).toFixed(2),
         segments,
-        flags: { pathFailed: anyFail, detourOver2x: anyDetour, backtrack: anyBack },
+        flags: { pathFailed: anyFail, detourOver2x: anyDetour, backtrack: anyBack, wholeBacktrack: wholeBack },
+        wholeJourney: {
+            straightKm: +wholeStraightKm.toFixed(1),
+            riseKm: +wholeRiseKm.toFixed(1),
+            ratio: wholeStraightKm > 50 ? +(totalKm / wholeStraightKm).toFixed(3) : null,
+        },
     });
 }
 
@@ -306,6 +339,7 @@ const meta = {
     failCount: failList.length,
     detourOver2xCount: detourList.length,
     backtrackCount: backList.length,
+    wholeBacktrackCount: wholeBackList.length,
 };
 
 const outJson = {
@@ -318,6 +352,7 @@ const outJson = {
     failures: failList,
     detoursOver2x: detourList,
     backtracks: backList,
+    wholeBacktracks: wholeBackList,
     events,
 };
 
@@ -372,8 +407,17 @@ else {
 }
 md.push('');
 
+md.push('## 全场大折返／绕远（起止直线复核）');
+md.push('');
+if (!wholeBackList.length) md.push('（无）');
+else {
+    md.push(`共 **${wholeBackList.length}** 场：`);
+    for (const w of wholeBackList) md.push(`- \`${w.id}\` ${w.title}：全程 ${w.totalKm} km / 直线 ${w.straightKm} km（最大回升 ${w.riseKm} km）`);
+}
+md.push('');
+
 const mdPath = '剧本模式/99_GG任务与交付/UU交付_逐场行军实测_2026-11-26.md';
 writeFileSync(mdPath, md.join('\n'), 'utf8');
-console.log(`events=${events.length} fail=${failList.length} detour2x=${detourList.length} backtrack=${backList.length}`);
+console.log(`events=${events.length} fail=${failList.length} detour2x=${detourList.length} backtrack=${backList.length} wholeBack=${wholeBackList.length}`);
 console.log(`wrote ${jsonPath}`);
 console.log(`wrote ${mdPath}`);

@@ -549,7 +549,7 @@ export function buildChronicleLeg(from: P, to: P, leg: ChronicleLeg): Array<P & 
     if (fromId && (!want || isPortNode(fromId))) push(fromId);
     // 海路段的出发点不是港（如阿达纳离海约 50km）：到 EMBARK_MAX_KM 内最近的港上船，全程走海路，不横穿陆地去远处第一个停靠港
     else if (want) push(nearestPortId(from));
-    for (const h of leg.hops) push(h.id);
+    for (const h of leg.hops) push(roadRegistry.resolveNodeId(h.id));
     if (toId && (!want || isPortNode(toId))) push(toId);
     if (chain.length === 0) return null;
 

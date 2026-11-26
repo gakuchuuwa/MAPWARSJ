@@ -244,7 +244,9 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_kandaha: [[-330, '阿拉霍西亚'], [1500, '坎大哈']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_kangyanchuan: [[600, '察木多']],
-    city_karakorum: [[1220, '哈拉和林']],
+    city_karakorum: [[751, '窝鲁朵八里'], [1220, '哈拉和林']],
+    city_xicheng: [[400, '息谷'], [936, '安戎镇'], [1030, '安州']],
+    city_guikushan: [[1444, '鬼哭山']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_kasugayama: [[1470, '春日山']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）

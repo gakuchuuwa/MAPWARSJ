@@ -229,7 +229,9 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_ayutthaya: 1350,       // 阿瑜陀耶，1350 年建
     city_malacca: 1400,         // 马六甲，约 1400 年拜里米苏拉建
     // 2026-11-26 BB第2幕：成吉思汗 1220 定都；此前无城
-    city_karakorum: 1220,
+    city_karakorum: 751, // 751 回鹘建窝鲁朵八里（43km 同鄂尔浑王庭区），1220 成吉思汗兴哈拉和林
+    city_xicheng: 400,
+    city_guikushan: 1444,
     city_shenglong: -111, // UU15／BB：汉元鼎六年置交趾郡治羸𨻻（《汉书·地理志》）；原42为马援征二征年，误
     city_teluowulan: 1293,      // 特罗武兰，1293 年满者伯夷建
     city_luoxie: 633,           // 逻些（拉萨），633 年松赞干布迁都

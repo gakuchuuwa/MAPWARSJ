@@ -3779,7 +3779,7 @@ export class PlayerQuestSystem {
         const battleId = 'battleId' in fb ? fb.battleId : undefined;
         const classic = getClassicBattleById(battleId) ?? (fb as GeneralFirstBattle);
         const fromId = classic.chronicleFrom ?? this.quest?.cityId ?? null;
-        const fromCity = fromId ? this.deps.cityManager.getCity(fromId) : null;
+        const fromCity = fromId ? this.resolveChronicleFromCity(fromId) : null;
         const from = fromCity ? { lat: fromCity.latitude, lng: fromCity.longitude } : host.getPosition();
         const target = { lat: fb.targetLat, lng: fb.targetLng };
         const built = this.composeChronicleWaypointsPath(from, target, classic.routeVia ?? [], classic.routeFinalLeg);
@@ -3798,7 +3798,7 @@ export class PlayerQuestSystem {
         const classic = getClassicBattleById(battleId) ?? (fb as GeneralFirstBattle);
         const stops: Array<{ name: string; lat: number; lng: number; isBattle?: boolean }> = [];
         const fromId = classic.chronicleFrom ?? this.quest?.cityId ?? null;
-        const fromCity = fromId ? this.deps.cityManager.getCity(fromId) : null;
+        const fromCity = fromId ? this.resolveChronicleFromCity(fromId) : null;
         if (fromCity) stops.push({ name: fromCity.name, lat: fromCity.latitude, lng: fromCity.longitude });
         for (const p of classic.routeVia ?? []) {
             stops.push({ name: p.name, lat: p.lat, lng: p.lng });

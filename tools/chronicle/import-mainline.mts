@@ -1277,6 +1277,7 @@ const errors: string[] = [];
 }
 const factionName = new Map(FACTIONS.map((f) => [f.id, f.name]));
 // UU16：from／city／挂点可写 bf_*（战场点也是库内节点）
+const realCityIds = new Set<string>(CITIES_V2.map((c) => c.id));
 const cityIds = new Set<string>([
     ...CITIES_V2.map((c) => c.id),
     ...BATTLEFIELDS.map((b) => b.id),
@@ -1446,6 +1447,9 @@ for (const s of orderedScript) {
         if (!s.winner) errors.push(`${s.eventId} 缺史载胜方`);
         if (e['胜方阵营'] && s.winner && e['胜方阵营'] !== s.winner) errors.push(`${s.eventId} 胜方阵营不一致：脚本=${s.winner} vs json=${e['胜方阵营']}`);
         if (isSiege && !s.city) errors.push(`${s.eventId} 攻城战缺被攻据点`);
+        if (isSiege && city && !realCityIds.has(city.cityId)) {
+            errors.push(`${s.eventId} 攻城/守城目标 ${city.cityId} 不是真实据点（严禁落 bf_* 战场点）`);
+        }
         const extra = fx?.extra ?? [];
         for (const c of [city?.cityId, ...extra.map((x) => x.cityId)]) if (c && !cityIds.has(c)) errors.push(`${s.eventId} 据点 ${c} 不在库`);
         for (const f of [city?.before, city?.after, ...extra.map((x) => x.after)]) if (f && !factionName.has(f)) errors.push(`${s.eventId} 归属势力 ${f} 不在库`);
