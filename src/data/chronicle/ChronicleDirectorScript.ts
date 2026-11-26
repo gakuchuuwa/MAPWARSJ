@@ -1192,7 +1192,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // ── 第 112 棒 ──
     // 2026-11-26 BB 规矩8：建议额尔齐斯；当年无辉特本方已显据点 → 报缺，暂不改 from
     // 2026-11-26 UU：额尔齐斯／格登山无专名，挂也迷里≈32.9 km
-    B('evt_2431', '112', 'huite_amuersana', 'attacker', 'zhunge', 'attacker', { enemyGeneralId: 'zhunge_gen_727', from: 'city_emil', route: [p('握瑟德', 39.77, 78.56), p('固尔札', 43.901854, 81.315308)], troops: 1000 }),
+    B('evt_2431', '112', 'huite_amuersana', 'attacker', 'zhunge', 'attacker', { enemyGeneralId: 'zhunge_gen_727', from: 'city_emil', route: [p('孛罗营', 44.9, 82.07), p('固尔札', 43.901854, 81.315308)], troops: 1000 }),
     B('evt_2437', '112', 'agui', 'attacker', 'khoja', 'attacker', { enemyGeneralId: 'khoja_gen_728', from: 'city_kungang', city: at('city_shache', 'khoja', 'manzhou_d'), route: [p('拨换城', 41.17, 80.25), p('阿合奇', 40.3, 79.05), p('握瑟德', 39.77, 78.56)], troops: 7600 }),
     // 2026-11-26 BB归属：城ID配错→帕尼帕特近德里
     // 2026-11-26 UU第10轮：阿卜杜里自阿富汗入印，出发点改坎大哈（原德里→喀布尔回头）

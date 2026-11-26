@@ -1431,10 +1431,11 @@ buildingStyle: 'MONGOL', troops: 10000,
         note: '[五代王审知置关隶镇、北宋政和五年因贡白毫银针茶升政和县·闽北松溪上游山谷夯土卵石小县] 元至元间黄华于建宁政和起兵，明景泰前长期无城、正德嘉靖间始砌溪卵石矮垣周五百余丈（《八闽通志》《政和县志》），闽北偏远山县在城民户仅三四千人<1万，定城寨。', region: 'JIANGNAN',
         buildingStyle: 'JIANGNAN' },
     {
-        id: 'city_zhangzhou', name: '龙溪', factionId: 'tang',
+        // ── 2026-11-26 主人定：50km 内比名气，龙溪改叫厦门（id/坐标/路不动；年代名见 cityNameByEra）──
+        id: 'city_zhangzhou', name: '厦门', factionId: 'tang',
         lat: 24.51, lng: 117.65, type: 'small_city', isPort: true, troops: 10000,
         
-        note: '[唐宋漳州治至明代月港海贸期漳州府城·条石包砖周九里大邑] 唐垂拱置漳州治龙溪，南宋绍兴筑石城、明洪武万历包砖扩建府城垣，嘉靖隆庆海澄月港兴起后漳州府城与南厢商民达3–5万（《万历漳州府志》及曹树基考算），>1万且具砖石墙，定小城。', region: 'JIANGNAN',
+        note: '[唐宋漳州治至明代月港海贸期漳州府城·条石包砖周九里大邑；2026-11-26 主人定据点显示名改厦门] 唐垂拱置漳州治龙溪，南宋绍兴筑石城、明洪武万历包砖扩建府城垣，嘉靖隆庆海澄月港兴起后漳州府城与南厢商民达3–5万（《万历漳州府志》及曹树基考算），>1万且具砖石墙，定小城。', region: 'JIANGNAN',
         buildingStyle: 'JIANGNAN' },
     { id: 'city_tingzhou', name: '黄连', factionId: 'tang', lat: 26.26, lng: 116.65, type: 'small_city', troops: 10000, region: 'JIANGNAN', buildingStyle: 'JIANGNAN' , note: '[唐开元置汀州长汀郡（初驻黄连后移长汀）至宋明客家人首府汀州府·汀江条石包砖周六里府城] 控闽粤赣三省食盐官运枢纽，宋绍兴与明洪武四年因山临汀江修筑条石包砖六门府城（济川门现存，《崇祯汀州府志》），在城长汀县及水东盐埠关厢达2.5–3.5万，>1万定小城。' },
 

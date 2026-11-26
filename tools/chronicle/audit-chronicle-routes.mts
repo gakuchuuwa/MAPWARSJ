@@ -197,44 +197,14 @@ for (let i = 0; i < ml.length; i++) {
   if (chainedSame) {
     skippedChainFrom++;
   } else if (fromId && cityMap.has(fromId)) {
+    // 2026-11-26 主人／CC：出发点只看史书从哪出兵；删「出发城归属」审计（规矩总表第 10 条）
+    // 只留：出发据点当年显示不显示
     const dy = displayYear(fromId);
     if (dy != null && ev.year < dy) {
       fromBad.push({
         id: ev.id, title: ev.title, year: ev.year, from: fromId,
         issue: '未显示', detail: `显示年 ${fmtY(dy)} > 事件年 ${fmtY(ev.year)}`,
       });
-    }
-    const own = ownerAt(fromId, ev.year);
-    const rec = getGeneralRecordByGeneralId(ev.leadGeneralId);
-    const fac = rec?.factionId;
-    const enemy = ev.battle?.enemyFactionId ?? '';
-    // 🔴 UU15／CC 两级判法（只改脚本）：
-    // ① 本方／承继 → 通过
-    // ② 盟方／借道／客居：表归≠本场敌 → 通过（旧 B 不报）
-    // ③ 上一场刚攻下该出发城 → 通过
-    // 仅出发城表归＝敌方且非刚攻下 → 报红（A）
-    const prevConquered = !!(
-      prev
-      && fromId
-      && fac
-      && (prev.battle?.chronicleCity?.cityId === fromId || prev.battle?.targetCityId === fromId)
-      && prev.winner === 'attacker'
-      && sameSide(getGeneralRecordByGeneralId(prev.leadGeneralId)?.factionId, fac)
-    );
-    const before = ev.battle?.chronicleCity?.before;
-    const isSelf = !!fac && !!own && (sameSide(own, fac) || FROM_ALLY_OK.has(ev.id));
-    // 盟方／借道：表归不是敌 → 不报（旧 B）
-    // 敌方城：仅当表归＝敌、且≠开战前目标城归属（旧 A 口径）才报；刚攻下豁免
-    const isEnemyOwned = !!own && !!enemy && (own === enemy || sameSide(own, enemy));
-    if (fac && own && !isSelf && !prevConquered && isEnemyOwned && own !== before && !sameSide(before, fac)) {
-      const row: FromBad = {
-        id: ev.id, title: ev.title, year: ev.year, from: fromId,
-        issue: '归属异方',
-        detail: `表归 ${own}；随行 ${fac}；敌 ${enemy}${before ? `；开战前城 ${before}` : ''}`,
-        ab: 'A' as const,
-      };
-      fromBad.push(row);
-      fromOwnerA.push(row);
     }
   } else if (fromId && !chainedSame) {
     fromBad.push({ id: ev.id, title: ev.title, year: ev.year, from: fromId, issue: '据点不在库', detail: fromId });
@@ -322,13 +292,11 @@ const report = {
   mainlineCount: ml.length,
   rules: {
     continue: 'PlayerQuestSystem.ts:4077–4088；import-mainline.mts:346–349（同将且 !restart → 续行）',
-    fromSkipChain: '同将续行无 restart → 运行时不用 from，不计归属／未显示误报（CC 2026-11-26）',
+    fromSkipChain: '同将续行无 restart → 运行时不用 from，不计未显示误报（CC 2026-11-26）',
     sameSkipDefend: '守城就地／SAME_POINT_OK（泰吉拉等就地出动）→ 0 km 合法，剔出',
-    fromAllyOk: 'UU15／CC 两级：本方通过；表归≠敌（旧B盟方／借道）不报；上一场刚攻下通过；仅表归＝敌且非刚攻下报 A',
-    abSplit: 'A＝表归===敌势力；B 已不再报红（盟方／借道／客居／表桶问题）',
+    fromOwnerCheck: '已删（2026-11-26 主人：归属跟出发点无关；规矩总表第 10 条）',
     fromOverride: 'import-mainline.mts:343–402',
-    ownership: 'ChronicleCityOwnership.ts',
-    displayYear: 'min(CITY_FOUNDED_YEAR, 最早挂将 getGeneralDebutYear)',
+    displayYear: 'min(CITY_FOUNDED_YEAR, 最早挂将 getGeneralDebutYear)；出发据点只查当年显示不显示',
     screen: 'UU交付_逐场行军实测 totalSec；每屏 28 秒',
   },
   counts: {

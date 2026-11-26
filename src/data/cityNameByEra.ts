@@ -116,6 +116,8 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_jinchangcheng: [[-121, '冥安'], [620, '晋昌']],
     city_dasanguan: [[-206, '散关'], [738, '大散关']],
     city_guyangsai: [[-200, '稒阳'], [443, '怀朔镇']],
+    // 2026-11-26 主人定：原龙溪据点改叫厦门；BB：1650 郑成功改思明州，1680 清复厦门
+    city_zhangzhou: [[600, '龙溪'], [1650, '思明州'], [1680, '厦门']],
 };
 
 /**
