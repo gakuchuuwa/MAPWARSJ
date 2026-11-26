@@ -1517,6 +1517,231 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         note: '编年史 evt_1895 锡季河之战（1238 春，拔都西征军破尤里二世）。坐标取全库；最近据点特维尔 164km。不画路。',
     },
 
+    // ── UU16 无人之地改战场：狼居胥山 ──
+    {
+        id: 'bf_langjuxu',
+        name: '狼居胥山',
+        lat: 47.687578,
+        lng: 108.528442,
+        scriptYear: -119,
+        note: 'UU16：由 city_langjuxu 改战场点；坐标照旧。 scriptYear=-119。',
+    },
+    // ── UU16 无人之地改战场：姑衍山 ──
+    {
+        id: 'bf_guyanshan',
+        name: '姑衍山',
+        lat: 48.6184,
+        lng: 110.6488,
+        scriptYear: -119,
+        note: 'UU16：由 city_guyanshan 改战场点；坐标照旧。 scriptYear=-119。',
+    },
+    // ── UU16 无人之地改战场：燕然山 ──
+    {
+        id: 'bf_yanran',
+        name: '燕然山',
+        lat: 46.276728,
+        lng: 102.801819,
+        scriptYear: 89,
+        note: 'UU16：由 city_yanran 改战场点；坐标照旧。 scriptYear=89。',
+    },
+    // ── UU16 无人之地改战场：稽落山 ──
+    {
+        id: 'bf_jiluoshan',
+        name: '稽落山',
+        lat: 44.97439,
+        lng: 99.113159,
+        scriptYear: 89,
+        note: 'UU16：由 city_jiluoshan 改战场点；坐标照旧。 scriptYear=89。',
+    },
+    // ── UU16 无人之地改战场：涿邪山 ──
+    {
+        id: 'bf_luhun',
+        name: '涿邪山',
+        lat: 43.58829,
+        lng: 104.661255,
+        scriptYear: -90,
+        note: 'UU16：由 city_luhun 改战场点；坐标照旧。 scriptYear=-90。',
+    },
+    // ── UU16 无人之地改战场：金微山 ──
+    {
+        id: 'bf_naiman',
+        name: '金微山',
+        lat: 47.64,
+        lng: 88.29,
+        scriptYear: 91,
+        note: 'UU16：由 city_naiman 改战场点；坐标照旧。 scriptYear=91。',
+    },
+    // ── UU16 无人之地改战场：不儿罕山 ──
+    {
+        id: 'bf_burhan',
+        name: '不儿罕山',
+        lat: 48.5,
+        lng: 109,
+        scriptYear: 1200,
+        note: 'UU16：由 city_burhan 改战场点；坐标照旧。 scriptYear=1200。',
+    },
+    // ── UU16 无人之地改战场：于都斤山 ──
+    {
+        id: 'bf_otuken',
+        name: '于都斤山',
+        lat: 47.602542,
+        lng: 101.230774,
+        scriptYear: 550,
+        note: 'UU16：由 city_otuken 改战场点；坐标照旧。 scriptYear=550（推算）。 BB年份核对未单列；沿用原表建城年（约550突厥立牙于都斤山）',
+    },
+    // ── UU16 无人之地改战场：弹汗山 ──
+    {
+        id: 'bf_danhanshan',
+        name: '弹汗山',
+        lat: 41.08,
+        lng: 114.02,
+        scriptYear: 156,
+        note: 'UU16：由 city_danhanshan 改战场点；坐标照旧。 scriptYear=156。',
+    },
+    // ── UU16 无人之地改战场：白狼山 ──
+    {
+        id: 'bf_bailangshan',
+        name: '白狼山',
+        lat: 41.4,
+        lng: 119.64,
+        scriptYear: 207,
+        note: 'UU16：由 city_bailangshan 改战场点；坐标照旧。 scriptYear=207。',
+    },
+    // ── UU16 无人之地改战场：恶阳岭 ──
+    {
+        id: 'bf_eyangling',
+        name: '恶阳岭',
+        lat: 39.91,
+        lng: 111.65,
+        scriptYear: 630,
+        note: 'UU16：由 city_eyangling 改战场点；坐标照旧。 scriptYear=630。',
+    },
+    // ── UU16 无人之地改战场：马盂山 ──
+    {
+        id: 'bf_songmo',
+        name: '马盂山',
+        lat: 41.01735,
+        lng: 118.699036,
+        scriptYear: 916,
+        note: 'UU16：由 city_songmo 改战场点；坐标照旧。 scriptYear=916（推算）。 马盂山在辽西奚地，该地首次可定位的兵事为契丹建国前后与奚、室韦相争（916前后）；950无据',
+    },
+    // ── UU16 无人之地改战场：鬼哭山 ──
+    {
+        id: 'bf_guikushan',
+        name: '鬼哭山',
+        lat: 24.85,
+        lng: 96.82,
+        scriptYear: 1441,
+        note: 'UU16：由 city_guikushan 改战场点；坐标照旧。 scriptYear=1441。',
+    },
+    // ── UU16 无人之地改战场：兴势山 ──
+    {
+        id: 'bf_yangxian',
+        name: '兴势山',
+        lat: 33.352,
+        lng: 107.582,
+        scriptYear: 244,
+        note: 'UU16：由 city_yangxian 改战场点；坐标照旧。 scriptYear=244。',
+    },
+    // ── UU16 无人之地改战场：壶头山 ──
+    {
+        id: 'bf_wulingshan',
+        name: '壶头山',
+        lat: 29.1167,
+        lng: 110.4667,
+        scriptYear: 49,
+        note: 'UU16：由 city_wulingshan 改战场点；坐标照旧。 scriptYear=49。',
+    },
+    // ── UU16 无人之地改战场：厓山 ──
+    {
+        id: 'bf_xinhui',
+        name: '厓山',
+        lat: 22.53,
+        lng: 113.04,
+        scriptYear: 1279,
+        note: 'UU16：由 city_xinhui 改战场点；坐标照旧。 scriptYear=1279。',
+    },
+    // ── UU16 无人之地改战场：白波谷 ──
+    {
+        id: 'bf_baibogu',
+        name: '白波谷',
+        lat: 36.135621,
+        lng: 112.206116,
+        scriptYear: 188,
+        note: 'UU16：由 city_baibogu 改战场点；坐标照旧。 scriptYear=188。',
+    },
+    // ── UU16 无人之地改战场：子午谷 ──
+    {
+        id: 'bf_ziwu',
+        name: '子午谷',
+        lat: 33.31223,
+        lng: 108.124695,
+        scriptYear: 230,
+        note: 'UU16：由 city_ziwu 改战场点；坐标照旧。 scriptYear=230。',
+    },
+    // ── UU16 无人之地改战场：大斗拔谷 ──
+    {
+        id: 'bf_dadoubagu',
+        name: '大斗拔谷',
+        lat: 38.0011,
+        lng: 100.9125,
+        scriptYear: 609,
+        note: 'UU16：由 city_dadoubagu 改战场点；坐标照旧。 scriptYear=609（推算）。 BB年份核对未单列；沿用原表建城年（609隋炀帝西征经大斗拔谷）',
+    },
+    // ── UU16 无人之地改战场：息谷 ──
+    {
+        id: 'bf_xicheng',
+        name: '息谷',
+        lat: 39.62,
+        lng: 125.66,
+        scriptYear: 400,
+        note: 'UU16：由 city_xicheng 改战场点；坐标照旧。 scriptYear=400（推算）。 BB年份核对未单列；沿用原表建城年（约4世纪息谷聚落著录）',
+    },
+    // ── UU16 无人之地改战场：汪吉河 ──
+    {
+        id: 'bf_kereyid',
+        name: '汪吉河',
+        lat: 46.600064,
+        lng: 104.570618,
+        scriptYear: 1200,
+        note: 'UU16：由 city_kereyid 改战场点；坐标照旧。 scriptYear=1200。',
+    },
+    // ── UU16 无人之地改战场：斡难河 ──
+    {
+        id: 'bf_onon',
+        name: '斡难河',
+        lat: 49,
+        lng: 112,
+        scriptYear: 1201,
+        note: 'UU16：由 city_onon 改战场点；坐标照旧。 scriptYear=1201。',
+    },
+    // ── UU16 无人之地改战场：河套 ──
+    {
+        id: 'bf_hetao',
+        name: '河套',
+        lat: 40.442769,
+        lng: 109.333191,
+        scriptYear: -127,
+        note: 'UU16：由 city_hetao 改战场点；坐标照旧。 scriptYear=-127。',
+    },
+    // ── UU16 无人之地改战场：君子津 ──
+    {
+        id: 'bf_yunzhongcheng',
+        name: '君子津',
+        lat: 40.2732,
+        lng: 111.1404,
+        scriptYear: 391,
+        note: 'UU16：由 city_yunzhongcheng 改战场点；坐标照旧。 scriptYear=391（推算）。 君子津为云中以南黄河渡口，见于北魏道武帝破刘卫辰一役（391前后）；前300年无战',
+    },
+    // ── UU16 无人之地改战场：青岭牙帐 ──
+    {
+        id: 'bf_woluduocheng',
+        name: '青岭牙帐',
+        lat: 47.698601,
+        lng: 102.631531,
+        scriptYear: -119,
+        note: 'UU16：由 city_woluduocheng 改战场点；坐标照旧。 scriptYear=-119（推算）。 青岭为匈奴牙帐所在，汉军首次深入单于牙帐区域是前119年漠北决战；−129无据',
+    },
 ];
 
 /** 按 id 取战场 */

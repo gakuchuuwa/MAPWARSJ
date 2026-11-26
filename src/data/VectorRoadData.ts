@@ -279,7 +279,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "息城-平壤",
                 type: "road",
                 id: "road_city_xicheng_city_pyongyang_1780132067235",
-                startConnection: "city_xicheng",
+                startConnection: "bf_xicheng",
                 endConnection: "city_pyongyang"
             },
             geometry: {
@@ -1682,7 +1682,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_qudiaoalan_city_langjuxu_1780144046369",
                 startConnection: "city_qudiaoalan",
-                endConnection: "city_langjuxu"
+                endConnection: "bf_langjuxu"
             },
             geometry: {
                 type: "LineString",
@@ -1707,7 +1707,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_duluohe_city_yanran_1780144046384",
                 startConnection: "city_duluohe",
-                endConnection: "city_yanran"
+                endConnection: "bf_yanran"
             },
             geometry: {
                 type: "LineString",
@@ -1733,7 +1733,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_douweihunhe_city_woluduocheng_1780144046454",
                 startConnection: "city_douweihunhe",
-                endConnection: "city_woluduocheng"
+                endConnection: "bf_woluduocheng"
             },
             geometry: {
                 type: "LineString",
@@ -1788,8 +1788,8 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "于都斤山-窝鲁朵城",
                 type: "road",
                 id: "road_city_otuken_city_woluduocheng_1780144046482",
-                startConnection: "city_otuken",
-                endConnection: "city_woluduocheng"
+                startConnection: "bf_otuken",
+                endConnection: "bf_woluduocheng"
             },
             geometry: {
                 type: "LineString",
@@ -1882,7 +1882,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_fuhai_city_naiman_1780144046546",
                 startConnection: "city_fuhai",
-                endConnection: "city_naiman"
+                endConnection: "bf_naiman"
             },
             geometry: {
                 type: "LineString",
@@ -1919,7 +1919,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_teerhunjuntai_city_otuken_1780144046568",
                 startConnection: "city_teerhunjuntai",
-                endConnection: "city_otuken"
+                endConnection: "bf_otuken"
             },
             geometry: {
                 type: "LineString",
@@ -1963,7 +1963,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_saierwusu_city_junjishan_1780144046576",
                 startConnection: "city_saierwusu",
-                endConnection: "city_junjishan"
+                endConnection: "bf_junjishan"
             },
             geometry: {
                 type: "LineString",
@@ -2028,8 +2028,8 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "汪吉河-燕然山",
                 type: "road",
                 id: "road_city_kereyid_city_yanran_1780144046631",
-                startConnection: "city_kereyid",
-                endConnection: "city_yanran"
+                startConnection: "bf_kereyid",
+                endConnection: "bf_yanran"
             },
             geometry: {
                 type: "LineString",
@@ -2059,7 +2059,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "浚稽山-燕然勒石",
                 type: "road",
                 id: "road_city_junjishan_city_yanran_stone_1780144046640",
-                startConnection: "city_junjishan",
+                startConnection: "bf_junjishan",
                 endConnection: "city_yanran_stone"
             },
             geometry: {
@@ -2205,7 +2205,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "阿尔泰-额尔齐斯",
                 type: "road",
                 id: "road_city_naiman_city_jinshan_1780144046720",
-                startConnection: "city_naiman",
+                startConnection: "bf_naiman",
                 endConnection: "city_jinshan"
             },
             geometry: {
@@ -2576,7 +2576,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "河套-河南地",
                 type: "road",
                 id: "road_city_hetao_city_ordos_1780145531391",
-                startConnection: "city_hetao",
+                startConnection: "bf_hetao",
                 endConnection: "city_ordos"
             },
             geometry: {
@@ -2636,7 +2636,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "河套-敕勒川",
                 type: "road",
                 id: "road_city_hetao_city_chilechuan_1780145537368",
-                startConnection: "city_hetao",
+                startConnection: "bf_hetao",
                 endConnection: "city_chilechuan"
             },
             geometry: {
@@ -2900,7 +2900,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_karakorum_city_yanran_1780145625995",
                 startConnection: "city_karakorum",
-                endConnection: "city_yanran"
+                endConnection: "bf_yanran"
             },
             geometry: {
                 type: "LineString",
@@ -2980,7 +2980,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_ruoshui_city_luhun_1780145691701",
                 startConnection: "city_ruoshui",
-                endConnection: "city_luhun"
+                endConnection: "bf_luhun"
             },
             geometry: {
                 type: "LineString",
@@ -3039,7 +3039,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_zhangye_city_dadoubagu_1780145720248",
                 startConnection: "city_zhangye",
-                endConnection: "city_dadoubagu"
+                endConnection: "bf_dadoubagu"
             },
             geometry: {
                 type: "LineString",
@@ -3067,8 +3067,8 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "狼居胥山-不儿罕山",
                 type: "road",
                 id: "road_city_langjuxu_city_burhan_1780145782047",
-                startConnection: "city_langjuxu",
-                endConnection: "city_burhan"
+                startConnection: "bf_langjuxu",
+                endConnection: "bf_burhan"
             },
             geometry: {
                 type: "LineString",
@@ -3571,7 +3571,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "窝鲁朵城-哈拉和林",
                 type: "road",
                 id: "road_city_woluduocheng_city_karakorum_1780146159726",
-                startConnection: "city_woluduocheng",
+                startConnection: "bf_woluduocheng",
                 endConnection: "city_karakorum"
             },
             geometry: {
@@ -3786,7 +3786,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "浚稽山-库伦",
                 type: "road",
                 id: "road_city_junjishan_city_kulun_1780146874498",
-                startConnection: "city_junjishan",
+                startConnection: "bf_junjishan",
                 endConnection: "city_kulun"
             },
             geometry: {
@@ -8749,7 +8749,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "新会-番禺",
                 type: "road",
                 id: "road_city_xinhui_city_panyu_1780154278987",
-                startConnection: "city_xinhui",
+                startConnection: "bf_xinhui",
                 endConnection: "city_panyu"
             },
             geometry: {
@@ -10435,7 +10435,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_cili_city_wulingshan_1780155359553",
                 startConnection: "city_cili",
-                endConnection: "city_wulingshan"
+                endConnection: "bf_wulingshan"
             },
             geometry: {
                 type: "LineString",
@@ -11312,7 +11312,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_linfen_city_baibogu_1780156757186",
                 startConnection: "city_linfen",
-                endConnection: "city_baibogu"
+                endConnection: "bf_baibogu"
             },
             geometry: {
                 type: "LineString",
@@ -11335,7 +11335,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_hanzhong_city_yangxian_1780156757301",
                 startConnection: "city_hanzhong",
-                endConnection: "city_yangxian"
+                endConnection: "bf_yangxian"
             },
             geometry: {
                 type: "LineString",
@@ -11487,8 +11487,8 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "洋县-子午谷",
                 type: "road",
                 id: "road_city_yangxian_city_ziwu_1780156758003",
-                startConnection: "city_yangxian",
-                endConnection: "city_ziwu"
+                startConnection: "bf_yangxian",
+                endConnection: "bf_ziwu"
             },
             geometry: {
                 type: "LineString",
@@ -12293,7 +12293,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "子午谷-长安",
                 type: "road",
                 id: "road_city_ziwu_city_changan_1780157295164",
-                startConnection: "city_ziwu",
+                startConnection: "bf_ziwu",
                 endConnection: "city_changan"
             },
             geometry: {
@@ -12330,7 +12330,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "子午谷-金州",
                 type: "road",
                 id: "road_city_ziwu_city_jinzhou_shanxi_1780157322683",
-                startConnection: "city_ziwu",
+                startConnection: "bf_ziwu",
                 endConnection: "city_jinzhou_shanxi"
             },
             geometry: {
@@ -13267,7 +13267,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "马盂山-古北口",
                 type: "road",
                 id: "road_city_songmo_city_gubeikou_1780158231040",
-                startConnection: "city_songmo",
+                startConnection: "bf_songmo",
                 endConnection: "city_gubeikou"
             },
             geometry: {
@@ -14567,7 +14567,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "白狼山-朝阳",
                 type: "road",
                 id: "road_city_bailangshan_city_chaoyang_1780165660690",
-                startConnection: "city_bailangshan",
+                startConnection: "bf_bailangshan",
                 endConnection: "city_chaoyang"
             },
             geometry: {
@@ -14644,8 +14644,8 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "白狼山-马盂山",
                 type: "road",
                 id: "road_city_bailangshan_city_songmo_1780166310072",
-                startConnection: "city_bailangshan",
-                endConnection: "city_songmo"
+                startConnection: "bf_bailangshan",
+                endConnection: "bf_songmo"
             },
             geometry: {
                 type: "LineString",
@@ -14760,7 +14760,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "白波谷-长子",
                 type: "road",
                 id: "road_city_baibogu_city_shangdang_1780167576238",
-                startConnection: "city_baibogu",
+                startConnection: "bf_baibogu",
                 endConnection: "city_shangdang"
             },
             geometry: {
@@ -14786,7 +14786,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "汪吉河-库伦",
                 type: "road",
                 id: "road_city_kereyid_city_kulun_1780170762599",
-                startConnection: "city_kereyid",
+                startConnection: "bf_kereyid",
                 endConnection: "city_kulun"
             },
             geometry: {
@@ -15967,7 +15967,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_guoneicheng_city_xicheng_1780868251550",
                 startConnection: "city_guoneicheng",
-                endConnection: "city_xicheng"
+                endConnection: "bf_xicheng"
             },
             geometry: {
                 type: "LineString",
@@ -16272,7 +16272,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "马盂山-降圣",
                 type: "road",
                 id: "road_city_songmo_city_jiangsheng_1780902142913",
-                startConnection: "city_songmo",
+                startConnection: "bf_songmo",
                 endConnection: "city_jiangsheng"
             },
             geometry: {
@@ -19159,7 +19159,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "新会-高凉",
                 type: "road",
                 id: "road_city_xinhui_city_gaoliang_1781253479137",
-                startConnection: "city_xinhui",
+                startConnection: "bf_xinhui",
                 endConnection: "city_gaoliang"
             },
             geometry: {
@@ -21940,7 +21940,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_shengle_city_eyangling_1781789141370",
                 startConnection: "city_shengle",
-                endConnection: "city_eyangling"
+                endConnection: "bf_eyangling"
             },
             geometry: {
                 type: "LineString",
@@ -21961,7 +21961,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "恶阳岭-武州塞",
                 type: "road",
                 id: "road_city_eyangling_city_wuzhousai_1781789147157",
-                startConnection: "city_eyangling",
+                startConnection: "bf_eyangling",
                 endConnection: "city_wuzhousai"
             },
             geometry: {
@@ -22154,7 +22154,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_woluduobali_city_langjuxu_1781879050545",
                 startConnection: "city_woluduobali",
-                endConnection: "city_langjuxu"
+                endConnection: "bf_langjuxu"
             },
             geometry: {
                 type: "LineString",
@@ -26248,7 +26248,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "壶头山-来凤",
                 type: "road",
                 id: "road_city_wulingshan_city_laifeng_1782936273585",
-                startConnection: "city_wulingshan",
+                startConnection: "bf_wulingshan",
                 endConnection: "city_laifeng"
             },
             geometry: {
@@ -26397,7 +26397,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_guihua_city_yunzhongcheng_1782942001956",
                 startConnection: "city_guihua",
-                endConnection: "city_yunzhongcheng"
+                endConnection: "bf_yunzhongcheng"
             },
             geometry: {
                 type: "LineString",
@@ -26421,7 +26421,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "云中城-盛乐",
                 type: "road",
                 id: "road_city_yunzhongcheng_city_shengle_1782942006463",
-                startConnection: "city_yunzhongcheng",
+                startConnection: "bf_yunzhongcheng",
                 endConnection: "city_shengle"
             },
             geometry: {
@@ -26444,7 +26444,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "云中城-九原",
                 type: "road",
                 id: "road_city_yunzhongcheng_city_chilechuan_1782942015161",
-                startConnection: "city_yunzhongcheng",
+                startConnection: "bf_yunzhongcheng",
                 endConnection: "city_chilechuan"
             },
             geometry: {
@@ -26508,7 +26508,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_haomen_city_dadoubagu_1782944690170",
                 startConnection: "city_haomen",
-                endConnection: "city_dadoubagu"
+                endConnection: "bf_dadoubagu"
             },
             geometry: {
                 type: "LineString",
@@ -27050,7 +27050,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_pinglong_city_wulingshan_1783356325730",
                 startConnection: "city_pinglong",
-                endConnection: "city_wulingshan"
+                endConnection: "bf_wulingshan"
             },
             geometry: {
                 type: "LineString",
@@ -27456,7 +27456,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "恶阳岭-偏头关",
                 type: "road",
                 id: "road_city_eyangling_city_piantouguan_1783507138070",
-                startConnection: "city_eyangling",
+                startConnection: "bf_eyangling",
                 endConnection: "city_piantouguan"
             },
             geometry: {
@@ -27483,7 +27483,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_dongshengzhou_city_yunzhongcheng_1783507156055",
                 startConnection: "city_dongshengzhou",
-                endConnection: "city_yunzhongcheng"
+                endConnection: "bf_yunzhongcheng"
             },
             geometry: {
                 type: "LineString",
@@ -28020,8 +28020,8 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "不儿罕山-姑衍山",
                 type: "road",
                 id: "road_city_burhan_city_guyanshan_1784473101159",
-                startConnection: "city_burhan",
-                endConnection: "city_guyanshan"
+                startConnection: "bf_burhan",
+                endConnection: "bf_guyanshan"
             },
             geometry: {
                 type: "LineString",
@@ -28070,7 +28070,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "姑衍山-斡难河",
                 type: "road",
                 id: "road_city_guyanshan_city_sangguer_1784473147709",
-                startConnection: "city_guyanshan",
+                startConnection: "bf_guyanshan",
                 endConnection: "city_sangguer"
             },
             geometry: {
@@ -28112,7 +28112,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "稽落山-黑沙城",
                 type: "road",
                 id: "road_city_jiluoshan_city_heishacheng_1784473776821",
-                startConnection: "city_jiluoshan",
+                startConnection: "bf_jiluoshan",
                 endConnection: "city_heishacheng"
             },
             geometry: {
@@ -28132,7 +28132,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_hanhai_city_luhun_1784473948508",
                 startConnection: "city_hanhai",
-                endConnection: "city_luhun"
+                endConnection: "bf_luhun"
             },
             geometry: {
                 type: "LineString",
@@ -40886,7 +40886,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "金微山-也儿的石",
                 type: "road",
                 id: "road_city_naiman_city_yeerdishi_1788855446403",
-                startConnection: "city_naiman",
+                startConnection: "bf_naiman",
                 endConnection: "city_yeerdishi"
             },
             geometry: {
@@ -50290,7 +50290,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_hangai_city_otuken_1792767414616",
                 startConnection: "city_hangai",
-                endConnection: "city_otuken"
+                endConnection: "bf_otuken"
             },
             geometry: {
                 type: "LineString",
@@ -50315,8 +50315,8 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "姑衍山-斡难河",
                 type: "road",
                 id: "road_city_guyanshan_city_onon_1792767477481",
-                startConnection: "city_guyanshan",
-                endConnection: "city_onon"
+                startConnection: "bf_guyanshan",
+                endConnection: "bf_onon"
             },
             geometry: {
                 type: "LineString",
@@ -50351,7 +50351,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "斡难河-乌利洪",
                 type: "road",
                 id: "road_city_onon_city_wulihong_1792767484604",
-                startConnection: "city_onon",
+                startConnection: "bf_onon",
                 endConnection: "city_wulihong"
             },
             geometry: {
@@ -53411,7 +53411,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "姑衍山-⚔十三翼战役",
                 type: "road",
                 id: "road_city_guyanshan_bf_cam4_1_1793183031355",
-                startConnection: "city_guyanshan",
+                startConnection: "bf_guyanshan",
                 endConnection: "bf_cam4_1"
             },
             geometry: {
@@ -62577,7 +62577,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_jining_city_danhanshan_1794626475389",
                 startConnection: "city_jining",
-                endConnection: "city_danhanshan"
+                endConnection: "bf_danhanshan"
             },
             geometry: {
                 type: "LineString",
@@ -62602,7 +62602,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "弹汗山-兴和城",
                 type: "road",
                 id: "road_city_danhanshan_city_xinghe_1794626479839",
-                startConnection: "city_danhanshan",
+                startConnection: "bf_danhanshan",
                 endConnection: "city_xinghe"
             },
             geometry: {
@@ -62623,7 +62623,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "弹汗山-马城",
                 type: "road",
                 id: "road_city_danhanshan_city_macheng_1794626484924",
-                startConnection: "city_danhanshan",
+                startConnection: "bf_danhanshan",
                 endConnection: "city_macheng"
             },
             geometry: {
@@ -67584,7 +67584,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 type: "road",
                 id: "road_city_mizhina_city_guikushan_1794651749828",
                 startConnection: "city_mizhina",
-                endConnection: "city_guikushan"
+                endConnection: "bf_guikushan"
             },
             geometry: {
                 type: "LineString",
@@ -67611,7 +67611,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "鬼哭山-瑞波",
                 type: "road",
                 id: "road_city_guikushan_city_shwebo_1794651765750",
-                startConnection: "city_guikushan",
+                startConnection: "bf_guikushan",
                 endConnection: "city_shwebo"
             },
             geometry: {
@@ -69370,7 +69370,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "稽落山-⚔浚稽山之战",
                 type: "road",
                 id: "road_city_jiluoshan_bf_junjishan_1794743216967",
-                startConnection: "city_jiluoshan",
+                startConnection: "bf_jiluoshan",
                 endConnection: "bf_junjishan"
             },
             geometry: {
@@ -70327,7 +70327,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "涿邪山-⚔漠南破北庭之战",
                 type: "road",
                 id: "road_city_luhun_bf_yinshan_beiyuan_1794744552842",
-                startConnection: "city_luhun",
+                startConnection: "bf_luhun",
                 endConnection: "bf_yinshan_beiyuan"
             },
             geometry: {
@@ -70506,7 +70506,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "稽落山-⚔涿邪山之战",
                 type: "road",
                 id: "road_city_jiluoshan_bf_zhuoxieshan_1794744808712",
-                startConnection: "city_jiluoshan",
+                startConnection: "bf_jiluoshan",
                 endConnection: "bf_zhuoxieshan"
             },
             geometry: {
@@ -71350,7 +71350,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "息谷-⚔龟州之战",
                 type: "road",
                 id: "road_city_xicheng_bf_guizhou_1794747353846",
-                startConnection: "city_xicheng",
+                startConnection: "bf_xicheng",
                 endConnection: "bf_guizhou"
             },
             geometry: {
@@ -73215,7 +73215,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "金微山-⚔和通泊之战",
                 type: "road",
                 id: "road_city_naiman_bf_hetongbo_1794751269804",
-                startConnection: "city_naiman",
+                startConnection: "bf_naiman",
                 endConnection: "bf_hetongbo"
             },
             geometry: {
@@ -73622,7 +73622,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "兴势山-傥谷",
                 type: "road",
                 id: "road_city_yangxian_city_tanggu_1794805255001",
-                startConnection: "city_yangxian",
+                startConnection: "bf_yangxian",
                 endConnection: "city_tanggu"
             },
             geometry: {
@@ -84521,7 +84521,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "白波谷-端氏",
                 type: "road",
                 id: "road_city_baibogu_city_duanshi_1794817138972",
-                startConnection: "city_baibogu",
+                startConnection: "bf_baibogu",
                 endConnection: "city_duanshi"
             },
             geometry: {
@@ -93229,7 +93229,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 name: "马盂山-卢龙塞",
                 type: "road",
                 id: "road_city_songmo_city_lulong_pass_1795318912395",
-                startConnection: "city_songmo",
+                startConnection: "bf_songmo",
                 endConnection: "city_lulong_pass"
             },
             geometry: {

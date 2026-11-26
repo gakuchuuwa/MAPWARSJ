@@ -15,12 +15,12 @@
     },
     "evt_0021": {
       "title": "药杀水战役",
-      "战略锚点": "开拔；雷伊；图斯；赫拉特",
+      "战略锚点": "开拔；雷伊；图斯；蓝氏城",
       "cityIds": [
         "city_babilun",
         "city_leiyi",
         "city_tusi",
-        "city_helate_city"
+        "city_lanshi"
       ],
       "screensWritten": 4,
       "proposedScreens": 4
@@ -88,12 +88,12 @@
     },
     "evt_0232": {
       "title": "药杀水之战",
-      "战略锚点": "开拔；里海门；图斯；赫拉特",
+      "战略锚点": "开拔；里海门；图斯；蓝氏城",
       "cityIds": [
         "city_bosibolisi",
         "city_lihaimen",
         "city_tusi",
-        "city_helate_city"
+        "city_lanshi"
       ],
       "screensWritten": 4,
       "proposedScreens": 4
@@ -162,10 +162,10 @@
     },
     "evt_0493": {
       "title": "余吾水会战",
-      "战略锚点": "开拔；涿邪山",
+      "战略锚点": "开拔；高阙塞",
       "cityIds": [
-        "city_linrong",
-        "city_luhun"
+        "city_chilechuan",
+        "city_gaoque"
       ],
       "screensWritten": 2,
       "proposedScreens": 2
@@ -193,14 +193,13 @@
     },
     "evt_0544": {
       "title": "迪拉基乌姆战役",
-      "战略锚点": "开拔；马西利亚；罗马",
+      "战略锚点": "开拔；布林迪西",
       "cityIds": [
         "city_ilerda",
-        "city_masailiya",
-        "city_luoma"
+        "city_brundisium"
       ],
-      "screensWritten": 3,
-      "proposedScreens": 3
+      "screensWritten": 2,
+      "proposedScreens": 2
     },
     "evt_0547": {
       "title": "泽拉战役",

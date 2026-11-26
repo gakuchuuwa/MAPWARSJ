@@ -21,6 +21,7 @@ import { FACTIONS } from '../../src/data/factions';
 import { CITIES_V2 } from '../../src/data/cities_v2';
 import { CITY_FOUNDED_YEAR } from '../../src/data/cityFoundedYears';
 import { CITY_DISPLAY_NAMES } from '../../src/data/cityDisplayNames';
+import { CITY_NAME_BY_ERA, cityNameInYear } from '../../src/data/cityNameByEra';
 import { NAVAL_BATTLE_PARAMS } from '../../src/data/NavalBattleParams.generated';
 import { SeaApproachBuilder } from './sea-approach.mts';
 
@@ -527,6 +528,80 @@ const BROADCAST_GATE_EVENTS: ReadonlySet<string> = new Set([
     'evt_1843',
     'evt_1844',
     'evt_1848',
+
+    // GG 播报导入 20261126090710.（剧本模式/99_GG任务与交付/GG交付_分屏战略播报_15场_v2_2026-11-26.json）
+    'evt_0885',
+    'evt_0886',
+    'evt_1070',
+    'evt_1173',
+    'evt_1237',
+    'evt_1280',
+    'evt_1380',
+    'evt_1888',
+    'evt_2079',
+    'evt_2213',
+    'evt_2273',
+    'evt_2338',
+    'evt_2408',
+    'evt_2431',
+    'evt_2440',
+
+    // GG 播报导入 20261126091543.（剧本模式/99_GG任务与交付/GG交付_剩余战略播报_2026-11-26.json）
+    'evt_0637',
+    'evt_0645',
+    'evt_0682',
+    'evt_0687',
+    'evt_0691',
+    'evt_0699',
+    'evt_0787',
+    'evt_0791',
+    'evt_0808',
+    'evt_0920',
+    'evt_1001',
+    'evt_1019',
+    'evt_1024',
+    'evt_1032',
+    'evt_1033',
+    'evt_1079',
+    'evt_1082',
+    'evt_1139',
+    'evt_1151',
+    'evt_1176',
+    'evt_1222',
+    'evt_1307',
+    'evt_1322',
+    'evt_1349',
+    'evt_1381',
+    'evt_1385',
+    'evt_1479',
+    'evt_1537',
+    'evt_1541',
+    'evt_1552',
+    'evt_1558',
+    'evt_1709',
+    'evt_1713',
+    'evt_1821',
+    'evt_1833',
+    'evt_1847',
+    'evt_1859',
+    'evt_1878',
+    'evt_1897',
+    'evt_1898',
+    'evt_1899',
+    'evt_1902',
+    'evt_1937',
+    'evt_1943',
+    'evt_2149',
+    // UU15：evt_2150 旧战术含「大帝」卡门禁，未改文案，暂不进 GATE
+    'evt_2151',
+    'evt_2271',
+    'evt_2348',
+    'evt_2443',
+    'evt_2471',
+
+    // GG 播报导入 20261126093034.（剧本模式/99_GG任务与交付/_tmp_年代名修订36场_除两场_UU16.json）
+    'evt_1941',
+    'evt_2034',
 ]);
 
 /**
@@ -1332,3 +1407,47 @@ const snapTmp = `${SNAPSHOT_OUT}.tmp`;
 writeFileSync(snapTmp, JSON.stringify(snapshot, null, 2) + '\n', 'utf-8');
 renameSync(snapTmp, SNAPSHOT_OUT);
 console.log(`已生成只读审读快照 ${SNAPSHOT_OUT}：${snapshot.events.length} 场（禁手改）`);
+
+// ── UU14／BB 提／CC 核：两项软检查（只报告、不阻断）─────────────────────────
+{
+    const viaRe = /(途经|经过|取道)([\u4e00-\u9fff]{1,8})|(?<![途经已曾经不未])经([\u4e00-\u9fff]{2,8})/g;
+    const softVia: string[] = [];
+    const softEra: string[] = [];
+    // 年代名 → [{cityId, fromYear}]（仅收录出现在 CITY_NAME_BY_ERA 的专名）
+    const eraNameIndex = new Map<string, Array<{ cityId: string; fromYear: number }>>();
+    for (const [cid, segs] of Object.entries(CITY_NAME_BY_ERA)) {
+        for (const [fromYear, name] of segs) {
+            if (!eraNameIndex.has(name)) eraNameIndex.set(name, []);
+            eraNameIndex.get(name)!.push({ cityId: cid, fromYear });
+        }
+    }
+    // 按字长降序，避免短名误伤
+    const eraNames = [...eraNameIndex.keys()].sort((a, b) => b.length - a.length);
+    for (const ev of out) {
+        if (ev.strategic.length === 1) {
+            const seg = ev.strategic[0] ?? '';
+            viaRe.lastIndex = 0;
+            let m: RegExpExecArray | null;
+            while ((m = viaRe.exec(seg))) {
+                const hit = m[0];
+                // 过滤常见非地名「经」搭配
+                if (/^经(济|常|过|历|年|受|得|手|略|营|典|纶|费|度|验|管|由|纬|纶)/.test(hit)) continue;
+                softVia.push(`${ev.id} 1屏「${hit}」`);
+            }
+        }
+        const year = ev.year;
+        const blob = [...ev.strategic, ...ev.tactical].join('\n');
+        // UU16／BB：只报「年代名表里有、但该年尚未启用或已弃用」的专名；表外名不报。
+        // 任一城该年仍用此名 → 不算错（州郡县通称与当年分段重合时也不报）。
+        for (const name of eraNames) {
+            if (!blob.includes(name)) continue;
+            const owners = eraNameIndex.get(name)!;
+            const activeSomewhere = owners.some(({ cityId }) => cityNameInYear(cityId, year) === name);
+            if (activeSomewhere) continue;
+            softEra.push(`${ev.id} 年${year} 文用「${name}」→年代名表该年未启用或已弃用`);
+        }
+    }
+    const softPath = '剧本模式/99_GG任务与交付/UU交付_播报软检查_经途经与年代名_2026-11-26.json';
+    writeFileSync(softPath, JSON.stringify({ generatedAt: new Date().toISOString(), softVia, softEra }, null, 2) + '\n', 'utf8');
+    console.warn(`ℹ 软检查（不拦）：1屏经/途经/经过/取道 ${softVia.length} 处；年代名不合年 ${softEra.length} 处 → ${softPath}`);
+}

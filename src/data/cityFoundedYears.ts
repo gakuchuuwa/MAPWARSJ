@@ -230,7 +230,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_malacca: 1400,         // 马六甲，约 1400 年拜里米苏拉建
     // 2026-11-26 BB第2幕：成吉思汗 1220 定都；此前无城
     city_karakorum: 1220,
-    city_shenglong: 42, // BB第3幕要866／龙编；龙编库无，浪泊战场豁免仍42（年代名866前不叫昇龙）
+    city_shenglong: -111, // UU15／BB：汉元鼎六年置交趾郡治羸𨻻（《汉书·地理志》）；原42为马援征二征年，误
     city_teluowulan: 1293,      // 特罗武兰，1293 年满者伯夷建
     city_luoxie: 633,           // 逻些（拉萨），633 年松赞干布迁都
     city_dunhuang: -111,        // 敦煌，公元前111年汉武帝设敦煌郡
@@ -575,7 +575,6 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_longwan: 242,  // 按 evt_0856 西安平之战（242）为这一带史书首次提到
     city_pidao: 1010,  // 按 evt_1654 通州剑车之战（1010）为这一带史书首次提到
     city_gimhae: 42, // 约公元42年首露王立伽倻金海
-    city_xicheng: 400, // 约4世纪慈江道息谷聚落
     city_deokwon: 1100, // 高丽初期德源郡（约1100）
     city_yuezhi: 1450, // 朝鲜忠清道大木岳关隘（约15世纪）
     city_heseluo: 200, // 约2世纪濊君驻新罗何瑟罗（江陵）
@@ -617,29 +616,21 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_lahasusu: 1300, // 元代拉哈苏苏（约1300）
     city_niman: 1370, // 明尼满河（约1370）
     city_jicheng: 283, // 约283慕容氏居棘城（前燕早期都城）
-    city_bailangshan: -120,  // 按 evt_0466 右北平之战（前120）为这一带史书首次提到
     city_fenglin: 1400, // 约15世纪明凤林城
     city_gaxian: 443, // 443北魏太武帝勒嘎仙洞（铭文首见）
     city_bayanwula: -300, // 约前3世纪东胡故地（燕辽东郡时期）
     city_dongshengzhou: -127, // 前127卫青取河南地后汉置增山县（西河郡北属）
-    city_yanran: -90,  // 按 evt_0500 燕然山之战（前90）为这一带史书首次提到
-    city_langjuxu: -119, // 前119霍去病封狼居胥（肯特山首见于汉史）
     city_guanglu: -102, // 约前102汉筑光禄塞（徐自为出五原塞数百里）
     city_shengle: 258, // 258力微率众迁居盛乐（拓跋氏首建牙城）
-    city_songmo: 950, // 约10世纪辽马盂山（平泉，奚王避暑地）
     city_emil: 1131, // UU第11轮 BB：西辽也迷里／叶密立，耶律大石始筑；原1220 导致1219讹答剌未显示
-    city_kereyid: 1200, // 约13世纪初克烈部翁金河（首见蒙元纪事）
     city_fuhai: 1200, // 约13世纪初乃蛮故地乌伦古湖（福海）
     city_tatar: 900, // 约9世纪塔塔儿部额布都格（哈拉哈河故地）
     city_merkit: 1727, // 1727恰克图条约设买卖城
-    city_hetao: -127, // 前127汉取河南地置朔方郡（河套首建郡城）
     city_yingchang: 1273, // 约1273元置应昌路（克什克腾）
-    city_burhan: -119,  // 按 evt_0468 漠北东路封狼居胥之战（前119）为这一带史书首次提到
     city_kerulen: 1000, // 约11世纪契丹河董城／巴拉斯城（克鲁伦中游）
     city_erguna: 1388, // 1388明军战于捕鱼儿海（贝尔湖首见于明史）
     city_dzungar_basin: 1640, // 约17世纪中叶准噶尔和博克赛尔
     city_porbazhyn: 760, // 约8世纪中叶回鹘博尔巴任湖中城（图瓦）
-    city_guyanshan: -119, // 前119霍去病禅姑衍（漠北首见于汉史）
     city_xinghe: 552,  // 按 evt_1173 怀荒之战（552）为这一带史书首次提到
     city_teerhunjuntai: 1200, // 约13世纪初漠北特尔浑河牧地
     city_douweihunhe: -100, // 约前2世纪末汉史记都尉溷河（蒙古中）
@@ -658,10 +649,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_naomaohu: -137, // 约前137东汉置宜禾都尉屯伊吾（淖毛湖）
     city_jining: -300, // 集宁：史书首见（方圆 50 公里一带，2026-11-25 GG 按一带最早重查、CC 导入）：《史记》卷一百一十《匈奴列传》载赵武灵王约前300年「筑长城，自代并阴山下，至高阙为塞」，集宁区白海子镇北战国赵长城遗址距坐标约 **7.5 公里**（新华网）
     city_temermen: 1200, // 约13世纪初漠北特尔门牧地（土拉支流）
-    city_luhun: -89, // 前89窦宪出涿邪山（首见于汉史）
-    city_junjishan: -99, // 前99李陵战于浚稽山（首见于汉史）
     city_hanhai: -100, // 约前1世纪汉史记瀚海（汉军北追至大漠）
-    city_jiluoshan: -89, // 前89窦宪破北匈奴于稽落山
     city_wubusabo: 1200, // 约13世纪初坚昆故地乌布苏湖
     city_shilekahe: 1689, // 1689尼布楚条约外贝加尔石勒喀堡
     city_qihe: 950, // 约10世纪乌古斯哲德冬牧营邑（巴托尔德《突厥斯坦史》）
@@ -710,9 +698,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_saierwusu: 1300, // 约1300元代戈壁驿站赛尔乌苏
     city_yanran_stone: -89, // 前89窦宪燕然山勒石
     city_woluduobali: 779, // 约779回鹘可汗建卜古罕城（鄂尔浑）
-    city_otuken: 550, // 约550突厥汗国牙帐于都斤山
     city_suoling: 600, // 约7世纪铁勒记载娑陵水（色楞格）
-    city_woluduocheng: -129,  // 按 evt_0456 龙城之战（前129）为这一带史书首次提到
     city_mierkefu: 1220, // 约1220库曼主教区要塞密尔科夫（顿河下游）
     city_oleshky: 1200, // 约13世纪初第聂伯河口奥列什基木栅商埠
     city_saksin: 1050, // 约11世纪可萨故地萨克辛城（伏尔加河口）
@@ -757,7 +743,6 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_yuergun: 750, // 约750唐安西玉尔滚守捉
     city_ahexikesi: 1750, // 约1750清代阿赫西克特卫戍（费尔干纳旧都）
     city_jinshan: 1200, // 约13世纪初金微山牧地（阿尔泰山）
-    city_naiman: -200, // 约前2世纪葱岭北见于巴克特里亚文献
     city_humicheng: -500, // 约前5世纪瓦罕护密城（波斯时期）
     city_dargan: 500, // 约5世纪花剌子模达尔甘城见于萨珊文献
     city_yierkeshentan: 500, // 约5世纪阿赖谷斯姆哈纳商栈
@@ -818,7 +803,6 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_longxi: -202, // 汉置襄武县（陇西郡治）
     city_lintao: -279, // 前279秦灭义渠后置陇西郡（狄道）
     city_qucheng: -221, // 秦置朐县（连云港海州）
-    city_baibogu: 188, // 188汉末白波军起白波谷（首见于汉末战录）
     city_guangchengguan: 184, // 184东汉中平元年置八关之一的广成关
     city_wuguan: -500, // 约战国秦置武关（秦楚界关）
     city_xiaoguan: -300, // 约战国秦置萧关（关中四塞之一）
@@ -833,7 +817,6 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_weirong: -623, // 威戎：史书首见（方圆 50 公里一带，2026-11-24 GG 重查、CC 导入）：《史记·秦本纪》秦穆公三十七年（前623年）伐西戎「开地千里」，静宁及50km内成纪故城于此役入秦（静宁县·维基百科）；正史地志首见县名为《汉书·地理志》（维基
     city_lushi: -638, // 前638晋迁陆浑戎于此（陆浑关）
     city_jiaoxi: -200, // 汉置黔陬县（胶州）
-    city_yangxian: -100, // 西汉已见兴势山地（洋县关塞通道)
     city_shangyong: -1000, // 商周庸国故地上庸（竹山）
     city_junzhou: -202, // 汉置武当县（丹江口）
     city_jinzhou_shanxi: -312, // 前312秦置西城县（今安康）
@@ -848,7 +831,6 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_yucheng: -655, // 虞国灭亡之年（春秋虞国故地虞城）
     city_shayuan: 537,  // 按 evt_1157 沙苑之战（537）为这一带史书首次提到
     city_fengtian: 684, // BB第3幕：唐文明元年置奉天县
-    city_yunzhongcheng: -300, // 君子津：史书首见（方圆 50 公里一带，2026-11-25 GG 按一带最早重查、CC 导入）：《史记》卷四十三《赵世家》（维基文库）记赵武灵王二十六年（前300年）「攘地北至燕、代，西至云中、九原」，云中故城（托克托古城乡）距坐标约 **13.5 公里*
     city_chiwubao: -100, // 西汉已见赤乌戍地（天祝）
     city_baoding: 945,  // 按 evt_1586 阳城之战（945）为这一带史书首次提到
     city_hejian: -202, // 汉置乐成县（献县）
@@ -857,7 +839,6 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_daomaguan: -305, // 《史记·赵世家》赵武灵王二十一年攻中山「取丹丘、华阳、鸱之塞」，《史记正义》注鸱（一作鸿）之塞即后之倒马关，为此隘首见史书（2026-11-24 CC 改；原 -200 取汉置关的名字年）
     city_yinzhou: -601, // 绥德：史书首见（方圆 50 公里一带，2026-11-25 GG 按一带最早重查、CC 导入）：《春秋》宣公八年（前601年）「晋师、白狄伐秦」及《左传》成公十三年记「白狄」（河西白狄分布于陕北近黄河西岸一带，距坐标约 **44.6–47.5 公里**）（
     city_wuzhousai: -300, // 善无：史书首见（方圆 50 公里一带，2026-11-24 GG 重查、CC 导入）：《史记》卷一百一十《匈奴列传》（维基文库）载赵武灵王约前300年置云中、雁门、代郡；《汉书》卷二十八下《地理志》（维基文库）雁门郡首县「善无」
-    city_eyangling: 99, // BB第3幕：99年已用，建城年对齐首次使用
     city_piaoyujin: -100, // 西汉已见漂渝津（海河入海口渡）
     city_daixian: -475, // 灵仙：史书首见（方圆 50 公里一带，2026-11-25 GG 按一带最早重查、CC 导入）：《史记》卷四十三《赵世家》（维基文库）记赵襄子元年（前475年；《通鉴》作前458年）诱杀代王「遂兴兵平代地」，战国代国都城即今蔚县代王城遗址，距坐标约 **2
     city_xingtai: -1046, // 西周初封邢侯于邢（邢台）
@@ -889,7 +870,6 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_piantouguan: 1390, // BB第3幕：明洪武十三年置关
     city_shanhaiguan: 1381, // 1381徐达筑山海关
     city_xucheng: -224,  // 按 evt_0345 蕲南之战（前224）为这一带史书首次提到
-    city_ziwu: 15, // 新莽置子午关（子午谷道）
     city_mudan: 1750, // 清代牡丹社（排湾社聚落）
     city_donghai: 1616, // 约1616阮主时代置越南洞海门城
     city_wanxiang: 1560, // 1560澜沧王国赛塔提拉迁都万象
@@ -933,7 +913,6 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_liuxian: -622, // 六安：史书首见（方圆 50 公里一带，2026-11-25 GG 按一带最早重查、CC 导入）：《春秋左氏传·文公五年》（前622年）载「秋，楚人灭六」，六国故城（今六安城北，维基百科）距坐标约 **10.2 公里**；《史记·夏本纪》亦追记「封皋陶之后于
     city_gaoliang: -111, // 前111汉置高凉县
     city_qingxi: 1130, // 1130方腊居帮源洞（见于宋史）
-    city_xinhui: 1279, // 1279崖山海战见于宋史（新会）
     city_ninghai: 620, // 隋末置白峤镇（宁海）
     city_zhenghe: 1000, // 约北宋置政和县（福建）
     city_zhangzhou: 600, // 六朝置龙溪县（漳州）
@@ -956,7 +935,6 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_cen: 1100, // 宋代始见凌云（岑氏土司地）
     city_wanling: -202, // 汉置宛陵县（宣城）
     city_chimushan: 1300, // 宋代畲族敕木山聚落
-    city_wulingshan: -111, // 前111汉置壶头山（沅陵）
     city_yongan: 1452, // 明代置永安州（蒙山）
     city_yixian: -221, // 秦置黟县（徽州）
     city_laifeng: 1400, // 明代散毛土司司治（屏山）
@@ -1571,7 +1549,6 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_buerhanbuda: 700, // 约7世纪多弥部白海堡（玛多一带）
     city_yunwu: -111, // 前111汉置金城郡允吾县（民和）
     city_huashixia: 680, // 680前后黑齿常之河源军破吐蕃于花石峡
-    city_dadoubagu: 609, // 609隋炀帝西征经大斗拔谷（扁都口首见史）
     city_jinchangcheng: -121, // BB第3幕：汉置冥安，唐改晋昌
     city_changze: -127, // 前127汉置朔方郡长泽县
     city_linrong: -127, // 前127汉置朔方郡临戎县
@@ -1608,7 +1585,6 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_sanjulian: 1520, // 1520麦哲伦越冬圣胡利安港
     city_uxmal: 850, // 约850乌斯马尔玛雅城建盛期
     city_chichenitza: 600, // 约600年奇琴伊察兴起（英文维基 Chichen Itza）
-    city_onon: 1142, // 约1142易洛魁联盟立会于奥农多加（传统纪年）
     city_rhandeia: 62,
     city_tigranocerta: -77,
     city_sunzhong: -100,
@@ -1620,7 +1596,6 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_canburg: 750,
     city_dingkou: 1130,
     city_saerdulu: 1260,
-    city_guikushan: 1440,
     city_orenburg: 1743,
     city_vellica: -200,
     // 🔴 [2026-11-24 主人定「建城年＝史书第一次提到」] 以下 60 条由 GG 查文献首见，CC 导入（第一幕年间的几条 CC 已核）
@@ -1676,7 +1651,6 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_giadinh: 1623, // 嘉定：柬埔寨王室编年史记1623年广南阮主遣使请求真腊王吉·哲塔二世允许在 Prey Nokor（今西贡）设关征税（Wikipedia: Ho Chi Minh City）；阮朝《大南寔
     city_zhennanguan: 1426, // 镇南关：《明宣宗章皇帝实录》及《明史·柳昇传》记宣德元年（1426年）十二月，柳昇自广西攻「坡垒关」（今友谊关）援交趾（维基百科）；《明史》卷三百二十一记嘉靖十九年（1540年）改称镇南关
     city_baoanjun: 977, // 保安军：《宋史》卷八十七《地理志三》（陕西路·保安军）及《续资治通鉴长编》载北宋太平兴国二年（977年）升延州永康镇置保安军（维基文库: 宋史卷087）
-    city_danhanshan: 156, // 弹汗山：《后汉书》卷九十《乌桓鲜卑列传第八十》载东汉桓帝时鲜卑首领檀石槐立庭于弹汗山歠仇水上，永寿二年（156年）秋南寇云中（维基文库: 后汉书卷90）
     city_luze: 713, // 陆泽：《旧唐书》卷三十九《地理志二》（河北道·深州）载唐先天二年（713年）复割饶阳、安平、鹿城置深州，仍分置陆泽县为治所（维基文库: 旧唐书卷39）
     city_dongping: -722, // 东平：《春秋左氏传·隐公元年》（前722年）载鲁国与宋人盟于宿，宿国故城在今东平县东宿城，即后世东平国都（维基文库: 左传隐公）；《左传·僖公二十一年》又载须句（左传僖公）
     city_pinghaiwei: 1387, // 平海卫：《明太祖实录》卷一百八十一载洪武二十年（1387年）周德兴经略福建缘海卫所，于南啸筑平海卫城（维基百科: 平海镇)）；《明史》卷四十五《地理志六》记洪武二十一年（1388年）二月置

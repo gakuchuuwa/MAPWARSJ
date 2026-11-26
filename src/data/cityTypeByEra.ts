@@ -909,12 +909,6 @@ export const CITY_TYPE_BY_ERA: Record<string, Array<[fromYear: number, type: Cit
     // ---- 跨形态特例（居民城 ↔ 险要，2026-11-25 补齐） ----
     city_jiuquan: [[-121, 'small_city'], [1372, 'pass']], // 酒泉／嘉峪关：前121汉置酒泉郡至元肃州为河西重镇小城；1372明洪武五年筑嘉峪关后切为险要。
     // 2026-11-26 BB第1幕／CC裁定：白狼山是山，改险要（与卢龙塞、雁门关一致）
-    city_bailangshan: [[-120, 'pass']],
-    // 2026-11-26 BB第2幕／CC采用：四座山改险要
-    city_luhun: [[-550, 'pass']], // 涿邪山
-    city_yanran: [[-550, 'pass']], // 燕然山
-    city_junjishan: [[-550, 'pass']], // 浚稽山
-    city_burhan: [[-550, 'pass']], // 不儿罕山
 };
 
 /**
