@@ -110,11 +110,16 @@ for (const it of items) {
 writeFileSync(SRC, JSON.stringify(raw, null, 2), 'utf8');
 console.log(`已写全库 ${written} 场`);
 
-// 追加 BROADCAST_GATE_EVENTS
+// 追加门禁：交付含战略 → 全锁；仅战术 → 只锁战术（避免旧战略字数卡死 import-mainline）
+const hasStrategic = items.some((it) => (it.strategic?.length ?? 0) > 0);
+const hasTactical = items.some((it) => !!it.tactical);
 let gateSrc = readFileSync(GATE_FILE, 'utf8');
-const marker = 'const BROADCAST_GATE_EVENTS: ReadonlySet<string> = new Set([';
-const mi = gateSrc.indexOf(marker);
-if (mi < 0) throw new Error('找不到 BROADCAST_GATE_EVENTS');
+const gateMarker = hasStrategic
+    ? 'const BROADCAST_GATE_EVENTS: ReadonlySet<string> = new Set(['
+    : 'const BROADCAST_GATE_TACTICAL_ONLY: ReadonlySet<string> = new Set([';
+const gateLabel = hasStrategic ? 'BROADCAST_GATE_EVENTS' : 'BROADCAST_GATE_TACTICAL_ONLY';
+const mi = gateSrc.indexOf(gateMarker);
+if (mi < 0) throw new Error(`找不到 ${gateLabel}`);
 const open = gateSrc.indexOf('[', mi);
 const close = gateSrc.indexOf(']);', open);
 const block = gateSrc.slice(open, close + 1);
@@ -122,13 +127,13 @@ const existing = new Set([...block.matchAll(/'(evt_\d+)'/g)].map((m) => m[1]));
 const add = ids.filter((id) => !existing.has(id));
 if (add.length) {
     const insertAt = close;
-    const comment = `\n    // GG 播报导入 ${stamp}（${delPath.replace(/\\/g, '/')}）\n`;
+    const comment = `\n    // GG 播报导入 ${stamp}（${delPath.replace(/\\/g, '/')}）${hasStrategic ? '' : ' · 仅战术'}\n`;
     const lines = add.map((id) => `    '${id}',`).join('\n');
     gateSrc = gateSrc.slice(0, insertAt) + comment + lines + '\n' + gateSrc.slice(insertAt);
     writeFileSync(GATE_FILE, gateSrc, 'utf8');
-    console.log(`BROADCAST_GATE_EVENTS 新增 ${add.length}`);
+    console.log(`${gateLabel} 新增 ${add.length}${hasTactical && !hasStrategic ? '（仅锁战术）' : ''}`);
 } else {
-    console.log('BROADCAST_GATE_EVENTS 无新增（均已在表）');
+    console.log(`${gateLabel} 无新增（均已在表）`);
 }
 
 const r = spawnSync(

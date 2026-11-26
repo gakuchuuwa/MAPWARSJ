@@ -26,6 +26,46 @@ const SCREEN_SEC = 28;
 const YEAR_GAP = 1;
 const KM_GAP = 1500;
 
+/** 2026-11-26 CC：出发城为本方盟友（非本势力、亦非敌），不计归属异方 */
+const FROM_ALLY_OK = new Set([
+  'evt_0083', // 普拉提亚：底比斯附波斯，马多尼乌斯自底比斯出
+]);
+
+/**
+ * 2026-11-26 CC：承继政权在审计里按同一方算（不合并势力 ID）。
+ * 唐↔武周、蒙古↔元、北魏↔代国。
+ * 东晋↔刘宋：按 420 年分开（本表不互认；420 后归属应写刘宋）。
+ */
+const FACTION_SAME_SIDE: ReadonlyArray<readonly [string, string]> = [
+  ['tang', 'wuzhou_d'],
+  ['menggu_d', 'yuan_d'],
+  ['tuoba', 'daiguo'],
+];
+
+function sameSide(a: string | null | undefined, b: string | null | undefined): boolean {
+  if (!a || !b) return false;
+  if (a === b) return true;
+  for (const [x, y] of FACTION_SAME_SIDE) {
+    if ((a === x && b === y) || (a === y && b === x)) return true;
+  }
+  return false;
+}
+
+
+/** 2026-11-26 CC：就地出动／起兵／守城 0 km 合法（明文） */
+const SAME_POINT_OK = new Set([
+  'evt_0183', // 泰吉拉 自底比斯出
+  'evt_0187', // 留克特拉 自底比斯出
+  'evt_0204', // 梅托涅 自佩拉出
+  'evt_0610', // 莒县 就地起兵
+  'evt_0827', // 逍遥津 合肥出城逆击
+  'evt_1485', // 沙州 就地起兵
+  'evt_0832', // 襄樊 曹仁屯樊就地守
+  'evt_0083', // 普拉提亚：底比斯出，战场坐标贴城
+  'evt_0134', // 安菲波利斯：跟守方就地
+  'evt_0431', // 努曼提亚：本方城下
+]);
+
 const cityMap = new Map(CITIES_V2.map((c) => [c.id, c]));
 
 function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
@@ -134,8 +174,12 @@ for (let i = 0; i < ml.length; i++) {
     }
   }
 
-  // 同将续行（无 restart）：运行时不用 from（PlayerQuestSystem.ts:4077–4088）→ 不计出发点误报
-  const chainedSame = !!(prev && prev.leadGeneralId === ev.leadGeneralId && !ev.restart);
+  // 同将续行（无 restart）或 fromPrevField：运行时不用 from → 不计出发点误报
+  const chainedSame = !!(
+    prev
+    && !ev.restart
+    && (prev.leadGeneralId === ev.leadGeneralId || !!ev.fromPrevField)
+  );
   // 跟守方守城：就地 0 km 合法
   const defendInPlace = !!(
     ev.battle?.role === 'defender'
@@ -158,16 +202,20 @@ for (let i = 0; i < ml.length; i++) {
     const fac = rec?.factionId;
     const before = ev.battle?.chronicleCity?.before;
     const enemy = ev.battle?.enemyFactionId ?? '';
-    if (fac && own && own !== fac && before !== fac && own !== before) {
-      const row: FromBad = {
-        id: ev.id, title: ev.title, year: ev.year, from: fromId,
-        issue: '归属异方',
-        detail: `表归 ${own}；随行 ${fac}${enemy ? `；敌 ${enemy}` : ''}${before ? `；开战前城 ${before}` : ''}`,
-        ab: own === enemy ? 'A' : 'B',
-      };
-      fromBad.push(row);
-      if (row.ab === 'A') fromOwnerA.push(row);
-      else fromOwnerB.push(row);
+    if (fac && own && !sameSide(own, fac) && !sameSide(before, fac) && own !== before) {
+      if (FROM_ALLY_OK.has(ev.id)) {
+        // 盟友出发：不计
+      } else {
+        const row: FromBad = {
+          id: ev.id, title: ev.title, year: ev.year, from: fromId,
+          issue: '归属异方',
+          detail: `表归 ${own}；随行 ${fac}${enemy ? `；敌 ${enemy}` : ''}${before ? `；开战前城 ${before}` : ''}`,
+          ab: own === enemy || sameSide(own, enemy) ? 'A' : 'B',
+        };
+        fromBad.push(row);
+        if (row.ab === 'A') fromOwnerA.push(row);
+        else fromOwnerB.push(row);
+      }
     }
   } else if (fromId && !chainedSame) {
     fromBad.push({ id: ev.id, title: ev.title, year: ev.year, from: fromId, issue: '据点不在库', detail: fromId });
@@ -184,7 +232,7 @@ for (let i = 0; i < ml.length; i++) {
         role: ev.battle?.role ?? '',
         category: ev.battleCategory ?? '',
       };
-      if (defendInPlace) samePointSkippedDefend.push(row);
+      if (defendInPlace || SAME_POINT_OK.has(ev.id)) samePointSkippedDefend.push(row);
       else samePoint.push(row);
     }
   }
@@ -256,7 +304,8 @@ const report = {
   rules: {
     continue: 'PlayerQuestSystem.ts:4077–4088；import-mainline.mts:346–349（同将且 !restart → 续行）',
     fromSkipChain: '同将续行无 restart → 运行时不用 from，不计归属／未显示误报（CC 2026-11-26）',
-    sameSkipDefend: '守城就地（role=defender 且 守城／siege／有 chronicleCity）→ 0 km 合法，剔出',
+    sameSkipDefend: '守城就地／SAME_POINT_OK（泰吉拉等就地出动）→ 0 km 合法，剔出',
+    fromAllyOk: 'FROM_ALLY_OK（普拉提亚底比斯附波斯）→ 不计归属异方',
     abSplit: 'A＝表归===敌势力；B＝表归既非随行方也非敌（归属表可疑或第三方）',
     fromOverride: 'import-mainline.mts:343–402',
     ownership: 'ChronicleCityOwnership.ts',

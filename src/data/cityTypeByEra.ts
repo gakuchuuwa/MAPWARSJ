@@ -155,7 +155,8 @@ export const CITY_TYPE_BY_ERA: Record<string, Array<[fromYear: number, type: Cit
     city_rouen: [[150, 'small_city'], [1851, 'medium_city']], // 鲁昂（2026-11-25 全时段五阶段定稿）
     city_aquileia: [[-181, 'small_city'], [168, 'medium_city'], [452, 'stockade']], // 阿奎莱亚（2026-11-25 全时段五阶段定稿）
     city_lier: [[1000, 'stockade'], [1200, 'small_city'], [1851, 'medium_city']], // 里尔（2026-11-25 全时段五阶段定稿）
-    city_damasikusi: [[-550, 'small_city'], [661, 'medium_city'], [750, 'small_city'], [1300, 'medium_city'], [1401, 'small_city'], [1800, 'medium_city']], // 大马士革（2026-11-25 全时段五阶段定稿）
+    // 2026-11-26 BB第1幕：前550 波斯叙利亚总督治所，前4世纪已是绿洲主城 → 中城起
+    city_damasikusi: [[-550, 'medium_city'], [661, 'medium_city'], [750, 'small_city'], [1300, 'medium_city'], [1401, 'small_city'], [1800, 'medium_city']],
     city_yelusaleng: [[-550, 'stockade'], [-445, 'small_city'], [70, 'stockade'], [135, 'small_city'], [1219, 'stockade'], [1538, 'small_city']], // 耶路撒冷（2026-11-25 全时段五阶段定稿）
     // ---- 第二批 C：中城第 101–146 座全时段五阶段（2026-11-25 收官定稿） ----
     city_mengfeisi: [[-550, 'medium_city'], [-300, 'small_city'], [641, 'stockade']], // 孟菲斯（前550波斯行省首府10–15万，前300后次于亚历山大城）（2026-11-25 全时段五阶段定稿）
@@ -206,7 +207,8 @@ export const CITY_TYPE_BY_ERA: Record<string, Array<[fromYear: number, type: Cit
     city_tigranocerta: [[-77, 'medium_city'], [-69, 'small_city'], [1260, 'stockade']], // 提格拉诺塞塔（2026-11-25 全时段五阶段定稿）
     // ---- 第三批 A：小城第 1–80 座全时段五阶段（2026-11-25 定稿） ----
     city_knossos: [[-550, 'small_city']], // 干地亚要塞（前550克诺索斯古典石墙，824起衔接5km赫拉克利翁/干地亚）
-    city_susa: [[-550, 'small_city']], // 苏萨（阿契美尼德冬都3–8万未破10万，13世纪后25km迪兹富勒承续）
+    // 2026-11-26 BB第1幕：波斯帝国行政都城，按都城定中城
+    city_susa: [[-550, 'medium_city']],
     city_ake: [[-550, 'small_city']], // 阿卡（2026-11-25 全时段五阶段定稿）
     city_tuile: [[-550, 'small_city'], [1291, 'stockade'], [1600, 'small_city']], // 推罗：1291马穆鲁克毁城降城寨；1600起北侧35km西顿复兴为海堡商港（50km内），1750推罗本城亦复兴
     city_wuer: [[-550, 'small_city'], [-450, 'stockade']], // 乌尔城（2026-11-25 全时段五阶段定稿）
@@ -244,7 +246,8 @@ export const CITY_TYPE_BY_ERA: Record<string, Array<[fromYear: number, type: Cit
     city_beirut: [[-550, 'small_city']], // 贝鲁特（2026-11-25 全时段五阶段定稿）
     city_bosite: [[-550, 'small_city'], [1221, 'stockade']], // 博斯特（2026-11-25 全时段五阶段定稿）
     city_damugan: [[-550, 'small_city']], // 达姆甘（2026-11-25 全时段五阶段定稿）
-    city_dingtao: [[-550, 'small_city']], // 定陶（2026-11-25 全时段五阶段定稿）
+    // 2026-11-26 BB第1幕：战国「陶为天下之中」（《史记·货殖列传》）→ 中城
+    city_dingtao: [[-550, 'medium_city']],
     city_gaofu: [[-550, 'small_city']], // 喀布尔（2026-11-25 全时段五阶段定稿）
     city_geerdiweng: [[-550, 'small_city'], [-189, 'stockade']], // 戈尔迪乌姆（2026-11-25 全时段五阶段定稿）
     city_halikanasu: [[-550, 'small_city']], // 哈利卡纳苏斯（2026-11-25 全时段五阶段定稿）
@@ -904,6 +907,8 @@ export const CITY_TYPE_BY_ERA: Record<string, Array<[fromYear: number, type: Cit
     city_kulun: [[1778, 'stockade'], [1800, 'small_city']], // 库伦：1778—1799城寨：1778 年哲布尊丹巴呼图克图驻锡定址图拉河北岸不再迁徙，木构寺库伦与帐篷、木院聚落；1800—1870小城：嘉道年间甘丹大寺僧侣逾万、汉蒙商民买卖城区常住 1.8 万—2.5 万人（《蒙古游牧记》与季姆科夫斯基 1820 使华实录）；50 km 内最近为卜古罕城 51.0 km，无重复计。
     // ---- 跨形态特例（居民城 ↔ 险要，2026-11-25 补齐） ----
     city_jiuquan: [[-121, 'small_city'], [1372, 'pass']], // 酒泉／嘉峪关：前121汉置酒泉郡至元肃州为河西重镇小城；1372明洪武五年筑嘉峪关后切为险要。
+    // 2026-11-26 BB第1幕／CC裁定：白狼山是山，改险要（与卢龙塞、雁门关一致）
+    city_bailangshan: [[-120, 'pass']],
 };
 
 /**
