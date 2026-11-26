@@ -1,0 +1,247 @@
+{
+  "generatedAt": "2026-11-26T08:26:37.757Z",
+  "note": "UU第11轮：第1–2幕标「够」的23场挂点（提案落库）",
+  "events": {
+    "evt_0005": {
+      "title": "普特里亚之战",
+      "战略锚点": "开拔；亚兹德；比斯塔姆",
+      "cityIds": [
+        "city_bosibolisi",
+        "city_yazide",
+        "city_bistam"
+      ],
+      "screensWritten": 3,
+      "proposedScreens": 3
+    },
+    "evt_0021": {
+      "title": "药杀水战役",
+      "战略锚点": "开拔；雷伊；图斯；赫拉特",
+      "cityIds": [
+        "city_babilun",
+        "city_leiyi",
+        "city_tusi",
+        "city_helate_city"
+      ],
+      "screensWritten": 4,
+      "proposedScreens": 4
+    },
+    "evt_0026": {
+      "title": "佩鲁西姆战役",
+      "战略锚点": "开拔；巴比伦；大马士革",
+      "cityIds": [
+        "city_susa",
+        "city_babilun",
+        "city_damasikusi"
+      ],
+      "screensWritten": 3,
+      "proposedScreens": 3
+    },
+    "evt_0072": {
+      "title": "马拉松之战",
+      "战略锚点": "开拔；米利都",
+      "cityIds": [
+        "city_adana",
+        "city_miletus"
+      ],
+      "screensWritten": 2,
+      "proposedScreens": 2
+    },
+    "evt_0109": {
+      "title": "塞浦路斯萨拉米斯之战",
+      "战略锚点": "开拔；法塞利斯",
+      "cityIds": [
+        "city_yadian",
+        "city_phaselis"
+      ],
+      "screensWritten": 2,
+      "proposedScreens": 2
+    },
+    "evt_0157": {
+      "title": "库纳克萨战役",
+      "战略锚点": "开拔；提亚纳",
+      "cityIds": [
+        "city_sifaerde",
+        "city_tiyana"
+      ],
+      "screensWritten": 2,
+      "proposedScreens": 2
+    },
+    "evt_0226": {
+      "title": "伊苏斯会战",
+      "战略锚点": "开拔；凯莱奈",
+      "cityIds": [
+        "city_halikanasu",
+        "city_kailaina"
+      ],
+      "screensWritten": 2,
+      "proposedScreens": 2
+    },
+    "evt_0229": {
+      "title": "高加米拉会战",
+      "战略锚点": "开拔；推罗",
+      "cityIds": [
+        "city_jiasa",
+        "city_tuile"
+      ],
+      "screensWritten": 2,
+      "proposedScreens": 2
+    },
+    "evt_0232": {
+      "title": "药杀水之战",
+      "战略锚点": "开拔；里海门；图斯；赫拉特",
+      "cityIds": [
+        "city_bosibolisi",
+        "city_lihaimen",
+        "city_tusi",
+        "city_helate_city"
+      ],
+      "screensWritten": 4,
+      "proposedScreens": 4
+    },
+    "evt_0456": {
+      "title": "龙城之战",
+      "战略锚点": "开拔；飞狐",
+      "cityIds": [
+        "city_juyongguan",
+        "city_feihu"
+      ],
+      "screensWritten": 2,
+      "proposedScreens": 2
+    },
+    "evt_0457": {
+      "title": "雁门之战",
+      "战略锚点": "开拔；大同",
+      "cityIds": [
+        "city_woluduocheng",
+        "city_datong"
+      ],
+      "screensWritten": 2,
+      "proposedScreens": 2
+    },
+    "evt_0467": {
+      "title": "漠北之战",
+      "战略锚点": "开拔；浚稽山",
+      "cityIds": [
+        "city_shengle",
+        "city_junjishan"
+      ],
+      "screensWritten": 2,
+      "proposedScreens": 2
+    },
+    "evt_0468": {
+      "title": "漠北东路封狼居胥之战",
+      "战略锚点": "开拔；降圣",
+      "cityIds": [
+        "city_daixian",
+        "city_jiangsheng"
+      ],
+      "screensWritten": 2,
+      "proposedScreens": 2
+    },
+    "evt_0484": {
+      "title": "郁成城战役",
+      "战略锚点": "开拔；轮台；盘橐",
+      "cityIds": [
+        "city_dunhuang",
+        "city_luntai",
+        "city_shule"
+      ],
+      "screensWritten": 3,
+      "proposedScreens": 3
+    },
+    "evt_0490": {
+      "title": "天山破围之战",
+      "战略锚点": "开拔；高昌；晋昌",
+      "cityIds": [
+        "city_jiuquan",
+        "city_gaochangcheng",
+        "city_jinchangcheng"
+      ],
+      "screensWritten": 3,
+      "proposedScreens": 3
+    },
+    "evt_0493": {
+      "title": "余吾水会战",
+      "战略锚点": "开拔；涿邪山",
+      "cityIds": [
+        "city_linrong",
+        "city_luhun"
+      ],
+      "screensWritten": 2,
+      "proposedScreens": 2
+    },
+    "evt_0520": {
+      "title": "天山北麓之战",
+      "战略锚点": "开拔；迪化城；和博克",
+      "cityIds": [
+        "city_chigucheng",
+        "city_wutucheng",
+        "city_dzungar_basin"
+      ],
+      "screensWritten": 3,
+      "proposedScreens": 3
+    },
+    "evt_0526": {
+      "title": "奇袭莎车城之战",
+      "战略锚点": "开拔；精绝",
+      "cityIds": [
+        "city_ruoqiang",
+        "city_jingjue"
+      ],
+      "screensWritten": 2,
+      "proposedScreens": 2
+    },
+    "evt_0544": {
+      "title": "迪拉基乌姆战役",
+      "战略锚点": "开拔；马西利亚；罗马",
+      "cityIds": [
+        "city_ilerda",
+        "city_masailiya",
+        "city_luoma"
+      ],
+      "screensWritten": 3,
+      "proposedScreens": 3
+    },
+    "evt_0547": {
+      "title": "泽拉战役",
+      "战略锚点": "开拔；阿达纳",
+      "cityIds": [
+        "city_yalishanda",
+        "city_adana"
+      ],
+      "screensWritten": 2,
+      "proposedScreens": 2
+    },
+    "evt_0549": {
+      "title": "穆达会战",
+      "战略锚点": "开拔；塔拉科；伊莱尔达",
+      "cityIds": [
+        "city_jiemu",
+        "city_tarraco",
+        "city_ilerda"
+      ],
+      "screensWritten": 3,
+      "proposedScreens": 3
+    },
+    "evt_0552": {
+      "title": "腓立比会战",
+      "战略锚点": "开拔",
+      "cityIds": [
+        "city_anfeibolisi"
+      ],
+      "screensWritten": 2,
+      "proposedScreens": 1
+    },
+    "evt_0566": {
+      "title": "亚历山大里亚战役",
+      "战略锚点": "开拔；罗得城；佩鲁西姆",
+      "cityIds": [
+        "city_anbulajiya",
+        "city_rhodes",
+        "city_peiluximu"
+      ],
+      "screensWritten": 3,
+      "proposedScreens": 3
+    }
+  }
+}

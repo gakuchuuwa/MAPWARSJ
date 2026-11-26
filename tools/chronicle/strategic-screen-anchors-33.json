@@ -105,30 +105,12 @@
           "raw": "阿奎莱亚（city_aquileia）",
           "anchorToken": "阿奎莱亚",
           "distKm": 335
-        },
-        {
-          "screen": 3,
-          "cityId": "city_ravenna",
-          "label": "拉文纳",
-          "raw": "拉文纳（city_ravenna）",
-          "anchorToken": "拉文纳",
-          "distKm": 255
-        },
-        {
-          "screen": 4,
-          "cityId": "city_milan",
-          "label": "米兰",
-          "raw": "米兰（city_milan）",
-          "anchorToken": "米兰",
-          "distKm": 31
         }
       ],
-      "战略锚点": "开拔；阿奎莱亚；拉文纳；米兰",
+      "战略锚点": "开拔；阿奎莱亚",
       "cityIds": [
         "city_sirmium",
-        "city_aquileia",
-        "city_ravenna",
-        "city_milan"
+        "city_aquileia"
       ],
       "note": "出发点改西尔米乌姆；挂点阿奎莱亚→拉文纳→米兰（距战场递减）"
     },
@@ -161,22 +143,13 @@
           "raw": "安卡拉（city_ankala）",
           "anchorToken": "安卡拉",
           "distKm": 671
-        },
-        {
-          "screen": 4,
-          "cityId": "city_tiyana",
-          "label": "提亚纳",
-          "raw": "提亚纳（city_tiyana）",
-          "anchorToken": "提亚纳",
-          "distKm": 394
         }
       ],
-      "战略锚点": "开拔；君士坦丁堡；安卡拉；提亚纳",
+      "战略锚点": "开拔；君士坦丁堡；安卡拉",
       "cityIds": [
         "city_sirmium",
         "city_junshitandingbao",
-        "city_ankala",
-        "city_tiyana"
+        "city_ankala"
       ],
       "note": "出发点改西尔米乌姆东征；途经君堡→安卡拉→提亚纳（递减）"
     },
@@ -342,21 +315,12 @@
           "raw": "北京（city_beijing）",
           "anchorToken": "北京",
           "distKm": 684
-        },
-        {
-          "screen": 3,
-          "cityId": "city_anyang",
-          "label": "安阳",
-          "raw": "安阳（city_anyang）",
-          "anchorToken": "安阳",
-          "distKm": 241
         }
       ],
-      "战略锚点": "开拔；北京；安阳",
+      "战略锚点": "开拔；北京",
       "cityIds": [
         "city_liaoyang",
-        "city_beijing",
-        "city_anyang"
+        "city_beijing"
       ],
       "note": "开拔辽阳；北京→安阳递减趋黎阳／洛阳"
     },
@@ -430,19 +394,28 @@
         },
         {
           "screen": 2,
-          "cityId": "city_kobdo",
-          "label": "科布多",
-          "raw": "科布多（city_kobdo）",
-          "anchorToken": "科布多",
-          "distKm": 253
+          "cityId": "city_wutanzili",
+          "label": "乌贪訾离",
+          "raw": "乌贪訾离（city_wutanzili）",
+          "anchorToken": "乌贪訾离",
+          "distKm": 404
+        },
+        {
+          "screen": 3,
+          "cityId": "city_chuyue",
+          "label": "处月",
+          "raw": "处月（city_chuyue）",
+          "anchorToken": "处月",
+          "distKm": 383
         }
       ],
-      "战略锚点": "开拔；科布多",
+      "战略锚点": "开拔；乌贪訾离；处月",
       "cityIds": [
         "city_bieshibali",
-        "city_kobdo"
+        "city_wutanzili",
+        "city_chuyue"
       ],
-      "note": "务涂城→巴里坤／科布多趋金山；删归化／于都斤回头"
+      "note": "金山：补满 3 屏递减"
     },
     "evt_1373": {
       "title": "碎叶贺逻岭之战",
@@ -519,21 +492,12 @@
           "raw": "回乐（city_lingzhou）",
           "anchorToken": "回乐",
           "distKm": 484
-        },
-        {
-          "screen": 3,
-          "cityId": "city_ledou",
-          "label": "乐都",
-          "raw": "乐都（city_ledou）",
-          "anchorToken": "乐都",
-          "distKm": 98
         }
       ],
-      "战略锚点": "开拔；回乐；乐都",
+      "战略锚点": "开拔；回乐",
       "cityIds": [
         "city_shuofang",
-        "city_lingzhou",
-        "city_ledou"
+        "city_lingzhou"
       ],
       "note": "开拔朔方；回乐趋积石"
     },
@@ -639,13 +603,22 @@
           "raw": "新郑（开拔／city_xinzheng）",
           "anchorToken": "开拔",
           "distKm": 43
+        },
+        {
+          "screen": 2,
+          "cityId": "city_xuchang",
+          "label": "许昌",
+          "raw": "许昌（city_xuchang）",
+          "anchorToken": "许昌",
+          "distKm": 41
         }
       ],
-      "战略锚点": "开拔",
+      "战略锚点": "开拔；许昌",
       "cityIds": [
-        "city_xinzheng"
+        "city_xinzheng",
+        "city_xuchang"
       ],
-      "note": "新郑近三峰；删兴势山回头"
+      "note": "三峰：新郑→许昌（微近；删兴势山）"
     },
     "evt_2048": {
       "title": "曲靖白石江平滇之战",
@@ -792,13 +765,22 @@
           "raw": "龙湾（开拔／city_longwan）",
           "anchorToken": "开拔",
           "distKm": 168
+        },
+        {
+          "screen": 2,
+          "cityId": "city_cheollyeong",
+          "label": "铁岭关",
+          "raw": "铁岭关（city_cheollyeong）",
+          "anchorToken": "铁岭关",
+          "distKm": 152
         }
       ],
-      "战略锚点": "开拔",
+      "战略锚点": "开拔；铁岭关",
       "cityIds": [
-        "city_longwan"
+        "city_longwan",
+        "city_cheollyeong"
       ],
-      "note": "龙湾近平壤；删山海关回头"
+      "note": "平壤：补第 2 屏"
     },
     "evt_2338": {
       "title": "衡州之战",
@@ -821,21 +803,12 @@
           "raw": "巴陵（city_baling）",
           "anchorToken": "巴陵",
           "distKm": 279
-        },
-        {
-          "screen": 3,
-          "cityId": "city_changsha",
-          "label": "长沙",
-          "raw": "长沙（city_changsha）",
-          "anchorToken": "长沙",
-          "distKm": 149
         }
       ],
-      "战略锚点": "开拔；巴陵；长沙",
+      "战略锚点": "开拔；巴陵",
       "cityIds": [
         "city_lingqu",
-        "city_baling",
-        "city_changsha"
+        "city_baling"
       ],
       "note": "开拔灵渠；长沙趋衡州；勿经襄阳北绕"
     },
@@ -882,19 +855,28 @@
         },
         {
           "screen": 2,
-          "cityId": "city_batang",
-          "label": "巴塘",
-          "raw": "巴塘（city_batang）",
-          "anchorToken": "巴塘",
-          "distKm": 711
+          "cityId": "city_gasinaoer",
+          "label": "尕斯淖尔",
+          "raw": "尕斯淖尔（city_gasinaoer）",
+          "anchorToken": "尕斯淖尔",
+          "distKm": 959
+        },
+        {
+          "screen": 3,
+          "cityId": "city_mahaitai",
+          "label": "马海台",
+          "raw": "马海台（city_mahaitai）",
+          "anchorToken": "马海台",
+          "distKm": 951
         }
       ],
-      "战略锚点": "开拔；巴塘",
+      "战略锚点": "开拔；尕斯淖尔；马海台",
       "cityIds": [
         "city_dajianlu",
-        "city_batang"
+        "city_gasinaoer",
+        "city_mahaitai"
       ],
-      "note": "洛隆／拉里无专名；改挂里塘→巴塘→察木多趋藏"
+      "note": "入藏：补满 3 屏"
     },
     "evt_2431": {
       "title": "格登山之战",
@@ -912,19 +894,28 @@
         },
         {
           "screen": 2,
-          "cityId": "city_yili",
-          "label": "固尔札",
-          "raw": "固尔札（city_yili）",
-          "anchorToken": "固尔札",
-          "distKm": 115
+          "cityId": "city_suiye",
+          "label": "碎叶",
+          "raw": "碎叶（city_suiye）",
+          "anchorToken": "碎叶",
+          "distKm": 413
+        },
+        {
+          "screen": 3,
+          "cityId": "city_wosedecheng",
+          "label": "握瑟德",
+          "raw": "握瑟德（city_wosedecheng）",
+          "anchorToken": "握瑟德",
+          "distKm": 405
         }
       ],
-      "战略锚点": "开拔；固尔札",
+      "战略锚点": "开拔；碎叶；握瑟德",
       "cityIds": [
         "city_emil",
-        "city_yili"
+        "city_suiye",
+        "city_wosedecheng"
       ],
-      "note": "也迷里→固尔札趋格登；删布尔根／迪化东绕"
+      "note": "格登：补满 3 屏"
     },
     "evt_2440": {
       "title": "第三次帕尼帕特会战",
@@ -947,21 +938,12 @@
           "raw": "喀布尔（city_gaofu）",
           "anchorToken": "喀布尔",
           "distKm": 930
-        },
-        {
-          "screen": 3,
-          "cityId": "city_deli",
-          "label": "德里",
-          "raw": "德里（city_deli）",
-          "anchorToken": "德里",
-          "distKm": 91
         }
       ],
-      "战略锚点": "开拔；喀布尔；德里",
+      "战略锚点": "开拔；喀布尔",
       "cityIds": [
         "city_kandaha",
-        "city_gaofu",
-        "city_deli"
+        "city_gaofu"
       ],
       "note": "出发点改坎大哈；喀布尔→拉合尔趋帕尼帕特"
     },

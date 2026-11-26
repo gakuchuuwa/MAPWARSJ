@@ -627,7 +627,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_guanglu: -102, // 约前102汉筑光禄塞（徐自为出五原塞数百里）
     city_shengle: 258, // 258力微率众迁居盛乐（拓跋氏首建牙城）
     city_songmo: 950, // 约10世纪辽马盂山（平泉，奚王避暑地）
-    city_emil: 1220, // 约1220窝阔台封地也迷里城（额敏）
+    city_emil: 1131, // UU第11轮 BB：西辽也迷里／叶密立，耶律大石始筑；原1220 导致1219讹答剌未显示
     city_kereyid: 1200, // 约13世纪初克烈部翁金河（首见蒙元纪事）
     city_fuhai: 1200, // 约13世纪初乃蛮故地乌伦古湖（福海）
     city_tatar: 900, // 约9世纪塔塔儿部额布都格（哈拉哈河故地）
@@ -1638,7 +1638,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_lilybaeum: -396, // 利利拜乌姆：狄奥多罗斯《历史丛书》卷十三第54章记前409年汉尼拔登陆利利拜乌姆岬角，卷二十二第10章记前397年莫提亚被毁后迦太基人迁幸存者于此建城（ToposText；Loeb）
     city_brundisium: -430, // 布林迪西：希罗多德《历史》卷四第99章描述陶里斯半岛地形时，以意大利伊阿皮吉亚地区「布伦特西翁港（Brentesion）」至塔拉斯的岬角作比，为存世文献首见（LacusCurtius；Top
     city_dyrrachium: -627, // 迪拉基乌姆：优西比乌《编年史》（圣哲罗姆译本）系埃皮达姆努斯（Epidamnus）建城于前627年；修昔底德《伯罗奔尼撒战争史》卷一第24章详述科孚与科林斯联合殖民建城（ToposText；W
-    city_vetera: 14, // 维特拉：塔西佗《编年史》卷一第45章记公元14年莱茵河军团哗变时第五与第二十一军团驻扎于「维特拉（Vetera）」越冬（LacusCurtius）；另见《历史》卷四第18章 Vetera 
+    city_vetera: -12, // UU第11轮 BB：Drusus 前12年筑 Vetera castra（原14） // 维特拉：塔西佗《编年史》卷一第45章记公元14年莱茵河军团哗变时第五与第二十一军团驻扎于「维特拉（Vetera）」越冬（LacusCurtius）；另见《历史》卷四第18章 Vetera 
     city_caen: 1025, // 卡昂：1025年8月诺曼底公爵理查二世颁予费康修道院的捐赠特许状（IRHT 档案），首次明确提及奥恩河畔的「Cathim（卡昂）」及其教堂、市场与港口（Wikipédia: Chrono
     city_harfleur: 300, // 阿夫勒尔：约公元300年《安东尼行记》（Itinerarium Antonini）首次记载塞纳河口港口驿站「Caracotinum」；中世纪港名 Harofloz 首见于1006年档案及10
     city_rouen: 150, // 鲁昂：托勒密《地理学》卷二第8章第7节（约公元150年）首次以城名记载韦利奥卡塞斯人之城「Ratomagus（Rotomagus）」及其坐标（ToposText: Rotomagus）
