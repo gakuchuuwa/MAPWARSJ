@@ -699,7 +699,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_1276', '53', 'bing_liji', 'attacker', 'xueyantuo', 'attacker', { enemyGeneralId: 'xueyantuo_gen_448', from: 'city_shengle', route: [p('归化城', 40.84, 111.68), p('武川镇', 41.2661, 111.1322), p('浚稽山', 45.767504, 106.284485)], troops: 20000 }),
     // ── 第 54A 棒 ──
     // 2026-11-26 UU：庭州无专名，挂务涂城≈32.8 km
-    B('evt_1280', '54A', 'tang_gen_449', 'attacker', 'tujue', 'attacker', { enemyGeneralId: 'tujue_gen_450', from: 'city_bieshibali', route: [p('盛乐', 40.38, 111.82), p('于都斤山', 47.602542, 101.230774)], troops: 8000 }), // 🔴 [2026-11-27 UU26] BB：删科布多；归化→盛乐
+    B('evt_1280', '54A', 'tang_gen_449', 'attacker', 'tujue', 'attacker', { enemyGeneralId: 'tujue_gen_450', from: 'city_changan', route: [p('九原', 40.591029, 110.044556), p('于都斤山', 47.602542, 101.230774)], troops: 8000 }), // 🔴 [2026-11-27 UU26] BB：删科布多；归化→盛乐
     B('evt_1288', '54A', 'weihaiwei_sudingfang', 'attacker', 'duolu', 'attacker', { enemyGeneralId: 'duolu_ashinahelu', from: 'city_bieshibali', route: [p('迪化城', 43.735353, 87.574768), p('阿力麻里', 44.1916, 80.7017)], troops: 10000 }),
     B('evt_1293', '54A', 'loufan_xuerengui', 'attacker', 'huihu', 'attacker', { enemyGeneralId: 'huihu_gen_451', from: 'city_bieshibali', route: [p('处月', 44.2, 87.95), p('迪化城', 43.735353, 87.574768), p('达坂城', 43.339165, 88.258667), p('托克逊', 42.79, 88.65)], troops: 20000 }),
         B('evt_1301', '54A', 'loufan_xuerengui', 'defender', 'tubo', 'attacker', { enemyGeneralId: 'gar_lunqinling', from: 'city_ledou', route: [p('青唐城', 36.644182, 101.738892)], troops: 30000 }),

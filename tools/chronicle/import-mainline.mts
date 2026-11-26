@@ -1540,6 +1540,15 @@ for (const s of orderedScript) {
             ...(seaApproach ? { seaApproach: { ...seaApproach, landing: true } } : {}),
         };
     }
+    // 🔴 [2026-11-27 UU26] R5.2 站名硬报错：routeVia 每一站必须解析到库内 city_*／bf_*（含年代名）
+    if (ev.battle?.routeVia?.length) {
+        for (const v of ev.battle.routeVia) {
+            if (!v?.name) continue;
+            if (!cityByName.has(v.name)) {
+                errors.push(`${s.eventId} R5.2 途经站「${v.name}」不在库`);
+            }
+        }
+    }
     // 🔴 [2026-11-26 定案] 战略播报挂屏 · docs/02-design/systems/战略播报据点挂屏-单一口径-2026-11-26.md
     //    只许：开拔 ＋ 真实途经据点名；禁止战场、禁止等距；相邻>700km 且距战场>500km；建城年≤事件年（R7.4 跳过 pass）；未填＝单屏
     const anchorRaw = typeof e['战略锚点'] === 'string' ? e['战略锚点'].trim() : '';
@@ -1563,12 +1572,11 @@ for (const s of orderedScript) {
             } else {
                 const c = cityByName.get(t);
                 if (!c) { errors.push(`${s.eventId} 战略锚点据点「${t}」不在库`); continue; }
-                // 建城年闸：挂点城不得晚于事件年（已锁章次硬阻断）；R7.4 跳过 pass 险要关隘类
+                // 建城年闸：挂点城不得晚于事件年；R7.4 跳过 pass 险要关隘类
+                // 🔴 [2026-11-27 UU26] R7.4 建城年硬检查已开闸（全场硬报错，不再软警告）
                 const foundedYear = CITY_FOUNDED_YEAR[c.id];
                 if (c.type !== 'pass' && typeof foundedYear === 'number' && foundedYear > year) {
-                    const msg = `${s.eventId} 战略锚点「${t}」(${c.id}) 建城年 ${foundedYear} 晚于事件年 ${year}`;
-                    if (gateAll || BROADCAST_GATE_EVENTS.has(s.eventId)) errors.push(msg);
-                    else anchorYearWarnings.push(msg);
+                    errors.push(`${s.eventId} 战略锚点「${t}」(${c.id}) 建城年 ${foundedYear} 晚于事件年 ${year}`);
                 }
                 // 挂点显示优先用锚点原文／当年年代名（AA：八剌沙衮对齐）
                 const eraNm = cityNameInYear(c.id, year);

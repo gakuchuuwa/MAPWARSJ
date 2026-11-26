@@ -4162,7 +4162,7 @@ export class PlayerQuestSystem {
             this.playChronicleNarrative(ev);
             return;
         }
-        const city = last ? this.deps.cityManager.getCity(last.q.cityId) : null;
+        const city = last ? (this.resolveChronicleFromCity(last.q.cityId) ?? this.generalHomeCity(last.q.generalId)) : null;
         this.chronicleLast = null;
         // 🔴 [2026-11-27 定稿 R3.1] 同将连战绝不断开：不论年差／回朝，一律 startClassicChain；restart／yearGapRestart 已废除
         if (last && last.q.generalId === ev.leadGeneralId && city && ev.battle && last.wasFollowing) {
