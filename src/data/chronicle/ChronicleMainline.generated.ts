@@ -129,7 +129,27 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "ldiya_keluoyisi",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "波斯波利斯",
+                "lat": 29.93,
+                "lng": 52.89
+            },
+            {
+                "kind": "city",
+                "name": "哈马丹",
+                "lat": 34.8,
+                "lng": 48.51
+            },
+            {
+                "kind": "city",
+                "name": "尼西比斯",
+                "lat": 37.07,
+                "lng": 41.22
+            }
+        ]
     },
     {
         "id": "evt_0006",
@@ -2899,7 +2919,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 ]
             },
-            "chronicleFrom": "city_dasijiliweng",
+            "chronicleFrom": "city_perinthus",
             "targetLat": 41.01,
             "targetLng": 28.97,
             "myTroops": 5000,
@@ -10482,9 +10502,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "伊利里亚东境乌斯卡纳要塞",
-            "targetCityId": "city_prilep",
+            "targetCityId": "city_uscana",
             "chronicleCity": {
-                "cityId": "city_prilep",
+                "cityId": "city_uscana",
                 "before": "luoma_gongheguo",
                 "after": "maqidun"
             },
@@ -11498,7 +11518,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 ]
             },
-            "chronicleFrom": "bf_woluduocheng",
+            "chronicleFrom": "city_wuzhousai",
             "targetLat": 39.998,
             "targetLng": 112.42,
             "myTroops": 30000,
@@ -11511,9 +11531,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "青岭牙帐",
-                "lat": 47.698601,
-                "lng": 102.631531
+                "name": "善无",
+                "lat": 39.998214,
+                "lng": 112.420349
             },
             {
                 "kind": "city",
@@ -12023,13 +12043,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "守城",
             "role": "defender",
             "targetName": "右北平与定襄长城边塞",
-            "targetCityId": "bf_bailangshan",
+            "targetCityId": "city_youbeiping",
             "chronicleCity": {
-                "cityId": "bf_bailangshan",
+                "cityId": "city_youbeiping",
                 "before": "han_d",
                 "after": "han_d"
             },
-            "chronicleFrom": "bf_bailangshan",
+            "chronicleFrom": "city_youbeiping",
             "targetLat": 41.4,
             "targetLng": 119.64,
             "myTroops": 20000,
@@ -12042,9 +12062,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "白狼山",
-                "lat": 41.4,
-                "lng": 119.64
+                "name": "右北平",
+                "lat": 41.6,
+                "lng": 119.2
             }
         ]
     },
@@ -12062,8 +12082,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "shuofang_weiqing",
         "strategic": [
-            "东塞受挫后，伊稚斜单于采纳降将之计，将王庭与辎重远徙大漠以北。匈奴笃定荒漠绝域无水草、汉军难越，仍屡遣轻骑南掠边郡。汉帝与卫青在未央宫定下跨漠犁庭之策，倾国库广调战马粮秣。西汉倾全国之力，准备分东西两路远征漠北。",
-            "公元前一一九年夏，卫青统西路主力自定襄出塞，经浚稽山深入漠北荒漠。途中捕虏得知单于驻军北方，卫青命偏师绕东道迂回，亲率精锐直趋正面。伊稚斜单于听闻汉军竟横绝荒漠而至，大感震惊。单于令部众严密布防，决意在草原迎头硬拼。"
+            "伊稚斜单于听从降将之计将王庭远徙漠北，笃定汉军难越荒漠仍屡掠边郡。汉帝与卫青定下跨漠犁庭之策，倾全国战马粮秣分东西两路北伐。公元前一一九年春，卫青统西路主力自定襄出塞，横绝荒漠直趋单于驻地，伊稚斜单于闻讯震惊，急令部众布阵迎头硬拼。"
         ],
         "tactical": [
             "漠北原野一望无际，伊稚斜早将辎重北撤，亲统精骑列阵迎击疲师。卫青见匈奴兵势正盛，当即令武刚车环结成营，先遣精骑出阵交锋。日暮时分大风骤起、飞沙击面，两军视线受阻。卫青趁风沙急遣左右两翼绕出敌侧，铁骑正猛力合拢。"
@@ -12131,7 +12150,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "weatherKind": "SANDSTORM",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "盛乐",
+                "lat": 40.38,
+                "lng": 111.82
+            }
+        ]
     },
     {
         "id": "evt_0468",
@@ -12147,8 +12174,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "suzhou_huoqubing",
         "strategic": [
-            "漠北跨漠远征分东西两路并进，朝廷起初据降卒口供断定单于居东。汉廷特将最精锐的敢战骑士与上等战马尽拨东路，交由霍去病统领。东路汉军轻装简从、不携笨重辎重，以归义胡骑为向导。西汉铁骑整装待发，决意孤军直捣东漠腹心。",
-            "公元前一一九年夏，霍去病统领精骑自代郡北出塞外，横绝荒漠。东路汉骑连破章渠诸部，翻越离侯山、渡过弓闾河，深入塞北绝域。远征精骑昼夜疾进、以战养战，直抵狼居胥山与姑衍山一带。前方烟尘蔽天，匈奴左贤王主力迎面现身。"
+            "西汉跨漠远征分东西两路并进，朝廷将精锐骑士与上等战马尽拨东路，交由霍去病统领。公元前一一九年春，霍去病率轻骑自代郡北出塞外，以归义胡骑为向导、不携笨重辎重，横绝荒漠、以战养战，昼夜疾进直抵狼居胥山与姑衍山一带，匈奴左贤王主力迎面现身。"
         ],
         "tactical": [
             "塞北草野辽阔无垠，匈奴左贤王万料不到汉骑能跨越荒漠杀至王庭。左贤王仓促尽起部众列阵迎战，霍去病却已督汉骑发起正面贯阵冲杀。校尉李敢奋勇陷阵，直夺左贤王鼓旗，汉军士气大振。草原上短兵惨烈厮杀，左贤王中军防线正被撕开裂口。"
@@ -12197,7 +12223,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongnu_shouling",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "灵仙",
+                "lat": 39.842285,
+                "lng": 114.408875
+            }
+        ]
     },
     {
         "id": "evt_0476",
@@ -12742,7 +12776,27 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "dayuan_wugua",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "敦煌",
+                "lat": 40.14,
+                "lng": 94.66
+            },
+            {
+                "kind": "city",
+                "name": "扜泥城",
+                "lat": 40.5158,
+                "lng": 89.92
+            },
+            {
+                "kind": "city",
+                "name": "盘橐",
+                "lat": 39.485,
+                "lng": 76.0007
+            }
+        ]
     },
     {
         "id": "evt_0487",
@@ -12960,7 +13014,27 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe3_38",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "嘉峪关",
+                "lat": 39.7822,
+                "lng": 98.3414
+            },
+            {
+                "kind": "city",
+                "name": "轮台",
+                "lat": 41.77,
+                "lng": 84.25
+            },
+            {
+                "kind": "city",
+                "name": "哈密卫",
+                "lat": 42.8,
+                "lng": 93.5
+            }
+        ]
     },
     {
         "id": "evt_0491",
@@ -13321,7 +13395,27 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongnu_shouling_2",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "赤谷城",
+                "lat": 42.153304,
+                "lng": 77.585449
+            },
+            {
+                "kind": "city",
+                "name": "乌贪訾离",
+                "lat": 44.15,
+                "lng": 86.85
+            },
+            {
+                "kind": "city",
+                "name": "务涂城",
+                "lat": 43.988866,
+                "lng": 89.579773
+            }
+        ]
     },
     {
         "id": "evt_0524",
@@ -14696,34 +14790,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "马其顿腓立比西郊沼泽平原",
             "routeVia": [
                 {
-                    "name": "布林迪西",
-                    "lat": 40.63,
-                    "lng": 17.94,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_ancona",
-                                "name": "安科纳",
-                                "lat": 43.62,
-                                "lng": 13.52
-                            },
-                            {
-                                "id": "city_salona",
-                                "name": "萨洛纳",
-                                "lat": 43.54,
-                                "lng": 16.48
-                            },
-                            {
-                                "id": "city_brundisium",
-                                "name": "布林迪西",
-                                "lat": 40.63,
-                                "lng": 17.94
-                            }
-                        ]
-                    }
-                },
-                {
                     "name": "迪拉基乌姆",
                     "lat": 41.32,
                     "lng": 19.46,
@@ -14756,7 +14822,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 }
             ],
-            "chronicleFrom": "city_anfeibolisi",
+            "chronicleFrom": "city_brundisium",
             "targetLat": 41.013,
             "targetLng": 24.284,
             "myTroops": 30000,
@@ -14765,7 +14831,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "liberators_gen_103",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "布林迪西",
+                "lat": 40.63,
+                "lng": 17.94
+            },
+            {
+                "kind": "city",
+                "name": "迪拉基乌姆",
+                "lat": 41.32,
+                "lng": 19.46
+            }
+        ]
     },
     {
         "id": "evt_0553",
@@ -19824,9 +19904,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "han_d_gengkui",
         "strategic": [
-            "窦宪燕然山勒石纪功班师后晋拜大将军威权震主，旋复出镇凉州经略西北边务，遣副校尉阎盘统精骑出塞重夺伊吾卢膏腴屯区，修筑亭障并广开军屯，一举打通西域北道的东门交通咽喉。",
-            "穷蹙无路的北匈奴单于原欲奉表称臣、亲赴洛阳求和，南匈奴单于却力求斩草除根，密遣左谷蠡王师子会同汉军护军耿谭星夜突袭北庭王帐，北单于被创仅以身免，塞北和议彻底决裂。汉军前锋已抵巴里坤，直指金微山。",
-            "公元九十一年春，遁入乌孙故地的北单于依托深山峡谷驻牧喘息，企图收拢散落重立汗庭。窦宪侦知敌部虚耗已极，改选左校尉耿夔与司马任尚统精锐轻骑自居延塞裹粮疾出，横越荒原流沙远途奔袭金微山王帐。"
+            "窦宪燕然勒石之后，东汉趁势收复伊吾卢屯区，打通西域北道东门。北匈奴单于本欲遣使称臣，却因南匈奴奇袭北庭而彻底决裂。公元九十一年春，窦宪遣左校尉耿夔与任尚自遮虏障出塞，率汉军精骑直指漠北残余单于王庭。",
+            "汉军大队穿越大漠戈壁进抵巴里坤一带，此处扼天山北麓与阿尔泰山之间水草要冲，正是向北直插金微山的最后补给咽喉。耿夔与任尚在此整肃骑队、筹备粮水，随即挥师北上逼近北单于盘踞的金微山营地，决战一触即发。"
         ],
         "tactical": [
             "金微山远在西北塞外，山岭险峻，北单于余部退保于此。左校尉耿夔与任尚率精锐轻骑出居延塞，轻装急行直抵金微山王庭。汉军不待北匈奴集结完毕，便分翼直扑山谷营帐，弓矢齐发，漠北荒山之间骤然响起急促蹄声与厮杀。"
@@ -19925,7 +20004,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe3_64",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "遮虏障",
+                "lat": 41.8942,
+                "lng": 101.044
+            },
+            {
+                "kind": "city",
+                "name": "巴里坤",
+                "lat": 43.6,
+                "lng": 93
+            }
+        ]
     },
     {
         "id": "evt_0694",
@@ -20214,7 +20307,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "bf_eyangling",
+            "chronicleFrom": "city_meiji",
             "targetLat": 40.95,
             "targetLng": 110.55,
             "myTroops": 10000,
@@ -20227,9 +20320,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "恶阳岭",
-                "lat": 39.91,
-                "lng": 111.65
+                "name": "美稷",
+                "lat": 39.95,
+                "lng": 110.6
             }
         ]
     },
@@ -20927,13 +21020,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "守城",
             "role": "defender",
             "targetName": "西河美稷与朔方云中诸城",
-            "targetCityId": "bf_eyangling",
+            "targetCityId": "city_meiji",
             "chronicleCity": {
-                "cityId": "bf_eyangling",
+                "cityId": "city_meiji",
                 "before": "han_d",
                 "after": "han_d"
             },
-            "chronicleFrom": "bf_eyangling",
+            "chronicleFrom": "city_meiji",
             "targetLat": 39.75,
             "targetLng": 111.15,
             "myTroops": 20000,
@@ -20946,9 +21039,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "恶阳岭",
-                "lat": 39.91,
-                "lng": 111.65
+                "name": "美稷",
+                "lat": 39.95,
+                "lng": 110.6
             }
         ]
     },
@@ -21090,7 +21183,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 }
             ],
-            "chronicleFrom": "bf_eyangling",
+            "chronicleFrom": "city_wuzhousai",
             "targetLat": 39.42,
             "targetLng": 112.43,
             "myTroops": 10000,
@@ -21103,9 +21196,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "恶阳岭",
-                "lat": 39.91,
-                "lng": 111.65
+                "name": "善无",
+                "lat": 39.998214,
+                "lng": 112.420349
             }
         ]
     },
@@ -26147,8 +26240,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "sima_d_simayi",
         "strategic": [
-            "毌丘俭受阻秋洪退师后，公孙渊气焰益炽，一面浮海奉表求援孙吴，一面纵骑寇掠幽州边邑。魏明帝排众议急召太尉司马懿赴洛阳接掌东征帅印，司马懿算定往返克期，先遣舟师跨海收乐浪与带方断敌外援，自统主力经孤竹辽西直压辽水。",
-            "公元二三八年秋，司马懿统中枢大军抵辽东，公孙渊沿辽隧筑长堑死锁渡口，都城襄平空虚。司马懿命胡遵南岸佯渡吸住敌军，亲率主力乘夜潜济北津，径扑襄平城下，令其首尾不能相顾。"
+            "毌丘俭伐辽受阻秋洪退师后，公孙渊公然自立燕王，一面浮海结交孙吴，一面纵骑侵扰幽州边邑。公元二三八年秋，魏明帝急召太尉司马懿赴洛阳接掌帅印，调发中枢精锐步骑东征辽东，誓要拔除东北割据心腹大患。",
+            "大军经河北进抵幽州蓟城一带，此处背倚燕山、东控辽西走廊，历来是中原经略东北的兵家重镇。司马懿在此会合幽州诸军与粮秣辎重，算定往返克期，随即挥师经孤竹穿辽西走廊直压辽水，剑指公孙渊老巢襄平。"
         ],
         "tactical": [
             "辽东辽隧一带沼泽密布，卑衍与杨祚掘长堑二十余里拒守。司马懿佯攻南线牵制燕军主力，暗遣胡遵、牛金率精锐潜渡辽水，直扑空虚的都城襄平。燕军惊慌回救，在首山遭魏军截击。随后魏军顶着秋霖深水合围襄平，起土山、造发石车昼夜轰击城垣。"
@@ -26316,7 +26409,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "weatherKind": "MONSOON_SQUALL",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "洛阳",
+                "lat": 34.62,
+                "lng": 112.45
+            },
+            {
+                "kind": "city",
+                "name": "徒河",
+                "lat": 41.12,
+                "lng": 121.14
+            }
+        ]
     },
     {
         "id": "evt_0855",
@@ -27055,7 +27162,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "goths_migration_gen_297",
         "strategic": [
-            "沙普尔幼发拉底河受挫后，奥登纳图斯两逼泰西封稳住东疆，旋遇刺而由泽诺比娅摄政。罗马四分五裂之际，黑海北岸哥特首领诺洛巴图斯率日耳曼诸部造舟南侵，公元二六七年秋连破两道海峡、洗劫拜占庭后直扑雅典。"
+            "罗马深陷三世纪危机、东西四分五裂之际，黑海北岸的赫卢利与哥特诸部趁势大造战船南下劫掠。公元二六七年秋，赫卢利首领统领庞大舰队自亚速海畔塔纳伊斯启航，满载悍勇武士横渡黑海，直扑富庶的爱琴海沿岸。",
+            "哥特舰队南抵博斯普鲁斯海峡重镇拜占庭一带，此处扼黑海通往爱琴海的唯一水道咽喉，罗马水师却因内乱疏于戒备。舰队连破海峡防线并掠夺周边港湾，随即扬帆南下直扑希腊名城雅典，阿提卡半岛顿时警报四起。"
         ],
         "tactical": [
             "阿提卡北山林木葱郁，俯瞰雅典卫城与港口。赫卢利与哥特海盗舰队在诺洛巴图斯率领下登岸劫掠城外，却因分兵掠夺而阵脚分散。雅典学者德克西普斯集结城中民兵退保山林，依托高地与狭道不断伏击敌军游骑，罗马海军克莱奥达姆斯亦在海面袭扰其战船。"
@@ -27119,7 +27227,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "luoma_diguo_gen_298",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "塔纳伊斯",
+                "lat": 47.23,
+                "lng": 39.7
+            },
+            {
+                "kind": "city",
+                "name": "瓦塞特",
+                "lat": 25.7,
+                "lng": 32.64
+            }
+        ]
     },
     {
         "id": "evt_0882",
@@ -28089,8 +28211,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "dongjin_gen_314",
         "strategic": [
-            "马隆武威大捷彻底荡平肆虐河西十载的秃发树机能鲜卑强寇，西晋拔除西北心腹大患，洛阳主和派权臣再无借口阻挠平吴，南征重任遂落到镇南大将军杜预肩上。反观江南孙吴，末帝孙皓暴虐骄淫、诛戮忠良，上下离心而疏于沿江战备。晋廷遂决意一举荡平江南。",
-            "公元二八〇年春，晋武帝司马炎调发巴蜀荆淮水陆大军分道伐吴。杜预自襄阳南袭江陵并指武昌，王濬统巴蜀连舫大楼船自白帝城出巫峡顺流东下，直扑西陵与夷陵江面铁锁防线，杜预与王濬联名上表所请的灭吴之役就此全线发动。吴军沿江铁锁与碇石俱为晋军所破。"
+            "西晋荡平河西秃发树机能之乱后，终于得以倾全力南下灭吴。益州刺史王濬在成都耗时数载监造连舫大楼船，木屑蔽江而下以震慑江南。公元二八〇年春，晋武帝司马炎下诏六路伐吴，王濬奉命自成都发兵顺流东下。",
+            "益州水师浩荡驶抵三峡咽喉白帝城一带，此处江流湍急、两岸绝壁如削，正是巴蜀顺江直插荆州的最后雄关。王濬在此集结水陆精锐，面对孙吴在西陵江面布设的铁锁与铁锥，已备好火炬麻油大筏，直扑三峡险关。"
         ],
         "tactical": [
             "长江三峡西陵峡口水流湍急，孙吴沿江要冲横拉铁锁、水底暗置铁锥阻截船队。王濬自成都浮江东下，先作大筏载草人顺流冲走铁锥，再以巨型火炬灌麻油焚烧铁锁，楼船巨舰乘势冲开江防。同时杜预自襄阳压迫江陵，王浑自扬州直逼横江，三路水陆并进。"
@@ -34448,8 +34570,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "tuoba_gen_22",
         "strategic": [
-            "古弼攻克和龙尽收辽西、窜逃辽东的冯弘被高句丽所杀后，东北割据残局彻底终结。环顾广袤北方唯余河西沮渠氏北凉尚存，太武帝拓跋焘遂暗整精骑与驼马辎重，决意亲征西讨河西走廊以完成北方大一统。",
-            "公元四三九年秋，北凉王沮渠牧犍阳奉北魏而暗通刘宋与柔然，拓跋焘采纳崔浩姑臧水草丰饶之议，以源贺为向导自平城经上郡与灵州闪电西征，亲率塞北精锐渡过黄河昼夜兼程直逼河西都城姑臧，务求一战平定河西。"
+            "北魏攻克和龙尽灭北燕之后，广袤北方唯余河西沮渠氏北凉尚存。北凉王沮渠牧犍阳奉阴违、暗通刘宋与柔然，公元四三九年秋，太武帝拓跋焘采纳崔浩建议，以源贺为向导，亲率塞北精骑自平城发兵西征河西走廊。",
+            "魏军铁骑昼夜兼程进抵毛乌素沙地南缘的统万城一带，此地曾为大夏坚都，如今已成北魏屯兵积粮、控制河套与陇右的西北重镇。拓跋焘在此检阅驼马辎重，随即挥师西渡黄河直扑武威，剑指北凉都城姑臧。"
         ],
         "tactical": [
             "凉州武威姑臧城地处河西绿洲中心，城垣厚重，北凉沮渠牧犍拒不出迎，遣弟沮渠董来出城迎战北魏前锋。拓跋焘亲统北魏大军跨越黄河西进，迅速合围姑臧四门，命步骑昼夜攻城并分兵截断柔然援军之路。城上北凉军民放箭滚石抵御，河西都城之下战云滚滚。"
@@ -34569,7 +34691,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "juqu_d_gen_385",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "大同",
+                "lat": 40.08,
+                "lng": 113.3
+            },
+            {
+                "kind": "city",
+                "name": "回乐",
+                "lat": 37.998341,
+                "lng": 106.295471
+            }
+        ]
     },
     {
         "id": "evt_1058",
@@ -34844,9 +34980,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "tuoba_gen_22",
         "strategic": [
-            "涿邪山重创柔然免除塞北后患后，拓跋焘曾南攻汝南悬瓠经旬北归，此举激起江南刘宋收复河洛之志。雄心勃勃的宋文帝刘义隆在王玄谟、徐湛之等主战近臣簇拥下，倾江淮、青徐与荆襄精锐兵力，筹划全面北伐中原以图光复黄河故疆、收复河南失地。",
-            "刘宋宿将沈庆之苦谏步兵北伐难以抗衡北魏铁骑，宋文帝却笃信元嘉累年休养仓廪充盈、国力远胜往昔，执意分道出师北指碻磝、滑台与洛阳。宋军东线主力虽初克碻磝，进围滑台后却因主将王玄谟攻城无术、贪吝失众而顿兵坚城之下，久攻不克。魏军自大同南下，迎击宋军。",
-            "公元四五〇年冬，王玄谟围攻滑台数月不克，北魏太武帝拓跋焘亲统塞北铁骑自枋头架浮桥渡河驰救。王玄谟惊骇夜遁，魏军乘势分道南压淮泗并连克悬瓠外围诸城，铁骑长驱直逼长江北岸瓜步山，建康全城戒严，刘宋江北防线顿时危如累卵、岌岌可危。"
+            "刘宋文帝刘义隆仗着元嘉年间仓廪充盈，不顾宿将沈庆之苦谏，于公元四五〇年秋大举北伐中原，王玄谟所部围攻黄河重镇滑台。太武帝拓跋焘闻讯震怒，冬日亲率北魏铁骑主力自平城南下，誓要渡河痛击南朝北伐大军。",
+            "魏军南出太行进抵淇水之畔的朝歌一带，此处地处太行东麓与黄河冲积平原交界，向南便是滑台渡口。拓跋焘在此集结各路鲜卑骑兵，趁寒冬河水结冰之际准备强渡黄河，既解滑台之围，更图顺势南下直饮长江。"
         ],
         "tactical": [
             "兖州滑台城临黄河，刘宋王玄谟北伐围城不下，城防稳固。拓跋焘亲率北魏铁骑渡河驰援，旌旗鼓角绵延数十里。王玄谟仓促退兵，魏军铁骑纵横追杀，继而长驱直下淮南，直抵长江北岸瓜步山，伐苇作筏声言渡江，江北与滑台一线烽烟遍野。"
@@ -35063,7 +35198,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "liusong_gen_391",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "大同",
+                "lat": 40.08,
+                "lng": 113.3
+            },
+            {
+                "kind": "city",
+                "name": "朝歌",
+                "lat": 35.6,
+                "lng": 114.18
+            }
+        ]
     },
     {
         "id": "evt_1070",
@@ -41541,9 +41690,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "song2_houjunji",
         "strategic": [
-            "松州解围后，侯君集振旅还京。唐太宗李世民遂将经略重心转向西陲，其时西突厥称雄天山南北，麴氏高昌王麴文泰依仗西突厥强援，截断西域贡路，侵掠亲唐的伊吾与焉耆，藐视唐使，唐廷决意剪除这一西域割据政权。",
-            "唐太宗下诏征召麴文泰入觐被拒，遂于贞观十三年冬拜侯君集为交河道行军大总管，偕副帅薛万均、契苾何力统领关中精锐步骑出师西征。大军自长安出发，经姑臧穿行河西走廊，在伊吾备齐驼马水粮后毅然踏入莫贺延碛。",
-            "公元六四〇年秋，侯君集统率唐军跨越莫贺延碛，麴文泰闻唐军抵碛口惊悸发病暴亡，其子麴智盛嗣位苦守。侯君集先拔高昌东门田地城，随即挥师长驱西进四面合围高昌王城，架设抛石飞车与巢车展开强攻。"
+            "松州解围后，唐太宗李世民将战略重心转向西陲。麴氏高昌王麴文泰依仗西突厥强援，屡屡截断西域贡路并侵掠亲唐的伊吾与焉耆，拒不入朝。公元六四〇年秋，唐廷拜侯君集为交河道行军大总管，自长安发兵西征高昌。",
+            "唐军主力西出陇坂进抵河西重镇姑臧一带，此处扼守河西走廊咽喉，南倚祁连雪山、北控大漠戈壁，是中原经略西域的必经转运中枢。侯君集与副帅薛万均、契苾何力在此整备驼马干粮，随即出玉门、越流沙直扑吐鲁番高昌都城。"
         ],
         "tactical": [
             "唐侯君集先攻拔高昌田地城，进围高昌都城。高昌王麴智盛拒不出降，侯君集命诸军伐木填堑，推撞车撞其埤堄，又造高大巢车俯瞰城中，以抛石飞车猛投巨石，飞石如雨，城中人皆室处。屯于可汗浮图城的西突厥欲谷设惧唐兵威西走，高昌外援断绝，麴智盛遂出城流汗泣拜请降。"
@@ -41653,7 +41801,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_quzhisheng",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "长安",
+                "lat": 34.27,
+                "lng": 108.93
+            },
+            {
+                "kind": "city",
+                "name": "姑臧",
+                "lat": 37.93,
+                "lng": 102.64
+            }
+        ]
     },
     {
         "id": "evt_1273",
@@ -41828,8 +41990,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "bing_liji",
         "strategic": [
-            "李世民攻安市城未下，拔营涉辽泽风雪西返，急命宿将李勣整饬北边塞防军务。唐军甫自辽海归休，漠北薛延陀汗国忽逢汗位动荡、游骑南窥夏州，唐太宗遂将北伐帅印托付李勣，意图一举扫平漠北草原以绝北顾之忧。",
-            "公元六四六年夏，薛延陀多弥可汗拔灼猜忌残暴致诸部离心，江夏王李道宗早已于塞下挫其南侵前锋。老帅李勣奉唐太宗诏命统领唐军精骑，会合回纥、仆骨等铁勒诸部横越千里大漠，南北夹逼薛延陀漠北汗庭，直扑郁督军山可汗牙帐以彻底荡平北疆草原边患。"
+            "唐太宗自辽东班师之际，漠北薛延陀汗国发生内乱，多弥可汗拔灼猜忌残暴致诸部离心，却仍遣游骑南窥夏州。公元六四六年夏，唐太宗命宿将李勣自漠南重镇盛乐一带发兵北伐，联合回纥、仆骨等铁勒诸部一举扫平漠北。",
+            "唐军精骑北越大漠进抵浚稽山一带，此处孤峰矗立于戈壁腹地，历来是中原骑兵深入漠北辩识方向、歇马饮水的咽喉要地。李勣在此与铁勒各部骑兵会师合流，随即分道直扑薛延陀汗廷核心郁督军山，漠北变局就在眼前。"
         ],
         "tactical": [
             "薛延陀余众立咄摩支退保郁督军山，唐李世勣与薛万彻、萧嗣业帅九姓铁勒精骑星夜进抵郁督军山。咄摩支见唐军骤至心怀畏惧，阴蓄拒战而阳为乞降，萧嗣业单骑入帐抚谕。见其部落犹有持两端执兵拒战者，李世勣当即挥令唐军与铁勒骑兵四面掩击。"
@@ -41908,7 +42070,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xueyantuo_gen_448",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "盛乐",
+                "lat": 40.38,
+                "lng": 111.82
+            },
+            {
+                "kind": "city",
+                "name": "都尉溷河",
+                "lat": 47.859243,
+                "lng": 103.96637
+            }
+        ]
     },
     {
         "id": "evt_1280",
@@ -44684,7 +44860,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "bf_songmo",
+            "chronicleFrom": "city_lulong_pass",
             "targetLat": 40.42,
             "targetLng": 118.6,
             "myTroops": 10000,
@@ -44697,9 +44873,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "马盂山",
-                "lat": 41.01735,
-                "lng": 118.699036
+                "name": "卢龙塞",
+                "lat": 40.42,
+                "lng": 118.35
             }
         ]
     },
@@ -44988,9 +45164,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "sai_gaijiayun",
         "strategic": [
-            "王忠嗣桑乾河三战扬威稳住代北之际，苏禄遇弑后的碎叶草原却陷入黑姓与黄姓贵族的内战火拼。倭马亚新督纳斯尔趁势渡河北上收服河中，楚河草原局势顿时陷入剧烈动荡。",
-            "黄姓首领莫贺达干受苏禄旧党与黑姓夹击渐落下风，急派使者翻越天山向安西唐军求救。唐廷决意借机出兵平定碎叶草原内乱、重定天山北麓秩序，西征帅印再度交予碛西节度使盖嘉运。唐军自阿力麻里出师，直趋碎叶。",
-            "公元七三九年秋，盖嘉运奉诏统合安西与北庭汉兵，会齐黄姓首领莫贺达干及拔汗那、石国诸王精锐进抵真珠河岸，步骑并进直逼贺逻岭与突骑施草原重镇碎叶。"
+            "突骑施可汗苏禄遇弑后，碎叶草原陷入黑姓与黄姓贵族的激烈内战，黄姓首领莫贺达干受苏禄旧党吐火仙夹击，急遣使翻越天山向唐军求援。公元七三九年秋，碛西节度使盖嘉运奉诏自北庭庭州发兵西进，誓要平定碎叶内乱。",
+            "唐军精骑穿行天山北麓进抵伊犁河谷门户阿力麻里一带，此处水草丰美、控扼天山南北通道，过此西行便可直下楚河草原。盖嘉运在此会合拔汗那、石国与黄姓突骑施联军，随即分兵两路直扑吐火仙盘踞的碎叶城与贺逻岭。"
         ],
         "tactical": [
             "唐碛西节度使盖嘉运统安西与北庭精兵，会同莫贺达干及拔汗那王、石国王潜渡真珠河，乘夜奇袭突骑施都城碎叶。唐军黎明猛攻碎叶外城，吐火仙可汗率亲骑弃城东走，盖嘉运急遣轻骑追至城东贺逻岭展开截击，疏勒镇守使夫蒙灵詧亦同步急攻怛罗斯城。"
@@ -45064,7 +45239,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 20000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "务涂城",
+                "lat": 43.988866,
+                "lng": 89.579773
+            },
+            {
+                "kind": "city",
+                "name": "弓月城",
+                "lat": 43.979013,
+                "lng": 79.648132
+            }
+        ]
     },
     {
         "id": "evt_1376",
@@ -45080,8 +45269,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "shanzhou_wangzhongsi",
         "strategic": [
-            "盖嘉运收复碎叶令西域诸国震服，而在桑乾河扬威的少帅王忠嗣亦升任朔方节度使驻节灵武。他整军经武弹压漠南诸族，西北边军声势日隆。然而西陲赤岭碑盟却因边衅崩裂，吐蕃趁唐军防务调整夺回石堡城并连年侵逼河陇。边镇虚耗，士马困于久戍。",
-            "长安中枢遂调王忠嗣统朔方铁骑西移，配合陇右守军对高原强敌展开南北呼应之势。公元七四二年秋，吐蕃再聚重兵屯驻青海湖滨，唐玄宗改元天宝，命王忠嗣同陇右节度使皇甫惟明分路西出边塞，疾扑渔海与青海湖滨迎击吐蕃主力。高原之上烽燧相连。青海湖畔战云压境。"
+            "唐蕃赤岭碑盟破裂后，吐蕃趁机夺回石堡城并连年侵逼河陇，边镇士马困于久戍。公元七四二年秋，吐蕃再聚重兵屯驻青海湖滨，唐玄宗急调在桑乾河扬威的名将王忠嗣自云州代北调兵西移，驰援西陲迎击高原强敌。",
+            "王忠嗣率朔方铁骑星夜西进途经黄河西套的灵州回乐一带，此处为朔方节度使大本营，控扼贺兰山与黄河渡口，粮秣精骑皆备。大军在此整肃兵甲，随即跨过陇山直插青海湖与渔海原野，与吐蕃大论展开决战。"
         ],
         "tactical": [
             "唐朔方节度使王忠嗣与陇右节度使皇甫惟明分道西出青海讨伐吐蕃。皇甫惟明统陇右军猛攻吐蕃大岭等连营，王忠嗣统朔方精骑进至青海湖与渔海原野，出其不意突入吐蕃驻牧主力大营。陌刀步阵与重装突骑协同冲杀，青海草原之上矢石交加、马蹄雷动。"
@@ -45196,7 +45385,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tubo_shouling",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "大同",
+                "lat": 40.08,
+                "lng": 113.3
+            },
+            {
+                "kind": "city",
+                "name": "青唐城",
+                "lat": 36.644182,
+                "lng": 101.738892
+            }
+        ]
     },
     {
         "id": "evt_1377",
@@ -45840,9 +46043,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "tang_gen_492",
         "strategic": [
-            "张孝忠助安禄山收编阿布思胡骑后范阳兵锋甲于天下，唐廷则调高仙芝入京任职，破格提拔刚平播仙的封常清执掌安西与北庭节度使大权，继续经略西域南屏并稳固帕米尔诸邦。",
-            "封常清就任安西四镇节度使后，决意彻底切断吐蕃经克什米尔河谷渗入帕米尔高原的南路走廊。他亲率安西番汉劲旅整备干粮骡马向南进军，毅然越过千仞绝险冰岭、直插印度河上游，一举斩断吐蕃西进通道。唐军自于阗出师，南越冰岭。",
-            "公元七五三年秋，封常清统领精兵跨越喀喇昆仑绝险山道，万里出师南征胁从吐蕃的大勃律国。前锋步骑长驱直抵咽喉坚城菩萨劳城之前，严整战阵准备破敌夺城、降服敌王，彻底稳固葱岭南麓边疆防线。"
+            "高仙芝入京任职后，唐廷破格提拔刚平播仙的封常清执掌安西与北庭节度使大权。其时吐蕃仍企图借大勃律走廊渗入帕米尔高原，公元七五三年秋，封常清亲率安西番汉劲旅自安西龟兹伊逻卢发兵南征，决意彻底斩断吐蕃西进通道。",
+            "唐军横越塔里木盆地南抵昆仑山北麓重镇于阗一带，此处绿洲丰饶、控扼南疆翻越喀喇昆仑山脉的门户咽喉。封常清在此备齐干粮骡马与冬衣，随即率军毅然攀越绝险冰岭，直插印度河上游克什米尔北境的贺萨劳城。"
         ],
         "tactical": [
             "唐安西节度使封常清率军南征大勃律，前锋至贺萨劳城，折冲段秀实率偏师战于城下破之。唐兵欲追，封常清令止，段秀实进言虏兵羸弱乃饵我也，请搜左右山林。封常清从之，命士卒搜山，果于山林深谷中尽歼大勃律伏兵，攻拔贺萨劳城，封常清大军继进合围王都，大勃律王遂出城请降。"
@@ -45947,7 +46149,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiaobolu_shouling",
             "enemyTroops": 10000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "伊逻卢",
+                "lat": 41.72,
+                "lng": 82.93
+            },
+            {
+                "kind": "city",
+                "name": "于阗",
+                "lat": 37.1,
+                "lng": 79.92
+            }
+        ]
     },
     {
         "id": "evt_1390",
@@ -46538,7 +46754,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "lingwu_guoziyi",
         "strategic": [
-            "泾阳结盟与灵台追击瓦解塞外联军，郭子仪回驻河中，吐蕃却借议和麻痹唐廷并暗调精骑北指朔方。公元七六七年秋，吐蕃毁约猛攻朔方灵州，留后路嗣恭凭城力拒，郭子仪移镇奉天率师北援。"
+            "泾阳结盟瓦解塞外联军后，吐蕃仍觊觎河套与关中北门，借议和麻痹唐廷并暗调高原精骑北指朔方。公元七六七年秋，吐蕃大军骤然毁约南下，重兵合围朔方军治所灵州城。灵州守将路嗣恭依托城垣与黄河汉渠水网就地固守，郭子仪则统筹朔方援兵北上策应，灵州城下战云密布。"
         ],
         "tactical": [
             "吐蕃重骑四面围攻朔方军治所灵州，朔方留后路嗣恭率将士依托城垣及外围黄河汉渠水网固守，屡挫敌锋。唐郭子仪自河中进驻奉天，命白元光、李怀光统朔方精兵倍道北上驰援，威胁吐蕃后路。路嗣恭伺吐蕃师老疲弊，督守军大开城门主动出击，城下激战骤起。"
@@ -46602,7 +46818,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 ]
             },
-            "chronicleFrom": "city_fengtian",
+            "chronicleFrom": "city_lingzhou",
             "targetLat": 38.08,
             "targetLng": 106.28,
             "myTroops": 20000,
@@ -46611,7 +46827,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "tubo_gen_494",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "回乐",
+                "lat": 37.998341,
+                "lng": 106.295471
+            }
+        ]
     },
     {
         "id": "evt_1404",
@@ -47132,7 +47356,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "长宁",
+                "name": "同州",
                 "lat": 35.0032,
                 "lng": 109.9319
             }
@@ -49955,7 +50179,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "长宁",
+                "name": "同州",
                 "lat": 35.0032,
                 "lng": 109.9319
             }
@@ -50682,9 +50906,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "liao_d_yelvabaoji",
         "strategic": [
-            "后唐铁骑踏破大梁，梁晋争霸随李存勖定都洛阳而落幕。中原改换门庭之际，塞北契丹雄主耶律阿保机审视南北大局，昔年南下河北曾亲历沙陀劲旅悍勇，深知后唐势盛急切难图，决意暂缓南牧中原而先定塞外根本。中原亦无力北顾。",
-            "阿保机素具雄才大略，其时临潢汗庭西翼的漠北草原尚有党项、吐浑与阻卜诸部未附，若不先行扫平，日后东征渤海或南下幽燕皆有后顾之忧。契丹君臣遂调集各部精骑与大量驼马辎重，经应昌、饶乐水一带集结，留皇后述律平坐镇临潢府统筹后方。牛羊驼马络绎于道。",
-            "公元九二四年秋，耶律阿保机亲统契丹与奚族精骑西出大漠，越阴山青冢横扫草原，长驱直指昔日回鹘汗国牙帐故地鄂尔浑河畔窝鲁朵城，欲一举收服漠北草原诸部，平定大漠南北万里疆域。漠北诸部仓皇西遁。契丹由此尽有漠北牧场，西境晏然。"
+            "后唐李存勖灭梁定都洛阳之际，塞北契丹雄主耶律阿保机深知中原势盛急切难图，决意先扫平漠北阻卜、党项与吐浑诸部以稳固西翼根本。公元九二四年秋，阿保机亲率契丹各部精骑自皇都发兵西征，越过茫茫戈壁直抵鄂尔浑河畔故回鹘窝鲁朵城，与阻卜诸部展开决战。"
         ],
         "tactical": [
             "耶律阿保机分兵三路采用大迂回围猎战法，先后讨平党项、吐浑与阻卜诸部反抗武装，大军一路推进至昔日回鹘汗国牙帐旧城鄂尔浑河畔窝鲁朵城。命石匠铲去故阙特勤碑铭改用契丹突厥汉字重勒纪功碑，尽收大漠游牧骑兵羽翼返师。"
@@ -50768,7 +50990,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "zubu_shouling",
             "enemyTroops": 20000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "临潢府",
+                "lat": 43.96,
+                "lng": 119.38
+            }
+        ]
     },
     {
         "id": "evt_1566",
@@ -55931,9 +56161,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "陕西榆林米脂西北无定河支流永乐城",
-            "targetCityId": "city_yinzhou",
+            "targetCityId": "city_yongle",
             "chronicleCity": {
-                "cityId": "city_yinzhou",
+                "cityId": "city_yongle",
                 "before": "song",
                 "after": "dangxiang"
             },
@@ -59360,9 +59590,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "bfe_chagatai",
         "strategic": [
-            "哲别荡平西辽乃蛮残部屈出律后，大蒙古国西境直抵锡尔河畔，却因花剌子模边将亦纳勒赤黑悍然劫杀蒙古商队并屠戮使臣而彻底决裂。公元一二一九年冬，成吉思汗命皇子察合台与窝阔台等统领西征主力，自也儿的石河畔也迷里一带发兵西讨。",
-            "蒙古铁骑西越天山北路进抵伊犁河谷重镇阿力麻里一带，此处水草丰美、控扼中亚草原东门，当地首领早已归附蒙古并献粮引路。大军在此休整战马、补充攻城器械，随即浩荡西进，兵锋直指花剌子模东北边疆。",
-            "大军继续西行经过楚河流域的八剌沙衮一带，此处地处天山西麓与锡尔河草原之间的通衢要道，水草丰足且视野开阔，极利于蒙古骑兵高速展开。察合台与窝阔台由此长驱直下锡尔河中游，将花剌子模边防坚城讹答剌层层合围。"
+            "哲别荡平西辽乃蛮残部屈出律后，大蒙古国西境直抵锡尔河畔，却因花剌子模边将亦纳勒术悍然劫杀蒙古商队并屠戮使臣而彻底决裂。公元一二一九年冬，成吉思汗命皇子察合台与窝阔台等统领西征主力，自塔尔巴哈台也迷里一带发兵西讨，兵锋直指花剌子模边疆。",
+            "蒙古铁骑西越天山北路，经楚河流域的八剌沙衮一带继续西进，此处水草丰足且视野开阔，极利于骑兵高速展开与整备攻城器械。察合台与窝阔台由此长驱直下锡尔河中游，将花剌子模边防坚城讹答剌层层合围。"
         ],
         "tactical": [
             "察合台与窝阔台督蒙古军环绕讹答剌掘壕筑垒，驱赶俘虏填平外壕，架设抛石机昼夜轰击外城墙垣。城内守将亦纳勒赤黑率部出城突围遭蒙古军压回，外城防线动摇之际，亦纳勒赤黑复率余部退入内城高堡凭险死抗，砖石瓦砾齐下，高堡巷战愈演愈烈。"
@@ -59429,12 +59658,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "name": "也迷里",
                 "lat": 46.481378,
                 "lng": 83.633423
-            },
-            {
-                "kind": "city",
-                "name": "阿力麻里",
-                "lat": 44.1916,
-                "lng": 80.7017
             },
             {
                 "kind": "city",
@@ -60607,8 +60830,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             {
                 "kind": "depart",
                 "name": "梁赞",
-                "lat": 54.62,
-                "lng": 39.74
+                "lat": 54.398,
+                "lng": 40.428
             }
         ]
     },
@@ -67867,12 +68090,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "fang_guozhen_fangguozhen",
         "strategic": [
-            "苏莱曼一世接管布达巩固多瑙河防线之际，万里之外的东亚东海之滨正面临一场前所未有的海上走私风暴。远航东来的葡萄牙武装海商在占领马六甲后继续北上，在浙江宁波外海岛屿悄悄筑寨通商，与闽浙走私海商往来勾连，葡萄牙人称此地为里亚波。",
-            "彼时大明嘉靖中枢厉行严苛海禁政策，然而江南豪绅权贵与沿海大族贪图海外暴利，暗中勾结徽州大海盗许栋、王直一伙。在浙江舟山六横岛西侧的双屿港兴建起规模庞大的国际走私贸易基地与武装巢穴，双屿港逐渐沦为危害浙闽沿海的海上毒瘤，港中建有天主堂与医院，俨然一座番人市镇。",
-            "盘踞双屿港的许栋集团不仅广聚日本浪人、佛郎机即葡萄牙私商与东南亡命徒，私设市舶、自铸兵器。更频频出动武装船队劫掠浙闽沿海州县与官府粮船，令东南海防虚悬、海内惊惧，嘉靖帝遂起用刚正干臣朱纨整饬海防，宁波、台州一带沿海百姓深受其害。",
-            "朱纨出任提督浙闽海防军务巡抚后，力排江南官绅阻挠与流言蜚语，严申海禁并下令彻底查抄通番海船。同时秘密在福建、浙江整训福船、苍船水师并调集火器劲旅，决心一举捣毁这座东南海上最大私枭巢穴，大明海防官军枕戈待旦，静候出海捣巢之机。",
-            "深知江南水师中多有豪绅耳目，朱纨果断起用素有胆略的福建都指挥卢镗偕同海道副使柯乔，秘令水师船队自温州、定海一带暗中集结，避开豪绅通风报信，乘初夏海雾弥漫之际直扑舟山六横海域，沿海州县也奉令封锁消息，船队衔枚而进。",
-            "公元一五四八年夏，卢镗偕柯乔统率大明水师战舰悄然逼近双屿港南北两口，趁夜色风雨突入内澳。港中停泊着大批番船与走私货栈，许栋一伙的武装船队仓促迎战，港中走私者多是闽浙沿海的亡命之徒，捣巢之战随之展开，海面风急浪高。"
+            "明嘉靖年间海禁废弛，许栋、王直等海商海盗勾结葡萄牙人与倭寇，在浙江舟山六横岛双屿港筑起庞大的走私堡垒，频频劫掠东南沿海。公元一五四八年夏，浙闽巡抚朱纨力排权贵阻挠，密命都指挥卢镗与柯乔自宁波统领水师悄然出港，趁夜色风雨直捣双屿深水港巢穴。"
         ],
         "tactical": [
             "卢镗与柯乔趁初夏夜色风雨海雾弥漫之际，指挥福船、苍船水师分路封锁双屿港南北两口突入内澳，以火炮与火箭引燃港内贼船及岸上草棚营寨。许栋海盗集团猝不及防，火光映红海面，水师将士乘着烈焰浓烟挥刀直扑港内船阵与岸垒，展开夜战搏杀。"
@@ -67941,7 +68159,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     ]
                 }
             }
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "宁波",
+                "lat": 29.87,
+                "lng": 121.54
+            }
+        ]
     },
     {
         "id": "evt_2230",
@@ -67957,12 +68183,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "qian_d_yudayou",
         "strategic": [
-            "劳塔罗在图卡佩尔粉碎西班牙速取智利南部之谋之际，远在东亚的大明东南海疆却正饱受倭寇劫掠之苦，抗倭名将俞大猷即将随总督大军迎击巨寇。嘉靖中叶海禁日严而走私炽盛，日本浪人与海商勾结，频频焚掠江浙沿海州县村镇与商旅百姓。",
-            "此前明军在双屿填港平息一时乱象，岂料海商余党转而串联日本九州浪人卷土重来，而当地沿海卫所兵备废弛已久，守军往往望风披靡。贼首徐海与陈东盘踞柘林老巢，动辄聚拢大股部众北犯，太湖流域与杭嘉湖平原城镇遍遭焚掠，东南财赋重地频频向中枢告急。倭寇劫掠杭州外围，浙西震动。",
-            "各路土兵狼兵昼夜兼程抵浙，张经却按兵不动广布哨探，暗中严查倭寇劫掠后的回巢路线，静待战机成熟。监军赵文华不明军机屡加催逼弹劾，张经依然沉着隐忍，一面令卢镗与汤克宽整备内河火器，一面将陆路主力秘密调往嘉兴北郊设伏待敌到来。狼兵自会稽一带陆续抵浙。",
-            "面对日益猖獗的沿海寇患，嘉靖帝特授兵部尚书张经总督江南江北诸军务，节制东南六省兵马统筹清剿大局。张经审时度势，深知本地卫所士卒久疏战阵难敌凶悍倭刀，遂奏调广西永顺、保靖宣慰司土兵与田州瓦氏夫人所统狼兵千里东援江浙战场。官军屯于嘉兴，专候狼兵会师。",
-            "立夏过后，盘踞柘林的徐海大股倭寇满载金银财帛自浙江平湖一带北返，沿途队形散漫毫无戒备。张经侦知敌众已全部进入水网纵横的嘉兴王江泾地域，立即下达总攻密令，令俞大猷统永顺土兵扼守要津，自己坐镇中军统筹全局合击歼敌。",
-            "公元一五五五年夏，张经亲督各路精兵在王江泾布下口袋阵，永顺保靖土兵与田州狼兵分头封死陆路归途。内河战船亦顺流封锁运河水道，明军主力趁敌众首尾不能相顾之际骤然发难，决意在水网泥淖间一举全歼这股狂妄肆虐的沿海巨寇团伙。"
+            "嘉靖三十四年春夏，盘踞浙西柘林的倭寇大股北上流劫杭嘉湖腹地，官军连战失利，江南富庶之乡人心惶惶。公元一五五五年夏，总督张经秘密调集广西狼土兵与各路劲旅，命副总兵俞大猷、卢镗等自宁波一带兼程北进合围，将满载劫掠财物南撤的倭寇主力截杀在嘉兴北境王江泾水网。"
         ],
         "tactical": [
             "徐海率大股倭寇满载劫掠财帛自平湖北返，船队与步卒进入水网密布的王江泾伏击圈。总督张经下令合围，俞大猷率永顺土兵迎头截击其前锋，卢镗与汤克宽率水师用火器轰击其船队尾部，田州瓦氏夫人亲跃战马挥刀率狼兵与保靖土兵自侧翼腰斩敌阵。倭寇首尾溃乱，坠河及被斩俘者枕藉。"
@@ -68003,7 +68224,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_xu_hai",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "宁波",
+                "lat": 29.87,
+                "lng": 121.54
+            }
+        ]
     },
     {
         "id": "evt_2231",
@@ -68019,10 +68248,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "aki_maoliyuanjiu",
         "strategic": [
-            "俞大猷在王江泾重创倭寇之际，一海之隔的日本西国正酝酿奇袭，智将毛利元就悄然布下诱敌之局。公元一五五五年冬，陶晴贤弑主东征安艺，毛利元就筑严岛宫尾城诱敌登岛决战。"
+            "西国霸主大内义隆遭权臣陶晴贤弑杀后，安艺国智将毛利元就忍辱负重数年，终于在实力渐丰后决意起兵复仇。明知兵力悬殊，元就故意在濑户内海孤岛严岛修筑宫尾城诱敌深入。公元一五五五年冬，陶晴贤果然率主力登岛围城，毛利元就则自吉田郡山潜师南下，趁暴风雨夜暗渡海峡。"
         ],
         "tactical": [
-            "暴风雨黑夜中，毛利元就乘村上武吉的能岛水军战船暗渡海峡，率本队自严岛东岸博奕尾山脊翻越陡坡，黎明前直插塔之冈陶晴贤本阵后背。长子毛利隆元与吉川元春同时从宫尾城正面仰攻夹击，小早川隆景与村上水军放火焚毁大内船队封锁海面。大内军营寨崩溃，陶晴贤突围无门切腹自尽。"
+            "暴风雨黑夜中，毛利元就乘村上武吉的能岛水军战船暗渡海峡，率本队自严岛东岸博奕尾山脊翻越陡坡，黎明前直插塔之冈陶晴贤本阵后背。毛利隆元与吉川元春同时从宫尾城正面仰攻夹击，小早川隆景与村上水军放火焚毁大内船队封锁海面。大内军营寨崩溃，陶晴贤突围无门切腹自尽。"
         ],
         "source": "《阴德太平记》",
         "chapter": {
@@ -68068,7 +68297,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "weatherKind": "SEA_STORM",
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "吉田郡山",
+                "lat": 34.438616,
+                "lng": 132.530823
+            }
+        ]
     },
     {
         "id": "evt_2236",
@@ -68084,10 +68321,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "owari_zhitianxinchang",
         "strategic": [
-            "巴赫拉姆汗在帕尼帕特助莫卧儿重定北印江山之际，东亚日本列岛亦战云密布，尾张年轻家主织田信长正面临生死考验。其时盘踞骏河、远江、三河三国的东海大名今川义元已整顿内政，挥动重兵踏上西上京都之路。",
-            "今川义元亲统骏远三河大军浩荡西进，连克织田氏外围丸根与鹫津两处要砦，兵锋直指尾张国腹心清洲城。面对兵力数倍于己的强敌压境，年轻的尾张家主织田信长却拒绝闭城死守，在清洲城内痛饮狂舞后仅率近卫马回众悄然出阵迎战。",
-            "织田信长驰抵热田神宫祈愿鼓舞士气，随即进驻前沿善照寺砦集结身边精锐，紧盯今川本阵行军动向。正当正午烈日灼人之际，狂风乌云骤起继而暴雨倾盆而下，漫天水雾瞬间遮蔽了山野间的行军声响与旗帜踪迹，千载战机悄然降临，信长亲自在砦中督阵。",
-            "公元一五六〇年夏，今川义元大军在连胜后松懈大意，竟将主帅本阵驻扎于低洼狭长的桶狭间山谷避暑歇息。织田信长敏锐捕捉到天赐良机，果断率军顶着倾盆大雨隐蔽迂回至山脊上方，只待雨势稍歇便居高临下发起雷霆突击破敌。"
+            "东海道大名今川义元统领骏河、远江、三河三国精锐大举西进上洛，前锋连拔尾张边境丸根与鹫津二砦，兵锋直逼清洲城。公元一五六〇年夏，尾张大名织田信长拒绝坐以待毙，亲率直属马回众自热田宫宿一带冒雨急进，穿行山林小道直扑桶狭间田乐狭间洼地的今川本阵。"
         ],
         "tactical": [
             "今川义元在前锋连拔丸根与鹫津二砦后松懈大意，率本阵在桶狭间田乐狭间洼地歇息。午后骤降狂风暴雨遮蔽声迹，织田信长率马回众潜行至山谷上方，趁雨停瞬间居高发起突击。今川本阵猝不及防，服部小平太与毛利新介率先挺枪直扑洼地中央本阵，山谷之内顿时杀声震天。"
@@ -68127,7 +68361,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 5000,
             "weatherKind": "SEA_STORM",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "宫宿",
+                "lat": 35.12,
+                "lng": 136.95
+            }
+        ]
     },
     {
         "id": "evt_2237",
@@ -68143,7 +68385,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "qi_d_qijiguang",
         "strategic": [
-            "织田信长奇袭桶狭间震动东海之际，隔海大明因张经蒙冤致使倭患复炽，抗倭重任落到戚继光肩上。公元一五六一年夏，戚继光练成义乌新军，适逢大股倭寇分掠台州临海与新河，戚家军昼夜驰援，以鸳鸯阵迎敌。"
+            "明朝抗倭名将戚继光在义乌招募剽悍矿徒与农夫，练成以鸳鸯阵为核心、纪律严明的戚家军，正待实战检验。公元一五六一年夏，大批倭寇分道登陆浙江台州沿海大肆劫掠，戚继光奉命自宁海星夜南下驰援，在台州府新河与花街平野迎战凶悍倭寇，打响戚家军威震东南的第一战。"
         ],
         "tactical": [
             "大股倭寇进逼台州新河城下，戚继光依托水田窄径布设鸳鸯阵迎战。阵前先以火器与火箭远距轰击挫敌锐气，接战时每队由队长居中调度，两名藤牌手分持长圆牌掩护，两名狼筅手以繁密竹枝刺挡倭刀，四名长枪手紧随轮番攒刺，短兵镗钯殿后护卫。倭寇长刀无法近身，阵线崩溃，余众逃入民宅被焚歼。"
@@ -68188,7 +68430,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "haikou_shouling",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "宁波",
+                "lat": 29.87,
+                "lng": 121.54
+            }
+        ]
     },
     {
         "id": "evt_2238",
@@ -68204,7 +68454,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "echigo_shangshanqianxin",
         "strategic": [
-            "戚继光在台州连捷初显戚家军锋芒之际，东海彼岸的北信浓盆地正聚起甲越群雄，越后名将上杉谦信亲统大军自春日山南下。公元一五六一年秋，上杉谦信据守妻女山，与海津城的武田信玄隔千曲川对峙，看破敌营炊烟识破合围之计，决意趁夜抢渡奇袭。"
+            "甲斐之虎武田信玄与越后之龙上杉谦信围绕信浓北部沃土川中岛缠斗多年，前三次交锋皆未分高下。公元一五六一年秋，上杉谦信再度自越后春日山城发兵南下，直插犀川与千曲川之间的妻女山布阵逼战，武田信玄亲统主力入驻海津城，两雄在八幡原迎来宿命大决战。"
         ],
         "tactical": [
             "武田信玄分兵夜袭妻女山企图将上杉军驱入八幡原夹击，上杉谦信却察觉海津城炊烟异常，连夜悄然下山渡过千曲川。黎明浓雾散去，上杉军已摆开轮转车悬阵迎面猛冲武田本阵，武田信繁与山本勘助奋力率部死堵前锋，两军主力在八幡原展开惨烈厮杀，只待武田别动队赶回。"
@@ -68260,7 +68510,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 16000,
             "weatherKind": "SEA_FOG",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "春日山",
+                "lat": 37.16,
+                "lng": 138.24
+            }
+        ]
     },
     {
         "id": "evt_2240",
@@ -68276,8 +68534,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "qi_d_qijiguang",
         "strategic": [
-            "上杉谦信在川中岛血战难分高下之际，大明东南抗倭迎来转折，戚继光奉命再赴闽海平寇。台州捷后残倭南窜福建，乘戚继光返浙募兵之隙攻陷兴化府城。",
-            "公元一五六三年夏，倭众退据平海卫筑栅待风，福建巡抚谭纶急调戚继光率精兵倍道入闽，会合俞大猷与刘显整军，分三路合围兴化南麓敌寨。"
+            "浙江倭患渐平后，大批倭寇转而南下福建，攻破兴化府城并盘踞莆田平海卫海滨筑垒顽抗，八闽大地生灵涂炭。公元一五六三年夏，明廷急调戚继光自浙江临海统率戚家军南下增援，与刘显、俞大猷诸部会师兴化城外，三路大军直扑平海卫倭寇老巢，誓要彻底肃清闽海倭患。"
         ],
         "tactical": [
             "倭寇背靠大海在平海卫许家村连营结栅阻遏明军。戚继光统中军率先仰攻中心大寨，命火器手施放火药喷筒与火箭焚毁倭营竹木鹿角，义乌精卒结成鸳鸯阵踏着浓烟冲入寨栅展开肉搏。左翼刘显与右翼俞大猷同时分路包抄，直插倭寇退向海船的岸线通道，三面合围压迫。"
@@ -68342,7 +68599,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "haikou_shouling",
             "enemyTroops": 8000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "临海",
+                "lat": 28.66,
+                "lng": 121.42
+            }
+        ]
     },
     {
         "id": "evt_2248",
@@ -68358,12 +68623,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "owari_zhitianxinchang",
         "strategic": [
-            "乌鲁苏米林破寨战奠定葡萄牙在里约热内卢的殖民根基，三年之后远隔重洋的日本列岛也迎来群雄格局剧变。自桶狭间一战扬名后，织田信长连年东征西讨平定美浓并迁居岐阜城，继而奉足利义昭上洛执掌近畿大权，威震日本列岛各路诸侯势力。",
-            "织田信长威震畿内之际，北近江大名浅井长政曾因迎娶信长之妹阿市而与之结盟，但在信长挥师讨伐越前大名时骤然背盟截断织田军退路。若非丰臣秀吉与德川家康拼死殿后掩护，织田信长险些在金崎撤退战中陷入重重包围而遭遇全军覆没之危。",
-            "脱险返抵岐阜的织田信长怒不可遏，旋即动员领内精兵并火速致书盟友德川家康请援，决意踏平背信弃义的北近江浅井氏势力。德川家康亲统三河精锐武士千里驰援，双方会师后浩荡北进，直扑浅井长政固守的小谷城外围坚固防线与前沿木石堡寨。",
-            "织田军先拔横山城外围堡寨并切断小谷城南下通道，逼迫兵力处于劣势的浅井长政不得不出城决战以求一线生机。浅井长政紧急向越前求援，越前盟友遂遣大批援军南下助阵，双方联军连夜进驻姊川北岸山麓高地，构筑起严密的野战防线与防御营垒。",
-            "炽热夏夜降临，姊川南北两岸篝火连绵数里，织田德川联军与浅井越前联军隔着浅滩河道列阵待敌。织田信长亲自部署己方大军对抗浅井本阵，而将素以勇猛著称的德川家康军团配置于左翼，专门迎击越前南下助阵的各路主力援军部队，双方隔河对峙至天明。",
-            "公元一五七〇年夏，随着黎明晨雾缓缓散去，姊川两岸战鼓雷动，双方前锋同时涉入浅水河滩展开厮杀。浅井长政麾下精锐武士抱定必死之心猛冲织田阵列，织田与德川双方亦列阵待敌全力迎战，一场决定近畿霸权归属的惨烈血战就此在浅滩河畔全面爆发。"
+            "织田信长拥立足利义昭上洛后威震畿内，却因攻打越前朝仓氏而引发妹夫浅井长政反戈背袭，险些命丧金崎。公元一五七〇年夏，织田信长重整旗鼓，联合盟友德川家康自京都发兵北上进讨北近江小谷城，浅井与朝仓联军星夜南下迎击，两军在琵琶湖畔姊川河滩隔水对峙。"
         ],
         "tactical": [
             "两军隔姊川浅滩列阵交锋，浅井长政麾下先锋矶野员昌率精兵涉水猛冲，接连突穿织田军坂井政尚、池田恒兴等多道防线，直逼织田信长本阵。危急时刻，左翼德川家康命酒井忠次与本多忠胜涉河猛攻，率先击溃朝仓景健统率的越前援军，随即调转兵锋横击浅井军右翼侧背，浅井军腹背受敌溃退。"
@@ -68401,7 +68661,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "asai_gen_699",
             "enemyTroops": 19500,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "京都",
+                "lat": 35.01,
+                "lng": 135.77
+            }
+        ]
     },
     {
         "id": "evt_2251",
@@ -68417,7 +68685,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "kai_wutianxinxuan",
         "strategic": [
-            "姊川战后反织田包围网成形，武田信玄趁势西上。公元一五七三年春，信玄拔二俣城，德川家康尾追至三方原。"
+            "室町幕府将军足利义昭暗中串联周边大名构筑信长包围网，甲斐霸主武田信玄应邀出动精锐骑兵大举西上，连克远江二俣城直逼滨松。公元一五七三年春，武田信玄自甲斐踯躅崎馆发兵南下后故作绕城西进之势，诱使年轻气盛的德川家康倾巢出城，在滨松城北三方原台地迎战武田主力。"
         ],
         "tactical": [
             "武田信玄在三方原台地南缘坡口陡然回师摆开鱼鳞阵，尾追上台的德川家康仓促布设鹤翼阵应战。黄昏大雪纷飞之际，山县昌景与马场信春率武田赤备骑马队配合投石兵轮番突击，一举撞碎德川军右翼与前阵。德川全军崩溃，家臣夏目吉信、本多忠真等纷纷掉头替死断后，掩护德川家康突围逃入滨松城。"
@@ -68482,7 +68750,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 12500,
             "weatherKind": "SNOW",
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "躑躅崎馆",
+                "lat": 35.6688,
+                "lng": 138.4991
+            }
+        ]
     },
     {
         "id": "evt_2253",
@@ -68498,7 +68774,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "takeda_gen_700",
         "strategic": [
-            "三方原捷后武田胜赖南攻长筱。公元一五七五年夏，织田信长合德川军于设乐原筑栅待敌。"
+            "武田信玄病逝西上途中后，继任家督武田胜赖急于证明威望，于公元一五七五年夏自甲斐踯躅崎馆统领武田赤备精骑西进三河，重兵围攻奥平信昌死守的长筱城。织田信长与德川家康迅速率领庞大援军及大批铁炮手星夜驰援，在城西设乐原连吾川东岸连夜构筑多层防马木栅静候决战。"
         ],
         "tactical": [
             "织田与德川联军沿连吾川东岸筑起多层防马木栅与土垒，集中火绳枪手于栅后，又遣酒井忠次夜袭鸢巢山砦断敌后路。武田胜赖驱使山县昌景、马场信春与内藤昌丰诸部涉溪猛冲，骑兵在防马栅前遭长枪阻拦，栅后密集铁炮轮番轰鸣，设乐原上硝烟弥漫、人马交错。"
@@ -68541,7 +68817,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "躑躅崎馆",
+                "lat": 35.6688,
+                "lng": 138.4991
+            }
+        ]
     },
     {
         "id": "evt_2255",
@@ -68557,7 +68841,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "echigo_shangshanqianxin",
         "strategic": [
-            "武田胜赖长筱惨败后北陆生变。公元一五七七年秋，上杉谦信拔七尾城，挥师南下手取川追击织田军。"
+            "织田信长平定越前一向一揆后，命北陆方面军统帅柴田胜家率大军继续东进加贺与能登，企图压制越后霸主上杉谦信。公元一五七七年秋，上杉谦信自春日山城发兵西征，先拔除能登坚城七尾城，随即乘胜挥师南下，直逼刚刚渡过加贺手取川、正欲连夜撤军的织田北陆大军。"
         ],
         "tactical": [
             "柴田胜家率织田北陆军渡过手取川后，闻知七尾城已失且上杉谦信主力迫近，当即趁夜下令全军南撤回渡。时值秋雨河水暴涨，织田军在湍急河滩争船涉水队列大乱。上杉谦信算准半渡之机，亲率越后精骑冒雨猛冲殿军，火绳受潮的织田军被迫在雨夜河滩仓促接战。"
@@ -68599,7 +68883,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "weatherKind": "MONSOON_SQUALL",
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "春日山",
+                "lat": 37.16,
+                "lng": 138.24
+            }
+        ]
     },
     {
         "id": "evt_2260",
@@ -68615,10 +68907,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_akechi_mitsuhide",
         "strategic": [
-            "上杉谦信逝后织田平甲信却生内变。公元一五八二年夏，明智光秀半途倒戈，乘夜合围本能寺。"
+            "织田信长消灭武田氏后统一天下近在咫尺，亲率百余近侍进驻京都本能寺，并命重臣明智光秀率部西上支援中国战线的羽柴秀吉。公元一五八二年夏，明智光秀在丹波龟山城点齐军马后骤然渡过桂川调头东指京都，下令全军直取本能寺，星夜直扑防卫空虚的本能寺与二条新御所。"
         ],
         "tactical": [
-            "明智光秀借赴西国出征之名率军渡桂川突然掉头，拂晓前将本能寺四面合围。织田信长闻变仅率森兰丸等近侍持弓枪死战，引弓连射至弦断，复持长枪迎击直至肘部中枪，退入内殿闭门纵火自尽。长子织田信忠随后在二条新御所力战切腹，明智军终未寻获信长遗骸。"
+            "明智光秀借赴西国出征之名率军渡桂川突然掉头，拂晓前将本能寺四面合围。织田信长闻变仅率森兰丸等近侍持弓枪死战，引弓连射至弦断，复持长枪迎击直至肘部中枪，退入内殿闭门纵火自尽。织田信忠随后在二条新御所力战切腹，明智军终未寻获信长遗骸。"
         ],
         "source": "太田牛一《信长公记》·路易斯·弗洛伊斯《日本史》",
         "chapter": {
@@ -68659,7 +68951,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "owari_zhitianxinchang",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "大阪",
+                "lat": 34.6873,
+                "lng": 135.5262
+            }
+        ]
     },
     {
         "id": "evt_2261",
@@ -68675,7 +68975,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_akechi_mitsuhide",
         "strategic": [
-            "京都剧变惊传西国。公元一五八二年夏，羽柴秀吉自高松议和冒雨疾返，明智光秀南出山崎迎战。"
+            "本能寺剧变后，明智光秀虽迅速夺取京都与安土城，却未能争取到筒井顺庆与细川藤孝等旧交相助。远在备中高松城督战的羽柴秀吉闻讯火速与毛利氏议和，上演震惊天下的中国大返还。公元一五八二年夏，两军在山城与摄津交界的山崎天王山隘口迎面相撞，争夺织田霸业归属。"
         ],
         "tactical": [
             "两军在山崎走廊隔圆明寺川列阵，羽柴秀吉抢先派中川清秀与堀秀政占领北侧天王山山腰。明智先锋斋藤利三与松田政近涉水猛攻高山右近前阵，遭天王山侧翼铁炮居高齐射压制。池田恒兴与加藤光泰同步沿淀川河滩迂回包抄明智右翼，山崎狭道间三面战火骤然交织。"
@@ -68729,7 +69029,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "hashiba_fengchenxiuji",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "京都",
+                "lat": 35.01,
+                "lng": 135.77
+            }
+        ]
     },
     {
         "id": "evt_2262",
@@ -68745,7 +69053,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "manzhou_nuerhachi",
         "strategic": [
-            "明智光秀山崎败亡、羽柴秀吉渐揽日本大权之际，辽东女真亦骤起风云，青年努尔哈赤拔剑起兵。公元一五八三年夏，图伦城主尼堪外兰引明军误杀觉昌安与塔克世，努尔哈赤凭十三副遗甲聚众复仇，直扑仇敌巢穴。"
+            "明万历年间，建州女真部主塔克世与觉昌安在古勒城之役中惨死，年仅二十五岁的努尔哈赤以十三副遗甲起兵复仇，誓要讨伐勾结明军害死亲人的仇敌尼堪外兰。公元一五八三年夏，努尔哈赤率领百余族众自赫图阿拉一带发兵，踏着建州山林小道直扑苏克苏浒河畔的图伦城。"
         ],
         "tactical": [
             "努尔哈赤以父祖遗甲起兵，纠合额亦都、安费扬古等旧部，乘夜疾趋苏克苏浒河畔的图伦城。城主尼堪外兰预知努尔哈赤必来复仇，事先携家眷与亲信弃城潜逃至嘉班寨。努尔哈赤率众趁虚猛攻图伦城垣，城中留守部众无心死战，纷纷开门归降，努尔哈赤尽收城中人口与甲仗而归。"
@@ -68798,7 +69106,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 5000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "赫图阿拉",
+                "lat": 41.715981,
+                "lng": 125.032654
+            }
+        ]
     },
     {
         "id": "evt_2263",
@@ -68814,7 +69130,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "hashiba_fengchenxiuji",
         "strategic": [
-            "努尔哈赤起兵辽东之际，日本羽柴秀吉在贱岳战后独揽大权，东海强藩德川家康挺身与之抗衡。公元一五八四年夏，德川家康应织田信雄之请，自浜松西进尾张小牧山深沟高垒设防，与秀吉主力隔壕对峙，静待敌军分兵露出破绽。"
+            "贱岳击败柴田胜家后，羽柴秀吉成为织田旧部实际霸主，但织田信雄不满其专权，转而联合东海雄主德川家康起兵抗衡。公元一五八四年夏，羽柴秀吉自大坂亲统大军东进尾张，双方在小牧山与乐田掘壕对峙，秀吉遂暗派别动队迂回偷袭三河，不料被家康察觉并在长久手丘陵展开追击。"
         ],
         "tactical": [
             "双方主力在小牧山与乐田掘壕对峙，秀吉外甥三好秀次与池田恒兴、森长可率别动队南下偷袭三河。德川家康侦知后连夜自小牧山潜出追击，先在白山林突袭三好秀次后卫，再抢占长久手高坡布设铁炮阵地，迎头拦截赶回救援的池田恒兴与森长可部，丘陵间枪声大作。"
@@ -68859,7 +69175,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "edo_dechuanjiakang",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "大阪",
+                "lat": 34.6873,
+                "lng": 135.5262
+            }
+        ]
     },
     {
         "id": "evt_2269",
@@ -68875,7 +69199,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "hashiba_fengchenxiuji",
         "strategic": [
-            "德川家康称臣后西国尽平，丰臣秀吉挥师东讨。公元一五九〇年秋，秀吉破山中城，合围北条氏主城。"
+            "丰臣秀吉平定四国与九州后，日本列岛唯余关东霸主北条氏政父子仍拒绝上洛臣服，更因名胡桃城夺城事件彻底触怒关白。公元一五九〇年秋，丰臣秀吉自京都下诏动员全国诸侯大军水陆并进，翻越箱根天险直逼相模国酒匂川西岸的小田原巨城，决意一战完成天下统一。"
         ],
         "tactical": [
             "小田原城筑有绵延的外郭总构与深壕，丰臣秀吉严禁各部盲目强攻，命九鬼嘉隆与毛利水军封锁相模湾海面，同时在城西笠悬山秘密修筑石垣山城。石垣山城竣工后一夜砍光林木露出白壁天守，北条守军见之大惊。前田利家与上杉景胜则在关东外围连拔支城，层层收紧合围铁环。"
@@ -68943,7 +69267,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "hojo_gen_702",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "京都",
+                "lat": 35.01,
+                "lng": 135.77
+            }
+        ]
     },
     {
         "id": "evt_2271",
@@ -69037,8 +69369,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "ming_d_gen_39",
         "strategic": [
-            "胁坂安治在闲山岛惨败后，日军西进粮道断绝、受困平壤。朝鲜王室频向大明告急，明廷却因西北边镇突发叛乱难以立刻东顾，急调辽东名将李如松先行西征平叛。",
-            "公元一五九二年秋，宁夏降将哱拜父子杀巡抚据城反叛并勾结河套骑兵。明神宗命叶梦熊会同李如松、麻贵统宣大辽东精兵，经榆林灵州进围塞上叛城。"
+            "明万历二十年，驻守宁夏的降将哱拜父子因与巡抚积怨起兵叛乱，杀害大员并勾结河套蒙古部落，西北边防骤然告急。公元一五九二年秋，明廷急调辽东名将李如松统领辽东铁骑与浙江南兵自辽阳兼程西赴陕甘，协同总督魏学曾合围宁夏卫镇城，并决引黄河水灌城平叛。"
         ],
         "tactical": [
             "李如松与麻贵先在城外沙湃口及贺兰山连续击溃河套蒙古着力兔援骑，彻底断绝宁夏城外援。总督叶梦熊与萧如薰采纳水攻之策，环绕宁夏城修筑长堤引黄河水灌城。城墙被大水浸泡多处崩塌，浙兵将领杨文率敢死士乘船登城攻破南关，明军随即突入内城围攻哱拜府第，哱拜走投无路举家自焚，哱承恩被擒。"
@@ -69102,7 +69433,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bobai_jun_gen_705",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "襄平",
+                "lat": 41.27,
+                "lng": 123.17
+            }
+        ]
     },
     {
         "id": "evt_2273",
@@ -69315,7 +69654,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "sambyeol_lishunchen",
         "strategic": [
-            "李如松复平壤后和谈破裂，李舜臣复出。公元一五九七年秋，他统残存板屋船扼珍岛窄峡迎击日舰。"
+            "万历朝鲜战争再起，丰臣日军大举重返半岛并在漆川梁尽歼元均统领的朝鲜水师主力，企图沿全罗道西海北上配合陆军直扑汉城。危急关头朝鲜复起宿将李舜臣，公元一五九七年秋，李舜臣自顺天一带整顿仅存的十二艘板屋战船退扼珍岛与海南郡间的鸣梁海峡，凭险要潮汐死守西海门户。"
         ],
         "tactical": [
             "鸣梁海峡水道极窄且暗流湍急，李舜臣率朝鲜水师退扼海峡北口。开战之初诸船畏惧日舰势众不敢前进，李舜臣亲乘旗舰独闯峡口，以大将军炮与地字炮连续齐射阻截日军先头船只。午后海峡潮水陡然逆转，拥挤在窄水道内的日舰互相碰撞失控，李舜臣擂鼓挥旗督全军顺流掩杀，击斩来岛通总，日舰溃退。"
@@ -69398,7 +69737,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     ]
                 }
             }
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "顺天",
+                "lat": 34.9652,
+                "lng": 127.4991
+            }
+        ]
     },
     {
         "id": "evt_2278",
@@ -70033,7 +70380,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "李自成在襄阳称新顺王后兵威大振，明崇祯帝催促陕西总督孙传庭仓促出潼关东征，却在汝州遭刘宗敏截断粮道而大挫退回关中。公元一六四三年冬，李自成自南阳一带挥师乘胜西进，率领麾下精锐紧咬明军溃兵直扑黄河与秦岭之间的天下雄隘潼关，誓要一举打通入陕门户。"
         ],
         "tactical": [
-            "孙传庭在汝州被刘宗敏截断粮道后退守潼关列阵。李自成率军紧追而至，一面命主力打着明军旗号混入明军队伍，趁乱直扑潼关外城壕垒，一面派遣轻装步兵由南原山间小径绕出潼关背后，抢占山梁居高俯冲夹击。孙传庭跃马挥刀督阵死战，潼关内外顿时腹背受敌、杀声震天。"
+            "孙传庭在汝州被刘宗敏截断粮道后退守潼关列阵。李自成率军紧追而至，一面命前锋穿所获明军衣甲，趁溃兵入关时混入壕垒，一面派遣轻装步兵由南原山间小径绕出潼关背后，抢占山梁居高俯冲夹击。孙传庭跃马挥刀督阵死战，潼关内外顿时腹背受敌、杀声震天。"
         ],
         "source": "《明史·孙传庭传》·计六奇《明季北略》·戴笠《怀陵流寇始终录》",
         "chapter": {
@@ -71149,11 +71496,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "bfe_tsering_dondub",
         "strategic": [
-            "波托茨基在波德盖齐守住波兰东境之际，欧陆步入十八世纪后已转向纯火器线列交锋，而在亚洲内陆高原，铁骑仍与火绳枪炮并肩作战。准噶尔骁将大策凌敦多布正奉命整备驼马军粮，准备翻越昆仑山奇袭雪域拉萨。",
-            "噶尔丹败亡后，其侄策妄阿拉布坦在伊犁河谷重整准噶尔汗国，国势再度强盛并屡屡觊觎青藏屏藩。彼时掌控雪域藏地政局的和硕特汗王拉藏汗已步入暮年，且与部分藏地僧俗贵族矛盾日深，伊犁汗庭遂自固尔札誓师，经拨换城集结精锐，暗中谋划千里奇袭。",
-            "策妄阿拉布坦表面上与和硕特联姻示好以麻痹拉藏汗戒心，暗地里却遴选最能耐寒耐饥的准噶尔精锐铁骑，由大策凌敦多布亲自统领秘密出征。为避开清军在青海与河西走廊的严密防线，准军取道昆岗与于阗一线南下，选定了一条自古无人敢走的绝境险途。",
-            "大策凌敦多布率领骑兵与骆驼辎重自昆岗南出，经麻扎塔格越过戈壁，顶着刺骨风雪强行翻越海拔五千余米的昆仑山冰峰险道，继而穿越藏北腾格里海周边荒凉无人荒原。尽管沿途人马冻饿倒毙甚众，这支幽灵般的铁骑却避开了所有清军耳目与各地哨卡。",
-            "公元一七一七年冬，准噶尔奇袭大军骤然杀出藏北无人荒原直扑拉萨，高龄和硕特汗王拉藏汗闻变仓促调兵迎战却已措手不及。准军连破外围阻截直抵拉萨城垣之下，雪域高原瞬间陷入空前战火与政局巨变之中，布达拉宫顿时陷入岌岌可危的绝境。"
+            "噶尔丹败亡后，其侄策妄阿拉布坦在伊犁河谷重整准噶尔汗国，觊觎青藏屏藩，此时掌控藏地的和硕特汗王拉藏汗已与藏地贵族矛盾日深。公元一七一七年冬，准噶尔名将大策凌敦多布奉命自伊犁固尔札发兵，企图翻越昆仑奇袭拉萨。",
+            "准噶尔奇兵南越天山进抵南疆绿洲和阗一带，此处水草丰美、控扼昆仑北麓通往藏北高原的门户要冲。大策凌敦多布在此备齐驼马干粮与火绳枪弹，随即率精锐冒着严寒翻越喀喇昆仑与藏北无人区，神兵天降般直扑拉萨。"
         ],
         "tactical": [
             "准噶尔统帅大策凌敦多布率铁骑翻越昆仑山冰峰，突入藏北腾格里海，击败仓促迎战的和硕特前锋达克咱后直扑拉萨。准军一面猛攻城垣，一面暗通城内第巴达克咱等内应，于十月冬夜架设云梯翻越城墙打开城门。年迈的拉藏汗退保布达拉宫外，率亲骑拔刀突围力战，坐骑踏入泥淖倒地被杀，拉萨遂陷于准噶尔军。"
@@ -71242,7 +71586,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 6000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "固尔札",
+                "lat": 43.901854,
+                "lng": 81.315308
+            },
+            {
+                "kind": "city",
+                "name": "于阗",
+                "lat": 37.1,
+                "lng": 79.92
+            }
+        ]
     },
     {
         "id": "evt_2408",
@@ -72264,11 +72622,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "tuerhute_wobaxi",
         "strategic": [
-            "老官屯前线议和罢兵后，清军焚舟撤返滇边，阿桂与海兰察奉调转赴川西整备。远在乌拉尔河以西客居百余载的卫拉特蒙古土尔扈特部众，因不堪沙俄宫廷连年征丁充军与信仰侵逼，在年轻汗王渥巴锡率领下暗定焚帐东归之志。",
-            "沙俄女皇叶卡捷琳娜二世惊闻土尔扈特大部东逃震怒不已，急调乌拉尔哥萨克军团与边境驻军全力追击，并严令哈萨克与巴什基尔骑兵沿途层层截杀。土尔扈特青壮骑兵拼死断后血战，突破奥尔斯克山口重重封锁直奔伊犁河谷。哥萨克军自萨拉托夫出动追击。",
-            "冬寒初雪降临伏尔加河下游草原之际，土尔扈特举族老幼妇孺赶着大批牛羊马群悄然集结于乌拉尔河东岸，准备踏上万里东归天山故土的悲壮征程。他们一把火焚毁昔日驻牧宫室帐幕以示永不西返，顶着凛冽寒风向东方疾驰，首领渥巴锡下令焚毁营帐。土尔扈特部众自乌拉尔斯克启程东归。",
-            "漫漫东归长路跨越冰原与戈壁，连续数月的激战、暴雪与瘟疫令部众减员过半，然而东返故土的信念依然支撑着这支孤军顽强前行。进入巴尔喀什湖畔荒凉戈壁后，沙俄追兵与哈萨克骑兵仍在后方紧咬不放，企图将大队彻底困死绝境。",
-            "公元一七七一年夏，烈日炙烤着寸草不生的巴尔喀什湖瀚海戈壁，缺水断粮的土尔扈特迁徙大队再次遭到大队追兵四面合围。汗王渥巴锡将老弱护于阵心，亲统精锐骑兵挥刀准备杀开最后一道血路，拼死冲向大清边境卡伦以求生路。"
+            "客居伏尔加河下游百余载的卫拉特蒙古土尔扈特部众，因不堪沙俄宫廷连年征丁充军与信仰侵逼，在汗王渥巴锡率领下毅然决定焚帐东归故土。公元一七七一年夏，部众自伏尔加河畔察里津一带踏上万里归途，直面沙俄铁骑围追堵截。",
+            "东归部众冒着严寒风雪渡过雅伊克河畔重镇一带，此处是沙俄哥萨克军团扼守乌拉尔河防线的军事要塞，追兵与炮火如影随形。土尔扈特青壮骑兵拼死断后，掩护老弱妇孺与驼马牲畜冲破防线，踏入广袤无垠的哈萨克草原。",
+            "大队人马顶着酷暑干渴穿越中亚荒原图尔盖一带，此处地处哈萨克草原腹地，水草稀少且四面皆有沙俄唆使的哈萨克与巴什基尔骑兵层层截杀。渥巴锡率部在琴吉斯山与巴尔喀什湖畔戈壁血战突围，誓死冲向大清伊犁边卡。"
         ],
         "tactical": [
             "渥巴锡率土尔扈特部众自乌拉尔河东岸拔营疾驰，在奥尔斯克山口击退俄军特劳本贝格追兵与巴什基尔骑兵。盛夏穿越巴尔喀什湖畔寸草不生的瀚海戈壁时，再度遭遇哈萨克与哥萨克追兵四面合围截击。渥巴锡将老弱妇孺与驼畜护于阵心，亲督青壮精骑挥动马刀与长矛迎面硬冲，杀开层层包围血路，进入伊犁河谷大清卡伦。"
@@ -72338,7 +72694,27 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "eluosi_diguo_gen_730",
             "enemyTroops": 5000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "察里津",
+                "lat": 48.7,
+                "lng": 44.51
+            },
+            {
+                "kind": "city",
+                "name": "乌拉尔斯克",
+                "lat": 51.23,
+                "lng": 51.37
+            },
+            {
+                "kind": "city",
+                "name": "图尔盖",
+                "lat": 49.63,
+                "lng": 63.5
+            }
+        ]
     },
     {
         "id": "evt_2451",

@@ -28,6 +28,7 @@ import { getCityRegion } from '../systems/RegionSystem';
 import { applyLegionCultureComposition } from '../types/CultureFormations';
 import { markSpawnTierConsumed, setReservedGeneralIdsProvider } from '../legion/LegionSpawnTier';
 import { getEuclideanDistance, joinStartToRoadPolyline, nearestPointOnPolyline } from '../core/DistanceUtils';
+import { CITY_FOUNDED_YEAR } from '../data/cityFoundedYears';
 import { roadRegistry } from '../roads/RoadRegistry';
 import { clampCityTroops } from '../config/CityConfig';
 import { findPathFromPoint, prefetchEntrySea, battlefieldRoadNode, findPathToBattlefield, cutPathBeforeEnd, BATTLE_STAND_KM, pruneRouteStopsOnTheWay, buildChronicleLeg, type ChronicleLeg } from '../events/scriptMarchPath';
@@ -2008,9 +2009,15 @@ export class PlayerQuestSystem {
         skipInitialMove = false,
     ): Army | null {
         // 🔴 [2026-11-26 AA定案／DD方案①] bf_* 仅作出生坐标；homeCityId 与消耗标记挂主将真本城
+        // 🔴 [2026-11-26 UU22／AA] generalHomeCity 为空时取离出发点最近的当年已显示真城；绝不允许 homeCityId 落成 bf_*
         const isBfSpawn = city.id.startsWith('bf_');
-        const homeCity = isBfSpawn ? this.generalHomeCity(general.generalId) : city;
-        const homeId = homeCity?.id ?? city.id;
+        let homeCity = isBfSpawn ? this.generalHomeCity(general.generalId) : city;
+        if (!homeCity || homeCity.id.startsWith('bf_')) {
+            homeCity = this.nearestDisplayedRealCity(city.latitude, city.longitude) ?? homeCity;
+        }
+        const homeId = (homeCity && !homeCity.id.startsWith('bf_') ? homeCity.id : null)
+            ?? this.nearestDisplayedRealCity(city.latitude, city.longitude)?.id
+            ?? city.id;
         const eliteName =
             getCityEliteLegionName(homeId, general.generalId)
             ?? getCityEliteLegionName(city.id, general.generalId)
@@ -2050,7 +2057,10 @@ export class PlayerQuestSystem {
         const rec = getGeneralRecordByGeneralId(general.generalId);
         if (rec?.portrait) army.portraitPath = rec.portrait;
         // 将/精随军离城：据点档位标记消耗，城防不再影分身（与募兵同口径）
-        markSpawnTierConsumed(homeCity ?? city, { general: true, elite: true });
+        const homeForTier = (homeCity && !homeCity.id.startsWith('bf_'))
+            ? homeCity
+            : (this.deps.cityManager.getCity(homeId) ?? city);
+        markSpawnTierConsumed(homeForTier, { general: true, elite: true });
         if (!skipInitialMove) {
             this.deps.legionManager.moveLegionToCity(army, targetCityId);
         }
@@ -2185,10 +2195,29 @@ export class PlayerQuestSystem {
         return targetCity ? { kind: 'city', cityId: targetCity.id, label: targetCity.name } : null;
     }
 
-    /** 这位武将的本城（City 对象） */
+    /** 这位武将的本城（City 对象）；挂在 bf_* 上视为无本城 */
     private generalHomeCity(generalId: string): City | null {
         const id = this.generalCityId(generalId);
-        return id ? (this.deps.cityManager.getCity(id) ?? null) : null;
+        if (!id || id.startsWith('bf_')) return null;
+        return this.deps.cityManager.getCity(id) ?? null;
+    }
+
+    /** 离坐标最近的当年已建真城（非 bf_*；建城年 ≤ 当前舞台年） */
+    private nearestDisplayedRealCity(lat: number, lng: number): City | null {
+        const year = getCurrentStageYear();
+        let best: City | null = null;
+        let bestKm = Infinity;
+        for (const c of this.deps.cityManager.getCities()) {
+            if (!c?.id || c.id.startsWith('bf_')) continue;
+            const founded = CITY_FOUNDED_YEAR[c.id];
+            if (typeof founded === 'number' && typeof year === 'number' && founded > year) continue;
+            const km = PlayerQuestSystem.distKm({ lat, lng }, { lat: c.latitude, lng: c.longitude });
+            if (km < bestKm) {
+                bestKm = km;
+                best = c;
+            }
+        }
+        return best;
     }
 
     /**

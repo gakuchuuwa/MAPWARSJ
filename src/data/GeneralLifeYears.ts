@@ -2149,7 +2149,8 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     aq_qoyunlu_gen_687: { birth: 1459, death: 1504, kaoju: '推定' },
     aquitani_shouling: { birth: -63, death: -18, kaoju: '推定' },
     arevaci_gen_66: { birth: -198, death: -153, kaoju: '推定' },
-    arevaci_shouling: { birth: -216, death: -171, kaoju: '推定' },
+    // UU22／BB：阿庇安未载守将名；原 −216～−171 系错人，清空后按泛指公式（战年−152 前40/后5）重填
+    arevaci_shouling: { birth: -192, death: -147, kaoju: '推定' },
     armenia_arsacid_gen_166: { birth: 28, death: 73, kaoju: '推定' },
     armenia_arsacid_gen_186: { birth: 69, death: 114, kaoju: '推定' },
     armenia_arsacid_shouling: { birth: 24, death: 69, kaoju: '推定' },

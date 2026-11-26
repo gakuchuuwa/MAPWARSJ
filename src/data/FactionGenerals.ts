@@ -2763,7 +2763,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'bfe_wanggeon', factionId: 'goryeo', cityId: 'city_kaesong', generalName: '松岳王建', portrait: '/assets/KOREA/bfe_wanggeon.png', eliteName: '高丽神骑旅', eliteTier: 2 },
     
-        { generalId: 'goryeo_gen_571', factionId: 'goryeo', cityId: 'bf_xicheng', generalName: '大道秀', portrait: '/assets/KOREA/goryeo_gen_571.png', eliteName: '高丽中军精骑', eliteTier: 3 },
+        { generalId: 'goryeo_gen_571', factionId: 'goryeo', cityId: 'city_pyongyang', generalName: '大道秀', portrait: '/assets/KOREA/goryeo_gen_571.png', eliteName: '高丽中军精骑', eliteTier: 3 },
         { generalId: 'goryeo_gen_573', factionId: 'goryeo', cityId: 'city_kaesong', generalName: '康兆', portrait: '/assets/KOREA/goryeo_gen_573.png', eliteName: '高丽征战锐卒', eliteTier: 4 },
     ],
 
@@ -2961,7 +2961,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'han_d_gen_193', factionId: 'han_d', cityId: 'city_dunhuang', generalName: '张朗', portrait: '/assets/CENTRAL/han_d_gen_193.png', eliteName: '刘汉镇军丁营', eliteTier: 4 },
         { generalId: 'han_d_gen_195', factionId: 'han_d', cityId: 'city_tianshui', generalName: '马贤', portrait: '/assets/CENTRAL/han_d_gen_195.png', eliteName: '刘汉镇军丁营', eliteTier: 4 },
         { generalId: 'han_d_gen_198', factionId: 'han_d', cityId: 'city_yunwu', generalName: '梁并', portrait: '/assets/CENTRAL/han_d_gen_198.png', eliteName: '刘汉镇军丁营', eliteTier: 4 },
-        { generalId: 'han_d_gen_201', factionId: 'han_d', cityId: 'bf_eyangling', generalName: '马实', portrait: '/assets/CENTRAL/han_d_gen_201.png', eliteName: '刘汉镇军丁营', eliteTier: 4 },
+        { generalId: 'han_d_gen_201', factionId: 'han_d', cityId: 'city_wuzhousai', generalName: '马实', portrait: '/assets/CENTRAL/han_d_gen_201.png', eliteName: '刘汉镇军丁营', eliteTier: 4 },
         { generalId: 'han_d_gen_202', factionId: 'han_d', cityId: 'city_yunwu', generalName: '赵冲', portrait: '/assets/CENTRAL/han_d_gen_202.png', eliteName: '刘汉镇军戊营', eliteTier: 4 },
         { generalId: 'han_d_gen_203', factionId: 'han_d', cityId: 'bf_eyangling', generalName: '王卫', portrait: '/assets/CENTRAL/han_d_gen_203.png', eliteName: '刘汉镇军戊营', eliteTier: 4 },
         { generalId: 'han_d_gen_205', factionId: 'han_d', cityId: 'city_xiaoguan', generalName: '田晏', portrait: '/assets/CENTRAL/han_d_gen_205.png', eliteName: '刘汉镇军戊营', eliteTier: 4 },
@@ -3285,7 +3285,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     
         { generalId: 'xianbei_gen_178', factionId: 'xianbei', cityId: 'city_chilechuan', generalName: '苏拔廆', portrait: '/assets/XIANBEI/xianbei_gen_178.png', eliteName: '鲜卑征战锐卒', eliteTier: 4 },
         { generalId: 'xianbei_gen_208', factionId: 'xianbei', cityId: 'bf_danhanshan', generalName: '檀石槐', portrait: '/assets/XIANBEI/xianbei_gen_208.png', eliteName: '鲜卑中军精骑', eliteTier: 3 },
-        { generalId: 'xianbei_gen_217', factionId: 'xianbei', cityId: 'bf_danhanshan', generalName: '和连', portrait: '/assets/XIANBEI/xianbei_gen_217.png', eliteName: '鲜卑征战锐卒', eliteTier: 4 },
+        { generalId: 'xianbei_gen_217', factionId: 'xianbei', cityId: 'city_datong', generalName: '和连', portrait: '/assets/XIANBEI/xianbei_gen_217.png', eliteName: '鲜卑征战锐卒', eliteTier: 4 },
         { generalId: 'xianbei_gen_288', factionId: 'xianbei', cityId: 'city_fuhan', generalName: '治无戴', portrait: '/assets/XIANBEI/xianbei_gen_288.png', eliteName: '鲜卑征战锐卒', eliteTier: 4 },
         { generalId: 'xianbei_gen_307', factionId: 'xianbei', cityId: 'city_wuwei', generalName: '秃发树机能', portrait: '/assets/XIANBEI/xianbei_gen_307.png', eliteName: '鲜卑中军精骑', eliteTier: 3 },
         { generalId: 'xianbei_gen_312', factionId: 'xianbei', cityId: 'city_yunwu', generalName: '侯弹勃', portrait: '/assets/XIANBEI/xianbei_gen_312.png', eliteName: '鲜卑征战锐卒', eliteTier: 4 },
@@ -4504,7 +4504,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
 
     baibo: [
-        { generalId: 'baibo_guotai', cityId: 'bf_baibogu', generalName: '郭太', portrait: '/assets/WEI/baibo_guotai.png', eliteName: '黄巾骑兵', eliteTier: 4 },
+        { generalId: 'baibo_guotai', cityId: 'city_linfen', generalName: '郭太', portrait: '/assets/WEI/baibo_guotai.png', eliteName: '黄巾骑兵', eliteTier: 4 },
         { generalId: 'baibo_zhangjue', factionId: 'baibo', cityId: 'city_liyang', generalName: '张角', portrait: '/assets/WEI/baibo_zhangjue.png', eliteName: '黄巾力士', eliteTier: 3 },
     
         { generalId: 'baibo_gen_209', factionId: 'baibo', cityId: 'city_xinzheng', generalName: '波才', portrait: '/assets/WEI/baibo_gen_209.png', eliteName: '黄巾征战锐卒', eliteTier: 4 },
@@ -6946,7 +6946,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     nan_xiongnu: [
         { generalId: 'nan_xiongnu_gen_164', factionId: 'nan_xiongnu', cityId: 'city_chilechuan', generalName: '南单于比', portrait: '/assets/MONGOL/nan_xiongnu_gen_164.png', eliteName: '南匈征战锐卒', eliteTier: 4 },
         { generalId: 'nan_xiongnu_gen_165', factionId: 'nan_xiongnu', cityId: 'city_chilechuan', generalName: '左贤王莫', portrait: '/assets/MONGOL/nan_xiongnu_gen_165.png', eliteName: '南匈征战锐卒', eliteTier: 4 },
-        { generalId: 'nan_xiongnu_gen_184', factionId: 'nan_xiongnu', cityId: 'bf_eyangling', generalName: '南单于檀', portrait: '/assets/MONGOL/nan_xiongnu_gen_184.png', eliteName: '南匈征战锐卒', eliteTier: 4 },
+        { generalId: 'nan_xiongnu_gen_184', factionId: 'nan_xiongnu', cityId: 'city_meiji', generalName: '南单于檀', portrait: '/assets/MONGOL/nan_xiongnu_gen_184.png', eliteName: '南匈征战锐卒', eliteTier: 4 },
     ],
     nikan_wailan: [
         { generalId: 'haixi_nvzhen_gen_703', factionId: 'nikan_wailan', cityId: 'city_hetuala', generalName: '尼堪外兰', portrait: '/assets/NORTHEAST/haixi_nvzhen_nikanwailan.png', eliteName: '海西征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：haixi_nvzhen_nikanwailan.png
@@ -6990,7 +6990,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
     qidan_tang: [
         { generalId: 'qidan_tang_gen_465', factionId: 'qidan_tang', cityId: 'city_chaoyang', generalName: '孙万荣', portrait: '/assets/XIANBEI/qidan_tang_gen_465.png', eliteName: '契丹中军精骑', eliteTier: 3 },
-        { generalId: 'qidan_tang_gen_482', factionId: 'qidan_tang', cityId: 'bf_songmo', generalName: '可突于', portrait: '/assets/XIANBEI/qidan_tang_gen_482.png', eliteName: '契丹中军精骑', eliteTier: 3 },
+        { generalId: 'qidan_tang_gen_482', factionId: 'qidan_tang', cityId: 'city_lulong_pass', generalName: '可突于', portrait: '/assets/XIANBEI/qidan_tang_gen_482.png', eliteName: '契丹中军精骑', eliteTier: 3 },
         { generalId: 'qidan_tang_gen_484', factionId: 'qidan_tang', cityId: 'bf_songmo', generalName: '泥礼', portrait: '/assets/XIANBEI/qidan_tang_gen_484.png', eliteName: '契丹征战锐卒', eliteTier: 4 },
     ],
     qiedong_qiang: [

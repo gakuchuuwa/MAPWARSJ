@@ -829,7 +829,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_yongcheng: -637, // 永城：史书首见（方圆 50 公里一带，2026-11-25 GG 按一带最早重查、CC 导入）：《春秋左氏传·僖公二十三年》（前637年）载「秋，楚成得臣帅师伐陈……遂取焦、夷，城顿而还」（《左传·昭公九年》明言「迁许于夷，实城父」，维基百科）；古夷邑（城
     city_kunyang: -300, // 战国秦置昆阳邑（叶县）
     city_yucheng: -655, // 虞国灭亡之年（春秋虞国故地虞城）
-    city_shayuan: 537,  // 按 evt_1157 沙苑之战（537）为这一带史书首次提到
+    city_shayuan: -300, // 同州／冯翊故城（推算）；UU22／BB：不得拿537战役年当建城年
     city_fengtian: 684, // BB第3幕：唐文明元年置奉天县
     city_chiwubao: -100, // 西汉已见赤乌戍地（天祝）
     city_baoding: 945,  // 按 evt_1586 阳城之战（945）为这一带史书首次提到
@@ -1317,7 +1317,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_fanhe: -121, // 番禾
     city_guizhou_hb: -400, // 归州
     city_sizhou: 580, // 泗州
-    city_haiyuan: 1099, // 海原
+    city_haiyuan: 1098, // 海原＝西夏天都山西安州（元符元年宋取之，《宋史·地理志》）；UU22／BB
     city_puqi: 208, // BB第3幕：赤壁战前已有蒲圻湖之名
     city_pengze: -201, // 彭泽
     city_fangzi: -400, // 房子
@@ -1426,6 +1426,10 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_gradeci: -13,  // 按 evt_0582 萨瓦河战役（前13）为这一带史书首次提到
     city_belgrade: -100, // 约前2世纪罗马建辛吉杜姆
     city_skopje: -100, // 约前2世纪罗马建斯库皮
+    city_uscana: -300, // UU22／BB：达尔达尼亚乌斯卡纳（推算）
+    city_yongle: 1082, // UU22／BB：元丰五年徐禧筑永乐城
+    city_youbeiping: -300, // UU22／BB：燕置右北平郡治平刚（推算）
+    city_meiji: -125, // UU22／BB：元朔四年西河郡美稷
     city_prilep: -169,  // 按 evt_0413 乌斯卡纳战役（前169）为这一带史书首次提到
     city_zhytomyr: 884, // 884年建日托米尔
     city_qiernigeweifu: 900, // 约9世纪末切尔尼戈夫

@@ -128,7 +128,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // ── 第 7B 棒 · 亚西比德与吕山德 ──
     B('evt_0145', '7B', 'xila_alcibiades', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_mindarus', from: 'city_yanghe', route: [], troops: 17200, loserTroops: 12000 }),
     // 2026-11-26 BB续行72：拜占庭接库梓库斯 · 去 restart 接上一场
-    B('evt_0148', '7B', 'xila_alcibiades', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_helixus', from: 'city_dasijiliweng', city: at('city_junshitandingbao', 'lagoniya', 'xila'), route: [], troops: 5000, fromPrevField: true }), // 待查史书出发地
+    B('evt_0148', '7B', 'xila_alcibiades', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_helixus', from: 'city_perinthus', city: at('city_junshitandingbao', 'lagoniya', 'xila'), route: [], troops: 5000, restart: true }), // UU22／BB：AA否决迦克墩；改挂佩林索斯
     B('evt_0152', '7B', 'gen_lysander', 'attacker', 'xila', 'attacker', { enemyGeneralId: 'xila_feiluokelisi', from: 'city_yifusuo', troops: 30000 }),
     B('evt_0153', '7B', 'gen_lysander', 'attacker', 'xila', 'attacker', { enemyGeneralId: 'xila_theramenes', from: 'city_yanghe', city: at('city_yadian', 'xila', 'lagoniya'), route: [p('米蒂利尼', 39.11, 26.555)], troops: 30000 }),
     // ── 第 8A 棒 · 色诺芬与万人军 ──
@@ -207,7 +207,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0340', '16', 'ruo_wangjian', 'attacker', 'zhao', 'attacker', { enemyGeneralId: 'zhao_zhaocong', from: 'city_fushi', city: at('city_xingtai', 'zhao', 'qin'), route: [p('井陉关', 38.02, 114)], troops: 30000 }), // 2026-11-26：秦始皇本纪「王翦将上地，下井陉」→肤施；史载途经只留井陉
     // 2026-11-26 BB续行72：易水→中山（并去 restart）
     // 2026-11-26 BB续行72：易水接东阳／中山 · 去 restart 接上一场
-    B('evt_0342', '16', 'ruo_wangjian', 'attacker', 'yan', 'attacker', { enemyGeneralId: 'yan_taizidan', from: 'city_zhongshan', city: at('city_beijing', 'yan', 'qin'), route: [p('邢台', 37.07, 114.5), p('真定', 38.130241, 114.590149), p('中山', 38.4708, 115.0626), p('范阳', 39.48, 115.98)], troops: 30000, fromPrevField: true }), // 待查史书出发地
+    B('evt_0342', '16', 'ruo_wangjian', 'attacker', 'yan', 'attacker', { enemyGeneralId: 'yan_taizidan', from: 'city_zhongshan', city: at('city_beijing', 'yan', 'qin'), route: [p('邢台', 37.07, 114.5), p('真定', 38.130241, 114.590149), p('中山', 38.4708, 115.0626), p('范阳', 39.48, 115.98)], troops: 30000, restart: true }), // UU22／BB：自中山出；断开
     B('evt_0343', '16', 'qin_wangben', 'attacker', 'wei', 'attacker', { enemyGeneralId: 'wei_wangjia', from: 'city_changan', city: at('city_bianliang', 'wei', 'qin'), route: [p('函谷关', 34.615131, 110.915222), p('洛阳', 34.62, 112.45), p('虎牢关', 34.81, 113.17)], troops: 30000 }),
     B('evt_0344', '16', 'gen_li_xin', 'defender', 'chuguo', 'attacker', { enemyGeneralId: 'bfe3_13', from: 'city_changan', route: [p('武关', 33.6, 110.62), p('宛城', 32.955682, 112.516479), p('寝丘', 33.25, 115.05)], troops: 20000 }),
     B('evt_0345', '16', 'ruo_wangjian', 'attacker', 'chuguo', 'attacker', { enemyGeneralId: 'bfe3_13', from: 'city_changan', route: [p('武关', 33.6, 110.62), p('宛城', 32.955682, 112.516479), p('宛丘', 33.63, 114.7)], troops: 30000 }),
@@ -248,7 +248,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0403', '21A', 'luoma_gongheguo_gen_59', 'defender', 'arevaci', 'defender', { city: at('city_zaragoza', 'luoma_gongheguo', 'luoma_gongheguo'), enemyGeneralId: 'arevaci_shouling', from: 'city_toledo', route: [p('奥基利斯', 41.13, -2.43)], troops: 16000 }), // 2026-11-21：引擎已改野战→isSiege 自假；纠回越界：role 保持 defender、city 萨拉戈萨保留。穿隘遭伏＝守方；反冲击溃伏兵→winner=defender
     B('evt_0404', '21A', 'luoma_gongheguo_shouling', 'attacker', 'arevaci', 'attacker', { enemyGeneralId: 'arevaci_shouling', from: 'city_tarraco', city: at('city_numantia', 'arevaci', 'luoma_diguo'), route: [p('孔特雷比亚', 41.0316, -1.2795), p('克尔蒂马', 41.35, -1.8)], troops: 18000 }),
     B('evt_0411', '21A', 'luoma_gongheguo_gen_63', 'defender', 'maqidun', 'attacker', { enemyGeneralId: 'maqidun_gen_61', from: 'city_dyrrachium', route: [p('阿波罗尼亚', 40.72, 19.47)], troops: 8000 }),
-    B('evt_0413', '21A', 'maqidun_gen_61', 'attacker', 'luoma_gongheguo', 'attacker', { enemyGeneralId: 'luoma_gongheguo_shouling', from: 'city_salonica', city: at('city_prilep', 'luoma_diguo', 'maqidun'), troops: 12500, loserTroops: 4500 }),
+    B('evt_0413', '21A', 'maqidun_gen_61', 'attacker', 'luoma_gongheguo', 'attacker', { enemyGeneralId: 'luoma_gongheguo_shouling', from: 'city_salonica', city: at('city_uscana', 'luoma_diguo', 'maqidun'), troops: 12500, loserTroops: 4500 }),
     B('evt_0414', '21A', 'maqidun_gen_61', 'defender', 'luoma_gongheguo', 'attacker', { enemyGeneralId: 'luoma_gongheguo_gen_64', from: 'city_salonica', city: at('city_salonica', 'maqidun', 'luoma_diguo'), troops: 30000 }),
     // ── 第 21B 棒 ──
     B('evt_0431', '21B', 'arevaci_gen_66', 'attacker', 'luoma_gongheguo', 'attacker', { enemyGeneralId: 'luoma_gongheguo_gen_65', from: 'city_numantia', city: at('city_numantia', 'arevaci', 'arevaci'), troops: 25000 }),
@@ -264,7 +264,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0444', '22', 'ansxi_gen_4', 'defender', 'sailiugu', 'defender', { enemyGeneralId: 'sailiugu_gen_72', from: 'city_babilun', city: at('city_susa', 'sailiugu', 'ansxi'), route: [p('瓦西特', 32.008, 45.9947)], troops: 20000 }),
     // ── 第 23 棒 ──
     B('evt_0456', '23', 'shuofang_weiqing', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_shouling', from: 'city_juyongguan', route: [p('宣化', 40.609, 115.052), p('集宁', 41.03, 113.1)], troops: 10000 }),
-    B('evt_0457', '23', 'shuofang_weiqing', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_shouling', from: 'bf_woluduocheng', route: [p('大同', 40.08, 113.3)], troops: 30000 }),
+    B('evt_0457', '23', 'shuofang_weiqing', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_shouling', from: 'city_wuzhousai', route: [p('大同', 40.08, 113.3)], troops: 30000 }),
     B('evt_0458', '23', 'shuofang_weiqing', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_shouling', from: 'city_wuzhousai', city: at('city_gaoque', 'xiongnu', 'han_d'), route: [p('九原', 40.591029, 110.044556), p('朔方', 40.75, 108.65)], troops: 30000 }),
     B('evt_0459', '23', 'xiongnu_yizhixie', 'attacker', 'yudan_xiongnu', 'attacker', { enemyGeneralId: 'yudan_taizi', from: 'city_toumancheng', city: at('city_karakorum', 'xiongnu', 'xiongnu'), route: [p('光禄城', 41.9, 108.2), p('涿邪山', 43.58829, 104.661255)], troops: 20000 }),
     // 2026-11-26 BB：史记卫将军骠骑列传「出高阙」；高阙属汉塞，只改归属／from
@@ -273,7 +273,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // 两远核定 2026-11-21：出陇西＝狄道（陇西郡治），非长安；去陇城（偏东）以免回头
     B('evt_0464', '23', 'suzhou_huoqubing', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_shouling', from: 'city_lintao', city: at('city_shandan', 'xiongnu', 'han_d'), route: [p('姑臧', 37.93, 102.64)], troops: 10000 }),
     B('evt_0465', '23', 'suzhou_huoqubing', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_hunxiewang', from: 'city_shandan', city: at('city_zhangye', 'xiongnu', 'han_d'), troops: 30000 }),
-    B('evt_0466', '23', 'li_lx_d_liguang', 'defender', 'xiongnu', 'draw', { city: at('bf_bailangshan', 'han_d', 'han_d'), enemyGeneralId: 'xiongnu_yizhixie', from: 'city_wuzhong', route: [p('卢龙塞', 40.42, 118.35), p('马盂山', 41.01735, 118.699036)], troops: 20000 }),
+    B('evt_0466', '23', 'li_lx_d_liguang', 'defender', 'xiongnu', 'draw', { city: at('city_youbeiping', 'han_d', 'han_d'), enemyGeneralId: 'xiongnu_yizhixie', from: 'city_youbeiping', troops: 20000 }), // UU22／BB：就地守右北平（平刚）
     B('evt_0467', '23', 'shuofang_weiqing', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_yizhixie', from: 'city_shengle', city: at('bf_woluduocheng', 'xiongnu', 'han_d'), route: [p('归化城', 40.84, 111.68), p('浚稽山', 45.767504, 106.284485)], troops: 30000 }),
     B('evt_0468', '23', 'suzhou_huoqubing', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_shouling', from: 'city_daixian', route: [p('宣化', 40.609, 115.052)], troops: 30000 }),
     // ── 第 24A 棒 ──
@@ -311,7 +311,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0550', '27A', 'luoma_gongheguo_gen_101', 'defender', 'pompeians', 'attacker', { enemyGeneralId: 'pompeians_gen_100', from: 'city_cordoba', city: at('city_cordoba', 'luoma_diguo', 'luoma_diguo'), troops: 9000 }),
     B('evt_0551', '27A', 'luoma_diguo_gen_8', 'attacker', 'antonians', 'attacker', { enemyGeneralId: 'antonians_gen_5', from: 'city_luoma', city: at('city_verona', 'luoma_diguo', 'luoma_diguo'), route: [p('佩鲁西亚', 43.11, 12.39)], troops: 20000 }),
     // 2026-11-26 BB归属：城ID配错→腓立比代理安菲波利斯
-    B('evt_0552', '27A', 'antonians_gen_5', 'attacker', 'liberators', 'attacker', { enemyGeneralId: 'liberators_gen_103', from: 'city_anfeibolisi', route: [p('布林迪西', 40.63, 17.94), p('迪拉基乌姆', 41.32, 19.46), p('安菲波利斯', 40.82, 23.85)], troops: 30000 }),
+    B('evt_0552', '27A', 'antonians_gen_5', 'attacker', 'liberators', 'attacker', { enemyGeneralId: 'liberators_gen_103', from: 'city_brundisium', route: [p('迪拉基乌姆', 41.32, 19.46), p('安菲波利斯', 40.82, 23.85)], troops: 30000 }),
     B('evt_0553', '27A', 'antonians_gen_105', 'defender', 'luoma_diguo', 'attacker', { enemyGeneralId: 'luoma_diguo_gen_8', from: 'city_perusia', city: at('city_perusia', 'luoma_diguo', 'luoma_diguo'), troops: 30000 }),
     // ── 第 27B 棒 ──
     B('evt_0554', '27B', 'ansxi_gen_106', 'attacker', 'luoma_gongheguo', 'attacker', { enemyGeneralId: 'luoma_gongheguo_gen_108', from: 'city_bageda', city: at('city_antiejiya', 'luoma_diguo', 'ansxi'), route: [p('尼西比斯', 37.07, 41.22), p('阿勒颇', 36.2, 37.16)], troops: 14000 }),
@@ -334,7 +334,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // ── 第 29B 棒 ──
     B('evt_0583', '29B', 'luoma_diguo_gen_122', 'attacker', 'cherusci', 'attacker', { enemyGeneralId: 'cherusci_shouling', from: 'city_vetera', route: [], troops: 15000, loserTroops: 10000 }),
     // 2026-11-26 UU第9轮：不莱梅／埃雷斯堡／代特莫尔德当年未建，from 改维特拉；途经改科隆（BB：莱茵线）
-    B('evt_0584', '29B', 'luoma_diguo_gen_122', 'attacker', 'cherusci', 'attacker', { city: at('city_kelong', 'cherusci', 'luoma_diguo'), enemyGeneralId: 'cherusci_shouling', from: 'city_vetera', route: [p('科隆', 50.93, 6.95)], troops: 30000, loserTroops: 15000 }),
+    B('evt_0584', '29B', 'luoma_diguo_gen_122', 'attacker', 'cherusci', 'attacker', { city: at('city_kelong', 'cherusci', 'luoma_diguo'), enemyGeneralId: 'cherusci_shouling', from: 'city_vetera', route: [p('科隆', 50.93, 6.95)], troops: 30000, loserTroops: 15000, restart: true }),
     // 2026-11-26 BB续行72：易北河→莫贡提亚库姆／美因茨；UU第9轮：马格德堡／埃雷斯堡当年未建，战场城改科隆
     B('evt_0586', '29B', 'luoma_diguo_gen_122', 'attacker', 'marcomanni', 'attacker', { enemyGeneralId: 'bfe_maroboduus', from: 'city_meiyinci', city: at('city_kelong', 'marcomanni', 'luoma_diguo'), route: [], troops: 30000 , restart: true }),
     B('evt_0592', '29B', 'luoma_diguo_gen_123', 'attacker', 'cherusci', 'attacker', { enemyGeneralId: 'cherusci_shouling', from: 'city_vetera', route: [p('科隆', 50.93, 6.95)], troops: 20000 }),
@@ -392,7 +392,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0694', '33B', 'han_d_gen_175', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_gen_177', from: 'city_hamiwei', route: [p('巴里坤', 43.6, 93)], troops: 1000 }),
     B('evt_0696', '33B', 'han_d_gen_179', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_gen_180', from: 'city_chilechuan', route: [p('光禄城', 41.9, 108.2)], troops: 8000 }),
     B('evt_0697', '33B', 'han_d_gen_181', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_gen_183', from: 'city_chilechuan', troops: 8000 }),
-    B('evt_0699', '33B', 'nan_xiongnu_gen_184', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_gen_180', from: 'bf_eyangling', route: [p('盛乐', 40.38, 111.82), p('君子津', 40.2732, 111.1404), p('九原', 40.591029, 110.044556), p('固阳塞', 41.1, 110.08)], troops: 10000 }),
+    B('evt_0699', '33B', 'nan_xiongnu_gen_184', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_gen_180', from: 'city_meiji', route: [p('盛乐', 40.38, 111.82), p('君子津', 40.2732, 111.1404), p('九原', 40.591029, 110.044556), p('固阳塞', 41.1, 110.08)], troops: 10000 }),
     // ── 第 34A 棒 ──
     // ── 第 34B 棒 ──
     // ── 第 35A 棒 ──
@@ -405,9 +405,9 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0739', '35B', 'han_d_gen_15', 'attacker', 'zhong_qiang', 'attacker', { enemyGeneralId: 'zhong_qiang_gen_196', from: 'city_yunwu', route: [p('皋兰', 36.062422, 103.765869), p('枹罕', 35.6, 103.21)], troops: 10000 }),
     B('evt_0744', '35B', 'han_d_gen_195', 'defender', 'shaodang', 'attacker', { enemyGeneralId: 'shaodang_gen_197', from: 'city_lingju', city: at('city_lingju', 'han_d', 'han_d'), troops: 3000 }),
     B('evt_0745', '35B', 'han_d_gen_15', 'attacker', 'shaodang', 'attacker', { enemyGeneralId: 'shaodang_gen_197', from: 'city_yunwu', troops: 10000 }),
-    B('evt_0746', '35B', 'han_d_gen_15', 'defender', 'xiongnu', 'defender', { enemyGeneralId: 'xiongnu_gen_199', city: at('bf_eyangling', 'han_d', 'han_d'), troops: 20000, loserTroops: 7500 }),
+    B('evt_0746', '35B', 'han_d_gen_15', 'defender', 'xiongnu', 'defender', { enemyGeneralId: 'xiongnu_gen_199', city: at('city_meiji', 'han_d', 'han_d'), from: 'city_meiji', troops: 20000, loserTroops: 7500 }),
     B('evt_0747', '35B', 'han_d_gen_195', 'defender', 'qiedong_qiang', 'attacker', { city: at('city_binzhou2', 'han_d', 'qiedong_qiang'), enemyGeneralId: 'qiedong_qiang_shouling', from: 'city_tianshui', route: [p('萧关', 35.657289, 106.32019), p('安定', 35.327451, 107.358398)], troops: 20000 }),
-    B('evt_0748', '35B', 'han_d_gen_201', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_gen_199', from: 'bf_eyangling', route: [p('君子津', 40.2732, 111.1404), p('宁武关', 39.05, 112.24)], troops: 10000 }),
+    B('evt_0748', '35B', 'han_d_gen_201', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_gen_199', from: 'city_wuzhousai', route: [p('君子津', 40.2732, 111.1404), p('宁武关', 39.05, 112.24)], troops: 10000 }),
     B('evt_0749', '35B', 'han_d_gen_202', 'attacker', 'shaodang', 'defender', { city: at('city_tianshui', 'shaodang', 'shaodang'), enemyGeneralId: 'shaodang_shouling', from: 'city_yunwu', route: [p('萧关', 35.657289, 106.32019), p('陇城', 35.03, 105.91)], troops: 1500 }),
     B('evt_0757', '35B', 'han_d_gen_16', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_gen_204', from: 'city_fushi', route: [p('恶阳岭', 39.91, 111.65)], troops: 1000 }),
     // 2026-11-26 BB续行72：美稷荒原→离石
@@ -744,7 +744,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // ── 第 57A 棒 ──
     B('evt_1362', '57A', 'guazhou_zhangshougui', 'attacker', 'tubo', 'attacker', { enemyGeneralId: 'tubo_gen_480', from: 'city_jinchangcheng', route: [p('常乐', 40.25, 96.35)], troops: 10000 }),
     B('evt_1363', '57A', 'tang_gen_481', 'attacker', 'tubo', 'attacker', { enemyGeneralId: 'tubo_shouling', from: 'city_ledou', city: at('city_qingtang', 'tubo', 'tang'), troops: 20000 }),
-    B('evt_1367', '57A', 'qidan_tang_gen_482', 'attacker', 'tang', 'attacker', { enemyGeneralId: 'tang_gen_483', from: 'bf_songmo', troops: 10000 }),
+    B('evt_1367', '57A', 'qidan_tang_gen_482', 'attacker', 'tang', 'attacker', { enemyGeneralId: 'tang_gen_483', from: 'city_lulong_pass', troops: 10000 }),
         B('evt_1376', '57A', 'shanzhou_wangzhongsi', 'attacker', 'tubo', 'attacker', { enemyGeneralId: 'tubo_shouling', from: 'city_datong', route: [p('盛乐', 40.38, 111.82), p('回乐', 37.998341, 106.295471), p('青唐城', 36.644182, 101.738892)], troops: 20000 }),
     B('evt_1377', '57A', 'tang_gen_485', 'attacker', 'tubo', 'attacker', { enemyGeneralId: 'tubo_shouling', from: 'city_ledou', city: at('city_ledu', 'tubo', 'tubo'), route: [p('廓州', 36.05, 101.88)], troops: 20000 }),
     B('evt_1379', '57A', 'shanzhou_wangzhongsi', 'attacker', 'tujue', 'attacker', { enemyGeneralId: 'tujue_abo_dagan', from: 'city_lingzhou', route: [p('朔方', 40.75, 108.65), p('武川镇', 41.2661, 111.1322)], troops: 20000 }),
@@ -770,7 +770,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // ── 第 59 棒 ──
     B('evt_1402', '59', 'lingwu_guoziyi', 'attacker', 'tubo', 'attacker', { enemyGeneralId: 'tubo_gen_493', from: 'city_changan', troops: 10000 }),
     // 2026-11-26 BB续行72：灵州围城接泾阳 · 去 restart 接上一场
-    B('evt_1403', '59', 'lingwu_guoziyi', 'defender', 'tubo', 'defender', { enemyGeneralId: 'tubo_gen_494', relief: true, from: 'city_fengtian', route: [p('安定', 35.327451, 107.358398), p('萧关', 35.657289, 106.32019)], city: at('city_lingzhou', 'tang', 'tang'), troops: 20000, fromPrevField: true }), // 待查史书出发地
+    B('evt_1403', '59', 'lingwu_guoziyi', 'defender', 'tubo', 'defender', { enemyGeneralId: 'tubo_gen_494', relief: true, from: 'city_lingzhou', route: [p('安定', 35.327451, 107.358398), p('萧关', 35.657289, 106.32019)], city: at('city_lingzhou', 'tang', 'tang'), troops: 20000, restart: true }), // UU22／BB：就地守回乐；断开
     B('evt_1404', '59', 'tang_malin', 'attacker', 'tubo', 'attacker', { enemyGeneralId: 'tubo_gen_494', from: 'city_anding', route: [p('真宁', 35.5, 107.94)], troops: 20000 }),
     B('evt_1411', '59', 'tianxiong_tianchengsi', 'attacker', 'tang', 'attacker', { enemyGeneralId: 'tang_gen_495', from: 'city_daming', city: at('city_anyang', 'tang', 'tianxiong'), troops: 20000 }),
     B('evt_1413', '59', 'lingwu_guoziyi', 'defender', 'tubo', 'defender', { enemyGeneralId: 'yangtong_chisongdezan', from: 'city_binzhou2', route: [p('真宁', 35.5, 107.94)], troops: 15000 }),
@@ -922,7 +922,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_1721', '72B', 'didao_wangshao', 'defender', 'gusiluo', 'defender', { enemyGeneralId: 'tubo_muzheng', from: 'city_fuhan', troops: 20000 }),
     // ── 第 73A 棒 ──
     B('evt_1728', '73A', 'song_gen_32', 'attacker', 'dangxiang', 'defender', { enemyGeneralId: 'dangxiang_gen_596', from: 'city_fangqu', city: at('city_lingzhou', 'dangxiang', 'dangxiang'), route: [p('静塞', 37.448637, 106.6745)], troops: 20000 }),
-    B('evt_1730', '73A', 'dangxiang_gen_597', 'attacker', 'song', 'attacker', { enemyGeneralId: 'song_gen_598', from: 'city_xingqingfu2', city: at('city_yinzhou', 'song', 'dangxiang'), route: [p('夏州', 38.02, 109.15)], troops: 30000 }),
+    B('evt_1730', '73A', 'dangxiang_gen_597', 'attacker', 'song', 'attacker', { enemyGeneralId: 'song_gen_598', from: 'city_xingqingfu2', city: at('city_yongle', 'song', 'dangxiang'), route: [p('夏州', 38.02, 109.15)], troops: 30000 }),
     B('evt_1752', '73A', 'song_gen_33', 'attacker', 'gusiluo', 'attacker', { enemyGeneralId: 'gusiluo_gen_599', from: 'city_fuhan', city: at('city_ledou', 'gusiluo', 'song'), route: [p('皋兰', 36.062422, 103.765869), p('允吾', 36.301845, 102.897949)], troops: 30000 }),
     B('evt_1769', '73A', 'dangxiang_gen_601', 'defender', 'song', 'defender', { enemyGeneralId: 'song_gen_600', from: 'city_xingqingfu2', route: [p('凉州', 37.93, 102.64)], troops: 10000 }),
     // ── 第 73B 棒 ──

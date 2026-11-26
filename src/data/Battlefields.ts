@@ -930,10 +930,10 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     {
         id: 'bf_junjishan',
         name: '浚稽山',
-        lat: 45.767504,
-        lng: 106.284485,
+        lat: 45.2,
+        lng: 100.8,
         scriptYear: -99,
-        note: 'UU16：与无人之地据点合并为战场点；坐标改用原据点（45.767504,106.284485）。编年史 evt_0491 浚稽山步骑血战（前99，西汉李陵 vs 匈奴）。',
+        note: '编年史 evt_0491 浚稽山步骑血战（前99，西汉李陵 vs 匈奴）。2026-11-26 UU22／BB：移至居延正北戈壁阿尔泰东段 45.2,100.8（李陵自遮虏障出塞三十日至此）。不画路。',
     },
     {
         id: 'bf_youguliting',
@@ -1036,8 +1036,8 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     {
         id: 'bf_zhuoxieshan',
         name: '涿邪山之战',
-        lat: 44.52,
-        lng: 101.45,
+        lat: 44.2493,
+        lng: 101.9713,
         scriptYear: 94,
         note: '编年史 evt_0696 涿邪山鲜卑击破逢侯之战（95，东汉—鲜卑 vs 北匈奴）。距最近据点推河堡 149.16km。不画路。',
     },
@@ -1244,10 +1244,11 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     {
         id: 'bf_ximutunaoer',
         name: '昔木土脑儿之战',
-        lat: 46.6737,
-        lng: 113.302,
+        lat: 45.3,
+        lng: 113.85,
         scriptYear: 1261,
-        note: '编年史 evt_1922 昔木土脑儿争位战（1261，忽必烈 vs 阿里不哥）。距最近据点阔亦田 232.26km。不画路。',
+        // 2026-11-26 主人拍板／AA总控：取事件点 45.3,113.85（达来诺尔西南）
+        note: '编年史 evt_1922 昔木土脑儿争位战（1261，忽必烈 vs 阿里不哥）。坐标按主人定案 45.3,113.85（达来诺尔西南）。不画路。',
     },
     {
         id: 'bf_moerlai',
@@ -1386,12 +1387,20 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         note: '编年史 evt_2357 萨莱哈特水战（1671，阿洪姆王国 vs 莫卧儿帝国）。距最近据点错那 201.49km。不画路。',
     },
     {
+        id: 'bf_baerkeshihu',
+        name: '巴尔喀什湖之战',
+        lat: 46.215,
+        lng: 75.42,
+        scriptYear: 1771,
+        note: '编年史 evt_2448 巴尔喀什湖战役（1771，土尔扈特东归途中与哈萨克截击）。2026-11-26 UU22／BB：新建战场点 46.215,75.42。不画路。',
+    },
+    {
         id: 'bf_chaidamu',
         name: '青海柴达木之战',
-        lat: 36.9491,
-        lng: 95.3887,
+        lat: 36.812,
+        lng: 95.925,
         scriptYear: 1724,
-        note: '编年史 evt_2410 青海柴达木与桌子山平叛战（1724，大清岳钟琪 vs 和硕特罗卜藏丹津）。距最近据点台吉乃尔 101.34km。不画路。',
+        note: '编年史 evt_2410 青海柴达木与桌子山平叛战（1724，大清岳钟琪 vs 和硕特罗卜藏丹津）。2026-11-26 UU22／BB：移至盆地中部戈壁 36.812,95.925。不画路。',
     },
     {
         id: 'bf_hetongbo',
@@ -1511,8 +1520,8 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     {
         id: 'bf_xijihe',
         name: '锡季河之战',
-        lat: 57.952,
-        lng: 37.734,
+        lat: 57.9465,
+        lng: 38.2201,
         scriptYear: 1238,
         note: '编年史 evt_1895 锡季河之战（1238 春，拔都西征军破尤里二世）。坐标取全库；最近据点特维尔 164km。不画路。',
     },
