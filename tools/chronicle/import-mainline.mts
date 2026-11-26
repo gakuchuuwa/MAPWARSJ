@@ -1298,6 +1298,14 @@ for (const row of CITY_DISPLAY_NAMES) {
     cityByName.set(row.dbName, c);
     cityByName.set(row.displayName, c);
 }
+// 🔴 [2026-11-26 UU24／AA] 年代名专名也认作挂点名（如碎叶→八剌沙衮），否则「开拔；八剌沙衮」过不了门禁
+for (const [cid, segs] of Object.entries(CITY_NAME_BY_ERA)) {
+    const c = cityById.get(cid);
+    if (!c) continue;
+    for (const [, nm] of segs) {
+        if (nm && !cityByName.has(nm)) cityByName.set(nm, c);
+    }
+}
 /** 段表 from 与编排表不一致 → 只报警、不覆盖（路的规则 §三：事件写死的出发据点优先） */
 const haversineKm = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {
     const to = (d: number) => (d * Math.PI) / 180;
@@ -1573,7 +1581,9 @@ for (const s of orderedScript) {
                     if (gateAll || BROADCAST_GATE_EVENTS.has(s.eventId)) errors.push(msg);
                     else anchorYearWarnings.push(msg);
                 }
-                resolved.push({ kind: 'city', name: c.name, lat: c.lat, lng: c.lng });
+                // 挂点显示优先用锚点原文／当年年代名（AA：八剌沙衮对齐）
+                const eraNm = cityNameInYear(c.id, year);
+                resolved.push({ kind: 'city', name: eraNm || t || c.name, lat: c.lat, lng: c.lng });
             }
         }
         if (resolved.length !== ev.strategic.length) {

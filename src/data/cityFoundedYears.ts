@@ -657,7 +657,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_shandan: -121,  // 按 evt_0464 第一次河西之战（前121）为这一带史书首次提到
     city_mangshilake: 1000, // 约11世纪乌古斯曼格什拉克港名初见（里海东岸）
     city_yingsuochuan: 650, // 约7世纪中叶西突厥鹰娑川（巴音布鲁克）
-    city_kobdo: 1760, // 1760年前后清筑科布多城
+    city_kobdo: 1731, // UU24／BB：雍正九年筑科布多城（《清史稿·地理志》）
     // 2026-11-26 BB第2幕：喀尔喀建城（《清史稿·地理志》）；前97 为牧地
     city_kulun: 1639,
     city_turkestan: 1000, // 约11世纪突厥斯坦城（亚萨圣地）

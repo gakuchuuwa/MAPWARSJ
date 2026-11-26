@@ -139,7 +139,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             {
                 "kind": "city",
-                "name": "哈马丹",
+                "name": "埃克巴坦那",
                 "lat": 34.8,
                 "lng": 48.51
             },
@@ -796,7 +796,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             {
                 "kind": "city",
-                "name": "蓝氏城",
+                "name": "巴克特拉",
                 "lat": 36.71248,
                 "lng": 67.08252
             }
@@ -2839,7 +2839,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "xila_alcibiades",
         "strategic": [
-            "库梓库斯一战斯巴达舰队灰飞烟灭，雅典借势重夺海峡制海权。然而咽喉要塞拜占庭仍在斯巴达手中，卡住雅典通往黑海的谷物航线。公元前四〇八年冬，亚西比德率水陆兵马合围这座海峡名城。只要攻下拜占庭，濒死的雅典便能彻底打通生命粮道。"
+            "库梓库斯一战斯巴达舰队灰飞烟灭，雅典借势重夺海峡制海权。然而咽喉要塞拜占庭仍在斯巴达手中，卡住雅典通往黑海的谷物航线。公元前四〇八年冬，亚西比德率水陆兵马自色雷斯沿岸东进，合围这座海峡名城。只要攻下拜占庭，雅典便能彻底打通生命粮道。"
         ],
         "tactical": [
             "拜占庭城墙高厚且三面环水，严冬强攻极易陷入漫长消耗。城中存粮告急，斯巴达守将将口粮优先留给士兵，激起城内民众怨怒。亚西比德佯作撤兵后突袭港口，把守军主力尽数吸引到水门一带。另一面，城中密使已在暗夜悄悄推开陆上城门，里应外合就此发动。"
@@ -2872,42 +2872,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "lagoniya",
                 "after": "xila"
             },
-            "routeVia": [
-                {
-                    "name": "格拉尼库斯",
-                    "lat": 40.32,
-                    "lng": 27.28,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "羊河",
-                    "lat": 40.332,
-                    "lng": 26.6,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "佩林索斯",
-                    "lat": 40.98,
-                    "lng": 27.96,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_perinthus",
-                                "name": "佩林索斯",
-                                "lat": 40.98,
-                                "lng": 27.96
-                            }
-                        ]
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [
@@ -2929,7 +2893,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 5000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "佩林索斯",
+                "lat": 40.98,
+                "lng": 27.96
+            }
+        ]
     },
     {
         "id": "evt_0152",
@@ -5138,7 +5110,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             {
                 "kind": "city",
-                "name": "蓝氏城",
+                "name": "巴克特拉",
                 "lat": 36.71248,
                 "lng": 67.08252
             }
@@ -11468,7 +11440,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "雁门郡善无塞外草原",
-            "lat": 39.998,
+            "lat": 40.06,
             "lng": 112.42
         },
         "leadGeneralId": "shuofang_weiqing",
@@ -11500,26 +11472,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "雁门郡善无塞外草原",
-            "routeVia": [
-                {
-                    "name": "大同",
-                    "lat": 40.08,
-                    "lng": 113.3
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_datong",
-                        "name": "大同",
-                        "lat": 40.08,
-                        "lng": 113.3
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_wuzhousai",
-            "targetLat": 39.998,
+            "targetLat": 40.06,
             "targetLng": 112.42,
             "myTroops": 30000,
             "enemyFactionId": "xiongnu",
@@ -11537,7 +11495,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             {
                 "kind": "city",
-                "name": "大同",
+                "name": "平城",
                 "lat": 40.08,
                 "lng": 113.3
             }
@@ -13030,7 +12988,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             {
                 "kind": "city",
-                "name": "哈密卫",
+                "name": "伊吾卢",
                 "lat": 42.8,
                 "lng": 93.5
             }
@@ -27719,13 +27677,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             {
                 "kind": "city",
-                "name": "君士坦丁堡",
+                "name": "拜占庭",
                 "lat": 41.01,
                 "lng": 28.97
             },
             {
                 "kind": "city",
-                "name": "安卡拉",
+                "name": "安基拉",
                 "lat": 39.9289,
                 "lng": 32.8547
             }
@@ -28390,7 +28348,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyTroops": 30000,
             "isNightBattle": true,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "成都",
+                "lat": 30.57,
+                "lng": 104.07
+            },
+            {
+                "kind": "city",
+                "name": "白帝城",
+                "lat": 31.043,
+                "lng": 109.57
+            }
+        ]
     },
     {
         "id": "evt_0907",
@@ -40220,7 +40192,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             {
                 "kind": "city",
-                "name": "北京",
+                "name": "幽州",
                 "lat": 39.9,
                 "lng": 116.41
             }
@@ -41756,12 +41728,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "lng": 106.32019
                             },
                             {
-                                "id": "city_haiyuan",
-                                "name": "海原",
-                                "lat": 36.45,
-                                "lng": 105.75
-                            },
-                            {
                                 "id": "city_mingsha",
                                 "name": "鸣沙",
                                 "lat": 37.51,
@@ -41811,7 +41777,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             {
                 "kind": "city",
-                "name": "姑臧",
+                "name": "凉州",
                 "lat": 37.93,
                 "lng": 102.64
             }
@@ -45165,7 +45131,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "leadGeneralId": "sai_gaijiayun",
         "strategic": [
             "突骑施可汗苏禄遇弑后，碎叶草原陷入黑姓与黄姓贵族的激烈内战，黄姓首领莫贺达干受苏禄旧党吐火仙夹击，急遣使翻越天山向唐军求援。公元七三九年秋，碛西节度使盖嘉运奉诏自北庭庭州发兵西进，誓要平定碎叶内乱。",
-            "唐军精骑穿行天山北麓进抵伊犁河谷门户阿力麻里一带，此处水草丰美、控扼天山南北通道，过此西行便可直下楚河草原。盖嘉运在此会合拔汗那、石国与黄姓突骑施联军，随即分兵两路直扑吐火仙盘踞的碎叶城与贺逻岭。"
+            "唐军精骑穿行天山北麓进抵伊犁河谷弓月城一带，此处水草丰美、控扼天山南北通道，过此西行便可直下楚河草原。盖嘉运在此会合拔汗那、石国与黄姓突骑施联军，随即分兵两路直扑吐火仙盘踞的碎叶城与贺逻岭。"
         ],
         "tactical": [
             "唐碛西节度使盖嘉运统安西与北庭精兵，会同莫贺达干及拔汗那王、石国王潜渡真珠河，乘夜奇袭突骑施都城碎叶。唐军黎明猛攻碎叶外城，吐火仙可汗率亲骑弃城东走，盖嘉运急遣轻骑追至城东贺逻岭展开截击，疏勒镇守使夫蒙灵詧亦同步急攻怛罗斯城。"
@@ -45395,7 +45361,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             {
                 "kind": "city",
-                "name": "青唐城",
+                "name": "西平",
                 "lat": 36.644182,
                 "lng": 101.738892
             }
@@ -45730,7 +45696,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             {
                 "kind": "city",
-                "name": "回乐",
+                "name": "灵州",
                 "lat": 37.998341,
                 "lng": 106.295471
             }
@@ -54576,9 +54542,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "海原",
-                    "lat": 36.45,
-                    "lng": 105.75,
+                    "name": "萧关",
+                    "lat": 35.657289,
+                    "lng": 106.32019,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -59076,22 +59042,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_bayantumen",
-                        "name": "巴彦图门",
-                        "lat": 48.053,
-                        "lng": 114.538
-                    },
-                    {
-                        "id": "city_balezhuna",
-                        "name": "巴勒渚纳",
-                        "lat": 48.85,
-                        "lng": 114.6
-                    }
-                ]
+                "hops": []
             },
-            "chronicleFrom": "bf_onon",
+            "chronicleFrom": "city_kerulen",
             "targetLat": 49.35,
             "targetLng": 114.82,
             "myTroops": 12000,
@@ -59104,9 +59057,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "斡难河",
-                "lat": 49,
-                "lng": 112
+                "name": "巴拉斯城",
+                "lat": 47.969654,
+                "lng": 113.005371
             }
         ]
     },
@@ -59633,7 +59586,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "碎叶",
+                    "name": "八剌沙衮",
                     "lat": 42.8,
                     "lng": 75.2667,
                     "leg": {
@@ -59661,7 +59614,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             {
                 "kind": "city",
-                "name": "碎叶",
+                "name": "八剌沙衮",
                 "lat": 42.8,
                 "lng": 75.2667
             }
@@ -60744,13 +60697,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "ouka",
                 "after": "jinzhang"
             },
-            "routeVia": [
-                {
-                    "name": "沃罗涅日",
-                    "lat": 51.67,
-                    "lng": 39.21
-                }
-            ],
             "chronicleFrom": "city_bolghar",
             "targetLat": 54.398,
             "targetLng": 40.428,
@@ -62472,27 +62418,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "defender",
             "targetName": "漠北哈拉和林以西铁坚古山与合剌合塔",
-            "routeVia": [
-                {
-                    "name": "都尉溷河",
-                    "lat": 47.859243,
-                    "lng": 103.96637,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "哈拉和林",
-                    "lat": 47.137441,
-                    "lng": 103.035278,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
-            "chronicleFrom": "city_kulun",
+            "chronicleFrom": "city_karakorum",
             "targetLat": 47.198,
             "targetLng": 102.825,
             "myTroops": 30000,
@@ -62505,9 +62431,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "库伦",
-                "lat": 47.92,
-                "lng": 106.84
+                "name": "哈拉和林",
+                "lat": 47.137441,
+                "lng": 103.035278
             }
         ]
     },
@@ -66581,36 +66507,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "特兰西瓦尼亚穆列什河畔面包原野",
-            "routeVia": [
-                {
-                    "name": "马里西亚",
-                    "lat": 46.18,
-                    "lng": 21.31,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "卢戈日",
-                    "lat": 45.69,
-                    "lng": 21.9,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "胡内多阿拉",
-                    "lat": 45.749,
-                    "lng": 22.888,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
-            "chronicleFrom": "city_viminacium",
+            "chronicleFrom": "city_huneiduolala",
             "targetLat": 45.925,
             "targetLng": 23.344,
             "myTroops": 13500,
@@ -66623,9 +66520,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "维米纳基乌姆",
-                "lat": 44.73,
-                "lng": 21.22
+                "name": "胡内多阿拉",
+                "lat": 45.749,
+                "lng": 22.888
             }
         ]
     },
