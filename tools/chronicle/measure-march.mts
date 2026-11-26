@@ -7,6 +7,7 @@
 (import.meta as { env?: unknown }).env ??= { DEV: false };
 import { writeFileSync } from 'node:fs';
 import { CITIES_V2 } from '../../src/data/cities_v2.ts';
+import { BATTLEFIELDS } from '../../src/data/Battlefields.ts';
 import { roadRegistry } from '../../src/roads/RoadRegistry.ts';
 import { CHRONICLE_MAINLINE } from '../../src/data/chronicle/ChronicleMainline.generated.ts';
 import { PLAYER_SPEED_TIERS, SEA_SPEED_MULTIPLIER } from '../../src/config/GameConfig.ts';
@@ -17,7 +18,11 @@ import { LandSeaSystem } from '../../src/world/land-sea';
 LandSeaSystem.isSeaAt = () => false;
 
 roadRegistry.initialize(CITIES_V2 as never);
-const cityMap = new Map(CITIES_V2.map((c) => [c.id, c]));
+/** UU20：出发点可为 bf_*，按 Battlefields 取坐标 */
+const cityMap = new Map<string, { id: string; name: string; lat: number; lng: number }>([
+    ...CITIES_V2.map((c) => [c.id, c] as [string, { id: string; name: string; lat: number; lng: number }]),
+    ...BATTLEFIELDS.map((b) => [b.id, { id: b.id, name: b.name, lat: b.lat, lng: b.lng }] as [string, { id: string; name: string; lat: number; lng: number }]),
+]);
 
 /** 与 scriptMarchPath.lenDeg 同口径（度），再 ×111 → km */
 function lenDeg(path: readonly { lat: number; lng: number }[]): number {
@@ -119,7 +124,9 @@ for (let idx = 0; idx < evList.length; idx++) {
     const t = { lat: b.targetLat as number, lng: b.targetLng as number };
     const prev = idx > 0 ? evList[idx - 1] : null;
     // restart: true → 不续行；fromPrevField: true → 换将也从上战场出发（与 import / PlayerQuestSystem 同口径）
-    const chained = !!(prev && prev.battle && !ev.restart && (
+    // UU20：同将年份差 ≥ 1 → 视同 restart
+    const yearGapRestart = !!(prev && prev.leadGeneralId === ev.leadGeneralId && Math.abs(ev.year - prev.year) >= 1);
+    const chained = !!(prev && prev.battle && !ev.restart && !yearGapRestart && (
         prev.leadGeneralId === ev.leadGeneralId || !!ev.fromPrevField
     ));
     const fromCity = b.chronicleFrom ? cityMap.get(b.chronicleFrom) : null;

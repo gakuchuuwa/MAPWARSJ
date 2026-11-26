@@ -12,6 +12,7 @@
 (import.meta as { env?: unknown }).env ??= { DEV: false };
 import { readFileSync, writeFileSync } from 'node:fs';
 import { CITIES_V2 } from '../../src/data/cities_v2.ts';
+import { BATTLEFIELDS } from '../../src/data/Battlefields.ts';
 import { CITY_FOUNDED_YEAR } from '../../src/data/cityFoundedYears.ts';
 import { getCityAnchoredGenerals } from '../../src/data/CityGeneralBridge.ts';
 import { getGeneralDebutYear } from '../../src/data/GeneralLifeYears.ts';
@@ -73,7 +74,11 @@ const SAME_POINT_OK = new Set([
   'evt_2149', // UU第11轮 BB：埃里库尔 出发＝战场
 ]);
 
-const cityMap = new Map(CITIES_V2.map((c) => [c.id, c]));
+/** UU20：出发点可为 bf_*，按 Battlefields 取坐标 */
+const cityMap = new Map<string, { id: string; name: string; lat: number; lng: number }>([
+  ...CITIES_V2.map((c) => [c.id, c] as [string, { id: string; name: string; lat: number; lng: number }]),
+  ...BATTLEFIELDS.map((b) => [b.id, { id: b.id, name: b.name, lat: b.lat, lng: b.lng }] as [string, { id: string; name: string; lat: number; lng: number }]),
+]);
 
 function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
   const R = 6371;
@@ -167,8 +172,12 @@ for (let i = 0; i < ml.length; i++) {
   const targetCityId = ev.battle?.targetCityId ?? ev.battle?.chronicleCity?.cityId;
   const targetCity = targetCityId ? cityMap.get(targetCityId) : null;
 
-  // 1) 同将续行 gap
-  if (prev && prev.leadGeneralId === ev.leadGeneralId && !ev.restart) {
+  // UU20：同将年份差 ≥ 1 → 视同 restart（导入／运行时已断开）
+  const yearGapRestart = !!(prev && prev.leadGeneralId === ev.leadGeneralId && Math.abs(ev.year - prev.year) >= 1);
+  const treatRestart = !!(ev.restart || yearGapRestart);
+
+  // 1) 同将续行 gap（年差 ≥1 已自动断开，不再进 cont）
+  if (prev && prev.leadGeneralId === ev.leadGeneralId && !treatRestart) {
     const yearGap = ev.year - prev.year;
     const km = haversineKm(prev.place, place);
     if (yearGap > YEAR_GAP || km > KM_GAP) {
@@ -181,10 +190,10 @@ for (let i = 0; i < ml.length; i++) {
     }
   }
 
-  // 同将续行（无 restart）或 fromPrevField：运行时不用 from → 不计出发点误报
+  // 同将续行（无 restart／无年差断开）或 fromPrevField：运行时不用 from → 不计出发点误报
   const chainedSame = !!(
     prev
-    && !ev.restart
+    && !treatRestart
     && (prev.leadGeneralId === ev.leadGeneralId || !!ev.fromPrevField)
   );
   // 跟守方守城：就地 0 km 合法

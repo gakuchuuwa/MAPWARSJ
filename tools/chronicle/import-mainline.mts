@@ -693,6 +693,40 @@ const BROADCAST_GATE_EVENTS: ReadonlySet<string> = new Set([
     'evt_2206',
     'evt_2210',
     'evt_2216',
+
+    // GG 播报导入 20261126121146.（剧本模式/99_GG任务与交付/_tmp_UU19_第9幕战略32场_入库包.json）
+    'evt_2278',
+    'evt_2281',
+    'evt_2296',
+    'evt_2300',
+    'evt_2307',
+    'evt_2310',
+    'evt_2322',
+    'evt_2325',
+    'evt_2326',
+    'evt_2327',
+    'evt_2329',
+    'evt_2337',
+    'evt_2372',
+    'evt_2376',
+    'evt_2382',
+    'evt_2410',
+    'evt_2412',
+    'evt_2413',
+    'evt_2437',
+    'evt_2444',
+    'evt_2446',
+    'evt_2451',
+    'evt_2456',
+    'evt_2459',
+    'evt_2487',
+    'evt_2491',
+    'evt_2499',
+    'evt_2502',
+    'evt_2505',
+    'evt_2509',
+    'evt_2513',
+    'evt_2517',
 ]);
 
 /**
@@ -993,9 +1027,97 @@ const BROADCAST_GATE_TACTICAL_ONLY: ReadonlySet<string> = new Set([
     'evt_2025',
     'evt_2028',
     'evt_2033',
+
+    // GG 播报导入 20261126123251.（剧本模式/99_GG任务与交付/_tmp_UU20_战术53.json） · 仅战术
+    'evt_2048',
+    'evt_2056',
+    'evt_2069',
+    'evt_2070',
+    'evt_2079',
+    'evt_2093',
+    'evt_2122',
+    'evt_2127',
+    'evt_2138',
+    'evt_2140',
+    'evt_2141',
+    'evt_2144',
+    'evt_2145',
+    'evt_2149',
+    'evt_2152',
+    'evt_2175',
+    'evt_2184',
+    'evt_2188',
+    'evt_2190',
+    'evt_2191',
+    'evt_2199',
+    'evt_2213',
+    'evt_2223',
+    'evt_2236',
+    'evt_2238',
+    'evt_2240',
+    'evt_2253',
+    'evt_2255',
+    'evt_2261',
+    'evt_2263',
+    'evt_2269',
+    'evt_2271',
+    'evt_2278',
+    'evt_2296',
+    'evt_2300',
+    'evt_2322',
+    'evt_2325',
+    'evt_2327',
+    'evt_2329',
+    'evt_2337',
+    'evt_2338',
+    'evt_2376',
+    'evt_2382',
+    'evt_2410',
+    'evt_2412',
+    'evt_2413',
+    'evt_2437',
+    'evt_2440',
+    'evt_2443',
+    'evt_2451',
+    'evt_2487',
+    'evt_2491',
+    'evt_2517',
 ]);
 
-function checkBroadcastScreen(label: string, text: string): string[] {
+/** UU20：国号—建立年（只取 BB交付_爵号与国号补扫_2026-11-26.md 写明条目） */
+const GUOHAO_FOUNDED: ReadonlyArray<{ name: string; year: number }> = [
+    { name: '大唐', year: 618 },
+    { name: '大宋', year: 960 },
+    { name: '大金', year: 1115 },
+    { name: '大辽', year: 916 },
+    { name: '大夏', year: 1038 },
+    { name: '节度使', year: 711 },
+    { name: '太平天国', year: 1851 },
+    { name: '大西', year: 1644 },
+];
+
+function checkGuohaoYear(label: string, text: string, eventYear: number | undefined): string[] {
+    if (eventYear == null || Number.isNaN(eventYear)) return [];
+    const issues: string[] = [];
+    for (const { name, year } of GUOHAO_FOUNDED) {
+        if (eventYear >= year) continue;
+        let from = 0;
+        while (from < text.length) {
+            const i = text.indexOf(name, from);
+            if (i < 0) break;
+            // BB：evt_1055「曾为大夏」指旧国都，不算当朝国号
+            if (text.slice(Math.max(0, i - 2), i) === '曾为') {
+                from = i + name.length;
+                continue;
+            }
+            issues.push(`${label} 于事件年 ${eventYear} 出现未建国号「${name}」（建立年 ${year}）`);
+            from = i + name.length;
+        }
+    }
+    return issues;
+}
+
+function checkBroadcastScreen(label: string, text: string, eventYear?: number): string[] {
     const issues: string[] = [];
     const s = text.trim();
     const len = s.length;
@@ -1017,6 +1139,7 @@ function checkBroadcastScreen(label: string, text: string): string[] {
         const trend = s.match(BROADCAST_TREND_SPOILER_RE);
         if (trend) issues.push(`${label} 含趋势预告「${trend[1]}」（剧透）`);
     }
+    issues.push(...checkGuohaoYear(label, s, eventYear));
     return issues;
 }
 
@@ -1032,7 +1155,7 @@ if (gateFiles.length) {
             totalScreens++;
             fileIssues.push(...checkBroadcastScreen(`${gf} 开篇词`, doc['开篇词']));
         }
-        const items: Array<{ id: string; strategic: string[]; tactical: string }> = [];
+        const items: Array<{ id: string; strategic: string[]; tactical: string; year?: number }> = [];
         const rawList = Array.isArray(doc) ? doc : Array.isArray(doc.events) ? doc.events : Array.isArray(doc['场次']) ? doc['场次'] : null;
         if (rawList) {
             for (const r of rawList as Record<string, unknown>[]) {
@@ -1041,7 +1164,9 @@ if (gateFiles.length) {
                 const strategic = Array.isArray(st) ? st.map(String) : typeof st === 'string' ? st.split(/\n{2,}/).filter(Boolean) : [];
                 const tc = r['战术播报'] ?? r.tactical;
                 const tactical = Array.isArray(tc) ? tc.map(String).join('\n') : typeof tc === 'string' ? tc : '';
-                items.push({ id, strategic, tactical });
+                const yearRaw = r['年份year'] ?? r['年份'] ?? r.year;
+                const year = yearRaw !== undefined ? Number(yearRaw) : undefined;
+                items.push({ id, strategic, tactical, year });
             }
         } else {
             const eventMap = doc.events && typeof doc.events === 'object' && !Array.isArray(doc.events)
@@ -1054,17 +1179,19 @@ if (gateFiles.length) {
                 const strategic = Array.isArray(st) ? st.map(String) : typeof st === 'string' ? st.split(/\n{2,}/).filter(Boolean) : [];
                 const tc = r['战术播报'] ?? r.tactical;
                 const tactical = Array.isArray(tc) ? tc.map(String).join('\n') : typeof tc === 'string' ? tc : '';
-                items.push({ id: k, strategic, tactical });
+                const yearRaw = r['年份year'] ?? r['年份'] ?? r.year;
+                const year = yearRaw !== undefined ? Number(yearRaw) : undefined;
+                items.push({ id: k, strategic, tactical, year });
             }
         }
         for (const it of items) {
             it.strategic.forEach((seg, i) => {
                 totalScreens++;
-                fileIssues.push(...checkBroadcastScreen(`${it.id} 战略第${i + 1}屏`, seg));
+                fileIssues.push(...checkBroadcastScreen(`${it.id} 战略第${i + 1}屏`, seg, it.year));
             });
             if (it.tactical.trim()) {
                 totalScreens++;
-                fileIssues.push(...checkBroadcastScreen(`${it.id} 战术`, it.tactical));
+                fileIssues.push(...checkBroadcastScreen(`${it.id} 战术`, it.tactical, it.year));
             }
         }
     }
@@ -1213,6 +1340,14 @@ for (const s of orderedScript) {
     const lat = Number(e['纬度lat']);
     const lng = Number(e['经度lng']);
     const wtag = weatherTags.get(s.eventId);
+    // UU20：同将连战、两场年份差 ≥ 1 → 视同 restart
+    const prevOut = out.length > 0 ? out[out.length - 1] : null;
+    const yearGapRestart = !!(
+        prevOut
+        && prevOut.leadGeneralId === s.leadGeneralId
+        && Math.abs(year - prevOut.year) >= 1
+    );
+    const effectiveRestart = !!(s.restart || yearGapRestart);
     const ev: ChronicleMainlineEvent = {
         id: s.eventId,
         baton: s.baton,
@@ -1228,8 +1363,8 @@ for (const s of orderedScript) {
         ...(chapterById.get(s.eventId) ? { chapter: chapterById.get(s.eventId) } : {}),
         ...(wtag?.weather ? { weatherKind: wtag.weather } : {}),
         ...(wtag?.isNight ? { isNightBattle: true } : {}),
-        ...(s.restart ? { restart: true as const } : {}),
-        ...(s.fromPrevField ? { fromPrevField: true as const } : {}),
+        ...(effectiveRestart ? { restart: true as const } : {}),
+        ...(s.fromPrevField && !effectiveRestart ? { fromPrevField: true as const } : {}),
     };
     if (s.kind !== 'battle') errors.push(`${s.eventId} 主线每场都要开战（不收只播报的场）`);
     if (s.kind === 'battle') {
@@ -1251,8 +1386,14 @@ for (const s of orderedScript) {
         // 路的规则 §三：事件写死的「出发据点」优先；段表不得改 from（不一致只报警，供 GG 改表）
         let from = defendsCity ? city!.cityId : (s.from ?? generals.get(s.leadGeneralId));
         const lg = ROUTE_LEGS[s.eventId];
-        // restart: true → 不视为续行；fromPrevField: true → 换将也从上战场出发（段表 from 警告同连战）
-        const chained = !s.restart && out.length > 0 && (
+        // restart: true／同将年差≥1 → 不视为续行；fromPrevField: true → 换将也从上战场出发（段表 from 警告同连战）
+        const prevForChain = out.length > 0 ? out[out.length - 1] : null;
+        const yearGapRestartBattle = !!(
+            prevForChain
+            && prevForChain.leadGeneralId === s.leadGeneralId
+            && Math.abs(year - prevForChain.year) >= 1
+        );
+        const chained = !s.restart && !yearGapRestartBattle && out.length > 0 && (
             out[out.length - 1].leadGeneralId === s.leadGeneralId || !!s.fromPrevField
         );
         const viaPrefix: { name: string; lat: number; lng: number }[] = [];
@@ -1408,10 +1549,10 @@ for (const s of orderedScript) {
         }
     }
     if (gateAll || BROADCAST_GATE_EVENTS.has(s.eventId)) {
-        ev.strategic.forEach((seg, i) => errors.push(...checkBroadcastScreen(`${s.eventId} 战略第${i + 1}屏`, seg)));
+        ev.strategic.forEach((seg, i) => errors.push(...checkBroadcastScreen(`${s.eventId} 战略第${i + 1}屏`, seg, year)));
     }
     if (gateAll || BROADCAST_GATE_EVENTS.has(s.eventId) || BROADCAST_GATE_TACTICAL_ONLY.has(s.eventId)) {
-        ev.tactical.forEach((seg, i) => errors.push(...checkBroadcastScreen(`${s.eventId} 战术${ev.tactical.length > 1 ? `第${i + 1}屏` : ''}`, seg)));
+        ev.tactical.forEach((seg, i) => errors.push(...checkBroadcastScreen(`${s.eventId} 战术${ev.tactical.length > 1 ? `第${i + 1}屏` : ''}`, seg, year)));
     }
     out.push(ev);
 }

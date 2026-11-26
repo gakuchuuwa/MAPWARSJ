@@ -35,7 +35,7 @@ import { gameLog } from '../utils/GameLogger';
 import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 import type { PlayerHero } from './PlayerHero';
 import { PLAYER_CITY_ARRIVE_DIST, PLAYER_QUEST_TARGET_MAX_HOPS } from './PlayerConfig';
-import { BATTLEFIELDS, battlefieldBattleName, type BattlefieldData } from '../data/Battlefields';
+import { BATTLEFIELDS, battlefieldBattleName, getBattlefield, type BattlefieldData } from '../data/Battlefields';
 import { EVENT_SITES, findEventSite } from '../data/eventSites';
 import { HISTORICAL_EVENT_SCRIPT, findHistoricalEventsOfGeneral, findGeneralOfBattlefield, resolveEventBattlefieldId } from '../data/HistoricalEventScript';
 import { isBattlefieldFought } from '../events/battlefieldState';
@@ -3583,12 +3583,33 @@ export class PlayerQuestSystem {
         }
     }
 
+    /**
+     * 编年史出发点：城或战场点（bf_*）。
+     * 🔴 [2026-11-26 UU20] bf_* 按 Battlefields 取坐标，不许回落主将本城。
+     */
+    private resolveChronicleFromCity(fromId: string | null | undefined): City | null {
+        if (!fromId) return null;
+        const city = this.deps.cityManager.getCity(fromId);
+        if (city) return city;
+        const bf = getBattlefield(fromId) ?? BATTLEFIELDS.find((b) => b.id === fromId);
+        if (!bf) return null;
+        return {
+            id: bf.id,
+            name: bf.name,
+            factionId: '',
+            latitude: bf.lat,
+            longitude: bf.lng,
+            type: 'stockade',
+            troops: 0,
+        };
+    }
+
     /** 当前这一场的随行主将与他所在据点（叙事场或找不到人返回 null） */
     private chronicleLeadTarget(): { city: City; general: { generalId: string; generalName: string; portrait: string } } | null {
         const ev = currentChronicleEvent();
         if (!ev || ev.kind !== 'battle' || this.chronicleNarrating || isChronicleOpeningBlocking()) return null;
         const fromId = ev.battle?.chronicleFrom;
-        const city = (fromId ? this.deps.cityManager.getCity(fromId) : null) ?? this.generalHomeCity(ev.leadGeneralId);
+        const city = this.resolveChronicleFromCity(fromId) ?? this.generalHomeCity(ev.leadGeneralId);
         const rec = getGeneralRecordByGeneralId(ev.leadGeneralId);
         if (!city || !rec) return null;
         return { city, general: { generalId: ev.leadGeneralId, generalName: rec.generalName, portrait: rec.portrait ?? '' } };
@@ -4074,8 +4095,15 @@ export class PlayerQuestSystem {
         }
         const city = last ? this.deps.cityManager.getCity(last.q.cityId) : null;
         this.chronicleLast = null;
+        // 🔴 [2026-11-26 UU20] 同将连战、两场年份差 ≥ 1 → 视同 restart，从 from 会合
+        const lastEvYear = last
+            ? (getChronicleEventByBattleId(last.q.firstBattle?.battleId)?.year
+                ?? (last.q.firstBattle as { year?: number } | undefined)?.year)
+            : undefined;
+        const yearGapRestart = lastEvYear != null && Math.abs(ev.year - lastEvYear) >= 1;
+        const treatRestart = !!(ev.restart || (last && last.q.generalId === ev.leadGeneralId && yearGapRestart));
         // 🔴 [2026-11-26] restart: true＝史载中间回朝／另起兵，断开同将续行，改去 from 会合
-        if (last && last.q.generalId === ev.leadGeneralId && city && ev.battle && last.wasFollowing && !ev.restart) {
+        if (last && last.q.generalId === ev.leadGeneralId && city && ev.battle && last.wasFollowing && !treatRestart) {
             if (host && !host.isDestroyed && host.getTroops() > 0) {
                 if (!this.deps.hero.isAttached()) {
                     this.recordJoinAndAttach(last.q.factionId, host, last.q.generalId, city);
@@ -4088,13 +4116,13 @@ export class PlayerQuestSystem {
             return;
         }
         // 🔴 [2026-11-26] fromPrevField: true＝换将也从上一个战场出发；旧军团原地渐隐，新军团在上一战场坐标起兵
-        if (last && ev.fromPrevField && ev.battle && last.wasFollowing && !ev.restart) {
+        if (last && ev.fromPrevField && ev.battle && last.wasFollowing && !treatRestart) {
             const departTo = getClassicBattleById(last.q.firstBattle?.battleId)?.chronicleDepartTo;
             if (this.deps.hero.isAttached()) this.deps.hero.detach();
             if (host && !host.isDestroyed) this.departChronicleHost(host, departTo);
             const fromId = ev.battle.chronicleFrom;
             const meetCity =
-                (fromId ? this.deps.cityManager.getCity(fromId) : null)
+                this.resolveChronicleFromCity(fromId)
                 ?? this.generalHomeCity(ev.leadGeneralId)
                 ?? city;
             const rec = getGeneralRecordByGeneralId(ev.leadGeneralId);
