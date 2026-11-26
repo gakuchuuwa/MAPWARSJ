@@ -4074,7 +4074,8 @@ export class PlayerQuestSystem {
         }
         const city = last ? this.deps.cityManager.getCity(last.q.cityId) : null;
         this.chronicleLast = null;
-        if (last && last.q.generalId === ev.leadGeneralId && city && ev.battle && last.wasFollowing) {
+        // 🔴 [2026-11-26] restart: true＝史载中间回朝／另起兵，断开同将续行，改去 from 会合
+        if (last && last.q.generalId === ev.leadGeneralId && city && ev.battle && last.wasFollowing && !ev.restart) {
             if (host && !host.isDestroyed && host.getTroops() > 0) {
                 if (!this.deps.hero.isAttached()) {
                     this.recordJoinAndAttach(last.q.factionId, host, last.q.generalId, city);

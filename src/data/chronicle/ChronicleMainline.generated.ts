@@ -6314,29 +6314,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "defender",
             "targetName": "赵都邯郸城外",
-            "routeVia": [
-                {
-                    "name": "安阳",
-                    "lat": 36.1,
-                    "lng": 114.39,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_zhaoge",
-                                "name": "朝歌",
-                                "lat": 35.6,
-                                "lng": 114.18
-                            }
-                        ]
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_bianliang",
+            "chronicleFrom": "city_shangdang",
             "targetLat": 36.61,
             "targetLng": 114.49,
             "myTroops": 30000,
@@ -7152,24 +7134,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeVia": [
                 {
-                    "name": "临汾",
-                    "lat": 36.088,
-                    "lng": 111.516724,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "晋阳",
-                    "lat": 37.87,
-                    "lng": 112.55,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
                     "name": "井陉关",
                     "lat": 38.02,
                     "lng": 114,
@@ -7181,16 +7145,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_fangzi",
-                        "name": "房子",
-                        "lat": 37.65,
-                        "lng": 114.43
-                    }
-                ]
+                "hops": []
             },
-            "chronicleFrom": "city_changan",
+            "chronicleFrom": "city_fushi",
             "targetLat": 37.07,
             "targetLng": 114.5,
             "myTroops": 30000,
@@ -18449,6 +18406,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
+        "restart": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -24792,7 +24750,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "title": "街亭之战",
         "kind": "battle",
         "place": {
-            "name": "天水略阳街亭山与右扶风陈仓",
+            "name": "天水略阳街亭山",
             "lat": 35.015,
             "lng": 106.035
         },
@@ -24822,7 +24780,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "battleCategory": "野战",
             "role": "attacker",
-            "targetName": "天水略阳街亭山与右扶风陈仓",
+            "targetName": "天水略阳街亭山",
             "chronicleCity": {
                 "cityId": "city_longcheng",
                 "before": "shu",
@@ -44100,11 +44058,22 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "da_yan",
                 "after": "da_yan"
             },
+            "routeVia": [
+                {
+                    "name": "杏园渡",
+                    "lat": 35.05,
+                    "lng": 113.95,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_fanyang",
+            "chronicleFrom": "city_zhaoge",
             "targetLat": 36.12,
             "targetLng": 114.38,
             "myTroops": 30000,
@@ -44895,45 +44864,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "lihuaiguang_jun",
                 "after": "tang"
             },
-            "routeVia": [
-                {
-                    "name": "灵石关",
-                    "lat": 36.844462,
-                    "lng": 111.796875
-                },
-                {
-                    "name": "临汾",
-                    "lat": 36.088,
-                    "lng": 111.516724,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_daling",
-                                "name": "大陵",
-                                "lat": 37.42,
-                                "lng": 112.02
-                            },
-                            {
-                                "id": "city_lingshiguan",
-                                "name": "灵石关",
-                                "lat": 36.844462,
-                                "lng": 111.796875
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "曲沃",
-                    "lat": 35.631,
-                    "lng": 111.474,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
-            "chronicleFrom": "city_taiyuan",
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
+            "chronicleFrom": "city_fengtian",
             "targetLat": 34.882,
             "targetLng": 110.298,
             "myTroops": 30000,
@@ -45249,31 +45184,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "huaixi",
                 "after": "tang"
             },
-            "routeVia": [
-                {
-                    "name": "新野",
-                    "lat": 32.52,
-                    "lng": 112.36,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "宛城",
-                    "lat": 32.955682,
-                    "lng": 112.516479,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_xiangyang",
+            "chronicleFrom": "city_nanyang",
             "targetLat": 33.006,
             "targetLng": 114.361,
             "myTroops": 9000,
@@ -47477,70 +47392,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河北道冀州蓨县景城原野",
-            "routeVia": [
-                {
-                    "name": "朝歌",
-                    "lat": 35.6,
-                    "lng": 114.18,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "大名",
-                    "lat": 36.5138,
-                    "lng": 115.3043,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_anyang",
-                                "name": "安阳",
-                                "lat": 36.1,
-                                "lng": 114.39
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "邢台",
-                    "lat": 37.07,
-                    "lng": 114.5,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_handan",
-                                "name": "邯郸",
-                                "lat": 36.61,
-                                "lng": 114.49
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "信都",
-                    "lat": 37.55,
-                    "lng": 115.57,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_liyang",
-                                "name": "巨鹿",
-                                "lat": 37.22,
-                                "lng": 115.04
-                            }
-                        ]
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_zhending",
+            "chronicleFrom": "city_fangzi",
             "targetLat": 37.682,
             "targetLng": 116.271,
             "myTroops": 5000,
@@ -56623,7 +56479,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "menggu_d_salita",
         "strategic": [
-            "公元一二三一年冬，蒙古大汗窝阔台以高丽杀害蒙古使臣著古与为借口，命大将撒礼塔统师首次渡鸭绿江大举征讨高丽，西北面兵马使朴犀偕猛将金庆孙据守孤城龟州血战整月击退蒙古全部攻势，铸就高丽抗蒙守城典范。"
+            "公元一二三一年秋，蒙古大汗窝阔台以高丽杀害蒙古使臣著古与为借口，命大将撒礼塔统师首次渡鸭绿江大举征讨高丽，西北面兵马使朴犀偕猛将金庆孙据守孤城龟州血战整月击退蒙古全部攻势，铸就高丽抗蒙守城典范。"
         ],
         "tactical": [
             "撒礼塔汇集诸路攻城器械将龟州铁桶合围，驱牛皮大车掘墙并用灌满人脂的火攻车与大型抛石车轮番猛攻，朴犀与金庆孙临危不乱以泥水浇灭脂火并用铁汁与砲石反击，粉碎敌楼橹云梯，直至高丽王廷与蒙议和下诏，龟州守军方奉敕解甲。"
@@ -57690,7 +57546,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "leadGeneralId": "asaibaijiang_xuliewu",
         "strategic": [
             "阿剌模忒及群山诸堡夷平后，伊朗高原全境慑服。旭烈兀于哈马丹征调波斯与高加索属邦劲旅西向两河，阿拔斯宫廷武弛而进退失据，蒙古大军兵临两河平原。",
-            "公元一二五八年冬，因哈里发穆斯塔西姆拒降，旭烈兀督大军经克尔曼沙赫西进，分两路合围巴格达并决水淹没城外守营，随即部署诸军展开总攻。"
+            "公元一二五八年春，因哈里发穆斯塔西姆拒降，旭烈兀督大军经克尔曼沙赫西进，分两路合围巴格达并决水淹没城外守营，随即部署诸军展开总攻。"
         ],
         "tactical": [
             "旭烈兀命郭侃等军架设高台，因巴格达郊外无石，遂砍伐棕榈树干与拆取近郊石块充作炮弹，以抛石机与火器昼夜猛轰东城阿贾米塔楼，同时遣水师在底格里斯河架设浮桥并设铁链封锁河道。塔楼墙垣崩塌后，蒙古军登城夺墙，末代哈里发突围不成，被迫率宗室出城向旭烈兀投降。"
@@ -57770,7 +57626,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "menggu_d_wulianghetai",
         "strategic": [
-            "公元一二五七年冬，镇守云南的蒙古征南都元帅兀良合台为配合蒙哥汗南北夹击南宋战略，遣使借道安南遭安南陈氏扣押。兀良合台遂统率蒙古铁骑与大理爨僰军沿红河南下，渡过洮江直扑陈太宗陈煚亲率的象步主力。"
+            "公元一二五八年春，镇守云南的蒙古征南都元帅兀良合台为配合蒙哥汗南北夹击南宋战略，遣使借道安南遭安南陈氏扣押。兀良合台遂统率蒙古铁骑与大理爨僰军沿红河南下，渡过洮江直扑陈太宗陈煚亲率的象步主力。"
         ],
         "tactical": [
             "平厉原河网交错，陈煚驱披甲战象在前冲压敌阵。兀良合台之子阿术命蒙古骑射手集中劲箭攒射巨象脚趾与眼目，战象负痛狂奔反踏越军步阵。蒙古铁骑乘势掩杀并抢夺渡船攻入国都升龙，安南陈氏君臣退往海岛随后奉表称臣。"
@@ -58466,6 +58322,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 30000,
             "enemyFactionId": "yuan_d",
             "enemyFactionName": "大元",
+            "enemyGeneralId": "yuan_d_xindu",
             "enemyTroops": 30000,
             "introLines": [],
             "routeFinalLeg": {
@@ -67527,7 +67384,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "leadGeneralId": "dulan_d_aihamaide",
         "strategic": [
             "阿桂等将解围黑水营平定天山南路、葱岭东西尽入大清版图之际，兴都库什山以南的北印度平原风云再起。控制德里重镇的南印马拉塔同盟声势正盛，善用骑炮协同的阿富汗杜兰尼雄主艾哈迈德遂亲统劲旅挥师东下。",
-            "公元一七六一年冬，艾哈迈德统精骑与轻火器部队南进，同马拉塔主力在亚穆纳河西岸帕尼帕特隔垒相持，并迂回截断敌军南返粮道，逼使绝粮困守的马拉塔军倾巢出战以求杀出重围一线生机。"
+            "公元一七六一年春，艾哈迈德统精骑与轻火器部队南进，同马拉塔主力在亚穆纳河西岸帕尼帕特隔垒相持，并迂回截断敌军南返粮道，逼使绝粮困守的马拉塔军倾巢出战以求杀出重围一线生机。"
         ],
         "tactical": [
             "绝粮的马拉塔统帅萨达希夫命伊卜拉欣·加尔迪以法式火炮营配合重骑猛冲，一度压退杜兰尼右翼。鏖战至午后，马拉塔饥卒体力耗尽，阿富汗王艾哈迈德沙果断投入预备禁卫铁骑，并调集大批背负轻型旋转火炮的骆驼炮群抵近齐射轰击敌阵中坚。马拉塔少主维什瓦斯中弹身亡引发全军崩溃，萨达希夫亦陷阵战死。"

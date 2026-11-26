@@ -153,6 +153,11 @@ export interface ChronicleMainlineEvent {
     weatherKind?: import('../../world/environment/weatherCatalog').WeatherKind | null;
     /** 史实明确夜战 / 夜袭 / 夜渡突袭（125 场） */
     isNightBattle?: boolean;
+    /**
+     * 🔴 [2026-11-26] 断开同将续行：true＝不接上一战场，从 chronicleFrom／编排 from 起兵
+     * （导演表 `restart: true` 导入）
+     */
+    restart?: true;
 }
 
 /** 章幕序号转中文数字（1–99）：1→一、10→十、21→二十一 */

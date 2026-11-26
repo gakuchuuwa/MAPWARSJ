@@ -482,6 +482,7 @@ liang_d_zhuyouning: { birth: 865, death: 903, kaoju: '推定' },  // 朱友宁�
     menggu_d_baiju: { birth: 1200, death: 1260, kaoju: '异说' }, // 拜住：驻波斯万户，1243 克塞山（生卒估）
     menggu_d_wulianghetai: { birth: 1201, death: 1272 }, // 兀良合台：速不台子
     yuan_d_hudu: { birth: 1230, death: 1290, kaoju: '异说' }, // 忽都：1277 牙嵩延（生卒估）
+    yuan_d_xindu: { birth: 1220, death: 1285, kaoju: '异说' }, // 忻都：1281 弘安东路军（《元史》；生卒估）
     yuan_d_hubilie: { birth: 1215, death: 1294 },          // 忽必烈
     asaibaijiang_xuliewu: { birth: 1218, death: 1265, kaoju: '异说' },    // 旭烈兀
     gen_alexander_nef: { birth: 1221, death: 1263 },       // 涅夫斯基

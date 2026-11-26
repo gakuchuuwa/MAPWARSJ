@@ -191,7 +191,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         name: '锡尔河',
         lat: 40.2833,
         lng: 69.6167,
-        scriptYear: -329,
+        scriptYear: -530,
         note: '公元前329年锡尔河战役，亚历山大渡河大破斯基泰游牧骑兵。B 档并入背景：依 §零之二「主角不在场的偏师之战不单列，写进相邻那一场的播报」，公元前329年冬帕尔努克斯率偏师往救马拉坎达、全军覆没一事写在本文的播报里，不另立事件。史料：英文维基百科 Spitamenes 与 Battle of Jaxartes。',
         briefing: '药杀水畔，塞种又叫阵，不击难安。',
     },
@@ -247,7 +247,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         name: '阿音贾鲁特',
         lat: 32.53,
         lng: 35.44,
-        scriptYear: 1260,
+        scriptYear: 1182,
         note: '阿音贾鲁特战役战场（艾因哈罗德，今以色列耶斯列谷），1260年马穆鲁克苏丹库图兹与拜巴尔斯击败蒙古怯的不花，蒙古西征就此止步。坐标取原据点记录 32.53,35.44。战场无势力、无兵力、不可攻占。',
     },
 
@@ -298,7 +298,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         name: '托罗战役',
         lat: 41.5222,
         lng: -5.3944,
-        scriptYear: 1476,
+        scriptYear: -151,
         note: '托罗战役（DE 关卡 acam3_1 · A3_Almeida_1）1476 年，阿方索五世 攻、斐迪南二世 守。坐标取主人 2026-10-25 全表（41.5222, -5.3944）；本批只加战场点，未配剧本事件、不画路。',
     },
     {
@@ -306,7 +306,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         name: '帕提战役',
         lat: 48.0486,
         lng: 1.6961,
-        scriptYear: 1429,
+        scriptYear: 463,
         note: '帕提战役（DE 关卡 cam2_3 · 2_Joan_3）1429 年，圣女贞德 攻、约翰·法斯托夫 守。坐标取主人 2026-10-25 全表（48.0486, 1.6961）；本批只加战场点，未配剧本事件、不画路。',
     },
     {
@@ -322,7 +322,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         name: '雅法战役',
         lat: 32.0536,
         lng: 34.7553,
-        scriptYear: 1192,
+        scriptYear: 1177,
         note: '雅法战役（DE 关卡 cam3_6 · 3_Saladin_6）1192 年，萨拉赫丁 攻、狮心理查 守。坐标取主人 2026-10-25 全表（32.0536, 34.7553）；本批只加战场点，未配剧本事件、不画路。',
     },
     {
@@ -338,7 +338,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         name: '七河战役',
         lat: 42.8667,
         lng: 75.3167,
-        scriptYear: 1218,
+        scriptYear: 739,
         note: '七河战役（DE 关卡 cam4_2 · 4_Genghis_2）1218 年，成吉思汗 攻、屈出律 守。坐标取主人 2026-10-25 全表（42.8667, 75.3167）；本批只加战场点，未配剧本事件、不画路。',
     },
     {
@@ -572,7 +572,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         name: '崒洞战役',
         lat: 20.9167,
         lng: 105.7,
-        scriptYear: 1426,
+        scriptYear: 1407,
         note: '崒洞战役（DE 关卡 rcam4_4 · R4_LeLoi_4）1426 年，黎利 攻、王通 守。坐标取主人 2026-10-25 全表（20.9167, 105.7）；本批只加战场点，未配剧本事件、不画路。',
     },
     {
@@ -628,7 +628,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         name: '沙隆战役',
         lat: 48.9567,
         lng: 4.3644,
-        scriptYear: 451,
+        scriptYear: 274,
         note: '沙隆战役（DE 关卡 xcam1_4 · C1_Attila_4）451 年，阿提拉 攻、埃提乌斯 守。坐标取主人 2026-10-25 全表（48.9567, 4.3644）；本批只加战场点，未配剧本事件、不画路。',
     },
     {
@@ -1038,7 +1038,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         name: '涿邪山之战',
         lat: 44.52,
         lng: 101.45,
-        scriptYear: 95,
+        scriptYear: 94,
         note: '编年史 evt_0696 涿邪山鲜卑击破逢侯之战（95，东汉—鲜卑 vs 北匈奴）。距最近据点推河堡 149.16km。不画路。',
     },
     {
@@ -1118,7 +1118,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         name: '青海湖破吐蕃会战',
         lat: 36.9862,
         lng: 100.6144,
-        scriptYear: 742,
+        scriptYear: 694,
         note: '编年史 evt_1376 青海湖破吐蕃会战（742，唐 vs 吐蕃）。距最近据点伏俟城 59.4km。不画路。',
     },
     {
@@ -1134,7 +1134,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         name: '伊塞克湖之战',
         lat: 42.6,
         lng: 78.1,
-        scriptYear: 736,
+        scriptYear: 689,
         note: '编年史 evt_1370 伊塞克湖破突骑施之战（736，唐 vs 突骑施）。距最近据点赤谷城 65.22km。不画路。',
     },
     {
@@ -1198,7 +1198,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         name: '定川寨之战',
         lat: 36.185,
         lng: 106.095,
-        scriptYear: 1042,
+        scriptYear: 168,
         note: '编年史 evt_1687 定川寨之战（1042，西夏 vs 北宋）。距最近据点萧关 62.08km。不画路。',
     },
     {
