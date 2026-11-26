@@ -3291,7 +3291,7 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
     "tbilisi_emirate": { legionName: "封建时代哈里发军团", legionType: "region" },
     "hafsids": { legionName: "城堡时代摩尔军团", legionType: "region" },
     "lorraine": { legionName: "城堡时代法兰西骑士军团", legionType: "region" },
-    "nan_xiongnu": { legionName: "古典时代匈奴军团", legionType: "region" },
+    "nan_xiongnu": { legionName: "古典时代漠南游牧军团", legionType: "region" },
     "yudan_xiongnu": { legionName: "古典时代匈奴军团", legionType: "region" },
     "shifa_rouran": { legionName: "封建时代突厥军团", legionType: "region" },
     "maoyi": { legionName: "帝国时代海峡军团", legionType: "region" },

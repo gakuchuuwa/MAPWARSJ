@@ -1922,9 +1922,9 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'nan_liang_gen_416': 'JIANGNAN',   // 萧梁｜萧渊明｜据点 金陵
     'nan_liang_gen_418': 'JIANGNAN',   // 萧梁｜萧撝｜据点 成都
     'nan_liang_gen_420': 'JIANGNAN',   // 萧梁｜萧绎｜据点 江陵
-    'nan_xiongnu_gen_164': 'MONGOL',   // 南匈奴｜南单于比｜据点 九原
-    'nan_xiongnu_gen_165': 'MONGOL',   // 南匈奴｜左贤王莫｜据点 九原
-    'nan_xiongnu_gen_184': 'MONGOL',   // 南匈奴｜南单于檀｜据点 恶阳岭
+    'nan_xiongnu_gen_164': 'XIANBEI',   // 南匈奴｜南单于比｜据点 九原
+    'nan_xiongnu_gen_165': 'XIANBEI',   // 南匈奴｜左贤王莫｜据点 九原
+    'nan_xiongnu_gen_184': 'XIANBEI',   // 南匈奴｜南单于檀｜据点 恶阳岭
     'nanai_zhahaluo': 'NORTHEAST',   // 大清｜扎哈罗｜据点 瓦伦
     'nanbu_nanbuqingzheng': 'JAPAN',   // 南部家｜南部晴政｜据点 根城
     'nanchou_kitabatake': 'JAPAN',   // 大觉寺统｜北畠显家｜据点 京都

@@ -1388,14 +1388,6 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         note: '编年史 evt_2357 萨莱哈特水战（1671，阿洪姆王国 vs 莫卧儿帝国）。距最近据点错那 201.49km。不画路。',
     },
     {
-        id: 'bf_baerkeshihu',
-        name: '巴尔喀什湖之战',
-        lat: 46.215,
-        lng: 75.42,
-        scriptYear: 1771,
-        note: '编年史 evt_2448 巴尔喀什湖战役（1771，土尔扈特东归途中与哈萨克截击）。2026-11-26 UU22／BB：新建战场点 46.215,75.42。不画路。',
-    },
-    {
         id: 'bf_chaidamu',
         name: '青海柴达木之战',
         lat: 36.812,

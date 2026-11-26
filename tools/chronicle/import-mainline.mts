@@ -1512,10 +1512,7 @@ for (const s of orderedScript) {
             introLines: [],
         };
     }
-    // 🔴 [2026-11-17 主人口径「项目只有纯陆战和纯海战，两栖作战算陆战」]
-    //    游戏只在开打时双方都在海上才进海战场面（GameAppCombatHooks.isNavalFleetBattle），对手是在我方到达时于身边生成的。
-    //    核定真海战表（NavalBattleParams）里的野战：战场取表里的水面坐标、最后一段走海路；否则军团到岸上，海战全打成陆战
-    //    （审计 tools/chronicle/audit-naval-arrival.mts：改前主线 32 场海战的战场点全在陆上）。
+    // 🔴 [2026-11-25 主人令] 海战唯一口径以事件「战役属性 === '海战'」为准（与水陆像素无关）；此处仅为海战场次挂接 NavalBattleParams 的水面坐标与纯水进场折线。
     const naval = ev.battleCategory === '海战' ? NAVAL_BATTLE_PARAMS.find((p) => p.eventId === s.eventId) : undefined;
     if (naval && ev.battle && ev.battle.battleType === 'field') {
         ev.battle.targetLat = naval.waterLat;

@@ -49762,14 +49762,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 107.5,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "bf_junjishan",
-                                "name": "浚稽山",
-                                "lat": 45.2,
-                                "lng": 100.8
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],

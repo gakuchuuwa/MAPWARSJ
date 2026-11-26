@@ -909,7 +909,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "tbilisi_emirate": 'ORIE',
     "hafsids": 'BERBER',
     "lorraine": 'FRANKS',
-    "nan_xiongnu": 'MONGOL',
+    "nan_xiongnu": 'XIANBEI',
     "yudan_xiongnu": 'MONGOL',
     "shifa_rouran": 'MONGOL',
     "maoyi": 'MALAY',
