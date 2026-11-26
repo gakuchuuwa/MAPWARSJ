@@ -585,7 +585,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_yeren_base: 1683, // 1683清筑瑷珲城
     city_qiji: 450, // 约5世纪库页岛普禄肃慎聚落
     city_moergen: 1689, // 1689清置墨尔根城
-    city_bukui: 1691, // 1691清筑齐齐哈尔（卜奎）
+    city_bukui: 1685, // UU25／BB：卜奎驿站1685已设（首用1686）
     city_bamiancheng: 1050, // 辽金八面城（叶赫住地，约11世纪）
     city_salhu: 667,  // 按 evt_1298 新城围城战（667）为这一带史书首次提到
     city_wushecheng: 1130, // 约12世纪金乌舍寨（白城一带）
@@ -621,7 +621,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_bayanwula: -300, // 约前3世纪东胡故地（燕辽东郡时期）
     city_dongshengzhou: -127, // 前127卫青取河南地后汉置增山县（西河郡北属）
     city_guanglu: -102, // 约前102汉筑光禄塞（徐自为出五原塞数百里）
-    city_shengle: 258, // 258力微率众迁居盛乐（拓跋氏首建牙城）
+    city_shengle: -201, // UU25b／AA：西汉定襄郡治成乐县（同址）；258拓跋改称盛乐
     city_emil: 1131, // UU第11轮 BB：西辽也迷里／叶密立，耶律大石始筑；原1220 导致1219讹答剌未显示
     city_fuhai: 1200, // 约13世纪初乃蛮故地乌伦古湖（福海）
     city_tatar: 900, // 约9世纪塔塔儿部额布都格（哈拉哈河故地）
@@ -667,7 +667,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_duluohe: 1731, // 1731清雍正年间置推河戍所
     city_tacheng: 1764, // 1764清筑塔尔巴哈台城
     city_buergenjuntai: 1200, // 约13世纪初布尔根河牧地（科布多南）
-    city_zhabuhanjuntai: 1733, // 1733清定边左副将军驻扎布汗河畔
+    city_zhabuhanjuntai: 1732, // UU25／BB：对齐首用1732
     city_halagaitu2: 1490, // 约15世纪末乌珠穆沁部南迁哈拉盖图
     city_bayantumen: 1650, // 约17世纪中叶车臣部巴彦图门
     city_wuliyasitai: 1490, // 约15世纪乌里雅斯太（东乌珠穆沁）游牧地

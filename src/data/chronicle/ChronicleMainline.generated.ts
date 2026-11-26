@@ -6712,7 +6712,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "wuzhou_limu",
         "strategic": [
-            "河外一战大破蒙骜，秦军退守函谷关，东方诸国赢得片刻喘息。赵国北疆却连年遭匈奴铁骑寇掠，边地百姓苦不堪言。公元前二四四年秋，镇守代郡雁门多年的赵将李牧终于结束漫长隐忍。匈奴单于倾巢南下，李牧率蓄锐已久的赵国边军张开大网。"
+            "河外一战大破蒙骜，秦军退守函谷关，东方诸国赢得片刻喘息。赵国北疆却连年遭匈奴铁骑寇掠，边地百姓苦不堪言。公元前二四四年秋，镇守代郡雁门多年的赵将李牧终于结束漫长隐忍。匈奴首领倾巢南下，李牧率蓄锐已久的赵国边军张开大网。"
         ],
         "tactical": [
             "此前多年李牧严令收保不出，匈奴骑兵早已视赵军为怯弱之师。此番李牧先遣少量弱卒携牛羊诱敌深入，引得匈奴骑兵贪功散乱追击。待敌骑涌入雁门预设战地，赵军战车与强弓劲弩骤然左右合围夹击。忍辱负重换来的致命奇阵，正将草原铁骑牢牢锁死。"
@@ -6750,7 +6750,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongnu_early_chanyu",
             "enemyTroops": 30000,
             "introLines": []
-        }
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "雁门关",
+                "lat": 39.19,
+                "lng": 112.87
+            }
+        ]
     },
     {
         "id": "evt_0328",
@@ -11445,8 +11453,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "shuofang_weiqing",
         "strategic": [
-            "龙城祭所遭袭令匈奴军臣单于震怒，草原各部暗集东翼精骑伺机报复。西汉朝廷严明赏罚，因龙城建功获封关内侯的卫青声望正隆。塞外秋高马肥，北疆烽燧接连告急。一场规模更大的边塞攻防，正在阴山南北迅速酝酿。",
-            "公元前一二八年秋，匈奴左部骑兵越塞攻杀辽西太守，又在渔阳击败汉军。胡骑旋即分兵西掠雁门，大肆劫夺边郡人畜。急报传入长安未央宫，汉帝立命卫青率精骑自雁门善无塞经平城北出。汉廷同时遣李息出代郡东翼策应，两路汉骑疾驰截击北返敌骑。"
+            "龙城祭所遭袭令匈奴军臣单于震怒，公元前一二八年秋，匈奴左部骑兵越塞攻杀辽西太守并在渔阳击败汉军，旋即西掠雁门大肆劫夺人畜。急报传入长安未央宫，汉帝立命卫青率精骑自雁门善无塞北出，同时遣李息出代郡东翼策应，两路汉骑疾驰截击北返敌骑。"
         ],
         "tactical": [
             "雁门塞外草原开阔，满载掠获的匈奴骑群正驱赶人畜缓缓北撤。卫青率西汉精骑自善无急驰迎头拦住去路，李息一部亦自东侧压近。汉军强弩手抢先齐射，密集箭雨压制草原弓骑。精锐铁骑紧随箭雨发起正面猛冲，猝不及防的匈奴骑阵正被劈作数段。"
@@ -11485,21 +11492,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongnu_shouling",
             "enemyTroops": 30000,
             "introLines": []
-        },
-        "strategicAnchors": [
-            {
-                "kind": "depart",
-                "name": "善无",
-                "lat": 39.998214,
-                "lng": 112.420349
-            },
-            {
-                "kind": "city",
-                "name": "平城",
-                "lat": 40.08,
-                "lng": 113.3
-            }
-        ]
+        }
     },
     {
         "id": "evt_0458",
@@ -11582,8 +11575,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "漠北单于王庭草场",
-            "lat": 47.137,
-            "lng": 103.035
+            "lat": 47.05,
+            "lng": 102.55
         },
         "leadGeneralId": "xiongnu_yizhixie",
         "strategic": [
@@ -11653,8 +11646,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 ]
             },
             "chronicleFrom": "city_toumancheng",
-            "targetLat": 47.137,
-            "targetLng": 103.035,
+            "targetLat": 47.05,
+            "targetLng": 102.55,
             "myTroops": 20000,
             "enemyFactionId": "yudan_xiongnu",
             "enemyFactionName": "单于太子部",
@@ -12831,9 +12824,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "bfe3_36",
         "strategic": [
-            "贵山城献马请盟后，李广利携大宛良马入玉门关，西域诸邦纷纷遣子入侍。西汉顺势在渠犁增置使者校尉统兵屯田，稳固葱岭以东商道。西陲局势初定，汉廷兵马得以腾出手来，长安的目光再度转向北方大漠。",
-            "漠北匈奴且鞮侯单于初掌草原，深惧西汉兵威，主动遣归旧日扣留的汉使。中郎将苏武奉节北上答报，副使却卷入王庭降臣谋变。苏武持节拒降，遭单于流放北海荒原牧羊。汉匈之间短暂缓和的僵局，至此再度彻底破裂。",
-            "公元前九十九年夏，汉廷重启北伐，命诸将分道出塞策应主力。贰师将军李广利统领酒泉精骑北出，直扑东天山一带的匈奴右贤王庭。陇西良家子赵充国沉勇善射，以假司马随前锋铁骑深入塞北。漠北风沙骤起，恶战迫在眉睫。"
+            "贵山城献马请盟后西陲初定，不料中郎将苏武奉节北上答报却遭且鞮侯单于流放北海，汉匈短暂缓和彻底破裂。公元前九十九年夏，汉廷重启北伐，拜贰师将军李广利统领酒泉精骑自酒泉出塞西进，陇西良家子赵充国以假司马随前锋出征。",
+            "汉军精骑穿越河西戈壁进抵伊吾卢一带，此处扼守东天山南麓与丝路北道咽喉，水草可济人马，北越天山即直通匈奴右贤王牧地。李广利在此整肃骑队、广派斥候，率领前锋铁骑直扑东天山一带的匈奴右贤王庭，漠北风沙骤起，恶战迫在眉睫。"
         ],
         "tactical": [
             "东天山麓风云突变，汉军袭破右贤王部南还，骤遭且鞮侯单于主力合围。匈奴铁骑封死四周隘口，截断水源粮道，汉军连日乏食陷入绝境。假司马赵充国招募死士，披甲执兵率先冲阵。赵充国身负重创仍死战不退，正为汉军撕开突围缺口。"
@@ -12861,107 +12853,36 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "东天山巴里坤右贤王庭",
             "routeVia": [
                 {
-                    "name": "盘橐",
-                    "lat": 39.485,
-                    "lng": 76.0007,
+                    "name": "玉门关",
+                    "lat": 40.35,
+                    "lng": 93.86,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_aoshen",
-                                "name": "奥什",
-                                "lat": 40.53,
-                                "lng": 72.79
-                            },
-                            {
-                                "id": "city_xiuxun",
-                                "name": "休循",
-                                "lat": 39.709286,
-                                "lng": 73.22937
-                            },
-                            {
-                                "id": "city_yierkeshentan",
-                                "name": "斯姆哈纳",
-                                "lat": 39.67,
-                                "lng": 73.9
-                            },
-                            {
-                                "id": "city_sunzhong",
-                                "name": "损中",
-                                "lat": 39.58,
-                                "lng": 75.39
-                            }
-                        ]
+                        "hops": []
                     }
                 },
                 {
-                    "name": "轮台",
-                    "lat": 41.77,
-                    "lng": 84.25
-                },
-                {
-                    "name": "高昌",
-                    "lat": 42.8533,
-                    "lng": 89.53,
+                    "name": "伊吾",
+                    "lat": 42.8,
+                    "lng": 93.5,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_taqian",
-                                "name": "它乾城",
-                                "lat": 41.875,
-                                "lng": 83.59
-                            },
-                            {
-                                "id": "city_luntai",
-                                "name": "轮台",
-                                "lat": 41.77,
-                                "lng": 84.25
-                            },
-                            {
-                                "id": "city_weili",
-                                "name": "库尔勒",
-                                "lat": 41.33,
-                                "lng": 86.26
-                            },
-                            {
-                                "id": "city_yanqi",
-                                "name": "员渠城",
-                                "lat": 42.06,
-                                "lng": 86.56
-                            },
-                            {
-                                "id": "city_weixu",
-                                "name": "危须",
-                                "lat": 42.26,
-                                "lng": 87.28
-                            },
-                            {
-                                "id": "city_tuokexun",
-                                "name": "托克逊",
-                                "lat": 42.79,
-                                "lng": 88.65
-                            }
-                        ]
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "蒲类海",
+                    "lat": 43.6,
+                    "lng": 93,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
                     }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_liugu",
-                        "name": "柳谷",
-                        "lat": 42.92,
-                        "lng": 90.35
-                    },
-                    {
-                        "id": "city_chiting",
-                        "name": "赤亭关",
-                        "lat": 42.85,
-                        "lng": 91.5
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_jiuquan",
             "targetLat": 42.8,
@@ -12979,12 +12900,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "name": "嘉峪关",
                 "lat": 39.7822,
                 "lng": 98.3414
-            },
-            {
-                "kind": "city",
-                "name": "轮台",
-                "lat": 41.77,
-                "lng": 84.25
             },
             {
                 "kind": "city",
@@ -14720,8 +14635,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "antonians_gen_5",
         "strategic": [
-            "穆蒂纳战后元老院排挤屋大维，西撤的马克·安东尼联结高卢驻军。屋大维挥兵进占罗马，旋即赴博诺尼亚与安东尼结盟共掌大权。后三头同盟迅速集结重兵东征共和派，前线重担落到善战的安东尼肩上。",
-            "公元前四十二年秋，布鲁图斯与卡西乌斯西进马其顿，据腓立比城西筑垒。后三头联军渡海抵迪拉基乌姆，经安菲波利斯进抵西郊平原。罗马远征军补给受阻、粮草日渐紧缺，急欲在断粮前逼敌下山决战。"
+            "穆蒂纳战后屋大维与马克·安东尼在博诺尼亚结成后三头同盟，迅速集结重兵自布林迪西渡海东征共和派。公元前四十二年秋，布鲁图斯与卡西乌斯据马其顿腓立比城西筑垒拒守，安东尼与屋大维统联军进抵城西平原，面对补给受阻与粮草紧缺，急欲逼敌下山决战。"
         ],
         "tactical": [
             "西郊平原沼泽密布，马克·安东尼命士卒在芦苇丛铺道，迂回防墙背后。安东尼仰攻踏破南翼大营，北翼布鲁图斯却猛冲破开联军北营。两翼互破敌营、烟尘遮天蔽日。共和派南翼将领登高误判战局，高丘内外正陷大乱。"
@@ -14789,21 +14703,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "liberators_gen_103",
             "enemyTroops": 30000,
             "introLines": []
-        },
-        "strategicAnchors": [
-            {
-                "kind": "depart",
-                "name": "布林迪西",
-                "lat": 40.63,
-                "lng": 17.94
-            },
-            {
-                "kind": "city",
-                "name": "迪拉基乌姆",
-                "lat": 41.32,
-                "lng": 19.46
-            }
-        ]
+        }
     },
     {
         "id": "evt_0553",
@@ -43302,18 +43202,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "朔州北境金牙山",
-            "routeVia": [
-                {
-                    "name": "盛乐",
-                    "lat": 40.38,
-                    "lng": 111.82,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
-            "chronicleFrom": "city_guihua",
+            "chronicleFrom": "city_shengle",
             "targetLat": 40.4,
             "targetLng": 112.1,
             "myTroops": 20000,
@@ -43326,9 +43215,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "归化城",
-                "lat": 40.84,
-                "lng": 111.68
+                "name": "盛乐",
+                "lat": 40.38,
+                "lng": 111.82
             }
         ]
     },
@@ -45361,7 +45250,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             {
                 "kind": "city",
-                "name": "西平",
+                "name": "青唐城",
                 "lat": 36.644182,
                 "lng": 101.738892
             }
@@ -48382,10 +48271,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": [
                             {
-                                "id": "city_shengle",
-                                "name": "盛乐",
-                                "lat": 40.38,
-                                "lng": 111.82
+                                "id": "city_datong",
+                                "name": "大同",
+                                "lat": 40.08,
+                                "lng": 113.3
                             },
                             {
                                 "id": "bf_eyangling",
@@ -48435,7 +48324,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_guihua",
+            "chronicleFrom": "city_shengle",
             "targetLat": 36.195,
             "targetLng": 113.112,
             "myTroops": 7000,
@@ -48448,9 +48337,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "归化城",
-                "lat": 40.84,
-                "lng": 111.68
+                "name": "盛乐",
+                "lat": 40.38,
+                "lng": 111.82
             }
         ]
     },
@@ -66951,7 +66840,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             {
                 "kind": "city",
-                "name": "凯撒利亚马扎卡",
+                "name": "开塞利",
                 "lat": 38.72,
                 "lng": 35.48
             }
@@ -68148,7 +68037,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "西国霸主大内义隆遭权臣陶晴贤弑杀后，安艺国智将毛利元就忍辱负重数年，终于在实力渐丰后决意起兵复仇。明知兵力悬殊，元就故意在濑户内海孤岛严岛修筑宫尾城诱敌深入。公元一五五五年冬，陶晴贤果然率主力登岛围城，毛利元就则自吉田郡山潜师南下，趁暴风雨夜暗渡海峡。"
         ],
         "tactical": [
-            "暴风雨黑夜中，毛利元就乘村上武吉的能岛水军战船暗渡海峡，率本队自严岛东岸博奕尾山脊翻越陡坡，黎明前直插塔之冈陶晴贤本阵后背。毛利隆元与吉川元春同时从宫尾城正面仰攻夹击，小早川隆景与村上水军放火焚毁大内船队封锁海面。大内军营寨崩溃，陶晴贤突围无门切腹自尽。"
+            "暴风雨黑夜中，毛利元就乘村上武吉的能岛水军战船暗渡海峡，率本队自严岛东岸博奕尾山脊翻越陡坡，黎明前直插塔之冈陶晴贤本阵后背。毛利隆元与吉川元春同时自宫尾城正面仰攻夹击，小早川隆景偕村上水军直扑海面船阵封锁渡口，三路伏兵在风雨喊杀声中齐扑大内军营寨。"
         ],
         "source": "《阴德太平记》",
         "chapter": {
@@ -68807,7 +68696,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "织田信长消灭武田氏后统一天下近在咫尺，亲率百余近侍进驻京都本能寺，并命重臣明智光秀率部西上支援中国战线的羽柴秀吉。公元一五八二年夏，明智光秀在丹波龟山城点齐军马后骤然渡过桂川调头东指京都，下令全军直取本能寺，星夜直扑防卫空虚的本能寺与二条新御所。"
         ],
         "tactical": [
-            "明智光秀借赴西国出征之名率军渡桂川突然掉头，拂晓前将本能寺四面合围。织田信长闻变仅率森兰丸等近侍持弓枪死战，引弓连射至弦断，复持长枪迎击直至肘部中枪，退入内殿闭门纵火自尽。织田信忠随后在二条新御所力战切腹，明智军终未寻获信长遗骸。"
+            "明智光秀借赴西国出征之名率军渡桂川突然掉头，拂晓前将京都本能寺四面合围并放箭纵火。织田信长闻变仅率森兰丸等近侍仓促迎敌，引弓连射至弦断，复挺长枪于火光浓烟中与涌入寺内的明智军近身血战。城内另一侧，织田信忠亦急据二条新御所率众死抗，京都两处同时杀声震天。"
         ],
         "source": "太田牛一《信长公记》·路易斯·弗洛伊斯《日本史》",
         "chapter": {
