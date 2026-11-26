@@ -25,7 +25,7 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_ankala: [[-550, '安基拉']],
     city_antiejiya: [[-550, '阿拉拉赫'], [-300, '安条克']],
     city_antiwali: [[1000, '安提瓦里']],
-    city_anyang: [[-550, '邺城'], [580, '安阳']],
+    city_anyang: [[-550, '邺城'], [-221, '邺城'], [580, '安阳']], // 🔴 [2026-11-27 UU27] BB：邺城前221可考
     city_aquileia: [[-181, '阿奎莱亚']],
     city_arcadiopolis: [[400, '阿卡迪奥波利斯']],
     city_asu: [[-440, '塔纳伊斯'], [1471, '亚速']],
@@ -56,13 +56,13 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_batang: [[1700, '巴塘']],
     city_batavia: [[400, '巽他格拉巴'], [1527, '查雅加达'], [1619, '巴达维亚']],
     city_beauvais: [[150, '博韦']],
-    city_beijing: [[-550, '蓟'], [581, '幽州'], [938, '燕京'], [1272, '大都'], [1403, '北京']],
+    city_beijing: [[-550, '蓟'], [-106, '幽州'], [938, '燕京'], [1272, '大都'], [1403, '北京']], // 🔴 [2026-11-27 UU27] BB：幽州前106
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_beiluocheng: [[650, '孛罗营']],
     city_beishacheng: [[500, '卑沙城']],
     city_belgrade: [[-100, '辛吉杜努姆'], [878, '贝尔格莱德']],
     city_bengbu: [[-800, '钟离']],
-    city_bianliang: [[-364, '大梁'], [-225, '浚仪'], [578, '汴州'], [907, '开封府'], [1272, '汴梁'], [1368, '开封']],
+    city_bianliang: [[-364, '大梁'], [-225, '浚仪'], [578, '汴州'], [907, '开封'], [1272, '汴梁'], [1368, '开封']], // 🔴 [2026-11-27 UU27] BB：开封907（采纳 GG）
     city_boduo: [[1114, '伯都']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_bohuancheng: [[650, '拨换城']],
@@ -83,7 +83,7 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_changsha: [[-221, '长沙']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_chanthaburi: [[625, '尖竹汶']],
-    city_chaoyang: [[-300, '柳城'], [345, '龙城'], [698, '营州']],
+    city_chaoyang: [[-300, '柳城'], [345, '龙城'], [581, '营州']], // 🔴 [2026-11-27 UU27] BB：营州581
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_chengdu: [[-1046, '成都']],
     city_chenjun: [[-528, '新蔡']],
@@ -166,7 +166,7 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_guankou: [[-256, '灌口']],
     city_gubeikou: [[900, '古北口']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
-    city_guihua: [[681, '丰州'], [1572, '归化城']],
+    city_guihua: [[598, '丰州'], [1572, '归化城']], // 🔴 [2026-11-27 UU27] BB：丰州598
     city_guizhou: [[994, '龟州']],
     city_guizhou_hb: [[-400, '秭归'], [619, '归州']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
@@ -188,7 +188,7 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_hanguguan: [[-361, '函谷关']],
     city_hangzhou: [[-221, '钱塘'], [589, '杭州'], [1129, '临安'], [1276, '杭州']],
     city_hanseong: [[-18, '慰礼城'], [553, '汉阳'], [1394, '汉城']],
-    city_hanzhong: [[-312, '南郑'], [618, '汉中']],
+    city_hanzhong: [[-550, '南郑'], [-312, '汉中']], // 🔴 [2026-11-27 UU27] BB：汉中郡前312
     city_hatusha: [[-1180, '哈图沙（废）'], [-550, '普特里亚']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_hefei: [[-221, '合肥']],
@@ -247,6 +247,8 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_karakorum: [[751, '窝鲁朵八里'], [1220, '哈拉和林']],
     city_xicheng: [[400, '息谷'], [936, '安戎镇'], [1030, '安州']],
     city_guikushan: [[1444, '鬼哭山']],
+    city_intercatia: [[-400, '因泰尔卡蒂亚']], // 🔴 [2026-11-27 UU27]
+    city_zhaoge: [[-1100, '朝歌'], [-205, '河内']], // 🔴 [2026-11-27 UU27] BB：河内郡前205（治怀县，挂朝歌河内大邑）
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_kasugayama: [[1470, '春日山']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
@@ -347,7 +349,7 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_nakhchivan: [[-500, '纳希切万']],
     city_nancy: [[1073, '南锡']],
     city_nanjing: [[-473, '金陵'], [229, '建业'], [313, '建康'], [1356, '应天'], [1421, '南京']],
-    city_nanyang: [[-550, '宛'], [583, '南阳']],
+    city_nanyang: [[-550, '宛'], [-230, '南阳']], // 🔴 [2026-11-27 UU27] BB：南阳郡前230
     city_neufchateau: [[1094, '讷沙托']],
     city_newamsterdam: [[1626, '新阿姆斯特丹'], [1664, '纽约']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
@@ -368,7 +370,7 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_oslo: [[1040, '奥斯陆'], [1624, '克里斯蒂安尼亚']],
     city_panyu: [[-214, '番禺'], [226, '广州']],
     city_peiluximu: [[-550, '佩鲁西姆']],
-    city_pengcheng: [[-573, '彭城'], [220, '徐州']],
+    city_pengcheng: [[-573, '彭城'], [-221, '彭城'], [220, '徐州']], // 🔴 [2026-11-27 UU27] BB：彭城前221
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_penghu: [[1300, '澎湖']],
     city_pengze: [[-201, '彭泽']],
@@ -452,7 +454,7 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_suncheon_k: [[990, '顺天']],
     city_tainan: [[1662, '承天'], [1684, '台湾府']],
-    city_taiyuan: [[-497, '晋阳'], [979, '太原']],
+    city_taiyuan: [[-497, '晋阳'], [-247, '太原']], // 🔴 [2026-11-27 UU27] BB：太原郡前247
     city_taizaifu: [[701, '太宰府'], [1185, '博多'], [1601, '福冈']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_taizhou_zj: [[280, '临海'], [622, '台州']],
@@ -468,7 +470,7 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_tongdi: [[-593, '铜鞮']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_tongguan: [[211, '潼关']],
-    city_tongwancheng: [[413, '统万城'], [994, '夏州']],
+    city_tongwancheng: [[413, '统万城'], [487, '夏州']], // 🔴 [2026-11-27 UU27] BB：夏州487
     city_tortona: [[-120, '德尔托纳'], [600, '托尔托纳']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_tsutsujigasaki: [[1519, '躑躅崎馆']],
@@ -513,7 +515,7 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_wuliyasutai: [[1733, '乌城']],
     city_wushengguan: [[504, '武胜关']],
     city_wutucheng: [[659, '乌鲁木齐']],
-    city_wuwei: [[-176, '姑臧'], [581, '凉州']],
+    city_wuwei: [[-176, '姑臧'], [-106, '凉州']], // 🔴 [2026-11-27 UU27] BB：凉州前106（姑臧已在前176）
     city_xiangyang: [[-202, '襄阳']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_xiangyin: [[474, '湘阴']],
@@ -550,7 +552,7 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_yili: [[657, '弓月城'], [1700, '固尔札']],
     // 🔴 [2026-11-27 UU26] BB：汉代龟兹王都＝延城；唐安西大都护府＝伊逻卢
     city_yiluolucheng: [[-177, '延城'], [640, '伊逻卢']],
-    city_ying: [[-550, '郢都'], [-278, '江陵'], [1368, '荆州']],
+    city_ying: [[-550, '郢都'], [-278, '江陵'], [-106, '荆州']], // 🔴 [2026-11-27 UU27] BB：荆州前106
     city_yingchang: [[1273, '应昌']],
     city_yinzhou: [[-601, '绥德']],
     city_yongcheng: [[-637, '芒'], [578, '永城']],

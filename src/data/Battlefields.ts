@@ -1675,10 +1675,10 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     {
         id: 'bf_baibogu',
         name: '白波谷',
-        lat: 36.135621,
-        lng: 112.206116,
+        lat: 35.78,
+        lng: 111.41,
         scriptYear: 188,
-        note: 'UU16：由无人之地据点改战场点；坐标照旧。 scriptYear=188。',
+        note: 'UU16：由无人之地据点改战场点。🔴 [2026-11-27 UU27] BB 终裁坐标 35.78,111.41（襄汾西南永固村·白波垒）。scriptYear=188。',
     },
     // ── UU16 无人之地改战场：子午谷 ──
     {

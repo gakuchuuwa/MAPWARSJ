@@ -239,10 +239,10 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
 
     yiluokui: [   // 🔴 [2026-10-26] 三级专用军团（易洛魁战士）
-        { generalId: 'gen_hiawatha', cityId: 'bf_onondaga', generalName: '海华沙', portrait: '/assets/AMERICA/gen_hiawatha.png', legionName: '城堡时代易洛魁军团', eliteName: '长屋之盾', eliteTier: 3 },
+        { generalId: 'gen_hiawatha', cityId: 'city_onondaga', generalName: '海华沙', portrait: '/assets/AMERICA/gen_hiawatha.png', legionName: '城堡时代易洛魁军团', eliteName: '长屋之盾', eliteTier: 3 }, // 🔴 [2026-11-27 UU27] bf_onondaga→city_onondaga
         // 🔴 [2026-11-09 主人令「每个军团都要有势力和武将」「对不上的可以新建势力」]
         // 约瑟夫·布兰特（1743–1807，莫霍克战酋，美国独立战争中率易洛魁四族随英军作战）｜势力 易洛魁联盟｜据点 奥农多加（AMERICA，联盟会议地）｜普将｜精锐「莫霍克战士」T4｜立绘留空
-        { generalId: 'bfe_joseph_brant', factionId: 'yiluokui', cityId: 'bf_onondaga', generalName: '约瑟夫布兰特', portrait: '/assets/AMERICA/bfe_joseph_brant.png', eliteName: '莫霍克战士', eliteTier: 4 },
+        { generalId: 'bfe_joseph_brant', factionId: 'yiluokui', cityId: 'city_onondaga', generalName: '约瑟夫布兰特', portrait: '/assets/AMERICA/bfe_joseph_brant.png', eliteName: '莫霍克战士', eliteTier: 4 }, // 🔴 [2026-11-27 UU27] bf_onondaga→city_onondaga
     ],
 
     qimu: [
@@ -1151,7 +1151,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_laudonniere', factionId: 'gaolu', cityId: 'city_bali', generalName: '劳多尼耶', portrait: '/assets/FRANKS/gen_laudonniere.png', eliteName: '塞纳卫队', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 france_modern 块
         { generalId: 'gen_francis_i', factionId: 'gaolu', cityId: 'city_chambord', generalName: '弗朗索瓦', portrait: '/assets/FRANKS/gen_francis_i.png', eliteName: '法兰西敕令骑', eliteTier: 1 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 france_modern 块
         { generalId: 'gen_champlain', factionId: 'gaolu', cityId: 'city_quebec', generalName: '尚普兰', portrait: '/assets/FRANKS/gen_champlain.png', eliteName: '圣劳伦火枪卫', eliteTier: 4 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 france_modern 块
-        { generalId: 'gaolu_labuerdonei', factionId: 'gaolu', cityId: 'city_mauritius', generalName: '拉布尔多内', portrait: '/assets/FRANKS/gaolu_labuerdonei.png', eliteName: '毛里求斯舰队', eliteTier: 3 },   // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 france_modern 块
+        { generalId: 'gaolu_labuerdonei', factionId: 'gaolu', cityId: 'city_madras', generalName: '拉布尔多内', portrait: '/assets/FRANKS/gaolu_labuerdonei.png', eliteName: '毛里求斯舰队', eliteTier: 3 },   // 🔴 [2026-11-27 UU27] 幽灵 city_mauritius→city_madras（1746 攻占马德拉斯）
     
         { generalId: 'gaolu_gen_40', factionId: 'gaolu', cityId: 'city_bali', generalName: '蒂雷纳', portrait: '/assets/FRANKS/gaolu_gen_40.png', eliteName: '法兰中军精骑', eliteTier: 3 },
         { generalId: 'gaolu_gen_628', factionId: 'gaolu', cityId: 'city_damietta', generalName: '路易九世', portrait: '/assets/FRANKS/gaolu_gen_628.png', eliteName: '法兰镇军丙营', eliteTier: 4 },
@@ -1357,7 +1357,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
             // 阿赞布雅（1432–1518，葡萄牙航海指挥官，1482年建立埃尔米纳城堡并任首任总督）→ 埃尔米纳（PORTUGUESE）
                 // 若昂·达·诺瓦（约1460–1509，葡萄牙航海指挥官，1502年发现圣赫勒拿岛并开辟回航航路）→ 圣赫勒拿（PORTUGUESE）
-        { generalId: 'putaoya_danuowa', factionId: 'putaoya', cityId: 'city_sainthelena', generalName: '若昂达诺瓦', portrait: '/assets/PORTUGUESE/putaoya_danuowa.png', eliteName: '诺瓦船队', eliteTier: 4 },
+        { generalId: 'putaoya_danuowa', factionId: 'putaoya', cityId: 'city_guoa', generalName: '若昂达诺瓦', portrait: '/assets/PORTUGUESE/putaoya_danuowa.png', eliteName: '诺瓦船队', eliteTier: 4 }, // 🔴 [2026-11-27 UU27] 幽灵 city_sainthelena→city_guoa
 
         { generalId: 'mozambique_ataide', generalName: '阿泰德', cityId: 'city_mozambique', factionId: 'putaoya', eliteName: '莫桑比克卫兵', eliteTier: 4, portrait: '/assets/PORTUGUESE/putaoya_ataide.png' },
         { generalId: 'luanda_novais', generalName: '诺瓦伊斯', cityId: 'city_luanda', factionId: 'putaoya', eliteName: '黑战铁军', eliteTier: 4, portrait: '/assets/PORTUGUESE/putaoya_nuowayisi.png' },
@@ -3565,7 +3565,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
 
     xueyantuo: [
-        { generalId: 'xueyantuo_yinan', cityId: 'bf_yanran_stone', generalName: '夷男', portrait: '/assets/MONGOL/xueyantuo_yinan.png', eliteName: '铁山薛延陀骑', eliteTier: 2 },
+        { generalId: 'xueyantuo_yinan', cityId: 'city_karakorum', generalName: '夷男', portrait: '/assets/MONGOL/xueyantuo_yinan.png', eliteName: '铁山薛延陀骑', eliteTier: 2 }, // 🔴 [2026-11-27 UU27] bf_yanran_stone→city_karakorum
         { generalId: 'xueyantuo_gen_448', factionId: 'xueyantuo', cityId: 'bf_otuken', generalName: '拔灼', portrait: '/assets/MONGOL/xueyantuo_gen_448.png', eliteName: '薛延征战锐卒', eliteTier: 4 },
     ],
 
@@ -5572,7 +5572,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         // 🔴 [2026-10-20 主人令「把剩下4位缺的敌将新建为据点武将」] 经典战敌将·名将双身份（立绘留空，走回落）
 
-        { generalId: 'ayoubu_lulu', factionId: 'ayoubu', cityId: 'city_suez', generalName: '鲁鲁', portrait: '/assets/ORIE/ayoubu_lulu.png', eliteName: '埃及红海舟师', eliteTier: 2 },
+        { generalId: 'ayoubu_lulu', factionId: 'ayoubu', cityId: 'city_damasikusi', generalName: '鲁鲁', portrait: '/assets/ORIE/ayoubu_lulu.png', eliteName: '埃及红海舟师', eliteTier: 2 }, // 🔴 [2026-11-27 UU27] 幽灵 city_suez→city_damasikusi
 
     
         { generalId: 'ayoubu_gen_619', factionId: 'ayoubu', cityId: 'city_emesa', generalName: '穆罕默德·塔基丁', portrait: '/assets/ORIE/ayoubu_gen_619.png', eliteName: '阿尤中军精骑', eliteTier: 3 },

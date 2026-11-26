@@ -2976,6 +2976,11 @@ export class PlayerQuestSystem {
         } else if (fbState.role === 'defender' && fbState.targetCityId) {
             const defendedCity = this.deps.cityManager.getCity(fbState.targetCityId);
             const enemyArmy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
+            if (!defendedCity) {
+                // 🔴 [2026-11-27 UU27] DD：守城缺城告警（避免只置 engaged 后未打判负）
+                gameLog('expedition', `[玩家] 守城缺城告警：targetCityId=${fbState.targetCityId} 不在库`);
+                console.warn(`[PlayerQuestSystem] 守城缺城：${fbState.targetCityId}（${q.id}/${fbState.battleName ?? ''}）`);
+            }
             if (defendedCity && enemyArmy && !enemyArmy.isDestroyed) {
                 const cityGarrison = Math.min(1000, Math.max(1, Math.floor(fbState.myTroops * 0.1)));
                 this.deps.cityManager.updateCity(defendedCity.id, { factionId: host.getFactionId(), troops: cityGarrison }, { skipCaptureLog: true });
@@ -3396,7 +3401,9 @@ export class PlayerQuestSystem {
         } else {
             const targetCity = fbState.targetCityId ? this.deps.cityManager.getCity(fbState.targetCityId) : undefined;
             if (!targetCity) {
-                // 城都不在了（数据异常）：不按战败罚玩家，照旧收场
+                // 🔴 [2026-11-27 UU27] DD：缺城须告警，避免静默「未打判完」
+                gameLog('expedition', `[玩家] 经典战缺城告警：targetCityId=${fbState.targetCityId ?? '∅'} 不在库，跳过收场`);
+                console.warn(`[PlayerQuestSystem] 经典战缺城：${fbState.targetCityId ?? '∅'}（${q.id}/${fbState.battleName ?? ''}）`);
                 this.completeFirstBattleAndContinueCampaign(q, host);
                 return;
             }

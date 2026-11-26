@@ -4,7 +4,7 @@
  "size": 120,
  "cellMeters": 25,
  "passableAll": true,
- "generatedAt": "2026-11-26T13:30:23.045Z",
+ "generatedAt": "2026-11-26T18:21:50.326Z",
  "records": [
   {
    "id": "city_weiyeena",
@@ -11013,15 +11013,15 @@
   {
    "id": "city_sailan",
    "file": "site_city_sailan.json",
-   "bytes": 234525,
-   "koppen": "BSk",
+   "bytes": 233197,
+   "koppen": "BWk",
    "theme": "PALAEARCTIC_MIDDLE_EAST_DESERT",
    "water": "WorldCover",
-   "waterCells": 122,
-   "waterPct": 0.8,
-   "reliefM": 105,
+   "waterCells": 0,
+   "waterPct": 0,
+   "reliefM": 21,
    "cliffs": 0,
-   "top": "Desert 89.3% · Palm Desert 6% · Forest, Birch 2.2% · Beach 1.4%",
+   "top": "Desert 91.6% · Palm Desert 6% · Forest, Birch 2.2% · Dragon Forest 0.2%",
    "verify": "ok"
   },
   {
@@ -17943,13 +17943,13 @@
   {
    "id": "city_macheng",
    "file": "site_city_macheng.json",
-   "bytes": 321888,
+   "bytes": 321890,
    "koppen": "BSk",
    "theme": "PALAEARCTIC_ASIA_TEMPERATE",
    "water": "WorldCover",
    "waterCells": 0,
    "waterPct": 0,
-   "reliefM": 67,
+   "reliefM": 30,
    "cliffs": 0,
    "top": "Dry Grass 91.9% · Forest, Autumn 5% · Bamboo 2.2% · Forest, Bush 0.7%",
    "verify": "ok"
@@ -18839,15 +18839,15 @@
   {
    "id": "city_ocilis",
    "file": "site_city_ocilis.json",
-   "bytes": 277238,
+   "bytes": 281773,
    "koppen": "Csb",
    "theme": "PALAEARCTIC_EUROPE_MEDITERRANEAN",
    "water": "WorldCover",
-   "waterCells": 0,
+   "waterCells": 7,
    "waterPct": 0,
-   "reliefM": 199,
+   "reliefM": 203,
    "cliffs": 0,
-   "top": "Grass 3 91.7% · Forest, Mediterranean 5% · Pine Forest 2.2% · Forest, Bush 0.5%",
+   "top": "Grass 3 91.6% · Forest, Mediterranean 5% · Pine Forest 2.2% · Forest, Autumn 0.6%",
    "verify": "ok"
   },
   {
@@ -21471,15 +21471,29 @@
   {
    "id": "city_meiji",
    "file": "site_city_meiji.json",
-   "bytes": 331695,
+   "bytes": 321581,
    "koppen": "BSk",
    "theme": "PALAEARCTIC_ASIA_TEMPERATE",
    "water": "WorldCover",
-   "waterCells": 3,
-   "waterPct": 0,
-   "reliefM": 119,
+   "waterCells": 65,
+   "waterPct": 0.5,
+   "reliefM": 120,
    "cliffs": 0,
-   "top": "Dry Grass 91.6% · Forest, Autumn 5% · Bamboo 2.2% · Forest 0.6%",
+   "top": "Dry Grass 90.9% · Forest, Autumn 5% · Bamboo 2.2% · Forest, Bush 0.6%",
+   "verify": "ok"
+  },
+  {
+   "id": "city_intercatia",
+   "file": "site_city_intercatia.json",
+   "bytes": 260927,
+   "koppen": "BSk",
+   "theme": "PALAEARCTIC_MIDDLE_EAST_DESERT",
+   "water": "WorldCover",
+   "waterCells": 0,
+   "waterPct": 0,
+   "reliefM": 122,
+   "cliffs": 0,
+   "top": "Desert 89.9% · Palm Desert 7.7% · Forest, Birch 2.2% · Dragon Forest 0.2%",
    "verify": "ok"
   }
  ],

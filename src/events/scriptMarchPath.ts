@@ -558,20 +558,26 @@ export function buildChronicleLeg(from: P, to: P, leg: ChronicleLeg): Array<P & 
         const s = seg && seg.length >= 2 ? seg : (findPathFromPoint(a, b) ?? [{ lat: a.lat, lng: a.lng }, { lat: b.lat, lng: b.lng }]);
         out.push(...(out.length ? s.slice(1) : s));
     };
-    const pos = (id: string) => roadRegistry.getNodePos(id)!;
+    // 🔴 [2026-11-27 UU27] 去掉 getNodePos(id)! 非空断言，缺节点则跳过该段
+    const pos = (id: string) => roadRegistry.getNodePos(id);
 
-    if (!fromId || fromId !== chain[0]) append(findPathFromPoint(from, pos(chain[0])), from, pos(chain[0]));
-    else out.push({ lat: from.lat, lng: from.lng });
+    if (!fromId || fromId !== chain[0]) {
+        const p0 = pos(chain[0]);
+        if (!p0) return null;
+        append(findPathFromPoint(from, p0), from, p0);
+    } else out.push({ lat: from.lat, lng: from.lng });
     for (let i = 1; i < chain.length; i++) {
         const a = chain[i - 1], b = chain[i];
+        const pa = pos(a), pb = pos(b);
+        if (!pa || !pb) continue;
         let r = want ? roadRegistry.findSeaOnlyPath(a, b) : roadRegistry.findLandOnlyPath(a, b);
         // 海路段两港之间路网没有直连海路（多因两城已有陆路、按「陆海不重复」不连海路，如科林斯—帕特雷），
         // 只走海路要绕整个半岛（982km 对 108km）：有直连陆路就下船走这条陆路，不绕
-        if (want && r && r.totalDistance > 1.6 * straightKm(pos(a), pos(b)) + 30) {
+        if (want && r && r.totalDistance > 1.6 * straightKm(pa, pb) + 30) {
             const land = roadRegistry.findDirectEdgePath(a, b, false);
             if (land && land.totalDistance < r.totalDistance) r = land;
         }
-        append(r ? roadRegistry.pathToLatLngs(r) : null, pos(a), pos(b));
+        append(r ? roadRegistry.pathToLatLngs(r) : null, pa, pb);
     }
     const last = chain[chain.length - 1];
     if (!toId || toId !== last) {
@@ -579,24 +585,29 @@ export function buildChronicleLeg(from: P, to: P, leg: ChronicleLeg): Array<P & 
             // 🔴 [2026-11-22] 海战终点：沿正式海路纯海航行至切入点，再沿预烘焙纯水折线进入海上战场（杜绝走陆路强刷 sea:true）
             const approached = attachToSeaEdge(last, leg.seaApproach);
             if (approached) {
-                append(approached, pos(last), to);
+                const plast = pos(last);
+                if (!plast) return out.length >= 2 ? out : null;
+                append(approached, plast, to);
                 return out.length >= 2 ? out : null;
             }
         }
+        const plast = pos(last);
+        if (!plast) return out.length >= 2 ? out : null;
         if (want) {
             // 跨海远征打陆地战场（或未烘焙 seaApproach 的海路段）：先纯海路航行至离终点最近的登陆港，再上岸走陆路（绝不给陆路强刷 sea:true）
             const destPort = nearestPortId(to);
             if (destPort && destPort !== last) {
+                const pPort = pos(destPort);
                 const seaToPort = roadRegistry.findSeaOnlyPath(last, destPort);
-                if (seaToPort && seaToPort.coordinates.length >= 2) {
-                    append(roadRegistry.pathToLatLngs(seaToPort), pos(last), pos(destPort));
-                    append(findPathFromPoint(pos(destPort), to), pos(destPort), to);
+                if (pPort && seaToPort && seaToPort.coordinates.length >= 2) {
+                    append(roadRegistry.pathToLatLngs(seaToPort), plast, pPort);
+                    append(findPathFromPoint(pPort, to), pPort, to);
                     return out.length >= 2 ? out : null;
                 }
             }
-            append(findPathFromPoint(pos(last), to), pos(last), to);
+            append(findPathFromPoint(plast, to), plast, to);
         } else {
-            append(findPathFromPoint(pos(last), to), pos(last), to);
+            append(findPathFromPoint(plast, to), plast, to);
         }
     }
     return out.length >= 2 ? out : null;

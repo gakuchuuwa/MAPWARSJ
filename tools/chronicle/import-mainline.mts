@@ -1306,6 +1306,13 @@ for (const [cid, segs] of Object.entries(CITY_NAME_BY_ERA)) {
         if (nm && !cityByName.has(nm)) cityByName.set(nm, c);
     }
 }
+/** Haversine km（第27轮门禁：挂点间距／攻守城距战场／建城年辅助） */
+const havKm = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {
+    const to = (d: number) => (d * Math.PI) / 180;
+    const dLat = to(b.lat - a.lat), dLng = to(b.lng - a.lng);
+    const s = Math.sin(dLat / 2) ** 2 + Math.cos(to(a.lat)) * Math.cos(to(b.lat)) * Math.sin(dLng / 2) ** 2;
+    return 2 * 6371 * Math.asin(Math.sqrt(s));
+};
 const resolveScriptLeg = (
     eid: string,
     leg: { mode: 'land' | 'sea'; hops?: string[] } | undefined,
@@ -1431,7 +1438,8 @@ for (const s of orderedScript) {
             ? { ...s.city, ...(fx.cityId ? { cityId: fx.cityId } : {}), ...(fx.before ? { before: fx.before } : {}), ...(fx.after ? { after: fx.after } : {}) }
             : s.city;
         // 主人定：跟守方武将守城 → 直接从被守的据点出发（就地守城，不行军）
-        const defendsCity = isSiege && s.role === 'defender' && city;
+        // 🔴 [2026-11-27 UU27] 驰援守城（relief）必须保留 from／route，禁止吞掉行军
+        const defendsCity = isSiege && s.role === 'defender' && city && !s.relief;
         // 单一真源：出发据点与行军路线全取自编排表（ChronicleDirectorScript.ts）
         let from = defendsCity ? city!.cityId : (s.from ?? generals.get(s.leadGeneralId));
         if (!from || !cityIds.has(from)) errors.push(`${s.eventId} 出发据点 ${from} 不在库`);
@@ -1556,6 +1564,53 @@ for (const s of orderedScript) {
             }
         }
     }
+    // 🔴 [2026-11-27 UU27] 门禁②③④（用 ev.battle，本段在 kind 块外）
+    {
+        const fromId = ev.battle?.chronicleFrom;
+        const cat = (ev.battleCategory ?? ev.battle?.battleCategory ?? e['战役属性']) as string | undefined;
+        const siege = cat === '攻城' || cat === '守城';
+        const targetId = ev.battle?.targetCityId ?? ev.battle?.chronicleCity?.cityId;
+        const fieldLat = ev.battle?.targetLat ?? ev.place?.lat;
+        const fieldLng = ev.battle?.targetLng ?? ev.place?.lng;
+        const checkFounded = (label: string, cid: string | undefined) => {
+            if (!cid) return;
+            const c = cityById.get(cid);
+            if (!c || c.type === 'pass') return;
+            const fy = CITY_FOUNDED_YEAR[cid];
+            if (typeof fy === 'number' && fy > year) {
+                errors.push(`${s.eventId} ${label}「${c.name}」(${cid}) 建城年 ${fy} 晚于事件年 ${year}`);
+            }
+        };
+        // 出发据点硬闸；途经站／leg.hops 建城年存量未清 → 本轮仅 warn（硬闸会整库红，待 BB 逐条清）
+        checkFounded('出发据点', fromId);
+        for (const v of ev.battle?.routeVia ?? []) {
+            const c = cityByName.get(v.name);
+            if (!c || c.type === 'pass') continue;
+            const fy = CITY_FOUNDED_YEAR[c.id];
+            if (typeof fy === 'number' && fy > year) {
+                console.warn(`⚠ ${s.eventId} 途经「${v.name}」(${c.id}) 建城年 ${fy} 晚于事件年 ${year}`);
+            }
+        }
+        const title = String(e['事件名称'] ?? ev.title ?? '');
+        if (/围城|攻城|破城|陷落/.test(title) && cat === '野战') {
+            errors.push(`${s.eventId} 标题「${title}」暗示攻守城，但战役属性为野战`);
+        }
+        if (/会战/.test(title) && (cat === '攻城' || cat === '守城')) {
+            errors.push(`${s.eventId} 标题「${title}」暗示野战会战，但战役属性为${cat}`);
+        }
+        if (/海战/.test(title) && cat && cat !== '海战') {
+            errors.push(`${s.eventId} 标题「${title}」暗示海战，但战役属性为${cat}`);
+        }
+        if (siege && targetId) {
+            const tc = cityById.get(targetId);
+            if (tc && Number.isFinite(fieldLat) && Number.isFinite(fieldLng)) {
+                const d = havKm(tc, { lat: fieldLat!, lng: fieldLng! });
+                if (d > 50) {
+                    errors.push(`${s.eventId} 攻守城目标「${tc.name}」距战场 ${d.toFixed(1)} km > 50`);
+                }
+            }
+        }
+    }
     // 🔴 [2026-11-26 定案] 战略播报挂屏 · docs/02-design/systems/战略播报据点挂屏-单一口径-2026-11-26.md
     //    只许：开拔 ＋ 真实途经据点名；禁止战场、禁止等距；相邻>700km 且距战场>500km；建城年≤事件年（R7.4 跳过 pass）；未填＝单屏
     const anchorRaw = typeof e['战略锚点'] === 'string' ? e['战略锚点'].trim() : '';
@@ -1595,6 +1650,24 @@ for (const s of orderedScript) {
         } else if (resolved[0].kind !== 'depart') {
             errors.push(`${s.eventId} 战略锚点首项必须是「开拔」`);
         } else {
+            // 🔴 [2026-11-27 UU27] 门禁①：多屏挂点相邻 ≥700 km、末挂点距战场 ≥500 km
+            //    存量未清完：默认 warn；仅 --gate-all 硬报错（BROADCAST_GATE 只管字数，不绑间距）
+            if (resolved.length >= 2) {
+                for (let i = 1; i < resolved.length; i++) {
+                    const a = resolved[i - 1], b = resolved[i];
+                    const km = havKm(a, b);
+                    if (km < 700) {
+                        const msg = `${s.eventId} 挂点「${a.name}→${b.name}」间距 ${km.toFixed(0)} km < 700`;
+                        if (gateAll) errors.push(msg); else console.warn(`⚠ ${msg}`);
+                    }
+                }
+                const last = resolved[resolved.length - 1];
+                const fieldKm = havKm(last, { lat, lng });
+                if (fieldKm < 500) {
+                    const msg = `${s.eventId} 末挂点「${last.name}」距战场 ${fieldKm.toFixed(0)} km < 500`;
+                    if (gateAll) errors.push(msg); else console.warn(`⚠ ${msg}`);
+                }
+            }
             ev.strategicAnchors = resolved;
         }
         }

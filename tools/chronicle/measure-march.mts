@@ -35,6 +35,20 @@ function lenDeg(path: readonly { lat: number; lng: number }[]): number {
 }
 const degToKm = (d: number) => d * 111;
 const straightKm = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => degToKm(lenDeg([a, b]));
+/** 点到 a→b 线段的平面近似垂直距（km）；🔴 [2026-11-27 UU27] 跳点走廊门禁 */
+function crossTrackKm(p: { lat: number; lng: number }, a: { lat: number; lng: number }, b: { lat: number; lng: number }) {
+    const cos = Math.cos((a.lat * Math.PI) / 180);
+    const ax = a.lng * 111 * cos, ay = a.lat * 111;
+    const bx = b.lng * 111 * cos, by = b.lat * 111;
+    const px = p.lng * 111 * cos, py = p.lat * 111;
+    const abx = bx - ax, aby = by - ay;
+    const apx = px - ax, apy = py - ay;
+    const ab2 = abx * abx + aby * aby;
+    if (ab2 < 1) return Math.hypot(apx, apy);
+    let t = (apx * abx + apy * aby) / ab2;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (ax + t * abx), py - (ay + t * aby));
+}
 
 /** 陆：UNIFIED_MARCH_SPEED；海：× SEA_SPEED_MULTIPLIER。不含地形/编成倍率。 */
 const LAND_DEG_PER_SEC = PLAYER_SPEED_TIERS.UNIFIED_MARCH_SPEED; // 0.2 · GameConfig.ts:549
@@ -179,6 +193,22 @@ for (let idx = 0; idx < evList.length; idx++) {
             }
             const to = { lat: wp.lat, lng: wp.lng };
             const straight = straightKm(cur, to);
+            // 🔴 [2026-11-27 UU27] routeVia／leg hops 偏离 from→via 走廊 >300 km → fail
+            if (wp.leg?.hops?.length) {
+                for (const h of wp.leg.hops) {
+                    const hopPt = cityMap.get(h.id) ?? ('lat' in h && 'lng' in h ? h as { lat: number; lng: number } : null);
+                    if (!hopPt || !Number.isFinite(hopPt.lat) || !Number.isFinite(hopPt.lng)) continue;
+                    const off = crossTrackKm(hopPt, cur, to);
+                    if (off > 300) {
+                        anyFail = true;
+                        failList.push({
+                            id: ev.id,
+                            title: ev.title,
+                            reason: `跳点「${(h as any).name ?? h.id}」偏离 ${curLabel}→${wp.name} 走廊 ${off.toFixed(0)} km > 300`,
+                        });
+                    }
+                }
+            }
             let path: Array<{ lat: number; lng: number; sea?: boolean }> | null = null;
             let usedFallback = false;
             try {

@@ -142,6 +142,8 @@ export const CITY_TYPE_BY_ERA: Record<string, Array<[fromYear: number, type: Cit
     city_kuaiji: [[-510, 'stockade'], [317, 'small_city'], [1810, 'medium_city'], [1861, 'small_city']], // 会稽（2026-11-25 全时段五阶段定稿）
     city_hongzhou: [[-201, 'stockade'], [589, 'small_city'], [1720, 'medium_city']], // 豫章（2026-11-25 全时段五阶段定稿）
     city_karakorum: [[751, 'small_city'], [840, 'stockade'], [1220, 'stockade'], [1235, 'small_city'], [1388, 'stockade']], // 哈拉和林（含751-840回鹘窝鲁朵八里）（2026-11-27 按史恢复）
+    // 🔴 [2026-11-27 UU27] BB：安州1030升小城（高丽西北面兵马使治所）
+    city_xicheng: [[400, 'stockade'], [1030, 'small_city']],
     city_jiaseni: [[-550, 'stockade'], [600, 'small_city'], [998, 'medium_city'], [1151, 'small_city'], [1221, 'stockade']], // 哥疾宁（2026-11-25 全时段五阶段定稿）
     city_baishawa: [[-500, 'small_city'], [100, 'medium_city'], [260, 'small_city'], [460, 'stockade'], [1001, 'small_city']], // 白沙瓦（2026-11-25 全时段五阶段定稿）
     city_helate_city: [[-550, 'small_city'], [1222, 'stockade'], [1244, 'small_city'], [1405, 'medium_city'], [1510, 'small_city']], // 赫拉特（2026-11-25 全时段五阶段定稿）

@@ -232,6 +232,8 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_karakorum: 751, // 751 回鹘建窝鲁朵八里（43km 同鄂尔浑王庭区），1220 成吉思汗兴哈拉和林
     city_xicheng: 400,
     city_guikushan: 1444,
+    // 🔴 [2026-11-27 UU27] 因泰尔卡蒂亚：瓦卡埃要塞，前151年已被围，取冷兵器期可考下限
+    city_intercatia: -400,
     city_shenglong: -111, // UU15／BB：汉元鼎六年置交趾郡治羸𨻻（《汉书·地理志》）；原42为马援征二征年，误
     city_teluowulan: 1293,      // 特罗武兰，1293 年满者伯夷建
     city_luoxie: 633,           // 逻些（拉萨），633 年松赞干布迁都

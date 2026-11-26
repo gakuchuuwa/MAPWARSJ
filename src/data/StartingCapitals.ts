@@ -370,7 +370,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
 'kumoxi': 'city_raoleshui',
 'xijue': 'city_zhizhicheng',
 
-'xueyantuo': 'bf_yanran_stone',
+'xueyantuo': 'city_karakorum', // 🔴 [2026-11-27 UU27] 幽灵 bf_yanran_stone → 哈拉和林（郁督军山≤50km）
 'tujishi': 'city_talas',
     'nanzhao': 'city_mengshe',
 'xiaobolu': 'city_puticheng',
@@ -695,7 +695,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'muisca': 'city_bacata',
     'tupi': 'city_guanabara',
     'xibanya': 'city_lima',
-    'yiluokui': 'bf_onondaga',
+    'yiluokui': 'city_onondaga', // 🔴 [2026-11-27 UU27] 幽灵 bf_onondaga → 奥农多加
     'qimu': 'city_chanchan',
     'talasike': 'city_tzintzuntzan',
     'tailuona': 'city_teyuna',
