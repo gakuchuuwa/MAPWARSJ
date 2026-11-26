@@ -14946,15 +14946,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 }
             ],
-            "chronicleFrom": "city_brundisium",
-            "targetLat": 38.945,
-            "targetLng": 20.62,
-            "myTroops": 20000,
-            "enemyFactionId": "antonians",
-            "enemyFactionName": "安东尼军团",
-            "enemyGeneralId": "antonians_gen_5",
-            "enemyTroops": 20000,
-            "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -14974,7 +14965,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         }
                     ]
                 }
-            }
+            },
+            "chronicleFrom": "city_brundisium",
+            "targetLat": 38.945,
+            "targetLng": 20.62,
+            "myTroops": 20000,
+            "enemyFactionId": "antonians",
+            "enemyFactionName": "安东尼军团",
+            "enemyGeneralId": "antonians_gen_5",
+            "enemyTroops": 20000,
+            "introLines": []
         },
         "strategicAnchors": [
             {
@@ -15828,28 +15828,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "lat": 52.07,
                                 "lng": 4.3
                             }
-                        ],
-                        "seaApproach": {
-                            "edge": [
-                                "city_hamburg",
-                                "city_hague"
-                            ],
-                            "coords": [
-                                {
-                                    "lat": 53.7264,
-                                    "lng": 6.7395
-                                },
-                                {
-                                    "lat": 53.625,
-                                    "lng": 6.825
-                                },
-                                {
-                                    "lat": 53.52,
-                                    "lng": 6.85
-                                }
-                            ],
-                            "landing": true
-                        }
+                        ]
                     }
                 },
                 {
@@ -41809,15 +41788,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 }
             ],
-            "chronicleFrom": "city_sabi",
-            "targetLat": 35.96,
-            "targetLng": 126.42,
-            "myTroops": 13000,
-            "enemyFactionId": "yamato",
-            "enemyFactionName": "大和",
-            "enemyGeneralId": "yamato_gen_453",
-            "enemyTroops": 13000,
-            "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -41837,7 +41807,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         }
                     ]
                 }
-            }
+            },
+            "chronicleFrom": "city_sabi",
+            "targetLat": 35.96,
+            "targetLng": 126.42,
+            "myTroops": 13000,
+            "enemyFactionId": "yamato",
+            "enemyFactionName": "大和",
+            "enemyGeneralId": "yamato_gen_453",
+            "enemyTroops": 13000,
+            "introLines": []
         },
         "strategicAnchors": [
             {
@@ -50078,8 +50057,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "bf_junjishan",
                                 "name": "浚稽山",
-                                "lat": 45.767504,
-                                "lng": 106.284485
+                                "lat": 45.2,
+                                "lng": 100.8
                             }
                         ]
                     }
@@ -56885,16 +56864,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 }
             ],
-            "chronicleFrom": "city_gusu",
-            "targetLat": 35.85,
-            "targetLng": 120.32,
-            "myTroops": 5000,
-            "enemyFactionId": "dajin",
-            "enemyFactionName": "大金",
-            "enemyGeneralId": "dajin_gen_612",
-            "enemyTroops": 5000,
-            "weatherKind": "GALE",
-            "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -56914,7 +56883,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         }
                     ]
                 }
-            }
+            },
+            "chronicleFrom": "city_gusu",
+            "targetLat": 35.85,
+            "targetLng": 120.32,
+            "myTroops": 5000,
+            "enemyFactionId": "dajin",
+            "enemyFactionName": "大金",
+            "enemyGeneralId": "dajin_gen_612",
+            "enemyTroops": 5000,
+            "weatherKind": "GALE",
+            "introLines": []
         },
         "strategicAnchors": [
             {
@@ -61243,15 +61222,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 }
             ],
-            "chronicleFrom": "city_panyu",
-            "targetLat": 21.98,
-            "targetLng": 113.1,
-            "myTroops": 20000,
-            "enemyFactionId": "song",
-            "enemyFactionName": "赵宋",
-            "enemyGeneralId": "luoping_zhangshijie",
-            "enemyTroops": 20000,
-            "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -61275,7 +61245,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         }
                     ]
                 }
-            }
+            },
+            "chronicleFrom": "city_panyu",
+            "targetLat": 21.98,
+            "targetLng": 113.1,
+            "myTroops": 20000,
+            "enemyFactionId": "song",
+            "enemyFactionName": "赵宋",
+            "enemyGeneralId": "luoping_zhangshijie",
+            "enemyTroops": 20000,
+            "introLines": []
         },
         "strategicAnchors": [
             {
@@ -61325,15 +61304,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "海战",
             "role": "defender",
             "targetName": "九州筑前博多湾志贺岛与鹰岛海域",
-            "chronicleFrom": "city_taizaifu",
-            "targetLat": 33.606,
-            "targetLng": 130.402,
-            "myTroops": 30000,
-            "enemyFactionId": "yuan_d",
-            "enemyFactionName": "大元",
-            "enemyGeneralId": "yuan_d_xindu",
-            "enemyTroops": 30000,
-            "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -61357,7 +61327,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         }
                     ]
                 }
-            }
+            },
+            "chronicleFrom": "city_taizaifu",
+            "targetLat": 33.606,
+            "targetLng": 130.402,
+            "myTroops": 30000,
+            "enemyFactionId": "yuan_d",
+            "enemyFactionName": "大元",
+            "enemyGeneralId": "yuan_d_xindu",
+            "enemyTroops": 30000,
+            "introLines": []
         },
         "strategicAnchors": [
             {
@@ -66772,15 +66751,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "海战",
             "role": "defender",
             "targetName": "希腊西北部伊奥尼亚海阿克提乌姆普雷韦扎湾",
-            "chronicleFrom": "city_junshitandingbao",
-            "targetLat": 38.94,
-            "targetLng": 20.58,
-            "myTroops": 20000,
-            "enemyFactionId": "kelimiya",
-            "enemyFactionName": "热那亚共和国",
-            "enemyGeneralId": "gen_andrea_doria",
-            "enemyTroops": 20000,
-            "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -66800,7 +66770,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         }
                     ]
                 }
-            }
+            },
+            "chronicleFrom": "city_junshitandingbao",
+            "targetLat": 38.94,
+            "targetLng": 20.58,
+            "myTroops": 20000,
+            "enemyFactionId": "kelimiya",
+            "enemyFactionName": "热那亚共和国",
+            "enemyGeneralId": "gen_andrea_doria",
+            "enemyTroops": 20000,
+            "introLines": []
         },
         "strategicAnchors": [
             {
@@ -66995,17 +66974,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 }
             ],
-            "chronicleFrom": "city_qingyuan_zj",
-            "targetLat": 29.72,
-            "targetLng": 122.25,
-            "myTroops": 5000,
-            "enemyFactionId": "haikou",
-            "enemyFactionName": "海贼倭寇",
-            "enemyGeneralId": "haikou_gen_698",
-            "enemyTroops": 5000,
-            "weatherKind": "SEA_FOG",
-            "isNightBattle": true,
-            "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -67025,7 +66993,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         }
                     ]
                 }
-            }
+            },
+            "chronicleFrom": "city_qingyuan_zj",
+            "targetLat": 29.72,
+            "targetLng": 122.25,
+            "myTroops": 5000,
+            "enemyFactionId": "haikou",
+            "enemyFactionName": "海贼倭寇",
+            "enemyGeneralId": "haikou_gen_698",
+            "enemyTroops": 5000,
+            "weatherKind": "SEA_FOG",
+            "isNightBattle": true,
+            "introLines": []
         },
         "strategicAnchors": [
             {
@@ -68464,15 +68443,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 }
             ],
-            "chronicleFrom": "city_suncheon_k",
-            "targetLat": 34.35,
-            "targetLng": 126.05,
-            "myTroops": 5000,
-            "enemyFactionId": "toyotomi",
-            "enemyFactionName": "丰臣家",
-            "enemyGeneralId": "bfe_todo_takakage",
-            "enemyTroops": 5000,
-            "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -68492,7 +68462,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         }
                     ]
                 }
-            }
+            },
+            "chronicleFrom": "city_suncheon_k",
+            "targetLat": 34.35,
+            "targetLng": 126.05,
+            "myTroops": 5000,
+            "enemyFactionId": "toyotomi",
+            "enemyFactionName": "丰臣家",
+            "enemyGeneralId": "bfe_todo_takakage",
+            "enemyTroops": 5000,
+            "introLines": []
         },
         "strategicAnchors": [
             {
@@ -71675,16 +71654,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 }
             ],
-            "chronicleFrom": "city_giadinh",
-            "targetLat": 16.65,
-            "targetLng": 107.75,
-            "myTroops": 20000,
-            "enemyFactionId": "xishan",
-            "enemyFactionName": "西山",
-            "enemyGeneralId": "yuenan_ruanguangzuan",
-            "enemyTroops": 20000,
-            "weatherKind": "GALE",
-            "introLines": [],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -71704,7 +71673,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         }
                     ]
                 }
-            }
+            },
+            "chronicleFrom": "city_giadinh",
+            "targetLat": 16.65,
+            "targetLng": 107.75,
+            "myTroops": 20000,
+            "enemyFactionId": "xishan",
+            "enemyFactionName": "西山",
+            "enemyGeneralId": "yuenan_ruanguangzuan",
+            "enemyTroops": 20000,
+            "weatherKind": "GALE",
+            "introLines": []
         },
         "strategicAnchors": [
             {

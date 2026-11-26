@@ -10,7 +10,6 @@
  * 跑法：npx tsx --import ./tools/sim-preload.mjs tools/chronicle/import-mainline.mts
  * 校验失败（事件 / 武将 / 势力不存在）直接退出，不写文件。
  */
-import { CHRONICLE_ROUTE_LEGS as ROUTE_LEGS } from '../../src/data/chronicle/ChronicleRouteLegs.generated';
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { CHRONICLE_SCRIPT } from '../../src/data/chronicle/ChronicleDirectorScript';
 import type { ChronicleBattleCategory, ChronicleMainlineEvent, ChronicleStrategicAnchor } from '../../src/data/chronicle/ChronicleTypes';
@@ -1307,14 +1306,23 @@ for (const [cid, segs] of Object.entries(CITY_NAME_BY_ERA)) {
         if (nm && !cityByName.has(nm)) cityByName.set(nm, c);
     }
 }
-/** 段表 from 与编排表不一致 → 只报警、不覆盖（路的规则 §三：事件写死的出发据点优先） */
-const haversineKm = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {
-    const to = (d: number) => (d * Math.PI) / 180;
-    const dLat = to(b.lat - a.lat), dLng = to(b.lng - a.lng);
-    const s = Math.sin(dLat / 2) ** 2 + Math.cos(to(a.lat)) * Math.cos(to(b.lat)) * Math.sin(dLng / 2) ** 2;
-    return 2 * 6371 * Math.asin(Math.sqrt(s));
+const resolveScriptLeg = (
+    eid: string,
+    leg: { mode: 'land' | 'sea'; hops?: string[] } | undefined,
+    errors: string[],
+) => {
+    if (!leg) return undefined;
+    const hops: Array<{ id: string; name: string; lat: number; lng: number }> = [];
+    for (const token of leg.hops ?? []) {
+        const c = cityById.get(token) ?? cityByName.get(token);
+        if (!c) {
+            errors.push(`${eid} 路线跳点「${token}」不在库`);
+            continue;
+        }
+        hops.push({ id: c.id, name: c.name, lat: c.lat, lng: c.lng });
+    }
+    return { mode: leg.mode, hops };
 };
-const fromMismatchWarnings: string[] = [];
 const anchorYearWarnings: string[] = [];
 const fieldAnchorIgnored: string[] = [];
 
@@ -1424,22 +1432,8 @@ for (const s of orderedScript) {
             : s.city;
         // 主人定：跟守方武将守城 → 直接从被守的据点出发（就地守城，不行军）
         const defendsCity = isSiege && s.role === 'defender' && city;
-        // 路的规则 §三：事件写死的「出发据点」优先；段表不得改 from（不一致只报警，供 GG 改表）
+        // 单一真源：出发据点与行军路线全取自编排表（ChronicleDirectorScript.ts）
         let from = defendsCity ? city!.cityId : (s.from ?? generals.get(s.leadGeneralId));
-        const lg = ROUTE_LEGS[s.eventId];
-        // 🔴 [2026-11-27 定稿 R3.1] 同将或 fromPrevField → 续行（不读年差／restart）
-        const chained = out.length > 0 && (
-            out[out.length - 1].leadGeneralId === s.leadGeneralId || !!s.fromPrevField
-        );
-        const viaPrefix: { name: string; lat: number; lng: number }[] = [];
-        if (!defendsCity && lg?.from && from && lg.from.id !== from && !chained && cityIds.has(lg.from.id)) {
-            const scriptCity = cityById.get(from);
-            const legsCity = cityById.get(lg.from.id);
-            const km = scriptCity && legsCity ? Math.round(haversineKm(scriptCity, legsCity)) : -1;
-            fromMismatchWarnings.push(
-                `${s.eventId} 段表 from 与编排表不一致（不覆盖）：编排=${scriptCity?.name ?? '?'}(${from}) 段表=${legsCity?.name ?? '?'}(${lg.from.id}) ${km >= 0 ? km + ' km' : ''}`,
-            );
-        }
         if (!from || !cityIds.has(from)) errors.push(`${s.eventId} 出发据点 ${from} 不在库`);
         if (s.departTo && !cityIds.has(s.departTo)) errors.push(`${s.eventId} 离队去向据点 ${s.departTo} 不在库`);
         if (!s.enemyFactionId || !factionName.has(s.enemyFactionId)) errors.push(`${s.eventId} 对手势力 ${s.enemyFactionId} 不在库`);
@@ -1482,11 +1476,20 @@ for (const s of orderedScript) {
             ...(isSiege && city ? { targetCityId: city.cityId } : {}),
             ...(city ? { chronicleCity: city } : {}),
             ...(extra.length ? { chronicleCitiesAfter: extra } : {}),
-            // 就地守城不行军：守方守城时途经点一律不写
-            // 🔴 [2026-11-17] GG 分段核校过的场次：途经点与每段走法（陆/海、停靠港）以核校为准（tools/chronicle/import-route-legs.mts）
-            ...(!defendsCity && ROUTE_LEGS[s.eventId]
-                ? { ...(viaPrefix.length + ROUTE_LEGS[s.eventId].via.length ? { routeVia: [...viaPrefix, ...ROUTE_LEGS[s.eventId].via] } : {}), ...(ROUTE_LEGS[s.eventId].final ? { routeFinalLeg: ROUTE_LEGS[s.eventId].final } : {}) }
-                : s.route?.length && !defendsCity ? { routeVia: s.route } : {}),
+            // 就地守城不行军：守方守城时途经点一律不写；路线与走法全取自编排表单一真源
+            ...(!defendsCity && s.route?.length
+                ? {
+                    routeVia: s.route.map((w) => ({
+                        name: w.name,
+                        lat: w.lat,
+                        lng: w.lng,
+                        ...(w.leg ? { leg: resolveScriptLeg(s.eventId, w.leg, errors) } : {}),
+                    })),
+                }
+                : {}),
+            ...(!defendsCity && s.finalLeg
+                ? { routeFinalLeg: resolveScriptLeg(s.eventId, s.finalLeg, errors) }
+                : {}),
             chronicleFrom: from,
             ...(s.departTo ? { chronicleDepartTo: s.departTo } : {}),
             targetLat: lat,
@@ -1610,12 +1613,6 @@ for (let k = 1; k < out.length; k++) {
     if (b.year < a.year) errors.push(`时序倒退：${a.id} ${a.title}（${a.year}）→ ${b.id} ${b.title}（${b.year}）`);
 }
 if (out.length && epilogue) out[out.length - 1].tactical.push(epilogue);
-if (fromMismatchWarnings.length) {
-    console.warn(
-        `⚠ 段表 from 与编排表不一致（不覆盖，共 ${fromMismatchWarnings.length} 场）：\n`
-        + fromMismatchWarnings.map((x) => '  ' + x).join('\n'),
-    );
-}
 if (anchorYearWarnings.length) {
     console.warn(
         `⚠ 未定稿旧章战略锚点建城年晚于事件年（共 ${anchorYearWarnings.length} 处，待逐章重选）：\n`

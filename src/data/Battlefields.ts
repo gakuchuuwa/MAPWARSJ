@@ -86,6 +86,7 @@ export interface BattlefieldData {
      *   · 打**据点**（推罗战役）→ `eventCityId`（值 = `city_*`）
      *   · 打**战场要塞**（一之谷战役）→ 本字段（值 = `bf_*`）
      */
+    /** 已废止的旧兼容字段：战场点（bf_*）只用于野战；攻城／守城必须落真实据点 city_*，严禁使用本字段。 */
     eventBattlefieldId?: string;
     /**
      * 🔴 [2026-09-19 主人定] **战场攻城战的标注套用据点样式**。
