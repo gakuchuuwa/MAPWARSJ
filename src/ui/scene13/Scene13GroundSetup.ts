@@ -27,6 +27,27 @@ import { resolveCityDeBuildingStyle } from '../../systems/cityDeStyle';
 import { setCachedViennaMapData } from './Scene13SpriteCache';
 import { loadDeCampaignMapForGround, populateDeCampaignObjects } from './Scene13DeCampaignLoader';
 import { clampMapWaterRatio, enrichDeBattlefieldMidfield } from './Scene13MapWaterAdapter';
+import { BATTLEFIELDS } from '../../data/Battlefields';
+
+/** 已制作专属古地理烘焙图（public/battlefields/site_bf_*.json）的野战战场白名单 */
+const BAKED_BATTLEFIELD_SITE_IDS = new Set<string>(['bf_wenquanguan']);
+
+/** 按战场中心坐标匹配 15 km 内已烘焙专属图的野战战场 ID */
+function resolveBakedBattlefieldSiteId(lat: number | undefined, lng: number | undefined): string | null {
+    if (lat === undefined || lng === undefined) return null;
+    const cosLat = Math.cos((lat * Math.PI) / 180) || 1;
+    let bestId: string | null = null;
+    let bestKm = 15;
+    for (const bf of BATTLEFIELDS) {
+        if (!BAKED_BATTLEFIELD_SITE_IDS.has(bf.id)) continue;
+        const km = Math.hypot((bf.lat - lat) * 111.32, (bf.lng - lng) * 111.32 * cosLat);
+        if (km < bestKm) {
+            bestKm = km;
+            bestId = bf.id;
+        }
+    }
+    return bestId;
+}
 
 /** 未改造的据点／主题地图数据与在途请求。后续转置、海向校正和城基改造都会另建数组，不回写这里。 */
 const GROUND_MAP_DATA_CACHE = new Map<string, Promise<any | null>>();
@@ -106,7 +127,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer): void {
             }
             return data;
         };
-        const siteId = this.defenderCityId;
+        const siteId = this.defenderCityId || resolveBakedBattlefieldSiteId(this.centerLat, this.centerLng);
         if (siteId) {
             const site = await load('site_' + siteId + '.json');
             if (site) {
@@ -179,15 +200,17 @@ export function requestGroundLayerGL(this: Scene13WarLayer): void {
         // 🔴 [2026-10-13 / 2026-10-19] 据点真实图（header.skeleton）通常保留真实水体；
         //    但 DE 标准河流占比仅约 3.5%（海面占比约 23.5%），若内陆据点（海拔 > 10m 或 waterKind === 'river'）
         //    因现代水库蓄水或大漫滩导致水面占比 > 12%，则将其像海一样的宽阔水面重塑为城侧 3.5 格标准自然河道（relocateTemplateWater）。
-        const oriented = rawMapData?.isDeCampaign ? rawMapData : await this.adaptMapDataSeaOrientation(rawMapData);
+        const hasFixedOrientation = !!(rawMapData?.isDeCampaign || rawMapData?.header?.fixedOrientation);
+        const oriented = hasFixedOrientation ? rawMapData : await this.adaptMapDataSeaOrientation(rawMapData);
         const skelHmin = rawMapData?.header?.skeleton?.hmin ?? (this.environmentPlan?.elevationM ?? 0);
         const isInlandReservoirFlood = !!(rawMapData?.header?.skeleton)
+            && !hasFixedOrientation
             && (skelHmin > 10 || this.environmentPlan?.waterKind === 'river')
             && calcWaterRatio(oriented) > 0.12;
         if (isInlandReservoirFlood && this.environmentPlan && (!this.environmentPlan.waterKind || this.environmentPlan.waterKind === 'none')) {
             this.environmentPlan.waterKind = 'river';
         }
-        const mapDataRaw = (rawMapData?.isDeCampaign || (rawMapData?.header?.skeleton && !isInlandReservoirFlood))
+        const mapDataRaw = (hasFixedOrientation || (rawMapData?.header?.skeleton && !isInlandReservoirFlood))
             ? oriented
             : this.relocateTemplateWater(oriented);
         // 🔴 [2026-10-27 主人令「水域不应超过40%」；2026-11-20 主人确认收紧为 25%]
@@ -202,14 +225,16 @@ export function requestGroundLayerGL(this: Scene13WarLayer): void {
             typeof preYear === 'number' && Number.isFinite(preYear) ? preYear : 0,
             LandSeaSystem.getSampler().getElevationSync(preLat, preLng),
         );
-        const mapData = enrichDeBattlefieldMidfield(
-            mapDataClamped,
-            this.deCity?.width,
-            String(this.defenderCityId ?? this.environmentPlan?.seed ?? 'field'),
-            groundBaseTerrain,
-            this.environmentPlan?.deMapTheme,
-            preTreeKeep,
-        );
+        const mapData = rawMapData?.header?.preserveElev
+            ? mapDataClamped
+            : enrichDeBattlefieldMidfield(
+                mapDataClamped,
+                this.deCity?.width,
+                String(this.defenderCityId ?? this.environmentPlan?.seed ?? 'field'),
+                groundBaseTerrain,
+                this.environmentPlan?.deMapTheme,
+                preTreeKeep,
+            );
         // 🔴 [2026-10-21 主人令「请全部和DE保持一致」]
         //    地面 6 张贴图改由 **DE 烘焙地形直方图** 决定（见 Scene13DeGround.ts）：
         //    `14 Desert→pal`、`12 Grass2→gr2`、`100 Dry Grass→gr7`、`2 Beach→bch`、`10 Forest→for`、`3 Dirt3→ds3`…
@@ -1273,8 +1298,23 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                 ? ['BUILDING:YURT_B', 'BUILDING:YURT_C', 'BUILDING:YURT_D', 'BUILDING:YURT_E', 'BUILDING:YURT_F', 'BUILDING:YURT_G']
                 : [`BUILDING:${deStyle}_HOUSE_AGE2`, `BUILDING:${deStyle}_HOUSE_AGE3`];
 
-    // ── 0. 野战远翼大山（高地/山地在主战场走廊外的远翼高地上随机摆 1 座 DE 大山，每次进战随机选位且绝不压阵） ──
-    if (elevM >= 350 || elevBand === 'mountain' || elevBand === 'alpine' || elevBand === 'high_alpine') {
+    // ── 0. 野战远翼大山（专属战场图若声明 customMountains 则按古地理山脊锚点精准布置；其余高地/山地随机摆 1 座 DE 大山） ──
+    const customMountains = (glLayer.data?.header?.customMountains as Array<{ gx: number; gy: number; scale?: number; flip?: boolean }> | undefined);
+    if (Array.isArray(customMountains) && customMountains.length > 0) {
+        const mountainPool = getClimateMountainPool.call(this, isSnow);
+        if (mountainPool.length > 0) {
+            customMountains.forEach((cm, idx) => {
+                const pt = glLayer.cellToScreen(cm.gx + 0.5, cm.gy + 0.5, VW, VH);
+                const mAsset = mountainPool[idx % mountainPool.length];
+                const mScale = cm.scale ?? 1.8;
+                pushRelic(mAsset, pt.x, pt.y, cm.flip ?? (idx % 2 === 1), mScale, 0, 0, true);
+                spawnMountainFoothillTrees.call(this, pt.x, pt.y, mScale, idx, {
+                    inCorridor: (p) => Math.abs(p.y - cy) < 340,
+                });
+            });
+            glLayer.flushFoundation();
+        }
+    } else if (elevM >= 350 || elevBand === 'mountain' || elevBand === 'alpine' || elevBand === 'high_alpine') {
         const mountainPool = getClimateMountainPool.call(this, isSnow);
         const N = glLayer.data?.width ?? 120;
         const atkSpawns = this.spawns.filter((s) => s.f === 0);

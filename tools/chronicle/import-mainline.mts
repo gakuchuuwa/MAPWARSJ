@@ -550,7 +550,7 @@ const quotaById = new Map(quotaRows.map((r) => [r.id, r]));
 const today = new Date();
 const ymd = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 const snapshot = {
-    说明: `主线 ${out.length} 场 · 九幕体制审读快照（当前切分表共 ${split.chapters.length} 章：第 1 幕 8 章与第 2 幕 5 章已按九幕锁库，第 14 章起待第 3–9 幕逐幕切入；自动生成，勿手改）。正文真源＝引擎全库；本文件由 tools/chronicle/import-mainline.mts 导出，与 ChronicleMainline.generated.ts 同源。禁止手改；改播报只改全库后重跑 import。`,
+    说明: `主线 ${out.length} 场 · 纯九幕 ${split.chapters.length} 章审读快照（第 1 幕 8 章、第 2 幕 5 章已定稿锁库；第 3–9 幕已按九幕方案 B 切入，待逐幕精修播报与按需微调；自动生成，勿手改）。正文真源＝引擎全库；本文件由 tools/chronicle/import-mainline.mts 导出，与 ChronicleMainline.generated.ts 同源。禁止手改；改播报只改全库后重跑 import。`,
     日期: ymd,
     生成器: 'tools/chronicle/import-mainline.mts',
     禁手改: true,

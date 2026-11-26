@@ -852,17 +852,18 @@ export class Scene13GroundLayerGL {
       const sampledTotal = Math.max(1, Math.floor((N - 16) / 2) * Math.floor((N - 16) / 2));
       const reliefRatio = elevatedCells / sampledTotal;
 
+      const preserveElev = !!(data.isDeCampaign || data.header?.preserveElev);
       // 1. 中央城池核心地基保持 0 级平地，交战区侧翼及外围（距离中心 >= 13 格）允许保留 DE SPAWN_ELEVATION 缓坡微丘
       for (let y = 0; y < N; y++) {
         for (let x = 0; x < N; x++) {
-          if (!data.isDeCampaign && Math.hypot(x - cx, y - cy) < 13) {
+          if (!preserveElev && Math.hypot(x - cx, y - cy) < 13) {
             elev[y * N + x] = 0;
           }
         }
       }
 
       // 2. 真实地理导向的 DE 原野有机山丘（平原少丘缓坡，山地沿真实 DEM 山脊波前扩散）
-      const clumps = data.isDeCampaign ? 0 : (ridgeSeeds.length > 24
+      const clumps = preserveElev ? 0 : (ridgeSeeds.length > 24
         ? 12
         : ridgeSeeds.length > 6
           ? 8
@@ -928,7 +929,7 @@ export class Scene13GroundLayerGL {
       for (let pass = 0; pass < 4; pass++) {
         for (let y = 1; y < N - 1; y++) {
           for (let x = 1; x < N - 1; x++) {
-            if (!data.isDeCampaign && Math.hypot(x - cx, y - cy) < 11) {
+            if (!preserveElev && Math.hypot(x - cx, y - cy) < 11) {
               elev[y * N + x] = 0;
               continue;
             }
