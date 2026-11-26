@@ -3046,11 +3046,11 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'bfe_zengguoquan', factionId: 'manzhou_d', cityId: 'city_changsha', generalName: '曾国荃', portrait: '/assets/NORTHEAST/bfe_zengguoquan.png', eliteName: '湘军吉字营', eliteTier: 1 },
         { generalId: 'adao_d_mafushou', factionId: 'manzhou_d', cityId: 'city_kungang', generalName: '马福寿', portrait: '/assets/NORTHEAST/adao_d_mafushou.png', eliteName: '昆岗军台营', eliteTier: 4 },   // [2026-10-31 键名订正：adao_d → manzhou_d]
     
-        { generalId: 'manzhou_d_gen_709', factionId: 'manzhou_d', cityId: 'city_bianliang', generalName: '多铎', portrait: '/assets/NORTHEAST/manzhou_d_gen_709.png', eliteName: '大清中军精骑', eliteTier: 3 },
-        { generalId: 'manzhou_d_gen_710', factionId: 'manzhou_d', cityId: 'city_lingqu', generalName: '孔有德', portrait: '/assets/NORTHEAST/manzhou_d_gen_710.png', eliteName: '大清征战锐卒', eliteTier: 4 },
-        { generalId: 'manzhou_d_gen_726', factionId: 'manzhou_d', cityId: 'city_guihua', generalName: '费扬古', portrait: '/assets/NORTHEAST/manzhou_d_gen_726.png', eliteName: '大清中军精骑', eliteTier: 3 },
-        { generalId: 'manzhou_d_gen_733', factionId: 'manzhou_d', cityId: 'city_wuchang', generalName: '常大淳', portrait: '/assets/NORTHEAST/manzhou_d_gen_733.png', eliteName: '大清征战锐卒', eliteTier: 4 },
-        { generalId: 'manzhou_d_gen_735', factionId: 'manzhou_d', cityId: 'city_chaisang', generalName: '李续宾', portrait: '/assets/NORTHEAST/manzhou_d_gen_735.png', eliteName: '大清中军精骑', eliteTier: 3 },
+        { generalId: 'manzhou_d_gen_709', factionId: 'manzhou_d', cityId: 'city_bianliang', generalName: '多铎', portrait: '/assets/NORTHEAST/manzhou_d_duoduo.png', eliteName: '大清中军精骑', eliteTier: 3 },   // 立绘入库（2026-11-26）：占位名 → 势力+武将 manzhou_d_duoduo.png
+        { generalId: 'manzhou_d_gen_710', factionId: 'manzhou_d', cityId: 'city_lingqu', generalName: '孔有德', portrait: '/assets/NORTHEAST/manzhou_d_kongyoude.png', eliteName: '大清征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：manzhou_d_kongyoude.png
+        { generalId: 'manzhou_d_gen_726', factionId: 'manzhou_d', cityId: 'city_guihua', generalName: '费扬古', portrait: '/assets/NORTHEAST/manzhou_d_feiyanggu.png', eliteName: '大清中军精骑', eliteTier: 3 },   // 立绘入库（2026-11-26）：manzhou_d_feiyanggu.png
+        { generalId: 'manzhou_d_gen_733', factionId: 'manzhou_d', cityId: 'city_wuchang', generalName: '常大淳', portrait: '/assets/NORTHEAST/manzhou_d_changdachun.png', eliteName: '大清征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：manzhou_d_changdachun.png
+        { generalId: 'manzhou_d_gen_735', factionId: 'manzhou_d', cityId: 'city_chaisang', generalName: '李续宾', portrait: '/assets/NORTHEAST/manzhou_d_lixubin.png', eliteName: '大清中军精骑', eliteTier: 3 },   // 立绘入库（2026-11-26）：manzhou_d_lixubin.png
     ],
 
     xinluo: [
@@ -3263,14 +3263,14 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'mohe_wanyanzonghan', factionId: 'dajin', cityId: 'city_huining', generalName: '完颜宗翰', portrait: '/assets/NORTHEAST/mohe_wanyanzonghan.png', eliteName: '女真铁骑', eliteTier: 1 },
 
     
-        { generalId: 'dajin_gen_602', factionId: 'dajin', cityId: 'city_huining', generalName: '乌雅束', portrait: '/assets/NORTHEAST/dajin_gen_602.png', eliteName: '大金中军精骑', eliteTier: 3 },
-        { generalId: 'dajin_gen_607', factionId: 'dajin', cityId: 'city_changan', generalName: '完颜杲', portrait: '/assets/NORTHEAST/dajin_gen_607.png', eliteName: '大金中军精骑', eliteTier: 3 },
-        { generalId: 'dajin_gen_612', factionId: 'dajin', cityId: 'city_wendeng', generalName: '完颜郑家奴', portrait: '/assets/NORTHEAST/dajin_gen_612.png', eliteName: '大金征战锐卒', eliteTier: 4 },
-        { generalId: 'dajin_gen_613', factionId: 'dajin', cityId: 'city_shouxian', generalName: '完颜亮', portrait: '/assets/NORTHEAST/dajin_gen_613.png', eliteName: '大金征战锐卒', eliteTier: 4 },
-        { generalId: 'dajin_gen_614', factionId: 'dajin', cityId: 'city_qufu', generalName: '张安国', portrait: '/assets/NORTHEAST/dajin_gen_614.png', eliteName: '大金征战锐卒', eliteTier: 4 },
-        { generalId: 'dajin_gen_615', factionId: 'dajin', cityId: 'city_bianliang', generalName: '纥石烈志宁', portrait: '/assets/NORTHEAST/dajin_gen_615.png', eliteName: '大金中军精骑', eliteTier: 3 },
-        { generalId: 'dajin_gen_621', factionId: 'dajin', cityId: 'city_beijing', generalName: '完颜承晖', portrait: '/assets/NORTHEAST/dajin_gen_621.png', eliteName: '大金征战锐卒', eliteTier: 4 },
-        { generalId: 'dajin_gen_624', factionId: 'dajin', cityId: 'city_bianliang', generalName: '崔立', portrait: '/assets/NORTHEAST/dajin_gen_624.png', eliteName: '大金征战锐卒', eliteTier: 4 },
+        { generalId: 'dajin_gen_602', factionId: 'dajin', cityId: 'city_huining', generalName: '乌雅束', portrait: '/assets/NORTHEAST/dajin_wuyashu.png', eliteName: '大金中军精骑', eliteTier: 3 },   // 立绘入库（2026-11-26）：dajin_wuyashu.png
+        { generalId: 'dajin_gen_607', factionId: 'dajin', cityId: 'city_changan', generalName: '完颜杲', portrait: '/assets/NORTHEAST/dajin_wanyangao.png', eliteName: '大金中军精骑', eliteTier: 3 },   // 立绘入库（2026-11-26）：dajin_wanyangao.png
+        { generalId: 'dajin_gen_612', factionId: 'dajin', cityId: 'city_wendeng', generalName: '完颜郑家奴', portrait: '/assets/NORTHEAST/dajin_wanyanzhengjianu.png', eliteName: '大金征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：dajin_wanyanzhengjianu.png
+        { generalId: 'dajin_gen_613', factionId: 'dajin', cityId: 'city_shouxian', generalName: '完颜亮', portrait: '/assets/NORTHEAST/dajin_wanyanliang.png', eliteName: '大金征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：dajin_wanyanliang.png
+        { generalId: 'dajin_gen_614', factionId: 'dajin', cityId: 'city_qufu', generalName: '张安国', portrait: '/assets/NORTHEAST/dajin_zhanganguo.png', eliteName: '大金征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：dajin_zhanganguo.png
+        { generalId: 'dajin_gen_615', factionId: 'dajin', cityId: 'city_bianliang', generalName: '纥石烈志宁', portrait: '/assets/NORTHEAST/dajin_heshiliezhining.png', eliteName: '大金中军精骑', eliteTier: 3 },   // 立绘入库（2026-11-26）：dajin_heshiliezhining.png
+        { generalId: 'dajin_gen_621', factionId: 'dajin', cityId: 'city_beijing', generalName: '完颜承晖', portrait: '/assets/NORTHEAST/dajin_wanyanchenghui.png', eliteName: '大金征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：dajin_wanyanchenghui.png
+        { generalId: 'dajin_gen_624', factionId: 'dajin', cityId: 'city_bianliang', generalName: '崔立', portrait: '/assets/NORTHEAST/dajin_cuili.png', eliteName: '大金征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：dajin_cuili.png
     ],
 
     xianbei: [
@@ -4037,7 +4037,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'jinchuan_g_shaluoben', cityId: 'city_leweizhai', generalName: '莎罗奔', portrait: '/assets/TIBET/jinchuan_g_shaluoben.png', eliteName: '金川骑兵', eliteTier: 4 },
         { generalId: 'bfe_sonom', cityId: 'city_leweizhai', generalName: '索诺木', portrait: '/assets/TIBET/bfe_sonom.png', eliteName: '金川骑兵', eliteTier: 4 },
 
-        { generalId: 'agui', factionId: 'manzhou_d', cityId: 'city_shenyang', generalName: '阿桂', portrait: '/assets/NORTHEAST/agui.png', eliteName: '健锐营', eliteTier: 1 },
+        { generalId: 'agui', factionId: 'manzhou_d', cityId: 'city_shenyang', generalName: '阿桂', portrait: '/assets/NORTHEAST/agui.png', eliteName: '健锐营', eliteTier: 1 },   // 立绘回退（2026-11-26）：新图 manzhou_d_agui.png 与多尔衮同图，仍用旧 agui.png
 
     ],
 
@@ -6939,7 +6939,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'nan_xiongnu_gen_184', factionId: 'nan_xiongnu', cityId: 'city_eyangling', generalName: '南单于檀', portrait: '/assets/MONGOL/nan_xiongnu_gen_184.png', eliteName: '南匈征战锐卒', eliteTier: 4 },
     ],
     nikan_wailan: [
-        { generalId: 'haixi_nvzhen_gen_703', factionId: 'nikan_wailan', cityId: 'city_hetuala', generalName: '尼堪外兰', portrait: '/assets/NORTHEAST/haixi_nvzhen_gen_703.png', eliteName: '海西征战锐卒', eliteTier: 4 },
+        { generalId: 'haixi_nvzhen_gen_703', factionId: 'nikan_wailan', cityId: 'city_hetuala', generalName: '尼堪外兰', portrait: '/assets/NORTHEAST/haixi_nvzhen_nikanwailan.png', eliteName: '海西征战锐卒', eliteTier: 4 },   // 立绘入库（2026-11-26）：haixi_nvzhen_nikanwailan.png
     ],
     nizari: [
         { generalId: 'nizari_gen_631', factionId: 'nizari', cityId: 'city_alamut', generalName: '鲁克赖丁·库尔沙', portrait: '/assets/PERSIAN/nizari_gen_631.png', eliteName: '木剌征战锐卒', eliteTier: 4 },
