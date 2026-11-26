@@ -1,5 +1,5 @@
 /**
- * MAPWAR 立绘调校（网格化批量对齐版）
+ * MAPWAR 立绘调校
  * 访问：http://localhost:5173/portrait-tuner.html
  */
 import {
@@ -79,10 +79,8 @@ app.innerHTML = `
 <header class="pt-header">
   <div class="pt-title">MAPWAR 立绘调校</div>
   <div class="pt-header-actions">
-    <span class="pt-hint">快捷键：A 自动对齐，[ ] 上/下一张，方向键平移，W/S 缩放（Shift 加速）</span>
+    <span class="pt-hint">快捷键：[ ] 上/下一张，方向键平移，W/S 缩放（Shift 加速），Ctrl+S 保存</span>
     <a href="/" class="pt-link">← 返回游戏</a>
-    <button type="button" id="pt-auto-align" class="pt-btn pt-btn-ghost" title="按含盔头高自动设置 scale/offsetY（头部大小与上下位置），offsetX 交手动。纯预览：Ctrl+S 才写盘，重新加载放弃">🎯 自动对齐 (A)</button>
-    <button type="button" id="pt-batch-align" class="pt-btn pt-btn-ghost" title="当前文件夹全部立绘自动对齐。纯预览不落盘：满意 Ctrl+S 写盘（会覆盖本夹已有手调值），不满意点重新加载还原">⚡ 批量对齐本夹</button>
     <button type="button" id="pt-reload" class="pt-btn pt-btn-ghost">重新加载</button>
     <button type="button" id="pt-save-file" class="pt-btn pt-btn-primary">保存 (Ctrl+S)</button>
   </div>
@@ -104,6 +102,10 @@ app.innerHTML = `
       <div id="pt-gen-portrait" class="pt-gen-portrait"></div>
       <button type="button" id="pt-bind-btn" class="pt-btn pt-btn-primary" style="width:100%;" disabled>绑定选中图给该武将</button>
       <div id="pt-bind-status" style="font-size:12px;margin-top:6px;min-height:16px;"></div>
+    </div>
+    <div style="margin-top:14px;padding-top:12px;border-top:1px solid #2a2620;">
+      <div id="pt-missing-title" style="font-weight:600;margin-bottom:6px;">❌ 缺失立绘报错</div>
+      <div id="pt-missing-list" style="font-size:12px;max-height:240px;overflow-y:auto;"></div>
     </div>
     <div style="margin-top:14px;padding-top:12px;border-top:1px solid #2a2620;">
       <div style="font-weight:600;margin-bottom:6px;">⚠️ 立绘重复检测</div>
@@ -130,6 +132,8 @@ const els = {
     genPortrait: document.getElementById('pt-gen-portrait')!,
     bindBtn: document.getElementById('pt-bind-btn') as HTMLButtonElement,
     bindStatus: document.getElementById('pt-bind-status')!,
+    missingTitle: document.getElementById('pt-missing-title')!,
+    missingList: document.getElementById('pt-missing-list')!,
     dupList: document.getElementById('pt-dup-list')!,
 };
 
@@ -148,7 +152,17 @@ function injectStyles(): void {
       .pt-sidebar {
         width: 260px; border-right: 1px solid #2a2620; padding: 12px;
         display: flex; flex-direction: column; gap: 8px; background: #12100e;
+        overflow-y: auto;
       }
+      .pt-missing-item {
+        margin-bottom: 6px; padding: 5px 7px; background: #2c1717;
+        border: 1px solid #5c2b2b; border-radius: 3px; cursor: pointer;
+        transition: background 0.12s, border-color 0.12s;
+      }
+      .pt-missing-item:hover { background: #3b1e1e; border-color: #8c3f3f; }
+      .pt-missing-name { color: #ffb4a8; font-weight: 600; }
+      .pt-missing-reason { color: #e09686; font-size: 11px; word-break: break-all; margin-top: 2px; }
+      .pt-missing-meta { color: #a88880; font-size: 10px; margin-top: 2px; }
       .pt-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
       .pt-label { font-size: 12px; color: #a89f8f; display: flex; flex-direction: column; gap: 4px; }
       .pt-select, .pt-input {
@@ -258,12 +272,40 @@ function getFolderGuide(folder: string): PortraitFolderGuide {
     };
 }
 
-function getImageHashTag(path: string): string {
+/** 目录索引：O(1) 查立绘 hash、存在性、内容重复组（省去重复全盘扫哈希） */
+const pathToHash = new Map<string, string>();
+const hashToPaths = new Map<string, string[]>();
+/** 内容完全相同的立绘分组：path → 同组其它文件 */
+const duplicateSiblings = new Map<string, string[]>();
+
+function escapeHtml(s: string): string {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function rebuildCatalogIndexes(): void {
+    pathToHash.clear();
+    hashToPaths.clear();
+    duplicateSiblings.clear();
     for (const cat of portraitCatalog) {
-        const found = cat.images.find((img) => img.path === path);
-        if (found?.hash) return found.hash.slice(0, 10);
+        for (const img of cat.images) {
+            pathToHash.set(img.path, img.hash);
+            if (!img.hash) continue;
+            const arr = hashToPaths.get(img.hash);
+            if (arr) arr.push(img.path);
+            else hashToPaths.set(img.hash, [img.path]);
+        }
     }
-    return '';
+    for (const paths of hashToPaths.values()) {
+        if (paths.length < 2) continue;
+        for (const p of paths) {
+            duplicateSiblings.set(p, paths.filter((q) => q !== p));
+        }
+    }
+}
+
+function getImageHashTag(path: string): string {
+    const hash = pathToHash.get(path);
+    return hash ? hash.slice(0, 10) : '';
 }
 
 function buildThumbUrl(path: string): string {
@@ -332,13 +374,10 @@ function renderGrid(): void {
     });
 
     const imageCount = Object.keys(adjustData.images ?? {}).length;
-    const folderCount = Object.keys(adjustData.folders ?? {}).length;
     const total = portraitCatalog.reduce((n, c) => n + c.images.length, 0);
     els.stats.textContent = `已调校单张：${imageCount} 张 | 共有立绘 ${total} 张`;
 
-    setTimeout(() => {
-        updateAllGridTransforms();
-    }, 50);
+    updateAllGridTransforms();
 }
 
 function updateAllGridTransforms(): void {
@@ -508,15 +547,11 @@ async function saveAdjustToServer(showToast = true): Promise<void> {
         //   会把全库 1.5GB PNG 完整读盘算 MD5（实测 2.3 秒/次）——就是主人反馈的
         //   "保存一张要等会才能读下一张"。校验只需要文件名，用启动时已加载的目录快照即可；
         //   代价是快照可能过期（本次会话中途删的图拦不住），下次打开 tuner 的自检弹窗会兜底。
-        const diskPaths = new Set<string>();
-        for (const c of portraitCatalog) {
-            for (const img of c.images) diskPaths.add(img.path);
-        }
         skippedOrphans = 0;
         for (const k of keysBeingSaved) {
             const v = adjustData.images?.[k];
             if (!v) continue;
-            if (diskPaths.size > 0 && !diskPaths.has(k)) {
+            if (pathToHash.size > 0 && !pathToHash.has(k)) {
                 // 文件已不存在：不写死键，提示主人（防"调好又变"）
                 skippedOrphans++;
                 continue;
@@ -562,117 +597,6 @@ async function saveAdjustToServer(showToast = true): Promise<void> {
     for (const k of keysBeingSaved) {
         document.getElementById(`card-${safeCardId(k)}`)?.classList.add('is-tuned');
     }
-}
-
-/**
- * 一键自动对齐三件套：scale（头部大小·按含盔头高）/ offsetY（上下）/ offsetX（横向，当前恒 0）。
- * 依据见 tools/PortraitAlign/align_one.py（判据=含盔头高，脸高兜底）。
- *
- * 2026-08-03 主人定：自动对齐一律【纯预览】——结果写入内存 + 标脏键，
- * 绝不置 dirty（置了它，切图/换夹的自动保存就会把预览悄悄写盘）。
- * 满意 Ctrl+S 落盘；不满意点「重新加载」还原。切图预览不丢（已写入 adjustData）。
- * 注意：预览期间再手动微调（dirty 变 true），切图会连预览一起存盘。
- */
-function autoAlignSelected(): Promise<void> {
-    return serialize(async () => {
-        if (!selectedImage) {
-            showSaveToast('请先选中一张立绘', true);
-            return;
-        }
-        showSaveToast('检测中…');
-        try {
-            const res = await fetch(`/api/portrait-auto-align?path=${encodeURIComponent(selectedImage)}`);
-            const j = await res.json();
-            if (!j.ok) {
-                showSaveToast(`自动对齐失败：${j.reason ?? '未知'}`, true);
-                return;
-            }
-            const before = { ...draft };
-            if (typeof j.scale === 'number') draft.scale = j.scale;
-            if (typeof j.offsetX === 'number') draft.offsetX = j.offsetX;
-            if (typeof j.offsetY === 'number') draft.offsetY = j.offsetY;
-            // 预览语义：写内存 + 脏键（Ctrl+S 才落盘），不置 dirty（防切图自动保存）
-            adjustData.images = adjustData.images ?? {};
-            adjustData.images[selectedImage] = { scale: draft.scale, offsetX: draft.offsetX, offsetY: draft.offsetY };
-            dirtyKeys.add(selectedImage);
-            editVersion++;
-            updateGridTransformWithSiblings(selectedImage);
-            const parts = [
-                `scale ${before.scale.toFixed(2)}→${j.scale.toFixed(2)}`,
-                `offsetY ${before.offsetY}→${j.offsetY}`,
-            ];
-            if (j.offsetX !== 0) parts.push(`offsetX ${before.offsetX}→${j.offsetX}`);
-            const metricTag = j.metric === 'face' ? '｜按脸兜底' : '';
-            showSaveToast(`🎯 ${parts.join('  ')}（置信度 ${j.score}${metricTag}）未保存：Ctrl+S 写盘 / 重新加载放弃`);
-        } catch (e) {
-            showSaveToast(`自动对齐失败：${e}`, true);
-        }
-    });
-}
-
-/**
- * 批量自动对齐当前文件夹：逐张调 /api/portrait-auto-align，结果写入 adjustData.images（内存预览），
- * 不自动保存 —— 网格全部刷新成自动对齐效果，主人 Ctrl+S 才落盘。
- * 检测失败/超时的图跳过并计数，绝不覆盖已有手调值之外的东西（只改检测成功的那几张）。
- */
-function batchAlignSelected(): Promise<void> {
-    return serialize(async () => {
-        const images = getFilteredImages();
-        if (images.length === 0) {
-            showSaveToast('当前文件夹没有立绘', true);
-            return;
-        }
-        // 2026-08-03 血训修正：批量对齐只写内存预览 + 标记脏键，绝不自动落盘。
-        // 之前改成"自动保存"导致点一下就把该夹手调值覆盖写进磁盘（主人实测后不满）。
-        // 现在：预览满意 → Ctrl+S 才写盘；不满意 → 重新加载还原。刷新页面会丢预览（预览的代价）。
-        if (!confirm(`对当前文件夹 ${images.length} 张立绘执行自动对齐？\n只预览不保存：满意请 Ctrl+S 写盘，不满意点「重新加载」还原。检测失败/无脸的图跳过。`)) return;
-        showSaveToast(`⏳ 批量对齐中… 0/${images.length}`, false, true);
-        adjustData.images = adjustData.images ?? {};
-        let ok = 0, fail = 0;
-        for (let i = 0; i < images.length; i++) {
-            const p = images[i];
-            try {
-                const res = await fetch(`/api/portrait-auto-align?path=${encodeURIComponent(p)}`);
-                const j = await res.json();
-                if (j.ok) {
-                    adjustData.images[p] = { scale: j.scale, offsetX: j.offsetX ?? 0, offsetY: j.offsetY };
-                    dirtyKeys.add(p); // 标记脏键：Ctrl+S 时才会写盘
-                    ok++;
-                } else {
-                    fail++;
-                }
-            } catch {
-                fail++;
-            }
-            // 持久进度：每张都刷新（不清空），完成后显示最终结果
-            showSaveToast(`⏳ 批量对齐中… ${i + 1}/${images.length}（成功 ${ok}，跳过 ${fail}）`, false, true);
-        }
-        // ⚠ 不置 dirty：切图/换夹的自动保存只认 dirty 标志，置了它预览就会在
-        // 下一次点卡片时被悄悄写盘，"等主人确认再保存"被绕过。dirtyKeys 已标好，
-        // Ctrl+S（requestSave → saveAdjustToServer）不看 dirty、只看 dirtyKeys，照常能存。
-        // 注意：预览期间若再手动微调任何一张（dirty 会变 true），切图就会连预览一起存盘。
-        editVersion++;
-        if (selectedImage) loadDraftForSelected();
-        renderGrid();
-        // 全部卡片立即应用新调校，无需点击
-        updateAllGridTransforms();
-        showSaveToast(`✅ 批量对齐预览完成：${ok} 张已更新，${fail} 张跳过（保留原值）。\n满意请 Ctrl+S 写盘；不满意点「重新加载」还原。`, false, true);
-    });
-}
-
-/** 内容完全相同的立绘分组：path → 同组其它文件 */
-const duplicateSiblings = new Map<string, string[]>();
-
-async function loadDuplicates(): Promise<void> {
-    try {
-        const res = await fetch('/api/portrait-duplicates');
-        if (!res.ok) return;
-        const groups: string[][] = await res.json();
-        duplicateSiblings.clear();
-        for (const g of groups) {
-            for (const p of g) duplicateSiblings.set(p, g.filter((q) => q !== p));
-        }
-    } catch { /* 拿不到就退化成不联动，不影响主流程 */ }
 }
 
 /** 手动保存入口（按钮 / Ctrl+S）：排队 + 统一报错 */
@@ -734,32 +658,25 @@ function bindEvents(): void {
         void requestSave();
     });
 
-    document.getElementById('pt-auto-align')!.addEventListener('click', () => {
-        void autoAlignSelected();
-    });
-
-    document.getElementById('pt-batch-align')!.addEventListener('click', () => {
-        void batchAlignSelected();
-    });
-
     document.getElementById('pt-reload')!.addEventListener('click', () => {
         // 🔴 [2026-11-07 主人报「立绘名字和文件夹中不同步」] 旧版只重读调校表、**不重扫立绘目录**：
         //   立绘目录是打开页面那一瞬间的快照，之后磁盘上 rename / 新增 / 删除（dev 启动的分类改名脚本、
         //   F2 换图、外部改名、别的标签页绑图）一律看不到——网格里挂的还是旧文件名、文件夹下拉还是旧张数，
         //   必须 F5 整页刷新才同步。这里连目录一起重扫，名字与张数一律以磁盘当前内容为准。
         void serialize(async () => {
-            // 目录接口要把全库 1.5GB PNG 逐个算 MD5（实测 5～9 秒），先给个常驻提示，别让人以为按钮没反应
-            showSaveToast('⏳ 正在按磁盘重扫立绘目录（全库算哈希，约 5–9 秒）…', false, true);
+            showSaveToast('⏳ 正在按磁盘重扫立绘目录…', false, true);
             try {
-                await loadCatalogFromServer();
-                await loadAdjustFromServer();
+                await Promise.all([
+                    loadCatalogFromServer(),
+                    loadAdjustFromServer(),
+                    loadGenerals(),
+                ]);
                 populateFolders();
                 loadDraftForSelected();
                 renderGrid();
                 const total = portraitCatalog.reduce((n, c) => n + c.images.length, 0);
-                await loadGenerals();
+                checkMissingPortraits();
                 checkDuplicatePortraits();
-                await loadDuplicates();
                 updateBindPanel();
                 showSaveToast(`✓ 已按磁盘重扫：${portraitCatalog.length} 个文件夹 / ${total} 张立绘`
                     + `\n当前夹 ${selectedFolder} 已重读；若刚在磁盘上改过名，这里显示的就是新名字。`, false, true);
@@ -780,12 +697,6 @@ function bindEvents(): void {
         }
 
         if (!selectedImage) return;
-
-        if (e.key === 'a' || e.key === 'A') {
-            e.preventDefault();
-            void autoAlignSelected();
-            return;
-        }
 
         let changed = false;
         const speed = e.shiftKey ? 10 : 1;
@@ -864,6 +775,7 @@ async function loadCatalogFromServer(): Promise<void> {
     if (!res.ok) throw new Error(await res.text());
     portraitCatalog = await res.json();
     if (portraitCatalog.length === 0) throw new Error('未扫描到任何立绘 PNG');
+    rebuildCatalogIndexes();
 
     const savedFolder = selectedFolder || (() => { try { return localStorage.getItem('pt_selected_folder') ?? ''; } catch { return ''; } })();
     const matchedCat = portraitCatalog.find((c) => c.folder === savedFolder) ?? portraitCatalog[0];
@@ -1046,8 +958,12 @@ async function bindSelectedImageToGeneralInner(): Promise<void> {
         if (!res.ok || !result.ok) throw new Error(result.error || `HTTP ${res.status}`);
         els.bindStatus.textContent = `✓ ${gen.generalName} 新立绘已就位：${result.portraitPath || ''}（旧立绘已转闲置）`;
         els.bindStatus.style.color = '#8bbf7a';
-        await loadGenerals();
-        await loadCatalogFromServer();
+        // 服务端绑定时已把源图调校迁移/同步到新路径——取回最新数据，防止本页后续保存把它覆盖掉
+        await Promise.all([
+            loadGenerals(),
+            loadCatalogFromServer(),
+            loadAdjustFromServer(),
+        ]);
         // 🔴 [2026-11-07] 绑定会把源图改名/复制成 {势力key_拼音}.png，旧路径随之消失；
         //   loadCatalogFromServer 发现当前选中项不在了，会回落到本夹第一张——
         //   屏幕上突然换成另一张图，看着就像「名字和文件夹不同步」。绑定成功后直接指到新文件。
@@ -1056,16 +972,14 @@ async function bindSelectedImageToGeneralInner(): Promise<void> {
             selectedFolder = boundPath.replace(/\/[^/]+$/, '/');
             selectedImage = boundPath;
         }
-        // 服务端绑定时已把源图调校迁移/同步到新路径——取回最新数据，防止本页后续保存把它覆盖掉
-        await loadAdjustFromServer();
         loadDraftForSelected();
         populateFolders();
         renderGrid();
         if (boundPath) {
             document.getElementById(`card-${safeCardId(boundPath)}`)?.classList.add('is-active');
         }
+        checkMissingPortraits();
         checkDuplicatePortraits();
-        await loadDuplicates();
         updateBindPanel();
     } catch (e) {
         els.bindStatus.textContent = `✗ 绑定失败：${e instanceof Error ? e.message : String(e)}`;
@@ -1075,25 +989,57 @@ async function bindSelectedImageToGeneralInner(): Promise<void> {
     }
 }
 
-function checkDuplicatePortraits(): void {
-    // 从已加载的立绘目录建立 hash → paths 索引
-    const hashToPaths = new Map<string, string[]>();
-    const pathToHash = new Map<string, string>();
-    for (const cat of portraitCatalog) {
-        for (const img of cat.images) {
-            pathToHash.set(img.path, img.hash);
-            const arr = hashToPaths.get(img.hash) || [];
-            arr.push(img.path);
-            hashToPaths.set(img.hash, arr);
+function checkMissingPortraits(): void {
+    const missing: Array<{ gen: GeneralEntry; reason: string }> = [];
+    for (const g of generals) {
+        const p = (g.portrait ?? '').trim();
+        if (!p) {
+            missing.push({ gen: g, reason: '未配置立绘路径' });
+        } else if (!/\.png$/i.test(p)) {
+            missing.push({ gen: g, reason: `立绘格式非 PNG：${p}` });
+        } else if (pathToHash.size > 0 && !pathToHash.has(p)) {
+            missing.push({ gen: g, reason: `立绘文件不存在：${p}` });
         }
     }
 
+    if (missing.length === 0) {
+        els.missingTitle.innerHTML = '❌ 缺失立绘报错';
+        els.missingList.innerHTML = '<span style="color:#7cb87c">✓ 全部武将均有有效立绘</span>';
+        return;
+    }
+
+    els.missingTitle.innerHTML = `❌ 缺失立绘报错 <span style="color:#ff8a7a;">（${missing.length} 将）</span>`;
+    els.missingList.innerHTML = missing.map(({ gen, reason }) => `
+      <div class="pt-missing-item" data-general-id="${escapeHtml(gen.generalId)}" title="点击选中该武将以绑定立绘">
+        <div class="pt-missing-name">${escapeHtml(gen.generalName)}（${escapeHtml(gen.generalId)}）</div>
+        <div class="pt-missing-reason">${escapeHtml(reason)}</div>
+        <div class="pt-missing-meta">${escapeHtml(gen.region)}${gen.cityName ? ` · ${escapeHtml(gen.cityName)}` : ''}</div>
+      </div>
+    `).join('');
+
+    els.missingList.querySelectorAll('.pt-missing-item').forEach((item) => {
+        item.addEventListener('click', () => {
+            const gid = (item as HTMLElement).dataset.generalId;
+            if (!gid) return;
+            selectedGeneralId = gid;
+            if (els.genSearch.value) {
+                els.genSearch.value = '';
+                try { localStorage.setItem('pt_gen_search', ''); } catch { /* ignore */ }
+            }
+            renderGeneralOptions();
+            els.genSelect.focus();
+            els.genSelect.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    });
+}
+
+function checkDuplicatePortraits(): void {
     // 按内容 hash 分组所有武将
     const byHash = new Map<string, GeneralEntry[]>();
     for (const g of generals) {
         if (!g.portrait) continue;
         const hash = pathToHash.get(g.portrait);
-        if (!hash) continue; // 立绘不在目录中（可能是未扫描到）
+        if (!hash) continue; // 立绘不在目录中（已在缺失立绘报错中列出）
         const arr = byHash.get(hash) || [];
         arr.push(g);
         byHash.set(hash, arr);
@@ -1143,13 +1089,9 @@ function checkDuplicatePortraits(): void {
  */
 async function reportOrphanAdjustKeys(): Promise<void> {
     if (!adjustData?.images) return;
-    const diskPaths = new Set<string>();
-    for (const cat of portraitCatalog) {
-        for (const img of cat.images) diskPaths.add(img.path);
-    }
     // 目录快照空着 = 目录接口没加载成功，此时全表都会误判失联
-    if (diskPaths.size === 0) return;
-    const orphans = Object.keys(adjustData.images).filter((k) => !diskPaths.has(k));
+    if (pathToHash.size === 0) return;
+    const orphans = Object.keys(adjustData.images).filter((k) => !pathToHash.has(k));
     if (orphans.length === 0) return;
 
     // 只在控制台留痕，**不写盘、不 delete**。图回来了这些键会自动重新生效。
@@ -1168,19 +1110,18 @@ async function boot(): Promise<void> {
     } catch { /* ignore */ }
     bindEvents();
 
-    await loadCatalogFromServer();
+    await Promise.all([
+        loadCatalogFromServer(),
+        loadGenerals(),
+        loadAdjustFromServer().catch((err) => {
+            console.warn('[PortraitTuner] 使用内置默认配置', err);
+            adjustData = structuredClone(DEFAULT_PORTRAIT_ADJUST);
+        }),
+    ]);
+
     populateFolders();
-    await loadGenerals();
+    checkMissingPortraits();
     checkDuplicatePortraits();
-    await loadDuplicates();
-
-    try {
-        await loadAdjustFromServer();
-    } catch (err) {
-        console.warn('[PortraitTuner] 使用内置默认配置', err);
-        adjustData = structuredClone(DEFAULT_PORTRAIT_ADJUST);
-    }
-
     await reportOrphanAdjustKeys();
 
     loadDraftForSelected();

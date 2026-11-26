@@ -468,9 +468,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/HUGUANG/heng_hetengjiao.png": {
-            "scale": 0.92,
+            "scale": 1.07,
             "offsetX": 0,
-            "offsetY": 32
+            "offsetY": -1
         },
         "/assets/NORTHEAST/eluoke_amuhaer.png": {
             "scale": 0.96,
@@ -1318,9 +1318,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -33
         },
         "/assets/HUGUANG/cen_d_cenmeng.png": {
-            "scale": 1.06,
-            "offsetX": 0,
-            "offsetY": 14
+            "scale": 1.21,
+            "offsetX": 17,
+            "offsetY": 11
         },
         "/assets/WEI/yangshe_yangshezhi.png": {
             "scale": 1,
@@ -10483,7 +10483,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 41
         },
         "/assets/HUGUANG/han_liubiao.png": {
-            "scale": 1.26,
+            "scale": 1.16,
             "offsetX": 26,
             "offsetY": 9
         },
@@ -12202,11 +12202,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL/chuguo_qingxiangwang.png": {
-            "scale": 1.14,
-            "offsetX": 3,
-            "offsetY": 1
-        },
         "/assets/WEI/wei_mangmao.png": {
             "scale": 1.12,
             "offsetX": 10,
@@ -12596,6 +12591,66 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -23
+        },
+        "/assets/HUGUANG/楚王 (1).png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": 27
+        },
+        "/assets/HUGUANG/chuguo_fuchu.png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": 27
+        },
+        "/assets/HUGUANG/楚王 (2).png": {
+            "scale": 1.06,
+            "offsetX": 0,
+            "offsetY": 10
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_99.png": {
+            "scale": 1.14,
+            "offsetX": 3,
+            "offsetY": 1
+        },
+        "/assets/HUGUANG/chuguo_qingxiangwang.png": {
+            "scale": 1.06,
+            "offsetX": 0,
+            "offsetY": 10
+        },
+        "/assets/HUGUANG/楚王 (3).png": {
+            "scale": 1.33,
+            "offsetX": 36,
+            "offsetY": -26
+        },
+        "/assets/HUGUANG/cen_d_cenyunhan.png": {
+            "scale": 0.94,
+            "offsetX": 0,
+            "offsetY": -18
+        },
+        "/assets/HUGUANG/chuguo_doubobi.png": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": 6
+        },
+        "/assets/HUGUANG/chuguo_caojiu.png": {
+            "scale": 1.21,
+            "offsetX": 0,
+            "offsetY": -8
+        },
+        "/assets/HUGUANG/chuguo_longju.png": {
+            "scale": 1.13,
+            "offsetX": 0,
+            "offsetY": -12
+        },
+        "/assets/HUGUANG/chuguo_pandang.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -30
+        },
+        "/assets/HUGUANG/desheng_liutong.png": {
+            "scale": 1.12,
+            "offsetX": 0,
+            "offsetY": -13
         }
     },
     "folderGuides": {

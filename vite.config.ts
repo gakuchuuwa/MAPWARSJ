@@ -2550,44 +2550,6 @@ export default defineConfig({
                     });
                 });
 
-                // ────────────────────────────────────────────────────────
-                // 立绘自动垂直对齐（2026-07-31）
-                //   只算 offsetY。scale 经 400 张留一法验证不可自动（见 align_one.py 注释）。
-                // ────────────────────────────────────────────────────────
-                server.middlewares.use('/api/portrait-auto-align', (req, res) => {
-                    const send = (code: number, obj: unknown) => {
-                        res.statusCode = code;
-                        res.setHeader('Content-Type', 'application/json');
-                        res.end(JSON.stringify(obj));
-                    };
-                    const parsedUrl = new URL(req.url ?? '', 'http://x');
-                    const q = parsedUrl.searchParams.get('path') ?? '';
-                    const hasContentTag = Boolean(parsedUrl.searchParams.get('v'));
-                    if (!/^\/assets\/[^/]+\/[^/]+\.png$/i.test(q)) {
-                        send(400, { ok: false, reason: '非法图片路径' });
-                        return;
-                    }
-                    const abs = path.resolve(__dirname, 'public', q.replace(/^\//, ''));
-                    if (!abs.startsWith(path.resolve(__dirname, 'public', 'assets'))) {
-                        send(400, { ok: false, reason: '路径越界' });
-                        return;
-                    }
-                    const script = path.resolve(__dirname, 'tools/PortraitAlign/align_one.py');
-                    const alignT0 = Date.now();   // 计时：正常 ~0.4s（py 冷启动+检测）；飙高说明 CPU 被挤或杀毒拦 py
-                    execFile('py', [script, abs], { timeout: 30000 }, (err, stdout, stderr) => {
-                        console.log(`🎯 [AutoAlign] ${q} (${Date.now() - alignT0}ms)`);
-                        if (err && !stdout) {
-                            send(500, { ok: false, reason: `检测器调用失败: ${err.message}`, stderr: String(stderr).slice(0, 300) });
-                            return;
-                        }
-                        try {
-                            send(200, JSON.parse(String(stdout).trim().split('\n').pop() || '{}'));
-                        } catch {
-                            send(500, { ok: false, reason: '检测器输出无法解析', raw: String(stdout).slice(0, 300) });
-                        }
-                    });
-                });
-
                 // 内容完全相同的立绘分组（供「调好一张，重复图自动跟随」）
                 // 同一张图的正确缩放位移必然相同，所以同步是可证明正确的，不是启发式。
                 server.middlewares.use('/api/portrait-duplicates', (_req, res) => {
@@ -4179,10 +4141,14 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = ${body};
 `;
 }
 
+/** 立绘 MD5 缓存：按文件 mtimeMs + size 复用，避免每次重载/绑图都把全库 PNG 重新读盘 */
+const portraitCatalogHashCache = new Map<string, { mtimeMs: number; size: number; hash: string }>();
+
 /** 扫描 public/assets 生成立绘调校目录（开发服务器专用） */
 function serverBuildPortraitCatalog(assetsRoot: string): { folder: string; label: string; images: { path: string; hash: string }[] }[] {
     const EXCLUDED = new Set(['UI', 'avg', 'inbox']);
     const byFolder = new Map<string, { path: string; hash: string }[]>();
+    const seenAbs = new Set<string>();
 
     if (!fs.existsSync(assetsRoot)) return [];
 
@@ -4195,9 +4161,17 @@ function serverBuildPortraitCatalog(assetsRoot: string): { folder: string; label
         for (const file of fs.readdirSync(dirPath)) {
             if (!file.toLowerCase().endsWith('.png')) continue;
             const fullPath = path.join(dirPath, file);
+            seenAbs.add(fullPath);
             let hash = '';
             try {
-                hash = crypto.createHash('md5').update(fs.readFileSync(fullPath)).digest('hex');
+                const st = fs.statSync(fullPath);
+                const cached = portraitCatalogHashCache.get(fullPath);
+                if (cached && cached.mtimeMs === st.mtimeMs && cached.size === st.size) {
+                    hash = cached.hash;
+                } else {
+                    hash = crypto.createHash('md5').update(fs.readFileSync(fullPath)).digest('hex');
+                    portraitCatalogHashCache.set(fullPath, { mtimeMs: st.mtimeMs, size: st.size, hash });
+                }
             } catch (_) { /* ignore */ }
             images.push({ path: `${folderKey}${file}`, hash });
         }
@@ -4206,6 +4180,10 @@ function serverBuildPortraitCatalog(assetsRoot: string): { folder: string; label
             images.sort((a, b) => a.path.localeCompare(b.path, 'zh-CN'));
             byFolder.set(folderKey, images);
         }
+    }
+
+    for (const key of portraitCatalogHashCache.keys()) {
+        if (!seenAbs.has(key)) portraitCatalogHashCache.delete(key);
     }
 
     return Array.from(byFolder.entries())
