@@ -1234,6 +1234,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "海战",
             "role": "attacker",
             "targetName": "米利都港外拉德岛海域",
+            "chronicleCity": {
+                "cityId": "city_miletus",
+                "before": "aiaoniya",
+                "after": "aqimeinide"
+            },
             "routeVia": [
                 {
                     "name": "米利都",
@@ -1277,66 +1282,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0067",
-        "baton": "3",
-        "year": -494,
-        "season": 2,
-        "title": "米利都围城战",
-        "kind": "battle",
-        "place": {
-            "name": "伊奥尼亚首府米利都",
-            "lat": 37.53,
-            "lng": 27.278
-        },
-        "leadGeneralId": "gen_artaphernes",
-        "strategic": [
-            "公元前四九四年秋，拉德海面萨摩斯退帆，希腊舰队土崩瓦解。失去海上屏障的米利都孤立无援，沦为最后目标。阿尔塔弗涅斯乘胜收紧陆上包围圈，腓尼基战船封死海港。爱奥尼亚最富庶的城邦危在旦夕，城头守军只能拼死一搏。"
-        ],
-        "tactical": [
-            "米利都城墙临海筑起，港湾与陆墙互为犄角，易守难攻。波斯舰队在海上切断一切粮草与援兵，不许片帆出入。陆上工兵顶着箭雨，在盾牌掩护下步步逼近城根。阿尔塔弗涅斯命人昼夜掘开地道，并推上攻城具猛撞薄弱城垣。坑道与冲车齐发，城根土石不断崩落，陆海两面同时吃紧。"
-        ],
-        "source": "希罗多德·历史·第六卷",
-        "chapter": {
-            "no": 1,
-            "title": "波斯帝国兴起与伊奥尼亚起义",
-            "act": 1,
-            "actTitle": "方阵、战车与大一统开山",
-            "first": false,
-            "actFirst": false
-        },
-        "battleCategory": "攻城",
-        "winner": "attacker",
-        "battle": {
-            "generalId": "gen_artaphernes",
-            "battleId": "chron:evt_0067",
-            "battleName": "米利都围城战",
-            "battleYear": -494,
-            "battleType": "siege",
-            "battleCategory": "攻城",
-            "role": "attacker",
-            "targetName": "伊奥尼亚首府米利都",
-            "targetCityId": "city_miletus",
-            "chronicleCity": {
-                "cityId": "city_miletus",
-                "before": "aiaoniya",
-                "after": "aqimeinide"
-            },
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_miletus",
-            "targetLat": 37.53,
-            "targetLng": 27.278,
-            "myTroops": 20000,
-            "enemyFactionId": "aiaoniya",
-            "enemyFactionName": "爱奥尼亚",
-            "enemyGeneralId": "aiaoniya_miletus_shouling",
-            "enemyTroops": 20000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0072",
         "baton": "3",
         "year": -490,
@@ -1350,7 +1295,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_datis",
         "strategic": [
-            "米利都城破人亡，爱奥尼亚起义终被波斯铁腕扑灭。四年过去，大流士一世不忘雅典焚毁撒狄之仇，命达提斯挂帅西征。波斯舰队自奇里乞亚启航，载满步骑与战马横渡东爱琴海。达提斯志在惩戒雅典，舰队率先开赴爱奥尼亚故地集结。",
+            "拉德海战萨摩斯退帆，伊奥尼亚舰队溃散，米利都随即陷落，爱奥尼亚起义终被扑灭。四年过去，大流士一世不忘雅典焚毁撒狄之仇，命达提斯挂帅西征。波斯舰队自奇里乞亚启航，载满步骑与战马横渡东爱琴海。达提斯志在惩戒雅典，舰队率先开赴爱奥尼亚故地集结。",
             "公元前四九〇年秋，达提斯率舰队离开米利都，穿行爱琴海诸岛。波斯军先破埃雷特里亚，接着渡海登上阿提卡东岸马拉松海滩。雅典重步兵与普拉提亚援军已抢占西侧山麓。两军在海滩与丘陵间静静对峙。"
         ],
         "tactical": [

@@ -228,6 +228,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer): void {
         try {
             if (this.groundLayerGL) this.groundLayerGL.destroy();
             // 🔴 [2026-10-11] 底面四张素材（草/沙/林/水）按战场所在气候主题取，来源＝一份 environmentPlan.groundTiles（沙漠＝沙地、雪原＝雪林等），不再恒为 gr2 绿草 + bch 沙 + for 林 + 绿河
+            const yieldGroundStep = () => new Promise<void>((r) => window.setTimeout(r, 0));
             const glLayer = await Scene13GroundLayerGL.create(cv, mapData, groundTiles, { isSiege: isSiegeMode });
             if (gen !== this.assetGen) {
                 glLayer.destroy();
@@ -237,24 +238,32 @@ export function requestGroundLayerGL(this: Scene13WarLayer): void {
             this.groundLayerGL = glLayer;
             glLayer.setSeasonalGroundProfile(preLat, preLng, isSnowGround);
             setCachedViennaMapData(glLayer.data);
-            this.useGroundGL = true;
-            // 🔴 [2026-10-11 主人令「这个菱形的周边黑色很丑，可以换成底图吗」]
-            // WebGL 画布底层平铺当前气候主题的自然底图，任何缩放与平移下满屏铺满，彻底消除菱形周边黑边
-            // 🔴 [2026-10-21 请全部和DE保持一致] 底图与地面层用同一张「DE 地形主导贴图」（derived ground.grass），
-            //    避免「地里是 DE 沙地、菱形外圈却还是黄土」的接缝。
+            // 🔴 [2026-11-26 性能优化] 将原本挂在最后一张地形图 onload 微任务里的 570ms 连续同步计算拆分为分片宏任务，
+            //    且等城基、植被与遗迹全部落定后再置 useGroundGL=true 与显示画布，杜绝半成品画面与长帧卡顿。
+            const activateGroundCanvas = () => {
+                const baseTerrainBg = groundTiles?.grass ?? this.environmentPlan?.baseTerrain ?? DEFAULT_TERRAIN_TILE;
+                cv.style.backgroundImage = `url(/SUCAI_TERRAIN/${baseTerrainBg}.png)`;
+                cv.style.backgroundRepeat = 'repeat';
+                cv.style.backgroundPosition = 'center center';
+                if (this.entryFadePending) {
+                    this.applyInitialEntryStyle(cv);
+                } else {
+                    cv.style.transition = '';
+                    cv.style.opacity = '1';
+                    cv.style.transform = 'scale(1)';
+                    cv.style.filter = 'brightness(1) blur(0px)';
+                }
+                cv.style.display = 'block';
+                this.useGroundGL = true;
+            };
             const baseTerrain = groundTiles?.grass ?? this.environmentPlan?.baseTerrain ?? DEFAULT_TERRAIN_TILE;
-            cv.style.backgroundImage = `url(/SUCAI_TERRAIN/${baseTerrain}.png)`;
-            cv.style.backgroundRepeat = 'repeat';
-            cv.style.backgroundPosition = 'center center';
-            if (this.entryFadePending) {
-                this.applyInitialEntryStyle(cv);
-            } else {
-                cv.style.transition = '';
-                cv.style.opacity = '1';
-                cv.style.transform = 'scale(1)';
-                cv.style.filter = 'brightness(1) blur(0px)';
+            await yieldGroundStep();
+            if (gen !== this.assetGen) {
+                if (this.groundLayerGL === glLayer) this.groundLayerGL = null;
+                glLayer.destroy();
+                releaseGround();
+                return;
             }
-            cv.style.display = 'block';
 
             // 🔴 [2026-10-11 主人令] 陆战口径：水/树林/建筑一律可通行 ⇒ 删去「保障所有出兵口与初始士兵不落入水体」
             const data = transposeMapData(mapData);
@@ -264,6 +273,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer): void {
                 } catch (deObjErr) {
                     console.error('[Scene13WarLayer] DE 战役物件落盘异常:', deObjErr);
                 }
+                activateGroundCanvas();
                 releaseGround();
                 return;
             }
@@ -304,6 +314,13 @@ export function requestGroundLayerGL(this: Scene13WarLayer): void {
                     glLayer.generateFieldBattleTerrain(VW, VH, seedStr, fieldProtect, isHighland);
                 }
                 glLayer.flushFoundation();
+                await yieldGroundStep();
+                if (gen !== this.assetGen) {
+                    if (this.groundLayerGL === glLayer) this.groundLayerGL = null;
+                    glLayer.destroy();
+                    releaseGround();
+                    return;
+                }
                 const onFoundation = (x: number, y: number): boolean => {
                     const c = glLayer.screenToCell(x, y, VW, VH);
                     if (!c) return false;
@@ -800,6 +817,13 @@ export function requestGroundLayerGL(this: Scene13WarLayer): void {
                     }
                 }
             }
+            await yieldGroundStep();
+            if (gen !== this.assetGen) {
+                if (this.groundLayerGL === glLayer) this.groundLayerGL = null;
+                glLayer.destroy();
+                releaseGround();
+                return;
+            }
             applyDeCityToGround.call(this);
             runMicroDecor?.();
             decloneBattlefieldRocks.call(this);
@@ -827,6 +851,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer): void {
             //    （营地拒马圈 / 攻城残骸），只要脚下是水（密度 ≥0.18 的湿岸也算）就一律移除。
             //    放在最后一步做，是因为前面 carveFoundation 会改水体势场，就地判断可能漏掉。
             pruneWetBarricades.call(this, glLayer, VW, VH);
+            activateGroundCanvas();
             releaseGround();
         } catch (err) {
             console.warn('[Scene13WarLayer] ⚠️ WebGL 地面层初始化失败（已无旧 2D 地面兜底，本场没有地面）:', err);

@@ -150,6 +150,16 @@ export class MarchStutterProbe {
             this.lastCamPx = { ...camPx };
             this.freezeRun = 0;
             this.steps.length = 0;
+            if (frameMs >= RESUME_GAP_MS) {
+                // 🔴 [2026-11-26] 从战术模式/后台恢复时，窗口计时与战前残留采样帧一并归零，
+                //    防止拿「战前采样帧 ÷ (战前+整场战术战斗时长)」算出假低帧率并误触发 march-lowfps 落盘。
+                this.frames = 0;
+                this.hits = { cameraFreezeJump: 0, unitPositionSpike: 0, longFrame: 0 };
+                this.branchCount = { deadzone: 0, snap: 0, lerp: 0 };
+                this.siteCount = { main: 0, battleScene: 0 };
+                this.events.length = 0;
+                this.lastReportAt = now;
+            }
             return;
         }
         this.frames++;

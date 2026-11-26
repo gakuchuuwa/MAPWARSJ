@@ -77,8 +77,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0031', '3', 'aqimeinide_daliushi', 'attacker', 'jialedi', 'attacker', { enemyGeneralId: 'bfe2_nidintu_bel', from: 'city_hamadan', city: at('city_babilun', 'aqimeinide', 'aqimeinide'), route: [p('呼勒万', 34.35, 45.9)], troops: 20000 }),
     B('evt_0032', '3', 'aqimeinide_daliushi', 'attacker', 'midi', 'attacker', { enemyGeneralId: 'midi_phraortes', from: 'city_babilun', city: at('city_hamadan', 'aqimeinide', 'aqimeinide'), route: [p('呼勒万', 34.35, 45.9)], troops: 20000 }),
     B('evt_0058', '3', 'gen_artaphernes', 'defender', 'aiaoniya', 'defender', { enemyGeneralId: 'aiaoniya_charopinus', from: 'city_sifaerde', city: at('city_sifaerde', 'aqimeinide', 'aqimeinide'), troops: 10000 }),
-    B('evt_0066', '3', 'gen_artaphernes', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_dionysius', from: 'city_yifusuo', route: [], troops: 30000 }),
-    B('evt_0067', '3', 'gen_artaphernes', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_miletus_shouling', from: 'city_miletus', city: at('city_miletus', 'aiaoniya', 'aqimeinide'), troops: 20000 }),
+    // 2026-11-26 主人定：同战场只留一场——留拉德海战，去米利都围城；战后米利都归波斯并入本场
+    B('evt_0066', '3', 'gen_artaphernes', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_dionysius', from: 'city_yifusuo', city: at('city_miletus', 'aiaoniya', 'aqimeinide'), route: [], troops: 30000 }),
     // 2026-11-24 CC裁定：米利都此前只挂在「希马鲁塔」这一站的经过点（leg.hops）上，剪枝后偏出 104.5km → 写进正式途经点（阿达纳→米利都→希马鲁塔→提洛→卡里斯托斯）
     B('evt_0072', '3', 'gen_datis', 'attacker', 'xila', 'defender', { enemyGeneralId: 'gen_miltiades', from: 'city_adana', route: [p('米利都', 37.5303, 27.2783), p('希马鲁塔', 36.965, 25.53), p('提洛', 37.39, 25.27), p('卡里斯托斯', 38.01, 24.42)], troops: 10500 }),
     // ── 第 4 棒 · 薛西斯入侵 ──

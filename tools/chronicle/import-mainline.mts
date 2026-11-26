@@ -4,7 +4,7 @@
  *   → 剧本模式/02_播报文案/战争编年史_主线61章_定稿_*.json（B2 只读审读快照，禁手改）
  *
  * 🔴 2026-11-20 主人拍板 A1·B2·C1：
- *   - 正文只改引擎全库（经 CC 由 GG 增量补丁写入）；废止七幕全量交付经 merge-61 回写正文。
+ *   - 正文只改引擎全库（经 CC 由 GG 增量补丁写入）；废止旧全量交付经 merge-61 回写正文。
  *   - 61 章定稿改由本脚本自动导出，禁止人工手改定稿。
  * 播放顺序与章幕：剧本模式/99_GG任务与交付/主线61章切分表_按史实日期重排_2026-11-16.json
  * 跑法：npx tsx --import ./tools/sim-preload.mjs tools/chronicle/import-mainline.mts
@@ -57,7 +57,7 @@ const BROADCAST_TROOP_NUM_RE = /[一二两三四五六七八九十数几余近�
 const BROADCAST_GATE_EVENTS: ReadonlySet<string> = new Set([
     // 第一幕第 1 章（14 场，2026-11-24 v4 定稿）
     'evt_0001', 'evt_0005', 'evt_0006', 'evt_0008', 'evt_0009', 'evt_0013', 'evt_0014',
-    'evt_0021', 'evt_0026', 'evt_0031', 'evt_0032', 'evt_0058', 'evt_0066', 'evt_0067',
+    'evt_0021', 'evt_0026', 'evt_0031', 'evt_0032', 'evt_0058', 'evt_0066',
     // 第一幕第 2 章（13 场，2026-11-24 v3 定稿）
     'evt_0072', 'evt_0081', 'evt_0082', 'evt_0083', 'evt_0084', 'evt_0085', 'evt_0087',
     'evt_0094', 'evt_0097', 'evt_0102', 'evt_0109', 'evt_0112', 'evt_0118',
@@ -550,7 +550,7 @@ const quotaById = new Map(quotaRows.map((r) => [r.id, r]));
 const today = new Date();
 const ymd = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
 const snapshot = {
-    说明: `主线 ${out.length} 场 · 7 幕 61 章审读快照（自动生成，勿手改）。正文真源＝引擎全库；本文件由 tools/chronicle/import-mainline.mts 导出，与 ChronicleMainline.generated.ts 同源。禁止手改；改播报只改全库后重跑 import。`,
+    说明: `主线 ${out.length} 场 · 九幕体制审读快照（当前切分表共 ${split.chapters.length} 章：第 1 幕 8 章与第 2 幕 5 章已按九幕锁库，第 14 章起待第 3–9 幕逐幕切入；自动生成，勿手改）。正文真源＝引擎全库；本文件由 tools/chronicle/import-mainline.mts 导出，与 ChronicleMainline.generated.ts 同源。禁止手改；改播报只改全库后重跑 import。`,
     日期: ymd,
     生成器: 'tools/chronicle/import-mainline.mts',
     禁手改: true,

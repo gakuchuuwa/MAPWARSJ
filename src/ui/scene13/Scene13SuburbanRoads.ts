@@ -1119,8 +1119,14 @@ export async function bakeSuburbanRoadChunks(
         };
     };
 
+    let sliceDeadline = performance.now() + 4;
     for (const bucket of chunkMap.values()) {
         if (!isStillValid()) return [];
+        if (performance.now() >= sliceDeadline) {
+            await new Promise<void>((r) => window.setTimeout(r, 0));
+            if (!isStillValid()) return [];
+            sliceDeadline = performance.now() + 4;
+        }
         const x0 = bucket.gx * CHUNK_W;
         const y0 = bucket.gy * CHUNK_H;
         const cv = document.createElement('canvas');

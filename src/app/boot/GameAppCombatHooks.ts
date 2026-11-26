@@ -366,6 +366,7 @@ function startNavalWar(
     navalParam?: NavalBattleParam | null,
     scriptedWinner?: 'attacker' | 'defender' | null,
     battleBriefing?: string | null,
+    classicHeroUnitOverride?: { generalId?: string | null; getEntity?(): any } | null,
 ): void {
     // 战略地图上要藏起来的：参战舰队 + 随军玩家（船由海战场面画，免得画两份）
     const hidden = [...participantIds];
@@ -401,7 +402,7 @@ function startNavalWar(
         };
     };
     const param = navalParam ?? findNavalParamForBattle([attacker, defender], title);
-    const classicNavalHero = [attacker, defender].find((u) => {
+    const classicNavalHero = classicHeroUnitOverride ?? [attacker, defender].find((u) => {
         const ent = u?.getEntity?.();
         return ent && !ent.__quickBattleRandom && (ent.isFirstBattleHero === true || !!ent.classicBattleGeneralId || !!ent.classicBattleId);
     });
@@ -428,10 +429,10 @@ function startNavalWar(
         (app as any).live?.onTacticalBattleDecision?.(winner);
         onDecision(winner, survivors);
     };
-    const classicHeroUnit = [attacker, defender]
+    const classicHeroUnit = classicHeroUnitOverride ?? [attacker, defender]
         .find((u) => {
             const ent = u.getEntity?.();
-            return ent && !ent.__quickBattleRandom && (ent.isFirstBattleHero === true || !!ent.classicBattleGeneralId);
+            return ent && !ent.__quickBattleRandom && (ent.isFirstBattleHero === true || !!ent.classicBattleGeneralId || !!ent.classicBattleId);
         });
     const classicHeroGeneralId = (classicHeroUnit?.getEntity?.()?.classicBattleGeneralId as string | undefined)
         ?? classicHeroUnit?.generalId
@@ -487,6 +488,8 @@ function startScene13War(
     battleBriefing?: string | null,
     /** 历史事件胜方阵营：战术模式中历史战败方不释放武将技，观众仍可放计改变战局 */
     historicalWinner?: 'attacker' | 'defender' | 'draw' | null,
+    /** 区域战（尤其是守城战 defender 被换为城实体时）从全员扫出的名将军团，用于解析 classicBattleId */
+    classicHeroUnitOverride?: { generalId?: string | null; getEntity?(): any } | null,
 ): void {
     // 🔴 [2026-08-19] 兜底不许再用「攻方 CENTRAL / 守方 STEPPE」这种凭空指定的常量：
     //    那等于让查不到文化区的守方平白换一套科技树（叛军城曾因此全部按草原算）。
@@ -634,10 +637,10 @@ function startScene13War(
     // 🔴 [2026-11-09 主人令「把经典战的背景介绍改为进入战术模式就播报」]
     //    经典战（带 isFirstBattleHero 的名将军团参战）：进战术模式时念这一战的历史背景，
     //    走战役播报同一条链（等行军播报念完再开口）。接任务、对话时不再念。
-    const classicHeroUnit = [attacker, defender]
+    const classicHeroUnit = classicHeroUnitOverride ?? [attacker, defender]
         .find((u) => {
             const ent = u.getEntity?.();
-            return ent && !ent.__quickBattleRandom && (ent.isFirstBattleHero === true || !!ent.classicBattleGeneralId);
+            return ent && !ent.__quickBattleRandom && (ent.isFirstBattleHero === true || !!ent.classicBattleGeneralId || !!ent.classicBattleId);
         });
     const classicHeroGeneralId = (classicHeroUnit?.getEntity?.()?.classicBattleGeneralId as string | undefined)
         ?? classicHeroUnit?.generalId
@@ -969,6 +972,10 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
                     ?? defEntity?.getEntity?.()?._siegeGarrisonGeneralId;
                 const eventCategory2 = resolveEventBattleCategory([...attackers, ...defenders]);
                 const navalParam2 = findNavalParamForBattle([...attackers, ...defenders], title ?? null);
+                const classicHeroUnit2 = allUnits.find((u) => {
+                    const ent = u.getEntity?.();
+                    return ent && !ent.__quickBattleRandom && (ent.isFirstBattleHero === true || !!ent.classicBattleGeneralId || !!ent.classicBattleId);
+                }) ?? null;
                 const isEventNaval2 = eventCategory2
                     ? eventCategory2 === '海战'
                     : ((!isNavalVsFortress && !!navalParam2) || isNavalFleetBattle(attackers, defenders));
@@ -992,6 +999,7 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
                         navalParam2,
                         battleField.getScriptedWinner(),
                         (battleField as any)?.battleBriefing ?? null,
+                        classicHeroUnit2,
                     );
                 } else if (att && def) {
                     startScene13War(
@@ -1019,7 +1027,8 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
                         defenders.some((u) => u.id === followedId),
                         title,
                         (battleField as any)?.battleBriefing ?? null,
-                        resolveScene13HistoricalWinner(attackers, defenders, battleField.getScriptedWinner())
+                        resolveScene13HistoricalWinner(attackers, defenders, battleField.getScriptedWinner()),
+                        classicHeroUnit2,
                     );
                 }
             }

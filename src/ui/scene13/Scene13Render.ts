@@ -763,12 +763,12 @@ export function render(this: Scene13WarLayer): void {
     if (hasTransform) ctx.restore();
     this.coverStrategyMap();
 
-    // [2026-09-03] 时段色调：所有精灵画完后两次整画布合成；DEV 单独计时进 perf.tint
-    // 🔴 [2026-11-20] 2D 只染精灵且 destination-in 保留透明，不再蓝幕盖住下层 WebGL 地面
-    if (this.timeOfDay.active && this.useGroundGL) {   // 地形缺图时画布不是满铺，不能整屏压色
-        const _tt0 = import.meta.env.DEV ? performance.now() : 0;
-        this.timeOfDay.paint(ctx, cv.width, cv.height, performance.now());
-        if (import.meta.env.DEV) {
+    // [2026-09-03 / 2026-11-26] 夜战色调：直接挂在 2D 精灵画布 CSS style.filter 上由 GPU 合成器零拷贝压暗（不再每帧双拷贝整屏画布）
+    if (!this.entryFadePending && !this.entryFadeActive) {
+        const tintOn = this.timeOfDay.active && this.useGroundGL;
+        const _tt0 = import.meta.env.DEV && tintOn ? performance.now() : 0;
+        this.timeOfDay.syncCanvasFilter(cv, tintOn, performance.now());
+        if (import.meta.env.DEV && tintOn) {
             this.perfTint.push(performance.now() - _tt0);
             if (this.perfTint.length > 1800) this.perfTint.shift();
         }

@@ -442,7 +442,13 @@ export class Scene13WarLayer {
     /** 只保留最近一套“已全部加载完成”的兵种表；同攻守势力连续开战时直接复用，不重复异步装帧。 */
     private completedBankCache: { key: string; bank: Record<string, WarBank>; sides: Map<string, Set<0 | 1>> } | null = null;
     private deferredAssetLoads: Array<() => void> = [];
-    private coveredMap: { element: HTMLElement; visibility: string; priority: string } | null = null;
+    private coveredMap: {
+        element: HTMLElement;
+        visibility: string;
+        priority: string;
+        contain: string;
+        containPriority: string;
+    } | null = null;
     /** 🔴 [2026-10-02 主人定] 等待行军播报完毕再播放战役战斗播报的轮询计时器 */
     private battleBriefingTimer: any = null;
     /** 🔴 [2026-10-02 主人定] 战役战斗播报是否正在播放（播放期间与战斗音效互斥，绝不重叠） */
@@ -454,11 +460,12 @@ export class Scene13WarLayer {
         const saved = this.coveredMap;
         if (!saved) return;
         saved.element.style.setProperty('visibility', saved.visibility, saved.priority);
+        saved.element.style.setProperty('content-visibility', saved.contain, saved.containPriority);
         this.coveredMap = null;
     }
 
     coverStrategyMap(): void {
-        // 战场底图铺满后，底下的地图不再参与浏览器绘制/合成；保留尺寸和镜头状态。
+        // 战场底图铺满后，底下的地图不再参与浏览器绘制/合成与布局重排；保留尺寸和镜头状态。
         // 地形缺图时仍显示原地图，不能用空白战场盖住它。
         if (this.coveredMap || !this.useGroundGL) return;
         // 淡入期间底下的战略地图要留着（画布半透明，盖掉地图会透出空白底）；淡入走完后的下一帧再盖
@@ -476,9 +483,17 @@ export class Scene13WarLayer {
         if (!this.active && !this.lingering) return;
         const element = document.getElementById('map');
         if (!element) return;
-        this.coveredMap = { element, visibility: element.style.getPropertyValue('visibility'),
-            priority: element.style.getPropertyPriority('visibility') };
+        this.coveredMap = {
+            element,
+            visibility: element.style.getPropertyValue('visibility'),
+            priority: element.style.getPropertyPriority('visibility'),
+            contain: element.style.getPropertyValue('content-visibility'),
+            containPriority: element.style.getPropertyPriority('content-visibility'),
+        };
         element.style.setProperty('visibility', 'hidden');
+        // 🔴 [2026-11-26 性能优化] 仅设 visibility:hidden 不免除布局计算：CombatUI 放六计 Cut-in 读 offsetWidth 时
+        //    会连带重排 #map 内 4163 个战略 DOM 节点（实测单帧 Layout 1125ms）。改用 content-visibility:hidden：整棵子树跳过样式与布局（contain 只挡回流外溢、不省子树自身的样式重算），#map 自身尺寸 100% 不受影响。
+        element.style.setProperty('content-visibility', 'hidden');
     }
     /**
      * 素材加载的**场次代号**：每次 start() 自增，`pending` 归零的同时作废上一场的在途回调。
@@ -4115,7 +4130,7 @@ export class Scene13WarLayer {
      *  实测素材就绪时间波动很大（1.3 / 4.4 / 8.5 秒），4 秒的上限会在慢的时候把「一起出现」又拆成两段，故放宽到 10 秒。 */
     static readonly ENTRY_WAIT_MAX_MS = 10000;
     /** 淡入进行中（从 beginEntryFade 到浏览器报告 opacity 渐变结束，或兜底超时）；期间不许盖地图 */
-    private entryFadeActive = false;
+    entryFadeActive = false;
     private entryFadeCleanup: (() => void) | null = null;
     private static readonly ENTRY_FADE_MS = 680;
 
@@ -4157,10 +4172,12 @@ export class Scene13WarLayer {
         const fallback = window.setTimeout(finish, ms + 1400);
         cv.addEventListener('transitionend', onEnd);
         this.entryFadeCleanup = finish;
+        const nightFilter = this.useGroundGL ? this.timeOfDay.getNightCssFilter(performance.now()) : '';
         cv.style.transition = trans;
         cv.style.opacity = '1';
         cv.style.transform = 'scale(1)';
-        cv.style.filter = 'brightness(1) blur(0px)';
+        // 函数顺序必须以起点「brightness blur」为前缀，CSS 才能平滑过渡；否则夜战进场模糊渐清会变成一下跳变（三者都是线性运算，换序结果相同）
+        cv.style.filter = nightFilter ? nightFilter.replace(' saturate', ' blur(0px) saturate') : 'brightness(1) blur(0px)';
         if (gl) {
             gl.style.transition = trans;
             gl.style.opacity = '1';
@@ -4173,7 +4190,11 @@ export class Scene13WarLayer {
         cv.style.transition = '';
         cv.style.opacity = '';
         cv.style.transform = '';
-        cv.style.filter = '';
+        const nightFilter = (cv === this.canvas && (this.active || this.lingering) && this.useGroundGL)
+            ? this.timeOfDay.getNightCssFilter(performance.now())
+            : '';
+        cv.style.filter = nightFilter;
+        if (cv === this.canvas) this.timeOfDay.noteAppliedCssFilter(nightFilter);
     }
 
     /** 取消还没走完的淡出（新一场开战时调用，保证新场画布是满不透明、正常大小） */
@@ -4206,7 +4227,9 @@ export class Scene13WarLayer {
         cv.style.transition = trans;
         cv.style.opacity = '0';
         cv.style.transform = 'scale(1.05)';
-        cv.style.filter = 'brightness(0.88) blur(2px)';
+        // 夜战压暗挂在 style.filter 上，退场要叠在它后面；直接覆盖会让士兵在淡出一开始猛地变亮
+        const nightOut = this.useGroundGL ? this.timeOfDay.getNightCssFilter(performance.now()) : '';
+        cv.style.filter = nightOut ? `${nightOut} brightness(0.88) blur(2px)` : 'brightness(0.88) blur(2px)';
         if (gl && gl.style.display !== 'none') {
             gl.style.transformOrigin = '50% 50%';
             gl.style.transition = trans;
@@ -4716,14 +4739,21 @@ export class Scene13WarLayer {
                     im.src = url;
                 }
                 const ready = im;
+                const commitHullImg = (imgEl: HTMLImageElement) => {
+                    if (typeof imgEl.decode === 'function') {
+                        imgEl.decode().catch(() => {}).finally(() => { na.img = imgEl; });
+                    } else {
+                        na.img = imgEl;
+                    }
+                };
                 const applyReadyHull = (hullImg: HTMLImageElement) => {
                     if (!isTrade || !needsSail(species)) {
-                        na.img = hullImg;
+                        commitHullImg(hullImg);
                         return;
                     }
                     const deltas = getSailDeltas(species);
                     if (!deltas || deltas.length === 0) {
-                        na.img = hullImg;
+                        commitHullImg(hullImg);
                         return;
                     }
                     const deStyle = this.buildingStyleFor(1);
@@ -4828,7 +4858,12 @@ export class Scene13WarLayer {
                         return;
                     }
                 }
-                na.img = im;
+                // 🔴 [2026-11-26 性能优化] 建筑/城墙/奇观/树木贴图先在浏览器后台线程预解码再挂载，避免首帧 drawImage 集中阻塞主线程
+                if (typeof im.decode === 'function') {
+                    im.decode().catch(() => {}).finally(() => { na.img = im; });
+                } else {
+                    na.img = im;
+                }
             };
             // BATTLEFIELD 素材用 preview.png 单帧（DECAY_* 攻城器械残骸 frames.png 达 480~960 帧超宽 strip，整图 drawImage 会失败）；
             // FENCE_RUBBLE（DE b_scen_fence_rubble）仅 5 帧（500×60px，对应 NE/SE/CORNER/GATE/POST 五向），加载 frames.png 按朝向切片。
@@ -10653,9 +10688,9 @@ export class Scene13WarLayer {
         // 首批素材齐了 → 从此这场仗不再为任何素材停下（见上面那道闸）
         if (this.pending <= 0) this.assetsReadyOnce = true;
         if (this.assetsReadyOnce && this.deferredAssetLoads.length) {
-            const loads = this.deferredAssetLoads;
-            this.deferredAssetLoads = [];
-            for (const load of loads) load();
+            // 🔴 [2026-11-26 性能优化] 分帧放行延后动作组（死亡/近战/冲锋/待机），避免单帧同时启动数百个加载与染色闭包产生尖峰
+            const batch = this.deferredAssetLoads.splice(0, 24);
+            for (const load of batch) load();
         }
         if (!this.diagAssetsReady) {   // 素材就绪的那一刻打点（诊断用，见 diagPush）
             this.diagAssetsReady = true;

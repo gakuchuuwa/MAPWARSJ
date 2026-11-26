@@ -4097,7 +4097,7 @@ export class PlayerQuestSystem {
     /** 上次提示过的章（同一章不重复提示，读档后首次进入会再提示一次） */
     private chronicleAnnouncedChapter = 0;
 
-    /** 进入新的一章（或一幕）时用提示条报出章幕标题：主线 7 幕 63 章（2026-11-16） */
+    /** 进入新的一章（或一幕）时用提示条报出章幕标题：主线九幕结构 */
     private announceChronicleChapter(ev: ChronicleMainlineEvent): void {
         const c = ev.chapter;
         if (!c || !c.first || this.chronicleAnnouncedChapter === c.no) return;
