@@ -6,6 +6,8 @@
  * 🔴 [2026-11-22 主人定] 取消人为 5 秒屏间留白；多屏长行军严格按 `strategicAnchors` 途经据点触发：
  *    起点（开拔）念第 1 屏，后续各屏等军团真正进入并走出对应途经据点再开口（同时配「沿路累计里程」双保险防漏帧），
  *    做到「走到哪，说到哪」，绝不漏屏、绝不早播。
+ * 🔴 [2026-11-27 定稿 R6.1] 战略播报必须念完才开战：抵战场前沿若尚有未触发／未念完屏，
+ *    全部入队列阵静候，播完瞬间开战；提供 forceComplete 作防假死超时兜底（不复用旧 20 km 外卡死）。
  */
 
 import type { ChronicleStrategicAnchor } from '../data/chronicle/ChronicleTypes';
@@ -74,6 +76,16 @@ export class ClassicBattleBriefingRunner {
 
     /** 当前是否正在发声（或在队列连续播出中）；挂点等待期间为 false */
     public isBusy(): boolean { return this.speaking || this.queue.length > 0; }
+
+    /** 尚未入队的挂点屏数（抵战场时须一并刷入队列） */
+    public pendingAnchorCount(): number {
+        return Math.max(0, this.anchoredItems.length - this.nextAnchorIdx);
+    }
+
+    /** 队列中 + 正在念 + 尚未入队 的剩余战略屏数（超时兜底用） */
+    public remainingScreenCount(): number {
+        return this.queue.length + (this.speaking ? 1 : 0) + this.pendingAnchorCount();
+    }
 
     public hasStarted(generalId: string): boolean { return this.started.has(generalId); }
 
@@ -258,12 +270,28 @@ export class ClassicBattleBriefingRunner {
         }
     }
 
-    /** 军团抵达战场时调用：若本场末屏（含纪年与开战缘由）尚未触发则补播末屏，不连播过时中段 */
+    /**
+     * 军团抵达战场时调用：把尚未触发的战略屏全部入队（定稿 R6.1：必须念完才开战，严禁只补末屏截断中段）。
+     * 无挂点模式（开局已入满队列）此处无操作。
+     */
     public onReachBattlefield(): void {
-        if (this.stopRequested || this.nextAnchorIdx >= this.anchoredItems.length) return;
-        const lastIdx = this.anchoredItems.length - 1;
-        this.nextAnchorIdx = lastIdx;
-        this.enqueueAnchor(lastIdx);
+        if (this.stopRequested) return;
+        while (this.nextAnchorIdx < this.anchoredItems.length) {
+            this.enqueueAnchor(this.nextAnchorIdx);
+        }
+    }
+
+    /**
+     * 防假死超时兜底：清空队列与挂点态，立刻结束本场战略播报（开战触发口在超时后调用）。
+     * 不复用旧「距战场 20 km 外卡死」逻辑。
+     */
+    public forceComplete(): void {
+        if (this.gapTimer) { clearTimeout(this.gapTimer); this.gapTimer = null; }
+        this.stopRequested = true;
+        this.speaking = false;
+        this.generalId = null;
+        this.queue = [];
+        this.clearAnchorState();
     }
 
     private enqueueAnchor(idx: number): void {

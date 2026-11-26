@@ -16148,21 +16148,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "科隆",
-                    "lat": 50.93,
-                    "lng": 6.95
+                    "name": "维特拉",
+                    "lat": 51.65,
+                    "lng": 6.45,
+                    "leg": {
+                        "mode": "sea",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_eresburg",
-                        "name": "埃雷斯堡",
-                        "lat": 51.46,
-                        "lng": 8.85
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_vetera",
             "targetLat": 51.621,

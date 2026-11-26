@@ -1281,7 +1281,7 @@ const cityIds = new Set<string>([
     ...CITIES_V2.map((c) => c.id),
     ...BATTLEFIELDS.map((b) => b.id),
 ]);
-type CityLike = { id: string; name: string; lat: number; lng: number };
+type CityLike = { id: string; name: string; lat: number; lng: number; type?: string };
 const cityById = new Map<string, CityLike>([
     ...CITIES_V2.map((c) => [c.id, c] as [string, CityLike]),
     ...BATTLEFIELDS.map((b) => [b.id, { id: b.id, name: b.name, lat: b.lat, lng: b.lng }] as [string, CityLike]),
@@ -1541,7 +1541,7 @@ for (const s of orderedScript) {
         };
     }
     // 🔴 [2026-11-26 定案] 战略播报挂屏 · docs/02-design/systems/战略播报据点挂屏-单一口径-2026-11-26.md
-    //    只许：开拔 ＋ 真实途经据点名；禁止战场、禁止等距；相邻>700km 且距战场>500km；建城年≤事件年；未填＝单屏
+    //    只许：开拔 ＋ 真实途经据点名；禁止战场、禁止等距；相邻>700km 且距战场>500km；建城年≤事件年（R7.4 跳过 pass）；未填＝单屏
     const anchorRaw = typeof e['战略锚点'] === 'string' ? e['战略锚点'].trim() : '';
     if (anchorRaw) {
         const tokens = anchorRaw.split(/[;；]/).map((t) => t.trim()).filter(Boolean);
@@ -1563,9 +1563,9 @@ for (const s of orderedScript) {
             } else {
                 const c = cityByName.get(t);
                 if (!c) { errors.push(`${s.eventId} 战略锚点据点「${t}」不在库`); continue; }
-                // 建城年闸：挂点城不得晚于事件年（已锁章次硬阻断）
+                // 建城年闸：挂点城不得晚于事件年（已锁章次硬阻断）；R7.4 跳过 pass 险要关隘类
                 const foundedYear = CITY_FOUNDED_YEAR[c.id];
-                if (typeof foundedYear === 'number' && foundedYear > year) {
+                if (c.type !== 'pass' && typeof foundedYear === 'number' && foundedYear > year) {
                     const msg = `${s.eventId} 战略锚点「${t}」(${c.id}) 建城年 ${foundedYear} 晚于事件年 ${year}`;
                     if (gateAll || BROADCAST_GATE_EVENTS.has(s.eventId)) errors.push(msg);
                     else anchorYearWarnings.push(msg);

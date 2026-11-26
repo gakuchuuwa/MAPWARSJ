@@ -1186,8 +1186,9 @@ export const Idle = new Action('Idle', () => BTStatus.SUCCESS);
  */
 export const IsWeakLegion = new Condition('IsWeakLegion', (ctx) => {
     const army = ctx.army;
-    // 🔴 [2026-11-27 定稿 R3.4] 编年史在伍宿主：残兵逻辑硬豁免，绝不可误解散
-    if (army.chronicleKeep && army.playerHostPowerMult != null) {
+    // 🔴 [2026-11-27 定稿 R3.4] 编年史宿主：残兵逻辑硬豁免（只认 chronicleKeep）。
+    //    不与 playerHostPowerMult 联立——等玩家会合／玩家暂离时 mult 为空，联立会漏豁免误解散。
+    if (army.chronicleKeep) {
         return false;
     }
     if (

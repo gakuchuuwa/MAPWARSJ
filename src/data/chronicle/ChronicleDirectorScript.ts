@@ -329,7 +329,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // ── 第 29B 棒 ──
     B('evt_0583', '29B', 'luoma_diguo_gen_122', 'attacker', 'cherusci', 'attacker', { enemyGeneralId: 'cherusci_shouling', from: 'city_vetera', route: [], troops: 15000, loserTroops: 10000 }),
     // 2026-11-26 UU第9轮：不莱梅／埃雷斯堡／代特莫尔德当年未建，from 改维特拉；途经改科隆（BB：莱茵线）
-    B('evt_0584', '29B', 'luoma_diguo_gen_122', 'attacker', 'cherusci', 'attacker', { city: at('city_kelong', 'cherusci', 'luoma_diguo'), enemyGeneralId: 'cherusci_shouling', from: 'city_vetera', route: [p('科隆', 50.93, 6.95)], troops: 30000, loserTroops: 15000 }),
+    // 🔴 [2026-11-27 BB/AA] 删伪途经科隆；海转陆：上一海战水面→维特拉登陆→阿尔巴洛（库名「维特拉」＝city_vetera）
+    B('evt_0584', '29B', 'luoma_diguo_gen_122', 'attacker', 'cherusci', 'attacker', { city: at('city_kelong', 'cherusci', 'luoma_diguo'), enemyGeneralId: 'cherusci_shouling', from: 'city_vetera', route: [p('维特拉', 51.65, 6.45)], troops: 30000, loserTroops: 15000 }),
     // 2026-11-26 BB续行72：易北河→莫贡提亚库姆／美因茨；UU第9轮：马格德堡／埃雷斯堡当年未建，战场城改科隆
     B('evt_0586', '29B', 'luoma_diguo_gen_122', 'attacker', 'marcomanni', 'attacker', { enemyGeneralId: 'bfe_maroboduus', from: 'city_meiyinci', city: at('city_kelong', 'marcomanni', 'luoma_diguo'), route: [], troops: 30000  }),
     B('evt_0592', '29B', 'luoma_diguo_gen_123', 'attacker', 'cherusci', 'attacker', { enemyGeneralId: 'cherusci_shouling', from: 'city_vetera', route: [p('科隆', 50.93, 6.95)], troops: 20000 }),

@@ -2897,15 +2897,30 @@ export class PlayerQuestSystem {
             const spawnedEnemy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
             if (spawnedEnemy) spawnedEnemy.scriptMarchExempt = true;
         }
-        // 🔴 [2026-11-12 主人定] 城下/战场外驻足听完第 1 段战略播报再进战术模式播第 2 段：
-        //    短途行军或就地接战时若第 1 段尚未念完，双方在战场/城下保持列阵对峙并采用攻击形态，念完下一拍立即接战。
+        // 🔴 [2026-11-27 定稿 R6.1] 战略播报必须念完才开战：抵战场前沿刷入全部未播屏，列阵静候；
+        //    播完瞬间开战接战术；防假死超时兜底（不复用旧 20 km 外卡死）。
         const standbyEnemy = fbState.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
         this.classicBriefing.onReachBattlefield();
         if (this.classicBriefing.isBusy()) {
-            host.scriptMarchExempt = true;
-            host.stopMovement(false);
-            this.applyFirstBattleStandbyCombatPose(host, standbyEnemy, fbState);
-            return;
+            const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+            if (this.classicBriefingWaitSinceMs == null) {
+                this.classicBriefingWaitSinceMs = now;
+            }
+            const remaining = Math.max(1, this.classicBriefing.remainingScreenCount());
+            // 每屏按最长约 60s 估算 + 30s 缓冲；超时则 forceComplete 立刻开战（防 announce 卡死）
+            const timeoutMs = remaining * 60_000 + 30_000;
+            if (now - this.classicBriefingWaitSinceMs >= timeoutMs) {
+                gameLog('expedition', `[编年史] 战略播报防假死超时（剩 ${remaining} 屏 / ${timeoutMs}ms）→ forceComplete 开战`);
+                this.classicBriefing.forceComplete();
+                this.classicBriefingWaitSinceMs = null;
+            } else {
+                host.scriptMarchExempt = true;
+                host.stopMovement(false);
+                this.applyFirstBattleStandbyCombatPose(host, standbyEnemy, fbState);
+                return;
+            }
+        } else {
+            this.classicBriefingWaitSinceMs = null;
         }
         host.scriptMarchExempt = false;
         if (fbState.targetCityId) this.deps.cityManager.stopSiegeStandbyVolley?.(fbState.targetCityId);
@@ -3104,6 +3119,7 @@ export class PlayerQuestSystem {
 
     private cleanupFirstBattleState(q: PlayerQuest | null, kickAi: boolean = true): void {
         if (!q || q.kind !== 'first_battle' || !q.firstBattle) return;
+        this.classicBriefingWaitSinceMs = null;
         // 🔴 [2026-11-11 主人令「经典战役都应该是真实武将」] 经典战结束：撤销攻守双方「算在场」的登记
         clearClassicBattleForcedOnStage();
         const host = this.deps.legionManager.getLegionById(q.legionId);
@@ -5206,8 +5222,10 @@ export class PlayerQuestSystem {
     }
 
     // ── 经典战两段播报：战略（寻将起念）／战术（开打起念，在战术模式里）──────────
-    /** 🔴 [2026-11-11 主人定] 战略大局播报器：上一支军团解散、去找下一位武将时开念，开打时当段念完即收 */
+    /** 🔴 [2026-11-11 主人定] 战略大局播报器：上一支军团解散、去找下一位武将时开念；R6.1 须念完才开战 */
     private readonly classicBriefing = new ClassicBattleBriefingRunner(() => this.deps.announceBriefing);
+    /** 抵战场前沿后开始等战略播报念完的时刻（performance.now）；防假死超时用；开战或离场清零 */
+    private classicBriefingWaitSinceMs: number | null = null;
 
     /**
      * 🔴 [2026-11-11 主人定「历史上相差一年以上的，改为下一年执行」]
@@ -5253,19 +5271,22 @@ export class PlayerQuestSystem {
     /**
      * 每次 tick 看一眼（战术模式中也看）：
      *   · 寻将路上，目标武将有还没打的经典战 → 开念他的战略大局；改找别人 → 当段念完就换；
-     *   · 本场军团开打 → 当段念完就收，剩下的不念（战术模式那段等 S 级播报空闲就开口）。
+     *   · 🔴 [2026-11-27 R6.1] 战略严禁截断：仅在「换场」或「本场已 engaged／已进战术」后收尾；
+     *     开战前即便列阵对峙也不 stopAfterCurrent。
      */
     private tickClassicBriefing(): void {
         const runningFor = this.classicBriefing.currentGeneralId();   // 正在念的那一场的编号
         const q = this.quest;
         if (q?.kind === 'first_battle') {
-            if (runningFor && (runningFor !== q.firstBattle?.battleId || this.hostInBattle() || this.deps.isScene13Active?.())) {
+            const fb = q.firstBattle;
+            const engagedOrTactical = !!fb?.engaged || !!this.deps.isScene13Active?.();
+            if (runningFor && (runningFor !== fb?.battleId || engagedOrTactical)) {
                 this.classicBriefing.stopAfterCurrent();
-            } else if (runningFor && runningFor === q.firstBattle?.battleId && q.firstBattle) {
+            } else if (runningFor && runningFor === fb?.battleId && fb) {
                 const host = this.journeyMover();
                 if (host && !host.isDestroyed) {
                     if (!this.classicBriefing.hasRoutePolyline()) {
-                        const poly = this.getChronicleHostFullPath(host, q.firstBattle);
+                        const poly = this.getChronicleHostFullPath(host, fb);
                         if (poly.length >= 2) this.classicBriefing.setRoutePolyline(poly);
                     }
                     this.classicBriefing.updatePosition(host.getPosition());
@@ -5930,6 +5951,7 @@ export class PlayerQuestSystem {
         this.pendingFrontGeneralId = null;
         this.clearJourneyBriefing();
         this.classicBriefing.reset();
+        this.classicBriefingWaitSinceMs = null;
         marchTimeRecorder.reset();
         cancelChronicleOpening();
         this.chronicleNarrativeSeq++;
@@ -6456,6 +6478,7 @@ export class PlayerQuestSystem {
         this.clearJourneyBriefing();
         this.briefedBattlefields.clear();   // 读档后重走的场次照常播报
         this.classicBriefing.reset();        // 经典战战略播报同理
+        this.classicBriefingWaitSinceMs = null;
         marchTimeRecorder.reset();
         cancelChronicleOpening();
         this.chronicleNarrativeSeq++;
