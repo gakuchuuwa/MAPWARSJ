@@ -3092,7 +3092,7 @@ buildingStyle: 'MONGOL', troops: 10000,
 
     { id: 'city_feiru', name: '肥如', factionId: 'caowei', lat: 39.89, lng: 118.89, type: 'small_city', troops: 10000, region: 'NORTH', buildingStyle: 'WEI' , note: '[商周孤竹国、两汉辽西郡治肥如、曹魏田豫北伐至隋唐平州明永平府（卢龙）·滦河青龙河交汇条石包砖府城] 控榆关山海西侧咽喉，隋唐北平郡平州治，明洪武四年大扩建条石包砖周九里永平府城统辖山海蓟东防务（《汉书·地理志》《永平府志》），府卫军民达2–3万，>1万定小城。' },
 
-    { id: 'city_macheng', name: '马城', factionId: 'caowei', lat: 40.40, lng: 113.95, type: 'stockade', troops: 10000, region: 'NORTH', buildingStyle: 'WEI', note: '[两汉代郡边县至曹魏黄初之役·东洋河畔夯土塞垣故城] 西汉置代郡马城县为东部都尉治，曹魏黄初五年田豫据马城夯土故城破轲比能十重围（《汉书·地理志》《三国志·田豫传》《水经注·㶟水》），城居无载且为夯土小城，定城寨。🔴 [2026-11-27 UU27] BB 校坐标 40.40,113.95（怀安—天镇一带）。' },
+    { id: 'city_macheng', name: '马城', factionId: 'caowei', lat: 40.70, lng: 114.35, type: 'stockade', troops: 10000, region: 'NORTH', buildingStyle: 'WEI', note: '[两汉代郡边县至曹魏黄初之役·东洋河畔夯土塞垣故城] 西汉置代郡马城县为东部都尉治，曹魏黄初五年田豫据马城夯土故城破轲比能十重围（《汉书·地理志》《三国志·田豫传》《水经注·㶟水》），城居无载且为夯土小城，定城寨。' },
 
     { id: 'city_wuzhong', name: '无终', factionId: 'ming_d', lat: 39.95, lng: 117.4, type: 'small_city', troops: 10000, region: 'WEI', buildingStyle: 'WEI', note: '[春秋山戎无终子国、汉右北平无终（田畴李广故地）至唐开元置蓟州渔阳郡明蓟州镇·盘山南麓包砖重镇] 安禄山兼领之唐蓟州静塞军，明洪武四年包砖修筑周九里蓟州城并定为九边蓟镇三屯营西协重镇、蓝玉北征集结地（《左传·襄公四年》《明史·兵志》《蓟州志》），州卫军民达2–3万，>1万定小城。' },
 

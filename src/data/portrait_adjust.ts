@@ -9452,11 +9452,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/MONGOL/__闲置__MONGOL_06.png": {
-            "scale": 1.04,
-            "offsetX": -5,
-            "offsetY": -3
-        },
         "/assets/CENTRAL/tiele_qibiheli.png": {
             "scale": 1.18,
             "offsetX": 0,
@@ -10852,11 +10847,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -40
         },
-        "/assets/MONGOL/__闲置__JAPAN_37.png": {
-            "scale": 1.06,
-            "offsetX": 0,
-            "offsetY": 12
-        },
         "/assets/JAPAN/toyotomi_horiuchiujiyoshi.png": {
             "scale": 1.08,
             "offsetX": 33,
@@ -12047,11 +12037,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 34,
             "offsetY": 25
         },
-        "/assets/MONGOL/__闲置__MONGOL_08.png": {
-            "scale": 1.18,
-            "offsetX": 15,
-            "offsetY": -3
-        },
         "/assets/MONGOL/xiongnu_gen_83.png": {
             "scale": 0.96,
             "offsetX": 0,
@@ -12651,6 +12636,36 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -13
+        },
+        "/assets/MONGOL/yuan_d_hudu.png": {
+            "scale": 1.06,
+            "offsetX": 0,
+            "offsetY": 12
+        },
+        "/assets/MONGOL/menggu_d_wulianghetai.png": {
+            "scale": 1.04,
+            "offsetX": -5,
+            "offsetY": -3
+        },
+        "/assets/MONGOL/yuan_d_xindu.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -10
+        },
+        "/assets/MONGOL/menggu_d_baiju.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -3
+        },
+        "/assets/MONGOL/jinzhang_baidaer.png": {
+            "scale": 1.42,
+            "offsetX": 47,
+            "offsetY": 26
+        },
+        "/assets/MONGOL/menggu_d_salita.png": {
+            "scale": 1.18,
+            "offsetX": 15,
+            "offsetY": -3
         }
     },
     "folderGuides": {

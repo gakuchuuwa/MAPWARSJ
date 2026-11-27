@@ -135,7 +135,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0128', '6B', 'lagoniya_archidamus_ii', 'attacker', 'plataea', 'attacker', { enemyGeneralId: 'plataea_eupompides', from: 'city_sparta', city: at('city_thebes', 'plataea', 'boootiya'), troops: 5000, loserTroops: 1000, route: [p('科林斯', 37.906, 22.88, land())], finalLeg: land('雅典') }),
     // ── 第 7A 棒 · 克里昂与尼西亚斯 ──
     // 兵力：雅典 3000 攻，岛上斯巴达守军修昔底德记约 420 人（阵亡 128、被俘 292）→ 败方 420（保底 1000）
-    B('evt_0131', '7A', 'xila_demosthenes', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_epitadas', from: 'city_yadian', troops: 11000, loserTroops: 1000, finalLeg: sea('米洛斯', '皮洛斯') }),
+    B('evt_0131', '7A', 'lagoniya_epitadas', 'defender', 'xila', 'attacker', { enemyGeneralId: 'xila_demosthenes', from: 'city_sparta', city: at('city_pylos', 'xila', 'xila'), troops: 11000, loserTroops: 1000, finalLeg: land() }),
     B('evt_0134', '7A', 'gen_brasidas', 'defender', 'xila', 'defender', { enemyGeneralId: 'bfe2_cleon', from: 'city_anfeibolisi', troops: 2500, loserTroops: 2000, finalLeg: land() }),
     B('evt_0137', '7A', 'lagoniya_agis_ii', 'attacker', 'argos', 'attacker', { enemyGeneralId: 'argos_thrasyllus', from: 'city_sparta', troops: 9200, route: [p('曼丁尼亚', 37.617, 22.395, land())], finalLeg: land() }),
     // 2026-11-26 BB/CC：修昔底德卷七 雅典舰自港内营地出战 → 接上一场 fromPrevField

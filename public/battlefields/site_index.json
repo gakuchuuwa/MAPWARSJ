@@ -17943,13 +17943,13 @@
   {
    "id": "city_macheng",
    "file": "site_city_macheng.json",
-   "bytes": 321890,
+   "bytes": 321888,
    "koppen": "BSk",
    "theme": "PALAEARCTIC_ASIA_TEMPERATE",
    "water": "WorldCover",
    "waterCells": 0,
    "waterPct": 0,
-   "reliefM": 30,
+   "reliefM": 67,
    "cliffs": 0,
    "top": "Dry Grass 91.9% · Forest, Autumn 5% · Bamboo 2.2% · Forest, Bush 0.7%",
    "verify": "ok"

@@ -2366,12 +2366,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 36.913,
             "lng": 21.697
         },
-        "leadGeneralId": "xila_demosthenes",
+        "leadGeneralId": "lagoniya_epitadas",
         "strategic": [
-            "普拉提亚终被困死城破，战火很快烧到伯罗奔尼撒西岸。公元前四二五年夏，雅典舰队反将斯巴达精锐封锁在斯法克特里亚孤岛。政客克里昂请缨督战，领兵攻岛之事则委于名将德摩斯梯尼。孤岛水路尽断，斯巴达精锐已是进退维谷。"
+            "普拉提亚城破后，战火很快烧到伯罗奔尼撒西岸。公元前四二五年夏，雅典抢占皮洛斯海岬，斯巴达急调兵马西援，遣埃皮塔达斯率重步兵驻守湾口斯法克特里亚孤岛。不料雅典舰队反封海湾，断绝孤岛水路粮道，德摩斯梯尼与克里昂率部压境登岛。"
         ],
         "tactical": [
-            "孤岛此前一场意外林火烧尽茂密灌木，岛上岩石与敌军动向一览无余。雅典放弃与重步兵硬拼，专派轻盾标枪兵与弓手占高地四面抛射。斯巴达重步兵身披重甲难以追击，只得边战边退，退守北端旧石垒。箭石从四面高坡倾泻而下，石垒里的盾墙越挤越密。"
+            "孤岛此前一场意外林火烧尽茂密灌木，岛上岩石与敌军动向一览无余。雅典放弃与重步兵硬拼，专派轻盾标枪兵与弓手占高地四面抛射。埃皮塔达斯率重步兵身披重甲难以追击，只得边战边退，退守北端旧石垒。箭石从四面高坡倾泻而下，石垒里的盾墙越挤越密。"
         ],
         "source": "修昔底德·伯罗奔尼撒战争史·第四卷；普鲁塔克·尼西亚斯传",
         "chapter": {
@@ -2385,39 +2385,31 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
-            "generalId": "xila_demosthenes",
+            "generalId": "lagoniya_epitadas",
             "battleId": "chron:evt_0131",
             "battleName": "斯法克特里亚战役",
             "battleYear": -425,
             "battleType": "field",
             "battleCategory": "野战",
-            "role": "attacker",
+            "role": "defender",
             "targetName": "派洛斯湾口斯法克特里亚岛",
-            "routeFinalLeg": {
-                "mode": "sea",
-                "hops": [
-                    {
-                        "id": "city_melos",
-                        "name": "米洛斯",
-                        "lat": 36.725,
-                        "lng": 24.423
-                    },
-                    {
-                        "id": "city_pylos",
-                        "name": "皮洛斯",
-                        "lat": 36.91,
-                        "lng": 21.7
-                    }
-                ]
+            "chronicleCity": {
+                "cityId": "city_pylos",
+                "before": "xila",
+                "after": "xila"
             },
-            "chronicleFrom": "city_yadian",
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
+            "chronicleFrom": "city_sparta",
             "targetLat": 36.913,
             "targetLng": 21.697,
-            "myTroops": 11000,
-            "enemyFactionId": "lagoniya",
-            "enemyFactionName": "斯巴达",
-            "enemyGeneralId": "lagoniya_epitadas",
-            "enemyTroops": 5000,
+            "myTroops": 5000,
+            "enemyFactionId": "xila",
+            "enemyFactionName": "雅典",
+            "enemyGeneralId": "xila_demosthenes",
+            "enemyTroops": 11000,
             "introLines": []
         }
     },
@@ -25375,8 +25367,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "代郡马城至雁门平城塞",
-            "lat": 40.38,
-            "lng": 113.88
+            "lat": 40.7,
+            "lng": 114.35
         },
         "leadGeneralId": "guzhu_tianyu",
         "strategic": [
@@ -25412,8 +25404,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "after": "caowei"
             },
             "chronicleFrom": "city_macheng",
-            "targetLat": 40.38,
-            "targetLng": 113.88,
+            "targetLat": 40.7,
+            "targetLng": 114.35,
             "myTroops": 5000,
             "enemyFactionId": "xianbei",
             "enemyFactionName": "鲜卑",
@@ -25425,8 +25417,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             {
                 "kind": "depart",
                 "name": "马城",
-                "lat": 40.4,
-                "lng": 113.95
+                "lat": 40.7,
+                "lng": 114.35
             }
         ]
     },
@@ -33627,8 +33619,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_macheng",
                                 "name": "马城",
-                                "lat": 40.4,
-                                "lng": 113.95
+                                "lat": 40.7,
+                                "lng": 114.35
                             },
                             {
                                 "id": "city_xuanhua",
@@ -60324,8 +60316,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "漠南草原昔木土脑儿湖畔",
-            "lat": 45.3,
-            "lng": 113.85
+            "lat": 46.6737,
+            "lng": 113.302
         },
         "leadGeneralId": "yuan_d_hubilie",
         "strategic": [
@@ -60371,8 +60363,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_shangdu",
-            "targetLat": 45.3,
-            "targetLng": 113.85,
+            "targetLat": 46.6737,
+            "targetLng": 113.302,
             "myTroops": 20000,
             "enemyFactionId": "helin_hanting",
             "enemyFactionName": "和林汗庭",
@@ -68881,8 +68873,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_macheng",
                                 "name": "马城",
-                                "lat": 40.4,
-                                "lng": 113.95
+                                "lat": 40.7,
+                                "lng": 114.35
                             }
                         ]
                     }
@@ -69828,8 +69820,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "青海柴达木盆地乌兰木呼儿荒原大帐",
-            "lat": 36.812,
-            "lng": 95.925
+            "lat": 36.9491,
+            "lng": 95.3887
         },
         "leadGeneralId": "qinghai_yuezhongqi",
         "strategic": [
@@ -69884,8 +69876,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_qingtang",
-            "targetLat": 36.812,
-            "targetLng": 95.925,
+            "targetLat": 36.9491,
+            "targetLng": 95.3887,
             "myTroops": 5000,
             "enemyFactionId": "khoshut",
             "enemyFactionName": "和硕特",

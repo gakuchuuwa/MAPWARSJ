@@ -1245,11 +1245,10 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     {
         id: 'bf_ximutunaoer',
         name: '昔木土脑儿之战',
-        lat: 45.3,
-        lng: 113.85,
+        lat: 46.6737,
+        lng: 113.302,
         scriptYear: 1261,
-        // 2026-11-26 主人拍板／AA总控：取事件点 45.3,113.85（达来诺尔西南）
-        note: '编年史 evt_1922 昔木土脑儿争位战（1261，忽必烈 vs 阿里不哥）。坐标按主人定案 45.3,113.85（达来诺尔西南）。不画路。',
+        note: '编年史 evt_1922 昔木土脑儿争位战（1261，忽必烈 vs 阿里不哥）。距最近据点阔亦田 232.26km。不画路。',
     },
     {
         id: 'bf_moerlai',
@@ -1390,10 +1389,10 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     {
         id: 'bf_chaidamu',
         name: '青海柴达木之战',
-        lat: 36.812,
-        lng: 95.925,
+        lat: 36.9491,
+        lng: 95.3887,
         scriptYear: 1724,
-        note: '编年史 evt_2410 青海柴达木与桌子山平叛战（1724，大清岳钟琪 vs 和硕特罗卜藏丹津）。2026-11-26 UU22／BB：移至盆地中部戈壁 36.812,95.925。不画路。',
+        note: '编年史 evt_2410 青海柴达木与桌子山平叛战（1724，大清岳钟琪 vs 和硕特罗卜藏丹津）。距最近据点台吉乃尔 72.8km。不画路。',
     },
     {
         id: 'bf_hetongbo',

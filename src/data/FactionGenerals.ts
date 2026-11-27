@@ -1975,7 +1975,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
         { generalId: 'gen_batu', cityId: 'city_salai', generalName: '拔都', portrait: '/assets/CENTRAL_ASIA/gen_batu.png', eliteName: '金帐怯薛铁骑', eliteTier: 2 },   // 🔴 [2026-11-23 主人令] 按核定表「拔都、马麦、那海统一改挂金帐怯薛铁骑」落回；原「钦察怯薛铁骑」与另两将不同号
         // 🔴 [2026-11-26 UU 九幕 v3] 拜答儿＝察合台系西征北路军统帅（1241 莱格尼察破亨里克二世）；挂萨莱便于与拔都西征线同势；立绘留空
-        { generalId: 'jinzhang_baidaer', factionId: 'jinzhang', cityId: 'city_jifu', generalName: '拜答儿', portrait: '/assets/CENTRAL_ASIA/jinzhang_baidaer.png', eliteName: '金帐征战锐卒', eliteTier: 4 },   // 挂 evt_1898 出发点基辅（UU 2026-11-26；察合台子随拔都西征代理金帐）
+        { generalId: 'jinzhang_baidaer', factionId: 'jinzhang', cityId: 'city_jifu', generalName: '拜答儿', portrait: '/assets/MONGOL/jinzhang_baidaer.png', eliteName: '金帐征战锐卒', eliteTier: 4 },   // 挂 evt_1898 出发点基辅（UU 2026-11-26；察合台子随拔都西征代理金帐）
 
         // 🔴 [2026-10-20 经典战规则] 库特卢格＝金帐王公（1362 蓝水河三王之一，被阿尔吉尔达斯击败）→ 萨莱（CENTRAL_ASIA）；城堡×中部亚洲＝城堡时代察合台军团；立绘留空
 
@@ -3548,9 +3548,9 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'yuan_d_gen_660', factionId: 'yuan_d', cityId: 'city_tuodongcheng', generalName: '达里麻', portrait: '/assets/XIANBEI/yuan_d_gen_660.png', eliteName: '大元征战锐卒', eliteTier: 4 },
         { generalId: 'yuan_d_gen_738', factionId: 'yuan_d', cityId: 'city_qingjingsi', generalName: '史弼', portrait: '/assets/XIANBEI/yuan_d_gen_738.png', eliteName: '征爪哇水师', eliteTier: 4 },
         // 🔴 [2026-11-26 UU 九幕 v3] 忽都＝大理路蒙古万户（1277 牙嵩延破象）；挂老官屯（距牙嵩延 47km）
-        { generalId: 'yuan_d_hudu', factionId: 'yuan_d', cityId: 'city_dali_city', generalName: '忽都', portrait: '/assets/XIANBEI/yuan_d_hudu.png', eliteName: '大元征战锐卒', eliteTier: 4 },   // 挂 evt_1939 出发点大理羊苴咩（UU 2026-11-26）
+        { generalId: 'yuan_d_hudu', factionId: 'yuan_d', cityId: 'city_dali_city', generalName: '忽都', portrait: '/assets/MONGOL/yuan_d_hudu.png', eliteName: '大元征战锐卒', eliteTier: 4 },   // 挂 evt_1939 出发点大理羊苴咩（UU 2026-11-26）
         // 🔴 [2026-11-26 UU] 忻都＝弘安之役东路军元帅（《元史》卷一二／日本外史）；挂合浦出海点金海；作 evt_1943 对手
-        { generalId: 'yuan_d_xindu', factionId: 'yuan_d', cityId: 'city_gimhae', generalName: '忻都', portrait: '/assets/XIANBEI/yuan_d_xindu.png', eliteName: '大元征战锐卒', eliteTier: 4 },
+        { generalId: 'yuan_d_xindu', factionId: 'yuan_d', cityId: 'city_gimhae', generalName: '忻都', portrait: '/assets/MONGOL/yuan_d_xindu.png', eliteName: '大元征战锐卒', eliteTier: 4 },
     ],
 
     shaodang: [

@@ -61765,7 +61765,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [114.125983, 40.731199],
                     [114.167227, 40.669333],
                     [114.179601, 40.661084],
-                    [113.95, 40.4],
+                    [114.35, 40.7],
                 ]
             }
         },
@@ -61781,7 +61781,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
             geometry: {
                 type: "LineString",
                 coordinates: [
-                    [113.95, 40.4],
+                    [114.35, 40.7],
                     [114.534301, 40.681706],
                     [114.612665, 40.698204],
                     [114.653909, 40.722951],
@@ -70570,7 +70570,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [112.954647, 46.752856],
                     [112.995891, 46.744607],
                     [113.066007, 46.715736],
-                    [113.85, 45.3],
+                    [113.302, 46.6737],
                 ]
             }
         },
@@ -70586,7 +70586,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
             geometry: {
                 type: "LineString",
                 coordinates: [
-                    [113.85, 45.3],
+                    [113.302, 46.6737],
                     [113.445454, 46.851842],
                     [113.503195, 46.967326],
                     [113.589808, 47.099307],
@@ -70687,7 +70687,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [113.569186, 46.451773],
                     [113.519693, 46.472395],
                     [113.441329, 46.554884],
-                    [113.85, 45.3],
+                    [113.302, 46.6737],
                 ]
             }
         },
@@ -70745,7 +70745,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [113.127873, 46.443524],
                     [113.15262, 46.484768],
                     [113.197988, 46.517764],
-                    [113.85, 45.3],
+                    [113.302, 46.6737],
                 ]
             }
         },
@@ -71695,7 +71695,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [95.194885, 36.755256],
                     [95.240254, 36.771754],
                     [95.281498, 36.792376],
-                    [95.925, 36.812],
+                    [95.3887, 36.9491],
                 ]
             }
         },
@@ -71736,7 +71736,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [95.495968, 37.221316],
                     [95.458848, 37.130579],
                     [95.454724, 37.101708],
-                    [95.925, 36.812],
+                    [95.3887, 36.9491],
                 ]
             }
         },
@@ -89668,7 +89668,7 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [114.50543, 40.557974],
                     [114.464186, 40.570347],
                     [114.439439, 40.58272],
-                    [113.95, 40.4],
+                    [114.35, 40.7],
                 ]
             }
         },
