@@ -1634,7 +1634,19 @@ for (const s of orderedScript) {
             if (t === '开拔') {
                 const c = ev.battle?.chronicleFrom ? cityById.get(ev.battle.chronicleFrom) : undefined;
                 if (!c) { errors.push(`${s.eventId} 战略锚点「开拔」查不到出发据点`); continue; }
-                resolved.push({ kind: 'depart', name: c.name, lat: c.lat, lng: c.lng });
+                // 🔴 [2026-11-27 R6.1] 同将续行／fromPrevField：开拔坐标用上一战场实起，不用过期 from 城（间距门槛对齐实测）
+                const prevEv = out.length ? out[out.length - 1] : undefined;
+                const chainStart = prevEv
+                    && (prevEv.leadGeneralId === s.leadGeneralId || s.fromPrevField)
+                    && prevEv.place
+                    ? prevEv.place
+                    : undefined;
+                resolved.push({
+                    kind: 'depart',
+                    name: c.name,
+                    lat: chainStart?.lat ?? c.lat,
+                    lng: chainStart?.lng ?? c.lng,
+                });
             } else {
                 const c = cityByName.get(t);
                 if (!c) { errors.push(`${s.eventId} 战略锚点据点「${t}」不在库`); continue; }
