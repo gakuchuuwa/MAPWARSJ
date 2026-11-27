@@ -3072,7 +3072,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'sailiugu_yaghi', factionId: 'seljuq', cityId: 'city_antiejiya', generalName: '雅吉西扬', portrait: '/assets/CENTRAL_ASIA/sailiugu_yaghi.png', eliteName: '安条克突厥卫', eliteTier: 4 },
         { generalId: 'seljuq_sangjiaer', cityId: 'city_merv', generalName: '桑贾尔', portrait: '/assets/CENTRAL_ASIA/seljuq_sangjiaer.png', eliteName: '呼罗珊古拉姆', eliteTier: 1 },
         // 🔴 [2026-10-20 主人令「遇到问题先看符合历史，下结论再动手」] 经典战回补安置按史实复核：穆斯林＝呼罗珊总督，驻木鹿（梅尔夫）；724 年渴水日之战是呼罗珊军，不是大马士革 → 放木鹿（seljuq，风格 SASANIAN）；仍挂本政权 womaya
-        { generalId: 'womaya_muslim', cityId: 'city_merv', factionId: 'womaya', generalName: '穆斯林', portrait: '/assets/ORIE/womaya_muslim.png', eliteName: '倭马亚骑手', eliteTier: 4 },
+        { generalId: 'womaya_muslim', cityId: 'city_merv', factionId: 'womaya', generalName: '穆斯林·基拉比', portrait: '/assets/ORIE/womaya_muslim.png', eliteName: '倭马亚骑手', eliteTier: 4 },
 
         { generalId: 'muer_mujier', factionId: 'seljuq', cityId: 'city_malulude', generalName: '穆吉尔', portrait: '/assets/CENTRAL_ASIA/muer_mujier.png', eliteName: '加齐战士', eliteTier: 4 },
 
