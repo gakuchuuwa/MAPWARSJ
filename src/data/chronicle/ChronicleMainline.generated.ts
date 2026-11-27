@@ -1474,15 +1474,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "小亚细亚西岸米卡列海角",
-            "lat": 37.53,
-            "lng": 27.278
+            "lat": 37.691,
+            "lng": 27.157
         },
-        "leadGeneralId": "lagoniya_leotychidas",
+        "leadGeneralId": "xila_xanthippus",
         "strategic": [
-            "公元前四七九年夏，就在普拉提亚决战同日，爱琴海东岸战火燃起。斯巴达王列奥提基达斯统领希腊联合舰队东渡，主动搜寻波斯海军。波斯舰队怯战不敢出海，在米卡列海岬将战船拖上沙滩，依托陆营自守。列奥提基达斯见敌弃海登岸，果断下令希腊水手下船，直扑波斯海滩大营。"
+            "公元前四七九年夏，就在普拉提亚决战同日，爱琴海东岸战火燃起。雅典舰队统帅克桑提普斯自雅典经提洛东渡，会合斯巴达王列奥提基达斯统领的希腊联合舰队直扑小亚西岸。波斯海军怯战，在米卡列海岬拖船上滩结营自守，克桑提普斯遂率雅典水手先登猛攻，联军继进。"
         ],
         "tactical": [
-            "米卡列海滩窄长，波斯人用木栅与巨盾筑起临时营垒，将战船护在身后。希腊联军分兵两路，雅典步兵沿海强攻，斯巴达人绕山包抄侧翼。波斯阵中还编着大批爱奥尼亚希腊征兵，军心早已暗暗动摇。雅典人猛撞木栅，斯巴达人已绕至山侧，营内征兵骚动，阵脚开始松动。"
+            "米卡列海滩窄长，波斯人用木栅与巨盾筑起临时营垒，将战船护在身后。希腊联军分兵两路，克桑提普斯率雅典步兵沿海强攻，斯巴达人绕山包抄侧翼。波斯阵中还编着大批爱奥尼亚希腊征兵，军心早已暗暗动摇。雅典人猛撞木栅，斯巴达人已绕至山侧，营内征兵骚动，阵脚开始松动。"
         ],
         "source": "希罗多德·历史·第九卷；西西里的狄奥多罗斯·历史丛书·第十一卷",
         "chapter": {
@@ -1496,7 +1496,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
-            "generalId": "lagoniya_leotychidas",
+            "generalId": "xila_xanthippus",
             "battleId": "chron:evt_0084",
             "battleName": "米卡列之战",
             "battleYear": -479,
@@ -1506,9 +1506,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "小亚细亚西岸米卡列海角",
             "routeVia": [
                 {
-                    "name": "伊卡里亚",
-                    "lat": 37.6,
-                    "lng": 26.15,
+                    "name": "提洛",
+                    "lat": 37.39,
+                    "lng": 25.27,
                     "leg": {
                         "mode": "sea",
                         "hops": []
@@ -1517,11 +1517,40 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_tiluo",
+                        "city_miletus"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 37.7245,
+                            "lng": 26.4915
+                        },
+                        {
+                            "lat": 37.845,
+                            "lng": 26.715
+                        },
+                        {
+                            "lat": 37.815,
+                            "lng": 27.105
+                        },
+                        {
+                            "lat": 37.725,
+                            "lng": 27.165
+                        },
+                        {
+                            "lat": 37.691,
+                            "lng": 27.157
+                        }
+                    ],
+                    "landing": true
+                }
             },
-            "chronicleFrom": "city_sparta",
-            "targetLat": 37.53,
-            "targetLng": 27.278,
+            "chronicleFrom": "city_yadian",
+            "targetLat": 37.691,
+            "targetLng": 27.157,
             "myTroops": 20000,
             "enemyFactionId": "aqimeinide",
             "enemyFactionName": "阿契美尼德",

@@ -121,12 +121,22 @@ export class SeaApproachBuilder {
      * 为海上战场 target 计算从正式海路边切入的纯水折线。
      * @param target 海上战场坐标
      * @param fromPortHint 可选，出发港/末停靠港 id；同等代价下优先选与之直连或更近的海路边，减少绕行
+     * @param preferEdge 可选，只允许切入指定无向边（如 ['city_tiluo','city_miletus']），避免误选绕远边
      */
-    public build(target: LatLng, fromPortHint?: string): SeaApproach | null {
+    public build(target: LatLng, fromPortHint?: string, preferEdge?: readonly [string, string]): SeaApproach | null {
         type CellHit = { from: string; to: string; pt: LatLng };
         const cellHits = new Map<string, CellHit[]>();
 
-        for (const e of this.seaEdges) {
+        const edgesToScan = (() => {
+            if (!preferEdge) return this.seaEdges;
+            const [a, b] = preferEdge;
+            return this.seaEdges.filter((e) =>
+                (e.from === a && e.to === b) || (e.from === b && e.to === a),
+            );
+        })();
+        if (preferEdge && !edgesToScan.length) return null;
+
+        for (const e of edgesToScan) {
             for (let i = 0; i + 1 < e.coords.length; i++) {
                 const a = { lat: e.coords[i][1], lng: e.coords[i][0] };
                 const b = { lat: e.coords[i + 1][1], lng: e.coords[i + 1][0] };
@@ -225,11 +235,26 @@ export class SeaApproachBuilder {
 
         if (!candidates.length) return null;
 
+        // 🔴 [2026-11-27 evt_0084] preferEdge 时已只扫该边；再剔切入点落在端点城／伊卡里亚 9 km 内者，避免登陆港误翻
+        let pool = candidates;
+        if (preferEdge) {
+            if (!pool.length) return null;
+            const avoidIds = new Set<string>([preferEdge[0], preferEdge[1], 'city_ikaria']);
+            const avoidCities = CITIES_V2.filter((c) => avoidIds.has(c.id));
+            const safe = pool.filter((c) =>
+                avoidCities.every((city) => kmBetween(c.hit.pt, { lat: city.lat, lng: city.lng }) > 9),
+            );
+            if (!safe.length) return null;
+            // 在安全点中取离战场最近（cost 最小），保证尾段尽量短且不贴港
+            safe.sort((x, y) => x.cost - y.cost || kmBetween(x.hit.pt, target) - kmBetween(y.hit.pt, target));
+            pool = safe;
+        }
+
         // 综合「切入短段代价 + 若有 fromPortHint 时的纯海路顺路程度」挑最佳切入边
-        let chosen = candidates[0];
-        if (fromPortHint) {
+        let chosen = pool[0];
+        if (fromPortHint && !preferEdge) {
             let bestScore = Infinity;
-            for (const c of candidates) {
+            for (const c of pool) {
                 // 每格约 3.3km，把切入短段折算成公里，再叠加上从 fromPortHint 到该边近端点的纯海路距离
                 const approachKm = c.cost * 3.3;
                 let seaKm = 0;

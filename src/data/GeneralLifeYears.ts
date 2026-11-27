@@ -849,6 +849,7 @@ liang_d_zhuyouning: { birth: 865, death: 903, kaoju: '推定' },  // 朱友宁�
     aqimeinide_harpagus: { birth: -600, death: -530, kaoju: '推定' },  // 哈尔帕古斯（前550 帕萨尔加德倒戈，前546–前540 平定伊奥尼亚）
     sijitai_tomyris: { birth: -570, death: -520, kaoju: '推定' },  // 托米丽司（马萨革泰女王，前530 杀居鲁士二世）
     xila_cimon: { birth: -510, death: -450, kaoju: '推定' },  // 客蒙（前466 欧里梅敦河口，前450 卒于塞浦路斯）
+    xila_xanthippus: { birth: -525, death: -475, kaoju: '推定' },  // 克桑提普斯（约前525生，约前475卒；前473/2已卒，伯里克利已自主）
     xila_pericles: { birth: -495, death: -429, kaoju: '推定' },  // 伯里克利（前429 染疫卒）
     xila_demosthenes: { birth: -460, death: -413, kaoju: '推定' },  // 德摩斯梯尼（雅典将军，前413 西西里败亡；非演说家）
     xila_alcibiades: { birth: -450, death: -404, debut: -432, kaoju: '推定' },  // 亚西比德（前432 波提狄亚从军，前404 遇刺）

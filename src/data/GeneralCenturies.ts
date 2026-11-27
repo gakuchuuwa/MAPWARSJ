@@ -2562,6 +2562,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'seleisi_edoni_shouling': -5,
     'chalkidike_aristeus': -5,
     'xila_phormio': -5,
+    'xila_xanthippus': -5,   // 克桑提普斯 · xila · 雅典（前479 米卡列）
     'lagoniya_eurylochus': -5,
     'lagoniya_epitadas': -5,
     'xila_hippocrates': -5,

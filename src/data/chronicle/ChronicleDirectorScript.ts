@@ -122,7 +122,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0082', '4', 'bfe2_xerxes_i', 'attacker', 'xila', 'defender', { enemyGeneralId: 'gen_themistocles', from: 'city_yadian', city: at('city_yadian', 'aqimeinide', 'xila'), troops: 30000, finalLeg: sea() }),
     // 2026-11-26 BB/CC：希罗多德卷九 马多尼乌斯自维奥蒂亚出；底比斯附波斯，作盟友
     B('evt_0083', '4', 'bfe2_mardonius', 'attacker', 'xila', 'defender', { enemyGeneralId: 'gen_aristides', from: 'city_thebes', troops: 30000, finalLeg: land() }),
-    B('evt_0084', '4', 'lagoniya_leotychidas', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_tigranes', from: 'city_sparta', troops: 20000, loserTroops: 12500, route: [p('伊卡里亚', 37.6, 26.15, sea())], finalLeg: sea() }),
+    B('evt_0084', '4', 'xila_xanthippus', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_tigranes', from: 'city_yadian', troops: 20000, loserTroops: 12500, route: [p('提洛', 37.39, 25.27, sea())], finalLeg: sea() }),
     B('evt_0085', '4', 'gen_aristides', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_byzantium_shouling', from: 'city_yadian', city: at('city_junshitandingbao', 'aqimeinide', 'lagoniya'), troops: 15000, route: [p('莱姆诺斯', 39.88, 25.06, sea('卡里斯托斯', '斯库罗斯', '莱姆诺斯')), p('羊河', 40.332, 26.6, sea('特洛伊', '羊河'))], finalLeg: sea('佩林索斯', '君士坦丁堡') }),
     // ── 第 5 棒 · 客蒙与提洛同盟 ──
     B('evt_0087', '5', 'xila_cimon', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_boges', from: 'city_yadian', city: at('city_anfeibolisi', 'aqimeinide', 'xila'), troops: 7000, route: [p('斯库罗斯', 38.904, 24.563, sea()), p('斯基亚索斯', 39.16, 23.49, sea())], finalLeg: sea('安菲波利斯') }),

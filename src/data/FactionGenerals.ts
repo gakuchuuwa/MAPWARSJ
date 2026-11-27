@@ -1082,6 +1082,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'gen_chabrias', factionId: 'xila', cityId: 'city_yadian', generalName: '卡布里亚斯', portrait: '/assets/ATHENIANS/gen_chabrias.png', eliteName: '雅典重步阵', eliteTier: 2 },
         // 🔴 [2026-11-12 主人令「9 位缺库主角要补」] 客蒙（雅典将军，前466 欧里梅敦河口大捷、前450 卒于塞浦路斯；修昔底德 I.98–112、普鲁塔克《客蒙传》）｜势力 雅典｜据点 雅典（ATHENIANS 文化）｜普将（五表待补）｜精锐「雅典水师」T4｜立绘留空
         { generalId: 'xila_cimon', factionId: 'xila', cityId: 'city_yadian', generalName: '客蒙', portrait: '/assets/ATHENIANS/xila_cimon.png', eliteName: '提洛同盟舰队', eliteTier: 1 },
+        // 🔴 [2026-11-27 第30轮 evt_0084] 克桑提普斯（伯里克利之父；前479 米卡列率雅典舰队；希罗多德 IX.90–106；立绘留待主人）
+        { generalId: 'xila_xanthippus', factionId: 'xila', cityId: 'city_yadian', generalName: '克桑提普斯', portrait: '/assets/ATHENIANS/xila_xanthippus.png', eliteName: '雅典三列桨舰队', eliteTier: 3 },   // 伯里克利之父；前479 率雅典舰队自提洛东渡，米卡列登岸督雅典重步兵破波斯营（希罗多德 IX.90–106；普鲁塔克《伯里克利传》3）
         // 🔴 [2026-11-12 主人令「9 位缺库主角要补」] 伯里克利（雅典首席将军，前5世纪中后期主政；前440 萨摩斯战争、伯罗奔尼撒战争初期染疫卒于前429；修昔底德 II.65、普鲁塔克《伯里克利传》）｜势力 雅典｜据点 雅典（ATHENIANS 文化）｜普将（五表待补）｜精锐「雅典水师」T4｜立绘留空
         { generalId: 'xila_pericles', factionId: 'xila', cityId: 'city_yadian', generalName: '伯里克利', portrait: '/assets/ATHENIANS/xila_pericles.png', eliteName: '比雷埃夫斯水师', eliteTier: 3 },
         // 🔴 [2026-11-12 主人令「9 位缺库主角要补」] 亚西比德（雅典将军，前432 波提狄亚从军、前415 西西里远征、后转投斯巴达/波斯，前404 遇刺；修昔底德 V–VI、普鲁塔克《亚西比德传》）｜势力 雅典｜据点 雅典（ATHENIANS 文化）｜普将（五表待补）｜精锐「雅典骑兵」T3｜立绘留空

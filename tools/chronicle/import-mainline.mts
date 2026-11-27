@@ -1537,7 +1537,8 @@ for (const s of orderedScript) {
         // 🔴 [2026-11-22 主人定方案 A] 跨海抢滩登陆的滨海陆地战场（如马拉松之战）：
         //    不污染正式港口海路网（VectorSeaRouteData 仅连 isPort 港口），在导表期生成从海路直抵滩头的纯水登陆折线（landing: true），
         //    避免运行时 nearestPortId 误绕至对岸港口（雅典）导致战略绕路、战术攻守方位翻转。
-        s.eventId === 'evt_0072'
+        // 🔴 [2026-11-27 第30轮] 扩至 evt_0084 米卡列：须锁提洛—米利都边，禁希俄斯—以弗所 2.78× 绕远，并避开米利都港 9 km 误翻
+        (s.eventId === 'evt_0072' || s.eventId === 'evt_0084')
         && ev.battle
         && ev.battle.battleType === 'field'
         && ev.battle.routeFinalLeg?.mode === 'sea'
@@ -1551,7 +1552,14 @@ for (const s of orderedScript) {
         const fromPortHint = lastHopId
             ?? (lastViaCity?.isPort ? lastViaCity.id : undefined)
             ?? (fromCityObj?.isPort ? fromCityObj.id : undefined);
-        const seaApproach = seaApproachBuilder.build({ lat: ev.battle.targetLat, lng: ev.battle.targetLng }, fromPortHint);
+        const preferEdge = s.eventId === 'evt_0084'
+            ? (['city_tiluo', 'city_miletus'] as const)
+            : undefined;
+        const seaApproach = seaApproachBuilder.build(
+            { lat: ev.battle.targetLat, lng: ev.battle.targetLng },
+            fromPortHint,
+            preferEdge,
+        );
         if (!seaApproach) errors.push(`${s.eventId} ${ev.title} 无法生成纯水抢滩登陆折线`);
         ev.battle.routeFinalLeg = {
             mode: 'sea',

@@ -2647,6 +2647,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'xila_callias': 'ATHENIANS',   // 雅典｜卡利亚斯｜据点 雅典
     'xila_callimachus': 'ATHENIANS',   // 雅典｜卡利马科斯｜据点 雅典
     'xila_cimon': 'ATHENIANS',   // 雅典｜客蒙｜据点 雅典
+    'xila_xanthippus': 'ATHENIANS',   // 雅典｜克桑提普斯｜据点 雅典
     'xila_cleomedes': 'ATHENIANS',   // 雅典｜克莱奥梅德斯｜据点 雅典
     'xila_demosthenes': 'ATHENIANS',   // 雅典｜德摩斯梯尼｜据点 雅典
     'xila_feiluokelisi': 'ATHENIANS',   // 雅典｜菲洛克利斯｜据点 羊河

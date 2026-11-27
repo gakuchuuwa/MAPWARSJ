@@ -2914,6 +2914,7 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'seleisi_edoni_shouling': 'antiquity',
     'chalkidike_aristeus': 'antiquity',
     'xila_phormio': 'antiquity',
+    'xila_xanthippus': 'antiquity',
     'lagoniya_eurylochus': 'antiquity',
     'lagoniya_epitadas': 'antiquity',
     'xila_hippocrates': 'antiquity',
