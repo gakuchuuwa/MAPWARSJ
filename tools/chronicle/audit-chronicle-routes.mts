@@ -19,6 +19,7 @@ import { getGeneralDebutYear } from '../../src/data/GeneralLifeYears.ts';
 import { getGeneralRecordByGeneralId } from '../../src/data/FactionGenerals.ts';
 import { CHRONICLE_MAINLINE } from '../../src/data/chronicle/ChronicleMainline.generated.ts';
 import { CHRONICLE_CITY_OWNERSHIP } from '../../src/data/chronicle/ChronicleCityOwnership.ts';
+import { checkLeadFactionGate, partitionHits } from './hardGates.mts';
 
 const MEASURE = '剧本模式/99_GG任务与交付/UU交付_逐场行军实测_2026-11-26.json';
 const OUT_MD = '剧本模式/99_GG任务与交付/UU交付_审计复核与第二批落库_2026-11-26.md';
@@ -157,13 +158,6 @@ const dirSrc = (() => {
   try { return readFileSync('src/data/chronicle/ChronicleDirectorScript.ts', 'utf8'); }
   catch { return ''; }
 })();
-function directorHasLeadFactionNote(eventId: string): boolean {
-  const key = `B('${eventId}'`;
-  const idx = dirSrc.indexOf(key);
-  if (idx < 0) return false;
-  const slice = dirSrc.slice(Math.max(0, idx - 240), idx + 480);
-  return /leadFactionId\s*:/.test(slice) && (/\/\/|\/\*|易帜|覆盖|马邑|韩王信|吴三桂/.test(slice));
-}
 try {
   const raw = JSON.parse(readFileSync(MEASURE, 'utf8'));
   const list = Array.isArray(raw) ? raw : raw.events ?? [];
@@ -301,10 +295,25 @@ for (let i = 0; i < ml.length; i++) {
 
   // ── 第 29 轮 R2.3 四项门禁 ──
   const archiveFac = getGeneralRecordByGeneralId(ev.leadGeneralId)?.factionId ?? '';
-  if (ev.leadFactionId && archiveFac && ev.leadFactionId !== archiveFac && !directorHasLeadFactionNote(ev.id)) {
-    leadFactionNoNote.push({
-      id: ev.id, title: ev.title, leadFactionId: ev.leadFactionId, archive: archiveFac,
+  // 🔴 [2026-11-27 第30轮] 废 //易帜 注释通行证 → leadFactionRegistry
+  if (ev.leadFactionId) {
+    const hits = checkLeadFactionGate({
+      eventId: ev.id,
+      leadFactionId: ev.leadFactionId,
+      leadGeneralId: ev.leadGeneralId,
+      chapterNo: ev.chapter?.no,
     });
+    const part = partitionHits(hits);
+    for (const err of part.errors) {
+      leadFactionNoNote.push({
+        id: ev.id, title: `${ev.title}｜${err}`, leadFactionId: ev.leadFactionId, archive: archiveFac,
+      });
+    }
+    for (const w of part.warns) {
+      leadFactionNoNote.push({
+        id: ev.id, title: `${ev.title}｜WARN ${w}`, leadFactionId: ev.leadFactionId, archive: archiveFac,
+      });
+    }
   }
   if (prev && prev.leadGeneralId !== ev.leadGeneralId) {
     const gname = getGeneralRecordByGeneralId(ev.leadGeneralId)?.generalName;
@@ -426,3 +435,10 @@ console.log('r29', {
 });
 console.log('wrote', OUT_JSON);
 console.log('(交付 MD 由 batch2 落库后手工／脚本写，本脚本只刷 JSON)');
+// 🔴 [2026-11-27 第30轮] 闸1 封章 ERROR → exit 1（WARN 仅记账）
+const gate1Hard = leadFactionNoNote.filter((x) => x.title.includes('[闸1]') && !x.title.includes('WARN'));
+if (gate1Hard.length) {
+  console.error(`❌ 闸1 leadFactionRegistry 硬拦 ${gate1Hard.length} 场`);
+  for (const x of gate1Hard.slice(0, 20)) console.error(`  ${x.id} ${x.title}`);
+  process.exit(1);
+}

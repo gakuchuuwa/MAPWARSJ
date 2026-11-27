@@ -1,0 +1,30 @@
+/**
+ * 🔴 [2026-11-27 第30轮] 硬门禁范围配置
+ *
+ * 封章策略（AA）：已封章章号硬拦；未封章后幕存量 WARN／白名单，清到哪章扩哪章。
+ * 当前先开第 1 幕 C01–C02（chapter.no = 1｜2）。
+ */
+
+/** 已开封章硬拦的章号（随封章进度追加） */
+export const SEALED_CHAPTER_NOS: ReadonlySet<number> = new Set([1, 2]);
+
+/**
+ * 守城非 relief 且 from≠目标城：存量白名单（逐章清零时删 id）。
+ * 新改场次不得加入；不在白名单 → 硬拦。
+ * 生成自 2026-11-27 现库扫描（35 场）。
+ */
+export const DEFENDER_REMOTE_FROM_WHITELIST: ReadonlySet<string> = new Set([
+    'evt_0131', 'evt_0395', 'evt_0402', 'evt_0403', 'evt_0431', 'evt_0437', 'evt_0444',
+    'evt_0546', 'evt_0547', 'evt_0555', 'evt_0747', 'evt_0790', 'evt_0844', 'evt_0846',
+    'evt_0855', 'evt_0875', 'evt_0907', 'evt_0929', 'evt_0998', 'evt_1016', 'evt_1156',
+    'evt_1330', 'evt_1358', 'evt_1396', 'evt_1545', 'evt_1662', 'evt_1663', 'evt_1777',
+    'evt_1784', 'evt_1794', 'evt_1817', 'evt_1831', 'evt_2210', 'evt_2325', 'evt_2327',
+]);
+
+/** 播报「共举／挂旗」违史措辞 */
+export const FLAG_CLAIM_RE =
+    /共举[^。；\n]{0,12}战旗|高举[^。；\n]{0,12}战旗|挂上?[^。；\n]{0,8}旗|改挂[^。；\n]{0,8}旗/;
+
+export function isSealedChapter(chapterNo: number | undefined | null): boolean {
+    return chapterNo != null && SEALED_CHAPTER_NOS.has(chapterNo);
+}

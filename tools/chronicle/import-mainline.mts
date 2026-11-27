@@ -24,6 +24,15 @@ import { CITY_DISPLAY_NAMES } from '../../src/data/cityDisplayNames';
 import { CITY_NAME_BY_ERA, cityNameInYear } from '../../src/data/cityNameByEra';
 import { NAVAL_BATTLE_PARAMS } from '../../src/data/NavalBattleParams.generated';
 import { SeaApproachBuilder } from './sea-approach.mts';
+import {
+    checkDefendRemoteFromGate,
+    checkFlagClaimBriefingGate,
+    checkLeadFactionGate,
+    checkNavalParamsGate,
+    checkSeaApproachNearEmptyCityGate,
+    partitionHits,
+    type GateHit,
+} from './hardGates.mts';
 
 const SRC = '剧本模式/01_事件与故事/战争事件编年史_全二十四卷_前550至1870年_2526场纯史实引擎全库.json';
 const OUT = 'src/data/chronicle/ChronicleMainline.generated.ts';
@@ -1249,6 +1258,7 @@ const epilogue = typeof rawMaster['收官播报'] === 'string' ? rawMaster['收�
 const events = new Map(rawMaster.events.map((e) => [e['事件ID'], e]));
 const generals = new Map<string, string>();
 const errors: string[] = [];
+const hardGateWarns: string[] = [];  // 第30轮硬门禁 WARN 账本
 {
     const normName = (s: string) => (s ?? '').replace(/[\s·・\-—–_'’"“”()（）\[\]【】]/g, '');
     const seenNames = new Map<string, string>();
@@ -1423,10 +1433,18 @@ for (const s of orderedScript) {
         ...(wtag?.isNight ? { isNightBattle: true } : {}),
         ...(s.fromPrevField ? { fromPrevField: true as const } : {}),
     };
-    // 🔴 [2026-11-27 R2.3] leadFactionId：须在库；与档案同势则冗余提示不拦；同将易帜禁止 fromPrevField
+    // 🔴 [2026-11-27 R2.3] leadFactionId：须在库；同将易帜禁止 fromPrevField
+    // 🔴 [2026-11-27 第30轮] 闸1：废 //易帜 注释通行证 → leadFactionRegistry 强制登记
+    const hardHits: GateHit[] = [];
     if (s.leadFactionId) {
         if (!factionName.has(s.leadFactionId)) errors.push(`${s.eventId} leadFactionId ${s.leadFactionId} 不在库`);
         if (s.fromPrevField) errors.push(`${s.eventId} 同将易帜（leadFactionId）禁止 fromPrevField，须原地换装续行`);
+        hardHits.push(...checkLeadFactionGate({
+            eventId: s.eventId,
+            leadFactionId: s.leadFactionId,
+            leadGeneralId: s.leadGeneralId,
+            chapterNo: chapterById.get(s.eventId)?.no,
+        }));
     }
     if (s.kind !== 'battle') errors.push(`${s.eventId} 主线每场都要开战（不收只播报的场）`);
     if (s.kind === 'battle') {
@@ -1702,6 +1720,39 @@ for (const s of orderedScript) {
     if (gateAll || BROADCAST_GATE_EVENTS.has(s.eventId) || BROADCAST_GATE_TACTICAL_ONLY.has(s.eventId)) {
         ev.tactical.forEach((seg, i) => errors.push(...checkBroadcastScreen(`${s.eventId} 战术${ev.tactical.length > 1 ? `第${i + 1}屏` : ''}`, seg, year)));
     }
+    // [2026-11-27 第30轮] 闸2／4／5
+    hardHits.push(...checkFlagClaimBriefingGate({
+        eventId: s.eventId,
+        leadFactionId: s.leadFactionId,
+        leadGeneralId: s.leadGeneralId,
+        strategic: ev.strategic,
+        tactical: ev.tactical,
+    }));
+    hardHits.push(...checkDefendRemoteFromGate({
+        eventId: s.eventId,
+        role: s.role,
+        relief: s.relief,
+        from: ev.battle?.chronicleFrom,
+        targetCityId: ev.battle?.chronicleCity?.cityId ?? ev.battle?.targetCityId,
+        battleCategory: ev.battleCategory,
+    }));
+    hardHits.push(...checkNavalParamsGate({
+        eventId: s.eventId,
+        battleCategory: ev.battleCategory,
+    }));
+    hardHits.push(...checkSeaApproachNearEmptyCityGate({
+        eventId: s.eventId,
+        year,
+        seaApproach: ev.battle?.routeFinalLeg && 'seaApproach' in ev.battle.routeFinalLeg
+            ? (ev.battle.routeFinalLeg as { seaApproach?: { coords?: Array<{ lat: number; lng: number }> } }).seaApproach
+            : undefined,
+    }));
+    {
+        const part = partitionHits(hardHits);
+        errors.push(...part.errors);
+        for (const w of part.warns) hardGateWarns.push(w);
+    }
+
     out.push(ev);
 }
 // 🔴 2026-11-16 主人令：编年史必须严格按历史先后，不许倒叙——年份倒退一律算导入错误
@@ -1719,6 +1770,9 @@ if (anchorYearWarnings.length) {
 }
 if (fieldAnchorIgnored.length) {
     console.warn(`ℹ 含「战场」占位已视作不挂点（共 ${fieldAnchorIgnored.length} 场）`);
+}
+if (hardGateWarns.length) {
+    console.warn(`⚠ 第30轮硬门禁 WARN（共 ${hardGateWarns.length} 处，未封章存量）：\n` + hardGateWarns.slice(0, 30).map((x) => '  ' + x).join('\n') + (hardGateWarns.length > 30 ? `\n  ... 其余 ${hardGateWarns.length - 30} 处略` : ''));
 }
 if (errors.length) {
     console.error('导入失败：\n' + errors.map((x) => '  ' + x).join('\n'));

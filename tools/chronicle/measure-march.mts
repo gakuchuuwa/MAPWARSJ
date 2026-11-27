@@ -13,6 +13,7 @@ import { CHRONICLE_MAINLINE } from '../../src/data/chronicle/ChronicleMainline.g
 import { PLAYER_SPEED_TIERS, SEA_SPEED_MULTIPLIER } from '../../src/config/GameConfig.ts';
 import { buildChronicleLeg, findPathFromPoint, pruneRouteStopsOnTheWay } from '../../src/events/scriptMarchPath.ts';
 import { LandSeaSystem } from '../../src/world/land-sea';
+import { checkMarchDetourGate, partitionHits } from './hardGates.mts';
 
 // Node 无 Image：与 scratch/bb_gua_*.mts 同口径，关闭海陆掩膜闸（仅影响入路 straightCrossesSea）
 LandSeaSystem.isSeaAt = () => false;
@@ -453,6 +454,29 @@ md.push('');
 
 const mdPath = '剧本模式/99_GG任务与交付/UU交付_逐场行军实测_2026-11-26.md';
 writeFileSync(mdPath, md.join('\n'), 'utf8');
+// 🔴 [2026-11-27 第30轮] 闸3：wholeBacktrack 硬拦；封章章 detour>2× 硬拦／未封章 WARN
+const detourRatioById = new Map(detourList.map((d) => [d.id, d.ratio] as const));
+const gate3Hits = [];
+for (const e of events) {
+    gate3Hits.push(...checkMarchDetourGate({
+        eventId: e.id,
+        chapterNo: e.chapter || undefined,
+        detourOver2x: e.flags.detourOver2x,
+        detourRatio: detourRatioById.get(e.id),
+        wholeBacktrack: e.flags.wholeBacktrack,
+    }));
+}
+const gate3 = partitionHits(gate3Hits);
+if (gate3.warns.length) {
+    console.warn(`⚠ 闸3 detour>2× 未封章 WARN（${gate3.warns.length}）：`);
+    for (const w of gate3.warns.slice(0, 20)) console.warn('  ' + w);
+}
+if (gate3.errors.length) {
+    console.error(`❌ 闸3 硬拦（${gate3.errors.length}）：`);
+    for (const e of gate3.errors) console.error('  ' + e);
+}
+
 console.log(`events=${events.length} fail=${failList.length} detour2x=${detourList.length} backtrack=${backList.length} wholeBack=${wholeBackList.length}`);
 console.log(`wrote ${jsonPath}`);
 console.log(`wrote ${mdPath}`);
+if (gate3.errors.length) process.exit(1);
