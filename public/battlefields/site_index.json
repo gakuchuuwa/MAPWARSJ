@@ -4,7 +4,7 @@
  "size": 120,
  "cellMeters": 25,
  "passableAll": true,
- "generatedAt": "2026-11-26T18:44:37.707Z",
+ "generatedAt": "2026-11-27T03:13:23.563Z",
  "records": [
   {
    "id": "city_weiyeena",
@@ -21494,6 +21494,20 @@
    "reliefM": 122,
    "cliffs": 0,
    "top": "Desert 89.9% · Palm Desert 7.7% · Forest, Birch 2.2% · Dragon Forest 0.2%",
+   "verify": "ok"
+  },
+  {
+   "id": "city_shymkent",
+   "file": "site_city_shymkent.json",
+   "bytes": 265988,
+   "koppen": "BSk",
+   "theme": "PALAEARCTIC_MIDDLE_EAST_DESERT",
+   "water": "WorldCover",
+   "waterCells": 9,
+   "waterPct": 0.1,
+   "reliefM": 59,
+   "cliffs": 0,
+   "top": "Desert 89.3% · Palm Desert 8% · Forest, Birch 2.2% · Dragon Forest 0.2%",
    "verify": "ok"
   }
  ],

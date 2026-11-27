@@ -411,6 +411,7 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_sahiwal: [[1500, '萨希瓦尔']],
     city_saigede: [[440, '帕尔蒂斯库姆'], [1100, '塞格德']],
     city_sailan: [[-200, '讹答剌']],
+    city_shymkent: [[-200, '白水城'], [750, '伊斯菲贾布'], [1070, '赛兰'], [1810, '奇姆肯特']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_sajia: [[1073, '萨迦']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）

@@ -272,6 +272,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_khiva: -500,           // 希瓦，名称首见于 10 世纪（考古 6 世纪已有人居） 🔴 [2026-10-19 复核] 考古与1997 年建城2500 周年指向约前500 年成城（英文维基 Khiva 信息框）；文字记载晚至10 世纪。
     city_helate: 1146,          // 菲鲁兹库赫，1146 年古尔王朝库特布丁建
     city_sailan: -200,          // 讹答剌，约公元前200年康居人建
+    city_shymkent: -200,        // 奇姆肯特旧城（Shym-Qala）考古建城约前2世纪，东邻伊斯菲贾布/赛兰（13km）
 
     // ── 印度 / 东南亚 / 西域中城 ──
     city_patan: 746,            // 帕坦，746 年查拉基王朝 Vanaraja 建

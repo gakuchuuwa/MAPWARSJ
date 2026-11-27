@@ -1569,7 +1569,7 @@ buildingStyle: 'TIBET', troops: 10000,
     },
     {
         id: 'city_turkestan', name: '亚西', factionId: 'kazakh',
-        lat: 43.297, lng: 68.270, type: 'stockade', troops: 10000, tier: 4,
+        lat: 43.309, lng: 68.2335, type: 'stockade', troops: 10000, tier: 4,
         
         note: '[14世纪末帖木儿敕建亚萨维圣陵至16至17世纪哈萨克汗国冬都亚西·生土帕赫萨夯墙绿洲小王城] 16世纪末额什木汗至头克汗定亚西（突厥斯坦）为哈萨克汗国可汗驻冬中心，1509年鲁兹比汗《布哈拉客籍录》详载其外垣为生土夯筑泥墙（非石墙包砖），常住定居居民与陵户约5000–8000人<1万，定城寨。', region: 'STEPPE_IMPERIAL',
         // 🔴 [2026-10-19 按史] 亚西（突厥斯坦城）是中亚定居城市（霍贾·艾哈迈德·亚萨维陵），建筑风格 CENTRAL_ASIA；不是库曼营地
@@ -3493,7 +3493,8 @@ buildingStyle: 'MONGOL', troops: 10000,
 buildingStyle: 'XIANBEI', troops: 10000,
         note: '[17世纪北元博迪阿拉克汗裔苏尼特部腾机思与叟塞杜棱郡王牧地赛汉塔拉·浑善达克沙地北缘戈壁草原帐营] 顺治间腾机思叛奔喀尔喀旋归降驻牧张家口北苏尼特草原（《清史稿·藩部传》），半荒漠草原游牧毡帐营盘无城墙，定城寨。',
     },
-    { id: 'city_sailan', name: '讹答剌', factionId: 'kazakh', lat: 42.85, lng: 68.30, type: 'small_city', troops: 10000, region: 'WESTERN_CASTLE', buildingStyle: 'CENTRAL_ASIA' , note: '[10至13世纪初喀喇汗与花剌子模边贸重都讹答剌·200公顷烧砖内城外郭遗址] 1218年海儿汗杀蒙古商队引发西征、坚守五月之讹答剌大城，哈萨克考古发掘确证烧砖浴场、清真寺与水道网，蒙军破城前城居约2–3万（Akishev & Baipakov《古讹答剌考》），>1万定小城。🔴 [2026-11-27 UU27] BB 校坐标 42.85,68.30（Otrar 遗址；旧址偏东南约121km）。' },
+    { id: 'city_sailan', name: '讹答剌', factionId: 'kazakh', lat: 42.6944, lng: 68.3531, type: 'small_city', troops: 10000, region: 'WESTERN_CASTLE', buildingStyle: 'CENTRAL_ASIA' , note: '[10至13世纪初喀喇汗与花剌子模边贸重都讹答剌·200公顷烧砖内城外郭遗址] 1218年海儿汗杀蒙古商队引发西征、坚守五月之讹答剌大城，哈萨克考古发掘确证烧砖浴场、清真寺与水道网，蒙军破城前城居约2–3万（Akishev & Baipakov《古讹答剌考》），>1万定小城。🔴 [2026-11-27 UU27] BB 校坐标 42.85,68.30（Otrar 遗址；旧址偏东南约121km）。' },
+    { id: 'city_shymkent', name: '赛兰', factionId: 'kazakh', lat: 42.3078, lng: 69.5901, type: 'small_city', troops: 10000, region: 'WESTERN_CASTLE', buildingStyle: 'CENTRAL_ASIA', note: '[西汉至蒙元丝路北道重镇白水城·伊斯菲贾布·赛兰及奇姆肯特旧城遗址（Shym-Qala）] 奇姆肯特古城考古距今约2200年，东距赛兰（伊斯菲贾布）13km同属50km据点圈；玄奘《大唐西域记》作白水城，萨曼—喀喇汗期称伊斯菲贾布/赛兰，为河中北境免税筑城大商镇，鼎盛期城居约2–4万（《大唐西域记》《突厥语大词典》），>1万定小城。' },
 
     { id: 'city_saiyinshanda', name: '薛灵哥', factionId: 'menggu_d', lat: 49.437762, lng: 101.428528, type: 'stockade', troops: 10000, region: 'STEPPE', buildingStyle: 'MONGOL', note: '[元岭北行省驿道至17世纪喀尔喀北境色楞格河（薛灵哥河）下游渡口牧营·河谷草甸毡帐聚落] 《元史·地理志》薛灵哥水谦州至哈拉和林北路水草通道，喀尔喀土谢图汗北界游牧河岸无石砖城郭且常住<1万，定城寨。' },
 

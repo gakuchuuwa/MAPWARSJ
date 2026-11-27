@@ -6374,9 +6374,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 34.76,
             "lng": 111.76
         },
-        "leadGeneralId": "shang_weiwuji",
+        "leadGeneralId": "qin_mengao",
         "strategic": [
-            "蒙骜连夺太原诸城，秦军乘胜压向魏国腹地，魏都大梁骤然告急。流亡赵国十年的魏公子魏无忌应魏王急召归国，再执兵权。公元前二四七年夏，魏无忌凭威望聚起五国联军，西进迎战秦军。两军在黄河以南的河外原野迎头对峙，合纵诸侯背水一战。"
+            "蒙骜连夺太原诸城后，率秦军乘胜南下压向魏境，魏都大梁骤然告急。流亡赵国十年的魏公子魏无忌应召归魏，重掌兵权。公元前二四七年夏，魏无忌聚起五国联军西进拒秦，蒙骜督师推进至黄河以南河外原野，两军迎头对峙。"
         ],
         "tactical": [
             "河外平地开阔，蒙骜率秦军连胜之后颇有轻敌之心，战线拉得偏长。魏无忌将五国兵马统合一体，以魏赵精锐正面压制，诸侯步骑分翼包抄。联军久违地拧成一股，猛扑秦军拉长的侧翼与薄弱结合部。黄河以南尘烟滚滚，蒙骜须在阵型被冲散前稳住秦军退路。"
@@ -6393,45 +6393,25 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
-            "generalId": "shang_weiwuji",
+            "generalId": "qin_mengao",
             "battleId": "chron:evt_0321",
             "battleName": "河外之战",
             "battleYear": -247,
             "battleType": "field",
             "battleCategory": "野战",
-            "role": "attacker",
+            "role": "defender",
             "targetName": "黄河以南河外渑池一带",
-            "routeVia": [
-                {
-                    "name": "虎牢关",
-                    "lat": 34.81,
-                    "lng": 113.17,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "洛阳",
-                    "lat": 34.62,
-                    "lng": 112.45,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_bianliang",
+            "chronicleFrom": "city_taiyuan",
             "targetLat": 34.76,
             "targetLng": 111.76,
             "myTroops": 20000,
-            "enemyFactionId": "qin",
-            "enemyFactionName": "秦国",
-            "enemyGeneralId": "qin_mengao",
+            "enemyFactionId": "wei",
+            "enemyFactionName": "魏国",
+            "enemyGeneralId": "shang_weiwuji",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -7872,12 +7852,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 33.63,
             "lng": 114.7
         },
-        "leadGeneralId": "zhangchu_chensheng",
+        "leadGeneralId": "qin_chenjun_shoucheng",
         "strategic": [
-            "番禺平定后秦置岭南三郡，版图达至极限，然徭役严法已令民怨沸腾。秦帝巡游病崩，朝政愈发苛酷，天下早已如干柴般一触即燃。公元前二〇九年秋，陈胜与吴广押运戍卒途经大泽乡，偏逢大雨阻路失期。按秦法失期当斩，走投无路的戍卒决意斩木为兵、揭竿而起。"
+            "番禺平定后秦置岭南三郡，然严法重役令关东民怨沸腾。公元前二〇九年秋，陈胜与吴广押戍至大泽乡，因大雨失期斩木为兵、揭竿而起，喊出王侯将相宁有种乎。义军连克蕲、谯诸邑直逼陈县，秦陈郡守丞急聚郡兵于城下迎敌。"
         ],
         "tactical": [
-            "大泽乡泥泞荒野之中，戍卒手中既无铁甲利刃，也无严整战阵。陈胜与吴广先借鱼腹丹书与篝火狐鸣凝聚人心，趁秦尉醉酒暴起杀官。戍卒齐声响应，高举竹竿木棍夺下大泽乡营垒，当场斩木揭竿号令徒属。泥雨之中，反秦旗帜已在大泽乡营头高高升起。"
+            "陈县城外平原开阔，陈胜与吴广所部一路汇聚关东农夫与楚地旧民，车骑步卒漫野压向谯门。秦陈郡守丞依托城郭与关门匆忙结阵，命秦甲士列盾挺戈死堵隘口。义军虽器械简陋却势如潮涌，四面合围猛扑秦阵两翼。喊杀震天之中，陈县城下盾墙正承受如山重压。"
         ],
         "source": "史记·陈涉世家；汉书·陈胜项籍传",
         "chapter": {
@@ -7891,48 +7871,26 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
-            "generalId": "zhangchu_chensheng",
+            "generalId": "qin_chenjun_shoucheng",
             "battleId": "chron:evt_0365",
             "battleName": "大泽乡之战",
             "battleYear": -209,
             "battleType": "field",
             "battleCategory": "野战",
-            "role": "attacker",
+            "role": "defender",
             "targetName": "蕲县大泽乡至淮阳陈县",
             "chronicleCity": {
                 "cityId": "city_huaiyang",
                 "before": "qin",
                 "after": "zhangchu"
             },
-            "routeVia": [
-                {
-                    "name": "谯县",
-                    "lat": 33.88,
-                    "lng": 115.77,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_mengcheng",
-                                "name": "蒙城",
-                                "lat": 33.27,
-                                "lng": 116.56
-                            }
-                        ]
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_xucheng",
+            "chronicleFrom": "city_huaiyang",
             "targetLat": 33.63,
             "targetLng": 114.7,
             "myTroops": 30000,
-            "enemyFactionId": "qin",
-            "enemyFactionName": "秦国",
-            "enemyGeneralId": "qin_chenjun_shoucheng",
+            "enemyFactionId": "zhangchu",
+            "enemyFactionName": "张楚",
+            "enemyGeneralId": "zhangchu_chensheng",
             "enemyTroops": 30000,
             "introLines": []
         }
@@ -8796,7 +8754,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 40.08,
             "lng": 113.3
         },
-        "leadGeneralId": "xiongnu_maodun",
+        "leadGeneralId": "han_d_liubang",
         "strategic": [
             "马邑守将被逼投降匈奴，引草原铁骑南下攻破太原，震动长安。汉帝刘邦勃然大怒，不顾严寒亲率步骑北征，在铜鞮大破叛军。公元前二〇〇年冬，冒顿示弱北撤，诱使汉帝冒雪率轻骑追至平城。大雪纷飞中，冒顿精骑已自四面悄然合围而来。"
         ],
@@ -8816,36 +8774,68 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battleCategory": "野战",
         "winner": "draw",
         "battle": {
-            "generalId": "xiongnu_maodun",
+            "generalId": "han_d_liubang",
             "battleId": "chron:evt_0380",
             "battleName": "白登之战",
             "battleYear": -200,
             "battleType": "field",
             "battleCategory": "野战",
-            "role": "attacker",
+            "role": "defender",
             "targetName": "山西大同东北平城白登山",
             "routeVia": [
                 {
-                    "name": "盛乐",
-                    "lat": 40.38,
-                    "lng": 111.82,
+                    "name": "铜鞮",
+                    "lat": 36.7741,
+                    "lng": 112.6675,
                     "leg": {
                         "mode": "land",
                         "hops": []
+                    }
+                },
+                {
+                    "name": "晋阳",
+                    "lat": 37.87,
+                    "lng": 112.55,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "雁门关",
+                    "lat": 39.19,
+                    "lng": 112.87,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_xiurongchuan",
+                                "name": "秀容川",
+                                "lat": 38.42,
+                                "lng": 112.73
+                            }
+                        ]
                     }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": []
+                "hops": [
+                    {
+                        "id": "city_zhangguojuncheng",
+                        "name": "彰国军城",
+                        "lat": 39.5761,
+                        "lng": 113.1894
+                    }
+                ]
             },
-            "chronicleFrom": "city_toumancheng",
+            "chronicleFrom": "city_changan",
             "targetLat": 40.08,
             "targetLng": 113.3,
             "myTroops": 20000,
-            "enemyFactionId": "han_d",
-            "enemyFactionName": "刘汉",
-            "enemyGeneralId": "han_d_liubang",
+            "enemyFactionId": "xiongnu",
+            "enemyFactionName": "匈奴",
+            "enemyGeneralId": "xiongnu_maodun",
             "enemyTroops": 20000,
             "weatherKind": "SEA_FOG",
             "introLines": []
@@ -58320,8 +58310,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             {
                                 "id": "city_sailan",
                                 "name": "讹答剌",
-                                "lat": 42.85,
-                                "lng": 68.3
+                                "lat": 42.6944,
+                                "lng": 68.3531
                             },
                             {
                                 "id": "city_tashkent",
@@ -58364,8 +58354,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             {
                 "kind": "depart",
                 "name": "亚西",
-                "lat": 43.297,
-                "lng": 68.27
+                "lat": 43.309,
+                "lng": 68.2335
             }
         ]
     },
