@@ -34,6 +34,12 @@ export interface ChronicleScriptEntry {
     baton: number | string;
     /** 随行主将：玩家这一场跟谁 */
     leadGeneralId: string;
+    /**
+     * 🔴 [2026-11-27 R2.3] 战役级随行势力覆盖（易帜名将）：不填＝档案 `factionId`。
+     * 填写则本场旗号／色／名／沿途改旗／敌我／军团编制（时代×新势力文化）全跟该势力。
+     * 同将中途易帜禁用 `fromPrevField`，续行军团原地换装不断开（R3.1）。
+     */
+    leadFactionId?: string;
     /** battle：开战术战；narrative：只播报不开战 */
     kind: 'battle' | 'narrative';
     /** 主将在这一战站哪边 */

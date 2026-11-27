@@ -84,6 +84,11 @@ export interface GeneralFirstBattle {
     chronicleCity?: { cityId: string; before: string; after: string };
     /** 🔴 [2026-11-18 编年史] 这一战之后另外易手的据点（只在战后生效，开战前不动）；出处见 tools/chronicle/fix-gg-tactical-city-*.json */
     chronicleCitiesAfter?: { cityId: string; after: string }[];
+    /**
+     * 🔴 [2026-11-27 R2.3] 编年史战役级随行势力覆盖（易帜名将）。
+     * 不填＝`getFactionIdOfGeneral(generalId)`；填写则本场旗／色／改旗／编制跟该势力。
+     */
+    leadFactionId?: string;
     /** 🔴 [2026-11-13 编年史] 这一场的出发据点：玩家到此与随行主将会合，军团自此起兵 */
     chronicleFrom?: string;
     /** 编年史战后班师／离队去向据点：换人后旧军团朝此开拔（不填则默认回出发据点） */

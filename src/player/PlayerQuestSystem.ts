@@ -57,7 +57,7 @@ import {
     getClassicBattleById,
     type GeneralFirstBattle,
 } from '../data/GeneralFirstBattles';
-import { advanceChronicle, chronicleBattleFor, currentChronicleEvent, getChronicleEventByBattleId, isChronicleActive, isChronicleBattleId, seekChronicleToYear, setChronicleCityOwner, startChronicle, stopChronicle } from '../data/chronicle/ChronicleDirector';
+import { advanceChronicle, chronicleBattleFor, currentChronicleEvent, getChronicleEventByBattleId, isChronicleActive, isChronicleBattleId, resolveChronicleLeadFactionId, seekChronicleToYear, setChronicleCityOwner, startChronicle, stopChronicle } from '../data/chronicle/ChronicleDirector';
 import { cancelChronicleOpening, consumeChronicleOpeningPrologue, isChronicleOpeningBlocking } from '../data/chronicle/ChronicleOpening';
 import { toChineseNumeral, type ChronicleMainlineEvent } from '../data/chronicle/ChronicleTypes';
 import { getFirstBattleStrategicParagraphs } from '../data/GeneralFirstBattleStrategicBackgrounds';
@@ -2357,7 +2357,16 @@ export class PlayerQuestSystem {
         this.headingToEventGeneralId = null;
         this.pendingClassicChain = null;   // 手上已经开打一场了，之前排的连战作废
 
-        const myFactionId = getFactionIdOfGeneral(g.generalId) || existingArmy?.getFactionId() || this.initialFaction.get(city.id) || city.factionId;
+        // 🔴 [2026-11-27 R2.3] 编年史：战役级 leadFactionId 覆盖档案势力（易帜）；同将续行原地换旗换编制不断开
+        const chronEv = isChronicleBattleId(battleIdOf(fb)) ? getChronicleEventByBattleId(battleIdOf(fb)) : null;
+        const myFactionId =
+            resolveChronicleLeadFactionId(
+                { leadFactionId: fb.leadFactionId ?? chronEv?.leadFactionId, generalId: g.generalId },
+                g.generalId,
+            )
+            || existingArmy?.getFactionId()
+            || this.initialFaction.get(city.id)
+            || city.factionId;
         // 🔴 [2026-10-27 主人令] 经典战双方兵力必须上万；🔴 [2026-10-29] 上限改 2 万；🔴 [2026-11-18] 上限改 3 万（见 clampFirstBattleTroops 头注）
         // 🔴 [2026-11-18 主人定「3 万以上按 3 万，3 万以下按史实」] 编年史之战兵力已在导入时按规则定好，
         //    不再套经典战「至少 1 万」的夹取
@@ -2378,6 +2387,12 @@ export class PlayerQuestSystem {
             host.clearPostBattleRest();
             host.isRetreatingHome = false;
             host.setFactionId(myFactionId);
+            // 易帜／战役覆盖：编制跟新势力文化（时代×文化），不只换旗色
+            const leadCulture = getFactionCultureAt(myFactionId, fb.battleYear ?? getCurrentStageYear());
+            if (leadCulture) {
+                const region = STYLE62_SET.has(leadCulture) ? leadCulture : (STYLE62_ALIAS.get(leadCulture) ?? leadCulture);
+                host.cultureRegion = region as typeof host.cultureRegion;
+            }
             host.setTroops(myTroops);
             host.isElite = true;
             if (!host.generalId) host.generalId = g.generalId;
@@ -6048,8 +6063,9 @@ export class PlayerQuestSystem {
     private cachedLiveCandidates: LiveJoinCandidate[] = [];
     public onLiveJoinResolved: ((res: { ok: boolean; factionId: string | null; generalId: string | null; reason?: string }) => void) | null = null;
 
-    private resolveJoinCulture(generalId: string | null, fallbackCity: City | null): string | null {
-        const fid = generalId ? (getGeneralRecordByGeneralId(generalId)?.factionId ?? getFactionIdOfGeneral(generalId)) : null;
+    private resolveJoinCulture(generalId: string | null, fallbackCity: City | null, factionOverride?: string | null): string | null {
+        const fid = factionOverride
+            || (generalId ? (getGeneralRecordByGeneralId(generalId)?.factionId ?? getFactionIdOfGeneral(generalId)) : null);
         const fc = fid ? getFactionCultureAt(fid, getCurrentStageYear()) : undefined;
         if (fc) return STYLE62_SET.has(fc) ? fc : (STYLE62_ALIAS.get(fc) ?? fc);
         const homeId = generalId ? this.generalCityId(generalId) : null;
@@ -6058,7 +6074,7 @@ export class PlayerQuestSystem {
     }
 
     private recordJoinAndAttach(factionId: string, host: Army, generalId: string | null, city: City | null): void {
-        const culture = this.resolveJoinCulture(generalId, city);
+        const culture = this.resolveJoinCulture(generalId, city, factionId);
         this.preferredLiveGeneralId = null;
         this.cachedLiveCandidatesKey = '';
         this.cachedLiveCandidates = [];

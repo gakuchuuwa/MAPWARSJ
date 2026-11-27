@@ -145,13 +145,32 @@ const seams: FactionSeam[] = [];
 const screens: ScreenRow[] = [];
 let skippedChainFrom = 0;
 
-let measureById = new Map<string, { totalSec: number; segments: { toLabel: string; sec: number }[] }>();
+let measureById = new Map<string, { totalSec: number; totalKm: number; segments: { toLabel: string; sec: number }[] }>();
+/** 🔴 [2026-11-27 第29轮] leadFactionId／换将播报／9km 防误翻／旧敌途经 */
+const leadFactionNoNote: { id: string; title: string; leadFactionId: string; archive: string }[] = [];
+const leadNameBriefingWarn: { id: string; title: string; generalName: string }[] = [];
+const nearCityNoAt: { id: string; title: string; cityId: string; cityName: string; km: number }[] = [];
+const staleEnemyRoute: { id: string; title: string; issue: string }[] = [];
+const r61ScreenGap: { id: string; title: string; totalKm: number; written: number; anchors: number; detail: string }[] = [];
+const NEAR_FLAG_KM = 9;
+const dirSrc = (() => {
+  try { return readFileSync('src/data/chronicle/ChronicleDirectorScript.ts', 'utf8'); }
+  catch { return ''; }
+})();
+function directorHasLeadFactionNote(eventId: string): boolean {
+  const key = `B('${eventId}'`;
+  const idx = dirSrc.indexOf(key);
+  if (idx < 0) return false;
+  const slice = dirSrc.slice(Math.max(0, idx - 240), idx + 480);
+  return /leadFactionId\s*:/.test(slice) && (/\/\/|\/\*|易帜|覆盖|马邑|韩王信|吴三桂/.test(slice));
+}
 try {
   const raw = JSON.parse(readFileSync(MEASURE, 'utf8'));
   const list = Array.isArray(raw) ? raw : raw.events ?? [];
   for (const e of list) {
     measureById.set(e.id, {
       totalSec: e.totalSec ?? 0,
+      totalKm: e.totalKm ?? 0,
       segments: (e.segments ?? []).map((s: { toLabel: string; sec: number }) => ({ toLabel: s.toLabel, sec: s.sec })),
     });
   }
@@ -268,6 +287,7 @@ for (let i = 0; i < ml.length; i++) {
   // 6) 屏数（定稿 R6.1：废除 28 秒；只记战略屏数与已写锚点名）
   const m = measureById.get(ev.id);
   const totalSec = m?.totalSec ?? 0;
+  const totalKm = m?.totalKm ?? 0;
   const written = ev.strategic?.length ?? 0;
   const writtenAnchors = (ev.strategicAnchors ?? []).map((a: { kind?: string; name?: string }) =>
     a.kind === 'depart' ? '开拔' : (a.name ?? a.kind ?? '?'),
@@ -278,6 +298,68 @@ for (let i = 0; i < ml.length; i++) {
     written,
     anchors: writtenAnchors.length ? writtenAnchors : ['（无锚／单屏）'],
   });
+
+  // ── 第 29 轮 R2.3 四项门禁 ──
+  const archiveFac = getGeneralRecordByGeneralId(ev.leadGeneralId)?.factionId ?? '';
+  if (ev.leadFactionId && archiveFac && ev.leadFactionId !== archiveFac && !directorHasLeadFactionNote(ev.id)) {
+    leadFactionNoNote.push({
+      id: ev.id, title: ev.title, leadFactionId: ev.leadFactionId, archive: archiveFac,
+    });
+  }
+  if (prev && prev.leadGeneralId !== ev.leadGeneralId) {
+    const gname = getGeneralRecordByGeneralId(ev.leadGeneralId)?.generalName;
+    const body = [...(ev.strategic ?? []), ...(ev.tactical ?? [])].join('');
+    if (gname && gname.length >= 2 && !body.includes(gname)) {
+      leadNameBriefingWarn.push({ id: ev.id, title: ev.title, generalName: gname });
+    }
+    const prevVia = (prev.battle?.routeVia ?? []).map((v) => v.name).join('|');
+    const curVia = via.map((v) => v.name).join('|');
+    if (prevVia && curVia && prevVia === curVia) {
+      staleEnemyRoute.push({ id: ev.id, title: ev.title, issue: '换将后途经与上一场完全相同（疑似旧敌途经未清）' });
+    }
+    if (
+      prev.battle?.chronicleFrom
+      && ev.battle?.chronicleFrom
+      && prev.battle.chronicleFrom === ev.battle.chronicleFrom
+      && !ev.fromPrevField
+      && !chainedSame
+    ) {
+      staleEnemyRoute.push({ id: ev.id, title: ev.title, issue: '换将后 from 与上一场相同（疑似残留）' });
+    }
+  }
+  // 野战：战场 9 km 内他方无将城缺 city.at 保护 → 告警（攻城本场 chronicleCity 已覆盖则跳过该城）
+  const isField = ev.battleCategory === '野战' || (ev.battle?.battleType === 'field' && !ev.battle?.chronicleCity);
+  if (isField) {
+    const locked = new Set<string>();
+    if (ev.battle?.chronicleCity?.cityId) locked.add(ev.battle.chronicleCity.cityId);
+    for (const c of CITIES_V2) {
+      const km = haversineKm({ lat: c.lat, lng: c.lng }, place);
+      if (km > NEAR_FLAG_KM) continue;
+      if (locked.has(c.id)) continue;
+      const anchored = getCityAnchoredGenerals(c.id);
+      const hasOnStage = anchored.some((g) => {
+        const debut = getGeneralDebutYear(g.generalId);
+        return debut == null || debut <= ev.year;
+      });
+      if (hasOnStage) continue;
+      nearCityNoAt.push({
+        id: ev.id, title: ev.title, cityId: c.id, cityName: c.name, km: Math.round(km * 10) / 10,
+      });
+    }
+  }
+  // R6.1：有多屏锚点时，锚点数须＝战略屏数；超长行军（>700km）却单屏 → 提示复核
+  const anchorN = ev.strategicAnchors?.length ?? 0;
+  if (anchorN > 0 && anchorN !== written) {
+    r61ScreenGap.push({
+      id: ev.id, title: ev.title, totalKm: Math.round(totalKm), written, anchors: anchorN,
+      detail: `锚点 ${anchorN} ≠ 战略屏 ${written}`,
+    });
+  } else if (totalKm > 700 && written <= 1) {
+    r61ScreenGap.push({
+      id: ev.id, title: ev.title, totalKm: Math.round(totalKm), written, anchors: anchorN,
+      detail: `实测 ${Math.round(totalKm)} km >700 仍单屏，换将/改边后请复核挂屏`,
+    });
+  }
 }
 
 const screenDist: Record<number, number> = {};
@@ -306,6 +388,12 @@ const report = {
     samePointSkippedDefend: samePointSkippedDefend.length,
     viaIsTarget: viaTarget.length,
     factionSeamNonChapter: seams.length,
+    // 第 29 轮
+    leadFactionNoNote: leadFactionNoNote.length,
+    leadNameBriefingWarn: leadNameBriefingWarn.length,
+    nearCityNoAt: nearCityNoAt.length,
+    staleEnemyRoute: staleEnemyRoute.length,
+    r61ScreenGap: r61ScreenGap.length,
   },
   screenDistribution: screenDist,
   continueGap: cont,
@@ -317,10 +405,24 @@ const report = {
   viaIsTarget: viaTarget,
   factionSeamNonChapter: seams,
   screens,
+  r29: {
+    leadFactionNoNote,
+    leadNameBriefingWarn,
+    nearCityNoAt,
+    staleEnemyRoute,
+    r61ScreenGap,
+  },
 };
 
 writeFileSync(OUT_JSON, JSON.stringify(report, null, 2), 'utf8');
 console.log('counts', report.counts);
 console.log('screenDist', screenDist);
+console.log('r29', {
+  leadFactionNoNote: leadFactionNoNote.length,
+  leadNameBriefingWarn: leadNameBriefingWarn.length,
+  nearCityNoAt: nearCityNoAt.length,
+  staleEnemyRoute: staleEnemyRoute.length,
+  r61ScreenGap: r61ScreenGap.length,
+});
 console.log('wrote', OUT_JSON);
 console.log('(交付 MD 由 batch2 落库后手工／脚本写，本脚本只刷 JSON)');

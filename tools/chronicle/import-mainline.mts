@@ -1414,6 +1414,7 @@ for (const s of orderedScript) {
         kind: s.kind,
         place: { name: e['战场地点'], lat, lng },
         leadGeneralId: s.leadGeneralId,
+        ...(s.leadFactionId ? { leadFactionId: s.leadFactionId } : {}),
         strategic: (e['战略播报'] ?? '').split(/\r?\n/).map((p) => p.trim()).filter(Boolean),
         tactical: [e['战术播报']].filter(Boolean),
         source: e['一手史料出处'],
@@ -1422,6 +1423,11 @@ for (const s of orderedScript) {
         ...(wtag?.isNight ? { isNightBattle: true } : {}),
         ...(s.fromPrevField ? { fromPrevField: true as const } : {}),
     };
+    // 🔴 [2026-11-27 R2.3] leadFactionId：须在库；与档案同势则冗余提示不拦；同将易帜禁止 fromPrevField
+    if (s.leadFactionId) {
+        if (!factionName.has(s.leadFactionId)) errors.push(`${s.eventId} leadFactionId ${s.leadFactionId} 不在库`);
+        if (s.fromPrevField) errors.push(`${s.eventId} 同将易帜（leadFactionId）禁止 fromPrevField，须原地换装续行`);
+    }
     if (s.kind !== 'battle') errors.push(`${s.eventId} 主线每场都要开战（不收只播报的场）`);
     if (s.kind === 'battle') {
         // 🔴 [2026-11-25 主人令] 每个事件都在主库 JSON 明确标注「战役属性」（野战 / 攻城 / 守城 / 海战），
@@ -1500,6 +1506,7 @@ for (const s of orderedScript) {
                 : {}),
             chronicleFrom: from,
             ...(s.departTo ? { chronicleDepartTo: s.departTo } : {}),
+            ...(s.leadFactionId ? { leadFactionId: s.leadFactionId } : {}),
             targetLat: lat,
             targetLng: lng,
             myTroops,

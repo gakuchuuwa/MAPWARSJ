@@ -4,6 +4,7 @@
  * 总方针见 `docs/02-design/systems/编年史自动推进-设计方案-2026-11-12.md` 〇节。
  */
 import type { GeneralFirstBattle } from '../GeneralFirstBattles';
+import { getFactionIdOfGeneral } from '../FactionGenerals';
 import { getGameMode } from '../generalOnStage';
 import { CHRONICLE_MAINLINE } from './ChronicleMainline.generated';
 import type { ChronicleMainlineEvent } from './ChronicleTypes';
@@ -156,6 +157,23 @@ export function getChronicleBattleById(battleId: string | null | undefined): Gen
 
 export function getChronicleEventByBattleId(battleId: string | null | undefined): ChronicleMainlineEvent | null {
     return (battleId && BY_BATTLE_ID.get(battleId)) || null;
+}
+
+/**
+ * 🔴 [2026-11-27 R2.3] 本场随行势力：`leadFactionId` 优先，否则档案势力。
+ * 供起兵／续行／沿途改旗／敌我判定单一入口，避免漏改穿帮。
+ */
+export function resolveChronicleLeadFactionId(
+    evOrBattle: { leadFactionId?: string; generalId?: string; leadGeneralId?: string } | null | undefined,
+    generalId?: string | null,
+): string | null {
+    if (evOrBattle?.leadFactionId) return evOrBattle.leadFactionId;
+    const gid =
+        generalId
+        ?? evOrBattle?.generalId
+        ?? evOrBattle?.leadGeneralId
+        ?? null;
+    return gid ? getFactionIdOfGeneral(gid) : null;
 }
 
 /** 编年史之战的两段播报（非编年史之战返回 null）；战略段＝衔接播报＋本场战略播报 */

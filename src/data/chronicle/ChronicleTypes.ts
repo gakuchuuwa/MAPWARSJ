@@ -136,6 +136,11 @@ export interface ChronicleMainlineEvent {
     place: { name: string; lat: number; lng: number };
     /** 随行主将 */
     leadGeneralId: string;
+    /**
+     * 🔴 [2026-11-27 R2.3] 战役级随行势力覆盖（易帜）；不填＝档案势力。
+     * 运行时／导入与 `battle.leadFactionId` 同步写入。
+     */
+    leadFactionId?: string;
     /** kind=battle 时的战斗参数（经典战管线格式，battleId＝`chron:<事件ID>`） */
     battle?: import('../GeneralFirstBattles').GeneralFirstBattle;
     /** 史载胜方（按史，不按游戏胜负） */
