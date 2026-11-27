@@ -442,17 +442,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "jialedi",
                 "after": "aqimeinide"
             },
-            "routeVia": [
-                {
-                    "name": "巴格达",
-                    "lat": 33.33,
-                    "lng": 44.37,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
             "chronicleFrom": "city_hamadan",
             "targetLat": 33.18,
             "targetLng": 44.7,
@@ -1060,17 +1053,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "aiaoniya",
                 "after": "aqimeinide"
             },
-            "routeVia": [
-                {
-                    "name": "米利都",
-                    "lat": 37.5303,
-                    "lng": 27.2783,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": []
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -1937,8 +1919,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "维奥蒂亚东南塔纳格拉原野",
-            "lat": 38.327,
-            "lng": 23.55
+            "lat": 38.32,
+            "lng": 23.31
         },
         "leadGeneralId": "xila_pericles",
         "strategic": [
@@ -1967,24 +1949,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "维奥蒂亚东南塔纳格拉原野",
-            "routeVia": [
-                {
-                    "name": "底比斯",
-                    "lat": 38.32,
-                    "lng": 23.31,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
+            "chronicleCity": {
+                "cityId": "city_thebes",
+                "before": "boootiya",
+                "after": "boootiya"
+            },
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
             "chronicleFrom": "city_yadian",
-            "targetLat": 38.327,
-            "targetLng": 23.55,
+            "targetLat": 38.32,
+            "targetLng": 23.31,
             "myTroops": 11500,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",

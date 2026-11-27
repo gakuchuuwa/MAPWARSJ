@@ -393,7 +393,7 @@ const outJson = {
     events,
 };
 
-const jsonPath = 'tools/chronicle/_tmp-march.json';
+const jsonPath = '剧本模式/99_GG任务与交付/UU交付_逐场行军实测_2026-11-26.json';
 writeFileSync(jsonPath, JSON.stringify(outJson, null, 2), 'utf8');
 
 const md: string[] = [
@@ -453,7 +453,7 @@ else {
 }
 md.push('');
 
-const mdPath = 'tools/chronicle/_tmp-march.md';
+const mdPath = '剧本模式/99_GG任务与交付/UU交付_逐场行军实测_2026-11-26.md';
 writeFileSync(mdPath, md.join('\n'), 'utf8');
 // 🔴 [2026-11-27 第30轮] 闸3：wholeBacktrack 硬拦；封章章 detour>2× 硬拦／未封章 WARN
 const detourRatioById = new Map(detourList.map((d) => [d.id, d.ratio] as const));

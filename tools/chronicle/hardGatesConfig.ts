@@ -35,7 +35,7 @@ export function isSealedChapter(chapterNo: number | undefined | null): boolean {
  */
 export const SEALED_MARCH_DETOUR_WHITELIST: ReadonlySet<string> = new Set([
     'evt_0082', // 雅典→萨拉米斯海进场短段 2.177×；全程 237.98/124=1.919×；非陆路绕远
-    'evt_0102', // 雅典→底比斯 112.6＋底比斯→塔纳格拉 20.9 / 52.0=2.168；路网必经底比斯，非自加绕远
+    'evt_0102', // 雅典→底比斯 112.6/52.0=2.168；路网必经底比斯，非自加绕远
     'evt_0112', // 雅典→卡尔基斯海路 143.7/54.7=2.595；海路固有
     'evt_0118', // 提洛→萨摩斯海路 315.2/150.4=2.096；海路固有
     'evt_0128', // 科林斯→普拉提亚经底比斯 202.9/49.1=4.131；路网固有

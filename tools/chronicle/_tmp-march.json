@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-11-27T12:31:00.016Z",
+    "generatedAt": "2026-11-27T12:41:40.549Z",
     "eventCount": 824,
     "speed": {
       "landDegPerSec": 0.2,
@@ -32,8 +32,8 @@
       "act": 1,
       "chapter": 2,
       "count": 16,
-      "totalKm": 7714,
-      "totalSec": 297.6
+      "totalKm": 7693,
+      "totalSec": 296.7
     },
     {
       "act": 1,
@@ -2767,16 +2767,16 @@
         "lat": 37.98,
         "lng": 23.72
       },
-      "totalKm": 133.54,
-      "landKm": 133.54,
+      "totalKm": 112.63,
+      "landKm": 112.63,
       "seaKm": 0,
-      "totalSec": 6.02,
-      "landSec": 6.02,
+      "totalSec": 5.07,
+      "landSec": 5.07,
       "seaSec": 0,
       "segments": [
         {
           "fromLabel": "雅典",
-          "toLabel": "底比斯",
+          "toLabel": "维奥蒂亚东南塔纳格拉原野",
           "mode": "land",
           "pathPoints": 111,
           "km": 112.63,
@@ -2789,22 +2789,6 @@
           "detourRatio": 2.168,
           "pathFailed": false,
           "backtrack": false
-        },
-        {
-          "fromLabel": "底比斯",
-          "toLabel": "维奥蒂亚东南塔纳格拉原野",
-          "mode": "land",
-          "pathPoints": 2,
-          "km": 20.91,
-          "landKm": 20.91,
-          "seaKm": 0,
-          "sec": 0.94,
-          "landSec": 0.94,
-          "seaSec": 0,
-          "straightKm": 20.91,
-          "detourRatio": 1,
-          "pathFailed": false,
-          "backtrack": false
         }
       ],
       "flags": {
@@ -2814,9 +2798,9 @@
         "wholeBacktrack": false
       },
       "wholeJourney": {
-        "straightKm": 41.3,
-        "riseKm": 16.2,
-        "ratio": null
+        "straightKm": 52,
+        "riseKm": 9.7,
+        "ratio": 2.168
       }
     },
     {

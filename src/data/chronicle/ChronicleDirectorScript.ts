@@ -96,7 +96,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0006', '1', 'ailan_julushi', 'attacker', 'ldiya', 'attacker', { enemyGeneralId: 'ldiya_keluoyisi', from: 'city_hatusha', city: at('city_sifaerde', 'ldiya', 'aqimeinide'), troops: 30000, route: [p('安卡拉', 39.9289, 32.8547, land()), p('戈尔迪乌姆', 39.65, 31.98, land())], finalLeg: land('阿莫里乌姆') }),
     B('evt_0008', '1', 'aqimeinide_harpagus', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_phocaea_shouling', from: 'city_sifaerde', city: at('city_kelazuomeinai', 'aiaoniya', 'aqimeinide'), troops: 6000, route: [p('马格尼西亚', 38.61, 27.43, land())], finalLeg: land() }), // 🔴 [2026-11-27 DD] 50km 归并：福西亚挂克拉佐美奈
     B('evt_0009', '1', 'aqimeinide_harpagus', 'attacker', 'lycia', 'attacker', { enemyGeneralId: 'lycia_shouling', from: 'city_kelazuomeinai', city: at('city_xanthos', 'lycia', 'aqimeinide'), troops: 5000, route: [p('以弗所', 37.94, 27.34, land()), p('哈利卡纳苏斯', 37.03, 27.43, land()), p('考诺斯', 36.83, 28.62, land())], finalLeg: land() }),
-    B('evt_0013', '1', 'ailan_julushi', 'attacker', 'jialedi', 'attacker', { enemyGeneralId: 'bfe2_nabonidus', from: 'city_hamadan', city: at('city_bageda', 'jialedi', 'aqimeinide'), troops: 20000, route: [p('巴格达', 33.33, 44.37, land())] }),
+    B('evt_0013', '1', 'ailan_julushi', 'attacker', 'jialedi', 'attacker', { enemyGeneralId: 'bfe2_nabonidus', from: 'city_hamadan', city: at('city_bageda', 'jialedi', 'aqimeinide'), troops: 20000, finalLeg: land() }), // 🔴 [2026-11-27 DD] 删 via=target 巴格达（R5.2）
     B('evt_0014', '1', 'ailan_julushi', 'attacker', 'jialedi', 'attacker', { enemyGeneralId: 'wuer_boshasha', from: 'city_bageda', city: at('city_babilun', 'jialedi', 'aqimeinide'), troops: 20000, finalLeg: land() }),
     // 2026-11-24 CC裁定：雷伊、图斯此前只挂在「达姆甘」「赫拉特」这两站的经过点上，写进正式途经点（巴比伦→哈马丹→雷伊→达姆甘→图斯→赫拉特→蓝氏城→撒马尔罕）
     // 2026-11-26 BB续行72：史无明文挂巴比伦
@@ -111,7 +111,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0058', '3', 'gen_artaphernes', 'defender', 'aiaoniya', 'defender', { enemyGeneralId: 'aiaoniya_charopinus', from: 'city_sifaerde', city: at('city_sifaerde', 'aqimeinide', 'aqimeinide'), troops: 10000 }),
     // 2026-11-26 主人定：同战场只留一场——留拉德海战，去米利都围城；战后米利都归波斯并入本场
     // 2026-11-26 BB续行72：拉德→萨第斯
-    B('evt_0066', '3', 'gen_artaphernes', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_dionysius', from: 'city_sifaerde', city: at('city_miletus', 'aiaoniya', 'aqimeinide'), troops: 30000, route: [p('米利都', 37.5303, 27.2783, sea())], finalLeg: sea() }), // 待查史书出发地
+    B('evt_0066', '3', 'gen_artaphernes', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_dionysius', from: 'city_sifaerde', city: at('city_miletus', 'aiaoniya', 'aqimeinide'), troops: 30000, finalLeg: sea() }), // 🔴 [2026-11-27 DD] 撤 via=米利都（敌手港＋R5.2）；待 BB 核以弗所登船港
     // 2026-11-24 CC裁定：米利都此前只挂在「希马鲁塔」这一站的经过点（leg.hops）上，剪枝后偏出 104.5km → 写进正式途经点（阿达纳→米利都→希马鲁塔→提洛→卡里斯托斯）
     B('evt_0072', '3', 'gen_datis', 'attacker', 'xila', 'defender', { enemyGeneralId: 'gen_miltiades', from: 'city_adana', troops: 10500, route: [p('米利都', 37.5303, 27.2783, sea()), p('提洛', 37.39, 25.27, sea()), p('卡里斯托斯', 38.01, 24.42, sea())], finalLeg: sea() }), // 🔴 [2026-11-27 UU30] 删希马鲁塔绕路
     // ── 第 4 棒 · 薛西斯入侵 ──
@@ -130,7 +130,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0094', '5', 'xila_cimon', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_tithraustes', from: 'city_yadian', troops: 30000, route: [p('法塞利斯', 36.52, 30.55, sea('罗得城', '考诺斯', '法塞利斯'))], finalLeg: sea() }), // 待查史书出发地
     B('evt_0097', '5', 'xila_cimon', 'attacker', 'thasos', 'attacker', { enemyGeneralId: 'thasos_shouling', from: 'city_yadian', city: at('city_thasos', 'thasos', 'xila'), troops: 10000, route: [p('斯库罗斯', 38.904, 24.563, sea()), p('莱姆诺斯', 39.88, 25.06, sea())], finalLeg: sea('萨索斯') }), // 待查史书出发地
     // ── 第 6A 棒 · 伯里克利 ──
-    B('evt_0102', '6A', 'xila_pericles', 'attacker', 'lagoniya', 'defender', { enemyGeneralId: 'lagoniya_nicomedes', from: 'city_yadian', troops: 11500, route: [p('底比斯', 38.32, 23.31, land())], finalLeg: land() }), // 🔴 [2026-11-27 DD] 路网经底比斯 112.6+20.9/52.0=2.168，非自加绕远；待白名单
+    B('evt_0102', '6A', 'xila_pericles', 'attacker', 'lagoniya', 'defender', { enemyGeneralId: 'lagoniya_nicomedes', from: 'city_yadian', city: at('city_thebes', 'boootiya', 'boootiya'), troops: 11500, finalLeg: land() }), // 🔴 [2026-11-27 DD] 25km 并点：塔纳格拉并底比斯；target=底比斯
     B('evt_0109', '6A', 'xila_cimon', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_artabazus', from: 'city_yadian', city: at('city_famagusta', 'aqimeinide', 'aqimeinide'), troops: 28000, route: [p('提洛', 37.39, 25.27, sea('卡里斯托斯', '基斯诺斯', '提洛')), p('罗得城', 36.44, 28.22, sea('希马鲁塔', '罗得城')), p('法塞利斯', 36.52, 30.55, sea())], finalLeg: sea('法马古斯塔') }), // 🔴 [2026-11-27 UU30] 法马古斯塔 at 本场不改旗
     // 🔴 [2026-11-27 UU27] 主人拍板 50km 内不新建：优卑亚战场挂底比斯（29km）；不建卡尔基斯
     B('evt_0112', '6A', 'xila_pericles', 'attacker', 'chalcis', 'attacker', { enemyGeneralId: 'chalcis_shouling', from: 'city_yadian', city: at('city_thebes', 'chalcis', 'xila'), troops: 5000, finalLeg: sea() }), // 🔴 [2026-11-27 DD] 50km 归并：卡尔基斯挂底比斯；抢渡海峡走海路
