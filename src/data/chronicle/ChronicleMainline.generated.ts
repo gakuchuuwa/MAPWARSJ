@@ -1053,12 +1053,30 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "aiaoniya",
                 "after": "aqimeinide"
             },
+            "routeVia": [
+                {
+                    "name": "克拉佐美奈",
+                    "lat": 38.36,
+                    "lng": 26.77,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": [],
+                "hops": [
+                    {
+                        "id": "city_kelazuomeinai",
+                        "name": "克拉佐美奈",
+                        "lat": 38.36,
+                        "lng": 26.77
+                    }
+                ],
                 "seaApproach": {
                     "edge": [
-                        "city_chios",
+                        "city_kelazuomeinai",
                         "city_miletus"
                     ],
                     "coords": [

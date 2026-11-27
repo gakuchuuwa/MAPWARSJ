@@ -111,7 +111,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0058', '3', 'gen_artaphernes', 'defender', 'aiaoniya', 'defender', { enemyGeneralId: 'aiaoniya_charopinus', from: 'city_sifaerde', city: at('city_sifaerde', 'aqimeinide', 'aqimeinide'), troops: 10000 }),
     // 2026-11-26 主人定：同战场只留一场——留拉德海战，去米利都围城；战后米利都归波斯并入本场
     // 2026-11-26 BB续行72：拉德→萨第斯
-    B('evt_0066', '3', 'gen_artaphernes', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_dionysius', from: 'city_sifaerde', city: at('city_miletus', 'aiaoniya', 'aqimeinide'), troops: 30000, finalLeg: sea() }), // 🔴 [2026-11-27 DD] 撤 via=米利都（敌手港＋R5.2）；待 BB 核以弗所登船港
+    B('evt_0066', '3', 'gen_artaphernes', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_dionysius', from: 'city_sifaerde', city: at('city_miletus', 'aiaoniya', 'aqimeinide'), troops: 30000, route: [p('克拉佐美奈', 38.36, 26.77, land())], finalLeg: sea('克拉佐美奈') }), // 🔴 [2026-11-27 DD/AA] 萨第斯→克拉佐美奈陆→拉德海；Hdt V.123 前役攻克港；禁 via 米利都/以弗所
     // 2026-11-24 CC裁定：米利都此前只挂在「希马鲁塔」这一站的经过点（leg.hops）上，剪枝后偏出 104.5km → 写进正式途经点（阿达纳→米利都→希马鲁塔→提洛→卡里斯托斯）
     B('evt_0072', '3', 'gen_datis', 'attacker', 'xila', 'defender', { enemyGeneralId: 'gen_miltiades', from: 'city_adana', troops: 10500, route: [p('米利都', 37.5303, 27.2783, sea()), p('提洛', 37.39, 25.27, sea()), p('卡里斯托斯', 38.01, 24.42, sea())], finalLeg: sea() }), // 🔴 [2026-11-27 UU30] 删希马鲁塔绕路
     // ── 第 4 棒 · 薛西斯入侵 ──
