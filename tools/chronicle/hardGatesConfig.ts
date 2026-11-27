@@ -28,3 +28,15 @@ export const FLAG_CLAIM_RE =
 export function isSealedChapter(chapterNo: number | undefined | null): boolean {
     return chapterNo != null && SEALED_CHAPTER_NOS.has(chapterNo);
 }
+
+/**
+ * 封章章 detour>2× 路网固有绕远白名单（禁动陆路；中希腊雅典↔底比斯等段比虚高）。
+ * 清路网后逐条删除。
+ */
+export const SEALED_MARCH_DETOUR_WHITELIST: ReadonlySet<string> = new Set([
+    'evt_0082', // 雅典→萨拉米斯海进场段比虚高；全程 1.92×
+    'evt_0102', // 雅典→底比斯路网绕马拉松 2.17×
+    'evt_0112', // 同上
+    'evt_0128', // 科林斯→底比斯路网 3.2×；全程 2.14×
+]);
+

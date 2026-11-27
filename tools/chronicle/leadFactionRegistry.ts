@@ -28,20 +28,12 @@ export interface LeadFactionRegistryEntry {
 }
 
 /**
- * 现库 12 处档案势 ≠ leadFactionId。
- * 三处第30轮联席点名违史（0142／0876／2278）标「待纠非易帜」；
+ * 现库档案势 ≠ leadFactionId（0142 已改回叙拉古本体清项）。
+ * 其余第30轮联席点名违史（0876／2278）标「待纠非易帜」；
  * 其余暂挂「易帜直属」并注明「待 BB 逐条复核」，BB 驳回即改 kind 或删 leadFactionId。
  */
 export const LEAD_FACTION_REGISTRY: readonly LeadFactionRegistryEntry[] = [
-    {
-        eventId: 'evt_0142',
-        archiveFactionId: 'syracuse',
-        leadFactionId: 'lagoniya',
-        coalitionKind: '待纠非易帜',
-        yearAffiliation: '待纠：前413 叙拉古为本国城邦战，非斯巴达直属军',
-        armyCommanded: '待纠：吉利普斯所督主要为叙拉古军（斯巴达仅少数援将）',
-        bbSign: '第30轮联席P0待改回syracuse',
-    },
+
     {
         eventId: 'evt_0378',
         archiveFactionId: 'xiongnu',

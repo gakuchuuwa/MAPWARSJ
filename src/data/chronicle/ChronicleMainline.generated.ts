@@ -247,8 +247,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "福西亚港城",
-            "lat": 38.36,
-            "lng": 26.77
+            "lat": 38.67,
+            "lng": 26.76
         },
         "leadGeneralId": "aqimeinide_harpagus",
         "strategic": [
@@ -266,23 +266,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "攻城",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "aqimeinide_harpagus",
             "battleId": "chron:evt_0008",
             "battleName": "福西亚战役",
             "battleYear": -545,
-            "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "福西亚港城",
-            "targetCityId": "city_kelazuomeinai",
-            "chronicleCity": {
-                "cityId": "city_kelazuomeinai",
-                "before": "aiaoniya",
-                "after": "aqimeinide"
-            },
             "routeVia": [
                 {
                     "name": "马格尼西亚",
@@ -299,8 +293,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_sifaerde",
-            "targetLat": 38.36,
-            "targetLng": 26.77,
+            "targetLat": 38.67,
+            "targetLng": 26.76,
             "myTroops": 6000,
             "enemyFactionId": "aiaoniya",
             "enemyFactionName": "爱奥尼亚",
@@ -567,6 +561,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "药杀水北岸草原",
+            "chronicleCity": {
+                "cityId": "city_huzhan",
+                "before": "sogdian",
+                "after": "sogdian"
+            },
             "routeVia": [
                 {
                     "name": "哈马丹",
@@ -626,38 +625,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 67.08252,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_badghis",
-                                "name": "巴德吉斯",
-                                "lat": 35.15,
-                                "lng": 63.15
-                            },
-                            {
-                                "id": "city_malulude",
-                                "name": "马尔夫鲁德",
-                                "lat": 35.58,
-                                "lng": 63.32
-                            },
-                            {
-                                "id": "city_taliqan",
-                                "name": "塔里干",
-                                "lat": 35.85,
-                                "lng": 64.15
-                            },
-                            {
-                                "id": "city_fariyab",
-                                "name": "法里亚布",
-                                "lat": 35.92,
-                                "lng": 64.78
-                            },
-                            {
-                                "id": "city_xiwanjin",
-                                "name": "悉万斤",
-                                "lat": 36.66,
-                                "lng": 65.75
-                            }
-                        ]
+                        "hops": []
                     }
                 }
             ],
@@ -718,8 +686,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "佩卢西姆至孟菲斯",
-            "lat": 29.85,
-            "lng": 31.25
+            "lat": 31.04,
+            "lng": 32.55
         },
         "leadGeneralId": "gen_cambyses",
         "strategic": [
@@ -750,7 +718,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "role": "attacker",
             "targetName": "佩卢西姆至孟菲斯",
             "chronicleCity": {
-                "cityId": "city_mengfeisi",
+                "cityId": "city_peiluximu",
                 "before": "aiji",
                 "after": "aqimeinide"
             },
@@ -811,18 +779,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "name": "佩鲁西姆",
                         "lat": 31.04,
                         "lng": 32.55
-                    },
-                    {
-                        "id": "city_awalisi",
-                        "name": "阿瓦里斯",
-                        "lat": 30.79,
-                        "lng": 31.83
                     }
                 ]
             },
             "chronicleFrom": "city_susa",
-            "targetLat": 29.85,
-            "targetLng": 31.25,
+            "targetLat": 31.04,
+            "targetLng": 32.55,
             "myTroops": 20000,
             "enemyFactionId": "aiji",
             "enemyFactionName": "埃及",
@@ -1184,15 +1146,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "希马鲁塔",
-                    "lat": 36.965,
-                    "lng": 25.53,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": []
-                    }
-                },
-                {
                     "name": "提洛",
                     "lat": 37.39,
                     "lng": 25.27,
@@ -1364,6 +1317,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "aqimeinide",
                 "after": "xila"
             },
+            "routeVia": [
+                {
+                    "name": "雅典",
+                    "lat": 37.98,
+                    "lng": 23.72,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -1420,8 +1384,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "维奥蒂亚南境普拉提亚原野",
-            "lat": 38.32,
-            "lng": 23.31
+            "lat": 38.2217,
+            "lng": 23.2747
         },
         "leadGeneralId": "bfe2_mardonius",
         "strategic": [
@@ -1455,8 +1419,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_thebes",
-            "targetLat": 38.32,
-            "targetLng": 23.31,
+            "targetLat": 38.2217,
+            "targetLng": 23.2747,
             "myTroops": 30000,
             "enemyFactionId": "xila",
             "enemyFactionName": "雅典",
@@ -1967,8 +1931,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "维奥蒂亚东南塔纳格拉原野",
-            "lat": 38.32,
-            "lng": 23.31
+            "lat": 38.327,
+            "lng": 23.55
         },
         "leadGeneralId": "xila_pericles",
         "strategic": [
@@ -1997,13 +1961,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "维奥蒂亚东南塔纳格拉原野",
+            "routeVia": [
+                {
+                    "name": "底比斯",
+                    "lat": 38.32,
+                    "lng": 23.31,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
             "chronicleFrom": "city_yadian",
-            "targetLat": 38.32,
-            "targetLng": 23.31,
+            "targetLat": 38.327,
+            "targetLng": 23.55,
             "myTroops": 11500,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
@@ -2051,6 +2026,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "海战",
             "role": "attacker",
             "targetName": "塞浦路斯东岸萨拉米斯海域",
+            "chronicleCity": {
+                "cityId": "city_famagusta",
+                "before": "aqimeinide",
+                "after": "aqimeinide"
+            },
             "routeVia": [
                 {
                     "name": "提洛",
@@ -2186,23 +2166,28 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "攻城",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xila_pericles",
             "battleId": "chron:evt_0112",
             "battleName": "优卑亚战役",
             "battleYear": -446,
-            "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "优卑亚岛卡尔基斯至希斯提亚亚",
-            "targetCityId": "city_thebes",
-            "chronicleCity": {
-                "cityId": "city_thebes",
-                "before": "chalcis",
-                "after": "xila"
-            },
+            "routeVia": [
+                {
+                    "name": "底比斯",
+                    "lat": 38.32,
+                    "lng": 23.31,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                }
+            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -2227,8 +2212,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "爱琴海东岸萨摩斯城",
-            "lat": 37.53,
-            "lng": 27.278
+            "lat": 37.69,
+            "lng": 26.94
         },
         "leadGeneralId": "xila_pericles",
         "strategic": [
@@ -2246,23 +2231,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "攻城",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "xila_pericles",
             "battleId": "chron:evt_0118",
             "battleName": "萨摩斯围城战",
             "battleYear": -439,
-            "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "爱琴海东岸萨摩斯城",
-            "targetCityId": "city_miletus",
-            "chronicleCity": {
-                "cityId": "city_miletus",
-                "before": "aiaoniya",
-                "after": "xila"
-            },
             "routeVia": [
                 {
                     "name": "提洛",
@@ -2272,31 +2251,36 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "sea",
                         "hops": []
                     }
-                },
-                {
-                    "name": "米利都",
-                    "lat": 37.5303,
-                    "lng": 27.2783,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_tiluo",
-                                "name": "提洛",
-                                "lat": 37.39,
-                                "lng": 25.27
-                            }
-                        ]
-                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": []
+                "hops": [],
+                "seaApproach": {
+                    "edge": [
+                        "city_tiluo",
+                        "city_miletus"
+                    ],
+                    "coords": [
+                        {
+                            "lat": 37.4767,
+                            "lng": 26.7305
+                        },
+                        {
+                            "lat": 37.665,
+                            "lng": 26.955
+                        },
+                        {
+                            "lat": 37.69,
+                            "lng": 26.94
+                        }
+                    ],
+                    "landing": true
+                }
             },
             "chronicleFrom": "city_yadian",
-            "targetLat": 37.53,
-            "targetLng": 27.278,
+            "targetLat": 37.69,
+            "targetLng": 26.94,
             "myTroops": 18000,
             "enemyFactionId": "aiaoniya",
             "enemyFactionName": "爱奥尼亚",
@@ -2314,8 +2298,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "基泰龙山麓普拉提亚",
-            "lat": 38.32,
-            "lng": 23.31
+            "lat": 38.2217,
+            "lng": 23.2747
         },
         "leadGeneralId": "lagoniya_archidamus_ii",
         "strategic": [
@@ -2333,23 +2317,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "攻城",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "lagoniya_archidamus_ii",
             "battleId": "chron:evt_0128",
             "battleName": "普拉提亚围城战",
             "battleYear": -429,
-            "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "基泰龙山麓普拉提亚",
-            "targetCityId": "city_thebes",
-            "chronicleCity": {
-                "cityId": "city_thebes",
-                "before": "plataea",
-                "after": "boootiya"
-            },
             "routeVia": [
                 {
                     "name": "科林斯",
@@ -2359,22 +2337,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": []
                     }
+                },
+                {
+                    "name": "底比斯",
+                    "lat": 38.32,
+                    "lng": 23.31,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_yadian",
-                        "name": "雅典",
-                        "lat": 37.98,
-                        "lng": 23.72
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_sparta",
-            "targetLat": 38.32,
-            "targetLng": 23.31,
+            "targetLat": 38.2217,
+            "targetLng": 23.2747,
             "myTroops": 5000,
             "enemyFactionId": "plataea",
             "enemyFactionName": "普拉提亚",
@@ -2535,17 +2515,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "阿卡迪亚曼丁尼亚平原",
-            "routeVia": [
-                {
-                    "name": "曼丁尼亚",
-                    "lat": 37.617,
-                    "lng": 22.395,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
+            "chronicleCity": {
+                "cityId": "city_mantinea",
+                "before": "mantinea",
+                "after": "lagoniya"
+            },
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -2573,10 +2547,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 37.043,
             "lng": 15.33
         },
-        "leadGeneralId": "syracuse_gylippus",
-        "leadFactionId": "lagoniya",
+        "leadGeneralId": "syracuse_hermocrates",
         "strategic": [
-            "曼丁尼亚重振斯巴达陆战声威，雅典孤注一掷远征西西里富邦叙拉古。斯巴达遣名将吉利普斯驰援孤城，步步反推并将雅典舰队反锁大港之内。公元前四一三年秋，雅典远征军水陆断绝，只得倾全舰拼死突围。吉利普斯督率叙拉古军民死守港门，决战就在狭湾爆发。"
+            "曼丁尼亚重振斯巴达陆战声威，雅典孤注一掷远征西西里富邦叙拉古。斯巴达遣名将吉利普斯驰援孤城，步步反推并将雅典舰队反锁大港之内。公元前四一三年秋，雅典远征军水陆断绝，只得倾全舰拼死突围。赫尔莫克拉特斯与吉利普斯督率叙拉古军民死守港门，决战就在狭湾爆发。"
         ],
         "tactical": [
             "叙拉古人早用铁链与旧船封死大港出海口，又特意加粗战船船艏横木。这种笨重改制专克雅典轻巧三列桨舰的侧翼机动，逼迫敌船正面硬撞。狭小港湾挤满战船，双方水手与步兵在甲板间展开惨烈接舷肉搏。岸上两军将士齐声嘶吼，这场突围将决定雅典远征军生死。"
@@ -2593,7 +2566,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battleCategory": "海战",
         "winner": "defender",
         "battle": {
-            "generalId": "syracuse_gylippus",
+            "generalId": "syracuse_hermocrates",
             "battleId": "chron:evt_0142",
             "battleName": "叙拉古大港海战",
             "battleYear": -413,
@@ -2601,17 +2574,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "海战",
             "role": "defender",
             "targetName": "叙拉古大港与阿西纳罗斯河",
-            "routeVia": [
-                {
-                    "name": "塔兰托",
-                    "lat": 40.47,
-                    "lng": 17.24,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": []
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -2632,8 +2594,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     ]
                 }
             },
-            "chronicleFrom": "city_sparta",
-            "leadFactionId": "lagoniya",
+            "chronicleFrom": "city_syracuse",
             "targetLat": 37.043,
             "targetLng": 15.33,
             "myTroops": 15200,

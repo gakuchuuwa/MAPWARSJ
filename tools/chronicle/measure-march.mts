@@ -309,6 +309,7 @@ for (let idx = 0; idx < evList.length; idx++) {
         else if (d - minToEnd > wholeRiseKm) wholeRiseKm = d - minToEnd;
     }
     const wholeBack = wholeRiseKm > 300 || (wholeStraightKm > 50 && totalKm > wholeStraightKm * 3 && totalKm - wholeStraightKm > 400);
+
     if (wholeBack) {
         wholeBackList.push({
             id: ev.id,

@@ -54,15 +54,15 @@ run(
     }),
 );
 
-// ── 闸1b：待纠非易帜（C02 封章 · evt_0142）──
+// ── 闸1b：待纠非易帜（用后幕存量 evt_0876；0142 已改回叙拉古清项）──
 run(
     1,
-    '待纠非易帜 evt_0142（C02 封章硬拦）',
+    '待纠非易帜 evt_0876（封章章模拟硬拦）',
     checkLeadFactionGate({
-        eventId: 'evt_0142',
-        leadFactionId: 'lagoniya',
-        leadGeneralId: 'lagoniya_gylippus',
-        chapterNo: 2,
+        eventId: 'evt_0876',
+        leadFactionId: 'luoma_diguo',
+        leadGeneralId: 'paermila_gen_296',
+        chapterNo: 2, // 模拟封章章 → ERROR
     }),
 );
 
@@ -76,6 +76,7 @@ run(
         leadGeneralId: 'syracuse_hermocrates',
         strategic: ['盟军共举斯巴达战旗，驶入大港。'],
         tactical: ['短兵相接。'],
+        chapterNo: 2,
     }),
 );
 

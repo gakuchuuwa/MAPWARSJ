@@ -12,6 +12,7 @@ import {
     DEFENDER_REMOTE_FROM_WHITELIST,
     FLAG_CLAIM_RE,
     isSealedChapter,
+    SEALED_MARCH_DETOUR_WHITELIST,
 } from './hardGatesConfig.ts';
 
 export type GateLevel = 'ERROR' | 'WARN';
@@ -107,6 +108,7 @@ export function checkFlagClaimBriefingGate(input: {
     leadGeneralId?: string;
     strategic: string[];
     tactical: string[];
+    chapterNo?: number;
 }): GateHit[] {
     const hits: GateHit[] = [];
     const text = [...input.strategic, ...input.tactical].join('\n');
@@ -116,17 +118,17 @@ export function checkFlagClaimBriefingGate(input: {
         ? getGeneralRecordByGeneralId(input.leadGeneralId)?.factionId
         : undefined;
     const lead = input.leadFactionId;
-    // 命中「共举／挂旗」且存在跨势 leadFaction → 一律 ERROR（文案与冒挂互锁）
+    const sealed = isSealedChapter(input.chapterNo);
+    // 命中「共举／挂旗」且跨势 leadFaction → 封章 ERROR／未封章 WARN（后幕存量记账）
     if (lead && arch && lead !== arch) {
         hits.push({
             gate: 2,
-            level: 'ERROR',
+            level: sealed ? 'ERROR' : 'WARN',
             eventId: input.eventId,
-            message: `播报含「共举／挂旗」措辞，且 leadFactionId=${lead} ≠ 档案势 ${arch}（疑冒挂互锁）`,
+            message: `播报含「共举／挂旗」措辞，且 leadFactionId=${lead} ≠ 档案势 ${arch}（疑冒挂互锁）${sealed ? '' : '；未封章记账'}`,
         });
         return hits;
     }
-    // 无 leadFaction 但仍写共举 XX 战旗 → WARN（交 GG／BB 核是否违史）
     hits.push({
         gate: 2,
         level: 'WARN',
@@ -146,21 +148,31 @@ export function checkMarchDetourGate(input: {
 }): GateHit[] {
     const hits: GateHit[] = [];
     if (input.wholeBacktrack) {
-        hits.push({
-            gate: 3,
-            level: 'ERROR',
-            eventId: input.eventId,
-            message: 'wholeBacktrack 硬拦（全场大折返）',
-        });
-    }
-    if (input.detourOver2x || (input.detourRatio != null && input.detourRatio > 2)) {
         const sealed = isSealedChapter(input.chapterNo);
         hits.push({
             gate: 3,
             level: sealed ? 'ERROR' : 'WARN',
             eventId: input.eventId,
-            message: `detour>2×（ratio=${input.detourRatio ?? '?'}）${sealed ? '封章硬拦' : '未封章记账 WARN'}`,
+            message: `wholeBacktrack（全场大折返）${sealed ? '封章硬拦' : '未封章记账 WARN'}`,
         });
+    }
+    if (input.detourOver2x || (input.detourRatio != null && input.detourRatio > 2)) {
+        if (SEALED_MARCH_DETOUR_WHITELIST.has(input.eventId)) {
+            hits.push({
+                gate: 3,
+                level: 'WARN',
+                eventId: input.eventId,
+                message: `detour>2×（ratio=${input.detourRatio ?? '?'}）封章路网白名单（禁动陆路，待画路清）`,
+            });
+        } else {
+            const sealed = isSealedChapter(input.chapterNo);
+            hits.push({
+                gate: 3,
+                level: sealed ? 'ERROR' : 'WARN',
+                eventId: input.eventId,
+                message: `detour>2×（ratio=${input.detourRatio ?? '?'}）${sealed ? '封章硬拦' : '未封章记账 WARN'}`,
+            });
+        }
     }
     return hits;
 }
@@ -220,13 +232,19 @@ export function checkSeaApproachNearEmptyCityGate(input: {
     eventId: string;
     year: number;
     seaApproach?: { coords?: Array<{ lat: number; lng: number }> } | null;
+    /** 本场 chronicleCity／at 已登记的城（含 before=after 防误翻），跳过 9 km 硬拦 */
+    skipCityIds?: ReadonlySet<string> | string[];
 }): GateHit[] {
     const hits: GateHit[] = [];
     const coords = input.seaApproach?.coords;
     if (!coords?.length) return hits;
+    const skip = input.skipCityIds
+        ? (input.skipCityIds instanceof Set ? input.skipCityIds : new Set(input.skipCityIds))
+        : null;
     for (const pt of coords) {
         for (const c of CITIES_V2) {
             if (kmBetween(pt, { lat: c.lat, lng: c.lng }) > 9) continue;
+            if (skip?.has(c.id)) continue;
             if (cityHasLiveGeneral(c.id, input.year)) continue;
             hits.push({
                 gate: 5,
