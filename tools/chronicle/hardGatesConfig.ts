@@ -6,7 +6,7 @@
  */
 
 /** 已开封章硬拦的章号（随封章进度追加） */
-export const SEALED_CHAPTER_NOS: ReadonlySet<number> = new Set([1, 2]);
+export const SEALED_CHAPTER_NOS: ReadonlySet<number> = new Set([1, 2, 3]);
 
 /**
  * 守城非 relief 且 from≠目标城：存量白名单（逐章清零时删 id）。
@@ -39,5 +39,8 @@ export const SEALED_MARCH_DETOUR_WHITELIST: ReadonlySet<string> = new Set([
     'evt_0112', // 雅典→卡尔基斯海路 143.7/54.7=2.595；海路固有
     'evt_0118', // 提洛→萨摩斯海路 315.2/150.4=2.096；海路固有
     'evt_0128', // 科林斯→普拉提亚经底比斯 202.9/49.1=4.131；路网固有
+    'evt_0180', // 雅典→底比斯 112.6/52.0=2.168；路网必经底比斯
+    'evt_0196', // 上一战场→科林斯 191.6/59.4=3.225；路网固有
+    'evt_0210', // 上一战场→奥林索斯 297.2/133.0=2.236；路网固有
 ]);
 

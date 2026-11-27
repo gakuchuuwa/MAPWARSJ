@@ -2754,7 +2754,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "色诺芬·希腊史·第二卷；普鲁塔克·吕山德传；狄奥多罗斯·历史丛书·第十三卷",
         "chapter": {
             "no": 3,
-            "title": "万人长征与马其顿崛起",
+            "title": "霸权更迭与马其顿崛起",
             "act": 1,
             "actTitle": "方阵、战车与大一统开山",
             "first": true,
@@ -2876,7 +2876,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "色诺芬·希腊史·第二卷；普鲁塔克·吕山德传",
         "chapter": {
             "no": 3,
-            "title": "万人长征与马其顿崛起",
+            "title": "霸权更迭与马其顿崛起",
             "act": 1,
             "actTitle": "方阵、战车与大一统开山",
             "first": false,
@@ -2899,45 +2899,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "xila",
                 "after": "lagoniya"
             },
-            "routeVia": [
-                {
-                    "name": "米蒂利尼",
-                    "lat": 39.11,
-                    "lng": 26.555,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_teluoyi",
-                                "name": "特洛伊",
-                                "lat": 39.9575,
-                                "lng": 26.2389
-                            },
-                            {
-                                "id": "city_mytilene",
-                                "name": "米蒂利尼",
-                                "lat": 39.11,
-                                "lng": 26.555
-                            }
-                        ]
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [
-                    {
-                        "id": "city_chios",
-                        "name": "希俄斯",
-                        "lat": 38.37,
-                        "lng": 26.14
-                    },
-                    {
-                        "id": "city_kalisituosi",
-                        "name": "卡里斯托斯",
-                        "lat": 38.01,
-                        "lng": 24.42
-                    },
                     {
                         "id": "city_yadian",
                         "name": "雅典",
@@ -2958,163 +2922,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0157",
-        "baton": "8A",
-        "year": -401,
-        "season": 2,
-        "title": "库纳克萨战役",
-        "kind": "battle",
-        "place": {
-            "name": "幼发拉底河左岸库纳克萨",
-            "lat": 33.32,
-            "lng": 44.07
-        },
-        "leadGeneralId": "aqimeinide_artaxerxes_ii",
-        "strategic": [
-            "伯罗奔尼撒战火初歇，大批希腊重步兵流散西亚，波斯宫廷内部随之暗流汹涌。小亚总督小居鲁士暗募希腊雇佣军与东方步骑东进，企图夺取王位。公元前四〇一年秋，波斯王阿尔塔薛西斯二世自巴比伦亲统主力北出，在幼发拉底河畔库纳克萨平原列阵迎击来犯之师。"
-        ],
-        "tactical": [
-            "库纳克萨平原开阔无垠，阿尔塔薛西斯二世将波斯主力展开为宽阔阵线，阵前列置镰刀战车，两翼骑兵随时准备包卷敌阵。敌军右翼希腊重步兵紧贴河岸稳步推进，小居鲁士则亲率重骑从中路猛冲波斯中军。战车轰鸣、箭雨交织，幼发拉底河畔两军中军迎面展开殊死对撞。"
-        ],
-        "source": "色诺芬·长征记·第一卷；普鲁塔克·阿尔塔薛西斯传",
-        "chapter": {
-            "no": 3,
-            "title": "万人长征与马其顿崛起",
-            "act": 1,
-            "actTitle": "方阵、战车与大一统开山",
-            "first": false,
-            "actFirst": false
-        },
-        "battleCategory": "野战",
-        "winner": "defender",
-        "battle": {
-            "generalId": "aqimeinide_artaxerxes_ii",
-            "battleId": "chron:evt_0157",
-            "battleName": "库纳克萨战役",
-            "battleYear": -401,
-            "battleType": "field",
-            "battleCategory": "野战",
-            "role": "defender",
-            "targetName": "幼发拉底河左岸库纳克萨",
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_babilun",
-            "targetLat": 33.32,
-            "targetLng": 44.07,
-            "myTroops": 30000,
-            "enemyFactionId": "sardis_satrapy",
-            "enemyFactionName": "吕底亚总督军",
-            "enemyGeneralId": "aqimeinide_cyrus_younger",
-            "enemyTroops": 12900,
-            "introLines": []
-        },
-        "strategicAnchors": [
-            {
-                "kind": "depart",
-                "name": "巴比伦",
-                "lat": 32.5425,
-                "lng": 44.4211
-            }
-        ]
-    },
-    {
-        "id": "evt_0158",
-        "baton": "8A",
-        "year": -400,
-        "season": 0,
-        "title": "亚美尼亚高原战役",
-        "kind": "battle",
-        "place": {
-            "name": "亚美尼亚高原至特拉佩祖斯山隘",
-            "lat": 38,
-            "lng": 41.9
-        },
-        "leadGeneralId": "xila_xenophon",
-        "strategic": [
-            "库纳克萨一战小居鲁士阵亡，希腊雇佣军虽未败阵却深陷两河绝境。波斯总督诱杀诸将后，雅典人色诺芬受命率残部北上突围。公元前四〇〇年初，孤军杀出卡尔杜契山地，抵近界河肯特里特斯河。前有大河阻路，身后山地追兵已步步逼近。"
-        ],
-        "tactical": [
-            "肯特里特斯河水流湍急、水深及胸，奥龙特斯部下步骑据高坡封锁渡口。身后卡尔杜契人沿山坡追杀而来，企图将孤军压死在河滩之上。色诺芬探得上游浅滩，分兵佯渡牵制对岸骑兵，主力准备强涉过河。前堵后追之下，孤军须抢在合围前杀出一条生路。"
-        ],
-        "source": "色诺芬·长征记·第四卷第3章；狄奥多罗斯·历史丛书·第十四卷",
-        "chapter": {
-            "no": 3,
-            "title": "万人长征与马其顿崛起",
-            "act": 1,
-            "actTitle": "方阵、战车与大一统开山",
-            "first": false,
-            "actFirst": false
-        },
-        "fromPrevField": true,
-        "battleCategory": "野战",
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xila_xenophon",
-            "battleId": "chron:evt_0158",
-            "battleName": "亚美尼亚高原战役",
-            "battleYear": -400,
-            "battleType": "field",
-            "battleCategory": "野战",
-            "role": "attacker",
-            "targetName": "亚美尼亚高原至特拉佩祖斯山隘",
-            "routeVia": [
-                {
-                    "name": "尼尼微",
-                    "lat": 36.36,
-                    "lng": 43.15,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_bageda",
-                                "name": "巴格达",
-                                "lat": 33.33,
-                                "lng": 44.37
-                            },
-                            {
-                                "id": "city_samaila",
-                                "name": "萨迈拉",
-                                "lat": 34.206,
-                                "lng": 43.88
-                            },
-                            {
-                                "id": "city_yashucheng",
-                                "name": "亚述城",
-                                "lat": 35.46,
-                                "lng": 43.26
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "贝扎布德",
-                    "lat": 37.33,
-                    "lng": 42.19,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_babilun",
-            "chronicleDepartTo": "city_telabuzong",
-            "targetLat": 38,
-            "targetLng": 41.9,
-            "myTroops": 8600,
-            "enemyFactionId": "aqimeinide",
-            "enemyFactionName": "阿契美尼德",
-            "enemyGeneralId": "aqimeinide_orontes",
-            "enemyTroops": 8600,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0165",
         "baton": "8B",
         "year": -394,
@@ -3126,17 +2933,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 36.65,
             "lng": 27.32
         },
-        "leadGeneralId": "bfe2_conon",
+        "leadGeneralId": "lagoniya_peisander",
         "strategic": [
-            "希腊孤军九死一生杀到黑海，带回波斯腹地空虚的消息。斯巴达趁势跨海攻小亚，公元前三九四年夏总督法那巴佐斯反击。流亡雅典名将科农获聘执掌波斯与腓尼基联合舰队，西出东地中海。斯巴达舰队在克尼多斯岬角外海迎头堵截，双方战船正摆开战阵。"
+            "雅典围城落幕后，斯巴达独霸爱琴海并跨海东征小亚细亚，随即激起波斯方面猛烈反击。公元前三九四年夏，波斯总督法那巴佐斯筹建波斯与腓尼基联合舰队，由流亡雅典将领科农实际指挥、主动寻战。斯巴达海军提督佩桑德率盟邦战船自克尼多斯出海，在菲斯科斯海面迎面遭遇截击。"
         ],
         "tactical": [
-            "克尼多斯外海风浪平缓，斯巴达虽派重步兵登船助战，船数却落于下风。科农把希腊籍精锐战船摆在前阵诱敌缠斗，波斯主力随后压上合围。斯巴达统帅拒绝退避、决意正面死战，试图以陆军勇力弥补船数劣势。海面撞角相交，斯巴达短短十年的海上霸权正面临生死关头。"
+            "克尼多斯半岛菲斯科斯海面波涛涌动，波斯与腓尼基联合舰队排开宽阔阵线压迫而来。斯巴达海军提督佩桑德率先挥舰猛冲敌军前队，一度撕开波斯前锋缺口。流亡雅典将领科农与波斯总督法那巴佐斯随即督主力反扑合围，盟邦战船见势纷纷折向岸边，佩桑德仍掉转本舰在重围中死战周旋。"
         ],
         "source": "色诺芬·希腊史·第四卷；狄奥多罗斯·历史丛书·第十四卷",
         "chapter": {
             "no": 3,
-            "title": "万人长征与马其顿崛起",
+            "title": "霸权更迭与马其顿崛起",
             "act": 1,
             "actTitle": "方阵、战车与大一统开山",
             "first": false,
@@ -3145,32 +2952,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
-            "generalId": "bfe2_conon",
+            "generalId": "lagoniya_peisander",
             "battleId": "chron:evt_0165",
             "battleName": "克尼多斯海战",
             "battleYear": -394,
             "battleType": "field",
             "battleCategory": "海战",
-            "role": "attacker",
+            "role": "defender",
             "targetName": "卡里亚西南端克尼多斯外海",
-            "routeVia": [
-                {
-                    "name": "哈利卡纳苏斯",
-                    "lat": 37.03,
-                    "lng": 27.43,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": [
-                            {
-                                "id": "city_halikanasu",
-                                "name": "哈利卡纳苏斯",
-                                "lat": 37.03,
-                                "lng": 27.43
-                            }
-                        ]
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "sea",
                 "hops": [],
@@ -3191,14 +2980,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     ]
                 }
             },
-            "chronicleFrom": "city_rhodes",
+            "chronicleFrom": "city_halikanasu",
             "targetLat": 36.65,
             "targetLng": 27.32,
-            "myTroops": 18000,
-            "enemyFactionId": "lagoniya",
-            "enemyFactionName": "斯巴达",
-            "enemyGeneralId": "lagoniya_peisander",
-            "enemyTroops": 17000,
+            "myTroops": 8500,
+            "enemyFactionId": "aqimeinide",
+            "enemyFactionName": "阿契美尼德",
+            "enemyGeneralId": "bfe2_pharnabazus",
+            "enemyTroops": 9000,
             "introLines": []
         }
     },
@@ -3210,21 +2999,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "title": "勒卡乌姆战役",
         "kind": "battle",
         "place": {
-            "name": "科林斯西港勒卡乌姆平原",
+            "name": "科林斯·勒卡乌姆港",
             "lat": 37.933,
             "lng": 22.882
         },
-        "leadGeneralId": "xila_iphicrates",
+        "leadGeneralId": "lagoniya_lechaeum_shouling",
         "strategic": [
-            "克尼多斯一战斯巴达海上霸权崩塌，波斯资助雅典重修长墙再燃战火。陆上斯巴达重步兵依然傲视群雄，一支精锐营团沿科林斯湾岸边行军。公元前三九〇年夏，雅典将领伊菲克拉特斯在勒卡乌姆城下看准破绽。新练的轻盾标枪兵骤然出城，拦截这支骄傲的斯巴达营团。"
+            "科林斯战争陷入持久拉锯，斯巴达据守城北的勒卡乌姆港，凭重装步兵威名扼住科林斯湾一侧的出入通道。公元前三九〇年夏，驻港的勒卡乌姆营团统领率领斯巴达重装莫拉营团出港，在缺乏轻装兵力掩护的情况下沿地峡开阔道路行军。雅典将领伊菲克拉特斯敏锐捕捉战机，已率轻盾兵悄然逼近伏击。"
         ],
         "tactical": [
-            "勒卡乌姆城外平地开阔，斯巴达重步兵列阵严密，却少了骑兵与轻兵护翼。伊菲克拉特斯命轻盾兵绝不近身肉搏，只反复逼近抛射标枪、见追便撤。重甲步兵步履沉重，冲出追击便落单挨射，回撤又遭标枪紧咬后背。斯巴达方阵一退再退，队形在拉扯间渐次散乱。"
+            "科林斯·勒卡乌姆港外地峡原野开阔，伊菲克拉特斯挥轻盾兵四面游斗，远投标枪后旋即疾撤，卡利阿斯另统雅典重步兵在后列阵策应。缺乏轻装掩护的勒卡乌姆营团统领屡令重步兵前冲追击，却始终难及轻捷敌军，反在往返折冲间频遭标枪打击，斯巴达莫拉营团正退据高丘陷入苦战。"
         ],
         "source": "色诺芬·希腊史·第四卷；普鲁塔克·阿格西莱传",
         "chapter": {
             "no": 3,
-            "title": "万人长征与马其顿崛起",
+            "title": "霸权更迭与马其顿崛起",
             "act": 1,
             "actTitle": "方阵、战车与大一统开山",
             "first": false,
@@ -3233,25 +3022,25 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
-            "generalId": "xila_iphicrates",
+            "generalId": "lagoniya_lechaeum_shouling",
             "battleId": "chron:evt_0168",
             "battleName": "勒卡乌姆战役",
             "battleYear": -390,
             "battleType": "field",
             "battleCategory": "野战",
-            "role": "attacker",
-            "targetName": "科林斯西港勒卡乌姆平原",
+            "role": "defender",
+            "targetName": "科林斯·勒卡乌姆港",
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_yadian",
+            "chronicleFrom": "city_corinth",
             "targetLat": 37.933,
             "targetLng": 22.882,
             "myTroops": 5000,
-            "enemyFactionId": "lagoniya",
-            "enemyFactionName": "斯巴达",
-            "enemyGeneralId": "lagoniya_lechaeum_shouling",
+            "enemyFactionId": "xila",
+            "enemyFactionName": "雅典",
+            "enemyGeneralId": "xila_iphicrates",
             "enemyTroops": 5000,
             "introLines": []
         }
@@ -3278,7 +3067,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "色诺芬·希腊史·第五卷；普鲁塔克·佩洛皮达斯传",
         "chapter": {
             "no": 3,
-            "title": "万人长征与马其顿崛起",
+            "title": "霸权更迭与马其顿崛起",
             "act": 1,
             "actTitle": "方阵、战车与大一统开山",
             "first": false,
@@ -3309,7 +3098,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleFrom": "city_yadian",
             "targetLat": 38.32,
             "targetLng": 23.31,
-            "myTroops": 12000,
+            "myTroops": 5000,
             "enemyFactionId": "lagoniya",
             "enemyFactionName": "斯巴达",
             "enemyGeneralId": "lagoniya_lysanoridas",
@@ -3340,7 +3129,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "普鲁塔克·佩洛皮达斯传；狄奥多罗斯·历史丛书·第十五卷",
         "chapter": {
             "no": 3,
-            "title": "万人长征与马其顿崛起",
+            "title": "霸权更迭与马其顿崛起",
             "act": 1,
             "actTitle": "方阵、战车与大一统开山",
             "first": false,
@@ -3402,7 +3191,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "色诺芬·希腊史·第六卷；普鲁塔克·佩洛皮达斯传；狄奥多罗斯·历史丛书·第十五卷",
         "chapter": {
             "no": 3,
-            "title": "万人长征与马其顿崛起",
+            "title": "霸权更迭与马其顿崛起",
             "act": 1,
             "actTitle": "方阵、战车与大一统开山",
             "first": false,
@@ -3456,7 +3245,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "色诺芬·希腊史·第七卷；狄奥多罗斯·历史丛书·第十五卷",
         "chapter": {
             "no": 3,
-            "title": "万人长征与马其顿崛起",
+            "title": "霸权更迭与马其顿崛起",
             "act": 1,
             "actTitle": "方阵、战车与大一统开山",
             "first": false,
@@ -3474,15 +3263,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "role": "attacker",
             "targetName": "阿卡迪亚曼丁尼亚平原",
             "routeVia": [
-                {
-                    "name": "雅典",
-                    "lat": 37.98,
-                    "lng": 23.72,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
                 {
                     "name": "科林斯",
                     "lat": 37.906,
@@ -3530,7 +3310,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "狄奥多罗斯·历史丛书·第十六卷；弗龙蒂努斯·谋略·第二卷",
         "chapter": {
             "no": 3,
-            "title": "万人长征与马其顿崛起",
+            "title": "霸权更迭与马其顿崛起",
             "act": 1,
             "actTitle": "方阵、战车与大一统开山",
             "first": false,
@@ -3578,8 +3358,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "塞尔迈湾西岸梅托涅城",
-            "lat": 40.76,
-            "lng": 22.519
+            "lat": 40.235,
+            "lng": 22.583
         },
         "leadGeneralId": "gen_philip_ii",
         "strategic": [
@@ -3591,7 +3371,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "狄奥多罗斯·历史丛书·第十六卷；德摩斯梯尼·第一腓力辞",
         "chapter": {
             "no": 3,
-            "title": "万人长征与马其顿崛起",
+            "title": "霸权更迭与马其顿崛起",
             "act": 1,
             "actTitle": "方阵、战车与大一统开山",
             "first": false,
@@ -3608,9 +3388,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "塞尔迈湾西岸梅托涅城",
-            "targetCityId": "city_salonica",
+            "targetCityId": "city_dion",
             "chronicleCity": {
-                "cityId": "city_salonica",
+                "cityId": "city_dion",
                 "before": "methone",
                 "after": "maqidun"
             },
@@ -3619,8 +3399,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_salonica",
-            "targetLat": 40.76,
-            "targetLng": 22.519,
+            "targetLat": 40.235,
+            "targetLng": 22.583,
             "myTroops": 9000,
             "enemyFactionId": "methone",
             "enemyFactionName": "梅托涅",
@@ -3651,7 +3431,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "狄奥多罗斯·历史丛书·第十六卷；查士丁·腓力史概要·第八卷",
         "chapter": {
             "no": 3,
-            "title": "万人长征与马其顿崛起",
+            "title": "霸权更迭与马其顿崛起",
             "act": 1,
             "actTitle": "方阵、战车与大一统开山",
             "first": false,
@@ -3683,7 +3463,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_pelina",
+            "chronicleFrom": "city_salonica",
             "targetLat": 39.18,
             "targetLng": 22.76,
             "myTroops": 23000,
@@ -3716,7 +3496,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "source": "狄奥多罗斯·历史丛书·第十六卷；德摩斯梯尼·第三腓力辞",
         "chapter": {
             "no": 3,
-            "title": "万人长征与马其顿崛起",
+            "title": "霸权更迭与马其顿崛起",
             "act": 1,
             "actTitle": "方阵、战车与大一统开山",
             "first": false,
@@ -3739,17 +3519,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "chalkidike",
                 "after": "maqidun"
             },
-            "routeVia": [
-                {
-                    "name": "佩拉",
-                    "lat": 40.76,
-                    "lng": 22.5192,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []

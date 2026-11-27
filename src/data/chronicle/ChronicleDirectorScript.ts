@@ -151,30 +151,29 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // 2026-11-27 MM/AA：赫利克苏斯＝麦加拉人·拜占庭守军留守指挥，城内守城（非自米利都海开）
     B('evt_0148', '7B', 'lagoniya_helixus', 'defender', 'xila', 'attacker', { enemyGeneralId: 'xila_alcibiades', from: 'city_junshitandingbao', city: at('city_junshitandingbao', 'lagoniya', 'xila'), troops: 5000 }),
     B('evt_0152', '7B', 'gen_lysander', 'attacker', 'xila', 'attacker', { enemyGeneralId: 'xila_feiluokelisi', from: 'city_yifusuo', troops: 30000, route: [p('希俄斯', 38.37, 26.14, sea('希俄斯')), p('羊河', 40.332, 26.6, sea('米蒂利尼', '特洛伊', '羊河'))], finalLeg: sea() }),
-    B('evt_0153', '7B', 'gen_lysander', 'attacker', 'xila', 'attacker', { enemyGeneralId: 'xila_theramenes', from: 'city_yanghe', city: at('city_yadian', 'xila', 'lagoniya'), troops: 30000, route: [p('米蒂利尼', 39.11, 26.555, sea('特洛伊', '米蒂利尼'))], finalLeg: sea('希俄斯', '卡里斯托斯', '雅典') }),
-    // ── 第 8A 棒 · 色诺芬与万人军 ──
-    // 2026-11-24 CC定案：跟小居鲁士自撒狄（斯法尔德）东进，沿《长征记》卷一经凯莱奈、伊科尼乌姆、提亚纳、阿达纳、塔普萨库斯南下库纳克萨
-    B('evt_0157', '8A', 'aqimeinide_artaxerxes_ii', 'defender', 'sardis_satrapy', 'defender', { enemyGeneralId: 'aqimeinide_cyrus_younger', from: 'city_babilun', troops: 30000, loserTroops: 12900, finalLeg: land() }),
-    // 关隘战：json 战斗类型为「关隘战」，不写被攻之城 → 按野战／隘口战打。
-    // 特拉布宗当时是锡诺普的希腊殖民城、非波斯属地，色诺芬抵该城为受接济、未攻城（《长征记》IV.8）；
-    // 截击实际发生在肯特里特斯河北岸关隘（《长征记》IV.3），故本场不写 at()；战后离队继续北上黑海特拉布宗（departTo）。
-    // 2026-11-26 BB/CC：色诺芬远征记卷四 自库纳克萨北撤 → 换将 fromPrevField
-    B('evt_0158', '8A', 'xila_xenophon', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_orontes', from: 'city_babilun', departTo: 'city_telabuzong', troops: 8600, fromPrevField: true, route: [p('尼尼微', 36.36, 43.15, land('巴格达', '萨迈拉', '亚述城')), p('贝扎布德', 37.33, 42.19, land())], finalLeg: land() }),
-    // ── 第 8B 棒 · 科林斯战争 ──
-    B('evt_0165', '8B', 'bfe2_conon', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_peisander', from: 'city_rhodes', troops: 18000, loserTroops: 17000, route: [p('哈利卡纳苏斯', 37.03, 27.43, sea('哈利卡纳苏斯'))], finalLeg: sea() }),
-    B('evt_0168', '8B', 'xila_iphicrates', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_lechaeum_shouling', from: 'city_yadian', troops: 1500, finalLeg: land() }),
+    B('evt_0153', '7B', 'gen_lysander', 'attacker', 'xila', 'attacker', { enemyGeneralId: 'xila_theramenes', from: 'city_yanghe', city: at('city_yadian', 'xila', 'lagoniya'), troops: 30000, finalLeg: sea('雅典') }), // 🔴 [2026-11-27 UU C03] P1：删无明文弓背三站；库无萨摩斯点，直达雅典
+    // ── 第 8A 棒 · 色诺芬与万人军（evt_0157/0158 已移出主线进支线池，源 JSON 保留不删）──
+    // ── 第 8B 棒 · 科林斯战争（改跟斯巴达吃败仗）──
+    // 🔴 [2026-11-27 UU C03] P0：佩桑德 vs 法那巴佐斯；from 哈利卡纳苏斯代理克尼多斯；role=defender／winner=attacker；85 舰 vs 90 余舰折算；P2：佩桑德先冲前队后遭反包围
+    B('evt_0165', '8B', 'lagoniya_peisander', 'defender', 'aqimeinide', 'attacker', { enemyGeneralId: 'bfe2_pharnabazus', from: 'city_halikanasu', troops: 9000, loserTroops: 8500, finalLeg: sea() }),
+    // 🔴 [2026-11-27 UU C03] P0：勒卡乌姆营团统领 vs 伊菲克拉特斯；from 科林斯代理勒卡乌姆；不加 at；600 莫拉夹取保底
+    B('evt_0168', '8B', 'lagoniya_lechaeum_shouling', 'defender', 'xila', 'attacker', { enemyGeneralId: 'xila_iphicrates', from: 'city_corinth', troops: 2000, loserTroops: 600, finalLeg: land() }),
     // ── 第 9 棒 · 底比斯霸权 ──
-    B('evt_0180', '9', 'boootiya_pelopidas', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_lysanoridas', from: 'city_yadian', city: at('city_thebes', 'lagoniya', 'boootiya'), troops: 12000, loserTroops: 1500, finalLeg: land() }),
-    B('evt_0183', '9', 'boootiya_pelopidas', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_gorgoleon', from: 'city_thebes', troops: 1000, finalLeg: land() }), // 待查史书出发地
+    // 🔴 [2026-11-27 UU C03] P1：义军量级（十二义士＋起义民众）；import 仍按 5000 保底夹取；P2：列昂提亚德斯事起即死非卫城守将
+    B('evt_0180', '9', 'boootiya_pelopidas', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_lysanoridas', from: 'city_yadian', city: at('city_thebes', 'lagoniya', 'boootiya'), troops: 1500, loserTroops: 1500, finalLeg: land() }),
+    // 🔴 [2026-11-27 UU C03] P1：圣队 300＋骑兵；import 仍按 5000 保底夹取
+    B('evt_0183', '9', 'boootiya_pelopidas', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_gorgoleon', from: 'city_thebes', troops: 400, finalLeg: land() }),
     B('evt_0187', '9', 'gen_epaminondas', 'defender', 'lagoniya', 'defender', { enemyGeneralId: 'bfe2_cleombrotus_i', from: 'city_thebes', troops: 7700, finalLeg: land() }),
-    B('evt_0196', '9', 'gen_epaminondas', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_agesilaus', from: 'city_thebes', troops: 27500, loserTroops: 22000, route: [p('雅典', 37.98, 23.72, land()), p('科林斯', 37.906, 22.88, land())], finalLeg: land() }), // 待查史书出发地
+    // 🔴 [2026-11-27 UU C03] P0：删途经雅典；野战场挂曼丁尼亚（源 JSON 关联据点已改正）
+    B('evt_0196', '9', 'gen_epaminondas', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'lagoniya_agesilaus', from: 'city_thebes', troops: 27500, loserTroops: 22000, route: [p('科林斯', 37.906, 22.88, land())], finalLeg: land() }),
     // ── 第 10 棒 · 腓力二世 ──
     B('evt_0200', '10', 'gen_philip_ii', 'attacker', 'yili', 'attacker', { enemyGeneralId: 'yili_bardylis', from: 'city_salonica', troops: 10600, loserTroops: 10500, route: [p('佩利昂', 40.7306, 20.8625, land())] }),
-    B('evt_0204', '10', 'gen_philip_ii', 'attacker', 'methone', 'attacker', { enemyGeneralId: 'methone_shouling', from: 'city_salonica', city: at('city_salonica', 'methone', 'maqidun'), troops: 9000, finalLeg: land() }), // 待查史书出发地
-    // 2026-11-26 BB续行72：番红花原野→拉里萨代理佩利纳（≈43km）
-    B('evt_0206', '10', 'gen_philip_ii', 'attacker', 'phokis', 'attacker', { enemyGeneralId: 'phokis_aonuomakusi', from: 'city_pelina', troops: 23000, loserTroops: 20500, route: [p('迪翁', 40.17, 22.49, land())], finalLeg: land() }), // 待查史书出发地
-    // 2026-11-26 BB续行72：奥林索斯→佩拉
-    B('evt_0210', '10', 'gen_philip_ii', 'attacker', 'chalkidike', 'attacker', { enemyGeneralId: 'chalkidike_lasiteniesi', from: 'city_salonica', city: at('city_aolinsuosi', 'chalkidike', 'maqidun'), troops: 18000, route: [p('佩拉', 40.76, 22.5192, land())], finalLeg: land() }), // 待查史书出发地
+    // 🔴 [2026-11-27 UU C03] P0：at 改挂迪翁（10.7km）；佩拉归属不动；源坐标改梅托涅
+    B('evt_0204', '10', 'gen_philip_ii', 'attacker', 'methone', 'attacker', { enemyGeneralId: 'methone_shouling', from: 'city_salonica', city: at('city_dion', 'methone', 'maqidun'), troops: 9000, finalLeg: land() }),
+    // 🔴 [2026-11-27 UU C03] P1：from 佩拉，保留迪翁
+    B('evt_0206', '10', 'gen_philip_ii', 'attacker', 'phokis', 'attacker', { enemyGeneralId: 'phokis_aonuomakusi', from: 'city_salonica', troops: 23000, loserTroops: 20500, route: [p('迪翁', 40.17, 22.49, land())], finalLeg: land() }),
+    // 🔴 [2026-11-27 UU C03] P1：删与 from 重复的途经佩拉；P2：拉斯特涅斯＝内应非守城统帅
+    B('evt_0210', '10', 'gen_philip_ii', 'attacker', 'chalkidike', 'attacker', { enemyGeneralId: 'chalkidike_lasiteniesi', from: 'city_salonica', city: at('city_aolinsuosi', 'chalkidike', 'maqidun'), troops: 18000, finalLeg: land() }),
     B('evt_0220', '10', 'gen_philip_ii', 'attacker', 'boootiya', 'attacker', { enemyGeneralId: 'bfe2_theagenes', from: 'city_salonica', troops: 30000, route: [p('佩拉', 40.76, 22.5192, land()), p('迪翁', 40.17, 22.49, land()), p('佩利纳', 39.57, 21.93, land())] }), // 待查史书出发地
     // ── 第 11 棒 · 亚历山大 ──
     B('evt_0223', '11A', 'gen_alexander_great', 'attacker', 'boootiya', 'attacker', { enemyGeneralId: 'dibisi_phoinix', from: 'city_peiliang', city: at('city_thebes', 'boootiya', 'maqidun'), troops: 30000, loserTroops: 15000, route: [p('佩利纳', 39.57, 21.93, land())], finalLeg: land() }),
