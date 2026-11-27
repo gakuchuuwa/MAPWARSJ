@@ -247,8 +247,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "福西亚港城",
-            "lat": 38.67,
-            "lng": 26.76
+            "lat": 38.6703,
+            "lng": 26.7569
         },
         "leadGeneralId": "aqimeinide_harpagus",
         "strategic": [
@@ -266,17 +266,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "野战",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "aqimeinide_harpagus",
             "battleId": "chron:evt_0008",
             "battleName": "福西亚战役",
             "battleYear": -545,
-            "battleType": "field",
-            "battleCategory": "野战",
+            "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "福西亚港城",
+            "targetCityId": "city_kelazuomeinai",
+            "chronicleCity": {
+                "cityId": "city_kelazuomeinai",
+                "before": "aiaoniya",
+                "after": "aqimeinide"
+            },
             "routeVia": [
                 {
                     "name": "马格尼西亚",
@@ -293,8 +299,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_sifaerde",
-            "targetLat": 38.67,
-            "targetLng": 26.76,
+            "targetLat": 38.6703,
+            "targetLng": 26.7569,
             "myTroops": 6000,
             "enemyFactionId": "aiaoniya",
             "enemyFactionName": "爱奥尼亚",
@@ -2166,30 +2172,25 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "野战",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xila_pericles",
             "battleId": "chron:evt_0112",
             "battleName": "优卑亚战役",
             "battleYear": -446,
-            "battleType": "field",
-            "battleCategory": "野战",
+            "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "优卑亚岛卡尔基斯至希斯提亚亚",
-            "routeVia": [
-                {
-                    "name": "底比斯",
-                    "lat": 38.32,
-                    "lng": 23.31,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
+            "targetCityId": "city_thebes",
+            "chronicleCity": {
+                "cityId": "city_thebes",
+                "before": "chalcis",
+                "after": "xila"
+            },
             "routeFinalLeg": {
-                "mode": "land",
+                "mode": "sea",
                 "hops": []
             },
             "chronicleFrom": "city_yadian",
@@ -2231,17 +2232,23 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "野战",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "xila_pericles",
             "battleId": "chron:evt_0118",
             "battleName": "萨摩斯围城战",
             "battleYear": -439,
-            "battleType": "field",
-            "battleCategory": "野战",
+            "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "爱琴海东岸萨摩斯城",
+            "targetCityId": "city_miletus",
+            "chronicleCity": {
+                "cityId": "city_miletus",
+                "before": "aiaoniya",
+                "after": "xila"
+            },
             "routeVia": [
                 {
                     "name": "提洛",
@@ -2255,28 +2262,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": [],
-                "seaApproach": {
-                    "edge": [
-                        "city_tiluo",
-                        "city_miletus"
-                    ],
-                    "coords": [
-                        {
-                            "lat": 37.4767,
-                            "lng": 26.7305
-                        },
-                        {
-                            "lat": 37.665,
-                            "lng": 26.955
-                        },
-                        {
-                            "lat": 37.69,
-                            "lng": 26.94
-                        }
-                    ],
-                    "landing": true
-                }
+                "hops": []
             },
             "chronicleFrom": "city_yadian",
             "targetLat": 37.69,
@@ -2317,31 +2303,28 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "野战",
+        "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
             "generalId": "lagoniya_archidamus_ii",
             "battleId": "chron:evt_0128",
             "battleName": "普拉提亚围城战",
             "battleYear": -429,
-            "battleType": "field",
-            "battleCategory": "野战",
+            "battleType": "siege",
+            "battleCategory": "攻城",
             "role": "attacker",
             "targetName": "基泰龙山麓普拉提亚",
+            "targetCityId": "city_thebes",
+            "chronicleCity": {
+                "cityId": "city_thebes",
+                "before": "plataea",
+                "after": "plataea"
+            },
             "routeVia": [
                 {
                     "name": "科林斯",
                     "lat": 37.906,
                     "lng": 22.88,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "底比斯",
-                    "lat": 38.32,
-                    "lng": 23.31,
                     "leg": {
                         "mode": "land",
                         "hops": []

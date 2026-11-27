@@ -1555,8 +1555,8 @@ for (const s of orderedScript) {
         // 🔴 [2026-11-22 主人定方案 A] 跨海抢滩登陆的滨海陆地战场（如马拉松之战）：
         //    不污染正式港口海路网（VectorSeaRouteData 仅连 isPort 港口），在导表期生成从海路直抵滩头的纯水登陆折线（landing: true），
         //    避免运行时 nearestPortId 误绕至对岸港口（雅典）导致战略绕路、战术攻守方位翻转。
-        // 🔴 [2026-11-27 第30轮] 扩至 evt_0084 米卡列／evt_0118 萨摩斯抢滩 landing（0118 避米利都 9 km）
-        (s.eventId === 'evt_0072' || s.eventId === 'evt_0084' || s.eventId === 'evt_0118')
+        // 🔴 [2026-11-27 第30轮] 仅 evt_0072／evt_0084 抢滩 landing；evt_0118 已回攻城，不走 landing
+        (s.eventId === 'evt_0072' || s.eventId === 'evt_0084')
         && ev.battle
         && ev.battle.battleType === 'field'
         && ev.battle.routeFinalLeg?.mode === 'sea'
