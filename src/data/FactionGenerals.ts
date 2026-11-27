@@ -3715,11 +3715,11 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     xibo_d: { generalId: 'xibo_d_tubote', cityId: 'city_yili', generalName: '图伯特', portrait: '/assets/NORTHEAST/xibo_d_tubote.png', eliteName: '锡伯骑兵', eliteTier: 4 },
 
-    zhadalan: { generalId: 'zhadalan_zhamuhe', eliteName: '十三翼', eliteTier: 3, cityId: 'bf_onon', generalName: '札木合', portrait: '/assets/MONGOL/zhadalan_zhamuhe.png' },
+    zhadalan: { generalId: 'zhadalan_zhamuhe', eliteName: '十三翼', eliteTier: 3, cityId: 'city_wulihong', generalName: '札木合', portrait: '/assets/MONGOL/zhadalan_zhamuhe.png' }, // 🔴 [2026-11-27 UU28] BB：bf_onon→乌利洪
 
     zhuerqi: { generalId: 'zhuerqi_sachabieqi', cityId: 'city_sangguer', generalName: '撒察别乞', portrait: '/assets/MONGOL/zhuerqi_sachabieqi.png', eliteName: '主儿乞骑手', eliteTier: 4 },
 
-    bayegu: { generalId: 'bayegu_qulishi', cityId: 'bf_jiluoshan', generalName: '屈利失', portrait: '/assets/MONGOL/bayegu_qulishi.png', eliteName: '拔野古骑手', eliteTier: 4 },
+    bayegu: { generalId: 'bayegu_qulishi', cityId: 'city_baidalik', generalName: '屈利失', portrait: '/assets/MONGOL/bayegu_qulishi.png', eliteName: '拔野古骑手', eliteTier: 4 }, // 🔴 [2026-11-27 UU28] BB：bf_jiluoshan→拜达里克
 
     zubu: [
         { generalId: 'zubu_mogusi', cityId: 'city_teerhunjuntai', generalName: '磨古斯', portrait: '/assets/MONGOL/zubu_mogusi.png', eliteName: '阻卜骑手', eliteTier: 4 },

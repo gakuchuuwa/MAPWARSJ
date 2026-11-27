@@ -4718,7 +4718,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "leadGeneralId": "gen_alexander_great",
         "strategic": [
             "波斯波利斯化为焦土后，波斯腹地虽已易主，高原北部与东方诸省仍暗潮涌动，远征战火继续向中亚腹地延烧。开春雪融之际，亚历山大率军昼夜兼程穿出里海门北追，却见大流士三世已被巴克特里亚总督贝苏斯弑杀弃尸。贝苏斯东逃自立号召抵抗，马其顿军以复仇为名继续东追。",
-            "公元前三二九年秋，马其顿军抵赫拉特整军东进，翻越兴都库什山擒杀贝苏斯，随即北抵帝国极边药杀水。大河宽阔湍急，对岸游牧塞人骑射手成群集结、隔河叫阵。身后粟特绿洲暗流涌动，亚历山大下令全军备好皮囊准备强渡。"
+            "公元前三三〇年冬，马其顿军抵赫拉特整军东进，翌年春翻越兴都库什山，巴克特里亚人缚贝苏斯来献，随即北抵帝国极边药杀水。大河宽阔湍急，对岸游牧塞人骑射手成群集结、隔河叫阵。身后粟特绿洲暗流涌动，亚历山大下令全军备好皮囊准备强渡。"
         ],
         "tactical": [
             "药杀水对岸塞人骑兵惯于驰射游斗，见马其顿人渡河便准备半渡而击。亚历山大在南岸排开远程投射器械，用密集箭石将对岸骑兵逼离水际。士兵抱紧塞满干草的充气皮囊与木筏强渡，登陆后立刻遣轻骑诱敌。待塞人骑兵习惯性兜圈合围，马其顿重骑与步兵正准备反手锁死口袋。"
@@ -13713,7 +13713,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_yalishanda",
             "chronicleCity": {
                 "cityId": "city_yalishanda",
-                "before": "luoma_gongheguo",
+                "before": "tuolemi",
                 "after": "tuolemi"
             },
             "chronicleFrom": "city_yalishanda",
@@ -14734,7 +14734,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "quli_chentang",
         "strategic": [
-            "北匈奴残部西走康居后在都赖水畔筑起双重木土坚城，屡掠乌孙并残杀汉使，成为西域心腹大患。驻军轮台的副校尉陈汤趁西域都护甘延寿卧病按剑矫制，调发屯田吏士与西域城郭联军。公元前三十六年冬，两将率部顶寒翻越葱岭长途奔袭，直逼郅支城外，大战一触即发。"
+            "北匈奴残部西走康居后在都赖水畔筑起双重木土坚城，屡掠乌孙并残杀汉使，成为西域心腹大患。驻军轮台的副校尉陈汤趁西域都护甘延寿卧病按剑矫制，调发屯田吏士与西域城郭联军。公元前三十六年冬，两将率部顶寒逾天山北道长途奔袭，直逼郅支城外，大战一触即发。"
         ],
         "tactical": [
             "都赖水畔寒风凛冽，康居骑兵环冲汉营，甘延寿与陈汤令强弩齐射压退。汉军进至城下穿外壕、塞城门，步兵结鱼鳞阵持大盾在前、戟弩在后仰射。干柴迅速填入木城之下纵火引燃，烈焰冲天而起。天明火势大作，西汉步兵正呐喊攀登城墙。"
@@ -17323,8 +17323,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_binzhou2",
             "chronicleCity": {
                 "cityId": "city_binzhou2",
-                "before": "han_d",
-                "after": "han_d"
+                "before": "shuoning",
+                "after": "shuoning"
             },
             "routeVia": [
                 {
@@ -21853,16 +21853,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "守城",
-        "winner": "attacker",
+        "battleCategory": "攻城",
+        "winner": "defender",
         "battle": {
             "generalId": "bfe3_67",
             "battleId": "chron:evt_0790",
             "battleName": "陈仓之战",
             "battleYear": 189,
             "battleType": "siege",
-            "battleCategory": "守城",
-            "role": "defender",
+            "battleCategory": "攻城",
+            "role": "attacker",
             "targetName": "右扶风陈仓城外渭水谷口",
             "targetCityId": "city_qishan",
             "chronicleCity": {
@@ -21870,7 +21870,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "han_d",
                 "after": "han_d"
             },
-            "chronicleFrom": "city_qishan",
+            "chronicleFrom": "city_tianshui",
             "targetLat": 34.36,
             "targetLng": 107.24,
             "myTroops": 30000,
@@ -21883,9 +21883,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "岐山",
-                "lat": 34.506539,
-                "lng": 107.487488
+                "name": "天水",
+                "lat": 34.58,
+                "lng": 105.73
             }
         ]
     },
@@ -22186,7 +22186,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_changan",
             "chronicleCity": {
                 "cityId": "city_changan",
-                "before": "han_d",
+                "before": "lvbu",
                 "after": "xiliangjun"
             },
             "routeVia": [
@@ -22636,23 +22636,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "isNightBattle": true,
-        "battleCategory": "守城",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "cao_d_caocao",
             "battleId": "chron:evt_0804",
             "battleName": "宛城之战",
             "battleYear": 197,
-            "battleType": "siege",
-            "battleCategory": "守城",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "defender",
             "targetName": "南阳郡宛城淯水大营",
-            "targetCityId": "city_nanyang",
-            "chronicleCity": {
-                "cityId": "city_nanyang",
-                "before": "caowei",
-                "after": "xiliangjun"
-            },
             "chronicleFrom": "city_nanyang",
             "targetLat": 32.956,
             "targetLng": 112.516,
@@ -28129,7 +28123,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_changan",
             "chronicleCity": {
                 "cityId": "city_changan",
-                "before": "dongjin",
+                "before": "hejian_yong",
                 "after": "dongjin"
             },
             "routeVia": [
@@ -29416,7 +29410,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_luoyang",
             "chronicleCity": {
                 "cityId": "city_luoyang",
-                "before": "hou_zhao",
+                "before": "han_zhao",
                 "after": "hou_zhao"
             },
             "routeVia": [
@@ -29678,7 +29672,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_luoyang",
             "chronicleCity": {
                 "cityId": "city_luoyang",
-                "before": "hou_zhao",
+                "before": "shilang_jun",
                 "after": "hou_zhao"
             },
             "routeVia": [
@@ -29852,7 +29846,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_pingguo",
             "chronicleCity": {
                 "cityId": "city_pingguo",
-                "before": "murong",
+                "before": "murong_ren",
                 "after": "murong"
             },
             "routeVia": [
@@ -30271,7 +30265,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_tongguan",
             "chronicleCity": {
                 "cityId": "city_tongguan",
-                "before": "fushi",
+                "before": "fuliu_jun",
                 "after": "fushi"
             },
             "routeVia": [
@@ -34098,7 +34092,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "45",
         "year": 450,
         "season": 3,
-        "title": "滑台围城战",
+        "title": "滑台之战",
         "kind": "battle",
         "place": {
             "name": "兖州滑台",
@@ -34121,16 +34115,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "攻城",
-        "winner": "attacker",
+        "battleCategory": "守城",
+        "winner": "defender",
         "battle": {
             "generalId": "tuoba_gen_22",
             "battleId": "chron:evt_1067",
-            "battleName": "滑台围城战",
+            "battleName": "滑台之战",
             "battleYear": 450,
             "battleType": "siege",
-            "battleCategory": "攻城",
-            "role": "attacker",
+            "battleCategory": "守城",
+            "role": "defender",
             "targetName": "兖州滑台",
             "targetCityId": "city_zhaoge",
             "chronicleCity": {
@@ -42832,7 +42826,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_bukhara",
             "chronicleCity": {
                 "cityId": "city_bukhara",
-                "before": "sogdian",
+                "before": "bukhara_sogd",
                 "after": "womaya"
             },
             "routeVia": [
@@ -48785,23 +48779,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SEA_FOG",
-        "battleCategory": "攻城",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "yingzhou_d2_licunxu",
             "battleId": "chron:evt_1548",
             "battleName": "三垂冈之战",
             "battleYear": 908,
-            "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河东道潞州上党三垂冈夹寨",
-            "targetCityId": "city_shangdang",
-            "chronicleCity": {
-                "cityId": "city_shangdang",
-                "before": "shatuo",
-                "after": "shatuo"
-            },
             "routeVia": [
                 {
                     "name": "铜鞮",
@@ -51411,23 +51399,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "攻城",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "song_gen_562",
             "battleId": "chron:evt_1608",
             "battleName": "灌口平蜀乱之战",
             "battleYear": 966,
-            "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
             "targetName": "四川成都都江堰灌口寨",
-            "targetCityId": "city_chengdu",
-            "chronicleCity": {
-                "cityId": "city_chengdu",
-                "before": "song",
-                "after": "song"
-            },
             "routeVia": [
                 {
                     "name": "涪城",
@@ -54203,7 +54185,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_york",
             "chronicleCity": {
                 "cityId": "city_york",
-                "before": "northumbria",
+                "before": "yinggelan",
                 "after": "yinggelan"
             },
             "routeVia": [
@@ -61261,7 +61243,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_pengcheng",
             "chronicleCity": {
                 "cityId": "city_pengcheng",
-                "before": "hansong",
+                "before": "xuzhou_hongjin",
                 "after": "yuan_d"
             },
             "routeVia": [
@@ -66430,7 +66412,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetCityId": "city_budapeisi",
             "chronicleCity": {
                 "cityId": "city_budapeisi",
-                "before": "mazhaer",
+                "before": "habusibao",
                 "after": "osman"
             },
             "routeVia": [
@@ -70852,16 +70834,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "MONSOON_SQUALL",
-        "battleCategory": "攻城",
-        "winner": "attacker",
+        "battleCategory": "守城",
+        "winner": "defender",
         "battle": {
             "generalId": "xingan_hailancha",
             "battleId": "chron:evt_2456",
             "battleName": "诸罗之战",
             "battleYear": 1787,
             "battleType": "siege",
-            "battleCategory": "攻城",
-            "role": "attacker",
+            "battleCategory": "守城",
+            "role": "defender",
             "targetName": "台湾中部诸罗县城即嘉义至彰化大里杙山寨",
             "targetCityId": "city_zhuluo",
             "chronicleCity": {
