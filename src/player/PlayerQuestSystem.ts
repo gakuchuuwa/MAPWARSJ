@@ -5405,10 +5405,12 @@ export class PlayerQuestSystem {
         const baseParagraphs = getFirstBattleStrategicParagraphs(fb, { myFactionName, generalName, enemyFactionName });
         const openingLine = isChronicleBattleId(key) ? consumeChronicleOpeningPrologue(key) : null;
         const chronEv = isChronicleBattleId(key) ? getChronicleEventByBattleId(key) : null;
+        const bridgeLine = chronEv?.bridge?.map((s) => s.trim()).filter(Boolean).join('') ?? '';
         const anchors = chronEv?.strategicAnchors;
         if (anchors && anchors.length === baseParagraphs.length && baseParagraphs.length >= 2) {
             const items = [
                 ...(openingLine ? [{ text: openingLine }] : []),
+                ...(bridgeLine ? [{ text: bridgeLine }] : []),
                 ...baseParagraphs.map((text, idx) => ({ text, anchor: anchors[idx] })),
             ];
             const targetPos = fb.targetLat != null && fb.targetLng != null
@@ -5417,7 +5419,11 @@ export class PlayerQuestSystem {
             this.classicBriefing.startAnchored(key, items, targetPos);
             gameLog('expedition', `[玩家] 经典战战略播报开念（挂点模式）：${generalName}【${fb.battleName}】共 ${items.length} 段`);
         } else {
-            const paragraphs = openingLine ? [openingLine, ...baseParagraphs] : baseParagraphs;
+            const paragraphs = [
+                ...(openingLine ? [openingLine] : []),
+                ...(bridgeLine ? [bridgeLine] : []),
+                ...baseParagraphs,
+            ];
             this.classicBriefing.start(key, paragraphs);
             gameLog('expedition', `[玩家] 经典战战略播报开念：${generalName}【${fb.battleName}】共 ${paragraphs.length} 段`);
         }

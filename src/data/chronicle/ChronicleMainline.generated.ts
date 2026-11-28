@@ -21,6 +21,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "tactical": [
             "帕萨尔加德山口地势险峻，波斯步卒依托高坡与营垒结阵。阿斯提阿格斯亲督步骑正面仰攻，又派偏师攀爬两侧山脊企图合围。居鲁士二世立于山巅督战，营后波斯妇人齐声呼喊助威。米底阵中，旧臣哈尔帕古斯早与波斯暗通款曲。山口两侧箭石交错，两军贴着陡坡杀成一团。"
         ],
+        "bridge": [
+            "公元前六世纪中叶，天下旧邦渐露疲态。米底王阿斯提阿格斯治下贵族离心，吕底亚、巴比伦与埃及各自守成，希腊诸邦散处爱琴海隅，中原晋楚亦争盟未息。正值四方相持之际，伊朗高原南麓的波斯却在居鲁士二世手中悄然聚拢诸部、蓄势待起。公元前五五〇年秋，高原风云骤紧，米底与波斯之间战端将启。"
+        ],
         "source": "那波尼德编年史；希罗多德·历史·第一卷；大马士革的尼古拉残篇",
         "chapter": {
             "no": 1,
@@ -4931,10 +4934,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "lingqiu_zhaowuling",
         "strategic": [
-            "木尔坦一战后马其顿兵马西归，远征止步印度河。转眼近二十年，中原诸侯争锋日烈。公元前三〇七年，赵雍力排众议推行胡服骑射，西略榆中演练骑兵。公元前三〇五年秋，赵雍自邯郸点兵东出。胡服轻骑与车步并道急驰，直指中山西部要隘丹丘。"
+            "公元前三〇七年，赵雍力排众议推行胡服骑射，西略榆中演练骑兵。中山国踞于赵境腹心，历年为患，赵国既得轻骑之利，决意东向拔除心腹之忧。公元前三〇五年秋，赵雍自邯郸点兵东出。胡服轻骑与车步并道急驰，直指中山西部要隘丹丘。"
         ],
         "tactical": [
             "丹丘扼守中山国前沿丘陵，中山步兵惯于依托旧垒稳守正面。赵雍列右、左、中三部并进，自统中军，牛翦别统车骑，赵希率胡、代之兵随行。胡服骑射之众窄袖短衣、驰射灵活，绕着旧垒两翼反复游射。中山车徒转向不及，阵线侧翼已露出明显破口。"
+        ],
+        "bridge": [
+            "木尔坦城下亚历山大重伤，马其顿军疲惫思归，远征终止于印度河畔。大军西返未久，亚历山大身死，马其顿帝国随之分崩，诸将各据一方。近二十年间，东方中原诸侯争锋日烈，赵雍力排众议推行胡服骑射，西略榆中以强边骑。公元前三〇五年秋，赵军自邯郸点兵东出，兵锋直指中山，中山西境骤然告急。"
         ],
         "source": "史记·赵世家；战国策·赵策；资治通鉴·周纪",
         "chapter": {
@@ -8496,107 +8502,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "yan_luwan",
                 "after": "han_d"
             },
-            "routeVia": [
-                {
-                    "name": "函谷关",
-                    "lat": 34.615131,
-                    "lng": 110.915222
-                },
-                {
-                    "name": "洛阳",
-                    "lat": 34.62,
-                    "lng": 112.45,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "邯郸",
-                    "lat": 36.61,
-                    "lng": 114.49,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_hulaoguan",
-                                "name": "虎牢关",
-                                "lat": 34.81,
-                                "lng": 113.17
-                            },
-                            {
-                                "id": "city_huojia",
-                                "name": "获嘉",
-                                "lat": 35.26,
-                                "lng": 113.66
-                            },
-                            {
-                                "id": "city_zhaoge",
-                                "name": "朝歌",
-                                "lat": 35.6,
-                                "lng": 114.18
-                            },
-                            {
-                                "id": "city_anyang",
-                                "name": "安阳",
-                                "lat": 36.1,
-                                "lng": 114.39
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "北京",
-                    "lat": 39.9,
-                    "lng": 116.41,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_xingtai",
-                                "name": "邢台",
-                                "lat": 37.07,
-                                "lng": 114.5
-                            },
-                            {
-                                "id": "city_fangzi",
-                                "name": "房子",
-                                "lat": 37.65,
-                                "lng": 114.43
-                            },
-                            {
-                                "id": "city_zhending",
-                                "name": "真定",
-                                "lat": 38.130241,
-                                "lng": 114.590149
-                            },
-                            {
-                                "id": "city_zhongshan",
-                                "name": "中山",
-                                "lat": 38.4708,
-                                "lng": 115.0626
-                            },
-                            {
-                                "id": "city_baoding",
-                                "name": "保定",
-                                "lat": 38.87,
-                                "lng": 115.48
-                            },
-                            {
-                                "id": "city_fanyang",
-                                "name": "范阳",
-                                "lat": 39.48,
-                                "lng": 115.98
-                            }
-                        ]
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_changan",
+            "chronicleFrom": "city_luoyang",
             "targetLat": 40.28,
             "targetLng": 116.06,
             "myTroops": 20000,
@@ -8626,6 +8536,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "tactical": [
             "温泉关一面峭壁一面浅海，塞琉古军以长矛方阵和弩炮死守双重壕墙。阿基利乌斯督促罗马军团正面猛攻，牢牢牵制住关内主力。暗夜山脊上，马库斯·加图率领分遣队悄然攀越险径。拂晓分遣队骤袭峰顶埃托利亚守卒，前后夹击之势陡然成型。"
         ],
+        "bridge": [
+            "上兰既平，燕地归汉，北疆烽烟暂歇，汉廷收兵休养，东方渐趋宁静。此后数年，地中海风云骤紧，罗马在希腊声势日炽，招致埃托利亚不满。塞琉古王安条克三世应邀渡海入希腊，两大强权正面相触。罗马元老院决意东征，布林迪西港整军待发，战云已尽数移向希腊。"
+        ],
         "source": "李维《自建城以来》第三十六卷；阿庇安《罗马史·叙利亚战争》；普鲁塔克《老加图传》",
         "chapter": {
             "no": 8,
@@ -8653,15 +8566,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "布林迪西",
-                    "lat": 40.63,
-                    "lng": 17.94,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
                     "name": "阿波罗尼亚",
                     "lat": 40.72,
                     "lng": 19.47,
@@ -8675,7 +8579,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_luoma",
+            "chronicleFrom": "city_brundisium",
             "targetLat": 38.482,
             "targetLng": 22.501,
             "myTroops": 27500,
@@ -8688,9 +8592,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "罗马",
-                "lat": 41.9,
-                "lng": 12.49
+                "name": "布林迪西",
+                "lat": 40.63,
+                "lng": 17.94
             }
         ]
     },

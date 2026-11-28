@@ -1502,6 +1502,7 @@ for (const s of orderedScript) {
         ...(s.leadFactionId ? { leadFactionId: s.leadFactionId } : {}),
         strategic: (e['战略播报'] ?? '').split(/\r?\n/).map((p) => p.trim()).filter(Boolean),
         tactical: [e['战术播报']].filter(Boolean),
+        ...(typeof e['转场播报'] === 'string' && e['转场播报'].trim() ? { bridge: [e['转场播报'].trim()] } : {}),
         source: e['一手史料出处'],
         ...(chapterById.get(s.eventId) ? { chapter: chapterById.get(s.eventId) } : {}),
         ...(wtag?.weather ? { weatherKind: wtag.weather } : {}),
