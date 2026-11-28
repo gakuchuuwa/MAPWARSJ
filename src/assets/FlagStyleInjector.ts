@@ -13,6 +13,7 @@
 
 let sheetCache: CSSStyleSheet | null = null;
 const ruleBySelector = new Map<string, CSSStyleRule>();
+const urlBySelector = new Map<string, string>();
 
 function getSheet(): CSSStyleSheet | null {
     if (sheetCache) return sheetCache;
@@ -28,16 +29,19 @@ function getSheet(): CSSStyleSheet | null {
 
 /** 单条规则新建/更新（dataURL 为 base64，不含引号；路径 URL 仍做防御性转义） */
 function setRule(selector: string, url: string): void {
+    if (urlBySelector.get(selector) === url && ruleBySelector.has(selector)) return;
     const cssUrl = `url('${url.replace(/'/g, "\\'")}')`;
     const existing = ruleBySelector.get(selector);
     if (existing) {
         existing.style.backgroundImage = cssUrl;
+        urlBySelector.set(selector, url);
         return;
     }
     const sheet = getSheet();
     if (!sheet) return;
     const idx = sheet.insertRule(`${selector} { background-image: ${cssUrl}; }`, sheet.cssRules.length);
     ruleBySelector.set(selector, sheet.cssRules[idx] as CSSStyleRule);
+    urlBySelector.set(selector, url);
 }
 
 /** 启动占位：按势力写入各自 .flag-faction-* 规则（六级旗形不同） */

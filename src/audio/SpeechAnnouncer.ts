@@ -248,7 +248,11 @@ export class SpeechAnnouncer {
   private briefingBgmReleaseTimer = 0;
 
   /** 缓存系统语音列表（getVoices 首帧常为空，须等 voiceschanged） */
+  private static readonly wordMatchRegexCache = new Map<string, RegExp>();
   private cachedVoices: SpeechSynthesisVoice[] = [];
+  private cachedRankedMale: SpeechSynthesisVoice[] | null = null;
+  private cachedRankedFemale: SpeechSynthesisVoice[] | null = null;
+  private cachedBestVoice: { voice: SpeechSynthesisVoice; pitchDown: boolean } | null | undefined = undefined;
   private voicesHooked = false;
 
   /** 云健直连通道正在播放的 Audio（synth.cancel 管不到它，换句时须手动停） */
@@ -268,6 +272,9 @@ export class SpeechAnnouncer {
     this.voicesHooked = true;
     const refresh = () => {
       this.cachedVoices = window.speechSynthesis.getVoices();
+      this.cachedRankedMale = null;
+      this.cachedRankedFemale = null;
+      this.cachedBestVoice = undefined;
     };
     refresh();
     window.speechSynthesis.addEventListener("voiceschanged", refresh);
@@ -275,10 +282,16 @@ export class SpeechAnnouncer {
 
   private getVoices(): SpeechSynthesisVoice[] {
     this.hookVoices();
+    if (this.cachedVoices.length > 0) return this.cachedVoices;
     const live = typeof window !== "undefined" && "speechSynthesis" in window
       ? window.speechSynthesis.getVoices()
       : [];
-    if (live.length > 0) this.cachedVoices = live;
+    if (live.length > 0) {
+      this.cachedVoices = live;
+      this.cachedRankedMale = null;
+      this.cachedRankedFemale = null;
+      this.cachedBestVoice = undefined;
+    }
     return this.cachedVoices;
   }
 
@@ -330,7 +343,11 @@ export class SpeechAnnouncer {
   private voiceNameMatches(name: string, keyword: string): boolean {
     if (!name || !keyword) return false;
     if (/^[A-Za-z]+$/.test(keyword)) {
-      const re = new RegExp(`(?:^|[^A-Za-z])${keyword}(?![A-Za-z])`, "i");
+      let re = SpeechAnnouncer.wordMatchRegexCache.get(keyword);
+      if (!re) {
+        re = new RegExp(`(?:^|[^A-Za-z])${keyword}(?![A-Za-z])`, "i");
+        SpeechAnnouncer.wordMatchRegexCache.set(keyword, re);
+      }
       return re.test(name);
     }
     return name.includes(keyword);

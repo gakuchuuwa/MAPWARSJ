@@ -2537,9 +2537,17 @@ export class TerritorySystem {
 
             this.patchFactionTerritoryLayers(factionsToRedraw, hexOwnership);
 
-            for (const cityId of affected) {
-                const city = this.cities.find((c) => c.id === cityId);
-                if (city) this.refreshCityMarker(city);
+            for (const seedId of seedCityIds) {
+                const city = this.cities.find((c) => c.id === seedId);
+                if (!city) continue;
+                if (this.cityMarkers.has(city.id)) {
+                    if (!this.patchCityMarkerFaction(city)) {
+                        this.refreshCityMarker(city);
+                        this.updateCityLabel(city);
+                    }
+                } else {
+                    this.refreshCityMarker(city);
+                }
             }
             this.updateTerritoryStyle(true);
 

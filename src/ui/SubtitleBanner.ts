@@ -18,6 +18,15 @@ export class SubtitleBanner {
     private static hideTimer: number | null = null;
     private static flowTimer: number | null = null;
     private static fadeTimer: number | null = null;
+    private static revealRaf: number | null = null;
+    private static measureCtx: CanvasRenderingContext2D | null = null;
+    private static cachedMetrics: {
+        viewportW: number;
+        innerMaxW: number;
+        font: string;
+        letterSpacingPx: number;
+        lineHeightPx: number;
+    } | null = null;
 
     private static ensure(): HTMLDivElement {
         if (this.el && document.body.contains(this.el)) return this.el;
@@ -196,9 +205,7 @@ export class SubtitleBanner {
             el.innerHTML = multiline
                 ? `<div class="sub-content">${this.balanceTwoLineHtml(el, singleText)}</div>`
                 : singleText;
-            void el.offsetWidth;
-            el.style.opacity = '1';
-            el.style.transform = 'translateY(0)';
+            this.reveal(el);
             this.hideTimer = window.setTimeout(() => this.hide(), fallbackHoldMs);
             return;
         }
@@ -222,11 +229,9 @@ export class SubtitleBanner {
 
             currentIndex++;
             el.innerHTML = `<div class="sub-content">${this.balanceTwoLineHtml(el, currentChunk)}</div>`;
-            void el.offsetWidth;
 
             // 1. 优雅渐显
-            el.style.opacity = '1';
-            el.style.transform = 'translateY(0)';
+            this.reveal(el);
 
             // 2. 停留到期后渐隐
             this.fadeTimer = window.setTimeout(() => {
@@ -262,21 +267,87 @@ export class SubtitleBanner {
         return v;
     }
 
+    private static reveal(el: HTMLDivElement): void {
+        if (this.revealRaf !== null) {
+            cancelAnimationFrame(this.revealRaf);
+            this.revealRaf = null;
+        }
+        if (el.style.opacity === '1') {
+            el.style.transform = 'translateY(0)';
+            return;
+        }
+        this.revealRaf = requestAnimationFrame(() => {
+            this.revealRaf = null;
+            el.style.opacity = '1';
+            el.style.transform = 'translateY(0)';
+        });
+    }
+
+    private static getMultilineMetrics(el: HTMLDivElement): {
+        viewportW: number;
+        innerMaxW: number;
+        font: string;
+        letterSpacingPx: number;
+        lineHeightPx: number;
+    } {
+        const vw = typeof window !== 'undefined' ? window.innerWidth : 1920;
+        if (this.cachedMetrics && this.cachedMetrics.viewportW === vw) {
+            return this.cachedMetrics;
+        }
+        const hadMultiline = el.classList.contains('multiline');
+        if (!hadMultiline) el.classList.add('multiline');
+        const cs = getComputedStyle(el);
+        const maxW = parseFloat(cs.maxWidth) || Math.min(1500, vw - 48);
+        const padL = parseFloat(cs.paddingLeft) || 0;
+        const padR = parseFloat(cs.paddingRight) || 0;
+        const innerMaxW = Math.max(200, maxW - padL - padR);
+        const font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        const letterSpacingPx = parseFloat(cs.letterSpacing) || 0;
+        const lineHeightPx = parseFloat(cs.lineHeight) || (parseFloat(cs.fontSize) || 17) * 1.75;
+        if (!hadMultiline) el.classList.remove('multiline');
+        this.cachedMetrics = { viewportW: vw, innerMaxW, font, letterSpacingPx, lineHeightPx };
+        return this.cachedMetrics;
+    }
+
+    private static measureTextWidthPx(text: string, metrics: { font: string; letterSpacingPx: number }): number {
+        if (!text) return 0;
+        if (!this.measureCtx && typeof document !== 'undefined') {
+            this.measureCtx = document.createElement('canvas').getContext('2d');
+        }
+        const ctx = this.measureCtx;
+        if (!ctx) return text.length * 18;
+        if (ctx.font !== metrics.font) ctx.font = metrics.font;
+        return ctx.measureText(text).width
+            + (metrics.letterSpacingPx > 0 ? metrics.letterSpacingPx * Math.max(0, text.length - 1) : 0);
+    }
+
     /** 同步量一段字在字幕条里排几行（同一帧里量完即还原，不会闪） */
-    private static measureLines(el: HTMLDivElement, text: string): number {
+    private static measureLines(el: HTMLDivElement, text: string, cachedLineHeight?: number): number {
         el.innerHTML = `<div class="sub-content">${text}</div>`;
         const c = el.firstElementChild as HTMLElement | null;
         if (!c) return 1;
-        const lh = parseFloat(getComputedStyle(c).lineHeight) || 30;
+        const lh = cachedLineHeight ?? (parseFloat(getComputedStyle(c).lineHeight) || 30);
         return Math.max(1, Math.round(c.getBoundingClientRect().height / lh));
     }
 
     private static fitChunksToTwoLines(el: HTMLDivElement, chunks: string[]): string[] {
-        const prevHtml = el.innerHTML;
-        const hadMultiline = el.classList.contains('multiline');
-        el.classList.add('multiline');
-        const fits = (s: string) => this.measureLines(el, s) <= SubtitleBanner.MAX_LINES;
+        const metrics = this.getMultilineMetrics(el);
         const out: string[] = [];
+        let domBackedUp = false;
+        let prevHtml = '';
+        let hadMultiline = false;
+        const ensureDomReady = () => {
+            if (domBackedUp) return;
+            domBackedUp = true;
+            prevHtml = el.innerHTML;
+            hadMultiline = el.classList.contains('multiline');
+            el.classList.add('multiline');
+        };
+        const fits = (s: string) => {
+            if (this.measureTextWidthPx(s, metrics) <= metrics.innerMaxW * 1.85) return true;
+            ensureDomReady();
+            return this.measureLines(el, s, metrics.lineHeightPx) <= SubtitleBanner.MAX_LINES;
+        };
         for (const chunk of chunks) {
             let rest = chunk.trim();
             while (rest && !fits(rest)) {
@@ -295,8 +366,10 @@ export class SubtitleBanner {
             }
             if (rest) out.push(rest);
         }
-        el.innerHTML = prevHtml;
-        el.classList.toggle('multiline', hadMultiline);
+        if (domBackedUp) {
+            el.innerHTML = prevHtml;
+            el.classList.toggle('multiline', hadMultiline);
+        }
         return out.length ? out : chunks;
     }
 
@@ -307,7 +380,8 @@ export class SubtitleBanner {
     private static balanceTwoLineHtml(el: HTMLDivElement, text: string): string {
         const s = text.trim();
         if (!s || s.includes('<br') || s.includes('\n')) return s;
-        if (this.measureLines(el, s) <= 1) return s;
+        const metrics = this.getMultilineMetrics(el);
+        if (this.measureTextWidthPx(s, metrics) <= metrics.innerMaxW - 2) return s;
 
         const len = s.length;
         const mid = len / 2;
@@ -327,9 +401,11 @@ export class SubtitleBanner {
             const l1 = s.slice(0, cut).trim();
             const l2 = s.slice(cut).trim();
             if (!l1 || !l2) continue;
-            const html = `${l1}<br>${l2}`;
-            if (this.measureLines(el, html) <= SubtitleBanner.MAX_LINES) {
-                return html;
+            if (
+                this.measureTextWidthPx(l1, metrics) <= metrics.innerMaxW - 4
+                && this.measureTextWidthPx(l2, metrics) <= metrics.innerMaxW - 4
+            ) {
+                return `${l1}<br>${l2}`;
             }
         }
         return s;
@@ -344,9 +420,7 @@ export class SubtitleBanner {
         const next = () => {
             const chunk = chunks[i++];
             el.innerHTML = `<div class="sub-content">${this.balanceTwoLineHtml(el, chunk)}</div>`;
-            void el.offsetWidth;
-            el.style.opacity = '1';
-            el.style.transform = 'translateY(0)';
+            this.reveal(el);
             if (i >= chunks.length) {
                 this.hideTimer = window.setTimeout(() => this.hide(), Math.max(3000, fallbackHoldMs - elapsed));
                 return;
@@ -368,6 +442,10 @@ export class SubtitleBanner {
     }
 
     private static clearAllTimers(): void {
+        if (this.revealRaf !== null) {
+            cancelAnimationFrame(this.revealRaf);
+            this.revealRaf = null;
+        }
         if (this.hideTimer !== null) {
             window.clearTimeout(this.hideTimer);
             this.hideTimer = null;

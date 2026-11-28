@@ -50,6 +50,7 @@ interface SpriteSheetAsset {
     dirs: Record<string, { fw: number; fh: number; hx: number; hy: number }>;
     sheets: (HTMLImageElement | null)[];
     ready: boolean;
+    readyAtMs: number;
     lastUsed: number;
 }
 
@@ -62,6 +63,7 @@ interface StripStaticAsset {
     anchorY: number;
     sheet: HTMLImageElement | null;
     ready: boolean;
+    readyAtMs: number;
     lastUsed: number;
 }
 
@@ -208,7 +210,7 @@ const PLOT_SEARCH_MAX_DEG = 1.05;
 /** 两组地皮落点的最小间距椭圆半径（zoom 9 像素）：2×2 四块宽约 144、高约 102，外加边侧建筑 */
 const PLOT_KEEPOUT_X = 170;
 const PLOT_KEEPOUT_Y = 120;
-const CULL_MARGIN_DEG = 0.5;
+const CULL_MARGIN_DEG = 1.2;
 /** 潜在森林度达到此值才算「附近有林」，才允许狩猎 / 伐木 */
 const FOREST_POTENTIAL_MIN = 0.5;
 /** 森林掩膜没到时按环境区估「有林」 */
@@ -216,6 +218,14 @@ const FOREST_ZONES_FALLBACK: ReadonlySet<string> = new Set(['WEU', 'CEU', 'NEB',
 const FADE_TO_DAMAGE_SEC = 1.1;
 /** 生产方式（农田、牧场、猎场、渔场等）出现时的渐显时长（秒） */
 const PRODUCTION_FADE_IN_SEC = 1.5;
+/** 生产方式离屏/退场时的渐隐时长（秒） */
+const PRODUCTION_FADE_OUT_SEC = 1.2;
+/** 素材首次/重载就绪后的兜底渐显时长（秒） */
+const ASSET_READY_FADE_IN_SEC = 1.0;
+/** 猎捕循环猎物腐尸渐隐与下只活猎物渐显时长（秒） */
+const HUNT_PREY_FADE_SEC = 1.5;
+/** 缩放越界或显隐开关触发的整层渐隐/渐显时长（秒） */
+const LAYER_FADE_SEC = 0.6;
 /** 战后废墟、余火与浓烟保留时长（秒）：2026-11-09 主人令「一律持续 15 秒就行，无论过不过年」 */
 const WAR_DAMAGE_LINGER_SEC = 15;
 const FADE_RECOVER_PEACE_SEC = 2.4;
@@ -226,6 +236,11 @@ const HUNT_DECAY_START_SEC = 13;
 const HUNT_CARRY_START_SEC = 23;
 const HUNT_RETURN_START_SEC = 27;
 const HUNT_NEXT_PREY_SEC = HUNT_RETURN_START_SEC;
+
+function smoothstep01(t: number): number {
+    const x = Math.max(0, Math.min(1, t));
+    return x * x * (3 - 2 * x);
+}
 
 /**
  * 🔴 真实海岸搁浅鲸鱼动态生态与生命周期（2026-11-10 主人令）：
@@ -601,9 +616,12 @@ export class CityLifeAmbientLayer {
     private groveCache = new Map<string, CityForestProp[]>();
     private activeActors = new Map<string, CityLifeActor>();
     private endangeredCities = new Set<string>();
+    private cityPresenceAlpha = new Map<string, number>();
     private lastCombatScanMs = 0;
     private clearedWhileHidden = false;
     private layerVisible = true;
+    private layerAlpha = 0;
+    private appliedLayerOpacity = -1;
     /** 沿海/沿河据点自动生成的专属港口码头船坞缓存 */
     private cityPortDockCache = new Map<string, CityPortDock | null>();
     private visibleCitiesKey = '';
@@ -732,9 +750,25 @@ export class CityLifeAmbientLayer {
 
     public setVisible(v: boolean): void {
         this.layerVisible = v;
-        this.plotCanvas.style.display = v ? 'block' : 'none';
-        this.canvas.style.display = v ? 'block' : 'none';
-        this.fxCanvas.style.display = v ? 'block' : 'none';
+        if (v) {
+            this.plotCanvas.style.display = 'block';
+            this.canvas.style.display = 'block';
+            this.fxCanvas.style.display = 'block';
+        } else if (!this.running) {
+            this.plotCanvas.style.display = 'none';
+            this.canvas.style.display = 'none';
+            this.fxCanvas.style.display = 'none';
+        }
+    }
+
+    private applyCanvasOpacity(alpha: number): void {
+        const clamped = Math.max(0, Math.min(1, alpha));
+        if (Math.abs(clamped - this.appliedLayerOpacity) < 0.002) return;
+        this.appliedLayerOpacity = clamped;
+        const val = clamped >= 0.999 ? '' : clamped.toFixed(3);
+        this.plotCanvas.style.opacity = val;
+        this.canvas.style.opacity = val;
+        this.fxCanvas.style.opacity = val;
     }
 
     public debugAssetCount(): number {
@@ -773,8 +807,7 @@ export class CityLifeAmbientLayer {
         return t * t * (3 - 2 * t);
     }
 
-    private isHiddenNow(): boolean {
-        if (!this.layerVisible) return true;
+    private isHardHiddenNow(): boolean {
         // 独立战术画面（13 战斗模式）遮盖战略地图期间（此时 Leaflet 仍停在 zoom 8~9），暂停三层全屏画布重绘。
         const tacticalCovered =
             this.map.getContainer().style.visibility === 'hidden'
@@ -784,10 +817,14 @@ export class CityLifeAmbientLayer {
         // 开局地图尚未 setView 时 getZoom() 为 NaN，getBounds() 会抛错，此时先当作隐藏。
         if (!(this.map as any)._loaded) return true;
         const s = this.map.getSize();
-        if (s.x === 0 || s.y === 0) return true;
+        return s.x === 0 || s.y === 0;
+    }
+
+    private shouldShowLayer(): boolean {
+        if (!this.layerVisible) return false;
         const z = Math.round(this.map.getZoom());
-        if (!Number.isFinite(z)) return true;
-        return z < MIN_ZOOM || z > MAX_ZOOM;
+        if (!Number.isFinite(z)) return false;
+        return z >= MIN_ZOOM && z <= MAX_ZOOM;
     }
 
     private isSea(pos: Pt): boolean {
@@ -2036,12 +2073,20 @@ export class CityLifeAmbientLayer {
         return actor.isAnimal && actor.id.includes('_prey_');
     }
 
-    /** DE 猎捕顺序：活动 → 倒地死亡 → 收集期间尸体腐烂 → 猎人搬走后下一只接替。 */
-    private getHuntVisual(actor: CityLifeActor, tSec: number): { stage: 'alive' | 'death' | 'decay'; elapsed: number } {
+    /** DE 猎捕顺序：活动 → 倒地死亡 → 收集期间尸体腐烂（末段渐隐）→ 猎人搬走后下一只渐显接替。 */
+    private getHuntVisual(actor: CityLifeActor, tSec: number): { stage: 'alive' | 'death' | 'decay'; elapsed: number; alpha: number } {
         const phase = (tSec + actor.phase % HUNT_CYCLE_SEC) % HUNT_CYCLE_SEC;
-        if (phase >= HUNT_NEXT_PREY_SEC || phase < HUNT_DEATH_START_SEC) return { stage: 'alive', elapsed: phase };
-        if (phase < HUNT_DECAY_START_SEC) return { stage: 'death', elapsed: phase - HUNT_DEATH_START_SEC };
-        return { stage: 'decay', elapsed: phase - HUNT_DECAY_START_SEC };
+        if (phase >= HUNT_NEXT_PREY_SEC || phase < HUNT_DEATH_START_SEC) {
+            const aliveElapsed = phase >= HUNT_NEXT_PREY_SEC
+                ? phase - HUNT_NEXT_PREY_SEC
+                : phase + HUNT_CYCLE_SEC - HUNT_NEXT_PREY_SEC;
+            const alpha = aliveElapsed < HUNT_PREY_FADE_SEC ? smoothstep01(aliveElapsed / HUNT_PREY_FADE_SEC) : 1;
+            return { stage: 'alive', elapsed: phase, alpha };
+        }
+        if (phase < HUNT_DECAY_START_SEC) return { stage: 'death', elapsed: phase - HUNT_DEATH_START_SEC, alpha: 1 };
+        const decayRemaining = HUNT_NEXT_PREY_SEC - phase;
+        const alpha = decayRemaining < HUNT_PREY_FADE_SEC ? smoothstep01(decayRemaining / HUNT_PREY_FADE_SEC) : 1;
+        return { stage: 'decay', elapsed: phase - HUNT_DECAY_START_SEC, alpha };
     }
 
     /** 猎人与自己的猎物共用相位：射箭 → 等倒地 → taskA 收集 → 搬运 → 空手返回。 */
@@ -2103,6 +2148,7 @@ export class CityLifeAmbientLayer {
             dirs: {},
             sheets: [],
             ready: false,
+            readyAtMs: 0,
             lastUsed: performance.now(),
         };
         this.assets.set(key, asset);
@@ -2128,11 +2174,15 @@ export class CityLifeAmbientLayer {
                                 for (let k = 1; k < 8; k++) asset.sheets[k] = img;
                             }
                             asset.ready = true;
+                            asset.readyAtMs = performance.now();
                         }
                     };
                     img.onerror = () => {
                         loaded++;
-                        if (loaded === numDirs) asset.ready = true;
+                        if (loaded === numDirs) {
+                            asset.ready = true;
+                            asset.readyAtMs = performance.now();
+                        }
                     };
                     img.src = `${basePath}/${act}_${d}.png`;
                     asset.sheets[d] = img;
@@ -2167,6 +2217,7 @@ export class CityLifeAmbientLayer {
             anchorY: treeMeta?.anchorY ?? 32,
             sheet: null,
             ready: false,
+            readyAtMs: 0,
             lastUsed: performance.now(),
         };
         this.stripAssets.set(key, st);
@@ -2182,7 +2233,10 @@ export class CityLifeAmbientLayer {
                 st.anchorY = treeMeta?.anchorY ?? meta.anchor_y ?? Math.floor(st.boxH / 2);
                 const img = new Image();
                 let triedFallback = false;
-                img.onload = () => { st.ready = true; };
+                img.onload = () => {
+                    st.ready = true;
+                    st.readyAtMs = performance.now();
+                };
                 img.onerror = () => {
                     // 部分 DE 小屋只保留单帧 preview.png，SUCAI_FX 备用 frames.png
                     if (folder === 'SUCAI_BUILDING' && !triedFallback) {
@@ -2210,6 +2264,16 @@ export class CityLifeAmbientLayer {
         }
         st.lastUsed = performance.now();
         return st.ready ? st : undefined;
+    }
+
+    private assetFadeAlpha(readyAtMs: number, fadeSec = ASSET_READY_FADE_IN_SEC): number {
+        if (readyAtMs <= 0) return 1;
+        return smoothstep01((this.nowMs - readyAtMs) / (fadeSec * 1000));
+    }
+
+    private isActorPrimaryAssetReady(actor: CityLifeActor): boolean {
+        const key = `${actor.lib}/${actor.dir}:${actor.displayedAction}`;
+        return this.assets.get(key)?.ready === true;
     }
 
     /**
@@ -2366,6 +2430,20 @@ export class CityLifeAmbientLayer {
         const visibleCities = this.visibleCitiesCache;
 
         const visibleCityIds = new Set(visibleCities.map((c) => c.id));
+        for (const city of visibleCities) {
+            const present = !cityLifePresenceFilter || cityLifePresenceFilter(city.id);
+            const cur = this.cityPresenceAlpha.get(city.id) ?? 0;
+            if (present) {
+                this.cityPresenceAlpha.set(city.id, Math.min(1, cur + dt / PRODUCTION_FADE_IN_SEC));
+            } else {
+                const next = cur - dt / PRODUCTION_FADE_OUT_SEC;
+                if (next <= 0) this.cityPresenceAlpha.delete(city.id);
+                else this.cityPresenceAlpha.set(city.id, next);
+            }
+        }
+        for (const cid of this.cityPresenceAlpha.keys()) {
+            if (!visibleCityIds.has(cid)) this.cityPresenceAlpha.delete(cid);
+        }
         this.scanEndangeredCities(this.nowMs, visibleCities);
         const season = this.getSeason();
         const nextSeason = this.getNextSeason(season);
@@ -2470,16 +2548,25 @@ export class CityLifeAmbientLayer {
         }
 
         for (const [id, actor] of this.activeActors.entries()) {
+            const isRelocatedOld = id.includes('#old');
+            const inView = inViewActorIds.has(id);
+            if (inView && !isRelocatedOld && actor.retiring) {
+                actor.retiring = false;
+            }
             if (actor.retiring) {
-                actor.viewAlpha -= dt / PRODUCTION_FADE_IN_SEC;
+                actor.viewAlpha -= dt / PRODUCTION_FADE_OUT_SEC;
                 if (actor.viewAlpha <= 0) this.activeActors.delete(id);
                 continue;
             }
-            const inView = inViewActorIds.has(id);
             if (!inView) {
-                if (visibleCityIds.has(actor.cityId)) {
-                    // 据点还在视野里、新布局却没有这个角色（重排后不再放）：原地渐隐，不许一下消失
+                const p = actor.lastDrawPos;
+                const nearScreen = p.lat >= sw.lat - 0.35 && p.lat <= ne.lat + 0.35
+                    && p.lng >= sw.lng - 0.35 && p.lng <= ne.lng + 0.35;
+                if (visibleCityIds.has(actor.cityId) || nearScreen) {
+                    // 据点还在视野里或元素仍在屏幕近旁：原地渐隐，不许一下消失
                     actor.retiring = true;
+                    actor.viewAlpha -= dt / PRODUCTION_FADE_OUT_SEC;
+                    if (actor.viewAlpha <= 0) this.activeActors.delete(id);
                 } else {
                     this.activeActors.delete(id);
                 }
@@ -2488,7 +2575,10 @@ export class CityLifeAmbientLayer {
 
             const inCombat = this.endangeredCities.has(actor.cityId);
 
-            actor.viewAlpha = Math.min(1, actor.viewAlpha + dt / PRODUCTION_FADE_IN_SEC);
+            const hasExtraVisual = !!(actor.seasonalPlot || actor.buildingResource || actor.groundResource);
+            if (hasExtraVisual || actor.viewAlpha > 0 || this.isActorPrimaryAssetReady(actor)) {
+                actor.viewAlpha = Math.min(1, actor.viewAlpha + dt / PRODUCTION_FADE_IN_SEC);
+            }
             if (actor.desiredAction !== actor.displayedAction) {
                 if (this.usesIdleWalkCycle(actor) || actor.dir === 'VIL_MALE_HUNTER') {
                     // 吃草、迈步与猎捕工序都是行为切换，直接换动作，不做五秒半透明交叉渐隐。
@@ -2578,7 +2668,8 @@ export class CityLifeAmbientLayer {
         targetCtx.save();
         targetCtx.imageSmoothingEnabled = true;
         targetCtx.imageSmoothingQuality = 'high';
-        targetCtx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        const fade = this.assetFadeAlpha(st.readyAtMs, folder === 'SUCAI_FX' ? 0.4 : ASSET_READY_FADE_IN_SEC);
+        targetCtx.globalAlpha = Math.max(0, Math.min(1, alpha * fade));
         if (mirror) {
             // 以锚点竖线为轴左右翻转：落脚点不动，只换朝向
             targetCtx.translate(Math.round(px), 0);
@@ -2620,7 +2711,7 @@ export class CityLifeAmbientLayer {
         this.ctx.save();
         this.ctx.imageSmoothingEnabled = true;
         this.ctx.imageSmoothingQuality = 'high';
-        this.ctx.globalAlpha = Math.max(0, Math.min(1, alpha * 0.95));
+        this.ctx.globalAlpha = Math.max(0, Math.min(1, alpha * 0.95 * this.assetFadeAlpha(st.readyAtMs)));
         this.ctx.drawImage(drawableOf(st.sheet), frame * st.boxW, 0, st.boxW, st.boxH, dx, dy, w, h);
         this.ctx.restore();
     }
@@ -2656,7 +2747,7 @@ export class CityLifeAmbientLayer {
         const dy = py - box.hy * scale;
 
         this.ctx.save();
-        this.ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        this.ctx.globalAlpha = Math.max(0, Math.min(1, alpha * this.assetFadeAlpha(deathAsset.readyAtMs, 0.5)));
         this.ctx.drawImage(drawableOf(sheet), frame * fw, 0, fw, fh, dx, dy, fw * scale, fh * scale);
         this.ctx.restore();
     }
@@ -2732,19 +2823,32 @@ export class CityLifeAmbientLayer {
         const seasonBlend = this.getSeasonBlend();
 
         // 树林与生产组合同步经过“战损 → 残骸渐隐 → 生产渐显”三个阶段；
-        // 跨年轮换（同城旧角色 retiring + 新角色渐显）时，合成该城总 viewAlpha 封顶为 1，防止固定树林/竹林在跨年时半透明闪烁。
-        const cityState = new Map<string, { viewAlpha: number; damageBlend: number; peaceAlpha: number }>();
+        // 跨年轮换（同城旧角色 retiring + 新角色渐显）时，同城在役角色取 max、退场角色取 max 再相加封顶 1，防止固定树林/竹林在跨年时半透明闪烁或瞬现。
+        const cityStateAcc = new Map<string, { activeAlpha: number; retiringAlpha: number; damageBlend: number; peaceAlpha: number }>();
         for (const a of this.activeActors.values()) {
-            const prev = cityState.get(a.cityId);
+            const va = smoothstep01(a.viewAlpha);
+            const prev = cityStateAcc.get(a.cityId);
             if (!prev) {
-                cityState.set(a.cityId, { viewAlpha: a.viewAlpha, damageBlend: a.damageBlend, peaceAlpha: a.peaceAlpha });
-            } else {
-                cityState.set(a.cityId, {
-                    viewAlpha: Math.min(1, prev.viewAlpha + a.viewAlpha),
-                    damageBlend: Math.max(prev.damageBlend, a.damageBlend),
-                    peaceAlpha: Math.max(prev.peaceAlpha, a.peaceAlpha),
+                cityStateAcc.set(a.cityId, {
+                    activeAlpha: a.retiring ? 0 : va,
+                    retiringAlpha: a.retiring ? va : 0,
+                    damageBlend: a.damageBlend,
+                    peaceAlpha: a.peaceAlpha,
                 });
+            } else {
+                if (a.retiring) prev.retiringAlpha = Math.max(prev.retiringAlpha, va);
+                else prev.activeAlpha = Math.max(prev.activeAlpha, va);
+                prev.damageBlend = Math.max(prev.damageBlend, a.damageBlend);
+                prev.peaceAlpha = Math.max(prev.peaceAlpha, a.peaceAlpha);
             }
+        }
+        const cityState = new Map<string, { viewAlpha: number; damageBlend: number; peaceAlpha: number }>();
+        for (const [cid, acc] of cityStateAcc.entries()) {
+            cityState.set(cid, {
+                viewAlpha: Math.min(1, acc.activeAlpha + acc.retiringAlpha),
+                damageBlend: acc.damageBlend,
+                peaceAlpha: acc.peaceAlpha,
+            });
         }
 
         // 1. 先绘制渔猎民族据点周围的四季树林、灌丛浆果与战时砍伐/焚毁断木树桩
@@ -2808,7 +2912,7 @@ export class CityLifeAmbientLayer {
         // 所有农田与草场先统一铺底；不能按组合穿插绘制，否则后画的地皮会盖住先画的动物。
         for (const actor of list) {
             if (actor.isSeaFishing || actor.isAnimal || !actor.seasonalPlot) continue;
-            const peaceFinalAlpha = actor.viewAlpha * actor.peaceAlpha;
+            const peaceFinalAlpha = smoothstep01(actor.viewAlpha) * actor.peaceAlpha;
             if (peaceFinalAlpha <= 0.01) continue;
             const groupPt = this.toContainerPt(actor.homePos.lat, actor.homePos.lng);
             const plotBySeason = SEASONAL_PLOT_BY_KIND[actor.seasonalPlot];
@@ -2912,7 +3016,7 @@ export class CityLifeAmbientLayer {
                     const dx = vPt.x - box.hx * scale;
                     const dy = vPt.y - box.hy * scale;
                     this.ctx.save();
-                    this.ctx.globalAlpha = harvesterAlpha;
+                    this.ctx.globalAlpha = harvesterAlpha * this.assetFadeAlpha(asset.readyAtMs);
                     this.ctx.drawImage(drawableOf(sheet), frame * box.fw, 0, box.fw, box.fh, dx, dy, box.fw * scale, box.fh * scale);
                     this.ctx.restore();
                 }
@@ -2928,7 +3032,7 @@ export class CityLifeAmbientLayer {
                     const dx = bPt.x - box.hx * scale;
                     const dy = bPt.y - box.hy * scale;
                     this.ctx.save();
-                    this.ctx.globalAlpha = harvesterAlpha;
+                    this.ctx.globalAlpha = harvesterAlpha * this.assetFadeAlpha(asset.readyAtMs);
                     this.ctx.drawImage(drawableOf(sheet), frame * box.fw, 0, box.fw, box.fh, dx, dy, box.fw * scale, box.fh * scale);
                     this.ctx.restore();
                 }
@@ -2992,14 +3096,15 @@ export class CityLifeAmbientLayer {
             const pt = this.toContainerPt(drawLat, drawLng);
             if (pt.x < -m || pt.x > this.canvas.width + m || pt.y < -m || pt.y > this.canvas.height + m) continue;
 
+            const smoothViewAlpha = smoothstep01(actor.viewAlpha);
             // 战火破坏层（破损农车/栅栏废墟、平民尸体、牲畜尸骨、沉没渔船），随 damageBlend (0 -> 1) 渐显
-            const damageAlpha = actor.presentAtCombat ? actor.viewAlpha * actor.damageBlend : 0;
+            const damageAlpha = actor.presentAtCombat ? smoothViewAlpha * actor.damageBlend : 0;
             if (damageAlpha > 0.01) {
                 this.drawWarDamageForActor(actor, pt, facing, zoomFactor, tSec, damageAlpha);
             }
 
             // 战争透明度与换季动作透明度分开，避免换季时整组农田、资源和建筑一起消失。
-            const peaceFinalAlpha = actor.viewAlpha * actor.peaceAlpha;
+            const peaceFinalAlpha = smoothViewAlpha * actor.peaceAlpha;
             if (peaceFinalAlpha > 0.01) {
                 // 农田与草场已在角色前统一铺底；果子、木材、矿石与随机建筑仍固定在主人脚下／两侧。
                 if (!actor.isSeaFishing && !actor.isAnimal) {
@@ -3072,6 +3177,7 @@ export class CityLifeAmbientLayer {
                         ? ANIMAL_SCALE_BASE
                         : VILLAGER_SCALE_BASE;
                 const scale = baseScale * zoomFactor;
+                const huntAlpha = huntVisual ? huntVisual.alpha : 1;
                 if (huntVisual && huntVisual.stage !== 'alive') {
                     this.drawDirectionalCorpse(
                         actor.lib,
@@ -3082,7 +3188,7 @@ export class CityLifeAmbientLayer {
                         pt.x,
                         pt.y,
                         scale,
-                        peaceFinalAlpha
+                        peaceFinalAlpha * huntAlpha
                     );
                     continue;
                 }
@@ -3108,9 +3214,10 @@ export class CityLifeAmbientLayer {
                     const fh = box.fh;
                     const dx = pt.x - box.hx * scale;
                     const dy = pt.y - box.hy * scale;
+                    const spriteViewFade = Math.min(smoothViewAlpha, this.assetFadeAlpha(asset.readyAtMs));
 
                     ctx.save();
-                    ctx.globalAlpha = Math.max(0, Math.min(1, peaceFinalAlpha * actionLayer.weight));
+                    ctx.globalAlpha = Math.max(0, Math.min(1, spriteViewFade * actor.peaceAlpha * huntAlpha * actionLayer.weight));
                     ctx.drawImage(drawableOf(sheet), frame * fw, 0, fw, fh, dx, dy, fw * scale, fh * scale);
                     ctx.restore();
                 }
@@ -3120,16 +3227,22 @@ export class CityLifeAmbientLayer {
         // 3. 沿海/沿河据点专属港口码头船坞（cityLifePane）+ 据点 Flipbook 动态序列帧元素（cityFlipbookPane：铁匠炉火、围城烈焰浓烟）
         const fxScale = 0.28 * zoomFactor;
         for (const city of this.visibleCitiesCache) {
-            // 🔴 [2026-11-24 主人] 这一年还没有的据点：港口、火把、炉火、围城火都不画（生产方式 1、2 段照画）
-            if (cityLifePresenceFilter && !cityLifePresenceFilter(city.id)) continue;
+            // 🔴 [2026-11-24 主人] 这一年还没有的据点：港口、火把、炉火、围城火都不画（生产方式 1、2 段照画），切年时平滑渐显/渐隐
+            const presence = smoothstep01(this.cityPresenceAlpha.get(city.id) ?? 0);
+            if (presence <= 0.01) continue;
             const cPt = this.toContainerPt(city.lat, city.lng);
             if (cPt.x < -m || cPt.x > this.canvas.width + m || cPt.y < -m || cPt.y > this.canvas.height + m) continue;
 
             const cityInWar = this.endangeredCities.has(city.id);
-            const st = cityState.get(city.id) ?? {
+            const rawSt = cityState.get(city.id) ?? {
                 viewAlpha: 1,
                 damageBlend: cityInWar ? 0.85 : 0,
                 peaceAlpha: cityInWar ? 0.15 : 1,
+            };
+            const st = {
+                viewAlpha: rawSt.viewAlpha * presence,
+                damageBlend: rawSt.damageBlend,
+                peaceAlpha: rawSt.peaceAlpha,
             };
             if (st.viewAlpha <= 0.01) continue;
 
@@ -3229,7 +3342,9 @@ export class CityLifeAmbientLayer {
         this.lastTime = now;
         this.nowMs = now;
 
-        if (this.isHiddenNow()) {
+        if (this.isHardHiddenNow()) {
+            this.layerAlpha = 0;
+            this.applyCanvasOpacity(0);
             if (!this.clearedWhileHidden) {
                 this.plotCtx.clearRect(0, 0, this.plotCanvas.width, this.plotCanvas.height);
                 this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
@@ -3239,7 +3354,54 @@ export class CityLifeAmbientLayer {
             requestAnimationFrame(this.tick.bind(this));
             return;
         }
+
+        const shouldShow = this.shouldShowLayer();
+        if (!shouldShow) {
+            if (this.layerAlpha > 0) {
+                this.layerAlpha = Math.max(0, this.layerAlpha - dt / LAYER_FADE_SEC);
+                if (this.layerAlpha <= 0.005) {
+                    this.layerAlpha = 0;
+                    this.applyCanvasOpacity(0);
+                    this.plotCtx.clearRect(0, 0, this.plotCanvas.width, this.plotCanvas.height);
+                    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                    this.fxCtx.clearRect(0, 0, this.fxCanvas.width, this.fxCanvas.height);
+                    if (!this.layerVisible) {
+                        this.plotCanvas.style.display = 'none';
+                        this.canvas.style.display = 'none';
+                        this.fxCanvas.style.display = 'none';
+                    }
+                    this.clearedWhileHidden = true;
+                } else {
+                    try {
+                        this.draw();
+                        this.applyCanvasOpacity(smoothstep01(this.layerAlpha));
+                    } catch (e) {
+                        console.error('[CityLifeAmbientLayer] tick fade-out 出错', e);
+                    }
+                }
+            } else if (!this.clearedWhileHidden) {
+                this.applyCanvasOpacity(0);
+                this.plotCtx.clearRect(0, 0, this.plotCanvas.width, this.plotCanvas.height);
+                this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+                this.fxCtx.clearRect(0, 0, this.fxCanvas.width, this.fxCanvas.height);
+                if (!this.layerVisible) {
+                    this.plotCanvas.style.display = 'none';
+                    this.canvas.style.display = 'none';
+                    this.fxCanvas.style.display = 'none';
+                }
+                this.clearedWhileHidden = true;
+            }
+            requestAnimationFrame(this.tick.bind(this));
+            return;
+        }
+
         this.clearedWhileHidden = false;
+        if (this.plotCanvas.style.display === 'none') {
+            this.plotCanvas.style.display = 'block';
+            this.canvas.style.display = 'block';
+            this.fxCanvas.style.display = 'block';
+        }
+        this.layerAlpha = Math.min(1, this.layerAlpha + dt / LAYER_FADE_SEC);
 
         // 单帧出错不能让整条帧循环断掉（否则整局都不再显示），下一帧照常继续。
         try {
@@ -3247,6 +3409,7 @@ export class CityLifeAmbientLayer {
             this.update(dt);
             this.evictAssets();
             this.draw();
+            this.applyCanvasOpacity(smoothstep01(this.layerAlpha));
             perfDoctor.note('CityLifeAmbientLayer.tick(据点民生层)', performance.now() - t0, 'src/map/CityLifeAmbientLayer.ts:tick');
         } catch (e) {
             console.error('[CityLifeAmbientLayer] tick 出错', e);
