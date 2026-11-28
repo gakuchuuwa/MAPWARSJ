@@ -12579,7 +12579,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         },
         "/assets/HUGUANG/chuguo_fuchu.png": {
             "scale": 1.12,
-            "offsetX": 0,
+            "offsetX": 10,
             "offsetY": 27
         },
         "/assets/HUGUANG/__多余__HUGUANG_02.png": {

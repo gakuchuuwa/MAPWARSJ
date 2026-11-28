@@ -6150,43 +6150,20 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "函谷关",
-                    "lat": 34.615131,
-                    "lng": 110.915222,
+                    "name": "阏与",
+                    "lat": 36.487,
+                    "lng": 113.381,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_weinan",
-                                "name": "渭南",
-                                "lat": 34.5,
-                                "lng": 109.51
-                            },
-                            {
-                                "id": "city_tongguan",
-                                "name": "潼关",
-                                "lat": 34.54,
-                                "lng": 110.29
-                            }
-                        ]
+                        "hops": []
                     }
-                },
-                {
-                    "name": "洛阳",
-                    "lat": 34.62,
-                    "lng": 112.45
-                },
-                {
-                    "name": "朝歌",
-                    "lat": 35.6,
-                    "lng": 114.18
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_changan",
+            "chronicleFrom": "city_shangdang",
             "targetLat": 36.1,
             "targetLng": 114.39,
             "myTroops": 20000,
@@ -6292,9 +6269,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "太行东麓宜安与肥累",
             "routeVia": [
                 {
-                    "name": "井陉关",
-                    "lat": 38.02,
-                    "lng": 114,
+                    "name": "邯郸",
+                    "lat": 36.61,
+                    "lng": 114.49,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "邢台",
+                    "lat": 37.07,
+                    "lng": 114.5,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -6305,7 +6291,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_linfen",
+            "chronicleFrom": "city_anyang",
             "targetLat": 38.13,
             "targetLng": 114.59,
             "myTroops": 20000,
@@ -6430,24 +6416,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "临汾",
-                    "lat": 36.088,
-                    "lng": 111.516724,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "晋阳",
-                    "lat": 37.87,
-                    "lng": 112.55,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
                     "name": "井陉关",
                     "lat": 38.02,
                     "lng": 114,
@@ -6459,16 +6427,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_fangzi",
-                        "name": "房子",
-                        "lat": 37.65,
-                        "lng": 114.43
-                    }
-                ]
+                "hops": []
             },
-            "chronicleFrom": "city_fushi",
+            "chronicleFrom": "city_taiyuan",
             "targetLat": 36.75,
             "targetLng": 114.95,
             "myTroops": 30000,
@@ -6585,7 +6546,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "qin_wangben",
         "strategic": [
-            "易水一战大破燕代联军，蓟城陷落，燕王仓皇东逃辽东。北线大局既定，秦王转而命年轻锐将王贲率军南下，彻底解决魏国。公元前二二五年春，秦军横扫魏境诸城，将魏都大梁团团围困。魏王假紧闭城门死守，企图凭借坚城深壕拖垮秦军。"
+            "易水一战大破燕代联军，蓟城陷落，燕王仓皇东逃辽东。北线大局既定，秦王转而命年轻锐将王贲率军东进，彻底解决魏国。公元前二二五年春，秦军横扫魏境诸城，将魏都大梁团团围困。魏王假紧闭城门死守，企图凭借坚城深壕拖垮秦军。"
         ],
         "tactical": [
             "大梁城高墙厚、护城河宽阔，硬攻必然付出惨重伤亡。王贲细察地形，发现大梁地势低洼、紧邻黄河与鸿沟水系。秦军不再徒劳攀城，而是挖深渠将黄河与鸿沟之水引向城下。滔天黄水日夜漫灌城根，夯土城垣在浸泡之下正逐渐松动崩裂。"
@@ -6616,49 +6577,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "wei",
                 "after": "qin"
             },
-            "routeVia": [
-                {
-                    "name": "函谷关",
-                    "lat": 34.615131,
-                    "lng": 110.915222,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_weinan",
-                                "name": "渭南",
-                                "lat": 34.5,
-                                "lng": 109.51
-                            },
-                            {
-                                "id": "city_tongguan",
-                                "name": "潼关",
-                                "lat": 34.54,
-                                "lng": 110.29
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "洛阳",
-                    "lat": 34.62,
-                    "lng": 112.45
-                },
-                {
-                    "name": "虎牢关",
-                    "lat": 34.81,
-                    "lng": 113.17,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_changan",
+            "chronicleFrom": "city_xinzheng",
             "targetLat": 34.8,
             "targetLng": 114.31,
             "myTroops": 30000,
@@ -6708,57 +6631,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "defender",
             "targetName": "淮北重镇城父",
-            "routeVia": [
-                {
-                    "name": "武关",
-                    "lat": 33.6,
-                    "lng": 110.62,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_shangluo",
-                                "name": "商邑",
-                                "lat": 33.87,
-                                "lng": 109.94
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "宛城",
-                    "lat": 32.955682,
-                    "lng": 112.516479
-                },
-                {
-                    "name": "寝丘",
-                    "lat": 33.25,
-                    "lng": 115.05,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_chenjun",
-                                "name": "新蔡",
-                                "lat": 32.75,
-                                "lng": 114.98
-                            }
-                        ]
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_huaiyang",
-                        "name": "宛丘",
-                        "lat": 33.63,
-                        "lng": 114.7
-                    }
-                ]
+                "hops": []
             },
-            "chronicleFrom": "city_changan",
+            "chronicleFrom": "city_xinzheng",
             "targetLat": 33.88,
             "targetLng": 115.77,
             "myTroops": 20000,
@@ -6814,75 +6691,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "after": "qin"
                 }
             ],
-            "routeVia": [
-                {
-                    "name": "武关",
-                    "lat": 33.6,
-                    "lng": 110.62,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_shangluo",
-                                "name": "商邑",
-                                "lat": 33.87,
-                                "lng": 109.94
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "宛城",
-                    "lat": 32.955682,
-                    "lng": 112.516479
-                },
-                {
-                    "name": "宛丘",
-                    "lat": 33.63,
-                    "lng": 114.7,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_nanyang",
-                                "name": "宛城",
-                                "lat": 32.955682,
-                                "lng": 112.516479
-                            },
-                            {
-                                "id": "city_xuanhu",
-                                "name": "悬瓠",
-                                "lat": 33.01,
-                                "lng": 114.36
-                            },
-                            {
-                                "id": "city_yancheng2",
-                                "name": "郾城",
-                                "lat": 33.58,
-                                "lng": 114.03
-                            }
-                        ]
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_qiaojun",
-                        "name": "谯县",
-                        "lat": 33.88,
-                        "lng": 115.77
-                    },
-                    {
-                        "id": "city_mengcheng",
-                        "name": "蒙城",
-                        "lat": 33.27,
-                        "lng": 116.56
-                    }
-                ]
+                "hops": []
             },
-            "chronicleFrom": "city_changan",
+            "chronicleFrom": "city_xinzheng",
             "targetLat": 33.65,
             "targetLng": 116.97,
             "myTroops": 30000,
@@ -6978,7 +6791,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "qin_wangben",
         "strategic": [
-            "寿春城破俘获楚王，南方强楚覆灭，秦国扫平关东之势已成。唯独退守辽东的燕王喜与占据代地的赵国残部仍在北疆苟延。公元前二二二年秋，王贲统领秦军北上，直捣辽东核心襄平。秦军长驱直入，决意拔除燕王喜与代王嘉这两股残存势力。"
+            "寿春城破俘获楚王，南方强楚覆灭，秦国扫平关东之势已成。唯独退守辽东的燕王喜与占据代地的赵国残部仍在北疆苟延。公元前二二二年秋，王贲统领秦军东进，直捣辽东核心襄平。秦军长驱直入，决意拔除燕王喜与代王嘉这两股残存势力。"
         ],
         "tactical": [
             "辽东地处边陲、山川辽阔，燕王喜企图倚仗远途与秋寒负隅顽抗。王贲长途疾进、根本不给燕军依托险隘布防的机会，直扑襄平城下。燕国精锐早于易水耗尽，残军面对身经百战的秦军已难招架。襄平孤城四面合围，燕王喜退无可退。"
@@ -7115,61 +6928,54 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeVia": [
                 {
+                    "name": "朝阳",
+                    "lat": 41.57,
+                    "lng": 120.45,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "白狼山",
+                    "lat": 41.4,
+                    "lng": 119.64,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "卢龙塞",
+                    "lat": 40.42,
+                    "lng": 118.35,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
                     "name": "无终",
                     "lat": 39.95,
                     "lng": 117.4,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_anshicheng",
-                                "name": "安市城",
-                                "lat": 40.8,
-                                "lng": 122.75
-                            },
-                            {
-                                "id": "city_tuhe",
-                                "name": "徒河",
-                                "lat": 41.12,
-                                "lng": 121.14
-                            },
-                            {
-                                "id": "city_ningyuan",
-                                "name": "宁远城",
-                                "lat": 40.618,
-                                "lng": 120.72
-                            },
-                            {
-                                "id": "city_shanhaiguan",
-                                "name": "山海关",
-                                "lat": 40,
-                                "lng": 119.8
-                            },
-                            {
-                                "id": "city_feiru",
-                                "name": "肥如",
-                                "lat": 39.89,
-                                "lng": 118.89
-                            }
-                        ]
+                        "hops": []
                     }
                 },
                 {
                     "name": "清池",
                     "lat": 38.3,
-                    "lng": 116.83
+                    "lng": 116.83,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_juli",
-                        "name": "巨里",
-                        "lat": 36.73,
-                        "lng": 117.65
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_liaoyang",
             "targetLat": 36.88,
@@ -7642,7 +7448,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 37.22,
             "lng": 115.04
         },
-        "leadGeneralId": "bfe3_17",
+        "leadGeneralId": "wazhai_zhanghan",
         "strategic": [
             "定陶夜袭重创楚军，秦军主力趁胜北渡黄河，将赵军围困巨鹿。秦将王离率边军南下合围，赵国危殆，各路诸侯援军却壁上观望。公元前二〇七年冬，年轻的楚将项羽诛杀畏战上将，亲率楚军渡河救赵。项羽下令砸锅沉船、只带三日干粮，决意与秦军主力死拼到底。"
         ],
@@ -7661,7 +7467,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
-            "generalId": "bfe3_17",
+            "generalId": "wazhai_zhanghan",
             "battleId": "chron:evt_0368",
             "battleName": "巨鹿之战",
             "battleYear": -207,
@@ -7669,31 +7475,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "defender",
             "targetName": "河北巨鹿城外与漳水",
-            "routeVia": [
-                {
-                    "name": "晋阳",
-                    "lat": 37.87,
-                    "lng": 112.55,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "井陉关",
-                    "lat": 38.02,
-                    "lng": 114,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_fushi",
+            "chronicleFrom": "city_dingtao",
             "targetLat": 37.22,
             "targetLng": 115.04,
             "myTroops": 30000,
