@@ -2611,6 +2611,12 @@ export class PlayerQuestSystem {
             );
         }
         this.marchHostToFirstBattle(host, targetPos);
+        if (effectiveBattleType === 'siege' && role === 'defender' && enemyArmyId && this.quest?.firstBattle && !this.quest.firstBattle.engaged) {
+            const standbyAttacker = this.deps.legionManager.getLegionById(enemyArmyId);
+            if (standbyAttacker && !standbyAttacker.isDestroyed) {
+                this.applyFirstBattleStandbyCombatPose(host, standbyAttacker, this.quest.firstBattle);
+            }
+        }
         this.deps.feed?.pushExpedition?.({ legionName: host.name, generalId: host.generalId, cityName: fb.targetName, kind: 'depart' });
         const roleLabel = isOnTheSpot ? (role === 'defender' ? '就地迎击' : '就地出击') : '直奔';
         if (!opts?.detached) this.deps.notify(
@@ -2818,7 +2824,13 @@ export class PlayerQuestSystem {
         const isNavalStandby = fbState.battleCategory === '海战';
         if (isNavalStandby) {
             host.isOnSea = true;
-            if (enemyAlive) enemyArmy.isOnSea = true;
+            const hr = host.getRenderer();
+            if (hr) hr.isOnSea = true;
+            if (enemyAlive) {
+                enemyArmy.isOnSea = true;
+                const er = enemyArmy.getRenderer();
+                if (er) er.isOnSea = true;
+            }
         } else {
             host.isOnSea = false;
             const hr = host.getRenderer();
@@ -3177,6 +3189,9 @@ export class PlayerQuestSystem {
             delete (enemyArmy as { firstBattleTitle?: string }).firstBattleTitle;
             delete (enemyArmy as { firstBattlePairHeroId?: string }).firstBattlePairHeroId;
             enemyArmy.scriptMarchExempt = false;
+            enemyArmy.isSiegeAttacker = false;
+            enemyArmy.siegeTargetCityId = null;
+            enemyArmy.setVisualCombatPose(false);
             enemyArmy.disband();
         }
         if (q.firstBattle.targetCityId) {
@@ -3410,8 +3425,13 @@ export class PlayerQuestSystem {
             }
             if (distToTarget <= 0.22) {
                 this.onHostReachFirstBattle();
-            } else if (!host.isMarching()) {
-                this.marchHostToFirstBattle(host, targetPos);
+            } else {
+                if (!fbState.engaged) {
+                    this.applyFirstBattleStandbyCombatPose(host, enemyArmy, fbState);
+                }
+                if (!host.isMarching()) {
+                    this.marchHostToFirstBattle(host, targetPos);
+                }
             }
         } else {
             const targetCity = fbState.targetCityId ? this.deps.cityManager.getCity(fbState.targetCityId) : undefined;
@@ -4071,23 +4091,40 @@ export class PlayerQuestSystem {
         }
     }
 
-    /** 编年史攻城战／野战：军团按史载开拔，玩家沿折线追尾／迎面跟进；守城战返回 false */
+    /** 编年史战事：攻城／野战军团按史载开拔，守城战守方军团就位摆战阵，玩家沿折线追迎或赶赴战场会合 */
     private launchChronicleLegion(city: City, g: { generalId: string; generalName: string; portrait: string }): boolean {
         const fb = this.hasPendingFirstBattle(g.generalId);
-        if (!fb || (fb.battleType === 'siege' && fb.role === 'defender')) return false;
-        this.startFirstBattle(city, g, fb, null, { detached: true });
-        const q = this.quest;
-        if (!q || q.kind !== 'first_battle') return false;
-        this.awaitingPlayerLegionId = q.legionId;
+        if (!fb) return false;
         this.awaitingArriveNotified = false;
         this.awaitingBattlefieldNotified = false;
         this.chronicleHeadingBattlefield = false;
         this.chronicleFollowMode = null;
         this.chronicleFollowStopKey = null;
         this.chronicleApproachFail = null;
-        this.sendPlayerAlongChronicleRoute(fb);
-        this.deps.notify(`🐎 ${g.generalName}已率军开拔；你沿途追迎跟进，路上遇军即入伍`);
-        gameLog('expedition', `[编年史] ${g.generalName} 自【${city.name}】先行开拔【${fb.battleName}】，玩家沿史载折线追迎跟进`);
+        this.chronicleHostAim = null;
+        this.startFirstBattle(city, g, fb, null, { detached: true });
+        const q = this.quest;
+        if (!q || q.kind !== 'first_battle') return false;
+        if (!this.deps.hero.isAttached()) {
+            this.awaitingPlayerLegionId = q.legionId;
+            if (!this.isHeadingChronicleRoute(fb)) {
+                this.sendPlayerAlongChronicleRoute(fb);
+            }
+            if (!this.awaitingArriveNotified) {
+                const isSiegeDef = fb.battleType === 'siege' && fb.role === 'defender';
+                this.deps.notify(
+                    isSiegeDef
+                        ? `⚔️ ${g.generalName}已于【${q.targetCityName}】列阵御敌；你正赶往会合`
+                        : `🐎 ${g.generalName}已率军开拔；你沿途追迎跟进，路上遇军即入伍`,
+                );
+                gameLog(
+                    'expedition',
+                    isSiegeDef
+                        ? `[编年史] ${g.generalName} 守城军团已于【${q.targetCityName}】就位列阵，玩家赶往会合`
+                        : `[编年史] ${g.generalName} 自【${city.name}】先行开拔【${fb.battleName}】，玩家沿史载折线追迎跟进`,
+                );
+            }
+        }
         this.emitChange();
         return true;
     }
@@ -5115,7 +5152,7 @@ export class PlayerQuestSystem {
         const g = queued?.general ?? this.pickCityGeneralForPlayer(city.id, { requireInCity: false, preferUnvisited: true });
         this.headingTargetGeneralId = g?.generalId ?? null;
         this.rememberVisit(city, g?.generalId);
-        // 🔴 [2026-11-20 编年史] 攻城战、野战：军团开拔，玩家追上一站跟进（路上遇军即入伍）；守城战去被守之城
+        // 🔴 [2026-11-20 编年史] 攻城战、野战：军团开拔，玩家追上一站跟进（路上遇军即入伍）；守城战军团就位列阵，玩家赶赴被守之城会合
         if (isChronicleActive() && queued) {
             if (this.chronicleMeetCityId === city.id) return;
             this.chaseCityId = null;

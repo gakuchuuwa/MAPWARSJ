@@ -620,6 +620,8 @@ export class GlobalUnitRenderer {
     private navalFieldGeomCache = new Map<any, {
         center: L.Point; baseAngle: number; initialHalfSeparation: number;
     }>();
+    /** 海战战前对峙（尚未创建 BattleField）双舰组合的起步时间，供双鱼机动计算 elapsed */
+    private standbyNavalStartAt = new Map<string, { startedAtMs: number; lastSeenMs: number }>();
     /** 本帧 animate 的 dt（ms），供外推时间基 lerp；无则退回 16.7 */
     private frameDeltaMs = 1000 / 60;
     /** 外推指数逼近时间常数（ms）：约 0.13s 收到 ~90%（与原「每帧 25%@60fps」同量级，且不跟帧率绑） */
@@ -1041,6 +1043,12 @@ export class GlobalUnitRenderer {
         // [2026-08-31] 双鱼机动的战场几何每帧只算一次：改前是**每艘船**都重算一遍
         // 双方中心点（8 艘船 = 同一组平均值算 8 遍），纯浪费。
         if (this.navalFieldGeomCache.size > 0) this.navalFieldGeomCache.clear();
+        if (this.standbyNavalStartAt.size > 0) {
+            const nowMs = performance.now();
+            for (const [k, v] of this.standbyNavalStartAt) {
+                if (nowMs - v.lastSeenMs > 5000) this.standbyNavalStartAt.delete(k);
+            }
+        }
         // [2026-08-10 临时诊断] 13 编队探针自动落盘（详见 recordScene13Probe 上方说明）
         this.flushScene13Probe();
 
@@ -1561,7 +1569,7 @@ export class GlobalUnitRenderer {
             };
             return attackers.every(isFleet) && defenders.every(isFleet);
         }
-        return false;
+        return this.findStandbyNavalOpponent(unit) !== null;
     }
 
     /**
@@ -1651,6 +1659,116 @@ export class GlobalUnitRenderer {
         }
     }
 
+    /** 查找尚未创建 BattleField 的海战战前对峙敌舰 */
+    private findStandbyNavalOpponent(unit: IAnimatedUnit): IAnimatedUnit | null {
+        if (this.isBattleScene13()
+            || !unit.isAttacking
+            || unit.currentBattleType !== 'field'
+            || !unit.isOnSea
+            || !unit.id
+            || !isValidMapCoord(unit.targetPos)) {
+            return null;
+        }
+        const pos = unit.getPosition();
+        if (!isValidMapCoord(pos)) return null;
+        const myPt = this.latLngToContainerPointSubpixel(pos.lat, pos.lng);
+        const opp = this.findStrategicFieldOpponent(unit, myPt, 450);
+        if (!opp || !opp.unit.id || opp.unit.isOnSea !== true) return null;
+        return opp.unit;
+    }
+
+    /** 双鱼机动椭圆轨道、航向、尾迹与航速计算（正式海战与战前对峙海战共用） */
+    private computeNavalOrbitPose(
+        center: L.Point,
+        baseAngle: number,
+        initialHalfSeparation: number,
+        elapsed: number,
+        isAttacker: boolean,
+        slot: number,
+        enemySlot: number,
+    ): NavalFieldBattlePose {
+        const zoomScale = Math.max(0.55, Math.pow(2, Math.min(10, this.map.getZoom()) - 10));
+        const deployBlend = Math.min(1, elapsed / 1.2);
+        const targetRx = GlobalUnitRenderer.NAVAL_FIELD_ORBIT_RX_PX * zoomScale;
+        const targetRy = GlobalUnitRenderer.NAVAL_FIELD_ORBIT_RY_PX * zoomScale;
+        const baseRx = initialHalfSeparation + (targetRx - initialHalfSeparation) * deployBlend;
+        const baseRy = initialHalfSeparation + (targetRy - initialHalfSeparation) * deployBlend;
+
+        const omega = Math.PI * 2 / GlobalUnitRenderer.NAVAL_FIELD_ORBIT_PERIOD_SEC;
+        // 每场战斗一个**固定**风向：用交战轴 baseAngle 派生，同一场每帧一致、不同场各异。
+        // 不用随机数——随机数每帧都变，风向会抖。
+        const windDir = baseAngle + 2.4;
+
+        /**
+         * 某一侧、某个位次、在 tSec 时刻的屏幕位置。
+         * 全部由 tSec 闭式算出，所以尾迹只要代入过去的时刻就**天然贴合航线**
+         * （改前是拿「角度减一点」近似过去位置，公式一复杂就对不上了）。
+         */
+        const poseAt = (tSec: number, attackerSide: boolean, sideSlot: number): L.Point => {
+            const sideOffset = attackerSide ? 0 : Math.PI;
+            // ① 风：顺风快、顶风慢。两队相差 π，同一时刻必然一顺一顶 → 间距自己呼吸。
+            const windTerm = GlobalUnitRenderer.NAVAL_FIELD_WIND_SWING
+                * Math.sin(omega * tSec + sideOffset - windDir);
+            // ③ 进动：整个交战椭圆缓慢转向
+            const angle = baseAngle
+                + GlobalUnitRenderer.NAVAL_FIELD_PRECESS_RAD_S * tSec
+                + omega * tSec + sideOffset + windTerm
+                + sideSlot * GlobalUnitRenderer.NAVAL_FIELD_SLOT_PHASE_RAD;
+            // ② 距离呼吸：半周期涨缩，逼近到齐射距离再拉开
+            const breathe = 1 + GlobalUnitRenderer.NAVAL_FIELD_RANGE_SWING
+                * Math.sin(omega * tSec * 0.5 + windDir);
+            const rx = (baseRx + Math.abs(sideSlot) * 18 * zoomScale) * breathe;
+            const ry = (baseRy + Math.abs(sideSlot) * 10 * zoomScale) * breathe;
+            return L.point(center.x + Math.cos(angle) * rx, center.y + Math.sin(angle) * ry);
+        };
+
+        const point = poseAt(elapsed, isAttacker, slot);
+        const enemyPoint = poseAt(elapsed, !isAttacker, enemySlot);
+        // 航向用**数值微分**：公式再叠几层也不会像手推切线那样算错。
+        const ahead = poseAt(elapsed + 0.08, isAttacker, slot);
+        const tangentX = ahead.x - point.x;
+        const tangentY = ahead.y - point.y;
+        const tangentLen = Math.max(0.001, Math.hypot(tangentX, tangentY));
+        const ll = this.map.containerPointToLatLng(point);
+        const llAhead = this.map.containerPointToLatLng(ahead);
+        const enemyLL = this.map.containerPointToLatLng(enemyPoint);
+        // 🔴 [2026-09-01] 航向直接用屏幕切线（罗盘制：北=0 顺时针；屏幕 y 向下所以取 -tangentY）。
+        //    改前是 point→latLng→atan2(dLng,dLat)，把已经正确的屏幕角又折回经纬度，白白吃一次 Mercator 误差。
+        const headingRad = Math.atan2(tangentX, -tangentY);
+
+        const enemyX = enemyPoint.x - point.x;
+        const enemyY = enemyPoint.y - point.y;
+        const enemyLen = Math.max(0.001, Math.hypot(enemyX, enemyY));
+        const forwardDot = (tangentX * enemyX + tangentY * enemyY) / (tangentLen * enemyLen);
+
+        const trail: { x: number; y: number }[] = [];
+        for (let k = 18; k >= 1; k--) {
+            const p = poseAt(
+                Math.max(0, elapsed - k * GlobalUnitRenderer.NAVAL_FIELD_TRAIL_STEP_SEC),
+                isAttacker, slot,
+            );
+            trail.push({ x: p.x, y: p.y });
+        }
+
+        // 🔴 [2026-09-02] 轨道瞬时航速：ll → llAhead 正好相隔 0.08 单位时间（航向就是这么微分出来的），
+        //    直接量出世界坐标位移即可。改前海战 navalSpeedFactor 恒为 1，18 艘划桨船在海战里
+        //    匀速划桨，风顺风逆、呼吸涨缩全看不出来 —— 移动信息在海战里被掐掉了。
+        const speedDegPerSec = Math.hypot(
+            llAhead.lat - ll.lat,
+            llAhead.lng - ll.lng,
+        ) / 0.08;
+
+        return {
+            point,
+            latLng: { lat: ll.lat, lng: ll.lng },
+            enemyLatLng: { lat: enemyLL.lat, lng: enemyLL.lng },
+            headingRad,
+            trail,
+            broadsideReady: Math.abs(forwardDot) <= 0.55,
+            speedDegPerSec,
+        };
+    }
+
     /**
      * 仅“field 野战 + 攻守双方当前存活单位全部为海军”启用的双鱼机动。
      * 只返回渲染坐标与切线航向，不写 Army 真实坐标，不参与胜负、战损或碰撞。
@@ -1726,13 +1844,7 @@ export class GlobalUnitRenderer {
                 );
                 this.navalFieldGeomCache.set(field, { center, baseAngle, initialHalfSeparation });
             }
-            const zoomScale = Math.max(0.55, Math.pow(2, Math.min(10, this.map.getZoom()) - 10));
             const elapsed = Number.isFinite(field.elapsed) ? Math.max(0, field.elapsed) : 0;
-            const deployBlend = Math.min(1, elapsed / 1.2);
-            const targetRx = GlobalUnitRenderer.NAVAL_FIELD_ORBIT_RX_PX * zoomScale;
-            const targetRy = GlobalUnitRenderer.NAVAL_FIELD_ORBIT_RY_PX * zoomScale;
-            const baseRx = initialHalfSeparation + (targetRx - initialHalfSeparation) * deployBlend;
-            const baseRy = initialHalfSeparation + (targetRy - initialHalfSeparation) * deployBlend;
             const isAttacker = attackerIndex >= 0;
             const ownIndex = isAttacker ? attackerIndex : defenderIndex;
             const ownSide = isAttacker ? attackers : defenders;
@@ -1740,81 +1852,47 @@ export class GlobalUnitRenderer {
             const slot = ownIndex - (ownSide.length - 1) / 2;
             const enemyIndex = Math.min(ownIndex, enemySide.length - 1);
             const enemySlot = enemyIndex - (enemySide.length - 1) / 2;
-
-            const omega = Math.PI * 2 / GlobalUnitRenderer.NAVAL_FIELD_ORBIT_PERIOD_SEC;
-            // 每场战斗一个**固定**风向：用交战轴 baseAngle 派生，同一场每帧一致、不同场各异。
-            // 不用随机数——随机数每帧都变，风向会抖。
-            const windDir = baseAngle + 2.4;
-
-            /**
-             * 某一侧、某个位次、在 tSec 时刻的屏幕位置。
-             * 全部由 tSec 闭式算出，所以尾迹只要代入过去的时刻就**天然贴合航线**
-             * （改前是拿「角度减一点」近似过去位置，公式一复杂就对不上了）。
-             */
-            const poseAt = (tSec: number, attackerSide: boolean, sideSlot: number): L.Point => {
-                const sideOffset = attackerSide ? 0 : Math.PI;
-                // ① 风：顺风快、顶风慢。两队相差 π，同一时刻必然一顺一顶 → 间距自己呼吸。
-                const windTerm = GlobalUnitRenderer.NAVAL_FIELD_WIND_SWING
-                    * Math.sin(omega * tSec + sideOffset - windDir);
-                // ③ 进动：整个交战椭圆缓慢转向
-                const angle = baseAngle
-                    + GlobalUnitRenderer.NAVAL_FIELD_PRECESS_RAD_S * tSec
-                    + omega * tSec + sideOffset + windTerm
-                    + sideSlot * GlobalUnitRenderer.NAVAL_FIELD_SLOT_PHASE_RAD;
-                // ② 距离呼吸：半周期涨缩，逼近到齐射距离再拉开
-                const breathe = 1 + GlobalUnitRenderer.NAVAL_FIELD_RANGE_SWING
-                    * Math.sin(omega * tSec * 0.5 + windDir);
-                const rx = (baseRx + Math.abs(sideSlot) * 18 * zoomScale) * breathe;
-                const ry = (baseRy + Math.abs(sideSlot) * 10 * zoomScale) * breathe;
-                return L.point(center.x + Math.cos(angle) * rx, center.y + Math.sin(angle) * ry);
-            };
-
-            const point = poseAt(elapsed, isAttacker, slot);
-            const enemyPoint = poseAt(elapsed, !isAttacker, enemySlot);
-            // 航向用**数值微分**：公式再叠几层也不会像手推切线那样算错。
-            const ahead = poseAt(elapsed + 0.08, isAttacker, slot);
-            const tangentX = ahead.x - point.x;
-            const tangentY = ahead.y - point.y;
-            const tangentLen = Math.max(0.001, Math.hypot(tangentX, tangentY));
-            const ll = this.map.containerPointToLatLng(point);
-            const llAhead = this.map.containerPointToLatLng(ahead);
-            const enemyLL = this.map.containerPointToLatLng(enemyPoint);
-            // 🔴 [2026-09-01] 航向直接用屏幕切线（罗盘制：北=0 顺时针；屏幕 y 向下所以取 -tangentY）。
-            //    改前是 point→latLng→atan2(dLng,dLat)，把已经正确的屏幕角又折回经纬度，白白吃一次 Mercator 误差。
-            const headingRad = Math.atan2(tangentX, -tangentY);
-
-            const enemyX = enemyPoint.x - point.x;
-            const enemyY = enemyPoint.y - point.y;
-            const enemyLen = Math.max(0.001, Math.hypot(enemyX, enemyY));
-            const forwardDot = (tangentX * enemyX + tangentY * enemyY) / (tangentLen * enemyLen);
-
-            const trail: { x: number; y: number }[] = [];
-            for (let k = 18; k >= 1; k--) {
-                const p = poseAt(
-                    Math.max(0, elapsed - k * GlobalUnitRenderer.NAVAL_FIELD_TRAIL_STEP_SEC),
-                    isAttacker, slot,
-                );
-                trail.push({ x: p.x, y: p.y });
-            }
-
-            // 🔴 [2026-09-02] 轨道瞬时航速：ll → llAhead 正好相隔 0.08 单位时间（航向就是这么微分出来的），
-            //    直接量出世界坐标位移即可。改前海战 navalSpeedFactor 恒为 1，18 艘划桨船在海战里
-            //    匀速划桨，风顺风逆、呼吸涨缩全看不出来 —— 移动信息在海战里被掐掉了。
-            const speedDegPerSec = Math.hypot(
-                llAhead.lat - ll.lat,
-                llAhead.lng - ll.lng,
-            ) / 0.08;
-
-            return {
-                point,
-                latLng: { lat: ll.lat, lng: ll.lng },
-                enemyLatLng: { lat: enemyLL.lat, lng: enemyLL.lng },
-                headingRad,
-                trail,
-                broadsideReady: Math.abs(forwardDot) <= 0.55,
-                speedDegPerSec,
-            };
+            return this.computeNavalOrbitPose(
+                center, baseAngle, initialHalfSeparation, elapsed, isAttacker, slot, enemySlot,
+            );
         }
+
+        const opp = this.findStandbyNavalOpponent(unit);
+        if (opp && opp.id) {
+            const isAttacker = unit.id < opp.id;
+            const pairKey = isAttacker ? `standby:${unit.id}|${opp.id}` : `standby:${opp.id}|${unit.id}`;
+            const nowMs = performance.now();
+            let timer = this.standbyNavalStartAt.get(pairKey);
+            if (!timer) {
+                timer = { startedAtMs: nowMs, lastSeenMs: nowMs };
+                this.standbyNavalStartAt.set(pairKey, timer);
+            } else {
+                timer.lastSeenMs = nowMs;
+            }
+            const elapsed = Math.max(0, (nowMs - timer.startedAtMs) / 1000);
+            let geom = this.navalFieldGeomCache.get(pairKey);
+            if (!geom) {
+                const unitA = isAttacker ? unit : opp;
+                const unitB = isAttacker ? opp : unit;
+                const posA = unitA.getPosition();
+                const posB = unitB.getPosition();
+                if (!isValidMapCoord(posA) || !isValidMapCoord(posB)) return null;
+                const center = this.map.latLngToContainerPoint([
+                    (posA.lat + posB.lat) / 2,
+                    (posA.lng + posB.lng) / 2,
+                ]);
+                const ptA = this.map.latLngToContainerPoint([posA.lat, posA.lng]);
+                const ptB = this.map.latLngToContainerPoint([posB.lat, posB.lng]);
+                const initialHalfSeparation = Math.max(1, Math.hypot(ptA.x - ptB.x, ptA.y - ptB.y) / 2);
+                const baseAngle = Math.atan2(ptA.y - center.y, ptA.x - center.x);
+                geom = { center, baseAngle, initialHalfSeparation };
+                this.navalFieldGeomCache.set(pairKey, geom);
+            }
+            return this.computeNavalOrbitPose(
+                geom.center, geom.baseAngle, geom.initialHalfSeparation, elapsed, isAttacker, 0, 0,
+            );
+        }
+
         return null;
     }
 

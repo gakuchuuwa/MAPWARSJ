@@ -4,6 +4,7 @@
  * 结构：每支军团 10 艘船 = 旗舰(1) + 前排(3) + 中排(3) + 后排(3)
  * ── 2026-11-19：回写 GG「5 类违史重校补丁」（60 支必改／安置）──
  * ── 2026-11-21：21 条舰队键名对齐军团现名；古典时代法尔斯后排 BIREME→MONOREME（五十桨船）──
+ * ── 2026-11-28：古典时代法尔斯军团三排改配古典大船（前 TRIREME / 中 ANT_ELITE_GALLEY / 后 CATAPULT_SHIP）──
  */
 export interface LegionNavalFleetRoster {
     readonly flagShipKey: string;
@@ -235,7 +236,7 @@ export const LEGION_NAVAL_FLEET_ROSTERS: Readonly<Record<string, LegionNavalFlee
     "封建时代霍拉桑军团": { flagShipKey: 'GALLEY', frontShipKey: 'MONOREME', mainShipKey: 'TRANSPORT_SHIP', backShipKey: 'INCENDIARY_RAFT', navalTier: "沿岸渔猎渡河" },
     "城堡时代阿塞拜疆军团": { flagShipKey: 'WAR_GALLEY', frontShipKey: 'GALLEY', mainShipKey: 'WAR_GALLEY', backShipKey: 'TRADE_COG', navalTier: "近海与内河水师" },
     "帝国时代伊斯法罕军团": { flagShipKey: 'GALLEON', frontShipKey: 'CARAVEL', mainShipKey: 'WAR_GALLEY', backShipKey: 'CANNON_GALLEON', navalTier: "近海与内河水师" },
-    "古典时代法尔斯军团": { flagShipKey: 'HERO_ARTEMISIA', frontShipKey: 'WAR_LEMBOS', mainShipKey: 'TRIREME', backShipKey: 'MONOREME', navalTier: "远洋强权" },
+    "古典时代法尔斯军团": { flagShipKey: 'HERO_ARTEMISIA', frontShipKey: 'TRIREME', mainShipKey: 'ANT_ELITE_GALLEY', backShipKey: 'CATAPULT_SHIP', navalTier: "远洋强权" },
     "封建时代德莱木军团": { flagShipKey: 'GALLEY', frontShipKey: 'MONOREME', mainShipKey: 'TRANSPORT_SHIP', backShipKey: 'INCENDIARY_RAFT', navalTier: "沿岸渔猎渡河" },
     "城堡时代法尔斯军团": { flagShipKey: 'WAR_GALLEY', frontShipKey: 'GALLEY', mainShipKey: 'WAR_GALLEY', backShipKey: 'TRADE_COG', navalTier: "近海与内河水师" },
     "帝国时代法尔斯军团": { flagShipKey: 'GALLEON', frontShipKey: 'CARAVEL', mainShipKey: 'WAR_GALLEY', backShipKey: 'CANNON_GALLEON', navalTier: "近海与内河水师" },

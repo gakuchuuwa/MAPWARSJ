@@ -403,6 +403,9 @@ export class SpeechAnnouncer {
    * 用户偏好（云健/云希）优先；本机可靠音色优先于 name 损坏的 Online Natural。
    */
   private rankMaleVoices(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice[] {
+    if (voices === this.cachedVoices && this.cachedVoices.length > 0 && this.cachedRankedMale) {
+      return this.cachedRankedMale;
+    }
     const zhVoices = voices.filter((v) => v.lang.toLowerCase().startsWith("zh"));
     const fallbackMales = [
       "康康", "Kangkang", // 本机男声（勿当女声）
@@ -451,6 +454,9 @@ export class SpeechAnnouncer {
     for (const v of zhVoices) {
       if (!this.isKnownFemaleVoice(this.getVoiceEffectiveName(v))) push(v);
     }
+    if (voices === this.cachedVoices && this.cachedVoices.length > 0) {
+      this.cachedRankedMale = ranked;
+    }
     return ranked;
   }
 
@@ -458,6 +464,9 @@ export class SpeechAnnouncer {
    * 按优先级列出可用中文女声（供直播互动播报「晓晓」在 Edge 直连失败回落 Web Speech 时使用，绝不用云健男声）。
    */
   private rankFemaleVoices(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice[] {
+    if (voices === this.cachedVoices && this.cachedVoices.length > 0 && this.cachedRankedFemale) {
+      return this.cachedRankedFemale;
+    }
     const zhVoices = voices.filter((v) => v.lang.toLowerCase().startsWith("zh"));
     const preferredFemales = [
       "晓晓", "Xiaoxiao",
@@ -486,6 +495,9 @@ export class SpeechAnnouncer {
     for (const v of zhVoices) {
       if (this.isKnownFemaleVoice(this.getVoiceEffectiveName(v))) push(v);
     }
+    if (voices === this.cachedVoices && this.cachedVoices.length > 0) {
+      this.cachedRankedFemale = ranked;
+    }
     return ranked;
   }
 
@@ -494,21 +506,30 @@ export class SpeechAnnouncer {
    * pitchDown：仅当一名男声都没有、被迫用女声时。
    */
   private pickBestVoice(voices: SpeechSynthesisVoice[]): { voice: SpeechSynthesisVoice; pitchDown: boolean } | null {
+    if (voices === this.cachedVoices && this.cachedVoices.length > 0 && this.cachedBestVoice !== undefined) {
+      return this.cachedBestVoice;
+    }
     const ranked = this.rankMaleVoices(voices);
+    let result: { voice: SpeechSynthesisVoice; pitchDown: boolean } | null = null;
     if (ranked.length > 0) {
-      return { voice: ranked[0], pitchDown: false };
+      result = { voice: ranked[0], pitchDown: false };
+    } else {
+      const zhVoices = voices.filter((v) => v.lang.toLowerCase().startsWith("zh"));
+      const anyZh = zhVoices[0];
+      if (anyZh) {
+        console.warn(
+          `[Speech] 无可用男声，降调兜底: ${this.getVoiceEffectiveName(anyZh)}`,
+          zhVoices.map((v) => this.getVoiceEffectiveName(v)),
+        );
+        result = { voice: anyZh, pitchDown: true };
+      } else {
+        console.warn("[Speech] 系统无任何中文语音");
+      }
     }
-    const zhVoices = voices.filter((v) => v.lang.toLowerCase().startsWith("zh"));
-    const anyZh = zhVoices[0];
-    if (anyZh) {
-      console.warn(
-        `[Speech] 无可用男声，降调兜底: ${this.getVoiceEffectiveName(anyZh)}`,
-        zhVoices.map((v) => this.getVoiceEffectiveName(v)),
-      );
-      return { voice: anyZh, pitchDown: true };
+    if (voices === this.cachedVoices && this.cachedVoices.length > 0) {
+      this.cachedBestVoice = result;
     }
-    console.warn("[Speech] 系统无任何中文语音");
-    return null;
+    return result;
   }
 
   public setEnabled(on: boolean): void {
@@ -1292,17 +1313,62 @@ export class SpeechAnnouncer {
     // 🔴 [2026-10-02 主人定] 确定播报立即开启 duckSession（通知 AudioManager 避让），杜绝 Edge TTS 合成期间的重叠
     this.beginSpeechDuckSession();
 
-    // 语音列表偶发晚加载（Chrome 常见）：为空或无中文语音时延迟重试再开口
-    const attempt = (retried: boolean): void => {
+    const speechText = opts?.skipGlobalNameReplace ? text : prepareSpeechText(text);
+    const duckSafetyMs = Math.min(opts?.maxWaitMs ?? 15000, 1500 + text.length * 400);
+    let settled = false;
+    let started = false;
+    let safety = 0;
+    const fireStart = () => {
+      if (started) return;
+      started = true;
+      showBanner();          // 字幕与真正开口同刻
+      opts?.onStart?.();
+    };
+    const settle = () => {
+      if (settled) return;
+      settled = true;
+      if (this.activeSettleCallback === settle) this.activeSettleCallback = null;
+      fireStart();
+      window.clearTimeout(safety);
+      window.clearTimeout(bannerFallbackTimer);
+
+      const finish = () => {
+        if (opts?.sTier) this.sTierBusyUntilMs = 0;
+        if (opts?.banner) {
+        // 🔴 [2026-09-16 主人报障「字幕显示一下就没了」]
+        //    SubtitleBanner 是全局单例。settle 里安排完这个延迟 hide 就立刻 onDone，
+        //    调用方随即念下一段并 show 出新字幕 —— 1.2s 后这个定时器照样触发，
+        //    收掉的是**下一段**刚显示的字幕，于是每段只闪一下。
+        //    用播报序号挡掉：已被新一句取代就不许再收字幕。
+          const minLeft = opts.bannerMinMs ? opts.bannerMinMs - (Date.now() - bannerShownAt) : 0;
+          window.setTimeout(() => { if (isCurrent()) SubtitleBanner.hide(); }, Math.max(1200, minLeft));
+        }
+        if (this.currentSpeech?.seq === mySeq) this.currentSpeech = null;
+        opts?.onDone?.();
+        this.endSpeechDuckSessionIfIdle();
+        this.drainPendingSTier();
+      };
+
+      // 🔴 [2026-09-16 主人定]「主要是播报，字幕是辅助」
+      //    推进**只由语音说了算**：念完就立刻接下一段，绝不为了让字幕多停一会儿而拖住语音。
+      //    曾按字幕估算时长延后 onDone，结果语音念完还干等好几秒，段间大段静默。
+      //    字幕该停多久由它自己的 hold 管（见 showBanner），管不着语音的节奏。
+      finish();
+    };
+    this.activeSettleCallback = settle;
+    safety = window.setTimeout(settle, duckSafetyMs);
+
+    // Web Speech 兜底通道：仅在 Edge TTS 不可用或合成/播放失败时才查系统语音表并排序
+    const startWebSpeechFallback = (retried: boolean): void => {
       setTimeout(() => {
+        if (settled || !isCurrent()) return;
         const voicesNow = this.getVoices();
         const hasZhVoice = voicesNow.some((v) => v.lang.toLowerCase().startsWith("zh"));
         if ((voicesNow.length === 0 || !hasZhVoice) && !retried) {
-          attempt(true);
+          startWebSpeechFallback(true);
           return;
         }
 
-        const speechText = opts?.skipGlobalNameReplace ? text : prepareSpeechText(text);
         const wantFemale = opts?.voice === "zh-CN-XiaoxiaoNeural";
         const maleCandidates = this.rankMaleVoices(voicesNow);
         const femaleCandidates = wantFemale ? this.rankFemaleVoices(voicesNow) : [];
@@ -1319,9 +1385,6 @@ export class SpeechAnnouncer {
         if (candidates.length === 0 && fallback) candidates.push({ voice: fallback.voice, pitchDown: !wantFemale && fallback.pitchDown });
 
         // [2026-07-27] 语音清单诊断改为每会话只打一次。
-        // 原来每说一句话就遍历全部 324 个语音拼长串打印，一场战斗刷屏好几屏，
-        // 控制台里别的日志根本看不见（排查缩放卡顿时被它淹了好几轮）。
-        // 清单只在浏览器加载完语音后变一次，逐句重打没有任何信息量。
         if (!SpeechAnnouncer.voiceDiagLogged) {
           SpeechAnnouncer.voiceDiagLogged = true;
           const allZh = voicesNow.filter((v) => v.lang.toLowerCase().startsWith("zh"));
@@ -1337,53 +1400,8 @@ export class SpeechAnnouncer {
           );
         }
 
-        this.beginSpeechDuckSession();
-        const duckSafetyMs = Math.min(opts?.maxWaitMs ?? 15000, 1500 + text.length * 400);
-        let settled = false;
-        let started = false;
-        let safety = 0;
-        const fireStart = () => {
-          if (started) return;
-          started = true;
-          showBanner();          // 字幕与真正开口同刻
-          opts?.onStart?.();
-        };
-        const settle = () => {
-          if (settled) return;
-          settled = true;
-          if (this.activeSettleCallback === settle) this.activeSettleCallback = null;
-          fireStart();
-          window.clearTimeout(safety);
-          window.clearTimeout(bannerFallbackTimer);
-
-          const finish = () => {
-            if (opts?.sTier) this.sTierBusyUntilMs = 0;
-            if (opts?.banner) {
-            // 🔴 [2026-09-16 主人报障「字幕显示一下就没了」]
-            //    SubtitleBanner 是全局单例。settle 里安排完这个延迟 hide 就立刻 onDone，
-            //    调用方随即念下一段并 show 出新字幕 —— 1.2s 后这个定时器照样触发，
-            //    收掉的是**下一段**刚显示的字幕，于是每段只闪一下。
-            //    用播报序号挡掉：已被新一句取代就不许再收字幕。
-              const minLeft = opts.bannerMinMs ? opts.bannerMinMs - (Date.now() - bannerShownAt) : 0;
-              window.setTimeout(() => { if (isCurrent()) SubtitleBanner.hide(); }, Math.max(1200, minLeft));
-            }
-            if (this.currentSpeech?.seq === mySeq) this.currentSpeech = null;
-            opts?.onDone?.();
-            this.endSpeechDuckSessionIfIdle();
-            this.drainPendingSTier();
-          };
-
-          // 🔴 [2026-09-16 主人定]「主要是播报，字幕是辅助」
-          //    推进**只由语音说了算**：念完就立刻接下一段，绝不为了让字幕多停一会儿而拖住语音。
-          //    曾按字幕估算时长延后 onDone，结果语音念完还干等好几秒，段间大段静默。
-          //    字幕该停多久由它自己的 hold 管（见 showBanner），管不着语音的节奏。
-          finish();
-        };
-        this.activeSettleCallback = settle;
-        safety = window.setTimeout(settle, duckSafetyMs);
-
         const speakWithCandidate = (idx: number): void => {
-          if (settled) return;
+          if (settled || !isCurrent()) return;
           const utterance = new SpeechSynthesisUtterance(speechText);
           utterance.lang = "zh-CN";
           const rate = this.narratorRate(opts);
@@ -1434,16 +1452,17 @@ export class SpeechAnnouncer {
           }
         };
 
-        // 云健优先：直连微软取回 Neural 男声；任何失败回落到 Web Speech 候选链（女声兜底）
-        this.speakViaEdge(speechText, opts, {
-          onPlay: () => { this.beginSpeechDuckSession(); fireStart(); },
-          onEnd: settle,
-          isSettled: () => settled || !isCurrent(),
-          fallback: () => speakWithCandidate(0),
-        });
+        speakWithCandidate(0);
       }, retried ? 450 : 50);
     };
-    attempt(false);
+
+    // 云健优先：直连微软取回 Neural 男声；任何失败回落到 Web Speech 候选链（女声兜底）
+    this.speakViaEdge(speechText, opts, {
+      onPlay: () => { this.beginSpeechDuckSession(); fireStart(); },
+      onEnd: settle,
+      isSettled: () => settled || !isCurrent(),
+      fallback: () => startWebSpeechFallback(false),
+    });
   }
 }
 
