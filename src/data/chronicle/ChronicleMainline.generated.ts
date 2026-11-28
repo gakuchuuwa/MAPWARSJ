@@ -4440,6 +4440,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "中亚药杀水渡口与北岸草原",
             "routeVia": [
                 {
+                    "name": "波斯波利斯",
+                    "lat": 29.93,
+                    "lng": 52.89,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
                     "name": "哈马丹",
                     "lat": 34.8,
                     "lng": 48.51,
@@ -4462,6 +4471,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                                 "lng": 51.44
                             }
                         ]
+                    }
+                },
+                {
+                    "name": "图斯",
+                    "lat": 36.45,
+                    "lng": 59.57,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
                     }
                 },
                 {

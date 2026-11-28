@@ -773,6 +773,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
 
     maqidun: [
+        // 🔴 [2026-11-28 按史] 阿里安 II.4.2：前333 夏亚历山大过南卡帕多细亚，任命萨比克塔斯为总督；登场取前332（年粒度，避免前333 路过提亚纳时已在场挡改旗）
+        { generalId: 'kapaduoxiya_sabiktas', factionId: 'maqidun', cityId: 'city_tiyana', generalName: '萨比克塔斯', portrait: '/assets/TURKS/kapaduoxiya_sabiktas.png', eliteName: '卡帕步兵', eliteTier: 4 },
         // 🔴 [2026-11-13 编年史第二段补将] 卡迪亚人，亚历山大书记官；前322 受封卡帕多细亚总督，前319 安提柯自北来攻，于卡帕多细亚奥尔基尼亚迎战（狄奥多罗斯 XVIII.40），所募卡帕多细亚骑兵见普鲁塔克《欧迈尼斯传》4
         { generalId: 'bfe_cb_maqidun_1', factionId: 'macedon_royal', cityId: 'city_tiyana', generalName: '欧墨涅斯', portrait: '/assets/MACEDONIAN/bfe_cb_maqidun_1.png', eliteName: '卡帕多细亚骑兵', eliteTier: 3 },
         // 🔴 [2026-11-13 编年史第一段补将] 方阵营统领；前328 冬驻索格狄亚那，于加拜迎击斯皮塔米尼斯大胜（阿里安 IV.17）
@@ -5157,8 +5159,6 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     heti: [
 
-        { generalId: 'heti_alialate', factionId: 'kapaduoxiya', cityId: 'city_tiyana', generalName: '阿里阿拉特', portrait: '/assets/TURKS/heti_alialate.png', eliteName: '提亚纳长枪兵', eliteTier: 4 },
-
         { generalId: 'heti_muwatali', cityId: 'city_hatusha', generalName: '穆瓦塔利', portrait: '/assets/TURKS/heti_muwatali.png', eliteName: '赫梯战车', eliteTier: 1 },
 
     ],
@@ -6156,7 +6156,8 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
 
     dasaleiti: { generalId: 'dasaleiti_kleitos', cityId: 'city_peiliang', generalName: '克莱图斯', portrait: '/assets/THRACIAN/dasaleiti_kleitos.png', eliteName: '达萨雷特步兵', eliteTier: 4 },
 
-    kapaduoxiya: { generalId: 'kapaduoxiya_sabiktas', cityId: 'city_tiyana', generalName: '萨比克塔斯', portrait: '/assets/TURKS/kapaduoxiya_sabiktas.png', eliteName: '卡帕步兵', eliteTier: 4 },
+    // 🔴 [2026-11-28 按史] 阿里阿拉特一世治北卡帕多细亚，治所马扎卡一带（斯特拉波 XII；Iranica「Cappadocia」）；南卡帕／提亚纳前333 亚历山大路过任命萨比克塔斯，不挂本势
+    kapaduoxiya: { generalId: 'heti_alialate', cityId: 'city_mazaka', generalName: '阿里阿拉特', portrait: '/assets/TURKS/heti_alialate.png', eliteName: '马扎卡长枪兵', eliteTier: 4 },
 
     // 🔴 [2026-11-11 主人令「同族同祖就合并」GG第五轮] 原 sute 块已并入 sogdian
 
@@ -6214,6 +6215,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     ],
 
     antigonid: [
+        // 🔴 [2026-11-28 按史] 阿里安 I.29：亚历山大取凯莱奈后留安提柯为弗里吉亚总督；登场取前332（年粒度，避免前333 路过时已在场挡改旗）
         { generalId: 'bfe_antigonus', cityId: 'city_kailaina', generalName: '安提柯一世', portrait: '/assets/MACEDONIAN/bfe_antigonus.png' , eliteName: '独眼伙友骑', eliteTier: 2 },
         // 🔴 [2026-11-13 编年史第二段补将] 安提柯一世之子，随父居弗里吉亚治所凯莱奈；前312 加沙败于托勒密，前306 塞浦路斯萨拉米斯海战大胜，前305 围罗得得「攻城者」之号（狄奥多罗斯 XIX.80–84、XX.49–52、XX.81–99）；与父同部伙友骑
         { generalId: 'antigonid_demetrius', factionId: 'antigonid', cityId: 'city_kailaina', generalName: '德米特里一世', portrait: '/assets/MACEDONIAN/antigonid_demetrius.png', eliteName: '独眼伙友骑', eliteTier: 2 },

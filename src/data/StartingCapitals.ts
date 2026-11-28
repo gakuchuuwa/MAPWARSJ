@@ -761,7 +761,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'kanan': 'city_tuile',
     'feilisidin': 'city_jiasa',
     'dasaleiti': 'city_peiliang',
-    'kapaduoxiya': 'city_tiyana',
+    'kapaduoxiya': 'city_mazaka',
   'dalriada': 'city_dunadd',
   'scotland': 'city_scone',
   'chanka': 'city_andahuaylas',

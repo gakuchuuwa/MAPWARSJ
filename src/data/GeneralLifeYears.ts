@@ -1654,7 +1654,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     dasaleiti_kleitos: { birth: -365, death: -325, kaoju: '推定' },  // 克莱图斯
     hesitiya_yiasong: { birth: -400, death: -370, kaoju: '推定' },  // 伊阿宋（斐赖僭主、色萨利 tagus；前 370 遇刺，Xen. Hell. 6.4.30）
     hekaniya_artabazos: { birth: -389, death: -325, kaoju: '推定' },  // 阿尔塔巴佐斯
-    kapaduoxiya_sabiktas: { birth: -375, death: -322, kaoju: '推定' },  // 萨比克塔斯
+    kapaduoxiya_sabiktas: { birth: -375, death: -322, debut: -332, kaoju: '推定' },  // 萨比克塔斯（阿里安 II.4.2 前333 夏受任南卡帕总督；登场前332 年粒度）
     maermajika_paraetos: { birth: -370, death: -325, kaoju: '推定' },  // 帕拉伊托斯
     ameng_jisi: { birth: -380, death: -325, kaoju: '推定' },  // 阿曼阿托
     eerbulushi_beisusi: { birth: -370, death: -329, kaoju: '推定' },  // 贝苏斯
@@ -1681,7 +1681,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     guyashu_tigelate: { birth: -795, death: -727, kaoju: '推定' },  // 提格拉特（亚述城·提格拉特帕拉沙尔三世）
     xikesuosi_samutike: { birth: -685, death: -610, kaoju: '推定' },  // 萨姆提克（阿瓦里斯·萨姆提克一世）
     dibisi_tahaerka: { birth: -710, death: -664, kaoju: '推定' },  // 塔哈尔卡（瓦塞特·埃及第二十五王朝法老）
-    heti_alialate: { birth: -405, death: -322, kaoju: '异说' },  // 阿里阿拉特（哈图沙·卡帕多细亚国王阿里阿拉特一世）
+    heti_alialate: { birth: -405, death: -322, kaoju: '异说' },  // 阿里阿拉特一世（北卡帕多细亚；治马扎卡一带，非提亚纳）
     aiji_neiketaneibu: { birth: -420, death: -360, kaoju: '推定' },  // 内克塔内布（孟菲斯·埃及第三十王朝开国法老内克塔内布一世）
     shang_weiwuji: { birth: -300, death: -243, kaoju: '推定' },  // 魏无忌（安阳·战国信陵君，安阳夺晋鄙军救赵破秦）
     yamaxun_faernake: { birth: -215, death: -155, kaoju: '推定' },  // 法尔纳克（忒弥斯基拉·本都国王法尔纳克一世）
@@ -1740,7 +1740,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     bfe_kalinga_king: { birth: -560, death: -500, kaoju: '推定' },  // 婆摩
     bfe_anga_king: { birth: -580, death: -530, kaoju: '推定' },  // 达摩婆罗
     bfe_pushyamitra: { birth: -240, death: -149, kaoju: '推定' },  // 普沙密多罗
-    bfe_antigonus: { birth: -382, death: -301, kaoju: '推定' },  // 安提柯一世
+    bfe_antigonus: { birth: -382, death: -301, debut: -332, kaoju: '推定' },  // 安提柯一世（阿里安 I.29 前333 留镇凯莱奈；登场前332 年粒度）
     antigonid_demetrius: { birth: -337, death: -283, kaoju: '推定' },  // 德米特里一世（攻城者；卒于塞琉古软禁中，普鲁塔克《德米特里传》52）
     bfe_dian_chief: { birth: -330, death: -270, kaoju: '推定' },  // 苴兰
     bfe_niu_han: { birth: -5, death: 45, kaoju: '推定' },  // 牛邯

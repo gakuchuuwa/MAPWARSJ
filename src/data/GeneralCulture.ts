@@ -1403,7 +1403,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'hengshan_wuxian': 'WEI',   // 恒山公府｜武仙｜据点 真定
     'hepan_gaoxianzhi': 'CENTRAL',   // 李唐｜高仙芝｜据点 伊逻卢
     'hesitiya_yiasong': 'GREECE',   // 色萨利｜伊阿宋｜据点 佩利纳
-    'heti_alialate': 'TURKS',   // 卡帕多细亚｜阿里阿拉特｜据点 提亚纳
+    'heti_alialate': 'TURKS',   // 卡帕多细亚｜阿里阿拉特｜据点 凯撒利亚马扎卡
     'heti_muwatali': 'TURKS',   // 赫梯｜穆瓦塔利｜据点 哈图沙
     'heyuan_d_heichichangzhi': 'CENTRAL',   // 李唐｜黑齿常之｜据点 乐都
     'hezhe_shaerhuda': 'NORTHEAST',   // 后金｜沙尔虎达｜据点 乌云
@@ -1554,7 +1554,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'kangba_suonuomugunbu': 'TIBET',   // 甘丹颇章｜索诺木衮布｜据点 理塘宗
     'kangju_chebishi': 'CENTRAL_ASIA',   // 昭武｜车鼻施｜据点 康卡
     'kangju_shouling': 'CENTRAL_ASIA',   // 康居国｜康居副王｜据点 柘折城
-    'kapaduoxiya_sabiktas': 'TURKS',   // 卡帕多细亚｜萨比克塔斯｜据点 提亚纳
+    'kapaduoxiya_sabiktas': 'MACEDONIAN',   // 马其顿｜萨比克塔斯（亚历山大任命南卡帕总督）｜据点 提亚纳
     'karmapa_queyingduoji': 'TIBET',   // 噶玛｜却英多吉｜据点 楚布寺
     'kasidiliya_afangsuoba': 'SPANISH',   // 卡斯蒂利亚｜阿方索八世｜据点 马德里
     'kasidiliya_afangsuoshiyi': 'SPANISH',   // 卡斯蒂利亚｜阿方索十一｜据点 马德里

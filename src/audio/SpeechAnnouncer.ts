@@ -155,11 +155,11 @@ export type CaptureJu = "advantage" | "balance" | "disadvantage";
 const CAPTURE_WIN: Record<CaptureJu, string> = {          // 攻方胜法
   advantage: "势如破竹", balance: "顺势而为", disadvantage: "力挽狂澜",
 };
-const CAPTURE_DEFEAT_SIGN: Record<CaptureJu, string> = {  // 守方败象
-  advantage: "独木难支", balance: "计穷力竭", disadvantage: "大势已去",
-};
-const CAPTURE_DEFEAT_YIELD: Record<CaptureJu, string> = { // 守方降服
-  advantage: "甘拜下风", balance: "卸甲归降", disadvantage: "俯首称臣",
+/** 守方八字（两组四字；勿写归降／称臣／败走：降与走史实不一） */
+const CAPTURE_DEFEAT: Record<CaptureJu, string> = {
+  advantage: "独木难支，甘拜下风",
+  balance: "计穷力竭，难以再战",
+  disadvantage: "大势已去，全军溃败",
 };
 
 /** 攻城播报·三势词（主人 2026-07 定稿，原文照录；城池 city / 关隘 pass 各一套） */
@@ -714,9 +714,8 @@ export class SpeechAnnouncer {
   /**
    * 攻占城池（仅跟随军团）。攻方只报势力军（武将+精锐刚放过技，不重复），势=跟随军团这一仗的势：
    *   无将 → 「秦国军，攻占邯郸」（守方无武将，不续守方句）
-   *   有将 → 「秦国军，{胜法}，攻占邯郸。{守方势力}{守将}，{败象}，{降服}」（优/均/劣三套词）
-   * 🔴 [2026-10-20 主人令「战败方不报势力……应该是XX势力将军卸甲归降」] 守方句必须冠守方势力名，
-   *    不得只说「将军卸甲归降」；守将在世念真名，不在世将名本身即「将军」→「XX势力将军卸甲归降」。
+   *   有将 → 「秦国军，{胜法}，攻占邯郸。{守方势力}{守将}，{八字}」（优/均/劣三套；八字＝两组四字）
+   * 🔴 [2026-10-20 主人令] 守方句必须冠守方势力名；守将在世念真名，不在世将名本身即「将军」。
    * 文化中心（regionLabel 有值）额外走 S 级：慢语速（🔴 2026-09-11 主人定：不加「XX中心」前缀，没有什么文化中心）。
    */
   public announceCityCapture(opts: {
@@ -746,7 +745,7 @@ export class SpeechAnnouncer {
       const defFaction = opts.defenderFactionId ? getFactionNameForSpeech(opts.defenderFactionId) : "";
       const defGenSpeech = getGeneralNameForSpeech(defGeneral.generalId, defGeneral.generalName);
       const defPrefix = defFaction && !defGenSpeech.startsWith(defFaction) ? defFaction : "";
-      text = `${att}军，${CAPTURE_WIN[ju]}，攻占${cityPhrase}。${defPrefix}${defGenSpeech}，${CAPTURE_DEFEAT_SIGN[ju]}，${CAPTURE_DEFEAT_YIELD[ju]}`;
+      text = `${att}军，${CAPTURE_WIN[ju]}，攻占${cityPhrase}。${defPrefix}${defGenSpeech}，${CAPTURE_DEFEAT[ju]}`;
     }
     console.log("[Speech] 攻占:", text);
     if (isCenter) {
