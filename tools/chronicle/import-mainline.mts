@@ -23,6 +23,9 @@ import { CITY_FOUNDED_YEAR } from '../../src/data/cityFoundedYears';
 import { CITY_DISPLAY_NAMES } from '../../src/data/cityDisplayNames';
 import { CITY_NAME_BY_ERA, cityNameInYear } from '../../src/data/cityNameByEra';
 import { NAVAL_BATTLE_PARAMS } from '../../src/data/NavalBattleParams.generated';
+import { roadRegistry } from '../../src/roads/RoadRegistry';
+import { LandSeaSystem } from '../../src/world/land-sea';
+import { buildChronicleLeg, findPathFromPoint, type ChronicleLeg } from '../../src/events/scriptMarchPath';
 import { SeaApproachBuilder } from './sea-approach.mts';
 import {
     checkDefendRemoteFromGate,
@@ -33,6 +36,10 @@ import {
     partitionHits,
     type GateHit,
 } from './hardGates.mts';
+
+// Node 无海陆掩膜图：关闭掩膜闸，仅影响入路 straightCrossesSea（与 measure-march 同口径）
+LandSeaSystem.isSeaAt = () => false;
+roadRegistry.initialize(CITIES_V2 as never);
 
 const SRC = '剧本模式/01_事件与故事/战争事件编年史_全二十四卷_前550至1870年_2526场纯史实引擎全库.json';
 const OUT = 'src/data/chronicle/ChronicleMainline.generated.ts';
@@ -1316,12 +1323,80 @@ for (const [cid, segs] of Object.entries(CITY_NAME_BY_ERA)) {
         if (nm && !cityByName.has(nm)) cityByName.set(nm, c);
     }
 }
-/** Haversine km（第27轮门禁：挂点间距／攻守城距战场／建城年辅助） */
+/** Haversine km（攻守城距战场等几何闸；挂屏间距门禁用路网实测，见 roadPathKm） */
 const havKm = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) => {
     const to = (d: number) => (d * Math.PI) / 180;
     const dLat = to(b.lat - a.lat), dLng = to(b.lng - a.lng);
     const s = Math.sin(dLat / 2) ** 2 + Math.cos(to(a.lat)) * Math.cos(to(b.lat)) * Math.sin(dLng / 2) ** 2;
     return 2 * 6371 * Math.asin(Math.sqrt(s));
+};
+/** 与 scriptMarchPath.lenDeg 同口径（度）→ ×111 = km；挂屏单一口径 §二「路网实测」 */
+const pathLenKm = (path: readonly { lat: number; lng: number }[]): number => {
+    let s = 0;
+    for (let i = 1; i < path.length; i++) {
+        const cos = Math.cos((path[i]!.lat * Math.PI) / 180);
+        s += Math.hypot(path[i]!.lat - path[i - 1]!.lat, (path[i]!.lng - path[i - 1]!.lng) * cos);
+    }
+    return s * 111;
+};
+const appendLegPath = (
+    out: Array<{ lat: number; lng: number }>,
+    from: { lat: number; lng: number },
+    to: { lat: number; lng: number },
+    leg?: ChronicleLeg,
+): boolean => {
+    let path: Array<{ lat: number; lng: number }> | null = null;
+    try {
+        if (leg) path = buildChronicleLeg(from, to, leg);
+        if (!path || path.length < 2) path = findPathFromPoint(from, to);
+    } catch {
+        path = null;
+    }
+    if (!path || path.length < 2) return false;
+    if (out.length === 0) out.push(path[0]!);
+    for (let i = 1; i < path.length; i++) out.push(path[i]!);
+    return true;
+};
+/**
+ * 🔴 [2026-11-28] 挂屏间距按行军折线路网实测（战略播报据点挂屏-单一口径 §一.5／§二）
+ * 返回各挂点首次经过的累计 km；末项再追加战场累计。寻路失败返回 null（调用方回退 havKm 并注明）。
+ */
+const marchCumKmAtAnchors = (
+    anchors: readonly ChronicleStrategicAnchor[],
+    battle: NonNullable<ChronicleMainlineEvent['battle']>,
+    field: { lat: number; lng: number },
+): number[] | null => {
+    const path: Array<{ lat: number; lng: number }> = [];
+    let cur = { lat: anchors[0]!.lat, lng: anchors[0]!.lng };
+    path.push(cur);
+    for (const v of battle.routeVia ?? []) {
+        const to = { lat: v.lat, lng: v.lng };
+        if (!appendLegPath(path, cur, to, v.leg as ChronicleLeg | undefined)) return null;
+        cur = to;
+    }
+    if (!appendLegPath(path, cur, field, battle.routeFinalLeg as ChronicleLeg | undefined)) return null;
+    const cum: number[] = [0];
+    for (let i = 1; i < path.length; i++) {
+        const cos = Math.cos((path[i]!.lat * Math.PI) / 180);
+        const seg = Math.hypot(path[i]!.lat - path[i - 1]!.lat, (path[i]!.lng - path[i - 1]!.lng) * cos) * 111;
+        cum.push(cum[i - 1]! + seg);
+    }
+    // 过点才播约 16 km；首次进入该半径即记累计里程
+    const REACH_DEG = 16 / 111;
+    const firstReachKm = (lat: number, lng: number): number | null => {
+        for (let i = 0; i < path.length; i++) {
+            if (Math.hypot(path[i]!.lat - lat, path[i]!.lng - lng) <= REACH_DEG) return cum[i]!;
+        }
+        return null;
+    };
+    const out: number[] = [];
+    for (const a of anchors) {
+        const k = firstReachKm(a.lat, a.lng);
+        if (k == null) return null;
+        out.push(k);
+    }
+    out.push(cum[cum.length - 1]!); // 战场终点
+    return out;
 };
 const resolveScriptLeg = (
     eid: string,
@@ -1695,22 +1770,42 @@ for (const s of orderedScript) {
         } else if (resolved[0].kind !== 'depart') {
             errors.push(`${s.eventId} 战略锚点首项必须是「开拔」`);
         } else {
-            // 🔴 [2026-11-27 UU27] 门禁①：多屏挂点相邻 ≥700 km、末挂点距战场 ≥500 km
-            //    存量未清完：默认 warn；仅 --gate-all 硬报错（BROADCAST_GATE 只管字数，不绑间距）
-            if (resolved.length >= 2) {
-                for (let i = 1; i < resolved.length; i++) {
-                    const a = resolved[i - 1], b = resolved[i];
-                    const km = havKm(a, b);
-                    if (km < 700) {
-                        const msg = `${s.eventId} 挂点「${a.name}→${b.name}」间距 ${km.toFixed(0)} km < 700`;
+            // 🔴 [2026-11-27 UU27／2026-11-28] 门禁①：多屏挂点相邻 >700 km、末挂点距战场 >500 km
+            //    按挂屏单一口径 §一.5／§二：**路网行军折线**实测（禁 havKm 直线）；存量未清完默认 warn，--gate-all 硬报错
+            if (resolved.length >= 2 && ev.battle && Number.isFinite(lat) && Number.isFinite(lng)) {
+                const field = { lat, lng };
+                const cum = marchCumKmAtAnchors(resolved, ev.battle, field);
+                if (!cum || cum.length !== resolved.length + 1) {
+                    // 寻路失败才回退直线，并标明口径，避免再把弧线行军误报成不过线
+                    for (let i = 1; i < resolved.length; i++) {
+                        const a = resolved[i - 1]!, b = resolved[i]!;
+                        const km = havKm(a, b);
+                        if (km < 700) {
+                            const msg = `${s.eventId} 挂点「${a.name}→${b.name}」路网寻路失败，直线 ${km.toFixed(0)} km < 700`;
+                            if (gateAll) errors.push(msg); else console.warn(`⚠ ${msg}`);
+                        }
+                    }
+                    const last = resolved[resolved.length - 1]!;
+                    const fieldKm = havKm(last, field);
+                    if (fieldKm < 500) {
+                        const msg = `${s.eventId} 末挂点「${last.name}」路网寻路失败，直线距战场 ${fieldKm.toFixed(0)} km < 500`;
                         if (gateAll) errors.push(msg); else console.warn(`⚠ ${msg}`);
                     }
-                }
-                const last = resolved[resolved.length - 1];
-                const fieldKm = havKm(last, { lat, lng });
-                if (fieldKm < 500) {
-                    const msg = `${s.eventId} 末挂点「${last.name}」距战场 ${fieldKm.toFixed(0)} km < 500`;
-                    if (gateAll) errors.push(msg); else console.warn(`⚠ ${msg}`);
+                } else {
+                    for (let i = 1; i < resolved.length; i++) {
+                        const a = resolved[i - 1]!, b = resolved[i]!;
+                        const km = cum[i]! - cum[i - 1]!;
+                        if (km < 700) {
+                            const msg = `${s.eventId} 挂点「${a.name}→${b.name}」路网间距 ${km.toFixed(0)} km < 700`;
+                            if (gateAll) errors.push(msg); else console.warn(`⚠ ${msg}`);
+                        }
+                    }
+                    const last = resolved[resolved.length - 1]!;
+                    const fieldKm = cum[cum.length - 1]! - cum[resolved.length - 1]!;
+                    if (fieldKm < 500) {
+                        const msg = `${s.eventId} 末挂点「${last.name}」路网距战场 ${fieldKm.toFixed(0)} km < 500`;
+                        if (gateAll) errors.push(msg); else console.warn(`⚠ ${msg}`);
+                    }
                 }
             }
             ev.strategicAnchors = resolved;
