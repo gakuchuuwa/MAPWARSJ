@@ -183,6 +183,11 @@ export function render(this: Scene13WarLayer): void {
     syncScene13SkillCastMeta(this.skillVfx, nowSecForUnits);
     let dizhanActiveCount = 0;
     let unitsCulled = 0;
+    const manFade = (m: { fadeT: number; fadeMax: number }): number => {
+        if (m.fadeT <= 0) return 1;
+        const t = Math.max(0, Math.min(1, 1 - m.fadeT / (m.fadeMax || FADE_IN)));
+        return t * t * (3 - 2 * t);
+    };
     for (const m of this.men) {
         // 有冲锋组的兵种（象兵/弓骑）两处用冲锋帧（主人 2026-08-12 拍板「两者都要」）：
         //   ① 移动时**逐轮交替**：一轮移动、一轮冲锋（见 CHARGE_CYCLE）；
@@ -238,7 +243,7 @@ export function render(this: Scene13WarLayer): void {
                 ? 'move'
                 : (this.bank[m.key]?.sets.idle?.[m.f]?.length ? 'idle' : 'move');
         }
-        const fade = m.fadeT > 0 ? 1 - m.fadeT / (m.fadeMax || FADE_IN) : 1;
+        const fade = manFade(m);
         const it = take();
         it.kind = 'unit';
         const drawY = m.y - this.elevationLiftAt(m.x, m.y);
@@ -317,22 +322,30 @@ export function render(this: Scene13WarLayer): void {
         ctx.strokeStyle = this.playerCmd === 'hold' ? 'rgba(120,180,255,0.75)' : 'rgba(120,235,140,0.7)';
         for (const m of this.men) {
             if (m.hp <= 0 || m.hero || !this.playerCtlLanes.has(m.lane)) continue;
+            const fa = manFade(m);
+            if (fa <= 0.005) continue;
             const r = this.radiusOf(m.key) * 0.9;
+            if (fa < 1) ctx.globalAlpha = fa;
             ctx.beginPath();
             ctx.ellipse(m.x, m.y - this.elevationLiftAt(m.x, m.y) + 1, r, r * 0.5, 0, 0, Math.PI * 2);
             ctx.stroke();
+            if (fa < 1) ctx.globalAlpha = 1;
         }
         ctx.restore();
     }
     if (this.heroMan && this.heroMan.hp > 0) {
         const h = this.heroMan;
-        ctx.save();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = 'rgba(255,210,122,0.95)';
-        ctx.beginPath();
-        ctx.ellipse(h.x, h.y - this.elevationLiftAt(h.x, h.y) + 1, 22, 11, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
+        const fa = manFade(h);
+        if (fa > 0.005) {
+            ctx.save();
+            if (fa < 1) ctx.globalAlpha = fa;
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = 'rgba(255,210,122,0.95)';
+            ctx.beginPath();
+            ctx.ellipse(h.x, h.y - this.elevationLiftAt(h.x, h.y) + 1, 22, 11, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+        }
     }
 
     // ── 旗杆：画在士兵层**之下**（主人 2026-08-12「只改旗杆，放到士兵层下面」）──
@@ -341,8 +354,12 @@ export function render(this: Scene13WarLayer): void {
     const flagTick = performance.now();
     for (const m of this.men) {
         if (!m.flag) continue;
+        const fa = manFade(m);
+        if (fa <= 0.005) continue;
+        if (fa < 1) ctx.globalAlpha = fa;
         // 🔴 [2026-10-26] 旗杆也用**显示势力**：panshu 占位侧（史实内战经典战）要举主将自己的旗，不再是叛军无字旗。
         LegionFlagDrawer.drawPole(ctx, { x: m.x, y: m.y - this.elevationLiftAt(m.x, m.y) }, FLAG_SCALE, this.sideDisplayFactionId(m.f), FLAG_POLE_RATIO, FLAG_POLE_LIFT);
+        if (fa < 1) ctx.globalAlpha = 1;
     }
 
     // 敌战计向后排开的纵深队列残影（由远及近 8 阶，正后列与半步交错列层层向后铺开 168px，把一排兵衬托出后面跟着整片大军压上的纵深感）
@@ -453,22 +470,24 @@ export function render(this: Scene13WarLayer): void {
             }
         }
 
-        if (v.a < 1) ctx.globalAlpha = v.a;
-        if (dm) {
-            // 🔴 AoE2 DE 动态帧框（hotspot 对齐，2026-08-15 定稿）：
-            //   游戏里 hotspot = canvas 中心，渲染时 hotspot 对齐单位位置，脚底随动作浮动（倒地时大幅下移）。
-            //   这里把 box 里的 hotspot(dm.hx/dm.hy) 对齐 v.x/v.y，统一缩放 s —— 站立帧/横躺帧都完整，无裁切。
-            // 🔴 [2026-10-11 检查回滚] 上一版把这里改成 `s = 1.0`（顺手删掉 size 乘数 sz），已恢复：
-            //   UNIT_PX = 64 ⇒ 基准缩放本来就是 1.0（DE 原生），`sz` 是**兵种之间的相对尺子**
-            //   （骑兵 1.15~1.2、战象 0.7~0.8、法师 0.55，共 25 支），删掉它等于把战象凭空放大 25~43%。
-            const s = UNIT_PX * (wt?.sz ?? 1) / 64;   // 统一缩放（站立高度 64 参考）
-            ctx.drawImage(img, fr * dm.fw, 0, dm.fw, dm.fh, v.x - dm.hx * s, v.y - dm.hy * s, dm.fw * s, dm.fh * s);
-        } else {
-            // S10DB 正方形帧（原逻辑不变）
-            const px = UNIT_PX * (wt?.sz ?? 1) * (b.fh / 64);
-            ctx.drawImage(img, fr * b.fh, 0, b.fh, b.fh, v.x - px / 2, v.y - px * 0.9, px, px);
+        if (v.a > 0.004) {
+            if (v.a < 1) ctx.globalAlpha = v.a;
+            if (dm) {
+                // 🔴 AoE2 DE 动态帧框（hotspot 对齐，2026-08-15 定稿）：
+                //   游戏里 hotspot = canvas 中心，渲染时 hotspot 对齐单位位置，脚底随动作浮动（倒地时大幅下移）。
+                //   这里把 box 里的 hotspot(dm.hx/dm.hy) 对齐 v.x/v.y，统一缩放 s —— 站立帧/横躺帧都完整，无裁切。
+                // 🔴 [2026-10-11 检查回滚] 上一版把这里改成 `s = 1.0`（顺手删掉 size 乘数 sz），已恢复：
+                //   UNIT_PX = 64 ⇒ 基准缩放本来就是 1.0（DE 原生），`sz` 是**兵种之间的相对尺子**
+                //   （骑兵 1.15~1.2、战象 0.7~0.8、法师 0.55，共 25 支），删掉它等于把战象凭空放大 25~43%。
+                const s = UNIT_PX * (wt?.sz ?? 1) / 64;   // 统一缩放（站立高度 64 参考）
+                ctx.drawImage(img, fr * dm.fw, 0, dm.fw, dm.fh, v.x - dm.hx * s, v.y - dm.hy * s, dm.fw * s, dm.fh * s);
+            } else {
+                // S10DB 正方形帧（原逻辑不变）
+                const px = UNIT_PX * (wt?.sz ?? 1) * (b.fh / 64);
+                ctx.drawImage(img, fr * b.fh, 0, b.fh, b.fh, v.x - px / 2, v.y - px * 0.9, px, px);
+            }
+            if (v.a < 1) ctx.globalAlpha = 1;
         }
-        if (v.a < 1) ctx.globalAlpha = 1;
 
         if (dizhanRatio > 0.01) {
             // 当后方在屏幕下方（向上冲锋 dizhanFwdY < 0）时，后排 y 更大，在本体之后由近及远绘制以保持正确遮挡
@@ -492,7 +511,11 @@ export function render(this: Scene13WarLayer): void {
     //    绝不在 13 里 await 旗帜加载 —— 启动慢那次（89s→11s）就是全屏 24 面旗 await 阻塞。
     for (const m of this.men) {
         if (!m.flag) continue;
+        const fa = manFade(m);
+        if (fa <= 0.005) continue;
+        if (fa < 1) ctx.globalAlpha = fa;
         this.drawOneFlag(ctx, m.x, m.y - this.elevationLiftAt(m.x, m.y), m.f, flagTick + m.fo);
+        if (fa < 1) ctx.globalAlpha = 1;
     }
     // 倒下的军旗：前半程转倒 90°，全程淡出。
     // 这里**杆和旗面一起**画在旋转变换里 —— 倒下的是整面旗，杆不能留在原地竖着。
@@ -512,9 +535,12 @@ export function render(this: Scene13WarLayer): void {
     //    每个名牌画的时候画布状态与原来逐项相同，画面逐像素一致
     const drawRepTag = (rep: typeof this.heroMan, label: string, textColor: string, barColor: string) => {
         if (!rep || rep.hp <= 0) return;
+        const fa = manFade(rep);
+        if (fa <= 0.005) return;
         const maxHp = this.statsFor(rep.key, rep.f).hp || 1;
         const sx = rep.x;
         const sy = rep.y - this.elevationLiftAt(rep.x, rep.y) - UNIT_PX * 1.25;
+        if (fa < 1) ctx.globalAlpha = fa;
         ctx.lineWidth = 3;
         ctx.strokeStyle = 'rgba(0,0,0,0.8)';
         ctx.strokeText(label, sx, sy);
@@ -525,6 +551,7 @@ export function render(this: Scene13WarLayer): void {
         ctx.fillRect(sx - bw / 2, sy + 2, bw, bh);
         ctx.fillStyle = barColor;
         ctx.fillRect(sx - bw / 2, sy + 2, bw * Math.max(0, Math.min(1, rep.hp / maxHp)), bh);
+        if (fa < 1) ctx.globalAlpha = 1;
     };
     const heroTag = !!this.playerSetup && !!this.heroMan && this.heroMan.hp > 0;
     const keeperTag = !!this.keeperMan && this.keeperMan.hp > 0;

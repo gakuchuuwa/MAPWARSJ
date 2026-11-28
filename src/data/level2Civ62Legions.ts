@@ -4631,7 +4631,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'DROMON',
         commanderUnit: 'hero_basileus',
         slots: [
-            { type: 'heavy_pikeman', count: 4 },
+            { type: 'ekdromos', count: 4 },
             { type: 'greek_noble_cavalry', count: 2 },
             { type: 'recurve_bowman', count: 3 },
         ],
@@ -4645,13 +4645,13 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '古典时代赫拉斯军团', civ: '希腊', age: 'antiquity', deStyle: 'GREEK', region: 'GREECE' as RegionType,
         buildingStyle: 'GREECE',
         castleId: 'GREEK_CASTLE_AGE3', castleName: '爱奥尼亚 希腊古典通用要塞',
-        formationMode: 'crane_wing',
+        formationMode: 'fish_scale',
         shipId: 'LEMBOS',
         commanderUnit: 'hero_leonidas',
         slots: [
-            { type: 'ekdromos', count: 2 },
+            { type: 'sacred_band', count: 3 },
             { type: 'elite_hoplite', count: 4 },
-            { type: 'cretan_archer', count: 3 },
+            { type: 'cretan_archer', count: 2 },
         ],
     },
     // ── 爱奥尼亚 · 帝国时代 · 帝国时代爱琴要塞军团　（本次新建）────────────────

@@ -5562,8 +5562,8 @@ export class Scene13WarLayer {
         //   成批补（不是死一个补一个），一方打掉一半才补一波，靠成批的兵反推战线。
         this.batchCd -= dt;
         if (this.batchCd > 0) return;
-        // 渐显时长：开场列阵待命阶段的兵拉长淡入（整军缓缓显现），中途补兵保持短淡入
-        const fadeDur = this.deployT > 0 ? DEPLOY_FADE : FADE_IN;
+        // 渐显时长：首波与第二批及后续补兵统一采用 DEPLOY_FADE（2.0s 平滑渐显，避免补兵突兀闪现）
+        const fadeDur = DEPLOY_FADE;
 
         // 每一方独立判断：场上 < 250 才补 500（开局双方 0 → 各补 500，一帧同时出）
         for (let f = 0; f < 2; f++) {
@@ -9847,6 +9847,7 @@ export class Scene13WarLayer {
                     //    停住这件事由渲染层的 clamp 负责，这里照常推进 ph（见上「职责划分」），
                     //    ph 继续涨，装填完那一刻若还没敌人就正好接上待命帧循环。
                     m.ph += m.ph >= 8 ? dt * (8 / LOOP_WINDOW_IDLE_SEC) : dt * 8 / 1.5;
+                    if (m.fadeT > 0) m.fadeT -= dt;
                     continue;
                 }
                 // 没敌人在打 → 朝目标（最近的敌兵/敌军重心/原位警戒位）走。
