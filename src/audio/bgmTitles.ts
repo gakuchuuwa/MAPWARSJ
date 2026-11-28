@@ -84,6 +84,10 @@ export const BGM_TITLES: Record<string, string> = {
     helmet_to_helmet: 'Helmet To Helmet(暂停)',
     hes_a_pirate: 'He\'s a Pirate(暂停)',
     holy_land_battle: '中东 Holy Land',
+    // ── 2026-11-28 新增：华夏自制三曲 ──
+    huaxia_battle: '华夏 战斗',
+    huaxia_charge: '华夏 冲锋',
+    huaxia_theme: '华夏 主旋律',
     huns_a: '上帝之鞭 匈奴战乐',
     huns_b: '马背帝国 匈奴战乐',
     khitan_a: 'Cinematic Mongol War Battle',

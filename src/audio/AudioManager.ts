@@ -3334,6 +3334,11 @@ const BGM_REGION_GAIN: Record<string, number> = {
 
     holy_land_battle: 0.603,  // -16.6 LUFS · Epic Middle-Eastern Battle Music - Holy Land
 
+    // ── 2026-11-28 新增：华夏自制三曲（china/）──
+    huaxia_theme: 0.394,   // -12.9 LUFS · 华夏主旋律
+    huaxia_charge: 0.525,  // -15.4 LUFS · 华夏冲锋
+    huaxia_battle: 0.457,  // -14.2 LUFS · 华夏战斗
+
 
 
 
