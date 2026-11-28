@@ -57,7 +57,7 @@ import {
     getClassicBattleById,
     type GeneralFirstBattle,
 } from '../data/GeneralFirstBattles';
-import { advanceChronicle, chronicleBattleFor, currentChronicleEvent, getChronicleEventByBattleId, isChronicleActive, isChronicleBattleId, resolveChronicleLeadFactionId, seekChronicleToYear, setChronicleCityOwner, startChronicle, stopChronicle } from '../data/chronicle/ChronicleDirector';
+import { advanceChronicle, chronicleBattleFor, consumeChronicleBridge, currentChronicleEvent, getChronicleEventByBattleId, isChronicleActive, isChronicleBattleId, resolveChronicleLeadFactionId, seekChronicleToYear, setChronicleCityOwner, startChronicle, stopChronicle } from '../data/chronicle/ChronicleDirector';
 import { cancelChronicleOpening, consumeChronicleOpeningPrologue, isChronicleOpeningBlocking } from '../data/chronicle/ChronicleOpening';
 import { toChineseNumeral, type ChronicleMainlineEvent } from '../data/chronicle/ChronicleTypes';
 import { getFirstBattleStrategicParagraphs } from '../data/GeneralFirstBattleStrategicBackgrounds';
@@ -5405,7 +5405,7 @@ export class PlayerQuestSystem {
         const baseParagraphs = getFirstBattleStrategicParagraphs(fb, { myFactionName, generalName, enemyFactionName });
         const openingLine = isChronicleBattleId(key) ? consumeChronicleOpeningPrologue(key) : null;
         const chronEv = isChronicleBattleId(key) ? getChronicleEventByBattleId(key) : null;
-        const bridgeLine = chronEv?.bridge?.map((s) => s.trim()).filter(Boolean).join('') ?? '';
+        const bridgeLine = isChronicleBattleId(key) ? consumeChronicleBridge(key).join('') : '';
         const anchors = chronEv?.strategicAnchors;
         if (anchors && anchors.length === baseParagraphs.length && baseParagraphs.length >= 2) {
             const items = [

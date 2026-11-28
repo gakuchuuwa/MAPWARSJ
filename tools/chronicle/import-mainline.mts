@@ -1885,7 +1885,13 @@ if (prologue) {
         /(export const CHRONICLE_OPENING_PROLOGUE =\s*)'[^']*';/,
         `$1${JSON.stringify(prologue).replace(/^"|"$/g, "'")};`,
     );
-    if (nextOpening !== openingSrc) writeFileSync(OPENING_OUT, nextOpening, 'utf-8');
+    if (nextOpening !== openingSrc) {
+        try {
+            writeFileSync(OPENING_OUT, nextOpening, 'utf-8');
+        } catch (error) {
+            throw new Error(`无法写入 ${OPENING_OUT}（可能被编辑器占用）。请关闭占用该文件的程序后重试：${String(error)}`);
+        }
+    }
 }
 const header = `/* 自动生成，勿手改：tools/chronicle/import-mainline.mts ← 编年史 json ＋ ChronicleDirectorScript.ts */\n`
     + `import type { ChronicleMainlineEvent } from './ChronicleTypes';\n\n`
@@ -1990,6 +1996,17 @@ console.log(`已生成只读审读快照 ${SNAPSHOT_OUT}：${snapshot.events.len
         }
     }
     const softPath = '剧本模式/99_GG任务与交付/UU交付_播报软检查_经途经与年代名_2026-11-26.json';
-    writeFileSync(softPath, JSON.stringify({ generatedAt: new Date().toISOString(), softVia, softEra }, null, 2) + '\n', 'utf8');
+    const previous = existsSync(softPath) ? JSON.parse(readFileSync(softPath, 'utf8')) as { softVia?: string[]; softEra?: string[] } : null;
+    const unchanged = Array.isArray(previous?.softVia)
+        && Array.isArray(previous?.softEra)
+        && JSON.stringify(previous.softVia) === JSON.stringify(softVia)
+        && JSON.stringify(previous.softEra) === JSON.stringify(softEra);
+    if (!unchanged) {
+        try {
+            writeFileSync(softPath, JSON.stringify({ generatedAt: new Date().toISOString(), softVia, softEra }, null, 2) + '\n', 'utf8');
+        } catch (error) {
+            throw new Error(`无法写入 ${softPath}（可能被编辑器占用）。请关闭占用该文件的程序后重试：${String(error)}`);
+        }
+    }
     console.warn(`ℹ 软检查（不拦）：1屏经/途经/经过/取道 ${softVia.length} 处；年代名不合年 ${softEra.length} 处 → ${softPath}`);
 }

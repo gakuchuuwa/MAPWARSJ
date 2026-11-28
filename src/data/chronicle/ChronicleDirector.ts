@@ -12,6 +12,8 @@ import { CHRONICLE_CITY_OWNERSHIP } from './ChronicleCityOwnership';
 
 let active = false;
 let index = 0;
+/** 已播过的区域转场屏；随存档保存，读档／换场不得再播。 */
+const briefedBridgeBattleIds = new Set<string>();
 /** 编年史战事按史载结果改写的归属（据点 → 势力 ＋ 改写当年）：优先于同年及更早的历年归属表项 */
 const cityOwners = new Map<string, { factionId: string; year: number }>();
 
@@ -43,6 +45,7 @@ export function startChronicle(): void {
     active = CHRONICLE_MAINLINE.length > 0;
     index = 0;
     cityOwners.clear();
+    briefedBridgeBattleIds.clear();
 }
 
 /** 编年史正在推演（历史模式、已开演、主线未演完） */
@@ -64,6 +67,8 @@ export interface ChronicleSaveState {
     /** 当前场的事件 ID（2026-11-16 起）：主线重排顺序后按 ID 恢复，序号只作旧档兜底 */
     eventId?: string;
     cityOwners: [string, { factionId: string; year: number }][];
+    /** 已消费的区域转场屏（旧档缺省时为空） */
+    briefedBridgeBattleIds?: string[];
 }
 
 export function getChronicleSaveState(): ChronicleSaveState {
@@ -72,11 +77,13 @@ export function getChronicleSaveState(): ChronicleSaveState {
         index,
         eventId: CHRONICLE_MAINLINE[index]?.id,
         cityOwners: [...cityOwners.entries()],
+        briefedBridgeBattleIds: [...briefedBridgeBattleIds],
     };
 }
 
 export function restoreChronicleSaveState(state: ChronicleSaveState | null | undefined): void {
     cityOwners.clear();
+    briefedBridgeBattleIds.clear();
     if (!state) {
         active = false;
         index = 0;
@@ -96,12 +103,18 @@ export function restoreChronicleSaveState(state: ChronicleSaveState | null | und
             }
         }
     }
+    if (Array.isArray(state.briefedBridgeBattleIds)) {
+        for (const battleId of state.briefedBridgeBattleIds) {
+            if (typeof battleId === 'string' && BY_BATTLE_ID.has(battleId)) briefedBridgeBattleIds.add(battleId);
+        }
+    }
 }
 
 export function stopChronicle(): void {
     active = false;
     index = 0;
     cityOwners.clear();
+    briefedBridgeBattleIds.clear();
 }
 
 /** 推进到下一场；返回新的当前场（演完为 null） */
@@ -157,6 +170,18 @@ export function getChronicleBattleById(battleId: string | null | undefined): Gen
 
 export function getChronicleEventByBattleId(battleId: string | null | undefined): ChronicleMainlineEvent | null {
     return (battleId && BY_BATTLE_ID.get(battleId)) || null;
+}
+
+/**
+ * 取出当前场尚未播过的区域转场屏，并在入播队列前立刻记为已消费。
+ * 这使同场重入、读档及战场等待后的 tick 都不会把转场屏重新插回队列。
+ */
+export function consumeChronicleBridge(battleId: string | null | undefined): string[] {
+    if (!battleId || !isChronicleActive() || currentChronicleEvent()?.battle?.battleId !== battleId) return [];
+    const bridge = BY_BATTLE_ID.get(battleId)?.bridge?.map((line) => line.trim()).filter(Boolean) ?? [];
+    if (!bridge.length || briefedBridgeBattleIds.has(battleId)) return [];
+    briefedBridgeBattleIds.add(battleId);
+    return bridge;
 }
 
 /**

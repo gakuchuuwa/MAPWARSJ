@@ -284,7 +284,8 @@ export class ClassicBattleBriefingRunner {
     /**
      * 防假死超时兜底：清空队列与挂点态，立刻结束本场战略播报（开战触发口在超时后调用）。
      * 不复用旧「距战场 20 km 外卡死」逻辑。
-     * 🔴 [2026-11-27] 同步清 `started`，避免本场被标「已念过」导致重进不播；停音由调用方 `speechAnnouncer.stopBriefing()` 负责。
+     * 已开播标记必须保留：本场尚未结算时，下一帧仍会检查待战状态；若清掉它会把同一战略队列从头重建并循环播报。
+     * 停音由调用方 `speechAnnouncer.stopBriefing()` 负责。
      */
     public forceComplete(): void {
         if (this.gapTimer) { clearTimeout(this.gapTimer); this.gapTimer = null; }
@@ -293,7 +294,6 @@ export class ClassicBattleBriefingRunner {
         this.generalId = null;
         this.queue = [];
         this.clearAnchorState();
-        this.started.clear();
     }
 
     private enqueueAnchor(idx: number): void {
