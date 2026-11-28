@@ -17381,31 +17381,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "巨鹿-邢台",
-                type: "road",
-                id: "road_city_liyang_city_xingtai_1781182123459",
-                startConnection: "city_liyang",
-                endConnection: "city_xingtai"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [115.04, 37.22],
-                    [115.025107, 37.052215],
-                    [115.016858, 37.010971],
-                    [115.000361, 36.973851],
-                    [114.954992, 36.969726],
-                    [114.89725, 36.973851],
-                    [114.827135, 36.953229],
-                    [114.724024, 36.969726],
-                    [114.625038, 36.998597],
-                    [114.5, 37.07],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "南浦-石柱",
                 type: "road",
                 id: "road_city_nanpu_city_shizhu_1781182184046",
@@ -91167,31 +91142,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "巨鹿-临清",
-                type: "road",
-                id: "road_city_liyang_city_linqing_1795318712766",
-                startConnection: "city_liyang",
-                endConnection: "city_linqing"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [115.04, 37.22],
-                    [115.025107, 37.052215],
-                    [115.016858, 37.010971],
-                    [115.058103, 36.986224],
-                    [115.231328, 36.969726],
-                    [115.359185, 36.949104],
-                    [115.388056, 36.961478],
-                    [115.445798, 36.920233],
-                    [115.536536, 36.903736],
-                    [115.7, 36.84],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "和平-昇龙",
                 type: "road",
                 id: "road_city_hoabinh_city_shenglong_1795318738317",
@@ -95125,6 +95075,89 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [45.710067, 51.7929],
                     [45.825551, 51.660918],
                     [46.03, 51.53],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "邯郸-⚔东阳",
+                type: "road",
+                id: "road_city_handan_bf_dongyang_1795850761064",
+                startConnection: "city_handan",
+                endConnection: "bf_dongyang"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [114.49, 36.61],
+                    [114.534301, 36.755256],
+                    [114.666282, 36.726386],
+                    [114.699278, 36.714012],
+                    [114.95, 36.75],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "巨鹿-临清",
+                type: "road",
+                id: "road_city_liyang_city_linqing_1795850808983",
+                startConnection: "city_liyang",
+                endConnection: "city_linqing"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [115.04, 37.22],
+                    [115.231328, 36.969726],
+                    [115.359185, 36.949104],
+                    [115.388056, 36.961478],
+                    [115.445798, 36.920233],
+                    [115.536536, 36.903736],
+                    [115.7, 36.84],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "巨鹿-⚔东阳",
+                type: "road",
+                id: "road_city_liyang_bf_dongyang_1795850818203",
+                startConnection: "city_liyang",
+                endConnection: "bf_dongyang"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [115.04, 37.22],
+                    [115.025107, 37.052215],
+                    [115.016858, 37.010971],
+                    [115.04333496093751, 36.87742358748459],
+                    [114.95, 36.75],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "邢台-⚔东阳",
+                type: "road",
+                id: "road_city_xingtai_bf_dongyang_1795850842355",
+                startConnection: "city_xingtai",
+                endConnection: "bf_dongyang"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [114.5, 37.07],
+                    [114.724024, 36.969726],
+                    [114.79064941406251, 36.93452549851492],
+                    [114.82538970703126, 36.92119274925746],
+                    [114.87030029296876, 36.86204269508728],
+                    [114.95, 36.75],
                 ]
             }
         },
