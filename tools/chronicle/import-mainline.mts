@@ -1468,6 +1468,8 @@ for (const s of orderedScript) {
         let from = defendsCity ? city!.cityId : (s.from ?? generals.get(s.leadGeneralId));
         if (!from || !cityIds.has(from)) errors.push(`${s.eventId} 出发据点 ${from} 不在库`);
         if (s.departTo && !cityIds.has(s.departTo)) errors.push(`${s.eventId} 离队去向据点 ${s.departTo} 不在库`);
+        if (s.occupyAfter && !realCityIds.has(s.occupyAfter.cityId)) errors.push(`${s.eventId} 战后进占据点 ${s.occupyAfter.cityId} 不是真实据点`);
+        if (s.occupyAfter && !factionName.has(s.occupyAfter.after)) errors.push(`${s.eventId} 战后进占归属势力 ${s.occupyAfter.after} 不在库`);
         if (!s.enemyFactionId || !factionName.has(s.enemyFactionId)) errors.push(`${s.eventId} 对手势力 ${s.enemyFactionId} 不在库`);
         if (s.enemyGeneralId && !generals.has(s.enemyGeneralId)) errors.push(`${s.eventId} 对手武将 ${s.enemyGeneralId} 不在库`);
         if (!s.winner) errors.push(`${s.eventId} 缺史载胜方`);
@@ -1524,6 +1526,7 @@ for (const s of orderedScript) {
                 : {}),
             chronicleFrom: from,
             ...(s.departTo ? { chronicleDepartTo: s.departTo } : {}),
+            ...(s.occupyAfter ? { chronicleOccupyAfter: s.occupyAfter } : {}),
             ...(s.leadFactionId ? { leadFactionId: s.leadFactionId } : {}),
             targetLat: lat,
             targetLng: lng,

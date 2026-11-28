@@ -137,7 +137,7 @@ export function seekChronicleToYear(year: number): boolean {
         const ev = CHRONICLE_MAINLINE[i];
         const b = ev.battle;
         if (!b) continue;
-        for (const c of [...(b.chronicleCity ? [b.chronicleCity] : []), ...(b.chronicleCitiesAfter ?? [])]) {
+        for (const c of [...(b.chronicleCity ? [b.chronicleCity] : []), ...(b.chronicleCitiesAfter ?? []), ...(b.chronicleOccupyAfter ? [b.chronicleOccupyAfter] : [])]) {
             cityOwners.set(c.cityId, { factionId: c.after, year: ev.year });
         }
     }

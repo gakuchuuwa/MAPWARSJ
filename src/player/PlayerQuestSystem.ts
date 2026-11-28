@@ -461,6 +461,7 @@ export class PlayerQuestSystem {
                     this.chronicleNarrativeSeq++;
                     this.chronicleNarrating = false;
                     this.chronicleLast = null;
+                    this.chronicleOccupy = null;
                     this.chronicleMeetCityId = null;
                     this.awaitingPlayerLegionId = null;
                     this.awaitingArriveNotified = false;
@@ -4193,6 +4194,99 @@ export class PlayerQuestSystem {
             wasFollowing: wasFollowing ?? this.deps.hero.isAttached(),
         };
         if (this.quest === q) this.quest = null;
+        // 🔴 [2026-11-28 主人令] 战后进占：玩家随军开到史载进占据点，抵达改旗后再推进主线
+        const occ = fb?.chronicleOccupyAfter;
+        if (occ && validHost && validHost.getTroops() > 0) {
+            this.chronicleOccupy = {
+                hostId: validHost.id,
+                cityId: occ.cityId,
+                after: occ.after,
+                q,
+                started: false,
+                tries: 0,
+                prevExempt: validHost.scriptMarchExempt,
+                prevPinned: !!(validHost as Army & { __scriptPinned?: boolean }).__scriptPinned,
+            };
+            gameLog('expedition', `[编年史] ${validHost.name} 战后进占【${occ.cityId}】：随军开拔，抵达后推进主线`);
+            return;
+        }
+        advanceChronicle();
+        this.chronicleProceed();
+    }
+
+    /** 编年史战后进占中的军团（玩家随军；抵达改旗后推进主线） */
+    private chronicleOccupy: {
+        hostId: string;
+        cityId: string;
+        after: string;
+        q: PlayerQuest;
+        started: boolean;
+        tries: number;
+        prevExempt: boolean;
+        prevPinned: boolean;
+    } | null = null;
+
+    /** 战后进占逐拍：等战术场景收干净再开拔；抵达（≤0.2°）或无路可走即改旗收场。返回 true＝进占中，本拍其余逻辑不跑 */
+    private tickChronicleOccupy(): boolean {
+        const o = this.chronicleOccupy;
+        if (!o) return false;
+        if (this.deps.isScene13Active?.()) return true;
+        const host = this.deps.legionManager.getLegionById(o.hostId);
+        const city = this.deps.cityManager.getCity(o.cityId);
+        if (!host || host.isDestroyed || !city) {
+            this.finishChronicleOccupy(host && !host.isDestroyed ? host : null);
+            return true;
+        }
+        const cityPos = { lat: city.latitude, lng: city.longitude };
+        if (getEuclideanDistance(host.getPosition(), cityPos) <= 0.2) {
+            this.finishChronicleOccupy(host);
+            return true;
+        }
+        if (host.getIsInCombat()) this.deps.legionManager.disconnectArmyFromCombat?.(host.id);
+        this.claimRouteCities(o.q, host);
+        if (o.started && host.isMarching()) return true;
+        if (o.started) {
+            // 已开拔却停下且未到：重铺路，最多 3 次，仍走不到则就地收场
+            o.started = false;
+            if (++o.tries > 3) {
+                gameLog('expedition', `[编年史] 战后进占【${city.name}】多次停步未达，就地改旗收场`);
+                this.finishChronicleOccupy(host);
+                return true;
+            }
+        }
+        host.clearPostBattleRest();
+        host.scriptMarchExempt = true;
+        (host as Army & { __scriptPinned?: boolean }).__scriptPinned = true;
+        const from = host.getPosition();
+        const road = findPathFromPoint(from, cityPos);
+        const marchPath = road && road.length >= 2 ? joinStartToRoadPolyline(from, road, GameConfig.ROAD.JOIN_EPS) : null;
+        if (!marchPath || marchPath.length < 2) {
+            gameLog('expedition', `[编年史] 战后进占【${city.name}】无路可达，就地改旗收场`);
+            this.finishChronicleOccupy(host);
+            return true;
+        }
+        host.lastPath = marchPath.map((p) => ({ lat: p.lat, lng: p.lng, sea: (p as { sea?: boolean }).sea }));
+        host.setTargetCity(null);
+        host.setOnArriveCallback(() => { /* 抵达由 tickChronicleOccupy 按距离判定 */ });
+        host.moveAlongPath(marchPath.slice(1).map((p) => ({ lat: p.lat, lng: p.lng, sea: (p as { sea?: boolean }).sea })));
+        o.started = true;
+        gameLog('expedition', `[编年史] ${host.name} 战后进占：开赴【${city.name}】`);
+        return true;
+    }
+
+    private finishChronicleOccupy(host: Army | null): void {
+        const o = this.chronicleOccupy;
+        if (!o) return;
+        this.chronicleOccupy = null;
+        setChronicleCityOwner(o.cityId, o.after);
+        this.deps.cityManager.updateCity(o.cityId, { factionId: o.after }, { skipCaptureLog: true });
+        if (host) {
+            host.stopMovement(false);
+            host.scriptMarchExempt = o.prevExempt;
+            (host as Army & { __scriptPinned?: boolean }).__scriptPinned = o.prevPinned;
+            if (this.chronicleLast?.hostId === host.id) this.chronicleLast.lastPos = { ...host.getPosition() };
+        }
+        gameLog('expedition', `[编年史] 战后进占【${o.cityId}】抵达 → 归 ${o.after}，推进主线`);
         advanceChronicle();
         this.chronicleProceed();
     }
@@ -4943,6 +5037,7 @@ export class PlayerQuestSystem {
         // 单骑追历史模式新军团时加速（陆上、未入伍）；其余时候恢复原速
         this.deps.hero.setChaseBoost?.(this.awaitingPlayerLegionId != null);
         this.tickChronicleDeparting();
+        if (this.tickChronicleOccupy()) return;
         this.tickClassicBriefing();
         this.tickPendingClassicChain();
         if (this.deps.isScene13Active?.()) {
@@ -6024,6 +6119,7 @@ export class PlayerQuestSystem {
         this.chronicleNarrativeSeq++;
         this.chronicleNarrating = false;
         this.chronicleLast = null;
+        this.chronicleOccupy = null;
         this.chronicleMeetCityId = null;
         this.awaitingPlayerLegionId = null;
         this.awaitingArriveNotified = false;
@@ -6553,6 +6649,7 @@ export class PlayerQuestSystem {
         this.chronicleNarrativeSeq++;
         this.chronicleNarrating = false;
         this.chronicleLast = null;
+        this.chronicleOccupy = null;
         this.chronicleMeetCityId = null;
         this.awaitingPlayerLegionId = null;
         this.awaitingArriveNotified = false;

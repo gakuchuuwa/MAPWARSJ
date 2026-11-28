@@ -782,6 +782,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 ]
             },
             "chronicleFrom": "city_susa",
+            "chronicleOccupyAfter": {
+                "cityId": "city_mengfeisi",
+                "after": "aqimeinide"
+            },
             "targetLat": 31.04,
             "targetLng": 32.55,
             "myTroops": 20000,
@@ -3899,7 +3903,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_alexander_great",
         "strategic": [
-            "哈利卡纳苏斯破城后，亚历山大扫平小亚南岸，挥兵穿越安纳托利亚高原直指叙利亚门户。公元前三三三年秋，马其顿军穿出奇里乞亚山口，大流士三世却亲统波斯主力绕道反插身后切断退路。亚历山大果断掉头北返，两军在山海夹峙的伊苏斯狭窄河谷迎头相遇。"
+            "哈利卡纳苏斯破城后，亚历山大三世扶立卡里亚女王阿达，冒冬雨收服吕基亚与潘菲利亚沿海诸港，夺港以断波斯舰队寄泊，法塞利斯等城献金冠归附。公元前三三三年春，马其顿军自潘菲利亚北上，穿弗里吉亚高原东行，沿途诸邦相继臣服。",
+            "马其顿军进抵戈尔迪乌姆，亚历山大三世挥剑劈开无人能解的绳结，会合后方新兵继续东进。越安基拉穿托罗斯山奇里乞亚门，进占塔尔苏斯。公元前三三三年秋，大流士三世却统波斯主力自巴比伦西来，绕阿马努斯山隘反插身后，攻占伊苏斯断绝归路。亚历山大三世回师北返，于皮纳罗斯河原列阵。"
         ],
         "tactical": [
             "皮纳鲁斯河横穿伊苏斯狭谷，窄促地形让波斯庞大兵力无法展开。大流士三世在河岸立木栅，将希腊雇佣重步兵摆在中央挡住方阵。亚历山大命帕曼纽死守靠海左翼，亲率伙伴骑兵从右翼涉河斜刺。重骑直扑波斯中军王车，狭谷河岸枪影交错，王旗处尘土冲天。"
@@ -4025,6 +4030,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "name": "哈利卡纳苏斯",
                 "lat": 37.03,
                 "lng": 27.43
+            },
+            {
+                "kind": "city",
+                "name": "戈尔迪乌姆",
+                "lat": 39.65,
+                "lng": 31.98
             }
         ]
     },

@@ -93,6 +93,8 @@ export interface GeneralFirstBattle {
     chronicleFrom?: string;
     /** 编年史战后班师／离队去向据点：换人后旧军团朝此开拔（不填则默认回出发据点） */
     chronicleDepartTo?: string;
+    /** 🔴 [2026-11-28] 编年史战后进占：打完随军开到该据点，抵达后归 after，再推进主线 */
+    chronicleOccupyAfter?: { cityId: string; after: string };
     /** 史实战场特殊天气（有值则强制锁定该天气；编年史战斗缺省则保持晴朗） */
     weatherKind?: import('../world/environment/weatherCatalog').WeatherKind | null;
     /** 史实明确夜战 / 夜袭 / 夜渡突袭（战术与海战场面开启夜晚滤镜） */

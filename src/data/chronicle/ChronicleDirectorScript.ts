@@ -56,6 +56,11 @@ export interface ChronicleScriptEntry {
     from?: string;
     /** 战后班师／离队去向据点：换人后旧军团朝此开拔（不填则默认回出发据点） */
     departTo?: string;
+    /**
+     * 🔴 [2026-11-28 主人令「战斗结束后，军团应该继续行军，占领埃及，再消失」] 战后进占：
+     * 本场打完，玩家仍随军，军团免战沿路开到该据点，抵达后按史改归 after，再推进主线（换人则照旧原地渐隐）。
+     */
+    occupyAfter?: { cityId: string; after: string };
     /** 守方援军：主将从城外赶来救被围之城（史载回救/驰援），不套「就地守城」，照 from 与 route 行军 */
     relief?: true;
     /** 史载行军途经地（按先后，不含出发据点与战场本身）；每站须有史料出处（写在注释） */
@@ -104,7 +109,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0021', '1', 'ailan_julushi', 'attacker', 'sijitai', 'defender', { enemyGeneralId: 'sijitai_tomyris', from: 'city_babilun', city: at('city_huzhan', 'sogdian', 'sogdian'), troops: 20000, route: [p('哈马丹', 34.8, 48.51, land('巴格达', '呼勒万', '克尔曼沙赫', '坎加瓦尔')), p('雷伊', 35.6, 51.44, land()), p('木鹿', 37.61641, 62.234802, land()), p('蓝氏城', 36.71248, 67.08252, land())], finalLeg: land('吉扎克', '居鲁士城') }), // 🔴 [2026-11-27 UU30] 木鹿→蓝氏城直路；忽毡 at 本场不改旗
     // ── 第 2 棒 · 冈比西斯征埃及 ──
     // 2026-11-24 CC裁定：希特此前只挂在「大马士革」这一站的经过点上，写进正式途经点（苏萨→巴比伦→希特→大马士革→阿卡→加沙）
-    B('evt_0026', '2', 'gen_cambyses', 'attacker', 'aiji', 'attacker', { enemyGeneralId: 'aiji_psamtik_iii', from: 'city_susa', city: at('city_peiluximu', 'aiji', 'aqimeinide'), troops: 20000, route: [p('巴比伦', 32.5425, 44.4211, land('巴格达')), p('塔德莫尔', 34.55, 38.27, land()), p('加沙', 31.5017, 34.4668, land('卡昆'))], finalLeg: land('阿里什', '佩鲁西姆') }), // 🔴 [2026-11-27 UU30] 目标佩鲁西姆，finalLeg 止于佩鲁西姆
+    B('evt_0026', '2', 'gen_cambyses', 'attacker', 'aiji', 'attacker', { enemyGeneralId: 'aiji_psamtik_iii', from: 'city_susa', city: at('city_peiluximu', 'aiji', 'aqimeinide'), troops: 20000, route: [p('巴比伦', 32.5425, 44.4211, land('巴格达')), p('塔德莫尔', 34.55, 38.27, land()), p('加沙', 31.5017, 34.4668, land('卡昆'))], finalLeg: land('阿里什', '佩鲁西姆'), occupyAfter: { cityId: 'city_mengfeisi', after: 'aqimeinide' } }), // 🔴 [2026-11-27 UU30] 目标佩鲁西姆，finalLeg 止于佩鲁西姆｜🔴 [2026-11-28 主人令] 战后进占孟菲斯（希罗多德 III.13：围破孟菲斯、生擒普萨美提克三世）
     // ── 第 3 棒 · 大流士 ──
     B('evt_0031', '3', 'aqimeinide_daliushi', 'attacker', 'jialedi', 'attacker', { enemyGeneralId: 'bfe2_nidintu_bel', from: 'city_hamadan', city: at('city_babilun', 'aqimeinide', 'aqimeinide'), troops: 20000, route: [p('呼勒万', 34.35, 45.9, land())], finalLeg: land() }),
     B('evt_0032', '3', 'aqimeinide_daliushi', 'attacker', 'midi', 'attacker', { enemyGeneralId: 'midi_phraortes', from: 'city_babilun', city: at('city_hamadan', 'aqimeinide', 'aqimeinide'), troops: 20000, route: [p('呼勒万', 34.35, 45.9, land('巴格达'))], finalLeg: land() }),
