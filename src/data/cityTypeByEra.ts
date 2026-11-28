@@ -230,7 +230,8 @@ export const CITY_TYPE_BY_ERA: Record<string, Array<[fromYear: number, type: Cit
     city_hatusha: [[-550, 'stockade'], [1750, 'small_city']], // 哈图沙：前550起赫梯故都荒废；1750起南侧27km约兹加特建为安纳托利亚中部省城（50km内，1.5–2万）
     city_aswan: [[-550, 'small_city']], // 阿斯旺（2026-11-25 全时段五阶段定稿）
     city_jiasa: [[-550, 'small_city']], // 加沙（2026-11-25 全时段五阶段定稿）
-    city_thebes: [[-550, 'small_city'], [-335, 'stockade'], [-316, 'small_city']], // 底比斯（2026-11-25 全时段五阶段定稿）
+    // 🔴 [2026-11-28] 毁城段改自前334：前335秋亚历山大破城时尚为七门石城（小城），战后废墟才降城寨至卡山德前316复建
+    city_thebes: [[-550, 'small_city'], [-334, 'stockade'], [-316, 'small_city']], // 底比斯（2026-11-25 全时段五阶段定稿；毁城段 2026-11-28 改）
     city_melitene: [[-550, 'small_city']], // 马拉蒂亚（2026-11-25 全时段五阶段定稿）
     city_amida: [[-550, 'small_city']], // 阿米达（2026-11-25 全时段五阶段定稿）
     city_xanthos: [[-550, 'small_city']], // 克桑托斯：7世纪本址废弃后，西北35km费特希耶/马格里石堡港镇全程承续（50km内）
