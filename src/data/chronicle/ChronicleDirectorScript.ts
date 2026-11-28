@@ -213,7 +213,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0290', '15A', 'xin_baiqi', 'attacker', 'chuguo', 'attacker', { enemyGeneralId: 'chuguo_qingxiangwang', from: 'city_changan', city: at('city_ying', 'chuguo', 'qin'), troops: 30000, route: [p('宛城', 32.955682, 112.516479), p('襄阳', 32.01, 112.12, land('宛城', '新野'))], finalLeg: land('郊郢', '当阳') }),
     // 2026-11-26 BB续行72：华阳→宛
     B('evt_0295', '15A', 'xin_baiqi', 'attacker', 'wei', 'attacker', { enemyGeneralId: 'wei_mangmao', from: 'city_changan', troops: 30000, route: [p('襄阳', 32.01, 112.12), p('宛城', 32.955682, 112.516479, land()), p('许昌', 34.02, 113.85)], finalLeg: land() }), // 待查史书出发地
-    B('evt_0299', '15A', 'bfe3_7', 'attacker', 'zhao', 'defender', { city: at('city_eyu', 'zhao', 'zhao'), enemyGeneralId: 'liguo_zhaoshe', from: 'city_handan', troops: 20000, finalLeg: land() }),
+    // 🔴 [2026-11-28] from 邯郸→曲沃：随行秦将胡阳，前269曲沃已属秦；邯郸为赵奢侧出发地不可挂秦军
+    B('evt_0299', '15A', 'bfe3_7', 'attacker', 'zhao', 'defender', { city: at('city_eyu', 'zhao', 'zhao'), enemyGeneralId: 'liguo_zhaoshe', from: 'city_quwo', troops: 20000, finalLeg: land() }),
     B('evt_0304', '15A', 'xin_baiqi', 'attacker', 'han', 'attacker', { city: at('city_tianjinguan', 'han', 'qin'), enemyGeneralId: 'han_nanyang_shoujiang', from: 'city_changan', troops: 20000, route: [p('函谷关', 34.615131, 110.915222, land('渭南', '潼关')), p('洛阳', 34.62, 112.45)], finalLeg: land() }),
     // 2026-11-26 UU：野王无专名，挂 50km 内最近天井关（≈20 km）
     B('evt_0308', '15A', 'xin_baiqi', 'attacker', 'zhao', 'attacker', { enemyGeneralId: 'zhao_zhaokuo', from: 'city_tianjinguan', troops: 30000  }),
