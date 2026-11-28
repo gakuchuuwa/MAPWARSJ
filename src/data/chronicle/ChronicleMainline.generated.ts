@@ -5473,10 +5473,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "bfe3_7",
         "strategic": [
-            "华阳大捷之后，秦军威势正盛，很快又把锋芒指向韩国太行险塞阏与。中更胡阳自河东进兵合围阏与，赵国发兵来救，赵奢出邯郸示弱观望。公元前二六九年秋，秦赵两军隔山对峙，一场决定阏与存亡的恶战一触即发。"
+            "华阳烟尘未散，秦师连胜之势已压向太行深处的要隘阏与。公元前二六九年秋，中更胡阳统领关中锐卒自曲沃东出，直抵阏与城下，连营锁谷以绝韩赵声援。斥候回报赵将赵奢出邯郸未远便筑垒顿兵，胡阳遂益发轻敌，一面催督猛攻孤城，一面只留偏师哨探山口。"
         ],
         "tactical": [
-            "秦军细作回报赵军出邯郸后迟迟不进，胡阳遂以为赵救兵怯战，围城益急。不料赵奢骤令卷甲急趋，两日一夜驰至阏与，先夺北山制高点。胡阳仓促驱军仰攻北山，秦军登坡受阻，阵脚已在山势压制下渐显动摇。"
+            "太行群峰夹峙，秦军正紧攻阏与，山口忽报赵奢卷甲疾驰而至，已抢先占据北山高坡。胡阳闻警仓促转阵，亲督秦军锐士披甲仰攻，企图趁赵军立足未稳夺回山脊。山道险狭，秦军顶着矢雨礌石奋力攀援，前锋刚抵山腰，高处赵军厚阵已顺势俯冲而下，陡坡之上锋镝骤交。"
         ],
         "source": "史记·廉颇蔺相如列传；史记·赵世家；战国策·赵策",
         "chapter": {
@@ -5671,10 +5671,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "bfe3_9",
         "strategic": [
-            "长平大胜之后，秦军乘胜东出太行，将赵都邯郸团团围困。王龁督军合围日紧，白起称病不出，关东诸侯畏秦不敢轻动。公元前二五七年冬，魏楚援军猝然逼近邯郸外围，秦军围城之势骤然面临内外夹击。"
+            "长平余威震慑中原，秦师乘势东下太行，连兵合围赵都邯郸，欲一举倾覆赵国社稷。秦军大将王龁接掌重兵督攻日急，然武安君白起称病不出，邯郸城高壕深，大军久攻不下，寒冬之中师老粮疲。公元前二五七年冬，关东惊变骤起，魏无忌窃符夺军北上，合楚国援师直扑秦军外营，邯郸城下围师顿成受敌之局。"
         ],
         "tactical": [
-            "秦军久顿邯郸城下，攻势胶着，士卒疲惫，军心因白起不出而浮动。魏无忌夺晋鄙军后疾驰北上，与楚军合击秦军外围大营。城内赵军闻讯出城接战，秦军腹背受敌，围城铁壁正被内外夹击撕开一道缺口。"
+            "寒风呼啸，邯郸外围烽火骤起，魏无忌亲率魏军精锐会同楚师疾扑秦军外营。王龁急令诸垒凭栅拒敌，一面调集弓弩锐卒迎击外援，一面分兵扼守城门以稳围线。魏楚联军猛撞秦营正自酣战，城内赵军忽鸣鼓涌出，直逼秦军后阵，王龁所部立时面临内外两面夹攻。"
         ],
         "source": "史记·魏公子列传；史记·白起王翦列传；史记·春申君列传",
         "chapter": {
@@ -6392,9 +6392,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "title": "东阳之战",
         "kind": "battle",
         "place": {
-            "name": "邢台一带东阳",
-            "lat": 37.07,
-            "lng": 114.5
+            "name": "东阳",
+            "lat": 36.75,
+            "lng": 114.95
         },
         "leadGeneralId": "ruo_wangjian",
         "strategic": [
@@ -6422,18 +6422,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "battleCategory": "野战",
             "role": "attacker",
-            "targetName": "邢台一带东阳",
+            "targetName": "东阳",
             "chronicleCity": {
-                "cityId": "city_xingtai",
+                "cityId": "city_handan",
                 "before": "zhao",
                 "after": "qin"
             },
-            "chronicleCitiesAfter": [
-                {
-                    "cityId": "city_handan",
-                    "after": "qin"
-                }
-            ],
             "routeVia": [
                 {
                     "name": "临汾",
@@ -6475,8 +6469,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 ]
             },
             "chronicleFrom": "city_fushi",
-            "targetLat": 37.07,
-            "targetLng": 114.5,
+            "targetLat": 36.75,
+            "targetLng": 114.95,
             "myTroops": 30000,
             "enemyFactionId": "zhao",
             "enemyFactionName": "赵国",

@@ -232,7 +232,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0336', '15B', 'qin_hengyi', 'defender', 'zhao', 'attacker', { enemyGeneralId: 'wuzhou_limu', from: 'city_linfen', troops: 20000, route: [p('井陉关', 38.02, 114, land())], finalLeg: land() }),
     // ── 第 16 棒 · 秦灭六国 ──
     B('evt_0338', '16', 'qin_teng', 'attacker', 'han', 'attacker', { enemyGeneralId: 'han_wangan', from: 'city_huojia', city: at('city_xinzheng', 'han', 'qin'), troops: 30000, finalLeg: land() }),   // 🔴 [2026-11-26] 韩南阳＝河内获嘉一带，自河北南下渡河攻新郑；非宛城北上
-    B('evt_0340', '16', 'ruo_wangjian', 'attacker', 'zhao', 'attacker', { enemyGeneralId: 'zhao_zhaocong', from: 'city_fushi', city: at('city_xingtai', 'zhao', 'qin'), troops: 30000, route: [p('临汾', 36.088, 111.516724, land()), p('晋阳', 37.87, 112.55, land()), p('井陉关', 38.02, 114, land())], finalLeg: land('房子') }), // 2026-11-26：秦始皇本纪「王翦将上地，下井陉」→肤施；史载途经只留井陉
+    B('evt_0340', '16', 'ruo_wangjian', 'attacker', 'zhao', 'attacker', { enemyGeneralId: 'zhao_zhaocong', from: 'city_fushi', city: at('city_handan', 'zhao', 'qin'), troops: 30000, route: [p('临汾', 36.088, 111.516724, land()), p('晋阳', 37.87, 112.55, land()), p('井陉关', 38.02, 114, land())], finalLeg: land('房子') }), // 2026-11-26：秦始皇本纪「王翦将上地，下井陉」→肤施；史载途经只留井陉｜2026-11-28 主战场改挂东阳战场（bf_dongyang），邯郸为本场易手城（十月破都，原「挂邢台＋邯郸另记」作废）
     // 2026-11-26 BB续行72：易水→中山
     // 2026-11-26 BB续行72：易水接东阳／中山
     B('evt_0342', '16', 'ruo_wangjian', 'attacker', 'yan', 'attacker', { enemyGeneralId: 'yan_taizidan', from: 'city_zhongshan', city: at('city_beijing', 'yan', 'qin'), troops: 30000, route: [p('邢台', 37.07, 114.5), p('真定', 38.130241, 114.590149), p('中山', 38.4708, 115.0626, land()), p('范阳', 39.48, 115.98)], finalLeg: land('范阳') }), // UU22／BB：自中山出；断开

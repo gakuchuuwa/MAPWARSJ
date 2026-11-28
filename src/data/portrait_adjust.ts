@@ -12317,11 +12317,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 13,
             "offsetY": -31
         },
-        "/assets/WEI/yan_taizidan.png": {
-            "scale": 1,
-            "offsetX": 16,
-            "offsetY": -23
-        },
         "/assets/WEI/wei_wangjia.png": {
             "scale": 1.02,
             "offsetX": 0,
@@ -12701,6 +12696,16 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.26,
             "offsetX": 0,
             "offsetY": -17
+        },
+        "/assets/WEI/__闲置__WEI_25.png": {
+            "scale": 1,
+            "offsetX": 16,
+            "offsetY": -23
+        },
+        "/assets/WEI/yan_taizidan.png": {
+            "scale": 1.1,
+            "offsetX": -3,
+            "offsetY": 12
         }
     },
     "folderGuides": {
