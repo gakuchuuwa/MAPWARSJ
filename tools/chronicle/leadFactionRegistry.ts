@@ -133,6 +133,43 @@ export const LEAD_FACTION_REGISTRY: readonly LeadFactionRegistryEntry[] = [
         armyCommanded: '清军（阿睦尔撒纳所部）',
         bbSign: '第29轮BB定案·待第30轮复核',
     },
+    // ── 2026-11-28 UU813：BB §1.5 第1至2幕净化 4 条易帜直属 ──
+    {
+        eventId: 'evt_0359',
+        archiveFactionId: 'nanyue',
+        leadFactionId: 'qin',
+        coalitionKind: '易帜直属',
+        yearAffiliation: '前214 赵佗秦时为南海龙川令，随南海尉任嚣征岭南（前204 始自立南越）',
+        armyCommanded: '秦南征军（任嚣、赵佗部）',
+        bbSign: 'BB第1至2幕净化核史·2026-11-28 签核',
+    },
+    {
+        eventId: 'evt_0551',
+        archiveFactionId: 'luoma_diguo',
+        leadFactionId: 'luoma_gongheguo',
+        coalitionKind: '易帜直属',
+        yearAffiliation: '前43 屋大维以私兵受元老院授权，罗马仍共和（帝国前27 始）',
+        armyCommanded: '罗马共和军团（屋大维募恺撒老兵部）',
+        bbSign: 'BB第1至2幕净化核史·2026-11-28 签核',
+    },
+    {
+        eventId: 'evt_0565',
+        archiveFactionId: 'luoma_diguo',
+        leadFactionId: 'luoma_gongheguo',
+        coalitionKind: '易帜直属',
+        yearAffiliation: '前31 屋大维为后三头之一，奉罗马共和国号',
+        armyCommanded: '罗马西方舰队（阿格里帕所率）',
+        bbSign: 'BB第1至2幕净化核史·2026-11-28 签核',
+    },
+    {
+        eventId: 'evt_0566',
+        archiveFactionId: 'luoma_diguo',
+        leadFactionId: 'luoma_gongheguo',
+        coalitionKind: '易帜直属',
+        yearAffiliation: '前30 屋大维灭托勒密，罗马仍共和（前27 称奥古斯都始帝国）',
+        armyCommanded: '罗马西方军（屋大维、加卢斯部）',
+        bbSign: 'BB第1至2幕净化核史·2026-11-28 签核',
+    },
 ];
 
 export const LEAD_FACTION_BY_EVENT = new Map(

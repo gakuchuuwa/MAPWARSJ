@@ -50,9 +50,9 @@
     },
     "evt_0551": {
       "cityId": "city_bologna",
-      "before": "antonians",
-      "after": "luoma_diguo",
-      "依据": "阿庇安《内战史》第三卷第六十九至七十二章：穆蒂纳解围，安东尼西撤；原借的维罗纳离战场八十七公里，博诺尼亚三十七公里"
+      "before": "luoma_gongheguo",
+      "after": "luoma_gongheguo",
+      "依据": "阿庇安《内战史》第三卷第六十九至七十二章：穆蒂纳解围；挂点博诺尼亚（37km）；前43 仍共和（UU813／DD定案／BB核史：before/after=luoma_gongheguo，禁提前帝国）"
     },
     "evt_0553": {
       "before": "antonians",
@@ -68,8 +68,9 @@
       "依据": "约瑟夫斯《犹太古史》第十四卷第十六章：城中是哈斯蒙尼王安提柯二世；攻城的是索西乌斯"
     },
     "evt_0565": {
-      "before": "antonians",
-      "依据": "普鲁塔克《安东尼传》第六十八章：阿克提乌姆战后安布拉基亚湾的安东尼陆军投降屋大维"
+      "before": "luoma_gongheguo",
+      "after": "luoma_gongheguo",
+      "依据": "普鲁塔克《安东尼传》第六十八章；UU813／DD定案／BB核史：前31 安布拉基亚 at 战前战后均罗马共和（禁 tuolemi／帝国）"
     },
     "evt_0568": {
       "after": "luoma_gongheguo",

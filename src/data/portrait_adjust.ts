@@ -12666,6 +12666,41 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.18,
             "offsetX": 15,
             "offsetY": -3
+        },
+        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_20.png": {
+            "scale": 1.18,
+            "offsetX": 0,
+            "offsetY": 6
+        },
+        "/assets/CUMAN/__闲置__CENTRAL_ASIA_72.png": {
+            "scale": 1.25,
+            "offsetX": 0,
+            "offsetY": 18
+        },
+        "/assets/CUMAN/__闲置__CENTRAL_ASIA_83.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": 10
+        },
+        "/assets/CUMAN/__闲置__STEPPE_48.png": {
+            "scale": 1.27,
+            "offsetX": 0,
+            "offsetY": 33
+        },
+        "/assets/CUMAN/__闲置__STEPPE_49.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -4
+        },
+        "/assets/CUMAN/__闲置__STEPPE_63.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -16
+        },
+        "/assets/CUMAN/__闲置__STEPPE_64.png": {
+            "scale": 1.26,
+            "offsetX": 0,
+            "offsetY": -17
         }
     },
     "folderGuides": {

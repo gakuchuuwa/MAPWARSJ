@@ -5254,81 +5254,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0282",
-        "baton": "15A",
-        "year": -284,
-        "season": 2,
-        "title": "济西之战",
-        "kind": "battle",
-        "place": {
-            "name": "山东济水西岸平原",
-            "lat": 36.432,
-            "lng": 115.955
-        },
-        "leadGeneralId": "yan_leyi",
-        "strategic": [
-            "垣城易手令魏国元气大伤，东边齐国却趁机灭宋，引来列国忌惮。燕国隐忍多年，拜名将乐毅为上将，联合秦赵韩魏五国兵马共同伐齐。公元前二八四年秋，齐军主力仓促集结于济水以西迎战五国联军。一场足以倾覆东方第一强邦的大会战，已在济水岸边酝酿成形。"
-        ],
-        "tactical": [
-            "济西平原开阔平坦，齐军虽久经战阵，却因齐王刚愎自用、士卒早生怨气。乐毅将五国联军拧成一股，趁齐军阵脚未稳便指挥燕赵精锐正面强突。联军各路步骑协同压上，专挑齐军士气低落之处猛烈撕咬。齐军防线摇摇欲坠，一旦济西失守，背后七十余城便将门户大开。"
-        ],
-        "source": "史记·乐毅列传；史记·田敬仲完世家；吕氏春秋·权勋；战国策·燕策",
-        "chapter": {
-            "no": 5,
-            "title": "胡服骑射与白起长平",
-            "act": 1,
-            "actTitle": "方阵、战车与大一统开山",
-            "first": false,
-            "actFirst": false
-        },
-        "battleCategory": "野战",
-        "winner": "attacker",
-        "battle": {
-            "generalId": "yan_leyi",
-            "battleId": "chron:evt_0282",
-            "battleName": "济西之战",
-            "battleYear": -284,
-            "battleType": "field",
-            "battleCategory": "野战",
-            "role": "attacker",
-            "targetName": "山东济水西岸平原",
-            "routeVia": [
-                {
-                    "name": "保定",
-                    "lat": 38.87,
-                    "lng": 115.48
-                },
-                {
-                    "name": "平原城",
-                    "lat": 37.16,
-                    "lng": 116.43
-                },
-                {
-                    "name": "临清",
-                    "lat": 36.84,
-                    "lng": 115.7,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_beijing",
-            "targetLat": 36.432,
-            "targetLng": 115.955,
-            "myTroops": 30000,
-            "enemyFactionId": "qi",
-            "enemyFactionName": "田齐",
-            "enemyGeneralId": "bfe_chuzi",
-            "enemyTroops": 30000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0290",
         "baton": "15A",
         "year": -278,
@@ -5374,22 +5299,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "after": "qin"
             },
             "routeVia": [
-                {
-                    "name": "武关",
-                    "lat": 33.6,
-                    "lng": 110.62,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_shangluo",
-                                "name": "商邑",
-                                "lat": 33.87,
-                                "lng": 109.94
-                            }
-                        ]
-                    }
-                },
                 {
                     "name": "宛城",
                     "lat": 32.955682,
@@ -6108,68 +6017,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0324",
-        "baton": "15B",
-        "year": -244,
-        "season": 2,
-        "title": "赵破匈奴雁门之战",
-        "kind": "battle",
-        "place": {
-            "name": "代郡与雁门塞外草原",
-            "lat": 39.998,
-            "lng": 112.42
-        },
-        "leadGeneralId": "wuzhou_limu",
-        "strategic": [
-            "河外一战大破蒙骜，秦军退守函谷关，东方诸国赢得片刻喘息。赵国北疆却连年遭匈奴铁骑寇掠，边地百姓苦不堪言。公元前二四四年秋，镇守代郡雁门多年的赵将李牧终于结束漫长隐忍。匈奴首领倾巢南下，李牧率蓄锐已久的赵国边军张开大网。"
-        ],
-        "tactical": [
-            "此前多年李牧严令收保不出，匈奴骑兵早已视赵军为怯弱之师。此番李牧先遣少量弱卒携牛羊诱敌深入，引得匈奴骑兵贪功散乱追击。待敌骑涌入雁门预设战地，赵军战车与强弓劲弩骤然左右合围夹击。忍辱负重换来的致命奇阵，正将草原铁骑牢牢锁死。"
-        ],
-        "source": "史记·廉颇蔺相如列传；资治通鉴·秦纪",
-        "chapter": {
-            "no": 6,
-            "title": "秦灭六国与南北拓边",
-            "act": 1,
-            "actTitle": "方阵、战车与大一统开山",
-            "first": true,
-            "actFirst": false
-        },
-        "battleCategory": "野战",
-        "winner": "attacker",
-        "battle": {
-            "generalId": "wuzhou_limu",
-            "battleId": "chron:evt_0324",
-            "battleName": "赵破匈奴雁门之战",
-            "battleYear": -244,
-            "battleType": "field",
-            "battleCategory": "野战",
-            "role": "attacker",
-            "targetName": "代郡与雁门塞外草原",
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_yanmenguan",
-            "targetLat": 39.998,
-            "targetLng": 112.42,
-            "myTroops": 30000,
-            "enemyFactionId": "xiongnu",
-            "enemyFactionName": "匈奴",
-            "enemyGeneralId": "xiongnu_early_chanyu",
-            "enemyTroops": 30000,
-            "introLines": []
-        },
-        "strategicAnchors": [
-            {
-                "kind": "depart",
-                "name": "雁门关",
-                "lat": 39.19,
-                "lng": 112.87
-            }
-        ]
-    },
-    {
         "id": "evt_0328",
         "baton": "15B",
         "year": -241,
@@ -6194,7 +6041,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "title": "秦灭六国与南北拓边",
             "act": 1,
             "actTitle": "方阵、战车与大一统开山",
-            "first": false,
+            "first": true,
             "actFirst": false
         },
         "isNightBattle": true,
@@ -7484,6 +7331,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lng": 113.26
         },
         "leadGeneralId": "nanyue_zhaotuo",
+        "leadFactionId": "qin",
         "strategic": [
             "秦军北逐匈奴、尽收河套并开始连缀长城，北方边患大为缓和。南方灵渠此时顺利通航，湘江与漓江相连，中原粮械源源运抵岭南。公元前二一四年秋，秦将任嚣与赵佗率补给充沛的秦军顺江而下。秦军兵临百越核心番禺城下，岭南归属即将在城下分出胜负。"
         ],
@@ -7521,6 +7369,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_longchuan",
+            "leadFactionId": "qin",
             "targetLat": 23.12,
             "targetLng": 113.26,
             "myTroops": 30000,
@@ -10152,191 +10001,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ]
     },
     {
-        "id": "evt_0434",
-        "baton": "21B",
-        "year": -150,
-        "season": 1,
-        "title": "奥罗斯科帕战役",
-        "kind": "battle",
-        "place": {
-            "name": "北非突尼斯西北奥罗斯科帕丘陵",
-            "lat": 36.45,
-            "lng": 9.25
-        },
-        "leadGeneralId": "numidia_gen_69",
-        "strategic": [
-            "北非边境冲突愈演愈烈，努米底亚王马西尼萨屡屡蚕食迦太基富庶属地。迦太基受制于对罗马的和约久忍未发，终因边境城邑遭围而忍无可忍。公元前一五〇年夏，迦太基决意武装反击，命哈斯德鲁巴统兵出战。马西尼萨自奇尔塔挥师东进迎敌，两军在奥罗斯科帕丘陵相遇。"
-        ],
-        "tactical": [
-            "奥罗斯科帕丘陵间，哈斯德鲁巴与马西尼萨激战竟日，双方难分高下。马西尼萨当即令努米底亚轻骑缓缓后撤，诱敌步步深入。求胜心切的迦太基军追入无水陡峭盆地，四周高岭骤现努米底亚伏兵。山脚环壕迅速合拢截断水源，迦太基大营已陷死局。"
-        ],
-        "source": "阿庇安《罗马史·布匿战争》",
-        "chapter": {
-            "no": 8,
-            "title": "罗马东征与迦太基覆亡",
-            "act": 2,
-            "actTitle": "古典军团与丝路凿空",
-            "first": false,
-            "actFirst": false
-        },
-        "battleCategory": "野战",
-        "winner": "attacker",
-        "battle": {
-            "generalId": "numidia_gen_69",
-            "battleId": "chron:evt_0434",
-            "battleName": "奥罗斯科帕战役",
-            "battleYear": -150,
-            "battleType": "field",
-            "battleCategory": "野战",
-            "role": "attacker",
-            "targetName": "北非突尼斯西北奥罗斯科帕丘陵",
-            "routeVia": [
-                {
-                    "name": "锡卡",
-                    "lat": 36.18,
-                    "lng": 8.71,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_cirta",
-            "targetLat": 36.45,
-            "targetLng": 9.25,
-            "myTroops": 20000,
-            "enemyFactionId": "buni",
-            "enemyFactionName": "迦太基",
-            "enemyGeneralId": "buni_gen_70",
-            "enemyTroops": 20000,
-            "introLines": []
-        },
-        "strategicAnchors": [
-            {
-                "kind": "depart",
-                "name": "奇尔塔",
-                "lat": 36.37,
-                "lng": 6.61
-            }
-        ]
-    },
-    {
-        "id": "evt_0436",
-        "baton": "22",
-        "year": -148,
-        "season": 2,
-        "title": "埃克巴坦那战役",
-        "kind": "battle",
-        "place": {
-            "name": "伊朗高原米底夏都埃克巴坦那",
-            "lat": 34.8,
-            "lng": 48.51
-        },
-        "leadGeneralId": "ansxi_gen_4",
-        "strategic": [
-            "塞琉古王亚历山大·巴拉斯深陷叙利亚政争无力东顾，帕提亚王米特拉达梯一世看准东疆空虚，自王城尼萨统领重骑与弓骑西穿里海门长驱直入。公元前一四八年秋，帕提亚铁骑直扑米底夏都埃克巴坦那，塞琉古总督克莱奥梅尼急调希腊定居军出城迎战。"
-        ],
-        "tactical": [
-            "米底高原原野开阔，塞琉古驻军依托希腊步骑方阵列阵迎战。克莱奥梅尼力图正面稳守，护住埃克巴坦那外围防线。米特拉达梯一世先遣帕提亚轻装弓骑往复驰射，箭雨不断撕扯敌阵。见塞琉古方阵渐露松动，帕提亚具装重骑已举矛加速，正狠狠撞向正面。"
-        ],
-        "source": "查士丁《腓力史概要》第四十一卷；狄奥多罗斯《历史丛书》第三十三卷；贝希斯敦希腊铭文",
-        "chapter": {
-            "no": 8,
-            "title": "罗马东征与迦太基覆亡",
-            "act": 2,
-            "actTitle": "古典军团与丝路凿空",
-            "first": false,
-            "actFirst": false
-        },
-        "battleCategory": "野战",
-        "winner": "attacker",
-        "battle": {
-            "generalId": "ansxi_gen_4",
-            "battleId": "chron:evt_0436",
-            "battleName": "埃克巴坦那战役",
-            "battleYear": -148,
-            "battleType": "field",
-            "battleCategory": "野战",
-            "role": "attacker",
-            "targetName": "伊朗高原米底夏都埃克巴坦那",
-            "chronicleCity": {
-                "cityId": "city_hamadan",
-                "before": "sailiugu",
-                "after": "ansxi"
-            },
-            "routeVia": [
-                {
-                    "name": "达姆甘",
-                    "lat": 36.17,
-                    "lng": 54.35,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_zilakata",
-                                "name": "兹拉卡塔",
-                                "lat": 36.84,
-                                "lng": 54.43
-                            }
-                        ]
-                    }
-                },
-                {
-                    "name": "里海门",
-                    "lat": 35.25,
-                    "lng": 52.34
-                },
-                {
-                    "name": "雷伊",
-                    "lat": 35.6,
-                    "lng": 51.44,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_semnan",
-                                "name": "塞姆南",
-                                "lat": 35.57,
-                                "lng": 53.39
-                            },
-                            {
-                                "id": "city_lihaimen",
-                                "name": "里海门",
-                                "lat": 35.25,
-                                "lng": 52.34
-                            }
-                        ]
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_nisa",
-            "targetLat": 34.8,
-            "targetLng": 48.51,
-            "myTroops": 20000,
-            "enemyFactionId": "sailiugu",
-            "enemyFactionName": "塞琉古帝国",
-            "enemyGeneralId": "sailiugu_gen_71",
-            "enemyTroops": 20000,
-            "introLines": []
-        },
-        "strategicAnchors": [
-            {
-                "kind": "depart",
-                "name": "尼萨",
-                "lat": 37.9,
-                "lng": 58.2
-            }
-        ]
-    },
-    {
         "id": "evt_0437",
         "baton": "21B",
         "year": -147,
@@ -10493,175 +10157,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0443",
-        "baton": "22",
-        "year": -141,
-        "season": 1,
-        "title": "塞琉西亚战役",
-        "kind": "battle",
-        "place": {
-            "name": "两河流域塞琉西亚与巴比伦",
-            "lat": 32.542,
-            "lng": 44.421
-        },
-        "leadGeneralId": "ansxi_gen_4",
-        "strategic": [
-            "帕提亚王米特拉达梯一世攻克米底后整训战马、控扼扎格罗斯山道，恰逢塞琉古国王德米特里二世陷入叙利亚内战，两河行省防务空虚。公元前一四一年夏，米特拉达梯一世亲统帕提亚铁骑越过呼勒万山隘顺底格里斯河东岸南下，直扑塞琉西亚与巴比伦。"
-        ],
-        "tactical": [
-            "底格里斯河与幼发拉底河之间原野平阔，正宜帕提亚骑兵纵横驰骋。米特拉达梯一世先遣轻装弓骑扫清河谷哨卡，切断两城水陆联络。具装重骑紧跟在后完成合围，将塞琉古守军死死困在城内。面对孤立无援的铁骑重围，两城守军已无力出战。"
-        ],
-        "source": "巴比伦楔形文字天文日志；查士丁《腓力史概要》第四十一卷；奥罗修斯《反异教徒历史》",
-        "chapter": {
-            "no": 9,
-            "title": "汉武北伐与开边四方",
-            "act": 2,
-            "actTitle": "古典军团与丝路凿空",
-            "first": true,
-            "actFirst": false
-        },
-        "battleCategory": "攻城",
-        "winner": "attacker",
-        "battle": {
-            "generalId": "ansxi_gen_4",
-            "battleId": "chron:evt_0443",
-            "battleName": "塞琉西亚战役",
-            "battleYear": -141,
-            "battleType": "siege",
-            "battleCategory": "攻城",
-            "role": "attacker",
-            "targetName": "两河流域塞琉西亚与巴比伦",
-            "targetCityId": "city_babilun",
-            "chronicleCity": {
-                "cityId": "city_babilun",
-                "before": "sailiugu",
-                "after": "ansxi"
-            },
-            "routeVia": [
-                {
-                    "name": "呼勒万",
-                    "lat": 34.35,
-                    "lng": 45.9,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_kangavar",
-                                "name": "坎加瓦尔",
-                                "lat": 34.5,
-                                "lng": 47.96
-                            },
-                            {
-                                "id": "city_kermanshah",
-                                "name": "克尔曼沙赫",
-                                "lat": 34.31,
-                                "lng": 47.07
-                            }
-                        ]
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_bageda",
-                        "name": "巴格达",
-                        "lat": 33.33,
-                        "lng": 44.37
-                    }
-                ]
-            },
-            "chronicleFrom": "city_hamadan",
-            "targetLat": 32.542,
-            "targetLng": 44.421,
-            "myTroops": 20000,
-            "enemyFactionId": "sailiugu",
-            "enemyFactionName": "塞琉古帝国",
-            "enemyGeneralId": "sailiugu_shouling",
-            "enemyTroops": 20000,
-            "introLines": []
-        },
-        "strategicAnchors": [
-            {
-                "kind": "depart",
-                "name": "哈马丹",
-                "lat": 34.8,
-                "lng": 48.51
-            }
-        ]
-    },
-    {
-        "id": "evt_0444",
-        "baton": "22",
-        "year": -140,
-        "season": 2,
-        "title": "苏萨西原战役",
-        "kind": "battle",
-        "place": {
-            "name": "美索不达米亚与埃兰苏萨西原",
-            "lat": 32.191,
-            "lng": 48.258
-        },
-        "leadGeneralId": "ansxi_gen_4",
-        "strategic": [
-            "塞种部众突袭帕提亚东境，米特拉达梯一世留将镇守两河、亲率主力东返。塞琉古王德米特里二世应两河希腊城邦呼请，决意趁虚反攻。公元前一四〇年秋，德米特里二世东渡幼发拉底河。塞琉古军会合埃兰与巴克特里亚援兵，扑向苏萨西原。"
-        ],
-        "tactical": [
-            "美索不达米亚东缘黄沙漫卷，德米特里二世统希腊重步兵屡退前哨。帕提亚守将一面遣轻骑且战且退、拉长敌军粮道，一面遣使假意议和。德米特里二世戒备渐松，行军队列日益散漫。四面山谷埋伏的帕提亚弓骑与重骑正骤然收紧合围铁网。"
-        ],
-        "source": "查士丁《腓力史概要》第三十六及四十一卷；马加比一书第十四卷；巴比伦楔形文字天文日志",
-        "chapter": {
-            "no": 9,
-            "title": "汉武北伐与开边四方",
-            "act": 2,
-            "actTitle": "古典军团与丝路凿空",
-            "first": false,
-            "actFirst": false
-        },
-        "battleCategory": "野战",
-        "winner": "defender",
-        "battle": {
-            "generalId": "ansxi_gen_4",
-            "battleId": "chron:evt_0444",
-            "battleName": "苏萨西原战役",
-            "battleYear": -140,
-            "battleType": "field",
-            "battleCategory": "野战",
-            "role": "defender",
-            "targetName": "美索不达米亚与埃兰苏萨西原",
-            "chronicleCity": {
-                "cityId": "city_susa",
-                "before": "sailiugu",
-                "after": "ansxi"
-            },
-            "routeVia": [
-                {
-                    "name": "瓦西特",
-                    "lat": 32.008,
-                    "lng": 45.9947,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_babilun",
-            "targetLat": 32.191,
-            "targetLng": 48.258,
-            "myTroops": 20000,
-            "enemyFactionId": "sailiugu",
-            "enemyFactionName": "塞琉古帝国",
-            "enemyGeneralId": "sailiugu_gen_72",
-            "enemyTroops": 20000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0456",
         "baton": "23",
         "year": -129,
@@ -10686,7 +10181,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "title": "汉武北伐与开边四方",
             "act": 2,
             "actTitle": "古典军团与丝路凿空",
-            "first": false,
+            "first": true,
             "actFirst": false
         },
         "battleCategory": "野战",
@@ -10906,103 +10401,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         ]
     },
     {
-        "id": "evt_0459",
-        "baton": "23",
-        "year": -126,
-        "season": 3,
-        "title": "单于王庭之战",
-        "kind": "battle",
-        "place": {
-            "name": "漠北单于王庭草场",
-            "lat": 47.05,
-            "lng": 102.55
-        },
-        "leadGeneralId": "xiongnu_yizhixie",
-        "strategic": [
-            "痛失河南沃野后，匈奴军臣单于于隆冬病逝漠北，王庭贵人原拟拥立太子于单继位。久掌东翼强兵的左谷蠡王伊稚斜却抢先发难，公元前一二六年冬，伊稚斜尽起左部悍骑冒着漫天朔雪大举西进，兵临漠北单于王庭，于单仓促集结宿卫迎战，草原内战骤然爆发。"
-        ],
-        "tactical": [
-            "大雪覆盖单于王庭草场，于单依托牙帐外围列阵，试图以宿卫挡住攻势。伊稚斜久历战阵，催动左部精骑借风势发起密集箭雨与冲击。左部悍骑战意凶猛，反复撕扯于单并不稳固的防线。王庭宿卫接连动摇，于单阵脚正面临全面崩塌之危。"
-        ],
-        "source": "《史记·匈奴列传》《史记·大宛列传》《汉书·匈奴传》",
-        "chapter": {
-            "no": 9,
-            "title": "汉武北伐与开边四方",
-            "act": 2,
-            "actTitle": "古典军团与丝路凿空",
-            "first": false,
-            "actFirst": false
-        },
-        "battleCategory": "野战",
-        "winner": "attacker",
-        "battle": {
-            "generalId": "xiongnu_yizhixie",
-            "battleId": "chron:evt_0459",
-            "battleName": "单于王庭之战",
-            "battleYear": -126,
-            "battleType": "field",
-            "battleCategory": "野战",
-            "role": "attacker",
-            "targetName": "漠北单于王庭草场",
-            "chronicleCity": {
-                "cityId": "city_karakorum",
-                "before": "xiongnu",
-                "after": "xiongnu"
-            },
-            "routeVia": [
-                {
-                    "name": "光禄城",
-                    "lat": 41.9,
-                    "lng": 108.2
-                },
-                {
-                    "name": "涿邪山",
-                    "lat": 43.58829,
-                    "lng": 104.661255,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_guanglu",
-                                "name": "光禄城",
-                                "lat": 41.9,
-                                "lng": 108.2
-                            }
-                        ]
-                    }
-                }
-            ],
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_douweihunhe",
-                        "name": "都尉溷河",
-                        "lat": 47.859243,
-                        "lng": 103.96637
-                    }
-                ]
-            },
-            "chronicleFrom": "city_toumancheng",
-            "targetLat": 47.05,
-            "targetLng": 102.55,
-            "myTroops": 20000,
-            "enemyFactionId": "yudan_xiongnu",
-            "enemyFactionName": "单于太子部",
-            "enemyGeneralId": "yudan_taizi",
-            "enemyTroops": 20000,
-            "introLines": []
-        },
-        "strategicAnchors": [
-            {
-                "kind": "depart",
-                "name": "头曼城",
-                "lat": 41.302589,
-                "lng": 108.50647
-            }
-        ]
-    },
-    {
         "id": "evt_0461",
         "baton": "23",
         "year": -124,
@@ -11042,13 +10440,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "高阙塞北右贤王牙帐",
-            "routeVia": [
-                {
-                    "name": "朔方",
-                    "lat": 40.75,
-                    "lng": 108.65
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -13797,6 +13188,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lng": 10.925
         },
         "leadGeneralId": "luoma_diguo_gen_8",
+        "leadFactionId": "luoma_gongheguo",
         "strategic": [
             "罗马都城骤变后，元老院与执政官马克·安东尼矛盾激化，承袭旧主名分的青年屋大维广募老兵与安东尼分庭抗礼。公元前四十三年春，安东尼强夺山南高卢并围困穆蒂纳，屋大维随罗马执政官自罗马兼程北上驰援，抵近穆蒂纳外围直扑围城大营。"
         ],
@@ -13825,8 +13217,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "山南高卢重镇穆蒂纳",
             "chronicleCity": {
                 "cityId": "city_bologna",
-                "before": "antonians",
-                "after": "luoma_diguo"
+                "before": "luoma_gongheguo",
+                "after": "luoma_gongheguo"
             },
             "routeVia": [
                 {
@@ -13836,6 +13228,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 }
             ],
             "chronicleFrom": "city_luoma",
+            "leadFactionId": "luoma_gongheguo",
             "targetLat": 44.647,
             "targetLng": 10.925,
             "myTroops": 20000,
@@ -14525,6 +13918,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lng": 20.62
         },
         "leadGeneralId": "luoma_diguo_gen_8",
+        "leadFactionId": "luoma_gongheguo",
         "strategic": [
             "罗马后三头彻底决裂，马克·安东尼分封东方属地予埃及王室激怒罗马元老院，东西两大阵营正式宣战。公元前三十一年秋，屋大维率水师跨海抢占科孚诸港截断敌军粮道，安东尼船队被困锁于疫病横行的安布拉基亚湾，只得焚弃空船驶出阿克兴湾口强行突围。"
         ],
@@ -14553,8 +13947,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "希腊西岸安布拉基亚湾口阿克兴海域",
             "chronicleCity": {
                 "cityId": "city_anbulajiya",
-                "before": "antonians",
-                "after": "luoma_diguo"
+                "before": "luoma_gongheguo",
+                "after": "luoma_gongheguo"
             },
             "routeVia": [
                 {
@@ -14595,6 +13989,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 }
             },
             "chronicleFrom": "city_brundisium",
+            "leadFactionId": "luoma_gongheguo",
             "targetLat": 38.945,
             "targetLng": 20.62,
             "myTroops": 20000,
@@ -14626,6 +14021,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lng": 29.892
         },
         "leadGeneralId": "luoma_diguo_gen_8",
+        "leadFactionId": "luoma_gongheguo",
         "strategic": [
             "阿克兴战后，留守希腊的军团在将领出逃后归附屋大维，小亚细亚、叙利亚与犹太诸藩纷纷倒戈输诚，埃及顿时孤悬海隅。屋大维移师爱琴海筹饷并冒严冬风浪返布林迪西安抚老兵，稳固亚平宁后方后严词拒绝安东尼与埃及宫廷的求和之请。",
             "公元前三十年夏，屋大维统领海陆重兵经罗得城东渡，自叙利亚南下，经佩鲁西姆入埃及，与西线副将形成东西铁钳合围孤城亚历山大里亚。穷途末路的马克·安东尼收拢残余舰船与步骑，依托东郊赛马场发起决死反扑。"
@@ -14656,7 +14052,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "chronicleCity": {
                 "cityId": "city_yalishanda",
                 "before": "tuolemi",
-                "after": "luoma_diguo"
+                "after": "luoma_gongheguo"
             },
             "routeVia": [
                 {
@@ -14733,6 +14129,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 ]
             },
             "chronicleFrom": "city_anbulajiya",
+            "leadFactionId": "luoma_gongheguo",
             "targetLat": 31.198,
             "targetLng": 29.892,
             "myTroops": 30000,
@@ -15949,73 +15346,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0610",
-        "baton": "30",
-        "year": 18,
-        "season": 2,
-        "title": "莒县之战",
-        "kind": "battle",
-        "place": {
-            "name": "琅邪莒县至泰山南麓",
-            "lat": 35.578,
-            "lng": 118.832
-        },
-        "leadGeneralId": "chimei_fanchong",
-        "strategic": [
-            "王莽建新国后强推王田与改制致农商俱困，加之连岁旱蝗与黄河决口，青徐一带饥民相望。公元十八年秋，琅邪人樊崇在莒县聚众起兵抗暴并转入泰山群峰立寨，各路饥民豪杰纷纷投奔共推樊崇领兵，新国青徐官府闻警震恐，急调郡县官军进山围剿。"
-        ],
-        "tactical": [
-            "泰山南麓冈峦起伏，樊崇麾下无文书旌旗，亦无繁复部曲。义军仅凭口头盟约作战。面对进山围剿的新国青徐官军，泰山义众依托山谷险隘居高列阵。每逢接战皆由最勇悍壮士居前猛冲，喊杀震动山林。青徐官军阵线在俯冲下正迅速溃散。"
-        ],
-        "source": "《后汉书·刘玄刘盆子列传》《汉书·王莽传》",
-        "chapter": {
-            "no": 12,
-            "title": "条顿堡与新莽光武起兵",
-            "act": 2,
-            "actTitle": "古典军团与丝路凿空",
-            "first": false,
-            "actFirst": false
-        },
-        "battleCategory": "野战",
-        "winner": "attacker",
-        "battle": {
-            "generalId": "chimei_fanchong",
-            "battleId": "chron:evt_0610",
-            "battleName": "莒县之战",
-            "battleYear": 18,
-            "battleType": "field",
-            "battleCategory": "野战",
-            "role": "attacker",
-            "targetName": "琅邪莒县至泰山南麓",
-            "chronicleCity": {
-                "cityId": "city_ju",
-                "before": "dixiang",
-                "after": "chimei"
-            },
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_ju",
-            "targetLat": 35.578,
-            "targetLng": 118.832,
-            "myTroops": 10000,
-            "enemyFactionId": "dixiang",
-            "enemyFactionName": "新国",
-            "enemyGeneralId": "dixiang_shouling",
-            "enemyTroops": 10000,
-            "introLines": []
-        },
-        "strategicAnchors": [
-            {
-                "kind": "depart",
-                "name": "莒城",
-                "lat": 35.578,
-                "lng": 118.832
-            }
-        ]
-    },
-    {
         "id": "evt_0613",
         "baton": "30",
         "year": 21,
@@ -16092,85 +15422,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "lng": 111.79
             }
         ]
-    },
-    {
-        "id": "evt_0614",
-        "baton": "30",
-        "year": 22,
-        "season": 3,
-        "title": "成昌之战",
-        "kind": "battle",
-        "place": {
-            "name": "东平郡无盐与成昌",
-            "lat": 35.936,
-            "lng": 116.471
-        },
-        "leadGeneralId": "chimei_fanchong",
-        "strategic": [
-            "青徐义众在莒城一带连破郡县官军，声势日盛。公元二十二年冬，新国太师与廉丹统领东线主力进讨，攻克东平无盐。樊崇率义军疾驰来援，令全军以朱砂涂眉以辨敌友。两军迎面逼近成昌，一场血战迫在眉睫。"
-        ],
-        "tactical": [
-            "寒风掠过成昌原野，新国太师不听廉丹留营休兵之谏，执意出无盐迎战。樊崇统领朱砂涂眉的赤眉主力，趁官军疲惫发起潮水般猛冲。赤眉将士悍不畏死、短兵直扑中军，官军前阵瞬间土崩瓦解。唯有廉丹仍率本部死战断后，战局已彻底倾覆。"
-        ],
-        "source": "《汉书·王莽传》《后汉书·刘玄刘盆子列传》",
-        "chapter": {
-            "no": 12,
-            "title": "条顿堡与新莽光武起兵",
-            "act": 2,
-            "actTitle": "古典军团与丝路凿空",
-            "first": false,
-            "actFirst": false
-        },
-        "battleCategory": "野战",
-        "winner": "attacker",
-        "battle": {
-            "generalId": "chimei_fanchong",
-            "battleId": "chron:evt_0614",
-            "battleName": "成昌之战",
-            "battleYear": 22,
-            "battleType": "field",
-            "battleCategory": "野战",
-            "role": "attacker",
-            "targetName": "东平郡无盐与成昌",
-            "chronicleCity": {
-                "cityId": "city_boyang",
-                "before": "dixiang",
-                "after": "chimei"
-            },
-            "routeVia": [
-                {
-                    "name": "东平",
-                    "lat": 35.92,
-                    "lng": 116.3,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_langya",
-                                "name": "琅琊",
-                                "lat": 35.077231,
-                                "lng": 118.363953
-                            },
-                            {
-                                "id": "city_qufu",
-                                "name": "曲阜",
-                                "lat": 35.6,
-                                "lng": 116.98
-                            }
-                        ]
-                    }
-                }
-            ],
-            "chronicleFrom": "city_ju",
-            "targetLat": 35.936,
-            "targetLng": 116.471,
-            "myTroops": 30000,
-            "enemyFactionId": "dixiang",
-            "enemyFactionName": "新国",
-            "enemyGeneralId": "dixiang_gen_130",
-            "enemyTroops": 30000,
-            "introLines": []
-        }
     },
     {
         "id": "evt_0615",
