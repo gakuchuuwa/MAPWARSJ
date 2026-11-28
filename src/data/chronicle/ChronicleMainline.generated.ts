@@ -6377,7 +6377,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "ruo_wangjian",
         "strategic": [
-            "韩国覆灭后，秦军倾力北上攻赵。赵国连遭大旱与地震，李牧仍死守井陉不退。秦国遂行反间计，诱使赵王冤杀李牧。王翦统上地秦军再攻井陉，自太原东下险道。公元前二二八年冬，新失名将的赵军在东阳仓促列阵，企图阻遏秦军出山。"
+            "韩国覆灭后，秦军倾力北上攻赵。赵国连遭大旱与地震，李牧仍死守井陉不退。秦国遂行反间计，诱使赵王冤杀李牧。王翦统上地秦军再攻井陉，自晋阳东下险道。公元前二二八年冬，新失名将的赵军在东阳仓促列阵，企图阻遏秦军出山。"
         ],
         "tactical": [
             "井陉以东的东阳地势渐宽，代将赵葱素无威望，军中仍因冤杀名将怨愤难平。王翦趁赵军士气低落，遣精锐抢先夺占山谷要隘，正面主力顺势猛推。赵军阵线尚未稳固便遭秦军多路穿插，各部各自为战、首尾难顾。东阳防线摇摇欲坠，背后赵都邯郸已再无屏障可依。"
@@ -6514,7 +6514,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 ]
             },
-            "chronicleFrom": "city_zhongshan",
+            "chronicleFrom": "city_handan",
             "targetLat": 39.9,
             "targetLng": 116.41,
             "myTroops": 30000,
@@ -6744,17 +6744,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "before": "chuguo",
                 "after": "qin"
             },
-            "routeVia": [
-                {
-                    "name": "蒙城",
-                    "lat": 33.27,
-                    "lng": 116.56,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -7432,10 +7421,10 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "wazhai_zhanghan",
         "strategic": [
-            "定陶夜袭重创楚军，秦军主力趁胜北渡黄河，将赵军围困巨鹿。秦将王离率边军南下合围，赵国危殆，各路诸侯援军却壁上观望。公元前二〇七年冬，年轻的楚将项羽诛杀畏战上将，亲率楚军渡河救赵。项羽下令砸锅沉船、只带三日干粮，决意与秦军主力死拼到底。"
+            "定陶夜战重创楚师，关东反秦之势骤然受挫，河北赵地随之告急。章邯自定陶破项梁后率秦军主力北渡，与王离所部会师合围巨鹿，又自河畔筑起漫长甬道源源输粟。公元前二〇七年冬，诸侯援师观望不前之际，楚将项羽竟率锐卒强渡漳水，破釜沉舟直逼秦军外营。"
         ],
         "tactical": [
-            "巨鹿城外秦军筑起漫长甬道运粮，王离精锐与外围大营互为犄角。项羽先遣奇兵切断秦军运粮甬道，再率破釜沉舟的楚军直扑王离主力。楚军士卒无一不以一当十，喊杀声震动天地，令壁上观战的诸侯股栗。楚兵呼啸冲破王离外围壁垒，运粮甬道烈焰冲天。"
+            "漳水北岸寒风凛冽，项羽渡河后遣兵截袭粮道，复亲率楚军锐卒猛扑秦营。章邯急令各部护住运粮甬道，策应巨鹿城下王离诸垒。楚军殊死连番冲杀，运粮甬道骤然被绝，王离外围壁垒接连被破，章邯引兵退保棘原，巨鹿城外烽烟四起，棘原营垒与漳水沟壕之间箭石交错。"
         ],
         "source": "史记·项羽本纪；史记·高祖本纪",
         "chapter": {
@@ -7891,12 +7880,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 33.328,
             "lng": 117.614
         },
-        "leadGeneralId": "xianyu_hanxin",
+        "leadGeneralId": "han_d_liubang",
         "strategic": [
             "汜水大破楚军、成皋易手，楚军粮尽被迫鸿沟议和，项羽率疲师东归。刘邦采纳谋士之计撕毁和约追击，重赏裂土招来韩信、彭越诸路汉军会师。公元前二〇二年冬，汉军与诸侯主力在垓下合围楚军。楚营粮草将尽，四面皆是汉军连绵营垒，大战一发即起。"
         ],
         "tactical": [
-            "垓下原野四面合围，韩信亲统中军迎战项羽，孔、费二将分居左右两翼。韩信先以中军佯退诱敌深入，待项羽锐气稍泄，两翼骤然合拢夹击。入夜后汉营四面响起凄婉楚歌，本就粮尽疲惫的楚军军心瞬间动摇。重重围困与歌声交织之下，霸王项羽与残部已陷入绝境。"
+            "垓下原野四面合围，刘邦坐镇后军督战，命韩信亲统中军迎战项羽，孔、费二将分居左右两翼。韩信先以中军佯退诱敌深入，待项羽锐气稍泄，两翼骤然合拢夹击。入夜后汉营四面响起凄婉楚歌，本就粮尽疲惫的楚军军心瞬间动摇。重重围困与歌声交织之下，霸王项羽与残部已陷入绝境。"
         ],
         "source": "史记·项羽本纪；史记·高祖本纪；史记·淮阴侯列传",
         "chapter": {
@@ -7910,7 +7899,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
-            "generalId": "xianyu_hanxin",
+            "generalId": "han_d_liubang",
             "battleId": "chron:evt_0377",
             "battleName": "垓下之战",
             "battleYear": -202,
@@ -7947,7 +7936,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 ]
             },
-            "chronicleFrom": "city_linzi",
+            "chronicleFrom": "city_hulaoguan",
             "targetLat": 33.328,
             "targetLng": 117.614,
             "myTroops": 30000,
@@ -8038,7 +8027,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "han_d_liubang",
         "strategic": [
-            "马邑守将被逼投降匈奴，引草原铁骑南下攻破太原，震动长安。汉帝刘邦勃然大怒，不顾严寒亲率步骑北征，在铜鞮大破叛军。公元前二〇〇年冬，冒顿示弱北撤，诱使汉帝冒雪率轻骑追至平城。大雪纷飞中，冒顿精骑已自四面悄然合围而来。"
+            "马邑守将被逼投降匈奴，引草原铁骑南下攻破太原，震动洛阳。汉帝刘邦勃然大怒，不顾严寒亲率步骑北征，在铜鞮大破叛军。公元前二〇〇年冬，冒顿示弱北撤，诱使汉帝冒雪率轻骑追至平城。大雪纷飞中，冒顿精骑已自四面悄然合围而来。"
         ],
         "tactical": [
             "平城白登山寒风凛冽、大雪封路，汉军后续步兵远远落在山外。冒顿骤然现出全部精锐，按四色骏马分列四方，将白登山围得铁桶一般。汉军士卒冻伤坠指、粮水断绝，接连苦撑数日仍突围无望。绝境之中，谋士陈平正悄悄筹划一道厚赂阏氏的脱险秘计。"
@@ -8111,7 +8100,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 ]
             },
-            "chronicleFrom": "city_changan",
+            "chronicleFrom": "city_luoyang",
             "targetLat": 40.08,
             "targetLng": 113.3,
             "myTroops": 20000,
@@ -8229,14 +8218,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
     {
         "id": "evt_0384",
         "baton": "19",
-        "year": -197,
-        "season": 2,
+        "year": -196,
+        "season": 3,
         "title": "曲逆之战",
         "kind": "battle",
         "place": {
-            "name": "邯郸北境与曲逆原野",
-            "lat": 36.61,
-            "lng": 114.49
+            "name": "中山曲逆原野",
+            "lat": 38.84,
+            "lng": 115.13
         },
         "leadGeneralId": "han_d_liubang",
         "strategic": [
@@ -8260,45 +8249,27 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "generalId": "han_d_liubang",
             "battleId": "chron:evt_0384",
             "battleName": "曲逆之战",
-            "battleYear": -197,
+            "battleYear": -196,
             "battleType": "field",
             "battleCategory": "野战",
             "role": "attacker",
-            "targetName": "邯郸北境与曲逆原野",
+            "targetName": "中山曲逆原野",
             "chronicleCity": {
                 "cityId": "city_handan",
                 "before": "han_d",
                 "after": "han_d"
             },
-            "routeVia": [
-                {
-                    "name": "房子",
-                    "lat": 37.65,
-                    "lng": 114.43,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                }
-            ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_xingtai",
-                        "name": "邢台",
-                        "lat": 37.07,
-                        "lng": 114.5
-                    }
-                ]
+                "hops": []
             },
-            "chronicleFrom": "city_changan",
-            "targetLat": 36.61,
-            "targetLng": 114.49,
+            "chronicleFrom": "city_handan",
+            "targetLat": 38.84,
+            "targetLng": 115.13,
             "myTroops": 20000,
             "enemyFactionId": "dai_chenxi",
             "enemyFactionName": "代藩",
-            "enemyGeneralId": "dai_chenxi_gen_46",
+            "enemyGeneralId": "dai_chenxi_gen_44",
             "enemyTroops": 20000,
             "introLines": []
         }
@@ -8350,46 +8321,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "晋阳",
-                    "lat": 37.87,
-                    "lng": 112.55,
-                    "leg": {
-                        "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_hedong",
-                                "name": "安邑",
-                                "lat": 35.15,
-                                "lng": 111
-                            },
-                            {
-                                "id": "city_quwo",
-                                "name": "曲沃",
-                                "lat": 35.631,
-                                "lng": 111.474
-                            },
-                            {
-                                "id": "city_linfen",
-                                "name": "临汾",
-                                "lat": 36.088,
-                                "lng": 111.516724
-                            },
-                            {
-                                "id": "city_lingshiguan",
-                                "name": "灵石关",
-                                "lat": 36.844462,
-                                "lng": 111.796875
-                            },
-                            {
-                                "id": "city_daling",
-                                "name": "大陵",
-                                "lat": 37.42,
-                                "lng": 112.02
-                            }
-                        ]
-                    }
-                },
-                {
                     "name": "雁门关",
                     "lat": 39.19,
                     "lng": 112.87,
@@ -8406,7 +8337,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 }
             ],
-            "chronicleFrom": "city_changan",
+            "chronicleFrom": "city_taiyuan",
             "targetLat": 40.44,
             "targetLng": 113.75,
             "myTroops": 18000,
@@ -8431,7 +8362,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "han_d_liubang",
         "strategic": [
-            "参合斩杀叛首后，淮南王英布因兔死狗烹之惧举兵反汉，连破荆楚诸地。汉帝刘邦抱病亲征，统汉军东出函谷关，汇集关东兵马东南疾进。公元前一九六年冬，汉军与淮南叛军主力于蕲西旷野正面相遇。刘邦虽病重在身，仍坚持亲临阵前督战。"
+            "参合斩杀叛首后，淮南王英布因兔死狗烹之惧举兵反汉，连破荆楚诸地。汉帝刘邦抱病亲征，统汉军自洛阳东进，汇集关东兵马东南疾进。公元前一九六年冬，汉军与淮南叛军主力于蕲西旷野正面相遇。刘邦虽病重在身，仍坚持亲临阵前督战。"
         ],
         "tactical": [
             "英布摆出酷似昔日项羽的强悍阵型，企图以凌厉冲杀击垮汉军中军。刘邦怒英布僭越，仍冷静指挥汉军稳守防线、轮番消耗叛军锐气。两军在蕲西原野血战胶着，刘邦亲临险地甚至身中流矢。重伤之躯咬牙不退，汉军精锐正借刘邦亲临的威势发起最后反扑。"
@@ -8462,20 +8393,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "after": "han_d"
             },
             "routeVia": [
-                {
-                    "name": "函谷关",
-                    "lat": 34.615131,
-                    "lng": 110.915222
-                },
-                {
-                    "name": "洛阳",
-                    "lat": 34.62,
-                    "lng": 112.45,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
                 {
                     "name": "商丘",
                     "lat": 34.41,
@@ -8516,7 +8433,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 ]
             },
-            "chronicleFrom": "city_changan",
+            "chronicleFrom": "city_luoyang",
             "targetLat": 33.65,
             "targetLng": 116.97,
             "myTroops": 20000,
@@ -43034,7 +42951,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "公元七五五年冬，范阳节度使安禄山起兵反叛，安史之乱骤然爆发，河北诸郡望风瓦解。危难之际，常山太守颜杲卿与平原太守颜真卿毅然在贼后起兵响应朝廷，切断叛军归路。公元七五六年春，安禄山急遣史思明回师猛攻恒州常山郡城，颜杲卿率孤城军民死守待援。"
         ],
         "tactical": [
-            "燕将史思明自饶阳、蔡希德自博陵、牛廷玠自河内合兵围攻常山。颜杲卿起兵仅八日城防未固，连番遣使赴太原向河东节度使王承业告急，王承业竟拥兵坐视不救。颜杲卿与长史袁履谦率军民昼夜死守，战至井水枯竭、粮矢俱尽，东门外城崩陷，燕兵涌入，二人被执不屈。"
+            "燕将史思明自饶阳、蔡希德自博陵、牛廷玠自河内合兵围攻常山。颜杲卿起兵仅八日城防未固，连番遣使赴晋阳向河东节度使王承业告急，王承业竟拥兵坐视不救。颜杲卿与长史袁履谦率军民昼夜死守，战至井水枯竭、粮矢俱尽，东门外城崩陷，燕兵涌入，二人被执不屈。"
         ],
         "source": "旧唐书·忠义颜杲卿传；资治通鉴·唐纪三十四",
         "chapter": {
@@ -43180,7 +43097,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "liwang_liguangbi",
         "strategic": [
-            "长安失守、唐肃宗灵武即位后，北都太原晋阳成为屏护关中与河朔的关键支点。公元七五七年春，燕军大将史思明、蔡希德等四路重兵合围太原，企图扫清北线直捣朔方。河东节度使李光弼坐镇晋阳，以区区残兵修墙掘道，迎来一场惊心动魄的孤城守卫战。"
+            "长安失守、唐肃宗灵武即位后，北都太原晋阳成为屏护关中与河朔的关键支点。公元七五七年春，燕军大将史思明、蔡希德等四路重兵合围晋阳，企图扫清北线直捣朔方。河东节度使李光弼坐镇晋阳，以区区残兵修墙掘道，迎来一场惊心动魄的孤城守卫战。"
         ],
         "tactical": [
             "史思明偕蔡希德、高秀岩、牛廷玠四路猛攻晋阳，唐将李光弼拆民屋烧砖补墙，造巨石炮轰击燕阵，又潜穿地道出城外以木柱支撑，每逢燕军堆土山逼城便焚毁底木令土山崩塌。及史思明北还范阳、留蔡希德守营，李光弼募敢死士自地道乘夜突袭燕军大营。"
@@ -43246,7 +43163,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "lingwu_guoziyi",
         "strategic": [
-            "太原坚守拖住燕军北线之际，唐肃宗移驻凤翔岐山，调集朔方精锐与回纥援骑筹划收复两京。公元七五七年秋，天下兵马副元帅郭子仪统率李嗣业、王思礼与仆固怀恩自岐山东进，直抵长安城南潏水之北香积寺。燕将安守忠列阵以待，收复帝都的决战即将打响。"
+            "晋阳坚守拖住燕军北线之际，唐肃宗移驻凤翔岐山，调集朔方精锐与回纥援骑筹划收复两京。公元七五七年秋，天下兵马副元帅郭子仪统率李嗣业、王思礼与仆固怀恩自岐山东进，直抵长安城南潏水之北香积寺。燕将安守忠列阵以待，收复帝都的决战即将打响。"
         ],
         "tactical": [
             "唐副元帅郭子仪与王思礼、李嗣业、仆固怀恩同燕将安守忠、李归仁战于长安南香积寺北。李归仁挑击致唐前军乱，李嗣业乃肉袒执长刀立于阵前大呼奋击，稳住阵脚。燕精骑伏于阵东欲袭唐背，仆固怀恩引回纥叶护铁骑自南山绕出其后，于黄埃中攒射夹攻敌阵。"
@@ -44014,7 +43931,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "tang_gen_496",
         "strategic": [
-            "公元七八一年，魏博田悦联合恒冀、淄青起兵抗命，重兵围困忠于朝廷的洺州临洺，守将张伾孤城血战。同年秋，河东节度使马燧自太原南下出壶关，会昭义李抱真于潞州，并合神策先锋李晟星夜东越太行驰援。田悦遣大将杨朝光据双冈阻援，临洺城外大战一触即发。"
+            "公元七八一年，魏博田悦联合恒冀、淄青起兵抗命，重兵围困忠于朝廷的洺州临洺，守将张伾孤城血战。同年秋，河东节度使马燧自晋阳南下出壶关，会昭义李抱真于潞州，并合神策先锋李晟星夜东越太行驰援。田悦遣大将杨朝光据双冈阻援，临洺城外大战一触即发。"
         ],
         "tactical": [
             "魏博田悦围张伾于临洺，遣大将杨朝光据城外双冈筑东西二栅阻援。唐河东节度使马燧与昭义李抱真、神策先锋李晟合兵进逼双冈，马燧乘夜推战车塞堑，拂晓纵火猛攻杨朝光东栅。田悦闻讯悉众来战，马燧自当其冲，李抱真、李晟率精骑两翼合击，双冈原野血战正烈。"

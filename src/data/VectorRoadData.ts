@@ -12530,29 +12530,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "倒马关-保定",
-                type: "road",
-                id: "road_city_daomaguan_city_baoding_1780158229533",
-                startConnection: "city_daomaguan",
-                endConnection: "city_baoding"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [114.768677, 38.861098],
-                    [114.950868, 38.743228],
-                    [114.996236, 38.767974],
-                    [115.091098, 38.809219],
-                    [115.128218, 38.850463],
-                    [115.243702, 38.895832],
-                    [115.293195, 38.924703],
-                    [115.48, 38.87],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "武州塞-大同",
                 type: "road",
                 id: "road_city_wuzhousai_city_datong_1780158229593",
@@ -25508,26 +25485,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [114.78176631698386, 38.38027881007906],
                     [114.84363265023582, 38.433896298897416],
                     [115.0626, 38.4708],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "中山-保定",
-                type: "road",
-                id: "road_city_zhongshan_city_baoding_1782930019014",
-                startConnection: "city_zhongshan",
-                endConnection: "city_baoding"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [115.0626, 38.4708],
-                    [115.07460029437644, 38.65249067638764],
-                    [115.124093360978, 38.68136163190522],
-                    [115.31381678295064, 38.77622334289154],
-                    [115.48, 38.87],
                 ]
             }
         },
@@ -95158,6 +95115,65 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [114.82538970703126, 36.92119274925746],
                     [114.87030029296876, 36.86204269508728],
                     [114.95, 36.75],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "倒马关-⚔曲逆",
+                type: "road",
+                id: "road_city_daomaguan_bf_quyi_1795852747059",
+                startConnection: "city_daomaguan",
+                endConnection: "bf_quyi"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [114.768677, 38.861098],
+                    [114.950868, 38.743228],
+                    [115.13, 38.84],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "保定-⚔曲逆",
+                type: "road",
+                id: "road_city_baoding_bf_quyi_1795852752975",
+                startConnection: "city_baoding",
+                endConnection: "bf_quyi"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [115.48, 38.87],
+                    [115.317941, 38.949449],
+                    [115.293195, 38.924703],
+                    [115.13, 38.84],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "中山-保定",
+                type: "road",
+                id: "road_city_zhongshan_city_baoding_1795852787705",
+                startConnection: "city_zhongshan",
+                endConnection: "city_baoding"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [115.0626, 38.4708],
+                    [115.14734, 38.593906],
+                    [115.194176, 38.642303],
+                    [115.23945, 38.676649],
+                    [115.276919, 38.689139],
+                    [115.34405, 38.73129],
+                    [115.48, 38.87],
                 ]
             }
         },
