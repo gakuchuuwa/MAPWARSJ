@@ -120,7 +120,7 @@ export class GameMap {
     /** 预取要等镜头稳下来再发，别和当前层级的可见瓦片抢同一个域的连接 */
     private static readonly HILLSHADE_PREFETCH_DELAY_MS = 2500;
 
-    constructor(containerId: string) {
+    constructor(containerId: string, initialCenter?: L.LatLngTuple) {
         this.containerId = containerId;
 
         const { lat, lng } = TILE_CONFIG.MAP_CENTER;
@@ -131,7 +131,7 @@ export class GameMap {
 
         // 初始化
         this.map = L.map(containerId, {
-            center: [lat, lng],
+            center: initialCenter ?? [lat, lng],
             zoom: 9, // 🔴 [2026-09-24 主人定] 开局一律 ZOOM9（原 8）
             minZoom: 9,
             // 🔴 [2026-11-16 主人令「把 ZOOM10 删掉，以后不用了，海战已经换了」] 战略地图锁死 zoom 9

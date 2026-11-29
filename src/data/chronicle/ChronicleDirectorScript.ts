@@ -186,9 +186,9 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // 🔴 [2026-11-27 UU C03] P1：删与 from 重复的途经佩拉；P2：拉斯特涅斯＝内应非守城统帅
     B('evt_0210', '10', 'gen_philip_ii', 'attacker', 'chalkidike', 'attacker', { enemyGeneralId: 'chalkidike_lasiteniesi', from: 'city_salonica', city: at('city_aolinsuosi', 'chalkidike', 'maqidun'), troops: 18000, finalLeg: land() }),
     // 🔴 [2026-11-29 DD 补场] 腓力二世巴尔干三连：阿尔迪亚伊、色雷斯、多瑙河（同将亲征，续行）
-    B('evt_0212', '10', 'gen_philip_ii', 'attacker', 'yili', 'attacker', { enemyGeneralId: 'yili_pleuratus_i', from: 'city_salonica', troops: 20000, loserTroops: 10000, finalLeg: land() }),
-    B('evt_0216', '10', 'gen_philip_ii', 'attacker', 'seleisi', 'attacker', { enemyGeneralId: 'seleisi_kersobleptes', from: 'city_salonica', troops: 30000, loserTroops: 15000, finalLeg: land() }),
-    B('evt_0219', '10', 'gen_philip_ii', 'attacker', 'sijitai', 'attacker', { enemyGeneralId: 'sijitai_ateas', from: 'city_perinthus', troops: 30000, loserTroops: 15000, finalLeg: land() }),
+    B('evt_0212', '10', 'gen_philip_ii', 'attacker', 'yili', 'attacker', { enemyGeneralId: 'yili_pleuratus_i', from: 'city_salonica', troops: 20000, route: [p('佩拉', 40.76, 22.5192, land())], loserTroops: 10000, finalLeg: land() }),
+    B('evt_0216', '10', 'gen_philip_ii', 'attacker', 'seleisi', 'attacker', { enemyGeneralId: 'seleisi_kersobleptes', from: 'city_salonica', troops: 30000, route: [p('佩拉', 40.76, 22.5192, land())], loserTroops: 15000, finalLeg: land() }),
+    B('evt_0219', '10', 'gen_philip_ii', 'attacker', 'sijitai', 'attacker', { enemyGeneralId: 'sijitai_ateas', from: 'city_perinthus', troops: 30000, route: [p('佩林索斯', 40.98, 27.96, land())], loserTroops: 15000, finalLeg: land() }),
     B('evt_0220', '10', 'gen_philip_ii', 'attacker', 'boootiya', 'attacker', { enemyGeneralId: 'bfe2_theagenes', from: 'city_salonica', troops: 30000, route: [p('佩拉', 40.76, 22.5192, land()), p('迪翁', 40.17, 22.49, land()), p('佩利纳', 39.57, 21.93, land())] }), // 待查史书出发地
     // ── 第 11 棒 · 亚历山大 ──
     B('evt_0223', '11A', 'gen_alexander_great', 'attacker', 'boootiya', 'attacker', { enemyGeneralId: 'dibisi_phoinix', from: 'city_peiliang', city: at('city_thebes', 'boootiya', 'maqidun'), troops: 30000, loserTroops: 15000, route: [p('佩利纳', 39.57, 21.93, land())], finalLeg: land() }),

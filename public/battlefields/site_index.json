@@ -4,7 +4,7 @@
  "size": 120,
  "cellMeters": 25,
  "passableAll": true,
- "generatedAt": "2026-11-27T03:13:23.563Z",
+ "generatedAt": "2026-11-29T05:36:59.878Z",
  "records": [
   {
    "id": "city_weiyeena",
@@ -21401,13 +21401,13 @@
   {
    "id": "city_phraaspa",
    "file": "site_city_phraaspa.json",
-   "bytes": 287606,
+   "bytes": 287611,
    "koppen": "Dsa",
    "theme": "PALAEARCTIC_EUROPE_MEDITERRANEAN",
    "water": "WorldCover",
    "waterCells": 0,
    "waterPct": 0,
-   "reliefM": 349,
+   "reliefM": 159,
    "cliffs": 0,
    "top": "Grass 3 91.6% · Forest, Mediterranean 5% · Pine Forest 2.2% · Forest, Autumn 0.8%",
    "verify": "ok"

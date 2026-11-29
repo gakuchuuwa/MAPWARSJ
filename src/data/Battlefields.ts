@@ -840,6 +840,14 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         scriptYear: -512,
         note: '编年史 evt_0041 斯特鲁马河战役（前512，波斯梅加巴佐斯 vs 佩奥尼亚诸部）。距最近据点安菲波利斯 40.02km，>25km 独立建场。不画路。',
     },
+    {
+        id: 'bf_pasargada',
+        name: '帕萨尔加德',
+        lat: 30.194,
+        lng: 53.167,
+        scriptYear: -550,
+        note: '编年史 evt_0001 帕萨尔加德之战（前550，波斯居鲁士二世 vs 米底）。距最近据点波斯波利斯约 40km，>25km 独立建场。不画路。',
+    },
 
     {
         id: 'bf_fanhonghua_yuanye',

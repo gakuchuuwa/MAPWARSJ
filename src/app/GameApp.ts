@@ -259,7 +259,11 @@ export class GameApp {
             CityAssetManager.prepareDeferredFlagQueue(activeFactions);
 
             // [OPTIMIZATION-STARTUP] 先出地图+山体，再 await 旗号占位（避免长时间纯黑屏）
-            this.map = new GameMap('map');
+            // 开局先加载历史模式出生点一带，避免默认视口的瓦片占用 Worker 和下载连接。
+            const openingCity = import.meta.env.DEV ? CITIES.find((city) => city.id === PLAYER_START_CITY_ID) : undefined;
+            this.map = new GameMap('map', openingCity
+                ? [openingCity.lat + PLAYER_START_OFFSET.lat, openingCity.lng + PLAYER_START_OFFSET.lng]
+                : undefined);
             this.perfMonitor.markBootPhase('Leaflet 地图');
             LandSeaSystem.initialize();
             LandTerrainSystem.initialize();
