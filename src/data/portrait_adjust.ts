@@ -9632,11 +9632,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/BURMESE/__闲置__DIANQIAN_37.png": {
-            "scale": 1.23,
-            "offsetX": 0,
-            "offsetY": -16
-        },
         "/assets/BYZANTINE/__闲置__WEST_ASIA_13.png": {
             "scale": 0.98,
             "offsetX": 0,
@@ -12512,11 +12507,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_95.png": {
-            "scale": 1.31,
-            "offsetX": 29,
-            "offsetY": 36
-        },
         "/assets/CENTRAL/qin_hengyi.png": {
             "scale": 1.07,
             "offsetX": 0,
@@ -12706,6 +12696,31 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.1,
             "offsetX": -3,
             "offsetY": 12
+        },
+        "/assets/ATHENIANS/xila_xanthippus.png": {
+            "scale": 1.07,
+            "offsetX": -17,
+            "offsetY": 38
+        },
+        "/assets/BURMESE/pagan_narathihapate.png": {
+            "scale": 1.23,
+            "offsetX": 0,
+            "offsetY": -16
+        },
+        "/assets/CENTRAL/qin_weisili.png": {
+            "scale": 1.31,
+            "offsetX": 29,
+            "offsetY": 36
+        },
+        "/assets/KOREA/goryeo_piaoxi.png": {
+            "scale": 1.14,
+            "offsetX": 0,
+            "offsetY": -10
+        },
+        "/assets/ROMA/luoma_gongheguo_marcius.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": -25
         }
     },
     "folderGuides": {

@@ -8396,7 +8396,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
     {
         "id": "evt_0384",
         "baton": "19",
-        "year": -196,
+        "year": -197,
         "season": 3,
         "title": "曲逆之战",
         "kind": "battle",
@@ -8427,7 +8427,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "generalId": "han_d_liubang",
             "battleId": "chron:evt_0384",
             "battleName": "曲逆之战",
-            "battleYear": -196,
+            "battleYear": -197,
             "battleType": "field",
             "battleCategory": "野战",
             "role": "attacker",
