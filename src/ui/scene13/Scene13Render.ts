@@ -29,7 +29,7 @@ import {
     getDizhanUnitEffectRatio,
     syncScene13SkillCastMeta,
 } from './Scene13SkillVfx';
-import type { WarBank } from './Scene13Types';
+import type { DecorSprite, WarBank, WarBuilding } from './Scene13Types';
 
 /** 该动作的「整组（8 向）都到齐」判定：倒戈兵的本方染色素材是分批到的，整组齐了才换色，免得一队人花斑 */
 /** 乱入者 / 维序者名牌字体（见 render 开头「画布基础字体」） */
@@ -300,11 +300,26 @@ export function render(this: Scene13WarLayer): void {
         }
     }
 
+    // 攻城时按精灵查受损建筑，避免每棵树和每块贴花都扫一遍守方建筑与城门。
+    let buildingsBySprite: Map<DecorSprite, WarBuilding> | undefined;
+    if (this.battleType === 'siege' || this.deCampaignMapId) {
+        buildingsBySprite = new Map();
+        for (const building of this.defBuildings) {
+            if (!buildingsBySprite.has(building.sprite)) buildingsBySprite.set(building.sprite, building);
+        }
+        for (const gate of this.wallGates) {
+            if ((gate.key === 'STONE_GATE' || gate.key === 'WOOD_WALL') && !buildingsBySprite.has(gate.sprite)) {
+                buildingsBySprite.set(gate.sprite, gate);
+            }
+        }
+    }
+
     // 1) 先画所有地面贴花层（z <= -5：道路 DECAL_PATH_*、贴地花草、农田、弹坑裂隙），确保道路等永远在尸体下方
     let flatEndIdx = 0;
     while (flatEndIdx < vis.length && vis[flatEndIdx].kind === 'environment' && vis[flatEndIdx].z <= -5) {
         const _td0 = perfDetail ? performance.now() : 0;
-        this.drawDecorSprite(ctx, vis[flatEndIdx].sprite!, vis[flatEndIdx].y);
+        const { sprite, y } = vis[flatEndIdx];
+        this.drawDecorSprite(ctx, sprite!, y, buildingsBySprite?.get(sprite!));
         if (perfDetail) _tDrawDecor += performance.now() - _td0;
         flatEndIdx++;
     }
@@ -378,7 +393,8 @@ export function render(this: Scene13WarLayer): void {
         const v = vis[vi2];
         if (v.kind === 'environment') {
             const _td0 = perfDetail ? performance.now() : 0;
-            this.drawDecorSprite(ctx, v.sprite!, v.y);
+            const sprite = v.sprite!;
+            this.drawDecorSprite(ctx, sprite, v.y, buildingsBySprite?.get(sprite));
             if (perfDetail) _tDrawDecor += performance.now() - _td0;
             continue;
         }

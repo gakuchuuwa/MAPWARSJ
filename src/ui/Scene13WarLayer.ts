@@ -4988,7 +4988,7 @@ export class Scene13WarLayer {
         }
     }
 
-    drawDecorSprite(g: CanvasRenderingContext2D, s: DecorSprite, drawY: number = s.y): void {
+    drawDecorSprite(g: CanvasRenderingContext2D, s: DecorSprite, drawY: number, building?: WarBuilding): void {
         const na = this.natureCache[s.asset];
         if (!na || !na.img || !(na.img.complete || na.img instanceof HTMLCanvasElement) || !na.meta) return;
         const m = na.meta;
@@ -5041,11 +5041,7 @@ export class Scene13WarLayer {
         const sy = gridCols > 0 ? Math.floor(fr / gridCols) * sh : 0;
         // scale 未设置 = 原尺寸原路径（其余装饰逐像素不变）；设置时尺寸与锚点等比缩放，脚点仍落在 (s.x, drawY)
         const k = s.scale ?? 1;
-        let bld: WarBuilding | undefined;
-        if ((this.battleType === 'siege' || !!this.deCampaignMapId) && !s.collapse && !s.destroyed && !s.asset.includes('_RUBBLE')) {
-            for (const b of this.defBuildings) if (b.sprite === s) { bld = b; break; }
-            if (!bld) for (const b of this.wallGates) if ((b.key === 'STONE_GATE' || b.key === 'WOOD_WALL') && b.sprite === s) { bld = b; break; }
-        }
+        const bld = building && !s.collapse && !s.destroyed && !s.asset.includes('_RUBBLE') ? building : undefined;
         // 🔴 [2026-10-16 主人令「攻城武器，打栅栏？和打城墙说75%，50%，25%就可以通行，一致吗？有残垣断壁的感觉吗？」「请执行」]
         //    木栅栏 / 强木栅栏 / 篱笆在受损或 75%/50%/25% 破口时，垫碎木/碎石底座并按 4 竖条参差截断上部桩尖，呈现高低犬牙交错的断桩残垣。
         let woodKeepH = 1;
