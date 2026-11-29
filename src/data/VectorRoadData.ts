@@ -91600,31 +91600,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "底比斯-⚔马拉松之战",
-                type: "road",
-                id: "road_city_thebes_bf_malasong_1795319513140",
-                startConnection: "city_thebes",
-                endConnection: "bf_malasong"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [23.31, 38.32],
-                    [23.381031, 38.456626],
-                    [23.431389, 38.472732],
-                    [23.487221, 38.476798],
-                    [23.518947, 38.420169],
-                    [23.533011, 38.386461],
-                    [23.737398, 38.275841],
-                    [23.78948, 38.258481],
-                    [23.828298, 38.256235],
-                    [23.97, 38.12],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "雅典-⚔马拉松之战",
                 type: "road",
                 id: "road_city_yadian_bf_malasong_1795319521144",
@@ -95142,6 +95117,52 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [46.08539, 36.181962],
                     [46.126634, 36.194335],
                     [46.2174, 36.3263],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "雅典-底比斯",
+                type: "road",
+                id: "road_city_yadian_city_thebes_1795931618063",
+                startConnection: "city_yadian",
+                endConnection: "city_thebes"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [23.72, 37.98],
+                    [23.616847, 38.028834],
+                    [23.516563, 38.066507],
+                    [23.498456, 38.078844],
+                    [23.472847, 38.08798],
+                    [23.438856, 38.141957],
+                    [23.374361, 38.168581],
+                    [23.361402, 38.182039],
+                    [23.31, 38.32],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "⚔马拉松之战-⚔优卑亚战役",
+                type: "road",
+                id: "road_bf_malasong_bf_youbeiya_1795931630202",
+                startConnection: "bf_malasong",
+                endConnection: "bf_youbeiya"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [23.97, 38.12],
+                    [23.866432, 38.231722],
+                    [23.737398, 38.275841],
+                    [23.54786, 38.380033],
+                    [23.536479, 38.444714],
+                    [23.584692, 38.474518],
+                    [23.5947, 38.4633],
                 ]
             }
         },

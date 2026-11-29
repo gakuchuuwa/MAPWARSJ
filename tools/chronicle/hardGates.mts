@@ -138,7 +138,7 @@ export function checkFlagClaimBriefingGate(input: {
     return hits;
 }
 
-/** 闸3：wholeBacktrack 硬拦；detour>2× 封章硬拦／未封章 WARN */
+/** 闸3：只拦 wholeBacktrack 全场大折返（2026-11-29 主人令：删除 detour>2× 门槛） */
 export function checkMarchDetourGate(input: {
     eventId: string;
     chapterNo?: number;
@@ -157,22 +157,7 @@ export function checkMarchDetourGate(input: {
         });
     }
     if (input.detourOver2x || (input.detourRatio != null && input.detourRatio > 2)) {
-        if (SEALED_MARCH_DETOUR_WHITELIST.has(input.eventId)) {
-            hits.push({
-                gate: 3,
-                level: 'WARN',
-                eventId: input.eventId,
-                message: `detour>2×（ratio=${input.detourRatio ?? '?'}）封章路网白名单（禁动陆路，待画路清）`,
-            });
-        } else {
-            const sealed = isSealedChapter(input.chapterNo);
-            hits.push({
-                gate: 3,
-                level: sealed ? 'ERROR' : 'WARN',
-                eventId: input.eventId,
-                message: `detour>2×（ratio=${input.detourRatio ?? '?'}）${sealed ? '封章硬拦' : '未封章记账 WARN'}`,
-            });
-        }
+        // 🔴 [2026-11-29 主人令] 删除 detour>2× 门槛：不再硬拦、不再记账。
     }
     return hits;
 }

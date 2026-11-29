@@ -5,7 +5,7 @@
  * 跑法：npx tsx --import ./tools/sim-preload.mjs tools/chronicle/measure-march.mts
  */
 (import.meta as { env?: unknown }).env ??= { DEV: false };
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, renameSync } from 'node:fs';
 import { CITIES_V2 } from '../../src/data/cities_v2.ts';
 import { BATTLEFIELDS } from '../../src/data/Battlefields.ts';
 import { roadRegistry } from '../../src/roads/RoadRegistry.ts';
@@ -379,6 +379,21 @@ const meta = {
     wholeBacktrackCount: wholeBackList.length,
 };
 
+/** 🔴 [2026-11-29 主人令] 输出文件被占用时不再整趟白跑：先写临时文件再改名；改名失败则写时间戳副本并返回实际路径 */
+function writeTextSafe(path: string, text: string): string {
+    const tmp = `${path}.tmp-${process.pid}`;
+    writeFileSync(tmp, text, 'utf8');
+    try {
+        renameSync(tmp, path);
+        return path;
+    } catch {
+        const alt = `${path}.${new Date().toISOString().replace(/[:.]/g, '-')}`;
+        renameSync(tmp, alt);
+        console.log(`⚠ 目标文件被占用，已改写到：${alt}`);
+        return alt;
+    }
+}
+
 const outJson = {
     meta,
     chapters: chapters.map((c) => ({
@@ -393,8 +408,7 @@ const outJson = {
     events,
 };
 
-const jsonPath = '剧本模式/99_GG任务与交付/UU交付_逐场行军实测_2026-11-26.json';
-writeFileSync(jsonPath, JSON.stringify(outJson, null, 2), 'utf8');
+const jsonPath = writeTextSafe('剧本模式/99_GG任务与交付/UU交付_逐场行军实测_2026-11-26.json', JSON.stringify(outJson, null, 2));
 
 const md: string[] = [
     '# UU 交付｜逐场行军实测（2026-11-26）',
@@ -453,8 +467,7 @@ else {
 }
 md.push('');
 
-const mdPath = '剧本模式/99_GG任务与交付/UU交付_逐场行军实测_2026-11-26.md';
-writeFileSync(mdPath, md.join('\n'), 'utf8');
+const mdPath = writeTextSafe('剧本模式/99_GG任务与交付/UU交付_逐场行军实测_2026-11-26.md', md.join('\n'));
 // 🔴 [2026-11-27 第30轮] 闸3：wholeBacktrack 硬拦；封章章 detour>2× 硬拦／未封章 WARN
 const detourRatioById = new Map(detourList.map((d) => [d.id, d.ratio] as const));
 const gate3Hits = [];

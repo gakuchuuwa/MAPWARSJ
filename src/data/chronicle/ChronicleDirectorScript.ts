@@ -134,7 +134,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // ── 第 5 棒 · 客蒙与提洛同盟 ──
     B('evt_0087', '5', 'xila_cimon', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_boges', from: 'city_yadian', city: at('city_anfeibolisi', 'aqimeinide', 'xila'), troops: 7000, route: [p('斯库罗斯', 38.904, 24.563, sea()), p('斯基亚索斯', 39.16, 23.49, sea())], finalLeg: sea('安菲波利斯') }),
     // 2026-11-26 BB续行72：欧律墨冬→雅典
-    B('evt_0094', '5', 'xila_cimon', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_tithraustes', from: 'city_yadian', troops: 30000, route: [p('法塞利斯', 36.52, 30.55, sea('罗得城', '考诺斯', '法塞利斯'))], finalLeg: sea() }), // 待查史书出发地
+    B('evt_0094', '5', 'xila_cimon', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_tithraustes', from: 'city_yadian', troops: 30000, route: [p('法塞利斯', 36.52, 30.55, sea('罗得城', '考诺斯', '法塞利斯'))], finalLeg: sea() }), // 🔴 [2026-11-29 DD] 同将续行：埃伊翁战后回雅典整军再东出，补雅典途经点
     B('evt_0097', '5', 'xila_cimon', 'attacker', 'thasos', 'attacker', { enemyGeneralId: 'thasos_shouling', from: 'city_yadian', city: at('city_thasos', 'thasos', 'xila'), troops: 10000, route: [p('斯库罗斯', 38.904, 24.563, sea()), p('莱姆诺斯', 39.88, 25.06, sea())], finalLeg: sea('萨索斯') }), // 待查史书出发地
     // ── 第 6A 棒 · 伯里克利 ──
     B('evt_0102', '6A', 'xila_pericles', 'attacker', 'lagoniya', 'defender', { enemyGeneralId: 'lagoniya_nicomedes', from: 'city_yadian', city: at('city_thebes', 'boootiya', 'boootiya'), troops: 11500, finalLeg: land() }), // 🔴 [2026-11-27 DD] 25km 并点：塔纳格拉并底比斯；target=底比斯
@@ -184,7 +184,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // 🔴 [2026-11-27 UU C03] P1：from 佩拉，保留迪翁
     B('evt_0206', '10', 'gen_philip_ii', 'attacker', 'phokis', 'attacker', { enemyGeneralId: 'phokis_aonuomakusi', from: 'city_salonica', troops: 23000, loserTroops: 20500, route: [p('迪翁', 40.17, 22.49, land())], finalLeg: land() }),
     // 🔴 [2026-11-27 UU C03] P1：删与 from 重复的途经佩拉；P2：拉斯特涅斯＝内应非守城统帅
-    B('evt_0210', '10', 'gen_philip_ii', 'attacker', 'chalkidike', 'attacker', { enemyGeneralId: 'chalkidike_lasiteniesi', from: 'city_salonica', city: at('city_aolinsuosi', 'chalkidike', 'maqidun'), troops: 18000, finalLeg: land() }),
+    B('evt_0210', '10', 'gen_philip_ii', 'attacker', 'chalkidike', 'attacker', { enemyGeneralId: 'chalkidike_lasiteniesi', from: 'city_salonica', city: at('city_aolinsuosi', 'chalkidike', 'maqidun'), troops: 18000, finalLeg: land() }), // 2026-11-29 DD 撤回：无军团回佩拉的行军记载，不擅自加途经点
     // 🔴 [2026-11-29 DD 补场] 腓力二世巴尔干三连：阿尔迪亚伊、色雷斯、多瑙河（同将亲征，续行）
     B('evt_0212', '10', 'gen_philip_ii', 'attacker', 'yili', 'attacker', { enemyGeneralId: 'yili_pleuratus_i', from: 'city_salonica', troops: 20000, route: [p('佩拉', 40.76, 22.5192, land())], loserTroops: 10000, finalLeg: land() }),
     B('evt_0216', '10', 'gen_philip_ii', 'attacker', 'seleisi', 'attacker', { enemyGeneralId: 'seleisi_kersobleptes', from: 'city_salonica', troops: 30000, route: [p('佩拉', 40.76, 22.5192, land())], loserTroops: 15000, finalLeg: land() }),
@@ -275,7 +275,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // ── 第 19 棒 ──
     B('evt_0381', '19', 'han_d_liubang', 'attacker', 'zhao_han', 'attacker', { enemyGeneralId: 'zhao_han_gen_43', from: 'city_datong', city: at('city_zhending', 'zhao_han', 'han_d'), troops: 20000, route: [p('雁门关', 39.19, 112.87, land('彰国军城')), p('晋阳', 37.87, 112.55, land('秀容川')), p('井陉关', 38.02, 114, land())], finalLeg: land() }),
     // 2026-11-26：前199东垣与前197曲逆是两次出兵；刘邦自长安另出 → 另场出兵（现靠途经点续行）
-    B('evt_0384', '19', 'han_d_liubang', 'attacker', 'dai_chenxi', 'attacker', { enemyGeneralId: 'dai_chenxi_gen_44', from: 'city_handan', city: at('city_handan', 'han_d', 'han_d'), troops: 20000, finalLeg: land() }), // 2026-11-28 主人：前196 曲逆之战——刘邦续行、坐镇邯郸督师，王黄军曲逆，汉军北上击斩侯敞、王黄（史记·高祖本纪／汉书）；撤房子·邢台，战场改 bf_quyi
+    B('evt_0384', '19', 'han_d_liubang', 'attacker', 'dai_chenxi', 'attacker', { enemyGeneralId: 'dai_chenxi_gen_44', from: 'city_handan', city: at('city_handan', 'han_d', 'han_d'), troops: 20000, finalLeg: land() }), // 2026-11-28 主人：前196 曲逆之战——刘邦续行、坐镇邯郸督师，王黄军曲逆，汉军北上击斩侯敞、王黄（史记·高祖本纪／汉书）；撤房子·邢台，战场改 bf_quyi｜2026-11-29 DD 撤回东垣途经点：无军团回东垣的记载
     B('evt_0385', '19', 'han_d_gen_48', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_gen_42', from: 'city_taiyuan', city: at('city_canhe', 'xiongnu', 'han_d'), troops: 18000, route: [p('雁门关', 39.19, 112.87, land('秀容川'))] }), // 2026-11-28 主人：前196 柴武击韩王信于参合——史未记出发地，长安 971km 太远，改自太原（晋阳，周勃定代的后方基地），途经只留雁门关
     B('evt_0386', '19', 'han_d_liubang', 'attacker', 'huainan', 'attacker', { enemyGeneralId: 'liu_yingbu', from: 'city_luoyang', city: at('city_xucheng', 'huainan', 'han_d'), troops: 20000, route: [p('商丘', 34.41, 115.66, land('虎牢关', '开封', '雍丘'))], finalLeg: land('永城') }), // 2026-11-28 主人：前196 蕲西之战出发地太远——改自洛阳（东都、东征集兵地；史只记「上自往击布」，未记出发城），撤函谷关/洛阳两站
     B('evt_0387', '19', 'yangshao_zhoubo', 'attacker', 'yan_luwan', 'attacker', { enemyGeneralId: 'yan_luwan_gen_50', from: 'city_luoyang', city: at('city_juyongguan', 'yan_luwan', 'han_d'), troops: 20000, finalLeg: land() }), // 2026-11-28 主人：前195 上兰之战——北京 53km 太近、播报念不完；改自洛阳（周勃东出必经大站，约 800km，够念完一屏）
