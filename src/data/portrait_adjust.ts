@@ -9003,7 +9003,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 13
         },
         "/assets/ATHENIANS/bfe_gouras.png": {
-            "scale": 0.94,
+            "scale": 0.91,
             "offsetX": 8,
             "offsetY": 10
         },
@@ -11258,7 +11258,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 0
         },
         "/assets/ATHENIANS/xila_feiluokelisi.png": {
-            "scale": 1,
+            "scale": 0.98,
             "offsetX": 29,
             "offsetY": 0
         },
@@ -11815,7 +11815,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         "/assets/ATHENIANS/xila_hippocrates.png": {
             "scale": 1.08,
             "offsetX": 0,
-            "offsetY": -2
+            "offsetY": -5
         },
         "/assets/SPARTANS/lagoniya_scione_shouling.png": {
             "scale": 1.04,
@@ -11838,9 +11838,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -32
         },
         "/assets/ATHENIANS/xila_cleomedes.png": {
-            "scale": 1.3,
+            "scale": 1.21,
             "offsetX": 0,
-            "offsetY": -1
+            "offsetY": -2
         },
         "/assets/SICILIANS/syracuse_hermocrates.png": {
             "scale": 0.9,
@@ -12108,9 +12108,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 19
         },
         "/assets/ATHENIANS/xila_leosthenes.png": {
-            "scale": 1.04,
-            "offsetX": 0,
-            "offsetY": 28
+            "scale": 1.09,
+            "offsetX": 11,
+            "offsetY": 35
         },
         "/assets/MACEDONIAN/maqidun_antipater.png": {
             "scale": 1.3,
@@ -12721,6 +12721,36 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -25
+        },
+        "/assets/CENTRAL/qin_renxiao.png": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": 16
+        },
+        "/assets/CENTRAL/zhao_pangnuan.png": {
+            "scale": 1.03,
+            "offsetX": 7,
+            "offsetY": -16
+        },
+        "/assets/ATHENIANS/bfe_cb_xila_1.png": {
+            "scale": 0.9,
+            "offsetX": 0,
+            "offsetY": 4
+        },
+        "/assets/ATHENIANS/bfe_karaiskakis.png": {
+            "scale": 0.88,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/ATHENIANS/xila_anaxicrates.png": {
+            "scale": 1.09,
+            "offsetX": -14,
+            "offsetY": 26
+        },
+        "/assets/ATHENIANS/xila_callimachus.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 7
         }
     },
     "folderGuides": {

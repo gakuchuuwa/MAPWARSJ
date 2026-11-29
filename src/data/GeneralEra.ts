@@ -2873,6 +2873,7 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'zhao_huzhe': 'antiquity',
     'zhao_zhaocong': 'antiquity',
     'boootiya_ismenias': 'antiquity',
+    'zhao_pangnuan': 'antiquity',
     'xila_anaxicrates': 'antiquity',
     'qin_renxiao': 'antiquity',
     'lagoniya_pausanias': 'antiquity',

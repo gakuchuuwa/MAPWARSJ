@@ -2521,6 +2521,7 @@ export const GENERAL_CENTURIES: Record<string, number> = {
     'zhao_huzhe': -3,
     'zhao_zhaocong': -3,
     'boootiya_ismenias': -4,
+    'zhao_pangnuan': -3,
     'xila_anaxicrates': -5,
     'qin_renxiao': -3,
     'lagoniya_pausanias': -5,

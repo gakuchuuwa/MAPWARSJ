@@ -237,7 +237,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0320', '15B', 'qin_mengao', 'attacker', 'zhao', 'attacker', { enemyGeneralId: 'zhao_taiyuan_shoujiang', from: 'city_hulaoguan', city: at('city_taiyuan', 'zhao', 'qin'), troops: 20000, route: [p('天井关', 35.27, 112.93, land()), p('长子', 36.148974, 113.008118, land())], finalLeg: land('铜鞮') }),
     B('evt_0321', '15B', 'qin_mengao', 'defender', 'wei', 'attacker', { enemyGeneralId: 'shang_weiwuji', from: 'city_taiyuan', troops: 20000, route: [p('修武', 35.26, 113.66, land())], finalLeg: land() }), // 2026-11-28 主人：前247 蒙骜攻魏高都、汲后战于河外；河内取修武（city_huojia，前247 显示「修武」，汲在其 50km 内），朝歌撤
     // 🔴 [2026-11-28 UU813] evt_0324 雁门移出主线进支线池（源 JSON 保留）
-    B('evt_0328', '15B', 'qin_lvbuwei', 'defender', 'chuguo', 'defender', { city: at('city_changan', 'qin', 'qin'), enemyGeneralId: 'chunshen_huangxie', from: 'city_changan', troops: 20000 }),
+    B('evt_0328', '15B', 'qin_lvbuwei', 'defender', 'zhao', 'defender', { city: at('city_changan', 'qin', 'qin'), enemyGeneralId: 'zhao_pangnuan', from: 'city_changan', troops: 20000 }),
     B('evt_0333', '15B', 'ruo_wangjian', 'attacker', 'zhao', 'attacker', { enemyGeneralId: 'zhao_zhangshui_shoujiang', from: 'city_shangdang', city: at('city_anyang', 'zhao', 'qin'), troops: 20000, route: [p('阏与', 36.487, 113.381, land())], finalLeg: land() }), // 2026-11-28 主人：前236 秦军自长子（上党）出，经阏与，取邺城（《史记·秦始皇本纪》十一年 王翦攻阏与、橑阳；桓齮、杨端和取邺）
     B('evt_0335', '15B', 'qin_hengyi', 'attacker', 'zhao', 'attacker', { enemyGeneralId: 'zhao_huzhe', from: 'city_zhaoge', troops: 30000, finalLeg: land() }),
     // 🔴 [2026-11-27 UU27] BB：删晋阳北绕，临汾→井陉关

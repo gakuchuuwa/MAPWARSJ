@@ -6427,9 +6427,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 34.27,
             "targetLng": 108.93,
             "myTroops": 20000,
-            "enemyFactionId": "chuguo",
-            "enemyFactionName": "楚国",
-            "enemyGeneralId": "chunshen_huangxie",
+            "enemyFactionId": "zhao",
+            "enemyFactionName": "赵国",
+            "enemyGeneralId": "zhao_pangnuan",
             "enemyTroops": 20000,
             "isNightBattle": true,
             "introLines": []

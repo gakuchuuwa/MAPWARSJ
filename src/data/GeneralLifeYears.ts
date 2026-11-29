@@ -1452,6 +1452,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     yong_lujili: { birth: -655, death: -611, kaoju: '推定' },  // 庐戢黎
     jingcheng_d_yuyouzhao: { birth: 1434, death: 1489 },  // 鱼有沼
     xin_baiqi: { birth: -332, death: -257 },  // 白起
+    zhao_pangnuan: { birth: -330, death: -235 },  // 庞煖
     xila_anaxicrates: { birth: -500, death: -440, kaoju: '推定', },  // 阿纳克西克拉特斯
     qin_renxiao: { birth: -240, death: -200, kaoju: '推定', },  // 任嚣
     lagoniya_pausanias: { birth: -510, death: -470, kaoju: '推定', },  // 帕萨尼亚斯
