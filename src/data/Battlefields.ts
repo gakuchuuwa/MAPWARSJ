@@ -721,8 +721,8 @@ export const BATTLEFIELDS: BattlefieldData[] = [
     {
         id: 'bf_nikebolisi',
         name: '尼科波利斯',
-        lat: 40.3,
-        lng: 37.8,
+        lat: 40.2858,
+        lng: 37.9067,
         scriptYear: -66,
         note: '尼科波利斯之战（前66，庞培破米特拉达梯六世，又名吕库斯河之战）。按史：吕库斯河畔尼科波利斯，今土耳其锡瓦斯省科尤尔希萨尔镇（Pleiades 857248）。本批只加战场点，未配剧本事件、不画路。',
     },
@@ -840,14 +840,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         scriptYear: -512,
         note: '编年史 evt_0041 斯特鲁马河战役（前512，波斯梅加巴佐斯 vs 佩奥尼亚诸部）。距最近据点安菲波利斯 40.02km，>25km 独立建场。不画路。',
     },
-    {
-        id: 'bf_pasargada',
-        name: '帕萨尔加德',
-        lat: 30.194,
-        lng: 53.167,
-        scriptYear: -550,
-        note: '编年史 evt_0001 帕萨尔加德之战（前550，波斯居鲁士二世 vs 米底）。距最近据点波斯波利斯约 40km，>25km 独立建场。不画路。',
-    },
+
 
     {
         id: 'bf_fanhonghua_yuanye',
