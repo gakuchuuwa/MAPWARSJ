@@ -148,8 +148,12 @@ for (let idx = 0; idx < evList.length; idx++) {
         prev.leadGeneralId === ev.leadGeneralId || !!ev.fromPrevField
     ));
     const fromCity = b.chronicleFrom ? cityMap.get(b.chronicleFrom) : null;
+    const occupation = chained ? prev.battle.chronicleOccupyAfter : undefined;
+    const occupiedCity = occupation ? cityMap.get(occupation.cityId) : undefined;
     let from: EvOut['from'];
-    if (chained) {
+    if (occupiedCity) {
+        from = { kind: 'city', id: occupiedCity.id, lat: occupiedCity.lat, lng: occupiedCity.lng };
+    } else if (chained) {
         from = {
             kind: 'prev_battlefield',
             id: prev.battle?.battleId,
@@ -176,7 +180,7 @@ for (let idx = 0; idx < evList.length; idx++) {
 
     const segments: SegOut[] = [];
     let cur = fromPt;
-    let curLabel = from.kind === 'city' ? (fromCity?.name ?? from.id ?? '出发') : chained ? '上一战场' : '出发';
+    let curLabel = from.kind === 'city' ? (occupiedCity?.name ?? fromCity?.name ?? from.id ?? '出发') : chained ? '上一战场' : '出发';
     let totalLandDeg = 0;
     let totalSeaDeg = 0;
     let anyFail = false;

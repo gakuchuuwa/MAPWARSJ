@@ -1187,6 +1187,9 @@ function checkBroadcastScreen(label: string, text: string, eventYear?: number): 
     for (const w of BROADCAST_BANNED_WORDS) {
         if (s.includes(w)) issues.push(`${label} 含禁词「${w}」`);
     }
+    // 先识别「其他、他处」等完整词，只拦人称用法。
+    const pronouns = s.match(/其他|他处(?!置|理|罚)|他日(?!夜)|他乡|他国|他邦|他方|他地|他人(?!马)|他族|他途|[他她](?:们|的|所|俩)?/g)?.filter((word) => /^[他她](?:们|的|所|俩)?$/.test(word));
+    if (pronouns?.length) issues.push(`${label} 含独立人称代词「${[...new Set(pronouns)].join("、")}」`);
     const troopNums = s.match(BROADCAST_TROOP_NUM_RE);
     if (troopNums) issues.push(`${label} 含兵力数字：${troopNums.join('、')}`);
     if (label.includes('战术')) {
@@ -1745,14 +1748,14 @@ for (const s of orderedScript) {
                 if (!c) { errors.push(`${s.eventId} 战略锚点「开拔」查不到出发据点`); continue; }
                 // 🔴 [2026-11-27 R6.1] 同将续行／fromPrevField：开拔坐标用上一战场实起，不用过期 from 城（间距门槛对齐实测）
                 const prevEv = out.length ? out[out.length - 1] : undefined;
-                const chainStart = prevEv
-                    && (prevEv.leadGeneralId === s.leadGeneralId || s.fromPrevField)
-                    && prevEv.place
-                    ? prevEv.place
-                    : undefined;
+                const continuesPreviousMarch = prevEv
+                    && (prevEv.leadGeneralId === s.leadGeneralId || s.fromPrevField);
+                const occupation = continuesPreviousMarch ? prevEv.battle?.chronicleOccupyAfter : undefined;
+                const occupiedCity = occupation ? cityById.get(occupation.cityId) : undefined;
+                const chainStart = occupiedCity ?? (continuesPreviousMarch ? prevEv.place : undefined);
                 resolved.push({
                     kind: 'depart',
-                    name: c.name,
+                    name: occupiedCity?.name ?? c.name,
                     lat: chainStart?.lat ?? c.lat,
                     lng: chainStart?.lng ?? c.lng,
                 });
@@ -1776,7 +1779,7 @@ for (const s of orderedScript) {
             errors.push(`${s.eventId} 战略锚点首项必须是「开拔」`);
         } else {
             // 🔴 [2026-11-27 UU27／2026-11-28] 门禁①：多屏挂点相邻 >700 km、末挂点距战场 >500 km
-            //    按挂屏单一口径 §一.5／§二：**路网行军折线**实测（禁 havKm 直线）；存量未清完默认 warn，--gate-all 硬报错
+            //    按挂屏单一口径 §一.5／§二：路网实测不达标直接挡导入；寻路失败时的直线值只作诊断。
             if (resolved.length >= 2 && ev.battle && Number.isFinite(lat) && Number.isFinite(lng)) {
                 const field = { lat, lng };
                 const cum = marchCumKmAtAnchors(resolved, ev.battle, field);
@@ -1785,31 +1788,31 @@ for (const s of orderedScript) {
                     for (let i = 1; i < resolved.length; i++) {
                         const a = resolved[i - 1]!, b = resolved[i]!;
                         const km = havKm(a, b);
-                        if (km < 700) {
-                            const msg = `${s.eventId} 挂点「${a.name}→${b.name}」路网寻路失败，直线 ${km.toFixed(0)} km < 700`;
+                        if (km <= 700) {
+                            const msg = `${s.eventId} 挂点「${a.name}→${b.name}」路网寻路失败，直线 ${km.toFixed(0)} km，无法确认路网间距 > 700`;
                             if (gateAll) errors.push(msg); else console.warn(`⚠ ${msg}`);
                         }
                     }
                     const last = resolved[resolved.length - 1]!;
                     const fieldKm = havKm(last, field);
-                    if (fieldKm < 500) {
-                        const msg = `${s.eventId} 末挂点「${last.name}」路网寻路失败，直线距战场 ${fieldKm.toFixed(0)} km < 500`;
+                    if (fieldKm <= 500) {
+                        const msg = `${s.eventId} 末挂点「${last.name}」路网寻路失败，直线距战场 ${fieldKm.toFixed(0)} km，无法确认路网距离 > 500`;
                         if (gateAll) errors.push(msg); else console.warn(`⚠ ${msg}`);
                     }
                 } else {
                     for (let i = 1; i < resolved.length; i++) {
                         const a = resolved[i - 1]!, b = resolved[i]!;
                         const km = cum[i]! - cum[i - 1]!;
-                        if (km < 700) {
-                            const msg = `${s.eventId} 挂点「${a.name}→${b.name}」路网间距 ${km.toFixed(0)} km < 700`;
-                            if (gateAll) errors.push(msg); else console.warn(`⚠ ${msg}`);
+                        if (km <= 700) {
+                            const msg = `${s.eventId} 挂点「${a.name}→${b.name}」路网间距 ${km.toFixed(0)} km，须 > 700`;
+                            errors.push(msg);
                         }
                     }
                     const last = resolved[resolved.length - 1]!;
                     const fieldKm = cum[cum.length - 1]! - cum[resolved.length - 1]!;
-                    if (fieldKm < 500) {
-                        const msg = `${s.eventId} 末挂点「${last.name}」路网距战场 ${fieldKm.toFixed(0)} km < 500`;
-                        if (gateAll) errors.push(msg); else console.warn(`⚠ ${msg}`);
+                    if (fieldKm <= 500) {
+                        const msg = `${s.eventId} 末挂点「${last.name}」路网距战场 ${fieldKm.toFixed(0)} km，须 > 500`;
+                        errors.push(msg);
                     }
                 }
             }

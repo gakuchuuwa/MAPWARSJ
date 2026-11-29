@@ -105,7 +105,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // 2026-11-24 CC裁定：雷伊、图斯此前只挂在「达姆甘」「赫拉特」这两站的经过点上，写进正式途经点（巴比伦→哈马丹→雷伊→达姆甘→图斯→赫拉特→蓝氏城→撒马尔罕）
     // 2026-11-26 BB续行72：史无明文挂巴比伦
     // 2026-11-26 BB续行72：史无明文 · 巴比伦
-    B('evt_0021', '1', 'ailan_julushi', 'attacker', 'sijitai', 'defender', { enemyGeneralId: 'sijitai_tomyris', from: 'city_babilun', city: at('city_huzhan', 'sogdian', 'sogdian'), troops: 20000, route: [p('哈马丹', 34.8, 48.51, land('巴格达', '呼勒万', '克尔曼沙赫', '坎加瓦尔')), p('雷伊', 35.6, 51.44, land()), p('木鹿', 37.61641, 62.234802, land()), p('蓝氏城', 36.71248, 67.08252, land())], finalLeg: land('吉扎克', '居鲁士城') }), // 🔴 [2026-11-27 UU30] 木鹿→蓝氏城直路；忽毡 at 本场不改旗
+    B('evt_0021', '1', 'ailan_julushi', 'attacker', 'sijitai', 'defender', { enemyGeneralId: 'sijitai_tomyris', from: 'city_babilun', city: at('city_huzhan', 'sogdian', 'sogdian'), troops: 20000, route: [p('哈马丹', 34.8, 48.51, land('巴格达', '呼勒万', '克尔曼沙赫', '坎加瓦尔')), p('雷伊', 35.6, 51.44, land()), p('赫拉特', 34.34, 62.19, land()), p('蓝氏城', 36.71248, 67.08252, land())], finalLeg: land('吉扎克', '居鲁士城') }), // 🔴 [2026-11-27 UU30] 忽毡 at 本场不改旗
     // ── 第 2 棒 · 冈比西斯征埃及 ──
     // 2026-11-24 CC裁定：希特此前只挂在「大马士革」这一站的经过点上，写进正式途经点（苏萨→巴比伦→希特→大马士革→阿卡→加沙）
     B('evt_0026', '2', 'gen_cambyses', 'attacker', 'aiji', 'attacker', { enemyGeneralId: 'aiji_psamtik_iii', from: 'city_susa', city: at('city_peiluximu', 'aiji', 'aqimeinide'), troops: 20000, route: [p('巴比伦', 32.5425, 44.4211, land('巴格达')), p('塔德莫尔', 34.55, 38.27, land()), p('加沙', 31.5017, 34.4668, land('卡昆'))], finalLeg: land('阿里什', '佩鲁西姆'), occupyAfter: { cityId: 'city_mengfeisi', after: 'aqimeinide' } }), // 🔴 [2026-11-27 UU30] 目标佩鲁西姆，finalLeg 止于佩鲁西姆｜🔴 [2026-11-28 主人令] 战后进占孟菲斯（希罗多德 III.13：围破孟菲斯、生擒普萨美提克三世）

@@ -27,6 +27,7 @@ import { findNavalBattleParam } from '../data/NavalBattleParams.generated';
 import { getCityRegion } from '../systems/RegionSystem';
 import { applyLegionCultureComposition } from '../types/CultureFormations';
 import { markSpawnTierConsumed, setReservedGeneralIdsProvider } from '../legion/LegionSpawnTier';
+import { trimPathFromEnd } from '../legion/LegionMarchPath';
 import { getEuclideanDistance, joinStartToRoadPolyline, nearestPointOnPolyline } from '../core/DistanceUtils';
 import { CITY_FOUNDED_YEAR } from '../data/cityFoundedYears';
 import { roadRegistry } from '../roads/RoadRegistry';
@@ -2691,16 +2692,21 @@ export class PlayerQuestSystem {
             routed.__routeRest ?? [],
             classic?.routeFinalLeg,
         );
-        if (!routed.__chronicleFullPath && fullPath.length >= 2) {
-            routed.__chronicleFullPath = fullPath.map((p) => ({ ...p }));
+        // 攻城军从来路直接走到城外阵位，战略播报结束后在同一位置接战。
+        const battle = this.quest?.firstBattle;
+        const marchPath = battle?.battleType === 'siege' && battle.role === 'attacker'
+            ? trimPathFromEnd(fullPath, 0.035).map((p, i) => ({ ...p, sea: fullPath[i]?.sea }))
+            : fullPath;
+        if (!routed.__chronicleFullPath && marchPath.length >= 2) {
+            routed.__chronicleFullPath = marchPath.map((p) => ({ ...p }));
         }
-        if (fullPath.length >= 2) {
-            host.lastPath = fullPath.map((p) => ({ lat: p.lat, lng: p.lng, sea: p.sea }));
+        if (marchPath.length >= 2) {
+            host.lastPath = marchPath.map((p) => ({ lat: p.lat, lng: p.lng, sea: p.sea }));
         }
         host.setTargetCity(null);
         host.setOnArriveCallback(() => this.onHostReachFirstBattle());
         host.moveAlongPath(
-            fullPath.slice(1).map((p) => ({ lat: p.lat, lng: p.lng, sea: p.sea })),
+            marchPath.slice(1).map((p) => ({ lat: p.lat, lng: p.lng, sea: p.sea })),
         );
     }
 
@@ -2786,28 +2792,6 @@ export class PlayerQuestSystem {
                 if (!host.isMarching()) host.setVisualCombatPose(true, 'siege', cityPos);
             }
             if (attacker && !attacker.isMarching()) {
-                // 攻方若停在城心（距城 <0.03°），按来路外移到城外 0.035°（< PLAYER_CITY_ARRIVE_DIST 不影响会合），
-                // 使战略图攻城外推正常把军团摆到城墙外、城头还箭也有清晰弧线，不与城池重叠。
-                const attPos = attacker.getPosition();
-                if (getEuclideanDistance(attPos, cityPos) < 0.03) {
-                    const cosLat = Math.max(0.2, Math.cos((cityPos.lat * Math.PI) / 180));
-                    const fromPt = this.resolveOriginPointOnPath(attacker.lastPath, cityPos, cityPos, 2.0)
-                        ?? (Number.isFinite(attacker.lastPosition?.lat) && Number.isFinite(attacker.lastPosition?.lng)
-                            ? attacker.lastPosition : null);
-                    let outLat = cityPos.lat;
-                    let outLng = cityPos.lng + 0.035;
-                    if (fromPt) {
-                        const dN = (fromPt.lat - cityPos.lat) * 111.32;
-                        const dE = (fromPt.lng - cityPos.lng) * 111.32 * cosLat;
-                        const dKm = Math.hypot(dN, dE);
-                        if (dKm > 1e-4) {
-                            const RING_KM = 3.8;
-                            outLat = cityPos.lat + ((dN / dKm) * RING_KM) / 111.32;
-                            outLng = cityPos.lng + ((dE / dKm) * RING_KM) / (111.32 * cosLat);
-                        }
-                    }
-                    attacker.setPosition(outLat, outLng);
-                }
                 attacker.isSiegeAttacker = true;
                 attacker.siegeTargetCityId = cityId ?? null;
                 attacker.setVisualCombatPose(true, 'siege', cityPos);
@@ -3447,10 +3431,12 @@ export class PlayerQuestSystem {
                 this.settleFirstBattle(q, host);
                 return;
             }
-            if (distToTarget <= 0.22) {
-                this.onHostReachFirstBattle();
-            } else if (!host.isMarching()) {
-                this.marchHostToFirstBattle(host, targetPos);
+            if (!host.isMarching()) {
+                if (distToTarget <= 0.22) {
+                    this.onHostReachFirstBattle();
+                } else {
+                    this.marchHostToFirstBattle(host, targetPos);
+                }
             }
         }
     }
