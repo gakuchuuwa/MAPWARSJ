@@ -958,6 +958,60 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
+        "id": "evt_0041",
+        "baton": "3",
+        "year": -512,
+        "season": 1,
+        "title": "斯特鲁马河战役",
+        "kind": "battle",
+        "place": {
+            "name": "斯特鲁马河下游山口",
+            "lat": 41.1,
+            "lng": 23.55
+        },
+        "leadGeneralId": "aqimeinide_megabazus",
+        "strategic": [
+            "公元前五一二年，梅加巴佐斯留驻欧洲一侧，先取佩林索斯，继而进兵色雷斯。坐镇撒狄的大流士一世发书遣使，信使渡赫勒斯滂传令，命他经略斯特鲁马河流域。佩奥尼亚诸部控扼马其顿陆路咽喉，闻讯合兵，守住沿海通道。"
+        ],
+        "tactical": [
+            "佩奥尼亚诸部合兵屯驻通海通道隘口，严密防备波斯军自滨海大道正面来攻。梅加巴佐斯探明守军主力尽聚海滨，遂雇色雷斯向导引路，率波斯步骑悄然折入高地道路，避开正面防线，迂回绕至佩奥尼亚内陆城邑空虚之处。波斯军已逼近内陆城邑，佩奥尼亚诸部仍在海岸方向守候。"
+        ],
+        "source": "希罗多德·历史·第五卷",
+        "chapter": {
+            "no": 1,
+            "title": "波斯崛起与希波初战",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
+            "first": false,
+            "actFirst": false
+        },
+        "battleCategory": "野战",
+        "winner": "attacker",
+        "battle": {
+            "generalId": "aqimeinide_megabazus",
+            "battleId": "chron:evt_0041",
+            "battleName": "斯特鲁马河战役",
+            "battleYear": -512,
+            "battleType": "field",
+            "battleCategory": "野战",
+            "role": "attacker",
+            "targetName": "斯特鲁马河下游山口",
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
+            "chronicleFrom": "city_perinthus",
+            "targetLat": 41.1,
+            "targetLng": 23.55,
+            "myTroops": 5000,
+            "enemyFactionId": "paeonia",
+            "enemyFactionName": "佩奥尼亚",
+            "enemyGeneralId": "paeonia_shouling",
+            "enemyTroops": 5000,
+            "introLines": []
+        }
+    },
+    {
         "id": "evt_0058",
         "baton": "3",
         "year": -498,
@@ -3050,6 +3104,66 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
+        "id": "evt_0176",
+        "baton": "8C",
+        "year": -382,
+        "season": 1,
+        "title": "卡德米亚战役",
+        "kind": "battle",
+        "place": {
+            "name": "底比斯卫城卡德米亚",
+            "lat": 38.32,
+            "lng": 23.31
+        },
+        "leadGeneralId": "lagoniya_phoebidas",
+        "strategic": [
+            "和约订下后，斯巴达迫使底比斯承认维奥蒂亚各邦自治。公元前三八二年夏，福比达斯率重步兵北上奥林索斯前线，途经科林斯地峡。底比斯亲斯巴达的执政列昂提亚德斯出城相邀，愿献卫城卡德米亚。时值得墨忒耳节，卫城上妇女闭门祭祀，议事会移驻集市柱廊，正午街巷无人。"
+        ],
+        "tactical": [
+            "正午时分，妇女正于卫城举行得墨忒耳祭典，脚下街巷空寂。列昂提亚德斯在前引路，领福比达斯与斯巴达重步兵穿城直上卡德米亚。卫城凿在崖上，石阶坡道狭窄，斯巴达甲士沿城门与阶前列阵。底比斯议事会尚在集市柱廊议事，列昂提亚德斯随即带人折赴廊前，欲向执政伊斯梅尼亚斯发难拘捕。"
+        ],
+        "source": "色诺芬·希腊史·第五卷；普鲁塔克·佩洛皮达斯传；狄奥多罗斯·历史丛书·第十五卷",
+        "chapter": {
+            "no": 3,
+            "title": "霸权更迭与马其顿崛起",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
+            "first": false,
+            "actFirst": false
+        },
+        "battleCategory": "攻城",
+        "winner": "attacker",
+        "battle": {
+            "generalId": "lagoniya_phoebidas",
+            "battleId": "chron:evt_0176",
+            "battleName": "卡德米亚战役",
+            "battleYear": -382,
+            "battleType": "siege",
+            "battleCategory": "攻城",
+            "role": "attacker",
+            "targetName": "底比斯卫城卡德米亚",
+            "targetCityId": "city_thebes",
+            "chronicleCity": {
+                "cityId": "city_thebes",
+                "before": "boootiya",
+                "after": "lagoniya"
+            },
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
+            "chronicleFrom": "city_corinth",
+            "targetLat": 38.32,
+            "targetLng": 23.31,
+            "myTroops": 5000,
+            "enemyFactionId": "boootiya",
+            "enemyFactionName": "底比斯",
+            "enemyGeneralId": "boootiya_ismenias",
+            "enemyTroops": 5000,
+            "introLines": []
+        }
+    },
+    {
         "id": "evt_0180",
         "baton": "9",
         "year": -379,
@@ -4937,7 +5051,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "丹丘扼守中山国前沿丘陵，中山步兵惯于依托旧垒稳守正面。赵雍列右、左、中三部并进，自统中军，牛翦别统车骑，赵希率胡、代之兵随行。胡服骑射之众窄袖短衣、驰射灵活，绕着旧垒两翼反复游射。中山车徒转向不及，阵线侧翼已露出明显破口。"
         ],
         "bridge": [
-            "木尔坦城下亚历山大重伤，马其顿军疲惫思归，远征终止于印度河畔。大军西返未久，亚历山大身死，马其顿帝国随之分崩，诸将各据一方。近二十年间，东方中原诸侯争锋日烈，赵雍力排众议推行胡服骑射，西略榆中以强边骑。公元前三〇五年秋，赵军自邯郸点兵东出，兵锋直指中山，中山西境骤然告急。"
+            "木尔坦城下亚历山大重伤，马其顿军疲惫思归，远征终止于印度河畔。大军西返未久，亚历山大身死，马其顿帝国随之分崩，继业诸将割据争立，西方大局陷入混战。近二十年间，东方中原诸侯争锋日烈，强秦东压、齐楚角逐，北疆强赵亦厉兵图强，而腹心之患中山犹踞太行东麓，战云正聚向三晋北境。"
         ],
         "source": "史记·赵世家；战国策·赵策；资治通鉴·周纪",
         "chapter": {
@@ -5282,6 +5396,60 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "魏国",
             "enemyGeneralId": "wei_yuanyi_shoujiang",
             "enemyTroops": 20000,
+            "introLines": []
+        }
+    },
+    {
+        "id": "evt_0282",
+        "baton": "15A",
+        "year": -284,
+        "season": 2,
+        "title": "济西之战",
+        "kind": "battle",
+        "place": {
+            "name": "山东济水西岸平原",
+            "lat": 36.432,
+            "lng": 115.955
+        },
+        "leadGeneralId": "qin_weisili",
+        "strategic": [
+            "秦军攻魏夺取垣城，齐国亦兴兵灭宋，由此招致列国忌惮。燕国隐忍多年，拜乐毅为上将，联合秦赵韩魏五国兵马共同伐齐。公元前二八四年，秦将尉斯离率本部与燕、赵、韩、魏诸军会合，齐军集结迎战，两军旌旗相望于济水之畔。"
+        ],
+        "tactical": [
+            "济西平原开阔平坦，无险可守，背后诸城尽在坦途之后。齐军虽久经战阵，却因齐王刚愎自用、士卒早生怨气。乐毅将五国联军拧成一股，趁齐军阵脚未稳，指挥燕赵精锐正面强突。两军阵前相接，联军各路步骑协同压上，专挑齐军士气低落之处猛烈冲击。"
+        ],
+        "source": "史记·乐毅列传；史记·田敬仲完世家；吕氏春秋·权勋；战国策·燕策",
+        "chapter": {
+            "no": 5,
+            "title": "胡服骑射与白起长平",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
+            "first": false,
+            "actFirst": false
+        },
+        "battleCategory": "野战",
+        "winner": "attacker",
+        "battle": {
+            "generalId": "qin_weisili",
+            "battleId": "chron:evt_0282",
+            "battleName": "济西之战",
+            "battleYear": -284,
+            "battleType": "field",
+            "battleCategory": "野战",
+            "role": "attacker",
+            "targetName": "山东济水西岸平原",
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
+            "chronicleFrom": "city_hanguguan",
+            "targetLat": 36.432,
+            "targetLng": 115.955,
+            "myTroops": 30000,
+            "enemyFactionId": "qi",
+            "enemyFactionName": "田齐",
+            "enemyGeneralId": "bfe_chuzi",
+            "enemyTroops": 30000,
             "introLines": []
         }
     },
@@ -8534,7 +8702,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "温泉关一面峭壁一面浅海，塞琉古军以长矛方阵和弩炮死守双重壕墙。阿基利乌斯督促罗马军团正面猛攻，牢牢牵制住关内主力。暗夜山脊上，马库斯·加图率领分遣队悄然攀越险径。拂晓分遣队骤袭峰顶埃托利亚守卒，前后夹击之势陡然成型。"
         ],
         "bridge": [
-            "上兰既平，燕地归汉，北疆烽烟暂歇，汉廷收兵休养，东方渐趋宁静。此后数年，地中海风云骤紧，罗马在希腊声势日炽，招致埃托利亚不满。塞琉古王安条克三世应邀渡海入希腊，两大强权正面相触。罗马元老院决意东征，布林迪西港整军待发，战云已尽数移向希腊。"
+            "上兰既平，燕地归汉，北疆烽烟暂歇，汉廷收兵休养，东方渐趋宁静。此后数年，地中海风云骤紧，罗马在希腊声势日炽，诸城邦向背难定，埃托利亚等邦尤为不满。东面的塞琉古王安条克三世久欲西拓爱琴海，趁势窥伺希腊，罗马与塞琉古剑拔弩张，战云正一步步逼向希腊。"
         ],
         "source": "李维《自建城以来》第三十六卷；阿庇安《罗马史·叙利亚战争》；普鲁塔克《老加图传》",
         "chapter": {
@@ -9083,7 +9251,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 41.81,
             "lng": -2.43
         },
-        "leadGeneralId": "luoma_gongheguo_shouling",
+        "leadGeneralId": "luoma_gongheguo_gen_60",
         "strategic": [
             "曼利亚努斯山隘突围后，弗拉库斯期满返国。接任近西班牙长官的提比略·格拉古加紧整训兵马，准备深入高原用兵。公元前一七九年夏，提比略·格拉古自塔拉科挥师西进，长驱深入内陆高原。罗马军团连下蒙达与阿尔克，随即合围坚城孔普莱加。"
         ],
@@ -9102,7 +9270,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
-            "generalId": "luoma_gongheguo_shouling",
+            "generalId": "luoma_gongheguo_gen_60",
             "battleId": "chron:evt_0404",
             "battleName": "孔普莱加战役",
             "battleYear": -179,
@@ -9244,7 +9412,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 41.5,
             "lng": 20.96
         },
-        "leadGeneralId": "luoma_gongheguo_shouling",
+        "leadGeneralId": "luoma_gongheguo_marcius",
         "strategic": [
             "第三次马其顿战争进入相持阶段，巴尔干西翼山地的要塞归属成为双方争夺焦点。公元前一六九年冬，大雪封锁群山，罗马与伊利里亚驻军扼守佩涅斯塔伊要冲乌斯卡纳。马其顿王珀尔修斯趁寒冬罗马主力蛰伏之机，亲率步骑冒雪突袭而来，乌斯卡纳罗马驻防长官急令闭城拒守。"
         ],
@@ -9264,7 +9432,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
-            "generalId": "luoma_gongheguo_shouling",
+            "generalId": "luoma_gongheguo_marcius",
             "battleId": "chron:evt_0413",
             "battleName": "乌斯卡纳战役",
             "battleYear": -169,
@@ -56400,6 +56568,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 5000,
             "enemyFactionId": "goryeo",
             "enemyFactionName": "高丽",
+            "enemyGeneralId": "goryeo_piaoxi",
             "enemyTroops": 5000,
             "introLines": []
         },
@@ -56900,6 +57069,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 15000,
             "enemyFactionId": "suzidaer",
             "enemyFactionName": "苏兹达尔",
+            "enemyGeneralId": "suzidaer_yuri_ii",
             "enemyTroops": 10000,
             "introLines": []
         },
@@ -56970,6 +57140,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 30000,
             "enemyFactionId": "luosi",
             "enemyFactionName": "罗斯",
+            "enemyGeneralId": "luosi_dmytro",
             "enemyTroops": 5000,
             "introLines": []
         },
@@ -57034,6 +57205,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 10000,
             "enemyFactionId": "bolan",
             "enemyFactionName": "波兰",
+            "enemyGeneralId": "bolan_henryk_ii",
             "enemyTroops": 8000,
             "introLines": []
         },
@@ -57156,6 +57328,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 30000,
             "enemyFactionId": "luomu",
             "enemyFactionName": "罗姆",
+            "enemyGeneralId": "luomu_kaykhusraw",
             "enemyTroops": 30000,
             "introLines": []
         },
@@ -57662,6 +57835,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 20000,
             "enemyFactionId": "dayue",
             "enemyFactionName": "大越",
+            "enemyGeneralId": "dayue_chenjiong",
             "enemyTroops": 20000,
             "introLines": []
         },
@@ -58241,6 +58415,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "myTroops": 5000,
             "enemyFactionId": "pagan",
             "enemyFactionName": "蒲甘",
+            "enemyGeneralId": "pagan_narathihapate",
             "enemyTroops": 5000,
             "introLines": []
         },

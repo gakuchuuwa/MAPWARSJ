@@ -1452,6 +1452,15 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     yong_lujili: { birth: -655, death: -611, kaoju: '推定' },  // 庐戢黎
     jingcheng_d_yuyouzhao: { birth: 1434, death: 1489 },  // 鱼有沼
     xin_baiqi: { birth: -332, death: -257 },  // 白起
+    luoma_gongheguo_marcius: { birth: -230, death: -160, kaoju: '推定', },  // 马尔基乌斯
+    pagan_narathihapate: { birth: 1238, death: 1287 },  // 那罗梯诃波帝
+    dayue_chenjiong: { birth: 1218, death: 1277, },  // 陈煚
+    luomu_kaykhusraw: { birth: 1205, death: 1246, },  // 凯霍斯鲁二世
+    bolan_henryk_ii: { birth: 1196, death: 1241, },  // 亨里克二世
+    luosi_dmytro: { birth: 1200, death: 1260, kaoju: '推定', },  // 德米特罗
+    suzidaer_yuri_ii: { birth: 1188, death: 1238, },  // 尤里二世
+    goryeo_piaoxi: { birth: 1180, death: 1250, kaoju: '推定', },  // 朴犀
+    qin_weisili: { birth: -340, death: -270, kaoju: '推定' },  // 尉斯离（史无生卒，按前284年在世推定）
     pangzha_halixinge: { birth: 1791, death: 1837 },  // 哈里辛格
     najie_minande: { birth: -185, death: -130, kaoju: '异说' },  // 米南德
     dulan_d_aihamaide: { birth: 1722, death: 1772, kaoju: '异说' },  // 艾哈迈德

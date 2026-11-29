@@ -833,6 +833,14 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         note: '编年史 evt_0194 库诺斯克法莱之战（前364，底比斯佩洛皮达斯 vs 费莱亚历山大）。距最近据点佩利纳 57.25km。不画路。',
     },
     {
+        id: 'bf_sitelumahe',
+        name: '斯特鲁马河畔',
+        lat: 41.1,
+        lng: 23.55,
+        scriptYear: -512,
+        note: '编年史 evt_0041 斯特鲁马河战役（前512，波斯梅加巴佐斯 vs 佩奥尼亚诸部）。距最近据点安菲波利斯 40.02km，>25km 独立建场。不画路。',
+    },
+    {
         id: 'bf_fanhonghua_yuanye',
         name: '番红花原野会战',
         lat: 39.18,

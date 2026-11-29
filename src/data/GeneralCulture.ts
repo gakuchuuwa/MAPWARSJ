@@ -2674,6 +2674,15 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'xiliao_uthman': 'CENTRAL_ASIA',   // 喀喇汗国｜奥斯曼｜据点 撒马尔罕
     'xiliao_yelvdashi': 'WESTERN',   // 西辽｜耶律大石｜据点 撒马尔罕
     'xin_baiqi': 'CENTRAL',   // 秦国｜白起｜据点 长安
+    'luoma_gongheguo_marcius': 'ROMA',   // 马尔基乌斯
+    'pagan_narathihapate': 'BURMESE',   // 那罗梯诃波帝
+    'dayue_chenjiong': 'VIETNAMESE',   // 陈煚
+    'luomu_kaykhusraw': 'TURKS',   // 凯霍斯鲁二世
+    'bolan_henryk_ii': 'POLES',   // 亨里克二世
+    'luosi_dmytro': 'SLAVIC',   // 德米特罗
+    'suzidaer_yuri_ii': 'SLAVIC',   // 尤里二世
+    'goryeo_piaoxi': 'KOREA',   // 朴犀
+    'qin_weisili': 'CENTRAL',   // 秦国｜尉斯离｜据点 函谷关
     'xin_liuchong': 'WEI',   // 后汉｜刘崇｜据点 晋阳
     'xinbuli_boiorix': 'DANES',   // 辛布里｜波伊奥里克斯｜据点 耶灵
     'xindu_bahelamuhan': 'MUGHAL',   // 莫卧儿帝国｜巴赫拉姆汗｜据点 拉合尔

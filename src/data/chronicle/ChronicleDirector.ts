@@ -201,10 +201,10 @@ export function resolveChronicleLeadFactionId(
     return gid ? getFactionIdOfGeneral(gid) : null;
 }
 
-/** 编年史之战的两段播报（非编年史之战返回 null）；战略段＝衔接播报＋本场战略播报 */
+/** 只返回本场战略与战术正文；转场屏由 consumeChronicleBridge 单独领取。 */
 export function getChronicleBriefing(battleId: string | null | undefined): { strategic: string[]; tactical: string[] } | null {
     const ev = battleId ? BY_BATTLE_ID.get(battleId) : undefined;
-    return ev ? { strategic: [...(ev.bridge ?? []), ...ev.strategic], tactical: ev.tactical } : null;
+    return ev ? { strategic: [...ev.strategic], tactical: ev.tactical } : null;
 }
 
 export function isChronicleBattleId(battleId: string | null | undefined): boolean {
