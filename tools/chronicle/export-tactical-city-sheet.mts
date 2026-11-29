@@ -6,6 +6,7 @@
  * 跑法：npx tsx --import ./tools/sim-preload.mjs tools/chronicle/export-tactical-city-sheet.mts <幕> <起章> <止章> <输出文件> [--split <单场文件夹>]
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { GameConfig } from '../../src/config/GameConfig';
 import { CHRONICLE_MAINLINE } from '../../src/data/chronicle/ChronicleMainline.generated';
 import { FACTION_GENERALS } from '../../src/data/FactionGenerals';
 import { BATTLEFIELD_CHARACTERS } from '../../src/data/BattlefieldCharacters';
@@ -33,11 +34,14 @@ const km = (a: number, b: number, c: number, d: number) => {
     return 2 * R * Math.asin(Math.sqrt(x));
 };
 
-// 战前归属＝游戏历史模式实际用的口径（ChronicleDirector.chronicleOwnershipAt）：历年归属表 ＋ 主线战事改写（改写年份不早于表项才生效）
+// 与 ChronicleDirector.chronicleOwnershipAt 同口径：开局基线当年生效，其余年表变更次年生效，已结算战事按当年改写。
 const owner = new Map<string, { f: string; year: number }>();
 const ownerAt = (cityId: string, year: number, fallback: string): string => {
     let hit: readonly [number, string] | undefined;
-    for (const row of CHRONICLE_CITY_OWNERSHIP[cityId] ?? []) if (row[0] <= year) hit = row;
+    const history = CHRONICLE_CITY_OWNERSHIP[cityId] ?? [];
+    for (const row of history) {
+        if (row[0] < year || (row === history[0] && row[0] === year && year <= GameConfig.TIME.TIMELINE_START_YEAR)) hit = row;
+    }
     const o = owner.get(cityId);
     if (o && (!hit || o.year >= hit[0])) return o.f;
     return hit ? hit[1] : fallback;
@@ -79,7 +83,11 @@ for (const ev of CHRONICLE_MAINLINE) {
             战场附近据点: near,
         });
     }
-    for (const c of [...(b.chronicleCity ? [b.chronicleCity] : []), ...(b.chronicleCitiesAfter ?? [])]) owner.set(c.cityId, { f: c.after, year: ev.year });
+    for (const c of [
+        ...(b.chronicleCity ? [b.chronicleCity] : []),
+        ...(b.chronicleCitiesAfter ?? []),
+        ...(b.chronicleOccupyAfter ? [b.chronicleOccupyAfter] : []),
+    ]) owner.set(c.cityId, { f: c.after, year: ev.year });
 }
 // --split <文件夹>：另外每场单独写一个小文件（AA 一次读整份会被截断，2026-11-18）
 const splitIdx = process.argv.indexOf('--split');

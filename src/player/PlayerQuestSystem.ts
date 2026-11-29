@@ -958,7 +958,7 @@ export class PlayerQuestSystem {
                 const ev = currentChronicleEvent();
                 if (ev && ev.kind === 'battle' && ev.leadGeneralId === generalId) {
                     if (ev.battle) {
-                        this.applyChronicleCitiesAfter(ev.battle);
+                        this.applyChronicleCitiesAfter(ev.battle, true);
                         markFirstBattleCompleted(ev.leadGeneralId);
                         markClassicBattleCompleted(ev.battle);
                     }
@@ -4121,16 +4121,22 @@ export class PlayerQuestSystem {
      * 🔴 [2026-11-19 主人定「看据点不看势力」] 据点无在场武将 → 路过改旗；有在场武将挂在该据点 → 不动
      *    （2026-11-17 曾按「整势力无在场武将」判，阿契美尼德有将在场时途经塔普萨库斯也不改；改为据点级）。
      *    本场对手势力据点不因「敌方」特判改旗（温泉关斯巴达路过雅典曾因此收城，已删）。
-     * 本场被攻打的城由 chronicleCity 按史载前后归属，不在此列。记入编年史归属改写，跳年不回滚。
+     * 本场有专门战后归属或进占安排的据点由该场结算。沿途改旗记入编年史归属改写，跳年不回滚。
      */
     private claimRouteCities(q: PlayerQuest, host: Army): void {
         const fbState = q.firstBattle;
         if (!fbState) return;
         const mine = q.factionId;
         const pos = host.getPosition();
-        const skip = getClassicBattleById(fbState.battleId)?.chronicleCity?.cityId;
+        const battle = getClassicBattleById(fbState.battleId);
+        const reservedCityIds = new Set([
+            fbState.targetCityId,
+            battle?.chronicleCity?.cityId,
+            battle?.chronicleOccupyAfter?.cityId,
+            ...(battle?.chronicleCitiesAfter ?? []).map((c) => c.cityId),
+        ]);
         for (const c of this.deps.cityManager.getCities()) {
-            if (!c.factionId || c.factionId === mine || c.id === skip || c.id === fbState.targetCityId) continue;
+            if (!c.factionId || c.factionId === mine || reservedCityIds.has(c.id)) continue;
             if (getEuclideanDistance(pos, { lat: c.latitude, lng: c.longitude }) > ROUTE_CLAIM_RADIUS_DEG) continue;
             // 据点级：挂在该城的在场武将视为「守着」，有则不动
             if (getCityAnchoredGenerals(c.id).some((g) => isGeneralOnStage(g.generalId))) continue;
@@ -4141,10 +4147,11 @@ export class PlayerQuestSystem {
     }
 
     /** 编年史之战收场：被攻打的城、以及史载随这一战易手的其他据点，按史载结果归属（胜负、告辞都走这里） */
-    private applyChronicleCitiesAfter(fb: GeneralFirstBattle): void {
+    private applyChronicleCitiesAfter(fb: GeneralFirstBattle, settleOccupation: boolean): void {
         const list = [
             ...(fb.chronicleCity ? [{ cityId: fb.chronicleCity.cityId, after: fb.chronicleCity.after }] : []),
             ...(fb.chronicleCitiesAfter ?? []),
+            ...(settleOccupation && fb.chronicleOccupyAfter ? [fb.chronicleOccupyAfter] : []),
         ];
         for (const c of list) {
             setChronicleCityOwner(c.cityId, c.after);
@@ -4168,8 +4175,9 @@ export class PlayerQuestSystem {
         this.chronicleFollowStopKey = null;
         this.chronicleApproachFail = null;
         const fb = getClassicBattleById(battleId);
-        if (fb) this.applyChronicleCitiesAfter(fb);
         const validHost = host && !host.isDestroyed ? host : null;
+        const occupationHost = validHost && validHost.getTroops() > 0 ? validHost : null;
+        if (fb) this.applyChronicleCitiesAfter(fb, !occupationHost);
         const lastPos = validHost
             ? { ...validHost.getPosition() }
             : (fallbackPos ?? { lat: q.firstBattle?.targetLat ?? 0, lng: q.firstBattle?.targetLng ?? 0 });
@@ -4182,18 +4190,18 @@ export class PlayerQuestSystem {
         if (this.quest === q) this.quest = null;
         // 🔴 [2026-11-28 主人令] 战后进占：玩家随军开到史载进占据点，抵达改旗后再推进主线
         const occ = fb?.chronicleOccupyAfter;
-        if (occ && validHost && validHost.getTroops() > 0) {
+        if (occ && occupationHost) {
             this.chronicleOccupy = {
-                hostId: validHost.id,
+                hostId: occupationHost.id,
                 cityId: occ.cityId,
                 after: occ.after,
                 q,
                 started: false,
                 tries: 0,
-                prevExempt: validHost.scriptMarchExempt,
-                prevPinned: !!(validHost as Army & { __scriptPinned?: boolean }).__scriptPinned,
+                prevExempt: occupationHost.scriptMarchExempt,
+                prevPinned: !!(occupationHost as Army & { __scriptPinned?: boolean }).__scriptPinned,
             };
-            gameLog('expedition', `[编年史] ${validHost.name} 战后进占【${occ.cityId}】：随军开拔，抵达后推进主线`);
+            gameLog('expedition', `[编年史] ${occupationHost.name} 战后进占【${occ.cityId}】：随军开拔，抵达后推进主线`);
             return;
         }
         advanceChronicle();

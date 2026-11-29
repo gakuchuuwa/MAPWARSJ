@@ -3,6 +3,7 @@
  * 只管「演到第几场、这一场跟谁、打哪一仗、念哪两段」；走路、会面、开战、播报全部交给现有经典战管线。
  * 总方针见 `docs/02-design/systems/编年史自动推进-设计方案-2026-11-12.md` 〇节。
  */
+import { GameConfig } from '../../config/GameConfig';
 import type { GeneralFirstBattle } from '../GeneralFirstBattles';
 import { getFactionIdOfGeneral } from '../FactionGenerals';
 import { getGameMode } from '../generalOnStage';
@@ -28,7 +29,9 @@ export function chronicleOwnershipAt(year: number): ReadonlyMap<string, string> 
     const tableYear = new Map<string, number>();
     for (const [cityId, rows] of Object.entries(CHRONICLE_CITY_OWNERSHIP)) {
         let hit: readonly [number, string] | undefined;
-        for (const row of rows) if (row[0] <= year) hit = row;
+        for (const row of rows) {
+            if (row[0] < year || (row === rows[0] && row[0] === year && year <= GameConfig.TIME.TIMELINE_START_YEAR)) hit = row;
+        }
         if (hit) { out.set(cityId, hit[1]); tableYear.set(cityId, hit[0]); }
     }
     for (const [cityId, o] of cityOwners) {
