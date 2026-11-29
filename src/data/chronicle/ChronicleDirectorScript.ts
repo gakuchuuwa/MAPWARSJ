@@ -97,12 +97,11 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // ── 第 1 棒 · 居鲁士开国 ──
     B('evt_0001', '1', 'ailan_julushi', 'defender', 'midi', 'defender', { enemyGeneralId: 'midi_astyages', from: 'city_bosibolisi', troops: 10000, route: [p('波斯波利斯', 29.93, 52.89, land())] }),
     // 2026-11-26 UU：帕萨尔加德无专名，挂 50km 内 city_bosibolisi（年代名表前550＝帕萨尔加德）
-    B('evt_0005', '1', 'ailan_julushi', 'defender', 'ldiya', 'draw', { enemyGeneralId: 'ldiya_keluoyisi', from: 'city_bosibolisi', troops: 20000, route: [p('哈马丹', 34.8, 48.51, land()), p('马拉蒂亚', 38.35, 38.31, land())], finalLeg: land() }), // 🔴 [2026-11-27 UU26] BB远程途经
+    B('evt_0005', '1', 'ailan_julushi', 'defender', 'ldiya', 'draw', { enemyGeneralId: 'ldiya_keluoyisi', from: 'city_bosibolisi', troops: 20000, route: [p('哈马丹', 34.8, 48.51, land())], finalLeg: land() }), // 🔴 [2026-11-27 UU26] BB远程途经
     B('evt_0006', '1', 'ailan_julushi', 'attacker', 'ldiya', 'attacker', { enemyGeneralId: 'ldiya_keluoyisi', from: 'city_hatusha', city: at('city_sifaerde', 'ldiya', 'aqimeinide'), troops: 30000, route: [p('安卡拉', 39.9289, 32.8547, land()), p('戈尔迪乌姆', 39.65, 31.98, land())], finalLeg: land('阿莫里乌姆') }),
-    B('evt_0008', '1', 'aqimeinide_harpagus', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_phocaea_shouling', from: 'city_sifaerde', city: at('city_kelazuomeinai', 'aiaoniya', 'aqimeinide'), troops: 6000, route: [p('马格尼西亚', 38.61, 27.43, land())], finalLeg: land() }), // 🔴 [2026-11-27 DD] 50km 归并：福西亚挂克拉佐美奈
+    B('evt_0008', '1', 'aqimeinide_harpagus', 'attacker', 'aiaoniya', 'attacker', { enemyGeneralId: 'aiaoniya_phocaea_shouling', from: 'city_sifaerde', city: at('city_kelazuomeinai', 'aiaoniya', 'aqimeinide'), troops: 6000, finalLeg: land() }), // 🔴 [2026-11-27 DD] 50km 归并：福西亚挂克拉佐美奈
     B('evt_0009', '1', 'aqimeinide_harpagus', 'attacker', 'lycia', 'attacker', { enemyGeneralId: 'lycia_shouling', from: 'city_kelazuomeinai', city: at('city_xanthos', 'lycia', 'aqimeinide'), troops: 5000, route: [p('以弗所', 37.94, 27.34, land()), p('哈利卡纳苏斯', 37.03, 27.43, land()), p('考诺斯', 36.83, 28.62, land())], finalLeg: land() }),
-    B('evt_0013', '1', 'ailan_julushi', 'attacker', 'jialedi', 'attacker', { enemyGeneralId: 'bfe2_nabonidus', from: 'city_hamadan', city: at('city_bageda', 'jialedi', 'aqimeinide'), troops: 20000, finalLeg: land() }), // 🔴 [2026-11-27 DD] 删 via=target 巴格达（R5.2）
-    B('evt_0014', '1', 'ailan_julushi', 'attacker', 'jialedi', 'attacker', { enemyGeneralId: 'wuer_boshasha', from: 'city_bageda', city: at('city_babilun', 'jialedi', 'aqimeinide'), troops: 20000, finalLeg: land() }),
+    B('evt_0013', '1', 'ailan_julushi', 'attacker', 'jialedi', 'attacker', { enemyGeneralId: 'bfe2_nabonidus', from: 'city_hamadan', city: at('city_bageda', 'jialedi', 'aqimeinide'), troops: 20000, occupyAfter: { cityId: 'city_babilun', after: 'aqimeinide' }, finalLeg: land() }), // 🔴 [2026-11-27 DD] 删 via=target 巴格达（R5.2）
     // 2026-11-24 CC裁定：雷伊、图斯此前只挂在「达姆甘」「赫拉特」这两站的经过点上，写进正式途经点（巴比伦→哈马丹→雷伊→达姆甘→图斯→赫拉特→蓝氏城→撒马尔罕）
     // 2026-11-26 BB续行72：史无明文挂巴比伦
     // 2026-11-26 BB续行72：史无明文 · 巴比伦
@@ -258,7 +257,6 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0352', '17', 'bfe3_14', 'defender', 'xiou', 'attacker', { enemyGeneralId: 'bfe3_16', from: 'city_ying', troops: 20000, route: [p('长沙', 28.19, 112.97, land('湘阴')), p('古严关', 25.68, 110.62)], finalLeg: land('古严关') }),
     B('evt_0357', '17', 'baiyang_mengtian', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'bfe_touman', from: 'city_fushi', troops: 30000, route: [p('九原', 40.591029, 110.044556, land())], finalLeg: land() }), // 2026-11-26：上郡北上河南地／九原趋高阙，禁兴庆府—克夷门宁夏绕路；1屏开拔
     // 🔴 [2026-11-27 UU27] BB：删苍梧／肇庆西绕，龙川沿东江直下番禺
-    B('evt_0359', '17', 'qin_renxiao', 'attacker', 'xiou', 'attacker', { leadFactionId: 'qin', enemyGeneralId: 'xiou_qushuai', from: 'city_longchuan', city: at('city_panyu', 'xiou', 'qin'), troops: 30000, finalLeg: land() }), // 🔴 [2026-11-28 UU813] 易帜直属秦；at 不动；xiou 为百越代理
     B('evt_0365', '17', 'qin_chenjun_shoucheng', 'defender', 'zhangchu', 'attacker', { enemyGeneralId: 'zhangchu_chensheng', from: 'city_huaiyang', city: at('city_huaiyang', 'qin', 'zhangchu'), troops: 30000 }),
     // ── 第 18 棒 · 楚汉 ──
     B('evt_0366', '18', 'wazhai_zhanghan', 'defender', 'zhangchu', 'defender', { enemyGeneralId: 'zhangchu_zhouwen', from: 'city_weinan', troops: 30000, finalLeg: land() }), // 2026-11-28 撤函谷关：破函谷关入戏是周文义军的路，章邯自骊山/咸阳出击不东出函谷关（原文只写周文破关）
