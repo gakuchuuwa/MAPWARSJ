@@ -128,7 +128,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // 温泉关破后波斯入雅典焚卫城（希罗多德 VIII.50–55），萨拉米斯开战时雅典在波斯手里；战后薛西斯退兵，雅典人回城（VIII.97–117、IX.3）
     B('evt_0082', '4', 'bfe2_xerxes_i', 'attacker', 'xila', 'defender', { enemyGeneralId: 'gen_themistocles', from: 'city_yadian', city: at('city_yadian', 'aqimeinide', 'xila'), troops: 30000, route: [p('雅典', 37.98, 23.72, land())], finalLeg: sea() }), // 🔴 [2026-11-27 UU30] AA纠偏：保留雅典 at；加经雅典陆路
     // 2026-11-26 BB/CC：希罗多德卷九 马多尼乌斯自维奥蒂亚出；底比斯附波斯，作盟友
-    B('evt_0083', '4', 'bfe2_mardonius', 'attacker', 'xila', 'defender', { enemyGeneralId: 'lagoniya_pausanias', from: 'city_thebes', troops: 30000, finalLeg: land() }),
+    B('evt_0083', '4', 'bfe2_mardonius', 'attacker', 'lagoniya', 'defender', { enemyGeneralId: 'lagoniya_pausanias', from: 'city_thebes', troops: 30000, finalLeg: land() }),
     B('evt_0084', '4', 'xila_xanthippus', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_tigranes', from: 'city_yadian', troops: 20000, loserTroops: 12500, route: [p('提洛', 37.39, 25.27, sea())], finalLeg: sea() }),
     B('evt_0085', '4', 'gen_aristides', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_byzantium_shouling', from: 'city_yadian', city: at('city_junshitandingbao', 'aqimeinide', 'lagoniya'), troops: 15000, route: [p('莱姆诺斯', 39.88, 25.06, sea('卡里斯托斯', '斯库罗斯', '莱姆诺斯')), p('羊河', 40.332, 26.6, sea('特洛伊', '羊河'))], finalLeg: sea('佩林索斯', '君士坦丁堡') }),
     // ── 第 5 棒 · 客蒙与提洛同盟 ──

@@ -1486,9 +1486,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetLat": 38.2217,
             "targetLng": 23.2747,
             "myTroops": 30000,
-            "enemyFactionId": "xila",
-            "enemyFactionName": "雅典",
-            "enemyGeneralId": "gen_aristides",
+            "enemyFactionId": "lagoniya",
+            "enemyFactionName": "斯巴达",
+            "enemyGeneralId": "lagoniya_pausanias",
             "enemyTroops": 30000,
             "introLines": []
         }
@@ -2057,7 +2057,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 35.16,
             "lng": 34.02
         },
-        "leadGeneralId": "xila_cimon",
+        "leadGeneralId": "xila_anaxicrates",
         "strategic": [
             "雅典与斯巴达缔结五年和约后，复出的客蒙再度挂帅，率提洛同盟舰队扬帆东征塞浦路斯。公元前四五〇年夏，客蒙围攻基提翁时病故军中，雅典诸将遵嘱秘不发丧并悄然撤围，舰队行至塞浦路斯萨拉米斯外海，迎面撞上波斯与腓尼基水陆主力。"
         ],
@@ -2076,7 +2076,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battleCategory": "海战",
         "winner": "attacker",
         "battle": {
-            "generalId": "xila_cimon",
+            "generalId": "xila_anaxicrates",
             "battleId": "chron:evt_0109",
             "battleName": "塞浦路斯萨拉米斯之战",
             "battleYear": -450,
@@ -2582,7 +2582,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 37.043,
             "lng": 15.33
         },
-        "leadGeneralId": "syracuse_hermocrates",
+        "leadGeneralId": "syracuse_gylippus",
         "strategic": [
             "曼丁尼亚重振斯巴达陆战声威，雅典孤注一掷远征西西里富邦叙拉古。斯巴达遣名将吉利普斯驰援孤城，步步反推并将雅典舰队反锁大港之内。公元前四一三年秋，雅典远征军水陆断绝，只得倾全舰拼死突围。赫尔莫克拉特斯与吉利普斯督率叙拉古军民死守港门，决战就在狭湾爆发。"
         ],
@@ -2601,7 +2601,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battleCategory": "海战",
         "winner": "defender",
         "battle": {
-            "generalId": "syracuse_hermocrates",
+            "generalId": "syracuse_gylippus",
             "battleId": "chron:evt_0142",
             "battleName": "叙拉古大港海战",
             "battleYear": -413,
@@ -7487,7 +7487,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "lat": 23.12,
             "lng": 113.26
         },
-        "leadGeneralId": "nanyue_zhaotuo",
+        "leadGeneralId": "qin_renxiao",
         "leadFactionId": "qin",
         "strategic": [
             "秦军北逐匈奴、尽收河套并开始连缀长城，北方边患大为缓和。南方灵渠此时顺利通航，湘江与漓江相连，中原粮械源源运抵岭南。公元前二一四年秋，秦将任嚣与赵佗率补给充沛的秦军顺江而下。秦军兵临百越核心番禺城下，岭南归属即将在城下分出胜负。"
@@ -7507,7 +7507,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
-            "generalId": "nanyue_zhaotuo",
+            "generalId": "qin_renxiao",
             "battleId": "chron:evt_0359",
             "battleName": "秦平定岭南番禺之战",
             "battleYear": -214,
@@ -7542,7 +7542,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "17",
         "year": -209,
         "season": 2,
-        "title": "大泽乡之战",
+        "title": "攻陈之战",
         "kind": "battle",
         "place": {
             "name": "蕲县大泽乡至淮阳陈县",
@@ -7570,7 +7570,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "battle": {
             "generalId": "qin_chenjun_shoucheng",
             "battleId": "chron:evt_0365",
-            "battleName": "大泽乡之战",
+            "battleName": "攻陈之战",
             "battleYear": -209,
             "battleType": "field",
             "battleCategory": "野战",
