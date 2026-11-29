@@ -399,7 +399,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "ailan_julushi",
         "strategic": [
-            "公元前五三九年秋，波斯又调兵西进。这一回居鲁士二世把用兵的方向转向两河流域，目标是巴比伦。自伊朗高原进入两河平原后，军队抵近底格里斯河。巴比伦军已在俄庇斯一带集结，挡住波斯军深入两河腹地的去路。"
+            "哈尔帕古斯攻下克桑托斯后，波斯在小亚细亚西南的战事告一段落。约五年后，公元前五三九年秋，居鲁士二世向两河流域用兵。波斯军抵近底格里斯河畔的俄庇斯，巴比伦军已经集结迎击，两军在河边相遇。"
         ],
         "tactical": [
             "底格里斯河从俄庇斯一带穿过，两岸伸展出大片低地。巴比伦军已在俄庇斯附近迎上波斯军，前列兵卒在河畔接战，后队沿低地逐渐压近。水边与平地上都能听见交锋声，双方仍在向接战处增兵，战阵在河畔越拉越长。"
@@ -780,7 +780,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "幼发拉底河畔扎扎纳与巴比伦",
             "chronicleCity": {
                 "cityId": "city_babilun",
-                "before": "aqimeinide",
+                "before": "jialedi",
                 "after": "aqimeinide"
             },
             "routeVia": [
@@ -903,7 +903,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "公元前五一二年，梅加巴佐斯留驻欧洲一侧，先取佩林索斯，继而进兵色雷斯。坐镇撒狄的大流士一世遣使传书，命梅加巴佐斯进攻斯特鲁马河一带的佩奥尼亚诸部。当地诸部闻讯集结，赶向沿海通道，准备阻挡从海边来攻的波斯军。"
         ],
         "tactical": [
-            "佩奥尼亚诸部合兵屯驻通海通道隘口，严密防备波斯军自滨海大道正面来攻。梅加巴佐斯探明守军主力尽聚海滨，遂雇色雷斯向导引路，率波斯步骑悄然折入高地道路，避开正面防线，迂回绕至佩奥尼亚内陆城邑空虚之处。波斯军已逼近内陆城邑，佩奥尼亚诸部仍在海岸方向守候。"
+            "佩奥尼亚诸部已经集结在沿海一带，守住从海边进入本地的通道。梅加巴佐斯得报后，请向导带路，领波斯军转上内陆高地，绕开沿海守军。波斯前队已逼近内陆城邑，城外少见守兵，佩奥尼亚主力仍在海岸方向守候。"
         ],
         "source": "希罗多德·历史·第五卷",
         "chapter": {
@@ -7465,17 +7465,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": true,
             "actFirst": false
         },
-        "battleCategory": "野战",
+        "battleCategory": "守城",
         "winner": "attacker",
         "battle": {
             "generalId": "qin_chenjun_shoucheng",
             "battleId": "chron:evt_0365",
             "battleName": "攻陈之战",
             "battleYear": -209,
-            "battleType": "field",
-            "battleCategory": "野战",
+            "battleType": "siege",
+            "battleCategory": "守城",
             "role": "defender",
             "targetName": "蕲县大泽乡至淮阳陈县",
+            "targetCityId": "city_huaiyang",
             "chronicleCity": {
                 "cityId": "city_huaiyang",
                 "before": "qin",
@@ -8273,7 +8274,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "han_d_liubang",
         "strategic": [
-            "马邑守将被逼投降匈奴，引草原铁骑南下攻破太原，震动洛阳。汉帝刘邦勃然大怒，不顾严寒亲率步骑北征，在铜鞮大破叛军。公元前二〇〇年冬，冒顿示弱北撤，诱使汉帝冒雪率轻骑追至平城。大雪纷飞中，冒顿精骑已自四面悄然合围而来。"
+            "匈奴围攻马邑，韩王信以城降匈奴。冒顿随即率兵南下攻太原，进抵晋阳城下。公元前二〇〇年冬，刘邦亲自领军北上，在铜鞮击败韩王信部。冒顿以弱兵诱汉军继续追击，汉军先头冒寒进至平城，后队步卒仍在路上。"
         ],
         "tactical": [
             "平城一带天寒路冻，刘邦所在的汉军先头已经抵近白登，后续步卒尚未赶到。原先北退的匈奴骑兵从四面围来，各方所列战马毛色不同。汉军急收前列，在白登山上结阵，匈奴骑兵仍沿山外聚拢，两军尚隔着白登山坡相持。"
