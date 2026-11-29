@@ -735,6 +735,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     lagoniya: [
         // 🔴 [2026-11-13 编年史第一段补将]
         { generalId: 'lagoniya_agesipolis_i', factionId: 'lagoniya', cityId: 'city_sparta', generalName: '阿格西波利斯一世', portrait: '/assets/SPARTANS/lagoniya_agesipolis_i.png', eliteName: '斯巴达红袍步', eliteTier: 4 },   // 斯巴达王；前380 自斯巴达北上续奥林索斯之役，强攻取托罗尼，同年热病卒于阿菲提斯（色诺芬《希腊史》V.3.8–19）
+        { generalId: 'lagoniya_pausanias', factionId: 'lagoniya', cityId: 'city_sparta', generalName: '帕萨尼亚斯', portrait: '/assets/SPARTANS/lagoniya_pausanias.png', eliteName: '斯巴达王室卫队', eliteTier: 3 },   // 斯巴达摄政，前479普拉提亚统帅（希罗多德 IX）
         { generalId: 'lagoniya_leotychidas', factionId: 'lagoniya', cityId: 'city_sparta', generalName: '列奥提基达斯', portrait: '/assets/SPARTANS/lagoniya_leotychidas.png', eliteName: '斯巴达王卫队', eliteTier: 2 },   // 斯巴达王；前479 统希腊舰队自提洛出航萨摩斯，米卡列登岸破波斯营（希罗多德 IX.90–106）
         { generalId: 'lagoniya_archidamus_ii', factionId: 'lagoniya', cityId: 'city_sparta', generalName: '阿基达穆斯二世', portrait: '/assets/SPARTANS/lagoniya_archidamus_ii.png', eliteName: '斯巴达王卫队', eliteTier: 2 },   // 斯巴达王；前464 大地震后黑劳士来攻，鸣号集众守斯巴达（普鲁塔克《客蒙传》16）
         { generalId: 'lagoniya_agis_ii', factionId: 'lagoniya', cityId: 'city_sparta', generalName: '阿基斯二世', portrait: '/assets/SPARTANS/lagoniya_agis_ii.png', eliteName: '斯巴达王卫队', eliteTier: 2 },   // 斯巴达王；前402 自斯巴达出兵征伊利斯（色诺芬《希腊史》III.2.21–31）
@@ -1041,6 +1042,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     xila: [
         // 🔴 [2026-11-13 编年史第一段补将]
         { generalId: 'xila_paches', factionId: 'xila', cityId: 'city_yadian', generalName: '帕凯斯', portrait: '/assets/ATHENIANS/xila_paches.png', eliteName: '雅典重装步兵', eliteTier: 3 },   // 前428 率千名重步兵自雅典赴莱斯博斯，筑墙围米蒂利尼，前427 受降（修昔底德 III.18、III.27–28）
+        { generalId: 'xila_anaxicrates', factionId: 'xila', cityId: 'city_yadian', generalName: '阿纳克西克拉特斯', portrait: '/assets/ATHENIANS/xila_anaxicrates.png', eliteName: '雅典三层桨手', eliteTier: 3 },   // 前450塞浦路斯萨拉米斯雅典舰队指挥，客蒙病故后接统（修昔底德 I.112）
         { generalId: 'xila_cleomedes', factionId: 'xila', cityId: 'city_yadian', generalName: '克莱奥梅德斯', portrait: '/assets/ATHENIANS/xila_cleomedes.png', eliteName: '雅典重装步兵', eliteTier: 3 },   // 吕科墨德斯之子；前416 与提西亚斯统军自雅典赴米洛斯，围城陷之（修昔底德 V.84）
         { generalId: 'xila_callias', factionId: 'xila', cityId: 'city_yadian', generalName: '卡利亚斯', portrait: '/assets/ATHENIANS/xila_callias.png', eliteName: '雅典重装步兵', eliteTier: 3 },   // 卡利亚德斯之子；前432 率二千重步兵自雅典赴波提狄亚，地峡会战胜而阵亡（修昔底德 I.61–63）
         { generalId: 'xila_myronides', factionId: 'xila', cityId: 'city_yadian', generalName: '米隆尼德斯', portrait: '/assets/ATHENIANS/xila_myronides.png', eliteName: '雅典重装步兵', eliteTier: 3 },   // 前457 塔纳格拉败后六十二日，自雅典出兵奥诺菲塔大破维奥蒂亚人（修昔底德 I.108）
@@ -2217,6 +2219,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
     qin: [
         // 🔴 [2026-11-13 编年史第二段补将] 齐人入秦，庄襄王二年（前248）攻赵定太原，三年河外为魏无忌所败；始皇七年（前240）卒（《史记·秦始皇本纪》《蒙恬列传》）
         { generalId: 'qin_mengao', factionId: 'qin', cityId: 'city_changan', generalName: '蒙骜', portrait: '/assets/CENTRAL/qin_mengao.png', eliteName: '秦关中甲士', eliteTier: 3 },
+        { generalId: 'qin_renxiao', factionId: 'qin', cityId: 'city_panyu', generalName: '任嚣', portrait: '/assets/CENTRAL/qin_renxiao.png', eliteName: '岭南戍卒', eliteTier: 3 },   // 秦南海尉，前214平岭南主帅（《史记·南越列传》）
         // 🔴 [2026-11-13 编年史第二段补将]
         { generalId: 'qin_jiu', factionId: 'qin', cityId: 'city_changan', generalName: '摎', portrait: '/assets/CENTRAL/qin_jiu.png', eliteName: '秦军甲士', eliteTier: 3 },   // 秦昭王五十一年（前256）将军摎攻西周，西周君献邑三十六（《史记·秦本纪》《周本纪》）
         { generalId: 'qin_teng', factionId: 'qin', cityId: 'city_huojia', generalName: '腾', portrait: '/assets/CENTRAL/qin_teng.png', eliteName: '秦军甲士', eliteTier: 3 },   // 始皇十六年受韩南阳（河内获嘉一带，非宛城），十七年以内史自河北南下攻韩，得韩王安（《史记·秦始皇本纪》《括地志》）

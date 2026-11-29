@@ -2674,6 +2674,9 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'xiliao_uthman': 'CENTRAL_ASIA',   // 喀喇汗国｜奥斯曼｜据点 撒马尔罕
     'xiliao_yelvdashi': 'WESTERN',   // 西辽｜耶律大石｜据点 撒马尔罕
     'xin_baiqi': 'CENTRAL',   // 秦国｜白起｜据点 长安
+    'xila_anaxicrates': 'GREECE',   // 阿纳克西克拉特斯
+    'qin_renxiao': 'CENTRAL',   // 任嚣
+    'lagoniya_pausanias': 'GREECE',   // 帕萨尼亚斯
     'luoma_gongheguo_marcius': 'ROMA',   // 马尔基乌斯
     'pagan_narathihapate': 'BURMESE',   // 那罗梯诃波帝
     'dayue_chenjiong': 'VIETNAMESE',   // 陈煚

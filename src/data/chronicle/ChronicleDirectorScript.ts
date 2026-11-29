@@ -128,7 +128,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // 温泉关破后波斯入雅典焚卫城（希罗多德 VIII.50–55），萨拉米斯开战时雅典在波斯手里；战后薛西斯退兵，雅典人回城（VIII.97–117、IX.3）
     B('evt_0082', '4', 'bfe2_xerxes_i', 'attacker', 'xila', 'defender', { enemyGeneralId: 'gen_themistocles', from: 'city_yadian', city: at('city_yadian', 'aqimeinide', 'xila'), troops: 30000, route: [p('雅典', 37.98, 23.72, land())], finalLeg: sea() }), // 🔴 [2026-11-27 UU30] AA纠偏：保留雅典 at；加经雅典陆路
     // 2026-11-26 BB/CC：希罗多德卷九 马多尼乌斯自维奥蒂亚出；底比斯附波斯，作盟友
-    B('evt_0083', '4', 'bfe2_mardonius', 'attacker', 'xila', 'defender', { enemyGeneralId: 'gen_aristides', from: 'city_thebes', troops: 30000, finalLeg: land() }),
+    B('evt_0083', '4', 'bfe2_mardonius', 'attacker', 'xila', 'defender', { enemyGeneralId: 'lagoniya_pausanias', from: 'city_thebes', troops: 30000, finalLeg: land() }),
     B('evt_0084', '4', 'xila_xanthippus', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_tigranes', from: 'city_yadian', troops: 20000, loserTroops: 12500, route: [p('提洛', 37.39, 25.27, sea())], finalLeg: sea() }),
     B('evt_0085', '4', 'gen_aristides', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_byzantium_shouling', from: 'city_yadian', city: at('city_junshitandingbao', 'aqimeinide', 'lagoniya'), troops: 15000, route: [p('莱姆诺斯', 39.88, 25.06, sea('卡里斯托斯', '斯库罗斯', '莱姆诺斯')), p('羊河', 40.332, 26.6, sea('特洛伊', '羊河'))], finalLeg: sea('佩林索斯', '君士坦丁堡') }),
     // ── 第 5 棒 · 客蒙与提洛同盟 ──
@@ -138,7 +138,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0097', '5', 'xila_cimon', 'attacker', 'thasos', 'attacker', { enemyGeneralId: 'thasos_shouling', from: 'city_yadian', city: at('city_thasos', 'thasos', 'xila'), troops: 10000, route: [p('斯库罗斯', 38.904, 24.563, sea()), p('莱姆诺斯', 39.88, 25.06, sea())], finalLeg: sea('萨索斯') }), // 待查史书出发地
     // ── 第 6A 棒 · 伯里克利 ──
     B('evt_0102', '6A', 'xila_pericles', 'attacker', 'lagoniya', 'defender', { enemyGeneralId: 'lagoniya_nicomedes', from: 'city_yadian', city: at('city_thebes', 'boootiya', 'boootiya'), troops: 11500, finalLeg: land() }), // 🔴 [2026-11-27 DD] 25km 并点：塔纳格拉并底比斯；target=底比斯
-    B('evt_0109', '6A', 'xila_cimon', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_artabazus', from: 'city_yadian', city: at('city_famagusta', 'aqimeinide', 'aqimeinide'), troops: 28000, route: [p('提洛', 37.39, 25.27, sea('卡里斯托斯', '基斯诺斯', '提洛')), p('罗得城', 36.44, 28.22, sea('希马鲁塔', '罗得城')), p('法塞利斯', 36.52, 30.55, sea())], finalLeg: sea('法马古斯塔') }), // 🔴 [2026-11-27 UU30] 法马古斯塔 at 本场不改旗
+    B('evt_0109', '6A', 'xila_anaxicrates', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_artabazus', from: 'city_yadian', city: at('city_famagusta', 'aqimeinide', 'aqimeinide'), troops: 28000, route: [p('提洛', 37.39, 25.27, sea('卡里斯托斯', '基斯诺斯', '提洛')), p('罗得城', 36.44, 28.22, sea('希马鲁塔', '罗得城')), p('法塞利斯', 36.52, 30.55, sea())], finalLeg: sea('法马古斯塔') }), // 🔴 [2026-11-27 UU30] 法马古斯塔 at 本场不改旗
     // 🔴 [2026-11-27 UU27] 主人拍板 50km 内不新建：优卑亚战场挂底比斯（29km）；不建卡尔基斯
     B('evt_0112', '6A', 'xila_pericles', 'attacker', 'chalcis', 'attacker', { enemyGeneralId: 'chalcis_shouling', from: 'city_yadian', city: at('city_thebes', 'chalcis', 'xila'), troops: 5000, finalLeg: sea() }), // 🔴 [2026-11-27 DD] 50km 归并：卡尔基斯挂底比斯；抢渡海峡走海路
     // 2026-11-26 BB：修昔底德卷一 雅典发四十舰攻萨摩斯 → 自雅典
@@ -152,7 +152,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0134', '7A', 'gen_brasidas', 'defender', 'xila', 'defender', { enemyGeneralId: 'bfe2_cleon', from: 'city_anfeibolisi', troops: 2500, loserTroops: 2000, finalLeg: land() }),
     B('evt_0137', '7A', 'lagoniya_agis_ii', 'attacker', 'argos', 'attacker', { enemyGeneralId: 'argos_thrasyllus', from: 'city_sparta', city: at('city_mantinea', 'mantinea', 'lagoniya'), troops: 9200, finalLeg: land() }), // 🔴 [2026-11-27 UU30] 加曼丁尼亚 at；删重复 via
     // 2026-11-26 BB/CC：修昔底德卷七 雅典舰自港内营地出战 → 接上一场 fromPrevField
-    B('evt_0142', '7A', 'syracuse_hermocrates', 'defender', 'xila', 'defender', { enemyGeneralId: 'xila_nixiyasi', from: 'city_syracuse', troops: 15200, loserTroops: 22000, finalLeg: sea() }), // 🔴 [2026-11-27 UU30] 还原叙拉古本体；删 leadFaction／塔兰托／易帜
+    B('evt_0142', '7A', 'syracuse_gylippus', 'defender', 'xila', 'defender', { enemyGeneralId: 'xila_nixiyasi', from: 'city_syracuse', troops: 15200, loserTroops: 22000, finalLeg: sea() }), // 🔴 [2026-11-27 UU30] 还原叙拉古本体；删 leadFaction／塔兰托／易帜
     // ── 第 7B 棒 · 亚西比德与吕山德 ──
     B('evt_0145', '7B', 'lagoniya_mindarus', 'defender', 'xila', 'attacker', { enemyGeneralId: 'xila_alcibiades', from: 'city_miletus', troops: 17200, loserTroops: 12000, finalLeg: sea() }),
     // 2026-11-27 MM/AA：赫利克苏斯＝麦加拉人·拜占庭守军留守指挥，城内守城（非自米利都海开）
@@ -185,6 +185,10 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0206', '10', 'gen_philip_ii', 'attacker', 'phokis', 'attacker', { enemyGeneralId: 'phokis_aonuomakusi', from: 'city_salonica', troops: 23000, loserTroops: 20500, route: [p('迪翁', 40.17, 22.49, land())], finalLeg: land() }),
     // 🔴 [2026-11-27 UU C03] P1：删与 from 重复的途经佩拉；P2：拉斯特涅斯＝内应非守城统帅
     B('evt_0210', '10', 'gen_philip_ii', 'attacker', 'chalkidike', 'attacker', { enemyGeneralId: 'chalkidike_lasiteniesi', from: 'city_salonica', city: at('city_aolinsuosi', 'chalkidike', 'maqidun'), troops: 18000, finalLeg: land() }),
+    // 🔴 [2026-11-29 DD 补场] 腓力二世巴尔干三连：阿尔迪亚伊、色雷斯、多瑙河（同将亲征，续行）
+    B('evt_0212', '10', 'gen_philip_ii', 'attacker', 'yili', 'attacker', { enemyGeneralId: 'yili_pleuratus_i', from: 'city_salonica', troops: 20000, loserTroops: 10000, finalLeg: land() }),
+    B('evt_0216', '10', 'gen_philip_ii', 'attacker', 'seleisi', 'attacker', { enemyGeneralId: 'seleisi_kersobleptes', from: 'city_salonica', troops: 30000, loserTroops: 15000, finalLeg: land() }),
+    B('evt_0219', '10', 'gen_philip_ii', 'attacker', 'sijitai', 'attacker', { enemyGeneralId: 'sijitai_ateas', from: 'city_perinthus', troops: 30000, loserTroops: 15000, finalLeg: land() }),
     B('evt_0220', '10', 'gen_philip_ii', 'attacker', 'boootiya', 'attacker', { enemyGeneralId: 'bfe2_theagenes', from: 'city_salonica', troops: 30000, route: [p('佩拉', 40.76, 22.5192, land()), p('迪翁', 40.17, 22.49, land()), p('佩利纳', 39.57, 21.93, land())] }), // 待查史书出发地
     // ── 第 11 棒 · 亚历山大 ──
     B('evt_0223', '11A', 'gen_alexander_great', 'attacker', 'boootiya', 'attacker', { enemyGeneralId: 'dibisi_phoinix', from: 'city_peiliang', city: at('city_thebes', 'boootiya', 'maqidun'), troops: 30000, loserTroops: 15000, route: [p('佩利纳', 39.57, 21.93, land())], finalLeg: land() }),
@@ -254,7 +258,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0352', '17', 'bfe3_14', 'defender', 'xiou', 'attacker', { enemyGeneralId: 'bfe3_16', from: 'city_ying', troops: 20000, route: [p('长沙', 28.19, 112.97, land('湘阴')), p('古严关', 25.68, 110.62)], finalLeg: land('古严关') }),
     B('evt_0357', '17', 'baiyang_mengtian', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'bfe_touman', from: 'city_fushi', troops: 30000, route: [p('九原', 40.591029, 110.044556, land())], finalLeg: land() }), // 2026-11-26：上郡北上河南地／九原趋高阙，禁兴庆府—克夷门宁夏绕路；1屏开拔
     // 🔴 [2026-11-27 UU27] BB：删苍梧／肇庆西绕，龙川沿东江直下番禺
-    B('evt_0359', '17', 'nanyue_zhaotuo', 'attacker', 'xiou', 'attacker', { leadFactionId: 'qin', enemyGeneralId: 'xiou_qushuai', from: 'city_longchuan', city: at('city_panyu', 'xiou', 'qin'), troops: 30000, finalLeg: land() }), // 🔴 [2026-11-28 UU813] 易帜直属秦；at 不动；xiou 为百越代理
+    B('evt_0359', '17', 'qin_renxiao', 'attacker', 'xiou', 'attacker', { leadFactionId: 'qin', enemyGeneralId: 'xiou_qushuai', from: 'city_longchuan', city: at('city_panyu', 'xiou', 'qin'), troops: 30000, finalLeg: land() }), // 🔴 [2026-11-28 UU813] 易帜直属秦；at 不动；xiou 为百越代理
     B('evt_0365', '17', 'qin_chenjun_shoucheng', 'defender', 'zhangchu', 'attacker', { enemyGeneralId: 'zhangchu_chensheng', from: 'city_huaiyang', city: at('city_huaiyang', 'qin', 'zhangchu'), troops: 30000 }),
     // ── 第 18 棒 · 楚汉 ──
     B('evt_0366', '18', 'wazhai_zhanghan', 'defender', 'zhangchu', 'defender', { enemyGeneralId: 'zhangchu_zhouwen', from: 'city_weinan', troops: 30000, finalLeg: land() }), // 2026-11-28 撤函谷关：破函谷关入戏是周文义军的路，章邯自骊山/咸阳出击不东出函谷关（原文只写周文破关）

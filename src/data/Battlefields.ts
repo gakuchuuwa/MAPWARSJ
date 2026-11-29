@@ -840,6 +840,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         scriptYear: -512,
         note: '编年史 evt_0041 斯特鲁马河战役（前512，波斯梅加巴佐斯 vs 佩奥尼亚诸部）。距最近据点安菲波利斯 40.02km，>25km 独立建场。不画路。',
     },
+
     {
         id: 'bf_fanhonghua_yuanye',
         name: '番红花原野会战',

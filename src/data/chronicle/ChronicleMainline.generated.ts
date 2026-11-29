@@ -3653,6 +3653,174 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
+        "id": "evt_0212",
+        "baton": "10",
+        "year": -345,
+        "season": 1,
+        "title": "阿尔迪亚伊战役",
+        "kind": "battle",
+        "place": {
+            "name": "伊利里亚南部阿尔迪亚伊山地",
+            "lat": 41.28,
+            "lng": 20.18
+        },
+        "leadGeneralId": "gen_philip_ii",
+        "strategic": [
+            "吞并卡尔基季基后，腓力二世迫雅典议和，又南下终结神圣战争，北疆却仍未靖。伊利里亚南部的阿尔迪亚伊王普莱乌拉图斯屡犯马其顿西境。公元前三四五年夏，腓力二世自佩拉统精锐西出，越岭深入阿尔迪亚伊山地，沿途焚掠村寨，欲以一场远征压服西疆。"
+        ],
+        "tactical": [
+            "马其顿王腓力二世统步骑深入伊利里亚山地，遣轻装步兵攀岭清剿外围山寨，大掠原野后引军回师。伊利里亚王普莱乌拉图斯一世率部众自险隘追击，猛扑马其顿军后卫。腓力二世策马亲率王室伙伴骑兵返身格斗，混战中被伊利里亚战士刺裂右侧锁骨，近卫骑兵哈帕卢斯等拼死护主并反冲杀散追兵，伊利里亚军阵脚动摇。"
+        ],
+        "source": "狄奥多罗斯·历史丛书·第十六卷；狄迪姆斯·德摩斯梯尼演说集注",
+        "chapter": {
+            "no": 3,
+            "title": "霸权更迭与马其顿崛起",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
+            "first": false,
+            "actFirst": false
+        },
+        "battleCategory": "野战",
+        "winner": "attacker",
+        "battle": {
+            "generalId": "gen_philip_ii",
+            "battleId": "chron:evt_0212",
+            "battleName": "阿尔迪亚伊战役",
+            "battleYear": -345,
+            "battleType": "field",
+            "battleCategory": "野战",
+            "role": "attacker",
+            "targetName": "伊利里亚南部阿尔迪亚伊山地",
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
+            "chronicleFrom": "city_salonica",
+            "targetLat": 41.28,
+            "targetLng": 20.18,
+            "myTroops": 20000,
+            "enemyFactionId": "yili",
+            "enemyFactionName": "伊利里亚",
+            "enemyGeneralId": "yili_pleuratus_i",
+            "enemyTroops": 10000,
+            "introLines": []
+        }
+    },
+    {
+        "id": "evt_0216",
+        "baton": "10",
+        "year": -341,
+        "season": 1,
+        "title": "色雷斯战役",
+        "kind": "battle",
+        "place": {
+            "name": "色雷斯赫布鲁斯河谷至菲利波波利斯",
+            "lat": 42.14,
+            "lng": 24.74
+        },
+        "leadGeneralId": "gen_philip_ii",
+        "strategic": [
+            "腓力二世靖平伊庇鲁斯稳固西疆后，因雅典驻将在赫勒斯滂屡生事端并暗引色雷斯相助，遂移军锋东向。公元前三四一年夏，针对奥德里西亚王凯尔索布莱普特斯背约侵边，腓力二世亲统精锐步骑深入色雷斯腹地进讨。"
+        ],
+        "tactical": [
+            "奥德里西亚王凯尔索布莱普特斯率色雷斯轻盾兵与标枪骑兵依托赫布鲁斯河谷山林阻击。马其顿王腓力二世遣阿格里亚尼轻装投枪兵搜山清剿伏兵，自统萨里沙长矛方阵与伙伴骑兵展开连续野战，正面击穿色雷斯军阵并分兵包抄合围，接连攻拔沿岸色雷斯山寨，色雷斯军两翼向河谷退去。"
+        ],
+        "source": "狄奥多罗斯·历史丛书·第十六卷；德摩斯梯尼·论克尔索内苏斯问题",
+        "chapter": {
+            "no": 3,
+            "title": "霸权更迭与马其顿崛起",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
+            "first": false,
+            "actFirst": false
+        },
+        "battleCategory": "野战",
+        "winner": "attacker",
+        "battle": {
+            "generalId": "gen_philip_ii",
+            "battleId": "chron:evt_0216",
+            "battleName": "色雷斯战役",
+            "battleYear": -341,
+            "battleType": "field",
+            "battleCategory": "野战",
+            "role": "attacker",
+            "targetName": "色雷斯赫布鲁斯河谷至菲利波波利斯",
+            "chronicleCitiesAfter": [
+                {
+                    "cityId": "city_plovdiv",
+                    "after": "maqidun"
+                }
+            ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
+            "chronicleFrom": "city_salonica",
+            "targetLat": 42.14,
+            "targetLng": 24.74,
+            "myTroops": 30000,
+            "enemyFactionId": "seleisi",
+            "enemyFactionName": "色雷斯",
+            "enemyGeneralId": "seleisi_kersobleptes",
+            "enemyTroops": 15000,
+            "introLines": []
+        }
+    },
+    {
+        "id": "evt_0219",
+        "baton": "10",
+        "year": -339,
+        "season": 1,
+        "title": "多瑙河战役",
+        "kind": "battle",
+        "place": {
+            "name": "多瑙河下游南岸多布罗加草原",
+            "lat": 44.18,
+            "lng": 28.63
+        },
+        "leadGeneralId": "gen_philip_ii",
+        "strategic": [
+            "平定色雷斯后，腓力二世进围佩林苏斯与拜占庭，遭波斯总督与雅典福基翁舰队死保，遂解围。公元前三三九年夏，因斯基泰王阿泰阿斯脱困后背弃立嗣之诺并拒偿军费，腓力二世挥师北入多瑙河南岸草原问罪。"
+        ],
+        "tactical": [
+            "斯基泰王阿泰阿斯统游牧弓骑在多瑙河南岸草原分翼包抄迎战。马其顿王腓力二世将萨里沙长矛方阵收紧居中，外侧布设轻盾手与弓标兵驱散游骑，并将精锐骑兵置于步阵后方督阵，严令退缩者格杀勿论。待斯基泰弓骑冲击受阻，腓力二世亲率伙伴重骑直插敌军中枢，斯基泰阵中号角声乱，两翼游骑开始后撤。"
+        ],
+        "source": "查士丁·腓力史概要·第九卷；弗龙蒂努斯·谋略·第二卷",
+        "chapter": {
+            "no": 3,
+            "title": "霸权更迭与马其顿崛起",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
+            "first": false,
+            "actFirst": false
+        },
+        "battleCategory": "野战",
+        "winner": "attacker",
+        "battle": {
+            "generalId": "gen_philip_ii",
+            "battleId": "chron:evt_0219",
+            "battleName": "多瑙河战役",
+            "battleYear": -339,
+            "battleType": "field",
+            "battleCategory": "野战",
+            "role": "attacker",
+            "targetName": "多瑙河下游南岸多布罗加草原",
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
+            },
+            "chronicleFrom": "city_perinthus",
+            "targetLat": 44.18,
+            "targetLng": 28.63,
+            "myTroops": 30000,
+            "enemyFactionId": "sijitai",
+            "enemyFactionName": "斯基泰",
+            "enemyGeneralId": "sijitai_ateas",
+            "enemyTroops": 15000,
+            "introLines": []
+        }
+    },
+    {
         "id": "evt_0220",
         "baton": "10",
         "year": -338,
