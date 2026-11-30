@@ -34,6 +34,13 @@ import type { DecorSprite, WarBank, WarBuilding } from './Scene13Types';
 /** 该动作的「整组（8 向）都到齐」判定：倒戈兵的本方染色素材是分批到的，整组齐了才换色，免得一队人花斑 */
 /** 乱入者 / 维序者名牌字体（见 render 开头「画布基础字体」） */
 const REP_TAG_FONT = "bold 13px 'Noto Serif SC','SimSun',serif";
+/** 浏览器规范化后的名牌字体串（ctx.font 读回来的样子），首次赋值后记下 */
+let repTagFontNormalized: string | null = null;
+function setRepTagFont(ctx: CanvasRenderingContext2D): void {
+    if (repTagFontNormalized !== null && ctx.font === repTagFontNormalized) return;
+    ctx.font = REP_TAG_FONT;
+    repTagFontNormalized = ctx.font;
+}
 
 function wholeSpriteSet(arr?: CanvasImageSource[]): arr is CanvasImageSource[] {
     if (!arr || arr.length < 8) return false;
@@ -77,10 +84,11 @@ export function render(this: Scene13WarLayer): void {
     // 世界中心开战时定死（worldCX/CY）；窗口缩放后它和画布中心不再重合，也要做变换
     const hasShift = Math.abs(this.worldCX - cx) > 0.5 || Math.abs(this.worldCY - cy) > 0.5;
     const hasTransform = hasZoom || hasPan || hasShift;
-    // [性能 2026-11-23] 画布基础状态的字体固定为名牌字体：浏览器对「设成与当前相同的字体」直接跳过，
-    //    之后名牌在 save() 里再设同一字体就不用重新匹配中文网页字体（几百个分段子集，实测每次约 1ms）。
-    //    主画布上画字的只有名牌与计策名大字，两处都自己设字体，基础字体不影响任何画面。
-    ctx.font = REP_TAG_FONT;
+    // [性能 2026-11-23] 画布基础状态的字体固定为名牌字体，名牌在 save() 里沿用，不用重新匹配中文网页字体
+    //    （几百个分段子集，实测每次约 1ms）。主画布上画字的只有名牌与计策名大字，两处都自己设字体，基础字体不影响任何画面。
+    // 🔴 [性能 2026-11-30] 已是这个字体就不再赋值：实测给 ctx.font 赋值（哪怕同一个字符串）都会先强制重算整页样式，
+    //    每帧 0.4～0.9ms（CPU 采样「set font」）。读 ctx.font 不触发重算；画布尺寸一变状态重置，这里会自动重设。
+    setRepTagFont(ctx);
 
     if (hasTransform) {
         ctx.clearRect(0, 0, cv.width, cv.height);
@@ -573,7 +581,7 @@ export function render(this: Scene13WarLayer): void {
     const keeperTag = !!this.keeperMan && this.keeperMan.hp > 0;
     if (heroTag || keeperTag) {
         ctx.save();
-        ctx.font = REP_TAG_FONT;
+        setRepTagFont(ctx);
         ctx.textAlign = 'center';
         ctx.textBaseline = 'bottom';
         if (heroTag) drawRepTag(this.heroMan, this.playerSetup!.heroName || '乱入者', '#ffd27a', '#e04a3a');

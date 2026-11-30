@@ -8839,1079 +8839,7 @@ export class Scene13WarLayer {
         };
 
         this.phaseMark('laneSetup');
-        for (const m of this.men) {
-            this.releaseReservedTarget(m);
-            if (m.hp <= 0) continue;
-            m.rideShot = false;   // 骑射（边走边射）每帧现判：只有下面骑射分支这一帧真的在跑才置位，渲染层据此播跑动帧
-            if ((m.dirCd ?? 0) > 0) m.dirCd = Math.max(0, (m.dirCd ?? 0) - dt);
-            if ((m.defectInvulnTimer ?? 0) > 0) m.defectInvulnTimer = Math.max(0, (m.defectInvulnTimer ?? 0) - dt);
-            // 开场列阵待命：静止渐显，不索敌、不移动、不攻击（主人 2026-08-16）
-            if (deploying) {
-                m.st = 0;
-                m.foe = null;
-                m.fightT = 0;
-                if (m.fadeT > 0) m.fadeT -= dt;
-                m.ph += dt * 8 / 1.5;   // 待命动画（与残局待命同速）
-                continue;
-            }
-            // 🔴 [2026-10-14 主人令「看到敌人再发起进攻，或者挨打发起进攻」「想一个让守方不分兵的方法」]
-            // 🔴 [2026-10-15 主人令「改为看到敌人就发起反击」「攻守双方开战的距离太近了，敌人都冲到眼前了，才开战，请拉开点距离」]
-            //    注意此处在 `m.next -= dt`（10165 行）之前，故须用 `m.next <= dt` 判断本帧索敌到点（原写 `m.next <= 0` 因下方的重置恒为 false 导致远距索敌从未执行）；
-            //    目视迎战距离拉大至 600px，敌军进入阵前 600px 即全军迎战。
-            if (this.holdLanes.size && m.lane >= 0 && this.holdLanes.has(m.lane)
-                && (!this.marching || m.foe || (m.hurtAt !== undefined && this.battleSec - m.hurtAt < 1) || (m.next <= dt && this.search(m, 600, 0, false)))) {
-                this.holdLanes.clear();
-                if (this.marching) {
-                    this.marching = false;
-                    for (const u of this.men) {
-                        u.march = false;
-                        u.noFoeSec = LANE_REGROUP_SEC;
-                        u.stuckT = 0;
-                        u.netT = 0;
-                    }
-                }
-            }
-            // 🔴 [2026-08-23 → 2026-10-15 规则沿革]
-            //    · 曾规定「攻城战开局双方按兵不动（30 秒待命），等攻城器把墙砸塌」（2026-08-23/09-09）；
-            //    · 2026-10-11 去掉待命闸、2026-10-13「所有都改为开局就动」⇒ **开局待命已作废**
-            //      （现在只有上面的 `deploying` 列阵渐显 2.5 秒会让人站住）。
-            //    · 墙的坍塌规则现行（2026-10-20 令）：不再定时自动塌；墙打到随机破口档即塌，城门倒 → 门旁至城垛一段同塌
-            //      （见 `collapseOneWall` / `collapseGateSideSegment`）；攻城武器照旧优先砸最近的门/墙。
-            // 【胜】固己防：10 秒无敌期间，全军真实血量（m.hp）持续往上涨（对称混战计，折合己方全军初始 10% 总血量）
-            if (this.unitHasShield(m) && !m.siegeW) {
-                const baseMaxHp = m.hero ? this.heroMaxHp(m.key, m.f) : this.statsFor(m.key, m.f).hp;
-                const capHp = Math.max(baseMaxHp, m.skillMaxHp ?? baseMaxHp);
-                const healPerSec = m.skillHealPerSec ?? ((capHp - m.hp) / SKILL_SHIELD_SEC);
-                if (m.hp < capHp && healPerSec > 0) {
-                    m.hp = Math.min(capHp, m.hp + healPerSec * dt);
-                }
-            }
-            // [2026-09-05 玩家] 玩家有键盘输入 → 本帧只走不打；受控编队「待命」= 不动、够得着照打
-            if (m === this.heroMan && this.stepHeroInput(m, dt)) continue;
-            // 玩家的点地面令：走到就作废（之后归队/索敌照旧接管）
-            if (m === this.heroMan && this.heroClickOrder) {
-                const cd = Math.hypot(m.x - this.heroClickOrder.x, m.y - this.heroClickOrder.y);
-                if (cd <= ARRIVE_EPS) {
-                    this.heroClickOrder = null;
-                } else if (cd < this.heroClickBest - HERO_CLICK_PROGRESS_PX) {
-                    this.heroClickBest = cd;
-                    this.heroClickStallT = 0;
-                } else if (!m.foe) {
-                    // 🔴 [2026-10-27 主人报「玩家寻敌有问题，不是站着不动，但也不动，跟卡住一样」]
-                    //    点地面令只有「走到」才作废；走不到（点在墙里 / 被地物或城墙挡住）时令永远挂着，
-                    //    heroOrderPending 一直为真 ⇒ 既不归队也不索敌（aimAt 被拦），人在原地使劲走却一动不动。
-                    //    连续 HERO_CLICK_STALL_SEC 秒没往点上靠近 HERO_CLICK_PROGRESS_PX 就作废，交还自动索敌 / 归队。
-                    //    正在打架（m.foe）不计时：令保留，打完接着走。
-                    this.heroClickStallT += dt;
-                    if (this.heroClickStallT >= HERO_CLICK_STALL_SEC) this.heroClickOrder = null;
-                }
-            }
-            // 🔴 [2026-10-18 主人定] 攻城战第二波以后出门点还是9建筑，刷新后看城门是否被击毁，没有的话原地待命，被击毁城门发起反攻
-            const isGuard = !!m.guardPost;
-            // 🔴 [2026-10-27 主人令「自动模式下玩家走士兵同一套逻辑，守方本队在城里待命时玩家也一起待命」]
-            //    原 heroHunt（玩家在「自动」下不吃列阵待敌 holdLanes 与分队待命 laneStandby、一直自己找敌人）已删，取代 10-20 / 10-21 的两条例外。
-            //    玩家本队全灭时没有锚点 / 队级目标：与士兵一样落到下面的 aimAt（③ 本队目标 → ④ 全图最近敌人），不会原地站死。
-            // 🔴 [2026-10-15 → 2026-10-26] 每个目标最多 4 队攻击；超出 4 队且场上已无其他可打目标的分队不设队级目标，野战仍继续前进
-            const laneStandby = !this.marching && !m.march && m.lane >= 0 && !this.heroOrderPending(m) && !m.siegeW && !isGuard
-                && !this.remnantLanes.has(m.lane) && !this.laneTargets.has(m.lane);
-            // 🔴 [2026-09-09 主人定「两个选项：自动 / 待命」] 待命要把**玩家本人**也算进去，
-            //    原来写的是 `!m.hero`，本人被排除在待命之外。
-            const holdCmd = this.playerCmd === 'hold' && (m === this.heroMan || this.playerCtlLanes.has(m.lane));
-            if (holdCmd || isGuard) { m.tx = m.x; m.ty = m.y; }
-            const wt = this.statsFor(m.key, m.f, m.hero === true);
-            const stats = wt;
-            // 地形细分减速（水体减65% ×0.35、沼泽减20% ×0.8、树林减30% ×0.7、平地 ×1.0）；【攻】振己威狂暴移速 ×1.20
-            const spdK = this.terrainSpeedAt(m.x, m.y) * (this.unitHasFrenzy(m) ? SKILL_FRENZY_MOVE : 1.0) * (m.hero ? HERO_SPEED_MULT : 1);
-            // 【混】乱阵：处于混乱期的敌军胡乱走动 10 秒并持续掉血（期间停止攻击，受一切伤害 ×2.5）；
-            //    守城站岗的兵原地发愣、不还手、不离岗，同样持续掉血
-            if (this.unitHasPanic(m)) {
-                m.st = 0;
-                m.foe = null;
-                m.fightT = 0;
-                m.lock = 0;
-                const bleedRate = this.skillPanicBleedRate[m.f] ?? (0.30 / SKILL_PANIC_SEC);   // 全场在场敌兵在 10 秒内平摊掉「全军初始总兵力 10%」的血量，最多扣至一丝血（0.01），须被攻击才死
-                if (m.hp > 0.01) {
-                    m.hp = Math.max(0.01, m.hp - stats.hp * bleedRate * dt * this.shieldTakenMul(m));
-                }
-                if (m.hp <= 0.01 && m.casterConvertF !== undefined && m.casterConvertF !== m.f && !m.hero && !m.siegeW && !this.spawns[m.lane]?.commander) {
-                    this.convertSoldierByCaster(m, m.casterConvertF);
-                    continue;
-                }
-                if (isGuard) {
-                    m.tx = m.x; m.ty = m.y;
-                    if (m.fadeT > 0) m.fadeT -= dt;
-                    m.ph += dt * (8 / LOOP_WINDOW_IDLE_SEC);
-                    continue;
-                }
-                if (m.panicAng === undefined || m.panicTurnT === undefined || m.panicTurnT <= 0 || m.stuckT > 0.20) {
-                    // 换向时叠加强烈的向外扩散分量（远离周围同伴密集中心与城墙）+ 大角度随机乱窜，让混乱士兵四散奔逃不再扎堆或撞墙
-                    let rx = 0, ry = 0;
-                    const gx0 = (m.x / CELL_S) | 0, gy0 = (m.y / CELL_S) | 0;
-                    for (let gx = gx0 - 2; gx <= gx0 + 2; gx++) {
-                        for (let gy = gy0 - 2; gy <= gy0 + 2; gy++) {
-                            const cellArr = this.gs.get(HKEY(gx, gy));
-                            if (!cellArr) continue;
-                            for (const o of cellArr) {
-                                if (o === m || o.hp <= 0) continue;
-                                const dx = m.x - o.x, dy = m.y - o.y;
-                                const d2 = dx * dx + dy * dy;
-                                if (d2 > 1e-3 && d2 < 140 * 140) {
-                                    const inv = 1 / Math.sqrt(d2);
-                                    rx += dx * inv; ry += dy * inv;
-                                }
-                            }
-                        }
-                    }
-                    let wallRepel = false;
-                    for (const wb of this.wallGates) {
-                        if (!this.wallStanding(wb)) continue;
-                        const wdx = m.x - wb.x, wdy = m.y - wb.y;
-                        const wd2 = wdx * wdx + wdy * wdy;
-                        if (wd2 > 1e-3 && wd2 < 160 * 160) {
-                            const wd = Math.sqrt(wd2);
-                            const wWeight = ((160 - wd) / 28) * 3.5;
-                            rx += (wdx / wd) * wWeight;
-                            ry += (wdy / wd) * wWeight;
-                            wallRepel = true;
-                        }
-                    }
-                    const hasRepel = rx * rx + ry * ry > 0.04;
-                    const baseAng = (m.panicAng !== undefined && m.stuckT > 0.20 && !wallRepel)
-                        ? m.panicAng + Math.PI * (0.65 + Math.random() * 0.7)
-                        : (hasRepel ? Math.atan2(ry, rx) + (Math.random() - 0.5) * (wallRepel ? 1.2 : 2.1) : Math.random() * Math.PI * 2);
-                    m.panicAng = baseAng;
-                    m.panicTurnT = 0.45 + Math.random() * 0.55;
-                    m.stuckT = 0;
-                } else {
-                    m.panicTurnT -= dt;
-                    m.panicAng += Math.sin(this.battleSec * 6.5 + m.zid * 1.73) * 1.8 * dt;
-                }
-                let ux = Math.cos(m.panicAng);
-                let uy = Math.sin(m.panicAng);
-                const panicSpdK = this.terrainSpeedAt(m.x, m.y) * SKILL_PANIC_MOVE;
-                const step = stats.spd * panicSpdK * this.uphillSpeedK(m.x, m.y, ux, uy) * dt;
-                if (step > 0) {
-                    const nx = m.x + ux * step;
-                    const ny = m.y + uy * step;
-                    let hitWall: WarBuilding | null = null;
-                    for (const wb of this.wallGates) {
-                        if (!this.wallStanding(wb)) continue;
-                        const curD2 = (m.x - wb.x) ** 2 + (m.y - wb.y) ** 2;
-                        const nextD2 = (nx - wb.x) ** 2 + (ny - wb.y) ** 2;
-                        if (nextD2 < 72 * 72 && nextD2 < curD2) {
-                            hitWall = wb;
-                            break;
-                        }
-                    }
-                    if (hitWall) {
-                        m.panicAng = Math.atan2(m.y - hitWall.y, m.x - hitWall.x) + (Math.random() - 0.5) * 1.1;
-                        m.panicTurnT = 0.45 + Math.random() * 0.45;
-                        ux = Math.cos(m.panicAng);
-                        uy = Math.sin(m.panicAng);
-                    } else {
-                        m.x = nx;
-                        m.y = ny;
-                        m.walked = true;   // 朝向由 step 末尾按实际位移定（DE 口径）
-                    }
-                }
-                m.tx = m.x + ux * 60;
-                m.ty = m.y + uy * 60;
-                if (m.fadeT > 0) m.fadeT -= dt;
-                m.ph += dt * (m.idlePose ? (8 / LOOP_WINDOW_IDLE_SEC) : 8);
-                continue;
-            } else if (m.panicTurnT !== undefined && m.panicTurnT > 0) {
-                m.panicTurnT = 0;
-            }
-            // 🔴 [2026-10-13 全面体检抓出·已修] 贴身距离必须**补偿单位自身碰撞半径**，否则大型攻城器永远打不到墙：
-            //    墙/门的碰撞半宽 0.95 格，松开后停在 `53.67×(0.95 + radiusOf/40)` px 处
-            //    （53.67 = √(TAC_TILE_W²/4 + TAC_TILE_H²/4) 的等轴换算，见 resolveWorldObstructions）。
-            //    实测：步兵 r=8 → 61.7px、骑兵 r=10 → 64.4px（都 <65 ✅），
-            //    但**攻城槌 r=18 → 75.1px、重型攻城 r=20 → 77.8px（恒 >65 ❌）** ⇒ 这两类对墙/门的攻击
-            //    整条链（扣血、D25/D50/D75 破损档、`hitAt` 十秒坍塌排序）**从未生效过**，只剩定时坍塌在动。
-            //    加回自身半径后攻城槌 65+18=83px > 75.1 ⇒ 够得着；步兵/骑兵仍然按 65 且远大于 61.7/64.4 ⇒ 行为不变。
-            // 🔴 [2026-10-15 DE 高地机制] 射程随高地平滑提升：高打低每高 1 级射程 +5%（最高 +35%）；低打高不减
-            const myElev = this.elevationLevelAt(m.x, m.y);
-            const foeElev = m.foe ? this.elevationLevelAt(m.foe.x, m.foe.y) : 0;
-            const dElev = myElev - foeElev;
-            const elevRangeMul = (stats.rng > 65 && dElev > 0.2) ? (1.0 + Math.min(7, dElev) * 0.05) : 1.0;
-            const REACH = Math.max(stats.rng * elevRangeMul, 65) + this.radiusOf(m.key);   // 出手扣血（近战贴身 65 + 自身半径 / 远程 rng）
-            // 🔴 [2026-10-18 主人定] 城门还没破的第二波以后守军（isGuard）不要动、只原地攻击 ⇒ 索敌半径严格等于自身攻击距离 REACH
-            const SIGHT = isGuard ? REACH : Math.max(stats.sight ?? 160, stats.rng > 65 ? Math.round(stats.rng * 1.15) + 40 : 0);   // 寻敌/丢目标迟滞（DE LOS，已含羽箭/锥头/护腕视野科技；保证远程视野始终大于最大射程）
-            // 火矛手充能冷却递减（DE 30 秒充能，出生即满 → 首次进战就喷）
-            if (FIRE_LANCER_TYPES.has(m.key)) m.chargeCd = Math.max(0, (m.chargeCd ?? 0) - dt);
-
-            // 目标每 0.2s 重找（错开相位）；目标死/跑远保持不换
-            // 🔴 [2026-08-25 已实测否决「去掉这 0.2s 空窗」] 别再动它，两次改法都试过了：
-            //    ① 丢目标当帧立即重找（NOGAP=1）：真·索敌失败 3.1%→2.9%，几乎无收益；
-            //       且连带多消耗一次 aimT，SEED 23 用时 275s→**900s 打满**。
-            //    ② 只补一次 search、不碰 aim/next 节奏（NOGAP=2，隔离变量）：3.1%→3.0%，
-            //       仍无收益，SEED 11 打满 900s。
-            //    根因：那 3.1%「视野内有敌人却无目标」的兵，实测 **100% 都卡在这个节流窗内**
-            //    （m.next>0，下次到点就锁上），没有一个是真找不到目标 —— search 的
-            //    `free ?? best` 兜底保证了视野内有敌人就一定有目标。而且窗内的兵**照常朝
-            //    aimAt 落点走**，不是站着发呆（那是已删的 claims 闸造成的，见下面 keep）。
-            //    → 这 3.1% 就是 0.2s 节流的占空比本身，不是缺陷。
-            //    ⚠️ DE 本体**没有**「索敌间隔/目标重获延迟」这种字段（已查 empires2_x2_p1.dat：
-            //      只有 bird.search_radius 索敌半径、type_50.frame_delay 出手帧延迟、line_of_sight），
-            //      所以别拿「DE 也有反应延迟」当理由——那是编的。留着的理由只有一条：实测去掉没收益还有害。
-            //    复现：PROBE=1 [NOGAP=1|2] SEED=<n> node tools/war_sim.mjs
-            m.next -= dt;
-            // 🔴 [2026-08-23 修·攻方撞墙蹭] 攻城战攻方锁定的正面 linked 墙/门：打墙不封顶——
-            //    DE 攻方人挤人攻墙，墙是长条，separate 软推挤会沿墙铺开不会挤一个点；
-            //    否则 300+ 攻方兵只有 ~85 名额锁到墙，其余每帧锁不到墙 → 丢目标 → 穿墙蹭。
-            // 🔴 [2026-08-23 主人定·重设计] 攻城武器凿墙：锁定的墙 hp 归零（视觉破损到顶 D75）也继续凿到
-            //    40 秒墙塌（obstructionDisabled → siegeWallKeep 失效）才丢目标——防攻城锤打空一段后
-            //    转追墙内守兵、撞墙（墙 40 秒前仍阻挡）来回蹭。
-            // 🔴 [2026-08-25 修·「看得见敌人却站着不打」] keep 里**绝不能**再加
-            //    `m.foe.claims < SPREAD_CAP`（原来有，已删）。两条理由：
-            //    ① 与 search 的兜底自相矛盾：search 是 `free ?? best` —— 找不到空闲目标时
-            //       **照旧返回最近的那个**。keep 说「你的目标满员了，走开」，search 下一句
-            //       又把同一个人还给它 → 挤掉→重找→再挤掉，无限循环。
-            //    ② 挤掉的那一帧若 m.next 还没归零（刚 search 过），走的是下面
-            //       `else if (!keep) m.foe = null` —— 目标直接清空，**最多原地发呆 0.2 秒**。
-            //    实测（war_sim，500 对镜，SEED 7/11/23 方向一致，口径已对齐游戏层的实时 claims）：
-            //         带这道闸 → 真·索敌失败（视野内有敌人却无目标）8.4~12.2%，打/走切换 0.83~1.24 次/人·秒
-            //         去掉      → 3.1~3.2%，0.24~0.25 次/人·秒；换目标次数几乎不变（0.26→0.24）
-            //       —— 说明代价全在「丢目标后的空窗」，不在「换目标」。铺开 317→388px，用时持平。
-            //    SPREAD_CAP 的设计本意是**分配新目标时**分流（search 里的 free 分支：
-            //    「让第 5 个人去找次近的空闲目标」），不是把已经在交战的人赶走。DE 同理：
-            //    单位锁定目标后打到目标死，不会因为「这人已经被 4 个人打了」自己走开。
-            const previousTarget = m.foe;
-            // 🔴 [2026-10-12 主人令「士兵优先攻击士兵」] 普通士兵正在打墙/建筑时，每个索敌周期重搜一次：
-            //    视野里出现敌兵就改打兵（search 已是兵优先；没兵会重新选回墙）。
-            // 🔴 [2026-10-15 主人令「让每一队有一个统一的攻击目标」] 若本兵锁定的敌兵不属于本队统一的 targetLane（且不在 <75px 贴身肉搏），
-            //    在索敌周期到点（m.next <= 0）时允许重搜，归拢回本队目标。
-            // 🔴 [2026-10-20 主人报「武将贴着墙的时候，为什么不打墙呢」]
-            //    攻方近战兵（含乱入者）锁着墙后的敌兵、被一段敌墙顶住超过 0.35 秒、敌兵又不在挥刀距离内 ⇒ 放掉这个目标重新索敌，
-            //    search 攻方段据此改砍挡着自己的这段墙。
-            const wallStuckBw = (m.next <= 0 && m.f === 0 && this.battleType === 'siege' && this.siegeWithWalls && !m.siegeW
-                && m.foe && !('sprite' in m.foe) && stats.rng <= 65 && (m.stuckT ?? 0) > 0.35
-                && (m.foe.x - m.x) ** 2 + (m.foe.y - m.y) ** 2 > (REACH + 18) ** 2) ? this.blockedWall(m) : null;
-            const wallStuck = !!wallStuckBw && wallStuckBw.f !== m.f;
-            // 🔴 [2026-10-30 主人定「先把当前目标打掉，再去下一个目标」] 锁住目标就打到底，去掉中途因分队偏差/身后入城者强制打断换人的旧分支
-            //    例外：当目标处于【混】乱跑状态且跑出近战挥刀范围时，就近改砍身边的混乱敌兵，不再死追同一个人满场来回跑
-            const panicFoeRan = m.next <= 0 && stats.rng <= 65 && m.foe && !('sprite' in m.foe)
-                && this.unitHasPanic(m.foe)
-                && (m.foe.x - m.x) ** 2 + (m.foe.y - m.y) ** 2 > (REACH + 24) ** 2;
-            const keep = this.canKeepTarget(m, SIGHT)
-                && !(m.siegeW && m.foe && !('sprite' in m.foe) && m.next <= 0)
-                && !wallStuck
-                && !panicFoeRan;
-            // 被墙顶住时也不回头锁墙后放箭的人（否则又锁回墙后目标、继续贴墙干顶）
-            const hb = (m.siegeW && this.battleType === 'siege') || wallStuck ? null : this.recentAttacker(m, SIGHT);   // 🔴 [2026-10-12] 攻城武器不回头打人，只认城门/箭塔/中心建筑
-            const reactWhileChasing = keep && previousTarget && hb
-                && ('sprite' in previousTarget ? !m.siegeW : (previousTarget.x - m.x) ** 2 + (previousTarget.y - m.y) ** 2 >= REACH * REACH)
-                && (hb.x - m.x) ** 2 + (hb.y - m.y) ** 2 < 65 * 65;
-            if (!keep) m.rangeWait = 0;
-            if (reactWhileChasing) {
-                // 正在追赶打不到的敌人时，优先反击贴身攻击者；已能交战则保持原目标。
-                m.foe = hb;
-                hb.claims++;
-                m.next = 0.2;
-            } else if (keep && m.foe) {
-                m.foe.claims++;
-            } else if (m.next <= 0) {
-                if (hb) {
-                    m.foe = hb;
-                    hb.claims++;
-                } else {
-                    m.foe = this.search(m, SIGHT, MIN_RANGE_TYPES[m.key] ?? 0);
-                }
-                m.next = 0.2;
-            } else if (!keep) m.foe = null;
-            if (m.foe !== previousTarget) {
-                m.fightT = 0;
-                m.rangeWait = 0;
-            }
-            // 🔴 [2026-10-03] 无目标计时（归队门槛的唯一数据源，见 LANE_REGROUP_SEC）：
-            //    放在索敌结算之后 —— 这里 m.foe 已是本帧最终值；有目标当帧清零，无目标才累加。
-            m.noFoeSec = m.foe ? 0 : (m.noFoeSec ?? 0) + dt;
-
-            // DE Attack Move：没有发现敌人时保持编队推进；个人视野内一旦锁敌，立即脱离编队交战。
-            // 🔴 [2026-09-16 主人定]「野战的时候，玩家不要擅自先独立冲锋，第一波要跟着大部队，一起前进。」
-            //    野战大部队第一波推进（this.marching）期间，玩家严格跟随大部队行军队列前进；
-            //    除非大部队整体接战（!this.marching），或敌人近身贴脸（<65px）受到攻击，玩家不擅自脱队冲锋。
-            // 🔴 [2026-10-11 主人报「开战全挤成一排」] **城墙不算锁敌**：攻城战 search 会把 wallGates 当目标，
-            //    若按「锁敌即脱队」，全队 50 人第一轮索敌就锁定同一段墙、集体脱队压成一排。
-            //    Attack Move 的脱队只对**真敌兵**生效（建筑目标用 'sprite' in foe 区分，见上方交战时计数那段）。
-            if (m.march && m.foe && !('sprite' in m.foe) && m.foe.hp > 0) {
-                // 🔴 [2026-10-27 主人令「保持同速阵型，直至看到敌方」] 列阵推进中一旦有士兵在自身视野（SIGHT）内看到敌兵，全军立即解除同速阵型展开接战
-                this.marching = false;
-                this.holdLanes.clear();
-                for (const u of this.men) {
-                    u.march = false;
-                    u.port = null;
-                    u.noFoeSec = LANE_REGROUP_SEC;
-                    u.stuckT = 0;
-                    u.netT = 0;
-                }
-                const _d2 = (m.foe.x - m.x) ** 2 + (m.foe.y - m.y) ** 2;
-                if (stats.rng > 65 && _d2 <= REACH * REACH) {
-                    m.tx = m.x;
-                    m.ty = m.y;
-                }
-            }
-
-            // 列阵推进期间：移动目标恒为「本口锚点 + 自己的槽位」，每帧跟着阵型走，不走 aimAt。
-            // 玩家与普通士兵完全同一套推进槽位公式，不再单走 laneSlotTarget 分支。
-            if (m.march && m.port && !holdCmd) {
-                const uFwd = this.advanceVec[m.f];
-                const uSide = this.sideVec[m.f];
-                const fwdDist = this.adv[m.f] - m.dep;
-                const sx = m.port.x + uFwd.x * fwdDist + uSide.x * m.slotY;
-                const sy = m.port.y + uFwd.y * fwdDist + uSide.y * m.slotY;
-                // 🔴 [2026-10-11 主人令] 陆战口径：水/树林/建筑一律可通行 ⇒ 推进槽位不再避水（原「落水则收窄 slotY」已删）
-                [m.tx, m.ty] = this.fieldBound(sx, sy);
-            } else if (!m.foe && !holdCmd && !isGuard && !(m.lane >= 0 && this.holdLanes.has(m.lane))) {   // 城外列阵待敌与城内未破门守军：原地不动
-                // 没在打架就持续更新移动目标走过去（0.5s 刷新一次）
-                // 🔴 [2026-08-22] 守方破墙前待命远程：不更新移动目标（原地站桩射击，不追击）
-                if (this.heroOrderPending(m)) {
-                    // 🔴 玩家本人点了地面还没走到：这道令优先 —— 既不归队、也不许 aimAt 改写他的目标点。
-                } else if (laneStandby) {
-                    // 🔴 [2026-10-26 → 2026-10-30] 4 队集火上限只限制队级目标分配；
-                    //    队员优先回各自槽位（slot）；领队或无槽位时：攻城守方回城防区，野战/攻城攻方统一按 0.5s 周期走 aimAt 寻敌/攻门（不再每帧无节流乱跳或盲目沿 advanceVec 走到地图边）
-                    const slot = this.laneSlotTarget(m, laneLeaders);
-                    if (slot) {
-                        [m.tx, m.ty] = slot;
-                    } else if (this.battleType === 'siege' && m.f === 1 && !this.men.some(o => o.f !== m.f && o.hp > 0 && !o.hero && !this.isInsideAttackerCamp(o.x, o.y))) {
-                        const ret = this.defenderCityReturnGoal(m);
-                        if ((m.x - ret.x) ** 2 + (m.y - ret.y) ** 2 > 180 * 180) {
-                            const aim = this.gateExit(m, ret) ?? ret;
-                            [m.tx, m.ty] = this.fieldBound(aim.x, aim.y);
-                        } else {
-                            m.tx = m.x;
-                            m.ty = m.y;
-                        }
-                    } else {
-                        m.aimT = (m.aimT ?? 0) - dt;
-                        if (m.aimT <= 0) {
-                            const aim = (m === this.heroMan && this.playerCmd === 'hold')
-                                ? null
-                                : (this.battleType !== 'siege' ? (() => { const [gx, gy] = standbyGoal(m); return this.leashPoint(m, { x: gx, y: gy }, SIGHT); })() : this.aimAt(m));
-                            if (aim && !m.march) { [m.tx, m.ty] = this.fieldBound(aim.x, aim.y); }
-                            m.aimT = 0.5;
-                        }
-                    }
-                } else {
-                    const slot = this.laneSlotTarget(m, laneLeaders);
-                    if (slot) {
-                        // 🔴【移动时回归队形】脱战的队员对齐本队领队的阵型槽位
-                        [m.tx, m.ty] = slot;
-                    } else {
-                        m.aimT = (m.aimT ?? 0) - dt;
-                        if (m.aimT <= 0) {
-                            // 🔴 [2026-09-09 主人报障「战术模式中玩家不会自动战斗」]
-                            //    原来写死 `m.hero ? null`：玩家本人**永远不索敌**，只能键盘手操。
-                            //    现在「自动」命令下本人照常索敌开打；「待命」下才不主动找目标。
-                            const aim = (m === this.heroMan && this.playerCmd === 'hold') ? null : this.aimAt(m);
-                            // 🔴 [2026-10-11 主人报「战斗刚开始士兵全挤成一排」] 列阵推进期间（m.march）
-                            //    **不拿寻敌结果覆盖阵位** —— 这正是本文件 2928 行写的口径「够不着不追」。
-                            //    改前无条件覆盖 ⇒ 同一口 50 人奔向同一个点 ⇒ 一排。
-                            if (aim && !m.march) { [m.tx, m.ty] = this.fieldBound(aim.x, aim.y); }
-                            m.aimT = 0.5;
-                        }
-                    }
-                }
-            }
-
-            let foe = m.foe;
-            if (foe) {
-                // 🔴 [2026-09-11] 这里**没有**最小射程出口：只剩贴脸目标时照常出手扣血，
-                //    只是不生成弹丸（见下面 tooClose）。理由见 canKeepTarget 头注。
-                let fd2 = 'sprite' in foe ? this.bldDist2(m.x, m.y, foe) : (foe.x - m.x) ** 2 + (foe.y - m.y) ** 2;
-                const touchingFoeBld = 'sprite' in foe && (
-                    (m.blockedBy === foe && this.battleSec - (m.blockedAt ?? -99) < 0.35)
-                    || ((m.lastObsSprite === foe.sprite || (foe.extraSprites ? foe.extraSprites.includes(m.lastObsSprite as any) : false))
-                        && this.battleSec - (m.lastObsAt ?? -99) < 0.35));
-                /* ── 【骑射·边走边射】🔴 [2026-11-23 主人令「弓骑兵能改成一边移动一边攻击吗？要设定一个移动限制吗」] ──────
-                 * 取代 08-22 的段落式放风筝：那一版「跑的那一帧不出手」，主人报「弓骑兵一直跑、不战斗」；
-                 * 之后又加了「跑一段甩不开就本场放弃」（kiteGaveUp）⇒ 实际成了站撸：
-                 * 无头实测白登之战（同一随机种子），攻方 1400 名弓骑被近战砍中的帧里 92% 是站着挨砍。
-                 * 现在：近战敌兵逼进 kite 距离（表值 70 × DE_RULER_K ≈ 94px ≈ 1.75 格，刚在对方挥刀距离外）就拨马后撤，
-                 *   · 跑的同时照常按装填节奏放箭、照常结算伤害：不 continue，落到下面的攻击分支（准确率照 DE，不另扣）；
-                 *   · 画面：马头朝跑的方向、播跑动帧（渲染层认 rideShot），箭照样朝目标飞 = 回马射；
-                 *   · 拉开到 kite + RIDE_SHOT_GAP（≈ 3.75 格，仍在弓程内）就停下回身站射，敌人再逼近再跑。
-                 * 移动限制（防「一直跑」）：
-                 *   ① 跑不掉不跑：追兵移速不比自己慢（轻骑、骆驼等）⇒ 回身射，不背对着白挨砍（DE 里轻骑克骑射手那一环保留）；
-                 *   ② 退的总量封顶：以本场到过的最前位置为准，最多往回退 RIDE_SHOT_BACK_MAX（8 格），退满就原地射；
-                 *      往前压上去会把基准一起往前推，所以打完这一波再压上，又有 8 格可退；
-                 *   ③ 不出地图、不退过本方出生基座后方 120px（原有）；撞墙、被挤住跑不动 ⇒ 原地站射 RIDE_SHOT_HOLD_SEC 再试；
-                 *   ④ 跑完还得够得着自己的目标：锁住的目标照打到底（10-30 主人定），不为躲人把目标跑丢。
-                 * 追兵 = 当前目标若是近战兵就是它；否则是半秒内砍过自己的近战兵（只躲他，箭照射原目标）。
-                 * 只躲近战（远程对射不跑，08-23 主人定）；守城待命兵、玩家「待命」令、玩家点地面令未走完、列阵推进中都不跑。
-                 * ⚠️ 这不是 DE 还原：DE 骑射手必须停下才能射。这是按史实（帕提亚回马射、草原骑射）做的我们的设计。
-                 */
-                const kiteR = wt.kite;
-                if (kiteR && !isGuard && !holdCmd && !m.march && !this.heroOrderPending(m)) {
-                    const uB = this.advanceVec[m.f];
-                    const front = m.x * uB.x + m.y * uB.y;            // 沿本方进军方向走到了哪
-                    if (m.rideFront === undefined || front > m.rideFront) m.rideFront = front;
-                    if ((m.rideHoldT ?? 0) > 0) m.rideHoldT = Math.max(0, (m.rideHoldT ?? 0) - dt);
-                    let threat: WarMan | null = null;
-                    if (!('sprite' in foe) && foe.hp > 0 && this.statsFor(foe.key, foe.f, foe.hero === true).dmgType === 'melee') threat = foe;
-                    // 半秒内砍过自己的近战兵比目标更近 ⇒ 躲他（无头实测：目标是远处的近战兵、贴身砍的是另一个人，原先只认目标就不跑）
-                    const hit = m.hurtBy;
-                    if (hit && hit !== threat && hit.hp > 0 && hit.f !== m.f && m.hurtAt !== undefined && this.battleSec - m.hurtAt < 0.5
-                        && this.statsFor(hit.key, hit.f, hit.hero === true).dmgType === 'melee'
-                        && (!threat || (hit.x - m.x) ** 2 + (hit.y - m.y) ** 2 < (threat.x - m.x) ** 2 + (threat.y - m.y) ** 2)) threat = hit;
-                    if (threat) {
-                        const kd = Math.hypot(m.x - threat.x, m.y - threat.y);
-                        const mySpd = stats.spd * (this.unitHasFrenzy(m) ? SKILL_FRENZY_MOVE : 1) * (m.hero ? HERO_SPEED_MULT : 1);
-                        const thSpd = this.statsFor(threat.key, threat.f, threat.hero === true).spd
-                            * (this.unitHasFrenzy(threat) ? SKILL_FRENZY_MOVE : 1) * (threat.hero ? HERO_SPEED_MULT : 1);
-                        // 上一帧在跑、实际几乎没挪窝（撞墙、被挤住）⇒ 跑不动，原地站射一阵再试（防「原地跑」）
-                        if (m.kiting && m.mvX !== undefined && m.mvY !== undefined
-                            && m.mvX * m.mvX + m.mvY * m.mvY < (0.3 * stats.spd * dt) ** 2) m.rideHoldT = RIDE_SHOT_HOLD_SEC;
-                        if (thSpd >= mySpd || (m.rideHoldT ?? 0) > 0) m.kiting = false;
-                        else if (!m.kiting && kd < kiteR) m.kiting = true;
-                        else if (m.kiting && kd > kiteR + RIDE_SHOT_GAP) m.kiting = false;
-                        if (m.kiting) {
-                            // 背离追兵、偏向本方后方：追兵在正面 ⇒ 正后撤；在侧面 ⇒ 斜着往回撤；在身后 ⇒ 只能背离它跑
-                            const rx = (m.x - threat.x) / (kd || 1), ry = (m.y - threat.y) / (kd || 1);
-                            let dx = rx, dy = ry;
-                            if (rx * -uB.x + ry * -uB.y > -0.2) {
-                                dx = rx - uB.x; dy = ry - uB.y;
-                                const dl = Math.hypot(dx, dy) || 1;
-                                dx /= dl; dy /= dl;
-                            }
-                            const step = stats.spd * spdK * this.uphillSpeedK(m.x, m.y, dx, dy) * dt;
-                            const nx = m.x + dx * step, ny = m.y + dy * step;
-                            const [bx, by] = this.fieldBound(nx, ny);
-                            const hb = this.spawnBases[m.f];
-                            const pastBase = !!hb && ((nx - hb.x) * uB.x + (ny - hb.y) * uB.y < -120);
-                            const pastLeash = nx * uB.x + ny * uB.y < m.rideFront - RIDE_SHOT_BACK_MAX;
-                            let nfd2 = 'sprite' in foe ? this.bldDist2(nx, ny, foe) : (foe.x - nx) ** 2 + (foe.y - ny) ** 2;
-                            // 躲的是砍过自己的人、一跑原目标就出了射程 ⇒ 改射追自己的这个人（回马射本来就是射追兵）。
-                            if (threat !== foe && nfd2 >= REACH * REACH) {
-                                m.foe = threat;
-                                foe = threat;
-                                nfd2 = (threat.x - nx) ** 2 + (threat.y - ny) ** 2;
-                            }
-                            if (Math.abs(bx - nx) > 0.5 || Math.abs(by - ny) > 0.5 || pastBase || pastLeash || nfd2 >= REACH * REACH) {
-                                m.kiting = false;   // 退无可退（或再退就够不着目标）：原地回身射
-                            } else {
-                                m.x = bx; m.y = by;
-                                m.walked = true;    // 朝向 = 实际跑的方向（step 末尾按位移定）
-                                m.rideShot = true;  // 渲染层：播跑动帧（马在跑），不播站射帧
-                                m.ridePh = (m.ridePh ?? 0) + dt * 8;
-                                fd2 = nfd2;
-                            }
-                        }
-                    } else m.kiting = false;
-                } else m.kiting = false;
-                const close = fd2 < 65 * 65 || touchingFoeBld;
-                const minR = MIN_RANGE_TYPES[m.key] ?? 0;
-                const tooClose = minR > 0 && fd2 < minR * minR;
-                // 🔴 [2026-08-17 修·「动作切换时的颤抖」] 够得着的判定必须带迟滞。
-                //    没有迟滞时，站在射程/贴身边缘上的兵会每帧翻面：
-                //      够得着 → 站桩出手（st=1，播攻击帧）→ 被 separate 推开半步 → 够不着
-                //      → 转身追击（st=0，播移动帧）→ 走半步又够着 → ……
-                //    每帧在「攻击帧/移动帧」之间来回切 = 主人看到的动作抖。近战最明显：
-                //    贴身圈 65px，而推挤力 120px/s 与移动速度同量级，边界上必然反复穿越。
-                //    🔴 迟滞**只用来稳住姿势，绝不放宽出手距离**：
-                //    直接把 REACH 乘 1.2 会让远程白得 20% 射程（火焰弓 400→480），那是改数值不是修画面。
-                //    所以出手判据 inReach 保持严格，另设一条「迟滞带」：
-                //    刚被推出攻击距离、但还没退出 1.2 倍的兵，既不追也不打，**站住保持原姿势**，
-                //    等真的被拉开了才转身去追。伤害一分不多给（迟滞带里本来就够不着，不结算）。
-                const engaged = m.st !== 0;                       // m.st 此刻仍是上一帧的值
-                const panicExtraReach = (stats.rng <= 65 && !('sprite' in foe) && this.unitHasPanic(foe)) ? 24 : 0;
-                const effReach = REACH + panicExtraReach;
-                const inReach = fd2 < effReach * effReach || touchingFoeBld;   // 严格：出手/扣血用这个（贴住宽体城门/建筑碰撞框同样算够着）
-                // 🔴 [2026-08-17 再修] 迟滞带宽度取「20% 射程」与「25px」的**较小值**。
-                //    原来只按比例算，远程兵会宽得离谱：射程 400 的火焰弓，400~480px 之间
-                //    既不放箭也不挪窝 —— 主人反馈「离敌军很近还在待命」就有这一份。
-                //    抖动来自贴身互推（每帧一两个像素），25px 足够盖住，不需要更宽。
-                const hystBand = REACH + Math.min(REACH * 0.2, 25);
-                const inHystBand = !inReach && engaged && fd2 < hystBand ** 2;
-                const waitInHystBand = this.waitAtRangeEdge(m, inHystBand, dt);
-                // 缠斗 4 秒脱离。
-                // 🔴 [2026-08-17 修] 只在**够得着**的时候计时——把「跑过去的路上」也算进这 4 秒，
-                //    会让慢速大视野兵种永远打不到人：象兵 LOS 280、贴身 65、速度 40，
-                //    从视野边缘跑到跟前要 5.4s（精锐战象 320/6.4s），4 秒一到就丢目标重找，
-                //    再锁再跑再丢，一刀都砍不出去。实测这样的兵种共 6 个（全是象 + 桑纳亚）。
-                if (inReach) {
-                    // 🔴 [2026-10-15 主人令「在刚达最大射程时立即停步脱队射击，不再往敌人脸上多冲一段」]
-                    if (stats.rng > 65) {
-                        if (m.march) { m.march = false; m.port = null; }
-                        m.tx = m.x;
-                        m.ty = m.y;
-                    }
-                    // 接触交战音景的**唯一数据源**：这一帧有多少近战兵正够得着活人。
-                    // 三条排除，都是为了让这声音只代表「两军绞杀」：
-                    //   · stats.rng > 65 的远程兵不算 —— 它是近战音效，后期只剩对射时就该静下来；
-                    //   · 攻城武器不算 —— 砸墙有 siege_impact 管；
-                    //   · 目标是建筑（'sprite' in foe）不算 —— 打墙不是绞杀。
-                    // 不在列阵期计数（deploying 分支已 continue）。
-                    // 🔴 [2026-11-08 主人定「应该只有近战算战斗」] 仅近战兵（stats.rng <= 65）与敌军士兵贴身肉搏时才计入近战接触并播放自制战斗音效（land_contact）；射箭/远程与打建筑不算。
-                    if (!m.siegeW && stats.rng <= 65 && !('sprite' in foe) && foe.hp > 0) this.meleeContactCount++;
-                    m.fightT = (m.fightT || 0) + dt;
-                }
-                // 列阵推进期间**够不着就不追**（帝国 DE 的 Stand Ground 行军）：回自己的槽位随队压上。
-                // 放在迟滞带之前：迟滞带会让人站住不动，那是接战后的防抖装置，列阵段必须继续走。
-                // 够得着的照常落到下面的攻击分支 —— 远程在队形里放箭，不禁火。
-                if (m.march && !inReach && !holdCmd) {
-                    m.st = 0;
-                    const dx = m.tx - m.x, dy = m.ty - m.y, d = Math.hypot(dx, dy);
-                    const step = stats.spd * dt;
-                    if (stats.spd > 0 && d > LANE_TRACK_EPS) {
-                        const mv = Math.min(step, d);
-                        m.x += (dx / d) * mv;
-                        m.y += (dy / d) * mv;
-                        const uFwd = this.advanceVec[m.f];
-                        const fwdDir = this.dir8(uFwd.x, uFwd.y);
-                        // 距离迟滞（进入 <24px、维持 <36px），避免 d 在 24px 附近因队友推挤每帧切换朝向参考系
-                        if (d < (m.dir === fwdDir ? 36 : 24)) {
-                            this.commitManDir(m, fwdDir, dt);
-                        } else {
-                            m.walked = true;
-                        }
-                    }
-                    // 🔴 这里 continue 会跳过循环尾部的渐显与动画推进，必须就地补上
-                    //    （不补 = 贴地滑行不迈腿 + 新兵一路半透明，见追击分支同款血训）
-                    if (m.fadeT > 0) m.fadeT -= dt;
-                    m.ph += dt * 8;
-                    continue;
-                }
-                // 够不着 → 追击（DE「看见就冲上去」；近战从 LOS 圈走向贴身，远程够射程前走位）
-                if (waitInHystBand) {
-                    // 迟滞带：被推挤挤出攻击距离一点点，站住别动，姿势保持不变（见上面的说明）。
-                    // 不改 m.st，所以渲染继续用上一帧那套帧，不会在攻击帧/移动帧之间来回跳。
-                    if (m.fadeT > 0) m.fadeT -= dt;
-                    m.ph += dt * (m.st ? 8 / 1.5 : (8 / LOOP_WINDOW_IDLE_SEC));
-                    continue;
-                }
-                // 🔴 [2026-08-23] 双方待命期 / 城门未破的第二波以后守军（isGuard）：够不着**不追**——原地站桩等目标进射程
-                if ((holdCmd || isGuard) && !inReach) {
-                    m.st = 0;
-                    m.fightT = 0;
-                    if (m.fadeT > 0) m.fadeT -= dt;
-                    m.ph += dt * (8 / LOOP_WINDOW_IDLE_SEC);
-                    continue;
-                }
-                if (!inReach) {
-                    m.st = 0;
-                    // 🔴 [2026-11-02 对齐 DE 0x140B72010 + 0x141060090 接触环包抄]
-                    //    原实现用出生定死的随机方位角 atan2(m.jy, m.jx)，导致左翼来的兵可能瞄准敌人右后方而横穿人群；
-                    //    现改为按「当前自身相对目标的来向角」取目标外围接触环上的点（并照常走 leashPoint 保持本路拴绳），
-                    //    当后排兵被前排挡住向侧翼滑开时，来向角随之绕目标自然旋转，一进 REACH 即停步挥砍。
-                    let rawChase: { x: number; y: number };
-                    if ('sprite' in foe) {
-                        rawChase = { x: foe.x, y: foe.y };
-                    } else {
-                        const afDx = m.x - foe.x, afDy = m.y - foe.y;
-                        const afD = Math.hypot(afDx, afDy);
-                        const baseAng = afD > 1e-3 ? Math.atan2(afDy, afDx) : Math.atan2(m.jy, m.jx);
-                        const fanBias = afD > REACH + 35 ? ((m.zid % 7) - 3) * 0.1 : 0;
-                        const ra = baseAng + fanBias;
-                        const ringR = Math.min(CHASE_RING, Math.max(this.radiusOf(m.key) + this.radiusOf(foe.key) + 2, REACH * 0.65));
-                        rawChase = this.leashPoint(m, { x: foe.x + Math.cos(ra) * ringR, y: foe.y + Math.sin(ra) * ringR }, REACH);
-                    }
-                    const chasePt = isGuard
-                        ? rawChase
-                        : (('sprite' in foe && !foe.bld) ? rawChase : (this.gateExit(m, this.flowRedirect(m, rawChase)) ?? rawChase));
-                    const fdx = chasePt.x - m.x;
-                    const fdy = chasePt.y - m.y;
-                    const fd = Math.hypot(fdx, fdy);
-                    const invFd = fd > 1e-4 ? 1 / fd : 0;
-                    // ── 前方被己方兵挡住 → 比较左右两翼拥挤度，往更空的一侧绕过去（DE 0x141056D40 / 0x141060090）──
-                    const ux = fdx * invFd, uy = fdy * invFd;
-                    const rm = this.radiusOf(m.key);
-                    const px = m.x + ux * CELL_S, py = m.y + uy * CELL_S;
-                    const bcx = (px / CELL_S) | 0, bcy = (py / CELL_S) | 0;
-                    let blocked = false;
-                    let costPos = 0, costNeg = 0;
-                    for (let gx = bcx - 1; gx <= bcx + 1; gx++) {
-                        for (let gy = bcy - 1; gy <= bcy + 1; gy++) {
-                            const a = this.gs.get(HKEY(gx, gy));
-                            if (!a) continue;
-                            for (const o of a) {
-                                if (o === m || o.f !== m.f || o.hp <= 0) continue;
-                                const ro = o.sepR!;
-                                const rr = rm + ro;
-                                const dx = o.x - m.x, dy = o.y - m.y;
-                                const fwd = dx * ux + dy * uy;
-                                const lat = dx * (-uy) + dy * ux;
-                                if (fwd > -rm * 0.5 && fwd < rr + 42 && Math.abs(lat) < rr + 38) {
-                                    const w = (o.st !== 0 ? 2.0 : 1.0) * (1 - Math.min(1, Math.abs(lat) / (rr + 38)));
-                                    if (lat >= 0) costPos += w;
-                                    else costNeg += w;
-                                }
-                                const odx = px - o.x, ody = py - o.y;
-                                if (odx * odx + ody * ody < rr * rr) {
-                                    blocked = true;
-                                    if (lat > 1) costPos += 0.8;
-                                    else if (lat < -1) costNeg += 0.8;
-                                }
-                            }
-                        }
-                    }
-                    const prevAvoid = m.avoidT ?? 0;
-                    const prevAbs = Math.abs(prevAvoid);
-                    let side: 1 | -1 = prevAbs > 0 ? (prevAvoid >= 0 ? 1 : -1) : (m.jy >= 0 ? 1 : -1);
-                    if (blocked) {
-                        if (prevAbs <= 0.05) {
-                            side = costPos < costNeg - 0.05 ? 1 : costNeg < costPos - 0.05 ? -1 : (m.jy >= 0 ? 1 : -1);
-                        }
-                        m.avoidT = side * 0.28;
-                    } else if (prevAbs > 0) {
-                        const nextAbs = Math.max(0, prevAbs - dt);
-                        m.avoidT = nextAbs > 0 ? side * nextAbs : 0;
-                    }
-                    const avoiding = blocked || Math.abs(m.avoidT ?? 0) > 0;
-                    let mvx = ux, mvy = uy;
-                    if (avoiding) {
-                        // 🔴 **绕行必须保留前进分量**：纯侧滑=全军绕圈不接敌，实测步兵对镜 184s→467s、
-                        //    骑兵 159s→260s（war_sim 扫 SLIDE_W=0/0.35/0.6/1）。取 0.4 一档实测与不绕行持平甚至略快。
-                        const bx = ux * (1 - SLIDE_W) + (-uy * side) * SLIDE_W;
-                        const by = uy * (1 - SLIDE_W) + (ux * side) * SLIDE_W;
-                        const bl = Math.hypot(bx, by) || 1;
-                        mvx = bx / bl; mvy = by / bl;
-                    }
-                    // 🔴 [2026-10-31 主人令「战术模式中，玩家移动速度特别慢，请修复」]
-                    //    追击同理：玩家用自己的兵模移速（原按所在出兵口兵种移速，被绑到慢兵那一口就整场追不上人）。
-                    const chaseSpd = stats.spd;
-                    const step = chaseSpd * spdK * this.uphillSpeedK(m.x, m.y, mvx, mvy) * (avoiding ? SLIDE_RATE : 1) * dt;
-                    const mv = Math.min(step, fd);   // 限制单步不超过剩余距离 fd，彻底杜绝跨过航点后每帧 180° 往返闪动
-                    m.x += mvx * mv;
-                    m.y += mvy * mv;
-                    // 🔴 [2026-10-18 主人报「士兵在行进过程中，有的时候会频繁改变朝向，出现颤抖的感觉」]
-                    //    追击朝向对准追击目标方向 (fdx, fdy) 而非瞬态侧滑向量 (mvx, mvy)，并走带确认与冷却锁的 steerManDir。
-                    // 🔴 [2026-10-21 主人报「攻城塔往北走朝向不对」「士兵也不能朝向不对」] 改按 DE：
-                    //    朝向 = 实际行进方向（含侧滑绕行），由 step 末尾按平滑位移统一定，不再对准追击目标。
-                    if (fd > ARRIVE_EPS) {
-                        m.walked = true;
-                    } else {
-                        this.steerManDir(m, foe.x - m.x, foe.y - m.y, dt);
-                    }
-                    // 🔴 [2026-08-17 修] 这里 continue 会跳过循环尾部的渐显与动画推进，
-                    //    所以必须就地补上：不补的话，追击中的兵**踏步动画冻结**（贴地滑行），
-                    //    刚出生就开始追的兵还会**一直半透明**（fadeT 不递减）。
-                    if (m.fadeT > 0) m.fadeT -= dt;
-                    m.ph += dt * 8;          // st=0 走路节奏，与尾部同式
-                    continue;
-                }
-                // 炸药自爆兵（DE 爆破兵/火焰骆驼：冲入敌阵一旦近身引爆，造成毁灭性范围 AoE 伤害并自爆牺牲）
-                // 🔴 [2026-10-13 主人报「自爆骆驼不爆炸」] 原判据 `close`（固定 65px）与追击停步用的 `inReach`（= max(射程,65) + **自身半径**）不是同一把尺：
-                //    骆驼体型大，追到 inReach（>65px）就停步转入攻击姿态，而 `close` 永远 <65 才成立 ⇒ 停在 65~78px 之间既不追也不炸（与攻城槌够不着墙同一病根，见 REACH 注释）。
-                //    改用 inReach：停步的那一刻就引爆。爆破兵体型小、radius 本就 ≤ 贴身圈，行为不变。
-                if (SUICIDE_TYPES.has(m.key) && inReach && m.hp > 0) {
-                    this.explode('FX_PETARD', m.x, m.y);
-                    // 自爆兵 key 出生时已校验在 WAR_TYPES（原 petard 兜底不会触发；statsFor 内部有 light_infantry 防崩）
-                    // [性能] 复用本轮已取的 wt，别再查一遍分表（同一循环内同一个兵，结果必然相同）
-                    const shooter = wt;
-                    this.splash(m, 75, shooter, 1.0);
-                    m.hp = 0;
-                    this.lastKillSec = this.battleSec;
-                    continue;
-                }
-                m.st = (stats.rng && close && this.bank[m.key]?.realMelee) ? 2 : 1;
-                // 交战中同样走带确认与冷却锁的 steerManDir：贴身互推时目标方位每帧摆动，禁止贴图在两个朝向间高频跳变
-                // 骑射（边走边射）这一帧马头朝跑的方向（step 末尾按位移定），不扭回去对着目标
-                if (!m.rideShot) this.steerManDir(m, foe.x - m.x, foe.y - m.y, dt);
-                m.lock = (m.lock ?? 0) - dt;
-                // 玩家本人出手更快（见 HERO_ATTACK_RATE）：装填缩短，攻击动画随之加快；【攻】振己威攻速加成
-                const heroRate = m.hero ? HERO_ATTACK_RATE : 1;
-                const frenzyAtkSpd = this.frenzyAtkSpdMul(m);
-                // 🔴 [2026-11-08 主人令「法术兵释放的频率请降低」] 法术兵（非英雄）施法周期 × CASTER_RELOAD_MULT；
-                //    只改出手/动画/音效的节奏，不改伤害（伤害是连续 DPS，见本函数下方的 dps 行）。
-                const reloadTime = (stats.reload || 2.0) * (CASTER_TYPES.has(m.key) && !m.hero ? CASTER_RELOAD_MULT : 1) / (heroRate * frenzyAtkSpd);
-                if (m.lock <= 0) {
-                    m.lock = reloadTime; m.ph = 0;
-                    m.shot = false;   // 新一轮：等攻击动画播到放箭相位再射
-                    m.slashed = false;
-                    // DE accuracy（准确率）：远程每轮出手 roll 命中，miss 则这一轮不扣伤害。
-                    // 近战/飞斧/投石（dmgType melee）恒命中；pierce 投射物按 DE accuracy 判定。
-                    m.accHit = (stats.dmgType === 'melee') || (Math.random() * 100 < accuracyOf(m.key, wt));
-                    m.hussiteSecondaryHits = (m.key === 'hussite_wagon' || m.key === 'elite_hussite_wagon')
-                        ? Array.from({ length: 5 }, () => Math.random() * 100 < 75)
-                        : undefined;
-                    // 攻击动作交替（主人 2026-08-11 拍板）：有冲锋组的兵种（象兵/弓骑）每轮出手翻转，
-                    // 在「攻击帧/冲锋帧」两套动作间轮播，丰富表现；无冲锋组的兵种不受影响。
-                    if (this.bank[m.key]?.sets.charge?.[m.f]?.length) m.atkFlip = !m.atkFlip;
-                    // 火矛手充能喷火（DE：进战先喷 3 发短程火枪弹，30 秒充能）
-                    if (FIRE_LANCER_TYPES.has(m.key) && (m.chargeCd ?? 0) <= 0 && foe && !('sprite' in foe)) {
-                        m.chargeCd = FIRE_LANCER_CHARGE;
-                        this.fireLanceVolley(m, foe);
-                    }
-                } else {
-                    // 攻击动画推进：
-                    // 动作以自然节奏（~1.2-1.5s）播满 8 相位后收势，长装填兵种（火炮 6.5s、火枪 3.45s 等）在发射后等待装填完毕。
-                    // 🔴 [2026-08-17 定] 职责划分：**ph 只管计时，"播一遍还是循环"由渲染层决定**。
-                    //    所以这里不再给 ph 封顶（封顶会让装填期的待命帧定格在第 0 帧不动）：
-                    //      · 攻击类帧（atk/charge/melee）渲染时 clamp 到末帧 → 播满自然停住；
-                    //      · 待命/移动帧渲染时取模循环 → ph 继续涨才能动起来。
-                    //    动作节奏固定 ~1.5s 播完一遍，装填时间另算（长装填兵种播完就回待命站姿）。
-                    /* 🔴 [2026-08-20 查证定案·别再改这里] 主人问「战场上发呆正常吗」，查到底的结论：
-                     *   ① **DE 原版没有装填动作**。直接查 empires2_x2_p1.dat：每个单位只有一段
-                     *      attack_graphic、attack_graphic_2 = -1，graphic 字段里根本没有装填这一项。
-                     *      装填期 = reload − 攻击动画时长，DE 引擎在这段时间里播的就是 idle 站姿。
-                     *      火枪手 HCANR 动画 0.70s / 装填 3.45s（站 2.75s）；投石车 MANGO 1.00s / 6.0s；
-                     *      投石机 TREBU 2.20s / 10.0s（站 7.8s）。素材里没有可提取的装填帧，不是我们漏提。
-                     *   ② **这个 1.5s 封顶不是「截断慢射动画」，而是在压缩站立时间**：多数远程的 DE 动画
-                     *      短于 1.5s（火枪 0.7s、投石车 1.0s），封顶把它们拉长 → 站立时间反而比 DE 原版更短。
-                     *      改回 DE 真值时长看着「更还原」，实际是让发呆更多（火枪站立 1.95s → 2.75s）。
-                     *   ③ 试过的另一条路 `animDur = reloadTime`（动作铺满装填期、彻底没有站立段）：
-                     *      放箭/开火是动画里的固定相位，拉长后开火时刻同比例延后 —— 火枪 0.75s → 1.7s、
-                     *      投石机抛石 0.88s → 4.0s，**被放慢四五倍的恰恰是最该干脆的那一下**，比站着更假；
-                     *      且帧率掉到 9~15fps，顿挫正落在开火瞬间。已否决。
-                     *   → 结论：维持现状。要真做装填动作只能自造素材，违背「用 DE 原素材」的铁律，
-                     *     不为 35 个慢射兵种破例。（2026-08-20 主人拍板 A：不改。）
-                     */
-                    const animDur = Math.min(reloadTime, 1.5);
-                    m.ph += m.ph >= 8 ? dt * (8 / LOOP_WINDOW_IDLE_SEC) : dt * 8 / animDur;
-                    // 放箭/开火：动画播到该兵种专属发射相位（shootPhase）才射出，和动作对齐。
-                    // 只有真正在放箭/开火的那一轮才有弹丸：被贴身改白刃（st=2）或处于攻城盲区（minRange）时不射。
-                    // 🔴 2026-08-16 主人定：抛射物按兵种一一对应 DE 素材（箭/标枪/飞镖/飞斧/火箭/炮弹/弹丸），
-                    //    连弩（诸葛弩）连发多支（普通 3、精锐 5，AoE2 wiki），风琴炮 5 弹，火箭车 5 支，其余每轮 1 支。
-                    const shootPhase = SHOOT_PHASE_BY_TYPE[m.key] ?? DEFAULT_SHOOT_PHASE;
-                    if (!m.shot && m.ph >= shootPhase && stats.rng > 65 && m.st === 1 && !tooClose) {
-                        m.shot = true;
-                        // 🔴 [2026-08-24] 远程攻城器械（投石车/弩炮/火箭车）发射声与弹丸同相位射出。
-                        //    弹丸命中另有 explosion，这里只管「配重砸下 / 弩炮弹射」那一下。
-                        if (m.siegeW) audioManager.play('siege_launch');
-                        const ax = foe.x - m.x, ay = foe.y - m.y;
-                        const ad = Math.hypot(ax, ay) || 1;
-                        const proj = PROJ_TYPE[m.key] ?? 'PROJ_ARROW';
-                        const isHussiteVolley = m.key === 'hussite_wagon' || m.key === 'elite_hussite_wagon';
-                        const volley = isHussiteVolley ? 6 : (PROJ_VOLLEY[m.key] ?? 1);
-                        this.ensureProj(proj);
-                        if (isHussiteVolley) this.ensureProj('PROJ_GUNPOWDER');
-                        const isFirearm = FIREARM_TYPES.has(m.key);
-                        // 🔴 [2026-09-16 主人「近战兵没有了也就没有音效了，应该添加 DE 的射箭音效」]
-                        //    常规远程兵（弓/弩/标枪/飞斧…）放箭声。攻城器械上面已经播了 siege_launch、
-                        //    火器下面 spawnFirearmMuzzle 里播 gun_fire，这里只补剩下那一类 —— 正是
-                        //    近战死绝、land_contact 淡出之后唯一还在动的那批兵，原先完全静音。
-                        //    限流靠 AudioManager 的 cooldown（arrow_fire 700ms），这里不必自己数人。
-                        if (!m.siegeW && !isFirearm) {
-                            audioManager.play(
-                                CASTER_TYPES.has(m.key)
-                                    ? 'monk_cast'
-                                    : proj === 'PROJ_GREEK_FIRE'
-                                        ? 'flamethrower_fire'
-                                        : 'arrow_fire',
-                            );
-                        }
-                        // 开火点高度：步兵 = 胸口（UNIT_PX*0.45）；塔类攻城器械 = 塔顶弩机（见表头 MUZZLE_LIFT_BY_TYPE）。
-                        const muzzleOver = MUZZLE_LIFT_BY_TYPE[m.key];
-                        const muzzleLift = muzzleOver !== undefined
-                            ? muzzleOver * (WAR_TYPES[m.key]?.sz ?? 1)
-                            : UNIT_PX * 0.45;
-                        const towerFlight = muzzleOver !== undefined ? {
-                            startLift: this.elevationLiftAt(m.x, m.y) + muzzleLift,
-                            endLift: this.elevationLiftAt(foe.x, foe.y) + UNIT_PX * 0.45,
-                        } : undefined;
-                        if (CASTER_TYPES.has(m.key)) {
-                            // 法术单位不再发射魔法球，改为一对一轻量混战计（混乱 + 持续掉血）；英雄法师兼带招降标记
-                            if (!('sprite' in foe) && !foe.hero && !foe.siegeW && !this.spawns[foe.lane]?.commander) {
-                                const isHeroC = this.isHeroCaster(m);
-                                const panicSec = isHeroC ? HERO_CASTER_PANIC_SEC : CASTER_PANIC_SEC;
-                                foe.playerPanicTimer = Math.max(foe.playerPanicTimer ?? 0, panicSec);
-                                this.playerSixPanicMaxTimer = Math.max(this.playerSixPanicMaxTimer, panicSec);
-                                foe.casterPanic = true;
-                                if (isHeroC) foe.casterConvertF = m.f;
-                            }
-                        } else for (let v = 0; v < volley; v++) {
-                            // DE 胡斯战车每轮 = 1 发专属主弹 + 5 发 p_shot 次级弹。
-                            const volleyProj = isHussiteVolley && v > 0 ? 'PROJ_GUNPOWDER' : proj;
-                            const exactSpeed = PROJ_SPEED_PX[volleyProj];
-                            const baseDur = exactSpeed ? ad / exactSpeed : (PROJ_DUR[volleyProj] ?? ARROW_DUR);
-                            // DE accuracy：miss 的这轮箭矢飞偏打空（视觉与伤害一致）；命中则火枪轻微自然散射。
-                            const missed = isHussiteVolley && v > 0
-                                ? m.hussiteSecondaryHits?.[v - 1] === false
-                                : m.accHit === false;
-                            const spread = ORGAN_GUN_TYPES.has(m.key)
-                                ? Math.atan2((Math.random() * 2 - 1) * ORGAN_GUN_DISPERSION_PX, ad)
-                                : missed
-                                    ? (Math.random() < 0.5 ? -1 : 1) * (0.3 + Math.random() * 0.3)   // miss：明显打空
-                                    : isFirearm ? (Math.random() - 0.5) * 0.14 : 0;                    // 命中：火枪轻微散射
-                            const c = Math.cos(spread), s = Math.sin(spread);
-                            const ndx = (ax / ad) * c - (ay / ad) * s;
-                            const ndy = (ax / ad) * s + (ay / ad) * c;
-                            this.arrows.push({
-                                x: m.x,
-                                y: towerFlight ? m.y : m.y - muzzleLift,   // 塔类通过 towerFlight 线性平滑插值（基准坐标用地面 m.x, m.y）；步兵维持原值
-                                dx: ndx, dy: ndy, len: ad,
-                                t: 0, dur: exactSpeed ? baseDur : baseDur + Math.random() * 0.05, f: m.f,
-                                proj: volleyProj,
-                                delay: v * PROJ_VOLLEY_DELAY,      // 连发：第 v 支延迟 v×80ms 射出
-                                ...(towerFlight ? { towerFlight } : {}),
-                            });
-                        }
-                        // 火器炮口焰/枪口焰：发射瞬间喷出 DE 炮口焰特效（音效在 spawnFirearmMuzzle 内）
-                        if (isFirearm) this.spawnFirearmMuzzle(m, ax, ay);
-                        // 其他没有攻击动画的非火器车辆用素色尘烟提示开火；高丽战车按 DE 原样只发射弩矢。
-                        // 🔴 [2026-09-17 主人定] 先秦战车改配精锐连弩的武器 → 一并排除尘烟：连弩开火没有尘烟，
-                        //    留着就不叫「和精锐连弩相同」了。它仍在 NO_ATTACK_ANIM 里（DE 素材的攻击图=待命图，
-                        //    那是素材事实、不能动），开火提示改由连弩的 5 连发弩矢承担，与高丽战车同理。
-                        else if (!CASTER_TYPES.has(m.key) && this.bank[m.key]?.noAttackAnim && m.key !== 'war_wagon' && m.key !== 'elite_war_wagon' && m.key !== 'war_chariot_ranged') {
-                            this.muzzleFlash(m, ax, ay, SHOT_DUST_COLORS);
-                        }
-                        // 其余远程（弓/弩/投石）：箭矢开火音效已关闭（主人 2026-08-19），保留射击动作
-                    }
-                }
-                m.atkSt = m.st;
-                // 总加成：把战略层强弱（将领/精锐/武将技/文化/运气）带进每一刀
-                // 伤害 = DE 公式 dmgVs(攻+加成−防) / reload（装填时间），再乘 sideBonus（八环）与围殴。
-                // 相克由 DE 加成伤害 + 近/远防自然涌现（步克骑/弓克步/骑克弓），无全局系数。
-                const shooter = wt;   // [性能] 同上，复用本轮已取的分表结果
-                const target = this.statsFor(foe.key, foe.f, !('sprite' in foe) && foe.hero === true);
-                // ── 迎面拒马：骑兵正面撞长枪/方阵列，冲不进来（见 PIKE_BRACE_* 长注释）──
-                let braceTaken = 1;
-                if (PIKE_BRACE_ENABLED && !('sprite' in foe)
-                    && isCavalryType(shooter) && isPikeBraceType(target)) {
-                    const braced = foe.march === true || foe.st !== 0;   // 阵列中 / 已站定交手（非追击途中）
-                    if (braced && inFrontArc(foe.dir, m.x - foe.x, m.y - foe.y, PIKE_BRACE_FRONT_DEG)) {
-                        braceTaken = PIKE_BRACE_TAKEN;
-                    }
-                }
-                // ── 侧击/背击：绕到侧后砍这一刀更重（见 FLANK_* 长注释）──
-                //    只认「受害者是兵（建筑无朝向）」+「这一击是近战」两条；范围伤害（aoe → splash）
-                //    不走本路径，也不该吃朝向加成——溅射没有「从哪个方向砍进去」可言。
-                let flankMul = 1;
-                if (FLANK_ENABLED && !('sprite' in foe) && shooter.dmgType === 'melee') {
-                    flankMul = flankMulOf(foe.dir, m.x - foe.x, m.y - foe.y);
-                }
-                // DE 当前风琴炮的5/6枚弹丸均使用主弹伤害；逐弹受护甲，因此等价于单弹伤害乘弹数。
-                const projectileDamageCount = ORGAN_GUN_TYPES.has(m.key) ? (PROJ_VOLLEY[m.key] ?? 1) : 1;
-                // 🔴 [2026-09-18 主人定·攻城武器无法近身攻击]
-                //    处于最小射程盲区（tooClose）内时严禁开火，主伤害严格为 0！
-                const primaryDamage = (!tooClose && m.accHit !== false) ? dmgVs(shooter, target) * projectileDamageCount * (m.hero ? HERO_DAMAGE_MULT : 1) : 0;
-                const secondaryHitCount = (!tooClose && (m.key === 'hussite_wagon' || m.key === 'elite_hussite_wagon'))
-                    ? (m.hussiteSecondaryHits?.filter(Boolean).length ?? 0)
-                    : 0;
-                const secondaryDamage = secondaryHitCount * dmgVs(HUSSITE_SECONDARY_SHOT, target);
-                // 🔴 [2026-10-15 DE 高地机制] 高打低 +25%（×1.25），低打高 -25%（×0.75）
-                const elevDmgMul = dElev >= 0.4 ? 1.25 : (dElev <= -0.4 ? 0.75 : 1.0);
-                // 【攻】振己威：伤害 × 攻速（连续伤害模型里攻速也折进 DPS）
-                const frenzyDmgMul = this.frenzyDmgMul(m) * this.frenzyAtkSpdMul(m);
-                const dps = (primaryDamage + secondaryDamage) * heroRate * elevDmgMul * frenzyDmgMul / shooter.reload;
-                if ('sprite' in foe) {
-                    // 🔴 [2026-09-18 主人定·增加所有攻城武器只对建筑破坏力]
-                    //    目标为建筑时（城墙/城门），无论是否 wt.aoe，主目标均实打实扣血！
-                    if (!isRangedWeapon(shooter)) foe.atkNext++;   // 远程不计围攻人数（见 isRangedWeapon）
-                    if (dps > 0) {
-                        if (foe.hitAt === undefined) foe.hitAt = this.battleSec;
-                        foe.hp -= dps * this.sideBonus[m.f] * gangMulBy(shooter, foe) * this.attritionMul() * dt;
-                        // 城门/城墙同样设置基础被摧毁保底时间，防多台攻城槌重叠秒破（见 applyWallGateFloor）
-                        this.applyWallGateFloor(foe);
-                        // 🔴 [2026-08-23 修·城墙崩塌照 DE] damage stage：城墙被持续打时按 hp/maxHp
-                        //   渐进切换破损档（完整 → D25 → D50 → D75，越损越矮），不是破墙瞬间才变残垣。
-                        //   城门无 destrAssets（走 destruction 动画）、木栅栏无 destrAssets（直接消失）→ 跳过。
-                        // 🔴 [2026-08-23 主人定] 墙 hp 归零也算损 100% → 切 D75（破损到顶），与 40 秒坍塌残垣视觉一致。
-                        if (foe.destrAssets && foe.hp > 0 && !foe.sprite.collapse) {
-                            const ratio = Math.max(0, foe.hp) / foe.maxHp;
-                            let stage = -1;
-                            if (ratio <= 0.25) stage = 2;       // D75：损 75%
-                            else if (ratio <= 0.5) stage = 1;   // D50：损 50%
-                            else if (ratio <= 0.75) stage = 0;  // D25：损 25%
-                            if (stage >= 0) {
-                                const asset = 'BUILDINGANIM:' + foe.destrAssets[stage];
-                                if (foe.sprite.asset !== asset) {
-                                    foe.sprite.asset = asset;
-                                    foe.sprite.frame = 0;
-                                }
-                            }
-                        }
-                        if (foe.bld) this.onDefBuildingHit(foe);
-                        // 墙/木栅栏/篱笆达到破口血量阈值（75%/50%/25%/0% 四档交错；城门恒为 0%）→ 触发 collapseOneWall 定格破损形态并解除阻挡
-                        if ((foe.key === 'STONE_WALL' || foe.key === 'FORTIFIED_WALL' || foe.key === 'WOOD_WALL' || foe.key === 'STONE_GATE') && foe.hp <= foe.maxHp * this.wallBreachRatio(foe) && !foe.sprite.obstructionDisabled && !foe.sprite.collapse && !foe.sprite.destroyed) {
-                            this.collapseOneWall(foe);
-                        }
-                    }
-                    // 若同时为 aoe 单位且未在盲区内，对周围士兵照常执行溅射
-                    if (!tooClose && wt.aoe) this.splash(m, REACH, shooter, dt, heroRate);
-                } else if (!tooClose && wt.aoe) {
-                    this.splash(m, REACH, shooter, dt, heroRate);
-                } else {
-                    if (!isRangedWeapon(shooter)) foe.atkNext++;   // 远程不计围攻人数（见 isRangedWeapon）
-                    // DE accuracy：miss 的这一轮不打伤害（箭照飞、打空）
-                    if (dps > 0) {
-                        if (!('sprite' in foe)) {
-                            foe.hurtBy = m;
-                            foe.hurtAt = this.battleSec;
-                        }
-                        const shieldMul = !('sprite' in foe) ? this.shieldTakenMul(foe) : 1.0;
-                        const panicMul = 'sprite' in foe ? 1 : this.panicTakenMul(foe);
-                        foe.hp -= dps * this.sideBonus[m.f] * gangMulBy(shooter, foe) * this.attritionMul() * braceTaken * flankMul * shieldMul * panicMul * dt
-                            * (!('sprite' in foe) && foe.hero ? HERO_DAMAGE_TAKEN : 1)   // 玩家等效「防」，见 HERO_DAMAGE_TAKEN
-                            * ('sprite' in foe ? 1 : this.passWallTaken(foe));
-                        if (foe.hp <= 0 && !('sprite' in foe)) {
-                            const convertF = (foe.casterConvertF !== undefined && foe.casterConvertF !== foe.f && (foe.playerPanicTimer ?? 0) > 0)
-                                ? foe.casterConvertF
-                                : (this.isHeroCaster(m) ? m.f : undefined);
-                            if (convertF !== undefined && !foe.hero && !foe.siegeW && !this.spawns[foe.lane]?.commander) {
-                                this.convertSoldierByCaster(foe, convertF);
-                            } else {
-                                this.onManKilled(foe, m);   // [2026-09-05 玩家] 玩家落马重整 / 玩家记功，其余留尸
-                            }
-                        }
-                    }
-                }
-                // ── 近战出手：生成刀光剑影（微弯斩击刀痕 / 突刺枪芒）与碰撞金属火花 ──
-                const keyStr = m.key.toLowerCase();
-                // 冲车/象/战车：重械无刀光，命中播 siege_impact
-                const isHeavyNonBlade = keyStr.includes('elephant') || keyStr.includes('ram') || keyStr.includes('wagon');
-                // 🔴 [2026-11-19 主人定] 全部攻城塔（含赫勒波利斯）近战砸墙，白刃战特效（刀光+火花）
-                const isMeleeSiegeTower = keyStr.includes('siege_tower') || keyStr === 'helepolis';
-                const isSiegeMachine = m.siegeW || minR > 0;
-                const inMeleeReach = stats.rng <= 65 || m.st === 2 || close;
-                const isMeleeAttacking = isMeleeSiegeTower
-                    ? inMeleeReach
-                    : (!isHeavyNonBlade && !isSiegeMachine && inMeleeReach);
-                // 🔴 [2026-08-24 主人：「战斗开始前 30 秒是攻城武器攻击，但是没有音效」]
-                //    凿墙那 30~40 秒此前**完全静音**，只有画面在动。撞击声必须挂在**命中相位**上：
-                //    冲车/攻城锤/装甲象被 isHeavyNonBlade 排除在刀光之外（重械不该有刀光），
-                //    于是它们没有任何「这一下砸中了」的标记 —— 这里补一个，与刀光同相（ph>=3），
-                //    复用 m.slashed 当「本轮已出手」（isMeleeAttacking 为假时它永不置位，不会打架）。
-                //    ⚠️ 绝不能写在 `if (m.lock <= 0)` 块外每帧调用：那样攻城武器**走向城墙的路上**
-                //    就一直响，真正砸中的那一下反而没对齐（第一版就是这么错的）。
-                if (m.siegeW && isHeavyNonBlade && !m.slashed && m.ph >= 3) {
-                    m.slashed = true;
-                    audioManager.play('siege_impact');
-                } else if (!m.siegeW && keyStr.includes('elephant') && (stats.rng <= 65 || m.st === 2 || close) && !m.slashed && m.ph >= 3) {
-                    m.slashed = true;
-                    audioManager.play('elephant_attack');
-                }
-                if (isMeleeAttacking && !m.slashed && m.ph >= 3) {
-                    m.slashed = true;
-                    // 🔴 [2026-11-08 主人令「这几个的声音更重，可以用来近战士兵打击城墙城门，建筑等音效」]
-                    // 🔴 [2026-11-08 主人令「士兵打建筑的音效改为只用来打城门才响」]
-                    //    只有目标是**城门**（STONE_GATE / FORTIFIED_GATE）才播 sword_clank；
-                    //    砍城墙、箭塔、城内建筑一律静音。与刀光同相（ph>=3）触发，每轮出手一声；
-                    //    限流仍由 AudioManager 管（450ms）。攻城器械不在本分支（走上面的 siege_impact）。
-                    const isGateTarget = 'sprite' in foe && (foe.key === 'STONE_GATE' || foe.key === 'FORTIFIED_GATE');
-                    if (isGateTarget) audioManager.play('sword_clank');
-                    const attackAngle = Math.atan2(foe.y - m.y, foe.x - m.x);
-                    const contactX = m.x * 0.45 + foe.x * 0.55;
-                    // 🔴 [2026-10-13 主人令「修」·刀光错位] 接触点的垂直基准必须与士兵/箭矢同一口径：
-                    //    士兵画在 `m.y - elevationLiftAt(m.x,m.y)`（见 render 的 it.y），箭矢也是
-                    //    `y = groundY - elevationLiftAt(x, groundY) - arc`；而这里原来只减固定身高 UNIT_PX*0.35、
-                    //    **没有地形抬升** ⇒ 坡地/高台/城墙上士兵被抬起来、刀光与火花却留在原始 y 上，
-                    //    看着像砍进脚下的土里。取攻守双方中较高的那个抬升，保证斜坡上也贴着人。
-                    const contactLift = Math.max(
-                        this.elevationLiftAt(m.x, m.y),
-                        this.elevationLiftAt(foe.x, foe.y),
-                    );
-                    const contactY = (m.y * 0.45 + foe.y * 0.55) - contactLift - UNIT_PX * 0.35;
-                    const isThrust = keyStr.includes('spear') || keyStr.includes('pike') ||
-                        keyStr.includes('lancer') || keyStr.includes('kamayuk') ||
-                        keyStr.includes('kuang') || keyStr.includes('hoplite');
-                    const kind: 'slash' | 'thrust' = isThrust ? 'thrust' : 'slash';
-                    const slashColors = m.hero
-                        ? ['#FFD24C', '#FF8C2B', '#FFF5C0']
-                        : ['#FFFFFF', '#FFF8D6', '#FFE58F', '#F0F8FF'];
-                    const color = slashColors[(Math.random() * slashColors.length) | 0];
-                    const baseRadius = kind === 'thrust' ? 18 : 22;
-                    this.slashes.push({
-                        x: contactX,
-                        y: contactY,
-                        angle: attackAngle,
-                        kind,
-                        t: 0,
-                        // [2026-08-20 主人定] 稍微加大刀光弧度与停留时间，增强近战打击感
-                        dur: m.hero ? 0.24 : (kind === 'thrust' ? 0.16 : 0.20),
-                        radius: m.hero ? baseRadius * 1.45 : baseRadius,
-                        color,
-                        flip: Math.random() < 0.5,
-                    });
-
-                    // 出手伴随 4~7 颗金属飞溅火花（范围与尺寸适度放大）
-                    const sparkCount = 4 + ((Math.random() * 4) | 0);
-                    const sparkColors = ['#FFF9E6', '#FFE066', '#FFB830', '#FFFFFF'];
-                    for (let i = 0; i < sparkCount; i++) {
-                        const spd = 22 + Math.random() * 32;
-                        const baseAng = attackAngle + Math.PI * 0.5 * (Math.random() > 0.5 ? 1 : -1);
-                        const ang = baseAng + (Math.random() - 0.5) * 0.9;
-                        this.sparks.push({
-                            x: contactX + (Math.random() - 0.5) * 4,
-                            y: contactY + (Math.random() - 0.5) * 4,
-                            vx: Math.cos(ang) * spd,
-                            vy: Math.sin(ang) * spd - 10,
-                            t: 0,
-                            dur: 0.16 + Math.random() * 0.12,
-                            color: sparkColors[(Math.random() * sparkColors.length) | 0],
-                            size: 1.1 + Math.random() * 0.6,
-                        });
-                    }
-                }
-            } else {
-                if ((m.lock ?? 0) > 0) {
-                    m.lock -= dt;
-                    m.st = (m.atkSt || 1) as 0 | 1 | 2;
-                    // 🔴 [2026-08-17 修] 目标消失后收势：攻击动画**播完就停在末帧**，
-                    //    不再从头无限循环（这就是「像得了羊癫疯」的直接来源）。
-                    //    停住这件事由渲染层的 clamp 负责，这里照常推进 ph（见上「职责划分」），
-                    //    ph 继续涨，装填完那一刻若还没敌人就正好接上待命帧循环。
-                    m.ph += m.ph >= 8 ? dt * (8 / LOOP_WINDOW_IDLE_SEC) : dt * 8 / 1.5;
-                    if (m.fadeT > 0) m.fadeT -= dt;
-                    continue;
-                }
-                // 没敌人在打 → 朝目标（最近的敌兵/敌军重心/原位警戒位）走。
-                m.st = 0;
-                m.fightT = 0;
-                const dx = m.tx - m.x, dy = m.ty - m.y;
-                const d = Math.hypot(dx, dy);
-                // 🔴 到达判定：目标只剩几像素时**停下**，不要照全速冲过去。
-                //    没有这一条，目标剩 2px 也走 4px → 冲过头 → 下一帧回头 → 原地来回抖，
-                //    朝向又每帧按移动方向重算，就在 8 个方向之间乱跳 = 主人看到的「闪动、颤抖」。
-                //    ⚠️ 这一条只管**固定目标**（巡逻航点 / 敌军重心 / 追击点）。
-                //    跟着**活动锚点**走的归队队员不能套它 —— 锚点在动，8px 死区会把跟随切成
-                //    两帧一循环的碎步（+4px/-0.25px…），就是主人 2026-10-03 报的「士兵不停颤抖」，
-                //    见 LANE_TRACK_EPS 头注与 scratch/_probe_tremble_trace.mjs 的逐帧轨迹。
-                const slot = isGuard ? null : this.laneSlotTarget(m, laneLeaders);
-                // 🔴 [2026-10-27 主人令「玩家走士兵同一套逻辑」] 原 heroTrackMoving（10-25 玩家跟本方重心时的连续跟随口径）已删：
-                //    玩家不再单独跟重心走，归队时走 laneSlotTarget 的 slot，与士兵同走 trackSlot。
-                const trackSlot = !!slot || m.march || isGuard;
-                // 🔴 [2026-10-31 主人令「战术模式中，玩家移动速度特别慢，请修复」]
-                //    玩家本人的移速一律按**他自己这一身兵模的移速 × HERO_SPEED_MULT** 算。原来有两处把他按
-                //    「所在出兵口的兵种移速」算（他自选的兵模不在军团编制里时会被绑到中军那一口，整场都跟着
-                //    那一口的重步/象兵 24~38 走），列阵推进时还把身上的倍率除回去 ⇒ 玩家恒定和全场最慢的兵一个速度。
-                //    归队照旧走 trackSlot 的 min(step, d)：槽位本身随队推进，所以跑快了只是尽快补到位，不会脱队乱跑。
-                const normalSpd = stats.spd;
-                // 脱战整队推进：普通队员不得超过本队最慢兵种；地形、坡度等原有修正照常保留。
-                const formationSpd = laneStandby ? laneFormationSpeeds.get(m.lane) : undefined;
-                const walkSpd = m.hero ? normalSpd : (formationSpd ?? normalSpd);
-                const step = (m.march ? normalSpd : walkSpd * spdK * this.uphillSpeedK(m.x, m.y, dx, dy)) * dt;
-                const arriveAt = trackSlot ? LANE_TRACK_EPS : Math.max(ARRIVE_EPS, step);
-                if (stats.spd > 0 && d > arriveAt) {
-                    const mv = trackSlot ? Math.min(step, d) : step;   // 跟随锚点/列阵推进/原位警戒归位：连续跟随，不迈整步
-                    m.x += dx / d * mv;
-                    m.y += dy / d * mv;
-                    // 连续跟随与领队行进统一走带确认与冷却锁的转向控制；
-                    // 归队队员已靠近自身槽位（进入 <24px、维持 <36px）仅作微调时，朝向直接对齐领队朝向，绝不因几像素偏差侧转或回头。
-                    const leader = slot ? laneLeaders.get(m.lane) : undefined;
-                    if (slot && leader && d < (m.dir === leader.dir ? 36 : 24)) {
-                        this.commitManDir(m, leader.dir, dt);
-                    } else {
-                        m.walked = true;
-                    }
-                } else if (isGuard) {
-                    const uFwd = this.advanceVec[m.f];
-                    this.commitManDir(m, this.dir8(uFwd.x, uFwd.y), dt, undefined, undefined, true);
-                } else if (slot) {
-                    // 归队入列后朝向与领队保持一致
-                    const leader = laneLeaders.get(m.lane);
-                    if (leader) this.commitManDir(m, leader.dir, dt, undefined, undefined, true);
-                }
-            }
-            if (m.fadeT > 0) m.fadeT -= dt;
-            // 🔴 [2026-08-17 修] 只有走路（st=0）在循环尾部推进 ph。攻击（st=1/2）的 ph 已在
-            //    攻击分支（animDur 速度，见上「攻击动画推进」）或收势分支（foe 消失 lock>0）推进过——
-            //    这里再推一次 = 双重推进，攻击动画快近一倍，箭射出的相位和拉弓动作脱节（「远程动作和箭不同步」根因）。
-            // 🔴 [2026-10-15 主人问「是只有他这样，还是所有的待命动作都快」]
-            //    此前处于待命站姿（卡位待命、列阵待敌 holdLanes、受控待命 holdCmd、分队待命 laneStandby）的士兵仍按走路速度 dt*8（1.0 秒播满一轮）推进 ph，
-            //    而非定义的 LOOP_WINDOW_IDLE_SEC(1.6 秒)，导致全场待命动作偏快 60%！此处区分站立待命与行走，待命统一按 8 / LOOP_WINDOW_IDLE_SEC 推进。
-            if (m.st === 0) {
-                const isIdlePose = !m.march && (
-                    m.idlePose === true
-                    || holdCmd
-                    || isGuard
-                    || (m.lane >= 0 && this.holdLanes.has(m.lane))
-                    || (laneStandby && (m.tx - m.x) ** 2 + (m.ty - m.y) ** 2 <= ARRIVE_EPS * ARRIVE_EPS)
-                );
-                m.ph += dt * (isIdlePose ? (8 / LOOP_WINDOW_IDLE_SEC) : 8);
-            }
-        }
+        for (const m of this.men) this.stepMan(m, dt, deploying, laneLeaders, laneFormationSpeeds, standbyGoal);
 
         this.phaseMark('menLoop');
         // [诊断 2026-10-25] 每秒给「往后走」记一次账（只统计、不改行为，见 sampleBackwardIntent）
@@ -10279,6 +9207,1093 @@ export class Scene13WarLayer {
             this.keepHeroWithTroops();
         }
         this.updateTacticalAnimals(dt);
+    }
+
+    /**
+     * 逐兵推进一帧：step 逐兵循环的循环体原样搬过来，只把属于这层循环的 `continue` 换成 `return`。
+     * 🔴 [2026-11-30 性能] step 原来 1600 多行，超过 V8 优化编译的函数体积上限（约 60KB 字节码），
+     *    浏览器从头到尾只用基线模式跑它；拆成两段后都能被优化。无头实测（普拉提亚之战 1850 人）推演每帧 10.1 → 8.0ms。
+     *    以后往这里或 step 里加代码，别再把两段合回一个函数。
+     */
+    private stepMan(
+        m: WarMan,
+        dt: number,
+        deploying: boolean,
+        laneLeaders: Map<number, WarMan>,
+        laneFormationSpeeds: Map<number, number>,
+        standbyGoal: (m: WarMan) => [number, number],
+    ): void {
+        this.releaseReservedTarget(m);
+        if (m.hp <= 0) return;
+        m.rideShot = false;   // 骑射（边走边射）每帧现判：只有下面骑射分支这一帧真的在跑才置位，渲染层据此播跑动帧
+        if ((m.dirCd ?? 0) > 0) m.dirCd = Math.max(0, (m.dirCd ?? 0) - dt);
+        if ((m.defectInvulnTimer ?? 0) > 0) m.defectInvulnTimer = Math.max(0, (m.defectInvulnTimer ?? 0) - dt);
+        // 开场列阵待命：静止渐显，不索敌、不移动、不攻击（主人 2026-08-16）
+        if (deploying) {
+            m.st = 0;
+            m.foe = null;
+            m.fightT = 0;
+            if (m.fadeT > 0) m.fadeT -= dt;
+            m.ph += dt * 8 / 1.5;   // 待命动画（与残局待命同速）
+            return;
+        }
+        // 🔴 [2026-10-14 主人令「看到敌人再发起进攻，或者挨打发起进攻」「想一个让守方不分兵的方法」]
+        // 🔴 [2026-10-15 主人令「改为看到敌人就发起反击」「攻守双方开战的距离太近了，敌人都冲到眼前了，才开战，请拉开点距离」]
+        //    注意此处在 `m.next -= dt`（10165 行）之前，故须用 `m.next <= dt` 判断本帧索敌到点（原写 `m.next <= 0` 因下方的重置恒为 false 导致远距索敌从未执行）；
+        //    目视迎战距离拉大至 600px，敌军进入阵前 600px 即全军迎战。
+        if (this.holdLanes.size && m.lane >= 0 && this.holdLanes.has(m.lane)
+            && (!this.marching || m.foe || (m.hurtAt !== undefined && this.battleSec - m.hurtAt < 1) || (m.next <= dt && this.search(m, 600, 0, false)))) {
+            this.holdLanes.clear();
+            if (this.marching) {
+                this.marching = false;
+                for (const u of this.men) {
+                    u.march = false;
+                    u.noFoeSec = LANE_REGROUP_SEC;
+                    u.stuckT = 0;
+                    u.netT = 0;
+                }
+            }
+        }
+        // 🔴 [2026-08-23 → 2026-10-15 规则沿革]
+        //    · 曾规定「攻城战开局双方按兵不动（30 秒待命），等攻城器把墙砸塌」（2026-08-23/09-09）；
+        //    · 2026-10-11 去掉待命闸、2026-10-13「所有都改为开局就动」⇒ **开局待命已作废**
+        //      （现在只有上面的 `deploying` 列阵渐显 2.5 秒会让人站住）。
+        //    · 墙的坍塌规则现行（2026-10-20 令）：不再定时自动塌；墙打到随机破口档即塌，城门倒 → 门旁至城垛一段同塌
+        //      （见 `collapseOneWall` / `collapseGateSideSegment`）；攻城武器照旧优先砸最近的门/墙。
+        // 【胜】固己防：10 秒无敌期间，全军真实血量（m.hp）持续往上涨（对称混战计，折合己方全军初始 10% 总血量）
+        if (this.unitHasShield(m) && !m.siegeW) {
+            const baseMaxHp = m.hero ? this.heroMaxHp(m.key, m.f) : this.statsFor(m.key, m.f).hp;
+            const capHp = Math.max(baseMaxHp, m.skillMaxHp ?? baseMaxHp);
+            const healPerSec = m.skillHealPerSec ?? ((capHp - m.hp) / SKILL_SHIELD_SEC);
+            if (m.hp < capHp && healPerSec > 0) {
+                m.hp = Math.min(capHp, m.hp + healPerSec * dt);
+            }
+        }
+        // [2026-09-05 玩家] 玩家有键盘输入 → 本帧只走不打；受控编队「待命」= 不动、够得着照打
+        if (m === this.heroMan && this.stepHeroInput(m, dt)) return;
+        // 玩家的点地面令：走到就作废（之后归队/索敌照旧接管）
+        if (m === this.heroMan && this.heroClickOrder) {
+            const cd = Math.hypot(m.x - this.heroClickOrder.x, m.y - this.heroClickOrder.y);
+            if (cd <= ARRIVE_EPS) {
+                this.heroClickOrder = null;
+            } else if (cd < this.heroClickBest - HERO_CLICK_PROGRESS_PX) {
+                this.heroClickBest = cd;
+                this.heroClickStallT = 0;
+            } else if (!m.foe) {
+                // 🔴 [2026-10-27 主人报「玩家寻敌有问题，不是站着不动，但也不动，跟卡住一样」]
+                //    点地面令只有「走到」才作废；走不到（点在墙里 / 被地物或城墙挡住）时令永远挂着，
+                //    heroOrderPending 一直为真 ⇒ 既不归队也不索敌（aimAt 被拦），人在原地使劲走却一动不动。
+                //    连续 HERO_CLICK_STALL_SEC 秒没往点上靠近 HERO_CLICK_PROGRESS_PX 就作废，交还自动索敌 / 归队。
+                //    正在打架（m.foe）不计时：令保留，打完接着走。
+                this.heroClickStallT += dt;
+                if (this.heroClickStallT >= HERO_CLICK_STALL_SEC) this.heroClickOrder = null;
+            }
+        }
+        // 🔴 [2026-10-18 主人定] 攻城战第二波以后出门点还是9建筑，刷新后看城门是否被击毁，没有的话原地待命，被击毁城门发起反攻
+        const isGuard = !!m.guardPost;
+        // 🔴 [2026-10-27 主人令「自动模式下玩家走士兵同一套逻辑，守方本队在城里待命时玩家也一起待命」]
+        //    原 heroHunt（玩家在「自动」下不吃列阵待敌 holdLanes 与分队待命 laneStandby、一直自己找敌人）已删，取代 10-20 / 10-21 的两条例外。
+        //    玩家本队全灭时没有锚点 / 队级目标：与士兵一样落到下面的 aimAt（③ 本队目标 → ④ 全图最近敌人），不会原地站死。
+        // 🔴 [2026-10-15 → 2026-10-26] 每个目标最多 4 队攻击；超出 4 队且场上已无其他可打目标的分队不设队级目标，野战仍继续前进
+        const laneStandby = !this.marching && !m.march && m.lane >= 0 && !this.heroOrderPending(m) && !m.siegeW && !isGuard
+            && !this.remnantLanes.has(m.lane) && !this.laneTargets.has(m.lane);
+        // 🔴 [2026-09-09 主人定「两个选项：自动 / 待命」] 待命要把**玩家本人**也算进去，
+        //    原来写的是 `!m.hero`，本人被排除在待命之外。
+        const holdCmd = this.playerCmd === 'hold' && (m === this.heroMan || this.playerCtlLanes.has(m.lane));
+        if (holdCmd || isGuard) { m.tx = m.x; m.ty = m.y; }
+        const wt = this.statsFor(m.key, m.f, m.hero === true);
+        const stats = wt;
+        // 地形细分减速（水体减65% ×0.35、沼泽减20% ×0.8、树林减30% ×0.7、平地 ×1.0）；【攻】振己威狂暴移速 ×1.20
+        const spdK = this.terrainSpeedAt(m.x, m.y) * (this.unitHasFrenzy(m) ? SKILL_FRENZY_MOVE : 1.0) * (m.hero ? HERO_SPEED_MULT : 1);
+        // 【混】乱阵：处于混乱期的敌军胡乱走动 10 秒并持续掉血（期间停止攻击，受一切伤害 ×2.5）；
+        //    守城站岗的兵原地发愣、不还手、不离岗，同样持续掉血
+        if (this.unitHasPanic(m)) {
+            m.st = 0;
+            m.foe = null;
+            m.fightT = 0;
+            m.lock = 0;
+            const bleedRate = this.skillPanicBleedRate[m.f] ?? (0.30 / SKILL_PANIC_SEC);   // 全场在场敌兵在 10 秒内平摊掉「全军初始总兵力 10%」的血量，最多扣至一丝血（0.01），须被攻击才死
+            if (m.hp > 0.01) {
+                m.hp = Math.max(0.01, m.hp - stats.hp * bleedRate * dt * this.shieldTakenMul(m));
+            }
+            if (m.hp <= 0.01 && m.casterConvertF !== undefined && m.casterConvertF !== m.f && !m.hero && !m.siegeW && !this.spawns[m.lane]?.commander) {
+                this.convertSoldierByCaster(m, m.casterConvertF);
+                return;
+            }
+            if (isGuard) {
+                m.tx = m.x; m.ty = m.y;
+                if (m.fadeT > 0) m.fadeT -= dt;
+                m.ph += dt * (8 / LOOP_WINDOW_IDLE_SEC);
+                return;
+            }
+            if (m.panicAng === undefined || m.panicTurnT === undefined || m.panicTurnT <= 0 || m.stuckT > 0.20) {
+                // 换向时叠加强烈的向外扩散分量（远离周围同伴密集中心与城墙）+ 大角度随机乱窜，让混乱士兵四散奔逃不再扎堆或撞墙
+                let rx = 0, ry = 0;
+                const gx0 = (m.x / CELL_S) | 0, gy0 = (m.y / CELL_S) | 0;
+                for (let gx = gx0 - 2; gx <= gx0 + 2; gx++) {
+                    for (let gy = gy0 - 2; gy <= gy0 + 2; gy++) {
+                        const cellArr = this.gs.get(HKEY(gx, gy));
+                        if (!cellArr) continue;
+                        for (const o of cellArr) {
+                            if (o === m || o.hp <= 0) continue;
+                            const dx = m.x - o.x, dy = m.y - o.y;
+                            const d2 = dx * dx + dy * dy;
+                            if (d2 > 1e-3 && d2 < 140 * 140) {
+                                const inv = 1 / Math.sqrt(d2);
+                                rx += dx * inv; ry += dy * inv;
+                            }
+                        }
+                    }
+                }
+                let wallRepel = false;
+                for (const wb of this.wallGates) {
+                    if (!this.wallStanding(wb)) continue;
+                    const wdx = m.x - wb.x, wdy = m.y - wb.y;
+                    const wd2 = wdx * wdx + wdy * wdy;
+                    if (wd2 > 1e-3 && wd2 < 160 * 160) {
+                        const wd = Math.sqrt(wd2);
+                        const wWeight = ((160 - wd) / 28) * 3.5;
+                        rx += (wdx / wd) * wWeight;
+                        ry += (wdy / wd) * wWeight;
+                        wallRepel = true;
+                    }
+                }
+                const hasRepel = rx * rx + ry * ry > 0.04;
+                const baseAng = (m.panicAng !== undefined && m.stuckT > 0.20 && !wallRepel)
+                    ? m.panicAng + Math.PI * (0.65 + Math.random() * 0.7)
+                    : (hasRepel ? Math.atan2(ry, rx) + (Math.random() - 0.5) * (wallRepel ? 1.2 : 2.1) : Math.random() * Math.PI * 2);
+                m.panicAng = baseAng;
+                m.panicTurnT = 0.45 + Math.random() * 0.55;
+                m.stuckT = 0;
+            } else {
+                m.panicTurnT -= dt;
+                m.panicAng += Math.sin(this.battleSec * 6.5 + m.zid * 1.73) * 1.8 * dt;
+            }
+            let ux = Math.cos(m.panicAng);
+            let uy = Math.sin(m.panicAng);
+            const panicSpdK = this.terrainSpeedAt(m.x, m.y) * SKILL_PANIC_MOVE;
+            const step = stats.spd * panicSpdK * this.uphillSpeedK(m.x, m.y, ux, uy) * dt;
+            if (step > 0) {
+                const nx = m.x + ux * step;
+                const ny = m.y + uy * step;
+                let hitWall: WarBuilding | null = null;
+                for (const wb of this.wallGates) {
+                    if (!this.wallStanding(wb)) continue;
+                    const curD2 = (m.x - wb.x) ** 2 + (m.y - wb.y) ** 2;
+                    const nextD2 = (nx - wb.x) ** 2 + (ny - wb.y) ** 2;
+                    if (nextD2 < 72 * 72 && nextD2 < curD2) {
+                        hitWall = wb;
+                        break;
+                    }
+                }
+                if (hitWall) {
+                    m.panicAng = Math.atan2(m.y - hitWall.y, m.x - hitWall.x) + (Math.random() - 0.5) * 1.1;
+                    m.panicTurnT = 0.45 + Math.random() * 0.45;
+                    ux = Math.cos(m.panicAng);
+                    uy = Math.sin(m.panicAng);
+                } else {
+                    m.x = nx;
+                    m.y = ny;
+                    m.walked = true;   // 朝向由 step 末尾按实际位移定（DE 口径）
+                }
+            }
+            m.tx = m.x + ux * 60;
+            m.ty = m.y + uy * 60;
+            if (m.fadeT > 0) m.fadeT -= dt;
+            m.ph += dt * (m.idlePose ? (8 / LOOP_WINDOW_IDLE_SEC) : 8);
+            return;
+        } else if (m.panicTurnT !== undefined && m.panicTurnT > 0) {
+            m.panicTurnT = 0;
+        }
+        // 🔴 [2026-10-13 全面体检抓出·已修] 贴身距离必须**补偿单位自身碰撞半径**，否则大型攻城器永远打不到墙：
+        //    墙/门的碰撞半宽 0.95 格，松开后停在 `53.67×(0.95 + radiusOf/40)` px 处
+        //    （53.67 = √(TAC_TILE_W²/4 + TAC_TILE_H²/4) 的等轴换算，见 resolveWorldObstructions）。
+        //    实测：步兵 r=8 → 61.7px、骑兵 r=10 → 64.4px（都 <65 ✅），
+        //    但**攻城槌 r=18 → 75.1px、重型攻城 r=20 → 77.8px（恒 >65 ❌）** ⇒ 这两类对墙/门的攻击
+        //    整条链（扣血、D25/D50/D75 破损档、`hitAt` 十秒坍塌排序）**从未生效过**，只剩定时坍塌在动。
+        //    加回自身半径后攻城槌 65+18=83px > 75.1 ⇒ 够得着；步兵/骑兵仍然按 65 且远大于 61.7/64.4 ⇒ 行为不变。
+        // 🔴 [2026-10-15 DE 高地机制] 射程随高地平滑提升：高打低每高 1 级射程 +5%（最高 +35%）；低打高不减
+        const myElev = this.elevationLevelAt(m.x, m.y);
+        const foeElev = m.foe ? this.elevationLevelAt(m.foe.x, m.foe.y) : 0;
+        const dElev = myElev - foeElev;
+        const elevRangeMul = (stats.rng > 65 && dElev > 0.2) ? (1.0 + Math.min(7, dElev) * 0.05) : 1.0;
+        const REACH = Math.max(stats.rng * elevRangeMul, 65) + this.radiusOf(m.key);   // 出手扣血（近战贴身 65 + 自身半径 / 远程 rng）
+        // 🔴 [2026-10-18 主人定] 城门还没破的第二波以后守军（isGuard）不要动、只原地攻击 ⇒ 索敌半径严格等于自身攻击距离 REACH
+        const SIGHT = isGuard ? REACH : Math.max(stats.sight ?? 160, stats.rng > 65 ? Math.round(stats.rng * 1.15) + 40 : 0);   // 寻敌/丢目标迟滞（DE LOS，已含羽箭/锥头/护腕视野科技；保证远程视野始终大于最大射程）
+        // 火矛手充能冷却递减（DE 30 秒充能，出生即满 → 首次进战就喷）
+        if (FIRE_LANCER_TYPES.has(m.key)) m.chargeCd = Math.max(0, (m.chargeCd ?? 0) - dt);
+
+        // 目标每 0.2s 重找（错开相位）；目标死/跑远保持不换
+        // 🔴 [2026-08-25 已实测否决「去掉这 0.2s 空窗」] 别再动它，两次改法都试过了：
+        //    ① 丢目标当帧立即重找（NOGAP=1）：真·索敌失败 3.1%→2.9%，几乎无收益；
+        //       且连带多消耗一次 aimT，SEED 23 用时 275s→**900s 打满**。
+        //    ② 只补一次 search、不碰 aim/next 节奏（NOGAP=2，隔离变量）：3.1%→3.0%，
+        //       仍无收益，SEED 11 打满 900s。
+        //    根因：那 3.1%「视野内有敌人却无目标」的兵，实测 **100% 都卡在这个节流窗内**
+        //    （m.next>0，下次到点就锁上），没有一个是真找不到目标 —— search 的
+        //    `free ?? best` 兜底保证了视野内有敌人就一定有目标。而且窗内的兵**照常朝
+        //    aimAt 落点走**，不是站着发呆（那是已删的 claims 闸造成的，见下面 keep）。
+        //    → 这 3.1% 就是 0.2s 节流的占空比本身，不是缺陷。
+        //    ⚠️ DE 本体**没有**「索敌间隔/目标重获延迟」这种字段（已查 empires2_x2_p1.dat：
+        //      只有 bird.search_radius 索敌半径、type_50.frame_delay 出手帧延迟、line_of_sight），
+        //      所以别拿「DE 也有反应延迟」当理由——那是编的。留着的理由只有一条：实测去掉没收益还有害。
+        //    复现：PROBE=1 [NOGAP=1|2] SEED=<n> node tools/war_sim.mjs
+        m.next -= dt;
+        // 🔴 [2026-08-23 修·攻方撞墙蹭] 攻城战攻方锁定的正面 linked 墙/门：打墙不封顶——
+        //    DE 攻方人挤人攻墙，墙是长条，separate 软推挤会沿墙铺开不会挤一个点；
+        //    否则 300+ 攻方兵只有 ~85 名额锁到墙，其余每帧锁不到墙 → 丢目标 → 穿墙蹭。
+        // 🔴 [2026-08-23 主人定·重设计] 攻城武器凿墙：锁定的墙 hp 归零（视觉破损到顶 D75）也继续凿到
+        //    40 秒墙塌（obstructionDisabled → siegeWallKeep 失效）才丢目标——防攻城锤打空一段后
+        //    转追墙内守兵、撞墙（墙 40 秒前仍阻挡）来回蹭。
+        // 🔴 [2026-08-25 修·「看得见敌人却站着不打」] keep 里**绝不能**再加
+        //    `m.foe.claims < SPREAD_CAP`（原来有，已删）。两条理由：
+        //    ① 与 search 的兜底自相矛盾：search 是 `free ?? best` —— 找不到空闲目标时
+        //       **照旧返回最近的那个**。keep 说「你的目标满员了，走开」，search 下一句
+        //       又把同一个人还给它 → 挤掉→重找→再挤掉，无限循环。
+        //    ② 挤掉的那一帧若 m.next 还没归零（刚 search 过），走的是下面
+        //       `else if (!keep) m.foe = null` —— 目标直接清空，**最多原地发呆 0.2 秒**。
+        //    实测（war_sim，500 对镜，SEED 7/11/23 方向一致，口径已对齐游戏层的实时 claims）：
+        //         带这道闸 → 真·索敌失败（视野内有敌人却无目标）8.4~12.2%，打/走切换 0.83~1.24 次/人·秒
+        //         去掉      → 3.1~3.2%，0.24~0.25 次/人·秒；换目标次数几乎不变（0.26→0.24）
+        //       —— 说明代价全在「丢目标后的空窗」，不在「换目标」。铺开 317→388px，用时持平。
+        //    SPREAD_CAP 的设计本意是**分配新目标时**分流（search 里的 free 分支：
+        //    「让第 5 个人去找次近的空闲目标」），不是把已经在交战的人赶走。DE 同理：
+        //    单位锁定目标后打到目标死，不会因为「这人已经被 4 个人打了」自己走开。
+        const previousTarget = m.foe;
+        // 🔴 [2026-10-12 主人令「士兵优先攻击士兵」] 普通士兵正在打墙/建筑时，每个索敌周期重搜一次：
+        //    视野里出现敌兵就改打兵（search 已是兵优先；没兵会重新选回墙）。
+        // 🔴 [2026-10-15 主人令「让每一队有一个统一的攻击目标」] 若本兵锁定的敌兵不属于本队统一的 targetLane（且不在 <75px 贴身肉搏），
+        //    在索敌周期到点（m.next <= 0）时允许重搜，归拢回本队目标。
+        // 🔴 [2026-10-20 主人报「武将贴着墙的时候，为什么不打墙呢」]
+        //    攻方近战兵（含乱入者）锁着墙后的敌兵、被一段敌墙顶住超过 0.35 秒、敌兵又不在挥刀距离内 ⇒ 放掉这个目标重新索敌，
+        //    search 攻方段据此改砍挡着自己的这段墙。
+        const wallStuckBw = (m.next <= 0 && m.f === 0 && this.battleType === 'siege' && this.siegeWithWalls && !m.siegeW
+            && m.foe && !('sprite' in m.foe) && stats.rng <= 65 && (m.stuckT ?? 0) > 0.35
+            && (m.foe.x - m.x) ** 2 + (m.foe.y - m.y) ** 2 > (REACH + 18) ** 2) ? this.blockedWall(m) : null;
+        const wallStuck = !!wallStuckBw && wallStuckBw.f !== m.f;
+        // 🔴 [2026-10-30 主人定「先把当前目标打掉，再去下一个目标」] 锁住目标就打到底，去掉中途因分队偏差/身后入城者强制打断换人的旧分支
+        //    例外：当目标处于【混】乱跑状态且跑出近战挥刀范围时，就近改砍身边的混乱敌兵，不再死追同一个人满场来回跑
+        const panicFoeRan = m.next <= 0 && stats.rng <= 65 && m.foe && !('sprite' in m.foe)
+            && this.unitHasPanic(m.foe)
+            && (m.foe.x - m.x) ** 2 + (m.foe.y - m.y) ** 2 > (REACH + 24) ** 2;
+        const keep = this.canKeepTarget(m, SIGHT)
+            && !(m.siegeW && m.foe && !('sprite' in m.foe) && m.next <= 0)
+            && !wallStuck
+            && !panicFoeRan;
+        // 被墙顶住时也不回头锁墙后放箭的人（否则又锁回墙后目标、继续贴墙干顶）
+        const hb = (m.siegeW && this.battleType === 'siege') || wallStuck ? null : this.recentAttacker(m, SIGHT);   // 🔴 [2026-10-12] 攻城武器不回头打人，只认城门/箭塔/中心建筑
+        const reactWhileChasing = keep && previousTarget && hb
+            && ('sprite' in previousTarget ? !m.siegeW : (previousTarget.x - m.x) ** 2 + (previousTarget.y - m.y) ** 2 >= REACH * REACH)
+            && (hb.x - m.x) ** 2 + (hb.y - m.y) ** 2 < 65 * 65;
+        if (!keep) m.rangeWait = 0;
+        if (reactWhileChasing) {
+            // 正在追赶打不到的敌人时，优先反击贴身攻击者；已能交战则保持原目标。
+            m.foe = hb;
+            hb.claims++;
+            m.next = 0.2;
+        } else if (keep && m.foe) {
+            m.foe.claims++;
+        } else if (m.next <= 0) {
+            if (hb) {
+                m.foe = hb;
+                hb.claims++;
+            } else {
+                m.foe = this.search(m, SIGHT, MIN_RANGE_TYPES[m.key] ?? 0);
+            }
+            m.next = 0.2;
+        } else if (!keep) m.foe = null;
+        if (m.foe !== previousTarget) {
+            m.fightT = 0;
+            m.rangeWait = 0;
+        }
+        // 🔴 [2026-10-03] 无目标计时（归队门槛的唯一数据源，见 LANE_REGROUP_SEC）：
+        //    放在索敌结算之后 —— 这里 m.foe 已是本帧最终值；有目标当帧清零，无目标才累加。
+        m.noFoeSec = m.foe ? 0 : (m.noFoeSec ?? 0) + dt;
+
+        // DE Attack Move：没有发现敌人时保持编队推进；个人视野内一旦锁敌，立即脱离编队交战。
+        // 🔴 [2026-09-16 主人定]「野战的时候，玩家不要擅自先独立冲锋，第一波要跟着大部队，一起前进。」
+        //    野战大部队第一波推进（this.marching）期间，玩家严格跟随大部队行军队列前进；
+        //    除非大部队整体接战（!this.marching），或敌人近身贴脸（<65px）受到攻击，玩家不擅自脱队冲锋。
+        // 🔴 [2026-10-11 主人报「开战全挤成一排」] **城墙不算锁敌**：攻城战 search 会把 wallGates 当目标，
+        //    若按「锁敌即脱队」，全队 50 人第一轮索敌就锁定同一段墙、集体脱队压成一排。
+        //    Attack Move 的脱队只对**真敌兵**生效（建筑目标用 'sprite' in foe 区分，见上方交战时计数那段）。
+        if (m.march && m.foe && !('sprite' in m.foe) && m.foe.hp > 0) {
+            // 🔴 [2026-10-27 主人令「保持同速阵型，直至看到敌方」] 列阵推进中一旦有士兵在自身视野（SIGHT）内看到敌兵，全军立即解除同速阵型展开接战
+            this.marching = false;
+            this.holdLanes.clear();
+            for (const u of this.men) {
+                u.march = false;
+                u.port = null;
+                u.noFoeSec = LANE_REGROUP_SEC;
+                u.stuckT = 0;
+                u.netT = 0;
+            }
+            const _d2 = (m.foe.x - m.x) ** 2 + (m.foe.y - m.y) ** 2;
+            if (stats.rng > 65 && _d2 <= REACH * REACH) {
+                m.tx = m.x;
+                m.ty = m.y;
+            }
+        }
+
+        // 列阵推进期间：移动目标恒为「本口锚点 + 自己的槽位」，每帧跟着阵型走，不走 aimAt。
+        // 玩家与普通士兵完全同一套推进槽位公式，不再单走 laneSlotTarget 分支。
+        if (m.march && m.port && !holdCmd) {
+            const uFwd = this.advanceVec[m.f];
+            const uSide = this.sideVec[m.f];
+            const fwdDist = this.adv[m.f] - m.dep;
+            const sx = m.port.x + uFwd.x * fwdDist + uSide.x * m.slotY;
+            const sy = m.port.y + uFwd.y * fwdDist + uSide.y * m.slotY;
+            // 🔴 [2026-10-11 主人令] 陆战口径：水/树林/建筑一律可通行 ⇒ 推进槽位不再避水（原「落水则收窄 slotY」已删）
+            [m.tx, m.ty] = this.fieldBound(sx, sy);
+        } else if (!m.foe && !holdCmd && !isGuard && !(m.lane >= 0 && this.holdLanes.has(m.lane))) {   // 城外列阵待敌与城内未破门守军：原地不动
+            // 没在打架就持续更新移动目标走过去（0.5s 刷新一次）
+            // 🔴 [2026-08-22] 守方破墙前待命远程：不更新移动目标（原地站桩射击，不追击）
+            if (this.heroOrderPending(m)) {
+                // 🔴 玩家本人点了地面还没走到：这道令优先 —— 既不归队、也不许 aimAt 改写他的目标点。
+            } else if (laneStandby) {
+                // 🔴 [2026-10-26 → 2026-10-30] 4 队集火上限只限制队级目标分配；
+                //    队员优先回各自槽位（slot）；领队或无槽位时：攻城守方回城防区，野战/攻城攻方统一按 0.5s 周期走 aimAt 寻敌/攻门（不再每帧无节流乱跳或盲目沿 advanceVec 走到地图边）
+                const slot = this.laneSlotTarget(m, laneLeaders);
+                if (slot) {
+                    [m.tx, m.ty] = slot;
+                } else if (this.battleType === 'siege' && m.f === 1 && !this.men.some(o => o.f !== m.f && o.hp > 0 && !o.hero && !this.isInsideAttackerCamp(o.x, o.y))) {
+                    const ret = this.defenderCityReturnGoal(m);
+                    if ((m.x - ret.x) ** 2 + (m.y - ret.y) ** 2 > 180 * 180) {
+                        const aim = this.gateExit(m, ret) ?? ret;
+                        [m.tx, m.ty] = this.fieldBound(aim.x, aim.y);
+                    } else {
+                        m.tx = m.x;
+                        m.ty = m.y;
+                    }
+                } else {
+                    m.aimT = (m.aimT ?? 0) - dt;
+                    if (m.aimT <= 0) {
+                        const aim = (m === this.heroMan && this.playerCmd === 'hold')
+                            ? null
+                            : (this.battleType !== 'siege' ? (() => { const [gx, gy] = standbyGoal(m); return this.leashPoint(m, { x: gx, y: gy }, SIGHT); })() : this.aimAt(m));
+                        if (aim && !m.march) { [m.tx, m.ty] = this.fieldBound(aim.x, aim.y); }
+                        m.aimT = 0.5;
+                    }
+                }
+            } else {
+                const slot = this.laneSlotTarget(m, laneLeaders);
+                if (slot) {
+                    // 🔴【移动时回归队形】脱战的队员对齐本队领队的阵型槽位
+                    [m.tx, m.ty] = slot;
+                } else {
+                    m.aimT = (m.aimT ?? 0) - dt;
+                    if (m.aimT <= 0) {
+                        // 🔴 [2026-09-09 主人报障「战术模式中玩家不会自动战斗」]
+                        //    原来写死 `m.hero ? null`：玩家本人**永远不索敌**，只能键盘手操。
+                        //    现在「自动」命令下本人照常索敌开打；「待命」下才不主动找目标。
+                        const aim = (m === this.heroMan && this.playerCmd === 'hold') ? null : this.aimAt(m);
+                        // 🔴 [2026-10-11 主人报「战斗刚开始士兵全挤成一排」] 列阵推进期间（m.march）
+                        //    **不拿寻敌结果覆盖阵位** —— 这正是本文件 2928 行写的口径「够不着不追」。
+                        //    改前无条件覆盖 ⇒ 同一口 50 人奔向同一个点 ⇒ 一排。
+                        if (aim && !m.march) { [m.tx, m.ty] = this.fieldBound(aim.x, aim.y); }
+                        m.aimT = 0.5;
+                    }
+                }
+            }
+        }
+
+        let foe = m.foe;
+        if (foe) {
+            // 🔴 [2026-09-11] 这里**没有**最小射程出口：只剩贴脸目标时照常出手扣血，
+            //    只是不生成弹丸（见下面 tooClose）。理由见 canKeepTarget 头注。
+            let fd2 = 'sprite' in foe ? this.bldDist2(m.x, m.y, foe) : (foe.x - m.x) ** 2 + (foe.y - m.y) ** 2;
+            const touchingFoeBld = 'sprite' in foe && (
+                (m.blockedBy === foe && this.battleSec - (m.blockedAt ?? -99) < 0.35)
+                || ((m.lastObsSprite === foe.sprite || (foe.extraSprites ? foe.extraSprites.includes(m.lastObsSprite as any) : false))
+                    && this.battleSec - (m.lastObsAt ?? -99) < 0.35));
+            /* ── 【骑射·边走边射】🔴 [2026-11-23 主人令「弓骑兵能改成一边移动一边攻击吗？要设定一个移动限制吗」] ──────
+             * 取代 08-22 的段落式放风筝：那一版「跑的那一帧不出手」，主人报「弓骑兵一直跑、不战斗」；
+             * 之后又加了「跑一段甩不开就本场放弃」（kiteGaveUp）⇒ 实际成了站撸：
+             * 无头实测白登之战（同一随机种子），攻方 1400 名弓骑被近战砍中的帧里 92% 是站着挨砍。
+             * 现在：近战敌兵逼进 kite 距离（表值 70 × DE_RULER_K ≈ 94px ≈ 1.75 格，刚在对方挥刀距离外）就拨马后撤，
+             *   · 跑的同时照常按装填节奏放箭、照常结算伤害：不 continue，落到下面的攻击分支（准确率照 DE，不另扣）；
+             *   · 画面：马头朝跑的方向、播跑动帧（渲染层认 rideShot），箭照样朝目标飞 = 回马射；
+             *   · 拉开到 kite + RIDE_SHOT_GAP（≈ 3.75 格，仍在弓程内）就停下回身站射，敌人再逼近再跑。
+             * 移动限制（防「一直跑」）：
+             *   ① 跑不掉不跑：追兵移速不比自己慢（轻骑、骆驼等）⇒ 回身射，不背对着白挨砍（DE 里轻骑克骑射手那一环保留）；
+             *   ② 退的总量封顶：以本场到过的最前位置为准，最多往回退 RIDE_SHOT_BACK_MAX（8 格），退满就原地射；
+             *      往前压上去会把基准一起往前推，所以打完这一波再压上，又有 8 格可退；
+             *   ③ 不出地图、不退过本方出生基座后方 120px（原有）；撞墙、被挤住跑不动 ⇒ 原地站射 RIDE_SHOT_HOLD_SEC 再试；
+             *   ④ 跑完还得够得着自己的目标：锁住的目标照打到底（10-30 主人定），不为躲人把目标跑丢。
+             * 追兵 = 当前目标若是近战兵就是它；否则是半秒内砍过自己的近战兵（只躲他，箭照射原目标）。
+             * 只躲近战（远程对射不跑，08-23 主人定）；守城待命兵、玩家「待命」令、玩家点地面令未走完、列阵推进中都不跑。
+             * ⚠️ 这不是 DE 还原：DE 骑射手必须停下才能射。这是按史实（帕提亚回马射、草原骑射）做的我们的设计。
+             */
+            const kiteR = wt.kite;
+            if (kiteR && !isGuard && !holdCmd && !m.march && !this.heroOrderPending(m)) {
+                const uB = this.advanceVec[m.f];
+                const front = m.x * uB.x + m.y * uB.y;            // 沿本方进军方向走到了哪
+                if (m.rideFront === undefined || front > m.rideFront) m.rideFront = front;
+                if ((m.rideHoldT ?? 0) > 0) m.rideHoldT = Math.max(0, (m.rideHoldT ?? 0) - dt);
+                let threat: WarMan | null = null;
+                if (!('sprite' in foe) && foe.hp > 0 && this.statsFor(foe.key, foe.f, foe.hero === true).dmgType === 'melee') threat = foe;
+                // 半秒内砍过自己的近战兵比目标更近 ⇒ 躲他（无头实测：目标是远处的近战兵、贴身砍的是另一个人，原先只认目标就不跑）
+                const hit = m.hurtBy;
+                if (hit && hit !== threat && hit.hp > 0 && hit.f !== m.f && m.hurtAt !== undefined && this.battleSec - m.hurtAt < 0.5
+                    && this.statsFor(hit.key, hit.f, hit.hero === true).dmgType === 'melee'
+                    && (!threat || (hit.x - m.x) ** 2 + (hit.y - m.y) ** 2 < (threat.x - m.x) ** 2 + (threat.y - m.y) ** 2)) threat = hit;
+                if (threat) {
+                    const kd = Math.hypot(m.x - threat.x, m.y - threat.y);
+                    const mySpd = stats.spd * (this.unitHasFrenzy(m) ? SKILL_FRENZY_MOVE : 1) * (m.hero ? HERO_SPEED_MULT : 1);
+                    const thSpd = this.statsFor(threat.key, threat.f, threat.hero === true).spd
+                        * (this.unitHasFrenzy(threat) ? SKILL_FRENZY_MOVE : 1) * (threat.hero ? HERO_SPEED_MULT : 1);
+                    // 上一帧在跑、实际几乎没挪窝（撞墙、被挤住）⇒ 跑不动，原地站射一阵再试（防「原地跑」）
+                    if (m.kiting && m.mvX !== undefined && m.mvY !== undefined
+                        && m.mvX * m.mvX + m.mvY * m.mvY < (0.3 * stats.spd * dt) ** 2) m.rideHoldT = RIDE_SHOT_HOLD_SEC;
+                    if (thSpd >= mySpd || (m.rideHoldT ?? 0) > 0) m.kiting = false;
+                    else if (!m.kiting && kd < kiteR) m.kiting = true;
+                    else if (m.kiting && kd > kiteR + RIDE_SHOT_GAP) m.kiting = false;
+                    if (m.kiting) {
+                        // 背离追兵、偏向本方后方：追兵在正面 ⇒ 正后撤；在侧面 ⇒ 斜着往回撤；在身后 ⇒ 只能背离它跑
+                        const rx = (m.x - threat.x) / (kd || 1), ry = (m.y - threat.y) / (kd || 1);
+                        let dx = rx, dy = ry;
+                        if (rx * -uB.x + ry * -uB.y > -0.2) {
+                            dx = rx - uB.x; dy = ry - uB.y;
+                            const dl = Math.hypot(dx, dy) || 1;
+                            dx /= dl; dy /= dl;
+                        }
+                        const step = stats.spd * spdK * this.uphillSpeedK(m.x, m.y, dx, dy) * dt;
+                        const nx = m.x + dx * step, ny = m.y + dy * step;
+                        const [bx, by] = this.fieldBound(nx, ny);
+                        const hb = this.spawnBases[m.f];
+                        const pastBase = !!hb && ((nx - hb.x) * uB.x + (ny - hb.y) * uB.y < -120);
+                        const pastLeash = nx * uB.x + ny * uB.y < m.rideFront - RIDE_SHOT_BACK_MAX;
+                        let nfd2 = 'sprite' in foe ? this.bldDist2(nx, ny, foe) : (foe.x - nx) ** 2 + (foe.y - ny) ** 2;
+                        // 躲的是砍过自己的人、一跑原目标就出了射程 ⇒ 改射追自己的这个人（回马射本来就是射追兵）。
+                        if (threat !== foe && nfd2 >= REACH * REACH) {
+                            m.foe = threat;
+                            foe = threat;
+                            nfd2 = (threat.x - nx) ** 2 + (threat.y - ny) ** 2;
+                        }
+                        if (Math.abs(bx - nx) > 0.5 || Math.abs(by - ny) > 0.5 || pastBase || pastLeash || nfd2 >= REACH * REACH) {
+                            m.kiting = false;   // 退无可退（或再退就够不着目标）：原地回身射
+                        } else {
+                            m.x = bx; m.y = by;
+                            m.walked = true;    // 朝向 = 实际跑的方向（step 末尾按位移定）
+                            m.rideShot = true;  // 渲染层：播跑动帧（马在跑），不播站射帧
+                            m.ridePh = (m.ridePh ?? 0) + dt * 8;
+                            fd2 = nfd2;
+                        }
+                    }
+                } else m.kiting = false;
+            } else m.kiting = false;
+            const close = fd2 < 65 * 65 || touchingFoeBld;
+            const minR = MIN_RANGE_TYPES[m.key] ?? 0;
+            const tooClose = minR > 0 && fd2 < minR * minR;
+            // 🔴 [2026-08-17 修·「动作切换时的颤抖」] 够得着的判定必须带迟滞。
+            //    没有迟滞时，站在射程/贴身边缘上的兵会每帧翻面：
+            //      够得着 → 站桩出手（st=1，播攻击帧）→ 被 separate 推开半步 → 够不着
+            //      → 转身追击（st=0，播移动帧）→ 走半步又够着 → ……
+            //    每帧在「攻击帧/移动帧」之间来回切 = 主人看到的动作抖。近战最明显：
+            //    贴身圈 65px，而推挤力 120px/s 与移动速度同量级，边界上必然反复穿越。
+            //    🔴 迟滞**只用来稳住姿势，绝不放宽出手距离**：
+            //    直接把 REACH 乘 1.2 会让远程白得 20% 射程（火焰弓 400→480），那是改数值不是修画面。
+            //    所以出手判据 inReach 保持严格，另设一条「迟滞带」：
+            //    刚被推出攻击距离、但还没退出 1.2 倍的兵，既不追也不打，**站住保持原姿势**，
+            //    等真的被拉开了才转身去追。伤害一分不多给（迟滞带里本来就够不着，不结算）。
+            const engaged = m.st !== 0;                       // m.st 此刻仍是上一帧的值
+            const panicExtraReach = (stats.rng <= 65 && !('sprite' in foe) && this.unitHasPanic(foe)) ? 24 : 0;
+            const effReach = REACH + panicExtraReach;
+            const inReach = fd2 < effReach * effReach || touchingFoeBld;   // 严格：出手/扣血用这个（贴住宽体城门/建筑碰撞框同样算够着）
+            // 🔴 [2026-08-17 再修] 迟滞带宽度取「20% 射程」与「25px」的**较小值**。
+            //    原来只按比例算，远程兵会宽得离谱：射程 400 的火焰弓，400~480px 之间
+            //    既不放箭也不挪窝 —— 主人反馈「离敌军很近还在待命」就有这一份。
+            //    抖动来自贴身互推（每帧一两个像素），25px 足够盖住，不需要更宽。
+            const hystBand = REACH + Math.min(REACH * 0.2, 25);
+            const inHystBand = !inReach && engaged && fd2 < hystBand ** 2;
+            const waitInHystBand = this.waitAtRangeEdge(m, inHystBand, dt);
+            // 缠斗 4 秒脱离。
+            // 🔴 [2026-08-17 修] 只在**够得着**的时候计时——把「跑过去的路上」也算进这 4 秒，
+            //    会让慢速大视野兵种永远打不到人：象兵 LOS 280、贴身 65、速度 40，
+            //    从视野边缘跑到跟前要 5.4s（精锐战象 320/6.4s），4 秒一到就丢目标重找，
+            //    再锁再跑再丢，一刀都砍不出去。实测这样的兵种共 6 个（全是象 + 桑纳亚）。
+            if (inReach) {
+                // 🔴 [2026-10-15 主人令「在刚达最大射程时立即停步脱队射击，不再往敌人脸上多冲一段」]
+                if (stats.rng > 65) {
+                    if (m.march) { m.march = false; m.port = null; }
+                    m.tx = m.x;
+                    m.ty = m.y;
+                }
+                // 接触交战音景的**唯一数据源**：这一帧有多少近战兵正够得着活人。
+                // 三条排除，都是为了让这声音只代表「两军绞杀」：
+                //   · stats.rng > 65 的远程兵不算 —— 它是近战音效，后期只剩对射时就该静下来；
+                //   · 攻城武器不算 —— 砸墙有 siege_impact 管；
+                //   · 目标是建筑（'sprite' in foe）不算 —— 打墙不是绞杀。
+                // 不在列阵期计数（deploying 分支已 continue）。
+                // 🔴 [2026-11-08 主人定「应该只有近战算战斗」] 仅近战兵（stats.rng <= 65）与敌军士兵贴身肉搏时才计入近战接触并播放自制战斗音效（land_contact）；射箭/远程与打建筑不算。
+                if (!m.siegeW && stats.rng <= 65 && !('sprite' in foe) && foe.hp > 0) this.meleeContactCount++;
+                m.fightT = (m.fightT || 0) + dt;
+            }
+            // 列阵推进期间**够不着就不追**（帝国 DE 的 Stand Ground 行军）：回自己的槽位随队压上。
+            // 放在迟滞带之前：迟滞带会让人站住不动，那是接战后的防抖装置，列阵段必须继续走。
+            // 够得着的照常落到下面的攻击分支 —— 远程在队形里放箭，不禁火。
+            if (m.march && !inReach && !holdCmd) {
+                m.st = 0;
+                const dx = m.tx - m.x, dy = m.ty - m.y, d = Math.hypot(dx, dy);
+                const step = stats.spd * dt;
+                if (stats.spd > 0 && d > LANE_TRACK_EPS) {
+                    const mv = Math.min(step, d);
+                    m.x += (dx / d) * mv;
+                    m.y += (dy / d) * mv;
+                    const uFwd = this.advanceVec[m.f];
+                    const fwdDir = this.dir8(uFwd.x, uFwd.y);
+                    // 距离迟滞（进入 <24px、维持 <36px），避免 d 在 24px 附近因队友推挤每帧切换朝向参考系
+                    if (d < (m.dir === fwdDir ? 36 : 24)) {
+                        this.commitManDir(m, fwdDir, dt);
+                    } else {
+                        m.walked = true;
+                    }
+                }
+                // 🔴 这里 continue 会跳过循环尾部的渐显与动画推进，必须就地补上
+                //    （不补 = 贴地滑行不迈腿 + 新兵一路半透明，见追击分支同款血训）
+                if (m.fadeT > 0) m.fadeT -= dt;
+                m.ph += dt * 8;
+                return;
+            }
+            // 够不着 → 追击（DE「看见就冲上去」；近战从 LOS 圈走向贴身，远程够射程前走位）
+            if (waitInHystBand) {
+                // 迟滞带：被推挤挤出攻击距离一点点，站住别动，姿势保持不变（见上面的说明）。
+                // 不改 m.st，所以渲染继续用上一帧那套帧，不会在攻击帧/移动帧之间来回跳。
+                if (m.fadeT > 0) m.fadeT -= dt;
+                m.ph += dt * (m.st ? 8 / 1.5 : (8 / LOOP_WINDOW_IDLE_SEC));
+                return;
+            }
+            // 🔴 [2026-08-23] 双方待命期 / 城门未破的第二波以后守军（isGuard）：够不着**不追**——原地站桩等目标进射程
+            if ((holdCmd || isGuard) && !inReach) {
+                m.st = 0;
+                m.fightT = 0;
+                if (m.fadeT > 0) m.fadeT -= dt;
+                m.ph += dt * (8 / LOOP_WINDOW_IDLE_SEC);
+                return;
+            }
+            if (!inReach) {
+                m.st = 0;
+                // 🔴 [2026-11-02 对齐 DE 0x140B72010 + 0x141060090 接触环包抄]
+                //    原实现用出生定死的随机方位角 atan2(m.jy, m.jx)，导致左翼来的兵可能瞄准敌人右后方而横穿人群；
+                //    现改为按「当前自身相对目标的来向角」取目标外围接触环上的点（并照常走 leashPoint 保持本路拴绳），
+                //    当后排兵被前排挡住向侧翼滑开时，来向角随之绕目标自然旋转，一进 REACH 即停步挥砍。
+                let rawChase: { x: number; y: number };
+                if ('sprite' in foe) {
+                    rawChase = { x: foe.x, y: foe.y };
+                } else {
+                    const afDx = m.x - foe.x, afDy = m.y - foe.y;
+                    const afD = Math.hypot(afDx, afDy);
+                    const baseAng = afD > 1e-3 ? Math.atan2(afDy, afDx) : Math.atan2(m.jy, m.jx);
+                    const fanBias = afD > REACH + 35 ? ((m.zid % 7) - 3) * 0.1 : 0;
+                    const ra = baseAng + fanBias;
+                    const ringR = Math.min(CHASE_RING, Math.max(this.radiusOf(m.key) + this.radiusOf(foe.key) + 2, REACH * 0.65));
+                    rawChase = this.leashPoint(m, { x: foe.x + Math.cos(ra) * ringR, y: foe.y + Math.sin(ra) * ringR }, REACH);
+                }
+                const chasePt = isGuard
+                    ? rawChase
+                    : (('sprite' in foe && !foe.bld) ? rawChase : (this.gateExit(m, this.flowRedirect(m, rawChase)) ?? rawChase));
+                const fdx = chasePt.x - m.x;
+                const fdy = chasePt.y - m.y;
+                const fd = Math.hypot(fdx, fdy);
+                const invFd = fd > 1e-4 ? 1 / fd : 0;
+                // ── 前方被己方兵挡住 → 比较左右两翼拥挤度，往更空的一侧绕过去（DE 0x141056D40 / 0x141060090）──
+                const ux = fdx * invFd, uy = fdy * invFd;
+                const rm = this.radiusOf(m.key);
+                const px = m.x + ux * CELL_S, py = m.y + uy * CELL_S;
+                const bcx = (px / CELL_S) | 0, bcy = (py / CELL_S) | 0;
+                let blocked = false;
+                let costPos = 0, costNeg = 0;
+                for (let gx = bcx - 1; gx <= bcx + 1; gx++) {
+                    for (let gy = bcy - 1; gy <= bcy + 1; gy++) {
+                        const a = this.gs.get(HKEY(gx, gy));
+                        if (!a) continue;
+                        for (const o of a) {
+                            if (o === m || o.f !== m.f || o.hp <= 0) continue;
+                            const ro = o.sepR!;
+                            const rr = rm + ro;
+                            const dx = o.x - m.x, dy = o.y - m.y;
+                            const fwd = dx * ux + dy * uy;
+                            const lat = dx * (-uy) + dy * ux;
+                            if (fwd > -rm * 0.5 && fwd < rr + 42 && Math.abs(lat) < rr + 38) {
+                                const w = (o.st !== 0 ? 2.0 : 1.0) * (1 - Math.min(1, Math.abs(lat) / (rr + 38)));
+                                if (lat >= 0) costPos += w;
+                                else costNeg += w;
+                            }
+                            const odx = px - o.x, ody = py - o.y;
+                            if (odx * odx + ody * ody < rr * rr) {
+                                blocked = true;
+                                if (lat > 1) costPos += 0.8;
+                                else if (lat < -1) costNeg += 0.8;
+                            }
+                        }
+                    }
+                }
+                const prevAvoid = m.avoidT ?? 0;
+                const prevAbs = Math.abs(prevAvoid);
+                let side: 1 | -1 = prevAbs > 0 ? (prevAvoid >= 0 ? 1 : -1) : (m.jy >= 0 ? 1 : -1);
+                if (blocked) {
+                    if (prevAbs <= 0.05) {
+                        side = costPos < costNeg - 0.05 ? 1 : costNeg < costPos - 0.05 ? -1 : (m.jy >= 0 ? 1 : -1);
+                    }
+                    m.avoidT = side * 0.28;
+                } else if (prevAbs > 0) {
+                    const nextAbs = Math.max(0, prevAbs - dt);
+                    m.avoidT = nextAbs > 0 ? side * nextAbs : 0;
+                }
+                const avoiding = blocked || Math.abs(m.avoidT ?? 0) > 0;
+                let mvx = ux, mvy = uy;
+                if (avoiding) {
+                    // 🔴 **绕行必须保留前进分量**：纯侧滑=全军绕圈不接敌，实测步兵对镜 184s→467s、
+                    //    骑兵 159s→260s（war_sim 扫 SLIDE_W=0/0.35/0.6/1）。取 0.4 一档实测与不绕行持平甚至略快。
+                    const bx = ux * (1 - SLIDE_W) + (-uy * side) * SLIDE_W;
+                    const by = uy * (1 - SLIDE_W) + (ux * side) * SLIDE_W;
+                    const bl = Math.hypot(bx, by) || 1;
+                    mvx = bx / bl; mvy = by / bl;
+                }
+                // 🔴 [2026-10-31 主人令「战术模式中，玩家移动速度特别慢，请修复」]
+                //    追击同理：玩家用自己的兵模移速（原按所在出兵口兵种移速，被绑到慢兵那一口就整场追不上人）。
+                const chaseSpd = stats.spd;
+                const step = chaseSpd * spdK * this.uphillSpeedK(m.x, m.y, mvx, mvy) * (avoiding ? SLIDE_RATE : 1) * dt;
+                const mv = Math.min(step, fd);   // 限制单步不超过剩余距离 fd，彻底杜绝跨过航点后每帧 180° 往返闪动
+                m.x += mvx * mv;
+                m.y += mvy * mv;
+                // 🔴 [2026-10-18 主人报「士兵在行进过程中，有的时候会频繁改变朝向，出现颤抖的感觉」]
+                //    追击朝向对准追击目标方向 (fdx, fdy) 而非瞬态侧滑向量 (mvx, mvy)，并走带确认与冷却锁的 steerManDir。
+                // 🔴 [2026-10-21 主人报「攻城塔往北走朝向不对」「士兵也不能朝向不对」] 改按 DE：
+                //    朝向 = 实际行进方向（含侧滑绕行），由 step 末尾按平滑位移统一定，不再对准追击目标。
+                if (fd > ARRIVE_EPS) {
+                    m.walked = true;
+                } else {
+                    this.steerManDir(m, foe.x - m.x, foe.y - m.y, dt);
+                }
+                // 🔴 [2026-08-17 修] 这里 continue 会跳过循环尾部的渐显与动画推进，
+                //    所以必须就地补上：不补的话，追击中的兵**踏步动画冻结**（贴地滑行），
+                //    刚出生就开始追的兵还会**一直半透明**（fadeT 不递减）。
+                if (m.fadeT > 0) m.fadeT -= dt;
+                m.ph += dt * 8;          // st=0 走路节奏，与尾部同式
+                return;
+            }
+            // 炸药自爆兵（DE 爆破兵/火焰骆驼：冲入敌阵一旦近身引爆，造成毁灭性范围 AoE 伤害并自爆牺牲）
+            // 🔴 [2026-10-13 主人报「自爆骆驼不爆炸」] 原判据 `close`（固定 65px）与追击停步用的 `inReach`（= max(射程,65) + **自身半径**）不是同一把尺：
+            //    骆驼体型大，追到 inReach（>65px）就停步转入攻击姿态，而 `close` 永远 <65 才成立 ⇒ 停在 65~78px 之间既不追也不炸（与攻城槌够不着墙同一病根，见 REACH 注释）。
+            //    改用 inReach：停步的那一刻就引爆。爆破兵体型小、radius 本就 ≤ 贴身圈，行为不变。
+            if (SUICIDE_TYPES.has(m.key) && inReach && m.hp > 0) {
+                this.explode('FX_PETARD', m.x, m.y);
+                // 自爆兵 key 出生时已校验在 WAR_TYPES（原 petard 兜底不会触发；statsFor 内部有 light_infantry 防崩）
+                // [性能] 复用本轮已取的 wt，别再查一遍分表（同一循环内同一个兵，结果必然相同）
+                const shooter = wt;
+                this.splash(m, 75, shooter, 1.0);
+                m.hp = 0;
+                this.lastKillSec = this.battleSec;
+                return;
+            }
+            m.st = (stats.rng && close && this.bank[m.key]?.realMelee) ? 2 : 1;
+            // 交战中同样走带确认与冷却锁的 steerManDir：贴身互推时目标方位每帧摆动，禁止贴图在两个朝向间高频跳变
+            // 骑射（边走边射）这一帧马头朝跑的方向（step 末尾按位移定），不扭回去对着目标
+            if (!m.rideShot) this.steerManDir(m, foe.x - m.x, foe.y - m.y, dt);
+            m.lock = (m.lock ?? 0) - dt;
+            // 玩家本人出手更快（见 HERO_ATTACK_RATE）：装填缩短，攻击动画随之加快；【攻】振己威攻速加成
+            const heroRate = m.hero ? HERO_ATTACK_RATE : 1;
+            const frenzyAtkSpd = this.frenzyAtkSpdMul(m);
+            // 🔴 [2026-11-08 主人令「法术兵释放的频率请降低」] 法术兵（非英雄）施法周期 × CASTER_RELOAD_MULT；
+            //    只改出手/动画/音效的节奏，不改伤害（伤害是连续 DPS，见本函数下方的 dps 行）。
+            const reloadTime = (stats.reload || 2.0) * (CASTER_TYPES.has(m.key) && !m.hero ? CASTER_RELOAD_MULT : 1) / (heroRate * frenzyAtkSpd);
+            if (m.lock <= 0) {
+                m.lock = reloadTime; m.ph = 0;
+                m.shot = false;   // 新一轮：等攻击动画播到放箭相位再射
+                m.slashed = false;
+                // DE accuracy（准确率）：远程每轮出手 roll 命中，miss 则这一轮不扣伤害。
+                // 近战/飞斧/投石（dmgType melee）恒命中；pierce 投射物按 DE accuracy 判定。
+                m.accHit = (stats.dmgType === 'melee') || (Math.random() * 100 < accuracyOf(m.key, wt));
+                m.hussiteSecondaryHits = (m.key === 'hussite_wagon' || m.key === 'elite_hussite_wagon')
+                    ? Array.from({ length: 5 }, () => Math.random() * 100 < 75)
+                    : undefined;
+                // 攻击动作交替（主人 2026-08-11 拍板）：有冲锋组的兵种（象兵/弓骑）每轮出手翻转，
+                // 在「攻击帧/冲锋帧」两套动作间轮播，丰富表现；无冲锋组的兵种不受影响。
+                if (this.bank[m.key]?.sets.charge?.[m.f]?.length) m.atkFlip = !m.atkFlip;
+                // 火矛手充能喷火（DE：进战先喷 3 发短程火枪弹，30 秒充能）
+                if (FIRE_LANCER_TYPES.has(m.key) && (m.chargeCd ?? 0) <= 0 && foe && !('sprite' in foe)) {
+                    m.chargeCd = FIRE_LANCER_CHARGE;
+                    this.fireLanceVolley(m, foe);
+                }
+            } else {
+                // 攻击动画推进：
+                // 动作以自然节奏（~1.2-1.5s）播满 8 相位后收势，长装填兵种（火炮 6.5s、火枪 3.45s 等）在发射后等待装填完毕。
+                // 🔴 [2026-08-17 定] 职责划分：**ph 只管计时，"播一遍还是循环"由渲染层决定**。
+                //    所以这里不再给 ph 封顶（封顶会让装填期的待命帧定格在第 0 帧不动）：
+                //      · 攻击类帧（atk/charge/melee）渲染时 clamp 到末帧 → 播满自然停住；
+                //      · 待命/移动帧渲染时取模循环 → ph 继续涨才能动起来。
+                //    动作节奏固定 ~1.5s 播完一遍，装填时间另算（长装填兵种播完就回待命站姿）。
+                /* 🔴 [2026-08-20 查证定案·别再改这里] 主人问「战场上发呆正常吗」，查到底的结论：
+                 *   ① **DE 原版没有装填动作**。直接查 empires2_x2_p1.dat：每个单位只有一段
+                 *      attack_graphic、attack_graphic_2 = -1，graphic 字段里根本没有装填这一项。
+                 *      装填期 = reload − 攻击动画时长，DE 引擎在这段时间里播的就是 idle 站姿。
+                 *      火枪手 HCANR 动画 0.70s / 装填 3.45s（站 2.75s）；投石车 MANGO 1.00s / 6.0s；
+                 *      投石机 TREBU 2.20s / 10.0s（站 7.8s）。素材里没有可提取的装填帧，不是我们漏提。
+                 *   ② **这个 1.5s 封顶不是「截断慢射动画」，而是在压缩站立时间**：多数远程的 DE 动画
+                 *      短于 1.5s（火枪 0.7s、投石车 1.0s），封顶把它们拉长 → 站立时间反而比 DE 原版更短。
+                 *      改回 DE 真值时长看着「更还原」，实际是让发呆更多（火枪站立 1.95s → 2.75s）。
+                 *   ③ 试过的另一条路 `animDur = reloadTime`（动作铺满装填期、彻底没有站立段）：
+                 *      放箭/开火是动画里的固定相位，拉长后开火时刻同比例延后 —— 火枪 0.75s → 1.7s、
+                 *      投石机抛石 0.88s → 4.0s，**被放慢四五倍的恰恰是最该干脆的那一下**，比站着更假；
+                 *      且帧率掉到 9~15fps，顿挫正落在开火瞬间。已否决。
+                 *   → 结论：维持现状。要真做装填动作只能自造素材，违背「用 DE 原素材」的铁律，
+                 *     不为 35 个慢射兵种破例。（2026-08-20 主人拍板 A：不改。）
+                 */
+                const animDur = Math.min(reloadTime, 1.5);
+                m.ph += m.ph >= 8 ? dt * (8 / LOOP_WINDOW_IDLE_SEC) : dt * 8 / animDur;
+                // 放箭/开火：动画播到该兵种专属发射相位（shootPhase）才射出，和动作对齐。
+                // 只有真正在放箭/开火的那一轮才有弹丸：被贴身改白刃（st=2）或处于攻城盲区（minRange）时不射。
+                // 🔴 2026-08-16 主人定：抛射物按兵种一一对应 DE 素材（箭/标枪/飞镖/飞斧/火箭/炮弹/弹丸），
+                //    连弩（诸葛弩）连发多支（普通 3、精锐 5，AoE2 wiki），风琴炮 5 弹，火箭车 5 支，其余每轮 1 支。
+                const shootPhase = SHOOT_PHASE_BY_TYPE[m.key] ?? DEFAULT_SHOOT_PHASE;
+                if (!m.shot && m.ph >= shootPhase && stats.rng > 65 && m.st === 1 && !tooClose) {
+                    m.shot = true;
+                    // 🔴 [2026-08-24] 远程攻城器械（投石车/弩炮/火箭车）发射声与弹丸同相位射出。
+                    //    弹丸命中另有 explosion，这里只管「配重砸下 / 弩炮弹射」那一下。
+                    if (m.siegeW) audioManager.play('siege_launch');
+                    const ax = foe.x - m.x, ay = foe.y - m.y;
+                    const ad = Math.hypot(ax, ay) || 1;
+                    const proj = PROJ_TYPE[m.key] ?? 'PROJ_ARROW';
+                    const isHussiteVolley = m.key === 'hussite_wagon' || m.key === 'elite_hussite_wagon';
+                    const volley = isHussiteVolley ? 6 : (PROJ_VOLLEY[m.key] ?? 1);
+                    this.ensureProj(proj);
+                    if (isHussiteVolley) this.ensureProj('PROJ_GUNPOWDER');
+                    const isFirearm = FIREARM_TYPES.has(m.key);
+                    // 🔴 [2026-09-16 主人「近战兵没有了也就没有音效了，应该添加 DE 的射箭音效」]
+                    //    常规远程兵（弓/弩/标枪/飞斧…）放箭声。攻城器械上面已经播了 siege_launch、
+                    //    火器下面 spawnFirearmMuzzle 里播 gun_fire，这里只补剩下那一类 —— 正是
+                    //    近战死绝、land_contact 淡出之后唯一还在动的那批兵，原先完全静音。
+                    //    限流靠 AudioManager 的 cooldown（arrow_fire 700ms），这里不必自己数人。
+                    if (!m.siegeW && !isFirearm) {
+                        audioManager.play(
+                            CASTER_TYPES.has(m.key)
+                                ? 'monk_cast'
+                                : proj === 'PROJ_GREEK_FIRE'
+                                    ? 'flamethrower_fire'
+                                    : 'arrow_fire',
+                        );
+                    }
+                    // 开火点高度：步兵 = 胸口（UNIT_PX*0.45）；塔类攻城器械 = 塔顶弩机（见表头 MUZZLE_LIFT_BY_TYPE）。
+                    const muzzleOver = MUZZLE_LIFT_BY_TYPE[m.key];
+                    const muzzleLift = muzzleOver !== undefined
+                        ? muzzleOver * (WAR_TYPES[m.key]?.sz ?? 1)
+                        : UNIT_PX * 0.45;
+                    const towerFlight = muzzleOver !== undefined ? {
+                        startLift: this.elevationLiftAt(m.x, m.y) + muzzleLift,
+                        endLift: this.elevationLiftAt(foe.x, foe.y) + UNIT_PX * 0.45,
+                    } : undefined;
+                    if (CASTER_TYPES.has(m.key)) {
+                        // 法术单位不再发射魔法球，改为一对一轻量混战计（混乱 + 持续掉血）；英雄法师兼带招降标记
+                        if (!('sprite' in foe) && !foe.hero && !foe.siegeW && !this.spawns[foe.lane]?.commander) {
+                            const isHeroC = this.isHeroCaster(m);
+                            const panicSec = isHeroC ? HERO_CASTER_PANIC_SEC : CASTER_PANIC_SEC;
+                            foe.playerPanicTimer = Math.max(foe.playerPanicTimer ?? 0, panicSec);
+                            this.playerSixPanicMaxTimer = Math.max(this.playerSixPanicMaxTimer, panicSec);
+                            foe.casterPanic = true;
+                            if (isHeroC) foe.casterConvertF = m.f;
+                        }
+                    } else for (let v = 0; v < volley; v++) {
+                        // DE 胡斯战车每轮 = 1 发专属主弹 + 5 发 p_shot 次级弹。
+                        const volleyProj = isHussiteVolley && v > 0 ? 'PROJ_GUNPOWDER' : proj;
+                        const exactSpeed = PROJ_SPEED_PX[volleyProj];
+                        const baseDur = exactSpeed ? ad / exactSpeed : (PROJ_DUR[volleyProj] ?? ARROW_DUR);
+                        // DE accuracy：miss 的这轮箭矢飞偏打空（视觉与伤害一致）；命中则火枪轻微自然散射。
+                        const missed = isHussiteVolley && v > 0
+                            ? m.hussiteSecondaryHits?.[v - 1] === false
+                            : m.accHit === false;
+                        const spread = ORGAN_GUN_TYPES.has(m.key)
+                            ? Math.atan2((Math.random() * 2 - 1) * ORGAN_GUN_DISPERSION_PX, ad)
+                            : missed
+                                ? (Math.random() < 0.5 ? -1 : 1) * (0.3 + Math.random() * 0.3)   // miss：明显打空
+                                : isFirearm ? (Math.random() - 0.5) * 0.14 : 0;                    // 命中：火枪轻微散射
+                        const c = Math.cos(spread), s = Math.sin(spread);
+                        const ndx = (ax / ad) * c - (ay / ad) * s;
+                        const ndy = (ax / ad) * s + (ay / ad) * c;
+                        this.arrows.push({
+                            x: m.x,
+                            y: towerFlight ? m.y : m.y - muzzleLift,   // 塔类通过 towerFlight 线性平滑插值（基准坐标用地面 m.x, m.y）；步兵维持原值
+                            dx: ndx, dy: ndy, len: ad,
+                            t: 0, dur: exactSpeed ? baseDur : baseDur + Math.random() * 0.05, f: m.f,
+                            proj: volleyProj,
+                            delay: v * PROJ_VOLLEY_DELAY,      // 连发：第 v 支延迟 v×80ms 射出
+                            ...(towerFlight ? { towerFlight } : {}),
+                        });
+                    }
+                    // 火器炮口焰/枪口焰：发射瞬间喷出 DE 炮口焰特效（音效在 spawnFirearmMuzzle 内）
+                    if (isFirearm) this.spawnFirearmMuzzle(m, ax, ay);
+                    // 其他没有攻击动画的非火器车辆用素色尘烟提示开火；高丽战车按 DE 原样只发射弩矢。
+                    // 🔴 [2026-09-17 主人定] 先秦战车改配精锐连弩的武器 → 一并排除尘烟：连弩开火没有尘烟，
+                    //    留着就不叫「和精锐连弩相同」了。它仍在 NO_ATTACK_ANIM 里（DE 素材的攻击图=待命图，
+                    //    那是素材事实、不能动），开火提示改由连弩的 5 连发弩矢承担，与高丽战车同理。
+                    else if (!CASTER_TYPES.has(m.key) && this.bank[m.key]?.noAttackAnim && m.key !== 'war_wagon' && m.key !== 'elite_war_wagon' && m.key !== 'war_chariot_ranged') {
+                        this.muzzleFlash(m, ax, ay, SHOT_DUST_COLORS);
+                    }
+                    // 其余远程（弓/弩/投石）：箭矢开火音效已关闭（主人 2026-08-19），保留射击动作
+                }
+            }
+            m.atkSt = m.st;
+            // 总加成：把战略层强弱（将领/精锐/武将技/文化/运气）带进每一刀
+            // 伤害 = DE 公式 dmgVs(攻+加成−防) / reload（装填时间），再乘 sideBonus（八环）与围殴。
+            // 相克由 DE 加成伤害 + 近/远防自然涌现（步克骑/弓克步/骑克弓），无全局系数。
+            const shooter = wt;   // [性能] 同上，复用本轮已取的分表结果
+            const target = this.statsFor(foe.key, foe.f, !('sprite' in foe) && foe.hero === true);
+            // ── 迎面拒马：骑兵正面撞长枪/方阵列，冲不进来（见 PIKE_BRACE_* 长注释）──
+            let braceTaken = 1;
+            if (PIKE_BRACE_ENABLED && !('sprite' in foe)
+                && isCavalryType(shooter) && isPikeBraceType(target)) {
+                const braced = foe.march === true || foe.st !== 0;   // 阵列中 / 已站定交手（非追击途中）
+                if (braced && inFrontArc(foe.dir, m.x - foe.x, m.y - foe.y, PIKE_BRACE_FRONT_DEG)) {
+                    braceTaken = PIKE_BRACE_TAKEN;
+                }
+            }
+            // ── 侧击/背击：绕到侧后砍这一刀更重（见 FLANK_* 长注释）──
+            //    只认「受害者是兵（建筑无朝向）」+「这一击是近战」两条；范围伤害（aoe → splash）
+            //    不走本路径，也不该吃朝向加成——溅射没有「从哪个方向砍进去」可言。
+            let flankMul = 1;
+            if (FLANK_ENABLED && !('sprite' in foe) && shooter.dmgType === 'melee') {
+                flankMul = flankMulOf(foe.dir, m.x - foe.x, m.y - foe.y);
+            }
+            // DE 当前风琴炮的5/6枚弹丸均使用主弹伤害；逐弹受护甲，因此等价于单弹伤害乘弹数。
+            const projectileDamageCount = ORGAN_GUN_TYPES.has(m.key) ? (PROJ_VOLLEY[m.key] ?? 1) : 1;
+            // 🔴 [2026-09-18 主人定·攻城武器无法近身攻击]
+            //    处于最小射程盲区（tooClose）内时严禁开火，主伤害严格为 0！
+            const primaryDamage = (!tooClose && m.accHit !== false) ? dmgVs(shooter, target) * projectileDamageCount * (m.hero ? HERO_DAMAGE_MULT : 1) : 0;
+            const secondaryHitCount = (!tooClose && (m.key === 'hussite_wagon' || m.key === 'elite_hussite_wagon'))
+                ? (m.hussiteSecondaryHits?.filter(Boolean).length ?? 0)
+                : 0;
+            const secondaryDamage = secondaryHitCount * dmgVs(HUSSITE_SECONDARY_SHOT, target);
+            // 🔴 [2026-10-15 DE 高地机制] 高打低 +25%（×1.25），低打高 -25%（×0.75）
+            const elevDmgMul = dElev >= 0.4 ? 1.25 : (dElev <= -0.4 ? 0.75 : 1.0);
+            // 【攻】振己威：伤害 × 攻速（连续伤害模型里攻速也折进 DPS）
+            const frenzyDmgMul = this.frenzyDmgMul(m) * this.frenzyAtkSpdMul(m);
+            const dps = (primaryDamage + secondaryDamage) * heroRate * elevDmgMul * frenzyDmgMul / shooter.reload;
+            if ('sprite' in foe) {
+                // 🔴 [2026-09-18 主人定·增加所有攻城武器只对建筑破坏力]
+                //    目标为建筑时（城墙/城门），无论是否 wt.aoe，主目标均实打实扣血！
+                if (!isRangedWeapon(shooter)) foe.atkNext++;   // 远程不计围攻人数（见 isRangedWeapon）
+                if (dps > 0) {
+                    if (foe.hitAt === undefined) foe.hitAt = this.battleSec;
+                    foe.hp -= dps * this.sideBonus[m.f] * gangMulBy(shooter, foe) * this.attritionMul() * dt;
+                    // 城门/城墙同样设置基础被摧毁保底时间，防多台攻城槌重叠秒破（见 applyWallGateFloor）
+                    this.applyWallGateFloor(foe);
+                    // 🔴 [2026-08-23 修·城墙崩塌照 DE] damage stage：城墙被持续打时按 hp/maxHp
+                    //   渐进切换破损档（完整 → D25 → D50 → D75，越损越矮），不是破墙瞬间才变残垣。
+                    //   城门无 destrAssets（走 destruction 动画）、木栅栏无 destrAssets（直接消失）→ 跳过。
+                    // 🔴 [2026-08-23 主人定] 墙 hp 归零也算损 100% → 切 D75（破损到顶），与 40 秒坍塌残垣视觉一致。
+                    if (foe.destrAssets && foe.hp > 0 && !foe.sprite.collapse) {
+                        const ratio = Math.max(0, foe.hp) / foe.maxHp;
+                        let stage = -1;
+                        if (ratio <= 0.25) stage = 2;       // D75：损 75%
+                        else if (ratio <= 0.5) stage = 1;   // D50：损 50%
+                        else if (ratio <= 0.75) stage = 0;  // D25：损 25%
+                        if (stage >= 0) {
+                            const asset = 'BUILDINGANIM:' + foe.destrAssets[stage];
+                            if (foe.sprite.asset !== asset) {
+                                foe.sprite.asset = asset;
+                                foe.sprite.frame = 0;
+                            }
+                        }
+                    }
+                    if (foe.bld) this.onDefBuildingHit(foe);
+                    // 墙/木栅栏/篱笆达到破口血量阈值（75%/50%/25%/0% 四档交错；城门恒为 0%）→ 触发 collapseOneWall 定格破损形态并解除阻挡
+                    if ((foe.key === 'STONE_WALL' || foe.key === 'FORTIFIED_WALL' || foe.key === 'WOOD_WALL' || foe.key === 'STONE_GATE') && foe.hp <= foe.maxHp * this.wallBreachRatio(foe) && !foe.sprite.obstructionDisabled && !foe.sprite.collapse && !foe.sprite.destroyed) {
+                        this.collapseOneWall(foe);
+                    }
+                }
+                // 若同时为 aoe 单位且未在盲区内，对周围士兵照常执行溅射
+                if (!tooClose && wt.aoe) this.splash(m, REACH, shooter, dt, heroRate);
+            } else if (!tooClose && wt.aoe) {
+                this.splash(m, REACH, shooter, dt, heroRate);
+            } else {
+                if (!isRangedWeapon(shooter)) foe.atkNext++;   // 远程不计围攻人数（见 isRangedWeapon）
+                // DE accuracy：miss 的这一轮不打伤害（箭照飞、打空）
+                if (dps > 0) {
+                    if (!('sprite' in foe)) {
+                        foe.hurtBy = m;
+                        foe.hurtAt = this.battleSec;
+                    }
+                    const shieldMul = !('sprite' in foe) ? this.shieldTakenMul(foe) : 1.0;
+                    const panicMul = 'sprite' in foe ? 1 : this.panicTakenMul(foe);
+                    foe.hp -= dps * this.sideBonus[m.f] * gangMulBy(shooter, foe) * this.attritionMul() * braceTaken * flankMul * shieldMul * panicMul * dt
+                        * (!('sprite' in foe) && foe.hero ? HERO_DAMAGE_TAKEN : 1)   // 玩家等效「防」，见 HERO_DAMAGE_TAKEN
+                        * ('sprite' in foe ? 1 : this.passWallTaken(foe));
+                    if (foe.hp <= 0 && !('sprite' in foe)) {
+                        const convertF = (foe.casterConvertF !== undefined && foe.casterConvertF !== foe.f && (foe.playerPanicTimer ?? 0) > 0)
+                            ? foe.casterConvertF
+                            : (this.isHeroCaster(m) ? m.f : undefined);
+                        if (convertF !== undefined && !foe.hero && !foe.siegeW && !this.spawns[foe.lane]?.commander) {
+                            this.convertSoldierByCaster(foe, convertF);
+                        } else {
+                            this.onManKilled(foe, m);   // [2026-09-05 玩家] 玩家落马重整 / 玩家记功，其余留尸
+                        }
+                    }
+                }
+            }
+            // ── 近战出手：生成刀光剑影（微弯斩击刀痕 / 突刺枪芒）与碰撞金属火花 ──
+            const keyStr = m.key.toLowerCase();
+            // 冲车/象/战车：重械无刀光，命中播 siege_impact
+            const isHeavyNonBlade = keyStr.includes('elephant') || keyStr.includes('ram') || keyStr.includes('wagon');
+            // 🔴 [2026-11-19 主人定] 全部攻城塔（含赫勒波利斯）近战砸墙，白刃战特效（刀光+火花）
+            const isMeleeSiegeTower = keyStr.includes('siege_tower') || keyStr === 'helepolis';
+            const isSiegeMachine = m.siegeW || minR > 0;
+            const inMeleeReach = stats.rng <= 65 || m.st === 2 || close;
+            const isMeleeAttacking = isMeleeSiegeTower
+                ? inMeleeReach
+                : (!isHeavyNonBlade && !isSiegeMachine && inMeleeReach);
+            // 🔴 [2026-08-24 主人：「战斗开始前 30 秒是攻城武器攻击，但是没有音效」]
+            //    凿墙那 30~40 秒此前**完全静音**，只有画面在动。撞击声必须挂在**命中相位**上：
+            //    冲车/攻城锤/装甲象被 isHeavyNonBlade 排除在刀光之外（重械不该有刀光），
+            //    于是它们没有任何「这一下砸中了」的标记 —— 这里补一个，与刀光同相（ph>=3），
+            //    复用 m.slashed 当「本轮已出手」（isMeleeAttacking 为假时它永不置位，不会打架）。
+            //    ⚠️ 绝不能写在 `if (m.lock <= 0)` 块外每帧调用：那样攻城武器**走向城墙的路上**
+            //    就一直响，真正砸中的那一下反而没对齐（第一版就是这么错的）。
+            if (m.siegeW && isHeavyNonBlade && !m.slashed && m.ph >= 3) {
+                m.slashed = true;
+                audioManager.play('siege_impact');
+            } else if (!m.siegeW && keyStr.includes('elephant') && (stats.rng <= 65 || m.st === 2 || close) && !m.slashed && m.ph >= 3) {
+                m.slashed = true;
+                audioManager.play('elephant_attack');
+            }
+            if (isMeleeAttacking && !m.slashed && m.ph >= 3) {
+                m.slashed = true;
+                // 🔴 [2026-11-08 主人令「这几个的声音更重，可以用来近战士兵打击城墙城门，建筑等音效」]
+                // 🔴 [2026-11-08 主人令「士兵打建筑的音效改为只用来打城门才响」]
+                //    只有目标是**城门**（STONE_GATE / FORTIFIED_GATE）才播 sword_clank；
+                //    砍城墙、箭塔、城内建筑一律静音。与刀光同相（ph>=3）触发，每轮出手一声；
+                //    限流仍由 AudioManager 管（450ms）。攻城器械不在本分支（走上面的 siege_impact）。
+                const isGateTarget = 'sprite' in foe && (foe.key === 'STONE_GATE' || foe.key === 'FORTIFIED_GATE');
+                if (isGateTarget) audioManager.play('sword_clank');
+                const attackAngle = Math.atan2(foe.y - m.y, foe.x - m.x);
+                const contactX = m.x * 0.45 + foe.x * 0.55;
+                // 🔴 [2026-10-13 主人令「修」·刀光错位] 接触点的垂直基准必须与士兵/箭矢同一口径：
+                //    士兵画在 `m.y - elevationLiftAt(m.x,m.y)`（见 render 的 it.y），箭矢也是
+                //    `y = groundY - elevationLiftAt(x, groundY) - arc`；而这里原来只减固定身高 UNIT_PX*0.35、
+                //    **没有地形抬升** ⇒ 坡地/高台/城墙上士兵被抬起来、刀光与火花却留在原始 y 上，
+                //    看着像砍进脚下的土里。取攻守双方中较高的那个抬升，保证斜坡上也贴着人。
+                const contactLift = Math.max(
+                    this.elevationLiftAt(m.x, m.y),
+                    this.elevationLiftAt(foe.x, foe.y),
+                );
+                const contactY = (m.y * 0.45 + foe.y * 0.55) - contactLift - UNIT_PX * 0.35;
+                const isThrust = keyStr.includes('spear') || keyStr.includes('pike') ||
+                    keyStr.includes('lancer') || keyStr.includes('kamayuk') ||
+                    keyStr.includes('kuang') || keyStr.includes('hoplite');
+                const kind: 'slash' | 'thrust' = isThrust ? 'thrust' : 'slash';
+                const slashColors = m.hero
+                    ? ['#FFD24C', '#FF8C2B', '#FFF5C0']
+                    : ['#FFFFFF', '#FFF8D6', '#FFE58F', '#F0F8FF'];
+                const color = slashColors[(Math.random() * slashColors.length) | 0];
+                const baseRadius = kind === 'thrust' ? 18 : 22;
+                this.slashes.push({
+                    x: contactX,
+                    y: contactY,
+                    angle: attackAngle,
+                    kind,
+                    t: 0,
+                    // [2026-08-20 主人定] 稍微加大刀光弧度与停留时间，增强近战打击感
+                    dur: m.hero ? 0.24 : (kind === 'thrust' ? 0.16 : 0.20),
+                    radius: m.hero ? baseRadius * 1.45 : baseRadius,
+                    color,
+                    flip: Math.random() < 0.5,
+                });
+
+                // 出手伴随 4~7 颗金属飞溅火花（范围与尺寸适度放大）
+                const sparkCount = 4 + ((Math.random() * 4) | 0);
+                const sparkColors = ['#FFF9E6', '#FFE066', '#FFB830', '#FFFFFF'];
+                for (let i = 0; i < sparkCount; i++) {
+                    const spd = 22 + Math.random() * 32;
+                    const baseAng = attackAngle + Math.PI * 0.5 * (Math.random() > 0.5 ? 1 : -1);
+                    const ang = baseAng + (Math.random() - 0.5) * 0.9;
+                    this.sparks.push({
+                        x: contactX + (Math.random() - 0.5) * 4,
+                        y: contactY + (Math.random() - 0.5) * 4,
+                        vx: Math.cos(ang) * spd,
+                        vy: Math.sin(ang) * spd - 10,
+                        t: 0,
+                        dur: 0.16 + Math.random() * 0.12,
+                        color: sparkColors[(Math.random() * sparkColors.length) | 0],
+                        size: 1.1 + Math.random() * 0.6,
+                    });
+                }
+            }
+        } else {
+            if ((m.lock ?? 0) > 0) {
+                m.lock -= dt;
+                m.st = (m.atkSt || 1) as 0 | 1 | 2;
+                // 🔴 [2026-08-17 修] 目标消失后收势：攻击动画**播完就停在末帧**，
+                //    不再从头无限循环（这就是「像得了羊癫疯」的直接来源）。
+                //    停住这件事由渲染层的 clamp 负责，这里照常推进 ph（见上「职责划分」），
+                //    ph 继续涨，装填完那一刻若还没敌人就正好接上待命帧循环。
+                m.ph += m.ph >= 8 ? dt * (8 / LOOP_WINDOW_IDLE_SEC) : dt * 8 / 1.5;
+                if (m.fadeT > 0) m.fadeT -= dt;
+                return;
+            }
+            // 没敌人在打 → 朝目标（最近的敌兵/敌军重心/原位警戒位）走。
+            m.st = 0;
+            m.fightT = 0;
+            const dx = m.tx - m.x, dy = m.ty - m.y;
+            const d = Math.hypot(dx, dy);
+            // 🔴 到达判定：目标只剩几像素时**停下**，不要照全速冲过去。
+            //    没有这一条，目标剩 2px 也走 4px → 冲过头 → 下一帧回头 → 原地来回抖，
+            //    朝向又每帧按移动方向重算，就在 8 个方向之间乱跳 = 主人看到的「闪动、颤抖」。
+            //    ⚠️ 这一条只管**固定目标**（巡逻航点 / 敌军重心 / 追击点）。
+            //    跟着**活动锚点**走的归队队员不能套它 —— 锚点在动，8px 死区会把跟随切成
+            //    两帧一循环的碎步（+4px/-0.25px…），就是主人 2026-10-03 报的「士兵不停颤抖」，
+            //    见 LANE_TRACK_EPS 头注与 scratch/_probe_tremble_trace.mjs 的逐帧轨迹。
+            const slot = isGuard ? null : this.laneSlotTarget(m, laneLeaders);
+            // 🔴 [2026-10-27 主人令「玩家走士兵同一套逻辑」] 原 heroTrackMoving（10-25 玩家跟本方重心时的连续跟随口径）已删：
+            //    玩家不再单独跟重心走，归队时走 laneSlotTarget 的 slot，与士兵同走 trackSlot。
+            const trackSlot = !!slot || m.march || isGuard;
+            // 🔴 [2026-10-31 主人令「战术模式中，玩家移动速度特别慢，请修复」]
+            //    玩家本人的移速一律按**他自己这一身兵模的移速 × HERO_SPEED_MULT** 算。原来有两处把他按
+            //    「所在出兵口的兵种移速」算（他自选的兵模不在军团编制里时会被绑到中军那一口，整场都跟着
+            //    那一口的重步/象兵 24~38 走），列阵推进时还把身上的倍率除回去 ⇒ 玩家恒定和全场最慢的兵一个速度。
+            //    归队照旧走 trackSlot 的 min(step, d)：槽位本身随队推进，所以跑快了只是尽快补到位，不会脱队乱跑。
+            const normalSpd = stats.spd;
+            // 脱战整队推进：普通队员不得超过本队最慢兵种；地形、坡度等原有修正照常保留。
+            const formationSpd = laneStandby ? laneFormationSpeeds.get(m.lane) : undefined;
+            const walkSpd = m.hero ? normalSpd : (formationSpd ?? normalSpd);
+            const step = (m.march ? normalSpd : walkSpd * spdK * this.uphillSpeedK(m.x, m.y, dx, dy)) * dt;
+            const arriveAt = trackSlot ? LANE_TRACK_EPS : Math.max(ARRIVE_EPS, step);
+            if (stats.spd > 0 && d > arriveAt) {
+                const mv = trackSlot ? Math.min(step, d) : step;   // 跟随锚点/列阵推进/原位警戒归位：连续跟随，不迈整步
+                m.x += dx / d * mv;
+                m.y += dy / d * mv;
+                // 连续跟随与领队行进统一走带确认与冷却锁的转向控制；
+                // 归队队员已靠近自身槽位（进入 <24px、维持 <36px）仅作微调时，朝向直接对齐领队朝向，绝不因几像素偏差侧转或回头。
+                const leader = slot ? laneLeaders.get(m.lane) : undefined;
+                if (slot && leader && d < (m.dir === leader.dir ? 36 : 24)) {
+                    this.commitManDir(m, leader.dir, dt);
+                } else {
+                    m.walked = true;
+                }
+            } else if (isGuard) {
+                const uFwd = this.advanceVec[m.f];
+                this.commitManDir(m, this.dir8(uFwd.x, uFwd.y), dt, undefined, undefined, true);
+            } else if (slot) {
+                // 归队入列后朝向与领队保持一致
+                const leader = laneLeaders.get(m.lane);
+                if (leader) this.commitManDir(m, leader.dir, dt, undefined, undefined, true);
+            }
+        }
+        if (m.fadeT > 0) m.fadeT -= dt;
+        // 🔴 [2026-08-17 修] 只有走路（st=0）在循环尾部推进 ph。攻击（st=1/2）的 ph 已在
+        //    攻击分支（animDur 速度，见上「攻击动画推进」）或收势分支（foe 消失 lock>0）推进过——
+        //    这里再推一次 = 双重推进，攻击动画快近一倍，箭射出的相位和拉弓动作脱节（「远程动作和箭不同步」根因）。
+        // 🔴 [2026-10-15 主人问「是只有他这样，还是所有的待命动作都快」]
+        //    此前处于待命站姿（卡位待命、列阵待敌 holdLanes、受控待命 holdCmd、分队待命 laneStandby）的士兵仍按走路速度 dt*8（1.0 秒播满一轮）推进 ph，
+        //    而非定义的 LOOP_WINDOW_IDLE_SEC(1.6 秒)，导致全场待命动作偏快 60%！此处区分站立待命与行走，待命统一按 8 / LOOP_WINDOW_IDLE_SEC 推进。
+        if (m.st === 0) {
+            const isIdlePose = !m.march && (
+                m.idlePose === true
+                || holdCmd
+                || isGuard
+                || (m.lane >= 0 && this.holdLanes.has(m.lane))
+                || (laneStandby && (m.tx - m.x) ** 2 + (m.ty - m.y) ** 2 <= ARRIVE_EPS * ARRIVE_EPS)
+            );
+            m.ph += dt * (isIdlePose ? (8 / LOOP_WINDOW_IDLE_SEC) : 8);
+        }
     }
 
     /**
