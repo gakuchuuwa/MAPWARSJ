@@ -6762,11 +6762,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -17,
             "offsetY": 53
         },
-        "/assets/THRACIAN/__闲置__THRACIAN_01.png": {
-            "scale": 1,
-            "offsetX": 0,
-            "offsetY": 13
-        },
         "/assets/GREEK/__多余__GREEK_03.png": {
             "scale": 1.1,
             "offsetX": 0,
@@ -11167,11 +11162,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -17,
             "offsetY": -27
         },
-        "/assets/THRACIAN/paeonia_shouling.png": {
-            "scale": 1.22,
-            "offsetX": 0,
-            "offsetY": -34
-        },
         "/assets/PERSIAN/aqimeinide_megabazus.png": {
             "scale": 0.98,
             "offsetX": 7,
@@ -12756,6 +12746,16 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.1,
             "offsetX": 19,
             "offsetY": -39
+        },
+        "/assets/THRACIAN/__闲置__THRACIAN_02.png": {
+            "scale": 1.22,
+            "offsetX": 0,
+            "offsetY": -34
+        },
+        "/assets/THRACIAN/paeonia_shouling.png": {
+            "scale": 1,
+            "offsetX": -10,
+            "offsetY": 13
         }
     },
     "folderGuides": {

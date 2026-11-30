@@ -148,6 +148,9 @@ export interface WarMan {
     sepLarge?: boolean;
     /** 前方刚检测到己方阻挡后的绕行迟滞；防止直走/侧滑逐帧切换。 */
     avoidT?: number;
+    /** 野战涉水绕行：相对目标方向的偏转角（弧度）与下次重算倒计时（秒），见 Scene13WarLayer.wadeDir */
+    wadeAng?: number;
+    wadeT?: number;
     /** 朝向切换冷却（秒）：改变一次朝向后锁定一段时间，禁止高频改变朝向造成贴图闪动 */
     dirCd?: number;
     /** 待确认的新朝向与持续时间（秒）：过滤贴墙反弹、流场跨格、队友推挤造成的 1~4 帧瞬时方向跳变 */
@@ -321,6 +324,8 @@ export function shapeMan(s: WarMan): WarMan {
         sepR: s.sepR,
         sepLarge: s.sepLarge,
         avoidT: s.avoidT,
+        wadeAng: s.wadeAng,
+        wadeT: s.wadeT,
         dirCd: s.dirCd,
         pendingDir: s.pendingDir,
         pendingDirT: s.pendingDirT,
@@ -383,7 +388,7 @@ export function shapeMan(s: WarMan): WarMan {
 }
 /** 编译期校验：上面的字段必须与 WarMan 完全一致（多了少了都报错） */
 const _SHAPE_MAN_FIELDS: Record<keyof WarMan, true> = {
-    f: true, key: true, lane: true, hero: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, avoidT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, fo: true, march: true, kiting: true, rideShot: true, ridePh: true, rideFront: true, rideHoldT: true, siegeW: true, blockedBy: true, blockedAt: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true
+    f: true, key: true, lane: true, hero: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, avoidT: true, wadeAng: true, wadeT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, fo: true, march: true, kiting: true, rideShot: true, ridePh: true, rideFront: true, rideHoldT: true, siegeW: true, blockedBy: true, blockedAt: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true
 };
 void _SHAPE_MAN_FIELDS;
 

@@ -111,7 +111,7 @@ import {
     LANE_REGROUP_MAX_DIST,
     LANE_W, MARCH_R, SPREAD_CAP, SEP_DIST, SEP_PAD_FOOT, SEP_PAD_LARGE, SEP_LARGE_RADIUS,
     SEP_SMOOTH, SEP_SPD, SEP_FIGHT, LEASH_LAT, CELL_S, STUCK_IDLE_SEC, NET_STUCK_WINDOW,
-    SLIDE_RATE, SLIDE_W, KEEP_TARGET_HP, RIDE_SHOT_GAP, RIDE_SHOT_BACK_MAX, RIDE_SHOT_HOLD_SEC,
+    SLIDE_RATE, SLIDE_W, WADE_PROBE, WADE_MIN_DIST, WADE_OFFSETS, KEEP_TARGET_HP, RIDE_SHOT_GAP, RIDE_SHOT_BACK_MAX, RIDE_SHOT_HOLD_SEC,
     ATTRITION_START_SEC, ATTRITION_RAMP_SEC, ATTRITION_CAP, HKEY, CELL_M, CELL_R,
     SCENE13_SKILL_FILL_SEC,
     gangMulBy, isRangedWeapon, PIKE_BRACE_ENABLED, PIKE_BRACE_FRONT_DEG, PIKE_BRACE_TAKEN,
@@ -4596,6 +4596,37 @@ export class Scene13WarLayer {
             return this.groundLayerGL.terrainSpeedAt(screenX, screenY, this.worldCX * 2, this.worldCY * 2);
         }
         return this.isWaterAt(screenX, screenY) ? 0.35 : 1.0;   // 2026-11-26 水体减 65%
+    }
+
+    /**
+     * 野战涉水绕行（2026-11-30 主人：河与行军方向一致时士兵一直在水里慢走）。
+     * 离目标远时，每 0.4 秒在目标方向及 ±30°/±60°/±90° 各往前探 WADE_PROBE px，
+     * 打分＝接近目标分量 × 探点是否水面（水 0.35、陆 1）；上次选的方向 ×1.1 防岸边来回拐。
+     * 水仍可通行（10-11 不设不可通行区），只是挑更快的方向：顺河走会上岸沿岸走，横河照样蹚过去。
+     * 攻城战、离目标 < WADE_MIN_DIST 不用。返回单位方向。
+     */
+    private wadeDir(m: WarMan, ux: number, uy: number, dist: number, dt: number): [number, number] {
+        if (this.deCity || dist < WADE_MIN_DIST) { m.wadeAng = undefined; return [ux, uy]; }
+        m.wadeT = (m.wadeT ?? (m.zid % 8) * 0.05) - dt;   // 首次按 zid 错开重算时刻
+        if (m.wadeT <= 0 || m.wadeAng === undefined) {
+            m.wadeT = 0.4;
+            const wet = (x: number, y: number) => (this.terrainSpeedAt(x, y) < 0.5 ? 0.35 : 1);
+            let best = 0, bestScore = -1;
+            for (const off of WADE_OFFSETS) {
+                const c = Math.cos(off), s = Math.sin(off);
+                const px = m.x + (ux * c - uy * s) * WADE_PROBE;
+                const py = m.y + (ux * s + uy * c) * WADE_PROBE;
+                const [bx, by] = this.fieldBound(px, py);
+                if (Math.abs(bx - px) + Math.abs(by - py) > 1) continue;   // 探点出图：不选
+                const score = c * wet(px, py) * (off === (m.wadeAng ?? 0) ? 1.1 : 1);
+                if (score > bestScore) { bestScore = score; best = off; }
+            }
+            m.wadeAng = best;
+        }
+        const a = m.wadeAng;
+        if (a === 0) return [ux, uy];
+        const c = Math.cos(a), s = Math.sin(a);
+        return [ux * c - uy * s, ux * s + uy * c];
     }
 
     // 🔴 [2026-10-29 主人令「上坡40%」；2026-11-01 主人令「下坡 +20% 加速」]：上坡减速 40%（×0.6），下坡加速 20%（×1.2），平地 ×1.0
@@ -9797,7 +9828,7 @@ export class Scene13WarLayer {
                 const fd = Math.hypot(fdx, fdy);
                 const invFd = fd > 1e-4 ? 1 / fd : 0;
                 // ── 前方被己方兵挡住 → 比较左右两翼拥挤度，往更空的一侧绕过去（DE 0x141056D40 / 0x141060090）──
-                const ux = fdx * invFd, uy = fdy * invFd;
+                const [ux, uy] = this.wadeDir(m, fdx * invFd, fdy * invFd, fd, dt);
                 const rm = this.radiusOf(m.key);
                 const px = m.x + ux * CELL_S, py = m.y + uy * CELL_S;
                 const bcx = (px / CELL_S) | 0, bcy = (py / CELL_S) | 0;
@@ -10258,8 +10289,10 @@ export class Scene13WarLayer {
             const arriveAt = trackSlot ? LANE_TRACK_EPS : Math.max(ARRIVE_EPS, step);
             if (stats.spd > 0 && d > arriveAt) {
                 const mv = trackSlot ? Math.min(step, d) : step;   // 跟随锚点/列阵推进/原位警戒归位：连续跟随，不迈整步
-                m.x += dx / d * mv;
-                m.y += dy / d * mv;
+                // 跟槽位走的队员随领队，不各自绕；领队与自由行走的兵走涉水绕行
+                const [wx, wy] = trackSlot ? [dx / d, dy / d] : this.wadeDir(m, dx / d, dy / d, d, dt);
+                m.x += wx * mv;
+                m.y += wy * mv;
                 // 连续跟随与领队行进统一走带确认与冷却锁的转向控制；
                 // 归队队员已靠近自身槽位（进入 <24px、维持 <36px）仅作微调时，朝向直接对齐领队朝向，绝不因几像素偏差侧转或回头。
                 const leader = slot ? laneLeaders.get(m.lane) : undefined;

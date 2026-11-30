@@ -236,6 +236,10 @@ export const STUCK_IDLE_SEC = 0.3;
 export const NET_STUCK_WINDOW = 0.25;
 export const SLIDE_RATE = 0.8;
 export const SLIDE_W = 0.4;
+/** 野战涉水绕行（Scene13WarLayer.wadeDir）：探测距离≈1 格、离目标 3 格内不绕、候选偏转角 */
+export const WADE_PROBE = 100;
+export const WADE_MIN_DIST = 290;
+export const WADE_OFFSETS = [0, Math.PI / 6, -Math.PI / 6, Math.PI / 3, -Math.PI / 3, Math.PI / 2, -Math.PI / 2];
 export const KEEP_TARGET_HP = 0.5;
 /**
  * 🔴 [2026-11-23 主人令「弓骑兵能改成一边移动一边攻击吗？要设定一个移动限制吗」] 骑射（边走边射）的几把尺，
