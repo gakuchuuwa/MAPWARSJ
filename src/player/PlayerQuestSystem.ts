@@ -4122,7 +4122,7 @@ export class PlayerQuestSystem {
      *    （2026-11-17 曾按「整势力无在场武将」判，阿契美尼德有将在场时途经塔普萨库斯也不改；改为据点级）。
      *    本场对手势力据点不因「敌方」特判改旗（温泉关斯巴达路过雅典曾因此收城，已删）。
      * 本场有专门战后归属或进占安排的据点由该场结算。
-     * 🔴 [2026-11-30] 沿途改旗只管到当年，跨年回到历年归属表（表里下一次易手正好归本方才保持到那年），见 ChronicleDirector.routeClaimHolds。
+     * 🔴 [2026-11-30] 沿途改旗在这一场打完之前一直算数，打完后跨到次年才回历年归属表（表里下一次易手正好归本方才保持到那年），见 ChronicleDirector.routeClaimHolds。
      */
     private claimRouteCities(q: PlayerQuest, host: Army): void {
         const fbState = q.firstBattle;

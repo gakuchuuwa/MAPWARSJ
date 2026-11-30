@@ -17,22 +17,47 @@ let index = 0;
 const briefedBridgeBattleIds = new Set<string>();
 /**
  * 编年史改写的归属（据点 → 势力 ＋ 改写当年）：优先于同年及更早的历年归属表项。
- * route＝随行军团路过改旗：🔴 [2026-11-30 主人报障「佩拉军团经过不变、时代到了也不变」] 只管到当年，跨年回到历年归属表（史实）；
+ * route＝随行军团路过改旗：🔴 [2026-11-30 主人报障「佩拉军团经过不变、时代到了也不变」] 跨年回到历年归属表（史实）；
  * 表里下一次易手正好归改旗方（先打下、后入表）才保持到那一年。原先一直挂到表里下一行，最长卡两千年（审计 tools/chronicle/audit-route-claim-stuck.mts）。
+ * 🔴 [2026-11-30 主人「变化的时候一定是要在次年，不然军团还没打呢，就变了旗帜了」] 改旗那支军团还在打（本场或同将连战／续行）就一直算数；
+ *    heldTo＝最后一个仍算数的年份，打完后跨入 heldTo 的次年才回表。
  */
-const cityOwners = new Map<string, { factionId: string; year: number; route?: true }>();
+type CityOwnerEntry = { factionId: string; year: number; route?: true; eventId?: string; heldTo?: number };
+const cityOwners = new Map<string, CityOwnerEntry>();
 
 export function setChronicleCityOwner(cityId: string, factionId: string, opts?: { route?: boolean }): void {
+    const ev = currentChronicleEvent();
+    const year = ev?.year ?? Number.NEGATIVE_INFINITY;
     cityOwners.set(cityId, {
         factionId,
-        year: currentChronicleEvent()?.year ?? Number.NEGATIVE_INFINITY,
-        ...(opts?.route ? { route: true as const } : {}),
+        year,
+        ...(opts?.route ? { route: true as const, eventId: ev?.id, heldTo: year } : {}),
     });
 }
 
-/** 路过改旗在 year 年是否还算数（见 cityOwners 头注） */
-export function routeClaimHolds(cityId: string, claim: { factionId: string; year: number }, year: number): boolean {
-    if (year <= claim.year) return true;
+/**
+ * 改旗那支军团是否还在打：当前场就是改旗那一场，或从那一场起一路是同将连战／换将续行（fromPrevField）接到当前场。
+ * 这期间跨年也不回表（主人「军团还没打呢，就变了旗帜了」）。
+ */
+function campaignStillRunning(eventId: string | undefined): boolean {
+    if (!eventId || !isChronicleActive()) return false;
+    const from = CHRONICLE_MAINLINE.findIndex((e) => e.id === eventId);
+    if (from < 0 || from > index) return false;
+    for (let i = from + 1; i <= index; i++) {
+        const e = CHRONICLE_MAINLINE[i];
+        if (e.leadGeneralId !== CHRONICLE_MAINLINE[i - 1].leadGeneralId && !e.fromPrevField) return false;
+    }
+    return true;
+}
+
+/** 路过改旗在 year 年是否还算数（见 cityOwners 头注）；eventRunning＝改旗那支军团还在打 */
+export function routeClaimHolds(
+    cityId: string,
+    claim: { factionId: string; year: number; heldTo?: number },
+    year: number,
+    eventRunning = false,
+): boolean {
+    if (eventRunning || year <= (claim.heldTo ?? claim.year)) return true;
     const next = CHRONICLE_CITY_OWNERSHIP[cityId]?.find((r) => r[0] > claim.year);
     return !!next && next[1] === claim.factionId;
 }
@@ -50,7 +75,11 @@ export function chronicleOwnershipAt(year: number): ReadonlyMap<string, string> 
         if (hit) { out.set(cityId, hit[1]); tableYear.set(cityId, hit[0]); }
     }
     for (const [cityId, o] of cityOwners) {
-        if (o.route && !routeClaimHolds(cityId, o, year)) continue;
+        if (o.route) {
+            const running = campaignStillRunning(o.eventId);
+            if (running) o.heldTo = Math.max(o.heldTo ?? o.year, year);   // 仗没打完跨了年：顺延，打完后的次年才回表
+            if (!routeClaimHolds(cityId, o, year, running)) continue;
+        }
         if (o.year <= year && o.year >= (tableYear.get(cityId) ?? Number.NEGATIVE_INFINITY)) out.set(cityId, o.factionId);
     }
     return out;
@@ -85,7 +114,7 @@ export interface ChronicleSaveState {
     index: number;
     /** 当前场的事件 ID（2026-11-16 起）：主线重排顺序后按 ID 恢复，序号只作旧档兜底 */
     eventId?: string;
-    cityOwners: [string, { factionId: string; year: number; route?: true }][];
+    cityOwners: [string, CityOwnerEntry][];
     /** 已消费的区域转场屏（旧档缺省时为空） */
     briefedBridgeBattleIds?: string[];
 }
@@ -118,7 +147,11 @@ export function restoreChronicleSaveState(state: ChronicleSaveState | null | und
                 cityOwners.set(cityId, {
                     factionId: entry.factionId,
                     year: Number.isFinite(entry.year) ? entry.year : Number.NEGATIVE_INFINITY,
-                    ...((entry as { route?: true }).route ? { route: true as const } : {}),
+                    ...(entry.route ? {
+                        route: true as const,
+                        eventId: typeof entry.eventId === 'string' ? entry.eventId : undefined,
+                        heldTo: Number.isFinite(entry.heldTo) ? entry.heldTo : undefined,
+                    } : {}),
                 });
             }
         }

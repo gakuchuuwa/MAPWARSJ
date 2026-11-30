@@ -125,7 +125,7 @@ const rows: object[] = [];
 for (const c of claims) {
     const nextRow = (T[c.cityId] ?? []).find((r) => r[0] > c.year);
     const nextRew = (rew.get(c.cityId) ?? []).find((r) => r.idx > c.idx);
-    // 现行规则（ChronicleDirector.routeClaimHolds）：只管到当年；表里下一次易手正好归改旗方才保持到那年
+    // 现行规则（ChronicleDirector.routeClaimHolds）：本场打完后的次年回表；表里下一次易手正好归改旗方才保持到那年（离线按主线年份算，不模拟本场跨年）
     const holdTo = nextRow && nextRow[1] === c.to ? nextRow[0] : c.year;
     const until = Math.min(holdTo, nextRew?.y ?? END, END);
     const stuck = until - c.year;

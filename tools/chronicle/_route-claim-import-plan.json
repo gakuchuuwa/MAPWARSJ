@@ -1,0 +1,1481 @@
+{
+ "add": {
+  "city_suogediyanayan": [
+   [
+    -529,
+    "aqimeinide"
+   ],
+   [
+    -327,
+    "maqidun"
+   ]
+  ],
+  "city_nuotaka": [
+   [
+    -529,
+    "aqimeinide"
+   ]
+  ],
+  "city_julushicheng": [
+   [
+    -529,
+    "aqimeinide"
+   ],
+   [
+    -329,
+    "maqidun"
+   ]
+  ],
+  "city_samaerhan": [
+   [
+    -529,
+    "aqimeinide"
+   ],
+   [
+    -329,
+    "maqidun"
+   ]
+  ],
+  "city_jizhake": [
+   [
+    -529,
+    "aqimeinide"
+   ],
+   [
+    -329,
+    "maqidun"
+   ],
+   [
+    -328,
+    "maqidun"
+   ],
+   [
+    -305,
+    "sailiugu"
+   ]
+  ],
+  "city_ake": [
+   [
+    -524,
+    "aqimeinide"
+   ],
+   [
+    -332,
+    "maqidun"
+   ]
+  ],
+  "city_jieshuangna": [
+   [
+    -327,
+    "maqidun"
+   ],
+   [
+    -305,
+    "sailiugu"
+   ]
+  ],
+  "city_shuofang": [
+   [
+    -215,
+    "qin"
+   ],
+   [
+    -206,
+    "xiongnu"
+   ]
+  ],
+  "city_dongshengzhou": [
+   [
+    -215,
+    "qin"
+   ],
+   [
+    -206,
+    "xiongnu"
+   ]
+  ],
+  "city_tongwancheng": [
+   [
+    -215,
+    "qin"
+   ],
+   [
+    -206,
+    "xiongnu"
+   ],
+   [
+    1038,
+    "dangxiang"
+   ]
+  ],
+  "city_chilechuan": [
+   [
+    -215,
+    "qin"
+   ],
+   [
+    -206,
+    "xiongnu"
+   ]
+  ],
+  "city_pamplona": [
+   [
+    -18,
+    "luoma_diguo"
+   ],
+   [
+    409,
+    "xigete"
+   ]
+  ],
+  "city_dangyang": [
+   [
+    24,
+    "lvlin"
+   ],
+   [
+    26,
+    "han_d"
+   ],
+   [
+    554,
+    "yuwen"
+   ],
+   [
+    581,
+    "sui"
+   ]
+  ],
+  "city_shicheng": [
+   [
+    24,
+    "lvlin"
+   ],
+   [
+    26,
+    "han_d"
+   ]
+  ],
+  "city_qiuchi": [
+   [
+    37,
+    "han_d"
+   ],
+   [
+    220,
+    "caowei"
+   ]
+  ],
+  "city_huichuan": [
+   [
+    225,
+    "shu"
+   ],
+   [
+    263,
+    "caowei"
+   ]
+  ],
+  "city_weichu": [
+   [
+    225,
+    "shu"
+   ],
+   [
+    263,
+    "caowei"
+   ]
+  ],
+  "city_hulaoguan": [
+   [
+    328,
+    "hou_zhao"
+   ],
+   [
+    351,
+    "ranwei_d"
+   ],
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_longzhou": [
+   [
+    329,
+    "hou_zhao"
+   ],
+   [
+    350,
+    "fushi"
+   ]
+  ],
+  "city_hanguguan": [
+   [
+    329,
+    "hou_zhao"
+   ],
+   [
+    351,
+    "ranwei_d"
+   ],
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ],
+   [
+    949,
+    "hou_zhou"
+   ]
+  ],
+  "city_mianchi": [
+   [
+    329,
+    "hou_zhao"
+   ],
+   [
+    351,
+    "ranwei_d"
+   ],
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ],
+   [
+    949,
+    "hou_zhou"
+   ]
+  ],
+  "city_duanshi": [
+   [
+    370,
+    "fushi"
+   ]
+  ],
+  "city_eyu": [
+   [
+    370,
+    "fushi"
+   ],
+   [
+    394,
+    "tuoba"
+   ],
+   [
+    528,
+    "erzhu"
+   ],
+   [
+    534,
+    "gaoqi_d"
+   ]
+  ],
+  "city_shangqiu": [
+   [
+    416,
+    "liusong"
+   ]
+  ],
+  "city_xuchang": [
+   [
+    416,
+    "liusong"
+   ]
+  ],
+  "city_meiji": [
+   [
+    427,
+    "tuoba"
+   ],
+   [
+    534,
+    "yuwen"
+   ]
+  ],
+  "city_malulude": [
+   [
+    484,
+    "yada"
+   ],
+   [
+    567,
+    "sashan"
+   ]
+  ],
+  "city_taiyuan": [
+   [
+    528,
+    "erzhu"
+   ]
+  ],
+  "city_shangdang": [
+   [
+    528,
+    "erzhu"
+   ]
+  ],
+  "city_tongdi": [
+   [
+    528,
+    "erzhu"
+   ],
+   [
+    534,
+    "gaoqi_d"
+   ],
+   [
+    908,
+    "shatuo"
+   ],
+   [
+    923,
+    "hou_tang"
+   ]
+  ],
+  "city_yongcheng": [
+   [
+    577,
+    "yuwen"
+   ],
+   [
+    581,
+    "sui"
+   ]
+  ],
+  "city_chenjun": [
+   [
+    577,
+    "yuwen"
+   ],
+   [
+    581,
+    "sui"
+   ]
+  ],
+  "city_daming": [
+   [
+    619,
+    "douxia"
+   ],
+   [
+    621,
+    "tang"
+   ],
+   [
+    943,
+    "hou_jin"
+   ],
+   [
+    947,
+    "liao_d"
+   ]
+  ],
+  "city_hanhai": [
+   [
+    647,
+    "tang"
+   ],
+   [
+    682,
+    "tujue"
+   ]
+  ],
+  "city_douweihunhe": [
+   [
+    647,
+    "tang"
+   ],
+   [
+    682,
+    "tujue"
+   ],
+   [
+    924,
+    "liao_d"
+   ],
+   [
+    1206,
+    "menggu_d"
+   ]
+  ],
+  "city_sogok": [
+   [
+    651,
+    "tang"
+   ],
+   [
+    682,
+    "tujue"
+   ]
+  ],
+  "city_yanran_stone": [
+   [
+    651,
+    "tang"
+   ],
+   [
+    682,
+    "tujue"
+   ]
+  ],
+  "city_kobdo": [
+   [
+    651,
+    "tang"
+   ],
+   [
+    682,
+    "tujue"
+   ]
+  ],
+  "city_alimalig_xj": [
+   [
+    657,
+    "tang"
+   ],
+   [
+    699,
+    "tujishi"
+   ],
+   [
+    739,
+    "tang"
+   ]
+  ],
+  "city_beiluocheng": [
+   [
+    658,
+    "tang"
+   ],
+   [
+    699,
+    "tujishi"
+   ],
+   [
+    739,
+    "tang"
+   ]
+  ],
+  "city_wugucheng": [
+   [
+    668,
+    "tang"
+   ],
+   [
+    698,
+    "bohai"
+   ]
+  ],
+  "city_changan": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_anding": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_xiaoguan": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_binzhou2": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_jingsai": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_fengtian": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_lanzhou": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_yunwu": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_lingju": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_chiwubao": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_weinan": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_anyang": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_beijing": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_handan": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_zhending": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_baoding": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ],
+   [
+    917,
+    "shatuo"
+   ]
+  ],
+  "city_tongguan": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_weirong": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_xingtai": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ],
+   [
+    911,
+    "shatuo"
+   ],
+   [
+    923,
+    "hou_tang"
+   ],
+   [
+    943,
+    "hou_jin"
+   ],
+   [
+    947,
+    "liao_d"
+   ]
+  ],
+  "city_zuli": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_zhongshan": [
+   [
+    690,
+    "wuzhou_d"
+   ],
+   [
+    705,
+    "tang"
+   ]
+  ],
+  "city_yingsuochuan": [
+   [
+    692,
+    "tang"
+   ],
+   [
+    699,
+    "tujishi"
+   ]
+  ],
+  "city_almaliq": [
+   [
+    692,
+    "tang"
+   ],
+   [
+    699,
+    "tujishi"
+   ]
+  ],
+  "city_yili": [
+   [
+    692,
+    "tang"
+   ],
+   [
+    699,
+    "tujishi"
+   ]
+  ],
+  "city_yuergun": [
+   [
+    692,
+    "tang"
+   ],
+   [
+    790,
+    "tubo"
+   ]
+  ],
+  "city_bohuancheng": [
+   [
+    692,
+    "tang"
+   ],
+   [
+    790,
+    "tubo"
+   ]
+  ],
+  "city_weitoucheng": [
+   [
+    692,
+    "tang"
+   ],
+   [
+    790,
+    "tubo"
+   ]
+  ],
+  "city_paixiucheng": [
+   [
+    692,
+    "tang"
+   ],
+   [
+    790,
+    "tubo"
+   ]
+  ],
+  "city_yinai": [
+   [
+    692,
+    "tang"
+   ],
+   [
+    790,
+    "tubo"
+   ]
+  ],
+  "city_dawushenkate": [
+   [
+    692,
+    "tang"
+   ],
+   [
+    790,
+    "tubo"
+   ]
+  ],
+  "city_kuozhou": [
+   [
+    718,
+    "tang"
+   ]
+  ],
+  "city_ledu": [
+   [
+    718,
+    "tang"
+   ],
+   [
+    763,
+    "tubo"
+   ]
+  ],
+  "city_wutanzili": [
+   [
+    739,
+    "tang"
+   ],
+   [
+    766,
+    "geluolu"
+   ]
+  ],
+  "city_chuyue": [
+   [
+    739,
+    "tang"
+   ],
+   [
+    766,
+    "geluolu"
+   ]
+  ],
+  "city_chigucheng": [
+   [
+    739,
+    "tang"
+   ]
+  ],
+  "city_dushancheng": [
+   [
+    739,
+    "tang"
+   ],
+   [
+    766,
+    "geluolu"
+   ]
+  ],
+  "city_hepancheng": [
+   [
+    747,
+    "tang"
+   ],
+   [
+    790,
+    "tubo"
+   ]
+  ],
+  "city_gongzhubao": [
+   [
+    747,
+    "tang"
+   ],
+   [
+    790,
+    "tubo"
+   ]
+  ],
+  "city_chijin": [
+   [
+    862,
+    "guiyi"
+   ]
+  ],
+  "city_boyang": [
+   [
+    903,
+    "hou_liang"
+   ]
+  ],
+  "city_jingxingguan": [
+   [
+    912,
+    "shatuo"
+   ],
+   [
+    923,
+    "hou_tang"
+   ]
+  ],
+  "city_hejian": [
+   [
+    913,
+    "shatuo"
+   ]
+  ],
+  "city_jingzhou2": [
+   [
+    913,
+    "shatuo"
+   ]
+  ],
+  "city_luze": [
+   [
+    913,
+    "shatuo"
+   ]
+  ],
+  "city_feihu": [
+   [
+    914,
+    "shatuo"
+   ],
+   [
+    923,
+    "hou_tang"
+   ]
+  ],
+  "city_zijingguan": [
+   [
+    914,
+    "shatuo"
+   ],
+   [
+    923,
+    "hou_tang"
+   ]
+  ],
+  "city_shangdu": [
+   [
+    924,
+    "liao_d"
+   ],
+   [
+    1123,
+    "dajin"
+   ]
+  ],
+  "city_saiyinsanda": [
+   [
+    924,
+    "liao_d"
+   ],
+   [
+    1206,
+    "menggu_d"
+   ]
+  ],
+  "city_liyang": [
+   [
+    943,
+    "hou_jin"
+   ],
+   [
+    947,
+    "liao_d"
+   ]
+  ],
+  "city_zhongli": [
+   [
+    959,
+    "hou_zhou"
+   ]
+  ],
+  "city_pevensey": [
+   [
+    1066,
+    "normandy"
+   ],
+   [
+    1154,
+    "yinggelan"
+   ]
+  ],
+  "city_lincoln": [
+   [
+    1069,
+    "normandy"
+   ],
+   [
+    1154,
+    "yinggelan"
+   ]
+  ],
+  "city_stamford": [
+   [
+    1069,
+    "normandy"
+   ],
+   [
+    1154,
+    "yinggelan"
+   ]
+  ],
+  "city_sivas": [
+   [
+    1072,
+    "seljuq"
+   ]
+  ],
+  "city_erzincan": [
+   [
+    1072,
+    "seljuq"
+   ]
+  ],
+  "city_aidesa": [
+   [
+    1087,
+    "seljuq"
+   ],
+   [
+    1144,
+    "antiaokegongguo"
+   ]
+  ],
+  "city_marathus": [
+   [
+    1188,
+    "ayoubu"
+   ]
+  ],
+  "city_qaqun": [
+   [
+    1188,
+    "ayoubu"
+   ]
+  ],
+  "city_ailiwen": [
+   [
+    1225,
+    "huarazim"
+   ]
+  ],
+  "city_aowei": [
+   [
+    1227,
+    "menggu_d"
+   ],
+   [
+    1368,
+    "ming_d"
+   ]
+  ],
+  "city_teweier": [
+   [
+    1238,
+    "jinzhang"
+   ],
+   [
+    1480,
+    "eluosi_diguo"
+   ]
+  ],
+  "city_erzurum": [
+   [
+    1243,
+    "menggu_d"
+   ]
+  ],
+  "city_jiading": [
+   [
+    1382,
+    "ming_d"
+   ],
+   [
+    1659,
+    "manzhou_d"
+   ]
+  ],
+  "city_juzhou": [
+   [
+    1382,
+    "ming_d"
+   ],
+   [
+    1659,
+    "manzhou_d"
+   ]
+  ],
+  "city_puding": [
+   [
+    1382,
+    "ming_d"
+   ],
+   [
+    1659,
+    "manzhou_d"
+   ]
+  ],
+  "city_kalisituosi": [
+   [
+    1470,
+    "osman"
+   ],
+   [
+    1830,
+    "xilawangguo"
+   ]
+  ],
+  "city_shangbeili": [
+   [
+    1536,
+    "gaolu"
+   ],
+   [
+    1559,
+    "safuyi"
+   ]
+  ],
+  "city_segusio": [
+   [
+    1536,
+    "gaolu"
+   ],
+   [
+    1559,
+    "safuyi"
+   ]
+  ],
+  "city_fuwa": [
+   [
+    1573,
+    "oda"
+   ]
+  ],
+  "city_atsuta": [
+   [
+    1590,
+    "toyotomi"
+   ],
+   [
+    1615,
+    "tokugawa"
+   ]
+  ],
+  "city_junfucheng": [
+   [
+    1590,
+    "toyotomi"
+   ],
+   [
+    1615,
+    "tokugawa"
+   ]
+  ],
+  "city_youbeiping": [
+   [
+    1644,
+    "manzhou_d"
+   ]
+  ],
+  "city_penghu": [
+   [
+    1661,
+    "ming_zheng"
+   ],
+   [
+    1683,
+    "manzhou_d"
+   ],
+   [
+    1683,
+    "manzhou_d"
+   ]
+  ],
+  "city_moergen": [
+   [
+    1686,
+    "manzhou_d"
+   ]
+  ],
+  "city_qionglong": [
+   [
+    1717,
+    "zhunge"
+   ],
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_mapangyongcuo": [
+   [
+    1717,
+    "zhunge"
+   ],
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_rituzong": [
+   [
+    1717,
+    "zhunge"
+   ],
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_zhadunzong": [
+   [
+    1717,
+    "zhunge"
+   ],
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_longmucuo": [
+   [
+    1717,
+    "zhunge"
+   ],
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_gadake": [
+   [
+    1717,
+    "zhunge"
+   ],
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_payangyi": [
+   [
+    1717,
+    "zhunge"
+   ],
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_saga": [
+   [
+    1717,
+    "zhunge"
+   ],
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_sajia": [
+   [
+    1717,
+    "zhunge"
+   ],
+   [
+    1720,
+    "manzhou_d"
+   ],
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_sangzhuzi": [
+   [
+    1717,
+    "zhunge"
+   ],
+   [
+    1720,
+    "manzhou_d"
+   ],
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_jiangzi": [
+   [
+    1717,
+    "zhunge"
+   ],
+   [
+    1720,
+    "manzhou_d"
+   ],
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_jimai": [
+   [
+    1717,
+    "zhunge"
+   ],
+   [
+    1720,
+    "manzhou_d"
+   ],
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_pibo": [
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_basu": [
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_litangzong": [
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_juemuzong": [
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_galangzong": [
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_mangkangzong": [
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_nichi": [
+   [
+    1720,
+    "manzhou_d"
+   ]
+  ],
+  "city_heizong": [
+   [
+    1724,
+    "manzhou_d"
+   ]
+  ],
+  "city_chubusi": [
+   [
+    1724,
+    "manzhou_d"
+   ]
+  ],
+  "city_mahaitai": [
+   [
+    1724,
+    "manzhou_d"
+   ]
+  ],
+  "city_ambala": [
+   [
+    1761,
+    "dulan_d"
+   ]
+  ],
+  "city_laheer": [
+   [
+    1761,
+    "dulan_d"
+   ]
+  ],
+  "city_chanthaburi": [
+   [
+    1767,
+    "thonburi"
+   ],
+   [
+    1782,
+    "siam"
+   ]
+  ],
+  "city_meinuozhai": [
+   [
+    1776,
+    "manzhou_d"
+   ]
+  ],
+  "city_giadinh": [
+   [
+    1802,
+    "yuenan"
+   ],
+   [
+    1862,
+    "gaolu"
+   ]
+  ]
+ },
+ "bad": [
+  "evt_0009 -544 哈利卡纳苏斯(city_halikanasu) →阿契美尼德 起-539 失-334 归马其顿｜表里期间已有别家：-494 kaliya",
+  "evt_0094 -466 克拉佐美奈(city_kelazuomeinai) →雅典 起-465 失-412 归阿契美尼德｜表里期间已有别家：-463 aiaoniya",
+  "evt_0352 -218 古严关(city_guyanguan) →秦国 起-214 失-206 归南越｜表里期间已有别家：-213 nanyue",
+  "evt_0553 -41 安菲波利斯(city_anfeibolisi) →罗马共和国 起-168 失1383 归奥斯曼帝国｜表里期间已有别家：-42 antonians、-30 luoma_diguo、-15 luoma_diguo、395 baizanting、423 baizanting、1204 latin_empire、1224 epirus_despotate、1246 baizanting",
+  "evt_0467 -119 光禄城(city_guanglu) →刘汉 起-102 失null 归不确定｜起年或失去年份缺",
+  "evt_0696 94 光禄城(city_guanglu) →刘汉 起-102 失null 归不确定｜起年或失去年份缺",
+  "evt_0679 76 赤亭关(city_chiting) →刘汉 起-48 失107 归不确定｜失去后归谁不认得（不确定）",
+  "evt_0679 76 柳谷(city_liugu) →刘汉 起-48 失107 归不确定｜失去后归谁不认得（不确定）",
+  "evt_0548 -46 萨拉热窝(city_sarajevo) →罗马共和国 起-33 失476 归东哥特｜表里期间已有别家：10 luoma_diguo、96 luoma_diguo、395 baizanting",
+  "evt_0548 -46 克鲁舍瓦茨(city_krusevac) →罗马共和国 起-33 失476 归东哥特｜表里期间已有别家：10 luoma_diguo、96 luoma_diguo、395 baizanting、423 baizanting",
+  "evt_0553 -41 拉古萨(city_ragusa) →罗马共和国 起-33 失476 归东哥特｜表里期间已有别家：10 luoma_diguo、96 luoma_diguo、395 baizanting",
+  "evt_0566 -30 阿里什(city_al_arish) →罗马共和国 起-29 失641 归倭马亚｜表里期间已有别家：96 luoma_diguo、395 baizanting、640 maidina",
+  "evt_0566 -30 佩鲁西姆(city_peiluximu) →罗马共和国 起-29 失641 归倭马亚｜表里期间已有别家：223 luoma_diguo、395 baizanting、640 maidina",
+  "evt_0566 -30 曼苏拉(city_mansoura) →罗马共和国 起-29 失641 归倭马亚｜表里期间已有别家：245 luoma_diguo、395 baizanting、526 baizanting、570 baizanting、612 baizanting、630 baizanting",
+  "evt_0566 -30 阿瓦里斯(city_awalisi) →罗马共和国 起-29 失641 归倭马亚｜表里期间已有别家：245 luoma_diguo、395 baizanting、526 baizanting、570 baizanting、612 baizanting、630 baizanting",
+  "evt_0568 -28 欧什(city_oushi) →罗马共和国 起-27 失418 归西哥特｜表里期间已有别家：-15 luoma_diguo",
+  "evt_1387 753 固玛(city_pishan) →李唐 起null 失790 归吐蕃｜起年或失去年份缺",
+  "evt_1387 753 叶城(city_xiye) →李唐 起null 失790 归吐蕃｜起年或失去年份缺",
+  "evt_0646 49 当阳(city_dangyang) →刘汉 起49 失220 归曹魏｜表里期间已有别家：190 jingzhou",
+  "evt_0682 80 昆岗(city_kungang) →刘汉 起74 失107 归不确定｜表里期间已有别家：80 shule",
+  "evt_0689 87 英吉沙尔(city_yinai) →刘汉 起87 失107 归不确定｜失去后归谁不认得（不确定）",
+  "evt_0893 279 赤乌堡(city_chiwubao) →司马晋 起279 失316 归前凉｜表里同年已有 xianbei",
+  "evt_0999 384 朝歌(city_zhaoge) →慕容燕 起385 失397 归拓跋魏｜表里期间已有别家：388 zhaiwei、392 zhaiwei",
+  "evt_1024 409 莒城(city_ju) →刘宋 起409 失469 归拓跋魏｜表里期间已有别家：410 dongjin、468 tuoba",
+  "evt_1055 439 长泽(city_changze) →拓跋魏 起439 失534 归宇文周｜表里期间已有别家：526 nan_liang",
+  "evt_1176 553 南郑(city_hanzhong) →相州蜀公军 起554 失580 归宇文周｜表里期间已有别家：570 yuwen",
+  "evt_1176 553 涪城(city_mianyang) →相州蜀公军 起554 失580 归宇文周｜表里期间已有别家：570 yuwen",
+  "evt_1176 553 大散关(city_dasanguan) →相州蜀公军 起554 失580 归宇文周｜表里期间已有别家：570 yuwen",
+  "evt_1176 553 剑门关(city_jianmenguan) →相州蜀公军 起554 失580 归宇文周｜表里期间已有别家：570 yuwen",
+  "evt_1176 553 鹿头关(city_mianzhuguan) →相州蜀公军 起554 失580 归宇文周｜表里期间已有别家：570 yuwen",
+  "evt_1176 553 略阳(city_lueyang) →相州蜀公军 起554 失580 归宇文周｜表里期间已有别家：570 yuwen",
+  "evt_1176 553 岐山(city_qishan) →相州蜀公军 起554 失580 归宇文周｜表里期间已有别家：570 yuwen",
+  "evt_1176 553 河池(city_huixian) →相州蜀公军 起554 失580 归宇文周｜表里期间已有别家：570 yuwen",
+  "evt_1376 742 美稷(city_meiji) →李唐 起630 失null 归不确定｜起年或失去年份缺",
+  "evt_1263 635 美稷(city_meiji) →李唐 起635 失null 归不确定｜起年或失去年份缺",
+  "evt_1479 842 青唐城(city_qingtang) →吐蕃 起763 失1099 归赵宋｜表里期间已有别家：897 panshu、960 liugubu、1008 gusiluo、1047 gusiluo",
+  "evt_1487 850 五峰燧(city_xingxingxia) →归义 起851 失1036 归大夏｜表里期间已有别家：861 panshu",
+  "evt_1564 924 商都(city_shangdu_nm) →大辽 起924 失1123 归大金｜表里期间已有别家：928 hou_tang",
+  "evt_1564 924 卜古罕城(city_woluduobali) →大辽 起924 失1206 归蒙古｜表里期间已有别家：1163 kereyid",
+  "evt_1564 924 净州塞(city_jingzhou) →大辽 起924 失1123 归大金｜表里期间已有别家：928 hou_tang",
+  "evt_1566 926 卜古罕城(city_woluduobali) →大辽 起925 失1206 归蒙古｜表里期间已有别家：1163 kereyid",
+  "evt_1566 926 敖东城(city_aodongcheng) →大辽 起926 失1123 归大金｜表里期间已有别家：1070 dajin",
+  "evt_1566 926 温都尔汗(city_sangguer) →大辽 起926 失1206 归蒙古｜表里期间已有别家：1163 menggu_d",
+  "evt_1690 1044 朐衍(city_quyancheng) →大夏 起1044 失1226 归蒙古｜表里期间已有别家：1211 dajin",
+  "evt_1752 1103 允吾(city_yunwu) →赵宋 起1104 失1130 归大金｜表里期间已有别家：1105 dajin",
+  "evt_1848 1192 巴廷达(city_bathinda) →古尔 起1192 失1215 归花剌子模｜表里同年已有 deli",
+  "evt_1848 1192 安巴拉(city_ambala) →古尔 起1192 失1215 归花剌子模｜表里同年已有 deli",
+  "evt_1848 1192 阿托克(city_atuoke) →古尔 起1192 失1215 归花剌子模｜表里期间已有别家：1211 deli",
+  "evt_1895 1238 科洛姆纳(city_kolomna) →金帐 起1238 失1480 归俄罗斯帝国｜表里期间已有别家：1357 eluosi_diguo",
+  "evt_1895 1238 莫斯科(city_mosike) →金帐 起1238 失1480 归俄罗斯帝国｜表里期间已有别家：1283 eluosi_diguo、1357 eluosi_diguo",
+  "evt_1897 1240 莫斯科(city_mosike) →金帐 起1238 失1480 归俄罗斯帝国｜表里期间已有别家：1283 eluosi_diguo、1357 eluosi_diguo",
+  "evt_1897 1240 谢尔普霍夫(city_xieerpuhuofu) →金帐 起1238 失1480 归俄罗斯帝国｜表里期间已有别家：1357 eluosi_diguo",
+  "evt_1897 1240 切尔尼戈夫(city_qiernigeweifu) →金帐 起1240 失1480 归俄罗斯帝国｜表里期间已有别家：1357 litaowan",
+  "evt_1916 1258 通海城(city_tonghai) →蒙古 起1254 失1382 归大明｜表里期间已有别家：1357 yuan_d、1368 ming_d",
+  "evt_1916 1258 思陀(city_situo) →蒙古 起1254 失1382 归大明｜表里期间已有别家：1279 yuan_d、1368 ming_d",
+  "evt_1919 1259 武胜关(city_wushengguan) →蒙古 起1275 失1368 归大明｜表里期间已有别家：1279 yuan_d",
+  "evt_1888 1232 武当(city_junzhou) →蒙古 起1279 失1368 归大明｜表里同年已有 yuan_d",
+  "evt_1888 1232 安康(city_jinzhou_shanxi) →蒙古 起1279 失1368 归大明｜表里同年已有 yuan_d",
+  "evt_1888 1232 郧阳(city_yunyang) →蒙古 起1279 失1368 归大明｜表里同年已有 yuan_d",
+  "evt_1918 1259 南充(city_guozhou) →蒙古 起1279 失1368 归大明｜表里同年已有 yuan_d",
+  "evt_1918 1259 隆城(city_langzhong_gucheng) →蒙古 起1279 失1368 归大明｜表里同年已有 yuan_d",
+  "evt_1918 1259 汉昌(city_hanchang) →蒙古 起1279 失1368 归大明｜表里同年已有 yuan_d",
+  "evt_2189 1515 里昂(city_lyon) →法兰西 起1312 失null 归不确定｜起年或失去年份缺",
+  "evt_2056 1388 右北平(city_youbeiping) →大明 起1368 失null 归不确定｜起年或失去年份缺",
+  "evt_2077 1407 芹站(city_qinzhan) →大明 起1407 失1427 归越南｜表里同年已有 dayu_ho",
+  "evt_2406 1717 阿什库尔(city_keliyashankou) →准噶尔 起1717 失1720 归大清｜CC：克里雅山口在昆仑北麓，同上，1720 不归清",
+  "evt_2406 1717 伊逻卢(city_yiluolucheng) →准噶尔 起1717 失1720 归大清｜CC：龟兹在塔里木，不在西藏；1720 清只收藏地，此城 1759 才归清"
+ ]
+}
