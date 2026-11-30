@@ -4125,7 +4125,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         // 旗舰沿用被替换掉的「古典时代阿契美尼德军团」原值：主人 2026-10-05 令登记的
         // 英雄·阿耳忒弥斯旗舰（萨拉米斯海战波斯一方），UnitAssets 'HERO_ARTEMISIA' 完整 16 向战船。
         shipId: 'HERO_ARTEMISIA',
-        commanderUnit: 'hero_darius',
+        commanderUnit: 'hero_datis',
         slots: [
             { type: 'war_chariot', count: 2 },
             { type: 'elite_immortal', count: 4 },

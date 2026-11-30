@@ -169,6 +169,7 @@ export const GENERAL_HERO_UNITS: Readonly<Record<string, string>> = {
     jiujiang_zhouyu: 'hero_zhouyu',
     gen_mustafa_pasha: 'hero_mustafapasha',
     aqimeinide_daliushi: 'hero_darius',          // 大流士一世（DE 大流士＝马拉松时代）
+    daliushi_iii: 'hero_darius',                // 大流士三世
     gen_ibrahim_lodi: 'hero_ibrahimlodi',
     babuer_babuer: 'hero_babur',                 // 战力 163 > 年轻的巴布尔 117
     gen_mihirabhoja: 'hero_mihirabhoja',
