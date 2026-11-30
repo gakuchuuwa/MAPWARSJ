@@ -12751,6 +12751,11 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 7
+        },
+        "/assets/SPARTANS/lagoniya_pausanias.png": {
+            "scale": 1.1,
+            "offsetX": 19,
+            "offsetY": -39
         }
     },
     "folderGuides": {
