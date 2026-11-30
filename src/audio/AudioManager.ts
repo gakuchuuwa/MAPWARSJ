@@ -1977,7 +1977,8 @@ const SOUND_DEFINITIONS: Record<SoundKey, SoundDefinition> = {
     // 🔴 [2026-11-08 主人令「这几个的声音更重，可以用来近战士兵打击城墙城门，建筑等音效」]
     //    近战兵（步兵/骑兵，不含攻城器械）砍城墙、城门、建筑时播这一条：每轮出手一声，重击质感。
     // 🔴 [2026-11-08 主人令「士兵打建筑的音效太频繁了。降低」] 冷却 120ms → 450ms（约 2.2 声/秒），音量 0.45 → 0.40。
-    sword_clank: sounds('battle', ['sword_clank_1', 'sword_clank_2', 'sword_clank_3', 'sword_clank_4', 'sword_clank_5'], 0.40, 450),
+    // 🔴 [2026-11-30 主人「把声量低一点」] 砍城门剑击 0.40 → 0.25（约 -4dB）
+    sword_clank: sounds('battle', ['sword_clank_1', 'sword_clank_2', 'sword_clank_3', 'sword_clank_4', 'sword_clank_5'], 0.25, 450),
 
 
 

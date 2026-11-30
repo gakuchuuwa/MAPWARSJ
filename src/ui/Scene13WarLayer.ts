@@ -696,6 +696,8 @@ export class Scene13WarLayer {
     private historyTilt = false;
     /** 历史模式绝地反击：冷却（场景秒）与检查间隔 */
     private rallyCd = 0;
+    /** 砍城门音效（剑击＋攻城碎裂混用）上次响的时刻，两键共用 450ms 限流 */
+    private gateHitSfxAt = 0;
     private rallyCheckT = 0;
     /**
      * 🔴 [2026-10-20 主人令「攻守双方武将技不要同时释放」]
@@ -10192,9 +10194,16 @@ export class Scene13WarLayer {
                 // 🔴 [2026-11-08 主人令「士兵打建筑的音效改为只用来打城门才响」]
                 //    只有目标是**城门**（STONE_GATE / FORTIFIED_GATE）才播 sword_clank；
                 //    砍城墙、箭塔、城内建筑一律静音。与刀光同相（ph>=3）触发，每轮出手一声；
-                //    限流仍由 AudioManager 管（450ms）。攻城器械不在本分支（走上面的 siege_impact）。
+                //    攻城器械不在本分支（走上面的 siege_impact）。
+                // 🔴 [2026-11-30 主人「把这5个也混到他们中，音量也低一点」] 砍城门的声音池＝剑击 5 个 ＋ 攻城碎裂 siege_destroyed 5 个，
+                //    各一半随机；碎裂声压到原音量的 0.45（0.52×0.45≈0.23，与剑击 0.25 相当）。两键共用一道 450ms 限流，混了也不会更密。
                 const isGateTarget = 'sprite' in foe && (foe.key === 'STONE_GATE' || foe.key === 'FORTIFIED_GATE');
-                if (isGateTarget) audioManager.play('sword_clank');
+                const nowMs = performance.now();
+                if (isGateTarget && nowMs - this.gateHitSfxAt >= 450) {
+                    this.gateHitSfxAt = nowMs;
+                    if (Math.random() < 0.5) audioManager.play('sword_clank');
+                    else audioManager.play('siege_destroyed', { volumeScale: 0.45 });
+                }
                 const attackAngle = Math.atan2(foe.y - m.y, foe.x - m.x);
                 const contactX = m.x * 0.45 + foe.x * 0.55;
                 // 🔴 [2026-10-13 主人令「修」·刀光错位] 接触点的垂直基准必须与士兵/箭矢同一口径：
