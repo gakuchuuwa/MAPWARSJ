@@ -1144,29 +1144,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "sea",
                         "hops": []
                     }
-                },
-                {
-                    "name": "提洛",
-                    "lat": 37.39,
-                    "lng": 25.27,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "卡里斯托斯",
-                    "lat": 38.01,
-                    "lng": 24.42,
-                    "leg": {
-                        "mode": "sea",
-                        "hops": []
-                    }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "sea",
-                "hops": [],
+                "hops": [
+                    {
+                        "id": "city_kalisituosi",
+                        "name": "卡里斯托斯",
+                        "lat": 38.01,
+                        "lng": 24.42
+                    }
+                ],
                 "seaApproach": {
                     "edge": [
                         "city_kalisituosi",
@@ -1189,7 +1178,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "landing": true
                 }
             },
-            "chronicleFrom": "city_adana",
+            "chronicleFrom": "city_magarsos",
             "targetLat": 38.12,
             "targetLng": 23.97,
             "myTroops": 10500,
@@ -1202,9 +1191,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "阿达纳",
-                "lat": 37,
-                "lng": 35.3213
+                "name": "马加尔索斯",
+                "lat": 36.5458,
+                "lng": 35.3471
             }
         ]
     },

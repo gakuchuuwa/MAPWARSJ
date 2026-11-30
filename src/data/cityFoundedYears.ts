@@ -326,6 +326,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_geerdiweng: -1000,   // 戈尔迪乌姆（弗里吉亚旧都）
     city_ankala: -1000,       // 安基拉（弗里吉亚古城）
     city_adana: -1000,        // 阿达纳（奇里乞亚古城）
+    city_magarsos: -650,      // 马加尔索斯：阿达纳省文化与旅游局记公元前7世纪建置，取世纪中值。
     city_tuile: -2750,        // 推罗（腓尼基海岛城邦，青铜时代）
     city_jiasa: -1500,        // 加沙（迦南—腓力斯丁古城）
     city_peiluximu: -1000,    // 佩鲁西姆（埃及东部门户要塞）

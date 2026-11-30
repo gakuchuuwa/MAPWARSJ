@@ -16203,5 +16203,138 @@ export const SEA_ROUTE_DATA: { type: 'FeatureCollection', features: SeaRouteFeat
                 ]
             }
         },
+        {
+            type: "Feature",
+            properties: {
+                name: "马加尔索斯-米利都",
+                type: "sea",
+                id: "sea_city_magarsos_city_miletus_1796029751558",
+                startConnection: "city_magarsos",
+                endConnection: "city_miletus"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [35.3471, 36.5458],
+                    [34.67155, 36.25003],
+                    [34.05184, 36.08319],
+                    [33.7131, 35.99199],
+                    [33, 35.8],
+                    [31.53935, 35.89738],
+                    [30.90509, 35.93966],
+                    [30, 36],
+                    [29.63557, 35.85965],
+                    [27.59255, 35.86939],
+                    [27.54824, 35.88019],
+                    [27.2, 36.2],
+                    [27.0304, 36.49851],
+                    [27.00278, 36.54711],
+                    [26.63588, 37.00899],
+                    [26.43015, 37.26675],
+                    [26.93833, 37.24336],
+                    [27.2783, 37.5303],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "米利都-卡里斯托斯",
+                type: "sea",
+                id: "sea_city_miletus_city_kalisituosi_1796029759155",
+                startConnection: "city_miletus",
+                endConnection: "city_kalisituosi"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [27.2783, 37.5303],
+                    [26.93833, 37.24336],
+                    [26.54165, 37.6889],
+                    [26.36622, 37.8134],
+                    [25.98914, 38.08091],
+                    [25.91685, 38.13221],
+                    [25.76482, 38.11541],
+                    [25.53803, 38.09035],
+                    [24.99144, 38.09053],
+                    [24.42, 38.01],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "马加尔索斯-贝鲁特",
+                type: "sea",
+                id: "sea_city_magarsos_city_beirut_1796029773497",
+                startConnection: "city_magarsos",
+                endConnection: "city_beirut"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [35.3471, 36.5458],
+                    [35.25, 36.16667],
+                    [35.25, 35.16667],
+                    [35.41667, 35],
+                    [34.91667, 34.33333],
+                    [35.5, 33.89],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "马加尔索斯-法塞利斯",
+                type: "sea",
+                id: "sea_city_magarsos_city_phaselis_1796029784514",
+                startConnection: "city_magarsos",
+                endConnection: "city_phaselis"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [35.3471, 36.5458],
+                    [34.67155, 36.25003],
+                    [34.05184, 36.08319],
+                    [33.7131, 35.99199],
+                    [33, 35.8],
+                    [31.63854, 36.41266],
+                    [31.15896, 36.29188],
+                    [30.55, 36.52],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "马加尔索斯-干地亚要塞",
+                type: "sea",
+                id: "sea_city_magarsos_city_knossos_1796029794871",
+                startConnection: "city_magarsos",
+                endConnection: "city_knossos"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [35.3471, 36.5458],
+                    [34.67155, 36.25003],
+                    [34.05184, 36.08319],
+                    [33.7131, 35.99199],
+                    [33, 35.8],
+                    [31.53935, 35.89738],
+                    [30.90509, 35.93966],
+                    [30, 36],
+                    [29.63557, 35.85965],
+                    [27.59255, 35.86939],
+                    [27.54824, 35.88019],
+                    [27.33718, 35.93162],
+                    [27.01518, 36.01009],
+                    [26.80425, 36.06149],
+                    [25.82673, 35.71936],
+                    [25.13, 35.33],
+                ]
+            }
+        },
     ]
 };

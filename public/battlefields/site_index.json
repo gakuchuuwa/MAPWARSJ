@@ -4,7 +4,7 @@
  "size": 120,
  "cellMeters": 25,
  "passableAll": true,
- "generatedAt": "2026-11-29T05:36:59.878Z",
+ "generatedAt": "2026-11-30T09:05:40.924Z",
  "records": [
   {
    "id": "city_weiyeena",
@@ -21508,6 +21508,20 @@
    "reliefM": 59,
    "cliffs": 0,
    "top": "Desert 89.3% · Palm Desert 8% · Forest, Birch 2.2% · Dragon Forest 0.2%",
+   "verify": "ok"
+  },
+  {
+   "id": "city_magarsos",
+   "file": "site_city_magarsos.json",
+   "bytes": 232745,
+   "koppen": "Csa",
+   "theme": "PALAEARCTIC_EUROPE_MEDITERRANEAN",
+   "water": "WorldCover",
+   "waterCells": 5472,
+   "waterPct": 38,
+   "reliefM": 53,
+   "cliffs": 0,
+   "top": "Grass 3 52.1% · Water, Shallow 38% · Forest, Mediterranean 5% · Pine Forest 2.2%",
    "verify": "ok"
   }
  ],

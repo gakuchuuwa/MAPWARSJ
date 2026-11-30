@@ -95264,6 +95264,25 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                 ]
             }
         },
+        {
+            type: "Feature",
+            properties: {
+                name: "阿达纳-马加尔索斯",
+                type: "road",
+                id: "road_city_adana_city_magarsos_1796029807180",
+                startConnection: "city_adana",
+                endConnection: "city_magarsos"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [35.3213, 37],
+                    [35.328897, 36.800625],
+                    [35.337146, 36.747008],
+                    [35.3471, 36.5458],
+                ]
+            }
+        },
     ]
 };
 

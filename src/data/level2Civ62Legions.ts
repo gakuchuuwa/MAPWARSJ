@@ -2576,9 +2576,9 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'ORIE_CASTLE_AGE3', castleName: '中东/萨拉森 开罗萨拉丁大城堡',
         formationMode: 'crane_wing',
         shipId: 'BIREME',
-        commanderUnit: 'hero_tsarkonstantin',
+        commanderUnit: 'hero_darius',
         slots: [
-            { type: 'elite_war_chariot', count: 2 },
+            { type: 'war_chariot', count: 2 },
             { type: 'mercenary_hoplite', count: 4 },
             { type: 'elite_antiquity_skirmisher', count: 3 },
         ],
@@ -4127,7 +4127,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         shipId: 'HERO_ARTEMISIA',
         commanderUnit: 'hero_datis',
         slots: [
-            { type: 'war_chariot', count: 2 },
+            { type: 'elite_war_chariot', count: 2 },
             { type: 'elite_immortal', count: 4 },
             { type: 'immortal_ranged', count: 3 },
         ],

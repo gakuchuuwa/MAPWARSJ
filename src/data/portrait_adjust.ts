@@ -12688,7 +12688,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 12
         },
         "/assets/ATHENIANS/xila_xanthippus.png": {
-            "scale": 1.07,
+            "scale": 1.09,
             "offsetX": -17,
             "offsetY": 38
         },
@@ -12743,9 +12743,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 7
         },
         "/assets/SPARTANS/lagoniya_pausanias.png": {
-            "scale": 1.1,
-            "offsetX": 19,
-            "offsetY": -39
+            "scale": 1.14,
+            "offsetX": 20,
+            "offsetY": -42
         },
         "/assets/THRACIAN/__闲置__THRACIAN_02.png": {
             "scale": 1.22,
@@ -12756,6 +12756,16 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": -10,
             "offsetY": 13
+        },
+        "/assets/GREECE/__闲置__GREECE_08.png": {
+            "scale": 1.08,
+            "offsetX": 25,
+            "offsetY": -14
+        },
+        "/assets/SICILIANS/gen_bohemond.png": {
+            "scale": 1.19,
+            "offsetX": 0,
+            "offsetY": 38
         }
     },
     "folderGuides": {
