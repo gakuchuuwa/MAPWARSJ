@@ -207,5 +207,20 @@
     "label": "建筑箭雨（10s）",
     "class": "建筑射箭",
     "why": "10.01s · -21.2 LUFS；箭塔/城堡塔楼专用，12s 冷却不连播"
+  },
+  "battle_loop.aud": {
+    "label": "战略地图交战循环（新）",
+    "class": "战斗音景",
+    "why": "2026-11-30 主人提供「战斗音效.WAV」替换；跟拍军团在战略地图交战时循环；66.2s、-13.9 LUFS；与 land_contact 同一文件"
+  },
+  "land_contact.aud": {
+    "label": "战术战场近战接触音景（新）",
+    "class": "战斗音景",
+    "why": "2026-11-30 主人令与 battle_loop 一起换成「战斗音效.WAV」；两军近战接触时循环垫底"
+  },
+  "naval_battle_loop.aud": {
+    "label": "海战交战循环",
+    "class": "战斗音景",
+    "why": "跟拍舰队交战时循环；-14.1 LUFS"
   }
 }

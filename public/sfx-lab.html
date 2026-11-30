@@ -212,6 +212,7 @@
     <div class="note">
       点任意一行试听；底部可调音高、单次音量、循环。文件名后缀 <code>_1…_n</code> 是同一逻辑音效的多个变奏。
       <br>素材就是游戏里那批 <code>.aud</code>（ogg 改后缀），解码走 <code>decodeAudioData</code>，不解码的东西不占内存。
+      <br>新增或替换音效后跑 <code>npm run sfx-lab:build</code> 重新生成分类与用法清单，别手改 json。
     </div>
   </section>
 
@@ -339,7 +340,8 @@
     const ctx = ensureAudio();
     if (S.buffers.has(url)) return Promise.resolve(S.buffers.get(url));
     if (S.decoding.has(url)) return S.decoding.get(url);
-    const p = fetch(url, { cache: 'force-cache' })
+    // no-cache：每次向服务器核对，文件替换后不会再播浏览器里缓存的旧版（原 force-cache 会）
+    const p = fetch(url, { cache: 'no-cache' })
       .then((r) => {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.arrayBuffer();
@@ -477,7 +479,8 @@
     }
     const root = $('groups');
     root.textContent = '';
-    const ORDER = ['六计', '弓弩箭矢', '近战与死亡', '火器与爆炸', '海战', '攻城与建筑', '大象与火攻', '技能与法术', '天气', '行军', '胜负与号角', '其他与测试'];
+    // 分类由 tools/sfx-lab/build-manifest.mjs 写进 manifest.json，顺序与它的 GROUPS 一致
+    const ORDER = ['战斗音景（循环）', '六计', '武将技与法术', '近战与死亡', '弓弩箭矢', '火器与爆炸', '攻城与建筑', '大象与火攻', '行军（循环）', '海战', '胜负与号角', '天气', '未接入与测试'];
     const rank = (g) => { const i = ORDER.indexOf(g); return i < 0 ? 99 : i; };
     for (const [group, items] of [...byGroup].sort((a, b) => rank(a[0]) - rank(b[0]))) {
       const tail = (n) => { const m = n.match(/_(\d+)\.[A-Za-z0-9]+$/); return m ? Number(m[1]) : 0; };

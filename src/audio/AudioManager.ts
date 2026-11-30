@@ -1236,7 +1236,7 @@ const SOUND_DEFINITIONS: Record<SoundKey, SoundDefinition> = {
 
 
 
-    // 原文件 -14.1 LUFS，与 battle_loop 的 -13.7 LUFS 接近，沿用 0.7 保持战斗响度一致。
+    // 原文件 -14.1 LUFS，与 battle_loop 的 -13.9 LUFS 接近，沿用 0.7 保持战斗响度一致。
 
 
 
@@ -1252,6 +1252,7 @@ const SOUND_DEFINITIONS: Record<SoundKey, SoundDefinition> = {
 
 
 
+    // 🔴 [2026-11-30 主人提供「战斗音效.WAV」替换] 战略地图跟拍军团交战循环；66.2s、-13.9 LUFS；与 land_contact 同一文件（旧版已按主人令删除）
     battle_loop: sound('battle', 'battle_loop', 0.7, 0),
 
 
@@ -1424,7 +1425,7 @@ const SOUND_DEFINITIONS: Record<SoundKey, SoundDefinition> = {
 
 
 
-    // 陆战接触音景（主人 2026-08-19 提供 WAV，转 vorbis，66.9s）：**循环播放**，
+    // 陆战接触音景（2026-11-30 起与 battle_loop 同一文件「战斗音效.WAV」，66.2s）：**循环播放**，
 
 
 
@@ -1625,7 +1626,7 @@ const SOUND_DEFINITIONS: Record<SoundKey, SoundDefinition> = {
 
 
 
-    // 陆战接触音景（主人 2026-08-19 提供 WAV，转 vorbis，66.9s）：两军接触起循环垫底、13 退场停。
+    // 陆战接触音景（🔴 2026-11-30 主人「battle_loop 和 land_contact 这两个一样，都替换掉」：换成「战斗音效.WAV」，与 battle_loop 同一文件，66.2s、-13.9 LUFS；旧版已按主人令删除）：两军接触起循环垫底、13 退场停。
 
 
 
