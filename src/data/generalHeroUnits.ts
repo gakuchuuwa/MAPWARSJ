@@ -132,6 +132,7 @@ export const GENERAL_HERO_UNITS: Readonly<Record<string, string>> = {
     gelujiya_tamaer: 'hero_tamar',
     qincha_baqiman: 'hero_cumanchief',
     aiaoniya_alisita: 'hero_aristagoras',
+    boootiya_pelopidas: 'hero_aristagoras',     // 🔴 [2026-11-30 主人令] 底比斯佩洛皮达斯主将队用阿里斯塔哥拉斯兵模（按样子套，非同一人）
     gen_jogaila: 'hero_jogaila',
     // nuowei_halaer 已撤（2026-10-31）：DE 的「哈拉尔」＝哈拉尔·哈德拉达（1015–1066，青年版），
     // 与库内挪威「哈拉尔」（850–933，美发王）不是一个人 → 回落军团默认主将兵模。

@@ -94,12 +94,12 @@ const DEFECT_INVULN_SEC = 3;
 const SKILL_CAST_GAP_SEC = 3.4;
 /**
  * 🔴 [2026-11-16 主人令「两个都改」] 历史模式让画面胜负贴近史实，只走六计（不碰八环）：
- *   · 充槽：史实胜方 ×1.8、败方 ×0.2（与六计效果倍率 1.8 / 0.2 同一组数）；
+ *   · 充槽：史实胜方 ×1.5、败方 ×0.5（🔴 2026-11-30 主人令由 1.8/0.2 改；六计效果倍率仍是 1.8 / 0.2，两组数已分开）；
  *   · 绝地反击：史实胜方船力落后到对方 RALLY_RATIO 倍时，技能槽立刻充满放一计，两次至少隔 RALLY_GAP_SEC。
  * 陆战 Scene13WarLayer 同一套数。离线实测（各 60 局）：同兵 60/60、胜方兵少四成 58/60、兵少一半 56/60。
  */
-export const HIST_WIN_MULT = 1.8;
-export const HIST_LOSE_MULT = 0.2;
+export const HIST_WIN_MULT = 1.5;
+export const HIST_LOSE_MULT = 0.5;
 export const RALLY_RATIO = 0.8;
 export const RALLY_GAP_SEC = 20;
 /**
@@ -418,7 +418,7 @@ export class NavalBattleSim {
             const genMult = this.isFamous[s] ? 1.25 : 1.0;
             const tier = sideInit.eliteTier;
             const eliteMult = (tier != null && ELITE_RATE_MULTS[tier] !== undefined) ? ELITE_RATE_MULTS[tier] : 1.0;
-            // 🔴 [2026-11-16 主人令「两个都改」] 历史模式：史实胜方充槽 ×1.8、败方 ×0.2（与六计效果倍率同一组数）
+            // 🔴 [2026-11-16 主人令「两个都改」／11-30 改 1.5/0.5] 历史模式：史实胜方充槽 ×HIST_WIN_MULT、败方 ×HIST_LOSE_MULT
             const histMult = this.isScriptMode && this.favored !== null ? (this.favored === s ? HIST_WIN_MULT : HIST_LOSE_MULT) : 1;
             this.skillRateMult[s] = +(genMult * eliteMult * histMult).toFixed(2);
             this.skillRatePerSec[s] = BASE_RATE * genMult * eliteMult * histMult;

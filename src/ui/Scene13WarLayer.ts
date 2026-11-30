@@ -692,7 +692,7 @@ export class Scene13WarLayer {
     private playerSixPanicMaxTimer = 0;
     /** 双方武将技错开释放冷却（秒）：禁止双方同帧同时放技；同时满槽时攻方（0）先放，守方（1）隔 SKILL_CAST_GAP_SEC 再放 */
     private skillCastCooldown: number = 0;
-    /** 本场是否向史实胜方倾斜（历史模式且有史实胜方）：六计 1.8/0.2、充槽 1.8/0.2、绝地反击都看它 */
+    /** 本场是否向史实胜方倾斜（历史模式且有史实胜方）：六计 1.8/0.2、充槽 1.5/0.5、绝地反击都看它 */
     private historyTilt = false;
     /** 历史模式绝地反击：冷却（场景秒）与检查间隔 */
     private rallyCd = 0;
@@ -776,12 +776,12 @@ export class Scene13WarLayer {
         }
         this.historicalWinnerSide = init.historicalWinner === 'attacker' ? 0 : init.historicalWinner === 'defender' ? 1 : null;
         // 🔴 [2026-11-16 主人令「两个都改」] 历史模式让画面胜负贴近史实，只走六计（八环已不进战术模式）：
-        //    ① 充槽：史实胜方 ×1.8、败方 ×0.2（与六计效果倍率同一组数）；② 绝地反击见 stepSkill 充槽处。与海战 NavalBattleSim 同一套数。
+        //    ① 充槽：史实胜方 ×1.5、败方 ×0.5（🔴 2026-11-30 主人令由 1.8/0.2 改，六计效果仍 1.8/0.2）；② 绝地反击见 stepSkill 充槽处。与海战 NavalBattleSim 同一套数。
         this.rallyCd = 0;
         this.rallyCheckT = 0;
-        // ⚠️ 不能再用 isScriptPeriod()：剧本模式 11-12 已删、它恒 false ⇒ 原「剧本期 1.8/0.2」一直没生效。
+        // ⚠️ 不能再用 isScriptPeriod()：剧本模式 11-12 已删、它恒 false ⇒ 原「剧本期」倾斜一直没生效。
         //    🔴 [2026-11-19 主人令「请和历史模式同步」] 改按「本场有史实胜方」判，不再看 gameMode：
-        //    即时战斗（?quickbattle=1）的经典战与历史模式用同一组 1.8/0.2（六计效果 + 充槽 + 绝地反击）。
+        //    即时战斗（?quickbattle=1）的经典战与历史模式用同一套倾斜（六计效果 1.8/0.2 + 充槽 1.5/0.5 + 绝地反击）。
         //    随机/自由战斗、乱斗、平局没有史实胜方（historicalWinnerSide = null），照旧不倾斜。
         this.historyTilt = this.historicalWinnerSide !== null;
         if (this.historyTilt && this.historicalWinnerSide !== null) {
@@ -980,7 +980,7 @@ export class Scene13WarLayer {
                 // 🔴 [2026-11-03] 档位名走五级制（传奇/战略/战术/知名/存在），不再显示 T0–T4 代号
                 eliteTier: this.sideEliteTier[f] !== null ? (getEliteTierDisplayName(this.sideEliteTier[f]!) || null) : null,
                 rateMult: this.skillRateMult[f],
-                /** 本场史实倾斜倍率（1.8 胜方 / 0.2 败方，无倾斜 = 1）：CombatUI 的集气倍率说明据此拆出基础倍率 */
+                /** 本场史实充槽倾斜倍率（1.5 胜方 / 0.5 败方，无倾斜 = 1）：CombatUI 的集气倍率说明据此拆出基础倍率 */
                 tiltMult: (this.historyTilt && this.historicalWinnerSide !== null)
                     ? (this.historicalWinnerSide === f ? HIST_WIN_MULT : HIST_LOSE_MULT)
                     : 1,

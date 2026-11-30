@@ -1227,6 +1227,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "battleCategory": "野战",
         "winner": "attacker",
+        "tacticalDraw": true,
         "battle": {
             "generalId": "bfe2_xerxes_i",
             "battleId": "chron:evt_0081",
@@ -3117,6 +3118,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "SNOW",
+        "isNightBattle": true,
         "battleCategory": "攻城",
         "winner": "attacker",
         "battle": {
@@ -3147,6 +3149,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "lagoniya_lysanoridas",
             "enemyTroops": 5000,
             "weatherKind": "SNOW",
+            "isNightBattle": true,
             "introLines": []
         }
     },

@@ -449,7 +449,7 @@ function startNavalWar(
         seed,
         followedOnDefenderSide,
         favored: historicalWinner === 'attacker' || historicalWinner === 'defender' ? historicalWinner : null,
-        // 有史实胜方就向它倾斜（六计 1.8/0.2、充槽 1.8/0.2、绝地反击），与陆战 Scene13WarLayer.historyTilt 同一口径：
+        // 有史实胜方就向它倾斜（六计 1.8/0.2、充槽 1.5/0.5、绝地反击），与陆战 Scene13WarLayer.historyTilt 同一口径：
         // 🔴 [2026-11-19 主人令「请和历史模式同步」] 即时战斗经典战也走这组数，不再用 gameMode 闸门。
         // 不能用 isScriptPeriod()：剧本模式已删、它恒 false。平局（draw）没有胜方，不倾斜。
         isScriptMode: historicalWinner === 'attacker' || historicalWinner === 'defender',

@@ -28,7 +28,7 @@ import { getCityRegion } from '../systems/RegionSystem';
 import { applyLegionCultureComposition } from '../types/CultureFormations';
 import { markSpawnTierConsumed, setReservedGeneralIdsProvider } from '../legion/LegionSpawnTier';
 import { trimPathFromEnd } from '../legion/LegionMarchPath';
-import { getEuclideanDistance, joinStartToRoadPolyline, nearestPointOnPolyline } from '../core/DistanceUtils';
+import { getEuclideanDistance, joinStartToRoadPolyline, minDistanceToPolyline, nearestPointOnPolyline } from '../core/DistanceUtils';
 import { CITY_FOUNDED_YEAR } from '../data/cityFoundedYears';
 import { roadRegistry } from '../roads/RoadRegistry';
 import { clampCityTroops } from '../config/CityConfig';
@@ -4121,13 +4121,18 @@ export class PlayerQuestSystem {
      * 🔴 [2026-11-19 主人定「看据点不看势力」] 据点无在场武将 → 路过改旗；有在场武将挂在该据点 → 不动
      *    （2026-11-17 曾按「整势力无在场武将」判，阿契美尼德有将在场时途经塔普萨库斯也不改；改为据点级）。
      *    本场对手势力据点不因「敌方」特判改旗（温泉关斯巴达路过雅典曾因此收城，已删）。
-     * 本场有专门战后归属或进占安排的据点由该场结算。沿途改旗记入编年史归属改写，跳年不回滚。
+     * 本场有专门战后归属或进占安排的据点由该场结算。
+     * 🔴 [2026-11-30] 沿途改旗只管到当年，跨年回到历年归属表（表里下一次易手正好归本方才保持到那年），见 ChronicleDirector.routeClaimHolds。
      */
     private claimRouteCities(q: PlayerQuest, host: Army): void {
         const fbState = q.firstBattle;
         if (!fbState) return;
         const mine = q.factionId;
-        const pos = host.getPosition();
+        const pos = { ...host.getPosition() };
+        // 🔴 [2026-11-30] 按上一拍→这一拍走过的整段判：每拍 0.4 秒，倍速行军一拍可走 0.1° 以上，只看当前点会跨过据点漏改
+        const last = this.routeClaimLastPos?.hostId === host.id ? this.routeClaimLastPos.pos : pos;
+        const prev = getEuclideanDistance(last, pos) > 1 ? pos : last;   // 一拍挪 1° 以上＝换场瞬移，不连线
+        this.routeClaimLastPos = { hostId: host.id, pos };
         const battle = getClassicBattleById(fbState.battleId);
         const reservedCityIds = new Set([
             fbState.targetCityId,
@@ -4137,10 +4142,10 @@ export class PlayerQuestSystem {
         ]);
         for (const c of this.deps.cityManager.getCities()) {
             if (!c.factionId || c.factionId === mine || reservedCityIds.has(c.id)) continue;
-            if (getEuclideanDistance(pos, { lat: c.latitude, lng: c.longitude }) > ROUTE_CLAIM_RADIUS_DEG) continue;
+            if (minDistanceToPolyline({ lat: c.latitude, lng: c.longitude }, [prev, pos]) > ROUTE_CLAIM_RADIUS_DEG) continue;
             // 据点级：挂在该城的在场武将视为「守着」，有则不动
             if (getCityAnchoredGenerals(c.id).some((g) => isGeneralOnStage(g.generalId))) continue;
-            setChronicleCityOwner(c.id, mine);
+            setChronicleCityOwner(c.id, mine, { route: true });
             this.deps.cityManager.updateCity(c.id, { factionId: mine }, { skipCaptureLog: true });
             gameLog('expedition', `[编年史] ${host.name} 途经【${c.name}】→ 归 ${q.factionName}`);
         }
@@ -4207,6 +4212,9 @@ export class PlayerQuestSystem {
         advanceChronicle();
         this.chronicleProceed();
     }
+
+    /** 沿途改旗上一拍的军团位置（按整段判途经，见 claimRouteCities） */
+    private routeClaimLastPos: { hostId: string; pos: { lat: number; lng: number } } | null = null;
 
     /** 编年史战后进占中的军团（玩家随军；抵达改旗后推进主线） */
     private chronicleOccupy: {

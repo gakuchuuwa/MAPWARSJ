@@ -569,7 +569,7 @@ export class NavalWarLayer {
                 isFamous: !!sInit.isFamous,
                 eliteTier,
                 rateMult: sim.skillRateMult[side],
-                // 🔴 [2026-11-19 主人令「和历史模式同步」] 与陆战同一口径：史实倾斜（胜方 ×1.8 / 败方 ×0.2）已含在 rateMult 里，
+                // 🔴 [2026-11-19 主人令「和历史模式同步」] 与陆战同一口径：史实倾斜（胜方 ×1.5 / 败方 ×0.5）已含在 rateMult 里，
                 //    单列给 CombatUI 的集气倍率说明（缺了它算式对不上总倍率）。
                 tiltMult: (this.init!.isScriptMode && this.init!.favored)
                     ? (this.init!.favored === side ? HIST_WIN_MULT : HIST_LOSE_MULT)

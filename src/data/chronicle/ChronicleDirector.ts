@@ -15,11 +15,26 @@ let active = false;
 let index = 0;
 /** 已播过的区域转场屏；随存档保存，读档／换场不得再播。 */
 const briefedBridgeBattleIds = new Set<string>();
-/** 编年史战事按史载结果改写的归属（据点 → 势力 ＋ 改写当年）：优先于同年及更早的历年归属表项 */
-const cityOwners = new Map<string, { factionId: string; year: number }>();
+/**
+ * 编年史改写的归属（据点 → 势力 ＋ 改写当年）：优先于同年及更早的历年归属表项。
+ * route＝随行军团路过改旗：🔴 [2026-11-30 主人报障「佩拉军团经过不变、时代到了也不变」] 只管到当年，跨年回到历年归属表（史实）；
+ * 表里下一次易手正好归改旗方（先打下、后入表）才保持到那一年。原先一直挂到表里下一行，最长卡两千年（审计 tools/chronicle/audit-route-claim-stuck.mts）。
+ */
+const cityOwners = new Map<string, { factionId: string; year: number; route?: true }>();
 
-export function setChronicleCityOwner(cityId: string, factionId: string): void {
-    cityOwners.set(cityId, { factionId, year: currentChronicleEvent()?.year ?? Number.NEGATIVE_INFINITY });
+export function setChronicleCityOwner(cityId: string, factionId: string, opts?: { route?: boolean }): void {
+    cityOwners.set(cityId, {
+        factionId,
+        year: currentChronicleEvent()?.year ?? Number.NEGATIVE_INFINITY,
+        ...(opts?.route ? { route: true as const } : {}),
+    });
+}
+
+/** 路过改旗在 year 年是否还算数（见 cityOwners 头注） */
+export function routeClaimHolds(cityId: string, claim: { factionId: string; year: number }, year: number): boolean {
+    if (year <= claim.year) return true;
+    const next = CHRONICLE_CITY_OWNERSHIP[cityId]?.find((r) => r[0] > claim.year);
+    return !!next && next[1] === claim.factionId;
 }
 
 /** 编年史推演中某年各据点的史实归属（历年归属表 ＋ 战事改写）；不在推演中返回空 */
@@ -35,6 +50,7 @@ export function chronicleOwnershipAt(year: number): ReadonlyMap<string, string> 
         if (hit) { out.set(cityId, hit[1]); tableYear.set(cityId, hit[0]); }
     }
     for (const [cityId, o] of cityOwners) {
+        if (o.route && !routeClaimHolds(cityId, o, year)) continue;
         if (o.year <= year && o.year >= (tableYear.get(cityId) ?? Number.NEGATIVE_INFINITY)) out.set(cityId, o.factionId);
     }
     return out;
@@ -69,7 +85,7 @@ export interface ChronicleSaveState {
     index: number;
     /** 当前场的事件 ID（2026-11-16 起）：主线重排顺序后按 ID 恢复，序号只作旧档兜底 */
     eventId?: string;
-    cityOwners: [string, { factionId: string; year: number }][];
+    cityOwners: [string, { factionId: string; year: number; route?: true }][];
     /** 已消费的区域转场屏（旧档缺省时为空） */
     briefedBridgeBattleIds?: string[];
 }
@@ -102,6 +118,7 @@ export function restoreChronicleSaveState(state: ChronicleSaveState | null | und
                 cityOwners.set(cityId, {
                     factionId: entry.factionId,
                     year: Number.isFinite(entry.year) ? entry.year : Number.NEGATIVE_INFINITY,
+                    ...((entry as { route?: true }).route ? { route: true as const } : {}),
                 });
             }
         }
