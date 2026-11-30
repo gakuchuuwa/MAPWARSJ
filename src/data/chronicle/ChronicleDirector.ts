@@ -10,6 +10,7 @@ import { getGameMode } from '../generalOnStage';
 import { CHRONICLE_MAINLINE } from './ChronicleMainline.generated';
 import type { ChronicleMainlineEvent } from './ChronicleTypes';
 import { CHRONICLE_CITY_OWNERSHIP } from './ChronicleCityOwnership';
+import { FACTION_SPAN } from '../FactionLifeYears';
 
 let active = false;
 let index = 0;
@@ -81,6 +82,12 @@ export function chronicleOwnershipAt(year: number): ReadonlyMap<string, string> 
             if (!routeClaimHolds(cityId, o, year, running)) continue;
         }
         if (o.year <= year && o.year >= (tableYear.get(cityId) ?? Number.NEGATIVE_INFINITY)) out.set(cityId, o.factionId);
+    }
+    // 🔴 [2026-11-30 主人令「没有势力了，就归文化呀」「就跟开局一样，那些没有势力的据点，都归文化」]
+    //    归属的势力这一年已灭亡（或尚未建立）→ 同开局无主据点，归文化（panshu＝无势力，旗面贴据点文化符号）
+    for (const [cityId, f] of out) {
+        const span = FACTION_SPAN[f];
+        if (span && (year < span.start || year > span.end)) out.set(cityId, 'panshu');
     }
     return out;
 }

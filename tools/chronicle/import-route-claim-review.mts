@@ -45,7 +45,11 @@ const CC_REJECT = new Map<string, string>([
     // 准噶尔 1717 入藏一组里混进了新疆的城：1720 清军只驱准出藏，龟兹、克里雅山口 1759 平准回之前从未归清
     ['city_yiluolucheng|zhunge', 'CC：龟兹在塔里木，不在西藏；1720 清只收藏地，此城 1759 才归清'],
     ['city_keliyashankou|zhunge', 'CC：克里雅山口在昆仑北麓，同上，1720 不归清'],
+    // BB 第二轮撤回：阿里一带 1717 准噶尔只是过兵未设治；吉麦城址未定。只留卫藏的萨迦、桑珠孜、江孜
+    ...['city_qionglong', 'city_mapangyongcuo', 'city_rituzong', 'city_zhadunzong', 'city_longmucuo', 'city_gadake', 'city_payangyi', 'city_saga', 'city_jimai']
+        .map((id) => [`${id}|zhunge`, 'BB 撤回：1717 准噶尔过兵未设治／城址未定'] as [string, string]),
 ]);
+// 第二轮（未导入 67 行）的定案不走本脚本，已按 DD/BB 建议由 CC 逐条裁定后直接改表，行尾注「路过改旗核对第二轮2026-11-30」
 
 const add = new Map<string, [number, string][]>();   // 每城要插的表项
 const taken = new Map<string, { f: string; s: number; e: number }[]>();   // 已收的区间，同方同段多场路过只记一次

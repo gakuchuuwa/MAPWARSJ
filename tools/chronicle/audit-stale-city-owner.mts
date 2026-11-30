@@ -2,6 +2,8 @@
  * 审计：历史模式里据点归属停在已灭亡势力上（2026-11-18）。
  * 回放：据点历年归属表 ＋ 主线各场战后易手（ChronicleDirector.chronicleOwnershipAt 同口径），
  * 某城某段归属的势力在 FACTION_SPAN 里已终止、却一直持续到下一次变更（或主线终点），就报出来。
+ * 🔴 2026-11-30 起游戏里这些段自动归文化（主人「没有势力了，就归文化」，chronicleOwnershipAt 末段），本身不是错；
+ *    只有史书记载这段时间该城另有统治者时，才要补表。
  * 跑法：npx tsx --import ./tools/sim-preload.mjs tools/chronicle/audit-stale-city-owner.mts [宽限年数=5]
  */
 import { CHRONICLE_MAINLINE } from '../../src/data/chronicle/ChronicleMainline.generated';
