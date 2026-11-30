@@ -2273,7 +2273,8 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
             const defCityRec: any = this.defenderCityRecord();
             const outLat = defCityRec?.lat ?? this.centerLat ?? 30;
             const outLng = defCityRec?.lng ?? this.centerLng ?? 110;
-            const inAnatolianPlateau = outLat >= 36 && outLat <= 41.5 && outLng >= 28.5 && outLng <= 43;
+            // 🔴 [2026-11-30 主人定「按60°改」] 大佛、佛塔只在东经 60° 以东（佛教传到过的草原与中亚）出现；以西（安纳托利亚、巴尔干、潘诺尼亚、东欧草原）只留墓地、毡帐、遗迹
+            const nomadBuddhistOk = outLng >= 60;
             const outskirtsYear = Number((this as any).techYearGetter?.() ?? (this as any).techYear ?? (window as any).game?.timeSystem?.getYear?.() ?? 1000);
             const inEgyptNileOutskirtsGeo =
                 (outLat >= 27 && outLat <= 31.8 && outLng >= 24 && outLng <= 33.0)
@@ -2355,8 +2356,7 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
                                             ]
                                             : isNomadOutskirts
                                                 ? [
-                                                    'BUILDING:SCEN_BUDDHA_STATUE',
-                                                    'BUILDING:SCEN_PAGODA_A', 'BUILDING:SCEN_PAGODA_C',
+                                                    ...(nomadBuddhistOk ? ['BUILDING:SCEN_BUDDHA_STATUE', 'BUILDING:SCEN_PAGODA_A', 'BUILDING:SCEN_PAGODA_C'] : []),
                                                     'BUILDING:YURT_A', 'BUILDING:SCEN_GRAVES', 'BUILDING:SCEN_ANCIENT_RUINS',
                                                 ]
                                                 : isPaganNorthOutskirts
@@ -2450,9 +2450,7 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
                         }
                     } else {
                         // DE 城郊名胜古刹院落配套组合（主殿/古塔/修道院 + 配套僧舍/偏殿/祭坛 + 石径 + 花坛 + 牌坊/雕像）
-                        const tmAsset = pickUniqueOutskirts(inAnatolianPlateau
-                            ? templeMonumentPool.filter(asset => asset !== 'BUILDING:SCEN_BUDDHA_STATUE')
-                            : templeMonumentPool);
+                        const tmAsset = pickUniqueOutskirts(templeMonumentPool);
                         const tmScale = /CATHEDRAL|COLOSSEUM|AMPHITHEATRE|GREAT_PYRAMID|DOME_OF_THE_ROCK|SANCHI_STUPA|GOL_GUMBAZ/.test(tmAsset)
                             ? 0.68
                             : 0.78;
@@ -2469,9 +2467,7 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
                         pushOutskirtsSprite('DECAL_PATH_4', sx, sy + 42, 0.92, -6, false, 0);
 
                         const wingShrineAsset = (isTibetOutskirts || isHexiOutskirts)
-                            ? (tmAsset === 'BUILDING:SCEN_PAGODA_C'
-                                ? (inAnatolianPlateau ? 'BUILDING:SCEN_PAGODA_A' : 'BUILDING:SCEN_BUDDHA_STATUE')
-                                : 'BUILDING:SCEN_PAGODA_C')
+                            ? (tmAsset === 'BUILDING:SCEN_PAGODA_C' ? 'BUILDING:SCEN_BUDDHA_STATUE' : 'BUILDING:SCEN_PAGODA_C')
                             : isNomadOutskirts
                                 ? (mRnd() < 0.4 ? 'BUILDING:SCEN_FLAG_RITUAL_A' : (mRnd() < 0.7 ? 'BUILDING:YURT_E' : 'BUILDING:SCEN_GRAVES'))
                                 : isPaganNorthOutskirts

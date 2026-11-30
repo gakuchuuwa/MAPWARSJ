@@ -818,3 +818,49 @@ Edge CPU 采样（renderUnit 内）：`renderInfo` 自身最大——每军团�
 - 页面内存明细（memory-infra）：malloc 1.2GB、blink_gc 1.1GB（其中 `GeometryMapperTransformCache::Plane` 68 万个对象 188MB）、
   canvas 656MB（1139 个画布）、array_buffer 544MB。未进一步处理。
 - 河流 pan-skip（`installRendererPanSkip`）开关前后 `d` 重设次数相同，仍未证明有收益。
+
+## P. 战术战斗掉帧 —— 推演函数太大，浏览器从不优化编译（2026-11-30）
+
+**起因**：主人 11-29 一晚 61 场战术战斗，实时帧率中位 49、最慢一成在 38 以下；主人的 OBS 按 4K 60 帧录（`%APPDATA%/obs-studio/basic/profiles/*/basic.ini` 里 FPSCommon=60）。
+同一晚战略地图跟拍中位 58～59 帧，不在本案范围。
+
+**量法**（主人不用动手）：`scratch/_probe_tac_battle_20261130.mjs`。无头 Chrome，真显卡（ANGLE / D3D11 / GTX 1660 Ti），
+视口 2560×1440、DPR 1.5（与主人屏一致）；拦截外网、`/live-api`，`/api/*` 写盘请求一律假装成功（不污染主人的 scratch 日志）。
+`?quickbattle=1` 开经典战「普拉提亚之战」（1852 人）；`MODE=history` 走历史模式，等第一场仗（帕萨尔加德之战，1704 人）。
+函数级耗时用 CDP `Profiler`（热行用 `_probe_tac_prof_lines_20261130.mjs`）；样式失效来源用 `INVAL=1` 配 `_probe_tac_inval_20261130.mjs`。
+
+**真凶**：`Scene13WarLayer.step` 有 1630 行，超过了 V8 TurboFan 的函数体积上限（`--max-optimized-bytecode-size`，默认 60KB 字节码），
+所以整场战斗都在跑基线（Sparkplug）代码，从没被优化过。没有任何报错或警告。
+- 查法：无头加 `--js-flags=--allow-natives-syntax`，在页面里跑 `%GetOptimizationStatus(fn)`。本版 Chrome 158 的位含义：
+  8＝已优化、16＝Maglev、32＝TurboFan、16384＝只有基线代码、131072＝从没编译过。step 的结果一直是 16385（只有基线）。
+- 坐实：加 `--js-flags=--max-optimized-bytecode-size=600000` 后，step 立刻被 TurboFan 优化。
+- CPU 采样里的样子：tick 里 `this.step(dt)` 那一行的「自身耗时」有 2.5ms/帧，很容易被当成采样误差。
+
+**修法**：把逐兵循环的循环体原样拆成 `stepMan`（`_split_step_20261130.mjs`）。
+- 只把属于这层循环的 12 个 `continue` 改成 `return`。内层循环、内层函数里的跳转都不动。
+- 用 TypeScript 类型检查器核对循环体用到的 step 局部变量，只有 dt / deploying / laneLeaders / laneFormationSpeeds / standbyGoal 五个。全部作为参数传入，循环体里没有给它们赋值，也没有和模块顶层的名字重名。
+- 改前的循环体与改后的方法体逐行 diff，只差这 12 行。
+- 拆完后，在默认上限下 step 和 stepMan 都是 TurboFan。
+
+**前 → 后**（改前、改后交替跑，每次换文件后都核对磁盘校验值和 dev 服务实际吐出的代码；开战 20～32 秒、取中位）：
+
+| 场景 | 推演 ms/帧（p95） | 主线程 ms/帧 | 帧率 |
+|---|---|---|---|
+| 普拉提亚 1852 人，各 3 轮 | 6.4（11.5）→ 4.6（7.6） | 16.1 → 14.7 | 56 → 57 |
+| 历史模式帕萨尔加德 1704 人，各 2 轮 | 5.3（10.1）→ 4.2（6.9） | 13.2 → 11.9 | 58 → 59 |
+
+无头机器很空、帧率本来就贴着 60 的上限，所以帧率涨得不多。省下的约 1.3～1.8ms/帧，要到主人那台同时开着 OBS 的机器上才显出来，那里一帧要 20ms 左右。
+
+**测量上踩的坑**
+- `--allow-natives-syntax` 会让旧版 step（基线代码）变慢：同一份旧代码，带这个参数推演要 9.3～10.9ms，不带只要 6.4ms。**比耗时的对照一律不带它**，只拿它查档位。
+- 在这台机器上，往 `src` 覆盖大文件偶尔会 `Permission denied`（文件被别的进程占着），`cp` 失败了也不会中断脚本。第一次交替对照就因此三轮没换成版本、整组作废。换文件后必须核对磁盘 md5，并用 curl 确认 dev 服务吐出的就是这一版（见 `scratch/_ab_bench_tac_20261130.sh` 的 put()；里面的路径与 md5 是这次的，照做法改）。
+- 无头里用 `import('/src/...')` 拿模块函数时，要用游戏实际导入的那个带 `?t=` 的地址。否则拿到的是另一份没执行过的模块，档位显示 131072（见记忆 headless-probe-module-instance）。
+
+**本轮量到的「不是瓶颈」/ 没改的**
+- 强制同步排版（脚本里的 Layout）：无头的即时战斗、历史模式都是 0。主人落盘里 longFrames 的「强制同步布局 11 秒」无头复现不了。LoAF 的 forcedStyleAndLayoutDuration 也包含样式重算，在主人那台忙机器上会被放大。
+- 每帧约 0.35ms 的强制样式重算，起点是绘制里的 `ctx.font =`；有乱入者或维序者名牌时，画名牌文字（strokeText / fillText）同样会触发。试过「字体没变就不赋值」，结果重算只是挪到了画名牌那一行，耗时不变，已撤回。
+  根源是每帧都有 DOM 在改样式：六计集气条 `s13-skill-fill` 的宽度几乎每帧都变，而且带 `transition: width 0.1s`；另有一个无类名 DIV 在跑 CSS 动画。玩家战术面板每 200ms 重写一次 innerHTML，会经 body 上的 `:has()` 牵动 #event-display、#player-hero-panel、#subtitle-banner 一起重算。这些合计约 1ms/帧。没改，因为集气条去掉过渡会改变画面。
+- drawImage 约 4ms/帧：每帧逐个画大约 2700 个兵、树、旗，兵模已经是染色好的位图，单次约 1.6µs，是 Canvas 2D 的下限。要再降只能换成 WebGL 批量绘制。
+- 主人机器真正的长帧（GC、Commit 卡顿）这次没碰：一局下来图片缓存按像素估算约 4.8GB，四个大缓存都顶到上限（见案例 O「内存吃紧」）。
+
+**🔴 规则**：别把 stepMan 合回 step，也别往任何一段里再塞几百行。超过上限会悄悄退回基线代码，变慢也不会报错。加大段逻辑另起方法；改完用上面的 `%GetOptimizationStatus` 看一眼。

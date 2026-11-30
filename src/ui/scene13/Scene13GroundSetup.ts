@@ -1134,7 +1134,8 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
     const defRec: any = this.defenderCityRecord();
     const mapLat = defRec?.lat ?? this.centerLat ?? 30;
     const mapLng = defRec?.lng ?? this.centerLng ?? 110;
-    const inAnatolianPlateau = mapLat >= 36 && mapLat <= 41.5 && mapLng >= 28.5 && mapLng <= 43;
+    // 🔴 [2026-11-30 主人定「按60°改」] 大佛、佛塔只在东经 60° 以东（佛教传到过的草原与中亚）出现；以西（安纳托利亚、巴尔干、潘诺尼亚、东欧草原）只留墓地、毡帐、遗迹
+    const nomadBuddhistOk = mapLng >= 60;
     // 野战当地村落/商镇/遗迹应按战场所处地区（最近据点 buildingStyle）建造，
     // 不能因为外来军队（如前 312 年安提柯在加沙、蒙古在东欧）作守方就把当地建筑画成外来文明风格。
     const localRawStyle = defRec?.buildingStyle ?? this.environmentPlan?.buildingStyle;
@@ -1764,8 +1765,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                                         ]
                                         : isNomad
                                             ? [
-                                                'BUILDING:SCEN_BUDDHA_STATUE',
-                                                'BUILDING:SCEN_PAGODA_A', 'BUILDING:SCEN_PAGODA_C',
+                                                ...(nomadBuddhistOk ? ['BUILDING:SCEN_BUDDHA_STATUE', 'BUILDING:SCEN_PAGODA_A', 'BUILDING:SCEN_PAGODA_C'] : []),
                                                 'BUILDING:SCEN_GRAVES', 'BUILDING:YURT_A',
                                                 'BUILDING:SCEN_ANCIENT_RUINS', 'BATTLEFIELD:ANCIENT_RUINS',
                                             ]
@@ -1975,9 +1975,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                     }
                 } else {
                     // DE 宗教圣地院落配套组合：修道院/古塔/大佛/遗迹主建筑 + 配套僧舍/偏殿/祭坛 + 石径 + 对称花坛 + 鸟居/雕像/幡旗
-                    const mAsset = pickUniqueFromPool(inAnatolianPlateau
-                        ? monumentPool.filter(asset => asset !== 'BUILDING:SCEN_BUDDHA_STATUE')
-                        : monumentPool);
+                    const mAsset = pickUniqueFromPool(monumentPool);
                     const mScale = /AMPHITHEATRE|COLOSSEUM|ARCH_OF_CONSTANTINE|SANCHI_STUPA|CATHEDRAL|GREAT_PYRAMID|DOME_OF_THE_ROCK|GOL_GUMBAZ/.test(mAsset)
                         ? 0.68
                         : 0.80;
@@ -1986,9 +1984,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
 
                     // 必配附属建筑：配套僧舍/偏殿/祭坛（使宗教圣地形成完整院落，不孤零零单立）
                     const shrineWingAsset = (isTibet || isHexi)
-                        ? (mAsset === 'BUILDING:SCEN_PAGODA_C'
-                            ? (inAnatolianPlateau ? 'BUILDING:SCEN_PAGODA_A' : 'BUILDING:SCEN_BUDDHA_STATUE')
-                            : 'BUILDING:SCEN_PAGODA_C')
+                        ? (mAsset === 'BUILDING:SCEN_PAGODA_C' ? 'BUILDING:SCEN_BUDDHA_STATUE' : 'BUILDING:SCEN_PAGODA_C')
                         : isNomad
                             ? (mAsset === 'BUILDING:YURT_A' ? 'BUILDING:SCEN_FLAG_RITUAL_A' : (mAsset.includes('PAGODA') || mAsset.includes('BUDDHA') ? 'BUILDING:YURT_E' : 'BUILDING:SCEN_GRAVES'))
                             : isPaganNorth
