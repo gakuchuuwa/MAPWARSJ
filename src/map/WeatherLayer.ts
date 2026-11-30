@@ -35,8 +35,9 @@ const FADE_OUT_MS = 3_800;
  *  原为「上一团生成后 32~44 秒」，而一团本身就下 24~48 秒 ⇒ 约八成时间都有天气、一段接一段。 */
 const WEATHER_GAP_MS = 300_000;
 const WEATHER_GAP_JITTER_MS = 40_000;
-/** 气团跨入不兼容气候带后的防抖宽限（毫秒）：短暂擦过边界不中断，持续不兼容才平滑淡出，绝不原地秒切异类天气 */
-const WEATHER_MISMATCH_GRACE_MS = 1_200;
+/** 气团跨入不兼容气候带后的防抖宽限（毫秒）：短暂擦过边界不中断，持续不兼容才淡出并换成当地天气续下，绝不原地秒切。
+ *  实测跟拍行军擦过小片沙漠/绿洲约 4.5 秒就回来，原 1.2 秒太短 */
+const WEATHER_MISMATCH_GRACE_MS = 6_000;
 /** 首团自然天气等待 world-base.png 加载就绪的最长兜底时长（毫秒） */
 const WORLD_BASE_WAIT_MAX_MS = 8_000;
 
@@ -402,13 +403,14 @@ export class WeatherLayer extends L.Layer {
 
         // 1. 推进现有天气气团漂移、季节/地域兼容性检查与闪电计时，清理过期或远离视口的气团
         const viewCosLat = Math.max(0.25, Math.cos((center.lat * Math.PI) / 180));
+        const successors: WeatherCell[] = [];
         this.cells = this.cells.filter((c) => {
             if (now >= c.expiresAt) return false;
             c.lat += c.vLat * dt;
             c.lng += c.vLng * dt;
 
-            // 跨气候带或季节更替时，不再原地硬改 c.kind（避免刚要下雨瞬间秒切沙尘暴并锁死），
-            // 而是经短时防抖后停止追随并平滑淡出散去；史载锁定气团（编年史强制天气）豁免。
+            // 跨气候带或季节更替时，不原地硬改 c.kind（避免秒切），而是防抖后旧气团淡出、
+            // 换成当地相容的天气淡入，续满原定时长；史载锁定气团（编年史强制天气）豁免。
             let isCompatible = true;
             if (!c.lockedKind) {
                 const coerced = coerceWeatherKindForLocation(c.kind, {
@@ -425,8 +427,23 @@ export class WeatherLayer extends L.Layer {
                     } else if (now - c.mismatchSince >= WEATHER_MISMATCH_GRACE_MS) {
                         const nextExpire = now + FADE_OUT_MS;
                         if (c.expiresAt > nextExpire) {
+                            // 🔴 [2026-11-30] 跟拍行军跨气候带：旧天气淡出、当地天气淡入接着下完这一分钟（原来直接散掉，一团只剩几秒）
+                            const replaced = c.expiresAt - nextExpire >= 8_000;
+                            if (replaced) {
+                                successors.push({
+                                    ...c,
+                                    id: this.nextCellId++,
+                                    kind: coerced,
+                                    lat: center.lat,
+                                    lng: center.lng,
+                                    spawnedAt: now - FADE_IN_MS * 0.5,   // 半程起淡入，交接时不露出一两秒晴天
+                                    nextLightningAt: now + 2_200 + Math.random() * 3_500,
+                                    lightningEndAt: 0,
+                                    mismatchSince: undefined,
+                                });
+                            }
                             c.expiresAt = nextExpire;
-                            if (c.expiresAt - c.spawnedAt < 25_000) {
+                            if (!replaced && c.expiresAt - c.spawnedAt < 25_000) {
                                 this.nextSpawnAllowedAt = Math.min(this.nextSpawnAllowedAt, c.expiresAt + 45_000);
                             }
                         }
@@ -468,6 +485,7 @@ export class WeatherLayer extends L.Layer {
             }
             return true;
         });
+        if (successors.length) this.cells.push(...successors);
 
         // 2. 若当前视口内尚无活跃气团，按自然节律在当前视野附近生成符合当地气候与季节的天气气团
         //    首团等待 world-base.png 加载就绪（最长兜底 8s），避免开局底图未就绪先刷雨、加载完瞬间不兼容

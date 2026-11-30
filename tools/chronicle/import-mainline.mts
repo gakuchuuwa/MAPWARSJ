@@ -1581,6 +1581,7 @@ for (const s of orderedScript) {
         const role = s.role ?? 'attacker';
         ev.battleCategory = battleCategory;
         ev.winner = s.winner;
+        if (s.tacticalDraw) ev.tacticalDraw = true;
         ev.battle = {
             generalId: s.leadGeneralId,
             battleId: `chron:${s.eventId}`,

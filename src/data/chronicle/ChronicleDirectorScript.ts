@@ -50,6 +50,8 @@ export interface ChronicleScriptEntry {
     enemyGeneralId?: string;
     /** 史载胜方（按史，不按游戏胜负） */
     winner?: 'attacker' | 'defender' | 'draw';
+    /** 🔴 [2026-11-30 主人令「温泉关设为平局，斯巴达和波斯的武将技集气速度就一致了」] 战术模式按平局打（不倾斜）；史载胜方、兵力、播报照旧 */
+    tacticalDraw?: true;
     /** 受这一战影响的据点：开战前归史实守方、战后归史载结果（攻城战的被攻城必填） */
     city?: { cityId: string; before: string; after: string };
     /** 出发据点：玩家到此与随行主将会合、军团自此起兵（不填＝主将所挂据点）；同一主将连战时军团自上一战场续行，不用此项 */
@@ -122,7 +124,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0072', '3', 'gen_datis', 'attacker', 'xila', 'defender', { enemyGeneralId: 'gen_miltiades', from: 'city_magarsos', troops: 10500, route: [p('米利都', 37.5303, 27.2783, sea())], finalLeg: sea('卡里斯托斯') }),
     // ── 第 4 棒 · 薛西斯入侵 ──
     // from＝撒狄（斯法尔德）：希罗多德 VII.37 薛西斯自撒狄进兵；段表勿再盖成斯巴达（那是列奥尼达路线）
-    B('evt_0081', '4', 'bfe2_xerxes_i', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'gen_leonidas', from: 'city_sifaerde', troops: 30000, loserTroops: 7000, route: [p('羊河', 40.332, 26.6, land())], finalLeg: land() }),
+    B('evt_0081', '4', 'bfe2_xerxes_i', 'attacker', 'lagoniya', 'attacker', { enemyGeneralId: 'gen_leonidas', from: 'city_sifaerde', troops: 30000, loserTroops: 7000, tacticalDraw: true, route: [p('羊河', 40.332, 26.6, land())], finalLeg: land() }),
     // ↑ 兵力：波斯军今人估计 7 万以上（封顶记 3 万）；希腊联军希罗多德 VII.202–203 列伯罗奔尼撒约 3,100 人＋中希腊诸邦，今人合计约 7,000
     // 温泉关破后波斯入雅典焚卫城（希罗多德 VIII.50–55），萨拉米斯开战时雅典在波斯手里；战后薛西斯退兵，雅典人回城（VIII.97–117、IX.3）
     B('evt_0082', '4', 'bfe2_xerxes_i', 'attacker', 'xila', 'defender', { enemyGeneralId: 'gen_themistocles', from: 'city_yadian', city: at('city_yadian', 'aqimeinide', 'xila'), troops: 30000, route: [p('雅典', 37.98, 23.72, land())], finalLeg: sea() }), // 🔴 [2026-11-27 UU30] AA纠偏：保留雅典 at；加经雅典陆路

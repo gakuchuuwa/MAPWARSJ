@@ -74,7 +74,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'SPARTANS_CASTLE_AGE3', castleName: '斯巴达 泰格特斯山青石重垒',
         formationMode: 'fish_scale',
         shipId: 'HERO_AEGINETAN',
-        commanderUnit: 'hero_brasidas',
+        commanderUnit: 'hero_leonidas',
         slots: [
             { type: 'elite_hippeus', count: 3 },
             { type: 'polemarch', count: 4 },
@@ -2389,7 +2389,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'SICI_CASTLE_AGE3', castleName: '西西里 诺曼巴勒莫王宫堡',
         formationMode: 'fish_scale',
         shipId: 'HERO_DIONYSUS',
-        commanderUnit: 'hero_cleon',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_rogerbosso（主将队须为古典时代的英雄或精英兵）
+        commanderUnit: 'hero_brasidas',   // 🔴 [2026-10-19 主人令「古典军团的必须套用古典时代的英雄和精英兵」] 原 hero_rogerbosso（主将队须为古典时代的英雄或精英兵）
         slots: [
             { type: 'hoplite', count: 3 },
             { type: 'hippeus', count: 4 },
@@ -4647,7 +4647,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'GREEK_CASTLE_AGE3', castleName: '爱奥尼亚 希腊古典通用要塞',
         formationMode: 'fish_scale',
         shipId: 'LEMBOS',
-        commanderUnit: 'hero_leonidas',
+        commanderUnit: 'hero_cleon',
         slots: [
             { type: 'sacred_band', count: 3 },
             { type: 'elite_hoplite', count: 4 },

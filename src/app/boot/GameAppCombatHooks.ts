@@ -209,7 +209,7 @@ function resolveScene13HistoricalWinner(
         ?? null;
     const chronEv = getChronicleEventByBattleId(battleId);
     if (chronEv?.winner) {
-        if (chronEv.winner === 'draw') return 'draw';
+        if (chronEv.winner === 'draw' || chronEv.tacticalDraw) return 'draw';
         const heroSide: 'attacker' | 'defender' | null = attHero ? 'attacker' : defHero ? 'defender' : null;
         if (heroSide && chronEv.battle) {
             const leadRole: 'attacker' | 'defender' = chronEv.battle.role ?? 'attacker';
