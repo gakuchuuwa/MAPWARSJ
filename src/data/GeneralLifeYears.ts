@@ -1639,7 +1639,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     gen_bolusi: { birth: -360, death: -325, kaoju: '推定' },  // 波鲁斯
     xiaofulijiya_aerxitis: { birth: -465, death: -422, kaoju: '推定' },  // 阿尔西提斯
     kanan_azemier: { birth: -370, death: -332, kaoju: '推定' },  // 阿泽米尔
-    feilisidin_batisi: { birth: -375, death: -330, kaoju: '推定' },  // 巴提斯
+    feilisidin_batisi: { birth: -375, death: -332, kaoju: '推定' },  // 巴提斯：卒前332（库尔提乌斯第四卷第六章，加沙城破被处死）
     gen_bir_hambir: { birth: 1550, death: 1620, kaoju: '推定' },  // 比尔汉比尔
     gen_ivan_sratsimir: { birth: 1324, death: 1397 },  // 伊凡斯拉齐
     gen_fasilides: { birth: 1603, death: 1667 },  // 法西里德
@@ -1672,7 +1672,7 @@ xihai_d_fuyun: { birth: 550, death: 635, kaoju: '推定' },  // 伏允（吐谷�
     ameng_jisi: { birth: -380, death: -325, kaoju: '推定' },  // 阿曼阿托
     eerbulushi_beisusi: { birth: -370, death: -329, kaoju: '推定' },  // 贝苏斯
     aliya_satibazanishi: { birth: -375, death: -328, kaoju: '推定' },  // 萨提巴扎尼斯
-    xuliya_shoujiang: { birth: -380, death: -318, kaoju: '推定' },  // 马泽乌斯
+    xuliya_shoujiang: { birth: -380, death: -328, kaoju: '推定' },  // 马泽乌斯：卒前328（阿里安第四卷第十八章，巴比伦总督任上去世）
     emesene_xierkuhe: { birth: 1105, death: 1169, kaoju: '推定' },  // 🔴 [2026-10-25 按史] 希尔库赫：卒 1169（原 1146 误）
     sute_spitamenes: { birth: -370, death: -328, kaoju: '推定' },  // 斯皮塔米尼斯
     jiduoluoxiya_xibiertiwusi: { birth: -370, death: -319, kaoju: '推定' },  // 西比尔提乌斯

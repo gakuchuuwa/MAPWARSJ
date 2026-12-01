@@ -2431,6 +2431,9 @@ export class PlayerQuestSystem {
         (host as Army & { classicBattleId?: string }).classicBattleId = battleIdOf(fb);
         host.chronicleKeep = isChronicleBattleId(battleIdOf(fb));
         delete (host as Army & { __routeRest?: unknown }).__routeRest;   // 换了一场：上一场没走完的途经地作废
+        // 🔴 [2026-12-01 主人报障「前331年第二屏不播报」] 上一场的整条行军折线也作废：同将连战沿用旧折线，
+        //    播报器在旧路线上找不到「佩鲁西姆@2」等挂点，后面各屏全卡到抵达战场才念
+        delete (host as Army & { __chronicleFullPath?: unknown }).__chronicleFullPath;
         (host as Army & { firstBattleTargetCityId?: string }).firstBattleTargetCityId =
             fb.targetCityId ?? (effectiveBattleType === 'siege' ? city.id : undefined);
         host.scriptMarchExempt = true;
