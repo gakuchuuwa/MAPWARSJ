@@ -148,6 +148,7 @@ uniform float uMapSize;
 uniform float uTime;
 uniform float uIsIce;
 uniform float uIsNaval;
+uniform float uWetShoreStrength;
 uniform vec2 uNoiseOff;
 uniform vec3 uSeasonTint;
 uniform vec4 uSeasonGold;
@@ -280,7 +281,7 @@ void main() {
   float wetShore = smoothstep(0.32, 0.46, wPerturb);
   vec3 wetSandCol = colSand * vec3(0.76, 0.70, 0.60);
   vec3 riverbedCol = colSand * vec3(0.85, 0.81, 0.72);
-  landCol = mix(landCol, wetSandCol, wetShore * 0.72);
+  landCol = mix(landCol, wetSandCol, wetShore * uWetShoreStrength);
   
   // ── 水体与冬季冰面渲染（保留气候水体贴图本色 + 深浅渐变 + 冰面静止质感） ──
   vec3 waterCol;
@@ -965,6 +966,7 @@ export class Scene13GroundLayerGL {
       uTime: U('uTime'),
       uIsIce: U('uIsIce'),
       uIsNaval: U('uIsNaval'),
+      uWetShoreStrength: U('uWetShoreStrength'),
       uNoiseOff: U('uNoiseOff'),
       uSeasonTint: U('uSeasonTint'),
       uSeasonGold: U('uSeasonGold'),
@@ -1116,10 +1118,12 @@ export class Scene13GroundLayerGL {
     this.smoothWater = sw;
     this.smoothForest = sf;
 
-    // 沿水陆交界岸线铺设宽幅圆滑过渡沙带
+    // 长平、伊阙和易水使用烘焙图里的河滩。其余地图沿水陆交界保留默认沙带。
+    const siteId = data.header?.skeleton?.siteId;
+    const autoShoreSand = siteId !== 'bf_changping' && siteId !== 'evt_0273' && siteId !== 'evt_0342';
     for (let i = 0; i < N * N; i++) {
       const w = sw[i];
-      if (w > 0.18 && w < 0.58) {
+      if (autoShoreSand && w > 0.18 && w < 0.58) {
         const shoreSand = 1.0 - Math.abs(w - 0.38) / 0.20;
         sb[i] = Math.max(sb[i], shoreSand * 0.92);
       }
@@ -1349,6 +1353,8 @@ export class Scene13GroundLayerGL {
     gl.uniform1f(this.loc.uTime as WebGLUniformLocation, performance.now() * 0.001);
     gl.uniform1f(this.loc.uIsIce as WebGLUniformLocation, this.isIce ? 1.0 : 0.0);
     gl.uniform1f(this.loc.uIsNaval as WebGLUniformLocation, this.isNaval ? 1.0 : 0.0);
+    const siteId = this.data.header?.skeleton?.siteId;
+    gl.uniform1f(this.loc.uWetShoreStrength as WebGLUniformLocation, siteId === 'bf_changping' || siteId === 'evt_0273' || siteId === 'evt_0342' ? 0.12 : 0.72);
     gl.uniform2f(this.loc.uNoiseOff as WebGLUniformLocation, this.noiseOff[0], this.noiseOff[1]);
     if (this.seasonProfile) {
       const ts = (window as any).game?.timeSystem;
@@ -1709,6 +1715,8 @@ export class Scene13GroundLayerGL {
     const c = this.screenToCell(screenX, screenY, W, H);
     const px = this.fieldPixels;
     if (!c || !px || !this.fieldTex) return;
+    const siteId = this.data.header?.skeleton?.siteId;
+    preserveWater ||= siteId === 'evt_0273' || siteId === 'evt_0342';
     const N = this.N;
     const r = radiusCells;
     const pad = 2.8;

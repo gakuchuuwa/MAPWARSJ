@@ -181,8 +181,7 @@ export function getWonderGateYear(): number | null {
  * 闸门年份为 null（乱斗 / 编辑器 / 剧本已打完）→ 一律已建成；
  * 年代表里查不到的兜底显示（`tools/audit-wonder-coverage.mts` 保证在用奇观全部登记了年代）。
  */
-export function isWonderFounded(asset: string): boolean {
-    const year = gateYearProvider();
+export function isWonderFounded(asset: string, year: number | null = gateYearProvider()): boolean {
     if (year == null) return true;
     const founded = WONDER_FOUNDED_YEAR[asset];
     if (founded == null) return true;

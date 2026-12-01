@@ -3104,10 +3104,11 @@ export class Scene13WarLayer {
                 //    必须是同步的：异步会让城池件表晚于「出兵口布阵」就绪 ⇒ 八方向出兵整支落到旧 13 回退阵型
                 //    （实测八个方向基座恒为 512,450）。战略地图那条路不传原生表，一个像素不动。
                 this.deCity = (city && !this.deCampaignMapId)
-                    ? strategicCityHtmlNative(city,
-                        this.defenderPassLayoutShape && this.defenderPassLayoutShape !== 'square'
-                            ? { passShape: this.defenderPassLayoutShape }
-                            : undefined)
+                    ? strategicCityHtmlNative(city, {
+                        passShape: this.defenderPassLayoutShape && this.defenderPassLayoutShape !== 'square'
+                            ? this.defenderPassLayoutShape : undefined,
+                        battleYear: init.battleYear,
+                    })
                     : null;
                 this.deCityCenter = { x: this.worldCX, y: this.worldCY };
             }
@@ -3444,7 +3445,7 @@ export class Scene13WarLayer {
                 this.tacticalPanY = (this.worldCY - this.heroMan.y) * this.tacticalZoom;
                 this.clampTacticalPan();
             }
-            requestGroundLayerGL.call(this, init.battleYear);
+            requestGroundLayerGL.call(this, init.battleYear, init.fieldBattleId);
 
             // 🔴 [2026-10-02 主人定] 战役战斗过程播报（进入战术模式后，等行军播报结束完毕才能播放；只描述战斗过程、不说结果）
             // 🔴 [2026-11-20 主人令] 仗打完了也要念完战术播报，才准退出战术模式——判负／残局不得掐断。

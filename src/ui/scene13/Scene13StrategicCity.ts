@@ -73,7 +73,7 @@ function pxOf(expr: string): number {
  * 改成构建期常量表后建城恢复同步，出兵口回到真实来向。
  * **战略地图不传这张表，一个像素不动。**
  */
-function buildNativeSizes(city: City, deStyle: string, centerCastle: boolean): CityNativeSizes | undefined {
+function buildNativeSizes(city: City, deStyle: string, centerCastle: boolean, battleYear?: number | null): CityNativeSizes | undefined {
     const ages: Array<'AGE2' | 'AGE3' | 'AGE4'> = ['AGE2', 'AGE3', 'AGE4'];   // 🔴 大城用 AGE4（帝国时代）
     const names = ['MILL', 'HOUSE', 'BARRACKS', 'BLACKSMITH', 'ARCHERY_RANGE', 'TOWN_CENTER', 'STABLE', 'MARKET', 'SIEGE_WORKSHOP', 'UNIVERSITY', 'MONASTERY', 'TOWER'];
     let castleDir: string | null = null;
@@ -117,15 +117,15 @@ function buildNativeSizes(city: City, deStyle: string, centerCastle: boolean): C
         for (const key of [`${deStyle}_${n}`, n]) if (DE_SPRITE_BOX_W[key]) spriteW[key] = DE_SPRITE_BOX_W[key];
     }
     if (Object.keys(widths).length === 0 && Object.keys(spriteW).length === 0) return undefined;
-    return { widths, castleW: castleDir ? DE_SPRITE_BOX_W[castleDir] : undefined, spriteW };
+    return { widths, castleW: castleDir ? DE_SPRITE_BOX_W[castleDir] : undefined, spriteW, battleYear };
 }
 
 /** 战术用：按 DE 原生像素生成建筑栈（**同步**，出兵口布阵要用它；战略地图走不传原生表的那个版本）
  *  🔴 [2026-10-20] opts.passShape 只对险要生效：'rect'＝矩形 2:1、'rect_mirror'＝镜像矩形（预览 opt-in）；不传＝现有方形，一个像素不动。 */
-export function strategicCityHtmlNative(city: City, opts?: { passShape?: 'square' | 'rect' | 'rect_mirror' }): StrategicCityHtml | null {
+export function strategicCityHtmlNative(city: City, opts?: { passShape?: 'square' | 'rect' | 'rect_mirror'; battleYear?: number | null }): StrategicCityHtml | null {
     const p = cityStackParams(city);
     if (!p.deStyle) return null;
-    return strategicCityHtmlWith(city, p, buildNativeSizes(city, p.deStyle, p.centerCastle), opts);
+    return strategicCityHtmlWith(city, p, buildNativeSizes(city, p.deStyle, p.centerCastle, opts?.battleYear), opts);
 }
 
 export function strategicCityHtml(city: City): StrategicCityHtml | null {

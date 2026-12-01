@@ -8,6 +8,7 @@
 import { Scene13WarLayer } from '../Scene13WarLayer';
 import type { AnimalAction, DecorSprite } from './Scene13Types';
 import { DEFAULT_TERRAIN_TILE } from '../Scene13Biome';
+import { isWonderFounded } from '../../data/wonderFoundedYears';
 import { FALLBACK_MAPDATA_URL, MAPDATA_DIR } from './Scene13CombatMath';
 import { Scene13GroundLayerGL, resolveNatureSprite, transposeMapData, TAC_TILE_W, TAC_TILE_H } from './Scene13GroundLayerGL';
 import { pickTree, type TreeSeason } from './TreeAssignment';
@@ -30,7 +31,13 @@ import { clampMapWaterRatio, enrichDeBattlefieldMidfield } from './Scene13MapWat
 import { BATTLEFIELDS } from '../../data/Battlefields';
 
 /** 已制作专属古地理烘焙图（public/battlefields/site_bf_*.json）的野战战场白名单 */
-const BAKED_BATTLEFIELD_SITE_IDS = new Set<string>(['bf_wenquanguan', 'bf_bosimen', 'bf_haidasipaisihe']);
+const BAKED_BATTLEFIELD_SITE_IDS = new Set<string>(['bf_wenquanguan', 'bf_bosimen', 'bf_haidasipaisihe', 'bf_changping']);
+const BAKED_FIELD_EVENT_IDS = new Map([
+    ['chron:evt_0273', 'evt_0273'], // 伊阙沿用洛阳的战略坐标
+    ['chron:evt_0299', 'evt_0299'], // 阏与沿用同名据点的战略坐标
+    ['chron:evt_0342', 'evt_0342'], // 易水沿用蓟城的战略挂点
+    ['chron:evt_0352', 'evt_0352'], // 越城岭沿用始安的战略挂点
+]);
 
 /** 按战场中心坐标匹配 15 km 内已烘焙专属图的野战战场 ID */
 function resolveBakedBattlefieldSiteId(lat: number | undefined, lng: number | undefined, battleYear?: number | null): string | null {
@@ -67,7 +74,7 @@ const BIRD_FLOCK_MERGE_PX = 320;
  * 🔴 [2026-11-19] 真实地理现行真源＝下方 site_*.json 烘焙链；闲置的战时现拉试验见
  *    `Scene13RealGeography.ts` 文件头定案（勿再当未接线缺口去启用）。
  */
-export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number | null): void {
+export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number | null, fieldBattleId?: string | null): void {
     if (!this.glCanvas) return;
     // 世界大小（开战时定死的世界中心 ×2）：地面格子与屏幕像素的换算口径，与窗口大小无关
     const VW = this.worldCX * 2, VH = this.worldCY * 2;
@@ -128,19 +135,23 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
             }
             return data;
         };
-        const siteId = this.defenderCityId || resolveBakedBattlefieldSiteId(this.centerLat, this.centerLng, battleYear);
+        const eventSiteId = fieldBattleId ? BAKED_FIELD_EVENT_IDS.get(fieldBattleId) : undefined;
+        const siteId = this.defenderCityId || eventSiteId || resolveBakedBattlefieldSiteId(this.centerLat, this.centerLng, battleYear);
         if (siteId) {
             const site = await load('site_' + siteId + '.json');
             if (site) {
                 const wRatio = calcWaterRatio(site);
                 const skelHmin = site?.header?.skeleton?.hmin ?? (this.environmentPlan?.elevationM ?? 0);
                 const skelHmax = site?.header?.skeleton?.hmax ?? skelHmin;
+                if (eventSiteId === siteId && this.environmentPlan) {
+                    this.environmentPlan.waterKind = site.header?.waterVariant === 'river' ? 'river' : 'none';
+                }
                 if (this.environmentPlan && this.environmentPlan.elevationM === null && site?.header?.skeleton?.hmin !== undefined) {
                     this.environmentPlan.elevationM = Math.round((skelHmin + skelHmax) * 0.5);
                 }
                 // 若烘焙图存在明显水体但环境计划尚未检出水体（如瓦片尚未异步加载完），按海拔补齐 river / sea
                 if (wRatio > 0.02 && this.environmentPlan && (!this.environmentPlan.waterKind || this.environmentPlan.waterKind === 'none')) {
-                    this.environmentPlan.waterKind = siteId === 'bf_xierhe' || siteId === 'bf_haidasipaisihe' || skelHmin > 10 ? 'river' : 'sea';
+                    this.environmentPlan.waterKind = siteId === 'bf_xierhe' || siteId === 'bf_haidasipaisihe' || siteId === 'bf_changping' || skelHmin > 10 ? 'river' : 'sea';
                 }
                 // 🔴 修复大非川（龙羊峡水库 100% 水）、萨尔克尔（齐姆良斯克水库 100% 水）等极端水体（水面 > 80% 几乎无陆地），
                 //    此类淹没图退回当前气候带的 _river / _sea 主题模板；一般港口/水系（≤ 80%）则保留并在后续由 clampMapWaterRatio 收拢至 ≤ 25%
@@ -241,6 +252,11 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
         const isPersianGate = rawMapData?.header?.skeleton?.siteId === 'bf_bosimen';
         const isJaxartes329 = rawMapData?.header?.skeleton?.siteId === 'bf_xierhe';
         const isHydaspes = rawMapData?.header?.skeleton?.siteId === 'bf_haidasipaisihe';
+        const isChangping = rawMapData?.header?.skeleton?.siteId === 'bf_changping';
+        const isYique = rawMapData?.header?.skeleton?.siteId === 'evt_0273';
+        const isEyu = rawMapData?.header?.skeleton?.siteId === 'evt_0299';
+        const isYiRiver = rawMapData?.header?.skeleton?.siteId === 'evt_0342';
+        const isYuechengling = rawMapData?.header?.skeleton?.siteId === 'evt_0352';
         // 🔴 [2026-10-21 主人令「请全部和DE保持一致」]
         //    地面 6 张贴图改由 **DE 烘焙地形直方图** 决定（见 Scene13DeGround.ts）：
         //    `14 Desert→pal`、`12 Grass2→gr2`、`100 Dry Grass→gr7`、`2 Beach→bch`、`10 Forest→for`、`3 Dirt3→ds3`…
@@ -257,9 +273,12 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
         const bakedGroundTiles = deGroundTiles ?? this.environmentPlan?.groundTiles;
         const groundTiles = isSogdianRock ? { ...bakedGroundTiles, grass: 'sno', dirt: 'rck', dry: 'sn2', forest: 'snf' }
             : isPersianGate ? { ...bakedGroundTiles, dirt: 'rck' }
+            : isYique ? { ...bakedGroundTiles, dirt: 'rck', sand: 'beach_wet', water: 'river_clean_green' }
+            : isEyu ? { ...bakedGroundTiles, dirt: 'ds3' }
+            : isYiRiver ? { ...bakedGroundTiles, grass: 'gr7', dry: 'gr5', sand: 'beach_wet', water: 'river_clean_green' }
             : isHydaspes ? { ...bakedGroundTiles, grass: 'gr7', dry: 'gr5', sand: 'beach_wet', dirt: 'beach_wet', water: 'wt_brown', moatWater: 'wt_brown' }
-            : isJaxartes329 ? { ...bakedGroundTiles, sand: 'beach_wet', water: 'river_clean_green' } : bakedGroundTiles;
-        if (groundTiles && (deGroundTiles || isSogdianRock || isPersianGate || isJaxartes329 || isHydaspes) && this.environmentPlan) this.environmentPlan.groundTiles = groundTiles;
+            : isJaxartes329 || isChangping ? { ...bakedGroundTiles, sand: 'beach_wet', water: 'river_clean_green' } : bakedGroundTiles;
+        if (groundTiles && (deGroundTiles || isSogdianRock || isPersianGate || isJaxartes329 || isHydaspes || isChangping || isYique || isEyu || isYiRiver) && this.environmentPlan) this.environmentPlan.groundTiles = groundTiles;
         try {
             if (this.groundLayerGL) this.groundLayerGL.destroy();
             // 🔴 [2026-10-11] 底面四张素材（草/沙/林/水）按战场所在气候主题取，来源＝一份 environmentPlan.groundTiles（沙漠＝沙地、雪原＝雪林等），不再恒为 gr2 绿草 + bch 沙 + for 林 + 绿河
@@ -337,7 +356,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 for (const sp of siegeBuildings) foundations.push({ x: sp.x, y: sp.y, r: 2.5, dirt: 0.86 });
                 for (const fd of foundations) glLayer.carveFoundation(fd.x, fd.y, VW, VH, fd.r, isSogdianRock ? 0 : fd.dirt ?? 0.88);
                 // 这些专用野战图已设定谷地或河岸高程，跳过会覆盖全图高程的通用造丘。
-                if (!this.deCity && !isPersianGate && !isJaxartes329 && !isHydaspes) {
+                if (!this.deCity && !isPersianGate && !isJaxartes329 && !isHydaspes && !isChangping && !isYique && !isEyu && !isYiRiver && !isYuechengling) {
                     const fieldProtect = [...foundations];
                     for (const sp of this.spawns) {
                         if (!sp.commander) fieldProtect.push({ x: sp.x, y: sp.y, r: 2.8 });
@@ -1987,6 +2006,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                 } else {
                     // DE 宗教圣地院落配套组合：修道院/古塔/大佛/遗迹主建筑 + 配套僧舍/偏殿/祭坛 + 石径 + 对称花坛 + 鸟居/雕像/幡旗
                     const mAsset = pickUniqueFromPool(monumentPool);
+                    if (this.defenderCityId === 'city_malisi' && battleYear >= -325 && !isWonderFounded(mAsset.replace(/^BUILDING:/, ''), battleYear)) continue;
                     const mScale = /AMPHITHEATRE|COLOSSEUM|ARCH_OF_CONSTANTINE|SANCHI_STUPA|CATHEDRAL|GREAT_PYRAMID|DOME_OF_THE_ROCK|GOL_GUMBAZ/.test(mAsset)
                         ? 0.68
                         : 0.80;
@@ -2111,7 +2131,8 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                 : ['RESOURCE:SALMON_FISH', 'RESOURCE:PERCH_FISH', 'RESOURCE:SHORE_FISH', 'RESOURCE:BOX_TURTLES', 'RESOURCE:WATER_LILY'];
 
             // (5a) DE 渡口船坞码头聚落组合：船坞/造船厂 + 岸上渔夫小屋 + 码头货桶 + 停泊本文化舟船 + 近岸芦苇/海藻 + 双鱼群簇
-            if (!isNomad) {
+            const riverSiteId = glLayer.data?.header?.skeleton?.siteId;
+            if (!isNomad && riverSiteId !== 'bf_changping' && riverSiteId !== 'evt_0273' && riverSiteId !== 'evt_0342') {
                 const ferrySpot = shoreSpots[0];
                 clearTreesInRadius(ferrySpot.x, ferrySpot.y, 130);
                 clearTreesInRadius(ferrySpot.landX, ferrySpot.landY, 110);

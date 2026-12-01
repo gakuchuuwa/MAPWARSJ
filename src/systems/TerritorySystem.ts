@@ -31,7 +31,7 @@ import { DE_SPRITE_ANCHOR, DE_SPRITE_BOX_W } from './battlefield/deSpriteSizes';
 import { STRATEGIC_CITY_BUILDING_SCALE } from '../map/strategicSpriteScale';
 import { BATTLEFIELDS } from '../data/Battlefields';
 import { CITY_WONDER, CITY_WONDER_EXTRA } from '../data/CityWonders';
-import { isWonderFounded } from '../data/wonderFoundedYears';
+import { getWonderGateYear, isWonderFounded } from '../data/wonderFoundedYears';
 import { roadRegistry } from '../roads/RoadRegistry';
 import { CityAssetManager } from '../assets/CityAssetManager';
 import { isScriptPeriod } from '../events/scriptPeriod';
@@ -267,12 +267,14 @@ function cityHasFoundedWonder(cityId: string, dir: string): boolean {
     return !!CITY_WONDER_EXTRA[cityId]?.some((ex) => ex.asset === dir && isWonderFounded(ex.asset));
 }
 
-function pickCityCulturalLandmark(cityId: string, buildingStyle?: string): string | null {
+function pickCityCulturalLandmark(cityId: string, buildingStyle?: string, battleYear = getWonderGateYear()): string | null {
     if (!buildingStyle) return null;
     const list = CULTURAL_LANDMARK_BY_STYLE[buildingStyle];
     if (!list || list.length === 0) return null;
     const idx = deHashString(cityId + '|cultural_landmark') % list.length;
-    return list[idx];
+    const landmark = list[idx];
+    if (cityId === 'city_malisi' && battleYear !== null && battleYear >= -325 && !isWonderFounded(landmark, battleYear)) return null;
+    return landmark;
 }
 
 /* 🔴 [2026-10-03 主人令「改为 9 个」] 城寨「院内建筑位」三张表**已搬到共享模块**
@@ -392,6 +394,7 @@ function strategicCityBldgWidthFromSrc(src: string, fallbackPx: number): number 
  */
 export interface CityNativeSizes {
     widths: Record<string, number>;
+    battleYear?: number | null;
     castleW?: number;
     /** 墙体/城门/城垛**逐件**的 DE 原生框宽（键＝素材目录名，如 `WEST_WALL_POST`）。
      *  🔴 墙、门、垛三者的素材框宽各不相同（107 / 307 / 163），按同一个 widthFactor 画必然有两个偏小。 */
@@ -737,7 +740,7 @@ function buildDeSmallCityStackHtml(baseSize: number, cityId: string, style: stri
     // 🔴 [2026-11-09 主人问「战术模式是不是应该和战略模式对齐」] 原先只在战略地图混入（`!native`），违反 10-11 定的
     //    「战术攻城城池＝战略据点放大版、样式一致」；改为在分支前替换 ring，战略与战术取同一座、换掉同一栋（战略输出逐像素不变）。
     if (!isMobei && !(buildingStyle && STEPPE_SMALL_CITY_MIX.has(buildingStyle)) && ring.length > 1) {
-        const landmark = pickCityCulturalLandmark(cityId, buildingStyle);
+        const landmark = pickCityCulturalLandmark(cityId, buildingStyle, native?.battleYear ?? undefined);
         // 战术侧会额外摆本城已建成的奇观；地标若与奇观同一件素材就不再重复放
         if (landmark && !(native && cityHasFoundedWonder(cityId, landmark))) {
             const surroundLen = Math.min(8, ring.length - 1);

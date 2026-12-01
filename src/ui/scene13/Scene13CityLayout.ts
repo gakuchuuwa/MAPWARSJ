@@ -2453,6 +2453,7 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
                     } else {
                         // DE 城郊名胜古刹院落配套组合（主殿/古塔/修道院 + 配套僧舍/偏殿/祭坛 + 石径 + 花坛 + 牌坊/雕像）
                         const tmAsset = pickUniqueOutskirts(templeMonumentPool);
+                        if (this.defenderCityId === 'city_malisi' && outskirtsYear >= -325 && !isWonderFounded(tmAsset.replace(/^BUILDING:/, ''), outskirtsYear)) continue;
                         const tmScale = /CATHEDRAL|COLOSSEUM|AMPHITHEATRE|GREAT_PYRAMID|DOME_OF_THE_ROCK|SANCHI_STUPA|GOL_GUMBAZ/.test(tmAsset)
                             ? 0.68
                             : 0.78;
