@@ -6,6 +6,7 @@ import { writeFileSync } from 'node:fs';
 
 const size = 120;
 const terrain = new Array(size * size);
+const layer = new Array(size * size).fill(-1);
 const elev = new Array(size * size);
 const objects = [];
 
@@ -60,12 +61,13 @@ for (let x = 0; x < size; x++) {
         const relief = noise(x / 10, y / 8) + 0.34 * noise(x / 3.7, y / 4.7);
         const rise = 1 - Math.exp(-slopeDistance / (isNorth ? 12 : 16));
         const level = Math.max(0, Math.min(6, Math.round(rise * (5 + spurs + 1.6 * relief))));
-        const wet = Math.abs(y - stream) < 0.72;
+        const wet = Math.abs(y - stream) < 1.2;
         const snowy = level >= 2 && level + 5 * noise(x / 7, y / 7) + 1.3 * relief > 4.5;
         const onTrack = Math.abs(y - bend + 1.7) < 1.7;
         const cell = x * size + y; // Scene13 转置前的存储布局。
         elev[cell] = wet ? 0 : level;
         terrain[cell] = wet ? shallows : snowy ? snow : level >= 2 ? rock : onTrack || relief < 0.12 ? dirt : grass;
+        if (!wet && level >= 2) layer[cell] = rock;
 
         if (!wet && level >= 2 && !snowy && sample(x, y) < 0.055) {
             objects.push({ id: 623, name: 'ROCKX', kind: '岩石', x: y + 0.5, y: x + 0.5,
@@ -84,6 +86,10 @@ const map = {
         usedSkeleton: true,
         fixedOrientation: true,
         preserveElev: true,
+        customMountains: [
+            { gx: 66, gy: 43, scale: 1.35 },
+            { gx: 75, gy: 79, scale: 1.4, flip: true },
+        ],
         skeleton: { siteId: 'bf_bosimen', lat: 30.7083, lng: 51.5986, water: 'meyran_brook' },
         waterVariant: 'river',
     },
@@ -91,6 +97,7 @@ const map = {
     width: size,
     height: size,
     terrain,
+    layer,
     elev,
     objects,
 };

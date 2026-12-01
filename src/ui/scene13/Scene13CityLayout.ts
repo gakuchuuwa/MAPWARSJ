@@ -196,7 +196,8 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
             this.defenderPassTerrain ?? 'mound',
             passRoadDir);
     } else if (this.defenderCityType === 'stockade') {
-        gl.flattenStockadeTerraces(cx, cy, W, H, seedStr, this.wallGates);
+        // 专用高程已包含平顶岩台与绝壁，城寨照既有形制落地即可。
+        if (!gl.data?.header?.preserveElev) gl.flattenStockadeTerraces(cx, cy, W, H, seedStr, this.wallGates);
     } else {
         // 普通城市保持原有的整体地基整平
         const ringL = Math.max(0, (rx - 200) / (TAC_TILE_W / 2));

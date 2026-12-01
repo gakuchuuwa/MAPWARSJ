@@ -132,7 +132,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "波斯波利斯",
+                "name": "帕萨尔加德",
                 "lat": 30.194,
                 "lng": 53.167
             },
@@ -3209,7 +3209,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "底比斯",
+                "name": "底比斯卡德米亚卫城",
                 "lat": 38.32,
                 "lng": 23.31
             }
@@ -4270,7 +4270,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "哈利卡纳苏斯",
+                "name": "卡里亚海防首府哈利卡纳苏斯",
                 "lat": 37.03,
                 "lng": 27.43
             },
@@ -4441,11 +4441,11 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "leadGeneralId": "gen_alexander_great",
         "strategic": [
             "加沙城破，通往埃及的道路打开。波斯已失去这一带的制海权，但富庶的尼罗河谷仍未归附，若不先稳住沿海后方，日后东进两河腹地终留南翼隐患。亚历山大自加沙开拔，率马其顿军沿西奈沙道西行，直指边关佩鲁西姆，决心先拿下埃及。",
-            "公元前三三一年春，马其顿主力北返，再度经过边境要冲佩鲁西姆。此前埃及不战归附，亚历山大进驻孟菲斯、接纳希腊援军并规划新港亚历山大城，防务已妥善安顿。如今大军离开尼罗河谷，正沿滨海大道北上推罗，准备会合先期抵达的舰队，整备后再东进波斯腹地。",
+            "公元前三三一年春，马其顿主力北返，再度经过边境要冲佩鲁西姆。此前埃及不战归附，亚历山大规划新港亚历山大城，又亲率随从穿越西部沙漠，到锡瓦绿洲求问阿蒙神谕，返回孟菲斯后安顿防务。如今大军离开尼罗河谷，沿滨海大道北上推罗，会合先期抵达的舰队，整备后再东进波斯腹地。",
             "在推罗整备既毕，马其顿军东穿叙利亚内陆，趁波斯河岸守军先行撤离，续接浮桥，已在塔普萨库斯渡过幼发拉底河。亚历山大舍弃炎热荒旱的南道，改择水草丰足的北路东行，入秋后渡过水流湍急的底格里斯河，踏入亚述平原。探报传来，大流士三世已调集波斯诸省精锐，在前方高加米拉旷野列阵迎敌。"
         ],
         "tactical": [
-            "高加米拉荒原坦荡无垠，大流士三世更铲平地面，专利战车与骑兵包抄。面对漫长波斯阵线，亚历山大摆出斜向纵深阵型防备两翼合围。开战后马其顿右翼刻意斜向右移，逼迫波斯左翼骑兵跟着拉长阵线。波斯中左衔接处裂口渐露，伙伴骑兵已结成尖楔紧盯缺口。"
+            "高加米拉荒原坦荡无垠，大流士三世更铲平地面，以利战车冲击、骑兵包抄。面对漫长波斯阵线，亚历山大摆出斜向纵深阵型防备两翼合围。开战后马其顿右翼刻意斜向右移，逼迫波斯左翼骑兵跟着拉长阵线。波斯中左衔接处裂口渐露，伙伴骑兵已结成尖楔紧盯缺口。"
         ],
         "source": "阿里安·亚历山大远征记·第三卷；狄奥多罗斯·历史丛书·第十七卷；普鲁塔克·亚历山大传",
         "chapter": {
@@ -4581,7 +4581,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "加沙",
+                "name": "巴勒斯坦南端沙漠门户加沙城",
                 "lat": 31.502,
                 "lng": 34.467
             },
@@ -4696,11 +4696,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_alexander_great",
         "strategic": [
-            "马其顿军攻破波斯门后进入波斯波利斯，数月后，王宫被焚。盛夏，亚历山大北上追赶大流士三世，越过里海门，才得知贝苏斯等人已挟持波斯王。追兵赶到时，大流士三世已经遇害。贝苏斯逃往巴克特里亚，自立为王，亚历山大于是继续东进。",
-            "军至赫拉特一带，亚历山大先平定阿里亚的反抗，再向南绕行，踏雪进抵兴都库什山麓。公元前三二九年，马其顿军翻山北上，渡过阿姆河后俘获贝苏斯，随后穿过粟特，抵达药杀水。塞人骑兵在对岸集结，亚历山大下令备好皮囊，准备渡河。"
+            "波斯门险隘既破，通往波斯腹心的最后屏障就此打开。王都波斯波利斯近在咫尺，城中藏有巨额府库，大流士三世则仍在米底重镇埃克巴坦那收拢残部。亚历山大自波斯门开拔，率马其顿军疾趋波斯波利斯，决心抢先夺取波斯王都。",
+            "马其顿军进驻波斯波利斯数月后，王宫毁于大火。入夏，亚历山大率部北上米底高原，行至埃克巴坦那时，大流士三世已先一步率残部东逃里海门。亚历山大在此遣散希腊同盟军、将府库财货交部将留守，亲率精锐轻装东进，直追里海门，誓要截住波斯王。",
+            "越过里海门疾追途中，探报传来大流士三世已被巴克特里亚总督贝苏斯等人挟持，追兵赶到时波斯王已经遇害。贝苏斯逃回东方自立为王。亚历山大翻山平定希尔卡尼亚，在首府兹拉卡塔整军纳降，随即东出帕提亚进兵阿里亚，准备继续追剿贝苏斯。",
+            "大军进驻赫拉特一带，击退了阿里亚这一次叛乱。为稳固后方并打通南线，亚历山大自赫拉特转锋南下，准备取道德兰吉亚那与阿拉霍西亚，经法拉、坎大哈一带北趋兴都库什，在山麓建城留守，再翻山进军巴克特里亚。",
+            "公元前三二九年，马其顿军历经风雪翻越兴都库什山脉，经德拉普萨卡进占巴克特拉，贝苏斯已先一步北渡阿姆河逃往粟特。亚历山大随即挥师北追，渡过阿姆河后，斯皮塔米尼斯等人倒戈，贝苏斯遂被擒，大军继而穿过粟特直抵药杀水。对岸塞人骑兵云集，马其顿军正备好皮囊准备渡河。"
         ],
         "tactical": [
-            "药杀水对岸塞人骑兵惯于驰射游斗，见马其顿人渡河便准备半渡而击。亚历山大在南岸排开远程投射器械，用密集箭石将对岸骑兵逼离水际。士兵抱紧塞满干草的充气皮囊与木筏强渡，登陆后立刻遣轻骑诱敌。待塞人骑兵习惯性兜圈合围，马其顿重骑与步兵正准备反手锁死口袋。"
+            "药杀水对岸，塞人骑兵沿河驰骋叫阵，频频隔水放箭挑衅。亚历山大在南岸一字排开远程投射器械，以密集箭石将敌骑逼离水际。趁对岸退避，马其顿军吹号借皮囊渡河，弓箭手与步骑相继登岸。希腊援骑与持矛部队先行接战。塞人骑兵绕阵驰射，马其顿轻装部队随即上前接应，亚历山大正率主力骑兵准备突击。"
         ],
         "source": "阿里安·亚历山大远征记·第四卷；库尔提乌斯·亚历山大史·第七卷",
         "chapter": {
@@ -4879,15 +4882,33 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "波斯波利斯",
+                "name": "扎格罗斯山脉波斯门险隘",
                 "lat": 30.7083,
                 "lng": 51.5986
+            },
+            {
+                "kind": "city",
+                "name": "埃克巴坦那",
+                "lat": 34.8,
+                "lng": 48.51
+            },
+            {
+                "kind": "city",
+                "name": "兹拉卡塔",
+                "lat": 36.84,
+                "lng": 54.43
             },
             {
                 "kind": "city",
                 "name": "赫拉特",
                 "lat": 34.34,
                 "lng": 62.19
+            },
+            {
+                "kind": "city",
+                "name": "巴克特拉",
+                "lat": 36.71248,
+                "lng": 67.08252
             }
         ]
     },
@@ -5221,7 +5242,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "阿托克",
+                "name": "旁遮普希达斯皮斯河东岸泥原",
                 "lat": 32.9158,
                 "lng": 73.7129
             }
@@ -7340,7 +7361,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "襄平",
+                "name": "辽东郡治襄平",
                 "lat": 41.27,
                 "lng": 123.17
             },
@@ -9203,7 +9224,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "戈尔迪乌姆",
+                "name": "弗里吉亚东境奥林匹斯山",
                 "lat": 39.65,
                 "lng": 31.98
             }
@@ -9368,7 +9389,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "托莱多",
+                "name": "卡尔佩塔尼亚埃布拉城郊",
                 "lat": 39.96,
                 "lng": -4.83
             }
@@ -10297,7 +10318,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "善无",
+                "name": "雁门郡善无塞外草原",
                 "lat": 40.06,
                 "lng": 112.42
             }
@@ -10574,7 +10595,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "删丹",
+                "name": "焉支山与皋兰山河谷",
                 "lat": 38.78,
                 "lng": 101.08
             }
@@ -11498,7 +11519,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "嘉峪关",
+                "name": "费尔干纳大宛都城贵山城",
                 "lat": 41.29,
                 "lng": 71.667
             }
@@ -11749,7 +11770,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "九原",
+                "name": "漠北余吾水南岸草原",
                 "lat": 47.92,
                 "lng": 106.84
             }
@@ -12534,7 +12555,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "伊莱尔达",
+                "name": "近西班牙塞格雷河畔伊莱尔达",
                 "lat": 41.618,
                 "lng": 0.62
             }
@@ -12623,7 +12644,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "迪拉基乌姆",
+                "name": "伊利里亚海岸迪拉基乌姆",
                 "lat": 41.324,
                 "lng": 19.456
             }
@@ -12687,7 +12708,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "亚历山大",
+                "name": "色萨利埃尼佩乌斯河法萨卢斯平原",
                 "lat": 39.295,
                 "lng": 22.385
             }
@@ -12816,7 +12837,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "亚历山大",
+                "name": "埃及都城亚历山大里亚港湾",
                 "lat": 31.198,
                 "lng": 29.892
             }
@@ -12908,7 +12929,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "迦太基",
+                "name": "本都腹地泽拉古战场丘陵",
                 "lat": 40.65,
                 "lng": 35.83
             }
@@ -13007,7 +13028,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "杰姆",
+                "name": "阿非利加海岸塔普苏斯地峡",
                 "lat": 35.624,
                 "lng": 11.046
             },
@@ -13238,7 +13259,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "罗马",
+                "name": "山南高卢重镇穆蒂纳",
                 "lat": 44.647,
                 "lng": 10.925
             },
@@ -13522,7 +13543,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "阿达纳",
+                "name": "托罗斯山脉奇里乞亚山门",
                 "lat": 37.319,
                 "lng": 34.789
             }
@@ -14045,7 +14066,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "安布拉基亚",
+                "name": "希腊西岸安布拉基亚湾口阿克兴海域",
                 "lat": 38.945,
                 "lng": 20.62
             },
@@ -14782,7 +14803,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "维特拉",
+                "name": "莱茵河口与埃姆斯河湾",
                 "lat": 53.52,
                 "lng": 6.85
             }
@@ -15620,7 +15641,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大名",
+                "name": "清河清阳至魏郡馆陶",
                 "lat": 36.514,
                 "lng": 115.304
             }
@@ -16920,7 +16941,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "洛阳",
+                "name": "交趾浪泊",
                 "lat": 21.03,
                 "lng": 105.85
             }
@@ -17592,7 +17613,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "扜泥城",
+                "name": "鄯善都城扜泥城外虏营",
                 "lat": 40.516,
                 "lng": 89.92
             }
@@ -17920,7 +17941,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "盘橐",
+                "name": "姑墨国石城",
                 "lat": 40.54,
                 "lng": 81.26
             }
@@ -17988,7 +18009,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "盘橐",
+                "name": "疏勒乌即城与盘橐城郊",
                 "lat": 39.485,
                 "lng": 76.001
             }
@@ -18064,7 +18085,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "损中",
+                "name": "疏勒西境损中城",
                 "lat": 39.582,
                 "lng": 75.385
             }
@@ -18845,7 +18866,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "伊逻卢",
+                "name": "龟兹北山伊尔王谷",
                 "lat": 41.72,
                 "lng": 82.93
             }
@@ -18918,7 +18939,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "务涂城",
+                "name": "东天山北麓车师后王庭务涂谷",
                 "lat": 43.989,
                 "lng": 89.58
             }
@@ -19016,7 +19037,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "巴里坤",
+                "name": "蒲类海西岸戈壁牧原",
                 "lat": 43.6,
                 "lng": 93
             }
@@ -19288,7 +19309,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "美稷",
+                "name": "金城湟中河谷",
                 "lat": 36.49,
                 "lng": 102.37
             }
@@ -19670,7 +19691,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "离石",
+                "name": "西河美稷外围长城要冲",
                 "lat": 39.75,
                 "lng": 111.15
             }
@@ -19813,7 +19834,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "枹罕",
+                "name": "陇西塞外罗亭山谷",
                 "lat": 35.42,
                 "lng": 103.35
             }
@@ -19907,7 +19928,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "允吾",
+                "name": "金城西南积石山雪岭",
                 "lat": 35.45,
                 "lng": 102.25
             }
@@ -20016,7 +20037,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "姑臧",
+                "name": "武威郡鸾鸟原野",
                 "lat": 37.93,
                 "lng": 102.64
             }
@@ -20090,7 +20111,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "萧关",
+                "name": "安定郡高平逢义山",
                 "lat": 36.01,
                 "lng": 106.28
             }
@@ -20264,7 +20285,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "参合",
+                "name": "北地郡塞外河套南缘",
                 "lat": 38.65,
                 "lng": 107.85
             }
@@ -21166,7 +21187,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "东平",
+                "name": "东平寿张至济北原野",
                 "lat": 36.05,
                 "lng": 116.45
             }
@@ -21243,7 +21264,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "开封",
+                "name": "陈留封丘至匡亭原野",
                 "lat": 35.04,
                 "lng": 114.42
             }
@@ -21317,7 +21338,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "濮阳",
+                "name": "东郡濮阳城内外",
                 "lat": 35.76,
                 "lng": 115.03
             }
@@ -21377,7 +21398,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "宛城",
+                "name": "济阴定陶与巨野城郊",
                 "lat": 35.07,
                 "lng": 115.57
             }
@@ -21468,7 +21489,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "宛城",
+                "name": "南阳郡宛城淯水大营",
                 "lat": 32.956,
                 "lng": 112.516
             }
@@ -21792,7 +21813,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "许昌",
+                "name": "东郡白马城至延津河南岸",
                 "lat": 35.53,
                 "lng": 114.68
             }
@@ -21898,7 +21919,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "许昌",
+                "name": "河南尹中牟官渡至酸枣乌巢",
                 "lat": 34.75,
                 "lng": 114.08
             }
@@ -22108,7 +22129,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "安阳",
+                "name": "冀州治所魏郡邺城",
                 "lat": 36.32,
                 "lng": 114.42
             }
@@ -22217,7 +22238,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "清池",
+                "name": "勃海郡治南皮城郊",
                 "lat": 38.04,
                 "lng": 116.7
             }
@@ -22309,7 +22330,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "长子",
+                "name": "上党郡太行山巅壶关城",
                 "lat": 36.11,
                 "lng": 113.2
             }
@@ -22547,7 +22568,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "当阳",
+                "name": "南郡当阳长坂坡与长坂桥",
                 "lat": 30.82,
                 "lng": 111.79
             }
@@ -22852,7 +22873,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "涪城",
+                "name": "广汉白水关至涪城水陆道",
                 "lat": 31.47,
                 "lng": 104.74
             }
@@ -23662,7 +23683,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "宛城",
+                "name": "江夏石阳城与襄阳外围",
                 "lat": 32.01,
                 "lng": 112.12
             }
@@ -24008,7 +24029,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "长安",
+                "name": "武都郡沮水至建威山原",
                 "lat": 33.429,
                 "lng": 105.142
             }
@@ -24538,7 +24559,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "洛阳",
+                "name": "辽东辽隧至都城襄平",
                 "lat": 41.27,
                 "lng": 123.17
             }
@@ -24833,7 +24854,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "浑江",
+                "name": "浑江沸流水至鸭绿江梁口",
                 "lat": 41.268,
                 "lng": 125.362
             }
@@ -25013,7 +25034,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "天水",
+                "name": "陇西郡枹罕与洮西为翅",
                 "lat": 35.58,
                 "lng": 103.21
             }
@@ -25407,7 +25428,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "维罗纳",
+                "name": "北意大利加尔达湖西岸山地",
                 "lat": 45.54,
                 "lng": 10.56
             }
@@ -25515,7 +25536,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "西尔米乌姆",
+                "name": "上莫伊西亚摩拉瓦河谷奈苏斯",
                 "lat": 43.321,
                 "lng": 21.896
             }
@@ -25645,7 +25666,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "西尔米乌姆",
+                "name": "意大利梅陶罗河法诺至帕维亚原野",
                 "lat": 45.185,
                 "lng": 9.158
             },
@@ -25781,7 +25802,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "埃梅萨",
+                "name": "安条克伊姆迈至埃梅萨原野",
                 "lat": 34.732,
                 "lng": 36.713
             }
@@ -25905,7 +25926,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "罗马",
+                "name": "叙利亚绿洲帕尔米拉至埃及亚历山大港",
                 "lat": 31.198,
                 "lng": 29.892
             }
@@ -27631,7 +27652,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "谯县",
+                "name": "兖州陈留浚仪",
                 "lat": 34.8,
                 "lng": 114.31
             }
@@ -28195,7 +28216,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "安阳",
+                "name": "秦州陇西上邽",
                 "lat": 34.58,
                 "lng": 105.73
             }
@@ -28347,7 +28368,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "棘城",
+                "name": "平州昌黎柳城",
                 "lat": 41.57,
                 "lng": 120.45
             }
@@ -28411,7 +28432,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "棘城",
+                "name": "平州辽东平郭",
                 "lat": 40.25,
                 "lng": 122.12
             }
@@ -28514,7 +28535,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "棘城",
+                "name": "平州昌黎棘城",
                 "lat": 41.58,
                 "lng": 121.055
             }
@@ -28677,7 +28698,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "北京",
+                "name": "冀州中山魏昌廉台",
                 "lat": 38.35,
                 "lng": 115.18
             }
@@ -29748,7 +29769,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "长泽",
+                "name": "漠北鹿浑海",
                 "lat": 47.43,
                 "lng": 102.66
             }
@@ -30023,7 +30044,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "盛乐",
+                "name": "朔方盛乐东参合陂",
                 "lat": 40.48,
                 "lng": 112.56
             }
@@ -30107,7 +30128,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "晋阳",
+                "name": "并州太原晋阳",
                 "lat": 37.87,
                 "lng": 112.55
             }
@@ -30364,7 +30385,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "广陵",
+                "name": "扬州吴郡海盐与会稽句章",
                 "lat": 30.52,
                 "lng": 120.94
             }
@@ -30470,7 +30491,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "金陵",
+                "name": "扬州建康城北覆舟山",
                 "lat": 32.065,
                 "lng": 118.795
             }
@@ -30547,7 +30568,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大岘关",
+                "name": "青州齐郡大岘山至临朐",
                 "lat": 36.51,
                 "lng": 118.54
             }
@@ -30707,7 +30728,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "临淄",
+                "name": "青州齐郡广固城",
                 "lat": 36.73,
                 "lng": 118.45
             }
@@ -30815,7 +30836,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "柴桑",
+                "name": "江州寻阳彭蠡湖口左里",
                 "lat": 29.46,
                 "lng": 116.12
             }
@@ -31398,7 +31419,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "朝歌",
+                "name": "兖州东郡滑台",
                 "lat": 35.57,
                 "lng": 114.52
             }
@@ -31569,7 +31590,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大同",
+                "name": "代北云中",
                 "lat": 40.25,
                 "lng": 111.2
             }
@@ -32646,7 +32667,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大同",
+                "name": "漠北地弗池至涿邪山",
                 "lat": 43.588,
                 "lng": 104.661
             }
@@ -33035,7 +33056,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "拉文纳",
+                "name": "高卢南部阿尔勒城郊",
                 "lat": 43.94,
                 "lng": 4.8
             }
@@ -33491,7 +33512,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "悬瓠",
+                "name": "大别山西端义阳三关与义阳城",
                 "lat": 31.83,
                 "lng": 114.01
             }
@@ -34562,7 +34583,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "长安",
+                "name": "陇山以西略阳水洛城",
                 "lat": 35.19,
                 "lng": 106.01
             }
@@ -34635,7 +34656,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "潼关",
+                "name": "黄河风陵渡与潼关南侧小关",
                 "lat": 34.54,
                 "lng": 110.29
             }
@@ -34713,7 +34734,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "长安",
+                "name": "渭水北岸大荔沙苑芦苇滩",
                 "lat": 35.003,
                 "lng": 109.932
             }
@@ -35953,7 +35974,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "临汾",
+                "name": "河东晋州平阳城南高梁桥",
                 "lat": 36.088,
                 "lng": 111.517
             }
@@ -36303,7 +36324,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "寿春",
+                "name": "淮南重镇寿阳与江北广陵",
                 "lat": 32.59,
                 "lng": 116.8
             }
@@ -36752,7 +36773,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "回乐",
+                "name": "钱塘江口浙江东岸与会稽山城",
                 "lat": 29.987,
                 "lng": 120.582
             }
@@ -37218,7 +37239,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "襄平",
+                "name": "辽水东岸要塞辽东城",
                 "lat": 41.27,
                 "lng": 123.17
             }
@@ -37982,7 +38003,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "曲沃",
+                "name": "绛州柏壁与介休",
                 "lat": 35.63,
                 "lng": 111.3
             }
@@ -38718,7 +38739,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "乐都",
+                "name": "阴山铁山牙帐",
                 "lat": 39.91,
                 "lng": 111.65
             }
@@ -38891,7 +38912,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "长安",
+                "name": "松州嘉诚",
                 "lat": 32.79,
                 "lng": 103.63
             },
@@ -39488,7 +39509,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "文登",
+                "name": "伊犁拽咥河荒原",
                 "lat": 43.92,
                 "lng": 81.32
             }
@@ -39899,7 +39920,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "萨尔浒",
+                "name": "抚顺浑河北岸新城",
                 "lat": 41.89,
                 "lng": 123.94
             }
@@ -40413,7 +40434,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "盛乐",
+                "name": "呼和浩特北境黑山",
                 "lat": 40.85,
                 "lng": 111.55
             }
@@ -40868,7 +40889,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "北京",
+                "name": "青海湖畔冷泉与大岭",
                 "lat": 36.95,
                 "lng": 100.2
             }
@@ -41160,7 +41181,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "布哈拉",
+                "name": "泽拉夫善河下游布哈拉",
                 "lat": 39.775,
                 "lng": 64.416
             }
@@ -42071,7 +42092,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "务涂城",
+                "name": "天山北麓北庭与瀚海军",
                 "lat": 44,
                 "lng": 89.2
             }
@@ -42717,7 +42738,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "光禄城",
+                "name": "阴山北境萨河内山",
                 "lat": 42.5,
                 "lng": 109.5
             }
@@ -43811,7 +43832,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "回乐",
+                "name": "京兆泾阳与灵台白渠",
                 "lat": 34.53,
                 "lng": 108.84
             }
@@ -45408,7 +45429,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "盛乐",
+                "name": "关内道振武塞北黑山杀胡山",
                 "lat": 40.915,
                 "lng": 112.185
             }
@@ -46110,7 +46131,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "长安",
+                "name": "关内道华州渭南梁田陂",
                 "lat": 34.502,
                 "lng": 109.512
             }
@@ -46178,7 +46199,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "开封",
+                "name": "河南道陈州宛丘至中牟王满渡",
                 "lat": 34.725,
                 "lng": 114.015
             }
@@ -46276,7 +46297,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "晋阳",
+                "name": "河南道汴州开封城内上源驿",
                 "lat": 34.798,
                 "lng": 114.308
             }
@@ -46411,7 +46432,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "晋阳",
+                "name": "河东道汾州灵石阴地关与晋州",
                 "lat": 36.735,
                 "lng": 111.758
             }
@@ -46812,7 +46833,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "岐山",
+                "name": "关内道凤翔府天兴城",
                 "lat": 34.522,
                 "lng": 107.391
             }
@@ -47402,7 +47423,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "晋阳",
+                "name": "河北道幽州蓟城与檀州山北",
                 "lat": 39.904,
                 "lng": 116.408
             }
@@ -47475,7 +47496,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大名",
+                "name": "河北道魏州大名东郊故元城",
                 "lat": 36.265,
                 "lng": 115.225
             }
@@ -47583,7 +47604,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "真定",
+                "name": "河南道濮州濮阳东郊胡柳陂土山",
                 "lat": 35.758,
                 "lng": 115.165
             }
@@ -47692,7 +47713,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "中山",
+                "name": "河北道定州新乐沙河至望都原野",
                 "lat": 38.525,
                 "lng": 114.985
             }
@@ -47913,7 +47934,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "临潢府",
+                "name": "漠北鄂尔浑河故回鹘窝鲁朵城",
                 "lat": 47.428,
                 "lng": 102.658
             }
@@ -48039,7 +48060,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "真定",
+                "name": "河北道定州曲阳嘉山脚下",
                 "lat": 38.622,
                 "lng": 114.705
             }
@@ -48578,7 +48599,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "潼关",
+                "name": "山西永济蒲州河中府城",
                 "lat": 34.828,
                 "lng": 110.298
             }
@@ -48666,7 +48687,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "开封",
+                "name": "河南开封西北封丘刘子陂",
                 "lat": 34.865,
                 "lng": 114.312
             }
@@ -49037,7 +49058,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "寿春",
+                "name": "安徽寿县寿春城及城北紫金山",
                 "lat": 32.59,
                 "lng": 116.8
             }
@@ -49804,7 +49825,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "姑孰",
+                "name": "安徽马鞍山当涂长江采石矶江面",
                 "lat": 31.662,
                 "lng": 118.458
             }
@@ -50020,7 +50041,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "晋阳",
+                "name": "山西太原晋阳坚城",
                 "lat": 37.792,
                 "lng": 112.485
             }
@@ -51031,7 +51052,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "开城",
+                "name": "平安北道义州东南兴化镇三桥川",
                 "lat": 40.115,
                 "lng": 124.598
             }
@@ -51883,7 +51904,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "梅尔菲",
+                "name": "南意大利墨西拿海峡东岸重镇雷焦卡拉布里亚",
                 "lat": 38.111,
                 "lng": 15.647
             }
@@ -51956,7 +51977,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "梅西纳",
+                "name": "西西里岛东北角墨西拿海峡港口要塞",
                 "lat": 38.194,
                 "lng": 15.554
             }
@@ -52120,7 +52141,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "伦敦",
+                "name": "英格兰东南萨塞克斯黑斯廷斯森拉克山脊",
                 "lat": 50.912,
                 "lng": 0.487
             }
@@ -52489,7 +52510,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "襄武",
+                "name": "甘肃陇西通渭古渭寨西抹邦山竹牛岭",
                 "lat": 35.012,
                 "lng": 104.635
             }
@@ -52558,7 +52579,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "枹罕",
+                "name": "甘肃临夏河州城及康乐露骨山踏白城",
                 "lat": 35.601,
                 "lng": 103.21
             }
@@ -53014,7 +53035,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "伯都",
+                "name": "鸭子河北岸出河店冰原",
                 "lat": 45.45,
                 "lng": 124.62
             }
@@ -53723,7 +53744,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "河池",
+                "name": "凤翔宝鸡西南和尚原险隘",
                 "lat": 34.33,
                 "lng": 107.12
             }
@@ -53789,7 +53810,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "河池",
+                "name": "汉中石泉西饶风关山隘",
                 "lat": 33.05,
                 "lng": 108.16
             }
@@ -53965,7 +53986,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "襄阳",
+                "name": "汉水南岸襄阳府城",
                 "lat": 32.01,
                 "lng": 112.12
             }
@@ -54642,7 +54663,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大马士革",
+                "name": "尼罗河三角洲西端亚历山大港",
                 "lat": 31.2,
                 "lng": 29.918
             }
@@ -55064,7 +55085,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大马士革",
+                "name": "黎巴嫩利塔尼河谷马尔贾阿尤恩平原",
                 "lat": 33.361,
                 "lng": 35.588
             }
@@ -55128,7 +55149,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大马士革",
+                "name": "加利利太巴列南贝尔沃高地",
                 "lat": 32.596,
                 "lng": 35.522
             }
@@ -55225,7 +55246,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "阿卡",
+                "name": "加利利太巴列西哈丁双角火山荒原",
                 "lat": 32.801,
                 "lng": 35.45
             }
@@ -55283,7 +55304,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "阿卡",
+                "name": "叙利亚地中海岸拉塔基亚港城",
                 "lat": 35.524,
                 "lng": 35.792
             }
@@ -55568,7 +55589,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "乌利洪",
+                "name": "呼伦贝尔西南斡里札河林寨",
                 "lat": 49.35,
                 "lng": 114.82
             }
@@ -55673,7 +55694,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "巴拉斯城",
+                "name": "呼伦贝尔额尔古纳河支流刊木连河",
                 "lat": 50.12,
                 "lng": 119.38
             }
@@ -55797,7 +55818,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "巴拉斯城",
+                "name": "怯绿连河折折运都山隘口",
                 "lat": 47.72,
                 "lng": 108.35
             }
@@ -56149,7 +56170,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "亚西",
+                "name": "锡尔河中游讹答剌边防坚城",
                 "lat": 42.852,
                 "lng": 68.303
             }
@@ -56316,7 +56337,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "第比利斯",
+                "name": "外高加索库拉河支流库南河谷",
                 "lat": 41.42,
                 "lng": 45.18
             }
@@ -56577,7 +56598,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "回乐",
+                "name": "河套黄河冰面灵州城西",
                 "lat": 38.095,
                 "lng": 106.335
             }
@@ -57211,7 +57232,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "梁赞",
+                "name": "奥卡河畔古梁赞木石坚城",
                 "lat": 54.398,
                 "lng": 40.428
             }
@@ -57282,7 +57303,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "奥列什基",
+                "name": "东北罗斯锡季河冰雪森林",
                 "lat": 57.952,
                 "lng": 37.734
             }
@@ -57628,7 +57649,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "曼苏拉",
+                "name": "加沙东北希尔比亚原野",
                 "lat": 31.608,
                 "lng": 34.546
             }
@@ -57907,7 +57928,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "哈马丹",
+                "name": "厄尔布尔士山脉阿剌模忒鹰巢堡",
                 "lat": 36.445,
                 "lng": 50.586
             }
@@ -58201,7 +58222,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "上都",
+                "name": "荆湖北路长江南岸鄂州城",
                 "lat": 30.546,
                 "lng": 114.305
             }
@@ -59236,7 +59257,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "北京",
+                "name": "河南江北行省南北漕运枢纽徐州城",
                 "lat": 34.261,
                 "lng": 117.185
             }
@@ -59846,7 +59867,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "金陵",
+                "name": "江南重镇平江府苏州外郭",
                 "lat": 31.304,
                 "lng": 120.619
             }
@@ -60434,7 +60455,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "北京",
+                "name": "保定雄县白沟河原野",
                 "lat": 39.13,
                 "lng": 116.03
             }
@@ -60520,7 +60541,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "聊城",
+                "name": "山东聊城东昌府城外",
                 "lat": 36.456,
                 "lng": 115.985
             }
@@ -60617,7 +60638,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "下邳",
+                "name": "南直隶宿州灵璧县郊",
                 "lat": 33.543,
                 "lng": 117.558
             }
@@ -60920,7 +60941,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "北京",
+                "name": "漠北鄂嫩河斡难河畔",
                 "lat": 48.62,
                 "lng": 110.85
             }
@@ -61033,7 +61054,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "北京",
+                "name": "漠北土拉河东岸忽兰忽失温山谷",
                 "lat": 47.69,
                 "lng": 107.45
             }
@@ -61234,7 +61255,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "滇池",
+                "name": "云南瑞丽江畔麓川王城勐卯大寨",
                 "lat": 24.013,
                 "lng": 97.852
             }
@@ -61562,7 +61583,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "埃迪尔内",
+                "name": "博斯普鲁斯海峡君士坦丁堡狄奥多西墙",
                 "lat": 41.018,
                 "lng": 28.94
             }
@@ -61689,7 +61710,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "埃迪尔内",
+                "name": "多瑙河与萨瓦河交汇贝尔格莱德要塞",
                 "lat": 44.823,
                 "lng": 20.45
             }
@@ -61849,7 +61870,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "君士坦丁堡",
+                "name": "伯罗奔尼撒半岛地峡卫城阿克罗科林斯",
                 "lat": 37.89,
                 "lng": 22.87
             }
@@ -61959,7 +61980,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "埃迪尔内",
+                "name": "瓦拉几亚都城特尔戈维什泰近郊军营",
                 "lat": 44.925,
                 "lng": 25.456
             }
@@ -62999,7 +63020,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大不里士",
+                "name": "外高加索纳希切温沙鲁尔平原",
                 "lat": 39.553,
                 "lng": 44.98
             }
@@ -63391,7 +63412,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "阿勒颇",
+                "name": "北叙利亚阿勒颇以北达比克草原",
                 "lat": 36.541,
                 "lng": 37.272
             }
@@ -63927,7 +63948,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "君士坦丁堡",
+                "name": "匈牙利南部多瑙河西岸莫哈奇沼泽平原",
                 "lat": 45.941,
                 "lng": 18.647
             }
@@ -64153,7 +64174,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "君士坦丁堡",
+                "name": "北非突尼斯海口拉古莱特要塞至突尼斯城",
                 "lat": 36.806,
                 "lng": 10.301
             }
@@ -64664,7 +64685,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "临海",
+                "name": "浙江台州府新河与花街平野",
                 "lat": 28.858,
                 "lng": 121.139
             }
@@ -65289,7 +65310,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "京都",
+                "name": "尾张国小牧山与长久手丘陵",
                 "lat": 35.171,
                 "lng": 137.064
             }
@@ -65543,7 +65564,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "龙湾",
+                "name": "陕西宁夏卫镇城与黄河护堤",
                 "lat": 38.487,
                 "lng": 106.231
             }
@@ -65732,7 +65753,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "古今岛",
+                "name": "朝鲜全罗道珍岛与海南郡间鸣梁海峡",
                 "lat": 34.35,
                 "lng": 126.05
             }
@@ -65895,7 +65916,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "骏府",
+                "name": "美浓国不破郡关原盆地",
                 "lat": 35.368,
                 "lng": 136.465
             }
@@ -66148,7 +66169,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "宁远城",
+                "name": "辽西走廊宁远卫城与觉华岛",
                 "lat": 40.618,
                 "lng": 120.733
             }
@@ -67330,7 +67351,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "青唐城",
+                "name": "卫藏墨竹工卡至藏北当雄草原山口",
                 "lat": 29.836,
                 "lng": 91.728
             }
@@ -68504,7 +68525,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "厦门",
+                "name": "台湾中部诸罗县城即嘉义至彰化大里杙山寨",
                 "lat": 23.48,
                 "lng": 120.449
             }
@@ -69179,7 +69200,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "金陵",
+                "name": "安徽长江北岸省会安庆城垣与集贤关菱湖壕垒",
                 "lat": 30.508,
                 "lng": 117.045
             }

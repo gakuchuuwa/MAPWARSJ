@@ -1761,7 +1761,7 @@ for (const s of orderedScript) {
                 const chainStart = occupiedCity ?? (continuesPreviousMarch ? prevEv.place : undefined);
                 resolved.push({
                     kind: 'depart',
-                    name: occupiedCity?.name ?? c.name,
+                    name: occupiedCity?.name ?? (continuesPreviousMarch ? prevEv.place?.name : undefined) ?? c.name,   // 名字跟坐标走：续行从上一战场开拔就叫上一战场
                     lat: chainStart?.lat ?? c.lat,
                     lng: chainStart?.lng ?? c.lng,
                 });

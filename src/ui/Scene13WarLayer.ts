@@ -3444,7 +3444,7 @@ export class Scene13WarLayer {
                 this.tacticalPanY = (this.worldCY - this.heroMan.y) * this.tacticalZoom;
                 this.clampTacticalPan();
             }
-            requestGroundLayerGL.call(this);
+            requestGroundLayerGL.call(this, init.battleYear);
 
             // 🔴 [2026-10-02 主人定] 战役战斗过程播报（进入战术模式后，等行军播报结束完毕才能播放；只描述战斗过程、不说结果）
             // 🔴 [2026-11-20 主人令] 仗打完了也要念完战术播报，才准退出战术模式——判负／残局不得掐断。
