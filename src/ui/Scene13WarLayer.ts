@@ -42,7 +42,7 @@ import { getSiegeWeaponsForCulture } from '../data/SiegeWeaponsByCulture';
 import { destrFamilyOf, destrCandidatesOf, rubbleCandidatesOf, DE_DESTR_FALLBACK, DE_RUBBLE_FALLBACK } from '../data/buildingDestructionAssets';
 import { needsSail, getSailDeltas, getSailPartDir, loadSailPartAsync, DE_STYLE_TO_SAIL_GROUP } from '../data/NavalSails';
 import { getGameMode } from '../data/generalOnStage';
-import { HIST_WIN_MULT, HIST_LOSE_MULT, RALLY_RATIO, RALLY_GAP_SEC } from '../naval/NavalBattleSim';
+import { HIST_WIN_MULT, HIST_LOSE_MULT, HIST_SIX_WIN, HIST_SIX_LOSE, RALLY_RATIO, RALLY_GAP_SEC } from '../naval/NavalBattleSim';
 import { audioManager } from '../audio/AudioManager';
 import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 import DechromaWorker from '../workers/DechromaWorker?worker';
@@ -692,7 +692,7 @@ export class Scene13WarLayer {
     private playerSixPanicMaxTimer = 0;
     /** 双方武将技错开释放冷却（秒）：禁止双方同帧同时放技；同时满槽时攻方（0）先放，守方（1）隔 SKILL_CAST_GAP_SEC 再放 */
     private skillCastCooldown: number = 0;
-    /** 本场是否向史实胜方倾斜（历史模式且有史实胜方）：六计 1.8/0.2、充槽 1.5/0.5、绝地反击都看它 */
+    /** 本场是否向史实胜方倾斜（历史模式且有史实胜方）：六计 1.9/0.1、绝地反击都看它（充槽 2026-12-01 起双方 1:1） */
     private historyTilt = false;
     /** 历史模式绝地反击：冷却（场景秒）与检查间隔 */
     private rallyCd = 0;
@@ -778,12 +778,12 @@ export class Scene13WarLayer {
         }
         this.historicalWinnerSide = init.historicalWinner === 'attacker' ? 0 : init.historicalWinner === 'defender' ? 1 : null;
         // 🔴 [2026-11-16 主人令「两个都改」] 历史模式让画面胜负贴近史实，只走六计（八环已不进战术模式）：
-        //    ① 充槽：史实胜方 ×1.5、败方 ×0.5（🔴 2026-11-30 主人令由 1.8/0.2 改，六计效果仍 1.8/0.2）；② 绝地反击见 stepSkill 充槽处。与海战 NavalBattleSim 同一套数。
+        //    ① 充槽：🔴 2026-12-01 主人令双方 1:1（HIST_WIN_MULT＝HIST_LOSE_MULT＝1，乘了不变）；② 绝地反击见 stepSkill 充槽处。与海战 NavalBattleSim 同一套数。
         this.rallyCd = 0;
         this.rallyCheckT = 0;
         // ⚠️ 不能再用 isScriptPeriod()：剧本模式 11-12 已删、它恒 false ⇒ 原「剧本期」倾斜一直没生效。
         //    🔴 [2026-11-19 主人令「请和历史模式同步」] 改按「本场有史实胜方」判，不再看 gameMode：
-        //    即时战斗（?quickbattle=1）的经典战与历史模式用同一套倾斜（六计效果 1.8/0.2 + 充槽 1.5/0.5 + 绝地反击）。
+        //    即时战斗（?quickbattle=1）的经典战与历史模式用同一套倾斜（六计效果 1.9/0.1 + 绝地反击；充槽 1:1）。
         //    随机/自由战斗、乱斗、平局没有史实胜方（historicalWinnerSide = null），照旧不倾斜。
         this.historyTilt = this.historicalWinnerSide !== null;
         if (this.historyTilt && this.historicalWinnerSide !== null) {
@@ -982,7 +982,7 @@ export class Scene13WarLayer {
                 // 🔴 [2026-11-03] 档位名走五级制（传奇/战略/战术/知名/存在），不再显示 T0–T4 代号
                 eliteTier: this.sideEliteTier[f] !== null ? (getEliteTierDisplayName(this.sideEliteTier[f]!) || null) : null,
                 rateMult: this.skillRateMult[f],
-                /** 本场史实充槽倾斜倍率（1.5 胜方 / 0.5 败方，无倾斜 = 1）：CombatUI 的集气倍率说明据此拆出基础倍率 */
+                /** 本场史实充槽倾斜倍率（2026-12-01 起双方 1:1，恒为 1）：CombatUI 的集气倍率说明据此拆出基础倍率 */
                 tiltMult: (this.historyTilt && this.historicalWinnerSide !== null)
                     ? (this.historicalWinnerSide === f ? HIST_WIN_MULT : HIST_LOSE_MULT)
                     : 1,
@@ -1489,12 +1489,12 @@ export class Scene13WarLayer {
         //   · 单维缩放：持续类计策（胜、混、攻）仅缩放持续时间（胜战回血总量、混战掉血总量随时间等比缩放，每秒速率不变），杜绝时间×强度二次叠乘。
         const myFamous = this.sideIsFamous[f];
         const oppFamous = this.sideIsFamous[ef];
-        // 历史模式下电脑（viewer === null）按史实胜负定倍率：赢家 ×1.8、输家 ×0.2、平局/未定 ×1.0（不论名将普将）；观众与乱斗走原口径
+        // 历史模式下电脑（viewer === null）按史实胜负定倍率：赢家 ×1.9、输家 ×0.1、平局/未定 ×1.0（不论名将普将）；观众与乱斗走原口径
         //   （原挂在剧本期 isScriptPeriod() 上，剧本模式删除后恒 false、一直没生效；2026-11-16 改挂 historyTilt）
         const famousDiffMult = viewer !== null
             ? 1.0
             : (this.historyTilt && this.historicalWinnerSide !== null
-                ? (this.historicalWinnerSide === f ? 1.8 : 0.2)
+                ? (this.historicalWinnerSide === f ? HIST_SIX_WIN : HIST_SIX_LOSE)
                 : (myFamous !== oppFamous ? (myFamous ? 1.5 : 0.5) : 1.0));
         // 🔴 [2026-11-07 主人定·乱入者VS维序者] 观众积分释放六计两边完全对等（全军有效）
         const scopedControl: Scene13PlayerSetup['control'] | null = null;

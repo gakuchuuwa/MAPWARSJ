@@ -449,7 +449,7 @@ function startNavalWar(
         seed,
         followedOnDefenderSide,
         favored: historicalWinner === 'attacker' || historicalWinner === 'defender' ? historicalWinner : null,
-        // 有史实胜方就向它倾斜（六计 1.8/0.2、充槽 1.5/0.5、绝地反击），与陆战 Scene13WarLayer.historyTilt 同一口径：
+        // 有史实胜方就向它倾斜（六计 1.9/0.1、充槽 1:1、绝地反击），与陆战 Scene13WarLayer.historyTilt 同一口径：
         // 🔴 [2026-11-19 主人令「请和历史模式同步」] 即时战斗经典战也走这组数，不再用 gameMode 闸门。
         // 不能用 isScriptPeriod()：剧本模式已删、它恒 false。平局（draw）没有胜方，不倾斜。
         isScriptMode: historicalWinner === 'attacker' || historicalWinner === 'defender',
@@ -1018,7 +1018,7 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
                         },
                         // 🔴 [2026-11-16 主人令「八环加成只作用在战略地图上的战斗，不用战术模式中作用，也不是历史模式中有用」]
                         //    战术模式不再接八环（getScene13PowerBonus：八环质量差 + 剧本胜方 1.45 保底），双方加成恒为 1；
-                        //    战术胜负只看兵力、兵种属性、科技与六计（含 1.8/0.2、1.5/0.5 倍率）。战略结算仍照用八环。
+                        //    战术胜负只看兵力、兵种属性、科技与六计（含历史模式 1.9/0.1、乱斗名将 1.5/0.5 倍率）。战略结算仍照用八环。
                         undefined,
                         t.center,
                         `${battleField.id}|${app.timeSystem.getElapsedGameSeconds()}|${app.timeSystem.getYear()}`,

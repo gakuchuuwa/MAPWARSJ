@@ -50,7 +50,7 @@ export interface ChronicleScriptEntry {
     enemyGeneralId?: string;
     /** 史载胜方（按史，不按游戏胜负） */
     winner?: 'attacker' | 'defender' | 'draw';
-    /** 🔴 [2026-11-30 主人令「温泉关设为平局，斯巴达和波斯的武将技集气速度就一致了」] 战术模式按平局打（不倾斜）；史载胜方、兵力、播报照旧 */
+    /** 🔴 [2026-12-01 主人令「温泉关改为平局。如果温泉关斯巴达是败方，失败的就太快了」] 战术模式按平局打（六计效果不倾斜）；史载胜方、兵力、播报照旧 */
     tacticalDraw?: true;
     /** 受这一战影响的据点：开战前归史实守方、战后归史载结果（攻城战的被攻城必填） */
     city?: { cityId: string; before: string; after: string };

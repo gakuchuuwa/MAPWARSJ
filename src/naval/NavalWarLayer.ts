@@ -118,7 +118,7 @@ export interface NavalWarInit {
     /** 跟随军团在守方：守方舰队摆左边 */
     followedOnDefenderSide?: boolean;
     favored?: NavalSide | null;
-    /** 是否历史/剧本模式（电脑放计 1.8 / 0.2） */
+    /** 是否历史/剧本模式（电脑放计 1.9 / 0.1） */
     isScriptMode?: boolean;
     title?: string | null;
     /** 历史年份（公元前为负；供顶部玩家面板标题前缀展示） */
@@ -569,7 +569,7 @@ export class NavalWarLayer {
                 isFamous: !!sInit.isFamous,
                 eliteTier,
                 rateMult: sim.skillRateMult[side],
-                // 🔴 [2026-11-19 主人令「和历史模式同步」] 与陆战同一口径：史实倾斜（胜方 ×1.5 / 败方 ×0.5）已含在 rateMult 里，
+                // 🔴 [2026-11-19 主人令「和历史模式同步」] 与陆战同一口径：充槽倾斜（2026-12-01 起双方 1:1，恒为 1）已含在 rateMult 里，
                 //    单列给 CombatUI 的集气倍率说明（缺了它算式对不上总倍率）。
                 tiltMult: (this.init!.isScriptMode && this.init!.favored)
                     ? (this.init!.favored === side ? HIST_WIN_MULT : HIST_LOSE_MULT)
