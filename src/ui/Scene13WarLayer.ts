@@ -692,7 +692,7 @@ export class Scene13WarLayer {
     private playerSixPanicMaxTimer = 0;
     /** 双方武将技错开释放冷却（秒）：禁止双方同帧同时放技；同时满槽时攻方（0）先放，守方（1）隔 SKILL_CAST_GAP_SEC 再放 */
     private skillCastCooldown: number = 0;
-    /** 本场是否向史实胜方倾斜（历史模式且有史实胜方）：六计 1.9/0.1、绝地反击都看它（充槽 2026-12-01 起双方 1:1） */
+    /** 本场是否向史实胜方倾斜（历史模式且有史实胜方）：六计效果倍率、绝地反击都看它（充槽 2026-12-01 起双方 1:1） */
     private historyTilt = false;
     /** 历史模式绝地反击：冷却（场景秒）与检查间隔 */
     private rallyCd = 0;
@@ -783,7 +783,7 @@ export class Scene13WarLayer {
         this.rallyCheckT = 0;
         // ⚠️ 不能再用 isScriptPeriod()：剧本模式 11-12 已删、它恒 false ⇒ 原「剧本期」倾斜一直没生效。
         //    🔴 [2026-11-19 主人令「请和历史模式同步」] 改按「本场有史实胜方」判，不再看 gameMode：
-        //    即时战斗（?quickbattle=1）的经典战与历史模式用同一套倾斜（六计效果 1.9/0.1 + 绝地反击；充槽 1:1）。
+        //    即时战斗（?quickbattle=1）的经典战与历史模式用同一套倾斜（六计效果倍率 + 绝地反击；充槽 1:1）。
         //    随机/自由战斗、乱斗、平局没有史实胜方（historicalWinnerSide = null），照旧不倾斜。
         this.historyTilt = this.historicalWinnerSide !== null;
         if (this.historyTilt && this.historicalWinnerSide !== null) {
@@ -1489,7 +1489,7 @@ export class Scene13WarLayer {
         //   · 单维缩放：持续类计策（胜、混、攻）仅缩放持续时间（胜战回血总量、混战掉血总量随时间等比缩放，每秒速率不变），杜绝时间×强度二次叠乘。
         const myFamous = this.sideIsFamous[f];
         const oppFamous = this.sideIsFamous[ef];
-        // 历史模式下电脑（viewer === null）按史实胜负定倍率：赢家 ×1.9、输家 ×0.1、平局/未定 ×1.0（不论名将普将）；观众与乱斗走原口径
+        // 历史模式下电脑（viewer === null）按史实胜负定倍率：赢家 ×1.8、输家 ×0.2、平局/未定 ×1.0（不论名将普将）；观众与乱斗走原口径
         //   （原挂在剧本期 isScriptPeriod() 上，剧本模式删除后恒 false、一直没生效；2026-11-16 改挂 historyTilt）
         const famousDiffMult = viewer !== null
             ? 1.0

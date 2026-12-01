@@ -94,16 +94,15 @@ const DEFECT_INVULN_SEC = 3;
 const SKILL_CAST_GAP_SEC = 3.4;
 /**
  * 🔴 [2026-11-16 主人令「两个都改」] 历史模式让画面胜负贴近史实，只走六计（不碰八环）：
- *   · 🔴 [2026-12-01 主人令「双方集气改为1：1，效果改为1.9和0.1，这样就看不出谁集气快谁就赢，反而还可以让该赢的赢」]
- *     充槽：双方 1:1，不再倾斜（HIST_WIN_MULT / HIST_LOSE_MULT＝1）；六计效果：史实胜方 ×1.9、败方 ×0.1（HIST_SIX_WIN / HIST_SIX_LOSE）；
+ *   · 充槽：双方 1:1（HIST_WIN_MULT / HIST_LOSE_MULT＝1）；六计效果：史实胜方 ×1.8、败方 ×0.2（HIST_SIX_WIN / HIST_SIX_LOSE）；
  *   · 绝地反击：史实胜方船力落后到对方 RALLY_RATIO 倍时，技能槽立刻充满放一计，两次至少隔 RALLY_GAP_SEC。
  * 陆战 Scene13WarLayer 同一套数。离线实测（各 60 局）：同兵 60/60、胜方兵少四成 58/60、兵少一半 56/60。
  */
 export const HIST_WIN_MULT = 1;
 export const HIST_LOSE_MULT = 1;
 /** 历史模式六计效果倍率：史实胜方 / 败方（陆战 Scene13WarLayer、海战 computeSixMult 共用） */
-export const HIST_SIX_WIN = 1.9;
-export const HIST_SIX_LOSE = 0.1;
+export const HIST_SIX_WIN = 1.8;
+export const HIST_SIX_LOSE = 0.2;
 export const RALLY_RATIO = 0.8;
 export const RALLY_GAP_SEC = 20;
 /**
@@ -292,7 +291,7 @@ export interface NavalSimInit {
     seed: string;
     /** 史实胜方（剧本 / 经典战）：演出向它倾斜，免得画面打赢、结算翻盘 */
     favored?: NavalSide | null;
-    /** 是否历史/剧本模式（决定电脑放计走史实 1.9/0.1 还是乱斗名将 1.5/0.5） */
+    /** 是否历史/剧本模式（决定电脑放计走史实 1.8/0.2 还是乱斗名将 1.5/0.5） */
     isScriptMode?: boolean;
     /** 每方船数（含旗舰），缺省 10 */
     shipsPerSide?: number;
@@ -462,7 +461,7 @@ export class NavalBattleSim {
             attacker: { hp: clamp(Math.sqrt(ta / avg)), dmg: clamp(Math.sqrt(ta / avg)) },
             defender: { hp: clamp(Math.sqrt(td / avg)), dmg: clamp(Math.sqrt(td / avg)) },
         };
-        // 🔴 [2026-11-16 主人令「与陆战一致，只 + 六计倍率」] 史实胜方不再额外加船体 / 火力，只靠六计 1.9 / 0.1（computeSixMult）
+        // 🔴 [2026-11-16 主人令「与陆战一致，只 + 六计倍率」] 史实胜方不再额外加船体 / 火力，只靠六计效果倍率（computeSixMult）
         const n = Math.max(4, Math.min(10, init.shipsPerSide ?? 10));
         this.spawnFleet('attacker', init.attacker, n);
         this.spawnFleet('defender', init.defender, n);
@@ -796,7 +795,7 @@ export class NavalBattleSim {
         this.checkEnd();
     }
 
-    /** 历史模式赢家 1.9 / 输家 0.1；乱斗模式名将 1.5 / 普将 0.5；观众放计恒 1.0 */
+    /** 历史模式赢家 1.8 / 输家 0.2；乱斗模式名将 1.5 / 普将 0.5；观众放计恒 1.0 */
     public computeSixMult(side: NavalSide, isViewerCast: boolean): number {
         if (isViewerCast) return 1.0;
         if (this.isScriptMode && this.favored !== null) {

@@ -157,7 +157,7 @@ const CAPTURE_WIN: Record<CaptureJu, string> = {          // 攻方胜法
 };
 /** 守方八字（两组四字；键是攻方的势，守方正相反）。🔴 [2026-12-01 主人令] 不许有明显的投降、战死，各词不重复；也不写败走、撤退：守将下场史实各不相同 */
 const CAPTURE_DEFEAT: Record<CaptureJu, string> = {
-  advantage: "势孤力弱，城池失守",     // 守方劣势
+  advantage: "独木难支，甘拜下风",     // 守方劣势
   balance: "计穷力竭，难以再战",       // 均势
   disadvantage: "猝不及防，一朝城破",  // 守方优势
 };

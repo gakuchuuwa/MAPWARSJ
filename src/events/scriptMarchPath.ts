@@ -95,13 +95,37 @@ function nearestPointOnPath(path: readonly P[], to: P): { i: number; km: number;
  * 「离终点最近的那条路」的两端（各是一个路网节点的坐标）。
  * 用法：绕到远端那座城 → 整条路进路径 → 在这条路上离终点最近的点下路。
  */
+/** 每条路坐标数组的外包框 [minLat, maxLat, minLng, maxLng]（路网重建会换新数组，自动失效） */
+const roadBBoxCache = new WeakMap<[number, number][], [number, number, number, number]>();
+function roadBBox(coords: [number, number][]): [number, number, number, number] {
+    let bb = roadBBoxCache.get(coords);
+    if (!bb) {
+        bb = [Infinity, -Infinity, Infinity, -Infinity];
+        for (const [lng, lat] of coords) {
+            if (lat < bb[0]) bb[0] = lat;
+            if (lat > bb[1]) bb[1] = lat;
+            if (lng < bb[2]) bb[2] = lng;
+            if (lng > bb[3]) bb[3] = lng;
+        }
+        roadBBoxCache.set(coords, bb);
+    }
+    return bb;
+}
+
 function endsOfNearestRoad(to: P): P[] {
     let bestKm = Infinity;
     let ends: P[] = [];
+    // 与 segNearest 同一度量（经度×cos(终点纬度)）：外包框离终点都不比当前最优近 → 整条路跳过。
+    // 2026-12-01：原来每次全路网逐段扫，单次 100～190ms，历史模式出发、播报前那一下卡顿就是它。
+    const cos = Math.cos(to.lat * Math.PI / 180);
     for (const edges of roadRegistry.getAdjacencyList().values()) {
         for (const e of edges as Array<{ coordinates: [number, number][] }>) {
             const coords = e.coordinates;
             if (!coords || coords.length < 2) continue;
+            const bb = roadBBox(coords);
+            const dLat = to.lat < bb[0] ? bb[0] - to.lat : to.lat > bb[1] ? to.lat - bb[1] : 0;
+            const dLng = to.lng < bb[2] ? bb[2] - to.lng : to.lng > bb[3] ? to.lng - bb[3] : 0;
+            if (Math.hypot(dLat, dLng * cos) * 111 >= bestKm) continue;
             for (let i = 0; i + 1 < coords.length; i++) {
                 const a = { lat: coords[i][1], lng: coords[i][0] };
                 const b = { lat: coords[i + 1][1], lng: coords[i + 1][0] };
