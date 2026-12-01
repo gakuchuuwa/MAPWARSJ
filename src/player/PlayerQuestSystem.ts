@@ -4335,7 +4335,7 @@ export class PlayerQuestSystem {
         // 🔴 [2026-11-26] fromPrevField: true＝换将也从上一个战场出发；旧军团原地渐隐，新军团在上一战场坐标起兵
         if (last && ev.fromPrevField && ev.battle && last.wasFollowing) {
             const departTo = getClassicBattleById(last.q.firstBattle?.battleId)?.chronicleDepartTo;
-            if (this.deps.hero.isAttached()) this.deps.hero.detach();
+            if (this.deps.hero.isAttached()) this.deps.hero.detach({ keepMerit: true });
             if (host && !host.isDestroyed) this.departChronicleHost(host, departTo);
             const fromId = ev.battle.chronicleFrom;
             const meetCity =
@@ -4360,7 +4360,7 @@ export class PlayerQuestSystem {
         }
         // 换人：辞别离营，旧军团班师（原地 5 秒后渐隐解散），去找下一位随行主将
         const departTo = getClassicBattleById(last?.q.firstBattle?.battleId)?.chronicleDepartTo;
-        if (this.deps.hero.isAttached()) this.deps.hero.detach();
+        if (this.deps.hero.isAttached()) this.deps.hero.detach({ keepMerit: true });
         if (host && !host.isDestroyed) this.departChronicleHost(host, departTo);
         gameLog('expedition', `[编年史] 下一场【${ev.title}】随行主将 ${ev.leadGeneralId} → 前往会合`);
         this.findNextGeneralNow();

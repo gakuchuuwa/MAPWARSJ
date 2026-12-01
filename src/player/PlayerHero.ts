@@ -13,6 +13,7 @@ import { GameConfig } from '../config/GameConfig';
  *   · 接任务后"入伍"（attachTo）到任务军团：位置逐帧贴军团，镜头跟军团即跟玩家；
  *     军团开打进 13 时，Scene13WarLayer 通过 buildScene13Setup 把玩家放到本方前排前面。
  *   · 当前功劳定官职；离开势力功劳清零、官职重来（新势力从斥候做起），历史最高官职只当资历，管离队能选哪里。
+ *     历史模式换将、新主将仍是同一势力：功劳官职不清零（2026-12-01 主人令）。
  */
 import { Army } from '../legion/Army';
 import type { GameMap } from '../map/GameMap';
@@ -1768,6 +1769,9 @@ export class PlayerHero {
      *   在这里先学会多拿一张别的军团的兵模（还抬高 peakStats），紧接着又换一次。
      */
     public joinFaction(factionId: string, cultureKey?: string | null, learnOnAttach = false): void {
+        // 🔴 [2026-12-01 主人令] 历史模式换将留下的功劳：新主将同势力就接着用，换了势力才归零
+        if (this.keptMeritFactionId !== null && this.keptMeritFactionId !== factionId) this.merit = 0;
+        this.keptMeritFactionId = null;
         this.factionId = factionId;
         const floorRank = rankFor(this.merit, true);
         this.rememberRank(floorRank);
@@ -1809,7 +1813,14 @@ export class PlayerHero {
         this.emitChange();
     }
 
-    public detach(): void {
+    /** 换将离营、准备投下一位主将时留着的功劳属于哪个势力；null＝没有留着的功劳 */
+    private keptMeritFactionId: string | null = null;
+
+    /**
+     * @param keepMerit 🔴 [2026-12-01 主人令「乱入者不换势力，只是换武将的话，官职不清零」]
+     *   历史模式换将时传 true：功劳先留着，下次 joinFaction 是同一势力就接着用，换势力才归零。
+     */
+    public detach(opts?: { keepMerit?: boolean }): void {
         if (!this.hostLegionId) return;
         {
             const leaving = this.getHostLegion();
@@ -1822,9 +1833,10 @@ export class PlayerHero {
                 this.recordLife('leave', leaveText, { generalId: gId ?? null, generalName: gN ?? null });
             }
         }
-        // 统一铁律：玩家脱离军团 = 功勋归零降职（无论战败覆灭还是主动离队，一律清零）
+        // 脱离军团 = 功勋归零降职；只有历史模式换将（keepMerit）先留着，见 joinFaction
         this.holdAfterDefeat();
-        this.resetMerit('脱离军团');
+        if (opts?.keepMerit && this.factionId !== null) this.keptMeritFactionId = this.factionId;
+        else this.resetMerit('脱离军团');
         const host = this.getHostLegion();
         if (host) {
             host.playerHostPowerMult = null;   // 离队：清第九环加成
@@ -2451,6 +2463,8 @@ export class PlayerHero {
         this.cancelChase();
         this.cancelTravel();
         this.merit = Math.max(0, s.merit ?? 0);
+        // shortcut: 换将途中存档不记留功势力，读档后下次入伍不论势力都接着用；要严格就把它存进存档
+        this.keptMeritFactionId = null;
         this.peakRankId = s.rankId && PLAYER_RANKS.some((r) => r.id === s.rankId)
             ? s.rankId
             : rankFor(this.merit, !!s.factionId).id;

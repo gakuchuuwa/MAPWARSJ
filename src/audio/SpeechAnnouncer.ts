@@ -129,15 +129,15 @@ const STRATAGEM_BAJUE: Record<"attacker" | "defender", Record<StratagemKey, stri
     di: "攻其不备，出其不意",
     hun: "乱其阵脚，出奇制胜",
     bing: "攻心为上，策反敌军",
-    bai: "摧枯拉朽，分割聚歼",
+    bai: "雷霆万钧，摧枯拉朽",
   },
   defender: {
     gong: "严阵以待，乘势掩杀",
     sheng: "坚壁清野，岿然不动",
     di: "伺机而动，后发制人",
     hun: "虚张声势，挫其锐气",
-    bing: "分化瓦解，临阵收编",
-    bai: "请君入瓮，聚而歼之",
+    bing: "分化瓦解，反客为主",
+    bai: "请君入瓮，一举破之",
   },
 };
 
@@ -150,28 +150,28 @@ const SIX_SET_TO_STRATAGEM_KEY: Record<TacticalSixSet, StratagemKey> = {
   baizhan: "bai",
 };
 
-/** 攻占播报·三势词（主人 2026-07 定稿，原文照录，勿改） */
+/** 攻占播报·三势词（主人 2026-07 定稿；2026-12-01 主人令改掉守方八字里的投降战死词） */
 export type CaptureJu = "advantage" | "balance" | "disadvantage";
 const CAPTURE_WIN: Record<CaptureJu, string> = {          // 攻方胜法
-  advantage: "势如破竹", balance: "顺势而为", disadvantage: "力挽狂澜",
+  advantage: "势如破竹", balance: "力战克城", disadvantage: "力挽狂澜",
 };
-/** 守方八字（两组四字；勿写归降／称臣／败走：降与走史实不一） */
+/** 守方八字（两组四字；键是攻方的势，守方正相反）。🔴 [2026-12-01 主人令] 不许有明显的投降、战死，各词不重复 */
 const CAPTURE_DEFEAT: Record<CaptureJu, string> = {
-  advantage: "独木难支，甘拜下风",
-  balance: "计穷力竭，难以再战",
-  disadvantage: "大势已去，全军溃败",
+  advantage: "寡不敌众，独木难支",     // 守方劣势
+  balance: "计穷力竭，难以再战",       // 均势
+  disadvantage: "坐拥重兵，竟失坚城",  // 守方优势
 };
 
-/** 攻城播报·三势词（主人 2026-07 定稿，原文照录；城池 city / 关隘 pass 各一套） */
+/** 攻城播报·三势词（主人 2026-07 定稿，2026-12-01 改守方八字去重；城池 city / 关隘 pass 各一套） */
 const SIEGE_ATK_PREFIX: Record<CaptureJu, { city: string; pass: string }> = { // 攻方势前缀
   advantage: { city: "大军压境", pass: "旌旗蔽谷" },
   balance: { city: "阵列而进", pass: "陈兵险隘" },
-  disadvantage: { city: "师老军疲", pass: "强弩之末" },
+  disadvantage: { city: "以寡攻坚", pass: "兵寡叩关" },
 };
-const SIEGE_DEF_PHRASE: Record<CaptureJu, { city: string; pass: string }> = { // 守方八字
-  advantage: { city: "深沟高垒，披甲督战", pass: "整顿军备，严阵以待" },
-  balance: { city: "凭城据守，稳如泰山", pass: "据险而守，不动如山" },
-  disadvantage: { city: "洞若观火，见机行事", pass: "一夫当关，万夫莫开" },
+const SIEGE_DEF_PHRASE: Record<CaptureJu, { city: string; pass: string }> = { // 守方八字；键是攻方的势，守方正相反
+  advantage: { city: "深沟高垒，披甲督战", pass: "扼守要冲，寸土不让" },     // 守方劣势
+  balance: { city: "凭城据守，与敌相持", pass: "据险而守，不动如山" },       // 均势
+  disadvantage: { city: "城坚兵众，以逸待劳", pass: "一夫当关，万夫莫开" },  // 守方优势
 };
 
 /** 野战开战·三势词（主人 2026-07 定稿，原文照录；跟随军团的势） */
@@ -179,16 +179,17 @@ const FIELD_SHISHU: Record<CaptureJu, string> = {
   advantage: "势不可挡", balance: "势均力敌", disadvantage: "孤军奋勇",
 };
 
-/** 野战结束·三势词（主人 2026-07 定稿，原文照录；势=跟随军团的势） */
+/** 野战结束·三势词（主人 2026-07 定稿，2026-12-01 改败方八字；势=跟随军团的势） */
 const FIELD_WIN_METHOD: Record<CaptureJu, string> = { advantage: "所向披靡", balance: "奇兵制胜", disadvantage: "殊死一战" };
 const FIELD_WIN_BREAK: Record<CaptureJu, string> = { advantage: "大破", balance: "击破", disadvantage: "险胜" };
 const FIELD_WIN_ROUT: Record<CaptureJu, string> = { advantage: "败走而逃", balance: "引军退却", disadvantage: "功亏一篑" };
+/** 野战败·八字。🔴 [2026-12-01 主人令] 不许有明显的投降、战死，各词不重复 */
 const FIELD_LOSE: Record<CaptureJu, string> = {
-  advantage: "前功尽弃，兵败如山倒", balance: "溃不成军，一败涂地", disadvantage: "全军覆没，尸横遍野",
+  advantage: "骄兵必败，前功尽弃", balance: "溃不成军，一败涂地", disadvantage: "众寡悬殊，终难回天",
 };
 
-/** 攻城失败·三势词（主人 2026-07 定稿，原文照录；势=跟随军团的势） */
-const SIEGE_FAIL_PHRASE: Record<CaptureJu, string> = { advantage: "丢盔弃甲", balance: "无功而返", disadvantage: "以卵击石" };
+/** 攻城失败·三势词（主人 2026-07 定稿，2026-12-01 改优劣两档；势=跟随军团的势） */
+const SIEGE_FAIL_PHRASE: Record<CaptureJu, string> = { advantage: "久攻不下", balance: "无功而返", disadvantage: "寡不敌坚" };
 const SIEGE_FAIL_VERB: Record<CaptureJu, string> = { advantage: "惨败", balance: "兵败", disadvantage: "败于" };
 
 export class SpeechAnnouncer {
@@ -837,7 +838,7 @@ export class SpeechAnnouncer {
     const fFaction = getFactionNameForSpeech(opts.followerFactionId);
     let text: string;
     if (opts.win) {
-      // 跟随胜：主角结果永远播。敌方有将则续「敌国军，某将，败走」，无将则省将名只报敌国军。
+      // 跟随胜：主角结果永远播。敌方有将则续「敌国军，某将，败局四字」，无将则省将名。
       const enemy = opts.enemyGeneralId ? getGeneralRecordByGeneralId(opts.enemyGeneralId) : null;
       const eFaction = opts.enemyFactionId ? getFactionNameForSpeech(opts.enemyFactionId) : "";
       const eLead = eFaction ? `${eFaction}军` : "敌军";
