@@ -149,6 +149,7 @@ uniform float uTime;
 uniform float uIsIce;
 uniform float uIsNaval;
 uniform float uWetShoreStrength;
+uniform float uMoatTintStrength;
 uniform vec2 uNoiseOff;
 uniform vec3 uSeasonTint;
 uniform vec4 uSeasonGold;
@@ -373,7 +374,7 @@ void main() {
 
     // 🔴 [2026-10-21 主人报「护城河水有点蓝，有浅色的水吗」] 护城河格在 field.b 里写了个很小的标记（0.12，远低于森林阈值，水格本无森林），
     //    只在护城河上把水色往浅青绿（DE 浅滩 Shallows 的清透感）调淡；河、湖、海不带标记，不受影响。
-    waterCol = mix(waterCol, vec3(0.58, 0.76, 0.72) + vec3(0.90, 0.95, 1.0) * shimmer, moatMark * 0.55);
+    waterCol = mix(waterCol, vec3(0.58, 0.76, 0.72) + vec3(0.90, 0.95, 1.0) * shimmer, moatMark * uMoatTintStrength);
 
     // 6. 岸边动态拍岸涌浪与碎浪泡沫（DE 标志性动态浪花，随潮汐向沙滩推涌，带颗粒泡沫消散）
     float waveTide = sin(uTime * 1.45 + (isoP.x * 0.8 + isoP.y * 1.4) * 0.35 + n1 * 0.8) * 0.020;
@@ -967,6 +968,7 @@ export class Scene13GroundLayerGL {
       uIsIce: U('uIsIce'),
       uIsNaval: U('uIsNaval'),
       uWetShoreStrength: U('uWetShoreStrength'),
+      uMoatTintStrength: U('uMoatTintStrength'),
       uNoiseOff: U('uNoiseOff'),
       uSeasonTint: U('uSeasonTint'),
       uSeasonGold: U('uSeasonGold'),
@@ -1120,7 +1122,7 @@ export class Scene13GroundLayerGL {
 
     // 长平、伊阙和易水使用烘焙图里的河滩。其余地图沿水陆交界保留默认沙带。
     const siteId = data.header?.skeleton?.siteId;
-    const autoShoreSand = siteId !== 'bf_changping' && siteId !== 'evt_0273' && siteId !== 'evt_0342';
+    const autoShoreSand = !data.header?.bakedRiverBanks && siteId !== 'bf_changping' && siteId !== 'evt_0273' && siteId !== 'evt_0342';
     for (let i = 0; i < N * N; i++) {
       const w = sw[i];
       if (autoShoreSand && w > 0.18 && w < 0.58) {
@@ -1354,7 +1356,9 @@ export class Scene13GroundLayerGL {
     gl.uniform1f(this.loc.uIsIce as WebGLUniformLocation, this.isIce ? 1.0 : 0.0);
     gl.uniform1f(this.loc.uIsNaval as WebGLUniformLocation, this.isNaval ? 1.0 : 0.0);
     const siteId = this.data.header?.skeleton?.siteId;
-    gl.uniform1f(this.loc.uWetShoreStrength as WebGLUniformLocation, siteId === 'bf_changping' || siteId === 'evt_0273' || siteId === 'evt_0342' ? 0.12 : 0.72);
+    gl.uniform1f(this.loc.uWetShoreStrength as WebGLUniformLocation,
+      this.data.header?.bakedRiverBanks || siteId === 'bf_changping' || siteId === 'evt_0273' || siteId === 'evt_0342' ? 0.12 : 0.72);
+    gl.uniform1f(this.loc.uMoatTintStrength as WebGLUniformLocation, this.data.header?.floodedOutskirts ? 0 : 0.55);
     gl.uniform2f(this.loc.uNoiseOff as WebGLUniformLocation, this.noiseOff[0], this.noiseOff[1]);
     if (this.seasonProfile) {
       const ts = (window as any).game?.timeSystem;
@@ -1717,7 +1721,7 @@ export class Scene13GroundLayerGL {
     const px = this.fieldPixels;
     if (!c || !px || !this.fieldTex) return;
     const siteId = this.data.header?.skeleton?.siteId;
-    preserveWater ||= siteId === 'evt_0273' || siteId === 'evt_0342';
+    preserveWater ||= this.data.header?.bakedRiverBanks || siteId === 'evt_0273' || siteId === 'evt_0342';
     const N = this.N;
     const r = radiusCells;
     const pad = 2.8;

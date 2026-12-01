@@ -32,11 +32,9 @@ import { BATTLEFIELDS } from '../../data/Battlefields';
 
 /** 已制作专属古地理烘焙图（public/battlefields/site_bf_*.json）的野战战场白名单 */
 const BAKED_BATTLEFIELD_SITE_IDS = new Set<string>(['bf_wenquanguan', 'bf_bosimen', 'bf_haidasipaisihe', 'bf_changping']);
-const BAKED_FIELD_EVENT_IDS = new Map([
-    ['chron:evt_0273', 'evt_0273'], // 伊阙沿用洛阳的战略坐标
-    ['chron:evt_0299', 'evt_0299'], // 阏与沿用同名据点的战略坐标
-    ['chron:evt_0342', 'evt_0342'], // 易水沿用蓟城的战略挂点
-    ['chron:evt_0352', 'evt_0352'], // 越城岭沿用始安的战略挂点
+const BAKED_EVENT_SITE_IDS = new Set([
+    'evt_0266', 'evt_0273', 'evt_0290', 'evt_0299', 'evt_0335', 'evt_0336', 'evt_0342', 'evt_0343', 'evt_0352', 'evt_0357',
+    'evt_0368', 'evt_0372', 'evt_0373', 'evt_0374', 'evt_0375', 'evt_0380',
 ]);
 
 /** 按战场中心坐标匹配 15 km 内已烘焙专属图的野战战场 ID */
@@ -74,7 +72,7 @@ const BIRD_FLOCK_MERGE_PX = 320;
  * 🔴 [2026-11-19] 真实地理现行真源＝下方 site_*.json 烘焙链；闲置的战时现拉试验见
  *    `Scene13RealGeography.ts` 文件头定案（勿再当未接线缺口去启用）。
  */
-export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number | null, fieldBattleId?: string | null, calendarSeason?: TreeSeason): void {
+export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number | null, battleEventId?: string | null, calendarSeason?: TreeSeason): void {
     if (!this.glCanvas) return;
     // 世界大小（开战时定死的世界中心 ×2）：地面格子与屏幕像素的换算口径，与窗口大小无关
     const VW = this.worldCX * 2, VH = this.worldCY * 2;
@@ -135,9 +133,11 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
             }
             return data;
         };
-        const eventSiteId = fieldBattleId ? BAKED_FIELD_EVENT_IDS.get(fieldBattleId) : undefined;
-        const siteId = this.defenderCityId || eventSiteId || resolveBakedBattlefieldSiteId(this.centerLat, this.centerLng, battleYear);
-        if (siteId) {
+        const eventSiteId = battleEventId?.startsWith('chron:') ? battleEventId.slice(6) : '';
+        const fallbackSiteId = this.defenderCityId || resolveBakedBattlefieldSiteId(this.centerLat, this.centerLng, battleYear);
+        const siteIds = BAKED_EVENT_SITE_IDS.has(eventSiteId) ? [eventSiteId, fallbackSiteId] : [fallbackSiteId];
+        for (const siteId of siteIds) {
+            if (!siteId) continue;
             const site = await load('site_' + siteId + '.json');
             if (site) {
                 const wRatio = calcWaterRatio(site);
@@ -195,7 +195,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
         try {
             const res = await fetch(FALLBACK_MAPDATA_URL);
             if (res.ok) {
-                console.warn(`[Scene13WarLayer] 无据点/主题地图（site=${siteId ?? '无'} theme=${theme ?? '无'}），地面退回维也纳测试图`);
+                console.warn(`[Scene13WarLayer] 无据点/主题地图（site=${siteIds[0] ?? '无'} theme=${theme ?? '无'}），地面退回维也纳测试图`);
                 return await res.json();
             }
         } catch {}
@@ -228,8 +228,10 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
         // 🔴 [2026-10-27 主人令「水域不应超过40%」；2026-11-20 主人确认收紧为 25%]
         const mapDataClamped = clampMapWaterRatio(mapDataRaw, 0.25);
         const isSogdianRock = rawMapData?.header?.skeleton?.siteId === 'city_suogediyanayan';
-        const groundBaseTerrain = isSogdianRock ? 'sno' : this.environmentPlan?.baseTerrain ?? DEFAULT_TERRAIN_TILE;
-        if (isSogdianRock && this.environmentPlan) this.environmentPlan.baseTerrain = groundBaseTerrain;
+        const isYiRiver = rawMapData?.header?.skeleton?.siteId === 'evt_0342';
+        const dryWinterGround = isYiRiver || rawMapData?.header?.dryWinterGround === true;
+        const groundBaseTerrain = isSogdianRock ? 'sno' : dryWinterGround ? 'gr7' : this.environmentPlan?.baseTerrain ?? DEFAULT_TERRAIN_TILE;
+        if ((isSogdianRock || dryWinterGround) && this.environmentPlan) this.environmentPlan.baseTerrain = groundBaseTerrain;
         const preCityRec = this.defenderCityRecord();
         const preLat = preCityRec?.lat ?? this.centerLat ?? 30;
         const preLng = preCityRec?.lng ?? this.centerLng ?? 110;
@@ -255,8 +257,9 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
         const isChangping = rawMapData?.header?.skeleton?.siteId === 'bf_changping';
         const isYique = rawMapData?.header?.skeleton?.siteId === 'evt_0273';
         const isEyu = rawMapData?.header?.skeleton?.siteId === 'evt_0299';
-        const isYiRiver = rawMapData?.header?.skeleton?.siteId === 'evt_0342';
-        const isYuechengling = rawMapData?.header?.skeleton?.siteId === 'evt_0352';
+        const isBakedEvent = BAKED_EVENT_SITE_IDS.has(rawMapData?.header?.skeleton?.siteId);
+        const hasBakedRiver = rawMapData?.header?.bakedRiverBanks === true;
+        const isFloodedSiege = rawMapData?.header?.floodedOutskirts === true;
         // 🔴 [2026-10-21 主人令「请全部和DE保持一致」]
         //    地面 6 张贴图改由 **DE 烘焙地形直方图** 决定（见 Scene13DeGround.ts）：
         //    `14 Desert→pal`、`12 Grass2→gr2`、`100 Dry Grass→gr7`、`2 Beach→bch`、`10 Forest→for`、`3 Dirt3→ds3`…
@@ -275,10 +278,14 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
             : isPersianGate ? { ...bakedGroundTiles, dirt: 'rck' }
             : isYique ? { ...bakedGroundTiles, dirt: 'rck', sand: 'beach_wet', water: 'river_clean_green' }
             : isEyu ? { ...bakedGroundTiles, dirt: 'ds3' }
-            : isYiRiver ? { ...bakedGroundTiles, grass: 'gr7', dry: 'gr5', sand: 'beach_wet', water: 'river_clean_green' }
+            : isYiRiver ? { ...bakedGroundTiles, grass: groundBaseTerrain, dry: 'gr5', dirt: 'ds3', forest: 'for', sand: 'beach_wet', water: 'river_clean_green' }
+            : dryWinterGround ? { ...bakedGroundTiles, grass: groundBaseTerrain, dry: 'gr5',
+                dirt: rawMapData?.header?.skeleton?.siteId === 'evt_0373' ? 'rck' : 'ds3', forest: 'for', sand: 'beach_wet', water: 'river_clean_green' }
+            : isFloodedSiege ? { ...bakedGroundTiles, sand: 'beach_wet', dirt: 'beach_wet', water: 'wt_brown', moatWater: 'wt_brown' }
+            : hasBakedRiver ? { ...bakedGroundTiles, sand: 'beach_wet', water: 'river_clean_green' }
             : isHydaspes ? { ...bakedGroundTiles, grass: 'gr7', dry: 'gr5', sand: 'beach_wet', dirt: 'beach_wet', water: 'wt_brown', moatWater: 'wt_brown' }
             : isJaxartes329 || isChangping ? { ...bakedGroundTiles, sand: 'beach_wet', water: 'river_clean_green' } : bakedGroundTiles;
-        if (groundTiles && (deGroundTiles || isSogdianRock || isPersianGate || isJaxartes329 || isHydaspes || isChangping || isYique || isEyu || isYiRiver) && this.environmentPlan) this.environmentPlan.groundTiles = groundTiles;
+        if (groundTiles && (deGroundTiles || isSogdianRock || isPersianGate || isJaxartes329 || isHydaspes || isChangping || isBakedEvent) && this.environmentPlan) this.environmentPlan.groundTiles = groundTiles;
         try {
             if (this.groundLayerGL) this.groundLayerGL.destroy();
             // 🔴 [2026-10-11] 底面四张素材（草/沙/林/水）按战场所在气候主题取，来源＝一份 environmentPlan.groundTiles（沙漠＝沙地、雪原＝雪林等），不再恒为 gr2 绿草 + bch 沙 + for 林 + 绿河
@@ -356,7 +363,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 for (const sp of siegeBuildings) foundations.push({ x: sp.x, y: sp.y, r: 2.5, dirt: 0.86 });
                 for (const fd of foundations) glLayer.carveFoundation(fd.x, fd.y, VW, VH, fd.r, isSogdianRock ? 0 : fd.dirt ?? 0.88);
                 // 这些专用野战图已设定谷地或河岸高程，跳过会覆盖全图高程的通用造丘。
-                if (!this.deCity && !isPersianGate && !isJaxartes329 && !isHydaspes && !isChangping && !isYique && !isEyu && !isYiRiver && !isYuechengling) {
+                if (!this.deCity && !isPersianGate && !isJaxartes329 && !isHydaspes && !isChangping && !isBakedEvent) {
                     const fieldProtect = [...foundations];
                     for (const sp of this.spawns) {
                         if (!sp.commander) fieldProtect.push({ x: sp.x, y: sp.y, r: 2.8 });
@@ -2005,6 +2012,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                     }
                 } else {
                     // DE 宗教圣地院落配套组合：修道院/古塔/大佛/遗迹主建筑 + 配套僧舍/偏殿/祭坛 + 石径 + 对称花坛 + 鸟居/雕像/幡旗
+                    if (battleYear > -326 && battleYear <= -195 && (isEastAsia || isHexi || isTibet || isNomad)) continue;
                     const mAsset = pickUniqueFromPool(monumentPool);
                     if (this.defenderCityId === 'city_malisi' && battleYear >= -325 && !isWonderFounded(mAsset.replace(/^BUILDING:/, ''), battleYear)) continue;
                     const mScale = /AMPHITHEATRE|COLOSSEUM|ARCH_OF_CONSTANTINE|SANCHI_STUPA|CATHEDRAL|GREAT_PYRAMID|DOME_OF_THE_ROCK|GOL_GUMBAZ/.test(mAsset)
@@ -2132,7 +2140,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
 
             // (5a) DE 渡口船坞码头聚落组合：船坞/造船厂 + 岸上渔夫小屋 + 码头货桶 + 停泊本文化舟船 + 近岸芦苇/海藻 + 双鱼群簇
             const riverSiteId = glLayer.data?.header?.skeleton?.siteId;
-            if (!isNomad && riverSiteId !== 'bf_changping' && riverSiteId !== 'evt_0273' && riverSiteId !== 'evt_0342') {
+            if (!isNomad && !glLayer.data?.header?.bakedRiverBanks && riverSiteId !== 'bf_changping' && riverSiteId !== 'evt_0273' && riverSiteId !== 'evt_0342') {
                 const ferrySpot = shoreSpots[0];
                 clearTreesInRadius(ferrySpot.x, ferrySpot.y, 130);
                 clearTreesInRadius(ferrySpot.landX, ferrySpot.landY, 110);

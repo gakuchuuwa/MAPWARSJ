@@ -708,7 +708,7 @@ function startScene13War(
         // [2026-09-12] 剧本战斗标题（fieldBattleData.title），战斗面板大标题直接用它
         title,
         battleYear: classicFb?.battleYear ?? null,
-        fieldBattleId: battleType === 'field' ? classicBattleId : null,
+        battleEventId: classicBattleId,
         // 🔴 [2026-10-02 主人定] 战役战斗过程播报（进入战术模式后，等行军播报结束完毕才能播放）
         battleBriefing: resolvedBattleBriefing,
         classicBattle: !!classicHeroGeneralId,

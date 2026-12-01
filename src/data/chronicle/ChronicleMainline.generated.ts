@@ -8375,7 +8375,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "weatherKind": "SEA_FOG",
+        "weatherKind": "SNOW",
         "battleCategory": "野战",
         "winner": "draw",
         "battle": {
@@ -8442,7 +8442,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyFactionName": "匈奴",
             "enemyGeneralId": "xiongnu_maodun",
             "enemyTroops": 20000,
-            "weatherKind": "SEA_FOG",
+            "weatherKind": "SNOW",
             "introLines": []
         }
     },
