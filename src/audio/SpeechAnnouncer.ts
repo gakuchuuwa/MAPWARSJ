@@ -121,23 +121,23 @@ function classifyStratagem(skillId: string): StratagemKey | null {
   return EFF_SUIJI.has(be) ? "bing" : "bai"; // 并战或败战
 }
 
-/** 六套八字诀（攻/守两套，与战术六计真实技能效果严格对齐：攻=振己威加攻，胜=固己防回血护盾，敌=伏兵斜后突袭，混=乱敌阵脚恐慌，并=策反夺兵倒戈，败=雷霆重创歼敌） */
+/** 六套八字诀（攻/守两套，与战术六计真实技能效果严格对齐：攻=振己威加攻，胜=固己防回血护盾，敌=伏兵斜后突袭，混=乱敌阵脚恐慌，并=策反夺兵倒戈，败=雷霆重创）。🔴 [2026-12-01 主人定] 不许投降、战死；仗没打完不许说赢；不许和三十六计计名撞词（念法：武将，计名，精锐，八字） */
 const STRATAGEM_BAJUE: Record<"attacker" | "defender", Record<StratagemKey, string>> = {
   attacker: {
-    gong: "厉兵秣马，先发制人",
-    sheng: "抚恤士卒，壁垒益坚",
+    gong: "士气大振，先发制人",
+    sheng: "抚恤士卒，稳如磐石",
     di: "攻其不备，出其不意",
-    hun: "乱其阵脚，出奇制胜",
-    bing: "攻心为上，策反敌军",
-    bai: "雷霆万钧，摧枯拉朽",
+    hun: "乱其阵脚，人心惶惶",
+    bing: "攻心为上，敌军离心",
+    bai: "雷霆一击，重创敌军",
   },
   defender: {
     gong: "严阵以待，乘势掩杀",
-    sheng: "坚壁清野，岿然不动",
+    sheng: "众志成城，岿然不动",
     di: "伺机而动，后发制人",
     hun: "虚张声势，挫其锐气",
-    bing: "分化瓦解，反客为主",
-    bai: "请君入瓮，一举破之",
+    bing: "分化瓦解，此消彼长",
+    bai: "请君入瓮，迎头痛击",
   },
 };
 
@@ -153,44 +153,46 @@ const SIX_SET_TO_STRATAGEM_KEY: Record<TacticalSixSet, StratagemKey> = {
 /** 攻占播报·三势词（主人 2026-07 定稿；2026-12-01 主人令改掉守方八字里的投降战死词） */
 export type CaptureJu = "advantage" | "balance" | "disadvantage";
 const CAPTURE_WIN: Record<CaptureJu, string> = {          // 攻方胜法
-  advantage: "势如破竹", balance: "力战克城", disadvantage: "力挽狂澜",
+  advantage: "四面合围", balance: "奋力攻坚", disadvantage: "孤注一掷",
 };
-/** 守方八字（两组四字；键是攻方的势，守方正相反）。🔴 [2026-12-01 主人令] 不许有明显的投降、战死，各词不重复 */
+/** 守方八字（两组四字；键是攻方的势，守方正相反）。🔴 [2026-12-01 主人令] 不许有明显的投降、战死，各词不重复；也不写败走、撤退：守将下场史实各不相同 */
 const CAPTURE_DEFEAT: Record<CaptureJu, string> = {
-  advantage: "寡不敌众，独木难支",     // 守方劣势
+  advantage: "势孤力弱，城池失守",     // 守方劣势
   balance: "计穷力竭，难以再战",       // 均势
-  disadvantage: "坐拥重兵，竟失坚城",  // 守方优势
+  disadvantage: "猝不及防，一朝城破",  // 守方优势
 };
 
 /** 攻城播报·三势词（主人 2026-07 定稿，2026-12-01 改守方八字去重；城池 city / 关隘 pass 各一套） */
 const SIEGE_ATK_PREFIX: Record<CaptureJu, { city: string; pass: string }> = { // 攻方势前缀
   advantage: { city: "大军压境", pass: "旌旗蔽谷" },
-  balance: { city: "阵列而进", pass: "陈兵险隘" },
-  disadvantage: { city: "以寡攻坚", pass: "兵寡叩关" },
+  balance: { city: "阵列而进", pass: "步步为营" },
+  disadvantage: { city: "势单力薄", pass: "以弱击强" },
 };
 const SIEGE_DEF_PHRASE: Record<CaptureJu, { city: string; pass: string }> = { // 守方八字；键是攻方的势，守方正相反
   advantage: { city: "深沟高垒，披甲督战", pass: "扼守要冲，寸土不让" },     // 守方劣势
   balance: { city: "凭城据守，与敌相持", pass: "据险而守，不动如山" },       // 均势
-  disadvantage: { city: "城坚兵众，以逸待劳", pass: "一夫当关，万夫莫开" },  // 守方优势
+  disadvantage: { city: "城坚兵众，稳守待敌", pass: "一夫当关，万夫莫开" },  // 守方优势
 };
 
-/** 野战开战·三势词（主人 2026-07 定稿，原文照录；跟随军团的势） */
+/** 野战开战·三势词（主人 2026-07 定稿，2026-12-01 改劣势一档；跟随军团的势） */
 const FIELD_SHISHU: Record<CaptureJu, string> = {
-  advantage: "势不可挡", balance: "势均力敌", disadvantage: "孤军奋勇",
+  advantage: "势不可挡", balance: "势均力敌", disadvantage: "以少敌众",
 };
 
 /** 野战结束·三势词（主人 2026-07 定稿，2026-12-01 改败方八字；势=跟随军团的势） */
-const FIELD_WIN_METHOD: Record<CaptureJu, string> = { advantage: "所向披靡", balance: "奇兵制胜", disadvantage: "殊死一战" };
-const FIELD_WIN_BREAK: Record<CaptureJu, string> = { advantage: "大破", balance: "击破", disadvantage: "险胜" };
-const FIELD_WIN_ROUT: Record<CaptureJu, string> = { advantage: "败走而逃", balance: "引军退却", disadvantage: "功亏一篑" };
-/** 野战败·八字。🔴 [2026-12-01 主人令] 不许有明显的投降、战死，各词不重复 */
+/** 🔴 [2026-12-01 主人定] 优势赢＝平淡、劣势赢＝夸张 */
+const FIELD_WIN_METHOD: Record<CaptureJu, string> = { advantage: "稳扎稳打", balance: "奇兵制胜", disadvantage: "殊死一战" };
+const FIELD_WIN_BREAK: Record<CaptureJu, string> = { advantage: "击败", balance: "击破", disadvantage: "大破" };
+/** 敌方败象：🔴 不许写败走、撤退、归降、战死——敌将下场史实各不相同，只说败了 */
+const FIELD_WIN_ROUT: Record<CaptureJu, string> = { advantage: "力不能支", balance: "败下阵来", disadvantage: "一败涂地" };
+/** 野战败·八字。🔴 [2026-12-01 主人定] 优势输＝夸张、劣势输＝平淡；前四字说怎么输、后四字说输到什么程度；不许投降、战死、逃跑，各词不重复 */
 const FIELD_LOSE: Record<CaptureJu, string> = {
-  advantage: "骄兵必败，前功尽弃", balance: "溃不成军，一败涂地", disadvantage: "众寡悬殊，终难回天",
+  advantage: "一着不慎，满盘皆输", balance: "难分难解，终落下风", disadvantage: "众寡悬殊，力不从心",
 };
 
 /** 攻城失败·三势词（主人 2026-07 定稿，2026-12-01 改优劣两档；势=跟随军团的势） */
-const SIEGE_FAIL_PHRASE: Record<CaptureJu, string> = { advantage: "久攻不下", balance: "无功而返", disadvantage: "寡不敌坚" };
-const SIEGE_FAIL_VERB: Record<CaptureJu, string> = { advantage: "惨败", balance: "兵败", disadvantage: "败于" };
+const SIEGE_FAIL_PHRASE: Record<CaptureJu, string> = { advantage: "强攻不克", balance: "久攻不下", disadvantage: "兵力不济" };
+const SIEGE_FAIL_VERB: Record<CaptureJu, string> = { advantage: "惨败", balance: "兵败", disadvantage: "受挫" };
 
 export class SpeechAnnouncer {
   /** 语音清单诊断本会话是否已打印过（清单只在加载完变一次，逐句重打纯刷屏） */
