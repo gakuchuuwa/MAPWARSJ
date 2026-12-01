@@ -166,6 +166,7 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
     gl.clearBridgeFootprints();
     const { x: cx, y: cy } = this.deCityCenter;
     const W = this.worldCX * 2, H = this.worldCY * 2;
+    const preservesStockadeTerrain = this.defenderCityType === 'stockade' && gl.data?.header?.preserveElev;
     const rx = c.width / 2, ry = c.height / 2;
     // 城池外接椭圆换算成格半径（等轴格：横向约 45 px、纵向约 22 px 一格）
     const rCells = Math.min(7.5, Math.max(4.5, Math.max(rx / 160, ry / 80)));
@@ -197,7 +198,7 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
             passRoadDir);
     } else if (this.defenderCityType === 'stockade') {
         // 专用高程已包含平顶岩台与绝壁，城寨照既有形制落地即可。
-        if (!gl.data?.header?.preserveElev) gl.flattenStockadeTerraces(cx, cy, W, H, seedStr, this.wallGates);
+        if (!preservesStockadeTerrain) gl.flattenStockadeTerraces(cx, cy, W, H, seedStr, this.wallGates);
     } else {
         // 普通城市保持原有的整体地基整平
         const ringL = Math.max(0, (rx - 200) / (TAC_TILE_W / 2));
@@ -216,7 +217,7 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
     for (let py = -ry; py <= ry; py += 24) {
         for (let px = -rx; px <= rx; px += 48) {
             if ((px * px) / (rx * rx) + (py * py) / (ry * ry) > 1) continue;
-            gl.carveFoundation(cx + px, cy + py, W, H, 2);
+            gl.carveFoundation(cx + px, cy + py, W, H, 2, preservesStockadeTerrain ? 0 : undefined);
         }
     }
     // 🔴 [2026-10-12 主人令「给大城的外围加一圈护城河」＋ 答复：3 格宽、四个门前各留一座桥、只加战术地图]
@@ -488,7 +489,7 @@ export function applyDeCityToGround(this: Scene13WarLayer): void {
         const keep = !inCityOrRoad && !inWaterOrMoat && !inCityFlatRing;
         if (!keep) {
             if (inCityOrRoad) {
-                gl.carveFoundation(sp.x, sp.y, W, H, 2.2);
+                gl.carveFoundation(sp.x, sp.y, W, H, 2.2, preservesStockadeTerrain ? 0 : undefined);
             } else if (isTree) {
                 gl.clearForestAt(sp.x, sp.y, W, H, 2.0);
             }

@@ -1126,10 +1126,12 @@ export class Scene13GroundLayerGL {
     }
 
     const fieldPixels = new Uint8Array(N * N * 4);
+    const isHydaspes = data.header?.skeleton?.siteId === 'bf_haidasipaisihe';
     for (let i = 0; i < N * N; i++) {
       fieldPixels[i * 4 + 0] = Math.round(Math.min(1, Math.max(0, sw[i])) * 255);
       fieldPixels[i * 4 + 1] = Math.round(Math.min(1, Math.max(0, sb[i])) * 255);
-      fieldPixels[i * 4 + 2] = Math.round(Math.min(1, Math.max(0, sf[i])) * 255);
+      // 林岛保留树木和森林势场，关闭与护城河共用的着色通道，避免河水出现青色岸线。
+      fieldPixels[i * 4 + 2] = isHydaspes ? 0 : Math.round(Math.min(1, Math.max(0, sf[i])) * 255);
       fieldPixels[i * 4 + 3] = Math.round(Math.min(1, Math.max(0, sd[i])) * 255);
     }
 

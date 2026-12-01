@@ -30,7 +30,7 @@ import { clampMapWaterRatio, enrichDeBattlefieldMidfield } from './Scene13MapWat
 import { BATTLEFIELDS } from '../../data/Battlefields';
 
 /** 已制作专属古地理烘焙图（public/battlefields/site_bf_*.json）的野战战场白名单 */
-const BAKED_BATTLEFIELD_SITE_IDS = new Set<string>(['bf_wenquanguan', 'bf_bosimen']);
+const BAKED_BATTLEFIELD_SITE_IDS = new Set<string>(['bf_wenquanguan', 'bf_bosimen', 'bf_haidasipaisihe']);
 
 /** 按战场中心坐标匹配 15 km 内已烘焙专属图的野战战场 ID */
 function resolveBakedBattlefieldSiteId(lat: number | undefined, lng: number | undefined, battleYear?: number | null): string | null {
@@ -140,7 +140,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 }
                 // 若烘焙图存在明显水体但环境计划尚未检出水体（如瓦片尚未异步加载完），按海拔补齐 river / sea
                 if (wRatio > 0.02 && this.environmentPlan && (!this.environmentPlan.waterKind || this.environmentPlan.waterKind === 'none')) {
-                    this.environmentPlan.waterKind = site?.header?.skeleton?.siteId === 'bf_xierhe' || skelHmin > 10 ? 'river' : 'sea';
+                    this.environmentPlan.waterKind = siteId === 'bf_xierhe' || siteId === 'bf_haidasipaisihe' || skelHmin > 10 ? 'river' : 'sea';
                 }
                 // 🔴 修复大非川（龙羊峡水库 100% 水）、萨尔克尔（齐姆良斯克水库 100% 水）等极端水体（水面 > 80% 几乎无陆地），
                 //    此类淹没图退回当前气候带的 _river / _sea 主题模板；一般港口/水系（≤ 80%）则保留并在后续由 clampMapWaterRatio 收拢至 ≤ 25%
@@ -240,6 +240,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
             );
         const isPersianGate = rawMapData?.header?.skeleton?.siteId === 'bf_bosimen';
         const isJaxartes329 = rawMapData?.header?.skeleton?.siteId === 'bf_xierhe';
+        const isHydaspes = rawMapData?.header?.skeleton?.siteId === 'bf_haidasipaisihe';
         // 🔴 [2026-10-21 主人令「请全部和DE保持一致」]
         //    地面 6 张贴图改由 **DE 烘焙地形直方图** 决定（见 Scene13DeGround.ts）：
         //    `14 Desert→pal`、`12 Grass2→gr2`、`100 Dry Grass→gr7`、`2 Beach→bch`、`10 Forest→for`、`3 Dirt3→ds3`…
@@ -256,8 +257,9 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
         const bakedGroundTiles = deGroundTiles ?? this.environmentPlan?.groundTiles;
         const groundTiles = isSogdianRock ? { ...bakedGroundTiles, grass: 'sno', dirt: 'rck', dry: 'sn2', forest: 'snf' }
             : isPersianGate ? { ...bakedGroundTiles, dirt: 'rck' }
+            : isHydaspes ? { ...bakedGroundTiles, grass: 'gr7', dry: 'gr5', sand: 'beach_wet', dirt: 'beach_wet', water: 'wt_brown', moatWater: 'wt_brown' }
             : isJaxartes329 ? { ...bakedGroundTiles, sand: 'beach_wet', water: 'river_clean_green' } : bakedGroundTiles;
-        if (groundTiles && (deGroundTiles || isSogdianRock || isPersianGate || isJaxartes329) && this.environmentPlan) this.environmentPlan.groundTiles = groundTiles;
+        if (groundTiles && (deGroundTiles || isSogdianRock || isPersianGate || isJaxartes329 || isHydaspes) && this.environmentPlan) this.environmentPlan.groundTiles = groundTiles;
         try {
             if (this.groundLayerGL) this.groundLayerGL.destroy();
             // 🔴 [2026-10-11] 底面四张素材（草/沙/林/水）按战场所在气候主题取，来源＝一份 environmentPlan.groundTiles（沙漠＝沙地、雪原＝雪林等），不再恒为 gr2 绿草 + bch 沙 + for 林 + 绿河
@@ -333,9 +335,9 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                     }
                 }
                 for (const sp of siegeBuildings) foundations.push({ x: sp.x, y: sp.y, r: 2.5, dirt: 0.86 });
-                for (const fd of foundations) glLayer.carveFoundation(fd.x, fd.y, VW, VH, fd.r, fd.dirt ?? 0.88);
-                // 保留波斯门窄谷及药杀水登陆滩的专用高程，绕过会覆盖全图高程的通用造丘。
-                if (!this.deCity && !isPersianGate && !isJaxartes329) {
+                for (const fd of foundations) glLayer.carveFoundation(fd.x, fd.y, VW, VH, fd.r, isSogdianRock ? 0 : fd.dirt ?? 0.88);
+                // 这些专用野战图已设定谷地或河岸高程，跳过会覆盖全图高程的通用造丘。
+                if (!this.deCity && !isPersianGate && !isJaxartes329 && !isHydaspes) {
                     const fieldProtect = [...foundations];
                     for (const sp of this.spawns) {
                         if (!sp.commander) fieldProtect.push({ x: sp.x, y: sp.y, r: 2.8 });
