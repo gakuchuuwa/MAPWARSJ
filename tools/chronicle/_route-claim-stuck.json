@@ -1516,42 +1516,6 @@
   "ev": "evt_0232",
   "title": "药杀水之战",
   "year": -329,
-  "cityId": "city_badghis",
-  "city": "巴德吉斯",
-  "was": "aqimeinide",
-  "to": "maqidun",
-  "until": -327,
-  "by": "表项-327",
-  "stuck": 2,
-  "tableNow": "aqimeinide",
-  "nextRow": [
-   -327,
-   "maqidun"
-  ]
- },
- {
-  "idx": 58,
-  "ev": "evt_0232",
-  "title": "药杀水之战",
-  "year": -329,
-  "cityId": "city_taliqan",
-  "city": "塔里干",
-  "was": "aqimeinide",
-  "to": "maqidun",
-  "until": -327,
-  "by": "表项-327",
-  "stuck": 2,
-  "tableNow": "aqimeinide",
-  "nextRow": [
-   -327,
-   "maqidun"
-  ]
- },
- {
-  "idx": 58,
-  "ev": "evt_0232",
-  "title": "药杀水之战",
-  "year": -329,
   "cityId": "city_lanshi",
   "city": "蓝氏城",
   "was": "aqimeinide",
@@ -1570,8 +1534,8 @@
   "ev": "evt_0232",
   "title": "药杀水之战",
   "year": -329,
-  "cityId": "city_fariyab",
-  "city": "法里亚布",
+  "cityId": "city_huoguocheng",
+  "city": "德拉普萨卡",
   "was": "aqimeinide",
   "to": "maqidun",
   "until": -327,
@@ -1624,8 +1588,26 @@
   "ev": "evt_0232",
   "title": "药杀水之战",
   "year": -329,
-  "cityId": "city_xiwanjin",
-  "city": "悉万斤",
+  "cityId": "city_jiaseni",
+  "city": "哥疾宁",
+  "was": "aqimeinide",
+  "to": "maqidun",
+  "until": -327,
+  "by": "表项-327",
+  "stuck": 2,
+  "tableNow": "aqimeinide",
+  "nextRow": [
+   -327,
+   "maqidun"
+  ]
+ },
+ {
+  "idx": 58,
+  "ev": "evt_0232",
+  "title": "药杀水之战",
+  "year": -329,
+  "cityId": "city_gaofu",
+  "city": "喀布尔",
   "was": "aqimeinide",
   "to": "maqidun",
   "until": -327,
@@ -1644,24 +1626,6 @@
   "year": -329,
   "cityId": "city_guerpayegan",
   "city": "古尔帕耶甘",
-  "was": "aqimeinide",
-  "to": "maqidun",
-  "until": -327,
-  "by": "表项-327",
-  "stuck": 2,
-  "tableNow": "aqimeinide",
-  "nextRow": [
-   -327,
-   "maqidun"
-  ]
- },
- {
-  "idx": 58,
-  "ev": "evt_0232",
-  "title": "药杀水之战",
-  "year": -329,
-  "cityId": "city_malulude",
-  "city": "马尔夫鲁德",
   "was": "aqimeinide",
   "to": "maqidun",
   "until": -327,
@@ -1698,6 +1662,60 @@
   "year": -329,
   "cityId": "city_tusi",
   "city": "图斯",
+  "was": "aqimeinide",
+  "to": "maqidun",
+  "until": -327,
+  "by": "表项-327",
+  "stuck": 2,
+  "tableNow": "aqimeinide",
+  "nextRow": [
+   -327,
+   "maqidun"
+  ]
+ },
+ {
+  "idx": 58,
+  "ev": "evt_0232",
+  "title": "药杀水之战",
+  "year": -329,
+  "cityId": "city_bosite",
+  "city": "博斯特",
+  "was": "aqimeinide",
+  "to": "maqidun",
+  "until": -327,
+  "by": "表项-327",
+  "stuck": 2,
+  "tableNow": "aqimeinide",
+  "nextRow": [
+   -327,
+   "maqidun"
+  ]
+ },
+ {
+  "idx": 58,
+  "ev": "evt_0232",
+  "title": "药杀水之战",
+  "year": -329,
+  "cityId": "city_fala",
+  "city": "法拉",
+  "was": "aqimeinide",
+  "to": "maqidun",
+  "until": -327,
+  "by": "表项-327",
+  "stuck": 2,
+  "tableNow": "aqimeinide",
+  "nextRow": [
+   -327,
+   "maqidun"
+  ]
+ },
+ {
+  "idx": 58,
+  "ev": "evt_0232",
+  "title": "药杀水之战",
+  "year": -329,
+  "cityId": "city_kandaha",
+  "city": "坎大哈",
   "was": "aqimeinide",
   "to": "maqidun",
   "until": -327,

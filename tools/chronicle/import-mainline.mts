@@ -13,6 +13,7 @@
 import { existsSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { CHRONICLE_SCRIPT } from '../../src/data/chronicle/ChronicleDirectorScript';
 import type { ChronicleBattleCategory, ChronicleMainlineEvent, ChronicleStrategicAnchor } from '../../src/data/chronicle/ChronicleTypes';
+import { findStrategicAnchorPass } from '../../src/data/chronicle/strategicAnchorPass';
 import type { WeatherKind } from '../../src/world/environment/weatherCatalog';
 import { FACTION_GENERALS } from '../../src/data/FactionGenerals';
 import { BATTLEFIELD_CHARACTERS } from '../../src/data/BattlefieldCharacters';
@@ -1366,7 +1367,7 @@ const appendLegPath = (
 };
 /**
  * 🔴 [2026-11-28] 挂屏间距按行军折线路网实测（战略播报据点挂屏-单一口径 §一.5／§二）
- * 返回各挂点首次经过的累计 km；末项再追加战场累计。寻路失败返回 null（调用方回退 havKm 并注明）。
+ * 返回各播报点指定经过次序的累计 km，末项追加战场累计。
  */
 const marchCumKmAtAnchors = (
     anchors: readonly ChronicleStrategicAnchor[],
@@ -1398,7 +1399,11 @@ const marchCumKmAtAnchors = (
     };
     const out: number[] = [];
     for (const a of anchors) {
-        const k = firstReachKm(a.lat, a.lng);
+        const index = a.passage === undefined ? undefined : findStrategicAnchorPass(
+            path.map((point) => havKm(point, a)),
+            a.passage,
+        );
+        const k = index === undefined ? firstReachKm(a.lat, a.lng) : cum[index];
         if (k == null) return null;
         out.push(k);
     }
@@ -1761,7 +1766,10 @@ for (const s of orderedScript) {
                     lng: chainStart?.lng ?? c.lng,
                 });
             } else {
-                const c = cityByName.get(t);
+                const passageMatch = /^(.+)@([1-9]\d*)$/.exec(t);
+                const cityName = passageMatch?.[1] ?? t;
+                const passage = passageMatch ? Number(passageMatch[2]) : undefined;
+                const c = cityByName.get(cityName);
                 if (!c) { errors.push(`${s.eventId} 战略锚点据点「${t}」不在库`); continue; }
                 // 建城年闸：挂点城不得晚于事件年；R7.4 跳过 pass 险要关隘类
                 // 🔴 [2026-11-27 UU26] R7.4 建城年硬检查已开闸（全场硬报错，不再软警告）
@@ -1771,7 +1779,7 @@ for (const s of orderedScript) {
                 }
                 // 挂点显示优先用锚点原文／当年年代名（AA：八剌沙衮对齐）
                 const eraNm = cityNameInYear(c.id, year);
-                resolved.push({ kind: 'city', name: eraNm || t || c.name, lat: c.lat, lng: c.lng });
+                resolved.push({ kind: 'city', name: eraNm || cityName, lat: c.lat, lng: c.lng, ...(passage === undefined ? {} : { passage }) });
             }
         }
         if (resolved.length !== ev.strategic.length) {
@@ -1784,7 +1792,9 @@ for (const s of orderedScript) {
             if (resolved.length >= 2 && ev.battle && Number.isFinite(lat) && Number.isFinite(lng)) {
                 const field = { lat, lng };
                 const cum = marchCumKmAtAnchors(resolved, ev.battle, field);
-                if (!cum || cum.length !== resolved.length + 1) {
+                if (!cum && resolved.some((anchor) => anchor.passage !== undefined)) {
+                    errors.push(`${s.eventId} 无法在行军路线定位指定经过次序的播报点`);
+                } else if (!cum || cum.length !== resolved.length + 1) {
                     // 寻路失败才回退直线，并标明口径，避免再把弧线行军误报成不过线
                     for (let i = 1; i < resolved.length; i++) {
                         const a = resolved[i - 1]!, b = resolved[i]!;
@@ -1949,7 +1959,7 @@ const snapshot = {
             战略播报: [...ev.strategic],
             ...(ev.strategicAnchors?.length
                 ? {
-                    战略锚点: ev.strategicAnchors.map((a) => (a.kind === 'city' ? (a.name ?? '?') : a.kind === 'depart' ? '开拔' : a.kind === 'field' ? '战场' : '等距')),
+                    战略锚点: ev.strategicAnchors.map((a) => (a.kind === 'city' ? `${a.name ?? '?'}${a.passage === undefined ? '' : `@${a.passage}`}` : a.kind === 'depart' ? '开拔' : a.kind === 'field' ? '战场' : '等距')),
                 }
                 : {}),
             // 战术正文取全库原文；收官播报只在顶栏，不塞进末场战术（避免审读稿与全库「战术」字段表象差）

@@ -117,6 +117,8 @@ export interface ChronicleStrategicAnchor {
     kind: 'depart' | 'city' | 'field' | 'even';
     /** kind=city 时的据点名（核校用） */
     name?: string;
+    /** 指定从开拔起第几次经过同一据点。 */
+    passage?: number;
     /** depart/city/field 的坐标；even 留空 */
     lat?: number;
     lng?: number;

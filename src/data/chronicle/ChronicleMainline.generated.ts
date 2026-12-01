@@ -4440,7 +4440,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "gen_alexander_great",
         "strategic": [
-            "加沙城破后尼罗河门户洞开，埃及全境归附，地中海东岸尽入马其顿掌控，两河平原成为波斯最后屏障。公元前三三一年秋，亚历山大自埃及北返推罗检阅舰队、补齐军械，祭海犒军后折向内陆，接连渡过幼发拉底河与底格里斯河踏入亚述平原，大流士三世已在高加米拉荒原静候。"
+            "加沙城破，通往埃及的道路打开。波斯已失去这一带的制海权，但富庶的尼罗河谷仍未归附，若不先稳住沿海后方，日后东进两河腹地终留南翼隐患。亚历山大自加沙开拔，率马其顿军沿西奈沙道西行，直指边关佩鲁西姆，决心先拿下埃及。",
+            "公元前三三一年春，马其顿主力北返，再度经过边境要冲佩鲁西姆。此前埃及不战归附，亚历山大进驻孟菲斯、接纳希腊援军并规划新港亚历山大城，防务已妥善安顿。如今大军离开尼罗河谷，正沿滨海大道北上推罗，准备会合先期抵达的舰队，整备后再东进波斯腹地。",
+            "在推罗整备既毕，马其顿军东穿叙利亚内陆，趁波斯河岸守军先行撤离，续接浮桥，已在塔普萨库斯渡过幼发拉底河。亚历山大舍弃炎热荒旱的南道，改择水草丰足的北路东行，入秋后渡过水流湍急的底格里斯河，踏入亚述平原。探报传来，大流士三世已调集波斯诸省精锐，在前方高加米拉旷野列阵迎敌。"
         ],
         "tactical": [
             "高加米拉荒原坦荡无垠，大流士三世更铲平地面，专利战车与骑兵包抄。面对漫长波斯阵线，亚历山大摆出斜向纵深阵型防备两翼合围。开战后马其顿右翼刻意斜向右移，逼迫波斯左翼骑兵跟着拉长阵线。波斯中左衔接处裂口渐露，伙伴骑兵已结成尖楔紧盯缺口。"
@@ -4467,6 +4469,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "亚述底格里斯河东岸高加米拉平原",
             "routeVia": [
                 {
+                    "name": "佩鲁西姆",
+                    "lat": 31.04,
+                    "lng": 32.55,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
                     "name": "孟菲斯",
                     "lat": 29.85,
                     "lng": 31.25,
@@ -4479,6 +4490,24 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "name": "亚历山大",
                     "lat": 31.1975,
                     "lng": 29.8925,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "孟菲斯",
+                    "lat": 29.85,
+                    "lng": 31.25,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "佩鲁西姆",
+                    "lat": 31.04,
+                    "lng": 32.55,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -4555,6 +4584,19 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "name": "加沙",
                 "lat": 31.502,
                 "lng": 34.467
+            },
+            {
+                "kind": "city",
+                "name": "佩鲁西姆",
+                "lat": 31.04,
+                "lng": 32.55,
+                "passage": 2
+            },
+            {
+                "kind": "city",
+                "name": "塔普萨库斯",
+                "lat": 35.91,
+                "lng": 38.53
             }
         ]
     },
@@ -4701,19 +4743,30 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
+                    "name": "雷伊",
+                    "lat": 35.6,
+                    "lng": 51.44,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
                     "name": "里海门",
                     "lat": 35.25,
                     "lng": 52.34,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_leiyi",
-                                "name": "雷伊",
-                                "lat": 35.6,
-                                "lng": 51.44
-                            }
-                        ]
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "兹拉卡塔",
+                    "lat": 36.84,
+                    "lng": 54.43,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
                     }
                 },
                 {
@@ -4742,43 +4795,57 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
+                    "name": "法拉",
+                    "lat": 32.37,
+                    "lng": 62.11,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "坎大哈",
+                    "lat": 31.6289,
+                    "lng": 65.7372,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "喀布尔",
+                    "lat": 34.55,
+                    "lng": 69.2,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "德拉普萨卡",
+                    "lat": 36.7286,
+                    "lng": 68.8681,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
                     "name": "蓝氏城",
                     "lat": 36.71248,
                     "lng": 67.08252,
                     "leg": {
                         "mode": "land",
-                        "hops": [
-                            {
-                                "id": "city_badghis",
-                                "name": "巴德吉斯",
-                                "lat": 35.15,
-                                "lng": 63.15
-                            },
-                            {
-                                "id": "city_malulude",
-                                "name": "马尔夫鲁德",
-                                "lat": 35.58,
-                                "lng": 63.32
-                            },
-                            {
-                                "id": "city_taliqan",
-                                "name": "塔里干",
-                                "lat": 35.85,
-                                "lng": 64.15
-                            },
-                            {
-                                "id": "city_fariyab",
-                                "name": "法里亚布",
-                                "lat": 35.92,
-                                "lng": 64.78
-                            },
-                            {
-                                "id": "city_xiwanjin",
-                                "name": "悉万斤",
-                                "lat": 36.66,
-                                "lng": 65.75
-                            }
-                        ]
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "撒马尔罕",
+                    "lat": 39.6525,
+                    "lng": 66.9714,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
                     }
                 }
             ],

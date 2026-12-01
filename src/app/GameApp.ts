@@ -631,6 +631,8 @@ export class GameApp {
                 this.combatSystem,
                 this.gameTimeHUD
             );
+            // 本场留着旧主的据点（见 chronicleOwnershipAt 头段）打完即翻
+            onChronicleEventConcluded(() => this.applyChronicleCityOwnership(this.timeSystem.getYear()));
             if (GameConfig.SYSTEM.SANDBOX_MODE) {
                 this.brawlFeedPanel = new BrawlFeedPanel(this.timeSystem, this.cityManager);
                 this.brawlFeedPanel.init();

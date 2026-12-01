@@ -68,11 +68,18 @@ export function chronicleOwnershipAt(year: number): ReadonlyMap<string, string> 
     const out = new Map<string, string>();
     if (!isChronicleActive()) return out;
     const tableYear = new Map<string, number>();
+    // 🔴 [2026-12-01 主人「亚历山大行军的时候，有的据点还没路过呢，就变旗了」] 跨年那一刻表里翻给本场主导势力的据点
+    //    （上一场那年还没生效的行），本场打完之前先留旧主：路过的由路过改旗翻，没路过的打完这场再翻（GameApp 收场重套）。
+    const ev = currentChronicleEvent();
+    const prevEv = index > 0 ? CHRONICLE_MAINLINE[index - 1] : undefined;
+    const lead = ev && prevEv ? resolveChronicleLeadFactionId(ev) : null;
     for (const [cityId, rows] of Object.entries(CHRONICLE_CITY_OWNERSHIP)) {
         let hit: readonly [number, string] | undefined;
+        let before: readonly [number, string] | undefined;
         for (const row of rows) {
-            if (row[0] < year || (row === rows[0] && row[0] === year && year <= GameConfig.TIME.TIMELINE_START_YEAR)) hit = row;
+            if (row[0] < year || (row === rows[0] && row[0] === year && year <= GameConfig.TIME.TIMELINE_START_YEAR)) { before = hit; hit = row; }
         }
+        if (hit && before && lead && hit[1] === lead && before[1] !== lead && hit[0] >= prevEv!.year) hit = before;
         if (hit) { out.set(cityId, hit[1]); tableYear.set(cityId, hit[0]); }
     }
     for (const [cityId, o] of cityOwners) {

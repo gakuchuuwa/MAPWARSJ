@@ -11,6 +11,7 @@
  */
 
 import type { ChronicleStrategicAnchor } from '../data/chronicle/ChronicleTypes';
+import { findStrategicAnchorPass } from '../data/chronicle/strategicAnchorPass';
 
 type SpeakFn = (text: string, onDone?: () => void, onStart?: () => void, minBannerMs?: number) => void;
 
@@ -157,6 +158,17 @@ export class ClassicBattleBriefingRunner {
             if (!a || a.kind === 'depart') {
                 this.anchorRouteKm[idx] = 0;
             } else if (a.kind === 'city' && a.lat != null && a.lng != null) {
+                if (a.passage !== undefined) {
+                    const passageIndex = findStrategicAnchorPass(
+                        poly.map((point) => haversineKm(point, { lat: a.lat!, lng: a.lng! })),
+                        a.passage,
+                    );
+                    if (passageIndex >= searchFrom) {
+                        this.anchorRouteKm[idx] = this.routeCumKm[passageIndex];
+                        searchFrom = passageIndex;
+                    }
+                    continue;
+                }
                 let bestI = searchFrom;
                 let bestD = Infinity;
                 for (let i = searchFrom; i < poly.length; i++) {
@@ -232,6 +244,8 @@ export class ClassicBattleBriefingRunner {
                 this.enqueueAnchor(latestPassed);
                 return;
             }
+
+            if (a.passage !== undefined) return;
 
             // 视觉精判：军团进入据点（≤18 km）→ 穿过城心刚出据点即触发
             if (this.enteredAnchorIdx !== this.nextAnchorIdx) {

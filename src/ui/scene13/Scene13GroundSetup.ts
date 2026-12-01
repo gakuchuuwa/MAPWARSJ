@@ -30,7 +30,7 @@ import { clampMapWaterRatio, enrichDeBattlefieldMidfield } from './Scene13MapWat
 import { BATTLEFIELDS } from '../../data/Battlefields';
 
 /** 已制作专属古地理烘焙图（public/battlefields/site_bf_*.json）的野战战场白名单 */
-const BAKED_BATTLEFIELD_SITE_IDS = new Set<string>(['bf_wenquanguan']);
+const BAKED_BATTLEFIELD_SITE_IDS = new Set<string>(['bf_wenquanguan', 'bf_bosimen']);
 
 /** 按战场中心坐标匹配 15 km 内已烘焙专属图的野战战场 ID */
 function resolveBakedBattlefieldSiteId(lat: number | undefined, lng: number | undefined): string | null {

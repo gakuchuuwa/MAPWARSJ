@@ -198,12 +198,40 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0226', '11B', 'gen_alexander_great', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'daliushi_iii', from: 'city_halikanasu', troops: 30000, route: [p('克桑托斯', 36.356, 29.318, land('考诺斯')), p('法塞利斯', 36.52, 30.55), p('阿斯彭杜斯', 36.9389, 31.1722, land('法塞利斯')), p('凯莱奈', 38.06, 30.16), p('戈尔迪乌姆', 39.65, 31.98, land('凯莱奈', '辛纳达', '阿莫里乌姆')), p('安卡拉', 39.9289, 32.8547, land())], finalLeg: land() }),
     B('evt_0227', '11B', 'gen_alexander_great', 'attacker', 'kanan', 'attacker', { enemyGeneralId: 'kanan_azemier', from: 'city_adana', city: at('city_tuile', 'kanan', 'maqidun'), troops: 20000, route: [p('马拉托斯', 34.84, 35.9, land())], finalLeg: land() }),
     B('evt_0228', '11B', 'gen_alexander_great', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'feilisidin_batisi', from: 'city_tuile', city: at('city_jiasa', 'aqimeinide', 'maqidun'), troops: 30000, loserTroops: 15000, route: [p('阿卡', 32.92139, 35.06889, land())], finalLeg: land() }),
-    B('evt_0229', '11B', 'gen_alexander_great', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'daliushi_iii', from: 'city_jiasa', troops: 30000, route: [p('孟菲斯', 29.85, 31.25, land()), p('亚历山大', 31.1975, 29.8925, land()), p('推罗', 33.2709, 35.1962, land('卡昆', '阿卡')), p('塔普萨库斯', 35.91, 38.53, land('巴勒贝克', '埃梅萨', '阿勒颇'))], finalLeg: land() }),
+    B('evt_0229', '11B', 'gen_alexander_great', 'attacker', 'aqimeinide', 'attacker', {
+        enemyGeneralId: 'daliushi_iii', from: 'city_jiasa', troops: 30000,
+        route: [
+            p('佩鲁西姆', 31.04, 32.55, land()),
+            p('孟菲斯', 29.85, 31.25, land()),
+            p('亚历山大', 31.1975, 29.8925, land()),
+            p('孟菲斯', 29.85, 31.25, land()),
+            p('佩鲁西姆', 31.04, 32.55, land()),
+            p('推罗', 33.2709, 35.1962, land('卡昆', '阿卡')),
+            p('塔普萨库斯', 35.91, 38.53, land('巴勒贝克', '埃梅萨', '阿勒颇')),
+        ],
+        finalLeg: land(),
+    }),
     B('evt_0231', '11C', 'gen_alexander_great', 'attacker', 'aqimeinide', 'attacker', { enemyGeneralId: 'aqimeinide_aertabazanuosi', from: 'city_niniwei', troops: 17000, loserTroops: 1350, route: [p('巴比伦', 32.5425, 44.4211, land()), p('苏萨', 32.1906, 48.2578, land())], finalLeg: land() }), // 2026-11-22：波斯门于 bf_bosimen 隘口野战，不绑 146km 外波斯波利斯作攻城；战后波斯波利斯归马其顿记入 extra
-    // 2026-11-24 CC裁定：图斯此前只挂在「赫拉特」这一站的经过点上，写进正式途经点（波斯波利斯→里海门→图斯→赫拉特→蓝氏城→撒马尔罕）
-    // 2026-11-26 BB续行72：药杀水接波斯门
-    // 2026-11-28：UU26 远程途经误删波斯波利斯／图斯；fromPrevField 自波斯门续行须先经波斯波利斯（阿里安 III.18–19）再北上哈马丹
-    B('evt_0232', '11C', 'gen_alexander_great', 'attacker', 'sijitai', 'attacker', { enemyGeneralId: 'sijitai_satraces', from: 'city_bosibolisi', troops: 6000, fromPrevField: true, route: [p('波斯波利斯', 29.93, 52.89, land()), p('哈马丹', 34.8, 48.51, land()), p('里海门', 35.25, 52.34, land('雷伊')), p('图斯', 36.45, 59.57, land()), p('赫拉特', 34.34, 62.19, land('泰巴德')), p('蓝氏城', 36.71248, 67.08252, land('巴德吉斯', '马尔夫鲁德', '塔里干', '法里亚布', '悉万斤'))], finalLeg: land('吉扎克', '居鲁士城') }),
+    // 阿里安 III.18–30：波斯门战后续行，先经波斯波利斯；由阿里亚南下，再翻越兴都库什。
+    B('evt_0232', '11C', 'gen_alexander_great', 'attacker', 'sijitai', 'attacker', {
+        enemyGeneralId: 'sijitai_satraces', from: 'city_bosibolisi', troops: 6000, fromPrevField: true,
+        route: [
+            p('波斯波利斯', 29.93, 52.89, land()),
+            p('哈马丹', 34.8, 48.51, land()),
+            p('雷伊', 35.6, 51.44, land()),
+            p('里海门', 35.25, 52.34, land()),
+            p('兹拉卡塔', 36.84, 54.43, land()),
+            p('图斯', 36.45, 59.57, land()),
+            p('赫拉特', 34.34, 62.19, land('泰巴德')),
+            p('法拉', 32.37, 62.11, land()),
+            p('坎大哈', 31.6289, 65.7372, land()),
+            p('喀布尔', 34.55, 69.2, land()), // 兴都库什南麓亚历山大城一带的现有代理据点
+            p('德拉普萨卡', 36.7286, 68.8681, land()),
+            p('蓝氏城', 36.71248, 67.08252, land()),
+            p('撒马尔罕', 39.6525, 66.9714, land()),
+        ],
+        finalLeg: land('吉扎克', '居鲁士城'),
+    }),
     // 2026-11-26 BB 规矩8：史无明文；最近本方已显＝布哈拉
     B('evt_0233', '11C', 'maqidun_coenus', 'defender', 'sogdian', 'defender', { enemyGeneralId: 'sute_spitamenes', from: 'city_bukhara', troops: 5000, route: [p('羯霜那', 40.124284, 65.341187, land())], finalLeg: land() }),
     B('evt_0234', '11C', 'gen_alexander_great', 'attacker', 'sogdian', 'attacker', { enemyGeneralId: 'suogediyana_arimazes', from: 'city_nuotaka', city: at('city_suogediyanayan', 'sogdian', 'maqidun'), troops: 1000, finalLeg: land() }),
