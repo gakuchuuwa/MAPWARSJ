@@ -177,10 +177,10 @@ const CAP2 = +(process.env.CAP ?? 500);
 
 const KITE_OVERRIDE = process.env.KITE === undefined ? null : +process.env.KITE;
 
-// 【骑射·边走边射】与游戏层 RIDE_SHOT_* 同步（2026-11-23）：起跑后再拉开 GAP 就停下站射；以到过的最前位置为准最多退 BACK_MAX。
+// 【骑射·边走边射】与游戏层 RIDE_SHOT_* 同步（2026-11-23）：起跑后再拉开 GAP 就停下站射；本场边跑边射累计路程（不分方向）满 RUN_MAX 就不再跑（2026-12-01）。
 // 游戏层按 DE 尺（1 格 = 53.67px）记 2 格 / 8 格；本量具是旧尺（1 格 = 40px），按格数换算。
 
-const RIDE_SHOT_GAP = 2 * 40, RIDE_SHOT_BACK_MAX = 8 * 40;
+const RIDE_SHOT_GAP = 2 * 40, RIDE_SHOT_RUN_MAX = 8 * 40;
 
 // AIM_JITTER（2026-08-17 实验）：每个兵出生时分到一个**固定**的落点偏移（半径 px，0=关=现行游戏行为）。
 
@@ -1180,7 +1180,7 @@ function run(keyA, keyB, spritesPerSide, seed = 7, spritesPerSideB = 0, opts = {
                 // 【骑射·边走边射】2026-11-23 起与游戏层同构（见 Scene13WarLayer 骑射分支）：
                 //   近战追兵逼进 kite 距离就拨马后撤，**跑的同时照常出手**（不 continue，落到下面的 dps）；
                 //   拉开到 kite + RIDE_SHOT_GAP 就停下站射。移动限制：追兵不比自己慢就不跑；
-                //   以到过的最前位置为准最多退 RIDE_SHOT_BACK_MAX；不出场。
+                //   本场边跑边射累计路程（不分方向）满 RIDE_SHOT_RUN_MAX 就不再跑；不出场。
                 //   ⚠️ 量具只看当前目标（游戏层还会躲半秒内砍过自己的近战兵），也没有「撞墙原地站一阵」那条。
                 //   取代 08-22 的段落式放风筝（跑的那一帧不出手、甩不开就本场放弃）。
 
@@ -1192,9 +1192,6 @@ function run(keyA, keyB, spritesPerSide, seed = 7, spritesPerSideB = 0, opts = {
 
                     const back = m.f === 0 ? -1 : 1;                   // 本方后方（量具左右对阵：攻方在左）
 
-                    const front = m.x * -back;
-
-                    if (m.rideFront === undefined || front > m.rideFront) m.rideFront = front;
 
                     const foeT = statsOf(m.foe.key);
 
@@ -1212,9 +1209,9 @@ function run(keyA, keyB, spritesPerSide, seed = 7, spritesPerSideB = 0, opts = {
 
                         const nx = m.x + ux * st.spd * DT, ny = m.y + uy * st.spd * DT;
 
-                        if (nx < 0 || nx > VW || ny < 0 || ny > VH || nx * -back < m.rideFront - RIDE_SHOT_BACK_MAX) m.kiting = false;
+                        if (nx < 0 || nx > VW || ny < 0 || ny > VH || (m.rideRun ?? 0) + st.spd * DT > RIDE_SHOT_RUN_MAX) m.kiting = false;
 
-                        else { m.x = nx; m.y = ny; }
+                        else { m.x = nx; m.y = ny; m.rideRun = (m.rideRun ?? 0) + st.spd * DT; }
 
                     }
 

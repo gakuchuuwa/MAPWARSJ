@@ -1,7 +1,6 @@
 import L from 'leaflet';
 import { BATTLEFIELDS, battlefieldSamePointCityId, battlefieldBattleName, type BattlefieldData } from '../data/Battlefields';
 import { isBattlefieldFought, onBattlefieldFought } from '../events/battlefieldState';
-import { isScriptPeriod } from '../events/scriptPeriod';
 import { getWonderGateYear } from '../data/wonderFoundedYears';
 import { bfLayout, renderBattlefieldBoxHtml, randomizeBattlefieldSeed, BF_REF_W, BF_REF_H } from './battlefieldMorphology';
 import { deHashString } from '../systems/cityWallShared';
@@ -13,10 +12,9 @@ import type { TerritorySystem } from '../systems/TerritorySystem';
  * （`src/data/Battlefields.ts`），**不进 `cityManager.getCities()`**。
  *
  * ── 显示规矩（主人 2026-09-12 / 2026-09-16 / 2026-09-19） ────────────
- *   · **开战前**：**只显示地名**（不显示战场形态）
- *   · **打完**：地名 + **战场形态**（拒马 / 尸体 / 骨骸 / 火把 / 牲口骸骨 / 栅栏木堆 / 残破战旗）
- *   · 🔴 [2026-09-19 主人定] **取消「按年份显示」**：主人原话「现在游戏是乱斗，所有先不要时间
- *     这个限定条件了」——任何战场一律上图（`bf.scriptYear` 保留在数据里，不再参与判定）。
+ *   · 🔴 [2026-12-01 主人定] 名字到年份（`scriptYear`）显示；战场形态在这一带**触发战斗后**才显示
+ *     （任何模式：`GameAppCombatHooks` 的 onBattleStart 按坐标标记 `markBattlefieldFought`）。
+ *   · 触发前：只显示地名；触发后：战役名 + 战场形态（拒马 / 尸体 / 骨骸 / 火把 / 牲口骸骨 / 栅栏木堆 / 残破战旗）
  *   形态的布局数学在 `./battlefieldMorphology.ts`（与 `public/_citytest.html` 逐行同源）。
  *
  * ── 血脉教训（为什么独立） ────────────────────────────────────────────
@@ -243,7 +241,7 @@ export class BattlefieldLayer {
 
         // 2. 更新或添加战场（新出现的在剧本模式下渐显）
         for (const [id, bf] of visibleBfs) {
-            const fought = !isScriptPeriod() || isBattlefieldFought(bf.id);
+            const fought = isBattlefieldFought(bf.id);
             const prevFought = this.markerFoughtState.get(id);
 
             if (this.markers.has(id)) {

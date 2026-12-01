@@ -139,3 +139,8 @@ _待删隔离区_*/
 # Google Drive 在每个目录放的图标文件
 desktop.ini
 .gemini/
+
+# 2026-12-01 主人定：GitHub 推送瘦身——剧本模式里的备份副本、DD/GG 临时目录不进 git（本地文件保留）
+剧本模式/**/*.bak*
+.dd_check_*/
+.gg_tmp/

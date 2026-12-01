@@ -1818,6 +1818,19 @@ export function battlefieldSamePointCityId(bfId: string): string | null {
     return best;
 }
 
+/** 某坐标 BATTLEFIELD_SAME_POINT_KM 以内最近的战场 id（开战时据此标记「这块战场打过了」） */
+export function nearestBattlefieldId(lat: number, lng: number): string | null {
+    const r = Math.PI / 180;
+    let best: string | null = null, bestKm = BATTLEFIELD_SAME_POINT_KM;
+    for (const b of BATTLEFIELDS) {
+        const h = Math.sin((b.lat - lat) * r / 2) ** 2
+            + Math.cos(lat * r) * Math.cos(b.lat * r) * Math.sin((b.lng - lng) * r / 2) ** 2;
+        const km = 12742 * Math.asin(Math.sqrt(h));
+        if (km <= bestKm) { bestKm = km; best = b.id; }
+    }
+    return best;
+}
+
 /**
  * 🔴 [2026-09-19 主人定] 某位武将的史实战役 → 它对应的战场（战役**打在哪**）。
  *

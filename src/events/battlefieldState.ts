@@ -5,7 +5,8 @@
  *   战场（`src/data/Battlefields.ts` 里的 `bf_*`，单独存表）平时**只显示地名**，
  *   **该场战斗结束**（打完了）才显示**战场形态**（拒马/尸体/骨骸…）。没打的一律不显示形态。
  *
- * 写入：`HistoricalEventManager`（战斗结束时按剧本 `location` 找到本场战场并标记）。
+ * 写入：`GameAppCombatHooks` onBattleStart（任何模式，在战场 25km 内开打即标记，2026-12-01 主人定「触发战斗后显示」）；
+ *       `HistoricalEventManager`（旧剧本战斗结束时也标记）。
  * 读取：`src/map/BattlefieldLayer.ts`（未打完 → 只画地名；打完 → 画形态）。
  *
  * ⚠️ 历史教训：本模块原先存的是「`battlefield: true` 的**据点 id**」，

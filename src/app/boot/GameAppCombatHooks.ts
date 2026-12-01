@@ -28,6 +28,8 @@ import { getCultureLegionName, getLegionNameOfGeneral } from '../../types/Cultur
 import { FACTION_COMPOSITIONS } from '../../data/FactionCompositions';
 import { getGeneralRecordByGeneralId } from '../../data/FactionGenerals';
 import { isBattlefieldCharacter } from '../../data/BattlefieldCharacters';
+import { nearestBattlefieldId } from '../../data/Battlefields';
+import { markBattlefieldFought } from '../../events/battlefieldState';
 import { isGeneralOnStage } from '../../data/generalOnStage';
 
 /** [2026-08-09 镜头定稿] 取攻击方将领编队实时位置作镜头落点（渲染中心 + 推进偏移），查不到退回逻辑坐标。
@@ -761,6 +763,10 @@ function returnParkedCameraIfPlayerFights(app: GameApp, ids: string[], _forceFor
 /** 战斗 UI：仅在镜头跟随军团参战时才弹出。 */
 export function wireGameAppCombatUiHooks(app: GameApp): void {
     app.combatSystem.onBattleStart = (battle) => {
+        // 🔴 [2026-12-01 主人定「战场据点的样式应该触发战斗后才能显示」] 在战场一带开打 → 这块战场显示形态
+        const bp = battle.defender.getPosition();
+        const bfId = nearestBattlefieldId(bp.lat, bp.lng);
+        if (bfId) markBattlefieldFought(bfId);
         const quest = app.playerQuests?.getQuest();
         const isQuestStoryBattle = !!quest
             && (quest.kind === 'first_battle' || quest.kind === 'general_event')

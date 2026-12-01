@@ -111,7 +111,7 @@ import {
     LANE_REGROUP_MAX_DIST,
     LANE_W, MARCH_R, SPREAD_CAP, SEP_DIST, SEP_PAD_FOOT, SEP_PAD_LARGE, SEP_LARGE_RADIUS,
     SEP_SMOOTH, SEP_SPD, SEP_FIGHT, LEASH_LAT, CELL_S, STUCK_IDLE_SEC, NET_STUCK_WINDOW,
-    SLIDE_RATE, SLIDE_W, WADE_PROBE, WADE_MIN_DIST, WADE_OFFSETS, KEEP_TARGET_HP, RIDE_SHOT_GAP, RIDE_SHOT_BACK_MAX, RIDE_SHOT_HOLD_SEC,
+    SLIDE_RATE, SLIDE_W, WADE_PROBE, WADE_MIN_DIST, WADE_OFFSETS, KEEP_TARGET_HP, RIDE_SHOT_GAP, RIDE_SHOT_RUN_MAX, RIDE_SHOT_HOLD_SEC,
     ATTRITION_START_SEC, ATTRITION_RAMP_SEC, ATTRITION_CAP, HKEY, CELL_M, CELL_R,
     SCENE13_SKILL_FILL_SEC,
     gangMulBy, isRangedWeapon, PIKE_BRACE_ENABLED, PIKE_BRACE_FRONT_DEG, PIKE_BRACE_TAKEN,
@@ -9645,8 +9645,8 @@ export class Scene13WarLayer {
              *   · 拉开到 kite + RIDE_SHOT_GAP（≈ 3.75 格，仍在弓程内）就停下回身站射，敌人再逼近再跑。
              * 移动限制（防「一直跑」）：
              *   ① 跑不掉不跑：追兵移速不比自己慢（轻骑、骆驼等）⇒ 回身射，不背对着白挨砍（DE 里轻骑克骑射手那一环保留）；
-             *   ② 退的总量封顶：以本场到过的最前位置为准，最多往回退 RIDE_SHOT_BACK_MAX（8 格），退满就原地射；
-             *      往前压上去会把基准一起往前推，所以打完这一波再压上，又有 8 格可退；
+             *   ② 跑的总量封顶（2026-12-01 主人报「弓骑兵能一直跑」改）：本场边跑边射累计路程（不分方向）满 RIDE_SHOT_RUN_MAX（8 格）
+             *      就再也不跑、原地回身射到底。原先量的是「离到过的最前位置往后退多少」：往前/侧前跑不计数、还会把基准往前推，等于无限；
              *   ③ 不出地图、不退过本方出生基座后方 120px（原有）；撞墙、被挤住跑不动 ⇒ 原地站射 RIDE_SHOT_HOLD_SEC 再试；
              *   ④ 跑完还得够得着自己的目标：锁住的目标照打到底（10-30 主人定），不为躲人把目标跑丢。
              * 追兵 = 当前目标若是近战兵就是它；否则是半秒内砍过自己的近战兵（只躲他，箭照射原目标）。
@@ -9656,8 +9656,6 @@ export class Scene13WarLayer {
             const kiteR = wt.kite;
             if (kiteR && !isGuard && !holdCmd && !m.march && !this.heroOrderPending(m)) {
                 const uB = this.advanceVec[m.f];
-                const front = m.x * uB.x + m.y * uB.y;            // 沿本方进军方向走到了哪
-                if (m.rideFront === undefined || front > m.rideFront) m.rideFront = front;
                 if ((m.rideHoldT ?? 0) > 0) m.rideHoldT = Math.max(0, (m.rideHoldT ?? 0) - dt);
                 let threat: WarMan | null = null;
                 if (!('sprite' in foe) && foe.hp > 0 && this.statsFor(foe.key, foe.f, foe.hero === true).dmgType === 'melee') threat = foe;
@@ -9691,7 +9689,7 @@ export class Scene13WarLayer {
                         const [bx, by] = this.fieldBound(nx, ny);
                         const hb = this.spawnBases[m.f];
                         const pastBase = !!hb && ((nx - hb.x) * uB.x + (ny - hb.y) * uB.y < -120);
-                        const pastLeash = nx * uB.x + ny * uB.y < m.rideFront - RIDE_SHOT_BACK_MAX;
+                        const pastLeash = (m.rideRun ?? 0) + step > RIDE_SHOT_RUN_MAX;   // 本场边跑边射的路程用完
                         let nfd2 = 'sprite' in foe ? this.bldDist2(nx, ny, foe) : (foe.x - nx) ** 2 + (foe.y - ny) ** 2;
                         // 躲的是砍过自己的人、一跑原目标就出了射程 ⇒ 改射追自己的这个人（回马射本来就是射追兵）。
                         if (threat !== foe && nfd2 >= REACH * REACH) {
@@ -9703,6 +9701,7 @@ export class Scene13WarLayer {
                             m.kiting = false;   // 退无可退（或再退就够不着目标）：原地回身射
                         } else {
                             m.x = bx; m.y = by;
+                            m.rideRun = (m.rideRun ?? 0) + step;
                             m.walked = true;    // 朝向 = 实际跑的方向（step 末尾按位移定）
                             m.rideShot = true;  // 渲染层：播跑动帧（马在跑），不播站射帧
                             m.ridePh = (m.ridePh ?? 0) + dt * 8;
