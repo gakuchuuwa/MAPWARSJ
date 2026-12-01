@@ -742,9 +742,9 @@ export class Scene13GroundLayerGL {
   private dryTex: WebGLTexture | null = null;
   public isIce = false;
   private isNaval = false;
-  private seasonProfile: { lat: number; lng: number; isSnowGround: boolean } | null = null;
-  public setSeasonalGroundProfile(lat: number, lng: number, isSnowGround: boolean): void {
-    this.seasonProfile = { lat, lng, isSnowGround };
+  private seasonProfile: { lat: number; lng: number; isSnowGround: boolean; calendarSeason?: CalendarSeason4 } | null = null;
+  public setSeasonalGroundProfile(lat: number, lng: number, isSnowGround: boolean, calendarSeason?: CalendarSeason4): void {
+    this.seasonProfile = { lat, lng, isSnowGround, calendarSeason };
   }
   /** 夜战压色（0~1 RGB）；与 2D 精灵 TimeOfDay multiply 同步，null = 不乘 */
   private nightMultiply01: [number, number, number] | null = null;
@@ -1358,8 +1358,9 @@ export class Scene13GroundLayerGL {
     gl.uniform2f(this.loc.uNoiseOff as WebGLUniformLocation, this.noiseOff[0], this.noiseOff[1]);
     if (this.seasonProfile) {
       const ts = (window as any).game?.timeSystem;
-      const calSeason = (((typeof ts?.getSeason === 'function' ? ts.getSeason() : 0) | 0) & 3) as CalendarSeason4;
-      const ttr = typeof ts?.getTimeToNextSeason === 'function' ? ts.getTimeToNextSeason() : 999;
+      const fixedSeason = this.seasonProfile.calendarSeason;
+      const calSeason = fixedSeason ?? (((ts?.getSeason?.() ?? 0) & 3) as CalendarSeason4);
+      const ttr = fixedSeason === undefined && typeof ts?.getTimeToNextSeason === 'function' ? ts.getTimeToNextSeason() : 999;
       let seasonBlend = 0;
       if (ttr <= 5.0) {
         const p = Math.max(0, Math.min(1, (5.0 - ttr) / 5.0));

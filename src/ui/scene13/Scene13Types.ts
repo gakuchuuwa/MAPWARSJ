@@ -1,5 +1,6 @@
 import type { BattleType } from '../../combat/CombatSystem';
 import type { CityType } from '../../types/core';
+import type { CalendarSeason4 } from '../../world/environment/seasonalGround';
 
 /** 攻城战守方城墙/城门：可攻击建筑目标（士兵能打、HP 归零即破，照 DE）。不进 WarMan 网格，独立维护。 */
 export interface WarBuilding {
@@ -737,6 +738,8 @@ export interface Scene13WarInit {
     title?: string | null;
     /** 历史年份（公元前为负；供顶部玩家面板标题前缀展示） */
     battleYear?: number | null;
+    /** 独立预览中的事件季节，实战由游戏时钟提供。 */
+    calendarSeason?: CalendarSeason4;
     /** 复用据点坐标的编年史野战，按事件 ID 选用专属底图。 */
     fieldBattleId?: string | null;
     /** 战斗类型标签（野战 / 攻城 / 守城 / 海战），用于在顶部玩家面板与底部六计之间展示 */

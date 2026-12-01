@@ -74,7 +74,7 @@ const BIRD_FLOCK_MERGE_PX = 320;
  * 🔴 [2026-11-19] 真实地理现行真源＝下方 site_*.json 烘焙链；闲置的战时现拉试验见
  *    `Scene13RealGeography.ts` 文件头定案（勿再当未接线缺口去启用）。
  */
-export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number | null, fieldBattleId?: string | null): void {
+export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number | null, fieldBattleId?: string | null, calendarSeason?: TreeSeason): void {
     if (!this.glCanvas) return;
     // 世界大小（开战时定死的世界中心 ×2）：地面格子与屏幕像素的换算口径，与窗口大小无关
     const VW = this.worldCX * 2, VH = this.worldCY * 2;
@@ -290,7 +290,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 return;
             }
             this.groundLayerGL = glLayer;
-            glLayer.setSeasonalGroundProfile(preLat, preLng, isSnowGround);
+            glLayer.setSeasonalGroundProfile(preLat, preLng, isSnowGround, calendarSeason);
             setCachedViennaMapData(glLayer.data);
             // 🔴 [2026-11-26 性能优化] 将原本挂在最后一张地形图 onload 微任务里的 570ms 连续同步计算拆分为分片宏任务，
             //    且等城基、植被与遗迹全部落定后再置 useGroundGL=true 与显示画布，杜绝半成品画面与长帧卡顿。
@@ -410,7 +410,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 const defCityRec = this.defenderCityRecord();
                 const mapLat = defCityRec?.lat ?? this.centerLat ?? 30;
                 const mapLng = defCityRec?.lng ?? this.centerLng ?? 110;
-                const rawCalSeason = (window as any).game?.timeSystem?.getSeason?.();
+                const rawCalSeason = calendarSeason ?? (window as any).game?.timeSystem?.getSeason?.();
                 const rawSeason4: TreeSeason = (rawCalSeason === 0 || rawCalSeason === 1 || rawCalSeason === 2 || rawCalSeason === 3)
                     ? rawCalSeason
                     : (this.sceneSeason === 2 ? 3 : this.sceneSeason === 1 ? 2 : 1);

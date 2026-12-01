@@ -87,7 +87,7 @@ export interface Scene13ClimateInput {
     defenderFactionId?: string | null;
     attackerGeneralId?: string | null;
     defenderGeneralId?: string | null;
-    getCalendarSeason?: () => 0 | 1 | 2;
+    calendarSeason?: CalendarSeason4;
     forceBiome?: Biome;
     forceWaterKind?: 'sea' | 'lake' | 'river' | 'none';
     forceTheme?: DeMapThemeId;
@@ -198,19 +198,11 @@ function probeWater(lat: number | undefined, lng: number | undefined): 'sea' | '
 
 function resolveCalendarAndLocalSeason(
     lat: number | undefined,
-    getCalendarSeason?: () => 0 | 1 | 2
+    calendarSeason?: CalendarSeason4
 ): { season3: 0 | 1 | 2; localSeason4: CalendarSeason4 } {
     // 🔴 主人 2026-08-20 定：季节唯一权威 = 游戏日历；南半球（lat < -5）季节反转 +2 季
     const tsSeason = (window as any).game?.timeSystem?.getSeason?.();
-    let cal4: CalendarSeason4;
-    if (typeof tsSeason === 'number') {
-        cal4 = (tsSeason & 3) as CalendarSeason4;
-    } else if (getCalendarSeason) {
-        const s3 = getCalendarSeason();
-        cal4 = s3 === 2 ? 3 : s3 === 1 ? 2 : 1;
-    } else {
-        cal4 = 1;
-    }
+    const cal4 = calendarSeason ?? (typeof tsSeason === 'number' ? (tsSeason & 3) as CalendarSeason4 : 1);
     const localSeason4 = lat !== undefined ? localSeasonAtLat(cal4, lat) : cal4;
     const season3: 0 | 1 | 2 = localSeason4 === 3 ? 2 : localSeason4 === 2 ? 1 : 0;
     return { season3, localSeason4 };
@@ -238,7 +230,7 @@ export function resolveEnvironmentClimate(input: Scene13ClimateInput): Scene13Cl
     const elevationBand = input.forceElevationBand
         ?? (hasCoord ? resolveElevationBand(input.lat!, climateRegion, elev, input.lng) : 'lowland');
     const biome: Biome = input.forceBiome ?? (hasCoord ? detectBiomeAtElevation(input.lat!, input.lng!, elev) : 'temperate_forest');
-    const { season3: season, localSeason4 } = resolveCalendarAndLocalSeason(input.lat, input.getCalendarSeason);
+    const { season3: season, localSeason4 } = resolveCalendarAndLocalSeason(input.lat, input.calendarSeason);
     const waterKind = input.forceWaterKind ?? probeWater(input.waterProbeLat ?? input.lat, input.waterProbeLng ?? input.lng);
     const theme = input.forceTheme
         ? DE_MAP_THEMES[input.forceTheme]

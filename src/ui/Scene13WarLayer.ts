@@ -3397,7 +3397,7 @@ export class Scene13WarLayer {
                 forceWaterKind: (init.isNaval && init.battleType === 'siege') ? 'sea' : undefined,
                 getCalendarSeason: () => {
                     // TimeSystem.getSeason() 枚举：春0 夏1 秋2 冬3；环境只收 绿0/橙1/白2
-                    const season = (window as any).game?.timeSystem?.getSeason?.() ?? 0;
+                    const season = init.calendarSeason ?? (window as any).game?.timeSystem?.getSeason?.() ?? 0;
                     if (season === 3) return 2;   // 冬 → 白
                     if (season === 2) return 1;   // 秋 → 橙
                     return 0;                      // 春/夏 → 绿
@@ -3413,7 +3413,7 @@ export class Scene13WarLayer {
             {
                 const grade = resolveTimeOfDay({
                     seed: this.environmentPlan.seed,
-                    calendarSeason: (window as any).game?.timeSystem?.getSeason?.() ?? 0,
+                    calendarSeason: init.calendarSeason ?? (window as any).game?.timeSystem?.getSeason?.() ?? 0,
                     biome: this.environmentPlan.biome ?? null,
                     lat: init.centerLat ?? null,
                     isSiege: init.battleType === 'siege',
@@ -3445,7 +3445,7 @@ export class Scene13WarLayer {
                 this.tacticalPanY = (this.worldCY - this.heroMan.y) * this.tacticalZoom;
                 this.clampTacticalPan();
             }
-            requestGroundLayerGL.call(this, init.battleYear, init.fieldBattleId);
+            requestGroundLayerGL.call(this, init.battleYear, init.fieldBattleId, init.calendarSeason);
 
             // 🔴 [2026-10-02 主人定] 战役战斗过程播报（进入战术模式后，等行军播报结束完毕才能播放；只描述战斗过程、不说结果）
             // 🔴 [2026-11-20 主人令] 仗打完了也要念完战术播报，才准退出战术模式——判负／残局不得掐断。
