@@ -2216,7 +2216,8 @@ export class Scene13WarLayer {
             && (killer.hero || this.playerCtlLanes.has(killer.lane))) {
             this.playerKills++;
             this.playerSetup.onKill(!!killer.hero);
-            if (this.playerKills > 0 && this.playerKills % 100 === 0) {
+            // 只显示两段：百人斩（100）／千人斩（1000），其余击杀数不触发
+            if (this.playerKills === 100 || this.playerKills === 1000) {
                 const anchor = (this.heroMan && this.heroMan.hp > 0) ? this.heroMan : killer;
                 this.skillVfx.push({
                     six: 'baizhan',

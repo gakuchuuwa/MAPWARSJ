@@ -1889,7 +1889,7 @@ function drawHundredKillTop(
     }
     ctx.restore();
 
-    // 3. 主将头顶「百人斩」鎏金古纹印记（世界坐标随主将移动，非屏幕 UI 横幅）
+    // 3. 主将头顶「百人斩／千人斩」鎏金古纹印记（世界坐标随主将移动，非屏幕 UI 横幅）
     const badgeAlpha = p < 0.14
         ? p / 0.14
         : (p < 0.72 ? 1 : clamp01((1 - p) / 0.28));
@@ -1898,7 +1898,7 @@ function drawHundredKillTop(
         const rise = p * 18;
         const bx = x;
         const by = y - 62 - rise;
-        const label = (v.kills && v.kills >= 200) ? `${Math.floor(v.kills / 100) * 100}人斩` : '百人斩';
+        const label = (v.kills && v.kills >= 1000) ? '千人斩' : '百人斩';
 
         ctx.save();
         ctx.translate(bx, by);

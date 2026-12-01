@@ -72,13 +72,13 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         name: '古典时代斯巴达军团', civ: '斯巴达', age: 'antiquity', deStyle: 'GREEK', region: 'SPARTANS' as RegionType,
         buildingStyle: 'SPARTANS',
         castleId: 'SPARTANS_CASTLE_AGE3', castleName: '斯巴达 泰格特斯山青石重垒',
-        formationMode: 'fish_scale',
+        formationMode: 'crane_wing',
         shipId: 'HERO_AEGINETAN',
         commanderUnit: 'hero_leonidas',
         slots: [
-            { type: 'elite_hippeus', count: 3 },
-            { type: 'polemarch', count: 4 },
-            { type: 'cretan_archer', count: 2 },
+            { type: 'polemarch', count: 2 },
+            { type: 'elite_hippeus', count: 4 },
+            { type: 'cretan_archer', count: 3 },
         ],
     },
     {
