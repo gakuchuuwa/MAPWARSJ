@@ -6807,7 +6807,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "place": {
             "name": "易水西岸",
             "lat": 39.346,
-            "lng": 115.476
+            "lng": 115.534
         },
         "leadGeneralId": "ruo_wangjian",
         "strategic": [
@@ -6836,7 +6836,21 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "易水西岸",
+            "chronicleCity": {
+                "cityId": "city_beijing",
+                "before": "yan",
+                "after": "qin"
+            },
             "routeVia": [
+                {
+                    "name": "邯郸",
+                    "lat": 36.61,
+                    "lng": 114.49,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
                 {
                     "name": "邢台",
                     "lat": 37.07,
@@ -6863,7 +6877,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "chronicleFrom": "city_handan",
             "targetLat": 39.346,
-            "targetLng": 115.476,
+            "targetLng": 115.534,
             "myTroops": 30000,
             "enemyFactionId": "yan",
             "enemyFactionName": "燕国",

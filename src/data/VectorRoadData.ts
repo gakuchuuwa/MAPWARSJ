@@ -12603,29 +12603,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "保定-涿县",
-                type: "road",
-                id: "road_city_baoding_city_fanyang_1780158229841",
-                startConnection: "city_baoding",
-                endConnection: "city_fanyang"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [115.48, 38.87],
-                    [115.631397, 39.007191],
-                    [115.664393, 39.056684],
-                    [115.767503, 39.22991],
-                    [115.784001, 39.250532],
-                    [115.82937, 39.287652],
-                    [115.887111, 39.353642],
-                    [115.98, 39.48],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "秀容川-雁门关",
                 type: "road",
                 id: "road_city_xiurongchuan_city_yanmenguan_1780158229956",
@@ -12646,35 +12623,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [112.810292, 38.998942],
                     [112.868034, 39.031938],
                     [112.87, 39.19],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "紫荆关-涿县",
-                type: "road",
-                id: "road_city_zijingguan_city_fanyang_1780158230016",
-                startConnection: "city_zijingguan",
-                endConnection: "city_fanyang"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [115.265808, 39.472238],
-                    [115.322066, 39.337145],
-                    [115.355061, 39.361891],
-                    [115.392181, 39.378389],
-                    [115.416927, 39.374265],
-                    [115.441674, 39.366016],
-                    [115.499416, 39.341269],
-                    [115.532411, 39.337145],
-                    [115.581904, 39.337145],
-                    [115.627273, 39.378389],
-                    [115.689139, 39.390762],
-                    [115.79225, 39.386638],
-                    [115.887111, 39.353642],
-                    [115.98, 39.48],
                 ]
             }
         },
@@ -95417,6 +95365,118 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [118.748993, 32.388198],
                     [118.730259, 32.275793],
                     [118.77, 32.05],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "紫荆关-⚔易水之战",
+                type: "road",
+                id: "road_city_zijingguan_bf_yishui_1796214870719",
+                startConnection: "city_zijingguan",
+                endConnection: "bf_yishui"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [115.265808, 39.472238],
+                    [115.534, 39.346],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "保定-⚔易水之战",
+                type: "road",
+                id: "road_city_baoding_bf_yishui_1796214883198",
+                startConnection: "city_baoding",
+                endConnection: "bf_yishui"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [115.48, 38.87],
+                    [115.322066, 38.994818],
+                    [115.293195, 39.031938],
+                    [115.28907, 39.097928],
+                    [115.32619, 39.159795],
+                    [115.355061, 39.180417],
+                    [115.379808, 39.209288],
+                    [115.433425, 39.217537],
+                    [115.534, 39.346],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "保定-范阳",
+                type: "road",
+                id: "road_city_baoding_city_fanyang_1796214910198",
+                startConnection: "city_baoding",
+                endConnection: "city_fanyang"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [115.48, 38.87],
+                    [115.631397, 39.007191],
+                    [115.664393, 39.056684],
+                    [115.767503, 39.22991],
+                    [115.784001, 39.250532],
+                    [115.82937, 39.287652],
+                    [115.887111, 39.353642],
+                    [115.98, 39.48],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "范阳-⚔易水之战",
+                type: "road",
+                id: "road_city_fanyang_bf_yishui_1796214930580",
+                startConnection: "city_fanyang",
+                endConnection: "bf_yishui"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [115.98, 39.48],
+                    [115.759254, 39.543366],
+                    [115.701512, 39.559864],
+                    [115.676766, 39.576361],
+                    [115.664393, 39.568112],
+                    [115.672642, 39.522744],
+                    [115.534, 39.346],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "北京-文安",
+                type: "road",
+                id: "road_city_beijing_city_wenan_1796214938364",
+                startConnection: "city_beijing",
+                endConnection: "city_wenan"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [116.41, 39.9],
+                    [116.336673, 39.708343],
+                    [116.320176, 39.601108],
+                    [116.291305, 39.448504],
+                    [116.295429, 39.386638],
+                    [116.311927, 39.308274],
+                    [116.369669, 39.159795],
+                    [116.390291, 39.122675],
+                    [116.373793, 39.056684],
+                    [116.373793, 39.023689],
+                    [116.46, 38.87],
                 ]
             }
         },
