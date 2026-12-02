@@ -4338,8 +4338,14 @@ export class PlayerQuestSystem {
         this.chronicleProceed();
     }
 
-    /** 处理当前场：先跳年；叙事念完再推进；战斗按随行主将续战或辞别离营 */
+    /** chronicleProceed 跳年后把本场其余处理挪到下一帧：序号防过期、标志让 tick 空过 */
+    private chronicleProceedSeq = 0;
+    private chronicleProceedDeferred = false;
+
+    /** 处理当前场：先跳年（跳年那帧到此为止，下一帧再续）；叙事念完再推进；战斗按随行主将续战或辞别离营 */
     private chronicleProceed(): void {
+        const seq = ++this.chronicleProceedSeq;
+        this.chronicleProceedDeferred = false;
         const ev = currentChronicleEvent();
         const last = this.chronicleLast;
         const host = last?.hostId ? this.deps.legionManager.getLegionById(last.hostId) : null;
@@ -4355,7 +4361,26 @@ export class PlayerQuestSystem {
             return;
         }
         const nowYear = this.deps.getYear?.();
-        if (nowYear != null && nowYear < ev.year) this.deps.jumpToYear?.(ev.year);
+        if (nowYear != null && nowYear < ev.year && this.deps.jumpToYear) {
+            // 🔴 [2026-12-02 主人报「战术结束切回战略有时会卡」] 跳年（改归属、换旗、城型）与下一场开拔
+            //    （起兵、新军团首帧染色）原在同一帧，实测合计 200ms+。本帧只跳年，下一帧再接着处理这一场；
+            //    其间 tick 整拍跳过，不让找将/赶路逻辑在空档里插进来。期间若有别处再推进主线，以后来的为准。
+            this.deps.jumpToYear(ev.year);
+        }
+        const jumped = nowYear != null && nowYear < ev.year && (this.deps.getYear?.() ?? nowYear) >= ev.year;
+        if (jumped) {   // 跳不过去（非历史模式等）就照旧同一帧往下走，免得每帧重跳
+            this.chronicleProceedDeferred = true;
+            const resume = () => {
+                if (seq !== this.chronicleProceedSeq || !this.chronicleProceedDeferred) return;
+                this.chronicleProceed();
+            };
+            if (typeof document !== 'undefined' && !document.hidden && typeof requestAnimationFrame === 'function') {
+                requestAnimationFrame(resume);
+            } else {
+                setTimeout(resume, 0);
+            }
+            return;
+        }
         this.deps.setSeason?.(ev.season);
         this.announceChronicleChapter(ev);
         if (ev.kind === 'narrative') {
@@ -5196,6 +5221,7 @@ export class PlayerQuestSystem {
 
     // ── 跟踪 ──────────────────────────────────────────────
     public tick(): void {
+        if (this.chronicleProceedDeferred) return;   // 跳年后等下一帧续处理本场（见 chronicleProceed）
         // 单骑追历史模式新军团时加速（陆上、未入伍）；其余时候恢复原速
         this.deps.hero.setChaseBoost?.(this.awaitingPlayerLegionId != null);
         this.tickChronicleDeparting();
