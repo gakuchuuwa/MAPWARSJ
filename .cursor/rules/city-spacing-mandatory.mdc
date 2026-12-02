@@ -1,5 +1,5 @@
 ---
-description: 新建据点须满足最小50 km间距；禁止 AI 擅自新建 cities_v2 条目
+description: 据点间距审计与编年史攻守城新建口径
 alwaysApply: true
 ---
 
@@ -16,7 +16,7 @@ alwaysApply: true
 
 ## 做什么（顺序不可跳）
 
-1. **未经项目主人明确同意，禁止新增 `cities_v2` 条目**（新 `city_*`）
+1. **编年史攻城、守城按 `AGENTS.md` §五.3 执行**：距最近现有城镇、城寨或险要 ≤ 50 km 时挂现有据点，> 50 km 时按史实新建 `city_*`。其他新增 `city_*` 须经主人明确同意。
 2. **拟建 / 改坐标前**（写盘前）：
    ```bash
    npx tsx scratch/audit_city_spacing.mjs --probe <lat> <lng> <据点名>

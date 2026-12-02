@@ -12287,11 +12287,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 13,
             "offsetY": -31
         },
-        "/assets/WEI/wei_wangjia.png": {
-            "scale": 1.02,
-            "offsetX": 0,
-            "offsetY": -11
-        },
         "/assets/NORTHEAST/__闲置__NORTHEAST_56.png": {
             "scale": 0.94,
             "offsetX": 0,
@@ -12781,6 +12776,16 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -19
+        },
+        "/assets/WEI/__闲置__WEI_29.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": -11
+        },
+        "/assets/WEI/wei_wangjia.png": {
+            "scale": 1.18,
+            "offsetX": 6,
+            "offsetY": -6
         }
     },
     "folderGuides": {

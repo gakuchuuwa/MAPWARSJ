@@ -5331,9 +5331,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "title": "云中之战",
         "kind": "battle",
         "place": {
-            "name": "阴山南麓与河套东缘云中原野",
-            "lat": 40.273,
-            "lng": 111.14
+            "name": "阴山南麓云中故城近郊",
+            "lat": 40.511,
+            "lng": 111.332
         },
         "leadGeneralId": "lingqiu_zhaowuling",
         "strategic": [
@@ -5361,7 +5361,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "battleCategory": "野战",
             "role": "attacker",
-            "targetName": "阴山南麓与河套东缘云中原野",
+            "targetName": "阴山南麓云中故城近郊",
             "routeVia": [
                 {
                     "name": "飞狐",
@@ -5395,8 +5395,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 ]
             },
             "chronicleFrom": "city_handan",
-            "targetLat": 40.273,
-            "targetLng": 111.14,
+            "targetLat": 40.511,
+            "targetLng": 111.332,
             "myTroops": 20000,
             "enemyFactionId": "linhu",
             "enemyFactionName": "林胡",
@@ -6249,7 +6249,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "title": "蒙骜攻赵定太原之战",
         "kind": "battle",
         "place": {
-            "name": "晋阳及榆次狼孟",
+            "name": "太原晋阳一带",
             "lat": 37.87,
             "lng": 112.55
         },
@@ -6279,7 +6279,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "siege",
             "battleCategory": "攻城",
             "role": "attacker",
-            "targetName": "晋阳及榆次狼孟",
+            "targetName": "太原晋阳一带",
             "targetCityId": "city_taiyuan",
             "chronicleCity": {
                 "cityId": "city_taiyuan",
@@ -6402,8 +6402,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "咸阳东翼临潼蕞城",
-            "lat": 34.27,
-            "lng": 108.93
+            "lat": 34.433,
+            "lng": 109.28
         },
         "leadGeneralId": "qin_lvbuwei",
         "strategic": [
@@ -6433,15 +6433,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "守城",
             "role": "defender",
             "targetName": "咸阳东翼临潼蕞城",
-            "targetCityId": "city_changan",
+            "targetCityId": "city_weinan",
             "chronicleCity": {
-                "cityId": "city_changan",
+                "cityId": "city_weinan",
                 "before": "qin",
                 "after": "qin"
             },
-            "chronicleFrom": "city_changan",
-            "targetLat": 34.27,
-            "targetLng": 108.93,
+            "chronicleFrom": "city_weinan",
+            "targetLat": 34.433,
+            "targetLng": 109.28,
             "myTroops": 20000,
             "enemyFactionId": "zhao",
             "enemyFactionName": "赵国",
@@ -6726,7 +6726,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "title": "东阳之战",
         "kind": "battle",
         "place": {
-            "name": "东阳",
+            "name": "东阳之战",
             "lat": 36.75,
             "lng": 114.95
         },
@@ -6756,7 +6756,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "battleCategory": "野战",
             "role": "attacker",
-            "targetName": "东阳",
+            "targetName": "东阳之战",
             "chronicleCity": {
                 "cityId": "city_handan",
                 "before": "zhao",
@@ -6797,8 +6797,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "易水西岸",
-            "lat": 39.9,
-            "lng": 116.41
+            "lat": 39.346,
+            "lng": 115.476
         },
         "leadGeneralId": "ruo_wangjian",
         "strategic": [
@@ -6846,27 +6846,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": []
                     }
-                },
-                {
-                    "name": "范阳",
-                    "lat": 39.48,
-                    "lng": 115.98
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_fanyang",
-                        "name": "范阳",
-                        "lat": 39.48,
-                        "lng": 115.98
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_handan",
-            "targetLat": 39.9,
-            "targetLng": 116.41,
+            "targetLat": 39.346,
+            "targetLng": 115.476,
             "myTroops": 30000,
             "enemyFactionId": "yan",
             "enemyFactionName": "燕国",
@@ -6943,9 +6931,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "title": "城父之战",
         "kind": "battle",
         "place": {
-            "name": "淮北重镇城父",
-            "lat": 33.88,
-            "lng": 115.77
+            "name": "淮北城父一带",
+            "lat": 33.636,
+            "lng": 115.978
         },
         "leadGeneralId": "gen_li_xin",
         "strategic": [
@@ -6973,14 +6961,14 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "battleCategory": "野战",
             "role": "defender",
-            "targetName": "淮北重镇城父",
+            "targetName": "淮北城父一带",
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
             },
             "chronicleFrom": "city_xinzheng",
-            "targetLat": 33.88,
-            "targetLng": 115.77,
+            "targetLat": 33.636,
+            "targetLng": 115.978,
             "myTroops": 20000,
             "enemyFactionId": "chuguo",
             "enemyFactionName": "楚国",
@@ -6997,9 +6985,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "title": "蕲南之战",
         "kind": "battle",
         "place": {
-            "name": "淮北平舆至蕲南原野",
-            "lat": 33.65,
-            "lng": 116.97
+            "name": "蕲县故城南郊",
+            "lat": 33.433,
+            "lng": 117.016
         },
         "leadGeneralId": "ruo_wangjian",
         "strategic": [
@@ -7027,7 +7015,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "battleCategory": "野战",
             "role": "attacker",
-            "targetName": "淮北平舆至蕲南原野",
+            "targetName": "蕲县故城南郊",
             "chronicleCitiesAfter": [
                 {
                     "cityId": "city_pengcheng",
@@ -7039,8 +7027,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_xinzheng",
-            "targetLat": 33.65,
-            "targetLng": 116.97,
+            "targetLat": 33.433,
+            "targetLng": 117.016,
             "myTroops": 30000,
             "enemyFactionId": "chuguo",
             "enemyFactionName": "楚国",
@@ -7551,8 +7539,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "咸阳东郊临潼戏水",
-            "lat": 34.27,
-            "lng": 108.93
+            "lat": 34.408,
+            "lng": 109.351
         },
         "leadGeneralId": "wazhai_zhanghan",
         "strategic": [
@@ -7585,9 +7573,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_weinan",
-            "targetLat": 34.27,
-            "targetLng": 108.93,
+            "chronicleFrom": "city_changan",
+            "targetLat": 34.408,
+            "targetLng": 109.351,
             "myTroops": 30000,
             "enemyFactionId": "zhangchu",
             "enemyFactionName": "张楚",
@@ -7765,9 +7753,9 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "title": "还定三秦陈仓之战",
         "kind": "battle",
         "place": {
-            "name": "秦岭北口陈仓与关中好畤",
-            "lat": 34.28,
-            "lng": 106.95
+            "name": "渭水河谷陈仓一带",
+            "lat": 34.36,
+            "lng": 107.19
         },
         "leadGeneralId": "han_d_liubang",
         "strategic": [
@@ -7785,18 +7773,17 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "攻城",
+        "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
             "generalId": "han_d_liubang",
             "battleId": "chron:evt_0371",
             "battleName": "还定三秦陈仓之战",
             "battleYear": -206,
-            "battleType": "siege",
-            "battleCategory": "攻城",
+            "battleType": "field",
+            "battleCategory": "野战",
             "role": "attacker",
-            "targetName": "秦岭北口陈仓与关中好畤",
-            "targetCityId": "city_dasanguan",
+            "targetName": "渭水河谷陈仓一带",
             "chronicleCity": {
                 "cityId": "city_dasanguan",
                 "before": "qin",
@@ -7833,8 +7820,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": []
             },
             "chronicleFrom": "city_hanzhong",
-            "targetLat": 34.28,
-            "targetLng": 106.95,
+            "targetLat": 34.36,
+            "targetLng": 107.19,
             "myTroops": 30000,
             "enemyFactionId": "qin",
             "enemyFactionName": "秦国",
@@ -8252,8 +8239,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "代北边塞重镇马邑",
-            "lat": 39.05,
-            "lng": 112.24
+            "lat": 39.32,
+            "lng": 112.43
         },
         "leadGeneralId": "xiongnu_gen_42",
         "leadFactionId": "han_d",
@@ -8291,8 +8278,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "chronicleFrom": "city_ningwuguan",
             "leadFactionId": "han_d",
-            "targetLat": 39.05,
-            "targetLng": 112.24,
+            "targetLat": 39.32,
+            "targetLng": 112.43,
             "myTroops": 20000,
             "enemyFactionId": "xiongnu",
             "enemyFactionName": "匈奴",
@@ -8550,11 +8537,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "中山曲逆原野",
-            "chronicleCity": {
-                "cityId": "city_handan",
-                "before": "han_d",
-                "after": "han_d"
-            },
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -8653,8 +8635,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "kind": "battle",
         "place": {
             "name": "淮北蕲西会甄原野",
-            "lat": 33.65,
-            "lng": 116.97
+            "lat": 33.445,
+            "lng": 116.98
         },
         "leadGeneralId": "han_d_liubang",
         "strategic": [
@@ -8683,11 +8665,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "淮北蕲西会甄原野",
-            "chronicleCity": {
-                "cityId": "city_xucheng",
-                "before": "huainan",
-                "after": "han_d"
-            },
             "routeVia": [
                 {
                     "name": "商丘",
@@ -8730,8 +8707,8 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 ]
             },
             "chronicleFrom": "city_luoyang",
-            "targetLat": 33.65,
-            "targetLng": 116.97,
+            "targetLat": 33.445,
+            "targetLng": 116.98,
             "myTroops": 20000,
             "enemyFactionId": "huainan",
             "enemyFactionName": "淮南国",
@@ -9209,7 +9186,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "伊比利亚内陆凯尔特伊比利亚诸部不满罗马行省重税，纷纷聚众起事，近西班牙局势骤急。公元前一八一年夏，行省长官弗拉库斯自塔拉科调集罗马军团与同盟步骑西进内陆高原，抢先抵近埃布拉城郊掘壕立垒，迎战连日呐喊挑衅的诸部联军。"
         ],
         "tactical": [
-            "埃布拉城郊对峙进入第五日，弗拉库斯此前连日闭营示弱。副将阿基利乌斯早已奉命率骑兵悄然绕伏敌营后山。联军果然倾巢压近罗马壕沟，阿基利乌斯骤然杀入联军空营纵火焚帐。浓烟冲天而起，弗拉库斯立令罗马军团自三门齐出，夹击阵脚大乱的联军。"
+            "埃布拉城郊，两军已对峙数日。弗拉库斯派骑兵逼近敌垒，凯尔特伊比利亚诸部出营追击，逐渐远离营地。此时阿基利乌斯所率同盟军已绕到山后，正向仍有守兵的营地突进。弗拉库斯也将罗马主力分为三部，从营垒中出战。"
         ],
         "source": "李维《自建城以来》第四十卷；阿庇安《罗马史·伊比利亚战争》",
         "chapter": {
@@ -9241,15 +9218,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "name": "伊莱尔达",
                     "lat": 41.62,
                     "lng": 0.62,
-                    "leg": {
-                        "mode": "land",
-                        "hops": []
-                    }
-                },
-                {
-                    "name": "孔特雷比亚",
-                    "lat": 41.0316,
-                    "lng": -1.2795,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -9685,16 +9653,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "title": "努曼提亚战役",
         "kind": "battle",
         "place": {
-            "name": "杜罗河上游森林与努曼提亚城外",
+            "name": "努曼提亚一带的林中战场",
             "lat": 41.81,
             "lng": -2.43
         },
         "leadGeneralId": "luoma_gongheguo_gen_65",
         "strategic": [
-            "伊比利亚内陆部族与罗马共和国的矛盾骤然激化，近西班牙战火重燃。塞格达部众拒止扩城令后北投阿雷瓦西坚城努曼提亚，两部联军共推卡鲁斯为主帅伏于杜罗河密林。公元前一五三年夏，罗马执政官诺比利奥尔率军团西征深入险道，一场恶战已在山林与城垣间拉开序幕。"
+            "罗马命塞格达人停止增筑城墙，并要求塞格达人恢复纳贡与出兵。塞格达人得知罗马派兵征讨，便携家眷投奔努曼提亚的阿雷瓦西人，两部推举卡鲁斯统军。公元前一五三年夏，罗马执政官诺比利奥尔深入伊比利亚内陆，联军已在林间险道设伏。"
         ],
         "tactical": [
-            "杜罗河密林险道中，卡鲁斯趁罗马火神节骤然伏击，双方在林间展开惨烈拉锯。执政官诺比利奥尔稳住残阵后进逼努曼提亚城外，将努米底亚战象推至阵前强攻。城头飞石骤然砸中头象，受痛狂象嘶鸣倒卷冲向罗马阵列。努曼提亚城门随即大开，阿雷瓦西守军正呼啸杀出。"
+            "诺比利奥尔的军队沿林间险道行进，卡鲁斯率塞格达与阿雷瓦西联军从隐蔽处发起突击。罗马军猝遇伏兵，前列急忙迎敌，辎重旁仍有罗马骑兵守护。林间地形狭窄，罗马各部须尽快合拢，卡鲁斯的部众正向尚未站稳的罗马军压来。"
         ],
         "source": "阿庇安《罗马史·伊比利亚战争》",
         "chapter": {
@@ -9715,12 +9683,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleType": "field",
             "battleCategory": "野战",
             "role": "defender",
-            "targetName": "杜罗河上游森林与努曼提亚城外",
-            "chronicleCity": {
-                "cityId": "city_numantia",
-                "before": "arevaci",
-                "after": "arevaci"
-            },
+            "targetName": "努曼提亚一带的林中战场",
             "routeFinalLeg": {
                 "mode": "land",
                 "hops": []
@@ -9749,19 +9712,19 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "baton": "21B",
         "year": -152,
         "season": 1,
-        "title": "奥基利斯战役",
+        "title": "内尔托布里加围城战",
         "kind": "battle",
         "place": {
-            "name": "近西班牙哈隆河谷奥基利斯与内尔托布里加",
-            "lat": 41.17,
-            "lng": -2.43
+            "name": "哈隆河谷内尔托布里加城外",
+            "lat": 41.65,
+            "lng": -0.88
         },
         "leadGeneralId": "luoma_gongheguo_gen_67",
         "strategic": [
-            "努曼提亚城外受挫后，罗马军团损失惨重，冬营缺粮更令士气低迷。元老院改派执政官马塞卢斯接掌近西班牙战局，率增援步骑重整旗鼓。公元前一五二年夏，马塞卢斯放弃强攻努曼提亚，突入哈隆河谷。罗马军团直扑阿雷瓦西粮仓奥基利斯与内尔托布里加。"
+            "努曼提亚城下，战象倒冲，诺比利奥尔的军队再遭挫折。奥基利斯一度转投凯尔特伊比利亚诸部，至马塞卢斯率军抵达后才议降。公元前一五二年，罗马后卫辎重又遭内尔托布里加一带的部众袭击。交涉未果，马塞卢斯率军进抵哈隆河谷的内尔托布里加城下。"
         ],
         "tactical": [
-            "哈隆河谷内，马塞卢斯以严密合围切断奥基利斯外援，城内守军孤立无援。罗马军团旋即移师内尔托布里加，击退突袭辎重队的部族轻骑。工兵迅速构筑围城工事，将沉重攻城槌推抵城墙根下。阿雷瓦西、贝利与提蒂诸部见城危急，正急议遣使乞和。"
+            "马塞卢斯在内尔托布里加城外布置围城军，军士沿城墙外堆起土垒，攻城器械也在向前推进。贝利守军依托城垣抵御，城中眼见罗马围攻步步逼近，开始商议派使者出城求和。罗马军仍在城前推进，谈判尚未开始，内尔托布里加的守军仍须守住城墙。"
         ],
         "source": "阿庇安《罗马史·伊比利亚战争》；波利比乌斯《通史》第三十五卷",
         "chapter": {
@@ -9772,30 +9735,41 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "first": false,
             "actFirst": false
         },
-        "battleCategory": "守城",
-        "winner": "attacker",
+        "battleCategory": "攻城",
+        "winner": "draw",
         "battle": {
             "generalId": "luoma_gongheguo_gen_67",
             "battleId": "chron:evt_0432",
-            "battleName": "奥基利斯战役",
+            "battleName": "内尔托布里加围城战",
             "battleYear": -152,
             "battleType": "siege",
-            "battleCategory": "守城",
+            "battleCategory": "攻城",
             "role": "attacker",
-            "targetName": "近西班牙哈隆河谷奥基利斯与内尔托布里加",
-            "targetCityId": "city_ocilis",
+            "targetName": "哈隆河谷内尔托布里加城外",
+            "targetCityId": "city_zaragoza",
             "chronicleCity": {
-                "cityId": "city_ocilis",
-                "before": "arevaci",
-                "after": "luoma_gongheguo"
+                "cityId": "city_zaragoza",
+                "before": "belli",
+                "after": "belli"
+            },
+            "routeVia": [
+                {
+                    "name": "奥基利斯",
+                    "lat": 41.17,
+                    "lng": -2.43
+                }
+            ],
+            "routeFinalLeg": {
+                "mode": "land",
+                "hops": []
             },
             "chronicleFrom": "city_luoma",
-            "targetLat": 41.17,
-            "targetLng": -2.43,
+            "targetLat": 41.65,
+            "targetLng": -0.88,
             "myTroops": 18000,
-            "enemyFactionId": "arevaci",
-            "enemyFactionName": "阿雷瓦西",
-            "enemyGeneralId": "arevaci_shouling",
+            "enemyFactionId": "belli",
+            "enemyFactionName": "贝利部族",
+            "enemyGeneralId": "belli_shouling",
             "enemyTroops": 18000,
             "introLines": []
         }
@@ -9925,11 +9899,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "defender",
             "targetName": "远西班牙南部特里博拉峡谷",
-            "chronicleCity": {
-                "cityId": "city_lisiben",
-                "before": "luoma_gongheguo",
-                "after": "luxitaniya"
-            },
             "routeVia": [
                 {
                     "name": "塞维利亚",
