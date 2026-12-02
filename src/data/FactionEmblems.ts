@@ -490,6 +490,8 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     serbia_revolution: 'SERBIA_EAGLE',   // 塞尔维亚革命·塞尔维亚双头鹰
     xiaweiyi: 'POLYNESIA_TIKI_MASK',   // 夏威夷王国·波利尼西亚蒂基神面
     kaga_d: 'WHEEL',   // 一向宗·净土真宗法轮（防误套日本皇室十六瓣菊纹）
+    // ── 2026-12-02 增补北方游牧符号旗 ──────────────────────────────────────────
+    linhu: 'LINHU_ORDOS_ANTLER_STAG',   // 林胡·阴山—鄂尔多斯青铜正面雄鹿首与分叉双鹿角
 };
 
 /** 该势力是否走图案旗号；返回 null = 照旧画汉字。 */

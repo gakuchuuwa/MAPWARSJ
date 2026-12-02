@@ -2612,11 +2612,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/WEI/wuzhou_limu.png": {
-            "scale": 1.03,
-            "offsetX": 0,
-            "offsetY": -17
-        },
         "/assets/JIANGNAN/shixing_houandou.png": {
             "scale": 1,
             "offsetX": 14,
@@ -11287,11 +11282,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/WEI/zhao_zhaokuo.png": {
-            "scale": 1.16,
-            "offsetX": 9,
-            "offsetY": -22
-        },
         "/assets/TIBET/tubo_shouling_2.png": {
             "scale": 1.01,
             "offsetX": 5,
@@ -12771,6 +12761,26 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.06,
             "offsetX": -12,
             "offsetY": -1
+        },
+        "/assets/WEI/__闲置__WEI_27.png": {
+            "scale": 1.16,
+            "offsetX": 9,
+            "offsetY": -22
+        },
+        "/assets/WEI/zhao_zhaokuo.png": {
+            "scale": 1,
+            "offsetX": -3,
+            "offsetY": -23
+        },
+        "/assets/WEI/__闲置__WEI_28.png": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": -17
+        },
+        "/assets/CENTRAL/wuzhou_limu.png": {
+            "scale": 0.89,
+            "offsetX": 0,
+            "offsetY": -19
         }
     },
     "folderGuides": {

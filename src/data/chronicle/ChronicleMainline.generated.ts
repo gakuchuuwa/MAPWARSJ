@@ -5663,6 +5663,27 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
+                    "name": "安邑",
+                    "lat": 35.15,
+                    "lng": 111
+                },
+                {
+                    "name": "咸阳",
+                    "lat": 34.27,
+                    "lng": 108.93,
+                    "leg": {
+                        "mode": "land",
+                        "hops": [
+                            {
+                                "id": "city_hedong",
+                                "name": "安邑",
+                                "lat": 35.15,
+                                "lng": 111
+                            }
+                        ]
+                    }
+                },
+                {
                     "name": "宛城",
                     "lat": 32.955682,
                     "lng": 112.516479
