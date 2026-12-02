@@ -3572,7 +3572,8 @@ export class PlayerQuestSystem {
             } else {
                 // 军团已在战败中覆灭且主线仍需续进：先静默解绑，防止 PlayerHero.update 误判脱队削职或停顿 9 秒
                 if (heroAttached && this.deps.hero.getHostLegionId() === q.legionId) {
-                    this.deps.hero.detach();
+                    // 🔴 [2026-12-02 主人「换了武将还是斥候」] 编年史战败只换将不换势力：功劳留着，下一位同势力接着用
+                    this.deps.hero.detach({ keepMerit: true });
                 }
                 if (host && !host.isDestroyed) {
                     host.clearExternalCombatState();
@@ -4304,7 +4305,7 @@ export class PlayerQuestSystem {
         if (!ev) {
             // 主线演完：历法自动恢复（冻结只认 isChronicleActive），回到普通历史模式玩法
             this.chronicleLast = null;
-            if (this.deps.hero.isAttached() && !this.quest) this.deps.hero.detach();
+            if (this.deps.hero.isAttached() && !this.quest) this.deps.hero.detach({ keepMerit: true });
             if (host && !host.isDestroyed) {
                 host.isRetreatingHome = true;
                 this.deps.kickLegionAi(host.id);
@@ -6119,7 +6120,7 @@ export class PlayerQuestSystem {
             return year;
         }
         if (!seekChronicleToYear(year)) return year;
-        this.leaveHost({ forceAbort: true });
+        this.leaveHost({ forceAbort: true, keepMerit: true });   // 跳年＝换将不换势力，功劳留着（2026-12-02）
         this.pendingFrontGeneralId = null;
         this.clearJourneyBriefing();
         this.classicBriefing.reset();
@@ -6147,7 +6148,7 @@ export class PlayerQuestSystem {
         return this.deps.getYear?.() ?? year;
     }
 
-    public leaveHost(opts?: { forceAbort?: boolean }): void {
+    public leaveHost(opts?: { forceAbort?: boolean; keepMerit?: boolean }): void {
         const hero = this.deps.hero;
         if (!hero.isAttached() && !this.quest && !this.awaitingPlayerLegionId) return;
         const q = this.quest;
@@ -6192,7 +6193,7 @@ export class PlayerQuestSystem {
         }
         this.quest = null;
         if (hero.isAttached()) {
-            hero.detach();
+            hero.detach({ keepMerit: opts?.keepMerit });
         } else {
             hero.cancelChase();
             hero.cancelTravel();

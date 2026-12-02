@@ -34,7 +34,8 @@ for (let y = 0; y < size; y++) {
             ? 1.2 * hill(spurY, 20, 17) + 2.3 * hill(spurY, 55, 12) + 1.5 * hill(spurY, 101, 19)
             : 1.4 * hill(spurY, 31, 12) + 2.5 * hill(spurY, 84, 19);
         const level = Math.max(0, Math.round((1 - Math.exp(-slope / 13)) * (2.7 + ridges + 0.34 * relief)));
-        const cell = x * size + y; // Scene13 转置前的存储布局。
+        // 🔴 [2026-12-02 主人令「旋转90度，现在两军是南北对峙，河也是南北流淌，不符合历史」] 整张图转 90 度后存。
+        const cell = y * size + (size - 1 - x);
         const onBar = distance < halfWidth + 2.4 && Math.sin(y / 5.8 + (west ? 1 : -0.8)) + 0.45 * relief > 0.45;
 
         elev[cell] = level;
@@ -44,7 +45,7 @@ for (let y = 0; y < size; y++) {
 
         const scatter = (Math.imul(x + 260, 374761393) ^ Math.imul(y, 668265263)) >>> 0;
         if (distance > 6 && level >= 1 && relief < -0.3 && scatter % 19 === 0) {
-            objects.push({ id: 411, name: 'FORTR', kind: '树/灌木', x: y + 0.5, y: x + 0.5,
+            objects.push({ id: 411, name: 'FORTR', kind: '树/灌木', x: size - 1 - x + 0.5, y: y + 0.5,
                 cell, clearW: 0.5, clearH: 0.5, cells: [cell] });
         }
     }

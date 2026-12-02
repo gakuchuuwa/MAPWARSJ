@@ -1504,46 +1504,34 @@ export class PlayerHero {
     }
 
     // ── 兵模收集（凑卡玩法核心，见 docs/AGENTS/player-rules-verbatim.md 第零节）──
-    /**
-     * 该官阶在**当前军团这 5 种兵模**（三排 + 将军 + 舰队）里应当已收到几种。
-     * 🔴 [2026-09-09 主人定]「每个军团有四种兵模，三排 + 船；斥候/探马/先锋/将军几个级别随机奖励；
-     *    加入一个军团就可以获得一个兵模，升级到探马、先锋、将军，该军团获得齐全。」
-     */
+    /** 该官阶在本军团兵模阶梯里应走到第几张：斥候1 / 探马2 / 先锋3 / 将军4 / 元帅5，平民0。 */
     private learnQuotaForRank(rankId: PlayerRankId): number {
         const idx = PLAYER_RANKS.findIndex((r) => r.id === rankId);
         const q = (id: PlayerRankId) => PLAYER_RANKS.findIndex((r) => r.id === id);
-        // 🔴 [2026-10-30 主人令「除了主将最后拿，其他四个，四阶随机给」]
-        //    斥候/探马/先锋/将军 每阶随机给「三排 + 舰队」四张里的一张；元帅最后拿主将（英雄兵模）。
-        if (idx >= q('marshal')) return 5;    // 元帅起：五种齐全
-        if (idx >= q('general')) return 4;    // 将军：四种
-        if (idx >= q('vanguard')) return 3;   // 先锋：三种
-        if (idx >= q('outrider')) return 2;   // 探马：两种
-        if (idx >= q('scout')) return 1;      // 斥候：一种
+        if (idx >= q('marshal')) return 5;
+        if (idx >= q('general')) return 4;
+        if (idx >= q('vanguard')) return 3;
+        if (idx >= q('outrider')) return 2;
+        if (idx >= q('scout')) return 1;
         return 0;                              // 平民：还没入伙，用官阶兜底形象（古典斥候骑兵）
     }
 
     /**
-     * 当前该按谁的三排学：入伍了就看**所在军团实际编成**（`army.cultureSlots` 是运行时真值，
-     * 势力专属番号编制/文化军团都已在里面），独行期回落到文化区默认表。
-     * 返回按首次出现顺序去重后的兵种 key —— 就是这支军团的「三排兵模」。
+     * 本军团三排兵种，按 [前排, 中排, 后排] 排（不去重，两排同兵种也各占一格）。
+     * 入伍了看**所在军团实际编成**（`army.cultureSlots` 前 9 队按排连续展开，取每段连续同兵种为一排）；
+     * 还没入伍（joinFaction 先于 attachTo）按势力专属番号编制 → 文化区默认表，与他马上要加入的军团同源。
      */
-    private legionUnitKeys(): string[] {
-        const host = this.getHostLegion();
-        // 只取编制 9 队（三排）；第 10 队是主将队 = 将军兵模，另算（见 legionCommanderKey）
-        const expanded = host?.cultureSlots?.slice(0, 9);
+    private legionRowKeys(): string[] {
+        const expanded = this.getHostLegion()?.cultureSlots?.slice(0, 9);
         if (expanded && expanded.length) {
-            const seen: string[] = [];
-            for (const k of expanded) if (k && !seen.includes(k)) seen.push(k);
-            if (seen.length) return seen;
+            const rows: string[] = [];
+            for (const k of expanded) if (k && rows[rows.length - 1] !== k) rows.push(k);
+            if (rows.length) return rows;
         }
-        // 还没入伍（joinFaction 先于 attachTo）：按势力专属番号编制 → 文化区默认表，
-        // 与他马上要加入的那支军团同源（铁律「一势力一军团一种编制」）
         const region = this.factionId ? getFactionCultureRegion(this.factionId) : null;
         const slots = (this.factionId ? getFactionCompositionSlots(this.factionId) : null)
             ?? (region ? (getRegionLegionComposition(region)?.slots ?? []) : []);
-        const seen: string[] = [];
-        for (const sl of slots as Array<{ type: string }>) if (sl.type && !seen.includes(sl.type)) seen.push(sl.type);
-        return seen;
+        return (slots as Array<{ type: string }>).map((sl) => sl.type).filter(Boolean);
     }
 
     /**
@@ -1565,164 +1553,70 @@ export class PlayerHero {
         return getCultureNavalShip(getFactionCultureRegion(this.factionId), this.factionId) ?? null;
     }
 
-    /**
-     * 🔴 [2026-09-09 主人定]「加入哪个军团，就变成此军团三排兵模的其中一种」。
-     * 入伍时调用：按官阶配额从**该军团**三排里补学（三排每张都自动换上；同文化三排重叠、
-     * 一张新卡都学不到时也要换成本军团三排之一），全部逻辑在 `syncLearnedUnits(true)` 一处。
-     * 🔴 [2026-10-24 主人令] 三排：加入势力 / 升探马 / 升先锋 每给一张立即换上。
-     */
+    /** 入伍时调用：按官阶补学本军团兵模并换上（全部逻辑在 `syncLearnedUnits(true)`）。 */
     public onJoinLegion(): void {
         this.syncLearnedUnits(true);
     }
 
     /**
-     * 按当前官阶补齐应学的兵模。
-     * 🔴 [2026-10-03 主人定死唯一顺序与自动换装]
-     *    「乱入者应该是先随机获得三个兵种素材，获得的时候就换上新的。然后是获得舰队的，最后获得英雄的。所以当玩家最后应该保持在英雄的兵模。」
-     *    [2026-10-30 改] 斥候/探马/先锋/将军 四阶随机给「三排 + 舰队」四张；元帅最后给主将（英雄兵模）。
-     *    三排与主将拿到即换上；舰队有势力时画面本就用势力舰队，视同已换上。
-     * 规则全文见 docs/AGENTS/player-rules-verbatim.md 0-7。
+     * 按当前官阶补齐本军团兵模，并换上该官阶对应的那一张。
+     * 🔴 [2026-12-02 主人令「斥候得后排，探马得中排，先锋得前排，将军得船模，元帅得主将」]
+     *    固定阶梯，不随机：斥候=后排、探马=中排、先锋=前排、将军=战船、元帅=主将。
+     *    陆战换上「已到官阶里最高的那张陆地/主将兵模」；战船拿到即选上。
+     * 🔴 [2026-09-09 主人定「这种是玩家奖励，终身获取的」] 已学兵模**永不回收**；
+     *    [2026-11-07] 陆地/主将兵模按势力算（别家收过的同兵种，到这家照样再收一张），战船按全局算。
      */
-    /**
-     * 🔴 [2026-10-24 主人令（取代 2026-10-23「只有入伍骑兵才换」）]
-     *    「乱斗模式，探马者加入势力后，兵模没有给……加入势力给一个本势力中三排兵模之一，自动换上。
-     *      升为探马再给本势力中三排兵模之一，自动换上。升为先锋再给本势力中三排兵模之一，自动换上。」
-     * 所以三排陆地兵模：**入伍、升探马、升先锋，每学到一张立刻换上**（见下面 land 分支）。
-     * `joining` 只用于「这次没学到新卡（同文化三排重叠）时，也换成本军团三排之一」的兜底。
-     * 舰队/英雄本（将军/元帅档）仍按 2026-10-23 口径：入伍时若为骑兵类才换，其余只收藏。
-     */
-    /**
-     * 从候选中随机挑一项。
-     * 🔴 [2026-12-02 主人令] 历史模式加入势力后优先给远程兵（rng ≥ 100）：战术陆战镜头跟乱入者，
-     *    远程站后排看不到前面的仗；刚入伍升阶快，先当远程，升阶换下一张就到前面了。池内无远程时退回全池。
-     */
-    private pickRandomWithHistoricalRanged<T>(items: readonly T[], unitKeyOf: (item: T) => string | null): T {
-        const rangedPool = getGameMode() === 'centenarian'
-            ? items.filter((item) => {
-                const k = unitKeyOf(item);
-                return !!k && (WAR_TYPES[k]?.rng ?? 0) >= 100;
-            })
-            : [];
-        const pool = rangedPool.length > 0 ? rangedPool : items;
-        return pool[Math.floor(Math.random() * pool.length)];
-    }
-
     public syncLearnedUnits(joining = false): void {
-        // 🔴 [2026-09-09 主人定「这种是玩家奖励，终身获取的」]
-        //    已学兵种**永不回收**：军团战败、脱离势力、改投他家、掉阶，一律保留。
-        //    配额只约束「本势力还能再学几个」，按**当前势力已学数**算，不看历史总数，
-        //    所以改投新势力后照样能从头学三排，旧势力学的也还留着能选。
         const rankId = rankFor(this.merit, this.factionId !== null).id;
         const want = this.learnQuotaForRank(rankId);
-        const isMarshal = PLAYER_RANKS.findIndex((r) => r.id === rankId) >= PLAYER_RANKS.findIndex((r) => r.id === 'marshal');
         if (!this.factionId) return;               // 独行期：不新收，但旧的原样保留
 
-        const landKeys = this.legionUnitKeys();
+        const rows = this.legionRowKeys();
+        if (!rows.length) return;
+        const front = rows[0];
+        const mid = rows[Math.min(1, rows.length - 1)];
+        const back = rows[rows.length - 1];
+        const shipKey = this.legionShipKey();
         const cmdKey = this.legionCommanderKey();
-        const shipKeyOfLegion = this.legionShipKey();
-        type Pick = { key: string; row: number; ship: boolean };
-        const landPool: Pick[] = landKeys.map((key, row) => ({ key, row, ship: false }));
-        const shipPool: Pick[] = shipKeyOfLegion ? [{ key: shipKeyOfLegion, row: -1, ship: true }] : [];
-        const heroPool: Pick[] = cmdKey ? [{ key: cmdKey, row: 3, ship: false }] : [];
-        const pool = [...landPool, ...shipPool, ...heroPool];
-        if (!pool.length) return;
+        type Step = { key: string; row: number; ship: boolean } | null;
+        const ladder: Step[] = [
+            { key: back, row: 2, ship: false },
+            { key: mid, row: 1, ship: false },
+            { key: front, row: 0, ship: false },
+            shipKey ? { key: shipKey, row: -1, ship: true } : null,
+            cmdKey ? { key: cmdKey, row: 3, ship: false } : null,
+        ];
 
-        // 「已收到几种」只数**这个池子里的**，与别处收的互不干扰。
-        // 🔴 [2026-11-07 主人令「目的是为了升官后重拿兵模，包括重复的」]
-        //    陆地/主将兵模改成**按势力算**：同一个兵种在别家收过，换到这家照样再收一张（收藏里就是两张，
-        //    各自记着来自哪个势力）。战船仍按全局算——`learnedShips` 是下标列表，重复登同一条船没有意义。
-        const owns = (p: { key: string; ship: boolean }) => p.ship
-            ? this.learnedShips.includes(p.key)
-            : this.learnedUnits.some((u) => u.unitKey === p.key && u.factionId === this.factionId);
-        const got = () => pool.filter(owns).length;
-        /** 本军团（本势力）是否已拿到**陆地三排**里的一张（舰队不算）。 */
-        const hasLandOfLegion = () => this.learnedUnits.some(
-            (u) => u.factionId === this.factionId && landKeys.includes(u.unitKey),
-        );
-
-        // 🔴 [2026-10-31 主人报「玩家加入李唐、侯君集势力后，怎么不给兵模呀」]
-        //    病根：2026-10-30「三排 + 舰队 四张、四阶随机」把舰队也塞进了第一张卡 —— 入伙（斥候档）那一次
-        //    有 1/4 概率直接抽到战船，于是 learnedUnits 仍是空的：HUD 陆战下拉还是灰的（显示官阶兜底素材）、
-        //    地图上人也还是官阶兜底形象，看起来就是「没给兵模」。
-        //    两条口径并存：2026-10-24「加入势力给一个本势力中三排兵模之一，自动换上」＋
-        //    2026-10-30「三排 + 舰队四张、由斥候/探马/先锋/将军四阶随机给」。
-        //    落法：**在本军团一张陆地兵模都没拿到之前，这一张只许从三排里抽**（舰队押后）；
-        //    拿到之后，剩下的 2 张三排 + 1 张舰队照旧由后面的官阶随机发。
-        while (got() < want || (!hasLandOfLegion() && landPool.length > 0)) {
-            const landRest = landPool.filter((p) => !owns(p));
-            const shipRest = shipPool.filter((p) => !owns(p));
-            const heroRest = heroPool.filter((p) => !owns(p));
-
-            let pick: Pick | undefined;
-            // 🔴 [2026-10-30 主人令] 三排 + 舰队 四张由斥候/探马/先锋/将军四阶随机给；主将只在元帅给，且最后拿。
-            const randomRest = [...landRest, ...shipRest];
-            const drawPool = !hasLandOfLegion() && landRest.length > 0 ? landRest : randomRest;
-            if (drawPool.length > 0) {
-                pick = this.pickRandomWithHistoricalRanged(drawPool, (p) => (p.ship ? null : p.key));
-            } else if (isMarshal && heroRest.length > 0) {
-                pick = heroRest[0];
-            } else {
-                break; // 本阶可给的已给完（或该军团全部收齐）
-            }
-
-            if (pick.ship) {
-                this.learnedShips.push(pick.key);
-                // 🔴 [2026-10-30 主人令「给了兵模都自动换上」] 战船也一样：拿到即选上，离队独行时海上就是这条船
-                this.selectedShip = this.learnedShips.length - 1;
-                if (this.playMode === 'auto') this.useTourShip = false;
-                this.deps.notify(`⛵ 获得本军团战船【${pick.key}】，已换上`);
-            } else {
-                const name = WAR_TYPES[pick.key]?.name ?? pick.key;
-                this.learnedUnits.push({ unitKey: pick.key, unitName: name, factionId: this.factionId, row: pick.row });
-                this.recordLife('unit', `编入【${name.replace(/特殊$/, '')}】`, { unitKey: pick.key, source: 'legion' });
-                this.peakStats = mergePlayerPeakFromUnit(this.peakStats, pick.key);
-                // 🔴 [2026-10-24 主人令「加入势力给一个本势力中三排兵模之一，自动换上；升为探马再给…自动换上；
-                //    升为先锋再给…自动换上」] 三排陆地兵模：入伍与升阶（斥候/探马/先锋）每学到一张**立刻换上**。
-                //    取代 2026-10-23「只有入伍拿到的骑兵才换」——那条会让 174 个无骑兵三排的势力入伍后
-                //    模型不变（看起来就是「兵模没有给」），升阶也一直不换。
-                if (pick.row >= 0 && pick.row <= 2) {
-                    // 三排（斥候/探马/先锋档）：入伍、升阶每学到一张立刻换上
-                    this.selectedUnit = this.learnedUnits.length - 1;
-                    if (this.playMode === 'auto') this.useTourCaravan = false;
-                    this.syncMoveProfile();
-                    this.deps.notify(`🛡️ 换上新兵模【${name}】`);
-                } else if (pick.row === 3) {
-                    // 🔴 [2026-10-30 主人令] 主将兵模（元帅档）拿到即换上并保持
-                    this.selectedUnit = this.learnedUnits.length - 1;
-                    if (this.playMode === 'auto') this.useTourCaravan = false;
-                    this.syncMoveProfile();
-                    this.deps.notify(`🛡️ 换上新兵模【${name}】`);
-                } else {
-                    this.deps.notify(`🛡️ 学到新兵模【${name}】（可在面板里自己换）`);
+        let learnedNew = false;
+        let wearKey: string | null = null;
+        for (const step of ladder.slice(0, want)) {
+            if (!step) continue;
+            if (step.ship) {
+                if (!this.learnedShips.includes(step.key)) {
+                    this.learnedShips.push(step.key);
+                    this.selectedShip = this.learnedShips.length - 1;
+                    if (this.playMode === 'auto') this.useTourShip = false;
+                    this.deps.notify(`⛵ 获得本军团战船【${step.key}】，已换上`);
                 }
+                continue;
             }
+            wearKey = step.key;
+            if (this.learnedUnits.some((u) => u.unitKey === step.key && u.factionId === this.factionId)) continue;
+            const name = WAR_TYPES[step.key]?.name ?? step.key;
+            this.learnedUnits.push({ unitKey: step.key, unitName: name, factionId: this.factionId, row: step.row });
+            this.recordLife('unit', `编入【${name.replace(/特殊$/, '')}】`, { unitKey: step.key, source: 'legion' });
+            this.peakStats = mergePlayerPeakFromUnit(this.peakStats, step.key);
+            learnedNew = true;
         }
 
-        // 🔴 [2026-10-15 主人报障「乱入者加入封建时代河中军团却还是火枪手」]
-        //    病根：got() 按「已拥有的本军团池子兵种数」算，重叠兵种（如乌兹别克 elite_kipchak 与河中同名）
-        //    会让 got() ≥ want ⇒ 一个都不新学、不自动换装，旧势力的兵模（火枪手）残留。
-        //    补一条：即便没新学，只要当前穿的兵模不在本军团三排（也不在主将队），就换成已学的本军团三排之一。
-        //    （restoreSaveState 只 joinFaction 不 attachTo，onJoinLegion 那套换装跑不到，必须落在这里才兜得住。）
-        // 🔴 [2026-10-24 主人「加入势力给一个本势力中三排兵模之一，自动换上」] 兜底不再限骑兵：
-        //    同文化势力三排重叠时一张新卡都学不到，也要换成本势力三排之一，否则看起来仍是「兵模没有给」。
-        if (joining) {
-            const currentKey = this.getSelectedUnit()?.unitKey;
-            const inLegion = !!currentKey && (landKeys.includes(currentKey) || currentKey === cmdKey);
-            if (!inLegion) {
-                const ownedIdx = this.learnedUnits
-                    .map((u, i) => ({ u, i }))
-                    .filter((x) => landKeys.includes(x.u.unitKey));
-                if (ownedIdx.length) {
-                    const pick = this.pickRandomWithHistoricalRanged(ownedIdx, (x) => x.u.unitKey);
-                    if (pick.i !== this.selectedUnit) {
-                        this.selectedUnit = pick.i;
-                        if (this.playMode === 'auto') this.useTourCaravan = false;
-                        this.syncMoveProfile();
-                        this.deps.notify(`🛡️ 换上本军团兵模【${pick.u.unitName}】`);
-                    }
-                }
-            }
-        }
+        // 新拿到兵模或刚入伍：换上已到官阶里最高的那张（读档只 joinFaction 不 attachTo，也靠 joining 回正）
+        if (!wearKey || !(learnedNew || joining)) return;
+        const idx = this.learnedUnits.findIndex((u) => u.unitKey === wearKey && u.factionId === this.factionId);
+        if (idx < 0 || idx === this.selectedUnit) return;
+        this.selectedUnit = idx;
+        if (this.playMode === 'auto') this.useTourCaravan = false;
+        this.syncMoveProfile();
+        this.deps.notify(`🛡️ 换上新兵模【${this.learnedUnits[idx].unitName}】`);
     }
 
     /** 面板选陆战兵种素材 */
