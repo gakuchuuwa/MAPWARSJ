@@ -6001,6 +6001,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "上党长平丹水河谷",
+            "chronicleCitiesAfter": [
+                {
+                    "cityId": "city_shangdang",
+                    "after": "qin"
+                }
+            ],
             "chronicleFrom": "city_tianjinguan",
             "targetLat": 35.84,
             "targetLng": 112.92,
@@ -7643,6 +7649,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actFirst": false
         },
         "weatherKind": "MONSOON_SQUALL",
+        "isNightBattle": true,
         "battleCategory": "野战",
         "winner": "attacker",
         "battle": {
@@ -7718,6 +7725,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "bfe_xiangliang",
             "enemyTroops": 30000,
             "weatherKind": "MONSOON_SQUALL",
+            "isNightBattle": true,
             "introLines": []
         }
     },
@@ -48514,6 +48522,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河南开封西北封丘刘子陂",
+            "chronicleCitiesAfter": [
+                {
+                    "cityId": "city_bianliang",
+                    "after": "hou_zhou"
+                }
+            ],
             "routeVia": [
                 {
                     "name": "洛阳",
@@ -51983,6 +51997,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "英格兰东南萨塞克斯黑斯廷斯森拉克山脊",
+            "chronicleCitiesAfter": [
+                {
+                    "cityId": "city_pevensey",
+                    "after": "normandy"
+                }
+            ],
             "routeVia": [
                 {
                     "name": "佩文西",

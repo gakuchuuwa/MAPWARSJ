@@ -14,7 +14,7 @@
  * 跑法：npx tsx --import ./tools/sim-preload.mjs tools/chronicle/audit-battle-site-owner.mts
  */
 (import.meta as { env?: unknown }).env ??= { DEV: false };
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { CHRONICLE_MAINLINE } from '../../src/data/chronicle/ChronicleMainline.generated';
 import { CHRONICLE_CITY_OWNERSHIP as T } from '../../src/data/chronicle/ChronicleCityOwnership';
 import { CITIES_V2 } from '../../src/data/cities_v2';
@@ -26,6 +26,14 @@ const byId = new Map(raw.events.map((e) => [e['事件ID'], e]));
 const cityByName = new Map(CITIES_V2.map((c) => [c.name, c]));
 const fName = new Map(FACTIONS.map((f) => [f.id, f.name]));
 const R_KM = 25;
+
+/** 白名单（TT 回稿核查过：只是附近城 / 收场无本场易手 / 属国降附） */
+const WHITELIST = 'tools/chronicle/whitelist-battle-site-owner.json';
+const whitelisted = new Set<string>();
+if (existsSync(WHITELIST)) {
+    const wl = JSON.parse(readFileSync(WHITELIST, 'utf-8')) as { entries?: Array<{ eventId: string; cityId: string }> };
+    for (const e of wl.entries ?? []) whitelisted.add(`${e.eventId}|${e.cityId}`);
+}
 
 const havKm = (a: { lat: number; lng: number }, b: { lat: number; lng: number }): number => {
     const r = Math.PI / 180;
@@ -69,6 +77,7 @@ for (const ev of CHRONICLE_MAINLINE) {
         city = best;
     }
     if (!city) continue;
+    if (whitelisted.has(`${ev.id}|${city.id}`)) continue;
     const enemy = b.enemyFactionId;
     const pre = tableOwnerAt(city.id, ev.year);
     if (pre !== enemy) continue;                          // 开战时本就不在敌方手里，不查

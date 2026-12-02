@@ -1,0 +1,305 @@
+{
+    "说明":  "战后归属检查白名单（2026-12-02 TT 回稿核查）：这些场次经核查不算战后易主，检查脚本跳过；新增条目须写类别与理由。",
+    "entries":  [
+                    {
+                        "eventId":  "evt_0094",
+                        "cityId":  "city_peierge",
+                        "category":  "只是附近城",
+                        "reason":  "两场胜利发生在欧律墨冬河口及河岸波斯营地。客蒙先前逼和的是法塞利斯，阿斯彭杜斯只作邻近挂点。"
+                    },
+                    {
+                        "eventId":  "evt_0109",
+                        "cityId":  "city_famagusta",
+                        "category":  "只是附近城",
+                        "reason":  "围的是基提翁，解围后在塞浦路斯萨拉米斯赢得海陆交锋，舰队随后回航。法马古斯塔为挂点，无本场占城。"
+                    },
+                    {
+                        "eventId":  "evt_0229",
+                        "cityId":  "city_niniwei",
+                        "category":  "只是附近城",
+                        "reason":  "高加米拉会战后经阿尔贝拉方向追击，大军下一站受降的是巴比伦。尼尼微只作近区挂点。"
+                    },
+                    {
+                        "eventId":  "evt_0235",
+                        "cityId":  "city_meng",
+                        "category":  "只是附近城",
+                        "reason":  "亚历山大战后归还波鲁斯王权并扩大其辖境，另建两城。蒙格并无转归马其顿的记载。"
+                    },
+                    {
+                        "eventId":  "evt_0342",
+                        "cityId":  "city_zijingguan",
+                        "category":  "只是附近城",
+                        "reason":  "易水败燕代，秦军另在次年纪年下取蓟。紫荆关为游戏挂点，本场史源所记进军结果不能写到紫荆关。"
+                    },
+                    {
+                        "eventId":  "evt_0403",
+                        "cityId":  "city_certima",
+                        "category":  "只是附近城",
+                        "reason":  "弗拉库斯回师遇伏于曼利亚努斯山隘。克尔蒂马向格拉古投降是另一段战事。"
+                    },
+                    {
+                        "eventId":  "evt_0404",
+                        "cityId":  "city_numantia",
+                        "category":  "只是附近城",
+                        "reason":  "格拉古击败孔普莱加及其附近部众。努曼提亚是另一据点，其后仍独立抗罗。本场生成数据虽把目标挂到努曼提亚，不能据此翻旗。"
+                    },
+                    {
+                        "eventId":  "evt_0479",
+                        "cityId":  "city_loulan",
+                        "category":  "收场无本场易手",
+                        "reason":  "赵破奴擒楼兰王后进击姑师。楼兰随后仍有本国王室并在汉、匈奴之间遣质，无扜泥被汉接管的结算依据。"
+                    },
+                    {
+                        "eventId":  "evt_0487",
+                        "cityId":  "city_guishancheng",
+                        "category":  "收场无本场易手",
+                        "reason":  "汉军破外城后议和，取马，以昧蔡为王并撤军。城仍由大宛王统治，破外郭不构成战后归汉。"
+                    },
+                    {
+                        "eventId":  "evt_0526",
+                        "cityId":  "city_shache",
+                        "category":  "收场无本场易手",
+                        "reason":  "冯奉世攻拔城，呼屠征死，改立莎车王后罢兵。战后仍由莎车王统治。"
+                    },
+                    {
+                        "eventId":  "evt_0546",
+                        "cityId":  "city_yalishanda",
+                        "category":  "收场无本场易手",
+                        "reason":  "恺撒战后把王国交给克娄巴特拉与幼弟共治。亚历山大港继续归托勒密。"
+                    },
+                    {
+                        "eventId":  "evt_0681",
+                        "cityId":  "city_kungang",
+                        "category":  "只是附近城",
+                        "reason":  "战果是破姑墨石城。班超战后仍把姑墨与温宿当作尚待归降的两国，直到永元三年才一同归降。不能把石城战果写成当年接管昆岗。"
+                    },
+                    {
+                        "eventId":  "evt_0689",
+                        "cityId":  "city_shache",
+                        "category":  "属国降附（保留本国旗）",
+                        "reason":  "史载莎车降班超，可确认降附。当前史据未显示东汉收场后接管渠莎城政。"
+                    },
+                    {
+                        "eventId":  "evt_0728",
+                        "cityId":  "city_balikun",
+                        "category":  "只是附近城",
+                        "reason":  "蒲类海西战果是逐走呼衍王、招降其部众，巴里坤城镇的控制权无同场转移依据。"
+                    },
+                    {
+                        "eventId":  "evt_0730",
+                        "cityId":  "city_yanqi",
+                        "category":  "属国降附（保留本国旗）",
+                        "reason":  "张朗入城受降，元孟继续作焉耆王。当前史据未显示东汉收场后接管员渠城政。"
+                    },
+                    {
+                        "eventId":  "evt_0793",
+                        "cityId":  "city_guangchengguan",
+                        "category":  "只是附近城",
+                        "reason":  "孙坚大破追军于阳人，斩华雄。前一战的梁东与本场阳人均不能当成广成关被占的证据。"
+                    },
+                    {
+                        "eventId":  "evt_0808",
+                        "cityId":  "city_wuchang",
+                        "category":  "只是附近城",
+                        "reason":  "孙策在沙羡破黄祖水军，黄祖逃走，仍见于后续江夏战事。武昌这一地图挂点无当日易手依据。"
+                    },
+                    {
+                        "eventId":  "evt_0860",
+                        "cityId":  "city_guoneicheng",
+                        "category":  "只是附近城",
+                        "reason":  "魏军屠丸都山城并追击，随后班师。高句丽王室继续执政。国内城与丸都山城虽近，不能把破山城写成战后国内城归魏。"
+                    },
+                    {
+                        "eventId":  "evt_0957",
+                        "cityId":  "city_guoneicheng",
+                        "category":  "只是附近城",
+                        "reason":  "前燕破丸都后掠人、焚城、撤军。高句丽王室续存，后续奉表属另一时点，国内城不翻。"
+                    },
+                    {
+                        "eventId":  "evt_0985",
+                        "cityId":  "city_eyu",
+                        "category":  "只是附近城",
+                        "reason":  "王猛在潞川败燕后推进邺，现有长子另有战后结算。阏与为台账挂点，不能由潞川战胜或后来灭燕推成阏与当日另一次易手。"
+                    },
+                    {
+                        "eventId":  "evt_1012",
+                        "cityId":  "city_zhending",
+                        "category":  "只是附近城",
+                        "reason":  "柏肆交战在滹沱河一带，慕容宝败退中山。真定的城邑接管无同场依据。"
+                    },
+                    {
+                        "eventId":  "evt_1028",
+                        "cityId":  "city_ying",
+                        "category":  "收场无本场易手",
+                        "reason":  "王镇恶实际攻入江陵，刘毅败死，江陵仍在东晋政权内，变动的是镇将和实际掌兵者。"
+                    },
+                    {
+                        "eventId":  "evt_1031",
+                        "cityId":  "city_ying",
+                        "category":  "收场无本场易手",
+                        "reason":  "司马休之败奔后秦，刘裕控制江陵，双方事前均属东晋。江陵仍归东晋。"
+                    },
+                    {
+                        "eventId":  "evt_1045",
+                        "cityId":  "city_karakorum",
+                        "category":  "只是附近城",
+                        "reason":  "北魏远袭柔然营帐、招降高车。哈拉和林城属于后世实体，在此只作地理挂点。"
+                    },
+                    {
+                        "eventId":  "evt_1047",
+                        "cityId":  "city_licheng",
+                        "category":  "只是附近城",
+                        "reason":  "滑台失守后檀道济因粮尽从历城退师。失陷的是滑台，不能连翻历下。"
+                    },
+                    {
+                        "eventId":  "evt_1206",
+                        "cityId":  "city_wuchuanzhen",
+                        "category":  "只是附近城",
+                        "reason":  "隋军出白道败沙钵略，战果在塞外突厥营地。武川镇只作附近据点。"
+                    },
+                    {
+                        "eventId":  "evt_1223",
+                        "cityId":  "city_shengle",
+                        "category":  "只是附近城",
+                        "reason":  "史万岁在大斤山遇敌，追击至大漠破众而还。盛乐无当日占领记载。"
+                    },
+                    {
+                        "eventId":  "evt_1263",
+                        "cityId":  "city_fusicheng",
+                        "category":  "收场无本场易手",
+                        "reason":  "伏允覆亡后唐立慕容顺为吐谷浑主，王统延续。没有本场收场时伏俟城转为唐直辖或留守接管的依据。"
+                    },
+                    {
+                        "eventId":  "evt_1273",
+                        "cityId":  "city_yanqi",
+                        "category":  "属国降附（保留本国旗）",
+                        "reason":  "唐军破城后离开，留下焉耆王弟栗婆准摄国事。收场时仍由焉耆本地王室治理。"
+                    },
+                    {
+                        "eventId":  "evt_1349",
+                        "cityId":  "city_kokand",
+                        "category":  "收场无本场易手",
+                        "reason":  "唐军拔连城并恢复拔汗那旧王。就任务单的浩罕据点而言，拔汗那旗可表达恢复后的归属，将浩罕直接翻唐会把扶立写成兼并。连城是否等同浩罕也未定。"
+                    },
+                    {
+                        "eventId":  "evt_1523",
+                        "cityId":  "city_bianliang",
+                        "category":  "收场无本场易手",
+                        "reason":  "李克用脱离上源驿围杀，缒城离开。汴州仍由朱全忠掌握。"
+                    },
+                    {
+                        "eventId":  "evt_1533",
+                        "cityId":  "city_beijing",
+                        "category":  "收场无本场易手",
+                        "reason":  "李匡筹败走后，刘仁恭领卢龙。双方在本场沿用同一势力 ID `lulong`。现有 `fix-gg-tactical-city-20261118k.json` 已按此结算，`you` 对应东汉末公孙瓒。"
+                    },
+                    {
+                        "eventId":  "evt_1552",
+                        "cityId":  "city_jingzhou2",
+                        "category":  "只是附近城",
+                        "reason":  "晋军奇袭在蓨县的梁营，朱温烧营连夜撤退。没有晋军占领蓨城并在收场后控制该城的记录。"
+                    },
+                    {
+                        "eventId":  "evt_1558",
+                        "cityId":  "city_puyang",
+                        "category":  "只是附近城",
+                        "reason":  "晋军在胡柳陂夺回土山，本场目标为阵地。后续濮州、濮阳归属另核，勿以胡柳陂胜负触发翻旗。"
+                    },
+                    {
+                        "eventId":  "evt_1617",
+                        "cityId":  "city_jiuzi",
+                        "category":  "收场无本场易手",
+                        "reason":  "曹彬进驻采石以前，魏羽已在闰十月壬戌以当涂城降宋。姑孰确有易手，归因应落在当涂受降，勿算作后来浮桥战果。年代归属待补。"
+                    },
+                    {
+                        "eventId":  "evt_1703",
+                        "cityId":  "city_geluosite",
+                        "category":  "只是附近城",
+                        "reason":  "威尔士联军进攻、焚掠赫里福德。格洛斯特为另一城，未见其失陷。"
+                    },
+                    {
+                        "eventId":  "evt_1716",
+                        "cityId":  "city_york",
+                        "category":  "收场无本场易手",
+                        "reason":  "约克确曾被反叛联军夺取并由威廉收复。收场是诺曼统治下的英格兰王国，当前 `after: yinggelan` 可以保留，勿按威廉档案中的诺曼底旗另翻。"
+                    },
+                    {
+                        "eventId":  "evt_1717",
+                        "cityId":  "city_sivas",
+                        "category":  "只是附近城",
+                        "reason":  "该战核心是曼努埃尔败俘及埃尔巴桑此后转投拜占庭。未见这一战令塞巴斯蒂亚城交予塞尔柱。"
+                    },
+                    {
+                        "eventId":  "evt_1721",
+                        "cityId":  "city_lintao",
+                        "category":  "只是附近城",
+                        "reason":  "本场所系宁河寨、木征降服，狄道属熙州旧线。狄道入宋应按王韶经营熙河的具体纪年来核，不能挂到这次宁河寨战后。年代归属待补。"
+                    },
+                    {
+                        "eventId":  "evt_1764",
+                        "cityId":  "city_boduo",
+                        "category":  "只是附近城",
+                        "reason":  "阿骨打破辽军于出河店。伯都在本表作附近地域据点，不能把辽军营地失守写成伯都城当日易手。"
+                    },
+                    {
+                        "eventId":  "evt_1775",
+                        "cityId":  "city_zhangguojuncheng",
+                        "category":  "收场无本场易手",
+                        "reason":  "金方早在 1122 年已有彰国军牒。州的前期交割另查，1125 年应州新城东擒天祚帝不可作为该城始归金的依据。年代归属待补。"
+                    },
+                    {
+                        "eventId":  "evt_1793",
+                        "cityId":  "city_yancheng2",
+                        "category":  "收场无本场易手",
+                        "reason":  "岳飞屯郾城再于城北迎击来攻金军。胜负并未触发一场新的郾城交割，若开战旗为金，应另查守城早期与年代归属。年代归属待补。"
+                    },
+                    {
+                        "eventId":  "evt_1834",
+                        "cityId":  "city_tuile",
+                        "category":  "只是附近城",
+                        "reason":  "萨拉丁大破十字军并俘虏要员，推罗没有在本场陷落。"
+                    },
+                    {
+                        "eventId":  "evt_1916",
+                        "cityId":  "city_shenglong",
+                        "category":  "收场无本场易手",
+                        "reason":  "蒙古军进据升龙后撤，大越王室回都。按本场完整战役的收场状态，升龙仍归大越。"
+                    },
+                    {
+                        "eventId":  "evt_1937",
+                        "cityId":  "city_yangzhou",
+                        "category":  "只是附近城",
+                        "reason":  "1275 年焦山败的是宋水师，扬州仍由李庭芝守。1276 年七月朱焕以扬州降，属后续交割。"
+                    },
+                    {
+                        "eventId":  "evt_2056",
+                        "cityId":  "city_erguna",
+                        "category":  "只是附近城",
+                        "reason":  "蓝玉袭破捕鱼儿海北元王庭，俘获人畜后班师，未在该地设守取得持续控制。任务单的当年值与次年值也都已是大元，建议核审计命中原因。"
+                    },
+                    {
+                        "eventId":  "evt_2093",
+                        "cityId":  "city_julunbo",
+                        "category":  "只是附近城",
+                        "reason":  "阿鲁台遁走，明军毁其辎重，并在另一阶段进击兀良哈。阔滦海是寻敌及行军区域，本场无俱轮泊易手记录。"
+                    },
+                    {
+                        "eventId":  "evt_2248",
+                        "cityId":  "city_fuwa",
+                        "category":  "只是附近城",
+                        "reason":  "姊川交战及战后取横山城均有记载。不破关只作地图挂点，与这些战果涉及的城别处。"
+                    },
+                    {
+                        "eventId":  "evt_2281",
+                        "cityId":  "city_fuwa",
+                        "category":  "只是附近城",
+                        "reason":  "关原胜负促成后续改封，但不破关是旧关址，本场无不破关开城、交割或置守记录。丰臣旗与后续领地变动应按对应城邑及纪年另核。"
+                    },
+                    {
+                        "eventId":  "evt_2459",
+                        "cityId":  "city_kathmandu",
+                        "category":  "只是附近城",
+                        "reason":  "清军在堆补木一带取胜，随后接受议和和入贡。加德满都没有被攻取，仍归廓喀。"
+                    }
+                ]
+}
