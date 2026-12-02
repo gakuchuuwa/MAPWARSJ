@@ -8372,15 +8372,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "enemyGeneralId": "xiongnu_maodun",
             "enemyTroops": 20000,
             "introLines": []
-        },
-        "strategicAnchors": [
-            {
-                "kind": "depart",
-                "name": "宁武关",
-                "lat": 39.05,
-                "lng": 112.24
-            }
-        ]
+        }
     },
     {
         "id": "evt_0380",

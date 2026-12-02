@@ -1595,7 +1595,7 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'arevaci_shouling', factionId: 'arevaci', cityId: 'city_numantia', generalName: '阿雷瓦西主将', portrait: '/assets/SPANISH/arevaci_shouling.png', eliteName: '阿雷卫戍锐卒', eliteTier: 4 },
     ],
     belli: [
-        { generalId: 'belli_shouling', factionId: 'belli', cityId: 'city_zaragoza', generalName: '贝利首领', portrait: '', eliteName: '贝利卫戍步兵', eliteTier: 4 }, // 内尔托布里加守方首领史失其名。
+        { generalId: 'belli_shouling', factionId: 'belli', cityId: 'city_zaragoza', generalName: '贝利首领', portrait: '/assets/BYZANTINE/belli_shouling.png', eliteName: '贝利卫戍步兵', eliteTier: 4 }, // 内尔托布里加守方首领史失其名。
     ],
     epirus_despotate: [
         // 🔴 [2026-11-09 主人令「67 个文化×4 个时代，除非此时代没有政权和武将，不然就要补上」]

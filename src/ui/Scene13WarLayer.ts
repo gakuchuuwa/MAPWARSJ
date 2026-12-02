@@ -3133,10 +3133,16 @@ export class Scene13WarLayer {
                     const planCenter = (this.deCity && typeof init.defenderCityLat === 'number' && typeof init.defenderCityLng === 'number')
                         ? { lat: init.defenderCityLat, lng: init.defenderCityLng }
                         : { lat: centerLat, lng: centerLng };
+                    // 井陉专属地图的绵蔓水在西侧，汉军居左背水，赵军居右。
+                    const isJingxing = init.battleEventId === 'chron:evt_0373';
                     const plan = planSpawns({
                         center: planCenter,
-                        attackerFrom: { lat: attFromLat, lng: attFromLng },
-                        defenderFrom: defFromLat && defFromLng ? { lat: defFromLat, lng: defFromLng } : null,
+                        attackerFrom: isJingxing
+                            ? { lat: planCenter.lat, lng: planCenter.lng - 0.1 }
+                            : { lat: attFromLat, lng: attFromLng },
+                        defenderFrom: isJingxing
+                            ? { lat: planCenter.lat, lng: planCenter.lng + 0.1 }
+                            : defFromLat && defFromLng ? { lat: defFromLat, lng: defFromLng } : null,
                         battleType: this.deCity ? 'siege' : 'field',
                         // 🔴 [2026-10-11 主人令] 新战术模式只做陆战，**不许设计任何不可通行区域**：
                         //    水、树林、建筑、悬崖一律可通行 ⇒ 不再传 walkableAt（默认判定只挡出图，

@@ -52,7 +52,8 @@ function riverCrossing(x, y, ripple, shape) {
 function jingxing(x, y, ripple) {
     const outlet = 60 + 8 * bell(x, 47, 21) - 5 * bell(x, 85, 19) + 1.4 * Math.sin(x / 7);
     const narrow = Math.abs(y - outlet);
-    const riverAxis = 73 - 13 * bell(y, 29, 20) + 9 * bell(y, 91, 22) + 1.3 * Math.sin(y / 9);
+    // 绵蔓水沿南北贯通，留在西侧汉军阵后。
+    const riverAxis = 17 - 6 * bell(y, 29, 20) + 4 * bell(y, 91, 22) + 1.3 * Math.sin(y / 9);
     const riverDistance = Math.abs(x - riverAxis);
     if (riverDistance < 3.0 + 0.36 * Math.sin(y / 8)) return [riverDistance < 1.1 ? water : shallow, 0];
     if (riverDistance < 5.3 && ripple > 0.3) return [silt, 0];

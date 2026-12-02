@@ -12796,6 +12796,11 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.56,
             "offsetX": -24,
             "offsetY": 21
+        },
+        "/assets/BYZANTINE/belli_shouling.png": {
+            "scale": 1.04,
+            "offsetX": 0,
+            "offsetY": 19
         }
     },
     "folderGuides": {
