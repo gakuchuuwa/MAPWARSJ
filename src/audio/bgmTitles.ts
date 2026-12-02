@@ -2,7 +2,7 @@
 export const BGM_TITLES: Record<string, string> = {
     AFRICA: '非洲自制鼓乐',
     ANDE: 'Lux Aeterna',
-    BASHU: '五虎封将',
+    BASHU: '五虎封将(暂停)',
     BERBER: '征服天堂(暂停)',
     CENTRAL_ASIA: 'Aserai Theme',
     GERMANIC: 'The Mass(暂停)',

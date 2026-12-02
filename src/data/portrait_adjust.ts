@@ -2202,11 +2202,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 15,
             "offsetY": -13
         },
-        "/assets/CENTRAL/xianyu_hanxin.png": {
-            "scale": 1.07,
-            "offsetX": 0,
-            "offsetY": 12
-        },
         "/assets/CENTRAL/lulin_liuxiu.png": {
             "scale": 1.07,
             "offsetX": 10,
@@ -6081,11 +6076,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 0.94,
             "offsetX": 2,
             "offsetY": -29
-        },
-        "/assets/CENTRAL/han_d_liubang.png": {
-            "scale": 1.03,
-            "offsetX": 0,
-            "offsetY": -5
         },
         "/assets/NORTHEAST/xibo_d_tubote.png": {
             "scale": 1.16,
@@ -12801,6 +12791,36 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 19
+        },
+        "/assets/CENTRAL/1796223961970-4f9946e5-af89-4846-aa71-3a2643a44bd0-01a2374a-1b68-7320-9372-787e63ff3ff8.png": {
+            "scale": 1.15,
+            "offsetX": 13,
+            "offsetY": 27
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_104.png": {
+            "scale": 1.03,
+            "offsetX": 0,
+            "offsetY": -5
+        },
+        "/assets/CENTRAL/han_d_liubang.png": {
+            "scale": 1.15,
+            "offsetX": 13,
+            "offsetY": 27
+        },
+        "/assets/CENTRAL/1796224619011-33f0fc44-6df5-4e62-8ecf-005b137fa9d7-01a23754-1930-7b5a-820c-7803030c4262.png": {
+            "scale": 1.07,
+            "offsetX": 0,
+            "offsetY": 25
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_105.png": {
+            "scale": 1.07,
+            "offsetX": 0,
+            "offsetY": 12
+        },
+        "/assets/CENTRAL/xianyu_hanxin.png": {
+            "scale": 1.07,
+            "offsetX": 0,
+            "offsetY": 25
         }
     },
     "folderGuides": {
