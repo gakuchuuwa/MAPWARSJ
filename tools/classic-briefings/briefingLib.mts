@@ -109,6 +109,8 @@ export function auditText(p: string, label: string, range: readonly [number, num
     else if (n < SHORT_WARN) warns.push(`${label} 共 ${n} 字，偏短（目标 ${range[0]}~${range[1]}）`);
     if (/[()（）【】\[\]]/.test(p)) errors.push(`${label} 有括号`);
     if (/[0-9]/.test(p)) errors.push(`${label} 有阿拉伯数字（年份要写成「公元前二六〇年」）`);
+    // 🔴 [2026-12-02 主人令] 单字国名不许用顿号并列（念着别扭），写势力全名如「魏国、赵国」；「」原话不查
+    if (/[秦楚齐燕赵魏韩宋卫鲁郑陈蔡吴越晋周汉代](?:、[秦楚齐燕赵魏韩宋卫鲁郑陈蔡吴越晋周汉代])+/.test(p.replace(/「[^」]*」/g, ''))) errors.push(`${label} 单字国名用顿号并列（写势力全名，如「魏国、赵国」）`);
     if (/[你您]|玩家|观众|壮士/.test(p)) errors.push(`${label} 对观众/玩家说话（只许用史书旁白口吻）`);
     if (/["“”'‘’「」『』]/.test(p)) warns.push(`${label} 有引号（念出来没问题，但请确认是原话）`);
     const troop = p.match(TROOP_COUNT);

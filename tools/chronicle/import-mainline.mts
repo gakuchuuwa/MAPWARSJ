@@ -1185,6 +1185,9 @@ function checkBroadcastScreen(label: string, text: string, eventYear?: number): 
     if (arabic) issues.push(`${label} 含阿拉伯数字：${arabic.join('、')}`);
     const punct = s.match(/[()（）；]/g);
     if (punct) issues.push(`${label} 含禁止符号：${[...new Set(punct)].join('')}`);
+    // 🔴 [2026-12-02 主人令] 单字国名不许用顿号并列（念着别扭），写势力全名如「魏国、赵国」；「」原话不查
+    const oneCharStates = s.replace(/「[^」]*」/g, '').match(/[秦楚齐燕赵魏韩宋卫鲁郑陈蔡吴越晋周汉代](?:、[秦楚齐燕赵魏韩宋卫鲁郑陈蔡吴越晋周汉代])+/g);
+    if (oneCharStates) issues.push(`${label} 单字国名用顿号并列：${oneCharStates.join('；')}（写势力全名，如「魏国、赵国」）`);
     for (const w of BROADCAST_BANNED_WORDS) {
         if (s.includes(w)) issues.push(`${label} 含禁词「${w}」`);
     }

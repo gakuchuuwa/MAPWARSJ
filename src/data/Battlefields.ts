@@ -101,7 +101,14 @@ export interface BattlefieldData {
      * （风格判据、石/木墙、中心城堡全部与据点一致，没有第二套画法）。
      */
     siegeCastleType?: CityType;
+    /**
+     * 🔴 [2026-12-02 主人令「按历史改为东西对峙」] 野战双方按史实从哪一面进场（势力 id → 八方向）。
+     * 有这一项就不按「从哪里开过来」算，进战术模式时双方各从这一面列阵。
+     */
+    fronts?: Record<string, BattlefieldFrontDir>;
 }
+
+export type BattlefieldFrontDir = 'N' | 'NE' | 'E' | 'SE' | 'S' | 'SW' | 'W' | 'NW';
 
 export const BATTLEFIELDS: BattlefieldData[] = [
     // ── 公元前335年 海姆斯山战役（马其顿 vs 自治色雷斯人） ── 🔴 [2026-09-25 主人「甲，批准」]
@@ -1517,6 +1524,8 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lng: 112.92,
         scriptYear: -260,
         note: '编年史 evt_0308 战国秦赵长平丹水河谷决战（前260，白起破赵括）。距最近据点长子 35.3km。',
+        // 丹水南流，赵军据东岸壁垒、秦军自西来攻（廉颇西垒壁被王龁所夺）：东西对峙，隔丹水
+        fronts: { qin: 'W', zhao: 'E' },
     },
     {
         id: 'bf_dongyang',
@@ -1845,6 +1854,23 @@ export function nearestBattlefieldId(lat: number, lng: number): string | null {
         if (km <= bestKm) { bestKm = km; best = b.id; }
     }
     return best;
+}
+
+/**
+ * 野战进场方位：所在战场登记了这个势力的史实方位（`fronts`），就返回 (lat,lng) 往那一面 10km 的点，
+ * 当作该军「来处」交给 planSpawns；没有登记返回 null，照旧按行军来向算。
+ */
+export function battlefieldFrontOrigin(lat: number, lng: number, factionId: string | null | undefined): { lat: number; lng: number } | null {
+    if (!factionId) return null;
+    const id = nearestBattlefieldId(lat, lng);
+    const dir = id ? BATTLEFIELDS.find((b) => b.id === id)?.fronts?.[factionId] : undefined;
+    if (!dir) return null;
+    const deg = ({ N: 0, NE: 45, E: 90, SE: 135, S: 180, SW: 225, W: 270, NW: 315 } as const)[dir] * Math.PI / 180;
+    const km = 10;
+    return {
+        lat: lat + (km * Math.cos(deg)) / 111.32,
+        lng: lng + (km * Math.sin(deg)) / (111.32 * Math.cos(lat * Math.PI / 180)),
+    };
 }
 
 /**

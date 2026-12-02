@@ -12477,11 +12477,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/CENTRAL/qin_hengyi.png": {
-            "scale": 1.07,
-            "offsetX": 0,
-            "offsetY": 10
-        },
         "/assets/CENTRAL/__闲置__CENTRAL_96.png": {
             "scale": 1.29,
             "offsetX": 3,
@@ -12501,11 +12496,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 10
-        },
-        "/assets/CENTRAL/__闲置__CENTRAL_98.png": {
-            "scale": 1.11,
-            "offsetX": 18,
-            "offsetY": 2
         },
         "/assets/CENTRAL/gen_li_xin.png": {
             "scale": 1.05,
@@ -12786,6 +12776,16 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.18,
             "offsetX": 6,
             "offsetY": -6
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_100.png": {
+            "scale": 1.07,
+            "offsetX": 0,
+            "offsetY": 10
+        },
+        "/assets/CENTRAL/qin_hengyi.png": {
+            "scale": 1.11,
+            "offsetX": 18,
+            "offsetY": 2
         }
     },
     "folderGuides": {

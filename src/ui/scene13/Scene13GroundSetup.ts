@@ -1311,7 +1311,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
     //   2. 建筑严禁单独孤零零摆放，一律按「DE 功能聚落（Functional Compound）」成组配套布局（零跨文化混搭，选点不满足配套空间则换点）：
     //      · 农庄村落（Farming Village）：1 座磨坊/聚落/庄园 + 3~4 块等距农田 + 2~3 间本文化民居 + 成簇浆果/果树 + 农车 + 泥径。
     //      · 路边商贸集镇（Market Trade Compound）：集市 + 铁匠铺 + 1~2 间本文化商铺民居 + 古道贴花 + 地毯/货桶 + 满载与空商车 + 行进货郎。
-    //      · 要塞/城堡军营（Fortress / Castle Garrison Compound）：城堡/木堡/要塞 + 本文化兵营/军帐 + 哨塔/军械铺 + 弧形木栅拒马防线 + 军需木桶/辎重车 + 战旗与火把。
+    //      · 要塞军营（Fortress Garrison Compound）：木堡/要塞/塔楼（2026-12-02 起野战不摆城堡） +本文化兵营/军帐 + 哨塔/军械铺 + 弧形木栅拒马防线 + 军需木桶/辎重车 + 战旗与火把。
     //      · 宗教圣地院落（Sacred Shrine Compound）：修道院/古塔/大佛/遗迹主建筑 + 配套僧舍/偏殿/祭坛 + 石径 + 对称花坛 + 牌坊/雕像。
     //   3. 古战场战损遗迹簇（本文明攻城器械残骸 + 焦土弹坑 + 破损拒马 + 白骨）集中在交战区外沿，不混入和平村落。
     // ══════════════════════════════════════════════════════════════════════════
@@ -1924,9 +1924,8 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                         pushRelic(merchAsset, merchSpot.x, merchSpot.y, rnd() < 0.5, 0.84, 0, 0, false);
                     }
                 } else if (cKind === 'military_outpost_compound') {
-                    // DE 要塞/城堡军营配套组合：主堡（本文明专属城堡/塔楼/攻城器厂；木堡 WOODEN_FORT 严格仅限斯拉夫/东欧/北欧林地）+ 本文化驻军兵营/靶场 + 军械铁匠铺/箭塔 + 弧形木栅拒马防线 + 军需木桶/辎重车 + 战旗与火把
+                    // DE 要塞军营配套组合：主堡（塔楼/攻城器厂/兵营，野战不摆城堡；木堡 WOODEN_FORT 严格仅限斯拉夫/东欧/北欧林地）+ 本文化驻军兵营/靶场 + 军械铁匠铺/箭塔 + 弧形木栅拒马防线 + 军需木桶/辎重车 + 战旗与火把
                     const civCastleAsset = `BUILDING:${this.castleAssetFor(deStyle, defRec?.id ?? null)}`;
-                    const allowFieldCastle = this.defenderCityType !== 'stockade' && this.defenderCityType !== 'small_city';
                     const rawFortPool = isTibet
                         ? ['BUILDING:TIBET_CASTLE_AGE3', 'BUILDING:PURU_TOWER_AGE3', 'BUILDING:PURU_SIEGE_WORKSHOP_AGE3']
                         : isNomad
@@ -1936,7 +1935,8 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                                 : (deStyle === 'SLAV' || deStyle === 'EAST' || isPaganNorth)
                                     ? [civCastleAsset, 'BUILDING:POENARI_CASTLE', 'BUILDING:WOODEN_FORT', 'BUILDING:FORTIFIED_OUTPOST', `BUILDING:${deStyle}_TOWER_AGE3`]
                                     : [civCastleAsset, `BUILDING:${deStyle}_TOWER_AGE3`, `BUILDING:${deStyle}_SIEGE_WORKSHOP_AGE3`, `BUILDING:${deStyle}_BARRACKS_AGE3`];
-                    const fortPool = allowFieldCastle ? rawFortPool : rawFortPool.filter((a) => !a.includes('CASTLE'));
+                    // 🔴 [2026-12-02 主人令「野战中的城堡删除」] 本段只在野战跑：军营一律不摆城堡（含木堡以外的各文明城堡）
+                    const fortPool = rawFortPool.filter((a) => !a.includes('CASTLE'));
                     const garrisonBarracksAsset = isTibet
                         ? (rnd() < 0.5 ? 'BUILDING:PURU_BARRACKS_AGE2' : 'BUILDING:PURU_ARCHERY_RANGE_AGE2')
                         : isNomad

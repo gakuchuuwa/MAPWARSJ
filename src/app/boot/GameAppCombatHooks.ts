@@ -28,7 +28,7 @@ import { getCultureLegionName, getLegionNameOfGeneral } from '../../types/Cultur
 import { FACTION_COMPOSITIONS } from '../../data/FactionCompositions';
 import { getGeneralRecordByGeneralId } from '../../data/FactionGenerals';
 import { isBattlefieldCharacter } from '../../data/BattlefieldCharacters';
-import { nearestBattlefieldId } from '../../data/Battlefields';
+import { battlefieldFrontOrigin, nearestBattlefieldId } from '../../data/Battlefields';
 import { markBattlefieldFought } from '../../events/battlefieldState';
 import { isGeneralOnStage } from '../../data/generalOnStage';
 
@@ -633,8 +633,12 @@ function startScene13War(
     const originRef = battleType === 'siege' && typeof defenderCityLat === 'number' && typeof defenderCityLng === 'number'
         ? { lat: defenderCityLat, lng: defenderCityLng }
         : effectiveCenter;
-    const attackerFrom = resolveOrigin(attacker, false, originRef);
-    const defenderFrom = resolveOrigin(defender, battleType === 'siege', originRef);
+    // 🔴 [2026-12-02 主人令「长平按历史改为东西对峙」] 野战战场登记了史实方位（Battlefields `fronts`）就按它进场
+    const frontOrigin = (u: any) => battleType !== 'siege' && effectiveCenter
+        ? battlefieldFrontOrigin(effectiveCenter.lat, effectiveCenter.lng, u?.factionId)
+        : null;
+    const attackerFrom = frontOrigin(attacker) ?? resolveOrigin(attacker, false, originRef);
+    const defenderFrom = frontOrigin(defender) ?? resolveOrigin(defender, battleType === 'siege', originRef);
 
     // 🔴 [2026-11-09 主人令「把经典战的背景介绍改为进入战术模式就播报」]
     //    经典战（带 isFirstBattleHero 的名将军团参战）：进战术模式时念这一战的历史背景，
