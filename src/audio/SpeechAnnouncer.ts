@@ -183,8 +183,8 @@ const FIELD_SHISHU: Record<CaptureJu, string> = {
 /** 🔴 [2026-12-01 主人定] 优势赢＝平淡、劣势赢＝夸张 */
 const FIELD_WIN_METHOD: Record<CaptureJu, string> = { advantage: "稳扎稳打", balance: "奇兵制胜", disadvantage: "殊死一战" };
 const FIELD_WIN_BREAK: Record<CaptureJu, string> = { advantage: "击败", balance: "击破", disadvantage: "大破" };
-/** 敌方败象：🔴 不许写败走、撤退、归降、战死——敌将下场史实各不相同，只说败了 */
-const FIELD_WIN_ROUT: Record<CaptureJu, string> = { advantage: "力不能支", balance: "败下阵来", disadvantage: "一败涂地" };
+/** 敌方败象：🔴 不许写败走、逃跑、归降、战死——敌将下场史实各不相同，只说败了（2026-12-02 主人点名用「节节败退」） */
+const FIELD_WIN_ROUT: Record<CaptureJu, string> = { advantage: "节节败退", balance: "溃不成军", disadvantage: "一败涂地" };
 /** 野战败·八字。🔴 [2026-12-01 主人定] 优势输＝夸张、劣势输＝平淡；前四字说怎么输、后四字说输到什么程度；不许投降、战死、逃跑，各词不重复 */
 const FIELD_LOSE: Record<CaptureJu, string> = {
   advantage: "一着不慎，满盘皆输", balance: "难分难解，终落下风", disadvantage: "众寡悬殊，力不从心",
