@@ -1972,11 +1972,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/WEI/liguo_zhaoshe.png": {
-            "scale": 1.01,
-            "offsetX": 0,
-            "offsetY": 1
-        },
         "/assets/CENTRAL/xiutu_jinridi.png": {
             "scale": 0.95,
             "offsetX": 15,
@@ -12766,6 +12761,16 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.19,
             "offsetX": 0,
             "offsetY": 38
+        },
+        "/assets/WEI/__闲置__WEI_26.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": 1
+        },
+        "/assets/WEI/liguo_zhaoshe.png": {
+            "scale": 1.06,
+            "offsetX": -12,
+            "offsetY": -1
         }
     },
     "folderGuides": {

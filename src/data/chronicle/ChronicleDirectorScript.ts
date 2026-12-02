@@ -248,10 +248,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // ── 第 15A 棒 · 白起 ──
     B('evt_0273', '15A', 'xin_baiqi', 'attacker', 'han', 'attacker', { enemyGeneralId: 'han_baoyuan', from: 'city_changan', troops: 30000, route: [p('函谷关', 34.615131, 110.915222, land())], finalLeg: land() }),
     B('evt_0274', '15A', 'xin_baiqi', 'attacker', 'wei', 'attacker', { enemyGeneralId: 'wei_yuanyi_shoujiang', from: 'city_luoyang', city: at('city_zhiguan', 'wei', 'qin'), troops: 20000, finalLeg: land() }),
-    // 🔴 [2026-11-29 DD 补场] evt_0282 济西回归主线（前284，五国伐齐）：跟秦将尉斯离，自函谷关东出会师；齐将触子。播报 117/119 已达标，零改写
-    B('evt_0282', '15A', 'qin_weisili', 'attacker', 'qi', 'attacker', { enemyGeneralId: 'bfe_chuzi', from: 'city_hanguguan', troops: 30000, finalLeg: land() }),
-    // 🔴 [2026-11-28 UU813] 白起 0274→0290 按 R3.1 同将续行（禁 restart）；from=长安为本城代理，实际自上一战场续行；删武关，留宛城→襄阳
-    B('evt_0290', '15A', 'xin_baiqi', 'attacker', 'chuguo', 'attacker', { enemyGeneralId: 'chuguo_qingxiangwang', from: 'city_changan', city: at('city_ying', 'chuguo', 'qin'), troops: 30000, route: [p('宛城', 32.955682, 112.516479), p('襄阳', 32.01, 112.12, land('宛城', '新野'))], finalLeg: land('郊郢', '当阳') }),
+    // 🔴 [2026-11-28 UU813] 白起 0274→0290 按 R3.1 同将续行（禁 restart）；from=长安为本城代理，实际自上一战场续行；按主人指定经咸阳→宛城→襄阳
+    B('evt_0290', '15A', 'xin_baiqi', 'attacker', 'chuguo', 'attacker', { enemyGeneralId: 'chuguo_qingxiangwang', from: 'city_changan', city: at('city_ying', 'chuguo', 'qin'), troops: 30000, route: [p('咸阳', 34.27, 108.93), p('宛城', 32.955682, 112.516479), p('襄阳', 32.01, 112.12, land('宛城', '新野'))], finalLeg: land('郊郢', '当阳') }),
     // 2026-11-26 BB续行72：华阳→宛
     B('evt_0295', '15A', 'xin_baiqi', 'attacker', 'wei', 'attacker', { enemyGeneralId: 'wei_mangmao', from: 'city_changan', troops: 30000, route: [p('襄阳', 32.01, 112.12), p('宛城', 32.955682, 112.516479, land()), p('许昌', 34.02, 113.85)], finalLeg: land() }), // 待查史书出发地
     // 🔴 [2026-11-28] from 邯郸→曲沃：随行秦将胡阳，前269曲沃已属秦；邯郸为赵奢侧出发地不可挂秦军

@@ -5617,60 +5617,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
-        "id": "evt_0282",
-        "baton": "15A",
-        "year": -284,
-        "season": 2,
-        "title": "济西之战",
-        "kind": "battle",
-        "place": {
-            "name": "山东济水西岸平原",
-            "lat": 36.432,
-            "lng": 115.955
-        },
-        "leadGeneralId": "qin_weisili",
-        "strategic": [
-            "秦军攻取垣城数年后，齐国出兵灭宋，列国因而忌惮齐国势力。燕国拜乐毅为上将，与秦、赵、韩、魏会兵伐齐。公元前二八四年，秦将尉斯离率本部与燕、赵、韩、魏诸军会合，齐军集结迎战，两军旌旗相望于济水之畔。"
-        ],
-        "tactical": [
-            "济西平原开阔平坦，无险可守，背后诸城尽在坦途之后。齐军虽久经战阵，却因齐王刚愎自用、士卒早生怨气。乐毅将五国联军拧成一股，趁齐军阵脚未稳，指挥燕赵精锐正面强突。两军阵前相接，联军各路步骑协同压上，专挑齐军士气低落之处猛烈冲击。"
-        ],
-        "source": "史记·乐毅列传；史记·田敬仲完世家；吕氏春秋·权勋；战国策·燕策",
-        "chapter": {
-            "no": 5,
-            "title": "胡服骑射与白起长平",
-            "act": 1,
-            "actTitle": "方阵、战车与大一统开山",
-            "first": false,
-            "actFirst": false
-        },
-        "battleCategory": "野战",
-        "winner": "attacker",
-        "battle": {
-            "generalId": "qin_weisili",
-            "battleId": "chron:evt_0282",
-            "battleName": "济西之战",
-            "battleYear": -284,
-            "battleType": "field",
-            "battleCategory": "野战",
-            "role": "attacker",
-            "targetName": "山东济水西岸平原",
-            "routeFinalLeg": {
-                "mode": "land",
-                "hops": []
-            },
-            "chronicleFrom": "city_hanguguan",
-            "targetLat": 36.432,
-            "targetLng": 115.955,
-            "myTroops": 30000,
-            "enemyFactionId": "qi",
-            "enemyFactionName": "田齐",
-            "enemyGeneralId": "bfe_chuzi",
-            "enemyTroops": 30000,
-            "introLines": []
-        }
-    },
-    {
         "id": "evt_0290",
         "baton": "15A",
         "year": -278,
