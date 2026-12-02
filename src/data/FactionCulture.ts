@@ -170,6 +170,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "daqiya": 'THRACIAN',   // 达契亚
     "qiajia": 'PERSIAN',   // 恺加
     "arevaci": 'SPANISH',   // 阿雷瓦西
+    "belli": 'SPANISH',   // 贝利部族
     "epirus_despotate": 'GREECE',   // 伊庇鲁斯专制国
     "teotihuacan": 'AMERICA',   // 特奥蒂瓦坎
     "salakanagara": 'MALAY',   // 萨拉卡那加拉

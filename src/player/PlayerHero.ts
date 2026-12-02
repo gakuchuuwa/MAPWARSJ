@@ -1490,7 +1490,7 @@ export class PlayerHero {
             (k) => !!k && !!WAR_TYPES[k] && !isShipUnitKey(k) && !this.learnedUnits.some((u) => u.unitKey === k),
         );
         if (candidates.length === 0) return;
-        const pickKey = this.pickRandomWithHistoricalCavalry(candidates, (k) => k);
+        const pickKey = candidates[Math.floor(Math.random() * candidates.length)];
         const name = WAR_TYPES[pickKey]?.name ?? pickKey;
         const oppFactionId: string =
             (typeof opponent.getFactionId === 'function' ? opponent.getFactionId() : entity?.factionId) ||
@@ -1591,15 +1591,19 @@ export class PlayerHero {
      * `joining` 只用于「这次没学到新卡（同文化三排重叠）时，也换成本军团三排之一」的兜底。
      * 舰队/英雄本（将军/元帅档）仍按 2026-10-23 口径：入伍时若为骑兵类才换，其余只收藏。
      */
-    /** 从候选中随机挑一项；历史模式（centenarian）优先从骑兵兵模中抽取，池内无骑兵时退回全池 */
-    private pickRandomWithHistoricalCavalry<T>(items: readonly T[], unitKeyOf: (item: T) => string | null): T {
-        const cavPool = getGameMode() === 'centenarian'
+    /**
+     * 从候选中随机挑一项。
+     * 🔴 [2026-12-02 主人令] 历史模式加入势力后优先给远程兵（rng ≥ 100）：战术陆战镜头跟乱入者，
+     *    远程站后排看不到前面的仗；刚入伍升阶快，先当远程，升阶换下一张就到前面了。池内无远程时退回全池。
+     */
+    private pickRandomWithHistoricalRanged<T>(items: readonly T[], unitKeyOf: (item: T) => string | null): T {
+        const rangedPool = getGameMode() === 'centenarian'
             ? items.filter((item) => {
                 const k = unitKeyOf(item);
-                return !!k && factionlessAppearancePriority(k) === 0;
+                return !!k && (WAR_TYPES[k]?.rng ?? 0) >= 100;
             })
             : [];
-        const pool = cavPool.length > 0 ? cavPool : items;
+        const pool = rangedPool.length > 0 ? rangedPool : items;
         return pool[Math.floor(Math.random() * pool.length)];
     }
 
@@ -1654,7 +1658,7 @@ export class PlayerHero {
             const randomRest = [...landRest, ...shipRest];
             const drawPool = !hasLandOfLegion() && landRest.length > 0 ? landRest : randomRest;
             if (drawPool.length > 0) {
-                pick = this.pickRandomWithHistoricalCavalry(drawPool, (p) => (p.ship ? null : p.key));
+                pick = this.pickRandomWithHistoricalRanged(drawPool, (p) => (p.ship ? null : p.key));
             } else if (isMarshal && heroRest.length > 0) {
                 pick = heroRest[0];
             } else {
@@ -1709,7 +1713,7 @@ export class PlayerHero {
                     .map((u, i) => ({ u, i }))
                     .filter((x) => landKeys.includes(x.u.unitKey));
                 if (ownedIdx.length) {
-                    const pick = this.pickRandomWithHistoricalCavalry(ownedIdx, (x) => x.u.unitKey);
+                    const pick = this.pickRandomWithHistoricalRanged(ownedIdx, (x) => x.u.unitKey);
                     if (pick.i !== this.selectedUnit) {
                         this.selectedUnit = pick.i;
                         if (this.playMode === 'auto') this.useTourCaravan = false;

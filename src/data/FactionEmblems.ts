@@ -326,6 +326,7 @@ export const FACTION_EMBLEM: Readonly<Record<string, string>> = {
     teweier_gongguo: 'TVER_PRINCELY_THRONE',   // 特维尔·大公宝座与莫诺马赫冠
     peilieya_gongguo: 'PEREYASLAVL_EAGLE_SPEAR',   // 佩列亚斯拉夫·双翼长矛十字
     arevaci: 'NUMANTIA_CELTIC_HORSE',   // 阿雷瓦西·努曼提亚战马与太阳轮盘
+    belli: 'NUMANTIA_CELTIC_HORSE',   // 贝利部族采用凯尔特伊比利亚地区的战马符号。
     keernuwaye: 'CORNWALL_BEZANT_SHIELD',   // 康沃尔·十五金币纹章
     yaqi: 'ACEH_ALAM_CRESCENT_SWORDS',   // 亚齐苏丹国·阿拉曼战旗新月双弯刀
     minangkabau: 'MINANGKABAU_BUFFALO_HORNS',   // 米南加保·鲁马戈当水牛角金冠屋脊

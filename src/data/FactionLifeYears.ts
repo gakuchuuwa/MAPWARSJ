@@ -194,6 +194,7 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     daqiya: { start: -82, end: 106, source: 'Wikipedia「达契亚」：前82年布雷比斯塔统一达契亚诸部，106年图拉真灭达契亚设行省。' },
     qiajia: { start: 1747, end: 1900, source: 'Wikipedia「Mohammad Hasan Khan Qajar」「Qajar dynasty」：1747年纳迪尔沙死后穆罕默德·哈桑汗率卡扎尔部起兵争霸波斯（1789阿迦·穆罕默德加冕），延至1925按1900截断｜确证', note: '2026-11-11 GG第五轮核定：原 1789–1925' },
     arevaci: { start: -400, end: -133, source: 'Wikipedia「Arevaci」：前4世纪称雄凯尔特伊比利亚，前133年努曼提亚陷落。' },
+    belli: { start: -153, end: -151, source: '阿庇安《伊比利亚战争》第44–50节', note: '编年史只取第二次凯尔特伊比利亚战争有记载的在役年段。' },
     epirus_despotate: { start: 1205, end: 1479, source: 'Wikipedia「Despotate of Epirus」：1205 米海尔一世据阿尔塔立国，1479 托科家族末代失国于奥斯曼' },
     teotihuacan: { start: -100, end: 550, source: 'Wikipedia「Teotihuacan」：约前 100 兴起，约 550 衰落' },
     salakanagara: { start: 130, end: 362, source: 'Wikipedia「Salakanagara」：传说 130 年德瓦瓦尔曼一世立国，362 为塔鲁玛迦拉取代（据《王统篇》，史实存疑）' },

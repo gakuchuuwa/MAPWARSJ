@@ -1594,6 +1594,9 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'arevaci_gen_66', factionId: 'arevaci', cityId: 'city_numantia', generalName: '卡鲁斯', portrait: '/assets/SPANISH/arevaci_gen_66.png', eliteName: '阿雷征战锐卒', eliteTier: 4 },
         { generalId: 'arevaci_shouling', factionId: 'arevaci', cityId: 'city_numantia', generalName: '阿雷瓦西主将', portrait: '/assets/SPANISH/arevaci_shouling.png', eliteName: '阿雷卫戍锐卒', eliteTier: 4 },
     ],
+    belli: [
+        { generalId: 'belli_shouling', factionId: 'belli', cityId: 'city_zaragoza', generalName: '贝利首领', portrait: '', eliteName: '贝利卫戍步兵', eliteTier: 4 }, // 内尔托布里加守方首领史失其名。
+    ],
     epirus_despotate: [
         // 🔴 [2026-11-09 主人令「67 个文化×4 个时代，除非此时代没有政权和武将，不然就要补上」]
         //    米海尔一世·科穆宁·杜卡斯（约 1170–1215，1205 年据阿尔塔建伊庇鲁斯专制国，与拉丁人、威尼斯周旋十年）｜势力 伊庇鲁斯专制国（新增）｜据点 安布拉基亚（阿尔塔，GREECE）｜普将｜精锐「伊庇鲁斯骑兵」T3｜立绘留空

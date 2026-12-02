@@ -515,6 +515,7 @@ desheng: '#2E6B7A', // 德胜·刘通
     'daqiya': '#3E2E6B', // 达契亚
     'qiajia': '#5C3E2E', // 恺加
     'arevaci': '#7A4A3E', // 阿雷瓦西
+    'belli': '#825E3D', // 贝利部族
     'epirus_despotate': '#7A3A6A', // 伊庇鲁斯专制国
     'teotihuacan': '#7A5A3A', // 特奥蒂瓦坎
     'salakanagara': '#3A6A6A', // 萨拉卡那加拉

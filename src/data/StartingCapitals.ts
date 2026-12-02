@@ -155,6 +155,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'daqiya': 'city_sofia',
     'qiajia': 'city_kamanniya',
     'arevaci': 'city_numantia',
+    'belli': 'city_zaragoza', // 内尔托布里加使用哈隆河谷的现有据点。
     'epirus_despotate': 'city_anbulajiya',   // 登记用，不改据点归属
     'teotihuacan': 'city_tikal',   // 登记用，不改据点归属
     'salakanagara': 'city_wandan',   // 登记用，不改据点归属

@@ -86,6 +86,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'arcadia_lycomedes': 'GREECE',   // 阿卡迪亚同盟｜吕科墨德斯｜据点 曼丁尼亚
     'arevaci_gen_66': 'SPANISH',   // 阿雷瓦西｜卡鲁斯｜据点 努曼提亚
     'arevaci_shouling': 'SPANISH',   // 阿雷瓦西｜阿雷瓦西主将｜据点 努曼提亚
+    'belli_shouling': 'SPANISH',   // 贝利部族
     'argos_thrasyllus': 'GREECE',   // 阿尔戈斯｜斯拉叙卢斯｜据点 科林斯
     'armenia_arsacid_gen_166': 'ARMENIANS',   // 阿萨息斯亚美尼亚｜提里达特斯一世｜据点 埃里温
     'armenia_arsacid_gen_186': 'ARMENIANS',   // 阿萨息斯亚美尼亚｜帕尔塔马西里斯｜据点 埃尔祖鲁姆

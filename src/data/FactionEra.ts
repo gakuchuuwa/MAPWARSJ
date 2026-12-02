@@ -207,6 +207,7 @@ export const FACTION_ERA: Readonly<Record<string, readonly FactionEraSegment[]>>
     'daqiya': [{ from: -9999, era: 'antiquity' }], // 达契亚（布雷比斯塔）
     'qiajia': [{ from: -9999, era: 'imperial' }], // 恺加王朝（1796 起）
     'arevaci': [{ from: -9999, era: 'antiquity' }], // 阿雷瓦西（凯尔特伊比利亚部落，努曼提亚）
+    'belli': [{ from: -9999, era: 'antiquity' }], // 贝利部族（凯尔特伊比利亚）
     'epirus_despotate': [{ from: -9999, era: 'castle' }], // 伊庇鲁斯专制国｜存续 1205–1479 大部分年份
     'teotihuacan': [{ from: -9999, era: 'antiquity' }], // 特奥蒂瓦坎｜存续 -100–550 大部分年份
     'salakanagara': [{ from: -9999, era: 'antiquity' }], // 萨拉卡那加拉（传说王国）｜存续 130–362 大部分年份

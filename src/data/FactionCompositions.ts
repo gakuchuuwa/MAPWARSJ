@@ -1564,6 +1564,10 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionName: "古典时代凯尔特伊比利亚军团",
         legionType: "region",
     },
+    "belli": {
+        legionName: "古典时代凯尔特伊比利亚军团",
+        legionType: "region",
+    },
     "qiajia": {
         legionName: "帝国时代法尔斯军团",
         legionType: "region",

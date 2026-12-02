@@ -2064,6 +2064,7 @@ export const GENERAL_ERA: Record<string, GeneralEra> = {
     'aquitani_shouling': 'antiquity',
     'arevaci_gen_66': 'antiquity',
     'arevaci_shouling': 'antiquity',
+    'belli_shouling': 'antiquity',
     'armenia_arsacid_gen_166': 'antiquity',
     'armenia_arsacid_gen_186': 'antiquity',
     'armenia_arsacid_shouling': 'antiquity',
