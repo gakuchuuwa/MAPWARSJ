@@ -19303,32 +19303,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
         {
             type: "Feature",
             properties: {
-                name: "符离-蚌埠",
-                type: "road",
-                id: "road_city_xucheng_city_bengbu_1781264074611",
-                startConnection: "city_xucheng",
-                endConnection: "city_bengbu"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [116.97, 33.65],
-                    [117.083194, 33.517585],
-                    [117.124438, 33.468092],
-                    [117.153309, 33.463968],
-                    [117.18218, 33.451594],
-                    [117.215175, 33.41035],
-                    [117.244046, 33.397977],
-                    [117.272917, 33.356733],
-                    [117.351281, 33.162885],
-                    [117.371903, 33.084521],
-                    [117.38, 32.92],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
                 name: "寿春-蚌埠",
                 type: "road",
                 id: "road_city_shouxian_city_bengbu_1781264086229",
@@ -19666,34 +19640,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [116.802733, 33.402101],
                     [116.889346, 33.517585],
                     [116.97, 33.65],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "谯县-蒙城",
-                type: "road",
-                id: "road_city_qiaojun_city_mengcheng_1781264211890",
-                startConnection: "city_qiaojun",
-                endConnection: "city_mengcheng"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [115.77, 33.88],
-                    [115.862365, 33.674313],
-                    [115.89536, 33.641318],
-                    [115.9696, 33.604198],
-                    [115.986098, 33.600073],
-                    [116.060337, 33.558829],
-                    [116.126328, 33.513461],
-                    [116.192319, 33.48459],
-                    [116.245936, 33.451594],
-                    [116.295429, 33.402101],
-                    [116.336673, 33.385604],
-                    [116.365544, 33.369106],
-                    [116.56, 33.27],
                 ]
             }
         },
@@ -25811,31 +25757,6 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [112.994384765625, 39.099160259556236],
                     [112.91336059570314, 39.101291727840625],
                     [112.87, 39.19],
-                ]
-            }
-        },
-        {
-            type: "Feature",
-            properties: {
-                name: "归化城-云中城",
-                type: "road",
-                id: "road_city_guihua_city_yunzhongcheng_1782942001956",
-                startConnection: "city_guihua",
-                endConnection: "bf_yunzhongcheng"
-            },
-            geometry: {
-                type: "LineString",
-                coordinates: [
-                    [111.68, 40.84],
-                    [111.54821929901524, 40.71882620700279],
-                    [111.4739796991129, 40.67758198483482],
-                    [111.45335758802892, 40.64458660710045],
-                    [111.41211336586095, 40.61984007379967],
-                    [111.3543714548258, 40.590969118282096],
-                    [111.32137607709143, 40.55797374054772],
-                    [111.30075396600745, 40.52085394059655],
-                    [111.24301205497228, 40.454863185127806],
-                    [111.1404, 40.2732],
                 ]
             }
         },
@@ -95280,6 +95201,222 @@ export const VECTOR_ROAD_DATA: { type: 'FeatureCollection', features: VectorRoad
                     [35.328897, 36.800625],
                     [35.337146, 36.747008],
                     [35.3471, 36.5458],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "⚔君子津-⚔云中之战",
+                type: "road",
+                id: "road_bf_yunzhongcheng_bf_yunzhong_300_1796181906574",
+                startConnection: "bf_yunzhongcheng",
+                endConnection: "bf_yunzhong_300"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [111.1404, 40.2732],
+                    [111.20910644531251, 40.39885600103786],
+                    [111.332, 40.511],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "归化城-⚔云中之战",
+                type: "road",
+                id: "road_city_guihua_bf_yunzhong_300_1796181913921",
+                startConnection: "city_guihua",
+                endConnection: "bf_yunzhong_300"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [111.68, 40.84],
+                    [111.548219, 40.718826],
+                    [111.47398, 40.677582],
+                    [111.453358, 40.644587],
+                    [111.36840820312501, 40.586842390879106],
+                    [111.332, 40.511],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "谯县-永城",
+                type: "road",
+                id: "road_city_qiaojun_city_yongcheng_1796181964088",
+                startConnection: "city_qiaojun",
+                endConnection: "city_yongcheng"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [115.77, 33.88],
+                    [115.93248, 33.888783],
+                    [116.056213, 33.925903],
+                    [116.122204, 33.934152],
+                    [116.37, 33.93],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "谯县-⚔城父之战",
+                type: "road",
+                id: "road_city_qiaojun_bf_chengfu_1796181967561",
+                startConnection: "city_qiaojun",
+                endConnection: "bf_chengfu"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [115.77, 33.88],
+                    [115.845867, 33.707308],
+                    [115.978, 33.636],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "蒙城-⚔城父之战",
+                type: "road",
+                id: "road_city_mengcheng_bf_chengfu_1796181972228",
+                startConnection: "city_mengcheng",
+                endConnection: "bf_chengfu"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [116.56, 33.27],
+                    [116.365544, 33.369106],
+                    [116.336673, 33.385604],
+                    [116.311927, 33.389728],
+                    [116.245936, 33.451594],
+                    [116.204692, 33.480465],
+                    [116.155199, 33.496963],
+                    [115.978, 33.636],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "新郑-雍丘",
+                type: "road",
+                id: "road_city_xinzheng_city_yongqiu_1796181983765",
+                startConnection: "city_xinzheng",
+                endConnection: "city_yongqiu"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [113.74, 34.4],
+                    [113.878518, 34.503322],
+                    [113.928011, 34.457953],
+                    [114.006375, 34.420833],
+                    [114.035246, 34.420833],
+                    [114.105361, 34.429082],
+                    [114.15073, 34.429082],
+                    [114.183725, 34.420833],
+                    [114.25384, 34.420833],
+                    [114.282711, 34.429082],
+                    [114.427066, 34.457953],
+                    [114.476559, 34.449704],
+                    [114.530177, 34.420833],
+                    [114.587918, 34.416709],
+                    [114.68278, 34.433207],
+                    [114.78, 34.55],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "符离-钟离",
+                type: "road",
+                id: "road_city_xucheng_city_bengbu_1796182024376",
+                startConnection: "city_xucheng",
+                endConnection: "city_bengbu"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [116.97, 33.65],
+                    [117.083194, 33.517585],
+                    [117.124438, 33.468092],
+                    [117.153309, 33.463968],
+                    [117.18218, 33.451594],
+                    [117.215175, 33.41035],
+                    [117.244046, 33.397977],
+                    [117.272917, 33.356733],
+                    [117.351281, 33.162885],
+                    [117.371903, 33.084521],
+                    [117.38, 32.92],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "定远-寿春",
+                type: "road",
+                id: "road_city_dingyuan_city_shouxian_1796182044643",
+                startConnection: "city_dingyuan",
+                endConnection: "city_shouxian"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [117.68, 32.53],
+                    [117.512134, 32.55247],
+                    [117.450267, 32.55247],
+                    [117.351281, 32.523599],
+                    [117.310037, 32.519475],
+                    [117.252295, 32.535973],
+                    [117.2193, 32.527724],
+                    [117.18218, 32.469982],
+                    [117.165682, 32.469982],
+                    [117.124438, 32.482355],
+                    [117.050199, 32.478231],
+                    [117.037825, 32.474106],
+                    [116.971835, 32.544221],
+                    [116.8, 32.59],
+                ]
+            }
+        },
+        {
+            type: "Feature",
+            properties: {
+                name: "淮安-金陵",
+                type: "road",
+                id: "road_city_huaiyin_city_nanjing_1796182061500",
+                startConnection: "city_huaiyin",
+                endConnection: "city_nanjing"
+            },
+            geometry: {
+                type: "LineString",
+                coordinates: [
+                    [119.13, 33.5],
+                    [118.959806, 33.48459],
+                    [118.881442, 33.364981],
+                    [118.8237, 33.233],
+                    [118.790705, 33.200005],
+                    [118.778331, 33.154636],
+                    [118.741212, 33.101018],
+                    [118.770083, 32.886548],
+                    [118.761834, 32.754567],
+                    [118.725575, 32.659844],
+                    [118.713086, 32.617692],
+                    [118.716208, 32.544316],
+                    [118.748993, 32.388198],
+                    [118.730259, 32.275793],
+                    [118.77, 32.05],
                 ]
             }
         },
