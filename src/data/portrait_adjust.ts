@@ -12137,11 +12137,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/WEI/wei_yuanyi_shoujiang.png": {
-            "scale": 1.2,
-            "offsetX": 0,
-            "offsetY": -17
-        },
         "/assets/HUGUANG/__闲置__HUGUANG_01.png": {
             "scale": 1.1,
             "offsetX": 0,
@@ -12791,6 +12786,16 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.03,
             "offsetX": 8,
             "offsetY": 27
+        },
+        "/assets/WEI/__闲置__WEI_30.png": {
+            "scale": 1.2,
+            "offsetX": 0,
+            "offsetY": -17
+        },
+        "/assets/WEI/wei_yuanyi_shoujiang.png": {
+            "scale": 1.56,
+            "offsetX": -24,
+            "offsetY": 21
         }
     },
     "folderGuides": {
