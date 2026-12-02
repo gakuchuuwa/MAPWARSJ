@@ -463,6 +463,7 @@ export class PlayerQuestSystem {
                     this.chronicleNarrating = false;
                     this.chronicleLast = null;
                     this.chronicleOccupy = null;
+                    this.narrativeBriefing.reset();
                     this.chronicleMeetCityId = null;
                     this.awaitingPlayerLegionId = null;
                     this.awaitingArriveNotified = false;
@@ -4230,7 +4231,33 @@ export class PlayerQuestSystem {
         tries: number;
         prevExempt: boolean;
         prevPinned: boolean;
+        /** 🔴 [2026-12-02] 叙事场行军：史载折线＋抵达时刻（抵达后等挂点播报念完再改旗） */
+        narrative?: { path: Array<{ lat: number; lng: number; sea?: boolean }>; arrivedAtMs: number | null };
     } | null = null;
+
+    /** 叙事场行军的挂点播报器（与经典战播报分开，免得寻将逻辑把它掐掉） */
+    private readonly narrativeBriefing = new ClassicBattleBriefingRunner(() => this.deps.announceBriefing);
+
+    /** 进占抵达（或走不到）：叙事场先等播报念完，念完（或超时）才收场；返回 true＝已收场 */
+    private settleChronicleOccupy(host: Army): boolean {
+        const n = this.chronicleOccupy?.narrative;
+        if (n) {
+            if (n.arrivedAtMs == null) {
+                n.arrivedAtMs = performance.now();
+                host.stopMovement(false);
+                this.narrativeBriefing.onReachBattlefield();
+            }
+            const done = this.narrativeBriefing.currentGeneralId() === null || !this.deps.announceBriefing;
+            if (!done) {
+                // shortcut: 念稿回调丢失时 2 分钟兜底收场，免得主线卡死
+                if (performance.now() - n.arrivedAtMs < 120_000) return false;
+                gameLog('expedition', '[编年史] 叙事行军抵达后播报超时，强制收场');
+                this.narrativeBriefing.forceComplete();
+            }
+        }
+        this.finishChronicleOccupy(host);
+        return true;
+    }
 
     /** 战后进占逐拍：等战术场景收干净再开拔；抵达（≤0.2°）或无路可走即改旗收场。返回 true＝进占中，本拍其余逻辑不跑 */
     private tickChronicleOccupy(): boolean {
@@ -4244,8 +4271,9 @@ export class PlayerQuestSystem {
             return true;
         }
         const cityPos = { lat: city.latitude, lng: city.longitude };
-        if (getEuclideanDistance(host.getPosition(), cityPos) <= 0.2) {
-            this.finishChronicleOccupy(host);
+        if (o.narrative) this.narrativeBriefing.updatePosition(host.getPosition());
+        if (o.narrative?.arrivedAtMs != null || getEuclideanDistance(host.getPosition(), cityPos) <= 0.2) {
+            this.settleChronicleOccupy(host);
             return true;
         }
         if (host.getIsInCombat()) this.deps.legionManager.disconnectArmyFromCombat?.(host.id);
@@ -4256,7 +4284,7 @@ export class PlayerQuestSystem {
             o.started = false;
             if (++o.tries > 3) {
                 gameLog('expedition', `[编年史] 战后进占【${city.name}】多次停步未达，就地改旗收场`);
-                this.finishChronicleOccupy(host);
+                this.settleChronicleOccupy(host);
                 return true;
             }
         }
@@ -4264,11 +4292,22 @@ export class PlayerQuestSystem {
         host.scriptMarchExempt = true;
         (host as Army & { __scriptPinned?: boolean }).__scriptPinned = true;
         const from = host.getPosition();
-        const road = findPathFromPoint(from, cityPos);
-        const marchPath = road && road.length >= 2 ? joinStartToRoadPolyline(from, road, GameConfig.ROAD.JOIN_EPS) : null;
+        let marchPath: Array<{ lat: number; lng: number; sea?: boolean }> | null = null;
+        if (o.narrative && o.narrative.path.length >= 2) {
+            // 叙事场沿史载折线走：从离军团最近的折线点接着往下走（重铺路同理）
+            const full = o.narrative.path;
+            let k = 0;
+            for (let i = 1; i < full.length; i++) {
+                if (getEuclideanDistance(full[i], from) < getEuclideanDistance(full[k], from)) k = i;
+            }
+            marchPath = this.buildChronicleForwardPath(from, full, k);
+        } else {
+            const road = findPathFromPoint(from, cityPos);
+            marchPath = road && road.length >= 2 ? joinStartToRoadPolyline(from, road, GameConfig.ROAD.JOIN_EPS) : null;
+        }
         if (!marchPath || marchPath.length < 2) {
             gameLog('expedition', `[编年史] 战后进占【${city.name}】无路可达，就地改旗收场`);
-            this.finishChronicleOccupy(host);
+            this.settleChronicleOccupy(host);
             return true;
         }
         host.lastPath = marchPath.map((p) => ({ lat: p.lat, lng: p.lng, sea: (p as { sea?: boolean }).sea }));
@@ -4284,6 +4323,7 @@ export class PlayerQuestSystem {
         const o = this.chronicleOccupy;
         if (!o) return;
         this.chronicleOccupy = null;
+        this.narrativeBriefing.reset();
         setChronicleCityOwner(o.cityId, o.after);
         this.deps.cityManager.updateCity(o.cityId, { factionId: o.after }, { skipCaptureLog: true });
         if (host) {
@@ -4318,6 +4358,7 @@ export class PlayerQuestSystem {
         this.deps.setSeason?.(ev.season);
         this.announceChronicleChapter(ev);
         if (ev.kind === 'narrative') {
+            if (this.startChronicleNarrativeMarch(ev, last, host ?? null)) return;
             this.playChronicleNarrative(ev);
             return;
         }
@@ -4381,6 +4422,51 @@ export class PlayerQuestSystem {
         if (c.actFirst) this.deps.notify(`第${toChineseNumeral(c.act)}幕　${c.actTitle}`);
         this.deps.notify(`第${toChineseNumeral(c.no)}章　${c.title}`);
         gameLog('expedition', `[编年史] 第${c.act}幕第${c.no}章【${c.title}】开篇：${ev.title}`);
+    }
+
+    /**
+     * 🔴 [2026-12-02 主人「所有叙事事件必须有行军」] 叙事场：随行军团自上一战场沿史载路线（routeVia）开到抵达据点，
+     * 按战略锚点逐屏念（开拔念第 1 屏、过挂点念下一屏），抵达念完改旗（chronicleOccupyAfter）再推进主线；不开战、不进战术。
+     * 借战后进占（chronicleOccupy）同一套行军与收场。返回 false＝缺随行军团，退回原地念稿。
+     */
+    private startChronicleNarrativeMarch(
+        ev: ChronicleMainlineEvent,
+        last: PlayerQuestSystem['chronicleLast'],
+        host: Army | null,
+    ): boolean {
+        const occ = ev.chronicleOccupyAfter;
+        const city = occ ? this.deps.cityManager.getCity(occ.cityId) : null;
+        if (!occ || !city || !last || !host || host.isDestroyed || host.getTroops() <= 0 || last.q.generalId !== ev.leadGeneralId) {
+            gameLog('expedition', `[编年史] 叙事【${ev.title}】缺同将随行军团或抵达据点，原地念稿`);
+            return false;
+        }
+        if (!this.deps.hero.isAttached()) {
+            const meet = this.resolveChronicleFromCity(last.q.cityId) ?? this.generalHomeCity(last.q.generalId);
+            if (meet) this.recordJoinAndAttach(last.q.factionId, host, last.q.generalId, meet);
+        }
+        const target = { lat: city.latitude, lng: city.longitude };
+        const path = this.composeChronicleWaypointsPath({ ...host.getPosition() }, target, ev.routeVia ?? [], ev.routeFinalLeg);
+        const openingLine = consumeChronicleOpeningPrologue();
+        const anchors = ev.strategicAnchors?.length === ev.strategic.length ? ev.strategicAnchors : undefined;
+        this.narrativeBriefing.startAnchored(`chron:${ev.id}`, [
+            ...(openingLine ? [{ text: openingLine }] : []),
+            ...ev.strategic.map((text, i) => ({ text, anchor: anchors?.[i] })),
+            ...ev.tactical.map((text) => ({ text })),
+        ], target);
+        if (path.length >= 2) this.narrativeBriefing.setRoutePolyline(path);
+        this.chronicleOccupy = {
+            hostId: host.id,
+            cityId: occ.cityId,
+            after: occ.after,
+            q: last.q,
+            started: false,
+            tries: 0,
+            prevExempt: host.scriptMarchExempt,
+            prevPinned: !!(host as Army & { __scriptPinned?: boolean }).__scriptPinned,
+            narrative: { path, arrivedAtMs: null },
+        };
+        gameLog('expedition', `[编年史] 叙事【${ev.title}】${host.name} 开拔，沿 ${ev.routeVia?.length ?? 0} 站开赴【${city.name}】`);
+        return true;
     }
 
     /** 叙事场：两段播报依次念完（语音＋现有字幕条），再推进到下一场 */
@@ -6132,6 +6218,7 @@ export class PlayerQuestSystem {
         this.chronicleNarrating = false;
         this.chronicleLast = null;
         this.chronicleOccupy = null;
+        this.narrativeBriefing.reset();
         this.chronicleMeetCityId = null;
         this.awaitingPlayerLegionId = null;
         this.awaitingArriveNotified = false;
@@ -6662,6 +6749,7 @@ export class PlayerQuestSystem {
         this.chronicleNarrating = false;
         this.chronicleLast = null;
         this.chronicleOccupy = null;
+        this.narrativeBriefing.reset();
         this.chronicleMeetCityId = null;
         this.awaitingPlayerLegionId = null;
         this.awaitingArriveNotified = false;

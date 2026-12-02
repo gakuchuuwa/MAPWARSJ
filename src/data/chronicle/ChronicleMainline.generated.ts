@@ -7244,7 +7244,104 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "actTitle": "方阵、战车与大一统开山",
             "first": false,
             "actFirst": false
-        }
+        },
+        "chronicleFrom": "city_liaoyang",
+        "routeVia": [
+            {
+                "name": "朝阳",
+                "lat": 41.57,
+                "lng": 120.45,
+                "leg": {
+                    "mode": "land",
+                    "hops": []
+                }
+            },
+            {
+                "name": "白狼山",
+                "lat": 41.4,
+                "lng": 119.64,
+                "leg": {
+                    "mode": "land",
+                    "hops": []
+                }
+            },
+            {
+                "name": "卢龙塞",
+                "lat": 40.42,
+                "lng": 118.35,
+                "leg": {
+                    "mode": "land",
+                    "hops": []
+                }
+            },
+            {
+                "name": "无终",
+                "lat": 39.95,
+                "lng": 117.4,
+                "leg": {
+                    "mode": "land",
+                    "hops": []
+                }
+            },
+            {
+                "name": "蓟",
+                "lat": 39.9,
+                "lng": 116.41,
+                "leg": {
+                    "mode": "land",
+                    "hops": []
+                }
+            },
+            {
+                "name": "范阳",
+                "lat": 39.48,
+                "lng": 115.98,
+                "leg": {
+                    "mode": "land",
+                    "hops": []
+                }
+            },
+            {
+                "name": "乐成",
+                "lat": 38.18,
+                "lng": 116.12,
+                "leg": {
+                    "mode": "land",
+                    "hops": []
+                }
+            },
+            {
+                "name": "平原城",
+                "lat": 37.16,
+                "lng": 116.43,
+                "leg": {
+                    "mode": "land",
+                    "hops": []
+                }
+            }
+        ],
+        "routeFinalLeg": {
+            "mode": "land",
+            "hops": []
+        },
+        "chronicleOccupyAfter": {
+            "cityId": "city_linzi",
+            "after": "qin"
+        },
+        "strategicAnchors": [
+            {
+                "kind": "depart",
+                "name": "辽东郡治襄平",
+                "lat": 41.27,
+                "lng": 123.17
+            },
+            {
+                "kind": "city",
+                "name": "蓟",
+                "lat": 39.9,
+                "lng": 116.41
+            }
+        ]
     },
     {
         "id": "evt_0352",
@@ -7371,6 +7468,16 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "battleCategory": "野战",
             "role": "attacker",
             "targetName": "河套河南地至阴山高阙",
+            "chronicleCitiesAfter": [
+                {
+                    "cityId": "city_gaoque",
+                    "after": "qin"
+                },
+                {
+                    "cityId": "city_chilechuan",
+                    "after": "qin"
+                }
+            ],
             "routeVia": [
                 {
                     "name": "九原",

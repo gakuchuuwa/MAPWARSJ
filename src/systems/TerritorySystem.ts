@@ -3882,8 +3882,18 @@ export class TerritorySystem {
 
     /** 旗号染色/文字生成完成后，刷新该势力**所有已建 marker** 的字色 overlay（黑字白边 / 白字黑边） */
     public patchFactionFlagText(factionId: string): void {
-        this.patchFactionFlagTexts(new Set([factionId]));
+        // 🔴 [2026-12-02 主人报「战术结束切回战略有时会卡」] 跳年批量 updateCity 时每座城换主都来一次，
+        //    每次都扫全图旗（实测合计 35ms）。同一轮同步调用先攒起来，微任务里一次扫完（仍在本帧绘制前）。
+        const first = this.pendingFlagTextFactions.size === 0;
+        this.pendingFlagTextFactions.add(factionId);
+        if (!first) return;
+        queueMicrotask(() => {
+            const ids = this.pendingFlagTextFactions;
+            this.pendingFlagTextFactions = new Set();
+            this.patchFactionFlagTexts(ids);
+        });
     }
+    private pendingFlagTextFactions = new Set<string>();
 
     /**
      * 🔴 [2026-10-20 主人定] 历史模式一次会换掉很多势力的旗号（跨年十几个、跨时代上千个），

@@ -4386,7 +4386,7 @@ export class CombatUI {
     }
 
     /** 复位上一场的败方褪灰与技能脉冲状态（仅真正换场时清，同场 UI 刷新保留去重） */
-    private resetBattleOverlays(battleField?: BattleField | null): void {
+    private resetBattleOverlays(battleField?: BattleField | null, forceReflow = true): void {
         for (const img of [this.leftPortrait, this.rightPortrait]) {
             img.style.transition = '';
             img.style.filter = '';
@@ -4409,7 +4409,9 @@ export class CombatUI {
             this.clashEffect.style.left = 'calc(50% - 8px)';
             this.leftBarTroopsBadge.style.right = `clamp(${uiPx(84)}, calc(50% + ${uiPx(20)}), calc(100% - ${uiPx(68)}))`;
             this.rightBarTroopsBadge.style.left = `clamp(${uiPx(84)}, calc(50% + ${uiPx(20)}), calc(100% - ${uiPx(68)}))`;
-            void this.attackerBar.offsetWidth; // 强制回流，让归位与随后的缓动分成两帧
+            // 🔴 [2026-12-02 主人报「战术结束切回战略有时会卡」] 收起面板（hide）不必回流：战略地图刚解除隐藏，
+            //    这一读会把整页提前排版一遍（实测 40ms）；下次 show 进场还会再调本函数并回流。
+            if (forceReflow) void this.attackerBar.offsetWidth; // 强制回流，让归位与随后的缓动分成两帧
         }
         // P0 终态复位：恢复拉锯条/交界/兵力牌同频 0.45s 缓动与呼吸、标题动画
         this.outcomeLocked = false;
@@ -6105,7 +6107,7 @@ export class CombatUI {
         this.scene13SidesFlipped = false;
         this.scene13LockedFlip = null;
         this.applyBattleBarOrientation();
-        this.resetBattleOverlays();
+        this.resetBattleOverlays(undefined, false);
         this.isCollapsed = false;
         this.updateCollapseState(true);
         if (this.centerBackdrop) this.centerBackdrop.style.display = 'none';

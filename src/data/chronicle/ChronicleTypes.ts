@@ -167,6 +167,14 @@ export interface ChronicleMainlineEvent {
      * 同将连战绝不断开；`restart` 字段已永久废除。
      */
     fromPrevField?: true;
+    /**
+     * 🔴 [2026-12-02 主人「所有叙事事件必须有行军」] kind=narrative 的行军：与 battle 内同名字段同义。
+     * 军团自 chronicleFrom（同将续行则自上一战场）沿 routeVia／routeFinalLeg 开到 place，念完改旗 chronicleOccupyAfter，再推进主线。
+     */
+    chronicleFrom?: string;
+    routeVia?: import('../GeneralFirstBattles').GeneralFirstBattle['routeVia'];
+    routeFinalLeg?: import('../GeneralFirstBattles').GeneralFirstBattle['routeFinalLeg'];
+    chronicleOccupyAfter?: { cityId: string; after: string };
 }
 
 /** 章幕序号转中文数字（1–99）：1→一、10→十、21→二十一 */

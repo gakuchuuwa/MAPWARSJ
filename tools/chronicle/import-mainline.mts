@@ -1374,7 +1374,7 @@ const appendLegPath = (
  */
 const marchCumKmAtAnchors = (
     anchors: readonly ChronicleStrategicAnchor[],
-    battle: NonNullable<ChronicleMainlineEvent['battle']>,
+    battle: Pick<NonNullable<ChronicleMainlineEvent['battle']>, 'routeVia' | 'routeFinalLeg'>,
     field: { lat: number; lng: number },
 ): number[] | null => {
     const path: Array<{ lat: number; lng: number }> = [];
@@ -1538,6 +1538,28 @@ for (const s of orderedScript) {
         }));
     }
     if (s.kind !== 'battle' && s.eventId !== 'evt_0349') errors.push(`${s.eventId} 主线每场都要开战（临淄受降除外）`);
+    const scriptRouteVia = s.route?.length
+        ? s.route.map((w) => ({
+            name: w.name,
+            lat: w.lat,
+            lng: w.lng,
+            ...(w.leg ? { leg: resolveScriptLeg(s.eventId, w.leg, errors) } : {}),
+        }))
+        : undefined;
+    // 🔴 [2026-12-02 主人「所有叙事事件必须有行军」] 叙事场：出发据点＋途经＋抵达进占，运行时沿路开到 place、念完改旗再推进
+    if (s.kind === 'narrative') {
+        const from = s.from ?? generals.get(s.leadGeneralId);
+        if (!from || !cityIds.has(from)) errors.push(`${s.eventId} 叙事场出发据点 ${from} 不在库`);
+        if (!s.occupyAfter) errors.push(`${s.eventId} 叙事场必须行军：缺抵达进占据点 occupyAfter`);
+        else {
+            if (!realCityIds.has(s.occupyAfter.cityId)) errors.push(`${s.eventId} 叙事场抵达据点 ${s.occupyAfter.cityId} 不是真实据点`);
+            if (!factionName.has(s.occupyAfter.after)) errors.push(`${s.eventId} 叙事场抵达归属势力 ${s.occupyAfter.after} 不在库`);
+        }
+        if (from) ev.chronicleFrom = from;
+        if (scriptRouteVia) ev.routeVia = scriptRouteVia;
+        if (s.finalLeg) ev.routeFinalLeg = resolveScriptLeg(s.eventId, s.finalLeg, errors);
+        if (s.occupyAfter) ev.chronicleOccupyAfter = s.occupyAfter;
+    }
     if (s.kind === 'battle') {
         // 🔴 [2026-11-25 主人令] 每个事件都在主库 JSON 明确标注「战役属性」（野战 / 攻城 / 守城 / 海战），
         //    以此为唯一真源决定 isSiege / isNaval / battleCategory，彻底废除「关隘战 && s.city」机械判攻城。
@@ -1603,16 +1625,7 @@ for (const s of orderedScript) {
             ...(city ? { chronicleCity: city } : {}),
             ...(extra.length ? { chronicleCitiesAfter: extra } : {}),
             // 就地守城不行军：守方守城时途经点一律不写；路线与走法全取自编排表单一真源
-            ...(!defendsCity && s.route?.length
-                ? {
-                    routeVia: s.route.map((w) => ({
-                        name: w.name,
-                        lat: w.lat,
-                        lng: w.lng,
-                        ...(w.leg ? { leg: resolveScriptLeg(s.eventId, w.leg, errors) } : {}),
-                    })),
-                }
-                : {}),
+            ...(!defendsCity && scriptRouteVia ? { routeVia: scriptRouteVia } : {}),
             ...(!defendsCity && s.finalLeg
                 ? { routeFinalLeg: resolveScriptLeg(s.eventId, s.finalLeg, errors) }
                 : {}),
@@ -1681,8 +1694,10 @@ for (const s of orderedScript) {
         };
     }
     // 🔴 [2026-11-27 UU26] R5.2 站名硬报错：routeVia 每一站必须解析到库内 city_*／bf_*（含年代名）
-    if (ev.battle?.routeVia?.length) {
-        for (const v of ev.battle.routeVia) {
+    const evRouteVia = ev.battle?.routeVia ?? ev.routeVia;
+    const evFromId = ev.battle?.chronicleFrom ?? ev.chronicleFrom;
+    if (evRouteVia?.length) {
+        for (const v of evRouteVia) {
             if (!v?.name) continue;
             if (!cityByName.has(v.name)) {
                 errors.push(`${s.eventId} R5.2 途经站「${v.name}」不在库`);
@@ -1691,7 +1706,7 @@ for (const s of orderedScript) {
     }
     // 🔴 [2026-11-27 UU27] 门禁②③④（用 ev.battle，本段在 kind 块外）
     {
-        const fromId = ev.battle?.chronicleFrom;
+        const fromId = evFromId;
         const cat = (ev.battleCategory ?? ev.battle?.battleCategory ?? e['战役属性']) as string | undefined;
         const siege = cat === '攻城' || cat === '守城';
         const targetId = ev.battle?.targetCityId ?? ev.battle?.chronicleCity?.cityId;
@@ -1708,7 +1723,7 @@ for (const s of orderedScript) {
         };
         // 出发据点硬闸；途经站／leg.hops 建城年存量未清 → 本轮仅 warn（硬闸会整库红，待 BB 逐条清）
         checkFounded('出发据点', fromId);
-        for (const v of ev.battle?.routeVia ?? []) {
+        for (const v of evRouteVia ?? []) {
             const c = cityByName.get(v.name);
             if (!c || c.type === 'pass') continue;
             const fy = CITY_FOUNDED_YEAR[c.id];
@@ -1753,7 +1768,7 @@ for (const s of orderedScript) {
         const resolved: ChronicleStrategicAnchor[] = [];
         for (const t of tokens) {
             if (t === '开拔') {
-                const c = ev.battle?.chronicleFrom ? cityById.get(ev.battle.chronicleFrom) : undefined;
+                const c = evFromId ? cityById.get(evFromId) : undefined;
                 if (!c) { errors.push(`${s.eventId} 战略锚点「开拔」查不到出发据点`); continue; }
                 // 🔴 [2026-11-27 R6.1] 同将续行／fromPrevField：开拔坐标用上一战场实起，不用过期 from 城（间距门槛对齐实测）
                 const prevEv = out.length ? out[out.length - 1] : undefined;
@@ -1792,9 +1807,10 @@ for (const s of orderedScript) {
         } else {
             // 🔴 [2026-11-27 UU27／2026-11-28] 门禁①：多屏挂点相邻 >700 km、末挂点距战场 >500 km
             //    按挂屏单一口径 §一.5／§二：路网实测不达标直接挡导入；寻路失败时的直线值只作诊断。
-            if (resolved.length >= 2 && ev.battle && Number.isFinite(lat) && Number.isFinite(lng)) {
+            const routeSrc = ev.battle ?? (ev.kind === 'narrative' ? ev : undefined);
+            if (resolved.length >= 2 && routeSrc && Number.isFinite(lat) && Number.isFinite(lng)) {
                 const field = { lat, lng };
-                const cum = marchCumKmAtAnchors(resolved, ev.battle, field);
+                const cum = marchCumKmAtAnchors(resolved, routeSrc, field);
                 if (!cum && resolved.some((anchor) => anchor.passage !== undefined)) {
                     errors.push(`${s.eventId} 无法在行军路线定位指定经过次序的播报点`);
                 } else if (!cum || cum.length !== resolved.length + 1) {

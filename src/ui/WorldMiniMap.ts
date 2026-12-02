@@ -31,6 +31,10 @@ const FIT_ZOOM = Math.log2(MINI_W / 256);
 const TICK_MS = 250;
 /** 🔴 [2026-10-09 主人定] 小地图势力范围：每座据点占它周围这么远（公里）以内的格子，重叠归最近的城 */
 const TERRITORY_CAP_KM = 150;
+/** 尖顶六边形（GridSystem.getHexagonCorners 角 i＝60i−30°）：第 i 条边（角 i→i+1）对面的邻格 (dq, dr) */
+const HEX_EDGE_NEIGHBOR: ReadonlyArray<readonly [number, number]> = [[1, 0], [0, 1], [-1, 1], [-1, 0], [0, -1], [1, -1]];
+/** 第 i 个角相对格心的格点偏移：x 以 √3R/2、y 以 R/2 为单位（格心本身＝(2q+r, 3r)） */
+const HEX_CORNER_LATTICE: ReadonlyArray<readonly [number, number]> = [[1, -1], [1, 1], [0, 2], [-1, 1], [-1, -1], [0, -2]];
 /** 判水用的 ESRI 瓦片级别：3 级全世界 64 块，里海／咸海／贝加尔湖／五大湖都认得出 */
 const WATER_MASK_ZOOM = 3;
 /** 路线每隔这么远（度）记一个点；最多存这么多点 */
@@ -794,35 +798,31 @@ export class WorldMiniMap {
      */
     private getMergedPaths(hexList: { q: number; r: number; key: number }[]): L.LatLng[][] {
         if (hexList.length === 0) return [];
-        const segments = new Set<string>();
-        const coordMap = new Map<string, { lat: number; lng: number }>();
-        const pKey = (lat: number, lng: number) => `${lat.toFixed(5)},${lng.toFixed(5)}`;
-
+        // 🔴 [2026-12-02 主人报「战术结束切回战略有时会卡」] 原来每条边拼 toFixed 字符串键再成对抵消，
+        //    退场第一拍要把战术期间积下的势力变化一次重算，实测单帧 400ms+。改成整数键：
+        //    边界边＝该方向邻格不在本势力；顶点按尖顶六边形格点 (2q+r+dx, 3r+dy) 编号。结果与原法相同。
+        const own = new Set<number>();
+        for (const h of hexList) own.add(h.key);
+        const coordMap = new Map<number, { lat: number; lng: number }>();
+        const nextMap = new Map<number, number>();
+        const vKey = (x: number, y: number) => (x + 100000) * 200000 + (y + 100000);
         for (const h of hexList) {
-            const center = GridSystem.axialToLatLng(h.q, h.r);
-            const corners = GridSystem.getHexagonCorners(center);
+            let corners: { lat: number; lng: number }[] | null = null;
+            const cx = 2 * h.q + h.r, cy = 3 * h.r;
             for (let i = 0; i < 6; i++) {
-                const c1 = corners[i];
-                const c2 = corners[(i + 1) % 6];
-                const k1 = pKey(c1.lat, c1.lng);
-                const k2 = pKey(c2.lat, c2.lng);
-                const forward = `${k1}|${k2}`;
-                const backward = `${k2}|${k1}`;
-                if (segments.has(backward)) segments.delete(backward);
-                else {
-                    segments.add(forward);
-                    coordMap.set(k1, c1);
-                    coordMap.set(k2, c2);
-                }
+                const [nq, nr] = HEX_EDGE_NEIGHBOR[i];
+                if (own.has(GridSystem.getSpatialKey(h.q + nq, h.r + nr))) continue;
+                corners ??= GridSystem.getHexagonCorners(GridSystem.axialToLatLng(h.q, h.r));
+                const j = (i + 1) % 6;
+                const k1 = vKey(cx + HEX_CORNER_LATTICE[i][0], cy + HEX_CORNER_LATTICE[i][1]);
+                const k2 = vKey(cx + HEX_CORNER_LATTICE[j][0], cy + HEX_CORNER_LATTICE[j][1]);
+                coordMap.set(k1, corners[i]);
+                coordMap.set(k2, corners[j]);
+                nextMap.set(k1, k2);
             }
         }
 
         const paths: L.LatLng[][] = [];
-        const nextMap = new Map<string, string>();
-        for (const seg of segments) {
-            const [k1, k2] = seg.split('|');
-            nextMap.set(k1, k2);
-        }
         while (nextMap.size > 0) {
             const loop: L.LatLng[] = [];
             const startKey = nextMap.keys().next().value!;

@@ -162,6 +162,10 @@ export class SpriteTinter {
     private static workerWaiters: Array<{ key: string; resume: () => void }> = [];
     private static criticalTintKeys = new Set<string>();
     private static workerTintKeys = new Set<string>();
+    /** 战略绘制同步染色的每帧预算（见 getMaskTinted） */
+    private static readonly SYNC_TINT_BUDGET_MS = 6;
+    private static syncTintWindowAt = 0;
+    private static syncTintSpentMs = 0;
 
     private static getTintWorker(): Worker {
         if (this.tintWorker) return this.tintWorker;
@@ -553,8 +557,10 @@ export class SpriteTinter {
         //    返回原图最多是「这一瞬间没染上势力色」，比整支军团消失好得多。
         if (cached) return sprite;
 
-        // 战术异步请求已接管同一张图，不让战略绘制入口重复在主线程染一次。
-        if (this.workerTintKeys.has(cacheKey)) return sprite;
+        // 战术异步请求已接管同一张图，不让战略绘制入口重复在主线程染一次；在途期间先借同兵种已染好的帧（不闪灰）。
+        if (this.workerTintKeys.has(cacheKey)) {
+            return this.findExistingTintedForUnit((sprite as any).sourceUrl || sprite.src, factionId, tintHex) ?? sprite;
+        }
 
         const maskState = this.maskCache.get(maskSrc);
         if (maskState !== undefined) this.touchMask(maskSrc, maskState);
@@ -573,7 +579,20 @@ export class SpriteTinter {
         if (maskState && maskState.complete) {
             // 遮罩就绪 → mask 精确染色（同步产出独立 Canvas，首帧即为势力色）
             if (!sprite.complete || sprite.naturalWidth === 0) return sprite;
+            // 🔴 [2026-12-02 主人报「战术结束切回战略有时会卡」] 退场后编年史接下一场、新势力军团出场，
+            //    同一帧主线程连染十几张帧图（实测 89ms）。每 16ms 只许同步染 SYNC_TINT_BUDGET_MS；
+            //    超了且同兵种已有染好的帧 → 这张交 Worker 后台染，先借那一帧（不闪灰）。没有可借的照旧同步染。
+            const now = performance.now();
+            if (now - this.syncTintWindowAt > 16) { this.syncTintWindowAt = now; this.syncTintSpentMs = 0; }
+            if (this.syncTintSpentMs >= this.SYNC_TINT_BUDGET_MS) {
+                const borrow = this.findExistingTintedForUnit((sprite as any).sourceUrl || sprite.src, factionId, tintHex);
+                if (borrow) {
+                    void this.getTintedSpriteReady(sprite, factionId).catch(() => { /* 下一帧回到同步路径重试 */ });
+                    return borrow;
+                }
+            }
             const tinted = this.applyMaskTint(sprite, maskState, tint, maskSrc);
+            this.syncTintSpentMs += performance.now() - now;
             this.tintedCachePut(cacheKey, tinted);
             return tinted;
         }

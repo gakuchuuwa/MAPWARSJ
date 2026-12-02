@@ -10,7 +10,7 @@
  * 第 4 棒起按 GG《主线大纲_审定版_2026-11-13》棒次，逐场按史定案（出处写在每行注释）。
  * 主线战斗场：玩家去该场出发据点找随行主将（路上念战略播报）→ 随军行军（有史载途经地按站走）→ 战场进战术模式（念战术播报）。
  * 同一主将连战：军团自上一战场续行；换主将：战后离队去下一场出发据点。
- * 临淄受降沿用叙事播报；据点代表方圆 50km，被攻城落在某据点 50km 内即按该据点打；同据点同场战争只留最知名一场（注「不收」）；
+ * 临淄受降为叙事场（不开战、照样行军）；据点代表方圆 50km，被攻城落在某据点 50km 内即按该据点打；同据点同场战争只留最知名一场（注「不收」）；
  * 距现有据点均超过 50km 的注「待定」（须新建据点）。
  */
 
@@ -40,7 +40,7 @@ export interface ChronicleScriptEntry {
      * 同将中途易帜禁用 `fromPrevField`，续行军团原地换装不断开（R3.1）。
      */
     leadFactionId?: string;
-    /** battle：开战术战；narrative：只播报不开战 */
+    /** battle：开战术战；narrative：不开战，但照样行军（沿 route 开到 occupyAfter 据点，按锚点念屏，抵达念完改旗） */
     kind: 'battle' | 'narrative';
     /** 主将在这一战站哪边 */
     role?: 'attacker' | 'defender';
@@ -280,7 +280,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0345', '16', 'ruo_wangjian', 'attacker', 'chuguo', 'attacker', { enemyGeneralId: 'bfe3_13', from: 'city_xinzheng', troops: 30000, finalLeg: land() }), // 2026-11-28 主人：前224 王翦自新郑（颍川）南伐楚，原 长安—武关—宛城 一线撤
     B('evt_0346', '16', 'ruo_wangjian', 'attacker', 'chuguo', 'attacker', { enemyGeneralId: 'chuguo_fuchu', from: 'city_pengcheng', city: at('city_shouxian', 'chuguo', 'qin'), troops: 30000, finalLeg: land() }), // 依《白起王翦列传》《资治通鉴》顺序：前224蕲南项燕战死，前223俘负刍；由上一战场续行至寿春。
     B('evt_0348', '16', 'qin_wangben', 'attacker', 'yan', 'attacker', { enemyGeneralId: 'yan_wangxi', from: 'city_beijing', city: at('city_liaoyang', 'yan', 'qin'), troops: 20000, route: [p('无终', 39.95, 117.4, land()), p('卢龙塞', 40.42, 118.35, land()), p('白狼山', 41.4, 119.64, land()), p('朝阳', 41.57, 120.45, land())], finalLeg: land() }), // 2026-11-26：与曹操征乌桓同走卢龙塞北道，禁山海关—宁远傍海道
-    { eventId: 'evt_0349', baton: '16', leadGeneralId: 'qin_wangben', kind: 'narrative', from: 'city_liaoyang' }, // 秦兵入临淄、齐降；前221年临淄归秦由历年归属表结算。｜2026-12-02 主人：叙事场也必须行军——自襄平走 朝阳→白狼山→卢龙塞→无终→蓟→范阳→河间→平原→临淄（约1376km）；2屏＝开拔屏（襄平）＋抵达屏（临淄，第2屏写齐王出降，不能提前）；无战术模式，不写战术播报。文案待 GG 回稿，行军流程待支持后落数据。
+    { eventId: 'evt_0349', baton: '16', leadGeneralId: 'qin_wangben', kind: 'narrative', from: 'city_liaoyang', route: [p('朝阳', 41.57, 120.45, land()), p('白狼山', 41.4, 119.64, land()), p('卢龙塞', 40.42, 118.35, land()), p('无终', 39.95, 117.4, land()), p('蓟', 39.9, 116.41, land()), p('范阳', 39.48, 115.98, land()), p('乐成', 38.18, 116.12, land()), p('平原城', 37.16, 116.43, land())], finalLeg: land(), occupyAfter: { cityId: 'city_linzi', after: 'qin' } }, // 2026-12-02 主人：叙事场也必须行军——自襄平走 朝阳→白狼山→卢龙塞→无终→蓟→范阳→河间→平原→临淄（约1376km）；2屏＝开拔（襄平）＋蓟；无战术模式，不写战术播报；抵临淄念完即改旗归秦（战后进占同一套），再推进主线。
     // ── 第 17 棒 · 北击匈奴、南平百越 ──
     B('evt_0352', '17', 'bfe3_14', 'defender', 'xiou', 'attacker', { enemyGeneralId: 'bfe3_16', from: 'city_ying', troops: 20000, route: [p('长沙', 28.19, 112.97, land('湘阴')), p('古严关', 25.68, 110.62)], finalLeg: land('古严关') }),
     B('evt_0357', '17', 'baiyang_mengtian', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'bfe_touman', from: 'city_fushi', troops: 30000, route: [p('九原', 40.591029, 110.044556, land())], finalLeg: land() }), // 2026-11-26：上郡北上河南地／九原趋高阙，禁兴庆府—克夷门宁夏绕路；1屏开拔
