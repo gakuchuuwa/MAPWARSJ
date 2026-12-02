@@ -542,6 +542,7 @@ export const FACTION_ERA: Readonly<Record<string, readonly FactionEraSegment[]>>
     'qiernigeweifu_gongguo': [{ from: -9999, era: 'castle' }], // 杰斯纳 🔴[2026-11-09 主人令「按大部分年份改」原 [{ from: -9999, era: 'feudal' }] → castle｜存续 1024–1402 大部分年份]
     'qifu_d': [{ from: -9999, era: 'antiquity' }], // 乞伏
     'qimu': [{ from: -9999, era: 'feudal' }, { from: 1050, era: 'castle' }], // 奇穆｜存续 850–1470：封建→1050起城堡（2026-11-11 GG第五轮·长时代按年代分段）
+    'yong_zhanghan': [{ from: -9999, era: 'antiquity' }], // 雍国
     'qin': [{ from: -9999, era: 'antiquity' }], // 秦国
     'qiong': [{ from: -9999, era: 'antiquity' }], // 邛谷
     'qiuchi': [{ from: -9999, era: 'antiquity' }], // 仇池

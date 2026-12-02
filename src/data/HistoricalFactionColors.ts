@@ -193,6 +193,7 @@ desheng: '#2E6B7A', // 德胜·刘通
     nanyue: '#1C1C20', // 南越（赵佗·秦系玄黑）
     // chu/song/chen/xiao_d/yue_d/ming_d 见南方表\r\n
     // ── 黑·水德尚黑 / 契丹黑旗 ──
+    yong_zhanghan: '#87573A', // 雍国
     qin: '#1C1C1C', // 秦
     liao_d: '#302E28', // 大辽·皮室军（上京临潢）
     yuwen: '#25675B', // 宇文·北周（木德尚青）

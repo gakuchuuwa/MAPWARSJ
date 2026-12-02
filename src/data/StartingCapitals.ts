@@ -257,6 +257,7 @@ export const STARTING_CAPITALS: Record<string, string> = {
     'jin': 'city_quwo',
 'wu': 'city_gusu',
 'yue': 'city_kuaiji',
+'yong_zhanghan': 'city_changan', // 《史记·项羽本纪》雍都废丘，归并至咸阳一带
 'qin': 'city_tianshui',
     'yan': 'city_gubeikou',
 'gaogouli': 'city_pyongyang',

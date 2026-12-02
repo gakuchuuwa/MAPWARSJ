@@ -271,6 +271,7 @@ export const FACTION_CULTURE: Record<string, BuildingStyle | readonly (readonly 
     "wu": 'JIANGNAN',   // 吴国
     "yue": 'JIANGNAN',   // 越国
     "nanyue": 'HUGUANG',   // 南越
+    "yong_zhanghan": 'CENTRAL', // 雍国，关中故秦
     "qin": 'CENTRAL',   // 秦国
     "song": [[960, 'CENTRAL'], [1127, 'JIANGNAN']],   // 赵宋
     "yan": 'WEI',   // 燕国

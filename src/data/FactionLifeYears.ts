@@ -318,6 +318,7 @@ export const FACTION_SPAN: Readonly<Record<string, FactionSpan>> = {
     wu: { start: -1096, end: -473, source: 'Wikipedia「吴国」：约前1096年泰伯奔吴，前473年为越所灭', note: '汉初刘濞之吴（前195–前154）另为同号封国' },
     yue: { start: -600, end: -306, source: 'Wikipedia「越国」：前6世纪允常见于《春秋》，前306年为楚所灭（一说前334）' },
     nanyue: { start: -204, end: -111, source: '《史记·南越列传》：秦亡后赵佗击并桂林、象郡，自立为南越武王（前204）；前111年汉武帝灭南越｜确证。前214年乃秦置南海等郡、赵佗为龙川令，尚属秦将，非南越政权起始', note: '2026-11-26 按史改回称王年：原误作 -214（秦置郡），应 -204（赵佗称南越武王）' },
+    yong_zhanghan: { start: -206, end: -205, source: '《史记·项羽本纪》《史记·高祖本纪》：章邯受封为雍王，次年废丘陷、章邯自杀。' },
     qin: { start: -905, end: -206, source: 'Wikipedia「秦国」：约前905年非子封秦邑，前221年统一为秦朝，前206年亡' },
     song: { start: 956, end: 1279, source: 'Wikipedia「宋朝」：960年陈桥兵变，1279年崖山海战亡', note: '含北宋、南宋；1127年南渡' },
     yan: { start: -1044, end: -222, source: 'Wikipedia「燕国」：召公奭封燕约前1044，前222年为秦所灭' },

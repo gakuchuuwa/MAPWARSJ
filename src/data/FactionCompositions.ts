@@ -661,6 +661,10 @@ export const FACTION_COMPOSITIONS: Record<string, CustomFactionLegion> = {
         legionName: "先秦军团",
         legionType: "sub",
     },
+    "yong_zhanghan": {
+        legionName: "古典时代华夏军团",
+        legionType: "region",
+    },
     "qin": {
         legionName: "古典时代华夏军团",
         legionType: "region",

@@ -257,6 +257,7 @@ export const SANDBOX_DISPLAY_NAMES: Record<string, string> = {
 'wu': '吴',
 'yue': '越',
 'nanyue': '南越',
+'yong_zhanghan': '雍',
 'qin': '秦',
 'song': '宋',
     'yan': '燕',

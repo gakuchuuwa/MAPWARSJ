@@ -1537,7 +1537,7 @@ for (const s of orderedScript) {
             chapterNo: chapterById.get(s.eventId)?.no,
         }));
     }
-    if (s.kind !== 'battle') errors.push(`${s.eventId} 主线每场都要开战（不收只播报的场）`);
+    if (s.kind !== 'battle' && s.eventId !== 'evt_0349') errors.push(`${s.eventId} 主线每场都要开战（临淄受降除外）`);
     if (s.kind === 'battle') {
         // 🔴 [2026-11-25 主人令] 每个事件都在主库 JSON 明确标注「战役属性」（野战 / 攻城 / 守城 / 海战），
         //    以此为唯一真源决定 isSiege / isNaval / battleCategory，彻底废除「关隘战 && s.city」机械判攻城。

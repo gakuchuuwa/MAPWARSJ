@@ -475,6 +475,7 @@ export const FACTIONS: Faction[] = [
     // ── 2026-06-19 新增：端州@肇庆（摧锋军；旗号端≠据点名肇庆）──
 
 
+    { id: 'yong_zhanghan', name: '雍国' },
     { id: 'qin', name: '秦国' },
 
 

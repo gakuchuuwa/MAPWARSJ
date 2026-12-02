@@ -154,6 +154,7 @@ export class CityAssetManager {
         'jin': '晋',
 'wu': '吴',
 'yue': '越',
+'yong_zhanghan': '雍',
 'qin': '秦',
 'song': '宋',
         'yan': '燕',
