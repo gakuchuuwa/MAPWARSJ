@@ -1967,11 +1967,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/CENTRAL/wazhai_zhanghan.png": {
-            "scale": 1.02,
-            "offsetX": 0,
-            "offsetY": 13
-        },
         "/assets/CENTRAL/xiutu_jinridi.png": {
             "scale": 0.95,
             "offsetX": 15,
@@ -9378,9 +9373,9 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 11
         },
         "/assets/CENTRAL/zhangchu_chensheng.png": {
-            "scale": 1.03,
-            "offsetX": 0,
-            "offsetY": -7
+            "scale": 0.97,
+            "offsetX": 13,
+            "offsetY": -10
         },
         "/assets/WEI/gen_qiu_luan.png": {
             "scale": 1.24,
@@ -11072,11 +11067,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/CENTRAL/__闲置__yingqin_09.png": {
-            "scale": 1.07,
-            "offsetX": 0,
-            "offsetY": 2
-        },
         "/assets/SASANIAN/yisatisi_yisatisi.png": {
             "scale": 1.04,
             "offsetX": 0,
@@ -12497,11 +12487,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/CENTRAL/gen_li_xin.png": {
-            "scale": 1.05,
-            "offsetX": 0,
-            "offsetY": 5
-        },
         "/assets/WEI/yan_wangxi.png": {
             "scale": 1,
             "offsetX": 0,
@@ -12777,15 +12762,35 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 6,
             "offsetY": -6
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_100.png": {
-            "scale": 1.07,
-            "offsetX": 0,
-            "offsetY": 10
-        },
         "/assets/CENTRAL/qin_hengyi.png": {
             "scale": 1.11,
             "offsetX": 18,
             "offsetY": 2
+        },
+        "/assets/CENTRAL/qin_chenjun_shoucheng.png": {
+            "scale": 1.07,
+            "offsetX": 15,
+            "offsetY": 4
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_102.png": {
+            "scale": 1.05,
+            "offsetX": 0,
+            "offsetY": 5
+        },
+        "/assets/CENTRAL/gen_li_xin.png": {
+            "scale": 1.07,
+            "offsetX": 0,
+            "offsetY": 10
+        },
+        "/assets/CENTRAL/__闲置__CENTRAL_103.png": {
+            "scale": 1.02,
+            "offsetX": 0,
+            "offsetY": 13
+        },
+        "/assets/CENTRAL/wazhai_zhanghan.png": {
+            "scale": 1.03,
+            "offsetX": 8,
+            "offsetY": 27
         }
     },
     "folderGuides": {

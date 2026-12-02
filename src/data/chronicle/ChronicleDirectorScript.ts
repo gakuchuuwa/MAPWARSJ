@@ -271,7 +271,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0336', '15B', 'qin_hengyi', 'defender', 'zhao', 'attacker', { enemyGeneralId: 'wuzhou_limu', from: 'city_anyang', troops: 20000, route: [p('邯郸', 36.61, 114.49, land()), p('邢台', 37.07, 114.5, land())], finalLeg: land() }), // 2026-11-28 主人：前233 桓齮自平阳（安阳）北上，走邯郸—邢台一线，李牧迎击于宜安、肥（《史记·廉颇蔺相如列传》）；原 from 临汾、途经井陉关错
     // ── 第 16 棒 · 秦灭六国 ──
     B('evt_0338', '16', 'qin_teng', 'attacker', 'han', 'attacker', { enemyGeneralId: 'han_wangan', from: 'city_huojia', city: at('city_xinzheng', 'han', 'qin'), troops: 30000, finalLeg: land() }),   // 🔴 [2026-11-26] 韩南阳＝河内获嘉一带，自河北南下渡河攻新郑；非宛城北上
-    B('evt_0340', '16', 'ruo_wangjian', 'attacker', 'zhao', 'attacker', { enemyGeneralId: 'zhao_zhaocong', from: 'city_taiyuan', city: at('city_handan', 'zhao', 'qin'), troops: 30000, route: [p('井陉关', 38.02, 114, land())], finalLeg: land() }), // 2026-11-28 主人：前228 自太原（晋阳，太原郡治）东下井陉，攻东阳；正文「自太原东下险道」即此。原 from 肤施、途经临汾/晋阳绕关中，撤。
+    B('evt_0340', '16', 'ruo_wangjian', 'attacker', 'zhao', 'attacker', { enemyGeneralId: 'zhao_zhaocong', from: 'city_taiyuan', city: at('city_handan', 'zhao', 'qin'), troops: 30000, route: [p('井陉关', 38.02, 114, land()), p('真定', 38.130241, 114.590149, land())], finalLeg: land() }), // 2026-11-28 主人：前228 自太原（晋阳，太原郡治）东下井陉，攻东阳；正文「自太原东下险道」即此。原 from 肤施、途经临汾/晋阳绕关中，撤。｜2026-12-02 主人：加真定（井陉出山后经真定南下东阳）。
     // 2026-11-26 BB续行72：易水→中山
     // 2026-11-26 BB续行72：易水接东阳／中山
     B('evt_0342', '16', 'ruo_wangjian', 'attacker', 'yan', 'attacker', { enemyGeneralId: 'yan_taizidan', from: 'city_handan', troops: 30000, route: [p('邢台', 37.07, 114.5), p('真定', 38.130241, 114.590149), p('中山', 38.4708, 115.0626, land())], finalLeg: land() }), // 自东阳续行，终点为易县易水河畔代表点，归并关联紫荆关；易水战不改蓟城归属。

@@ -6771,6 +6771,15 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "mode": "land",
                         "hops": []
                     }
+                },
+                {
+                    "name": "真定",
+                    "lat": 38.130241,
+                    "lng": 114.590149,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
                 }
             ],
             "routeFinalLeg": {
