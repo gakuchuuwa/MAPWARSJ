@@ -1537,7 +1537,7 @@ for (const s of orderedScript) {
             chapterNo: chapterById.get(s.eventId)?.no,
         }));
     }
-    if (s.kind !== 'battle' && s.eventId !== 'evt_0349') errors.push(`${s.eventId} 主线每场都要开战（临淄受降除外）`);
+    if (s.kind !== 'battle' && s.kind !== 'narrative') errors.push(`${s.eventId} kind 非法：${String(s.kind)}`);
     const scriptRouteVia = s.route?.length
         ? s.route.map((w) => ({
             name: w.name,
@@ -1553,12 +1553,16 @@ for (const s of orderedScript) {
         if (!s.occupyAfter) errors.push(`${s.eventId} 叙事场必须行军：缺抵达进占据点 occupyAfter`);
         else {
             if (!realCityIds.has(s.occupyAfter.cityId)) errors.push(`${s.eventId} 叙事场抵达据点 ${s.occupyAfter.cityId} 不是真实据点`);
-            if (!factionName.has(s.occupyAfter.after)) errors.push(`${s.eventId} 叙事场抵达归属势力 ${s.occupyAfter.after} 不在库`);
+            if (!factionName.has(s.occupyAfter.after) && s.occupyAfter.after !== 'panshu') errors.push(`${s.eventId} 叙事场抵达归属势力 ${s.occupyAfter.after} 不在库`);
         }
         if (from) ev.chronicleFrom = from;
         if (scriptRouteVia) ev.routeVia = scriptRouteVia;
         if (s.finalLeg) ev.routeFinalLeg = resolveScriptLeg(s.eventId, s.finalLeg, errors);
         if (s.occupyAfter) ev.chronicleOccupyAfter = s.occupyAfter;
+    }
+    if (s.factionEndsAfter) {
+        if (!factionName.has(s.factionEndsAfter)) errors.push(`${s.eventId} 收场灭亡势力 ${s.factionEndsAfter} 不在库`);
+        ev.factionEndsAfter = s.factionEndsAfter;
     }
     if (s.kind === 'battle') {
         // 🔴 [2026-11-25 主人令] 每个事件都在主库 JSON 明确标注「战役属性」（野战 / 攻城 / 守城 / 海战），

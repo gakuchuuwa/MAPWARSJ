@@ -68,18 +68,12 @@ export function chronicleOwnershipAt(year: number): ReadonlyMap<string, string> 
     const out = new Map<string, string>();
     if (!isChronicleActive()) return out;
     const tableYear = new Map<string, number>();
-    // 🔴 [2026-12-01 主人「亚历山大行军的时候，有的据点还没路过呢，就变旗了」] 跨年那一刻表里翻给本场主导势力的据点
-    //    （上一场那年还没生效的行），本场打完之前先留旧主：路过的由路过改旗翻，没路过的打完这场再翻（GameApp 收场重套）。
-    const ev = currentChronicleEvent();
-    const prevEv = index > 0 ? CHRONICLE_MAINLINE[index - 1] : undefined;
-    const lead = ev && prevEv ? resolveChronicleLeadFactionId(ev) : null;
+    // 🔴 [2026-12-02 主人「据点换旗就两种：战后变旗，战后就变；年代变了，据点就换旗」] 年代归属只看年份，不压到哪一场打完
     for (const [cityId, rows] of Object.entries(CHRONICLE_CITY_OWNERSHIP)) {
         let hit: readonly [number, string] | undefined;
-        let before: readonly [number, string] | undefined;
         for (const row of rows) {
-            if (row[0] < year || (row === rows[0] && row[0] === year && year <= GameConfig.TIME.TIMELINE_START_YEAR)) { before = hit; hit = row; }
+            if (row[0] < year || (row === rows[0] && row[0] === year && year <= GameConfig.TIME.TIMELINE_START_YEAR)) hit = row;
         }
-        if (hit && before && lead && hit[1] === lead && before[1] !== lead && hit[0] >= prevEv!.year) hit = before;
         if (hit) { out.set(cityId, hit[1]); tableYear.set(cityId, hit[0]); }
     }
     for (const [cityId, o] of cityOwners) {
@@ -92,9 +86,15 @@ export function chronicleOwnershipAt(year: number): ReadonlyMap<string, string> 
     }
     // 🔴 [2026-11-30 主人令「没有势力了，就归文化呀」「就跟开局一样，那些没有势力的据点，都归文化」]
     //    归属的势力这一年已灭亡（或尚未建立）→ 同开局无主据点，归文化（panshu＝无势力，旗面贴据点文化符号）
+    // 🔴 [2026-12-02 主人「刘邦抵达咸阳，秦亡了的话，改用文化旗」] 已演完的场次里收场即灭亡的势力，同样归文化
+    const endedByEvent = new Set<string>();
+    for (let i = 0; i < index; i++) {
+        const f = CHRONICLE_MAINLINE[i].factionEndsAfter;
+        if (f) endedByEvent.add(f);
+    }
     for (const [cityId, f] of out) {
         const span = FACTION_SPAN[f];
-        if (span && (year < span.start || year > span.end)) out.set(cityId, 'panshu');
+        if (endedByEvent.has(f) || (span && (year < span.start || year > span.end))) out.set(cityId, 'panshu');
     }
     return out;
 }

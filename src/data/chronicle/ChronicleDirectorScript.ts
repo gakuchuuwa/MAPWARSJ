@@ -63,6 +63,11 @@ export interface ChronicleScriptEntry {
      * 本场打完，玩家仍随军，军团免战沿路开到该据点，抵达后按史改归 after，再推进主线（换人则照旧原地渐隐）。
      */
     occupyAfter?: { cityId: string; after: string };
+    /**
+     * 🔴 [2026-12-02 主人「刘邦抵达咸阳，秦亡了的话，改用文化旗」] 这一场收场即该势力灭亡：
+     * 此后不论历年表还写着它，它的据点一律归文化（同「势力没了就归文化」，只是灭亡时刻按场次、不按整年）。
+     */
+    factionEndsAfter?: string;
     /** 守方援军：主将从城外赶来救被围之城（史载回救/驰援），不套「就地守城」，照 from 与 route 行军 */
     relief?: true;
     /** 史载行军途经地（按先后，不含出发据点与战场本身）；每站须有史料出处（写在注释） */
@@ -279,8 +284,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0344', '16', 'gen_li_xin', 'defender', 'chuguo', 'attacker', { enemyGeneralId: 'bfe3_13', from: 'city_xinzheng', troops: 20000, finalLeg: land() }), // 2026-11-28 主人：前225 李信自新郑（颍川）南征攻楚，不设途经
     B('evt_0345', '16', 'ruo_wangjian', 'attacker', 'chuguo', 'attacker', { enemyGeneralId: 'bfe3_13', from: 'city_xinzheng', troops: 30000, finalLeg: land() }), // 2026-11-28 主人：前224 王翦自新郑（颍川）南伐楚，原 长安—武关—宛城 一线撤
     B('evt_0346', '16', 'ruo_wangjian', 'attacker', 'chuguo', 'attacker', { enemyGeneralId: 'chuguo_fuchu', from: 'city_pengcheng', city: at('city_shouxian', 'chuguo', 'qin'), troops: 30000, finalLeg: land() }), // 依《白起王翦列传》《资治通鉴》顺序：前224蕲南项燕战死，前223俘负刍；由上一战场续行至寿春。
-    B('evt_0348', '16', 'qin_wangben', 'attacker', 'yan', 'attacker', { enemyGeneralId: 'yan_wangxi', from: 'city_beijing', city: at('city_liaoyang', 'yan', 'qin'), troops: 20000, route: [p('无终', 39.95, 117.4, land()), p('卢龙塞', 40.42, 118.35, land()), p('白狼山', 41.4, 119.64, land()), p('朝阳', 41.57, 120.45, land())], finalLeg: land() }), // 2026-11-26：与曹操征乌桓同走卢龙塞北道，禁山海关—宁远傍海道
-    { eventId: 'evt_0349', baton: '16', leadGeneralId: 'qin_wangben', kind: 'narrative', from: 'city_liaoyang', route: [p('朝阳', 41.57, 120.45, land()), p('白狼山', 41.4, 119.64, land()), p('卢龙塞', 40.42, 118.35, land()), p('无终', 39.95, 117.4, land()), p('蓟', 39.9, 116.41, land()), p('范阳', 39.48, 115.98, land()), p('乐成', 38.18, 116.12, land()), p('平原城', 37.16, 116.43, land())], finalLeg: land(), occupyAfter: { cityId: 'city_linzi', after: 'qin' } }, // 2026-12-02 主人：叙事场也必须行军——自襄平走 朝阳→白狼山→卢龙塞→无终→蓟→范阳→河间→平原→临淄（约1376km）；2屏＝开拔（襄平）＋蓟；无战术模式，不写战术播报；抵临淄念完即改旗归秦（战后进占同一套），再推进主线。
+    B('evt_0348', '16', 'qin_wangben', 'attacker', 'yan', 'attacker', { enemyGeneralId: 'yan_wangxi', from: 'city_beijing', city: at('city_liaoyang', 'yan', 'qin'), troops: 20000, route: [p('无终', 39.95, 117.4, land()), p('卢龙塞', 40.42, 118.35, land()), p('白狼山', 41.4, 119.64, land()), p('柳城', 41.57, 120.45, land())], finalLeg: land() }), // 2026-11-26：与曹操征乌桓同走卢龙塞北道，禁山海关—宁远傍海道
+    { eventId: 'evt_0349', baton: '16', leadGeneralId: 'qin_wangben', kind: 'narrative', from: 'city_liaoyang', route: [p('柳城', 41.57, 120.45, land()), p('白狼山', 41.4, 119.64, land()), p('卢龙塞', 40.42, 118.35, land()), p('无终', 39.95, 117.4, land()), p('蓟', 39.9, 116.41, land()), p('范阳', 39.48, 115.98, land()), p('平原城', 37.16, 116.43, land())], finalLeg: land(), occupyAfter: { cityId: 'city_linzi', after: 'qin' } }, // 2026-12-02 主人：叙事场也必须行军——自襄平走 柳城→白狼山→卢龙塞→无终→蓟→范阳→平原城→临淄（约1376km；途经站用前221年据点名，原「朝阳」改柳城，原「乐成」站撤——该据点前202年才建，范阳到平原城的路本就经过它）；2屏＝开拔（襄平）＋蓟；无战术模式，不写战术播报；抵临淄念完即改旗归秦（战后进占同一套），再推进主线。
     // ── 第 17 棒 · 北击匈奴、南平百越 ──
     B('evt_0352', '17', 'bfe3_14', 'defender', 'xiou', 'attacker', { enemyGeneralId: 'bfe3_16', from: 'city_ying', troops: 20000, route: [p('长沙', 28.19, 112.97, land('湘阴')), p('古严关', 25.68, 110.62)], finalLeg: land('古严关') }),
     B('evt_0357', '17', 'baiyang_mengtian', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'bfe_touman', from: 'city_fushi', troops: 30000, route: [p('九原', 40.591029, 110.044556, land())], finalLeg: land() }), // 2026-11-26：上郡北上河南地／九原趋高阙，禁兴庆府—克夷门宁夏绕路；1屏开拔
@@ -290,7 +295,8 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     B('evt_0366', '18', 'wazhai_zhanghan', 'defender', 'zhangchu', 'defender', { enemyGeneralId: 'zhangchu_zhouwen', from: 'city_changan', troops: 30000, finalLeg: land() }), // 《史记·陈涉世家》：周文至戏，章邯领骊山徒迎战；秦军自咸阳侧出发，开战点取新丰东侧戏水一带。
     B('evt_0367', '18', 'wazhai_zhanghan', 'attacker', 'chuguo', 'attacker', { enemyGeneralId: 'bfe_xiangliang', from: 'city_changan', troops: 30000, route: [p('函谷关', 34.615131, 110.915222, land('渭南', '潼关')), p('洛阳', 34.62, 112.45), p('开封', 34.8, 114.31, land('洛阳', '虎牢关'))], finalLeg: land() }),
     B('evt_0368', '18', 'wazhai_zhanghan', 'defender', 'chuguo', 'attacker', { enemyGeneralId: 'xichu_xiangyu', from: 'city_dingtao', troops: 30000, finalLeg: land() }), // 2026-11-28 主人：前207 巨鹿之战改跟章邯（自定陶续行北上巨鹿），原王离自肤施出井陉撤
-    B('evt_0371', '18', 'han_d_liubang', 'attacker', 'yong_zhanghan', 'attacker', { city: at('city_dasanguan', 'yong_zhanghan', 'han_d'), enemyGeneralId: 'wazhai_zhanghan', from: 'city_hanzhong', troops: 30000, route: [p('略阳', 33.33, 106.15, land()), p('河池', 33.8, 106.06, land())], finalLeg: land() }), // 《史记·高祖本纪》记章邯在陈仓迎击汉军；野战落渭水河谷，大散关代理陈仓一带后续归汉。
+    { eventId: 'evt_0368a', baton: '18', leadGeneralId: 'han_d_liubang', kind: 'narrative', from: 'city_nanyang', route: [p('武关', 33.6, 110.62, land())], finalLeg: land(), occupyAfter: { cityId: 'city_changan', after: 'panshu' }, factionEndsAfter: 'qin' }, // 2026-12-02 主人：新增「刘邦入咸阳」（前206 冬，叙事场，无战），宛城（南阳）→武关→咸阳；抵咸阳念完，秦亡，咸阳与秦余下据点一律改文化旗（2026-12-02 主人「刘邦抵达咸阳，秦亡了的话，改用文化旗」；刘邦封府库后还军霸上，未据咸阳）；单屏播报。
+    B('evt_0371', '18', 'han_d_liubang', 'attacker', 'yong_zhanghan', 'attacker', { city: at('city_dasanguan', 'yong_zhanghan', 'han_d'), enemyGeneralId: 'wazhai_zhanghan', from: 'city_changan', troops: 30000, route: [p('傥谷', 33.82, 107.68, land()), p('南郑', 33.07, 107.02, land()), p('河池', 33.8, 106.06, land())], finalLeg: land() }), // 《史记·高祖本纪》记章邯在陈仓迎击汉军；野战落渭水河谷，大散关代理陈仓一带后续归汉。2026-12-02：同将自咸阳续行，先经南郑（就国汉中，《高祖本纪》「从杜南入蚀中」），再出故道；否则咸阳直奔略阳会先过陈仓再折回。
     B('evt_0372', '18', 'han_d_liubang', 'defender', 'chuguo', 'attacker', { enemyGeneralId: 'xichu_xiangyu', from: 'city_changan', troops: 30000, route: [p('洛阳', 34.62, 112.45, land()), p('开封', 34.8, 114.31, land())], finalLeg: land() }),
     B('evt_0373', '18', 'xianyu_hanxin', 'attacker', 'zhao', 'attacker', { city: at('city_jingxingguan', 'zhao', 'han_d'), enemyGeneralId: 'bfe3_18', from: 'city_xiayangdu', troops: 30000, route: [p('晋阳', 37.87, 112.55, land())], finalLeg: land() }), // 2026-11-28 主人：前205 韩信自夏阳（龙门渡）渡河，经晋阳东出井陉；原 from 阏与、途经邯郸/邢台 撤
     B('evt_0374', '18', 'xianyu_hanxin', 'attacker', 'chuguo', 'attacker', { enemyGeneralId: 'chuguo_longju', from: 'city_jingxingguan', troops: 30000, route: [p('平原城', 37.16, 116.43, land('大名', '聊城')), p('历下', 36.67, 117, land()), p('临淄', 36.88, 118.43, land('巨里'))], finalLeg: land('大岘关') }),

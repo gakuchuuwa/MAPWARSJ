@@ -7200,7 +7200,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "朝阳",
+                    "name": "柳城",
                     "lat": 41.57,
                     "lng": 120.45,
                     "leg": {
@@ -7254,7 +7254,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "chronicleFrom": "city_liaoyang",
         "routeVia": [
             {
-                "name": "朝阳",
+                "name": "柳城",
                 "lat": 41.57,
                 "lng": 120.45,
                 "leg": {
@@ -7302,15 +7302,6 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "name": "范阳",
                 "lat": 39.48,
                 "lng": 115.98,
-                "leg": {
-                    "mode": "land",
-                    "hops": []
-                }
-            },
-            {
-                "name": "乐成",
-                "lat": 38.18,
-                "lng": 116.12,
                 "leg": {
                     "mode": "land",
                     "hops": []
@@ -7784,6 +7775,54 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         }
     },
     {
+        "id": "evt_0368a",
+        "baton": "18",
+        "year": -206,
+        "season": 3,
+        "title": "刘邦入咸阳",
+        "kind": "narrative",
+        "place": {
+            "name": "咸阳",
+            "lat": 34.27,
+            "lng": 108.93
+        },
+        "leadGeneralId": "han_d_liubang",
+        "strategic": [
+            "巨鹿之战击破北方秦军主力，刘邦率军西进，招降宛城后拔营前行，攻破武关。公元前二〇六年，刘邦先诸侯一步进抵霸上。秦王子婴素车白马，在轵道旁奉玺符出降。刘邦随之进入咸阳，封存秦国府库，旋即还军霸上，与关中父老约法三章，秦国就此覆亡。"
+        ],
+        "tactical": [],
+        "source": "史记·高祖本纪",
+        "chapter": {
+            "no": 7,
+            "title": "楚汉争霸与汉初平叛",
+            "act": 1,
+            "actTitle": "方阵、战车与大一统开山",
+            "first": false,
+            "actFirst": false
+        },
+        "chronicleFrom": "city_nanyang",
+        "routeVia": [
+            {
+                "name": "武关",
+                "lat": 33.6,
+                "lng": 110.62,
+                "leg": {
+                    "mode": "land",
+                    "hops": []
+                }
+            }
+        ],
+        "routeFinalLeg": {
+            "mode": "land",
+            "hops": []
+        },
+        "chronicleOccupyAfter": {
+            "cityId": "city_changan",
+            "after": "panshu"
+        },
+        "factionEndsAfter": "qin"
+    },
+    {
         "id": "evt_0371",
         "baton": "18",
         "year": -206,
@@ -7797,7 +7836,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "han_d_liubang",
         "strategic": [
-            "巨鹿之战解除赵国之围。章邯后来降楚，刘邦先入关中，秦国覆亡。项羽封刘邦为汉王，领巴蜀与汉中，又把关中分给章邯等秦降将。公元前二〇六年秋，齐地起兵反楚，刘邦任韩信为大将，汉军从陈仓故道越过秦岭，章邯急调兵马迎战。"
+            "刘邦入咸阳后秦国覆亡，项羽随即入关分封诸侯，立刘邦为汉王，领巴蜀与汉中，又三分关中封给章邯等秦降将。刘邦南入汉中就国，沿途烧绝栈道，以示无东归之意。公元前二〇六年秋，齐地起兵反楚，刘邦任韩信为大将，率汉军从故道北上袭取关中，章邯领兵赴陈仓迎战。"
         ],
         "tactical": [
             "刘邦采纳韩信之计，率汉军沿陈仓故道越过秦岭，进逼章邯所据的关中西部。雍王章邯闻报，领兵赶到陈仓迎战。秦岭山道至此通向关中平地，刘邦须先击退拦路的雍军，才能继续向东推进。汉军前列已出山口，与章邯军相对。"
@@ -7835,9 +7874,18 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             ],
             "routeVia": [
                 {
-                    "name": "略阳",
-                    "lat": 33.33,
-                    "lng": 106.15,
+                    "name": "傥谷",
+                    "lat": 33.82,
+                    "lng": 107.68,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
+                    }
+                },
+                {
+                    "name": "南郑",
+                    "lat": 33.07,
+                    "lng": 107.02,
                     "leg": {
                         "mode": "land",
                         "hops": []
@@ -7857,7 +7905,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "mode": "land",
                 "hops": []
             },
-            "chronicleFrom": "city_hanzhong",
+            "chronicleFrom": "city_changan",
             "targetLat": 34.36,
             "targetLng": 107.19,
             "myTroops": 30000,
@@ -7885,7 +7933,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "陈仓一战后，汉军已控制关中大部，章邯仍被围在废丘。项羽正忙于齐地战事，刘邦趁势引兵东进。汉军进抵洛阳为义帝发丧，号召诸侯共讨项羽。公元前二〇五年夏，刘邦统领诸侯联军进入楚都彭城。项羽闻讯，亲率精兵自齐地回援。"
         ],
         "tactical": [
-            "彭城内外汉军与诸侯兵日夜置酒高会，防务松懈、毫无大战戒备。项羽亲挑楚军最精锐的轻骑绕道萧县，趁黎明薄雾自西向东骤然杀入。楚骑如尖刀撕裂汉军防线，联军自相践踏、纷纷奔向谷水与泗水。半日之间风云色变，汉王刘邦正被楚军铁骑逼入生死绝境。"
+            "彭城内外汉军与诸侯兵日夜置酒高会，防务松懈、毫无大战戒备。项羽亲挑楚军最精锐的轻骑绕道萧县，趁黎明自西向东骤然杀入。楚骑如尖刀撕裂汉军防线，联军自相践踏、纷纷奔向谷水与泗水。半日之间风云色变，汉王刘邦正被楚军铁骑逼入生死绝境。"
         ],
         "source": "史记·项羽本纪；史记·高祖本纪",
         "chapter": {

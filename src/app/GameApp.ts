@@ -631,7 +631,7 @@ export class GameApp {
                 this.combatSystem,
                 this.gameTimeHUD
             );
-            // 本场留着旧主的据点（见 chronicleOwnershipAt 头段）打完即翻
+            // 每场收场重套归属：战后变旗、收场灭亡的势力归文化（见 chronicleOwnershipAt）
             onChronicleEventConcluded(() => this.applyChronicleCityOwnership(this.timeSystem.getYear()));
             if (GameConfig.SYSTEM.SANDBOX_MODE) {
                 this.brawlFeedPanel = new BrawlFeedPanel(this.timeSystem, this.cityManager);
