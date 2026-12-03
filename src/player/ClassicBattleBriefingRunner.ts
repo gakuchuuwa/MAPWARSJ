@@ -20,8 +20,19 @@ export interface StrategicAnchoredItem {
     anchor?: ChronicleStrategicAnchor;
 }
 
+export interface ChaseBriefingOptions {
+    bridges: string[];
+    startPos: { lat: number; lng: number };
+    targetPos: { lat: number; lng: number };
+}
+
 /** 取消人为屏间留白（保留导出常量兼容引用处） */
 export const SCREEN_GAP_MS = 0;
+
+/** 玩家长途奔袭每满 1500 km 触发下一屏转场播报（2026-12-03 主人定） */
+const CHASE_BRIDGE_STEP_KM = 1500;
+/** 玩家距目标进入 1500 km 以内（或会合入伍）时切入本场战略播报（2026-12-03 主人定） */
+const CHASE_STRATEGIC_ENTER_KM = 1500;
 
 /** 判定「进入据点」半径（km，约 0.16°，与路线途经点消费半径一致） */
 const CITY_ANCHOR_ENTER_KM = 18;
@@ -65,6 +76,14 @@ export class ClassicBattleBriefingRunner {
     /** 用于兼容旧「等距」挂点：记录起始位置与终点坐标 */
     private departPos: { lat: number; lng: number } | null = null;
     private fieldPos: { lat: number; lng: number } | null = null;
+    /** 玩家长途奔袭转场状态（≥1500 km 每满 1500 km 播一屏，距目标 ≤1500 km 或会合时切入战略） */
+    private chaseActive = false;
+    private chaseBridges: string[] = [];
+    private nextChaseBridgeIdx = 0;
+    private chaseLastPos: { lat: number; lng: number } | null = null;
+    private chaseTravelKm = 0;
+    private deferredStrategicQueue: string[] = [];
+    private strategicUnlocked = true;
     private speaking = false;
     private stopRequested = false;
     /** 已经开过口的武将（同一场不重念） */
@@ -85,35 +104,59 @@ export class ClassicBattleBriefingRunner {
 
     /** 队列中 + 正在念 + 尚未入队 的剩余战略屏数（超时兜底用） */
     public remainingScreenCount(): number {
-        return this.queue.length + (this.speaking ? 1 : 0) + this.pendingAnchorCount();
+        const pendingBridge = this.chaseActive && this.nextChaseBridgeIdx < this.chaseBridges.length ? 1 : 0;
+        return this.queue.length
+            + (this.speaking ? 1 : 0)
+            + this.deferredStrategicQueue.length
+            + pendingBridge
+            + this.pendingAnchorCount();
     }
 
     public hasStarted(generalId: string): boolean { return this.started.has(generalId); }
 
     public hasRoutePolyline(): boolean { return !!this.routePoly && this.routePoly.length >= 2; }
 
-    /** 无挂点模式（单屏 / 非编年史）：依次念完 */
-    public start(generalId: string, paragraphs: string[]): void {
+    /** 无挂点模式（单屏 / 非编年史）：依次念完；长途奔袭时先按 1500 km 播转场，进入 1500 km 再接战略 */
+    public start(generalId: string, paragraphs: string[], chase?: ChaseBriefingOptions): void {
         if (this.generalId === generalId || this.started.has(generalId)) return;
         const list = paragraphs.map((p) => p.trim()).filter(Boolean);
-        if (!list.length) return;
+        const bridges = (chase?.bridges ?? []).map((p) => p.trim()).filter(Boolean);
+        if (!list.length && !bridges.length) return;
         this.started.add(generalId);
         this.generalId = generalId;
         this.clearAnchorState();
-        this.queue = list;
         this.stopRequested = false;
-        if (!this.speaking) this.next();
+
+        if (chase && haversineKm(chase.startPos, chase.targetPos) > CHASE_STRATEGIC_ENTER_KM) {
+            this.chaseActive = true;
+            this.strategicUnlocked = false;
+            this.chaseBridges = bridges;
+            this.nextChaseBridgeIdx = 0;
+            this.chaseLastPos = { ...chase.startPos };
+            this.chaseTravelKm = 0;
+            this.deferredStrategicQueue = list;
+            this.queue = [];
+            if (bridges.length > 0) {
+                this.queue.push(bridges[0]);
+                this.nextChaseBridgeIdx = 1;
+            }
+        } else {
+            this.queue = [...bridges, ...list];
+        }
+        if (!this.speaking && this.queue.length > 0) this.next();
     }
 
-    /** 挂点模式：开拔项立刻念，后续途经据点项严格等军团走出该据点再播 */
+    /** 挂点模式：开拔项立刻念，后续途经据点项严格等军团走出该据点再播；长途奔袭时先按 1500 km 播转场 */
     public startAnchored(
         generalId: string,
         items: StrategicAnchoredItem[],
         targetPos?: { lat: number; lng: number },
+        chase?: ChaseBriefingOptions,
     ): void {
         if (this.generalId === generalId || this.started.has(generalId)) return;
         const clean = items.map((it) => ({ ...it, text: it.text.trim() })).filter((it) => it.text.length > 0);
-        if (!clean.length) return;
+        const bridges = (chase?.bridges ?? []).map((p) => p.trim()).filter(Boolean);
+        if (!clean.length && !bridges.length) return;
         this.started.add(generalId);
         this.generalId = generalId;
         this.clearAnchorState();
@@ -128,7 +171,27 @@ export class ClassicBattleBriefingRunner {
             ? { lat: targetPos.lat, lng: targetPos.lng }
             : (fld?.lat != null && fld.lng != null ? { lat: fld.lat, lng: fld.lng } : null);
 
-        // 立即入队所有前置导语（无 anchor）及开拔第 1 屏（depart）
+        if (chase && haversineKm(chase.startPos, chase.targetPos) > CHASE_STRATEGIC_ENTER_KM) {
+            this.chaseActive = true;
+            this.strategicUnlocked = false;
+            this.chaseBridges = bridges;
+            this.nextChaseBridgeIdx = 0;
+            this.chaseLastPos = { ...chase.startPos };
+            this.chaseTravelKm = 0;
+            if (bridges.length > 0) {
+                this.queue.push(bridges[0]);
+                this.nextChaseBridgeIdx = 1;
+            }
+            if (!this.speaking && this.queue.length > 0) this.next();
+            return;
+        }
+
+        if (bridges.length > 0) this.queue.push(...bridges);
+        this.enqueueInitialAnchoredItems();
+        if (!this.speaking && this.queue.length > 0) this.next();
+    }
+
+    private enqueueInitialAnchoredItems(): void {
         while (this.nextAnchorIdx < this.anchoredItems.length) {
             const it = this.anchoredItems[this.nextAnchorIdx];
             if (!it.anchor || it.anchor.kind === 'depart') {
@@ -138,7 +201,54 @@ export class ClassicBattleBriefingRunner {
                 break;
             }
         }
-        if (!this.speaking) this.next();
+    }
+
+    /** 每帧传入玩家奔袭位置与目标位置：每满 1500 km 播下一屏转场，距目标 ≤1500 km 或会合入伍时切入战略播报 */
+    public updateChaseProgress(
+        playerPos: { lat: number; lng: number },
+        targetPos: { lat: number; lng: number },
+        attached: boolean,
+    ): void {
+        if (!this.chaseActive || this.stopRequested) return;
+        if (this.chaseLastPos) {
+            const step = haversineKm(this.chaseLastPos, playerPos);
+            if (step > 0 && step < 500) this.chaseTravelKm += step;
+        }
+        this.chaseLastPos = { ...playerPos };
+
+        const distToTarget = haversineKm(playerPos, targetPos);
+        if (attached || distToTarget <= CHASE_STRATEGIC_ENTER_KM) {
+            this.unlockStrategic();
+            return;
+        }
+
+        while (
+            this.nextChaseBridgeIdx < this.chaseBridges.length
+            && this.chaseTravelKm >= this.nextChaseBridgeIdx * CHASE_BRIDGE_STEP_KM
+        ) {
+            this.queue.push(this.chaseBridges[this.nextChaseBridgeIdx]);
+            this.nextChaseBridgeIdx++;
+        }
+        if (!this.speaking && this.queue.length > 0) this.next();
+    }
+
+    private unlockStrategic(): void {
+        if (!this.chaseActive && this.strategicUnlocked) return;
+        this.chaseActive = false;
+        this.strategicUnlocked = true;
+        // 若仍有未播的转场屏，只补末屏（引出新战区），不把过时的中段沿途屏堆在战场门口
+        if (this.nextChaseBridgeIdx < this.chaseBridges.length) {
+            this.queue.push(this.chaseBridges[this.chaseBridges.length - 1]);
+            this.nextChaseBridgeIdx = this.chaseBridges.length;
+        }
+        if (this.deferredStrategicQueue.length > 0) {
+            this.queue.push(...this.deferredStrategicQueue);
+            this.deferredStrategicQueue = [];
+        }
+        if (this.anchoredItems.length > 0 && this.nextAnchorIdx === 0) {
+            this.enqueueInitialAnchoredItems();
+        }
+        if (!this.speaking && this.queue.length > 0) this.next();
     }
 
     /** 注入本场军团真实行军完整折线，按沿路累计里程单调投影各途经挂点（彻底防漏屏） */
@@ -218,7 +328,7 @@ export class ClassicBattleBriefingRunner {
 
     /** 每帧传入随行军团当前位置：出据点即播＋沿路累计里程防漏双保险 */
     public updatePosition(pos: { lat: number; lng: number }): void {
-        if (this.stopRequested || this.nextAnchorIdx >= this.anchoredItems.length) return;
+        if (this.stopRequested || !this.strategicUnlocked || this.nextAnchorIdx >= this.anchoredItems.length) return;
         const curRouteKm = this.advanceRouteKm(pos);
         const cur = this.anchoredItems[this.nextAnchorIdx];
         const a = cur.anchor;
@@ -290,6 +400,7 @@ export class ClassicBattleBriefingRunner {
      */
     public onReachBattlefield(): void {
         if (this.stopRequested) return;
+        if (!this.strategicUnlocked) this.unlockStrategic();
         while (this.nextAnchorIdx < this.anchoredItems.length) {
             this.enqueueAnchor(this.nextAnchorIdx);
         }
@@ -332,6 +443,13 @@ export class ClassicBattleBriefingRunner {
         this.lastRouteVertex = 0;
         this.departPos = null;
         this.fieldPos = null;
+        this.chaseActive = false;
+        this.chaseBridges = [];
+        this.nextChaseBridgeIdx = 0;
+        this.chaseLastPos = null;
+        this.chaseTravelKm = 0;
+        this.deferredStrategicQueue = [];
+        this.strategicUnlocked = true;
     }
 
     /** 当前这段念完就停（开打 / 改找没有经典战的人 / 任务作废） */
@@ -352,7 +470,7 @@ export class ClassicBattleBriefingRunner {
     private next(): void {
         if (this.stopRequested || this.queue.length === 0) {
             this.speaking = false;
-            if (this.queue.length === 0 && this.nextAnchorIdx >= this.anchoredItems.length) {
+            if (this.queue.length === 0 && !this.chaseActive && this.strategicUnlocked && this.nextAnchorIdx >= this.anchoredItems.length) {
                 this.generalId = null;
             }
             return;
@@ -378,7 +496,7 @@ export class ClassicBattleBriefingRunner {
             this.speaking = false;
             if (!this.stopRequested && this.queue.length > 0) {
                 this.next();
-            } else if (this.nextAnchorIdx >= this.anchoredItems.length) {
+            } else if (!this.chaseActive && this.strategicUnlocked && this.nextAnchorIdx >= this.anchoredItems.length) {
                 this.generalId = null;
             }
         });

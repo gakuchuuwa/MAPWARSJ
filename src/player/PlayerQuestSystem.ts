@@ -5639,27 +5639,34 @@ export class PlayerQuestSystem {
         const baseParagraphs = getFirstBattleStrategicParagraphs(fb, { myFactionName, generalName, enemyFactionName });
         const openingLine = isChronicleBattleId(key) ? consumeChronicleOpeningPrologue(key) : null;
         const chronEv = isChronicleBattleId(key) ? getChronicleEventByBattleId(key) : null;
-        const bridgeLine = isChronicleBattleId(key) ? consumeChronicleBridge(key).join('') : '';
+        const bridgeLines = isChronicleBattleId(key) ? consumeChronicleBridge(key) : [];
         const anchors = chronEv?.strategicAnchors;
+        const host = this.journeyMover();
+        const chaseTargetPos = host && !host.isDestroyed
+            ? host.getPosition()
+            : (fb.targetLat != null && fb.targetLng != null ? { lat: fb.targetLat, lng: fb.targetLng } : undefined);
+        const chase = !this.deps.hero.isAttached() && chaseTargetPos
+            ? { bridges: bridgeLines, startPos: this.deps.hero.getPosition(), targetPos: chaseTargetPos }
+            : undefined;
         if (anchors && anchors.length === baseParagraphs.length && baseParagraphs.length >= 2) {
             const items = [
                 ...(openingLine ? [{ text: openingLine }] : []),
-                ...(bridgeLine ? [{ text: bridgeLine }] : []),
+                ...(!chase ? bridgeLines.map((text) => ({ text })) : []),
                 ...baseParagraphs.map((text, idx) => ({ text, anchor: anchors[idx] })),
             ];
             const targetPos = fb.targetLat != null && fb.targetLng != null
                 ? { lat: fb.targetLat, lng: fb.targetLng }
                 : undefined;
-            this.classicBriefing.startAnchored(key, items, targetPos);
-            gameLog('expedition', `[玩家] 经典战战略播报开念（挂点模式）：${generalName}【${fb.battleName}】共 ${items.length} 段`);
+            this.classicBriefing.startAnchored(key, items, targetPos, chase);
+            gameLog('expedition', `[玩家] 经典战战略播报开念（挂点模式）：${generalName}【${fb.battleName}】共 ${items.length + (chase ? bridgeLines.length : 0)} 段`);
         } else {
             const paragraphs = [
                 ...(openingLine ? [openingLine] : []),
-                ...(bridgeLine ? [bridgeLine] : []),
+                ...(!chase ? bridgeLines : []),
                 ...baseParagraphs,
             ];
-            this.classicBriefing.start(key, paragraphs);
-            gameLog('expedition', `[玩家] 经典战战略播报开念：${generalName}【${fb.battleName}】共 ${paragraphs.length} 段`);
+            this.classicBriefing.start(key, paragraphs, chase);
+            gameLog('expedition', `[玩家] 经典战战略播报开念：${generalName}【${fb.battleName}】共 ${paragraphs.length + (chase ? bridgeLines.length : 0)} 段`);
         }
     }
 
@@ -5685,6 +5692,16 @@ export class PlayerQuestSystem {
                 this.classicBriefing.stopAfterCurrent();
             } else if (runningFor && runningFor === fb?.battleId && fb) {
                 const host = this.journeyMover();
+                const chaseTarget = host && !host.isDestroyed
+                    ? host.getPosition()
+                    : (fb.targetLat != null && fb.targetLng != null ? { lat: fb.targetLat, lng: fb.targetLng } : null);
+                if (chaseTarget) {
+                    this.classicBriefing.updateChaseProgress(
+                        this.deps.hero.getPosition(),
+                        chaseTarget,
+                        this.deps.hero.isAttached(),
+                    );
+                }
                 if (host && !host.isDestroyed) {
                     if (!this.classicBriefing.hasRoutePolyline()) {
                         const poly = this.getChronicleHostFullPath(host, fb);
