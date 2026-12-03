@@ -1,7 +1,7 @@
 /**
  * 立绘内容去重映射：副本路径 → 代表路径（内容相同则共享同一调校记录）。
  * 由脚本自动生成，勿手动编辑。重新生成：npm run portrait:build-canonical
- * 生成时间：2026/12/3 11:19:05（共 5 条）
+ * 生成时间：2026/12/3 14:27:38（共 5 条）
  */
 export const PORTRAIT_CANONICAL_MAP: Readonly<Record<string, string>> = {
     "/assets/CENTRAL/han_d_liubang.png": "/assets/CENTRAL/__多余__CENTRAL_01.png",

@@ -70,7 +70,7 @@ function serialize<T>(task: () => Promise<T>): Promise<T> {
     return run;
 }
 
-type GeneralEntry = { generalId: string; generalName: string; factionId: string; portrait: string; region: string; cityName: string; portraitFolder: string; cultureLabel: string };
+type GeneralEntry = { generalId: string; generalName: string; factionId: string; factionName: string; portrait: string; region: string; cityName: string; portraitFolder: string; cultureLabel: string };
 let generals: GeneralEntry[] = [];
 let selectedGeneralId = '';
 
@@ -105,6 +105,13 @@ app.innerHTML = `
     </div>
     <div style="margin-top:14px;padding-top:12px;border-top:1px solid #2a2620;">
       <div id="pt-missing-title" style="font-weight:600;margin-bottom:6px;">❌ 缺失立绘报错</div>
+      <div id="pt-missing-report-box" class="pt-missing-report-box" style="display:none;">
+        <div class="pt-missing-actions">
+          <button type="button" id="pt-missing-copy-report" class="pt-btn pt-missing-btn">复制完整报告</button>
+          <button type="button" id="pt-missing-copy-names" class="pt-btn pt-missing-btn">复制势力+人名</button>
+        </div>
+        <textarea id="pt-missing-report" class="pt-missing-report" readonly rows="4" title="可直接全选复制"></textarea>
+      </div>
       <div id="pt-missing-list" style="font-size:12px;max-height:240px;overflow-y:auto;"></div>
     </div>
     <div style="margin-top:14px;padding-top:12px;border-top:1px solid #2a2620;">
@@ -133,6 +140,10 @@ const els = {
     bindBtn: document.getElementById('pt-bind-btn') as HTMLButtonElement,
     bindStatus: document.getElementById('pt-bind-status')!,
     missingTitle: document.getElementById('pt-missing-title')!,
+    missingReportBox: document.getElementById('pt-missing-report-box')!,
+    missingReport: document.getElementById('pt-missing-report') as HTMLTextAreaElement,
+    missingCopyReportBtn: document.getElementById('pt-missing-copy-report') as HTMLButtonElement,
+    missingCopyNamesBtn: document.getElementById('pt-missing-copy-names') as HTMLButtonElement,
     missingList: document.getElementById('pt-missing-list')!,
     dupList: document.getElementById('pt-dup-list')!,
 };
@@ -154,13 +165,31 @@ function injectStyles(): void {
         display: flex; flex-direction: column; gap: 8px; background: #12100e;
         overflow-y: auto;
       }
+      .pt-missing-report-box {
+        margin-bottom: 8px; display: flex; flex-direction: column; gap: 6px;
+      }
+      .pt-missing-actions {
+        display: flex; gap: 6px; flex-wrap: wrap;
+      }
+      .pt-missing-btn {
+        flex: 1; padding: 4px 8px; font-size: 11px; white-space: nowrap;
+      }
+      .pt-missing-report {
+        width: 100%; resize: vertical; min-height: 68px;
+        background: #1a1414; border: 1px solid #5c2b2b; border-radius: 3px;
+        color: #f0d8d0; font-size: 11px; line-height: 1.45; padding: 6px;
+        font-family: Consolas, "Microsoft YaHei", monospace;
+        user-select: text;
+      }
       .pt-missing-item {
         margin-bottom: 6px; padding: 5px 7px; background: #2c1717;
-        border: 1px solid #5c2b2b; border-radius: 3px; cursor: pointer;
+        border: 1px solid #5c2b2b; border-radius: 3px; cursor: text;
         transition: background 0.12s, border-color 0.12s;
+        user-select: text;
       }
       .pt-missing-item:hover { background: #3b1e1e; border-color: #8c3f3f; }
       .pt-missing-name { color: #ffb4a8; font-weight: 600; }
+      .pt-missing-faction { color: #f5d78e; margin-right: 4px; }
       .pt-missing-reason { color: #e09686; font-size: 11px; word-break: break-all; margin-top: 2px; }
       .pt-missing-meta { color: #a88880; font-size: 10px; margin-top: 2px; }
       .pt-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
@@ -653,6 +682,12 @@ function bindEvents(): void {
         updateBindPanel();
     });
     els.bindBtn.addEventListener('click', () => { void bindSelectedImageToGeneral(); });
+    els.missingCopyReportBtn.addEventListener('click', () => {
+        void copyTextWithFeedback(lastMissingReportText, els.missingCopyReportBtn, '复制完整报告');
+    });
+    els.missingCopyNamesBtn.addEventListener('click', () => {
+        void copyTextWithFeedback(lastMissingNamesText, els.missingCopyNamesBtn, '复制势力+人名');
+    });
 
     document.getElementById('pt-save-file')!.addEventListener('click', () => {
         void requestSave();
@@ -688,7 +723,7 @@ function bindEvents(): void {
     });
 
     window.addEventListener('keydown', (e) => {
-        if (document.activeElement?.tagName === 'INPUT' || document.activeElement?.tagName === 'SELECT') return;
+        if (document.activeElement?.tagName === 'INPUT' || document.activeElement?.tagName === 'SELECT' || document.activeElement?.tagName === 'TEXTAREA') return;
 
         if (e.key === 's' && (e.ctrlKey || e.metaKey)) {
             e.preventDefault();
@@ -808,7 +843,10 @@ async function loadGenerals(): Promise<void> {
         if (!res.ok) return;
         const data = await res.json();
 
-        // 构建 cityId → 据点文化 → 立绘文件夹 查找链
+        // 构建 factionId → 势力中文名、cityId → 据点文化 → 立绘文件夹 查找链
+        const factionNameById: Map<string, string> = new Map(
+            (data.factions ?? []).map((f: any) => [String(f.id), String(f.name || f.id)]),
+        );
         const capitals: Record<string, string> = data.capitals ?? {};
         const cityById: Map<string, { name: string; region?: string; buildingStyle?: string }> = new Map(
             (data.cities ?? []).map((c: any) => [c.id, { name: c.name, region: c.region, buildingStyle: c.buildingStyle }]),
@@ -816,11 +854,18 @@ async function loadGenerals(): Promise<void> {
 
         // 🔴 [2026-09-16 修「缺多将势力非首位武将」] 优先用 allGenerals（含多将数组全部对象）；
         //    服务端还没这个字段时回退到 generals（每势力首位）。
-        const rawGenerals: Array<{ generalId: string; generalName: string; portrait: string; factionId: string; cityId?: string }> =
+        // 🔴 [2026-12-03 修「漏检 BattlefieldCharacters.ts 缺失立绘」] 合并 battlefieldCharacters（按 generalId 去重），
+        //    否则战场人物总表里的武将既不会出现在缺失立绘报错里，也无法在面板中绑定立绘。
+        const baseGenerals: Array<{ generalId: string; generalName: string; portrait: string; factionId: string; cityId?: string }> =
             (data.allGenerals && data.allGenerals.length > 0)
                 ? data.allGenerals
                 : Object.entries((data.generals ?? {}) as Record<string, { generalId: string; generalName: string; portrait: string; cityId?: string }>)
                     .map(([factionId, g]) => ({ ...g, factionId }));
+        const seenGeneralIds = new Set(baseGenerals.map((g) => g.generalId));
+        const bfGenerals: Array<{ generalId: string; generalName: string; portrait: string; factionId: string; cityId?: string }> =
+            ((data.battlefieldCharacters ?? []) as Array<{ generalId: string; generalName: string; portrait: string; factionId: string; cityId?: string }>)
+                .filter((g) => g.generalId && !seenGeneralIds.has(g.generalId));
+        const rawGenerals = [...baseGenerals, ...bfGenerals];
         generals = rawGenerals
             .map((g) => {
                 const cityId = g.cityId || capitals[g.factionId] || '';
@@ -835,10 +880,12 @@ async function loadGenerals(): Promise<void> {
                     ? branch.label.replace(/^[^\s]+\s+/, '').replace(/（.*$/, '').trim()
                     : cultureKey;
                 const region = `${portraitFolder} · ${cultureLabel}`;
+                const factionName = factionNameById.get(g.factionId) || g.factionId || '未知势力';
                 return {
                     generalId: g.generalId,
                     generalName: g.generalName,
                     factionId: g.factionId,
+                    factionName,
                     portrait: g.portrait,
                     region,
                     cityName: city?.name ?? cityId,
@@ -989,6 +1036,39 @@ async function bindSelectedImageToGeneralInner(): Promise<void> {
     }
 }
 
+let lastMissingReportText = '';
+let lastMissingNamesText = '';
+
+async function copyTextWithFeedback(text: string, btn: HTMLButtonElement, defaultLabel: string): Promise<void> {
+    if (!text) return;
+    let copied = false;
+    try {
+        if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(text);
+            copied = true;
+        }
+    } catch { /* fallback below */ }
+    if (!copied) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { copied = document.execCommand('copy'); } catch { copied = false; }
+        document.body.removeChild(ta);
+    }
+    if (copied) {
+        btn.textContent = '✓ 已复制';
+        setTimeout(() => { btn.textContent = defaultLabel; }, 1800);
+    } else {
+        els.missingReport.focus();
+        els.missingReport.select();
+        showSaveToast('浏览器限制剪贴板自动写入，已为你全选报告文本，按 Ctrl+C 复制即可', true);
+    }
+}
+
 function checkMissingPortraits(): void {
     const missing: Array<{ gen: GeneralEntry; reason: string }> = [];
     for (const g of generals) {
@@ -1003,15 +1083,32 @@ function checkMissingPortraits(): void {
     }
 
     if (missing.length === 0) {
+        lastMissingReportText = '';
+        lastMissingNamesText = '';
+        els.missingReportBox.style.display = 'none';
+        els.missingReport.value = '';
         els.missingTitle.innerHTML = '❌ 缺失立绘报错';
         els.missingList.innerHTML = '<span style="color:#7cb87c">✓ 全部武将均有有效立绘</span>';
         return;
     }
 
+    lastMissingNamesText = missing
+        .map(({ gen }) => `${gen.factionName}｜${gen.generalName}`)
+        .join('\n');
+    lastMissingReportText = [
+        `缺失立绘报告（共 ${missing.length} 将）`,
+        ...missing.map(({ gen, reason }, idx) => {
+            const loc = `${gen.region}${gen.cityName ? ` · ${gen.cityName}` : ''}`;
+            return `${idx + 1}. ${gen.factionName}｜${gen.generalName}（${gen.generalId}）｜${reason}｜${loc}`;
+        }),
+    ].join('\n');
+
+    els.missingReport.value = lastMissingReportText;
+    els.missingReportBox.style.display = 'flex';
     els.missingTitle.innerHTML = `❌ 缺失立绘报错 <span style="color:#ff8a7a;">（${missing.length} 将）</span>`;
     els.missingList.innerHTML = missing.map(({ gen, reason }) => `
-      <div class="pt-missing-item" data-general-id="${escapeHtml(gen.generalId)}" title="点击选中该武将以绑定立绘">
-        <div class="pt-missing-name">${escapeHtml(gen.generalName)}（${escapeHtml(gen.generalId)}）</div>
+      <div class="pt-missing-item" data-general-id="${escapeHtml(gen.generalId)}" title="可直接划选复制；单击定位该武将以绑定立绘">
+        <div class="pt-missing-name"><span class="pt-missing-faction">【${escapeHtml(gen.factionName)}】</span>${escapeHtml(gen.generalName)}（${escapeHtml(gen.generalId)}）</div>
         <div class="pt-missing-reason">${escapeHtml(reason)}</div>
         <div class="pt-missing-meta">${escapeHtml(gen.region)}${gen.cityName ? ` · ${escapeHtml(gen.cityName)}` : ''}</div>
       </div>
@@ -1019,6 +1116,8 @@ function checkMissingPortraits(): void {
 
     els.missingList.querySelectorAll('.pt-missing-item').forEach((item) => {
         item.addEventListener('click', () => {
+            // 用户正在划选文字复制时，不抢焦点、不跳转
+            if (window.getSelection()?.toString().trim()) return;
             const gid = (item as HTMLElement).dataset.generalId;
             if (!gid) return;
             selectedGeneralId = gid;

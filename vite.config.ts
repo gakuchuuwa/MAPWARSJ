@@ -4915,13 +4915,14 @@ function serverReadAllEntityData() {    const factionText = fs.readFileSync(path
             }
         };
         if (openIdx !== -1) {
-            const keyRe = /^ {4}(\w+):/gm;
+            const keyRe = /(?:^ {4}|\],[ \t]+)(\w+):/gm;
             keyRe.lastIndex = openIdx + 2;
             let km: RegExpExecArray | null;
             while ((km = keyRe.exec(fgClean)) !== null) {
                 if (rangeEnd !== -1 && km.index > rangeEnd) break;
-                const entryEnd = findObjectEntryEnd(fgClean, km.index);
-                collectFactionBlock(km[1], fgClean.slice(km.index, entryEnd));
+                const keyStart = km.index + km[0].length - km[1].length - 1;
+                const entryEnd = findObjectEntryEnd(fgClean, keyStart);
+                collectFactionBlock(km[1], fgClean.slice(keyStart, entryEnd));
             }
         }
     }
