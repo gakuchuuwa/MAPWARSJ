@@ -12847,17 +12847,17 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/ROMA/1796274309287-1719dd4e-5519-4daf-bf24-f90d2f9c9563-01a23a4a-6917-7e31-b7c2-6fce3c0fe231.webp": {
+        "/assets/ROMA/__闲置__ROMA_04.webp": {
             "scale": 1.04,
             "offsetX": 19,
             "offsetY": 0
         },
-        "/assets/ROMA/1796274703794-c9118bdd-a744-4adb-9e85-7523b1e76484-01a23a50-9287-7f59-a708-49dbaa55bebd.webp": {
+        "/assets/ROMA/__闲置__ROMA_05.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/ROMA/1796274835445-5fa18788-d6a2-4491-970c-9057a5a5b7ea-01a23a52-accd-74a8-9029-1005c640e73a.webp": {
+        "/assets/ROMA/__闲置__ROMA_06.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -21
@@ -12866,11 +12866,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.1,
             "offsetX": -7,
             "offsetY": 18
-        },
-        "/assets/ROMA/__闲置__ROMA_04.webp": {
-            "scale": 1,
-            "offsetX": 0,
-            "offsetY": 0
         },
         "/assets/ROMA/bfe_cb_luoma_diguo_5.webp": {
             "scale": 1.1,
@@ -12882,12 +12877,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/ROMA/罗马帝国｜蒂斯德鲁斯督造.webp": {
+        "/assets/ROMA/__多余__ROMA_03.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/ROMA/罗马帝国｜戈尔迪安三世.webp": {
+        "/assets/ROMA/__多余__ROMA_04.webp": {
             "scale": 1.1,
             "offsetX": -3,
             "offsetY": 13
@@ -12897,7 +12892,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": -3,
             "offsetY": 13
         },
-        "/assets/ROMA/罗马帝国｜凯里亚利斯.webp": {
+        "/assets/ROMA/__多余__ROMA_05.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 24
@@ -12907,7 +12902,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/ROMA/罗马共和国｜科塔.webp": {
+        "/assets/ROMA/__多余__ROMA_07.webp": {
             "scale": 0.95,
             "offsetX": 13,
             "offsetY": 18
@@ -12917,7 +12912,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 13,
             "offsetY": 18
         },
-        "/assets/ROMA/罗马帝国｜李锡尼.webp": {
+        "/assets/ROMA/__多余__ROMA_06.webp": {
             "scale": 1,
             "offsetX": 12,
             "offsetY": -10
@@ -12927,7 +12922,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 12,
             "offsetY": -10
         },
-        "/assets/ROMA/1796276835639-4b6ae769-4845-4806-a68a-78c2472da8f0-01a23a70-1ba9-70b6-b302-9c4b4bfa67b4.webp": {
+        "/assets/ROMA/__多余__ROMA_01.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -2
@@ -12937,12 +12932,12 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/ROMA/高卢帝国｜泰特里库斯一世.webp": {
+        "/assets/ROMA/__多余__ROMA_02.webp": {
             "scale": 1.08,
             "offsetX": -9,
             "offsetY": -29
         },
-        "/assets/ROMA/罗马共和国｜西庇阿.webp": {
+        "/assets/ROMA/__多余__ROMA_08.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 1
@@ -12951,6 +12946,11 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 1
+        },
+        "/assets/BERBER/__闲置__BERBER_02.webp": {
+            "scale": 1.15,
+            "offsetX": 0,
+            "offsetY": 21
         }
     },
     "folderGuides": {
