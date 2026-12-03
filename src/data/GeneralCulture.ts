@@ -423,7 +423,7 @@ export const GENERAL_CULTURE: Record<string, BuildingStyle> = {
     'bfe_zengguoquan': 'NORTHEAST',   // 大清｜曾国荃｜据点 长沙
     'bfe_zhanghe': 'WEI',   // 曹魏｜张郃｜据点 安阳
     'bfe_zhanghedu': 'WEI',   // 石赵｜张贺度｜据点 邢台
-    'bfe_zhangping': 'CENTRAL',   // 秦国｜章平｜据点 长安
+    'bfe_zhangping': 'CENTRAL',   // 雍国｜章平｜据点 长安
     'bfe_zhu_chenhao': 'JIANGNAN',   // 顺德｜朱宸濠｜据点 豫章
     'bfe2_bao_shuya': 'CENTRAL',   // 姜齐｜鲍叔牙｜据点 临淄
     'bfe2_cleombrotus_i': 'SPARTANS',   // 斯巴达｜克勒翁布罗图斯一世｜据点 斯巴达

@@ -107,7 +107,7 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_damasikusi: [[-2000, '大马士革']],
     city_damugan: [[-550, '赫卡通皮洛斯'], [651, '达姆甘']],
     city_danmaxi: [[1300, '淡马锡'], [1819, '新加坡']],
-    city_dasanguan: [[-206, '散关'], [738, '大散关']],
+    city_dasanguan: [[26, '散关'], [758, '大散关']], // 《后汉书·刘嘉传》；《唐会要》卷七十五乾元元年八月敕。
     city_datong: [[-295, '平城'], [640, '云州'], [1044, '大同']],
     city_datong2: [[600, '大通']],
     city_dayan: [[794, '大研']],

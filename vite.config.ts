@@ -1313,10 +1313,11 @@ export default defineConfig({
                 // [NEW 2026-06-29] /api/validate-entities
                 //   运行所有校验规则并返回问题列表
                 // ========================================================
-                server.middlewares.use('/api/validate-entities', (req, res) => {
+                server.middlewares.use('/api/validate-entities', async (req, res) => {
                     if (req.method !== 'GET') { res.statusCode = 405; res.end('{}'); return; }
                     try {
-                        const validation = serverValidateEntities();
+                        const { getFactionEmblemKey } = await server.ssrLoadModule('/src/data/FactionEmblems.ts');
+                        const validation = serverValidateEntities(getFactionEmblemKey);
                         res.setHeader('Content-Type', 'application/json');
                         res.end(JSON.stringify({ ok: true, ...validation }));
                     } catch (err: any) {
@@ -5835,7 +5836,7 @@ function serverSkillEditorCreate(body: {
     return { id: nextId };
 }
 
-function serverValidateEntities(): {
+function serverValidateEntities(getFactionEmblemKey: (factionId: string) => string | null): {
     issues: Array<{ level: string; msg: string; factionId?: string }>;
     stats: {
         attackStyle: {
@@ -5914,7 +5915,9 @@ function serverValidateEntities(): {
     // 4. 势力缺旗号
     for (const f of data.factions) {
         if (skipFactions.has(f.id)) continue;
-        if (!data.flags[f.id]) issues.push({ level: 'warn', msg: `势力 "${f.name}" (${f.id}) 缺旗号`, factionId: f.id });
+        if (!data.flags[f.id] && !getFactionEmblemKey(f.id)) {
+            issues.push({ level: 'warn', msg: `势力 "${f.name}" (${f.id}) 缺旗号`, factionId: f.id });
+        }
     }
 
     // 4.5. 势力缺 HistoricalFactionColors 历史势力色

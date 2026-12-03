@@ -908,6 +908,13 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
         battleField
     ) => {
         const allUnits = [...attackers, ...defenders];
+        // 区域战（多军团野战、攻城）不走 onBattleStart，这里同样在战场一带开打 → 显示战场形态
+        const anchor = defenders[0] ?? attackers[0];
+        if (anchor) {
+            const p = anchor.getPosition();
+            const bfId = nearestBattlefieldId(p.lat, p.lng);
+            if (bfId) markBattlefieldFought(bfId);
+        }
         const allIds = allUnits.map((u) => u.id);
         const quest = app.playerQuests?.getQuest();
         const isQuestStoryBattle = !!quest

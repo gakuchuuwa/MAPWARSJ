@@ -1159,9 +1159,10 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         battleType: 'field',
         role: 'attacker',
         targetName: '陈仓',
-        targetCityId: 'city_tianshui',
-        targetLat: 34.58,
-        targetLng: 105.73,
+        // 陈仓在今宝鸡（原误放天水）；大散关建武二年（26）才立，前206 就近锚岐山
+        targetCityId: 'city_qishan',
+        targetLat: 34.36,
+        targetLng: 107.24,
         myTroops: 20000,
         enemyFactionId: 'qin',
         enemyFactionName: '雍国',
@@ -1850,7 +1851,8 @@ export const GENERAL_FIRST_BATTLES: Readonly<Record<string, GeneralFirstBattle>>
         battleType: 'field',
         role: 'attacker',
         targetName: '陈仓',
-        targetCityId: 'city_anding',
+        // 陈仓背渭水而控散关，锚大散关（原误锚泾水上游的安定）
+        targetCityId: 'city_dasanguan',
         targetLat: 34.36,
         targetLng: 107.24,
         myTroops: 16000,

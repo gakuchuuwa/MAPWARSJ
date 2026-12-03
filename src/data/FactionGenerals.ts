@@ -2253,10 +2253,13 @@ export const FACTION_GENERALS: Readonly<Record<string, FactionGeneralEntry>> = {
         { generalId: 'chile_hulvjin', factionId: 'gaoqi_d', cityId: 'city_taiyuan', generalName: '斛律金', portrait: '/assets/WEI/chile_hulvjin.png', eliteName: '高齐骑兵', eliteTier: 4 },
 
         { generalId: 'song_zhangjun', cityId: 'city_lueyang', factionId: 'song', generalName: '张浚', portrait: '/assets/CENTRAL/song_zhangjun.png', eliteName: '川陕宣抚弩手', eliteTier: 3 },
-        { generalId: 'bfe_zhangping', factionId: 'qin', cityId: 'city_changan', generalName: '章平', portrait: '/assets/CENTRAL/bfe_zhangping.png', eliteName: '好畤守军', eliteTier: 4 },
         { generalId: 'qin_wangling', factionId: 'qin', cityId: 'city_changan', generalName: '秦王陵', portrait: '/assets/CENTRAL/qin_wangling.png', eliteName: '秦国甲士', eliteTier: 4 },   // [2026-11-18 编年史补将] 秦五大夫王陵，前259年围邯郸无功（加秦字防与汉王陵混名）
         { generalId: 'qin_lvbuwei', factionId: 'qin', cityId: 'city_changan', generalName: '吕不韦', portrait: '/assets/CENTRAL/qin_lvbuwei.png', eliteName: '秦国甲士', eliteTier: 4 },   // [2026-11-18 编年史补将] 秦相邦，前241年五国攻秦至蕞时坐镇咸阳督军
         { generalId: 'qin_chenjun_shoucheng', factionId: 'qin', cityId: 'city_huaiyang', generalName: '陈郡守丞', portrait: '/assets/CENTRAL/qin_chenjun_shoucheng.png', eliteName: '秦国甲士', eliteTier: 4 },   // [2026-11-18 编年史补将] 泛指：前209年陈涉克陈时战死之陈守丞
+    ],
+
+    yong_zhanghan: [
+        { generalId: 'bfe_zhangping', factionId: 'yong_zhanghan', cityId: 'city_changan', generalName: '章平', portrait: '/assets/CENTRAL/bfe_zhangping.png', eliteName: '好畤守军', eliteTier: 4 }, // 《史记·曹相国世家》载章平军战于好畤南。
     ],
 
     tang: [

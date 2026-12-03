@@ -463,6 +463,7 @@ export class PlayerQuestSystem {
                     this.chronicleNarrating = false;
                     this.chronicleLast = null;
                     this.chronicleOccupy = null;
+                    this.chronicleNarrativeTravel = null;
                     this.narrativeBriefing.reset();
                     this.chronicleMeetCityId = null;
                     this.awaitingPlayerLegionId = null;
@@ -4222,6 +4223,43 @@ export class PlayerQuestSystem {
     /** 沿途改旗上一拍的军团位置（按整段判途经，见 claimRouteCities） */
     private routeClaimLastPos: { hostId: string; pos: { lat: number; lng: number } } | null = null;
 
+    /** 换将叙事场：乱入者从上一个事件地点单骑走到本场出发据点（抵达后再起兵随军开拔，绝不跳转） */
+    private chronicleNarrativeTravel: {
+        ev: ChronicleMainlineEvent;
+        fromCityId: string;
+        fromCityName: string;
+        fromPos: { lat: number; lng: number };
+        tries: number;
+    } | null = null;
+
+    /** 换将叙事场赶路逐拍：乱入者走到出发据点后起兵随军并开播。返回 true＝赶路中，本拍其余逻辑不跑 */
+    private tickChronicleNarrativeTravel(): boolean {
+        const t = this.chronicleNarrativeTravel;
+        if (!t) return false;
+        if (this.deps.isScene13Active?.()) return true;
+        const hero = this.deps.hero;
+        if (hero.isHeld?.()) return true;
+        if (hero.isAttached()) hero.detach({ keepMerit: true });
+        const me = hero.getPosition();
+        if (getEuclideanDistance(me, t.fromPos) <= PLAYER_CITY_ARRIVE_DIST) {
+            this.chronicleNarrativeTravel = null;
+            if (!this.launchChronicleNarrativeMarch(t.ev, null, null)) {
+                console.error(`[编年史] 叙事【${t.ev.title}】抵达【${t.fromCityName}】后起不了兵，主线停在这一场`);
+                gameLog('expedition', `[编年史] ❌ 叙事【${t.ev.title}】抵达【${t.fromCityName}】后起不了兵，主线停住`);
+            }
+            return true;
+        }
+        if (hero.isTraveling()) return true;
+        if (!hero.travelToPoint(t.fromPos, t.fromCityName)) {
+            if (++t.tries > 5) {
+                console.error(`[编年史] 叙事【${t.ev.title}】乱入者无路可达出发据点【${t.fromCityName}】，主线停住`);
+                gameLog('expedition', `[编年史] ❌ 叙事【${t.ev.title}】无路可达【${t.fromCityName}】，主线停住`);
+                this.chronicleNarrativeTravel = null;
+            }
+        }
+        return true;
+    }
+
     /** 编年史战后进占中的军团（玩家随军；抵达改旗后推进主线） */
     private chronicleOccupy: {
         hostId: string;
@@ -4474,6 +4512,44 @@ export class PlayerQuestSystem {
         if (!occ || !city) return false;
         const sameHost = !!last && !!lastHost && !lastHost.isDestroyed && lastHost.getTroops() > 0
             && last.q.generalId === ev.leadGeneralId;
+        if (sameHost) {
+            return this.launchChronicleNarrativeMarch(ev, last, lastHost);
+        }
+        // 🔴 [2026-12-03 主人令「乱入者应该从上一个事件走到宛城，不能跳转」]
+        //    换将叙事场：先离队＋旧军团班师，乱入者从上一事件位置单骑走到本场出发据点（chronicleFrom）；
+        //    抵达出发据点后再起兵随军开拔并开播叙事，绝不瞬移跳转。
+        const from = this.resolveChronicleFromCity(ev.chronicleFrom) ?? this.generalHomeCity(ev.leadGeneralId);
+        const rec = getGeneralRecordByGeneralId(ev.leadGeneralId);
+        if (!from || !rec) return false;
+        if (this.deps.hero.isAttached()) this.deps.hero.detach({ keepMerit: true });
+        if (lastHost && !lastHost.isDestroyed) this.departChronicleHost(lastHost);
+        this.chronicleLast = null;
+        const fromPos = { lat: from.latitude, lng: from.longitude };
+        if (getEuclideanDistance(this.deps.hero.getPosition(), fromPos) <= PLAYER_CITY_ARRIVE_DIST) {
+            return this.launchChronicleNarrativeMarch(ev, null, null);
+        }
+        this.chronicleNarrativeTravel = {
+            ev,
+            fromCityId: from.id,
+            fromCityName: from.name,
+            fromPos,
+            tries: 0,
+        };
+        gameLog('expedition', `[编年史] 叙事【${ev.title}】换将 ${rec.generalName}：乱入者自当前位置前往【${from.name}】会合后再开拔`);
+        return true;
+    }
+
+    /** 实际起兵／续行叙事场：沿史载路线开赴抵达据点并按锚点播报 */
+    private launchChronicleNarrativeMarch(
+        ev: ChronicleMainlineEvent,
+        last: PlayerQuestSystem['chronicleLast'],
+        lastHost: Army | null,
+    ): boolean {
+        const occ = ev.chronicleOccupyAfter;
+        const city = occ ? this.deps.cityManager.getCity(occ.cityId) : null;
+        if (!occ || !city) return false;
+        const sameHost = !!last && !!lastHost && !lastHost.isDestroyed && lastHost.getTroops() > 0
+            && last.q.generalId === ev.leadGeneralId;
         let q: PlayerQuest;
         let host: Army;
         if (sameHost) {
@@ -4546,6 +4622,7 @@ export class PlayerQuestSystem {
         host.setTroops(troops);
         applyLegionCultureComposition(host, host.cultureRegion ?? undefined);
         host.chronicleKeep = true;
+        // 乱入者已走到 chronicleFrom（出发据点），原地入伍随军开拔
         this.recordJoinAndAttach(factionId, host, g.generalId, from);
         const q: PlayerQuest = {
             kind: 'first_battle',
@@ -4560,7 +4637,7 @@ export class PlayerQuestSystem {
             targetCityName: dest.name,
         };
         this.chronicleLast = { q, hostId: host.id, lastPos: { ...host.getPosition() }, wasFollowing: true };
-        gameLog('expedition', `[编年史] 叙事【${ev.title}】换将 ${g.generalName}：自【${from.name}】起兵随军`);
+        gameLog('expedition', `[编年史] 叙事【${ev.title}】换将 ${g.generalName}：于【${from.name}】会合起兵随军`);
         return { q, host };
     }
 
@@ -5222,9 +5299,10 @@ export class PlayerQuestSystem {
     // ── 跟踪 ──────────────────────────────────────────────
     public tick(): void {
         if (this.chronicleProceedDeferred) return;   // 跳年后等下一帧续处理本场（见 chronicleProceed）
-        // 单骑追历史模式新军团时加速（陆上、未入伍）；其余时候恢复原速
-        this.deps.hero.setChaseBoost?.(this.awaitingPlayerLegionId != null);
+        // 单骑追历史模式新军团／赴换将叙事出发据点时加速（陆上、未入伍）；其余时候恢复原速
+        this.deps.hero.setChaseBoost?.(this.awaitingPlayerLegionId != null || this.chronicleNarrativeTravel != null);
         this.tickChronicleDeparting();
+        if (this.tickChronicleNarrativeTravel()) return;
         if (this.tickChronicleOccupy()) return;
         this.tickClassicBriefing();
         this.tickPendingClassicChain();
@@ -5741,6 +5819,7 @@ export class PlayerQuestSystem {
         // 编年史／经典战已开拔的军团：追上即入伍，随军走完剩下的路
         // 🔴 [2026-11-19] 不单认 awaitingPlayerLegionId：只要本场 first_battle 任务军团就是这支，
         //    追上就入伍。否则 awaiting 被清掉后会落到下面「停军弹窗」分支，对话暂停 → 船队卡死。
+        if (this.chronicleNarrativeTravel) return;
         const aq = this.quest;
         if (aq && aq.kind === 'first_battle' && army.id === aq.legionId && !hero.isAttached()) {
             const joinPlayerPos = hero.getPosition();
@@ -6314,6 +6393,7 @@ export class PlayerQuestSystem {
         this.chronicleNarrating = false;
         this.chronicleLast = null;
         this.chronicleOccupy = null;
+        this.chronicleNarrativeTravel = null;
         this.narrativeBriefing.reset();
         this.chronicleMeetCityId = null;
         this.awaitingPlayerLegionId = null;
@@ -6845,6 +6925,7 @@ export class PlayerQuestSystem {
         this.chronicleNarrating = false;
         this.chronicleLast = null;
         this.chronicleOccupy = null;
+        this.chronicleNarrativeTravel = null;
         this.narrativeBriefing.reset();
         this.chronicleMeetCityId = null;
         this.awaitingPlayerLegionId = null;
