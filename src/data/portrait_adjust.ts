@@ -12836,6 +12836,51 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.2,
             "offsetX": -29,
             "offsetY": -5
+        },
+        "/assets/ROMA/luoma_gongheguo_gen_51.png": {
+            "scale": 1.06,
+            "offsetX": 1,
+            "offsetY": -24
+        },
+        "/assets/ROMA/__闲置__ROMA_03.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": -24
+        },
+        "/assets/ROMA/1796274309287-1719dd4e-5519-4daf-bf24-f90d2f9c9563-01a23a4a-6917-7e31-b7c2-6fce3c0fe231.png": {
+            "scale": 1.04,
+            "offsetX": 19,
+            "offsetY": 0
+        },
+        "/assets/ROMA/1796274703794-c9118bdd-a744-4adb-9e85-7523b1e76484-01a23a50-9287-7f59-a708-49dbaa55bebd.png": {
+            "scale": 1.01,
+            "offsetX": 0,
+            "offsetY": -28
+        },
+        "/assets/ROMA/1796274835445-5fa18788-d6a2-4491-970c-9057a5a5b7ea-01a23a52-accd-74a8-9029-1005c640e73a.png": {
+            "scale": 1.18,
+            "offsetX": 0,
+            "offsetY": -21
+        },
+        "/assets/ROMA/1796274881828-cbae02d6-8c50-4896-b00b-3f030250ad77-01a23a52-ebe3-7fc0-b7b7-c1785130d869.png": {
+            "scale": 1.1,
+            "offsetX": -7,
+            "offsetY": 18
+        },
+        "/assets/ROMA/__闲置__ROMA_04.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 0
+        },
+        "/assets/ROMA/bfe_cb_luoma_diguo_5.png": {
+            "scale": 1.1,
+            "offsetX": -7,
+            "offsetY": 18
+        },
+        "/assets/ROMA/aijidiusi.png": {
+            "scale": 1,
+            "offsetX": 0,
+            "offsetY": 11
         }
     },
     "folderGuides": {
