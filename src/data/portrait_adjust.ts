@@ -12798,7 +12798,7 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": -5
         },
         "/assets/CENTRAL/han_d_liubang.png": {
-            "scale": 1.15,
+            "scale": 1.11,
             "offsetX": 13,
             "offsetY": 27
         },
