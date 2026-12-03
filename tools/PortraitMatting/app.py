@@ -58,6 +58,10 @@ BRIGHT_GAMMA_RANGE = (0.45, 2.5)
 # 同时纯绿/黑底的城池图基本无损。
 ISLAND_TOL_RATIO = 0.5
 
+# 立绘输出规格: 3:4, 取现有立绘最多的一档(765x1024 有 2136 张)
+PORTRAIT_W, PORTRAIT_H = 768, 1024
+WEBP_QUALITY = 88
+
 KIND_LABEL = {
     "green": "绿幕",
     "blue": "蓝幕",
@@ -606,14 +610,41 @@ def _color_key(img, img_f, kind, bg_bgr, tolerance, feather, shrink, despeckle_a
     return alpha, f_ref, notes
 
 
+def _to_portrait_spec(bgra):
+    """
+    统一成 3:4 的 PORTRAIT_W x PORTRAIT_H。不裁主体, 只补透明边:
+    偏宽 → 补顶部(人物多在下沿截断, 底边要贴齐); 偏高 → 左右各补一半。
+    """
+    h, w = bgra.shape[:2]
+    if w * PORTRAIT_H > h * PORTRAIT_W:          # 偏宽
+        nh = int(round(w * PORTRAIT_H / PORTRAIT_W))
+        bgra = cv2.copyMakeBorder(bgra, nh - h, 0, 0, 0, cv2.BORDER_CONSTANT, value=0)
+    elif w * PORTRAIT_H < h * PORTRAIT_W:        # 偏高
+        nw = int(round(h * PORTRAIT_W / PORTRAIT_H))
+        left = (nw - w) // 2
+        bgra = cv2.copyMakeBorder(bgra, 0, 0, left, nw - w - left, cv2.BORDER_CONSTANT, value=0)
+    if bgra.shape[:2] == (PORTRAIT_H, PORTRAIT_W):
+        return bgra
+    shrink = bgra.shape[0] > PORTRAIT_H
+    # 透明边上的颜色是 0, 预乘后缩放才不会在边缘拖出黑边
+    a = bgra[:, :, 3:4].astype(np.float32) / 255.0
+    pre = np.dstack([bgra[:, :, :3].astype(np.float32) * a, a * 255.0])
+    pre = cv2.resize(pre, (PORTRAIT_W, PORTRAIT_H),
+                     interpolation=cv2.INTER_AREA if shrink else cv2.INTER_CUBIC)
+    pre = np.clip(pre, 0, 255)
+    a2 = pre[:, :, 3:4] / 255.0
+    rgb = np.where(a2 > 1e-3, pre[:, :, :3] / np.maximum(a2, 1e-3), 0)
+    return np.dstack([np.clip(rgb, 0, 255), pre[:, :, 3:4]]).astype(np.uint8)
+
+
 def smart_remove(img_bytes, bg_mode=BG_MODES[0], tolerance=22, feather=1.0,
                  shrink=0.0, despeckle_area=48, spill=True, spill_radius=3,
                  ai_mode=AI_MODES[0], model_name=DEFAULT_MODEL,
                  island_ratio=ISLAND_TOL_RATIO, bright_eq=False,
                  bright_target=BRIGHT_TARGET, bright_strength=1.0,
-                 keep_main_subject=True):
+                 keep_main_subject=True, portrait_spec=True):
     """
-    统一抠图入口。返回 (png_bytes, 诊断文本)
+    统一抠图入口。返回 (图片bytes, 诊断文本); 立绘规格出 WebP, 否则出 PNG
     """
     arr = np.frombuffer(img_bytes, dtype=np.uint8)
     img = cv2.imdecode(arr, cv2.IMREAD_COLOR)
@@ -735,9 +766,16 @@ def smart_remove(img_bytes, bg_mode=BG_MODES[0], tolerance=22, feather=1.0,
         np.clip(img_f, 0, 255).astype(np.uint8),
         np.clip(alpha * 255.0, 0, 255).astype(np.uint8),
     ])
-    ok, buf = cv2.imencode(".png", bgra)
+    if portrait_spec:
+        bgra = _to_portrait_spec(bgra)
+        notes.append(f"立绘规格: {w}x{h} → {PORTRAIT_W}x{PORTRAIT_H}")
+        # WebP 带透明: 抽样 40 张实测体积约为 PNG 的 1/9
+        ok, buf = cv2.imencode(".webp", bgra, [cv2.IMWRITE_WEBP_QUALITY, WEBP_QUALITY])
+    else:
+        # 城池/建筑图仍存 PNG
+        ok, buf = cv2.imencode(".png", bgra, [cv2.IMWRITE_PNG_COMPRESSION, 9])
     if not ok:
-        raise ValueError("PNG 编码失败")
+        raise ValueError("图片编码失败")
 
     notes.append(f"透明像素 {np.mean(alpha < 0.5)*100:.1f}%")
     return buf.tobytes(), "\n".join(notes)
@@ -750,7 +788,7 @@ def smart_remove(img_bytes, bg_mode=BG_MODES[0], tolerance=22, feather=1.0,
 def process_single_image(image_pil, bg_mode, tolerance, feather, shrink,
                          despeckle_area, spill, spill_radius, ai_mode, model_name,
                          island_ratio, bright_eq, bright_target, bright_strength,
-                         keep_main_subject):
+                         keep_main_subject, portrait_spec):
     if image_pil is None:
         return None, "请先上传图片"
     try:
@@ -759,7 +797,7 @@ def process_single_image(image_pil, bg_mode, tolerance, feather, shrink,
         out_bytes, info = smart_remove(
             buf.getvalue(), bg_mode, tolerance, feather, shrink,
             despeckle_area, spill, spill_radius, ai_mode, model_name, island_ratio,
-            bright_eq, bright_target, bright_strength, keep_main_subject)
+            bright_eq, bright_target, bright_strength, keep_main_subject, portrait_spec)
         return Image.open(io.BytesIO(out_bytes)), info
     except Exception as e:
         print(f"Error processing image: {e}")
@@ -769,7 +807,7 @@ def process_single_image(image_pil, bg_mode, tolerance, feather, shrink,
 def process_batch(input_dir, output_dir, bg_mode, tolerance, feather, shrink,
                   despeckle_area, spill, spill_radius, ai_mode, model_name,
                   island_ratio, bright_eq, bright_target, bright_strength,
-                  keep_main_subject, progress=gr.Progress()):
+                  keep_main_subject, portrait_spec, progress=gr.Progress()):
     if not input_dir or not os.path.exists(input_dir):
         return f"❌ 错误：输入目录 '{input_dir}' 不存在。"
 
@@ -787,14 +825,14 @@ def process_batch(input_dir, output_dir, bg_mode, tolerance, feather, shrink,
     for file_path in progress.tqdm(files, desc="批量处理中"):
         filename = os.path.basename(file_path)
         name, _ = os.path.splitext(filename)
-        output_path = os.path.join(output_dir, f"{name}.png")
+        output_path = os.path.join(output_dir, f"{name}.{'webp' if portrait_spec else 'png'}")
         try:
             with open(file_path, 'rb') as f:
                 data = f.read()
             out_bytes, info = smart_remove(
                 data, bg_mode, tolerance, feather, shrink,
                 despeckle_area, spill, spill_radius, ai_mode, model_name, island_ratio,
-                bright_eq, bright_target, bright_strength, keep_main_subject)
+                bright_eq, bright_target, bright_strength, keep_main_subject, portrait_spec)
             with open(output_path, 'wb') as f:
                 f.write(out_bytes)
             processed += 1
@@ -828,8 +866,9 @@ with gr.Blocks(title="智能抠图工具", theme=gr.themes.Soft()) as demo:
         keep_main_cb = gr.Checkbox(value=True, label="只保留主体人物（自动清除人物外的杂物、漂浮条纹、边角残块）")
         model_dd = gr.Dropdown(models, value=DEFAULT_MODEL, label="AI 模型（birefnet-portrait 专精人像发丝）")
         ai_mode_r = gr.Radio(AI_MODES, value=AI_MODES[0], label="色键模式下的 AI 辅助")
-    # 城池图常有不相连的塔楼/树, 切到色键模式时默认关掉"只留主体", 免得被删
-    bg_mode_r.change(lambda m: m == BG_MODES[0], bg_mode_r, keep_main_cb)
+        spec_cb = gr.Checkbox(value=True, label=f"立绘规格输出（统一 3:4 · {PORTRAIT_W}×{PORTRAIT_H} · WebP，只补透明边不裁主体；关掉则原尺寸存 PNG）")
+    # 城池图常有不相连的塔楼/树, 也不是 3:4, 切到色键模式时默认关掉"只留主体"和"立绘规格"
+    bg_mode_r.change(lambda m: (m == BG_MODES[0],) * 2, bg_mode_r, [keep_main_cb, spec_cb])
 
     with gr.Accordion("🔧 精细参数", open=False):
         with gr.Row():
@@ -858,7 +897,7 @@ with gr.Blocks(title="智能抠图工具", theme=gr.themes.Soft()) as demo:
 
     params = [bg_mode_r, tol_s, feather_s, shrink_s, speck_s, spill_cb, spill_r,
               ai_mode_r, model_dd, island_s, bright_cb, bright_t, bright_str,
-              keep_main_cb]
+              keep_main_cb, spec_cb]
 
     with gr.Tabs():
         with gr.TabItem("批量处理文件夹"):
@@ -879,7 +918,7 @@ with gr.Blocks(title="智能抠图工具", theme=gr.themes.Soft()) as demo:
                     submit_btn = gr.Button("🚀 开始抠图", variant="primary")
                 with gr.Column():
                     output_img = gr.Image(type="pil", label="抠图结果 (含透明通道)",
-                                          image_mode="RGBA", format="png")
+                                          image_mode="RGBA", format="webp")
                     diag_box = gr.Textbox(label="诊断信息", interactive=False, lines=6)
 
             submit_btn.click(fn=process_single_image,
