@@ -161,7 +161,7 @@ export function render(this: Scene13WarLayer): void {
     this.perfStats.decorTotal = this.decorSprites.length;
     this.perfStats.decorDrawn = decorDrawnCount;
     this.perfStats.decorCulled = this.decorSprites.length - decorDrawnCount;
-    // 留下的尸体：死亡动画逐帧画（全程不透明，播完即烙地面）
+    // 留下的尸体：逐帧画死亡动画，以及河中漂行时的死亡末帧。
     for (const c of this.corpses) {
         const it = take();
         it.kind = 'unit';

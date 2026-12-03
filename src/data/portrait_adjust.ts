@@ -12811,6 +12811,16 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 25
+        },
+        "/assets/WEI/bfe3_18.png": {
+            "scale": 1.16,
+            "offsetX": 6,
+            "offsetY": 8
+        },
+        "/assets/MONGOL/xiongnu_gen_42.png": {
+            "scale": 1.18,
+            "offsetX": 0,
+            "offsetY": 13
         }
     },
     "folderGuides": {

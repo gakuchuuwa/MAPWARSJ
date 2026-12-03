@@ -211,6 +211,13 @@ function defBuildingShooters(name: string): number {
 const SKILL_KILL_SPREAD_SEC = 2.4;
 /** 每帧最多烙进地面的尸体数（见 stepCorpses）：【败】一次几百具时分摊到后续几帧 */
 const CORPSE_BAKE_PER_FRAME = 24;
+const RIVER_CORPSE_DRIFT_LIMIT = 64;
+const RIVER_CORPSE_DRIFT_SEC = 7;
+const RIVER_CORPSE_DRIFT_SPEED = 32;
+const RIVER_CORPSE_AXES = Array.from({ length: 8 }, (_, i) => {
+    const angle = i * Math.PI / 8;
+    return { x: Math.cos(angle), y: Math.sin(angle) };
+});
 /** 自己最近几计不重复（见 SIX_CYCLE_NEXT） */
 const SIX_RECENT_NO_REPEAT = 3;
 /** 三势计池（六计三类见 `SIX_SET_TO_TRI_CLASS`）：优势＝优势组＋均势组；劣势＝劣势组＋均势组；均势＝六计全有 */
@@ -587,6 +594,7 @@ export class Scene13WarLayer {
     private trigger = TRIGGER;
     /** 尸体保留累加器（每方一个，攒够 1 留一具）：确定性均匀，不随机斑驳。见 corpseKeepChance */
     private corpseAcc: [number, number] = [0, 0];
+    private riverCorpseCount = 0;
     /** 各方已阵亡人口（象车按 pop 加权，与 initPool 同口径），算留尸/溃逃比例用；每场开局在 initPool 处清零 */
     private deadPop: [number, number] = [0, 0];
     /** 本场已打了多少秒（真实秒，开场列阵也算）。见 HARD_STOP_SEC / NO_KILL_SEC */
@@ -3365,6 +3373,7 @@ export class Scene13WarLayer {
             // 开局总兵力存档（精灵），供 getInitialTroops 回写战斗面板演出进度用
             this.deadPop = [0, 0];
             this.corpseAcc = [0, 0];
+            this.riverCorpseCount = 0;
             this.initPool = [0, 1].map(f =>
                 Math.max(1, this.spawns.reduce((n, s) => n + (s.f === f ? s.pool * s.pop : 0), 0)),
             ) as [number, number];
@@ -10601,16 +10610,65 @@ export class Scene13WarLayer {
     }
 
     /**
-     * 尸体推进：死亡动画播完的烙进地面。
+     * 尸体推进：死亡动画播完后，部分河中尸体先漂行，再烙进地面。
      * 🔴 [2026-10-27 主人报「释放败战计，就是减兵，会卡一下」] 【败】同一帧折损几百人且全部留尸 ⇒ 3 秒后几百具同帧播完、
      *    同帧 bakeCorpse（每具一次带 filter 的 drawImage）⇒ 一帧卡住。每帧最多烙 CORPSE_BAKE_PER_FRAME 具，
      *    其余照旧按死亡末帧逐帧画着（Scene13Render 里 fr ≥ DEATH_ANIM 冻结末帧），下几帧再烙，画面不变。
      */
     private stepCorpses(dt: number): void {
         let baked = 0;
+        let drifting = 0;
+        const gl = this.groundLayerGL;
+        const river = gl && !gl.isIce && this.environmentPlan?.waterKind === 'river' ? gl : null;
+        const w = this.worldCX * 2, h = this.worldCY * 2;
+        const hasCurrent = (x: number, y: number): boolean => {
+            if (!river) return false;
+            const cell = river.screenToCell(x, y, w, h);
+            return !!cell && river.getWaterDensityAt(cell.gx, cell.gy) >= 0.6
+                && river.isWaterAt(x, y, w, h) && !river.isMoatAt(x, y, w, h) && !river.isBridgeAt(x, y, w, h);
+        };
         for (const c of this.corpses) {
+            const previousAge = c.t;
             c.t += dt;
-            if (c.keep !== true && c.t >= DEATH_ANIM && baked < CORPSE_BAKE_PER_FRAME) {
+            if (c.keep === true || c.t < DEATH_ANIM) continue;
+
+            if (c.drift === undefined) {
+                c.drift = false;
+                if (hasCurrent(c.x, c.y) && ++this.riverCorpseCount % 3 === 0 && drifting < RIVER_CORPSE_DRIFT_LIMIT) {
+                    // 地形只有水域，沿局部连续水面最长的方向模拟漂流。
+                    let bestLength = 1;
+                    for (const axis of RIVER_CORPSE_AXES) {
+                        let length = 0;
+                        for (const sign of [-1, 1]) {
+                            for (let distance = 24; distance <= 720; distance += 48) {
+                                if (!hasCurrent(c.x + sign * axis.x * distance, c.y + sign * axis.y * distance)) break;
+                                length++;
+                            }
+                        }
+                        if (length > bestLength && hasCurrent(c.x + axis.x * 24, c.y + axis.y * 24)) {
+                            bestLength = length;
+                            c.drift = axis;
+                        }
+                    }
+                }
+            }
+
+            if (c.drift) {
+                const stopAge = DEATH_ANIM + RIVER_CORPSE_DRIFT_SEC;
+                const distance = Math.max(0, Math.min(c.t, stopAge) - Math.max(previousAge, DEATH_ANIM)) * RIVER_CORPSE_DRIFT_SPEED;
+                const x = c.x + c.drift.x * distance, y = c.y + c.drift.y * distance;
+                if (hasCurrent(x, y)) {
+                    c.x = x;
+                    c.y = y;
+                    if (c.t < stopAge) {
+                        drifting++;
+                        continue;
+                    }
+                }
+                c.drift = false;
+            }
+
+            if (baked < CORPSE_BAKE_PER_FRAME) {
                 if (this.bakeCorpse(c)) { c.keep = true; baked++; }   // 烙成功才标记；DE meta 未就绪返回 false，下帧重试
             }
         }

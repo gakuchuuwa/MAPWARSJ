@@ -1,9 +1,9 @@
 /**
  * 战场显示状态（全局单例）。
  *
- * 🔴 [2026-09-12 主人定死]「你知道什么是战场吗，打完了才叫战场，没打的不叫战场」——
- *   战场（`src/data/Battlefields.ts` 里的 `bf_*`，单独存表）平时**只显示地名**，
- *   **该场战斗结束**（打完了）才显示**战场形态**（拒马/尸体/骨骸…）。没打的一律不显示形态。
+ * 🔴 [2026-12-03 主人定「战场据点有两种显示方式，1是战后显示，2是年代显示」]
+ *   战场（`src/data/Battlefields.ts` 里的 `bf_*`，单独存表）到年份显示地名；形态（拒马/尸体/骨骸…）：
+ *   ① 战后显示＝本模块记的「这一带已开打」；② 年代显示＝发生年的次年起（`BattlefieldLayer` 按年份判，不经本模块）。
  *
  * 写入：`GameAppCombatHooks` onBattleStart（任何模式，在战场 25km 内开打即标记，2026-12-01 主人定「触发战斗后显示」）；
  *       `HistoricalEventManager`（旧剧本战斗结束时也标记）。
@@ -29,7 +29,7 @@ export function markBattlefieldFought(battlefieldId: string): void {
     }
 }
 
-/** 某战场是否已打完（打完才显示形态） */
+/** 某战场这一带是否已开打（战后显示形态） */
 export function isBattlefieldFought(battlefieldId: string): boolean {
     return foughtBattlefieldIds.has(battlefieldId);
 }

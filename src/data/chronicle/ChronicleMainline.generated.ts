@@ -7777,7 +7777,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
     {
         "id": "evt_0368a",
         "baton": "18",
-        "year": -206,
+        "year": -207,
         "season": 3,
         "title": "刘邦入咸阳",
         "kind": "narrative",
@@ -7788,7 +7788,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         },
         "leadGeneralId": "han_d_liubang",
         "strategic": [
-            "巨鹿之战击破北方秦军主力，刘邦率军西进，招降宛城后拔营前行，攻破武关。公元前二〇六年，刘邦先诸侯一步进抵霸上。秦王子婴素车白马，在轵道旁奉玺符出降。刘邦随之进入咸阳，封存秦国府库，旋即还军霸上，与关中父老约法三章，秦国就此覆亡。"
+            "巨鹿之战击破北方秦军主力，刘邦率军西进，招降宛城后拔营前行，攻破武关。公元前二〇七年冬，刘邦先诸侯一步进抵霸上。秦王子婴素车白马，在轵道旁奉玺符出降。刘邦随之进入咸阳，封存秦国府库，旋即还军霸上，与关中父老约法三章，秦国就此覆亡。"
         ],
         "tactical": [],
         "source": "史记·高祖本纪",
@@ -8278,32 +8278,40 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "安徽灵璧垓下至乌江",
             "routeVia": [
                 {
-                    "name": "彭城",
-                    "lat": 34.27,
-                    "lng": 117.18,
+                    "name": "宛丘",
+                    "lat": 33.63,
+                    "lng": 114.7,
                     "leg": {
                         "mode": "land",
                         "hops": [
                             {
-                                "id": "city_lanling",
-                                "name": "氶城",
-                                "lat": 34.798005,
-                                "lng": 117.647095
+                                "id": "city_bianliang",
+                                "name": "开封",
+                                "lat": 34.8,
+                                "lng": 114.31
+                            },
+                            {
+                                "id": "city_yongqiu",
+                                "name": "雍丘",
+                                "lat": 34.55,
+                                "lng": 114.78
                             }
                         ]
+                    }
+                },
+                {
+                    "name": "谯县",
+                    "lat": 33.88,
+                    "lng": 115.77,
+                    "leg": {
+                        "mode": "land",
+                        "hops": []
                     }
                 }
             ],
             "routeFinalLeg": {
                 "mode": "land",
-                "hops": [
-                    {
-                        "id": "city_xucheng",
-                        "name": "符离",
-                        "lat": 33.65,
-                        "lng": 116.97
-                    }
-                ]
+                "hops": []
             },
             "chronicleFrom": "city_hulaoguan",
             "targetLat": 33.328,

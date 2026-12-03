@@ -624,9 +624,11 @@ export interface WarCorpse {
     key: string;
     dir: number;
     t: number;
+    /** 未判定为 undefined，漂行时记录河道方向，停下或留在原处为 false。 */
+    drift?: { x: number; y: number } | false;
     /**
      * 已烙标记：true = 已烙进地面（待移除）。corpses 里只剩「确定保留」的尸体，
-     * 死亡动画播完即烙。留不留由 pushCorpse 在死亡时裁定。见 corpseKeepChance。
+     * 死亡动画及可能的漂行结束后烙印。留不留由 pushCorpse 在死亡时裁定。见 corpseKeepChance。
      */
     keep?: boolean;
 }
