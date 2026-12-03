@@ -3468,7 +3468,10 @@ export class Scene13WarLayer {
                             this.battleBriefingSpeaking = false;
                             return;
                         }
-                        speechAnnouncer.announceBriefing(briefingParas[paraIdx++], speakNextPara, undefined, undefined, 'tactical');
+                        speechAnnouncer.announceBriefing(briefingParas[paraIdx++], (skipped) => {
+                            if (skipped) paraIdx = briefingParas.length;
+                            speakNextPara();
+                        }, undefined, undefined, 'tactical');
                     };
                     speakNextPara();
                 };

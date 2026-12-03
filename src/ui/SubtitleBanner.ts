@@ -15,6 +15,7 @@ const FADE_MS = 450;
 
 export class SubtitleBanner {
     private static el: HTMLDivElement | null = null;
+    private static closeButton: HTMLButtonElement;
     private static hideTimer: number | null = null;
     private static flowTimer: number | null = null;
     private static fadeTimer: number | null = null;
@@ -121,9 +122,46 @@ export class SubtitleBanner {
                     color: #faf1dc;
                     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.96), 0 0 12px rgba(0, 0, 0, 0.72), 0 0 10px rgba(212, 175, 55, 0.12);
                 }
+                #${BANNER_ID} .sub-close {
+                    position: absolute;
+                    top: 50%;
+                    right: 8px;
+                    transform: translateY(-50%);
+                    width: 26px;
+                    height: 26px;
+                    padding: 0;
+                    border: 1px solid #bda66a99;
+                    border-radius: 4px;
+                    background: #1b150fe8;
+                    color: #faf1dc;
+                    font: 18px/1 sans-serif;
+                    cursor: pointer;
+                    pointer-events: auto;
+                }
+                #${BANNER_ID} .sub-close:hover,
+                #${BANNER_ID} .sub-close:focus-visible {
+                    border-color: #faf1dc;
+                    background: #3b2d1c;
+                }
+                #${BANNER_ID}.close-only {
+                    left: auto;
+                    right: 24px;
+                    width: 42px;
+                    height: 32px;
+                    padding: 0;
+                    background: none;
+                }
+                #${BANNER_ID}.close-only::before, #${BANNER_ID}.close-only::after { content: none; }
             `;
         const el = document.createElement('div');
         el.id = BANNER_ID;
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'sub-close';
+        close.textContent = '×';
+        close.setAttribute('aria-label', '跳过播报');
+        close.addEventListener('pointerdown', (event) => event.stopPropagation());
+        this.closeButton = close;
         document.body.appendChild(el);
         this.el = el;
         return el;
@@ -176,7 +214,7 @@ export class SubtitleBanner {
      *   **一整句只占一屏**：赶路播报的一条路就是一句话，字幕必须整句一起出，
      *   不再切成「(1/3)(2/3)」轮播（那是第二条时钟，也正是主人看到的「分句显示」）。
      */
-    static show(text: string, fallbackHoldMs = 9000, multiline = false, singleScreen = false): void {
+    static show(text: string, fallbackHoldMs = 9000, multiline = false, singleScreen = false, onSkip?: () => void): void {
         const el = this.ensure();
         this.clearAllTimers();
 
@@ -185,6 +223,13 @@ export class SubtitleBanner {
         //    那是干活的面板，字幕只会挡路。判据是面板在不在 DOM 里，与页面路径无关
         //    （道路编辑器是**游戏页里的面板**，不是独立页，所以按路径判断没用）。
         if (document.getElementById('vector-road-editor-panel')) return;
+
+        el.classList.toggle('close-only', !text);
+        this.closeButton.onclick = (event) => {
+            event.stopPropagation();
+            this.hide();
+            onSkip?.();
+        };
 
         // 如果是多行长文，智能切片为 1~2 行的微电影片段
         // 🔴 [2026-09-25 主人「字幕显示方式不对，可以把屏幕做的更宽些」] 每幕字数 85 → 140：
@@ -268,6 +313,8 @@ export class SubtitleBanner {
     }
 
     private static reveal(el: HTMLDivElement): void {
+        el.appendChild(this.closeButton);
+        this.closeButton.hidden = false;
         if (this.revealRaf !== null) {
             cancelAnimationFrame(this.revealRaf);
             this.revealRaf = null;
@@ -436,6 +483,8 @@ export class SubtitleBanner {
     static hide(): void {
         this.clearAllTimers();
         if (this.el) {
+            this.closeButton.hidden = true;
+            this.closeButton.onclick = null;
             this.el.style.opacity = '0';
             this.el.style.transform = 'translateY(4px)';
         }

@@ -46,8 +46,8 @@ interface SpeakOptions {
   voice?: EdgeVoice;
   /** TTS 真正开口时回调（技能 Cut-in 与念名同刻；引擎无 onstart 时在 speak 前兜底） */
   onStart?: () => void;
-  /** 念完 / 被丢弃后回调（技能释放脉冲串行队列用） */
-  onDone?: () => void;
+  /** 念完、被丢弃或玩家跳过后回调；主动跳过时传 true。 */
+  onDone?: (skipped?: boolean) => void;
 }
 
 function getTacticalSkillName(factionId: string, generalId?: string): string {
@@ -598,7 +598,7 @@ export class SpeechAnnouncer {
    */
   public announceBriefing(
     text: string,
-    onDone?: () => void,
+    onDone?: (skipped?: boolean) => void,
     onStart?: () => void,
     minBannerMs?: number,
     mode: "strategic" | "tactical" = "strategic",
@@ -609,13 +609,13 @@ export class SpeechAnnouncer {
     // 战事两段播报压低背景音乐；念完后多等 1.5 秒再恢复，段与段之间连成一次压低，不忽高忽低
     if (this.briefingBgmReleaseTimer) { window.clearTimeout(this.briefingBgmReleaseTimer); this.briefingBgmReleaseTimer = 0; }
     audioManager.setBriefingBgmDuck(true);
-    const doneWithRelease = (): void => {
+    const doneWithRelease = (skipped?: boolean): void => {
       if (this.briefingBgmReleaseTimer) window.clearTimeout(this.briefingBgmReleaseTimer);
       this.briefingBgmReleaseTimer = window.setTimeout(() => {
         this.briefingBgmReleaseTimer = 0;
         audioManager.setBriefingBgmDuck(false);
       }, 1500);
-      onDone?.();
+      onDone?.(skipped);
     };
     this.speak(line, {
       onStart,
@@ -1161,6 +1161,7 @@ export class SpeechAnnouncer {
 
   private stopActiveEdgeAudio(): void {
     if (!this.activeEdgeAudio) return;
+    URL.revokeObjectURL(this.activeEdgeAudio.src);
     try { this.activeEdgeAudio.pause(); this.activeEdgeAudio.src = ""; } catch { /* ignore */ }
     this.activeEdgeAudio = null;
   }
@@ -1195,6 +1196,7 @@ export class SpeechAnnouncer {
         };
         const voiceLabel = opts?.voice === "zh-CN-XiaoxiaoNeural" ? "晓晓 Neural（观众互动层）" : "云健 Neural（旁白层）";
         audio.onplay = () => {
+          if (cb.isSettled()) return;
           console.log(`[Speech] 使用: ${voiceLabel} (直连微软)`);
           // 字幕超过两行要切屏：把这句真实时长交给字幕条配节奏（onPlay 里才 show 字幕）
           SubtitleBanner.setNextSpeechDuration(audio.duration * 1000);
@@ -1267,23 +1269,27 @@ export class SpeechAnnouncer {
     let bannerShown = false;
     let bannerShownAt = 0;
     let bannerFallbackTimer = 0;
+    let skipSpeech: (() => void) | undefined;
     const showBanner = (): void => {
-      if (bannerShown || !opts?.banner) return;
+      if (bannerShown) return;
       bannerShown = true;
       bannerShownAt = Date.now();
       window.clearTimeout(bannerFallbackTimer);
       // 停留要盖住整段语音：短句仍是 9s，长段按估算时长走（settle 时会提前收）
-      const hold = Math.max(opts.bannerMinMs ?? 0, Math.min(opts.maxWaitMs ?? 9000, Math.max(9000, 1500 + opts.banner.length * 400)));
-      SubtitleBanner.show(opts.banner, hold, opts.bannerMultiline === true, opts.bannerSingleScreen === true);
+      const banner = opts?.banner ?? "";
+      const hold = banner
+        ? Math.max(opts?.bannerMinMs ?? 0, Math.min(opts?.maxWaitMs ?? 9000, Math.max(9000, 1500 + banner.length * 400)))
+        : Math.min(opts?.maxWaitMs ?? 15000, 1500 + text.length * 400);
+      SubtitleBanner.show(banner, hold, opts?.bannerMultiline === true, opts?.bannerSingleScreen === true, () => skipSpeech?.());
     };
-    if (opts?.banner) bannerFallbackTimer = window.setTimeout(showBanner, 1500);
 
     if (typeof window === "undefined" || !("speechSynthesis" in window)) {
-      showBanner();
+      if (typeof window !== "undefined" && opts?.banner) showBanner();
       opts?.onStart?.();
       opts?.onDone?.();
       return;
     }
+    bannerFallbackTimer = window.setTimeout(showBanner, 1500);
     const synth = window.speechSynthesis;
 
     if (opts?.sTier) {
@@ -1326,17 +1332,23 @@ export class SpeechAnnouncer {
       showBanner();          // 字幕与真正开口同刻
       opts?.onStart?.();
     };
-    const settle = () => {
+    const settle = (skipped = false) => {
       if (settled) return;
       settled = true;
       if (this.activeSettleCallback === settle) this.activeSettleCallback = null;
+      if (skipped) {
+        try { synth.cancel(); } catch { /* ignore */ }
+        this.stopActiveEdgeAudio();
+      }
       fireStart();
       window.clearTimeout(safety);
       window.clearTimeout(bannerFallbackTimer);
 
       const finish = () => {
         if (opts?.sTier) this.sTierBusyUntilMs = 0;
-        if (opts?.banner) {
+        if (skipped || !opts?.banner) {
+          if (isCurrent()) SubtitleBanner.hide();
+        } else {
         // 🔴 [2026-09-16 主人报障「字幕显示一下就没了」]
         //    SubtitleBanner 是全局单例。settle 里安排完这个延迟 hide 就立刻 onDone，
         //    调用方随即念下一段并 show 出新字幕 —— 1.2s 后这个定时器照样触发，
@@ -1346,7 +1358,7 @@ export class SpeechAnnouncer {
           window.setTimeout(() => { if (isCurrent()) SubtitleBanner.hide(); }, Math.max(1200, minLeft));
         }
         if (this.currentSpeech?.seq === mySeq) this.currentSpeech = null;
-        opts?.onDone?.();
+        opts?.onDone?.(skipped);
         this.endSpeechDuckSessionIfIdle();
         this.drainPendingSTier();
       };
@@ -1357,6 +1369,7 @@ export class SpeechAnnouncer {
       //    字幕该停多久由它自己的 hold 管（见 showBanner），管不着语音的节奏。
       finish();
     };
+    skipSpeech = () => { if (isCurrent()) settle(true); };
     this.activeSettleCallback = settle;
     safety = window.setTimeout(settle, duckSafetyMs);
 
@@ -1425,11 +1438,13 @@ export class SpeechAnnouncer {
           }
 
           utterance.onstart = () => {
+            if (settled || !isCurrent()) return;
             this.beginSpeechDuckSession();
             fireStart();
           };
-          utterance.onend = settle;
+          utterance.onend = () => settle();
           utterance.onerror = (ev) => {
+            if (settled || !isCurrent()) return;
             const err = (ev as SpeechSynthesisErrorEvent).error;
             // cancel / 换句打断：忽略，勿顺延或 settle（否则会误杀新一句）
             if (err === "interrupted" || err === "canceled") return;

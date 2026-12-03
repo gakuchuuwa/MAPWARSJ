@@ -13,7 +13,7 @@
 import type { ChronicleStrategicAnchor } from '../data/chronicle/ChronicleTypes';
 import { findStrategicAnchorPass } from '../data/chronicle/strategicAnchorPass';
 
-type SpeakFn = (text: string, onDone?: () => void, onStart?: () => void, minBannerMs?: number) => void;
+type SpeakFn = (text: string, onDone?: (skipped?: boolean) => void, onStart?: () => void, minBannerMs?: number) => void;
 
 export interface StrategicAnchoredItem {
     text: string;
@@ -360,8 +360,13 @@ export class ClassicBattleBriefingRunner {
         const speak = this.getSpeak();
         if (!speak) { this.speaking = false; return; }
         const line = this.queue.shift()!;
+        const generalId = this.generalId;
         this.speaking = true;
-        speak(line, () => {
+        speak(line, (skipped) => {
+            if (skipped && this.generalId === generalId) {
+                this.forceComplete();
+                return;
+            }
             if (!this.stopRequested && this.queue.length > 0) {
                 if (SCREEN_GAP_MS > 0) {
                     this.gapTimer = setTimeout(() => { this.gapTimer = null; this.next(); }, SCREEN_GAP_MS);

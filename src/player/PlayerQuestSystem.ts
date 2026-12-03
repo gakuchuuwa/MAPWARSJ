@@ -314,7 +314,7 @@ export interface PlayerQuestDeps {
      * 不走上方那个 toast（那是到达/入伍/报错的操作提示，两者不能混）。
      * `onDone` 在念完时回调，调用方据此推下一段。
      */
-    announceBriefing?: (text: string, onDone?: () => void, onStart?: () => void, minBannerMs?: number) => void;
+    announceBriefing?: (text: string, onDone?: (skipped?: boolean) => void, onStart?: () => void, minBannerMs?: number) => void;
     kickLegionAi: (armyId: string) => void;
     /** 某点是否在当前战略地图画面内（可选；班师解散已改为原地渐隐，暂未再读） */
     isOnScreen?: (pos: { lat: number; lng: number }) => boolean;
@@ -4124,7 +4124,7 @@ export class PlayerQuestSystem {
 
     /**
      * 编年史随行军团沿途改旗：只改路过的空白据点（该据点此刻无在场武将）归本方；
-     * 🔴 [2026-11-19 主人定「看据点不看势力」] 据点无在场武将 → 路过改旗；有在场武将挂在该据点 → 不动
+     * 🔴 [2026-11-19 主人定「看据点不看势力」] 据点无在场武将 → 路过改旗；有属于该城当前归属势力的在场武将挂在该据点 → 不动
      *    （2026-11-17 曾按「整势力无在场武将」判，阿契美尼德有将在场时途经塔普萨库斯也不改；改为据点级）。
      *    本场对手势力据点不因「敌方」特判改旗（温泉关斯巴达路过雅典曾因此收城，已删）。
      * 本场有专门战后归属或进占安排的据点由该场结算。
@@ -4150,8 +4150,9 @@ export class PlayerQuestSystem {
         for (const c of this.deps.cityManager.getCities()) {
             if (!c.factionId || c.factionId === mine || reservedCityIds.has(c.id)) continue;
             if (minDistanceToPolyline({ lat: c.latitude, lng: c.longitude }, [prev, pos]) > ROUTE_CLAIM_RADIUS_DEG) continue;
-            // 据点级：挂在该城的在场武将视为「守着」，有则不动
-            if (getCityAnchoredGenerals(c.id).some((g) => isGeneralOnStage(g.generalId))) continue;
+            // 据点级：挂在该城、且属于该城当前归属势力的在场武将才算「守着」，有则不动
+            //    （路过的主将本人、别的势力的将挂在这城都不算：刘邦过南郑、秦亡后的咸阳曾因此不改旗）
+            if (getCityAnchoredGenerals(c.id).some((g) => g.factionId === c.factionId && isGeneralOnStage(g.generalId))) continue;
             setChronicleCityOwner(c.id, mine, { route: true });
             this.deps.cityManager.updateCity(c.id, { factionId: mine }, { skipCaptureLog: true });
             gameLog('expedition', `[编年史] ${host.name} 途经【${c.name}】→ 归 ${q.factionName}`);
@@ -4661,7 +4662,7 @@ export class PlayerQuestSystem {
                 this.chronicleProceed();
                 return;
             }
-            speak(lines[i], () => next(i + 1));
+            speak(lines[i], (skipped) => next(skipped ? lines.length : i + 1));
         };
         next(0);
     }
@@ -4970,7 +4971,12 @@ export class PlayerQuestSystem {
                     if (si < sentences.length) {
                         const sentence = sentences[si];
                         si++;
-                        speak(sentence, () => { speakNextSentence(); }, si === 1 ? () => { tSpeak = Date.now(); } : undefined,
+                        speak(sentence, (skipped) => {
+                            if (!skipped) { speakNextSentence(); return; }
+                            if (this.briefingCancelled || !journeyAlive()) return;
+                            this.flushBriefingTrace(key, 'aborted');
+                            this.clearJourneyBriefing();
+                        }, si === 1 ? () => { tSpeak = Date.now(); } : undefined,
                             this.soloJourney ? MAINLINE_MIN_LINE_MS : undefined);
                         return;
                     }

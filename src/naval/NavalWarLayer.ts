@@ -1350,7 +1350,10 @@ export class NavalWarLayer {
                     this.battleBriefingSpeaking = false;
                     return;
                 }
-                speechAnnouncer.announceBriefing(paras[idx++], speakNext, undefined, undefined, 'tactical');
+                speechAnnouncer.announceBriefing(paras[idx++], (skipped) => {
+                    if (skipped) idx = paras.length;
+                    speakNext();
+                }, undefined, undefined, 'tactical');
             };
             speakNext();
         };

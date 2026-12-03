@@ -68,7 +68,7 @@ export function chronicleOwnershipAt(year: number): ReadonlyMap<string, string> 
     const out = new Map<string, string>();
     if (!isChronicleActive()) return out;
     const tableYear = new Map<string, number>();
-    // 🔴 [2026-12-02 主人「据点换旗就两种：战后变旗，战后就变；年代变了，据点就换旗」] 年代归属只看年份，不压到哪一场打完
+    // 🔴 [2026-12-03 主人定换旗三种：军团路过、战后变旗、年代变旗] 年代归属只看年份，不压到哪一场打完；路过与战后由下面 cityOwners 改写
     for (const [cityId, rows] of Object.entries(CHRONICLE_CITY_OWNERSHIP)) {
         let hit: readonly [number, string] | undefined;
         for (const row of rows) {

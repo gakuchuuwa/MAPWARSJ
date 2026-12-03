@@ -880,7 +880,7 @@ export const CITY_FOUNDED_YEAR: Record<string, number> = {
     city_donghai: 1616, // 约1616阮主时代置越南洞海门城
     city_wanxiang: 1560, // 1560澜沧王国赛塔提拉迁都万象
     city_shunchang: -221, // 秦置汝阴县（阜阳）
-    city_dasanguan: 26, // 《后汉书·刘嘉传》载延岑入散关至陈仓，《资治通鉴》系于建武二年。
+    city_dasanguan: -747, // 据点代表方圆50km：东北20km的陈仓，《史记·秦本纪》文公十九年得陈宝于陈仓北阪。
     city_zijingguan: -300, // 战国赵置关（紫荆关前身）
     city_zaoyang: -202, // 汉置蔡阳县（枣阳）
     city_hoabinh: 1600, // 约17世纪阮主时期置越南和平地（芒族故地）

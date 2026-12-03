@@ -240,7 +240,7 @@
   "year": -544,
   "cityId": "city_halikanasu",
   "city": "哈利卡纳苏斯",
-  "was": "ldiya",
+  "was": "panshu",
   "to": "aqimeinide",
   "until": -539,
   "by": "表项-539",
@@ -886,6 +886,24 @@
   "ev": "evt_0026",
   "title": "佩鲁西姆战役",
   "year": -525,
+  "cityId": "city_jiasa",
+  "city": "加沙",
+  "was": "panshu",
+  "to": "aqimeinide",
+  "until": -494,
+  "by": "表项-494",
+  "stuck": 31,
+  "tableNow": "feilisidin",
+  "nextRow": [
+   -494,
+   "aqimeinide"
+  ]
+ },
+ {
+  "idx": 7,
+  "ev": "evt_0026",
+  "title": "佩鲁西姆战役",
+  "year": -525,
   "cityId": "city_awalisi",
   "city": "阿瓦里斯",
   "was": "aiji",
@@ -893,6 +911,24 @@
   "until": -494,
   "by": "表项-494",
   "stuck": 31,
+  "tableNow": "aqimeinide",
+  "nextRow": [
+   -494,
+   "aqimeinide"
+  ]
+ },
+ {
+  "idx": 10,
+  "ev": "evt_0041",
+  "title": "斯特鲁马河战役",
+  "year": -512,
+  "cityId": "city_anfeibolisi",
+  "city": "安菲波利斯",
+  "was": "panshu",
+  "to": "aqimeinide",
+  "until": -494,
+  "by": "表项-494",
+  "stuck": 18,
   "tableNow": "aqimeinide",
   "nextRow": [
    -494,
@@ -1044,6 +1080,24 @@
   ]
  },
  {
+  "idx": 31,
+  "ev": "evt_0145",
+  "title": "库梓库斯战役",
+  "year": -410,
+  "cityId": "city_mytilene",
+  "city": "米蒂利尼",
+  "was": "xila",
+  "to": "lagoniya",
+  "until": -404,
+  "by": "表项-404",
+  "stuck": 6,
+  "tableNow": "xila",
+  "nextRow": [
+   -404,
+   "lagoniya"
+  ]
+ },
+ {
   "idx": 33,
   "ev": "evt_0152",
   "title": "羊河口海战",
@@ -1062,21 +1116,21 @@
   ]
  },
  {
-  "idx": 33,
-  "ev": "evt_0152",
-  "title": "羊河口海战",
-  "year": -405,
-  "cityId": "city_mytilene",
-  "city": "米蒂利尼",
-  "was": "xila",
-  "to": "lagoniya",
-  "until": -404,
-  "by": "表项-404",
-  "stuck": 1,
-  "tableNow": "xila",
+  "idx": 42,
+  "ev": "evt_0200",
+  "title": "埃里贡河谷会战",
+  "year": -358,
+  "cityId": "city_peiliang",
+  "city": "佩利昂",
+  "was": "dasaleiti",
+  "to": "maqidun",
+  "until": -335,
+  "by": "表项-335",
+  "stuck": 23,
+  "tableNow": "dasaleiti",
   "nextRow": [
-   -404,
-   "lagoniya"
+   -335,
+   "maqidun"
   ]
  },
  {
@@ -1500,7 +1554,7 @@
   "year": -329,
   "cityId": "city_semnan",
   "city": "塞姆南",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
@@ -1518,12 +1572,66 @@
   "year": -329,
   "cityId": "city_lanshi",
   "city": "蓝氏城",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
   "stuck": 2,
   "tableNow": "aqimeinide",
+  "nextRow": [
+   -327,
+   "maqidun"
+  ]
+ },
+ {
+  "idx": 58,
+  "ev": "evt_0232",
+  "title": "药杀水之战",
+  "year": -329,
+  "cityId": "city_suogediyanayan",
+  "city": "索格狄亚那岩",
+  "was": "panshu",
+  "to": "maqidun",
+  "until": -327,
+  "by": "主线改写(evt_0234)",
+  "stuck": 2,
+  "tableNow": "aqimeinide",
+  "nextRow": [
+   -327,
+   "maqidun"
+  ]
+ },
+ {
+  "idx": 58,
+  "ev": "evt_0232",
+  "title": "药杀水之战",
+  "year": -329,
+  "cityId": "city_nuotaka",
+  "city": "诺塔卡",
+  "was": "panshu",
+  "to": "maqidun",
+  "until": -328,
+  "by": "表项-328",
+  "stuck": 1,
+  "tableNow": "aqimeinide",
+  "nextRow": [
+   -328,
+   "maqidun"
+  ]
+ },
+ {
+  "idx": 58,
+  "ev": "evt_0232",
+  "title": "药杀水之战",
+  "year": -329,
+  "cityId": "city_julushicheng",
+  "city": "居鲁士城",
+  "was": "panshu",
+  "to": "maqidun",
+  "until": -327,
+  "by": "表项-327",
+  "stuck": 2,
+  "tableNow": "maqidun",
   "nextRow": [
    -327,
    "maqidun"
@@ -1536,7 +1644,7 @@
   "year": -329,
   "cityId": "city_huoguocheng",
   "city": "德拉普萨卡",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
@@ -1552,9 +1660,27 @@
   "ev": "evt_0232",
   "title": "药杀水之战",
   "year": -329,
+  "cityId": "city_samaerhan",
+  "city": "撒马尔罕",
+  "was": "panshu",
+  "to": "maqidun",
+  "until": -327,
+  "by": "表项-327",
+  "stuck": 2,
+  "tableNow": "maqidun",
+  "nextRow": [
+   -327,
+   "maqidun"
+  ]
+ },
+ {
+  "idx": 58,
+  "ev": "evt_0232",
+  "title": "药杀水之战",
+  "year": -329,
   "cityId": "city_jizhake",
   "city": "吉扎克",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -328,
   "by": "表项-328",
@@ -1590,7 +1716,7 @@
   "year": -329,
   "cityId": "city_jiaseni",
   "city": "哥疾宁",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
@@ -1608,7 +1734,7 @@
   "year": -329,
   "cityId": "city_gaofu",
   "city": "喀布尔",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
@@ -1626,7 +1752,7 @@
   "year": -329,
   "cityId": "city_guerpayegan",
   "city": "古尔帕耶甘",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
@@ -1644,7 +1770,25 @@
   "year": -329,
   "cityId": "city_taibade",
   "city": "泰巴德",
-  "was": "aqimeinide",
+  "was": "panshu",
+  "to": "maqidun",
+  "until": -327,
+  "by": "表项-327",
+  "stuck": 2,
+  "tableNow": "aqimeinide",
+  "nextRow": [
+   -327,
+   "maqidun"
+  ]
+ },
+ {
+  "idx": 58,
+  "ev": "evt_0232",
+  "title": "药杀水之战",
+  "year": -329,
+  "cityId": "city_helate_city",
+  "city": "赫拉特",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
@@ -1662,7 +1806,7 @@
   "year": -329,
   "cityId": "city_tusi",
   "city": "图斯",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
@@ -1680,7 +1824,7 @@
   "year": -329,
   "cityId": "city_bosite",
   "city": "博斯特",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
@@ -1698,7 +1842,7 @@
   "year": -329,
   "cityId": "city_fala",
   "city": "法拉",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
@@ -1716,7 +1860,7 @@
   "year": -329,
   "cityId": "city_kandaha",
   "city": "坎大哈",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
@@ -1734,7 +1878,7 @@
   "year": -329,
   "cityId": "city_nishabuer",
   "city": "尼沙布尔",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
@@ -1752,7 +1896,7 @@
   "year": -329,
   "cityId": "city_baihage",
   "city": "白哈格",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
@@ -1770,7 +1914,7 @@
   "year": -329,
   "cityId": "city_damugan",
   "city": "达姆甘",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
@@ -1788,7 +1932,7 @@
   "year": -329,
   "cityId": "city_bistam",
   "city": "比斯塔姆",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
@@ -1806,7 +1950,7 @@
   "year": -329,
   "cityId": "city_leiyi",
   "city": "雷伊",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
@@ -1824,7 +1968,7 @@
   "year": -329,
   "cityId": "city_lihaimen",
   "city": "里海门",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
@@ -1842,7 +1986,7 @@
   "year": -329,
   "cityId": "city_tamid",
   "city": "怛蜜",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
@@ -1860,12 +2004,30 @@
   "year": -329,
   "cityId": "city_yisifahan",
   "city": "伊斯法罕",
-  "was": "aqimeinide",
+  "was": "panshu",
   "to": "maqidun",
   "until": -327,
   "by": "表项-327",
   "stuck": 2,
   "tableNow": "maqidun",
+  "nextRow": [
+   -327,
+   "maqidun"
+  ]
+ },
+ {
+  "idx": 58,
+  "ev": "evt_0232",
+  "title": "药杀水之战",
+  "year": -329,
+  "cityId": "city_zilakata",
+  "city": "兹拉卡塔",
+  "was": "panshu",
+  "to": "maqidun",
+  "until": -327,
+  "by": "表项-327",
+  "stuck": 2,
+  "tableNow": "aqimeinide",
   "nextRow": [
    -327,
    "maqidun"
@@ -1912,6 +2074,24 @@
   "ev": "evt_0273",
   "title": "伊阙之战",
   "year": -293,
+  "cityId": "city_luoyang",
+  "city": "洛阳",
+  "was": "zhou",
+  "to": "qin",
+  "until": -256,
+  "by": "主线改写(evt_0312)",
+  "stuck": 37,
+  "tableNow": "zhou",
+  "nextRow": [
+   -256,
+   "qin"
+  ]
+ },
+ {
+  "idx": 66,
+  "ev": "evt_0273",
+  "title": "伊阙之战",
+  "year": -293,
   "cityId": "city_mianchi",
   "city": "渑池",
   "was": "han",
@@ -1927,78 +2107,6 @@
  },
  {
   "idx": 68,
-  "ev": "evt_0282",
-  "title": "济西之战",
-  "year": -284,
-  "cityId": "city_hulaoguan",
-  "city": "虎牢关",
-  "was": "han",
-  "to": "qin",
-  "until": -249,
-  "by": "主线改写(evt_0319)",
-  "stuck": 35,
-  "tableNow": "han",
-  "nextRow": [
-   -249,
-   "qin"
-  ]
- },
- {
-  "idx": 68,
-  "ev": "evt_0282",
-  "title": "济西之战",
-  "year": -284,
-  "cityId": "city_zhaoge",
-  "city": "朝歌",
-  "was": "wei",
-  "to": "qin",
-  "until": -247,
-  "by": "表项-247",
-  "stuck": 37,
-  "tableNow": "wei",
-  "nextRow": [
-   -247,
-   "qin"
-  ]
- },
- {
-  "idx": 68,
-  "ev": "evt_0282",
-  "title": "济西之战",
-  "year": -284,
-  "cityId": "city_huojia",
-  "city": "获嘉",
-  "was": "wei",
-  "to": "qin",
-  "until": -247,
-  "by": "表项-247",
-  "stuck": 37,
-  "tableNow": "wei",
-  "nextRow": [
-   -247,
-   "qin"
-  ]
- },
- {
-  "idx": 68,
-  "ev": "evt_0282",
-  "title": "济西之战",
-  "year": -284,
-  "cityId": "city_daming",
-  "city": "大名",
-  "was": "wei",
-  "to": "qin",
-  "until": -218,
-  "by": "表项-218",
-  "stuck": 66,
-  "tableNow": "wei",
-  "nextRow": [
-   -218,
-   "qin"
-  ]
- },
- {
-  "idx": 69,
   "ev": "evt_0290",
   "title": "鄢郢破都之战",
   "year": -278,
@@ -2016,7 +2124,7 @@
   ]
  },
  {
-  "idx": 69,
+  "idx": 68,
   "ev": "evt_0290",
   "title": "鄢郢破都之战",
   "year": -278,
@@ -2034,7 +2142,7 @@
   ]
  },
  {
-  "idx": 69,
+  "idx": 68,
   "ev": "evt_0290",
   "title": "鄢郢破都之战",
   "year": -278,
@@ -2052,7 +2160,7 @@
   ]
  },
  {
-  "idx": 69,
+  "idx": 68,
   "ev": "evt_0290",
   "title": "鄢郢破都之战",
   "year": -278,
@@ -2070,7 +2178,7 @@
   ]
  },
  {
-  "idx": 69,
+  "idx": 68,
   "ev": "evt_0290",
   "title": "鄢郢破都之战",
   "year": -278,
@@ -2088,7 +2196,7 @@
   ]
  },
  {
-  "idx": 70,
+  "idx": 69,
   "ev": "evt_0295",
   "title": "华阳之战",
   "year": -273,
@@ -2106,7 +2214,7 @@
   ]
  },
  {
-  "idx": 70,
+  "idx": 69,
   "ev": "evt_0295",
   "title": "华阳之战",
   "year": -273,
@@ -2124,7 +2232,7 @@
   ]
  },
  {
-  "idx": 70,
+  "idx": 69,
   "ev": "evt_0295",
   "title": "华阳之战",
   "year": -273,
@@ -2142,7 +2250,7 @@
   ]
  },
  {
-  "idx": 71,
+  "idx": 70,
   "ev": "evt_0299",
   "title": "阏与之战",
   "year": -269,
@@ -2160,7 +2268,7 @@
   ]
  },
  {
-  "idx": 74,
+  "idx": 73,
   "ev": "evt_0311",
   "title": "邯郸之战",
   "year": -257,
@@ -2178,7 +2286,7 @@
   ]
  },
  {
-  "idx": 77,
+  "idx": 76,
   "ev": "evt_0320",
   "title": "蒙骜攻赵定太原之战",
   "year": -248,
@@ -2196,7 +2304,7 @@
   ]
  },
  {
-  "idx": 82,
+  "idx": 81,
   "ev": "evt_0336",
   "title": "肥之战",
   "year": -233,
@@ -2214,7 +2322,7 @@
   ]
  },
  {
-  "idx": 82,
+  "idx": 81,
   "ev": "evt_0336",
   "title": "肥之战",
   "year": -233,
@@ -2232,7 +2340,7 @@
   ]
  },
  {
-  "idx": 82,
+  "idx": 81,
   "ev": "evt_0336",
   "title": "肥之战",
   "year": -233,
@@ -2250,17 +2358,17 @@
   ]
  },
  {
-  "idx": 85,
+  "idx": 84,
   "ev": "evt_0342",
   "title": "易水之战",
-  "year": -226,
+  "year": -227,
   "cityId": "city_baoding",
   "city": "保定",
   "was": "yan",
   "to": "qin",
   "until": -222,
   "by": "表项-222",
-  "stuck": 4,
+  "stuck": 5,
   "tableNow": "yan",
   "nextRow": [
    -222,
@@ -2268,35 +2376,17 @@
   ]
  },
  {
-  "idx": 85,
+  "idx": 84,
   "ev": "evt_0342",
   "title": "易水之战",
-  "year": -226,
-  "cityId": "city_fanyang",
-  "city": "范阳",
-  "was": "yan",
-  "to": "qin",
-  "until": -218,
-  "by": "表项-218",
-  "stuck": 8,
-  "tableNow": "qin",
-  "nextRow": [
-   -218,
-   "qin"
-  ]
- },
- {
-  "idx": 85,
-  "ev": "evt_0342",
-  "title": "易水之战",
-  "year": -226,
+  "year": -227,
   "cityId": "city_zhongshan",
   "city": "中山",
   "was": "zhao",
   "to": "qin",
   "until": -218,
   "by": "表项-218",
-  "stuck": 8,
+  "stuck": 9,
   "tableNow": "zhao",
   "nextRow": [
    -218,
@@ -2304,7 +2394,25 @@
   ]
  },
  {
-  "idx": 87,
+  "idx": 86,
+  "ev": "evt_0344",
+  "title": "城父之战",
+  "year": -225,
+  "cityId": "city_shangqiu",
+  "city": "商丘",
+  "was": "wei",
+  "to": "qin",
+  "until": -224,
+  "by": "表项-224",
+  "stuck": 1,
+  "tableNow": "wei",
+  "nextRow": [
+   -224,
+   "qin"
+  ]
+ },
+ {
+  "idx": 86,
   "ev": "evt_0344",
   "title": "城父之战",
   "year": -225,
@@ -2322,25 +2430,7 @@
   ]
  },
  {
-  "idx": 88,
-  "ev": "evt_0345",
-  "title": "蕲南之战",
-  "year": -224,
-  "cityId": "city_shangqiu",
-  "city": "商丘",
-  "was": "wei",
-  "to": "qin",
-  "until": -218,
-  "by": "表项-218",
-  "stuck": 6,
-  "tableNow": "qin",
-  "nextRow": [
-   -218,
-   "qin"
-  ]
- },
- {
-  "idx": 88,
+  "idx": 87,
   "ev": "evt_0345",
   "title": "蕲南之战",
   "year": -224,
@@ -2358,7 +2448,7 @@
   ]
  },
  {
-  "idx": 88,
+  "idx": 87,
   "ev": "evt_0345",
   "title": "蕲南之战",
   "year": -224,
@@ -2376,7 +2466,7 @@
   ]
  },
  {
-  "idx": 89,
+  "idx": 88,
   "ev": "evt_0346",
   "title": "秦灭楚寿春淮南之战",
   "year": -223,
@@ -2394,7 +2484,7 @@
   ]
  },
  {
-  "idx": 90,
+  "idx": 89,
   "ev": "evt_0348",
   "title": "秦灭燕辽东襄平之战",
   "year": -222,
@@ -2412,7 +2502,7 @@
   ]
  },
  {
-  "idx": 90,
+  "idx": 89,
   "ev": "evt_0348",
   "title": "秦灭燕辽东襄平之战",
   "year": -222,
@@ -2430,7 +2520,7 @@
   ]
  },
  {
-  "idx": 90,
+  "idx": 89,
   "ev": "evt_0348",
   "title": "秦灭燕辽东襄平之战",
   "year": -222,
@@ -2448,7 +2538,7 @@
   ]
  },
  {
-  "idx": 90,
+  "idx": 89,
   "ev": "evt_0348",
   "title": "秦灭燕辽东襄平之战",
   "year": -222,
@@ -2466,7 +2556,7 @@
   ]
  },
  {
-  "idx": 90,
+  "idx": 89,
   "ev": "evt_0348",
   "title": "秦灭燕辽东襄平之战",
   "year": -222,
@@ -2484,7 +2574,7 @@
   ]
  },
  {
-  "idx": 90,
+  "idx": 89,
   "ev": "evt_0348",
   "title": "秦灭燕辽东襄平之战",
   "year": -222,
@@ -2503,60 +2593,6 @@
  },
  {
   "idx": 91,
-  "ev": "evt_0349",
-  "title": "秦灭齐临淄之战",
-  "year": -221,
-  "cityId": "city_piaoyujin",
-  "city": "漂渝津",
-  "was": "yan",
-  "to": "qin",
-  "until": -218,
-  "by": "表项-218",
-  "stuck": 3,
-  "tableNow": "yan",
-  "nextRow": [
-   -218,
-   "qin"
-  ]
- },
- {
-  "idx": 91,
-  "ev": "evt_0349",
-  "title": "秦灭齐临淄之战",
-  "year": -221,
-  "cityId": "city_wenan",
-  "city": "文安",
-  "was": "yan",
-  "to": "qin",
-  "until": -218,
-  "by": "表项-218",
-  "stuck": 3,
-  "tableNow": "yan",
-  "nextRow": [
-   -218,
-   "qin"
-  ]
- },
- {
-  "idx": 91,
-  "ev": "evt_0349",
-  "title": "秦灭齐临淄之战",
-  "year": -221,
-  "cityId": "city_wudingzhou",
-  "city": "乐安",
-  "was": "qi",
-  "to": "qin",
-  "until": -218,
-  "by": "表项-218",
-  "stuck": 3,
-  "tableNow": "qin",
-  "nextRow": [
-   -218,
-   "qin"
-  ]
- },
- {
-  "idx": 92,
   "ev": "evt_0352",
   "title": "越城岭之战",
   "year": -218,
@@ -2574,7 +2610,7 @@
   ]
  },
  {
-  "idx": 92,
+  "idx": 91,
   "ev": "evt_0352",
   "title": "越城岭之战",
   "year": -218,
@@ -2596,9 +2632,27 @@
   "ev": "evt_0371",
   "title": "还定三秦陈仓之战",
   "year": -206,
-  "cityId": "city_lueyang",
-  "city": "略阳",
-  "was": "qin",
+  "cityId": "city_changan",
+  "city": "长安",
+  "was": "panshu",
+  "to": "han_d",
+  "until": -205,
+  "by": "表项-205",
+  "stuck": 1,
+  "tableNow": "han_d",
+  "nextRow": [
+   -205,
+   "han_d"
+  ]
+ },
+ {
+  "idx": 98,
+  "ev": "evt_0371",
+  "title": "还定三秦陈仓之战",
+  "year": -206,
+  "cityId": "city_hanzhong",
+  "city": "南郑",
+  "was": "panshu",
   "to": "han_d",
   "until": -146,
   "by": "表项-146",
@@ -2614,9 +2668,45 @@
   "ev": "evt_0371",
   "title": "还定三秦陈仓之战",
   "year": -206,
+  "cityId": "city_lueyang",
+  "city": "略阳",
+  "was": "panshu",
+  "to": "han_d",
+  "until": -146,
+  "by": "表项-146",
+  "stuck": 60,
+  "tableNow": "han_d",
+  "nextRow": [
+   -146,
+   "han_d"
+  ]
+ },
+ {
+  "idx": 98,
+  "ev": "evt_0371",
+  "title": "还定三秦陈仓之战",
+  "year": -206,
+  "cityId": "city_tanggu",
+  "city": "傥谷",
+  "was": "panshu",
+  "to": "han_d",
+  "until": -195,
+  "by": "表项-195",
+  "stuck": 11,
+  "tableNow": "qin",
+  "nextRow": [
+   -195,
+   "han_d"
+  ]
+ },
+ {
+  "idx": 98,
+  "ev": "evt_0371",
+  "title": "还定三秦陈仓之战",
+  "year": -206,
   "cityId": "city_huixian",
   "city": "河池",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -205,
   "by": "表项-205",
@@ -2634,7 +2724,7 @@
   "year": -205,
   "cityId": "city_weinan",
   "city": "渭南",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -202,
   "by": "表项-202",
@@ -2652,7 +2742,7 @@
   "year": -205,
   "cityId": "city_luoyang",
   "city": "洛阳",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -195,
   "by": "表项-195",
@@ -2688,7 +2778,7 @@
   "year": -205,
   "cityId": "city_hanguguan",
   "city": "函谷关",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -195,
   "by": "表项-195",
@@ -2706,7 +2796,7 @@
   "year": -205,
   "cityId": "city_tongguan",
   "city": "潼关",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -195,
   "by": "表项-195",
@@ -2724,7 +2814,7 @@
   "year": -205,
   "cityId": "city_mianchi",
   "city": "渑池",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -195,
   "by": "表项-195",
@@ -2742,12 +2832,30 @@
   "year": -205,
   "cityId": "city_yongqiu",
   "city": "雍丘",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -195,
   "by": "表项-195",
   "stuck": 10,
   "tableNow": "han_d",
+  "nextRow": [
+   -195,
+   "han_d"
+  ]
+ },
+ {
+  "idx": 99,
+  "ev": "evt_0372",
+  "title": "彭城之战",
+  "year": -205,
+  "cityId": "city_yongcheng",
+  "city": "永城",
+  "was": "panshu",
+  "to": "han_d",
+  "until": -195,
+  "by": "表项-195",
+  "stuck": 10,
+  "tableNow": "qin",
   "nextRow": [
    -195,
    "han_d"
@@ -2760,7 +2868,7 @@
   "year": -205,
   "cityId": "city_daling",
   "city": "大陵",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -202,
   "by": "表项-202",
@@ -2778,7 +2886,7 @@
   "year": -205,
   "cityId": "city_taiyuan",
   "city": "晋阳",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -195,
   "by": "表项-195",
@@ -2796,7 +2904,7 @@
   "year": -205,
   "cityId": "city_linfen",
   "city": "临汾",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -195,
   "by": "表项-195",
@@ -2814,7 +2922,7 @@
   "year": -205,
   "cityId": "city_lingshiguan",
   "city": "灵石关",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -202,
   "by": "表项-202",
@@ -2832,7 +2940,7 @@
   "year": -205,
   "cityId": "city_quwo",
   "city": "曲沃",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -202,
   "by": "表项-202",
@@ -2850,7 +2958,7 @@
   "year": -204,
   "cityId": "city_fangzi",
   "city": "房子",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -202,
   "by": "表项-202",
@@ -2868,7 +2976,7 @@
   "year": -204,
   "cityId": "city_juli",
   "city": "巨里",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -202,
   "by": "表项-202",
@@ -2888,9 +2996,9 @@
   "city": "邯郸",
   "was": "zhao",
   "to": "han_d",
-  "until": -197,
-  "by": "主线改写(evt_0384)",
-  "stuck": 7,
+  "until": -195,
+  "by": "表项-195",
+  "stuck": 9,
   "tableNow": "han_d",
   "nextRow": [
    -195,
@@ -2904,7 +3012,7 @@
   "year": -204,
   "cityId": "city_pingyuan",
   "city": "平原城",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -195,
   "by": "表项-195",
@@ -2922,7 +3030,7 @@
   "year": -204,
   "cityId": "city_licheng",
   "city": "历下",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -195,
   "by": "表项-195",
@@ -2938,9 +3046,27 @@
   "ev": "evt_0374",
   "title": "潍水之战",
   "year": -204,
+  "cityId": "city_linzi",
+  "city": "临淄",
+  "was": "qi",
+  "to": "han_d",
+  "until": -203,
+  "by": "表项-203",
+  "stuck": 1,
+  "tableNow": "qi",
+  "nextRow": [
+   -203,
+   "han_d"
+  ]
+ },
+ {
+  "idx": 101,
+  "ev": "evt_0374",
+  "title": "潍水之战",
+  "year": -204,
   "cityId": "city_mulingguan",
   "city": "大岘关",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -203,
   "by": "表项-203",
@@ -2958,7 +3084,7 @@
   "year": -204,
   "cityId": "city_xingtai",
   "city": "邢台",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -195,
   "by": "表项-195",
@@ -2976,7 +3102,7 @@
   "year": -204,
   "cityId": "city_daming",
   "city": "大名",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -195,
   "by": "表项-195",
@@ -2994,7 +3120,7 @@
   "year": -204,
   "cityId": "city_liaocheng",
   "city": "聊城",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -202,
   "by": "表项-202",
@@ -3012,7 +3138,7 @@
   "year": -202,
   "cityId": "city_juye",
   "city": "巨野",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -195,
   "by": "表项-195",
@@ -3030,7 +3156,7 @@
   "year": -202,
   "cityId": "city_lanling",
   "city": "氶城",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -195,
   "by": "表项-195",
@@ -3046,9 +3172,27 @@
   "ev": "evt_0377",
   "title": "垓下之战",
   "year": -202,
+  "cityId": "city_dingtao",
+  "city": "定陶",
+  "was": "chuguo",
+  "to": "han_d",
+  "until": -196,
+  "by": "表项-196",
+  "stuck": 6,
+  "tableNow": "han_d",
+  "nextRow": [
+   -196,
+   "han_d"
+  ]
+ },
+ {
+  "idx": 103,
+  "ev": "evt_0377",
+  "title": "垓下之战",
+  "year": -202,
   "cityId": "city_qufu",
   "city": "曲阜",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -195,
   "by": "表项-195",
@@ -3069,7 +3213,7 @@
   "was": "chuguo",
   "to": "han_d",
   "until": -196,
-  "by": "主线改写(evt_0386)",
+  "by": "表项-196",
   "stuck": 6,
   "tableNow": "han_d",
   "nextRow": [
@@ -3084,7 +3228,7 @@
   "year": -200,
   "cityId": "city_xiurongchuan",
   "city": "秀容川",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -195,
   "by": "表项-195",
@@ -3102,7 +3246,7 @@
   "year": -200,
   "cityId": "city_tongdi",
   "city": "铜鞮",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -195,
   "by": "表项-195",
@@ -3120,7 +3264,7 @@
   "year": -200,
   "cityId": "city_zhangguojuncheng",
   "city": "彰国军城",
-  "was": "qin",
+  "was": "panshu",
   "to": "han_d",
   "until": -195,
   "by": "表项-195",
@@ -3308,24 +3452,6 @@
   "tableNow": "pajiama",
   "nextRow": [
    -133,
-   "luoma_gongheguo"
-  ]
- },
- {
-  "idx": 115,
-  "ev": "evt_0402",
-  "title": "埃布拉战役",
-  "year": -181,
-  "cityId": "city_contrebia",
-  "city": "孔特雷比亚",
-  "was": "arevaci",
-  "to": "luoma_gongheguo",
-  "until": -104,
-  "by": "表项-104",
-  "stuck": 77,
-  "tableNow": "luoma_gongheguo",
-  "nextRow": [
-   -104,
    "luoma_gongheguo"
   ]
  },
@@ -3522,6 +3648,24 @@
   "by": "表项-104",
   "stuck": 23,
   "tableNow": "han_d",
+  "nextRow": [
+   -104,
+   "han_d"
+  ]
+ },
+ {
+  "idx": 128,
+  "ev": "evt_0458",
+  "title": "河南之战",
+  "year": -127,
+  "cityId": "city_chilechuan",
+  "city": "九原",
+  "was": "xiongnu",
+  "to": "han_d",
+  "until": -104,
+  "by": "表项-104",
+  "stuck": 23,
+  "tableNow": "xiongnu",
   "nextRow": [
    -104,
    "han_d"
@@ -4002,7 +4146,7 @@
   "year": 9,
   "cityId": "city_ragusa",
   "city": "拉古萨",
-  "was": "luoma_gongheguo",
+  "was": "panshu",
   "to": "luoma_diguo",
   "until": 10,
   "by": "表项10",
@@ -4020,7 +4164,7 @@
   "year": 9,
   "cityId": "city_sarajevo",
   "city": "萨拉热窝",
-  "was": "luoma_gongheguo",
+  "was": "panshu",
   "to": "luoma_diguo",
   "until": 10,
   "by": "表项10",
@@ -4065,6 +4209,24 @@
   "nextRow": [
    24,
    "lvlin"
+  ]
+ },
+ {
+  "idx": 188,
+  "ev": "evt_0616",
+  "title": "邯郸攻灭王郎之战",
+  "year": 24,
+  "cityId": "city_kunyang",
+  "city": "昆阳",
+  "was": "gengshi",
+  "to": "han_d",
+  "until": 26,
+  "by": "表项26",
+  "stuck": 2,
+  "tableNow": "gengshi",
+  "nextRow": [
+   26,
+   "han_d"
   ]
  },
  {
@@ -4344,7 +4506,7 @@
   "year": 37,
   "cityId": "city_lintao",
   "city": "狄道",
-  "was": "shuoning",
+  "was": "panshu",
   "to": "han_d",
   "until": 58,
   "by": "表项58",
@@ -4416,7 +4578,7 @@
   "year": 134,
   "cityId": "city_fuhan",
   "city": "枹罕",
-  "was": "xianlingqiang",
+  "was": "panshu",
   "to": "han_d",
   "until": 144,
   "by": "表项144",
@@ -4428,13 +4590,31 @@
   ]
  },
  {
+  "idx": 229,
+  "ev": "evt_0739",
+  "title": "闾吾谷之战",
+  "year": 134,
+  "cityId": "city_yunwu",
+  "city": "允吾",
+  "was": "panshu",
+  "to": "han_d",
+  "until": 139,
+  "by": "表项139",
+  "stuck": 5,
+  "tableNow": "han_d",
+  "nextRow": [
+   139,
+   "han_d"
+  ]
+ },
+ {
   "idx": 231,
   "ev": "evt_0745",
   "title": "湟中之战",
   "year": 139,
   "cityId": "city_ledou",
   "city": "乐都",
-  "was": "xianlingqiang",
+  "was": "panshu",
   "to": "han_d",
   "until": 144,
   "by": "表项144",
@@ -4576,6 +4756,24 @@
   "ev": "evt_0808",
   "title": "沙羡之战",
   "year": 199,
+  "cityId": "city_chaisang",
+  "city": "柴桑",
+  "was": "han_d",
+  "to": "sunwu_d",
+  "until": 204,
+  "by": "表项204",
+  "stuck": 5,
+  "tableNow": "han_d",
+  "nextRow": [
+   204,
+   "sunwu_d"
+  ]
+ },
+ {
+  "idx": 263,
+  "ev": "evt_0808",
+  "title": "沙羡之战",
+  "year": 199,
   "cityId": "city_fankou",
   "city": "樊口",
   "was": "jingzhou",
@@ -4608,6 +4806,24 @@
   ]
  },
  {
+  "idx": 267,
+  "ev": "evt_0812",
+  "title": "博望坡之战",
+  "year": 202,
+  "cityId": "city_xuchang",
+  "city": "许昌",
+  "was": "panshu",
+  "to": "caowei",
+  "until": 204,
+  "by": "表项204",
+  "stuck": 2,
+  "tableNow": "caowei",
+  "nextRow": [
+   204,
+   "caowei"
+  ]
+ },
+ {
   "idx": 269,
   "ev": "evt_0815",
   "title": "南皮之战",
@@ -4632,7 +4848,7 @@
   "year": 206,
   "cityId": "city_eyu",
   "city": "阏与",
-  "was": "baibo",
+  "was": "panshu",
   "to": "caowei",
   "until": 223,
   "by": "表项223",
@@ -4770,6 +4986,24 @@
   ]
  },
  {
+  "idx": 277,
+  "ev": "evt_0823",
+  "title": "白水关之战",
+  "year": 212,
+  "cityId": "city_jianmenguan",
+  "city": "剑门关",
+  "was": "han_d",
+  "to": "shu",
+  "until": 223,
+  "by": "表项223",
+  "stuck": 11,
+  "tableNow": "shu",
+  "nextRow": [
+   223,
+   "shu"
+  ]
+ },
+ {
   "idx": 278,
   "ev": "evt_0825",
   "title": "雒城之战",
@@ -4785,6 +5019,24 @@
   "nextRow": [
    223,
    "shu"
+  ]
+ },
+ {
+  "idx": 279,
+  "ev": "evt_0826",
+  "title": "阳平关之战",
+  "year": 215,
+  "cityId": "city_huixian",
+  "city": "河池",
+  "was": "guanzhong_jun",
+  "to": "caowei",
+  "until": 220,
+  "by": "表项220",
+  "stuck": 5,
+  "tableNow": "guanzhong_jun",
+  "nextRow": [
+   220,
+   "caowei"
   ]
  },
  {
@@ -4806,6 +5058,42 @@
   ]
  },
  {
+  "idx": 283,
+  "ev": "evt_0834",
+  "title": "上庸之战",
+  "year": 220,
+  "cityId": "city_fangling",
+  "city": "房陵",
+  "was": "panshu",
+  "to": "caowei",
+  "until": 223,
+  "by": "表项223",
+  "stuck": 3,
+  "tableNow": "jingzhou",
+  "nextRow": [
+   223,
+   "caowei"
+  ]
+ },
+ {
+  "idx": 286,
+  "ev": "evt_0839",
+  "title": "滇池之战",
+  "year": 225,
+  "cityId": "city_yuegui",
+  "city": "越嶲",
+  "was": "sou",
+  "to": "shu",
+  "until": 245,
+  "by": "表项245",
+  "stuck": 20,
+  "tableNow": "sou",
+  "nextRow": [
+   245,
+   "shu"
+  ]
+ },
+ {
   "idx": 291,
   "ev": "evt_0844",
   "title": "武都之战",
@@ -4817,6 +5105,24 @@
   "until": 263,
   "by": "表项263",
   "stuck": 34,
+  "tableNow": "shu",
+  "nextRow": [
+   263,
+   "caowei"
+  ]
+ },
+ {
+  "idx": 292,
+  "ev": "evt_0845",
+  "title": "阳溪之战",
+  "year": 230,
+  "cityId": "city_ganquanyi",
+  "city": "武都",
+  "was": "shu",
+  "to": "caowei",
+  "until": 263,
+  "by": "表项263",
+  "stuck": 33,
   "tableNow": "shu",
   "nextRow": [
    263,
@@ -4866,7 +5172,7 @@
   "year": 244,
   "cityId": "city_shenyang",
   "city": "沈阳",
-  "was": "gongsun_d",
+  "was": "panshu",
   "to": "caowei",
   "until": 245,
   "by": "表项245",
@@ -5112,6 +5418,24 @@
   ]
  },
  {
+  "idx": 342,
+  "ev": "evt_0967",
+  "title": "魏昌廉台之战",
+  "year": 352,
+  "cityId": "city_zhongshan",
+  "city": "中山",
+  "was": "ranwei_d",
+  "to": "murong",
+  "until": 363,
+  "by": "表项363",
+  "stuck": 11,
+  "tableNow": "murong",
+  "nextRow": [
+   363,
+   "murong"
+  ]
+ },
+ {
   "idx": 343,
   "ev": "evt_0970",
   "title": "广固慕容恪围段龛之战",
@@ -5154,7 +5478,7 @@
   "year": 356,
   "cityId": "city_licheng",
   "city": "历下",
-  "was": "han_zhao",
+  "was": "panshu",
   "to": "murong",
   "until": 363,
   "by": "表项363",
@@ -5172,7 +5496,7 @@
   "year": 356,
   "cityId": "city_xingtai",
   "city": "邢台",
-  "was": "hou_zhao",
+  "was": "panshu",
   "to": "murong",
   "until": 363,
   "by": "表项363",
@@ -5190,7 +5514,7 @@
   "year": 356,
   "cityId": "city_daming",
   "city": "大名",
-  "was": "hou_zhao",
+  "was": "panshu",
   "to": "murong",
   "until": 363,
   "by": "表项363",
@@ -5334,7 +5658,25 @@
   "year": 390,
   "cityId": "city_chilechuan",
   "city": "九原",
-  "was": "daiguo",
+  "was": "panshu",
+  "to": "tuoba",
+  "until": 392,
+  "by": "表项392",
+  "stuck": 2,
+  "tableNow": "daiguo",
+  "nextRow": [
+   392,
+   "tuoba"
+  ]
+ },
+ {
+  "idx": 355,
+  "ev": "evt_1005",
+  "title": "鹿浑海拓跋珪破高车之战",
+  "year": 390,
+  "cityId": "city_shengle",
+  "city": "盛乐",
+  "was": "panshu",
   "to": "tuoba",
   "until": 392,
   "by": "表项392",
@@ -5352,7 +5694,7 @@
   "year": 390,
   "cityId": "city_ordos",
   "city": "延恩",
-  "was": "daiguo",
+  "was": "panshu",
   "to": "tuoba",
   "until": 392,
   "by": "表项392",
@@ -5494,6 +5836,24 @@
   "ev": "evt_1024",
   "title": "临朐大岘之战",
   "year": 409,
+  "cityId": "city_nanjing",
+  "city": "金陵",
+  "was": "dongjin",
+  "to": "liusong",
+  "until": 410,
+  "by": "表项410",
+  "stuck": 1,
+  "tableNow": "liusong",
+  "nextRow": [
+   410,
+   "liusong"
+  ]
+ },
+ {
+  "idx": 364,
+  "ev": "evt_1024",
+  "title": "临朐大岘之战",
+  "year": 409,
   "cityId": "city_pengcheng",
   "city": "彭城",
   "was": "dongjin",
@@ -5504,6 +5864,24 @@
   "tableNow": "dongjin",
   "nextRow": [
    416,
+   "liusong"
+  ]
+ },
+ {
+  "idx": 364,
+  "ev": "evt_1024",
+  "title": "临朐大岘之战",
+  "year": 409,
+  "cityId": "city_langya",
+  "city": "琅琊",
+  "was": "dongjin",
+  "to": "liusong",
+  "until": 420,
+  "by": "表项420",
+  "stuck": 11,
+  "tableNow": "dongjin",
+  "nextRow": [
+   420,
    "liusong"
   ]
  },
@@ -5658,6 +6036,24 @@
   "year": 411,
   "cityId": "city_linzi",
   "city": "临淄",
+  "was": "dongjin",
+  "to": "liusong",
+  "until": 420,
+  "by": "表项420",
+  "stuck": 9,
+  "tableNow": "dongjin",
+  "nextRow": [
+   420,
+   "liusong"
+  ]
+ },
+ {
+  "idx": 366,
+  "ev": "evt_1027",
+  "title": "左里之战",
+  "year": 411,
+  "cityId": "city_chaisang",
+  "city": "柴桑",
   "was": "dongjin",
   "to": "liusong",
   "until": 420,
@@ -5854,6 +6250,24 @@
   "ev": "evt_1032",
   "title": "金墉城之战",
   "year": 416,
+  "cityId": "city_hulaoguan",
+  "city": "虎牢关",
+  "was": "dongjin",
+  "to": "liusong",
+  "until": 420,
+  "by": "表项420",
+  "stuck": 4,
+  "tableNow": "dongjin",
+  "nextRow": [
+   420,
+   "liusong"
+  ]
+ },
+ {
+  "idx": 370,
+  "ev": "evt_1032",
+  "title": "金墉城之战",
+  "year": 416,
   "cityId": "city_xinzheng",
   "city": "新郑",
   "was": "hou_qin",
@@ -5898,6 +6312,24 @@
   "by": "表项420",
   "stuck": 4,
   "tableNow": "dongjin",
+  "nextRow": [
+   420,
+   "liusong"
+  ]
+ },
+ {
+  "idx": 371,
+  "ev": "evt_1033",
+  "title": "潼关长安灭后秦之战",
+  "year": 417,
+  "cityId": "city_luoyang",
+  "city": "洛阳",
+  "was": "dongjin",
+  "to": "liusong",
+  "until": 420,
+  "by": "表项420",
+  "stuck": 3,
+  "tableNow": "liusong",
   "nextRow": [
    420,
    "liusong"
@@ -6036,7 +6468,7 @@
   "year": 439,
   "cityId": "city_keyimen",
   "city": "克夷门",
-  "was": "helian",
+  "was": "panshu",
   "to": "tuoba",
   "until": 451,
   "by": "表项451",
@@ -6072,7 +6504,7 @@
   "year": 439,
   "cityId": "city_mingsha",
   "city": "鸣沙",
-  "was": "helian",
+  "was": "panshu",
   "to": "tuoba",
   "until": 451,
   "by": "表项451",
@@ -6162,7 +6594,7 @@
   "year": 507,
   "cityId": "city_chenjun",
   "city": "新蔡",
-  "was": "liusong",
+  "was": "panshu",
   "to": "tuoba",
   "until": 526,
   "by": "表项526",
@@ -6180,7 +6612,7 @@
   "year": 511,
   "cityId": "city_lanling",
   "city": "氶城",
-  "was": "liusong",
+  "was": "panshu",
   "to": "tuoba",
   "until": 526,
   "by": "表项526",
@@ -6189,6 +6621,60 @@
   "nextRow": [
    526,
    "tuoba"
+  ]
+ },
+ {
+  "idx": 399,
+  "ev": "evt_1130",
+  "title": "朐山之战",
+  "year": 511,
+  "cityId": "city_tancheng",
+  "city": "郯城",
+  "was": "panshu",
+  "to": "tuoba",
+  "until": 526,
+  "by": "表项526",
+  "stuck": 15,
+  "tableNow": "liusong",
+  "nextRow": [
+   526,
+   "tuoba"
+  ]
+ },
+ {
+  "idx": 402,
+  "ev": "evt_1143",
+  "title": "白道之战",
+  "year": 524,
+  "cityId": "city_guyangsai",
+  "city": "怀朔镇",
+  "was": "tuoba",
+  "to": "liuzhen",
+  "until": 526,
+  "by": "表项526",
+  "stuck": 2,
+  "tableNow": "tuoba",
+  "nextRow": [
+   526,
+   "liuzhen"
+  ]
+ },
+ {
+  "idx": 408,
+  "ev": "evt_1151",
+  "title": "韩陵之战",
+  "year": 532,
+  "cityId": "city_anyang",
+  "city": "安阳",
+  "was": "tuoba",
+  "to": "gaoqi_d",
+  "until": 534,
+  "by": "表项534",
+  "stuck": 2,
+  "tableNow": "tuoba",
+  "nextRow": [
+   534,
+   "gaoqi_d"
   ]
  },
  {
@@ -6234,7 +6720,7 @@
   "year": 532,
   "cityId": "city_liyang",
   "city": "巨鹿",
-  "was": "liuzhen",
+  "was": "panshu",
   "to": "gaoqi_d",
   "until": 570,
   "by": "表项570",
@@ -6252,7 +6738,7 @@
   "year": 532,
   "cityId": "city_xindu",
   "city": "信都",
-  "was": "liuzhen",
+  "was": "panshu",
   "to": "gaoqi_d",
   "until": 570,
   "by": "表项570",
@@ -6300,13 +6786,31 @@
   ]
  },
  {
+  "idx": 410,
+  "ev": "evt_1156",
+  "title": "小关之战",
+  "year": 537,
+  "cityId": "city_longzhou",
+  "city": "汧源",
+  "was": "panshu",
+  "to": "yuwen",
+  "until": 570,
+  "by": "表项570",
+  "stuck": 33,
+  "tableNow": "tuoba",
+  "nextRow": [
+   570,
+   "yuwen"
+  ]
+ },
+ {
   "idx": 411,
   "ev": "evt_1157",
   "title": "沙苑之战",
   "year": 537,
   "cityId": "city_shayuan",
   "city": "同州",
-  "was": "tuoba",
+  "was": "panshu",
   "to": "yuwen",
   "until": 570,
   "by": "表项570",
@@ -6324,7 +6828,7 @@
   "year": 543,
   "cityId": "city_hanguguan",
   "city": "函谷关",
-  "was": "tuoba",
+  "was": "panshu",
   "to": "yuwen",
   "until": 570,
   "by": "表项570",
@@ -6342,7 +6846,7 @@
   "year": 543,
   "cityId": "city_mianchi",
   "city": "渑池",
-  "was": "tuoba",
+  "was": "panshu",
   "to": "yuwen",
   "until": 570,
   "by": "表项570",
@@ -6360,7 +6864,7 @@
   "year": 547,
   "cityId": "city_lanling",
   "city": "氶城",
-  "was": "tuoba",
+  "was": "panshu",
   "to": "gaoqi_d",
   "until": 570,
   "by": "表项570",
@@ -6378,7 +6882,7 @@
   "year": 547,
   "cityId": "city_daming",
   "city": "大名",
-  "was": "tuoba",
+  "was": "panshu",
   "to": "gaoqi_d",
   "until": 570,
   "by": "表项570",
@@ -6396,7 +6900,7 @@
   "year": 547,
   "cityId": "city_dongping",
   "city": "东平",
-  "was": "tuoba",
+  "was": "panshu",
   "to": "gaoqi_d",
   "until": 570,
   "by": "表项570",
@@ -6432,7 +6936,7 @@
   "year": 552,
   "cityId": "city_guyangsai",
   "city": "怀朔镇",
-  "was": "liuzhen",
+  "was": "panshu",
   "to": "tujue",
   "until": 570,
   "by": "表项570",
@@ -6466,9 +6970,27 @@
   "ev": "evt_1173",
   "title": "怀荒之战",
   "year": 552,
+  "cityId": "city_wuchuanzhen",
+  "city": "武川镇",
+  "was": "rouran",
+  "to": "tujue",
+  "until": 570,
+  "by": "表项570",
+  "stuck": 18,
+  "tableNow": "tujue",
+  "nextRow": [
+   570,
+   "tujue"
+  ]
+ },
+ {
+  "idx": 415,
+  "ev": "evt_1173",
+  "title": "怀荒之战",
+  "year": 552,
   "cityId": "city_xinghe",
   "city": "兴和城",
-  "was": "liuzhen",
+  "was": "panshu",
   "to": "tujue",
   "until": 570,
   "by": "表项570",
@@ -6486,7 +7008,7 @@
   "year": 552,
   "cityId": "city_jining",
   "city": "集宁",
-  "was": "liuzhen",
+  "was": "panshu",
   "to": "tujue",
   "until": 570,
   "by": "表项570",
@@ -6504,7 +7026,7 @@
   "year": 554,
   "cityId": "city_wuguan",
   "city": "武关",
-  "was": "tuoba",
+  "was": "panshu",
   "to": "yuwen",
   "until": 570,
   "by": "表项570",
@@ -6522,7 +7044,7 @@
   "year": 554,
   "cityId": "city_shangluo",
   "city": "商邑",
-  "was": "tuoba",
+  "was": "panshu",
   "to": "yuwen",
   "until": 570,
   "by": "表项570",
@@ -6558,7 +7080,7 @@
   "year": 561,
   "cityId": "city_hedong",
   "city": "安邑",
-  "was": "tuoba",
+  "was": "panshu",
   "to": "yuwen",
   "until": 570,
   "by": "表项570",
@@ -6570,13 +7092,31 @@
   ]
  },
  {
+  "idx": 421,
+  "ev": "evt_1194",
+  "title": "定陇之战",
+  "year": 571,
+  "cityId": "city_luoyang",
+  "city": "洛阳",
+  "was": "gaoqi_d",
+  "to": "yuwen",
+  "until": 577,
+  "by": "表项577",
+  "stuck": 6,
+  "tableNow": "gaoqi_d",
+  "nextRow": [
+   577,
+   "yuwen"
+  ]
+ },
+ {
   "idx": 429,
   "ev": "evt_1206",
   "title": "白道塞外之战",
   "year": 583,
   "cityId": "city_piantouguan",
   "city": "偏头关",
-  "was": "gaoqi_d",
+  "was": "panshu",
   "to": "sui",
   "until": 612,
   "by": "表项612",
@@ -6612,7 +7152,7 @@
   "year": 599,
   "cityId": "city_hefei",
   "city": "合肥",
-  "was": "gaoqi_d",
+  "was": "panshu",
   "to": "sui",
   "until": 612,
   "by": "表项612",
@@ -6630,7 +7170,7 @@
   "year": 599,
   "cityId": "city_dusong",
   "city": "独松关",
-  "was": "chen",
+  "was": "panshu",
   "to": "sui",
   "until": 612,
   "by": "表项612",
@@ -6648,7 +7188,7 @@
   "year": 599,
   "cityId": "city_hanguguan",
   "city": "函谷关",
-  "was": "yuwen",
+  "was": "panshu",
   "to": "sui",
   "until": 612,
   "by": "表项612",
@@ -6666,7 +7206,7 @@
   "year": 599,
   "cityId": "city_guangchengguan",
   "city": "广成关",
-  "was": "gaoqi_d",
+  "was": "panshu",
   "to": "sui",
   "until": 612,
   "by": "表项612",
@@ -6684,7 +7224,7 @@
   "year": 599,
   "cityId": "city_mianchi",
   "city": "渑池",
-  "was": "yuwen",
+  "was": "panshu",
   "to": "sui",
   "until": 612,
   "by": "表项612",
@@ -6702,7 +7242,7 @@
   "year": 599,
   "cityId": "city_wanling",
   "city": "宛陵",
-  "was": "chen",
+  "was": "panshu",
   "to": "sui",
   "until": 612,
   "by": "表项612",
@@ -6720,7 +7260,7 @@
   "year": 599,
   "cityId": "city_xingqing",
   "city": "合水",
-  "was": "yuwen",
+  "was": "panshu",
   "to": "sui",
   "until": 612,
   "by": "表项612",
@@ -6738,7 +7278,7 @@
   "year": 599,
   "cityId": "city_jingkou",
   "city": "濡须口",
-  "was": "gaoqi_d",
+  "was": "panshu",
   "to": "sui",
   "until": 612,
   "by": "表项612",
@@ -6756,7 +7296,7 @@
   "year": 599,
   "cityId": "city_fangqu",
   "city": "方渠",
-  "was": "yuwen",
+  "was": "panshu",
   "to": "sui",
   "until": 612,
   "by": "表项612",
@@ -6774,7 +7314,7 @@
   "year": 599,
   "cityId": "city_jingsai",
   "city": "静塞",
-  "was": "yuwen",
+  "was": "panshu",
   "to": "sui",
   "until": 612,
   "by": "表项612",
@@ -6792,7 +7332,7 @@
   "year": 600,
   "cityId": "city_xiurongchuan",
   "city": "秀容川",
-  "was": "gaoqi_d",
+  "was": "panshu",
   "to": "sui",
   "until": 612,
   "by": "表项612",
@@ -6810,7 +7350,7 @@
   "year": 600,
   "cityId": "city_zhangguojuncheng",
   "city": "彰国军城",
-  "was": "gaoqi_d",
+  "was": "panshu",
   "to": "sui",
   "until": 612,
   "by": "表项612",
@@ -6828,7 +7368,7 @@
   "year": 604,
   "cityId": "city_hedong",
   "city": "安邑",
-  "was": "yuwen",
+  "was": "panshu",
   "to": "sui",
   "until": 612,
   "by": "表项612",
@@ -6876,6 +7416,24 @@
   ]
  },
  {
+  "idx": 443,
+  "ev": "evt_1244",
+  "title": "霍邑之战",
+  "year": 617,
+  "cityId": "city_taiyuan",
+  "city": "晋阳",
+  "was": "sui",
+  "to": "tang",
+  "until": 630,
+  "by": "表项630",
+  "stuck": 13,
+  "tableNow": "tang",
+  "nextRow": [
+   630,
+   "tang"
+  ]
+ },
+ {
   "idx": 444,
   "ev": "evt_1245",
   "title": "浅水原之战",
@@ -6918,7 +7476,7 @@
   "year": 620,
   "cityId": "city_shayuan",
   "city": "同州",
-  "was": "sui",
+  "was": "panshu",
   "to": "tang",
   "until": 630,
   "by": "表项630",
@@ -6936,7 +7494,7 @@
   "year": 621,
   "cityId": "city_hedong",
   "city": "安邑",
-  "was": "sui",
+  "was": "panshu",
   "to": "tang",
   "until": 630,
   "by": "表项630",
@@ -6954,7 +7512,7 @@
   "year": 621,
   "cityId": "city_hanguguan",
   "city": "函谷关",
-  "was": "sui",
+  "was": "panshu",
   "to": "tang",
   "until": 630,
   "by": "表项630",
@@ -6972,7 +7530,7 @@
   "year": 621,
   "cityId": "city_mianchi",
   "city": "渑池",
-  "was": "sui",
+  "was": "panshu",
   "to": "tang",
   "until": 630,
   "by": "表项630",
@@ -7026,7 +7584,7 @@
   "year": 628,
   "cityId": "city_fushi",
   "city": "肤施",
-  "was": "sui",
+  "was": "panshu",
   "to": "tang",
   "until": 630,
   "by": "表项630",
@@ -7044,7 +7602,7 @@
   "year": 628,
   "cityId": "city_jingbianbao",
   "city": "靖边堡",
-  "was": "sui",
+  "was": "panshu",
   "to": "tang",
   "until": 630,
   "by": "表项630",
@@ -7314,7 +7872,7 @@
   "year": 650,
   "cityId": "city_wuliyasutai",
   "city": "乌城",
-  "was": "xueyantuo",
+  "was": "panshu",
   "to": "tang",
   "until": 675,
   "by": "表项675",
@@ -7332,7 +7890,7 @@
   "year": 650,
   "cityId": "city_zhabuhanjuntai",
   "city": "扎布汗",
-  "was": "xueyantuo",
+  "was": "panshu",
   "to": "tang",
   "until": 675,
   "by": "表项675",
@@ -7350,7 +7908,7 @@
   "year": 650,
   "cityId": "city_teerhunjuntai",
   "city": "特尔浑",
-  "was": "xueyantuo",
+  "was": "panshu",
   "to": "tang",
   "until": 675,
   "by": "表项675",
@@ -7358,6 +7916,42 @@
   "tableNow": "xueyantuo",
   "nextRow": [
    675,
+   "tang"
+  ]
+ },
+ {
+  "idx": 461,
+  "ev": "evt_1288",
+  "title": "拽咥河灭西突厥之战",
+  "year": 657,
+  "cityId": "city_yili",
+  "city": "固尔札",
+  "was": "xijue",
+  "to": "tang",
+  "until": 692,
+  "by": "表项692",
+  "stuck": 35,
+  "tableNow": "xijue",
+  "nextRow": [
+   692,
+   "tang"
+  ]
+ },
+ {
+  "idx": 461,
+  "ev": "evt_1288",
+  "title": "拽咥河灭西突厥之战",
+  "year": 657,
+  "cityId": "city_beiluocheng",
+  "city": "孛罗营",
+  "was": "xijue",
+  "to": "tang",
+  "until": 658,
+  "by": "表项658",
+  "stuck": 1,
+  "tableNow": "xijue",
+  "nextRow": [
+   658,
    "tang"
   ]
  },
@@ -7376,6 +7970,24 @@
   "tableNow": "xijue",
   "nextRow": [
    675,
+   "tang"
+  ]
+ },
+ {
+  "idx": 462,
+  "ev": "evt_1291",
+  "title": "熊津灭百济之战",
+  "year": 660,
+  "cityId": "city_kaesong",
+  "city": "开城",
+  "was": "gaogouli",
+  "to": "tang",
+  "until": 668,
+  "by": "表项668",
+  "stuck": 8,
+  "tableNow": "gaogouli",
+  "nextRow": [
+   668,
    "tang"
   ]
  },
@@ -7476,7 +8088,7 @@
   "year": 689,
   "cityId": "city_yingsuochuan",
   "city": "鹰娑川",
-  "was": "xijue",
+  "was": "panshu",
   "to": "tang",
   "until": 692,
   "by": "表项692",
@@ -7494,25 +8106,7 @@
   "year": 689,
   "cityId": "city_almaliq",
   "city": "弓月城",
-  "was": "xijue",
-  "to": "tang",
-  "until": 692,
-  "by": "表项692",
-  "stuck": 3,
-  "tableNow": "xijue",
-  "nextRow": [
-   692,
-   "tang"
-  ]
- },
- {
-  "idx": 475,
-  "ev": "evt_1322",
-  "title": "寅识迦河之战",
-  "year": 689,
-  "cityId": "city_yili",
-  "city": "固尔札",
-  "was": "xijue",
+  "was": "panshu",
   "to": "tang",
   "until": 692,
   "by": "表项692",
@@ -7782,7 +8376,7 @@
   "year": 829,
   "cityId": "city_pingyuan",
   "city": "平原城",
-  "was": "ziqing",
+  "was": "panshu",
   "to": "tang",
   "until": 849,
   "by": "表项849",
@@ -7884,6 +8478,24 @@
   ]
  },
  {
+  "idx": 529,
+  "ev": "evt_1477",
+  "title": "窝鲁朵八里之战",
+  "year": 840,
+  "cityId": "city_wubusabo",
+  "city": "乌布萨泊",
+  "was": "huihu",
+  "to": "keerkezi",
+  "until": 849,
+  "by": "表项849",
+  "stuck": 9,
+  "tableNow": "huihu",
+  "nextRow": [
+   849,
+   "keerkezi"
+  ]
+ },
+ {
   "idx": 537,
   "ev": "evt_1498",
   "title": "凉州之战",
@@ -7908,6 +8520,24 @@
   "year": 883,
   "cityId": "city_daling",
   "city": "大陵",
+  "was": "tang",
+  "to": "shatuo",
+  "until": 897,
+  "by": "表项897",
+  "stuck": 14,
+  "tableNow": "shatuo",
+  "nextRow": [
+   897,
+   "shatuo"
+  ]
+ },
+ {
+  "idx": 539,
+  "ev": "evt_1521",
+  "title": "梁田陂之战",
+  "year": 883,
+  "cityId": "city_taiyuan",
+  "city": "晋阳",
   "was": "tang",
   "to": "shatuo",
   "until": 897,
@@ -8086,6 +8716,24 @@
   "ev": "evt_1551",
   "title": "柏乡之战",
   "year": 911,
+  "cityId": "city_zhending",
+  "city": "真定",
+  "was": "chengde",
+  "to": "shatuo",
+  "until": 922,
+  "by": "表项922",
+  "stuck": 11,
+  "tableNow": "chengde",
+  "nextRow": [
+   922,
+   "shatuo"
+  ]
+ },
+ {
+  "idx": 552,
+  "ev": "evt_1551",
+  "title": "柏乡之战",
+  "year": 911,
   "cityId": "city_jingxingguan",
   "city": "井陉关",
   "was": "chengde",
@@ -8214,7 +8862,7 @@
   "year": 916,
   "cityId": "city_daming",
   "city": "大名",
-  "was": "ziqing",
+  "was": "panshu",
   "to": "shatuo",
   "until": 918,
   "by": "表项918",
@@ -8250,7 +8898,7 @@
   "year": 924,
   "cityId": "city_shangdu_nm",
   "city": "商都",
-  "was": "shatuo",
+  "was": "panshu",
   "to": "liao_d",
   "until": 960,
   "by": "表项960",
@@ -8268,7 +8916,7 @@
   "year": 924,
   "cityId": "city_jingzhou",
   "city": "净州塞",
-  "was": "shatuo",
+  "was": "panshu",
   "to": "liao_d",
   "until": 960,
   "by": "表项960",
@@ -8376,7 +9024,7 @@
   "year": 942,
   "cityId": "city_xingtai",
   "city": "邢台",
-  "was": "hou_tang",
+  "was": "panshu",
   "to": "hou_jin",
   "until": 943,
   "by": "表项943",
@@ -8394,7 +9042,7 @@
   "year": 942,
   "cityId": "city_daming",
   "city": "大名",
-  "was": "hou_tang",
+  "was": "panshu",
   "to": "hou_jin",
   "until": 943,
   "by": "表项943",
@@ -8412,7 +9060,7 @@
   "year": 942,
   "cityId": "city_liyang",
   "city": "巨鹿",
-  "was": "hou_tang",
+  "was": "panshu",
   "to": "hou_jin",
   "until": 943,
   "by": "表项943",
@@ -8436,6 +9084,24 @@
   "by": "表项951",
   "stuck": 2,
   "tableNow": "hou_han",
+  "nextRow": [
+   951,
+   "hou_zhou"
+  ]
+ },
+ {
+  "idx": 568,
+  "ev": "evt_1590",
+  "title": "河中之战",
+  "year": 949,
+  "cityId": "city_anyang",
+  "city": "安阳",
+  "was": "hou_han",
+  "to": "hou_zhou",
+  "until": 951,
+  "by": "表项951",
+  "stuck": 2,
+  "tableNow": "hou_zhou",
   "nextRow": [
    951,
    "hou_zhou"
@@ -8496,13 +9162,31 @@
   ]
  },
  {
+  "idx": 569,
+  "ev": "evt_1591",
+  "title": "刘子陂之战",
+  "year": 950,
+  "cityId": "city_tongguan",
+  "city": "潼关",
+  "was": "hou_han",
+  "to": "hou_zhou",
+  "until": 951,
+  "by": "表项951",
+  "stuck": 1,
+  "tableNow": "hou_han",
+  "nextRow": [
+   951,
+   "hou_zhou"
+  ]
+ },
+ {
   "idx": 574,
   "ev": "evt_1599",
   "title": "迎銮镇之战",
   "year": 958,
   "cityId": "city_zhongli",
   "city": "盱眙",
-  "was": "yangwu",
+  "was": "panshu",
   "to": "hou_zhou",
   "until": 959,
   "by": "表项959",
@@ -8538,7 +9222,7 @@
   "year": 966,
   "cityId": "city_mianzhuguan",
   "city": "鹿头关",
-  "was": "hou_shu",
+  "was": "panshu",
   "to": "song",
   "until": 995,
   "by": "表项995",
@@ -8592,6 +9276,24 @@
   "year": 971,
   "cityId": "city_huangxiguan",
   "city": "湟溪关",
+  "was": "nanhan",
+  "to": "song",
+  "until": 1047,
+  "by": "表项1047",
+  "stuck": 76,
+  "tableNow": "song",
+  "nextRow": [
+   1047,
+   "song"
+  ]
+ },
+ {
+  "idx": 580,
+  "ev": "evt_1613",
+  "title": "马径灭南汉之战",
+  "year": 971,
+  "cityId": "city_lingqu",
+  "city": "始安",
   "was": "nanhan",
   "to": "song",
   "until": 1047,
@@ -8736,7 +9438,7 @@
   "year": 974,
   "cityId": "city_baling",
   "city": "巴陵",
-  "was": "wuping",
+  "was": "panshu",
   "to": "song",
   "until": 995,
   "by": "表项995",
@@ -8844,7 +9546,7 @@
   "year": 986,
   "cityId": "city_xiurongchuan",
   "city": "秀容川",
-  "was": "hou_han",
+  "was": "panshu",
   "to": "song",
   "until": 995,
   "by": "表项995",
@@ -8862,7 +9564,7 @@
   "year": 1010,
   "cityId": "city_wugucheng",
   "city": "乌骨城",
-  "was": "bohai",
+  "was": "panshu",
   "to": "liao_d",
   "until": 1018,
   "by": "主线改写(evt_1662)",
@@ -9276,6 +9978,24 @@
   "year": 1196,
   "cityId": "city_balezhuna",
   "city": "巴勒渚纳",
+  "was": "zhadalan",
+  "to": "menggu_d",
+  "until": 1203,
+  "by": "表项1203",
+  "stuck": 7,
+  "tableNow": "zhadalan",
+  "nextRow": [
+   1203,
+   "menggu_d"
+  ]
+ },
+ {
+  "idx": 657,
+  "ev": "evt_1852",
+  "title": "斡里札河之战",
+  "year": 1196,
+  "cityId": "city_kerulen",
+  "city": "巴拉斯城",
   "was": "zhadalan",
   "to": "menggu_d",
   "until": 1203,
@@ -9760,6 +10480,24 @@
   "ev": "evt_1898",
   "title": "莱格尼察之战",
   "year": 1241,
+  "cityId": "city_jialiqi",
+  "city": "加利奇",
+  "was": "luosi",
+  "to": "jinzhang",
+  "until": 1294,
+  "by": "表项1294",
+  "stuck": 53,
+  "tableNow": "luosi",
+  "nextRow": [
+   1294,
+   "jinzhang"
+  ]
+ },
+ {
+  "idx": 679,
+  "ev": "evt_1898",
+  "title": "莱格尼察之战",
+  "year": 1241,
   "cityId": "city_liweifu",
   "city": "利沃夫",
   "was": "luosi",
@@ -9814,6 +10552,24 @@
   "ev": "evt_1902",
   "title": "拉福尔比战役",
   "year": 1244,
+  "cityId": "city_mengfeisi",
+  "city": "孟菲斯",
+  "was": "ayoubu",
+  "to": "mamuluke",
+  "until": 1250,
+  "by": "表项1250",
+  "stuck": 6,
+  "tableNow": "mamuluke",
+  "nextRow": [
+   1250,
+   "mamuluke"
+  ]
+ },
+ {
+  "idx": 682,
+  "ev": "evt_1902",
+  "title": "拉福尔比战役",
+  "year": 1244,
   "cityId": "city_awalisi",
   "city": "阿瓦里斯",
   "was": "ayoubu",
@@ -9852,7 +10608,7 @@
   "year": 1261,
   "cityId": "city_changzhou_nm",
   "city": "昌州",
-  "was": "menggu_d",
+  "was": "panshu",
   "to": "yuan_d",
   "until": 1279,
   "by": "表项1279",
@@ -9886,9 +10642,27 @@
   "ev": "evt_1922",
   "title": "昔木土脑儿之战",
   "year": 1261,
+  "cityId": "city_shangdu",
+  "city": "上都",
+  "was": "panshu",
+  "to": "yuan_d",
+  "until": 1279,
+  "by": "表项1279",
+  "stuck": 18,
+  "tableNow": "menggu_d",
+  "nextRow": [
+   1279,
+   "yuan_d"
+  ]
+ },
+ {
+  "idx": 690,
+  "ev": "evt_1922",
+  "title": "昔木土脑儿之战",
+  "year": 1261,
   "cityId": "city_xingtai",
   "city": "邢台",
-  "was": "menggu_d",
+  "was": "panshu",
   "to": "yuan_d",
   "until": 1279,
   "by": "表项1279",
@@ -9906,7 +10680,7 @@
   "year": 1261,
   "cityId": "city_yingchang",
   "city": "应昌",
-  "was": "menggu_d",
+  "was": "panshu",
   "to": "yuan_d",
   "until": 1279,
   "by": "表项1279",
@@ -9924,7 +10698,7 @@
   "year": 1261,
   "cityId": "city_xuanhua",
   "city": "宣化",
-  "was": "menggu_d",
+  "was": "panshu",
   "to": "yuan_d",
   "until": 1279,
   "by": "表项1279",
@@ -9942,7 +10716,7 @@
   "year": 1261,
   "cityId": "city_xinghe",
   "city": "兴和城",
-  "was": "menggu_d",
+  "was": "panshu",
   "to": "yuan_d",
   "until": 1279,
   "by": "表项1279",
@@ -9960,7 +10734,7 @@
   "year": 1261,
   "cityId": "city_bayanwula",
   "city": "巴彦乌拉",
-  "was": "menggu_d",
+  "was": "panshu",
   "to": "yuan_d",
   "until": 1279,
   "by": "表项1279",
@@ -9978,7 +10752,7 @@
   "year": 1261,
   "cityId": "city_wuliyasitai",
   "city": "乌里雅斯太",
-  "was": "menggu_d",
+  "was": "panshu",
   "to": "yuan_d",
   "until": 1279,
   "by": "表项1279",
@@ -10080,6 +10854,42 @@
   ]
  },
  {
+  "idx": 693,
+  "ev": "evt_1937",
+  "title": "焦山之战",
+  "year": 1275,
+  "cityId": "city_yangzhou",
+  "city": "广陵",
+  "was": "song",
+  "to": "yuan_d",
+  "until": 1276,
+  "by": "表项1276",
+  "stuck": 1,
+  "tableNow": "yuan_d",
+  "nextRow": [
+   1276,
+   "yuan_d"
+  ]
+ },
+ {
+  "idx": 703,
+  "ev": "evt_2020",
+  "title": "采石矶抢渡长江之战",
+  "year": 1355,
+  "cityId": "city_nanjing",
+  "city": "金陵",
+  "was": "yuan_d",
+  "to": "ming_d",
+  "until": 1356,
+  "by": "表项1356",
+  "stuck": 1,
+  "tableNow": "yuan_d",
+  "nextRow": [
+   1356,
+   "ming_d"
+  ]
+ },
+ {
   "idx": 703,
   "ev": "evt_2020",
   "title": "采石矶抢渡长江之战",
@@ -10140,7 +10950,7 @@
   "year": 1368,
   "cityId": "city_dingyuan",
   "city": "定远",
-  "was": "hansong",
+  "was": "panshu",
   "to": "ming_d",
   "until": 1442,
   "by": "表项1442",
@@ -10248,7 +11058,7 @@
   "year": 1368,
   "cityId": "city_shangqiu",
   "city": "商丘",
-  "was": "hansong",
+  "was": "panshu",
   "to": "ming_d",
   "until": 1442,
   "by": "表项1442",
@@ -10626,7 +11436,7 @@
   "year": 1407,
   "cityId": "city_qinzhan",
   "city": "芹站",
-  "was": "dayue",
+  "was": "panshu",
   "to": "ming_d",
   "until": 1408,
   "by": "表项1408",
@@ -10635,6 +11445,24 @@
   "nextRow": [
    1408,
    "ming_d"
+  ]
+ },
+ {
+  "idx": 728,
+  "ev": "evt_2133",
+  "title": "科林斯战役",
+  "year": 1458,
+  "cityId": "city_thebes",
+  "city": "底比斯",
+  "was": "yadian_gongguo",
+  "to": "osman",
+  "until": 1470,
+  "by": "主线改写(evt_2145)",
+  "stuck": 12,
+  "tableNow": "yadian_gongguo",
+  "nextRow": [
+   1470,
+   "osman"
   ]
  },
  {
@@ -10914,7 +11742,7 @@
   "year": 1529,
   "cityId": "city_budapeisi",
   "city": "布达佩斯",
-  "was": "jinzhang",
+  "was": "panshu",
   "to": "osman",
   "until": 1541,
   "by": "主线改写(evt_2216)",
@@ -10948,6 +11776,24 @@
   "ev": "evt_2261",
   "title": "山崎之战",
   "year": 1582,
+  "cityId": "city_himeji",
+  "city": "姬路城",
+  "was": "panshu",
+  "to": "toyotomi",
+  "until": 1584,
+  "by": "表项1584",
+  "stuck": 2,
+  "tableNow": "ashikaga",
+  "nextRow": [
+   1584,
+   "toyotomi"
+  ]
+ },
+ {
+  "idx": 768,
+  "ev": "evt_2261",
+  "title": "山崎之战",
+  "year": 1582,
   "cityId": "city_osaka",
   "city": "大阪",
   "was": "oda",
@@ -10968,7 +11814,7 @@
   "year": 1584,
   "cityId": "city_atsuta",
   "city": "宫宿",
-  "was": "oda",
+  "was": "panshu",
   "to": "toyotomi",
   "until": 1590,
   "by": "表项1590",
@@ -11013,6 +11859,24 @@
   "nextRow": [
    1615,
    "tokugawa"
+  ]
+ },
+ {
+  "idx": 785,
+  "ev": "evt_2327",
+  "title": "山海关之战",
+  "year": 1644,
+  "cityId": "city_shenyang",
+  "city": "沈阳",
+  "was": "ming_d",
+  "to": "manzhou_d",
+  "until": 1690,
+  "by": "表项1690",
+  "stuck": 46,
+  "tableNow": "ming_d",
+  "nextRow": [
+   1690,
+   "manzhou_d"
   ]
  },
  {
@@ -11124,6 +11988,24 @@
   ]
  },
  {
+  "idx": 796,
+  "ev": "evt_2412",
+  "title": "和通泊之战",
+  "year": 1731,
+  "cityId": "city_kobdo",
+  "city": "科布多",
+  "was": "zhunge",
+  "to": "manzhou_d",
+  "until": 1758,
+  "by": "表项1758",
+  "stuck": 27,
+  "tableNow": "manzhou_d",
+  "nextRow": [
+   1758,
+   "manzhou_d"
+  ]
+ },
+ {
   "idx": 797,
   "ev": "evt_2413",
   "title": "光显寺之战",
@@ -11136,6 +12018,24 @@
   "by": "表项1758",
   "stuck": 26,
   "tableNow": "zhunge",
+  "nextRow": [
+   1758,
+   "manzhou_d"
+  ]
+ },
+ {
+  "idx": 797,
+  "ev": "evt_2413",
+  "title": "光显寺之战",
+  "year": 1732,
+  "cityId": "city_zhabuhanjuntai",
+  "city": "扎布汗",
+  "was": "zhunge",
+  "to": "manzhou_d",
+  "until": 1758,
+  "by": "表项1758",
+  "stuck": 26,
+  "tableNow": "manzhou_d",
   "nextRow": [
    1758,
    "manzhou_d"
@@ -11274,7 +12174,7 @@
   "year": 1759,
   "cityId": "city_bohuancheng",
   "city": "拨换城",
-  "was": "zhunge",
+  "was": "panshu",
   "to": "manzhou_d",
   "until": 1769,
   "by": "表项1769",
@@ -11292,7 +12192,7 @@
   "year": 1759,
   "cityId": "city_weitoucheng",
   "city": "阿合奇",
-  "was": "zhunge",
+  "was": "panshu",
   "to": "manzhou_d",
   "until": 1769,
   "by": "表项1769",
@@ -11310,7 +12210,7 @@
   "year": 1761,
   "cityId": "city_jiaseni",
   "city": "哥疾宁",
-  "was": "safawei_d",
+  "was": "panshu",
   "to": "dulan_d",
   "until": 1769,
   "by": "表项1769",
@@ -11328,12 +12228,30 @@
   "year": 1761,
   "cityId": "city_gaofu",
   "city": "喀布尔",
-  "was": "safawei_d",
+  "was": "panshu",
   "to": "dulan_d",
   "until": 1769,
   "by": "表项1769",
   "stuck": 8,
   "tableNow": "safawei_d",
+  "nextRow": [
+   1769,
+   "dulan_d"
+  ]
+ },
+ {
+  "idx": 800,
+  "ev": "evt_2440",
+  "title": "第三次帕尼帕特会战",
+  "year": 1761,
+  "cityId": "city_kandaha",
+  "city": "坎大哈",
+  "was": "mowoer",
+  "to": "dulan_d",
+  "until": 1769,
+  "by": "表项1769",
+  "stuck": 8,
+  "tableNow": "mowoer",
   "nextRow": [
    1769,
    "dulan_d"
@@ -11376,6 +12294,24 @@
   ]
  },
  {
+  "idx": 801,
+  "ev": "evt_2443",
+  "title": "吞武里战役",
+  "year": 1767,
+  "cityId": "city_tunwuli",
+  "city": "吞武里",
+  "was": "siam",
+  "to": "thonburi",
+  "until": 1769,
+  "by": "表项1769",
+  "stuck": 2,
+  "tableNow": "siam",
+  "nextRow": [
+   1769,
+   "thonburi"
+  ]
+ },
+ {
   "idx": 808,
   "ev": "evt_2471",
   "title": "施耐海口之战",
@@ -11391,6 +12327,24 @@
   "nextRow": [
    1802,
    "yuenan"
+  ]
+ },
+ {
+  "idx": 809,
+  "ev": "evt_2487",
+  "title": "木尔坦战役",
+  "year": 1818,
+  "cityId": "city_laheer",
+  "city": "拉合尔",
+  "was": "dulan_d",
+  "to": "xike",
+  "until": 1823,
+  "by": "表项1823",
+  "stuck": 5,
+  "tableNow": "xike",
+  "nextRow": [
+   1823,
+   "xike"
   ]
  },
  {

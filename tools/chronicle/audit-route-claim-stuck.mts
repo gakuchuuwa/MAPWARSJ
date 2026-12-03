@@ -1,8 +1,8 @@
 /**
  * 审计：编年史随行军团「路过改旗」把据点改走之后，被卡在改旗方多少年（2026-11-30 主人报障「佩拉不变势力」）。
  * 寻路与 measure-march.mts 同口径（buildChronicleLeg / findPathFromPoint）；改旗判据与
- * PlayerQuestSystem.claimRouteCities 同口径（途经 9 km 内、非本场结算据点、非本方、据点没有在场武将）；
- * 归属回放与 ChronicleDirector.chronicleOwnershipAt 同口径（表项 ＋ 战事改写 ＋ 路过改旗，改写年 ≥ 表项年才压过表）。
+ * PlayerQuestSystem.claimRouteCities 同口径（途经 9 km 内、非本场结算据点、非本方、据点没有守将＝该城当前归属势力的在场武将）；
+ * 归属回放与 ChronicleDirector.chronicleOwnershipAt 同口径（表项 ＋ 战事改写 ＋ 路过改旗，改写年 ≥ 表项年才压过表；势力灭亡归文化）。
  * 输出每一次改旗：改到谁、卡到哪年、这段时间表里本该是谁。只测不改库。
  * 卡住＝改旗方与表上当年归属不同、且跨年后仍挂着（现行规则下只剩「表里下一次易手正好归改旗方」这一种，属先打下后入表）。
  *
@@ -18,8 +18,9 @@ import { CHRONICLE_MAINLINE } from '../../src/data/chronicle/ChronicleMainline.g
 import { CHRONICLE_CITY_OWNERSHIP as T } from '../../src/data/chronicle/ChronicleCityOwnership.ts';
 import { resolveChronicleLeadFactionId, routeClaimHolds } from '../../src/data/chronicle/ChronicleDirector.ts';
 import { buildChronicleLeg, findPathFromPoint, pruneRouteStopsOnTheWay } from '../../src/events/scriptMarchPath.ts';
-import { getCityAnchoredGeneralsFast } from '../../src/data/CityGeneralBridge.ts';
+import { getCityAnchoredGenerals } from '../../src/data/CityGeneralBridge.ts';
 import { getCentenarianStageWindow } from '../../src/data/generalOnStage.ts';
+import { FACTION_SPAN } from '../../src/data/FactionLifeYears.ts';
 import { minDistanceToPolyline } from '../../src/core/DistanceUtils.ts';
 import { LandSeaSystem } from '../../src/world/land-sea';
 
@@ -51,7 +52,14 @@ function ownerAt(cityId: string, year: number, uptoIdx: number): string | undefi
         if (r.route && !routeClaimHolds(cityId, { factionId: r.f, year: r.y }, year)) continue;
         f = r.f;
     }
+    // 同 chronicleOwnershipAt 末段：势力已由已演场次收场灭亡、或不在存续年内 → 归文化
+    const span = f ? FACTION_SPAN[f] : undefined;
+    if (f && (endedBy(f, uptoIdx) || (span && (year < span.start || year > span.end)))) return 'panshu';
     return f;
+}
+function endedBy(f: string, uptoIdx: number): boolean {
+    for (let i = 0; i <= uptoIdx; i++) if (evs[i].factionEndsAfter === f) return true;
+    return false;
 }
 function onStage(gid: string, year: number): boolean {
     const w = getCentenarianStageWindow(gid);
@@ -108,7 +116,7 @@ for (let idx = 0; idx < evs.length; idx++) {
             if (minDistanceToPolyline(c, path) > RADIUS) continue;
             const was = ownerAt(c.id, ev.year, idx - 1);
             if (!was || was === mine) continue;
-            if (getCityAnchoredGeneralsFast(c.id).some((g) => onStage(g.generalId, ev.year))) continue;
+            if (getCityAnchoredGenerals(c.id).some((g) => g.factionId === was && onStage(g.generalId, ev.year))) continue;
             claims.push({ idx, ev: ev.id, title: ev.title, year: ev.year, cityId: c.id, city: c.name, was, to: mine });
             (rew.get(c.id) ?? rew.set(c.id, []).get(c.id)!).push({ y: ev.year, f: mine, idx, route: true });
         }
