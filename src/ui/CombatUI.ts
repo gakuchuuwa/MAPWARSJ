@@ -6,6 +6,7 @@ import { Battle, IBattleUnit } from '../core/CombatSystem';
 import { BattleField } from '../core/BattleField';
 import { SCENE13_SKILL_FILL_SEC } from './scene13/Scene13CombatMath';
 import type { Scene13WarInit } from './Scene13WarLayer';
+import type { GameApp } from '../app/GameApp';
 import {SPRITE_PATHS} from '../config/GameConfig';
 import {
     getCityCulturePortraitPath,
@@ -446,6 +447,7 @@ export class CombatUI {
     /** [军事科技] 双方科技徽记区（内容由 renderTechSide 重绘） */
     /** [13 布局] 当前是否处于战术模式专属布局；进入/退出各执行一次，不逐帧重排 */
     private scene13LayoutOn = false;
+    private scene13SpeedButton: HTMLButtonElement | null = null;
     private scene13TechSizeObserver: ResizeObserver | null = null;
     /** [13 布局] 进入 13 前的内联样式快照，退出时逐字还原（保证 8/9/10 逐像素不变） */
     private scene13SavedCss = new Map<HTMLElement, string>();
@@ -1506,6 +1508,8 @@ export class CombatUI {
         this.container.classList.toggle('is-scene13', on);
 
         if (!on) {
+            this.scene13SpeedButton?.remove();
+            this.scene13SpeedButton = null;
             this.scene13TechSizeObserver?.disconnect();
             this.scene13TechSizeObserver = null;
             // 分隔徽记挂在 body、不在样式快照里，退出时手动收起
@@ -1560,6 +1564,33 @@ export class CombatUI {
 
         // 🔴 [2026-09-10 主人定] 战役标题与据点攻防/险要徽章移入顶部玩家面板（player-scene13-bar），避免在血槽中央遮挡兵力
         const playerBar = document.getElementById('player-scene13-bar');
+        const speedButton = document.createElement('button');
+        speedButton.type = 'button';
+        speedButton.textContent = '10 倍';
+        speedButton.title = '切换战术战斗速度（1 倍／10 倍）';
+        speedButton.setAttribute('aria-pressed', 'false');
+        const normalSpeedBackground = playerBar ? 'rgba(255,255,255,0.06)' : 'rgba(28,22,16,0.94)';
+        speedButton.style.cssText = `padding:2px 8px; cursor:pointer; font:900 12px 'Noto Serif SC',serif;
+            color:#f5e6c8; background:${normalSpeedBackground}; border:1px solid rgba(212,175,55,0.5); border-radius:5px;`;
+        if (!playerBar) {
+            speedButton.style.position = 'fixed';
+            speedButton.style.top = '6px';
+            speedButton.style.left = '50%';
+            speedButton.style.transform = 'translateX(-50%)';
+            speedButton.style.zIndex = '10055';
+        }
+        speedButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const game = (window as Window & { game?: GameApp }).game;
+            const war = game?.navalWar?.isActive() ? game.navalWar : game?.scene13War;
+            if (!war?.isActive()) return;
+            const fast = war.battleSpeed !== 10;
+            war.battleSpeed = fast ? 10 : 1;
+            speedButton.setAttribute('aria-pressed', String(fast));
+            speedButton.style.background = fast ? 'rgba(125,91,32,0.96)' : normalSpeedBackground;
+        });
+        (playerBar ?? document.body).prepend(speedButton);
+        this.scene13SpeedButton = speedButton;
         if (this.battleTitle && this.battleTitle.parentElement) {
             this.scene13Reparented.set(this.battleTitle, { parent: this.battleTitle.parentElement, next: this.battleTitle.nextSibling });
             this.battleTitle.dataset.combatUiDetached = 'true';

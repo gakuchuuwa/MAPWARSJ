@@ -1417,6 +1417,7 @@ const resolveScriptLeg = (
     eid: string,
     leg: { mode: 'land' | 'sea'; hops?: string[] } | undefined,
     errors: string[],
+    year?: number,
 ) => {
     if (!leg) return undefined;
     const hops: Array<{ id: string; name: string; lat: number; lng: number }> = [];
@@ -1426,7 +1427,7 @@ const resolveScriptLeg = (
             errors.push(`${eid} 路线跳点「${token}」不在库`);
             continue;
         }
-        hops.push({ id: c.id, name: c.name, lat: c.lat, lng: c.lng });
+        hops.push({ id: c.id, name: (year !== undefined && cityNameInYear(c.id, year)) || c.name, lat: c.lat, lng: c.lng });   // 跳点名同站名，取当年年代名
     }
     return { mode: leg.mode, hops };
 };
@@ -1540,10 +1541,11 @@ for (const s of orderedScript) {
     if (s.kind !== 'battle' && s.kind !== 'narrative') errors.push(`${s.eventId} kind 非法：${String(s.kind)}`);
     const scriptRouteVia = s.route?.length
         ? s.route.map((w) => ({
-            name: w.name,
+            // 站名取当年年代名（2026-12-03 主人「嘉峪关和酒泉是一个地方」：前99 途经站曾显示嘉峪关）
+            name: (cityByName.get(w.name) && cityNameInYear(cityByName.get(w.name)!.id, year)) || w.name,
             lat: w.lat,
             lng: w.lng,
-            ...(w.leg ? { leg: resolveScriptLeg(s.eventId, w.leg, errors) } : {}),
+            ...(w.leg ? { leg: resolveScriptLeg(s.eventId, w.leg, errors, year) } : {}),
         }))
         : undefined;
     // 🔴 [2026-12-02 主人「所有叙事事件必须有行军」] 叙事场：出发据点＋途经＋抵达进占，运行时沿路开到 place、念完改旗再推进
@@ -1557,7 +1559,7 @@ for (const s of orderedScript) {
         }
         if (from) ev.chronicleFrom = from;
         if (scriptRouteVia) ev.routeVia = scriptRouteVia;
-        if (s.finalLeg) ev.routeFinalLeg = resolveScriptLeg(s.eventId, s.finalLeg, errors);
+        if (s.finalLeg) ev.routeFinalLeg = resolveScriptLeg(s.eventId, s.finalLeg, errors, year);
         if (s.occupyAfter) ev.chronicleOccupyAfter = s.occupyAfter;
     }
     if (s.factionEndsAfter) {
@@ -1631,7 +1633,7 @@ for (const s of orderedScript) {
             // 就地守城不行军：守方守城时途经点一律不写；路线与走法全取自编排表单一真源
             ...(!defendsCity && scriptRouteVia ? { routeVia: scriptRouteVia } : {}),
             ...(!defendsCity && s.finalLeg
-                ? { routeFinalLeg: resolveScriptLeg(s.eventId, s.finalLeg, errors) }
+                ? { routeFinalLeg: resolveScriptLeg(s.eventId, s.finalLeg, errors, year) }
                 : {}),
             chronicleFrom: from,
             ...(s.departTo ? { chronicleDepartTo: s.departTo } : {}),
@@ -1783,7 +1785,9 @@ for (const s of orderedScript) {
                 const chainStart = occupiedCity ?? (continuesPreviousMarch ? prevEv.place : undefined);
                 resolved.push({
                     kind: 'depart',
-                    name: occupiedCity?.name ?? (continuesPreviousMarch ? prevEv.place?.name : undefined) ?? c.name,   // 名字跟坐标走：续行从上一战场开拔就叫上一战场
+                    // 名字跟坐标走：续行从上一战场开拔就叫上一战场；据点名同挂点一样取当年年代名（2026-12-03：前129 居庸塞曾显示成居庸关）
+                    name: (occupiedCity ? cityNameInYear(occupiedCity.id, year) || occupiedCity.name : undefined)
+                        ?? (continuesPreviousMarch ? prevEv.place?.name : undefined) ?? (cityNameInYear(c.id, year) || c.name),
                     lat: chainStart?.lat ?? c.lat,
                     lng: chainStart?.lng ?? c.lng,
                 });

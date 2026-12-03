@@ -127,29 +127,47 @@ export class SubtitleBanner {
                     top: 50%;
                     right: 8px;
                     transform: translateY(-50%);
-                    width: 26px;
-                    height: 26px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    width: 18px;
+                    height: 18px;
                     padding: 0;
-                    border: 1px solid #bda66a99;
-                    border-radius: 4px;
-                    background: #1b150fe8;
-                    color: #faf1dc;
-                    font: 18px/1 sans-serif;
+                    border: 1px solid rgba(189, 166, 106, 0.35);
+                    border-radius: 50%;
+                    background: rgba(20, 15, 10, 0.55);
+                    color: rgba(250, 241, 220, 0.85);
+                    font: 400 12px/1 sans-serif;
+                    letter-spacing: 0;
+                    opacity: 0.55;
                     cursor: pointer;
                     pointer-events: auto;
+                    transition: opacity 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+                }
+                #${BANNER_ID} .sub-close::after {
+                    content: '';
+                    position: absolute;
+                    inset: -5px;
                 }
                 #${BANNER_ID} .sub-close:hover,
                 #${BANNER_ID} .sub-close:focus-visible {
-                    border-color: #faf1dc;
-                    background: #3b2d1c;
+                    opacity: 1;
+                    border-color: rgba(236, 212, 150, 0.85);
+                    background: rgba(59, 45, 28, 0.9);
+                    color: #fff8e6;
+                    outline: none;
                 }
                 #${BANNER_ID}.close-only {
                     left: auto;
-                    right: 24px;
-                    width: 42px;
-                    height: 32px;
+                    right: 16px;
+                    width: 24px;
+                    height: 24px;
                     padding: 0;
                     background: none;
+                }
+                #${BANNER_ID}.close-only .sub-close {
+                    right: 3px;
+                    opacity: 0.72;
                 }
                 #${BANNER_ID}.close-only::before, #${BANNER_ID}.close-only::after { content: none; }
             `;

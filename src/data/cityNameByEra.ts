@@ -67,7 +67,8 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_bohuancheng: [[650, '拨换城']],
     city_bolghar: [[900, '保加尔']],
-    city_bosibolisi: [[-550, '帕萨尔加德'], [-518, '波斯波利斯'], [-330, '伊什塔赫尔']],
+    // 2026-12-03 CC：伊什塔赫尔原写 -330，致前329 亚历山大途经即显示伊什塔赫尔；该城作为萨珊发祥地见于 224 年阿尔达希尔起兵（塔巴里《历代先知和帝王史》）
+    city_bosibolisi: [[-550, '帕萨尔加德'], [-518, '波斯波利斯'], [224, '伊什塔赫尔']],
     city_budapeisi: [[-35, '阿昆库姆'], [1247, '布达']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_buergenjuntai: [[1200, '布尔根']],
@@ -240,7 +241,9 @@ export const CITY_NAME_BY_ERA: Record<string, Array<[fromYear: number, name: str
     city_junfucheng: [[700, '骏府']],
     city_junshitandingbao: [[-550, '拜占庭'], [330, '君士坦丁堡']],
     city_juye: [[-200, '巨野']],
-    city_juyongguan: [[-300, '居庸关']],
+    // 2026-12-03 CC核：战国称居庸塞（《吕氏春秋·有始》九塞之一）；东汉初始见「居庸关」（《后汉书·耿弇传》更始时事），此后历代通称。
+    //   唐另有纳款关、军都关之名（《新唐书·地理志》），但唐末 894 李克用攻幽州《旧五代史》仍记「居庸关」，不另切段
+    city_juyongguan: [[-300, '居庸塞'], [24, '居庸关']],
     city_kaesong: [[675, '大谷'], [919, '开城']],
     // 2026-11-26 UU25：BB第24轮补漏／第9幕定稿（并段）
     city_kandaha: [[-330, '阿拉霍西亚'], [1500, '坎大哈']],

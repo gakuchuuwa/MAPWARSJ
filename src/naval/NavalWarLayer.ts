@@ -317,6 +317,10 @@ export class NavalWarLayer {
     private sim: NavalBattleSim | null = null;
     private init: NavalWarInit | null = null;
     private acc = 0;
+    public battleSpeed: 1 | 10 = 1;
+    /** 上一帧实际倍速（受每帧预算限制）；观众放计的真实时钟间隔按它缩短 */
+    private effSpeed = 1;
+    private static readonly STEP_BUDGET_MS = 8;
     private decided = false;
     private fx: Fx[] = [];
     private skillVfx: Scene13SkillVfx[] = [];
@@ -461,7 +465,7 @@ export class NavalWarLayer {
         // 同陆战：本方代表（乱入者 / 维序者）这一刻不在场（沉了、补位船还没就位）就先排队，等它就位再放
         if (!this.sim.ships.some((s) => s.repRole && s.side === navalSide && s.state === 'alive')) return 'wait';
         // 同陆战 SKILL_CAST_GAP_SEC：两计之间隔 3.4 秒
-        this.skillCastWallUntil = now + 3400;
+        this.skillCastWallUntil = now + 3400 / this.effSpeed;
         this.viewerNext[side] = { name: viewerName, paid: _paid === true };
         this.sim.castSixSkill(navalSide, six, true);
         this.handleEvents(this.sim.drainEvents());
@@ -616,6 +620,8 @@ export class NavalWarLayer {
         };
         if (this.colors.attacker.toLowerCase() === this.colors.defender.toLowerCase()) this.colors.defender = DEFAULT_COLOR.defender;
         this.acc = 0;
+        this.battleSpeed = 1;
+        this.effSpeed = 1;
         this.decided = false;
         this.fx = [];
         this.skillVfx = [];
@@ -868,13 +874,19 @@ export class NavalWarLayer {
         if (this.active && !this.decided) {
             // 🔴 [2026-11-16 主人令「海战与陆战一致」] 与陆战同一个场景时间（主循环 dt 已乘 SCENE13_TIME_SCALE），
             //    技能槽充满、六计持续秒数才和陆战一样；一局的长短改由 NavalBattleSim.COMBAT_PACE 调
-            this.acc += realDt;
+            this.acc += realDt * this.battleSpeed;
+            // 🔴 2026-12-03 主人录屏要 60 帧：倍速多出的步数只在 STEP_BUDGET_MS 内做，算不完的丢掉，不往后堆
+            const budgetEnd = performance.now() + NavalWarLayer.STEP_BUDGET_MS;
+            let ran = 0;
             while (this.acc >= SIM_STEP) {
+                if (ran > 0 && this.battleSpeed > 1 && performance.now() >= budgetEnd) { this.acc = 0; break; }
                 this.acc -= SIM_STEP;
                 this.sim.step(SIM_STEP);
+                ran++;
                 this.handleEvents(this.sim.drainEvents());
                 if (this.sim.result) break;
             }
+            this.effSpeed = this.battleSpeed > 1 ? Math.max(1, ran * SIM_STEP / Math.max(realDt, 1e-3)) : 1;
             if (this.sim.result) this.decide();
         } else if (this.decided || this.lingering) {
             // 残局停留期继续推进沉船计时，让最后一艘被击沉的旗舰/战船完整播完下沉动画与气泡
@@ -1202,7 +1214,7 @@ export class NavalWarLayer {
                     const viewer = e.isViewerCast ? this.viewerNext[sideIdx] : null;
                     if (e.isViewerCast) this.viewerNext[sideIdx] = null;
                     const paid = viewer?.paid === true;
-                    this.skillCastWallUntil = performance.now() + 3400;
+                    this.skillCastWallUntil = performance.now() + 3400 / this.effSpeed;
                     const isSelfBuff = e.six === 'gongzhan' || e.six === 'shengzhan' || e.six === 'dizhan';
                     // 即时三计（敌 / 并 / 败）动画落在实际被这一计处理的船上；持续三计落在受影响的一方全队
                     const hitShips = e.hitShipIds.map((id) => sim.getShip(id)).filter((s): s is NavalShip => !!s);

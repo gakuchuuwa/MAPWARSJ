@@ -43,7 +43,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "帕萨尔加德",
             "routeVia": [
                 {
-                    "name": "波斯波利斯",
+                    "name": "帕萨尔加德",
                     "lat": 29.93,
                     "lng": 52.89,
                     "leg": {
@@ -106,7 +106,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "普特里亚",
             "routeVia": [
                 {
-                    "name": "哈马丹",
+                    "name": "埃克巴坦那",
                     "lat": 34.8,
                     "lng": 48.51,
                     "leg": {
@@ -196,7 +196,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "安卡拉",
+                    "name": "安基拉",
                     "lat": 39.9289,
                     "lng": 32.8547,
                     "leg": {
@@ -497,7 +497,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "哈马丹",
+                    "name": "埃克巴坦那",
                     "lat": 34.8,
                     "lng": 48.51,
                     "leg": {
@@ -505,7 +505,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_bageda",
-                                "name": "巴格达",
+                                "name": "俄庇斯",
                                 "lat": 33.33,
                                 "lng": 44.37
                             },
@@ -549,7 +549,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "蓝氏城",
+                    "name": "巴克特拉",
                     "lat": 36.71248,
                     "lng": 67.08252,
                     "leg": {
@@ -667,7 +667,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_bageda",
-                                "name": "巴格达",
+                                "name": "俄庇斯",
                                 "lat": 33.33,
                                 "lng": 44.37
                             }
@@ -870,7 +870,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_bageda",
-                                "name": "巴格达",
+                                "name": "俄庇斯",
                                 "lat": 33.33,
                                 "lng": 44.37
                             }
@@ -1621,7 +1621,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     },
                     {
                         "id": "city_junshitandingbao",
-                        "name": "君士坦丁堡",
+                        "name": "拜占庭",
                         "lat": 41.01,
                         "lng": 28.97
                     }
@@ -2710,7 +2710,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "君士坦丁堡",
+                "name": "拜占庭",
                 "lat": 41.01,
                 "lng": 28.97
             }
@@ -4244,7 +4244,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "安卡拉",
+                    "name": "安基拉",
                     "lat": 39.9289,
                     "lng": 32.8547,
                     "leg": {
@@ -4487,7 +4487,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "亚历山大",
+                    "name": "亚历山大城",
                     "lat": 31.1975,
                     "lng": 29.8925,
                     "leg": {
@@ -4737,7 +4737,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "哈马丹",
+                    "name": "埃克巴坦那",
                     "lat": 34.8,
                     "lng": 48.51,
                     "leg": {
@@ -4807,7 +4807,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "坎大哈",
+                    "name": "阿拉霍西亚",
                     "lat": 31.6289,
                     "lng": 65.7372,
                     "leg": {
@@ -4834,7 +4834,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "蓝氏城",
+                    "name": "巴克特拉",
                     "lat": 36.71248,
                     "lng": 67.08252,
                     "leg": {
@@ -4843,7 +4843,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "撒马尔罕",
+                    "name": "马拉坎达",
                     "lat": 39.6525,
                     "lng": 66.9714,
                     "leg": {
@@ -5081,7 +5081,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "旁遮普希达斯皮斯河东岸泥原",
             "routeVia": [
                 {
-                    "name": "蓝氏城",
+                    "name": "巴克特拉",
                     "lat": 36.71248,
                     "lng": 67.08252,
                     "leg": {
@@ -5113,7 +5113,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "白沙瓦",
+                    "name": "布路沙布逻",
                     "lat": 34.01,
                     "lng": 71.52,
                     "leg": {
@@ -5303,7 +5303,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 114.5
                 },
                 {
-                    "name": "真定",
+                    "name": "东垣",
                     "lat": 38.130241,
                     "lng": 114.590149
                 }
@@ -5684,7 +5684,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "宛城",
+                    "name": "宛",
                     "lat": 32.955682,
                     "lng": 112.516479
                 },
@@ -5697,7 +5697,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_nanyang",
-                                "name": "宛城",
+                                "name": "宛",
                                 "lat": 32.955682,
                                 "lng": 112.516479
                             },
@@ -5785,7 +5785,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 112.12
                 },
                 {
-                    "name": "宛城",
+                    "name": "宛",
                     "lat": 32.955682,
                     "lng": 112.516479,
                     "leg": {
@@ -5794,7 +5794,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "许昌",
+                    "name": "许",
                     "lat": 34.02,
                     "lng": 113.85
                 }
@@ -5942,7 +5942,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "洛阳",
+                    "name": "洛邑",
                     "lat": 34.62,
                     "lng": 112.45
                 }
@@ -6718,7 +6718,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "获嘉",
+                "name": "修武",
                 "lat": 35.26,
                 "lng": 113.66
             }
@@ -6779,7 +6779,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "真定",
+                    "name": "东垣",
                     "lat": 38.130241,
                     "lng": 114.590149,
                     "leg": {
@@ -6863,7 +6863,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 114.5
                 },
                 {
-                    "name": "真定",
+                    "name": "东垣",
                     "lat": 38.130241,
                     "lng": 114.590149
                 },
@@ -7681,7 +7681,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 112.45
                 },
                 {
-                    "name": "开封",
+                    "name": "浚仪",
                     "lat": 34.8,
                     "lng": 114.31,
                     "leg": {
@@ -7695,7 +7695,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_hulaoguan",
-                                "name": "虎牢关",
+                                "name": "成皋",
                                 "lat": 34.81,
                                 "lng": 113.17
                             }
@@ -7883,7 +7883,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "南郑",
+                    "name": "汉中",
                     "lat": 33.07,
                     "lng": 107.02,
                     "leg": {
@@ -7967,7 +7967,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "开封",
+                    "name": "浚仪",
                     "lat": 34.8,
                     "lng": 114.31,
                     "leg": {
@@ -8286,7 +8286,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_bianliang",
-                                "name": "开封",
+                                "name": "浚仪",
                                 "lat": 34.8,
                                 "lng": 114.31
                             },
@@ -8753,7 +8753,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "淮北蕲西会甄原野",
             "routeVia": [
                 {
-                    "name": "商丘",
+                    "name": "睢阳",
                     "lat": 34.41,
                     "lng": 115.66,
                     "leg": {
@@ -8761,13 +8761,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_hulaoguan",
-                                "name": "虎牢关",
+                                "name": "成皋",
                                 "lat": 34.81,
                                 "lng": 113.17
                             },
                             {
                                 "id": "city_bianliang",
-                                "name": "开封",
+                                "name": "浚仪",
                                 "lat": 34.8,
                                 "lng": 114.31
                             },
@@ -8786,7 +8786,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [
                     {
                         "id": "city_yongcheng",
-                        "name": "永城",
+                        "name": "芒",
                         "lat": 33.93,
                         "lng": 116.37
                     }
@@ -10138,7 +10138,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "漠南塞北龙城祭所",
             "routeVia": [
                 {
-                    "name": "宣化",
+                    "name": "下洛",
                     "lat": 40.609,
                     "lng": 115.052
                 },
@@ -10202,7 +10202,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "居庸关",
+                "name": "居庸塞",
                 "lat": 40.28,
                 "lng": 116.06
             }
@@ -10729,7 +10729,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "盛乐",
+                    "name": "成乐",
                     "lat": 40.38,
                     "lng": 111.82,
                     "leg": {
@@ -10772,7 +10772,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "盛乐",
+                "name": "成乐",
                 "lat": 40.38,
                 "lng": 111.82
             }
@@ -10819,7 +10819,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "漠北狼居胥山至瀚海",
             "routeVia": [
                 {
-                    "name": "宣化",
+                    "name": "下洛",
                     "lat": 40.609,
                     "lng": 115.052,
                     "leg": {
@@ -11287,7 +11287,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_yiluolucheng",
-                                "name": "伊逻卢",
+                                "name": "延城",
                                 "lat": 41.72,
                                 "lng": 82.93
                             },
@@ -11492,7 +11492,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "嘉峪关",
+                    "name": "酒泉",
                     "lat": 39.7822,
                     "lng": 98.3414,
                     "leg": {
@@ -11510,7 +11510,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "哈密卫",
+                    "name": "伊吾卢",
                     "lat": 42.8,
                     "lng": 93.5,
                     "leg": {
@@ -12284,7 +12284,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "安提俄基亚",
+                "name": "安条克",
                 "lat": 36.2,
                 "lng": 36.16
             }
@@ -12777,7 +12777,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "安提俄基亚",
+                    "name": "安条克",
                     "lat": 36.2,
                     "lng": 36.16,
                     "leg": {
@@ -12797,7 +12797,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_antiejiya",
-                                "name": "安提俄基亚",
+                                "name": "安条克",
                                 "lat": 36.2,
                                 "lng": 36.16
                             }
@@ -13420,7 +13420,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "安提俄基亚",
+                "name": "安条克",
                 "lat": 36.2,
                 "lng": 36.16
             }
@@ -13487,7 +13487,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "安提俄基亚",
+                "name": "安条克",
                 "lat": 36.2,
                 "lng": 36.16
             }
@@ -13534,7 +13534,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "北叙利亚金达鲁斯山营垒",
             "routeVia": [
                 {
-                    "name": "安提俄基亚",
+                    "name": "安条克",
                     "lat": 36.2,
                     "lng": 36.16,
                     "leg": {
@@ -13657,7 +13657,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "安提俄基亚",
+                "name": "安条克",
                 "lat": 36.2,
                 "lng": 36.16
             }
@@ -13738,7 +13738,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "安提俄基亚",
+                "name": "安条克",
                 "lat": 36.2,
                 "lng": 36.16
             }
@@ -14136,7 +14136,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "多瑙河南岸默西亚基亚布鲁斯河",
             "routeVia": [
                 {
-                    "name": "索非亚",
+                    "name": "塞迪卡",
                     "lat": 42.7,
                     "lng": 23.32,
                     "leg": {
@@ -14778,7 +14778,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "海牙",
+                    "name": "卢格杜努姆",
                     "lat": 52.07,
                     "lng": 4.3,
                     "leg": {
@@ -14786,7 +14786,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_hague",
-                                "name": "海牙",
+                                "name": "卢格杜努姆",
                                 "lat": 52.07,
                                 "lng": 4.3
                             }
@@ -15488,7 +15488,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "安阳",
+                    "name": "邺城",
                     "lat": 36.1,
                     "lng": 114.39,
                     "leg": {
@@ -15496,7 +15496,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_zhaoge",
-                                "name": "朝歌",
+                                "name": "河内",
                                 "lat": 35.6,
                                 "lng": 114.18
                             }
@@ -15620,7 +15620,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "安阳",
+                    "name": "邺城",
                     "lat": 36.1,
                     "lng": 114.39,
                     "leg": {
@@ -15629,7 +15629,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "虎牢关",
+                    "name": "成皋",
                     "lat": 34.81,
                     "lng": 113.17
                 }
@@ -15639,7 +15639,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [
                     {
                         "id": "city_hulaoguan",
-                        "name": "虎牢关",
+                        "name": "成皋",
                         "lat": 34.81,
                         "lng": 113.17
                     }
@@ -15712,7 +15712,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "虎牢关",
+                    "name": "成皋",
                     "lat": 34.81,
                     "lng": 113.17,
                     "leg": {
@@ -15721,7 +15721,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "开封",
+                    "name": "浚仪",
                     "lat": 34.8,
                     "lng": 114.31
                 },
@@ -15734,7 +15734,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_bianliang",
-                                "name": "开封",
+                                "name": "浚仪",
                                 "lat": 34.8,
                                 "lng": 114.31
                             }
@@ -15985,7 +15985,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "北京",
+                    "name": "幽州",
                     "lat": 39.9,
                     "lng": 116.41,
                     "leg": {
@@ -15993,7 +15993,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_jingzhou2",
-                                "name": "蓨城",
+                                "name": "蓨",
                                 "lat": 37.68,
                                 "lng": 116.27
                             },
@@ -16089,12 +16089,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "定陶",
+                    "name": "陶",
                     "lat": 35.200716,
                     "lng": 115.471802
                 },
                 {
-                    "name": "历下",
+                    "name": "济南",
                     "lat": 36.67,
                     "lng": 117,
                     "leg": {
@@ -16102,19 +16102,19 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_hulaoguan",
-                                "name": "虎牢关",
+                                "name": "成皋",
                                 "lat": 34.81,
                                 "lng": 113.17
                             },
                             {
                                 "id": "city_bianliang",
-                                "name": "开封",
+                                "name": "浚仪",
                                 "lat": 34.8,
                                 "lng": 114.31
                             },
                             {
                                 "id": "city_dingtao",
-                                "name": "定陶",
+                                "name": "陶",
                                 "lat": 35.200716,
                                 "lng": 115.471802
                             },
@@ -16126,7 +16126,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_qufu",
-                                "name": "曲阜",
+                                "name": "鲁",
                                 "lat": 35.6,
                                 "lng": 116.98
                             },
@@ -16493,7 +16493,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "江陵",
+                "name": "荆州",
                 "lat": 30.35,
                 "lng": 112.18
             }
@@ -16554,7 +16554,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_guizhou_hb",
-                                "name": "归州",
+                                "name": "秭归",
                                 "lat": 30.98,
                                 "lng": 110.75
                             }
@@ -16567,7 +16567,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 107.39
                 },
                 {
-                    "name": "重庆",
+                    "name": "江州",
                     "lat": 29.56,
                     "lng": 106.58,
                     "leg": {
@@ -16754,7 +16754,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "代郡高柳城北原野",
             "routeVia": [
                 {
-                    "name": "大同",
+                    "name": "平城",
                     "lat": 40.08,
                     "lng": 113.3,
                     "leg": {
@@ -16776,7 +16776,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大同",
+                "name": "平城",
                 "lat": 40.08,
                 "lng": 113.3
             }
@@ -17005,7 +17005,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "沅水上游武溪峡谷",
             "routeVia": [
                 {
-                    "name": "常德",
+                    "name": "临沅",
                     "lat": 29.03,
                     "lng": 111.69,
                     "leg": {
@@ -17031,7 +17031,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "江陵",
+                "name": "荆州",
                 "lat": 30.35,
                 "lng": 112.18
             }
@@ -17095,7 +17095,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "常德",
+                "name": "临沅",
                 "lat": 29.03,
                 "lng": 111.69
             }
@@ -17245,7 +17245,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "宛城",
+                    "name": "南阳",
                     "lat": 32.955682,
                     "lng": 112.516479,
                     "leg": {
@@ -17283,12 +17283,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "江陵",
+                    "name": "荆州",
                     "lat": 30.35,
                     "lng": 112.18
                 },
                 {
-                    "name": "常德",
+                    "name": "临沅",
                     "lat": 29.03,
                     "lng": 111.69,
                     "leg": {
@@ -17308,7 +17308,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_ying",
-                                "name": "江陵",
+                                "name": "荆州",
                                 "lat": 30.35,
                                 "lng": 112.18
                             }
@@ -17393,7 +17393,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "晋昌",
+                    "name": "冥安",
                     "lat": 40.5346,
                     "lng": 95.820007,
                     "leg": {
@@ -17415,7 +17415,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "哈密卫",
+                    "name": "伊吾卢",
                     "lat": 42.8,
                     "lng": 93.5,
                     "leg": {
@@ -17448,7 +17448,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "嘉峪关",
+                "name": "酒泉",
                 "lat": 39.7822,
                 "lng": 98.3414
             }
@@ -17544,7 +17544,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "嘉峪关",
+                "name": "酒泉",
                 "lat": 39.7822,
                 "lng": 98.3414
             }
@@ -17788,7 +17788,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "嘉峪关",
+                "name": "酒泉",
                 "lat": 39.7822,
                 "lng": 98.3414
             }
@@ -18243,7 +18243,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_jiuquan",
-                                "name": "嘉峪关",
+                                "name": "酒泉",
                                 "lat": 39.7822,
                                 "lng": 98.3414
                             },
@@ -18261,7 +18261,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_jinchangcheng",
-                                "name": "晋昌",
+                                "name": "冥安",
                                 "lat": 40.5346,
                                 "lng": 95.820007
                             },
@@ -18273,7 +18273,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_hamiwei",
-                                "name": "哈密卫",
+                                "name": "伊吾卢",
                                 "lat": 42.8,
                                 "lng": 93.5
                             }
@@ -18378,7 +18378,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "哈密卫",
+                "name": "伊吾卢",
                 "lat": 42.8,
                 "lng": 93.5
             }
@@ -18567,7 +18567,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "美稷塞北荒原",
             "routeVia": [
                 {
-                    "name": "盛乐",
+                    "name": "成乐",
                     "lat": 40.38,
                     "lng": 111.82,
                     "leg": {
@@ -18675,7 +18675,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "哈密卫",
+                "name": "伊吾卢",
                 "lat": 42.8,
                 "lng": 93.5
             }
@@ -19017,7 +19017,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_hamiwei",
-                                "name": "哈密卫",
+                                "name": "伊吾卢",
                                 "lat": 42.8,
                                 "lng": 93.5
                             },
@@ -19101,7 +19101,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "陇西郡临洮闾吾谷",
             "routeVia": [
                 {
-                    "name": "皋兰",
+                    "name": "金城",
                     "lat": 36.062422,
                     "lng": 103.765869,
                     "leg": {
@@ -19760,7 +19760,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "皋兰",
+                    "name": "金城",
                     "lat": 36.062422,
                     "lng": 103.765869,
                     "leg": {
@@ -19898,7 +19898,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "武威郡鸾鸟原野",
             "routeVia": [
                 {
-                    "name": "皋兰",
+                    "name": "金城",
                     "lat": 36.062422,
                     "lng": 103.765869
                 },
@@ -19911,7 +19911,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_lanzhou",
-                                "name": "皋兰",
+                                "name": "金城",
                                 "lat": 36.062422,
                                 "lng": 103.765869
                             }
@@ -20251,12 +20251,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "高柳塞外弹汗山南大漠",
             "routeVia": [
                 {
-                    "name": "盛乐",
+                    "name": "成乐",
                     "lat": 40.38,
                     "lng": 111.82
                 },
                 {
-                    "name": "大同",
+                    "name": "平城",
                     "lat": 40.08,
                     "lng": 113.3,
                     "leg": {
@@ -20264,7 +20264,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_shengle",
-                                "name": "盛乐",
+                                "name": "成乐",
                                 "lat": 40.38,
                                 "lng": 111.82
                             },
@@ -20356,7 +20356,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "许昌",
+                    "name": "许",
                     "lat": 34.02,
                     "lng": 113.85,
                     "leg": {
@@ -20433,7 +20433,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "许昌",
+                    "name": "许",
                     "lat": 34.02,
                     "lng": 113.85,
                     "leg": {
@@ -20869,7 +20869,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "开封",
+                "name": "浚仪",
                 "lat": 34.8,
                 "lng": 114.31
             }
@@ -20933,7 +20933,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "宛城",
+                "name": "南阳",
                 "lat": 32.955682,
                 "lng": 112.516479
             }
@@ -20995,7 +20995,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "安阳",
+                "name": "邺城",
                 "lat": 36.1,
                 "lng": 114.39
             }
@@ -21182,7 +21182,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "定陶",
+                    "name": "陶",
                     "lat": 35.200716,
                     "lng": 115.471802,
                     "leg": {
@@ -21261,7 +21261,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [
                     {
                         "id": "city_zhaoge",
-                        "name": "朝歌",
+                        "name": "河内",
                         "lat": 35.6,
                         "lng": 114.18
                     }
@@ -21333,7 +21333,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "定陶",
+                    "name": "陶",
                     "lat": 35.200716,
                     "lng": 115.471802,
                     "leg": {
@@ -21481,7 +21481,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_yongcheng",
-                                "name": "永城",
+                                "name": "芒",
                                 "lat": 33.93,
                                 "lng": 116.37
                             }
@@ -21585,7 +21585,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "安阳",
+                "name": "邺城",
                 "lat": 36.1,
                 "lng": 114.39
             }
@@ -21659,7 +21659,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "武昌",
+                    "name": "鄂县",
                     "lat": 30.53,
                     "lng": 114.32,
                     "leg": {
@@ -21728,7 +21728,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "东郡白马城至延津河南岸",
             "routeVia": [
                 {
-                    "name": "朝歌",
+                    "name": "河内",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -21759,7 +21759,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "开封",
+                "name": "浚仪",
                 "lat": 34.8,
                 "lng": 114.31
             }
@@ -21807,7 +21807,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "河南尹中牟官渡至酸枣乌巢",
             "routeVia": [
                 {
-                    "name": "开封",
+                    "name": "浚仪",
                     "lat": 34.8,
                     "lng": 114.31,
                     "leg": {
@@ -21882,7 +21882,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 113.74
                 },
                 {
-                    "name": "开封",
+                    "name": "浚仪",
                     "lat": 34.8,
                     "lng": 114.31,
                     "leg": {
@@ -21898,7 +21898,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "朝歌",
+                    "name": "河内",
                     "lat": 35.6,
                     "lng": 114.18
                 },
@@ -21911,7 +21911,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_zhaoge",
-                                "name": "朝歌",
+                                "name": "河内",
                                 "lat": 35.6,
                                 "lng": 114.18
                             }
@@ -21994,7 +21994,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "许昌",
+                "name": "许",
                 "lat": 34.02,
                 "lng": 113.85
             }
@@ -22048,7 +22048,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "朝歌",
+                    "name": "河内",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -22071,7 +22071,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "开封",
+                "name": "浚仪",
                 "lat": 34.8,
                 "lng": 114.31
             }
@@ -22199,7 +22199,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "安阳",
+                    "name": "邺城",
                     "lat": 36.1,
                     "lng": 114.39,
                     "leg": {
@@ -22207,7 +22207,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_jingzhou2",
-                                "name": "蓨城",
+                                "name": "蓨",
                                 "lat": 37.68,
                                 "lng": 116.27
                             },
@@ -22307,7 +22307,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "安阳",
+                    "name": "邺城",
                     "lat": 36.1,
                     "lng": 114.39,
                     "leg": {
@@ -22558,7 +22558,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "江夏赤壁与长江北岸乌林水营",
             "routeVia": [
                 {
-                    "name": "江陵",
+                    "name": "荆州",
                     "lat": 30.35,
                     "lng": 112.18,
                     "leg": {
@@ -22649,7 +22649,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "江陵",
+                "name": "荆州",
                 "lat": 30.35,
                 "lng": 112.18
             }
@@ -22747,7 +22747,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "许昌",
+                "name": "许",
                 "lat": 34.02,
                 "lng": 113.85
             }
@@ -22944,7 +22944,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "大散关",
+                    "name": "陈仓",
                     "lat": 34.28,
                     "lng": 106.95,
                     "leg": {
@@ -23091,7 +23091,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "南郑",
+                    "name": "汉中",
                     "lat": 33.07,
                     "lng": 107.02,
                     "leg": {
@@ -23114,7 +23114,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "南郑",
+                "name": "汉中",
                 "lat": 33.07,
                 "lng": 107.02
             }
@@ -23278,7 +23278,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "宛城",
+                "name": "南阳",
                 "lat": 32.955682,
                 "lng": 112.516479
             }
@@ -23345,7 +23345,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "江陵",
+                "name": "荆州",
                 "lat": 30.35,
                 "lng": 112.18
             }
@@ -23398,7 +23398,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "宛城",
+                    "name": "南阳",
                     "lat": 32.955682,
                     "lng": 112.516479,
                     "leg": {
@@ -23565,7 +23565,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 113.22
                 },
                 {
-                    "name": "宛城",
+                    "name": "南阳",
                     "lat": 32.955682,
                     "lng": 112.516479,
                     "leg": {
@@ -24295,7 +24295,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "北京",
+                "name": "幽州",
                 "lat": 39.9,
                 "lng": 116.41
             }
@@ -24349,7 +24349,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "安阳",
+                    "name": "邺城",
                     "lat": 36.1,
                     "lng": 114.39,
                     "leg": {
@@ -24369,7 +24369,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_zhaoge",
-                                "name": "朝歌",
+                                "name": "河内",
                                 "lat": 35.6,
                                 "lng": 114.18
                             }
@@ -24382,7 +24382,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 114.49
                 },
                 {
-                    "name": "北京",
+                    "name": "幽州",
                     "lat": 39.9,
                     "lng": 116.41,
                     "leg": {
@@ -24540,7 +24540,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "宛城",
+                    "name": "南阳",
                     "lat": 32.955682,
                     "lng": 112.516479,
                     "leg": {
@@ -24770,7 +24770,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "沈阳",
+                    "name": "候城",
                     "lat": 41.80203,
                     "lng": 123.43689,
                     "leg": {
@@ -25120,7 +25120,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "安提俄基亚",
+                "name": "安条克",
                 "lat": 36.2,
                 "lng": 36.16
             }
@@ -25313,7 +25313,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "米兰",
+                "name": "梅迪奥拉努姆",
                 "lat": 45.46,
                 "lng": 9.19
             }
@@ -25410,7 +25410,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "贝尔格莱德",
+                    "name": "辛吉杜努姆",
                     "lat": 44.78,
                     "lng": 20.45
                 }
@@ -25420,7 +25420,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [
                     {
                         "id": "city_belgrade",
-                        "name": "贝尔格莱德",
+                        "name": "辛吉杜努姆",
                         "lat": 44.78,
                         "lng": 20.45
                     },
@@ -25531,7 +25531,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 12.2
                 },
                 {
-                    "name": "米兰",
+                    "name": "梅迪奥拉努姆",
                     "lat": 45.46,
                     "lng": 9.19,
                     "leg": {
@@ -25657,7 +25657,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [
                     {
                         "id": "city_antiejiya",
-                        "name": "安提俄基亚",
+                        "name": "安条克",
                         "lat": 36.2,
                         "lng": 36.16
                     },
@@ -26039,7 +26039,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 107.358398
                 },
                 {
-                    "name": "皋兰",
+                    "name": "金城",
                     "lat": 36.062422,
                     "lng": 103.765869,
                     "leg": {
@@ -26189,7 +26189,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_chongqing",
-                                "name": "重庆",
+                                "name": "江州",
                                 "lat": 29.56,
                                 "lng": 106.58
                             },
@@ -26214,7 +26214,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 111.28
                 },
                 {
-                    "name": "江陵",
+                    "name": "荆州",
                     "lat": 30.35,
                     "lng": 112.18,
                     "leg": {
@@ -26222,7 +26222,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_guizhou_hb",
-                                "name": "归州",
+                                "name": "秭归",
                                 "lat": 30.98,
                                 "lng": 110.75
                             },
@@ -26236,7 +26236,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "武昌",
+                    "name": "夏口",
                     "lat": 30.53,
                     "lng": 114.32,
                     "leg": {
@@ -26542,7 +26542,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "司州温县黄桥",
             "routeVia": [
                 {
-                    "name": "朝歌",
+                    "name": "河内",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -26573,7 +26573,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "安阳",
+                "name": "邺城",
                 "lat": 36.1,
                 "lng": 114.39
             }
@@ -26697,7 +26697,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 113.66
                 },
                 {
-                    "name": "朝歌",
+                    "name": "河内",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -26977,7 +26977,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "安阳",
+                "name": "邺城",
                 "lat": 36.1,
                 "lng": 114.39
             }
@@ -27088,7 +27088,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "豫州梁国苦县宁平城",
             "routeVia": [
                 {
-                    "name": "开封",
+                    "name": "浚仪",
                     "lat": 34.8,
                     "lng": 114.31,
                     "leg": {
@@ -27102,7 +27102,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 114.78
                 },
                 {
-                    "name": "商丘",
+                    "name": "睢阳",
                     "lat": 34.41,
                     "lng": 115.66
                 }
@@ -27366,7 +27366,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "彭城",
+                    "name": "徐州",
                     "lat": 34.27,
                     "lng": 117.18,
                     "leg": {
@@ -27411,7 +27411,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "淮安",
+                "name": "山阳",
                 "lat": 33.5,
                 "lng": 119.13
             }
@@ -27643,7 +27643,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "开封",
+                    "name": "浚仪",
                     "lat": 34.8,
                     "lng": 114.31,
                     "leg": {
@@ -27914,7 +27914,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "安阳",
+                    "name": "邺城",
                     "lat": 36.1,
                     "lng": 114.39,
                     "leg": {
@@ -28010,7 +28010,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "安阳",
+                    "name": "邺城",
                     "lat": 36.1,
                     "lng": 114.39
                 },
@@ -28029,13 +28029,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_anyang",
-                                "name": "安阳",
+                                "name": "邺城",
                                 "lat": 36.1,
                                 "lng": 114.39
                             },
                             {
                                 "id": "city_zhaoge",
-                                "name": "朝歌",
+                                "name": "河内",
                                 "lat": 35.6,
                                 "lng": 114.18
                             },
@@ -28297,7 +28297,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "朝阳",
+                "name": "柳城",
                 "lat": 41.57,
                 "lng": 120.45
             }
@@ -28619,7 +28619,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "北京",
+                "name": "幽州",
                 "lat": 39.9,
                 "lng": 116.41
             }
@@ -28686,7 +28686,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "历下",
+                    "name": "济南",
                     "lat": 36.67,
                     "lng": 117,
                     "leg": {
@@ -28846,7 +28846,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "司州汲郡枋头至豫州襄邑",
             "routeVia": [
                 {
-                    "name": "朝歌",
+                    "name": "河内",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -29112,7 +29112,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "皋兰",
+                    "name": "金城",
                     "lat": 36.062422,
                     "lng": 103.765869
                 }
@@ -29250,7 +29250,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "淮安",
+                    "name": "山阳",
                     "lat": 33.5,
                     "lng": 119.13,
                     "leg": {
@@ -29329,7 +29329,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "朝歌",
+                    "name": "河内",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -29355,7 +29355,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "开封",
+                "name": "浚仪",
                 "lat": 34.8,
                 "lng": 114.31
             }
@@ -29861,7 +29861,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "安阳",
+                    "name": "邺城",
                     "lat": 36.1,
                     "lng": 114.39,
                     "leg": {
@@ -30012,7 +30012,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "大同",
+                    "name": "平城",
                     "lat": 40.08,
                     "lng": 113.3,
                     "leg": {
@@ -30109,7 +30109,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "冀州常山滹沱河北岸柏肆",
             "routeVia": [
                 {
-                    "name": "盂县",
+                    "name": "盂",
                     "lat": 38.09,
                     "lng": 113.41,
                     "leg": {
@@ -30463,7 +30463,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "淮安",
+                    "name": "山阳",
                     "lat": 33.5,
                     "lng": 119.13
                 },
@@ -30482,7 +30482,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_huaiyin",
-                                "name": "淮安",
+                                "name": "山阳",
                                 "lat": 33.5,
                                 "lng": 119.13
                             }
@@ -30490,7 +30490,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "琅琊",
+                    "name": "琅邪",
                     "lat": 35.077231,
                     "lng": 118.363953
                 }
@@ -30637,7 +30637,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 118.660583
                 },
                 {
-                    "name": "淮安",
+                    "name": "山阳",
                     "lat": 33.5,
                     "lng": 119.13
                 },
@@ -30647,7 +30647,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 119.42
                 },
                 {
-                    "name": "金陵",
+                    "name": "建康",
                     "lat": 32.05,
                     "lng": 118.77
                 },
@@ -30672,13 +30672,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_langya",
-                                "name": "琅琊",
+                                "name": "琅邪",
                                 "lat": 35.077231,
                                 "lng": 118.363953
                             },
                             {
                                 "id": "city_tancheng",
-                                "name": "郯城",
+                                "name": "郯",
                                 "lat": 34.549568,
                                 "lng": 118.317261
                             },
@@ -30690,7 +30690,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_huaiyin",
-                                "name": "淮安",
+                                "name": "山阳",
                                 "lat": 33.5,
                                 "lng": 119.13
                             },
@@ -30708,7 +30708,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_nanjing",
-                                "name": "金陵",
+                                "name": "建康",
                                 "lat": 32.05,
                                 "lng": 118.77
                             }
@@ -30716,7 +30716,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "柴桑",
+                    "name": "浔阳",
                     "lat": 29.6802,
                     "lng": 115.9964,
                     "leg": {
@@ -30798,7 +30798,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "武昌",
+                    "name": "夏口",
                     "lat": 30.53,
                     "lng": 114.32,
                     "leg": {
@@ -30924,7 +30924,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_guizhou_hb",
-                                "name": "归州",
+                                "name": "秭归",
                                 "lat": 30.98,
                                 "lng": 110.75
                             }
@@ -30937,7 +30937,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 107.39
                 },
                 {
-                    "name": "重庆",
+                    "name": "江州",
                     "lat": 29.56,
                     "lng": 106.58
                 }
@@ -30959,7 +30959,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "江陵",
+                "name": "荆州",
                 "lat": 30.35,
                 "lng": 112.18
             }
@@ -31033,7 +31033,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "金陵",
+                "name": "建康",
                 "lat": 32.05,
                 "lng": 118.77
             }
@@ -31086,7 +31086,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "商丘",
+                    "name": "睢阳",
                     "lat": 34.41,
                     "lng": 115.66
                 },
@@ -31140,7 +31140,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "彭城",
+                "name": "徐州",
                 "lat": 34.27,
                 "lng": 117.18
             }
@@ -31344,7 +31344,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "朝歌",
+                    "name": "河内",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -31366,7 +31366,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "安阳",
+                "name": "邺城",
                 "lat": 36.1,
                 "lng": 114.39
             }
@@ -31505,7 +31505,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大同",
+                "name": "平城",
                 "lat": 40.08,
                 "lng": 113.3
             }
@@ -31797,7 +31797,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大同",
+                "name": "平城",
                 "lat": 40.08,
                 "lng": 113.3
             }
@@ -31850,7 +31850,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "朝歌",
+                    "name": "河内",
                     "lat": 35.6,
                     "lng": 114.18
                 },
@@ -31863,7 +31863,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_zhaoge",
-                                "name": "朝歌",
+                                "name": "河内",
                                 "lat": 35.6,
                                 "lng": 114.18
                             }
@@ -31900,7 +31900,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "安阳",
+                "name": "邺城",
                 "lat": 36.1,
                 "lng": 114.39
             }
@@ -31947,7 +31947,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "兖州东郡滑台至青州历城",
             "routeVia": [
                 {
-                    "name": "安阳",
+                    "name": "邺城",
                     "lat": 36.1,
                     "lng": 114.39
                 },
@@ -31965,7 +31965,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_anyang",
-                                "name": "安阳",
+                                "name": "邺城",
                                 "lat": 36.1,
                                 "lng": 114.39
                             },
@@ -32005,7 +32005,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "朝歌",
+                "name": "河内",
                 "lat": 35.6,
                 "lng": 114.18
             }
@@ -32072,7 +32072,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_xuanhua",
-                                "name": "宣化",
+                                "name": "下洛",
                                 "lat": 40.609,
                                 "lng": 115.052
                             }
@@ -32080,7 +32080,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "北京",
+                    "name": "幽州",
                     "lat": 39.9,
                     "lng": 116.41
                 },
@@ -32118,7 +32118,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大同",
+                "name": "平城",
                 "lat": 40.08,
                 "lng": 113.3
             }
@@ -32262,7 +32262,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大同",
+                "name": "平城",
                 "lat": 40.08,
                 "lng": 113.3
             }
@@ -32344,7 +32344,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "姑臧",
+                "name": "凉州",
                 "lat": 37.93,
                 "lng": 102.64
             }
@@ -32510,7 +32510,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大同",
+                "name": "平城",
                 "lat": 40.08,
                 "lng": 113.3
             }
@@ -32563,7 +32563,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "大同",
+                    "name": "平城",
                     "lat": 40.08,
                     "lng": 113.3,
                     "leg": {
@@ -32746,7 +32746,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "里昂",
+                "name": "卢格杜努姆",
                 "lat": 45.76,
                 "lng": 4.83
             }
@@ -32954,7 +32954,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_tortona",
-                                "name": "托尔托纳",
+                                "name": "德尔托纳",
                                 "lat": 44.9,
                                 "lng": 8.87
                             }
@@ -33288,7 +33288,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "蓝氏城",
+                "name": "巴克特拉",
                 "lat": 36.71248,
                 "lng": 67.08252
             }
@@ -33374,7 +33374,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "巴格达",
+                "name": "泰西封",
                 "lat": 33.33,
                 "lng": 44.37
             }
@@ -33669,7 +33669,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "彭城",
+                "name": "徐州",
                 "lat": 34.27,
                 "lng": 117.18
             }
@@ -34105,7 +34105,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "金陵",
+                "name": "建康",
                 "lat": 32.05,
                 "lng": 118.77
             }
@@ -34269,7 +34269,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "商丘",
+                    "name": "睢阳",
                     "lat": 34.41,
                     "lng": 115.66,
                     "leg": {
@@ -34277,7 +34277,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_yongcheng",
-                                "name": "永城",
+                                "name": "芒",
                                 "lat": 33.93,
                                 "lng": 116.37
                             }
@@ -34285,7 +34285,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "开封",
+                    "name": "浚仪",
                     "lat": 34.8,
                     "lng": 114.31
                 }
@@ -34295,7 +34295,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [
                     {
                         "id": "city_bianliang",
-                        "name": "开封",
+                        "name": "浚仪",
                         "lat": 34.8,
                         "lng": 114.31
                     }
@@ -34815,7 +34815,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "龙门",
+                "name": "夏阳",
                 "lat": 35.602,
                 "lng": 110.452
             }
@@ -34862,7 +34862,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "彭城东南泗水寒山堰",
             "routeVia": [
                 {
-                    "name": "朝歌",
+                    "name": "河内",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -34876,7 +34876,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 115.9552
                 },
                 {
-                    "name": "曲阜",
+                    "name": "鲁",
                     "lat": 35.6,
                     "lng": 116.98,
                     "leg": {
@@ -34898,7 +34898,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "氶城",
+                    "name": "氶",
                     "lat": 34.798005,
                     "lng": 117.647095
                 }
@@ -34908,7 +34908,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [
                     {
                         "id": "city_lanling",
-                        "name": "氶城",
+                        "name": "氶",
                         "lat": 34.798005,
                         "lng": 117.647095
                     }
@@ -34927,7 +34927,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "安阳",
+                "name": "邺城",
                 "lat": 36.1,
                 "lng": 114.39
             }
@@ -35062,7 +35062,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "大散关",
+                    "name": "陈仓",
                     "lat": 34.28,
                     "lng": 106.95,
                     "leg": {
@@ -35078,7 +35078,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "南郑",
+                    "name": "汉中",
                     "lat": 33.07,
                     "lng": 107.02,
                     "leg": {
@@ -35220,7 +35220,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_nanyang",
-                                "name": "宛城",
+                                "name": "南阳",
                                 "lat": 32.955682,
                                 "lng": 112.516479
                             },
@@ -35533,7 +35533,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "龙门",
+                "name": "夏阳",
                 "lat": 35.602,
                 "lng": 110.452
             }
@@ -35718,7 +35718,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "金陵",
+                "name": "建康",
                 "lat": 32.05,
                 "lng": 118.77
             }
@@ -35786,7 +35786,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "金陵",
+                "name": "建康",
                 "lat": 32.05,
                 "lng": 118.77
             }
@@ -35838,7 +35838,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "同州",
+                    "name": "冯翊",
                     "lat": 35.0032,
                     "lng": 109.9319,
                     "leg": {
@@ -35847,7 +35847,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "龙门",
+                    "name": "夏阳",
                     "lat": 35.602,
                     "lng": 110.452,
                     "leg": {
@@ -35965,7 +35965,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "朝歌",
+                    "name": "河内",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -36052,7 +36052,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "开封",
+                    "name": "汴州",
                     "lat": 34.8,
                     "lng": 114.31
                 },
@@ -36062,7 +36062,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 114.78
                 },
                 {
-                    "name": "商丘",
+                    "name": "睢阳",
                     "lat": 34.41,
                     "lng": 115.66,
                     "leg": {
@@ -36070,7 +36070,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_bianliang",
-                                "name": "开封",
+                                "name": "汴州",
                                 "lat": 34.8,
                                 "lng": 114.31
                             },
@@ -36201,7 +36201,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 114.98
                 },
                 {
-                    "name": "顺昌",
+                    "name": "汝阴",
                     "lat": 32.9,
                     "lng": 115.81
                 }
@@ -36217,7 +36217,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     },
                     {
                         "id": "city_shunchang",
-                        "name": "顺昌",
+                        "name": "汝阴",
                         "lat": 32.9,
                         "lng": 115.81
                     }
@@ -36288,12 +36288,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "商丘",
+                    "name": "睢阳",
                     "lat": 34.41,
                     "lng": 115.66
                 },
                 {
-                    "name": "开封",
+                    "name": "汴州",
                     "lat": 34.8,
                     "lng": 114.31,
                     "leg": {
@@ -36301,7 +36301,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_shangqiu",
-                                "name": "商丘",
+                                "name": "睢阳",
                                 "lat": 34.41,
                                 "lng": 115.66
                             },
@@ -36315,7 +36315,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "朝歌",
+                    "name": "河内",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -36494,7 +36494,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "归州",
+                    "name": "秭归",
                     "lat": 30.98,
                     "lng": 110.75,
                     "leg": {
@@ -36589,7 +36589,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "广陵",
+                "name": "扬州",
                 "lat": 32.393,
                 "lng": 119.42
             }
@@ -36642,7 +36642,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "广陵",
+                    "name": "扬州",
                     "lat": 32.393,
                     "lng": 119.42,
                     "leg": {
@@ -36651,7 +36651,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "姑苏",
+                    "name": "苏州",
                     "lat": 31.3,
                     "lng": 120.62,
                     "leg": {
@@ -36701,7 +36701,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "金陵",
+                "name": "建康",
                 "lat": 32.05,
                 "lng": 118.77
             }
@@ -36853,7 +36853,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "大同",
+                    "name": "平城",
                     "lat": 40.08,
                     "lng": 113.3
                 }
@@ -36869,7 +36869,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     },
                     {
                         "id": "city_datong",
-                        "name": "大同",
+                        "name": "平城",
                         "lat": 40.08,
                         "lng": 113.3
                     },
@@ -37090,7 +37090,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "姑臧",
+                "name": "凉州",
                 "lat": 37.93,
                 "lng": 102.64
             }
@@ -37143,7 +37143,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "北京",
+                    "name": "幽州",
                     "lat": 39.9,
                     "lng": 116.41
                 },
@@ -37313,7 +37313,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 121.14
                 },
                 {
-                    "name": "北京",
+                    "name": "幽州",
                     "lat": 39.9,
                     "lng": 116.41
                 },
@@ -37374,7 +37374,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [
                     {
                         "id": "city_zhaoge",
-                        "name": "朝歌",
+                        "name": "河内",
                         "lat": 35.6,
                         "lng": 114.18
                     },
@@ -37895,7 +37895,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "绛州柏壁与介休",
             "routeVia": [
                 {
-                    "name": "同州",
+                    "name": "冯翊",
                     "lat": 35.0032,
                     "lng": 109.9319,
                     "leg": {
@@ -38158,7 +38158,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "洺州洺水南岸",
             "routeVia": [
                 {
-                    "name": "虎牢关",
+                    "name": "武牢",
                     "lat": 34.81,
                     "lng": 113.17
                 },
@@ -38270,7 +38270,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_zhaoge",
-                                "name": "朝歌",
+                                "name": "河内",
                                 "lat": 35.6,
                                 "lng": 114.18
                             }
@@ -38411,7 +38411,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "柴桑",
+                "name": "浔阳",
                 "lat": 29.6802,
                 "lng": 115.9964
             }
@@ -38686,7 +38686,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_lingzhou",
-                                "name": "回乐",
+                                "name": "灵州",
                                 "lat": 37.998341,
                                 "lng": 106.295471
                             },
@@ -38710,7 +38710,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_lanzhou",
-                                "name": "皋兰",
+                                "name": "兰州",
                                 "lat": 36.062422,
                                 "lng": 103.765869
                             },
@@ -38876,7 +38876,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "姑臧",
+                    "name": "凉州",
                     "lat": 37.93,
                     "lng": 102.64,
                     "leg": {
@@ -39141,7 +39141,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "漠北郁督军山",
             "routeVia": [
                 {
-                    "name": "归化城",
+                    "name": "丰州",
                     "lat": 40.84,
                     "lng": 111.68
                 },
@@ -39154,7 +39154,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_guihua",
-                                "name": "归化城",
+                                "name": "丰州",
                                 "lat": 40.84,
                                 "lng": 111.68
                             }
@@ -39507,7 +39507,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [
                     {
                         "id": "city_sabi",
-                        "name": "泗沘",
+                        "name": "所夫里",
                         "lat": 36.255354,
                         "lng": 126.949768
                     }
@@ -39578,7 +39578,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 87.95
                 },
                 {
-                    "name": "迪化城",
+                    "name": "乌鲁木齐",
                     "lat": 43.735353,
                     "lng": 87.574768,
                     "leg": {
@@ -39672,7 +39672,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "熊津白江口",
             "routeVia": [
                 {
-                    "name": "泗沘",
+                    "name": "所夫里",
                     "lat": 36.255354,
                     "lng": 126.949768,
                     "leg": {
@@ -39714,7 +39714,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "泗沘",
+                "name": "所夫里",
                 "lat": 36.255354,
                 "lng": 126.949768
             }
@@ -39800,7 +39800,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "沈阳",
+                    "name": "候城",
                     "lat": 41.80203,
                     "lng": 123.43689
                 }
@@ -39810,7 +39810,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [
                     {
                         "id": "city_shenyang",
-                        "name": "沈阳",
+                        "name": "候城",
                         "lat": 41.80203,
                         "lng": 123.43689
                     }
@@ -39829,7 +39829,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "朝阳",
+                "name": "营州",
                 "lat": 41.57,
                 "lng": 120.45
             }
@@ -39900,7 +39900,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_shenyang",
-                                "name": "沈阳",
+                                "name": "候城",
                                 "lat": 41.80203,
                                 "lng": 123.43689
                             },
@@ -40140,7 +40140,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "开城",
+                    "name": "大谷",
                     "lat": 37.97,
                     "lng": 126.55,
                     "leg": {
@@ -40247,7 +40247,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "泗沘",
+                "name": "所夫里",
                 "lat": 36.255354,
                 "lng": 126.949768
             }
@@ -40393,7 +40393,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大同",
+                "name": "云州",
                 "lat": 40.08,
                 "lng": 113.3
             }
@@ -40581,7 +40581,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "伊塞克湖畔寅识迦河",
             "routeVia": [
                 {
-                    "name": "固尔札",
+                    "name": "弓月城",
                     "lat": 43.901854,
                     "lng": 81.315308,
                     "leg": {
@@ -40784,7 +40784,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "青海湖畔冷泉与大岭",
             "routeVia": [
                 {
-                    "name": "皋兰",
+                    "name": "兰州",
                     "lat": 36.062422,
                     "lng": 103.765869
                 },
@@ -40819,7 +40819,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "姑臧",
+                "name": "凉州",
                 "lat": 37.93,
                 "lng": 102.64
             }
@@ -40969,7 +40969,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "朝阳",
+                "name": "营州",
                 "lat": 41.57,
                 "lng": 120.45
             }
@@ -41031,7 +41031,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "姑臧",
+                "name": "凉州",
                 "lat": 37.93,
                 "lng": 102.64
             }
@@ -41163,7 +41163,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "撒马尔罕",
+                    "name": "马拉坎达",
                     "lat": 39.6525,
                     "lng": 66.9714,
                     "leg": {
@@ -41718,7 +41718,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "张掖",
+                "name": "甘州",
                 "lat": 38.93,
                 "lng": 100.45
             }
@@ -41924,7 +41924,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "北京",
+                "name": "幽州",
                 "lat": 39.9,
                 "lng": 116.41
             }
@@ -42035,7 +42035,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "热海伊塞克湖东原",
             "routeVia": [
                 {
-                    "name": "迪化城",
+                    "name": "乌鲁木齐",
                     "lat": 43.735353,
                     "lng": 87.574768,
                     "leg": {
@@ -42051,7 +42051,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "固尔札",
+                    "name": "弓月城",
                     "lat": 43.901854,
                     "lng": 81.315308,
                     "leg": {
@@ -42163,7 +42163,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "蓝氏城",
+                    "name": "巴尔赫",
                     "lat": 36.71248,
                     "lng": 67.08252,
                     "leg": {
@@ -42341,7 +42341,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 111.82
                 },
                 {
-                    "name": "回乐",
+                    "name": "灵州",
                     "lat": 37.998341,
                     "lng": 106.295471,
                     "leg": {
@@ -42391,7 +42391,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_xingqingfu2",
-                                "name": "兴庆府",
+                                "name": "怀远",
                                 "lat": 38.537412,
                                 "lng": 106.295471
                             }
@@ -42428,7 +42428,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大同",
+                "name": "云州",
                 "lat": 40.08,
                 "lng": 113.3
             }
@@ -42558,7 +42558,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_xingqingfu2",
-                                "name": "兴庆府",
+                                "name": "怀远",
                                 "lat": 38.537412,
                                 "lng": 106.295471
                             },
@@ -42604,7 +42604,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "回乐",
+                "name": "灵州",
                 "lat": 37.998341,
                 "lng": 106.295471
             }
@@ -42656,7 +42656,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 108.65
                 },
                 {
-                    "name": "回乐",
+                    "name": "灵州",
                     "lat": 37.998341,
                     "lng": 106.295471
                 },
@@ -42698,13 +42698,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_xingqingfu2",
-                                "name": "兴庆府",
+                                "name": "怀远",
                                 "lat": 38.537412,
                                 "lng": 106.295471
                             },
                             {
                                 "id": "city_lingzhou",
-                                "name": "回乐",
+                                "name": "灵州",
                                 "lat": 37.998341,
                                 "lng": 106.295471
                             },
@@ -42728,7 +42728,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_lanzhou",
-                                "name": "皋兰",
+                                "name": "兰州",
                                 "lat": 36.062422,
                                 "lng": 103.765869
                             },
@@ -43137,7 +43137,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_shache",
-                                "name": "渠莎",
+                                "name": "莎车",
                                 "lat": 38.41,
                                 "lng": 77.24
                             },
@@ -43241,7 +43241,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "真定",
+                "name": "恒州",
                 "lat": 38.130241,
                 "lng": 114.590149
             }
@@ -43536,7 +43536,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "商丘",
+                "name": "宋城",
                 "lat": 34.41,
                 "lng": 115.66
             }
@@ -43605,7 +43605,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "朝歌",
+                "name": "河内",
                 "lat": 35.6,
                 "lng": 114.18
             }
@@ -43683,7 +43683,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "剡城",
+                "name": "剡",
                 "lat": 29.556746,
                 "lng": 120.822144
             }
@@ -44370,7 +44370,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "同州",
+                "name": "冯翊",
                 "lat": 35.0032,
                 "lng": 109.9319
             }
@@ -44778,7 +44778,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "宛城",
+                    "name": "南阳",
                     "lat": 32.955682,
                     "lng": 112.516479,
                     "leg": {
@@ -44806,7 +44806,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "宛城",
+                "name": "南阳",
                 "lat": 32.955682,
                 "lng": 112.516479
             }
@@ -45013,7 +45013,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 116.43
                 },
                 {
-                    "name": "蓨城",
+                    "name": "蓨",
                     "lat": 37.68,
                     "lng": 116.27,
                     "leg": {
@@ -45289,7 +45289,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "归化城",
+                    "name": "丰州",
                     "lat": 40.84,
                     "lng": 111.68,
                     "leg": {
@@ -45320,7 +45320,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "大同",
+                "name": "云州",
                 "lat": 40.08,
                 "lng": 113.3
             }
@@ -45381,7 +45381,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_datong",
-                                "name": "大同",
+                                "name": "云州",
                                 "lat": 40.08,
                                 "lng": 113.3
                             },
@@ -45842,7 +45842,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 95.820007
                 },
                 {
-                    "name": "张掖",
+                    "name": "甘州",
                     "lat": 38.93,
                     "lng": 100.45,
                     "leg": {
@@ -45997,7 +45997,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "同州",
+                    "name": "冯翊",
                     "lat": 35.0032,
                     "lng": 109.9319,
                     "leg": {
@@ -46118,7 +46118,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "开封",
+                    "name": "汴州",
                     "lat": 34.8,
                     "lng": 114.31,
                     "leg": {
@@ -46271,7 +46271,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [
                     {
                         "id": "city_hulaoguan",
-                        "name": "虎牢关",
+                        "name": "武牢",
                         "lat": 34.81,
                         "lng": 113.17
                     },
@@ -46497,7 +46497,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "淮南道楚州泗口清口淮水营盘",
             "routeVia": [
                 {
-                    "name": "淮安",
+                    "name": "山阳",
                     "lat": 33.5,
                     "lng": 119.13,
                     "leg": {
@@ -46524,7 +46524,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "广陵",
+                "name": "扬州",
                 "lat": 32.393,
                 "lng": 119.42
             }
@@ -46592,7 +46592,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "北京",
+                "name": "幽州",
                 "lat": 39.9,
                 "lng": 116.41
             }
@@ -46805,12 +46805,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 112.45
                 },
                 {
-                    "name": "开封",
+                    "name": "汴州",
                     "lat": 34.8,
                     "lng": 114.31
                 },
                 {
-                    "name": "历下",
+                    "name": "济南",
                     "lat": 36.67,
                     "lng": 117,
                     "leg": {
@@ -47071,7 +47071,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "同州",
+                "name": "冯翊",
                 "lat": 35.0032,
                 "lng": 109.9319
             }
@@ -47127,7 +47127,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "真定",
+                    "name": "镇州",
                     "lat": 38.130241,
                     "lng": 114.590149
                 },
@@ -47201,7 +47201,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "河北道冀州蓨县景城原野",
             "routeVia": [
                 {
-                    "name": "真定",
+                    "name": "镇州",
                     "lat": 38.130241,
                     "lng": 114.590149,
                     "leg": {
@@ -47417,7 +47417,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "真定",
+                    "name": "镇州",
                     "lat": 38.130241,
                     "lng": 114.590149
                 },
@@ -47575,7 +47575,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 114.49
                 },
                 {
-                    "name": "真定",
+                    "name": "镇州",
                     "lat": 38.130241,
                     "lng": 114.590149,
                     "leg": {
@@ -47674,7 +47674,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "真定",
+                    "name": "镇州",
                     "lat": 38.130241,
                     "lng": 114.590149
                 },
@@ -47687,7 +47687,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_zhending",
-                                "name": "真定",
+                                "name": "镇州",
                                 "lat": 38.130241,
                                 "lng": 114.590149
                             },
@@ -47831,7 +47831,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "临潢府",
+                "name": "皇都",
                 "lat": 43.96,
                 "lng": 119.38
             }
@@ -47884,7 +47884,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "临潢府",
+                    "name": "上京临潢府",
                     "lat": 43.96,
                     "lng": 119.38,
                     "leg": {
@@ -48198,7 +48198,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "朝歌",
+                    "name": "河内",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -48675,7 +48675,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "定陶",
+                    "name": "陶",
                     "lat": 35.200716,
                     "lng": 115.471802,
                     "leg": {
@@ -48956,7 +48956,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 115.05
                 },
                 {
-                    "name": "顺昌",
+                    "name": "汝阴",
                     "lat": 32.9,
                     "lng": 115.81,
                     "leg": {
@@ -49248,13 +49248,13 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_xuanhu",
-                                "name": "悬瓠",
+                                "name": "汝阳",
                                 "lat": 33.01,
                                 "lng": 114.36
                             },
                             {
                                 "id": "city_nanyang",
-                                "name": "宛城",
+                                "name": "南阳",
                                 "lat": 32.955682,
                                 "lng": 112.516479
                             },
@@ -49268,7 +49268,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "江陵",
+                    "name": "荆州",
                     "lat": 30.35,
                     "lng": 112.18,
                     "leg": {
@@ -49396,7 +49396,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "江陵",
+                "name": "荆州",
                 "lat": 30.35,
                 "lng": 112.18
             }
@@ -49454,7 +49454,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 106.95
                 },
                 {
-                    "name": "南郑",
+                    "name": "汉中",
                     "lat": 33.07,
                     "lng": 107.02,
                     "leg": {
@@ -49665,7 +49665,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "始安",
+                "name": "桂州",
                 "lat": 25.27,
                 "lng": 110.29
             }
@@ -49712,7 +49712,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "安徽马鞍山当涂长江采石矶江面",
             "routeVia": [
                 {
-                    "name": "武昌",
+                    "name": "鄂州",
                     "lat": 30.53,
                     "lng": 114.32,
                     "leg": {
@@ -49734,7 +49734,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "柴桑",
+                    "name": "浔阳",
                     "lat": 29.6802,
                     "lng": 115.9964,
                     "leg": {
@@ -49778,7 +49778,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "江陵",
+                "name": "荆州",
                 "lat": 30.35,
                 "lng": 112.18
             }
@@ -49909,7 +49909,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_zhaoge",
-                                "name": "朝歌",
+                                "name": "河内",
                                 "lat": 35.6,
                                 "lng": 114.18
                             },
@@ -50014,7 +50014,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 114
                 },
                 {
-                    "name": "真定",
+                    "name": "镇州",
                     "lat": 38.130241,
                     "lng": 114.590149,
                     "leg": {
@@ -50030,7 +50030,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "保定",
+                    "name": "清苑",
                     "lat": 38.87,
                     "lng": 115.48,
                     "leg": {
@@ -50211,7 +50211,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "统万城",
+                "name": "夏州",
                 "lat": 38.024286,
                 "lng": 109.14917
             }
@@ -50282,7 +50282,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "保定",
+                "name": "清苑",
                 "lat": 38.87,
                 "lng": 115.48
             }
@@ -50343,7 +50343,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_taiyuan",
-                                "name": "晋阳",
+                                "name": "太原",
                                 "lat": 37.87,
                                 "lng": 112.55
                             }
@@ -50490,7 +50490,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "息谷",
+                "name": "安戎镇",
                 "lat": 39.62,
                 "lng": 125.66
             }
@@ -50650,7 +50650,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "保定",
+                "name": "清苑",
                 "lat": 38.87,
                 "lng": 115.48
             }
@@ -50714,7 +50714,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "回乐",
+                "name": "灵州",
                 "lat": 37.998341,
                 "lng": 106.295471
             }
@@ -50783,7 +50783,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "姑臧",
+                "name": "凉州",
                 "lat": 37.93,
                 "lng": 102.64
             }
@@ -50928,7 +50928,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "襄平",
+                "name": "辽阳",
                 "lat": 41.27,
                 "lng": 123.17
             }
@@ -51145,7 +51145,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "兴庆府",
+                "name": "兴州",
                 "lat": 38.537412,
                 "lng": 106.295471
             }
@@ -51503,7 +51503,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "内蒙古鄂尔多斯黄河河曲得胜寺南壁",
             "routeVia": [
                 {
-                    "name": "统万城",
+                    "name": "夏州",
                     "lat": 38.024286,
                     "lng": 109.14917,
                     "leg": {
@@ -52809,7 +52809,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "皋兰",
+                    "name": "兰州",
                     "lat": 36.062422,
                     "lng": 103.765869,
                     "leg": {
@@ -52961,7 +52961,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "鸭子河北岸出河店冰原",
             "routeVia": [
                 {
-                    "name": "辽宾州",
+                    "name": "宾州",
                     "lat": 44.85,
                     "lng": 125.75
                 }
@@ -52971,7 +52971,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [
                     {
                         "id": "city_liaobinzhou",
-                        "name": "辽宾州",
+                        "name": "宾州",
                         "lat": 44.85,
                         "lng": 125.75
                     }
@@ -53038,7 +53038,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "松花江东护步达冈丘陵",
             "routeVia": [
                 {
-                    "name": "辽宾州",
+                    "name": "宾州",
                     "lat": 44.85,
                     "lng": 125.75,
                     "leg": {
@@ -53244,7 +53244,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "郯城",
+                    "name": "郯",
                     "lat": 34.549568,
                     "lng": 118.317261,
                     "leg": {
@@ -53270,7 +53270,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "淮安",
+                "name": "山阳",
                 "lat": 33.5,
                 "lng": 119.13
             }
@@ -53398,7 +53398,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "晋阳",
+                "name": "太原",
                 "lat": 37.87,
                 "lng": 112.55
             }
@@ -53524,7 +53524,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "广陵",
+                "name": "扬州",
                 "lat": 32.393,
                 "lng": 119.42
             }
@@ -53602,7 +53602,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "南郑",
+                "name": "汉中",
                 "lat": 33.07,
                 "lng": 107.02
             }
@@ -53745,7 +53745,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_hanzhong",
-                                "name": "南郑",
+                                "name": "汉中",
                                 "lat": 33.07,
                                 "lng": 107.02
                             },
@@ -53927,7 +53927,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "武昌",
+                "name": "鄂州",
                 "lat": 30.53,
                 "lng": 114.32
             }
@@ -53979,12 +53979,12 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "随州",
+                    "name": "随",
                     "lat": 31.71,
                     "lng": 113.36
                 },
                 {
-                    "name": "武昌",
+                    "name": "鄂州",
                     "lat": 30.53,
                     "lng": 114.32
                 },
@@ -54139,7 +54139,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "悬瓠",
+                    "name": "汝阳",
                     "lat": 33.01,
                     "lng": 114.36,
                     "leg": {
@@ -54165,7 +54165,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "武昌",
+                "name": "鄂州",
                 "lat": 30.53,
                 "lng": 114.32
             }
@@ -54323,7 +54323,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "姑苏",
+                "name": "苏州",
                 "lat": 31.3,
                 "lng": 120.62
             }
@@ -54385,7 +54385,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "金陵",
+                "name": "建康",
                 "lat": 32.05,
                 "lng": 118.77
             }
@@ -54609,7 +54609,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "亚历山大",
+                "name": "亚历山大城",
                 "lat": 31.1975,
                 "lng": 29.8925
             }
@@ -54666,7 +54666,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 36.3094
                 },
                 {
-                    "name": "埃梅萨",
+                    "name": "霍姆斯",
                     "lat": 34.73,
                     "lng": 36.71,
                     "leg": {
@@ -54908,7 +54908,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "孟菲斯",
+                "name": "开罗",
                 "lat": 29.85,
                 "lng": 31.25
             }
@@ -54970,7 +54970,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "埃梅萨",
+                "name": "霍姆斯",
                 "lat": 34.73,
                 "lng": 36.71
             }
@@ -55236,7 +55236,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 35.1962
                 },
                 {
-                    "name": "埃梅萨",
+                    "name": "霍姆斯",
                     "lat": 34.73,
                     "lng": 36.71,
                     "leg": {
@@ -55900,7 +55900,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "宣化",
+                    "name": "宣德州",
                     "lat": 40.609,
                     "lng": 115.052,
                     "leg": {
@@ -56161,7 +56161,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_tashkent",
-                                "name": "柘折城",
+                                "name": "塔什干",
                                 "lat": 41.3,
                                 "lng": 69.3
                             },
@@ -56497,7 +56497,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "姑臧",
+                    "name": "凉州",
                     "lat": 37.93,
                     "lng": 102.64,
                     "leg": {
@@ -56559,7 +56559,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "张掖",
+                "name": "甘州",
                 "lat": 38.93,
                 "lng": 100.45
             }
@@ -56760,7 +56760,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "襄平",
+                "name": "辽阳",
                 "lat": 41.27,
                 "lng": 123.17
             }
@@ -56822,7 +56822,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "安康",
+                    "name": "金州",
                     "lat": 32.68,
                     "lng": 109.02,
                     "leg": {
@@ -56838,7 +56838,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "宛城",
+                    "name": "南阳",
                     "lat": 32.955682,
                     "lng": 112.516479,
                     "leg": {
@@ -56861,7 +56861,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "南郑",
+                "name": "汉中",
                 "lat": 33.07,
                 "lng": 107.02
             }
@@ -56998,7 +56998,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 112.36
                 },
                 {
-                    "name": "宛城",
+                    "name": "南阳",
                     "lat": 32.955682,
                     "lng": 112.516479,
                     "leg": {
@@ -57455,7 +57455,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "布达佩斯",
+                "name": "阿昆库姆",
                 "lat": 47.49,
                 "lng": 19.04
             }
@@ -57614,7 +57614,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "孟菲斯",
+                "name": "开罗",
                 "lat": 29.85,
                 "lng": 31.25
             }
@@ -57747,7 +57747,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "孟菲斯",
+                "name": "开罗",
                 "lat": 29.85,
                 "lng": 31.25
             }
@@ -58027,7 +58027,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "滇池",
+                "name": "拓东",
                 "lat": 25.05,
                 "lng": 102.7
             }
@@ -58082,7 +58082,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "南郑",
+                    "name": "汉中",
                     "lat": 33.07,
                     "lng": 107.02,
                     "leg": {
@@ -58176,7 +58176,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "上都",
+                "name": "开平",
                 "lat": 42.275283,
                 "lng": 115.760193
             }
@@ -58320,7 +58320,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "宛城",
+                    "name": "南阳",
                     "lat": 32.955682,
                     "lng": 112.516479,
                     "leg": {
@@ -58334,7 +58334,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_xuanhu",
-                                "name": "悬瓠",
+                                "name": "汝阳",
                                 "lat": 33.01,
                                 "lng": 114.36
                             }
@@ -58368,7 +58368,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "开封",
+                "name": "汴梁",
                 "lat": 34.8,
                 "lng": 114.31
             }
@@ -58416,7 +58416,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "江南东路池州铜陵丁家洲江面",
             "routeVia": [
                 {
-                    "name": "柴桑",
+                    "name": "浔阳",
                     "lat": 29.6802,
                     "lng": 115.9964,
                     "leg": {
@@ -58466,7 +58466,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "武昌",
+                "name": "鄂州",
                 "lat": 30.53,
                 "lng": 114.32
             }
@@ -58514,7 +58514,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "镇江东侧长江焦山江面",
             "routeVia": [
                 {
-                    "name": "广陵",
+                    "name": "扬州",
                     "lat": 32.393,
                     "lng": 119.42,
                     "leg": {
@@ -58537,7 +58537,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "广陵",
+                "name": "扬州",
                 "lat": 32.393,
                 "lng": 119.42
             }
@@ -58607,7 +58607,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "羊苴咩",
+                "name": "大理",
                 "lat": 25.6983,
                 "lng": 100.1488
             }
@@ -58659,7 +58659,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "番禺",
+                    "name": "广州",
                     "lat": 23.12,
                     "lng": 113.26,
                     "leg": {
@@ -58705,7 +58705,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "番禺",
+                "name": "广州",
                 "lat": 23.12,
                 "lng": 113.26
             }
@@ -58844,7 +58844,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "临潢府",
+                    "name": "上京临潢府",
                     "lat": 43.96,
                     "lng": 119.38,
                     "leg": {
@@ -59125,7 +59125,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_jingzhou2",
-                                "name": "蓨城",
+                                "name": "蓨",
                                 "lat": 37.68,
                                 "lng": 116.27
                             },
@@ -59160,7 +59160,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [
                     {
                         "id": "city_lanling",
-                        "name": "氶城",
+                        "name": "氶",
                         "lat": 34.798005,
                         "lng": 117.647095
                     }
@@ -59179,7 +59179,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "北京",
+                "name": "大都",
                 "lat": 39.9,
                 "lng": 116.41
             }
@@ -59232,7 +59232,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "郯城",
+                    "name": "郯",
                     "lat": 34.549568,
                     "lng": 118.317261,
                     "leg": {
@@ -59240,7 +59240,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_lanling",
-                                "name": "氶城",
+                                "name": "氶",
                                 "lat": 34.798005,
                                 "lng": 117.647095
                             }
@@ -59339,7 +59339,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "金陵",
+                    "name": "建康",
                     "lat": 32.05,
                     "lng": 118.77,
                     "leg": {
@@ -59435,7 +59435,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "金陵",
+                "name": "应天",
                 "lat": 32.05,
                 "lng": 118.77
             }
@@ -59499,7 +59499,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "豫章",
+                "name": "南昌",
                 "lat": 28.68,
                 "lng": 115.88
             }
@@ -59547,7 +59547,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "江西鄱阳湖康郎山至湖口水域",
             "routeVia": [
                 {
-                    "name": "姑孰",
+                    "name": "太平",
                     "lat": 31.55,
                     "lng": 118.47,
                     "leg": {
@@ -59599,7 +59599,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "金陵",
+                "name": "应天",
                 "lat": 32.05,
                 "lng": 118.77
             }
@@ -59690,7 +59690,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "金陵",
+                "name": "应天",
                 "lat": 32.05,
                 "lng": 118.77
             }
@@ -59743,7 +59743,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "朝歌",
+                    "name": "河内",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -59763,7 +59763,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_nanjing",
-                                "name": "金陵",
+                                "name": "应天",
                                 "lat": 32.05,
                                 "lng": 118.77
                             },
@@ -59799,7 +59799,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_shangqiu",
-                                "name": "商丘",
+                                "name": "宋城",
                                 "lat": 34.41,
                                 "lng": 115.66
                             },
@@ -59841,7 +59841,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "蓨城",
+                    "name": "蓨",
                     "lat": 37.68,
                     "lng": 116.27,
                     "leg": {
@@ -59950,7 +59950,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "真定",
+                    "name": "真定府",
                     "lat": 38.130241,
                     "lng": 114.590149
                 },
@@ -59979,7 +59979,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "北京",
+                "name": "大都",
                 "lat": 39.9,
                 "lng": 116.41
             }
@@ -60048,7 +60048,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "北京",
+                "name": "大都",
                 "lat": 39.9,
                 "lng": 116.41
             }
@@ -60102,7 +60102,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "柴桑",
+                    "name": "浔阳",
                     "lat": 29.6802,
                     "lng": 115.9964
                 },
@@ -60115,7 +60115,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_jiuzi",
-                                "name": "姑孰",
+                                "name": "太平",
                                 "lat": 31.55,
                                 "lng": 118.47
                             },
@@ -60139,7 +60139,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_chaisang",
-                                "name": "柴桑",
+                                "name": "浔阳",
                                 "lat": 29.6802,
                                 "lng": 115.9964
                             },
@@ -60213,7 +60213,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "金陵",
+                "name": "应天",
                 "lat": 32.05,
                 "lng": 118.77
             },
@@ -60322,7 +60322,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "北京",
+                "name": "大都",
                 "lat": 39.9,
                 "lng": 116.41
             }
@@ -60393,7 +60393,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "北京",
+                "name": "大都",
                 "lat": 39.9,
                 "lng": 116.41
             }
@@ -60531,7 +60531,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "南直隶宿州灵璧县郊",
             "routeVia": [
                 {
-                    "name": "彭城",
+                    "name": "徐州",
                     "lat": 34.27,
                     "lng": 117.18,
                     "leg": {
@@ -60628,7 +60628,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 119.13
                 },
                 {
-                    "name": "广陵",
+                    "name": "扬州",
                     "lat": 32.393,
                     "lng": 119.42,
                     "leg": {
@@ -61054,7 +61054,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "俱轮泊",
+                    "name": "阔连海子",
                     "lat": 49.251593,
                     "lng": 118.262329,
                     "leg": {
@@ -61137,7 +61137,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "羊苴咩",
+                    "name": "大理",
                     "lat": 25.6983,
                     "lng": 100.1488,
                     "leg": {
@@ -61189,7 +61189,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "滇池",
+                "name": "昆明",
                 "lat": 25.05,
                 "lng": 102.7
             }
@@ -61665,7 +61665,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "佩拉",
+                    "name": "塞萨洛尼基",
                     "lat": 40.76,
                     "lng": 22.5192,
                     "leg": {
@@ -63291,7 +63291,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "安卡拉",
+                    "name": "安基拉",
                     "lat": 39.9289,
                     "lng": 32.8547,
                     "leg": {
@@ -63300,7 +63300,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "凯撒利亚马扎卡",
+                    "name": "开塞利",
                     "lat": 38.72,
                     "lng": 35.48,
                     "leg": {
@@ -63396,7 +63396,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_emesa",
-                                "name": "埃梅萨",
+                                "name": "霍姆斯",
                                 "lat": 34.73,
                                 "lng": 36.71
                             },
@@ -63934,7 +63934,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "布达佩斯",
+                    "name": "布达",
                     "lat": 47.49,
                     "lng": 19.04,
                     "leg": {
@@ -64125,7 +64125,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "迦太基",
+                "name": "突尼斯",
                 "lat": 36.85,
                 "lng": 10.32
             }
@@ -64604,7 +64604,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "浙江台州府新河与花街平野",
             "routeVia": [
                 {
-                    "name": "临海",
+                    "name": "台州",
                     "lat": 28.66,
                     "lng": 121.42,
                     "leg": {
@@ -64688,7 +64688,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "冶城",
+                    "name": "福州",
                     "lat": 26.07,
                     "lng": 119.3,
                     "leg": {
@@ -65470,7 +65470,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "统万城",
+                    "name": "夏州",
                     "lat": 38.024286,
                     "lng": 109.14917,
                     "leg": {
@@ -65479,7 +65479,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "回乐",
+                    "name": "灵州",
                     "lat": 37.998341,
                     "lng": 106.295471,
                     "leg": {
@@ -65505,7 +65505,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "襄平",
+                "name": "辽阳",
                 "lat": 41.27,
                 "lng": 123.17
             }
@@ -65640,7 +65640,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "朝鲜全罗道珍岛与海南郡间鸣梁海峡",
             "routeVia": [
                 {
-                    "name": "完山",
+                    "name": "全州",
                     "lat": 35.75,
                     "lng": 127.14,
                     "leg": {
@@ -66012,7 +66012,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "襄平",
+                "name": "辽阳",
                 "lat": 41.27,
                 "lng": 123.17
             }
@@ -66148,7 +66148,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_chaoyang",
-                                "name": "朝阳",
+                                "name": "营州",
                                 "lat": 41.57,
                                 "lng": 120.45
                             }
@@ -66477,7 +66477,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "沈阳",
+                "name": "盛京",
                 "lat": 41.80203,
                 "lng": 123.43689
             }
@@ -66661,7 +66661,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "始安",
+                "name": "桂林",
                 "lat": 25.27,
                 "lng": 110.29
             }
@@ -66816,7 +66816,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "厦门",
+                "name": "思明州",
                 "lat": 24.51,
                 "lng": 117.65
             }
@@ -67277,7 +67277,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "逻些",
+                    "name": "拉萨",
                     "lat": 29.65,
                     "lng": 91.1,
                     "leg": {
@@ -68327,7 +68327,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "承天",
+                    "name": "台湾府",
                     "lat": 22.99,
                     "lng": 120.2,
                     "leg": {
@@ -68341,7 +68341,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_tainan",
-                                "name": "承天",
+                                "name": "台湾府",
                                 "lat": 22.99,
                                 "lng": 120.2
                             }
@@ -68367,7 +68367,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "刺桐",
+                "name": "泉州",
                 "lat": 24.9,
                 "lng": 118.5833
             }
@@ -68422,7 +68422,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "漳州",
+                    "name": "厦门",
                     "lat": 24.51,
                     "lng": 117.65,
                     "leg": {
@@ -68505,7 +68505,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "逻些",
+                    "name": "拉萨",
                     "lat": 29.65,
                     "lng": 91.1,
                     "leg": {
@@ -69013,7 +69013,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "江西九江长江段与鄱阳湖入江咽喉湖口石钟山梅家洲",
             "routeVia": [
                 {
-                    "name": "柴桑",
+                    "name": "浔阳",
                     "lat": 29.6802,
                     "lng": 115.9964,
                     "leg": {
@@ -69040,7 +69040,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "临烝",
+                "name": "衡阳",
                 "lat": 26.89,
                 "lng": 112.6
             }
@@ -69100,7 +69100,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "柴桑",
+                "name": "浔阳",
                 "lat": 29.6802,
                 "lng": 115.9964
             }

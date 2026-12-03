@@ -454,7 +454,7 @@ export const CHRONICLE_SCRIPT: readonly ChronicleScriptEntry[] = [
     // ── 第 32B 棒 ──
     // ── 第 33A 棒 ──
     B('evt_0672', '33A', 'pulei_dougu', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'bfe_huyan_wang', from: 'city_jiuquan', city: at('city_balikun', 'xiongnu', 'han_d'), troops: 12000, route: [p('晋昌', 40.5346, 95.820007, land('赤金堡', '常乐')), p('哈密卫', 42.8, 93.5, land('五峰燧'))], finalLeg: land() }),
-    // 2026-11-26 BB：后汉书窦固传「出酒泉塞」；库无酒泉塞专名，挂嘉峪关（city_jiuquan，距酒泉≈14km）
+    // 2026-11-26 BB：后汉书窦固传「出酒泉塞」；酒泉与嘉峪关是同一据点 city_jiuquan（年代名：前121 酒泉、602 肃州、1372 嘉峪关）
     B('evt_0674', '33A', 'xiyuduhu_banchao', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_shouling_3', from: 'city_jiuquan', city: at('city_loulan', 'shanshan', 'shanshan'), troops: 1000, route: [p('盐泽', 40.5, 91.2, land('玉门关', '三陇沙'))], finalLeg: land() }),
     B('evt_0675', '33A', 'xiyuduhu_banchao', 'attacker', 'xiongnu', 'attacker', { enemyGeneralId: 'xiongnu_shouling_3', from: 'city_loulan', city: at('city_yutian2', 'yuchi', 'yuchi'), troops: 2000, route: [p('精绝', 37.06, 82.69, land())], finalLeg: land('阿赫雅尔') }),
     B('evt_0678', '33A', 'chagatai_genggong', 'defender', 'xiongnu', 'defender', { enemyGeneralId: 'xiongnu_shouling_4', from: 'city_bieshibali', city: at('city_bieshibali', 'han_d', 'han_d'), troops: 1000 }),

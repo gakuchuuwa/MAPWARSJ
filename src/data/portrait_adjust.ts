@@ -12192,11 +12192,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/WEI/__闲置__WEI_04.png": {
-            "scale": 1,
-            "offsetX": 15,
-            "offsetY": -30
-        },
         "/assets/WEI/zhongshan_wangshang.png": {
             "scale": 1,
             "offsetX": 0,
@@ -12206,11 +12201,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1,
             "offsetX": 7,
             "offsetY": -10
-        },
-        "/assets/WEI/__闲置__WEI_05.png": {
-            "scale": 1.1,
-            "offsetX": 8,
-            "offsetY": -4
         },
         "/assets/WEI/zhongshan_simazhou.png": {
             "scale": 1,
@@ -12537,11 +12527,6 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/HUGUANG/chuguo_longju.png": {
-            "scale": 1.13,
-            "offsetX": 0,
-            "offsetY": -12
-        },
         "/assets/HUGUANG/chuguo_pandang.png": {
             "scale": 1,
             "offsetX": 0,
@@ -12821,6 +12806,36 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 13
+        },
+        "/assets/WEI/zhao_han_gen_43.png": {
+            "scale": 1,
+            "offsetX": 15,
+            "offsetY": -30
+        },
+        "/assets/WEI/dai_chenxi_gen_44.png": {
+            "scale": 1.16,
+            "offsetX": 5,
+            "offsetY": -7
+        },
+        "/assets/CENTRAL/han_d_gen_48.png": {
+            "scale": 1.25,
+            "offsetX": 15,
+            "offsetY": -7
+        },
+        "/assets/WEI/yan_luwan_gen_50.png": {
+            "scale": 1.1,
+            "offsetX": 23,
+            "offsetY": -4
+        },
+        "/assets/HUGUANG/__闲置__HUGUANG_03.png": {
+            "scale": 1.13,
+            "offsetX": 0,
+            "offsetY": -12
+        },
+        "/assets/WEI/chuguo_longju.png": {
+            "scale": 1.2,
+            "offsetX": -29,
+            "offsetY": -5
         }
     },
     "folderGuides": {

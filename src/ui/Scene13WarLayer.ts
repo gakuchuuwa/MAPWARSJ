@@ -212,7 +212,9 @@ const SKILL_KILL_SPREAD_SEC = 2.4;
 /** 每帧最多烙进地面的尸体数（见 stepCorpses）：【败】一次几百具时分摊到后续几帧 */
 const CORPSE_BAKE_PER_FRAME = 24;
 const RIVER_CORPSE_DRIFT_LIMIT = 64;
-const RIVER_CORPSE_DRIFT_SEC = 7;
+const RIVER_CORPSE_DRIFT_INTERVAL = 2;
+const RIVER_CORPSE_DRIFT_MIN_SEC = 10;
+const RIVER_CORPSE_DRIFT_MAX_SEC = 15;
 const RIVER_CORPSE_DRIFT_SPEED = 32;
 const RIVER_CORPSE_AXES = Array.from({ length: 8 }, (_, i) => {
     const angle = i * Math.PI / 8;
@@ -599,6 +601,10 @@ export class Scene13WarLayer {
     private deadPop: [number, number] = [0, 0];
     /** 本场已打了多少秒（真实秒，开场列阵也算）。见 HARD_STOP_SEC / NO_KILL_SEC */
     private battleSec = 0;
+    public battleSpeed: 1 | 10 = 1;
+    /** 上一帧实际推演了几步（倍速受每帧预算限制时 < battleSpeed）；真实时钟的放计闸门按它缩短 */
+    private effSpeed = 1;
+    private static readonly STEP_BUDGET_MS = 8;
     /** 最近一次有人阵亡的时刻（秒，battleSec 计）。长时间没人死 = 卡住了 */
     private lastKillSec = 0;
     /** 本场是否已报过「打不完」（只报一次，别刷屏也别重复落盘） */
@@ -906,7 +912,7 @@ export class Scene13WarLayer {
         // 两计不许同时放：上一计大字没收尾就稍后再试（战术模式六计只播 DE 音效，不再阻塞等待 TTS 语音）
         if (wallNow < this.skillCastWallUntil) return 'wait';
         this.skillCastCooldown = Scene13WarLayer.SKILL_CAST_GAP_SEC;
-        this.skillCastWallUntil = wallNow + Scene13WarLayer.SKILL_CAST_GAP_SEC * 1000;
+        this.skillCastWallUntil = wallNow + Scene13WarLayer.SKILL_CAST_GAP_SEC * 1000 / this.effSpeed;
         this.viewerCaster = { name: viewerName, paid };
         try { this.triggerScene13Skill(targetSide, six); } finally { this.viewerCaster = null; }
         return 'cast';
@@ -1074,7 +1080,7 @@ export class Scene13WarLayer {
                     const chosen = this.queuedSkill[f] ?? this.resolveAutoNextSkill(f);
                     this.queuedSkill[f] = null; // 释放后清空手动钦定，回归放计循环
                     this.skillCastCooldown = Scene13WarLayer.SKILL_CAST_GAP_SEC;
-                    this.skillCastWallUntil = wallNow + Scene13WarLayer.SKILL_CAST_GAP_SEC * 1000;
+                    this.skillCastWallUntil = wallNow + Scene13WarLayer.SKILL_CAST_GAP_SEC * 1000 / this.effSpeed;
                     this.triggerScene13Skill(f, chosen);
                     break;
                 }
@@ -2926,6 +2932,8 @@ export class Scene13WarLayer {
         this.assetGen++;             // 上一场在途素材的回调从此不再加减本场 pending（见 assetGen）
         this.pendingStartedAt = 0;   // 防死锁计时重置（新战斗重新计 30s）
         this.battleSec = 0;          // 本场计时归零（HARD_STOP_SEC / NO_KILL_SEC 都按它算）
+        this.battleSpeed = 1;
+        this.effSpeed = 1;
         this.lastKillSec = 0;
         this.stallReported = false;
         this.assetsReadyOnce = false;
@@ -10634,7 +10642,11 @@ export class Scene13WarLayer {
 
             if (c.drift === undefined) {
                 c.drift = false;
-                if (hasCurrent(c.x, c.y) && ++this.riverCorpseCount % 3 === 0 && drifting < RIVER_CORPSE_DRIFT_LIMIT) {
+                if (hasCurrent(c.x, c.y) && ++this.riverCorpseCount % RIVER_CORPSE_DRIFT_INTERVAL === 0
+                    && drifting < RIVER_CORPSE_DRIFT_LIMIT) {
+                    const driftIndex = this.riverCorpseCount / RIVER_CORPSE_DRIFT_INTERVAL - 1;
+                    const duration = RIVER_CORPSE_DRIFT_MIN_SEC + driftIndex % (RIVER_CORPSE_DRIFT_MAX_SEC - RIVER_CORPSE_DRIFT_MIN_SEC + 1);
+                    const stopAge = DEATH_ANIM + duration;
                     // 地形只有水域，沿局部连续水面最长的方向模拟漂流。
                     let bestLength = 1;
                     for (const axis of RIVER_CORPSE_AXES) {
@@ -10647,14 +10659,14 @@ export class Scene13WarLayer {
                         }
                         if (length > bestLength && hasCurrent(c.x + axis.x * 24, c.y + axis.y * 24)) {
                             bestLength = length;
-                            c.drift = axis;
+                            c.drift = { ...axis, stopAge };
                         }
                     }
                 }
             }
 
             if (c.drift) {
-                const stopAge = DEATH_ANIM + RIVER_CORPSE_DRIFT_SEC;
+                const { stopAge } = c.drift;
                 const distance = Math.max(0, Math.min(c.t, stopAge) - Math.max(previousAge, DEATH_ANIM)) * RIVER_CORPSE_DRIFT_SPEED;
                 const x = c.x + c.drift.x * distance, y = c.y + c.drift.y * distance;
                 if (hasCurrent(x, y)) {
@@ -10813,10 +10825,18 @@ export class Scene13WarLayer {
             this.diagPush('assetsReady');
         }
         // [性能探针 2026-08-18] step/render 分开计时，落盘时随诊断一起发（DEV 才采）
-        if (import.meta.env.DEV) {
-            const t0 = performance.now();
-            this.perfPhaseT = t0;
+        const t0 = import.meta.env.DEV ? performance.now() : 0;
+        if (import.meta.env.DEV) this.perfPhaseT = t0;
+        // 倍速重复使用正常步长，避免单步位移过大导致穿过目标。画面每帧仍只绘制一次。
+        // 🔴 2026-12-03 主人录屏要 60 帧：多算的几步只在 STEP_BUDGET_MS 内做，超时就留到下一帧（实测 737 人一步约 8ms，大仗只到 2～3 倍）
+        const budgetEnd = performance.now() + Scene13WarLayer.STEP_BUDGET_MS;
+        let ran = 0;
+        while (ran < this.battleSpeed && this.active && !this.over && (ran === 0 || performance.now() < budgetEnd)) {
             this.step(dt);
+            ran++;
+        }
+        this.effSpeed = Math.max(1, ran);
+        if (import.meta.env.DEV) {
             const t1 = performance.now();
             this.phaseMark('tail');
             render.call(this);
@@ -10861,7 +10881,6 @@ export class Scene13WarLayer {
                 if (this.spikeLog.length > 30) this.spikeLog.shift();
             }
         } else {
-            this.step(dt);
             render.call(this);
         }
     }

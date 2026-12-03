@@ -40,6 +40,7 @@ export const HISTORICAL_SINGLE_CHAR_FLAGS: ReadonlySet<string> = new Set([
  */
 export const HISTORICAL_TWO_CHAR_FLAG_FACTIONS: ReadonlySet<string> = new Set([
     'zhongshan', // 中山国 → 「中山」二字旗（2026-11-22 主人定）
+    'huainan',   // 淮南国 → 「淮南」二字旗（2026-12-03：同中山国，汉初诸侯国以二字封地为号；原走江南文化符号旗）
 ]);
 
 /** ① 西方据点文化：欧洲、西亚、北非、撒哈拉以南非洲、美洲 */
