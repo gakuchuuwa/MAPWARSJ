@@ -790,7 +790,7 @@ export class WeatherLayer extends L.Layer {
         const cx = cw * 0.5;
         const cy = ch * 0.42;
         const radiusPx = Math.max(cw, ch) * 0.85;
-        this.drawCellAndSyncAudio(g, bestCell, bestStrength, cx, cy, radiusPx, cw, ch, now);
+        this.drawCellAndSyncAudio(g, bestCell, bestStrength, cx, cy, radiusPx, cw, ch, now, true);
     }
 
     private render(now: number): void {
@@ -845,23 +845,26 @@ export class WeatherLayer extends L.Layer {
         cw: number,
         ch: number,
         now: number,
+        tactical = false,
     ): void {
         const t = now / 1000;
+        // 战术风暴粒子随旗面向右，雨线同时保留向下分量。
+        const stormWindAngle = tactical ? Math.max(0.16, Math.abs(bestCell.windAngle)) : bestCell.windAngle;
         let loopKey: SoundKey | null = null;
         let audioStrength = bestStrength;
         switch (bestCell.kind) {
             case 'SEA_STORM':
                 loopKey = 'weather_storm_loop';
-                this.drawSeaStorm(g, bestCell, bestStrength, cx, cy, radiusPx, cw, ch, t, now);
+                this.drawSeaStorm(g, bestCell, stormWindAngle, bestStrength, cx, cy, radiusPx, cw, ch, t, now);
                 break;
             case 'MONSOON_SQUALL':
                 loopKey = 'weather_rain_loop';
-                this.drawRainWeather(g, bestCell, bestStrength, cx, cy, radiusPx, cw, ch, t, true);
+                this.drawRainWeather(g, stormWindAngle, bestStrength, cx, cy, radiusPx, cw, ch, t, true);
                 break;
             case 'DRIZZLE_MIST':
                 loopKey = 'weather_rain_loop';
                 audioStrength = bestStrength * 0.65;
-                this.drawRainWeather(g, bestCell, bestStrength, cx, cy, radiusPx, cw, ch, t, false);
+                this.drawRainWeather(g, bestCell.windAngle, bestStrength, cx, cy, radiusPx, cw, ch, t, false);
                 break;
             case 'SEA_FOG':
                 loopKey = 'weather_fog_loop';
@@ -878,7 +881,7 @@ export class WeatherLayer extends L.Layer {
                 break;
             case 'SANDSTORM':
                 loopKey = 'weather_sandstorm_loop';
-                this.drawSandstorm(g, bestCell, bestStrength, cx, cy, radiusPx, cw, ch, t);
+                this.drawSandstorm(g, stormWindAngle, bestStrength, cx, cy, radiusPx, cw, ch, t);
                 break;
             case 'GALE':
                 loopKey = 'weather_wind_loop';
@@ -902,6 +905,7 @@ export class WeatherLayer extends L.Layer {
     private drawSeaStorm(
         g: CanvasRenderingContext2D,
         cell: WeatherCell,
+        windAngle: number,
         strength: number,
         cx: number,
         cy: number,
@@ -928,8 +932,7 @@ export class WeatherLayer extends L.Layer {
         this.drawFogWeather(g, strength * 0.75, cw, ch, t * 2.2, 'rgba(32, 48, 68,');
 
         // 3. 海面狂风碎沫流线（随狂风掠过海面的白沫水雾丝）
-        const windDx = Math.sin(cell.windAngle);
-        const windDy = Math.cos(cell.windAngle);
+        const windDx = Math.sin(windAngle);
         g.strokeStyle = `rgba(210, 235, 250, ${(0.16 * strength).toFixed(3)})`;
         g.lineWidth = 1.2;
         g.beginPath();
@@ -944,7 +947,7 @@ export class WeatherLayer extends L.Layer {
         g.stroke();
 
         // 4. 密集疾风急雨线（远、中、近三层）与海面水花涟漪
-        this.drawRainStreaks(g, cell.windAngle, strength, cw, ch, t, 210, 980, 34);
+        this.drawRainStreaks(g, windAngle, strength, cw, ch, t, 210, 980, 34);
         this.drawRainSplashes(g, strength, cw, ch, t, 48);
 
         // 5. 云间闪电与雷光映射
@@ -972,7 +975,7 @@ export class WeatherLayer extends L.Layer {
     /** 季风骤雨 / 江南烟雨 */
     private drawRainWeather(
         g: CanvasRenderingContext2D,
-        cell: WeatherCell,
+        windAngle: number,
         strength: number,
         cx: number,
         cy: number,
@@ -1002,7 +1005,7 @@ export class WeatherLayer extends L.Layer {
         const count = isHeavy ? 175 : 105;
         const fallSpeed = isHeavy ? 820 : 540;
         const baseLen = isHeavy ? 28 : 19;
-        this.drawRainStreaks(g, cell.windAngle, strength, cw, ch, t, count, fallSpeed, baseLen);
+        this.drawRainStreaks(g, windAngle, strength, cw, ch, t, count, fallSpeed, baseLen);
         this.drawRainSplashes(g, strength * (isHeavy ? 0.9 : 0.55), cw, ch, t, isHeavy ? 40 : 24);
         g.restore();
     }
@@ -1215,7 +1218,7 @@ export class WeatherLayer extends L.Layer {
     /** 大漠风沙 / 沙尘暴 */
     private drawSandstorm(
         g: CanvasRenderingContext2D,
-        cell: WeatherCell,
+        windAngle: number,
         strength: number,
         cx: number,
         cy: number,
@@ -1237,7 +1240,7 @@ export class WeatherLayer extends L.Layer {
         this.drawFogWeather(g, strength * 0.95, cw, ch, t * 2.8, 'rgba(204, 162, 98,');
 
         // 3. 高速水平飞掠的流沙线与跃移沙粒
-        const dir = cell.windAngle >= 0 ? 1 : -1;
+        const dir = windAngle >= 0 ? 1 : -1;
         g.strokeStyle = `rgba(232, 198, 138, ${(0.32 * strength).toFixed(3)})`;
         g.lineWidth = 1.2;
         g.beginPath();
