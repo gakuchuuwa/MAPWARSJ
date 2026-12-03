@@ -951,7 +951,7 @@ export class CombatUI {
     private createElements() {
         this.fileInput = document.createElement('input');
         this.fileInput.type = 'file';
-        this.fileInput.accept = 'image/png, image/jpeg';
+        this.fileInput.accept = 'image/webp, image/png, image/jpeg';
         this.fileInput.style.display = 'none';
         this.fileInput.addEventListener('change', (e) => this.handleFileSelect(e));
         this.container.appendChild(this.fileInput);
@@ -5430,7 +5430,7 @@ export class CombatUI {
     }
 
     private canPersistPortraitPath(path: string): boolean {
-        return path.startsWith('/assets/') && path.toLowerCase().endsWith('.png');
+        return path.startsWith('/assets/') && path.toLowerCase().endsWith('.webp');
     }
 
     /** 主键盘 -/=、小键盘 +/-、[ ] 均用于立绘缩放 */
@@ -7060,7 +7060,7 @@ export class CombatUI {
         const generalId = this.portraitPickerGeneralId;
         const row = this.portraitPickerCatalog.find((c) => c.folder === folder);
         const images = row?.images ?? [];
-        const destHint = generalId ? `${folder}${generalId}.png` : '';
+        const destHint = generalId ? `${folder}${generalId}.webp` : '';
 
         if (images.length === 0) {
             this.portraitPickerGrid.innerHTML =
@@ -7074,13 +7074,13 @@ export class CombatUI {
             return;
         }
         const bindBtn = this.portraitPickerPanel?.querySelector('.pp-btn-bind') as HTMLButtonElement | null;
-        if (generalId && destHint && images.some((p) => p.endsWith(`/${generalId}.png`))) {
+        if (generalId && destHint && images.some((p) => p.endsWith(`/${generalId}.webp`))) {
             const cell = document.createElement('div');
             cell.className = 'pp-thumb pp-current';
             cell.style.borderColor = 'rgba(120,200,255,0.85)';
             cell.style.cursor = 'default';
-            cell.title = `当前：${generalId}.png（写盘后的正式文件）`;
-            cell.appendChild(this.createPortraitPickerThumbImg(destHint, `${generalId}.png`));
+            cell.title = `当前：${generalId}.webp（写盘后的正式文件）`;
+            cell.appendChild(this.createPortraitPickerThumbImg(destHint, `${generalId}.webp`));
             const cap = document.createElement('div');
             cap.textContent = '当前';
             cap.style.cssText = 'position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:10px;color:#a8d8ff;background:rgba(0,0,0,0.55);';
@@ -7090,14 +7090,14 @@ export class CombatUI {
         }
         for (const webPath of images) {
             // 绑图目标文件已在上方「当前」格展示，不再作为待选素材
-            if (generalId && webPath.endsWith(`/${generalId}.png`)) {
+            if (generalId && webPath.endsWith(`/${generalId}.webp`)) {
                 continue;
             }
             const cell = document.createElement('div');
             cell.className = 'pp-thumb';
             const fileName = webPath.split('/').pop() ?? webPath;
             cell.title = fileName;
-            if (generalId && fileName === `${generalId}.png`) {
+            if (generalId && fileName === `${generalId}.webp`) {
                 cell.classList.add('pp-current');
                 cell.style.borderColor = 'rgba(120,200,255,0.55)';
             }
@@ -7132,7 +7132,7 @@ export class CombatUI {
             this.syncCurrentCorrectorDraftToData();
         }
 
-        const destPath = `${targetFolder}${generalId}.png`;
+        const destPath = `${targetFolder}${generalId}.webp`;
         this.portraitBindStaging = this.portraitBindStaging.filter(
             (b) => b.generalId !== generalId && b.side !== side,
         );
@@ -7183,7 +7183,7 @@ export class CombatUI {
 
         this.closePortraitPicker();
         this.setCorrectorStatus(
-            `✓ 已选定 ${generalId}.png · 微调后 Enter 写盘（不关 F2）`,
+            `✓ 已选定 ${generalId}.webp · 微调后 Enter 写盘（不关 F2）`,
         );
         this.refreshGeneralNameTagInteract();
     }

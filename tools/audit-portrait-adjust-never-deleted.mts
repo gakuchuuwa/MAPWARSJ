@@ -57,7 +57,7 @@ if (wholeFileDeletes.length > 0) {
 
 // ⑤ 数据本身还在（防止哪次误操作把表清空）
 const DATA = readFileSync('src/data/portrait_adjust.ts', 'utf8');
-const imgKeys = (DATA.match(/"\/assets\/[^"]+\.png"\s*:/g) ?? []).length;
+const imgKeys = (DATA.match(/"\/assets\/[^"]+.webp"\s*:/g) ?? []).length;
 const folderKeys = (DATA.match(/"\/assets\/[^"]+\/"\s*:/g) ?? []).length;
 console.log('\n调校数据现状：');
 // 🔴 下限是护栏不是目标：2026-08-26 实测 1323 张单张 + 28 个文件夹默认。

@@ -57,9 +57,9 @@ const REF_SCAN_SKIP = new Set(['portrait_canonical.ts', 'portrait_adjust.ts']);
 // 整夹跳过：调校表的时间戳备份，同属派生数据（历史遗留记录 ≠ 在用）
 const REF_SCAN_SKIP_DIRS = new Set(['portrait_adjust_backups']);
 
-const IDLE_RE = /^__闲置__(.+)_(\d+)\.png$/i;
-const HOLD_RE = /^__暂留__(.+)_(\d+)\.png$/i;
-const SURPLUS_RE = /^__多余__(.+)_(\d+)\.png$/i;
+const IDLE_RE = /^__闲置__(.+)_(\d+)\.webp$/i;
+const HOLD_RE = /^__暂留__(.+)_(\d+)\.webp$/i;
+const SURPLUS_RE = /^__多余__(.+)_(\d+)\.webp$/i;
 
 try {
     main();
@@ -79,7 +79,7 @@ function main() {
     const referencedPaths = new Set();   // '/assets/xxx/yyy.png' 小写
     const referencedNames = new Set();   // 裸文件名（无法判断目录时的兜底）
     const addRefs = (txt) => {
-        const re = /['"`]([^'"`\n]*?\.png)['"`]/gi;
+        const re = /['"`]([^'"`\n]*?\.webp)['"`]/gi;
         let m;
         while ((m = re.exec(txt)) !== null) {
             const raw = m[1];
@@ -141,7 +141,7 @@ function main() {
         const dir = path.join(ASSETS, folder);
         const readonly = READONLY_TOP.has(folder);
         for (const f of fs.readdirSync(dir)) {
-            if (!/\.png$/i.test(f)) continue;
+            if (!/\.webp$/i.test(f)) continue;
             if (/_prev_/i.test(f)) continue; // 备份不算重复来源，也永不改名
             const abs = path.join(dir, f);
             const rel = `${folder}/${f}`;
@@ -214,7 +214,7 @@ function main() {
     // 保证 (前缀, token, 编号) 全库唯一——不同夹永不出现同名文件。
     /** @type {Map<string, number>} `${前缀}|${token小写}` → 全库最大编号 */
     const globalMax = new Map();
-    const NUM_RE = /^__(闲置|暂留|多余)__(.+)_(\d+)\.png$/i;
+    const NUM_RE = /^__(闲置|暂留|多余)__(.+)_(\d+)\.webp$/i;
     for (const f of allNamesGlobal) {
         const mm = f.match(NUM_RE);
         if (!mm) continue;
@@ -232,7 +232,7 @@ function main() {
     const plan = [];
     for (const [folder, tasks] of planByFolder) {
         const dir = path.join(ASSETS, folder);
-        const all = fs.readdirSync(dir).filter((f) => /\.png$/i.test(f));
+        const all = fs.readdirSync(dir).filter((f) => /\.webp$/i.test(f));
         const token = folder;
         const existing = new Set(all.map((f) => f.toLowerCase()));
 
@@ -241,7 +241,7 @@ function main() {
             let dest;
             do {
                 globalMax.set(gkey, (globalMax.get(gkey) ?? 0) + 1);
-                dest = `__${task.want}__${token}_${String(globalMax.get(gkey)).padStart(2, '0')}.png`;
+                dest = `__${task.want}__${token}_${String(globalMax.get(gkey)).padStart(2, '0')}.webp`;
             } while (existing.has(dest.toLowerCase()));
             existing.add(dest.toLowerCase());
             console.log(`  [${folder}] ${task.file}  →  ${dest}`);

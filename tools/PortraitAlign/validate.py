@@ -22,7 +22,7 @@ def load_manual():
     e = txt.index('"folderGuides"')
     out = {}
     for m in re.finditer(
-        r'"([^"]+\.png)":\s*\{\s*"scale":\s*(-?[\d.]+),\s*"offsetX":\s*(-?[\d.]+),\s*"offsetY":\s*(-?[\d.]+)',
+        r'"([^"]+\.webp)":\s*\{\s*"scale":\s*(-?[\d.]+),\s*"offsetX":\s*(-?[\d.]+),\s*"offsetY":\s*(-?[\d.]+)',
         txt[s:e],
     ):
         out[m.group(1)] = (float(m.group(2)), float(m.group(3)), float(m.group(4)))

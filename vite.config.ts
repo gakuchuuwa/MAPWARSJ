@@ -340,7 +340,7 @@ export default defineConfig({
                         !relative
                         || relative.startsWith('..')
                         || path.isAbsolute(relative)
-                        || path.extname(relative).toLowerCase() !== '.png'
+                        || path.extname(relative).toLowerCase() !== '.webp'
                     ) {
                         return;
                     }
@@ -367,7 +367,7 @@ export default defineConfig({
                     for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
                         const fp = path.join(dir, ent.name);
                         if (ent.isDirectory()) out.push(...walk(fp));
-                        else if (ent.isFile() && ent.name.toLowerCase().endsWith('.png')) {
+                        else if (ent.isFile() && ent.name.toLowerCase().endsWith('.webp')) {
                             out.push('/assets/' + path.relative(root, fp).split(path.sep).join('/'));
                         }
                     }
@@ -2428,7 +2428,7 @@ export default defineConfig({
                     const parsedUrl = new URL(req.url ?? '', 'http://x');
                     const q = parsedUrl.searchParams.get('path') ?? '';
                     const hasContentTag = Boolean(parsedUrl.searchParams.get('v'));
-                    if (!/^\/assets\/[^/]+\/[^/]+\.png$/i.test(q)) {
+                    if (!/^\/assets\/[^/]+\/[^/]+\.webp$/i.test(q)) {
                         res.statusCode = 400;
                         res.end(JSON.stringify({ ok: false, error: '非法图片路径' }));
                         return;
@@ -2475,7 +2475,7 @@ export default defineConfig({
                         .catch((err: any) => {
                             // 生成失败（如被杀软占用）→ 回退原图，绝不 500 让网格白屏
                             console.warn(`⚠ [PortraitThumb] ${q} 生成失败，回退原图: ${err.message}`);
-                            res.setHeader('Content-Type', 'image/png');
+                            res.setHeader('Content-Type', 'image/webp');
                             fs.createReadStream(abs).pipe(res);
                         });
                 });
@@ -2561,7 +2561,7 @@ export default defineConfig({
                         for (const d of fs.readdirSync(root, { withFileTypes: true })) {
                             if (!d.isDirectory() || skip.has(d.name)) continue;
                             for (const f of fs.readdirSync(path.join(root, d.name))) {
-                                if (!/\.png$/i.test(f)) continue;
+                                if (!/\.webp$/i.test(f)) continue;
                                 const abs = path.join(root, d.name, f);
                                 const sha = crypto.createHash('sha256').update(fs.readFileSync(abs)).digest('hex');
                                 const web = `/assets/${d.name}/${f}`;
@@ -4160,7 +4160,7 @@ function serverBuildPortraitCatalog(assetsRoot: string): { folder: string; label
         const images: { path: string; hash: string }[] = [];
 
         for (const file of fs.readdirSync(dirPath)) {
-            if (!file.toLowerCase().endsWith('.png')) continue;
+            if (!file.toLowerCase().endsWith('.webp')) continue;
             const fullPath = path.join(dirPath, file);
             seenAbs.add(fullPath);
             let hash = '';
@@ -4213,7 +4213,7 @@ function serverBuildPortraitPickerCatalog(
 
         if (fs.existsSync(dirPath)) {
             for (const file of fs.readdirSync(dirPath)) {
-                if (!file.toLowerCase().endsWith('.png')) continue;
+                if (!file.toLowerCase().endsWith('.webp')) continue;
                 images.push(`${folderKey}${file}`);
             }
             images.sort((a, b) => a.localeCompare(b, 'zh-CN'));
@@ -4317,7 +4317,7 @@ function serverForEachPortraitFile(
         if (!ent.isDirectory() || PORTRAIT_SCAN_EXCLUDE_TOP.has(ent.name)) continue;
         const dir = path.join(publicAssetsRoot, ent.name);
         for (const f of fs.readdirSync(dir)) {
-            if (!/\.png$/i.test(f)) continue;
+            if (!/\.webp$/i.test(f)) continue;
             if (/_prev_/i.test(f)) continue; // 备份不算重复来源
             fn(ent.name, f, path.join(dir, f));
         }
@@ -4380,7 +4380,7 @@ function serverNextClassifiedName(
     const token = path.basename(dirAbs);
     const key = `${prefix}|${token.toLowerCase()}`;
     let maxNum = 0;
-    const NUM_RE = /^__(闲置|暂留|多余)__(.+)_(\d+)\.png$/i;
+    const NUM_RE = /^__(闲置|暂留|多余)__(.+)_(\d+)\.webp$/i;
     serverForEachPortraitFile(publicAssetsRoot, (_folder, f) => {
         const m = f.match(NUM_RE);
         if (!m) return;
@@ -4392,7 +4392,7 @@ function serverNextClassifiedName(
     let name: string;
     do {
         n++;
-        name = `__${prefix}__${token}_${String(n).padStart(2, '0')}.png`;
+        name = `__${prefix}__${token}_${String(n).padStart(2, '0')}.webp`;
     } while (fs.existsSync(path.join(dirAbs, name)));
     return name;
 }
@@ -4493,8 +4493,8 @@ function serverBindGeneralPortrait(
         generalName = nameMatch?.[1] ?? generalId;
     }
 
-    const destAbs = path.join(folderAbs, `${baseName}.png`);
-    const destWeb = `${folderWeb}${baseName}.png`;
+    const destAbs = path.join(folderAbs, `${baseName}.webp`);
+    const destWeb = `${folderWeb}${baseName}.webp`;
 
     // 文件改名清单：调校记录（portrait_adjust images 键）随文件新名字迁移，不留孤儿
     const adjustMoves: Array<{ from: string; to: string }> = [];
@@ -5140,9 +5140,9 @@ function serverSaveGeneral(data: {
     }
     // 立绘路径先归一化：反斜杠/Windows 路径 → /assets/.../x.png（根治粘贴 Windows 路径写坏 TS 文件）
     if (data.portrait) data.portrait = serverNormalizePortraitPath(data.portrait);
-    // 立绘只允许 PNG（服务端强制，防客户端校验被绕过）；非 PNG 直接拒绝，不写任何盘
-    if (data.portrait && !data.portrait.toLowerCase().endsWith('.png')) {
-        throw new Error(`立绘路径必须是 .png，不支持 .jpg 等格式：${data.portrait}`);
+    // 立绘只允许 WebP（服务端强制，防客户端校验被绕过）；其他格式直接拒绝，不写任何盘
+    if (data.portrait && !data.portrait.toLowerCase().endsWith('.webp')) {
+        throw new Error(`立绘路径必须是 .webp：${data.portrait}`);
     }
 
     // 🔴 [2026-11-14 防重闸门] 写盘前拦截全库（FactionGenerals 全部条目 ＋ BattlefieldCharacters 战场人物）重复 ID / 重名 / 异写同名 / 泛指撞实名
@@ -6020,9 +6020,9 @@ function serverValidateEntities(getFactionEmblemKey: (factionId: string) => stri
         if (!fs.existsSync(absPath) || !fs.statSync(absPath).isFile()) {
             issues.push({ level: 'error', msg: `${loc} 武将 "${g.generalName}" 立绘不存在: ${g.portrait}`, factionId: fId });
         }
-        // 立绘路径必须以 .png 结尾
-        if (!g.portrait.toLowerCase().endsWith('.png')) {
-            issues.push({ level: 'error', msg: `${loc} 武将 "${g.generalName}" 立绘路径不是 PNG: ${g.portrait}`, factionId: fId });
+        // 立绘路径必须以 .webp 结尾
+        if (!g.portrait.toLowerCase().endsWith('.webp')) {
+            issues.push({ level: 'error', msg: `${loc} 武将 "${g.generalName}" 立绘路径不是 WebP: ${g.portrait}`, factionId: fId });
         }
     }
 

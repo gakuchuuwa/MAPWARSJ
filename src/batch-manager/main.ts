@@ -1809,8 +1809,8 @@ async function handleQuickSubmit(): Promise<void> {
 
     // 武将：立绘/武将技不选则随机，不留空
     let portrait = normalizePortraitPath(f.portrait);
-    if (portrait && !portrait.toLowerCase().endsWith('.png')) {
-        showToast(`立绘路径必须是 .png: ${portrait}`, true);
+    if (portrait && !portrait.toLowerCase().endsWith('.webp')) {
+        showToast(`立绘路径必须是 .webp: ${portrait}`, true);
         return;
     }
     // 2026-08-03 主人定：名将战略技全随机（运行时随机池），不再写入档案 strategicSkillId
@@ -2045,8 +2045,8 @@ async function handleFormSubmit(e: Event): Promise<void> {
     // 武将/立绘字段先行校验：填了武将名但缺品阶时不落盘，避免半保存状态。
     const generalName = get('generalName');
     const portrait = normalizePortraitPath(get('portrait'));
-    if (portrait && !portrait.toLowerCase().endsWith('.png')) {
-        showToast('立绘路径必须以 .png 结尾！不支持 .jpg 等格式', true);
+    if (portrait && !portrait.toLowerCase().endsWith('.webp')) {
+        showToast('立绘路径必须以 .webp 结尾！', true);
         return;
     }
     const tier = get('tier');

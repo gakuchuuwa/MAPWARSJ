@@ -39,7 +39,7 @@ const REF_SCAN_SKIP = new Set(['portrait_canonical.ts', 'portrait_adjust.ts']);
 const referencedPaths = new Set();
 const referencedNames = new Set();
 function addRefsFromText(txt) {
-    const re = /['"`]([^'"`\n]*?\.png)['"`]/gi;
+    const re = /['"`]([^'"`\n]*?\.webp)['"`]/gi;
     let m;
     while ((m = re.exec(txt)) !== null) {
         const raw = m[1];
@@ -73,8 +73,8 @@ walkCode(path.join(ROOT, 'src'));
 addRefsFromText(fs.readFileSync(path.join(ROOT, 'vite.config.ts'), 'utf-8'));
 
 // ── 2) 遍历各文化区/政权夹，分类 ──
-const IDLE_RE = /^__闲置__(.+)_(\d+)\.png$/i; // group1=区名token, group2=编号
-const CLASSIFIED_RE = /^__(闲置|暂留|多余)__(.+)_(\d+)\.png$/i;
+const IDLE_RE = /^__闲置__(.+)_(\d+)\.webp$/i; // group1=区名token, group2=编号
+const CLASSIFIED_RE = /^__(闲置|暂留|多余)__(.+)_(\d+)\.webp$/i;
 
 const plan = [];            // { folder, from, to }
 let keptUsed = 0, skippedPrev = 0, alreadyIdle = 0;
@@ -83,7 +83,7 @@ for (const ent of fs.readdirSync(ASSETS, { withFileTypes: true })) {
     if (!ent.isDirectory() || SKIP_TOP.has(ent.name)) continue;
     const folder = ent.name;
     const dir = path.join(ASSETS, folder);
-    const files = fs.readdirSync(dir).filter((f) => /\.png$/i.test(f));
+    const files = fs.readdirSync(dir).filter((f) => /\.webp$/i.test(f));
 
     // 找出本夹已有的 __闲置__ 编号上限 & 沿用的区名 token（保持夹内一致）
     let maxNum = 0;
@@ -109,7 +109,7 @@ for (const ent of fs.readdirSync(ASSETS, { withFileTypes: true })) {
         let dest;
         do {
             maxNum++;
-            dest = `__闲置__${token}_${String(maxNum).padStart(2, '0')}.png`;
+            dest = `__闲置__${token}_${String(maxNum).padStart(2, '0')}.webp`;
         } while (existingNames.has(dest.toLowerCase()));
         existingNames.add(dest.toLowerCase());
         plan.push({ folder, from: f, to: dest });

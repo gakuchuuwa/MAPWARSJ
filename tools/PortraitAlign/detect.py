@@ -98,7 +98,7 @@ def all_portraits():
         if not os.path.isdir(p) or d in SKIP_DIRS:
             continue
         for f in sorted(os.listdir(p)):
-            if f.lower().endswith(".png"):
+            if f.lower().endswith(".webp"):
                 out.append(os.path.join(p, f))
     return out
 

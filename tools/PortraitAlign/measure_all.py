@@ -52,7 +52,7 @@ def all_pngs():
         if not os.path.isdir(p):
             continue
         for f in sorted(os.listdir(p)):
-            if f.lower().endswith(".png"):
+            if f.lower().endswith(".webp"):
                 out.append((d, f))
     return out
 

@@ -113,7 +113,7 @@ function buildDiskMd5() {
             const st = fs.statSync(abs);
             if (st.isDirectory()) {
                 if (!['avg', 'chongfu', 'inbox', 'bgm_backup'].includes(f)) walk(abs);
-            } else if (f.toLowerCase().endsWith('.png')) {
+            } else if (f.toLowerCase().endsWith('.webp')) {
                 // web 路径 = /assets/<folder>/<file>（相对 public）
                 const web = '/' + path.relative(path.join(ROOT, 'public'), abs).replace(/\\/g, '/');
                 const md5 = crypto.createHash('md5').update(fs.readFileSync(abs)).digest('hex');

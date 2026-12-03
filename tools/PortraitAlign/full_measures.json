@@ -1,6 +1,6 @@
 [
  {
-  "path": "/assets/BASHU/__闲置__BASHU_01.png",
+  "path": "/assets/BASHU/__闲置__BASHU_01.webp",
   "sha256": "faa3e96074cf0b405278cdf6d22e4a72a2e4cf995e65a03b9b7e6a6597878905",
   "W": 765,
   "H": 1024,
@@ -12,7 +12,7 @@
   "score": 0.9359719753265381
  },
  {
-  "path": "/assets/BASHU/ba_bamanzi.png",
+  "path": "/assets/BASHU/ba_bamanzi.webp",
   "sha256": "3022cbf1eed91cfbe7e09f164a9e6fedf83147cbedd39ad4e893422d2e6842f2",
   "W": 765,
   "H": 1024,
@@ -24,7 +24,7 @@
   "score": 0.9222768545150757
  },
  {
-  "path": "/assets/BASHU/baishui_yanghuai.png",
+  "path": "/assets/BASHU/baishui_yanghuai.webp",
   "sha256": "720f80c78541d3a42f27c0bca870805f8302a8d07fc396a5d55aa17baa2f00ce",
   "W": 768,
   "H": 1024,
@@ -36,7 +36,7 @@
   "score": 0.9139219522476196
  },
  {
-  "path": "/assets/BASHU/bandun_fanmu.png",
+  "path": "/assets/BASHU/bandun_fanmu.webp",
   "sha256": "a7d0d6fc752895ddc22fd5d9272d89995545a805e4f5b1b61a24c61cc90e578f",
   "W": 768,
   "H": 1024,
@@ -48,7 +48,7 @@
   "score": 0.8856827020645142
  },
  {
-  "path": "/assets/BASHU/boren_ada.png",
+  "path": "/assets/BASHU/boren_ada.webp",
   "sha256": "65054e65dd88bd34a1a965970df9503f64f97a5348a5bd95f559556014a20c3a",
   "W": 765,
   "H": 1024,
@@ -60,7 +60,7 @@
   "score": 0.9167395830154419
  },
  {
-  "path": "/assets/BASHU/chenghan_lite.png",
+  "path": "/assets/BASHU/chenghan_lite.webp",
   "sha256": "29350d992f827bf6d3df0904b2614105c6b9ddc2cf989860dbf87ec774e98514",
   "W": 765,
   "H": 1024,
@@ -72,7 +72,7 @@
   "score": 0.9381421208381653
  },
  {
-  "path": "/assets/BASHU/chenzhou_d_zhanghao.png",
+  "path": "/assets/BASHU/chenzhou_d_zhanghao.webp",
   "sha256": "4c926dee3a8b4a0b9adeb55493ca8a4ab882906c1f795499b955b986074e0130",
   "W": 765,
   "H": 1024,
@@ -84,7 +84,7 @@
   "score": 0.918857991695404
  },
  {
-  "path": "/assets/BASHU/chu_guanyu.png",
+  "path": "/assets/BASHU/chu_guanyu.webp",
   "sha256": "1730909abcb593459987419c4fc5c8b0033808ae252f193965bfdbcc9e79a089",
   "W": 768,
   "H": 1024,
@@ -96,7 +96,7 @@
   "score": 0.9160860180854797
  },
  {
-  "path": "/assets/BASHU/cong_puhu.png",
+  "path": "/assets/BASHU/cong_puhu.webp",
   "sha256": "6fc06a3b0c60ab2b0732a45b62ac726f5b7b1f2442d95cfdee42f10da22785eb",
   "W": 765,
   "H": 1024,
@@ -108,7 +108,7 @@
   "score": 0.9149271845817566
  },
  {
-  "path": "/assets/BASHU/cuanshi_cuanlongyan.png",
+  "path": "/assets/BASHU/cuanshi_cuanlongyan.webp",
   "sha256": "6d2b7d09960d0f754a07d27003000639c71705cd5a99c5f435d9d7b9e4700308",
   "W": 765,
   "H": 1024,
@@ -120,7 +120,7 @@
   "score": 0.9275447130203247
  },
  {
-  "path": "/assets/BASHU/dangchang_liangmiding.png",
+  "path": "/assets/BASHU/dangchang_liangmiding.webp",
   "sha256": "4caee9acc9ec8eec73a2b18d6c983061688dca5165e8927d38b471c4fcd8cd0e",
   "W": 765,
   "H": 1024,
@@ -132,7 +132,7 @@
   "score": 0.9292024374008179
  },
  {
-  "path": "/assets/BASHU/daxi_ming_zhangxianzhong.png",
+  "path": "/assets/BASHU/daxi_ming_zhangxianzhong.webp",
   "sha256": "c70424aad40455b2357cdf4040a120f8c83e4f27f7f5b93dd239640d9d837ae8",
   "W": 765,
   "H": 1024,
@@ -144,7 +144,7 @@
   "score": 0.9103102087974548
  },
  {
-  "path": "/assets/BASHU/fu_zhou_yanyan.png",
+  "path": "/assets/BASHU/fu_zhou_yanyan.webp",
   "sha256": "26dd12f283e1ba4db00cd13cfc9467ba3294db564892fb83c4188a7ddd0376cf",
   "W": 765,
   "H": 1024,
@@ -156,7 +156,7 @@
   "score": 0.8990042805671692
  },
  {
-  "path": "/assets/BASHU/guo_jixin.png",
+  "path": "/assets/BASHU/guo_jixin.webp",
   "sha256": "8a9104d83c8a29892ad417ae5d274c4d02935e624f4554e954a3fda2512a87c7",
   "W": 768,
   "H": 1024,
@@ -168,7 +168,7 @@
   "score": 0.9238150119781494
  },
  {
-  "path": "/assets/BASHU/huizhou_zhugeliang.png",
+  "path": "/assets/BASHU/huizhou_zhugeliang.webp",
   "sha256": "fb0e58baec9a4f43231ed6119c14b67af19d299b26e2845216331146d2aeccd9",
   "W": 765,
   "H": 1024,
@@ -180,7 +180,7 @@
   "score": 0.8945193290710449
  },
  {
-  "path": "/assets/BASHU/kuai_kuaiyue.png",
+  "path": "/assets/BASHU/kuai_kuaiyue.webp",
   "sha256": "d15f50dbd88bffb6e95a28617143269bc6be4067ce2621bfeb64366c98dc6f59",
   "W": 765,
   "H": 1024,
@@ -192,7 +192,7 @@
   "score": 0.9288482666015625
  },
  {
-  "path": "/assets/BASHU/kui_gongsunshu.png",
+  "path": "/assets/BASHU/kui_gongsunshu.webp",
   "sha256": "3bcc6c1666095ad8a415c53677ac4e5ad06667947f564f351893d4fa9db8748c",
   "W": 765,
   "H": 1024,
@@ -204,7 +204,7 @@
   "score": 0.9296366572380066
  },
  {
-  "path": "/assets/BASHU/langzhou_zhangfei.png",
+  "path": "/assets/BASHU/langzhou_zhangfei.webp",
   "sha256": "34adc690e170596c5d879d72dfcbe6594768a15a246b5f41bad2a21c4914f0b6",
   "W": 768,
   "H": 1024,
@@ -216,7 +216,7 @@
   "score": 0.908663809299469
  },
  {
-  "path": "/assets/BASHU/liao_houhongyuan.png",
+  "path": "/assets/BASHU/liao_houhongyuan.webp",
   "sha256": "4372c4fea14e842bd7f62e2bbdf24979edf99921c25859acc6aad10607276fb5",
   "W": 765,
   "H": 1024,
@@ -228,7 +228,7 @@
   "score": 0.9239579439163208
  },
  {
-  "path": "/assets/BASHU/lizhou_d_liaohua.png",
+  "path": "/assets/BASHU/lizhou_d_liaohua.webp",
   "sha256": "089ee9f43cb8b45249b06b822a5cc5802cb5e2273e354e7d3f59c0976e855d12",
   "W": 765,
   "H": 1024,
@@ -240,7 +240,7 @@
   "score": 0.9239295721054077
  },
  {
-  "path": "/assets/BASHU/ming_zheng_zhengchenggong.png",
+  "path": "/assets/BASHU/ming_zheng_zhengchenggong.webp",
   "sha256": "d04d4f0044fc1a898b0d10fa1b0052790b94282bfc63c3f12dde643fc1f5a5a0",
   "W": 768,
   "H": 1024,
@@ -252,7 +252,7 @@
   "score": 0.9180050492286682
  },
  {
-  "path": "/assets/BASHU/qianhui_baiyanhu.png",
+  "path": "/assets/BASHU/qianhui_baiyanhu.webp",
   "sha256": "a58be24e555543b291c3cf9cf9d778383016e54d68e4384cd998b4378aab6597",
   "W": 765,
   "H": 1024,
@@ -264,7 +264,7 @@
   "score": 0.9349998235702515
  },
  {
-  "path": "/assets/BASHU/qianzhong_wubayue.png",
+  "path": "/assets/BASHU/qianzhong_wubayue.webp",
   "sha256": "11f05459182101c3b0b1e52ef82702509642aa0605db070ab580b4136d956e85",
   "W": 765,
   "H": 1024,
@@ -276,7 +276,7 @@
   "score": 0.91741943359375
  },
  {
-  "path": "/assets/BASHU/qingqiang_jiangwei.png",
+  "path": "/assets/BASHU/qingqiang_jiangwei.webp",
   "sha256": "e0cbaa9147b221d3b577252296ab69e79b7fc2594d234f8c5f0196cabea3245a",
   "W": 768,
   "H": 1024,
@@ -288,7 +288,7 @@
   "score": 0.909936249256134
  },
  {
-  "path": "/assets/BASHU/qingyi_fanchangsheng.png",
+  "path": "/assets/BASHU/qingyi_fanchangsheng.webp",
   "sha256": "300af617a23831166865dc089919ee98047ae626ef5c4abf7848022914732654",
   "W": 765,
   "H": 1024,
@@ -300,7 +300,7 @@
   "score": 0.9122384786605835
  },
  {
-  "path": "/assets/BASHU/qiong_rengui.png",
+  "path": "/assets/BASHU/qiong_rengui.webp",
   "sha256": "416074cdaac35b71095b5340d09043e74688f61925111986a92c1b1f91faadf8",
   "W": 765,
   "H": 1024,
@@ -312,7 +312,7 @@
   "score": 0.9202620983123779
  },
  {
-  "path": "/assets/BASHU/ran_d_ranshouzhong.png",
+  "path": "/assets/BASHU/ran_d_ranshouzhong.webp",
   "sha256": "535ddad5e3c375f8f4e0818468e332073b0e7d036d394f8a31b0fd24cb9f5d76",
   "W": 768,
   "H": 1024,
@@ -324,7 +324,7 @@
   "score": 0.9054457545280457
  },
  {
-  "path": "/assets/BASHU/she_shechongming.png",
+  "path": "/assets/BASHU/she_shechongming.webp",
   "sha256": "a4e87d55d3c1d4fbf860cbe6bf54343838330c9be2b370af7fd34b22462ac007",
   "W": 765,
   "H": 1024,
@@ -336,7 +336,7 @@
   "score": 0.9383490085601807
  },
  {
-  "path": "/assets/BASHU/shu_liubei.png",
+  "path": "/assets/BASHU/shu_liubei.webp",
   "sha256": "483cd7702a5c080db9a4a5e5bf27a4ccabb0c4253ae7d0476a591dd672a6f97a",
   "W": 768,
   "H": 1024,
@@ -348,7 +348,7 @@
   "score": 0.9267691373825073
  },
  {
-  "path": "/assets/BASHU/shuixi_anbangyan.png",
+  "path": "/assets/BASHU/shuixi_anbangyan.webp",
   "sha256": "f8e29845d436919f780e9cc619582ddd208b3dc525201fc47f6c09f867ee3623",
   "W": 768,
   "H": 1024,
@@ -360,7 +360,7 @@
   "score": 0.9143551588058472
  },
  {
-  "path": "/assets/BASHU/sou_gaodingyuan.png",
+  "path": "/assets/BASHU/sou_gaodingyuan.webp",
   "sha256": "62d5764d40038f053af84e8126556ca636862ef0a03c0e4abc0a502bed2be3fd",
   "W": 765,
   "H": 1024,
@@ -372,7 +372,7 @@
   "score": 0.9187492728233337
  },
  {
-  "path": "/assets/BASHU/tan_d_qinhou.png",
+  "path": "/assets/BASHU/tan_d_qinhou.webp",
   "sha256": "9905a6e05717ef10ba1f76b436109aec37a497712ea5d95de0a5ff0baaedffb6",
   "W": 768,
   "H": 1024,
@@ -384,7 +384,7 @@
   "score": 0.9205448627471924
  },
  {
-  "path": "/assets/BASHU/tujia_d_qinliangyu.png",
+  "path": "/assets/BASHU/tujia_d_qinliangyu.webp",
   "sha256": "71599ac0a60f7a42ed546fa1e1b14c28b96de3f03bdbcc0f0048c6bb42f79b1f",
   "W": 765,
   "H": 1024,
@@ -396,7 +396,7 @@
   "score": 0.9307553768157959
  },
  {
-  "path": "/assets/BASHU/wanzhou_shangguankui.png",
+  "path": "/assets/BASHU/wanzhou_shangguankui.webp",
   "sha256": "cbfa5c6f2d2cdcbad951c6f705dceca8bcd173d585472732c1c132bc34bd15c4",
   "W": 765,
   "H": 1024,
@@ -408,7 +408,7 @@
   "score": 0.9227946400642395
  },
  {
-  "path": "/assets/BASHU/wudu_dengai.png",
+  "path": "/assets/BASHU/wudu_dengai.webp",
   "sha256": "d68e9cd0b199e18f77b461f5f29fec860c7abae6ee1edfaa1bc7ff567728b138",
   "W": 768,
   "H": 1024,
@@ -420,7 +420,7 @@
   "score": 0.8903188109397888
  },
  {
-  "path": "/assets/BASHU/wumeng_azi.png",
+  "path": "/assets/BASHU/wumeng_azi.webp",
   "sha256": "0fc2d4033bc8b9f1f3d7ac87cbba642b2aa9fc450372d1b8fc7173042229c1c4",
   "W": 765,
   "H": 1024,
@@ -432,7 +432,7 @@
   "score": 0.9253767728805542
  },
  {
-  "path": "/assets/BASHU/xiang_d_xiangdakun.png",
+  "path": "/assets/BASHU/xiang_d_xiangdakun.webp",
   "sha256": "d6f58e9a28459edb8d676c1bbef3c0d774ef7ffccc0fcaee84726316e765206c",
   "W": 765,
   "H": 1024,
@@ -444,7 +444,7 @@
   "score": 0.9189462065696716
  },
  {
-  "path": "/assets/BASHU/yang_bozhou_yangyinglong.png",
+  "path": "/assets/BASHU/yang_bozhou_yangyinglong.webp",
   "sha256": "deaab5c22d00957d04d29b413becb15f4b10c747ff3f12a41c157977f417d378",
   "W": 765,
   "H": 1024,
@@ -456,7 +456,7 @@
   "score": 0.899846613407135
  },
  {
-  "path": "/assets/BASHU/yangzhou_wangping.png",
+  "path": "/assets/BASHU/yangzhou_wangping.webp",
   "sha256": "8670578375e625873bf8d28ad455ff20c1891b7217ae9ae06986d269ebca243c",
   "W": 765,
   "H": 1024,
@@ -468,7 +468,7 @@
   "score": 0.9194014668464661
  },
  {
-  "path": "/assets/BASHU/yidou_luxun.png",
+  "path": "/assets/BASHU/yidou_luxun.webp",
   "sha256": "a5a7759d8b6ab37c74f17de185528e7c6255cf9b52e93d6b1b8091f4ec71a255",
   "W": 765,
   "H": 1024,
@@ -480,7 +480,7 @@
   "score": 0.8997979760169983
  },
  {
-  "path": "/assets/BASHU/yueyi_zhangyi.png",
+  "path": "/assets/BASHU/yueyi_zhangyi.webp",
   "sha256": "ef1b71d32df4004eed73ca28ab6126e1f0f2b30959a528305667860aac55d3e9",
   "W": 765,
   "H": 1024,
@@ -492,7 +492,7 @@
   "score": 0.9200888872146606
  },
  {
-  "path": "/assets/BASHU/zi_changhong.png",
+  "path": "/assets/BASHU/zi_changhong.webp",
   "sha256": "a7446d30d70d7b44aa2025ddcf7fc67dd49fb7b202410166a5422cc4878b5502",
   "W": 765,
   "H": 1024,
@@ -504,7 +504,7 @@
   "score": 0.9311374425888062
  },
  {
-  "path": "/assets/BASHU/zizhou_wangjian.png",
+  "path": "/assets/BASHU/zizhou_wangjian.webp",
   "sha256": "b45b33a176b25a65e4a827956d1ba24304b78ac53333d2ca859c8b859b423662",
   "W": 765,
   "H": 1024,
@@ -516,7 +516,7 @@
   "score": 0.912086009979248
  },
  {
-  "path": "/assets/BASHU/zuo_d_wufu.png",
+  "path": "/assets/BASHU/zuo_d_wufu.webp",
   "sha256": "4c0f7dbcabb5d5a8eba1735723dd7f04644f21c14f14b0d89f5f6aa00f6b22da",
   "W": 765,
   "H": 1024,
@@ -528,7 +528,7 @@
   "score": 0.8946748375892639
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_05.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_05.webp",
   "sha256": "a8853eee14d65c93a3b75350a4838f379ce7e01248ab7dc3c2b62dc2b77b7da4",
   "W": 765,
   "H": 1024,
@@ -540,7 +540,7 @@
   "score": 0.9292585253715515
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_08.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_08.webp",
   "sha256": "4e7debfc4d52e10498620b32a00cb3fe0154621c17c1a5294863b016392a208f",
   "W": 765,
   "H": 1024,
@@ -552,7 +552,7 @@
   "score": 0.9164036512374878
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_12.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_12.webp",
   "sha256": "6c4753e5e71aa25596ac153a91e49aae9f3797b886f632166f92e29690e57a14",
   "W": 765,
   "H": 1024,
@@ -564,7 +564,7 @@
   "score": 0.9208970069885254
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_14.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_14.webp",
   "sha256": "08b93af0f377f2d670487d960c8a7dbb686e3e1f4caf2fc181f9c9a682c66336",
   "W": 765,
   "H": 1024,
@@ -576,7 +576,7 @@
   "score": 0.9175849556922913
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_19.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_19.webp",
   "sha256": "8adfe34f7cfd53ff166429deabb3eda51f099b8e0ea75a52f10b824fc3c1f091",
   "W": 765,
   "H": 1024,
@@ -588,7 +588,7 @@
   "score": 0.9035767912864685
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_22.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_22.webp",
   "sha256": "e1614942b81b3ccfab6c8fddc7fb0691c61fda589ee9d0330acddf2d14114252",
   "W": 765,
   "H": 1024,
@@ -600,7 +600,7 @@
   "score": 0.8724063634872437
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_25.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_25.webp",
   "sha256": "fc28a2f6e910e2bf9682ff996daef8885ebc48766de6807e87c0941870c3905a",
   "W": 765,
   "H": 1024,
@@ -612,7 +612,7 @@
   "score": 0.9036137461662292
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_26.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_26.webp",
   "sha256": "2ca81421ee7aec585a39a458a929e6c0b01f0b3f4702b9020727a6351a493e2f",
   "W": 765,
   "H": 1024,
@@ -624,7 +624,7 @@
   "score": 0.9231671094894409
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_27.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_27.webp",
   "sha256": "77652da448842cd179a56711a6638a76333f4021aec9d599777d9e38aa42c520",
   "W": 765,
   "H": 1024,
@@ -636,7 +636,7 @@
   "score": 0.9338907599449158
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_28.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_28.webp",
   "sha256": "77d40e7866f52a7a2ad11c0c2627f1a77ce24238d5e4d7c1a16524030455aed1",
   "W": 765,
   "H": 1024,
@@ -648,7 +648,7 @@
   "score": 0.9048326015472412
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_29.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_29.webp",
   "sha256": "780102111b80c0bb9ecbc7741dc71119d536c31ce62d7bd1942173cd01357863",
   "W": 765,
   "H": 1024,
@@ -660,7 +660,7 @@
   "score": 0.9048661589622498
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_30.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_30.webp",
   "sha256": "56719b38cc27659f0704e27ba302a47e023898e461a1fc20aabe4a2c5b782b7c",
   "W": 765,
   "H": 1024,
@@ -672,7 +672,7 @@
   "score": 0.9234610199928284
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_31.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_31.webp",
   "sha256": "c0fce9d960c5a48532eca9a0a8242fa5ecd31f62d866057cc4076675a77e7a68",
   "W": 765,
   "H": 1024,
@@ -684,7 +684,7 @@
   "score": 0.9140049815177917
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_32.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_32.webp",
   "sha256": "2db120b70d1308b68a09951542fdc79301627ae92e023d1271d5b9176cba499f",
   "W": 765,
   "H": 1024,
@@ -696,7 +696,7 @@
   "score": 0.9232145547866821
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_33.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_33.webp",
   "sha256": "f2bbdfdec83f176409d6da102647d84ee2364278a56ed3b3bd8bb0aaa6d792c5",
   "W": 765,
   "H": 1024,
@@ -708,7 +708,7 @@
   "score": 0.932500422000885
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_34.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_34.webp",
   "sha256": "6618f09609b328fca04ef7d7998be6f48c15c39731dafe42458249037d13ede8",
   "W": 765,
   "H": 1024,
@@ -720,7 +720,7 @@
   "score": 0.9072582125663757
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_36.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_36.webp",
   "sha256": "ee9056638227acafb86e9cd62684ac66001c9155401429031130fca3a3df21ea",
   "W": 765,
   "H": 1024,
@@ -732,7 +732,7 @@
   "score": 0.9037285447120667
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_39.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_39.webp",
   "sha256": "721f0d79310ea62bebc7dae8fdb57b2fe4ed43f0febd702608078c09c8a3a6ce",
   "W": 765,
   "H": 1024,
@@ -744,7 +744,7 @@
   "score": 0.8775646686553955
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_40.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_40.webp",
   "sha256": "827271b5c00d6599fa4aff30779ab2777cd017159b93cc6cd2d599687c28bc81",
   "W": 765,
   "H": 1024,
@@ -756,7 +756,7 @@
   "score": 0.8833775520324707
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_41.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_41.webp",
   "sha256": "06676ead424cb0c668d9a06da9da605e34d47beefdb6839fe46a66a1df39fbff",
   "W": 765,
   "H": 1024,
@@ -768,7 +768,7 @@
   "score": 0.9397879838943481
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_42.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_42.webp",
   "sha256": "1f80b60670568730c60b70565aa6cf5e41bfc0be5857e48576405ed8fbfe6286",
   "W": 765,
   "H": 1024,
@@ -780,7 +780,7 @@
   "score": 0.9085308313369751
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_43.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_43.webp",
   "sha256": "d8794c9d761e4d92d0cfcbb3d5234028bc40a51bcb9063d70833908076e5a6ba",
   "W": 765,
   "H": 1024,
@@ -792,7 +792,7 @@
   "score": 0.9175741672515869
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_44.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_44.webp",
   "sha256": "fd9cd5aec080fd707bcd3f4fb527d382ab21fd5b0ebc9fdda8320b413e4bbb3d",
   "W": 765,
   "H": 1024,
@@ -804,7 +804,7 @@
   "score": 0.9228624701499939
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_45.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_45.webp",
   "sha256": "7a4e492e512a56e34ef2b7c18002e89800ebc688dcca43614efe89b2a69ab25e",
   "W": 765,
   "H": 1024,
@@ -816,7 +816,7 @@
   "score": 0.936497688293457
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_46.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_46.webp",
   "sha256": "964e25a0268c9f3bac5e02cb97d2bc467b7f3460d0a48070498f01d0ec85a964",
   "W": 765,
   "H": 1024,
@@ -828,7 +828,7 @@
   "score": 0.9160364866256714
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_47.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_47.webp",
   "sha256": "3c4ae881c9d20c5b1e8b7d3a9cbaf72a290abac973c651bfbef28b9dc1177091",
   "W": 765,
   "H": 1024,
@@ -840,7 +840,7 @@
   "score": 0.9104172587394714
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_49.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_49.webp",
   "sha256": "264b2cd3ad3be92d505a09ea4398b0940ab3bf9f18937e706a2e4080570a33ed",
   "W": 765,
   "H": 1024,
@@ -852,7 +852,7 @@
   "score": 0.8954727053642273
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_50.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_50.webp",
   "sha256": "a6eebc2126209dc7d803789b38476bbca26df2caf375c0237140b48efc3bb328",
   "W": 765,
   "H": 1024,
@@ -864,7 +864,7 @@
   "score": 0.87187260389328
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_51.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_51.webp",
   "sha256": "0db9b747b0ecf3ed095fc229d47b7540b9b9a139497b5407f377c300ad47051a",
   "W": 765,
   "H": 1024,
@@ -876,7 +876,7 @@
   "score": 0.8748133182525635
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_52.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_52.webp",
   "sha256": "61dcfd303dee32f930a02c7efb12966ba55912ee733d897618b23927ba71c0b5",
   "W": 765,
   "H": 1024,
@@ -888,7 +888,7 @@
   "score": 0.9220383763313293
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_53.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_53.webp",
   "sha256": "8449d7e312b43c6e2769e2932e8adb2d0264ed687b52ea1f078fb542111ea911",
   "W": 765,
   "H": 1024,
@@ -900,7 +900,7 @@
   "score": 0.9148349761962891
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_54.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_54.webp",
   "sha256": "4241dbe556050d502461e4217dfc8fabccf51673ab56eabf5713aec377c90440",
   "W": 765,
   "H": 1024,
@@ -912,7 +912,7 @@
   "score": 0.9010306000709534
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_55.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_55.webp",
   "sha256": "109cf6c458d9a6d93c0a3f04caa2301d08e8b4cf4934c04a3577d9c985b1e27d",
   "W": 765,
   "H": 1024,
@@ -924,7 +924,7 @@
   "score": 0.8820040225982666
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_56.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_56.webp",
   "sha256": "c266b71dab9a39762406f9ac9a60eaf92e87ad9416855f25bccde204981b82ee",
   "W": 765,
   "H": 1024,
@@ -936,7 +936,7 @@
   "score": 0.849526047706604
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_57.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_57.webp",
   "sha256": "5efe16ddaf67f3ddef3112e19608f5cbc0c51d2eafef204874d01698b3bdb5fb",
   "W": 765,
   "H": 1024,
@@ -948,7 +948,7 @@
   "score": 0.9032500982284546
  },
  {
-  "path": "/assets/CENTRAL/__闲置__CENTRAL_58.png",
+  "path": "/assets/CENTRAL/__闲置__CENTRAL_58.webp",
   "sha256": "c917db9eb45fa6be8a6d03de0c4f3d5984a120395ed59121319d8be1a30be09c",
   "W": 765,
   "H": 1024,
@@ -960,7 +960,7 @@
   "score": 0.9118582606315613
  },
  {
-  "path": "/assets/CENTRAL/bozhou_d_yujin.png",
+  "path": "/assets/CENTRAL/bozhou_d_yujin.webp",
   "sha256": "c22db1c28602a7c3711dc7348166f8c26cb17944eabed710572c64afc712afc1",
   "W": 765,
   "H": 1024,
@@ -972,7 +972,7 @@
   "score": 0.9126065969467163
  },
  {
-  "path": "/assets/CENTRAL/cao_d_caocao.png",
+  "path": "/assets/CENTRAL/cao_d_caocao.webp",
   "sha256": "08134130c8fd90027a558c355b342ecdf2ef1e012d87168ab985918559921cc9",
   "W": 765,
   "H": 1024,
@@ -984,7 +984,7 @@
   "score": 0.9097610712051392
  },
  {
-  "path": "/assets/CENTRAL/chanzhou_chairong.png",
+  "path": "/assets/CENTRAL/chanzhou_chairong.webp",
   "sha256": "e8e71a6f78036f09c16d837b888e7e61cade2ec2736944949120c1405dc16bcc",
   "W": 765,
   "H": 1024,
@@ -996,7 +996,7 @@
   "score": 0.9301773309707642
  },
  {
-  "path": "/assets/CENTRAL/chuzhou_d_huangfuhui.png",
+  "path": "/assets/CENTRAL/chuzhou_d_huangfuhui.webp",
   "sha256": "5b9904776efcd33c4436ec282144fc32a16f7e96f9e44e900e0b952860208bb9",
   "W": 765,
   "H": 1024,
@@ -1008,7 +1008,7 @@
   "score": 0.900696873664856
  },
  {
-  "path": "/assets/CENTRAL/dang_d_zhuwen.png",
+  "path": "/assets/CENTRAL/dang_d_zhuwen.webp",
   "sha256": "30ead3a0fc1de503321b00866c028d10013cd57897aee6da22a0bd43ea92479e",
   "W": 765,
   "H": 1024,
@@ -1020,7 +1020,7 @@
   "score": 0.8999544382095337
  },
  {
-  "path": "/assets/CENTRAL/fushi_wangmeng.png",
+  "path": "/assets/CENTRAL/fushi_wangmeng.webp",
   "sha256": "73b6a24dfc5e1987975f8c52f21131a533ed6b8303221c6604e9551baa6cae31",
   "W": 765,
   "H": 1024,
@@ -1032,7 +1032,7 @@
   "score": 0.9048910737037659
  },
  {
-  "path": "/assets/CENTRAL/gaoqi_d_gaohuan.png",
+  "path": "/assets/CENTRAL/gaoqi_d_gaohuan.webp",
   "sha256": "ea0119c290979caccd4d5eda6ca87746d6626aebd3c0cb1f3d835d94ec266a9d",
   "W": 765,
   "H": 1024,
@@ -1044,7 +1044,7 @@
   "score": 0.9109975099563599
  },
  {
-  "path": "/assets/CENTRAL/hongnong_jun_yangsu.png",
+  "path": "/assets/CENTRAL/hongnong_jun_yangsu.webp",
   "sha256": "51ce06fa27ef77788609bcd1184fc2dbb7ce8d158ae6d67e07338f4c221bed2f",
   "W": 765,
   "H": 1024,
@@ -1056,7 +1056,7 @@
   "score": 0.9153231978416443
  },
  {
-  "path": "/assets/CENTRAL/huang_d_jiakui.png",
+  "path": "/assets/CENTRAL/huang_d_jiakui.webp",
   "sha256": "52da83eb23526be0fbd165fd75f5ad45d1fdd1e373844cc9546038e3c53e5404",
   "W": 765,
   "H": 1024,
@@ -1068,7 +1068,7 @@
   "score": 0.8823556900024414
  },
  {
-  "path": "/assets/CENTRAL/jibei_wangkuang.png",
+  "path": "/assets/CENTRAL/jibei_wangkuang.webp",
   "sha256": "20e127e27b6e4fdbcd9df9c9e2eb953a86e4a2e1b14392148cadfa5cb05d6704",
   "W": 765,
   "H": 1024,
@@ -1080,7 +1080,7 @@
   "score": 0.9233571887016296
  },
  {
-  "path": "/assets/CENTRAL/jingzhou_gs_huangfusong.png",
+  "path": "/assets/CENTRAL/jingzhou_gs_huangfusong.webp",
   "sha256": "1f1365814d9d0c57d8edc34ea1b8d13d1e3a047ff0d43cb45f1df0418d443188",
   "W": 765,
   "H": 1024,
@@ -1092,7 +1092,7 @@
   "score": 0.914262592792511
  },
  {
-  "path": "/assets/CENTRAL/long2_weixiaokuan.png",
+  "path": "/assets/CENTRAL/long2_weixiaokuan.webp",
   "sha256": "530686d8f6b38932b3c4abae4ab9c39a869b840b3691c4c5b1d473793b2fbf54",
   "W": 765,
   "H": 1024,
@@ -1104,7 +1104,7 @@
   "score": 0.934666097164154
  },
  {
-  "path": "/assets/CENTRAL/lu_zhangliao.png",
+  "path": "/assets/CENTRAL/lu_zhangliao.webp",
   "sha256": "03b750441cb359e6cd6ab1e60873af09ffb3db91e7f86944b05d9dd5ce99eebd",
   "W": 765,
   "H": 1024,
@@ -1116,7 +1116,7 @@
   "score": 0.896058976650238
  },
  {
-  "path": "/assets/CENTRAL/mengcheng_d_gaoqiong.png",
+  "path": "/assets/CENTRAL/mengcheng_d_gaoqiong.webp",
   "sha256": "653d83488228647afc4712d3a22341e0b512ad82626efbc3caf6631b52655795",
   "W": 765,
   "H": 1024,
@@ -1128,7 +1128,7 @@
   "score": 0.9264494776725769
  },
  {
-  "path": "/assets/CENTRAL/mi_mizhu.png",
+  "path": "/assets/CENTRAL/mi_mizhu.webp",
   "sha256": "1d1865964d0b6d477cf9808136cc1f8bda5279c111010332acd09d0992f38ed2",
   "W": 765,
   "H": 1024,
@@ -1140,7 +1140,7 @@
   "score": 0.9147706031799316
  },
  {
-  "path": "/assets/CENTRAL/pizhou_lvbu.png",
+  "path": "/assets/CENTRAL/pizhou_lvbu.webp",
   "sha256": "bf2eabe8bfff636a74e6e20318c8d7819a28ddced67f6af845b5b662435b33ad",
   "W": 765,
   "H": 1024,
@@ -1152,7 +1152,7 @@
   "score": 0.9176456332206726
  },
  {
-  "path": "/assets/CENTRAL/ranwei_d_ranmin.png",
+  "path": "/assets/CENTRAL/ranwei_d_ranmin.webp",
   "sha256": "d54f70cf0b817464f86006c9a6233611e25cde9de55166c5c610fc7585e9f021",
   "W": 765,
   "H": 1024,
@@ -1164,7 +1164,7 @@
   "score": 0.8946689367294312
  },
  {
-  "path": "/assets/CENTRAL/ruzhou_sunjian.png",
+  "path": "/assets/CENTRAL/ruzhou_sunjian.webp",
   "sha256": "b57e7014d051a25061ffcb427c9a29b92e87c8b2e6f56a111e5c3e6676eace9b",
   "W": 765,
   "H": 1024,
@@ -1176,7 +1176,7 @@
   "score": 0.9136804342269897
  },
  {
-  "path": "/assets/CENTRAL/shatuo_likeyong.png",
+  "path": "/assets/CENTRAL/shatuo_likeyong.webp",
   "sha256": "04e464b7220b2d5799b348e5647c831b4b3e44edd951e0f76ffab592332a85d9",
   "W": 765,
   "H": 1024,
@@ -1188,7 +1188,7 @@
   "score": 0.9162173867225647
  },
  {
-  "path": "/assets/CENTRAL/sima_d_simayi.png",
+  "path": "/assets/CENTRAL/sima_d_simayi.webp",
   "sha256": "953060f418cad0c8450ab93c49de24bad0f4ee1097e6405e7092e44529e2a97a",
   "W": 765,
   "H": 1024,
@@ -1200,7 +1200,7 @@
   "score": 0.9223001599311829
  },
  {
-  "path": "/assets/CENTRAL/sunqin_sunchuanting.png",
+  "path": "/assets/CENTRAL/sunqin_sunchuanting.webp",
   "sha256": "a649c7a2ea41e8d6a498aa66b0649d06ea527ca43efe5d3ef5df3e714566fe56",
   "W": 765,
   "H": 1024,
@@ -1212,7 +1212,7 @@
   "score": 0.8988452553749084
  },
  {
-  "path": "/assets/CENTRAL/tianxiong_tianchengsi.png",
+  "path": "/assets/CENTRAL/tianxiong_tianchengsi.webp",
   "sha256": "3176e7ea49a660a38455fa5ce8fa72f87c6f5379c98b108f2bd87b1aa979040d",
   "W": 765,
   "H": 1024,
@@ -1224,7 +1224,7 @@
   "score": 0.9184213876724243
  },
  {
-  "path": "/assets/CENTRAL/tongzhou_liuzhiyuan.png",
+  "path": "/assets/CENTRAL/tongzhou_liuzhiyuan.webp",
   "sha256": "2a9cc95389bd699075d9654e38d21c7e05b16c4b1256f655f5fc8b38646d9f73",
   "W": 765,
   "H": 1024,
@@ -1236,7 +1236,7 @@
   "score": 0.9037846922874451
  },
  {
-  "path": "/assets/CENTRAL/woye_huangfugui.png",
+  "path": "/assets/CENTRAL/woye_huangfugui.webp",
   "sha256": "a564f74ef51ffc243b2cb7078cfe8f8c65cc401b936917bc816923ce7e17623e",
   "W": 765,
   "H": 1024,
@@ -1248,7 +1248,7 @@
   "score": 0.8789284825325012
  },
  {
-  "path": "/assets/CENTRAL/xichu_xiangyu.png",
+  "path": "/assets/CENTRAL/xichu_xiangyu.webp",
   "sha256": "4b51dd70997d465400b2d64cc330e5d571443bf36cdf3c33fff5824a98475316",
   "W": 765,
   "H": 1024,
@@ -1260,7 +1260,7 @@
   "score": 0.9302568435668945
  },
  {
-  "path": "/assets/CENTRAL/yaozhou_limaozhen.png",
+  "path": "/assets/CENTRAL/yaozhou_limaozhen.webp",
   "sha256": "916c6dd0a7322a977d9955596aaf90ed3b18d17e7719e74e2d4f5154cae0a913",
   "W": 720,
   "H": 1024,
@@ -1272,7 +1272,7 @@
   "score": 0.9160887598991394
  },
  {
-  "path": "/assets/CENTRAL/yingzhou_d2_licunxu.png",
+  "path": "/assets/CENTRAL/yingzhou_d2_licunxu.webp",
   "sha256": "ac3e131d7171fac81a157514d22edaa648220a17bdb2d2267f4a835034e63f82",
   "W": 765,
   "H": 1024,
@@ -1284,7 +1284,7 @@
   "score": 0.9025140404701233
  },
  {
-  "path": "/assets/CENTRAL/zhengzhou_chenqingzhi.png",
+  "path": "/assets/CENTRAL/zhengzhou_chenqingzhi.webp",
   "sha256": "6bff5189ada0d1f1e31cf3501dd7830b15f37969eb003068c8d51d906750de5b",
   "W": 765,
   "H": 1024,
@@ -1296,7 +1296,7 @@
   "score": 0.9339679479598999
  },
  {
-  "path": "/assets/CENTRAL/zhuozhou_anlushan.png",
+  "path": "/assets/CENTRAL/zhuozhou_anlushan.webp",
   "sha256": "d8d23ccf8c2045d5acff1223e5f62232afaba4dc272fa68ea13c6cafd117ff4d",
   "W": 765,
   "H": 1024,
@@ -1308,7 +1308,7 @@
   "score": 0.8958901762962341
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__多余__CENTRAL_ASIA_05.png",
+  "path": "/assets/CENTRAL_ASIA/__多余__CENTRAL_ASIA_05.webp",
   "sha256": "c3314b19dde372a979b3a5ebd9d4a9d8aaffadd9ca07e3d7016cf09e0dafd5f4",
   "W": 765,
   "H": 1024,
@@ -1320,7 +1320,7 @@
   "score": 0.9170728921890259
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__多余__CENTRAL_ASIA_06.png",
+  "path": "/assets/CENTRAL_ASIA/__多余__CENTRAL_ASIA_06.webp",
   "sha256": "a31f10b2399ad550fe15dbb41cc21891c6c82ff7029a7efad05c5c891aaad90b",
   "W": 765,
   "H": 1024,
@@ -1332,7 +1332,7 @@
   "score": 0.9236570000648499
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__多余__CENTRAL_ASIA_07.png",
+  "path": "/assets/CENTRAL_ASIA/__多余__CENTRAL_ASIA_07.webp",
   "sha256": "b8b41d772a19996066036615e02360cbf84cd754b53262b14eb22c0b2b3fe6f9",
   "W": 765,
   "H": 1024,
@@ -1344,7 +1344,7 @@
   "score": 0.9070746898651123
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_104.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_104.webp",
   "sha256": "217d147e1f8b6a4d156df2c01c69d5e6fc8bc8b41b9ad848c194d28c8784d0b2",
   "W": 765,
   "H": 1024,
@@ -1356,7 +1356,7 @@
   "score": 0.9169471859931946
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_106.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_106.webp",
   "sha256": "e53dab5b42dfb6b63156dd7cfa03d121c1f7cac4ebb0670928f4350662704645",
   "W": 765,
   "H": 1024,
@@ -1368,7 +1368,7 @@
   "score": 0.9004585146903992
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_107.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_107.webp",
   "sha256": "ad04d07c81cae6c242586e119884b28ff27c05d9dc36bb595e693dcb67e83879",
   "W": 765,
   "H": 1024,
@@ -1380,7 +1380,7 @@
   "score": 0.8972604274749756
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_108.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_108.webp",
   "sha256": "a00c83d3d88bc048fa8da35e019410e059b168e5bed207ffa7f6840c980fb8fe",
   "W": 765,
   "H": 1024,
@@ -1392,7 +1392,7 @@
   "score": 0.8916288614273071
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_109.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_109.webp",
   "sha256": "b5590e31b3f31080b92174a8b1690e8b030340fc4a9d652557ad836f46a3d17e",
   "W": 765,
   "H": 1024,
@@ -1404,7 +1404,7 @@
   "score": 0.9098448157310486
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_17.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_17.webp",
   "sha256": "a0c7ce29d0e686774e864fc338093856b4a6b83a5aa508fc42d8d4578a3227fc",
   "W": 765,
   "H": 1024,
@@ -1416,7 +1416,7 @@
   "score": 0.893131673336029
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_18.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_18.webp",
   "sha256": "6bb05a4695b8269ba1c07c24b1355d295fc40816df05a80508062e0460f66bfa",
   "W": 765,
   "H": 1024,
@@ -1428,7 +1428,7 @@
   "score": 0.8627929091453552
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_22.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_22.webp",
   "sha256": "ffaada03e769d99a8c52161430a3b597d703d86b9742a341d5e23fc70c0f41ff",
   "W": 765,
   "H": 1024,
@@ -1440,7 +1440,7 @@
   "score": 0.8980224132537842
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_25.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_25.webp",
   "sha256": "26c2809979c4b0a56aed424d61e9c0bba846e0337410f524c06b619653109e09",
   "W": 765,
   "H": 1024,
@@ -1452,7 +1452,7 @@
   "score": 0.8936352729797363
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_40.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_40.webp",
   "sha256": "5505174ac60a910d9e4c7e4b6a4e8c8034f4ebf4a8cf3f918d4b48c77204025a",
   "W": 765,
   "H": 1024,
@@ -1464,7 +1464,7 @@
   "score": 0.9197531938552856
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_42.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_42.webp",
   "sha256": "16c0e0dc723fc02c8160f35032e58bf628f2ac8c906a341658b66aa80f5bb07e",
   "W": 765,
   "H": 1024,
@@ -1476,7 +1476,7 @@
   "score": 0.8988139033317566
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_47.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_47.webp",
   "sha256": "0aabb8b52c65cb2efc214c04d0bac638f2eab2f74fa9b631edb2e436702d2627",
   "W": 765,
   "H": 1024,
@@ -1488,7 +1488,7 @@
   "score": 0.88334721326828
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_49.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_49.webp",
   "sha256": "384e0692c53f9098380d3f9a475419a28aead54f842124e64037fd2cb3f74525",
   "W": 765,
   "H": 1024,
@@ -1500,7 +1500,7 @@
   "score": 0.8545191884040833
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_55.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_55.webp",
   "sha256": "32c2aa56211bfbf2070dc31109630bd47a68d5145acc6a681d395ec6a3d2c853",
   "W": 765,
   "H": 1024,
@@ -1512,7 +1512,7 @@
   "score": 0.9204034805297852
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_57.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_57.webp",
   "sha256": "7db38cdd35c42d5861870e42298a9774dc55942f2e661f1228b6b2035476ce6b",
   "W": 765,
   "H": 1024,
@@ -1524,7 +1524,7 @@
   "score": 0.8921192288398743
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_59.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_59.webp",
   "sha256": "dd27f8ee3399f9dc3f6e14c34ba67fbe7a6fb581c7f6ef92d20fc350e725991c",
   "W": 765,
   "H": 1024,
@@ -1536,7 +1536,7 @@
   "score": 0.865164041519165
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_62.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_62.webp",
   "sha256": "870a038ad0a89949470fdccc9a1426c5808a9981f2ad7105d9d969bf2a9dd8a1",
   "W": 765,
   "H": 1024,
@@ -1548,7 +1548,7 @@
   "score": 0.9026182293891907
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_64.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_64.webp",
   "sha256": "bcce55ab164f0a67f94ee1da844e0cefe5bf1ceea7230c2085c74d1b90fea0d9",
   "W": 765,
   "H": 1024,
@@ -1560,7 +1560,7 @@
   "score": 0.8776566982269287
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_65.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_65.webp",
   "sha256": "41306fcd153523984e35c82b4598844ab892fc3581a58b177c23b95a28e98c7f",
   "W": 765,
   "H": 1024,
@@ -1572,7 +1572,7 @@
   "score": 0.8664230704307556
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_66.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_66.webp",
   "sha256": "ed378dda3b57100a380cc33dc12165b58ecf5e5451db3c3615d5e45d7003effa",
   "W": 765,
   "H": 1024,
@@ -1584,7 +1584,7 @@
   "score": 0.8930689096450806
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_68.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_68.webp",
   "sha256": "d56b1d8b3e9a0201e9d1b9990036f5d6adc62e93da15f5720894000de4c5b582",
   "W": 765,
   "H": 1024,
@@ -1596,7 +1596,7 @@
   "score": 0.8647472858428955
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_71.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_71.webp",
   "sha256": "e5ffb4cfcfd622b3b37a5593cbfdd2a4984deefa18515f9afbd40aa97efdbc55",
   "W": 765,
   "H": 1024,
@@ -1608,7 +1608,7 @@
   "score": 0.8795002102851868
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_73.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_73.webp",
   "sha256": "1b55a7d8d6250de2ad50e72a895420661b63c4ac4271f143138ad398e1310756",
   "W": 765,
   "H": 1024,
@@ -1620,7 +1620,7 @@
   "score": 0.891776978969574
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_75.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_75.webp",
   "sha256": "48f24b1914b3ad506bbf9627e24e65b732c52ef6bc1eda303a4975016b726caa",
   "W": 765,
   "H": 1024,
@@ -1632,7 +1632,7 @@
   "score": 0.906775176525116
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_76.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_76.webp",
   "sha256": "6aec132f12e33bf7fc1a4a65304caef98b906259b727e0f0f43123ab96c89da5",
   "W": 765,
   "H": 1024,
@@ -1644,7 +1644,7 @@
   "score": 0.8656402230262756
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_78.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_78.webp",
   "sha256": "3cac7fbf88effb330c0ef8aa6ae08fad94d1db6aedea31d1f3afdc9d6297db59",
   "W": 765,
   "H": 1024,
@@ -1656,7 +1656,7 @@
   "score": 0.8740451335906982
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_88.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_88.webp",
   "sha256": "16fccced5ebeccae2c78ec430212e506934cbad97f9fad3307223670c0fc97c9",
   "W": 765,
   "H": 1024,
@@ -1668,7 +1668,7 @@
   "score": 0.8960562348365784
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_91.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_91.webp",
   "sha256": "decca7daaf5b9f497d050304c75638d618a4a2d9e2f1d7a4990444286674f658",
   "W": 765,
   "H": 1024,
@@ -1680,7 +1680,7 @@
   "score": 0.9018316268920898
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_93.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_93.webp",
   "sha256": "d7ce49d2361ecd7de5c3931d673f10efad5edc85ad3966a820deb7c36fbecd9a",
   "W": 765,
   "H": 1024,
@@ -1692,7 +1692,7 @@
   "score": 0.8887275457382202
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_95.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_95.webp",
   "sha256": "a4b25b6a0be0a2be0bf62ee436b01cdddb7e1bf3f46fd5e63c6bc3b00a4bfeff",
   "W": 765,
   "H": 1024,
@@ -1704,7 +1704,7 @@
   "score": 0.9005617499351501
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_96.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_96.webp",
   "sha256": "a56d2152eacbfeabd5f21629c2cea22ba6cd1ece1269403c7bb4a42740efa6d3",
   "W": 765,
   "H": 1024,
@@ -1716,7 +1716,7 @@
   "score": 0.9302614331245422
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_97.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_97.webp",
   "sha256": "6f98faf933b0b6aea032ceb3d9109881e5273ee520a6b55e43e2ee663920bbc6",
   "W": 765,
   "H": 1024,
@@ -1728,7 +1728,7 @@
   "score": 0.8817034959793091
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_98.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_98.webp",
   "sha256": "ce917a7767b01cab0f58304c0f44195b44a822d88026be327d1b0f9a5eee9182",
   "W": 765,
   "H": 1024,
@@ -1740,7 +1740,7 @@
   "score": 0.9120256304740906
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_17.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_17.webp",
   "sha256": "eefba084f21c3f0fe8b414cb609b4a9d2329c9ed5a67c9695f505e0a05d5fdef",
   "W": 765,
   "H": 1024,
@@ -1752,7 +1752,7 @@
   "score": 0.8649322390556335
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_19.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_19.webp",
   "sha256": "80d3e1106cf2123d7059b56bb716373c377525ec97eb0f020660a0f20f9f673f",
   "W": 765,
   "H": 1024,
@@ -1764,7 +1764,7 @@
   "score": 0.8893779516220093
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_22.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_22.webp",
   "sha256": "534d2d0cd9b5c1c2aa19d2d7f627580c09c4ae2aef6011380e199f13a9bbd56d",
   "W": 765,
   "H": 1024,
@@ -1776,7 +1776,7 @@
   "score": 0.911431074142456
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_23.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_23.webp",
   "sha256": "1d76553cde7de47537ac4df9207764b09eca6ecc5d9f75893f3335f49c16bfd9",
   "W": 765,
   "H": 1024,
@@ -1788,7 +1788,7 @@
   "score": 0.9169170260429382
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_25.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_25.webp",
   "sha256": "74b193c633576974118e6ec4cfb954d1cb47d283e80db68b15099739c7b6ed71",
   "W": 765,
   "H": 1024,
@@ -1800,7 +1800,7 @@
   "score": 0.8924868702888489
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_27.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_27.webp",
   "sha256": "45e3b1e91a4039bbe2f3372699e68c6302421a69c79b8f3ea5a8a5acc564e1b2",
   "W": 765,
   "H": 1024,
@@ -1812,7 +1812,7 @@
   "score": 0.9218354821205139
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_34.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_34.webp",
   "sha256": "20989436a3bdd40b180e03484bab04dcafec66b780d3e1c856f57b59cff34c00",
   "W": 765,
   "H": 1024,
@@ -1824,7 +1824,7 @@
   "score": 0.9218512177467346
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_39.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_39.webp",
   "sha256": "fe035858edc4d3d2edd6e4ce2d4f7ca05d402ecf755842eeeec60607ec41dd8f",
   "W": 765,
   "H": 1024,
@@ -1836,7 +1836,7 @@
   "score": 0.9173745512962341
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_40.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_40.webp",
   "sha256": "37cd5cccdd2a46fa6aa484c2a34fd18f9e45047ba8f132663cf06fd16432c0e6",
   "W": 765,
   "H": 1024,
@@ -1848,7 +1848,7 @@
   "score": 0.9004074931144714
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_44.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_44.webp",
   "sha256": "d8f756607406a570837ab353dcf2d5d71128a06d204842958ff0ff77862032a8",
   "W": 765,
   "H": 1024,
@@ -1860,7 +1860,7 @@
   "score": 0.8996329307556152
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_46.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_46.webp",
   "sha256": "77e9506b16668553bc059b49b19c6762da261de1cc7fef9ef341fe0e7261f141",
   "W": 765,
   "H": 1024,
@@ -1872,7 +1872,7 @@
   "score": 0.9190500378608704
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_47.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_47.webp",
   "sha256": "802548c2497c691cae264583e9828840e8e117f2d381964cb6276d09a1424860",
   "W": 765,
   "H": 1024,
@@ -1884,7 +1884,7 @@
   "score": 0.9159064888954163
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_50.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_50.webp",
   "sha256": "45a36712cf1c9be00144f2ebed89f201e06df6ca7d40f4edeef9e418f9679b7f",
   "W": 765,
   "H": 1024,
@@ -1896,7 +1896,7 @@
   "score": 0.8864973187446594
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_51.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_51.webp",
   "sha256": "8a7ca3b9fe4f9b2f9c53a1e6c84f01ea60aa5aa481bc772c1f60aa7266ef698d",
   "W": 765,
   "H": 1024,
@@ -1908,7 +1908,7 @@
   "score": 0.8880887627601624
  },
  {
-  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_52.png",
+  "path": "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_52.webp",
   "sha256": "6d05bc670b12907693acd80cfc7dd19d4e477fbb70f93a39c609225b9b65077b",
   "W": 765,
   "H": 1024,
@@ -1920,7 +1920,7 @@
   "score": 0.8778052926063538
  },
  {
-  "path": "/assets/CENTRAL_ASIA/aba_shapuer.png",
+  "path": "/assets/CENTRAL_ASIA/aba_shapuer.webp",
   "sha256": "a3bb21264fc51681fdc7770553f5ae69b045fe46f01c9d5ae418c061a73dbe7b",
   "W": 765,
   "H": 1024,
@@ -1932,7 +1932,7 @@
   "score": 0.8846343755722046
  },
  {
-  "path": "/assets/CENTRAL_ASIA/an_xibanni.png",
+  "path": "/assets/CENTRAL_ASIA/an_xibanni.webp",
   "sha256": "fdd0fb509407fdd1ef4012188590aeac4f5d94e38956ea56dddb004c5d39acd6",
   "W": 765,
   "H": 1024,
@@ -1944,7 +1944,7 @@
   "score": 0.8827030658721924
  },
  {
-  "path": "/assets/CENTRAL_ASIA/ansxi_aershake.png",
+  "path": "/assets/CENTRAL_ASIA/ansxi_aershake.webp",
   "sha256": "f1485e7795408447f59c41bdb1369ece53ff9d039c6aabcd11b67ab86957cfe2",
   "W": 765,
   "H": 1024,
@@ -1956,7 +1956,7 @@
   "score": 0.8905991911888123
  },
  {
-  "path": "/assets/CENTRAL_ASIA/anushidgin_yile.png",
+  "path": "/assets/CENTRAL_ASIA/anushidgin_yile.webp",
   "sha256": "fdccc3691b46452faf89b8a635197b7f0dab1259720ec4330d737a03711e1696",
   "W": 765,
   "H": 1024,
@@ -1968,7 +1968,7 @@
   "score": 0.8863041400909424
  },
  {
-  "path": "/assets/CENTRAL_ASIA/aqimeinide_daliushi.png",
+  "path": "/assets/CENTRAL_ASIA/aqimeinide_daliushi.webp",
   "sha256": "5ccd07d790b1acc1cdaa65ddb4fc45c37114970d073f60205e8360a23f3869f2",
   "W": 765,
   "H": 1024,
@@ -1980,7 +1980,7 @@
   "score": 0.8981380462646484
  },
  {
-  "path": "/assets/CENTRAL_ASIA/asaibaijiang_xuliewu.png",
+  "path": "/assets/CENTRAL_ASIA/asaibaijiang_xuliewu.webp",
   "sha256": "da181eb49a94431840af17c4079561add72d432648b619ed877bf1853ed6ee7c",
   "W": 765,
   "H": 1024,
@@ -1992,7 +1992,7 @@
   "score": 0.9214221835136414
  },
  {
-  "path": "/assets/CENTRAL_ASIA/badakhshan_yaerbeige.png",
+  "path": "/assets/CENTRAL_ASIA/badakhshan_yaerbeige.webp",
   "sha256": "60bbca12614235c3123d7feb8521d2c8e272a9541f63d097b5718c4b05c01485",
   "W": 765,
   "H": 1024,
@@ -2004,7 +2004,7 @@
   "score": 0.8917033076286316
  },
  {
-  "path": "/assets/CENTRAL_ASIA/baha_gaiwamu.png",
+  "path": "/assets/CENTRAL_ASIA/baha_gaiwamu.webp",
   "sha256": "eddc59674976a82155becc9dfa6703ec1d28b54fe8d74a624a41253a19651bcf",
   "W": 765,
   "H": 1024,
@@ -2016,7 +2016,7 @@
   "score": 0.8915092945098877
  },
  {
-  "path": "/assets/CENTRAL_ASIA/boluo_damoboluo.png",
+  "path": "/assets/CENTRAL_ASIA/boluo_damoboluo.webp",
   "sha256": "94b2c2908a227741b990c27d8622998405bf8aa63fee945c6345533b96978f13",
   "W": 765,
   "H": 1024,
@@ -2028,7 +2028,7 @@
   "score": 0.9113956689834595
  },
  {
-  "path": "/assets/CENTRAL_ASIA/dayuzi_yinalechihei.png",
+  "path": "/assets/CENTRAL_ASIA/dayuzi_yinalechihei.webp",
   "sha256": "110ce4295069fc5428befef548ba14a5a8ba3e7446a41c039826dc335982ceff",
   "W": 765,
   "H": 1024,
@@ -2040,7 +2040,7 @@
   "score": 0.9245584607124329
  },
  {
-  "path": "/assets/CENTRAL_ASIA/delan_sulun.png",
+  "path": "/assets/CENTRAL_ASIA/delan_sulun.webp",
   "sha256": "84c992d3a8eb9993ff793243c5aea3f704d2a20b3b410ae6c97d05c132759d5c",
   "W": 765,
   "H": 1024,
@@ -2052,7 +2052,7 @@
   "score": 0.8819586634635925
  },
  {
-  "path": "/assets/CENTRAL_ASIA/deli_alawuding.png",
+  "path": "/assets/CENTRAL_ASIA/deli_alawuding.webp",
   "sha256": "1518eb2f90a7c2fadd6aaf6b12ee681c4a0ffbc65a1d592c7373e7ce38d69646",
   "W": 765,
   "H": 1024,
@@ -2064,7 +2064,7 @@
   "score": 0.8866272568702698
  },
  {
-  "path": "/assets/CENTRAL_ASIA/dulan_d_aihamaide.png",
+  "path": "/assets/CENTRAL_ASIA/dulan_d_aihamaide.webp",
   "sha256": "660a60e63feeaa0d22947afcce32a2de52916ce8440d01f88a621f4bc83bb77e",
   "W": 765,
   "H": 1024,
@@ -2076,7 +2076,7 @@
   "score": 0.9052798748016357
  },
  {
-  "path": "/assets/CENTRAL_ASIA/fanyanna_xieer.png",
+  "path": "/assets/CENTRAL_ASIA/fanyanna_xieer.webp",
   "sha256": "8b80fa7d2444059a2a933200c46fd191189e01b534939bd78236bbb4f0708fca",
   "W": 765,
   "H": 1024,
@@ -2088,7 +2088,7 @@
   "score": 0.9201448559761047
  },
  {
-  "path": "/assets/CENTRAL_ASIA/gelujiya_tamaer.png",
+  "path": "/assets/CENTRAL_ASIA/gelujiya_tamaer.webp",
   "sha256": "8786c66f8208415a7352f2e7c3ef5eb0517efe70f8d8e9cfff4f3dda0cf367ad",
   "W": 765,
   "H": 1024,
@@ -2100,7 +2100,7 @@
   "score": 0.9094323515892029
  },
  {
-  "path": "/assets/CENTRAL_ASIA/guishuang_qiujiuque.png",
+  "path": "/assets/CENTRAL_ASIA/guishuang_qiujiuque.webp",
   "sha256": "91f82526c0147e64211ce377e35fb3eeadabe658fe490b40cec0c8d39dbbc948",
   "W": 765,
   "H": 1024,
@@ -2112,7 +2112,7 @@
   "score": 0.8579711318016052
  },
  {
-  "path": "/assets/CENTRAL_ASIA/guzgan_abuhalisi.png",
+  "path": "/assets/CENTRAL_ASIA/guzgan_abuhalisi.webp",
   "sha256": "6b4746a8b66b5341f5a665f9509a25c3213dc08f082c78f370450e884403424f",
   "W": 768,
   "H": 1024,
@@ -2124,7 +2124,7 @@
   "score": 0.9094533920288086
  },
  {
-  "path": "/assets/CENTRAL_ASIA/hali_gedaerzi.png",
+  "path": "/assets/CENTRAL_ASIA/hali_gedaerzi.webp",
   "sha256": "d5568a568d8c6c73c304f96054ed9fb016ef04858a9a0a52521f5619d308ab2a",
   "W": 765,
   "H": 1024,
@@ -2136,7 +2136,7 @@
   "score": 0.9335017800331116
  },
  {
-  "path": "/assets/CENTRAL_ASIA/huarazim_mohemo.png",
+  "path": "/assets/CENTRAL_ASIA/huarazim_mohemo.webp",
   "sha256": "bcce49adc9bde5511a2674c312dee3b905f44006a6004d8342d7cfa869b6349f",
   "W": 765,
   "H": 1024,
@@ -2148,7 +2148,7 @@
   "score": 0.8751490116119385
  },
  {
-  "path": "/assets/CENTRAL_ASIA/huluo_jiyasiding.png",
+  "path": "/assets/CENTRAL_ASIA/huluo_jiyasiding.webp",
   "sha256": "017b73cd31a91d13784e0b28942f5af36465f2fd22a09111072bd131a08ed56f",
   "W": 765,
   "H": 1024,
@@ -2160,7 +2160,7 @@
   "score": 0.855634331703186
  },
  {
-  "path": "/assets/CENTRAL_ASIA/jiashi_d_jiashiwang.png",
+  "path": "/assets/CENTRAL_ASIA/jiashi_d_jiashiwang.webp",
   "sha256": "7e6e55362739ed643dd26f7a1c394d56c3769932ef830ffa7be76578d13e6893",
   "W": 765,
   "H": 1024,
@@ -2172,7 +2172,7 @@
   "score": 0.9193018674850464
  },
  {
-  "path": "/assets/CENTRAL_ASIA/jiazini_mahamaode.png",
+  "path": "/assets/CENTRAL_ASIA/jiazini_mahamaode.webp",
   "sha256": "cc9a20befaec48fedbfb9d42a3ab64ccc9dfed96c44bb8122b21b89f687f3d7b",
   "W": 765,
   "H": 1024,
@@ -2184,7 +2184,7 @@
   "score": 0.7719014883041382
  },
  {
-  "path": "/assets/CENTRAL_ASIA/jibin_jianisejia.png",
+  "path": "/assets/CENTRAL_ASIA/jibin_jianisejia.webp",
   "sha256": "03b94543f3e599924fbdbfc8fccb319530d7d9880c3db771f65f25be219491b6",
   "W": 765,
   "H": 1024,
@@ -2196,7 +2196,7 @@
   "score": 0.9096568822860718
  },
  {
-  "path": "/assets/CENTRAL_ASIA/jie_sijinti.png",
+  "path": "/assets/CENTRAL_ASIA/jie_sijinti.webp",
   "sha256": "f147483ff237b913c8bc77345166742a47ecc431d33756550252371769b1b4dd",
   "W": 768,
   "H": 1024,
@@ -2208,7 +2208,7 @@
   "score": 0.9146291017532349
  },
  {
-  "path": "/assets/CENTRAL_ASIA/jieri_jieriwang.png",
+  "path": "/assets/CENTRAL_ASIA/jieri_jieriwang.webp",
   "sha256": "a9da9cc230aaac9f4bb07f3035f4dcf31bcc6271f2ad52e18d26520c9bf0f33a",
   "W": 765,
   "H": 1024,
@@ -2220,7 +2220,7 @@
   "score": 0.9184257388114929
  },
  {
-  "path": "/assets/CENTRAL_ASIA/kalan_suhela.png",
+  "path": "/assets/CENTRAL_ASIA/kalan_suhela.webp",
   "sha256": "440a174fa7b59147db448813d00bdda8d67ef5ba030421e474bc2d11c3dfbc6a",
   "W": 765,
   "H": 1024,
@@ -2232,7 +2232,7 @@
   "score": 0.9218409061431885
  },
  {
-  "path": "/assets/CENTRAL_ASIA/kangju_chebishi.png",
+  "path": "/assets/CENTRAL_ASIA/kangju_chebishi.webp",
   "sha256": "323aacfa3708076c013bd305ec61da426c404724b1cf42fc59c533c25307c9b5",
   "W": 765,
   "H": 1024,
@@ -2244,7 +2244,7 @@
   "score": 0.915757954120636
  },
  {
-  "path": "/assets/CENTRAL_ASIA/kawusi_haidaer.png",
+  "path": "/assets/CENTRAL_ASIA/kawusi_haidaer.webp",
   "sha256": "4672c1612b0a427929c32925ee9cf471efd6732be8546ceb29a1a56938885296",
   "W": 765,
   "H": 1024,
@@ -2256,7 +2256,7 @@
   "score": 0.8465421795845032
  },
  {
-  "path": "/assets/CENTRAL_ASIA/kazakh_hasimu.png",
+  "path": "/assets/CENTRAL_ASIA/kazakh_hasimu.webp",
   "sha256": "90cfe6411f01286866a8c822a929785e2d3e360ddec3e2f0fd8573d16d2d09c7",
   "W": 765,
   "H": 1024,
@@ -2268,7 +2268,7 @@
   "score": 0.9062547087669373
  },
  {
-  "path": "/assets/CENTRAL_ASIA/keerjisi_bagelate.png",
+  "path": "/assets/CENTRAL_ASIA/keerjisi_bagelate.webp",
   "sha256": "84b2686bf36f83796dc2652eee1b1ee886bd5f45972c0e76271b91ffd660130c",
   "W": 765,
   "H": 1024,
@@ -2280,7 +2280,7 @@
   "score": 0.8719589710235596
  },
  {
-  "path": "/assets/CENTRAL_ASIA/kokand_alimukuli.png",
+  "path": "/assets/CENTRAL_ASIA/kokand_alimukuli.webp",
   "sha256": "1fc34dc5860af3a87652da3a3a947097b40da43f6128ac9e2349e6df03e7c2eb",
   "W": 765,
   "H": 1024,
@@ -2292,7 +2292,7 @@
   "score": 0.9193801283836365
  },
  {
-  "path": "/assets/CENTRAL_ASIA/kongque_zhantuoluojiduo.png",
+  "path": "/assets/CENTRAL_ASIA/kongque_zhantuoluojiduo.webp",
   "sha256": "c3863f9db763c484f3ce5820bad52faf919f2240f6f8fe186d56a7c259b87488",
   "W": 765,
   "H": 1024,
@@ -2304,7 +2304,7 @@
   "score": 0.901954174041748
  },
  {
-  "path": "/assets/CENTRAL_ASIA/kumisi_aerpu.png",
+  "path": "/assets/CENTRAL_ASIA/kumisi_aerpu.webp",
   "sha256": "8245a3ad9be87876dc7a64c15733f42059b4eef6fe95f7cd3e2ac1f51f3fe73c",
   "W": 765,
   "H": 1024,
@@ -2316,7 +2316,7 @@
   "score": 0.8940492868423462
  },
  {
-  "path": "/assets/CENTRAL_ASIA/maer_d_bahelamuchubin.png",
+  "path": "/assets/CENTRAL_ASIA/maer_d_bahelamuchubin.webp",
   "sha256": "1787934e974e2d865755b173335c3ee2f7f6c68306a288245b1b97dea65dd685",
   "W": 765,
   "H": 1024,
@@ -2328,7 +2328,7 @@
   "score": 0.9068922400474548
  },
  {
-  "path": "/assets/CENTRAL_ASIA/mamon_mameng.png",
+  "path": "/assets/CENTRAL_ASIA/mamon_mameng.webp",
   "sha256": "cf4f48a8370e302f2b63f46d9ad8ac007161f75f4ea86de243dd3f108f8c9dc8",
   "W": 765,
   "H": 1024,
@@ -2340,7 +2340,7 @@
   "score": 0.8667740821838379
  },
  {
-  "path": "/assets/CENTRAL_ASIA/mangshi_mangewang.png",
+  "path": "/assets/CENTRAL_ASIA/mangshi_mangewang.webp",
   "sha256": "b7d86130a04e2abf18357331cee725dea323304806f44153973cb727710df3e3",
   "W": 765,
   "H": 1024,
@@ -2352,7 +2352,7 @@
   "score": 0.8946227431297302
  },
  {
-  "path": "/assets/CENTRAL_ASIA/midi_daiaokaisi.png",
+  "path": "/assets/CENTRAL_ASIA/midi_daiaokaisi.webp",
   "sha256": "11ece2478f3cf74f371b6caf6e34742e7dd1c471e5e9f55041069f8e9aa22f46",
   "W": 765,
   "H": 1024,
@@ -2364,7 +2364,7 @@
   "score": 0.8994807600975037
  },
  {
-  "path": "/assets/CENTRAL_ASIA/mojietuo_pinpisuoluo.png",
+  "path": "/assets/CENTRAL_ASIA/mojietuo_pinpisuoluo.webp",
   "sha256": "f6351b8ec0cb505245482a502eccc1f17d4397e17952f363a8e1a602e05e416c",
   "W": 765,
   "H": 1024,
@@ -2376,7 +2376,7 @@
   "score": 0.9072585105895996
  },
  {
-  "path": "/assets/CENTRAL_ASIA/mowoer_akeba.png",
+  "path": "/assets/CENTRAL_ASIA/mowoer_akeba.webp",
   "sha256": "4bf8b35e360df399de35d9a99391d011defdf440fdb49d5c10da82ded291535b",
   "W": 765,
   "H": 1024,
@@ -2388,7 +2388,7 @@
   "score": 0.8783183693885803
  },
  {
-  "path": "/assets/CENTRAL_ASIA/muer_mujier.png",
+  "path": "/assets/CENTRAL_ASIA/muer_mujier.webp",
   "sha256": "9393625d3ace96bf1469be6243ae9d300bf9b11997b5af1611c6700808d7b82c",
   "W": 765,
   "H": 1024,
@@ -2400,7 +2400,7 @@
   "score": 0.898865818977356
  },
  {
-  "path": "/assets/CENTRAL_ASIA/najie_minande.png",
+  "path": "/assets/CENTRAL_ASIA/najie_minande.webp",
   "sha256": "112ba9a1dd39620d2fc7cd9e852fae10b4d189bb89a8c9a556fdc278d19a6a99",
   "W": 765,
   "H": 1024,
@@ -2412,7 +2412,7 @@
   "score": 0.846236526966095
  },
  {
-  "path": "/assets/CENTRAL_ASIA/pangzha_halixinge.png",
+  "path": "/assets/CENTRAL_ASIA/pangzha_halixinge.webp",
   "sha256": "ae4a60b5d61bbd7ceafccb661a7ffcb480c9785b8a8ac4ea78454da7f859d51c",
   "W": 765,
   "H": 1024,
@@ -2424,7 +2424,7 @@
   "score": 0.8989561200141907
  },
  {
-  "path": "/assets/CENTRAL_ASIA/qiepantuo_luozhentan.png",
+  "path": "/assets/CENTRAL_ASIA/qiepantuo_luozhentan.webp",
   "sha256": "4ef308e25a6eea067c7f6e26adf811509d5d8fb2cefe0ae13f74f94df52e437f",
   "W": 768,
   "H": 1024,
@@ -2436,7 +2436,7 @@
   "score": 0.8878689408302307
  },
  {
-  "path": "/assets/CENTRAL_ASIA/qincha_baqiman.png",
+  "path": "/assets/CENTRAL_ASIA/qincha_baqiman.webp",
   "sha256": "c31bc47905febac4966a73d7519ed8a6c63a56bd193c7bbf540abf918fb86aad",
   "W": 768,
   "H": 1024,
@@ -2448,7 +2448,7 @@
   "score": 0.9140158295631409
  },
  {
-  "path": "/assets/CENTRAL_ASIA/ribale_faheerdaolai.png",
+  "path": "/assets/CENTRAL_ASIA/ribale_faheerdaolai.webp",
   "sha256": "3947ebb1035ce4e7b3461e8e01327b5848f8e86e4a9ee262a51464c4af4d20cc",
   "W": 765,
   "H": 1024,
@@ -2460,7 +2460,7 @@
   "score": 0.8778862953186035
  },
  {
-  "path": "/assets/CENTRAL_ASIA/saerbadaer_lazhake.png",
+  "path": "/assets/CENTRAL_ASIA/saerbadaer_lazhake.webp",
   "sha256": "5abc9c3866620c9be93b3e5c22a4df9a7d3f3dbb9e32849db7eb7c1666f4502b",
   "W": 765,
   "H": 1024,
@@ -2472,7 +2472,7 @@
   "score": 0.8629860281944275
  },
  {
-  "path": "/assets/CENTRAL_ASIA/safawei_aisimaier.png",
+  "path": "/assets/CENTRAL_ASIA/safawei_aisimaier.webp",
   "sha256": "80aff7708df918db6bf4f8805859995a13994036bf61f6c7eb60f88f902afbee",
   "W": 765,
   "H": 1024,
@@ -2484,7 +2484,7 @@
   "score": 0.9079592227935791
  },
  {
-  "path": "/assets/CENTRAL_ASIA/safawei_d_abasi.png",
+  "path": "/assets/CENTRAL_ASIA/safawei_d_abasi.webp",
   "sha256": "10dfad28e2d09ec2ea978b012b0996a9078d54661f8695196d82a819df17e4d1",
   "W": 765,
   "H": 1024,
@@ -2496,7 +2496,7 @@
   "score": 0.8970937728881836
  },
  {
-  "path": "/assets/CENTRAL_ASIA/saman_yisimayi.png",
+  "path": "/assets/CENTRAL_ASIA/saman_yisimayi.webp",
   "sha256": "6247db3600cb2bceae8ce6e6412d7da00a60e524cf2aae414adef2fcce729242",
   "W": 765,
   "H": 1024,
@@ -2508,7 +2508,7 @@
   "score": 0.8660033941268921
  },
  {
-  "path": "/assets/CENTRAL_ASIA/seljuq_sangjiaer.png",
+  "path": "/assets/CENTRAL_ASIA/seljuq_sangjiaer.webp",
   "sha256": "4daf7e4336a5753035f159094aaecc185db2e06be70ae003e77824bde6883f2a",
   "W": 765,
   "H": 1024,
@@ -2520,7 +2520,7 @@
   "score": 0.8929806351661682
  },
  {
-  "path": "/assets/CENTRAL_ASIA/shi_clan_moheduotutun.png",
+  "path": "/assets/CENTRAL_ASIA/shi_clan_moheduotutun.webp",
   "sha256": "59b62356a0bf98f0b3868553ce58252e68eeaa1cd58f9264e31c892b4dc54222",
   "W": 765,
   "H": 1024,
@@ -2532,7 +2532,7 @@
   "score": 0.7380794286727905
  },
  {
-  "path": "/assets/CENTRAL_ASIA/sogdian_dewasitiqi.png",
+  "path": "/assets/CENTRAL_ASIA/sogdian_dewasitiqi.webp",
   "sha256": "744bcb10039dc11ea3e0936caa2ed271698bc480a3ea22d67721c99033b9927d",
   "W": 765,
   "H": 1024,
@@ -2544,7 +2544,7 @@
   "score": 0.8970245718955994
  },
  {
-  "path": "/assets/CENTRAL_ASIA/sumo_sumowang.png",
+  "path": "/assets/CENTRAL_ASIA/sumo_sumowang.webp",
   "sha256": "c75b6dc321c94da6ab9613baf7f52b5ba84bd6570332f0f85614bfb0130afe1b",
   "W": 765,
   "H": 1024,
@@ -2556,7 +2556,7 @@
   "score": 0.9211229085922241
  },
  {
-  "path": "/assets/CENTRAL_ASIA/tiemuer_tiemuer.png",
+  "path": "/assets/CENTRAL_ASIA/tiemuer_tiemuer.webp",
   "sha256": "7216e20ed86997e06a6215f395a6506607b54043253c13ecd02047cedcca60f3",
   "W": 765,
   "H": 1024,
@@ -2568,7 +2568,7 @@
   "score": 0.8929514288902283
  },
  {
-  "path": "/assets/CENTRAL_ASIA/wugu_d_tugelile.png",
+  "path": "/assets/CENTRAL_ASIA/wugu_d_tugelile.webp",
   "sha256": "942fd2c028347c5e9bbdc3cdbc8395017ddb042bab070dc3daa66f81fc396967",
   "W": 765,
   "H": 1024,
@@ -2580,7 +2580,7 @@
   "score": 0.8726724982261658
  },
  {
-  "path": "/assets/CENTRAL_ASIA/wuhu_dukake.png",
+  "path": "/assets/CENTRAL_ASIA/wuhu_dukake.webp",
   "sha256": "28ba435168c0c1b34c562255365248c23af3811f4420bac9a71224278e562579",
   "W": 765,
   "H": 1024,
@@ -2592,7 +2592,7 @@
   "score": 0.9120066165924072
  },
  {
-  "path": "/assets/CENTRAL_ASIA/wulaertu_ajishenti.png",
+  "path": "/assets/CENTRAL_ASIA/wulaertu_ajishenti.webp",
   "sha256": "affa4d8b0548a69098494b785ce72ae33c1f0cfa3ffda304266ecfbe71ccc091",
   "W": 765,
   "H": 1024,
@@ -2604,7 +2604,7 @@
   "score": 0.8772000074386597
  },
  {
-  "path": "/assets/CENTRAL_ASIA/xianhai_shamalike.png",
+  "path": "/assets/CENTRAL_ASIA/xianhai_shamalike.webp",
   "sha256": "6329abe130fc44eed8bdffeabc3e2b0f1c454dbf83c2541856ec4cda9061475c",
   "W": 768,
   "H": 1024,
@@ -2616,7 +2616,7 @@
   "score": 0.9175170660018921
  },
  {
-  "path": "/assets/CENTRAL_ASIA/xiaobolu_meijinmang.png",
+  "path": "/assets/CENTRAL_ASIA/xiaobolu_meijinmang.webp",
   "sha256": "489bb50481360dcab16637827bd4aafd6a6484ef015d0f5c5c58c2f072dc200b",
   "W": 765,
   "H": 1024,
@@ -2628,7 +2628,7 @@
   "score": 0.8953879475593567
  },
  {
-  "path": "/assets/CENTRAL_ASIA/xike_lanjite.png",
+  "path": "/assets/CENTRAL_ASIA/xike_lanjite.webp",
   "sha256": "24c53cc1c5f9ccc7476e019af7d689eddf6ac85ffc4907df8ff10d4007030f6d",
   "W": 765,
   "H": 1024,
@@ -2640,7 +2640,7 @@
   "score": 0.8836777806282043
  },
  {
-  "path": "/assets/CENTRAL_ASIA/xisi_yakubu.png",
+  "path": "/assets/CENTRAL_ASIA/xisi_yakubu.webp",
   "sha256": "40f6f8d12ff77d95da519d9f4646f9720e2b2a58a32bdb3d36762aee624cb785",
   "W": 765,
   "H": 1024,
@@ -2652,7 +2652,7 @@
   "score": 0.9118080735206604
  },
  {
-  "path": "/assets/CENTRAL_ASIA/yada_ahexiong.png",
+  "path": "/assets/CENTRAL_ASIA/yada_ahexiong.webp",
   "sha256": "ed496332f6d70c0af112fdbac12864810ba390e02e08333e37c2b00635c8b9c1",
   "W": 765,
   "H": 1024,
@@ -2664,7 +2664,7 @@
   "score": 0.8664341568946838
  },
  {
-  "path": "/assets/CENTRAL_ASIA/yanda_touluoman.png",
+  "path": "/assets/CENTRAL_ASIA/yanda_touluoman.webp",
   "sha256": "c8533785cc9007e87090f1b82d078b8957905270054afa970b339b43482ffa74",
   "W": 765,
   "H": 1024,
@@ -2676,7 +2676,7 @@
   "score": 0.9036830067634583
  },
  {
-  "path": "/assets/CENTRAL_ASIA/yilihanguo_d_hezan.png",
+  "path": "/assets/CENTRAL_ASIA/yilihanguo_d_hezan.webp",
   "sha256": "f9165998d6d59b4a58047cff54c218712360286f5372a91c31eef2e831fc39ab",
   "W": 765,
   "H": 1024,
@@ -2688,7 +2688,7 @@
   "score": 0.8953893184661865
  },
  {
-  "path": "/assets/CENTRAL_ASIA/yilihanguo_yisimeier.png",
+  "path": "/assets/CENTRAL_ASIA/yilihanguo_yisimeier.webp",
   "sha256": "015ced6fbd25174ca7a3bab84ca713ee22f93cff27b9c40cdaa37ba58a32e769",
   "W": 765,
   "H": 1024,
@@ -2700,7 +2700,7 @@
   "score": 0.8711474537849426
  },
  {
-  "path": "/assets/CENTRAL_ASIA/zhaowu_timuermieli.png",
+  "path": "/assets/CENTRAL_ASIA/zhaowu_timuermieli.webp",
   "sha256": "b63f30a4bf7acdaa24069e94fdb05cca2570ae5b1fae0eb10019e12a559c86d1",
   "W": 765,
   "H": 1024,
@@ -3240,7 +3240,7 @@
   "score": 0.8801255226135254
  },
  {
-  "path": "/assets/GERMANIC/__闲置__GERMANIC_01.png",
+  "path": "/assets/GERMANIC/__闲置__GERMANIC_01.webp",
   "sha256": "59141046420fd75ffbcb117f3349ff2e179c2badf2027eec0c2a8d56ad9ffeb5",
   "W": 765,
   "H": 1024,
@@ -3252,7 +3252,7 @@
   "score": 0.8949773907661438
  },
  {
-  "path": "/assets/GERMANIC/__闲置__GERMANIC_02.png",
+  "path": "/assets/GERMANIC/__闲置__GERMANIC_02.webp",
   "sha256": "47e8eb36466bab1defb6cf7f3d374309e44af772697e501ff2bccf156e90d96c",
   "W": 765,
   "H": 1024,
@@ -3264,7 +3264,7 @@
   "score": 0.8878835439682007
  },
  {
-  "path": "/assets/GERMANIC/__闲置__GERMANIC_03.png",
+  "path": "/assets/GERMANIC/__闲置__GERMANIC_03.webp",
   "sha256": "0276b678fbefe24d92c9c22bb6d57a184dde41d8c2a3f843f7c8267a8b5900e5",
   "W": 765,
   "H": 1024,
@@ -3276,7 +3276,7 @@
   "score": 0.8942928314208984
  },
  {
-  "path": "/assets/GERMANIC/__闲置__GERMANIC_04.png",
+  "path": "/assets/GERMANIC/__闲置__GERMANIC_04.webp",
   "sha256": "1e7c37186aae1e892483ed47e02c1c64d0e1676d8a0b07d014dd2f52cdfc5568",
   "W": 765,
   "H": 1024,
@@ -3288,7 +3288,7 @@
   "score": 0.9189271330833435
  },
  {
-  "path": "/assets/GERMANIC/__闲置__GERMANIC_05.png",
+  "path": "/assets/GERMANIC/__闲置__GERMANIC_05.webp",
   "sha256": "13fc7fe1584246e935ea7a5c580ac6ecc060241ef9fc167cc513fb2b18b6013c",
   "W": 765,
   "H": 1024,
@@ -3300,7 +3300,7 @@
   "score": 0.7729831337928772
  },
  {
-  "path": "/assets/GERMANIC/__闲置__GERMANIC_06.png",
+  "path": "/assets/GERMANIC/__闲置__GERMANIC_06.webp",
   "sha256": "51db6eaa14008d700c76eec8b51c94b3e4c83fd255a8a4e7aabfbd6953278dbb",
   "W": 765,
   "H": 1024,
@@ -3312,7 +3312,7 @@
   "score": 0.910162091255188
  },
  {
-  "path": "/assets/GERMANIC/__闲置__GERMANIC_07.png",
+  "path": "/assets/GERMANIC/__闲置__GERMANIC_07.webp",
   "sha256": "159aeacd37d16ac3470afff4195c1f0f5d4d31e6519265bb3c7ff1d55a37b858",
   "W": 765,
   "H": 1024,
@@ -3324,7 +3324,7 @@
   "score": 0.9041716456413269
  },
  {
-  "path": "/assets/GERMANIC/__闲置__GERMANIC_08.png",
+  "path": "/assets/GERMANIC/__闲置__GERMANIC_08.webp",
   "sha256": "1e890036749c04617db6911ea971321aa2930ef6fc11fbea82866f52bf6ec055",
   "W": 765,
   "H": 1024,
@@ -3336,7 +3336,7 @@
   "score": 0.9161853790283203
  },
  {
-  "path": "/assets/GERMANIC/__闲置__GERMANIC_09.png",
+  "path": "/assets/GERMANIC/__闲置__GERMANIC_09.webp",
   "sha256": "f3078b9380d3224ec059b8904880ead4854eebfb340f94b4442c4d6143406d4b",
   "W": 765,
   "H": 1024,
@@ -3348,7 +3348,7 @@
   "score": 0.857570230960846
  },
  {
-  "path": "/assets/GERMANIC/__闲置__GERMANIC_10.png",
+  "path": "/assets/GERMANIC/__闲置__GERMANIC_10.webp",
   "sha256": "67d9ffa6160b5dd7fe288ce56a082cbdf8a4eb47617d32273b11425d8303fddd",
   "W": 765,
   "H": 1024,
@@ -3360,7 +3360,7 @@
   "score": 0.9058122038841248
  },
  {
-  "path": "/assets/GERMANIC/__闲置__GERMANIC_11.png",
+  "path": "/assets/GERMANIC/__闲置__GERMANIC_11.webp",
   "sha256": "c176c0b4e25e20c4f08cfc18a13e3a9fe12fe2ccb902ea09710b4c82a16c880b",
   "W": 765,
   "H": 1024,
@@ -3372,7 +3372,7 @@
   "score": 0.8919171690940857
  },
  {
-  "path": "/assets/GERMANIC/__闲置__GERMANIC_12.png",
+  "path": "/assets/GERMANIC/__闲置__GERMANIC_12.webp",
   "sha256": "d7bcad64f4b6af36daabf8d41453cf30950c8d2cb7a9419fff3a06fec4faf3f0",
   "W": 765,
   "H": 1024,
@@ -3384,7 +3384,7 @@
   "score": 0.9168940782546997
  },
  {
-  "path": "/assets/GERMANIC/__闲置__GERMANIC_13.png",
+  "path": "/assets/GERMANIC/__闲置__GERMANIC_13.webp",
   "sha256": "439a0646f84c08a729f107aaf1a4cf6988af66750692fdecbbe79e799dbc3cf5",
   "W": 765,
   "H": 1024,
@@ -3396,7 +3396,7 @@
   "score": 0.9105784296989441
  },
  {
-  "path": "/assets/GERMANIC/__闲置__GERMANIC_14.png",
+  "path": "/assets/GERMANIC/__闲置__GERMANIC_14.webp",
   "sha256": "42731af8e159a86d54da8af4cb57ca40a7e45842dc9aa7b18b9fc5bd204f409f",
   "W": 765,
   "H": 1024,
@@ -3408,7 +3408,7 @@
   "score": 0.8723657727241516
  },
  {
-  "path": "/assets/GERMANIC/aersasi_youlian.png",
+  "path": "/assets/GERMANIC/aersasi_youlian.webp",
   "sha256": "c77bc9f14d35a58033dc363482d3b6820075aeea418fe14dfefcba53cbfc9857",
   "W": 765,
   "H": 1024,
@@ -3420,7 +3420,7 @@
   "score": 0.9190599918365479
  },
  {
-  "path": "/assets/GERMANIC/anggelu_aerfuleide.png",
+  "path": "/assets/GERMANIC/anggelu_aerfuleide.webp",
   "sha256": "18e631fa982c80c2e852e9b803e4fee1789bdf41d1b8775c31220eda7cca353d",
   "W": 765,
   "H": 1024,
@@ -3432,7 +3432,7 @@
   "score": 0.9128422141075134
  },
  {
-  "path": "/assets/GERMANIC/asikanani_aerbulei.png",
+  "path": "/assets/GERMANIC/asikanani_aerbulei.webp",
   "sha256": "063f946f931d7aa305ae47d2ba580d3c659277a43b73dc95ab86b7188b302989",
   "W": 765,
   "H": 1024,
@@ -3444,7 +3444,7 @@
   "score": 0.9076142311096191
  },
  {
-  "path": "/assets/GERMANIC/bafaliya_taxiluosanshi.png",
+  "path": "/assets/GERMANIC/bafaliya_taxiluosanshi.webp",
   "sha256": "83c66ce8fe5d1890f065ef9f35f34642c86502d1bd710b478f75c67034f0e84b",
   "W": 765,
   "H": 1024,
@@ -3456,7 +3456,7 @@
   "score": 0.8714920282363892
  },
  {
-  "path": "/assets/GERMANIC/batawei_xiweilisi.png",
+  "path": "/assets/GERMANIC/batawei_xiweilisi.webp",
   "sha256": "289c1a9280ca8ad858fe3ee4ac1512477682e57064849abee4800a5ace49ef3e",
   "W": 765,
   "H": 1024,
@@ -3468,7 +3468,7 @@
   "score": 0.8837377429008484
  },
  {
-  "path": "/assets/GERMANIC/boumeilaniyan_kaximier.png",
+  "path": "/assets/GERMANIC/boumeilaniyan_kaximier.webp",
   "sha256": "eb64a42d22abd7bc70254cb6963d197a1b37dc57003733c5702a25be0dab7b11",
   "W": 765,
   "H": 1024,
@@ -3480,7 +3480,7 @@
   "score": 0.9032236933708191
  },
  {
-  "path": "/assets/GERMANIC/boximiya_yangjiesika.png",
+  "path": "/assets/GERMANIC/boximiya_yangjiesika.webp",
   "sha256": "b478a8018d357cc59a1812bad5ee3287bacc1b000f70b966aac4fa0c2faa9e3c",
   "W": 765,
   "H": 1024,
@@ -3492,7 +3492,7 @@
   "score": 0.9133481979370117
  },
  {
-  "path": "/assets/GERMANIC/damolaweiya_moyimier.png",
+  "path": "/assets/GERMANIC/damolaweiya_moyimier.webp",
   "sha256": "75f368b43fef490113361daca3e342f763069e57f37fcfa7be371b422e32a959",
   "W": 765,
   "H": 1024,
@@ -3504,7 +3504,7 @@
   "score": 0.9005156755447388
  },
  {
-  "path": "/assets/GERMANIC/didi_weilianyishi.png",
+  "path": "/assets/GERMANIC/didi_weilianyishi.webp",
   "sha256": "6d50d801453935c912f7084bbcc75c69409f460c464c22567605856a302f16b7",
   "W": 765,
   "H": 1024,
@@ -3516,7 +3516,7 @@
   "score": 0.9227918386459351
  },
  {
-  "path": "/assets/GERMANIC/falanji_chalimate.png",
+  "path": "/assets/GERMANIC/falanji_chalimate.webp",
   "sha256": "15eb72e0a8eef825c78731edb7d9864c0331916ca1af05db9b4bc71a7a98ab5a",
   "W": 765,
   "H": 1024,
@@ -3528,7 +3528,7 @@
   "score": 0.8694213032722473
  },
  {
-  "path": "/assets/GERMANIC/gaer_duomunaer.png",
+  "path": "/assets/GERMANIC/gaer_duomunaer.webp",
   "sha256": "ec3b76be324e54ff930eea85353faaf6c6e55861c524c72d184485f31155ac21",
   "W": 765,
   "H": 1024,
@@ -3540,7 +3540,7 @@
   "score": 0.8911821842193604
  },
  {
-  "path": "/assets/GERMANIC/habusibao_makeximi.png",
+  "path": "/assets/GERMANIC/habusibao_makeximi.webp",
   "sha256": "18395d5a06ba29551d99745dca47b7358befdd5280ecc6ba1dbf5a6ebf7b3f18",
   "W": 765,
   "H": 1024,
@@ -3552,7 +3552,7 @@
   "score": 0.9323870539665222
  },
  {
-  "path": "/assets/GERMANIC/hansa_kelaosi.png",
+  "path": "/assets/GERMANIC/hansa_kelaosi.webp",
   "sha256": "c0fbe8fb5c709947be25bf4bb7f7d4b28af398966beb12c85cfe04d4124ec96d",
   "W": 765,
   "H": 1024,
@@ -3564,7 +3564,7 @@
   "score": 0.9042490720748901
  },
  {
-  "path": "/assets/GERMANIC/huohengsuolun_feitelieyishi.png",
+  "path": "/assets/GERMANIC/huohengsuolun_feitelieyishi.webp",
   "sha256": "d926e97f530339e12e6247dca0de8c3b29667f91c743e876c35ff0e7117ec87a",
   "W": 765,
   "H": 1024,
@@ -3576,7 +3576,7 @@
   "score": 0.9299513101577759
  },
  {
-  "path": "/assets/GERMANIC/jialuolin_chalidadi.png",
+  "path": "/assets/GERMANIC/jialuolin_chalidadi.webp",
   "sha256": "4594f0c01688f0d3d5f7216a79cd7947a1b6da84eea7b1e5c108a745a81e1902",
   "W": 765,
   "H": 1024,
@@ -3588,7 +3588,7 @@
   "score": 0.8807764053344727
  },
  {
-  "path": "/assets/GERMANIC/kanbuliya_weilianhualaishi.png",
+  "path": "/assets/GERMANIC/kanbuliya_weilianhualaishi.webp",
   "sha256": "17c06f62860568ee57723ae9ccd97f49966eb3b460ef35023bc2d6aab154460d",
   "W": 765,
   "H": 1024,
@@ -3600,7 +3600,7 @@
   "score": 0.8918219208717346
  },
  {
-  "path": "/assets/GERMANIC/maixiya_aofa.png",
+  "path": "/assets/GERMANIC/maixiya_aofa.webp",
   "sha256": "7d9596ad9f34cf3ef51b0ba6bb2d372df2cc1effda5c724edab277d1fa39fc9c",
   "W": 765,
   "H": 1024,
@@ -3612,7 +3612,7 @@
   "score": 0.8768065571784973
  },
  {
-  "path": "/assets/GERMANIC/mazhaer_aerpade.png",
+  "path": "/assets/GERMANIC/mazhaer_aerpade.webp",
   "sha256": "551e2f724016dde62133d100b97a85100b2be0c6ebe1b94233824b00aa02a062",
   "W": 765,
   "H": 1024,
@@ -3624,7 +3624,7 @@
   "score": 0.898483395576477
  },
  {
-  "path": "/assets/GERMANIC/meikelunbao_hengliboluo.png",
+  "path": "/assets/GERMANIC/meikelunbao_hengliboluo.webp",
   "sha256": "d6ad649cfe2daa074bb14d7ea4d611c8063635de3fb5f1b5096789ca9d3a8655",
   "W": 765,
   "H": 1024,
@@ -3636,7 +3636,7 @@
   "score": 0.9312017560005188
  },
  {
-  "path": "/assets/GERMANIC/molaweiya_siwatuo.png",
+  "path": "/assets/GERMANIC/molaweiya_siwatuo.webp",
   "sha256": "744f3d368ff5abbca658ba68fe59a6d6ab5125b035d691e2db673cecc1077aec",
   "W": 765,
   "H": 1024,
@@ -3648,7 +3648,7 @@
   "score": 0.9097462296485901
  },
  {
-  "path": "/assets/GERMANIC/mozeer_junshitanding.png",
+  "path": "/assets/GERMANIC/mozeer_junshitanding.webp",
   "sha256": "1668f4d10e2e89f35c8e3441e67bf76acd09de162bef11794f17cdda245040f1",
   "W": 765,
   "H": 1024,
@@ -3660,7 +3660,7 @@
   "score": 0.9312595725059509
  },
  {
-  "path": "/assets/GERMANIC/nidelan_weilian.png",
+  "path": "/assets/GERMANIC/nidelan_weilian.webp",
   "sha256": "3f53184f43a58468e8867ea1a9136b7791bb086cc4364cf28efbc5175e23ccd3",
   "W": 765,
   "H": 1024,
@@ -3672,7 +3672,7 @@
   "score": 0.9214816093444824
  },
  {
-  "path": "/assets/GERMANIC/nuosi_aolafu.png",
+  "path": "/assets/GERMANIC/nuosi_aolafu.webp",
   "sha256": "9b04767ce87c5deebd7685792cb650c1552c07782022ed3660a48bd945ff7225",
   "W": 765,
   "H": 1024,
@@ -3684,7 +3684,7 @@
   "score": 0.8940986394882202
  },
  {
-  "path": "/assets/GERMANIC/piketai_aoengesi.png",
+  "path": "/assets/GERMANIC/piketai_aoengesi.webp",
   "sha256": "95c7d258ce0955d11ade75d0eeff2706431285bbd01cee14efd3db2900dada3e",
   "W": 765,
   "H": 1024,
@@ -3696,7 +3696,7 @@
   "score": 0.8258967995643616
  },
  {
-  "path": "/assets/GERMANIC/pufaerci_ludeweixi.png",
+  "path": "/assets/GERMANIC/pufaerci_ludeweixi.webp",
   "sha256": "405a9dafb5456029e4c08bd4a2faab42a394095463e8cc22dbbdb865c57148e3",
   "W": 765,
   "H": 1024,
@@ -3708,7 +3708,7 @@
   "score": 0.9208100438117981
  },
  {
-  "path": "/assets/GERMANIC/rierman_aotuoyishi.png",
+  "path": "/assets/GERMANIC/rierman_aotuoyishi.webp",
   "sha256": "6ba9ae06ccca527debd2144ce66ed1b8b997bff183df34db51eaecb509f9e3e8",
   "W": 765,
   "H": 1024,
@@ -3720,7 +3720,7 @@
   "score": 0.8974306583404541
  },
  {
-  "path": "/assets/GERMANIC/ruidian_yota_kaerjiushi.png",
+  "path": "/assets/GERMANIC/ruidian_yota_kaerjiushi.webp",
   "sha256": "19a910ee29f7b8ca1b42155278c6170d4991071953581a5497e3db011c683353",
   "W": 765,
   "H": 1024,
@@ -3732,7 +3732,7 @@
   "score": 0.9032508730888367
  },
  {
-  "path": "/assets/GERMANIC/ruishi_anuode.png",
+  "path": "/assets/GERMANIC/ruishi_anuode.webp",
   "sha256": "0c1be3fc7f6915a25a55a7e85f0578a5ee2d17f712f6fda07687c4a5dfd5e167",
   "W": 765,
   "H": 1024,
@@ -3744,7 +3744,7 @@
   "score": 0.9086001515388489
  },
  {
-  "path": "/assets/GERMANIC/shiwaben_hengli.png",
+  "path": "/assets/GERMANIC/shiwaben_hengli.webp",
   "sha256": "a616729ded09f5e2a6dd3d4d09df49ee409193b3a290d8c7c88d701bcd14b57f",
   "W": 765,
   "H": 1024,
@@ -3756,7 +3756,7 @@
   "score": 0.9114919304847717
  },
  {
-  "path": "/assets/GERMANIC/tiaodun_qishi_wuerlixi.png",
+  "path": "/assets/GERMANIC/tiaodun_qishi_wuerlixi.webp",
   "sha256": "89f22c4e08010c5a0027956709123ec9e8371dffba757316d50363a985326ccb",
   "W": 765,
   "H": 1024,
@@ -3768,7 +3768,7 @@
   "score": 0.912677526473999
  },
  {
-  "path": "/assets/GERMANIC/weijing_bergen_siweier.png",
+  "path": "/assets/GERMANIC/weijing_bergen_siweier.webp",
   "sha256": "f1d788e82b70a4a61dd04118f82881372e3520080b64c5112b00f3d81bd97a66",
   "W": 765,
   "H": 1024,
@@ -3780,7 +3780,7 @@
   "score": 0.893860936164856
  },
  {
-  "path": "/assets/GERMANIC/weijing_york_xuefuailike.png",
+  "path": "/assets/GERMANIC/weijing_york_xuefuailike.webp",
   "sha256": "d9d29e8f7d997138e5239d38f47dfc55b975e3a8569c22ceef3e54d33e4e18b6",
   "W": 765,
   "H": 1024,
@@ -3792,7 +3792,7 @@
   "score": 0.8910161256790161
  },
  {
-  "path": "/assets/GERMANIC/weixi_ansijiaer.png",
+  "path": "/assets/GERMANIC/weixi_ansijiaer.webp",
   "sha256": "8aa3beee483a9e4ff3109683d8d64c8ac144a58498cac6b5ef444ea241f17fb7",
   "W": 765,
   "H": 1024,
@@ -3804,7 +3804,7 @@
   "score": 0.9184009432792664
  },
  {
-  "path": "/assets/GERMANIC/wende_jieluobojue.png",
+  "path": "/assets/GERMANIC/wende_jieluobojue.webp",
   "sha256": "b6d16f47f25ed735e4150c8014627eb4bd85c48e768c43c03342fddf29acbbd0",
   "W": 765,
   "H": 1024,
@@ -3816,7 +3816,7 @@
   "score": 0.8756544589996338
  },
  {
-  "path": "/assets/HEXI/__闲置__CENTRAL_21.png",
+  "path": "/assets/HEXI/__闲置__CENTRAL_21.webp",
   "sha256": "3a10f0f632bb7c7144637838397725a210a8a0ee3848342b46fee1ecace1824b",
   "W": 768,
   "H": 1024,
@@ -3828,7 +3828,7 @@
   "score": 0.9007747173309326
  },
  {
-  "path": "/assets/HEXI/__闲置__HEXI_05.png",
+  "path": "/assets/HEXI/__闲置__HEXI_05.webp",
   "sha256": "f02397128f7cd2c068ed331aab847c6c7789c14c8d06cc8220bd829d1493775b",
   "W": 768,
   "H": 1024,
@@ -3840,7 +3840,7 @@
   "score": 0.9047659039497375
  },
  {
-  "path": "/assets/HEXI/__闲置__HEXI_07.png",
+  "path": "/assets/HEXI/__闲置__HEXI_07.webp",
   "sha256": "83d00b582dedf36727bcd2d146e6c5931675dfc4257c0e42f63ad5789fd3524f",
   "W": 765,
   "H": 1024,
@@ -3852,7 +3852,7 @@
   "score": 0.8949663043022156
  },
  {
-  "path": "/assets/HEXI/__闲置__HEXI_09.png",
+  "path": "/assets/HEXI/__闲置__HEXI_09.webp",
   "sha256": "2e90ef57ae24e5c57ab7098d96ff6757a467e647c15fa43738369d73dc225c15",
   "W": 765,
   "H": 1024,
@@ -3864,7 +3864,7 @@
   "score": 0.9171484112739563
  },
  {
-  "path": "/assets/HEXI/__闲置__HEXI_10.png",
+  "path": "/assets/HEXI/__闲置__HEXI_10.webp",
   "sha256": "b748efb3412f0e11c50673bb53fa8ad658c5bd7c7bcf9ff00f9c2c337aa68f34",
   "W": 768,
   "H": 1024,
@@ -3876,7 +3876,7 @@
   "score": 0.9088649153709412
  },
  {
-  "path": "/assets/HEXI/__闲置__HEXI_14.png",
+  "path": "/assets/HEXI/__闲置__HEXI_14.webp",
   "sha256": "54a17158029cd38732e54cb53d4d46ffb7c14d004afc33ac9b5d20ffbcbd158f",
   "W": 765,
   "H": 1024,
@@ -3888,7 +3888,7 @@
   "score": 0.9030939340591431
  },
  {
-  "path": "/assets/HEXI/__闲置__HEXI_15.png",
+  "path": "/assets/HEXI/__闲置__HEXI_15.webp",
   "sha256": "a7c81fd27868154f74cd3b192c158c3cc482aa6978ae21c3de07ddf75b93beaf",
   "W": 768,
   "H": 1024,
@@ -3900,7 +3900,7 @@
   "score": 0.9071598052978516
  },
  {
-  "path": "/assets/HEXI/__闲置__HEXI_16.png",
+  "path": "/assets/HEXI/__闲置__HEXI_16.webp",
   "sha256": "4a95f38d7537247aa25f2dbbad22d2dec67d9e0bc664bed76d40088678e80615",
   "W": 768,
   "H": 1024,
@@ -3912,7 +3912,7 @@
   "score": 0.9023592472076416
  },
  {
-  "path": "/assets/HEXI/__闲置__HEXI_17.png",
+  "path": "/assets/HEXI/__闲置__HEXI_17.webp",
   "sha256": "44864ff902d04d6c8331d521d28f24c687f9e2508e0e72ab1c772b5e50e15c90",
   "W": 765,
   "H": 1024,
@@ -3924,7 +3924,7 @@
   "score": 0.9162865877151489
  },
  {
-  "path": "/assets/HEXI/cangsong_machao.png",
+  "path": "/assets/HEXI/cangsong_machao.webp",
   "sha256": "29c32f1cea3fbb0ca9a7a0ee53ceda5cbab06338d79ee1ca8cf60228f9365761",
   "W": 765,
   "H": 1024,
@@ -3936,7 +3936,7 @@
   "score": 0.91788649559021
  },
  {
-  "path": "/assets/HEXI/chijin_qiewangshijia.png",
+  "path": "/assets/HEXI/chijin_qiewangshijia.webp",
   "sha256": "f803e5e8eb7328b36a599145e0e6a37fd39214fcc55ab9cfa8900bcb730a95db",
   "W": 765,
   "H": 1024,
@@ -3948,7 +3948,7 @@
   "score": 0.8896328210830688
  },
  {
-  "path": "/assets/HEXI/chile_hulvjin.png",
+  "path": "/assets/HEXI/chile_hulvjin.webp",
   "sha256": "ea456ee8d6224cbb0c4ef426e14b5f54f5208334774848b6cd57b3527fe31107",
   "W": 765,
   "H": 1024,
@@ -3960,7 +3960,7 @@
   "score": 0.8943184018135071
  },
  {
-  "path": "/assets/HEXI/dai_d_shijingtang.png",
+  "path": "/assets/HEXI/dai_d_shijingtang.webp",
   "sha256": "64ac55faf3f628198f918fe19279606e8c5bd17109ec6084015e6b3e437c00c5",
   "W": 765,
   "H": 1024,
@@ -3972,7 +3972,7 @@
   "score": 0.8834193348884583
  },
  {
-  "path": "/assets/HEXI/dangxiang_liyuanhao.png",
+  "path": "/assets/HEXI/dangxiang_liyuanhao.webp",
   "sha256": "cf6379d20ccf4b510b1fda7ddc1bb2a9cb8b6c0b7380fa3c57daeb796ac233f3",
   "W": 765,
   "H": 1024,
@@ -3984,7 +3984,7 @@
   "score": 0.8906219601631165
  },
  {
-  "path": "/assets/HEXI/erzhu_erzhurong.png",
+  "path": "/assets/HEXI/erzhu_erzhurong.webp",
   "sha256": "69530fe2572e91ee64d9e207390dd1441b4ff8c2c8e03f358fbf2bcf354bfa88",
   "W": 768,
   "H": 1024,
@@ -3996,7 +3996,7 @@
   "score": 0.9016493558883667
  },
  {
-  "path": "/assets/HEXI/guazhou_zhangshougui.png",
+  "path": "/assets/HEXI/guazhou_zhangshougui.webp",
   "sha256": "b0f0e3e422698c8e8381ec451a7136311473af4f9b4f9a9c96aa7dd529b97461",
   "W": 768,
   "H": 1024,
@@ -4008,7 +4008,7 @@
   "score": 0.916083812713623
  },
  {
-  "path": "/assets/HEXI/guiyi_caoyijin.png",
+  "path": "/assets/HEXI/guiyi_caoyijin.webp",
   "sha256": "635f09629845ccd5d0bc50b2c585716a825771049268842f4abf8205e479312b",
   "W": 768,
   "H": 1024,
@@ -4020,7 +4020,7 @@
   "score": 0.9195387959480286
  },
  {
-  "path": "/assets/HEXI/helian_helianbobo.png",
+  "path": "/assets/HEXI/helian_helianbobo.webp",
   "sha256": "1bb10aeae181bee90b0ee8033a5fa3ac3b9160fbea4c08b6a19d1adeb38981be",
   "W": 768,
   "H": 1024,
@@ -4032,7 +4032,7 @@
   "score": 0.9196829795837402
  },
  {
-  "path": "/assets/HEXI/huizhou_yaosi.png",
+  "path": "/assets/HEXI/huizhou_yaosi.webp",
   "sha256": "30324436e05fbe3ae652f7b7bd7b43baf738eece4d8bac1dfe3471796e4fed24",
   "W": 768,
   "H": 1024,
@@ -4044,7 +4044,7 @@
   "score": 0.9033398628234863
  },
  {
-  "path": "/assets/HEXI/hunxie_xuziwei.png",
+  "path": "/assets/HEXI/hunxie_xuziwei.webp",
   "sha256": "4c10f1d2c52140e72663b4db31f7a5866d962c46a5a8ceb2dccd5df84f29b48e",
   "W": 768,
   "H": 1024,
@@ -4056,7 +4056,7 @@
   "score": 0.9306885600090027
  },
  {
-  "path": "/assets/HEXI/juqu_d_juqumengxun.png",
+  "path": "/assets/HEXI/juqu_d_juqumengxun.webp",
   "sha256": "6947832c0256cfedb4f1bf7de059124a3c925921a40533def8bebbbccec741d7",
   "W": 765,
   "H": 1024,
@@ -4068,7 +4068,7 @@
   "score": 0.9073054194450378
  },
  {
-  "path": "/assets/HEXI/liangzhou_zhanggui.png",
+  "path": "/assets/HEXI/liangzhou_zhanggui.webp",
   "sha256": "7e8f5cde1e6cf30fbbce79ef20d26d24a59749868ba320e2eb5e288b89a9577b",
   "W": 768,
   "H": 1024,
@@ -4080,7 +4080,7 @@
   "score": 0.90474933385849
  },
  {
-  "path": "/assets/HEXI/lushui_dongzhuo.png",
+  "path": "/assets/HEXI/lushui_dongzhuo.webp",
   "sha256": "f26fd26e3a03210fa67740b0e9dbfb3e62b6ffd289406531b98ccc3b94faea7c",
   "W": 765,
   "H": 1024,
@@ -4092,7 +4092,7 @@
   "score": 0.9065194129943848
  },
  {
-  "path": "/assets/HEXI/qifu_d_qifuchipan.png",
+  "path": "/assets/HEXI/qifu_d_qifuchipan.webp",
   "sha256": "aac79c4bb3fd59e869f3617b22a5244a5861a27d1039fb9cc88953d85eccde2f",
   "W": 765,
   "H": 1024,
@@ -4104,7 +4104,7 @@
   "score": 0.9103214144706726
  },
  {
-  "path": "/assets/HEXI/weiming_weiminglinggong.png",
+  "path": "/assets/HEXI/weiming_weiminglinggong.webp",
   "sha256": "f40cb45cbd546b2bd5ab4ddb0d1a8915c79062fa96e6dc08bfe37cfeeb2c20fa",
   "W": 768,
   "H": 1024,
@@ -4116,7 +4116,7 @@
   "score": 0.9258320927619934
  },
  {
-  "path": "/assets/HEXI/xiazhou_lijiqian.png",
+  "path": "/assets/HEXI/xiazhou_lijiqian.webp",
   "sha256": "9814fee7068938e857c9797ef767a5d1ed2700dc6ce0418e5e16d66e4865fcc3",
   "W": 765,
   "H": 1024,
@@ -4128,7 +4128,7 @@
   "score": 0.8852324485778809
  },
  {
-  "path": "/assets/HEXI/xingxingxia_guoxiaoke.png",
+  "path": "/assets/HEXI/xingxingxia_guoxiaoke.webp",
   "sha256": "01adce56b2a1c4b5c723087d293f787adcd517bc165e0a69776d7ba5d6b24c0d",
   "W": 768,
   "H": 1024,
@@ -4140,7 +4140,7 @@
   "score": 0.9168702960014343
  },
  {
-  "path": "/assets/HEXI/yangguan_lihao.png",
+  "path": "/assets/HEXI/yangguan_lihao.webp",
   "sha256": "4d84800fbe9d39cdde5d674448c8991124c434300b351c7a0f79615a2c0eadff",
   "W": 768,
   "H": 1024,
@@ -4152,7 +4152,7 @@
   "score": 0.9028931260108948
  },
  {
-  "path": "/assets/HEXI/yeli_yeliwangrong.png",
+  "path": "/assets/HEXI/yeli_yeliwangrong.webp",
   "sha256": "87d93dca24c5adaccb10fb9f8a802a71116652e77645d6be099b0b63e7f1b7ff",
   "W": 765,
   "H": 1024,
@@ -4164,7 +4164,7 @@
   "score": 0.9009316563606262
  },
  {
-  "path": "/assets/HEXI/yingli_jilasiyi.png",
+  "path": "/assets/HEXI/yingli_jilasiyi.webp",
   "sha256": "c34a5eef430ffea4e40ba6099c8fe35a53e98e94f0ed017d510f2702466f8dae",
   "W": 765,
   "H": 1024,
@@ -4176,7 +4176,7 @@
   "score": 0.9321756362915039
  },
  {
-  "path": "/assets/HEXI/yuezhi_xihou.png",
+  "path": "/assets/HEXI/yuezhi_xihou.webp",
   "sha256": "8947b4613aee539e0644ff6c92468196c8c030f6d9523d6fa21b2f6654d89aef",
   "W": 765,
   "H": 1024,
@@ -4188,7 +4188,7 @@
   "score": 0.9235811233520508
  },
  {
-  "path": "/assets/JAPAN/__闲置__JAPAN_06.png",
+  "path": "/assets/JAPAN/__闲置__JAPAN_06.webp",
   "sha256": "d92db840bc1628a9c57dfe9432cb84ef340bb66b272d6941485bbf2b344c54e8",
   "W": 768,
   "H": 1024,
@@ -4200,7 +4200,7 @@
   "score": 0.9192271828651428
  },
  {
-  "path": "/assets/JAPAN/__闲置__JAPAN_08.png",
+  "path": "/assets/JAPAN/__闲置__JAPAN_08.webp",
   "sha256": "de44cb7bfdd0ccfa444658f83c84f81d060738fd9266becd283327aa5e84ba30",
   "W": 768,
   "H": 1024,
@@ -4212,7 +4212,7 @@
   "score": 0.9028915762901306
  },
  {
-  "path": "/assets/JAPAN/__闲置__JAPAN_09.png",
+  "path": "/assets/JAPAN/__闲置__JAPAN_09.webp",
   "sha256": "20d4edba58ac83327cf2317cd3993ce864c04fbf846965018f7c3a7dac83ed27",
   "W": 768,
   "H": 1024,
@@ -4224,7 +4224,7 @@
   "score": 0.9347304701805115
  },
  {
-  "path": "/assets/JAPAN/__闲置__JAPAN_14.png",
+  "path": "/assets/JAPAN/__闲置__JAPAN_14.webp",
   "sha256": "504a35d770cd46818f8638edc2ecf2eaeb5fb8e58748f2165a24af0e2d9cf35a",
   "W": 768,
   "H": 1024,
@@ -4236,7 +4236,7 @@
   "score": 0.9218172430992126
  },
  {
-  "path": "/assets/JAPAN/__闲置__JAPAN_17.png",
+  "path": "/assets/JAPAN/__闲置__JAPAN_17.webp",
   "sha256": "7a83b25f06d5b83d8a8877467d2b4ccab8dd4620aba064329e6d6ca63cfb3023",
   "W": 768,
   "H": 1024,
@@ -4248,7 +4248,7 @@
   "score": 0.9257339835166931
  },
  {
-  "path": "/assets/JAPAN/__闲置__JAPAN_19.png",
+  "path": "/assets/JAPAN/__闲置__JAPAN_19.webp",
   "sha256": "0fbb9b677a7b2d7c925f695346fedcd4d8027af0418d32008f17ee81dc4c9015",
   "W": 765,
   "H": 1024,
@@ -4260,7 +4260,7 @@
   "score": 0.9056239724159241
  },
  {
-  "path": "/assets/JAPAN/__闲置__JAPAN_20.png",
+  "path": "/assets/JAPAN/__闲置__JAPAN_20.webp",
   "sha256": "fe0e6fb94c365f7b2a734a4ee33b4bca6397d2bf9bb1f7aba9881050d0660267",
   "W": 765,
   "H": 1024,
@@ -4272,7 +4272,7 @@
   "score": 0.9023712873458862
  },
  {
-  "path": "/assets/JAPAN/__闲置__JAPAN_21.png",
+  "path": "/assets/JAPAN/__闲置__JAPAN_21.webp",
   "sha256": "321ae84d3d42848b51ecf847907385f8569370053a13d75cce666fcefa3390bd",
   "W": 768,
   "H": 1024,
@@ -4284,7 +4284,7 @@
   "score": 0.887596607208252
  },
  {
-  "path": "/assets/JAPAN/__闲置__JAPAN_24.png",
+  "path": "/assets/JAPAN/__闲置__JAPAN_24.webp",
   "sha256": "5a99010d957c144a9091ed927ed2064cfc3f138b53ed5e1e0ea80cf53f5997f0",
   "W": 768,
   "H": 1024,
@@ -4296,7 +4296,7 @@
   "score": 0.9078073501586914
  },
  {
-  "path": "/assets/JAPAN/__闲置__JAPAN_26.png",
+  "path": "/assets/JAPAN/__闲置__JAPAN_26.webp",
   "sha256": "9a4ff647bb5007cadd2a6a1a5dd9b8db3c91b87e20582411993214f9e84515cb",
   "W": 768,
   "H": 1024,
@@ -4308,7 +4308,7 @@
   "score": 0.928789496421814
  },
  {
-  "path": "/assets/JAPAN/__闲置__JAPAN_27.png",
+  "path": "/assets/JAPAN/__闲置__JAPAN_27.webp",
   "sha256": "f70341e99af62d244f5a3ac14016bf0c45dd0752467f97cced86328588c646c2",
   "W": 768,
   "H": 1024,
@@ -4320,7 +4320,7 @@
   "score": 0.9049710631370544
  },
  {
-  "path": "/assets/JAPAN/__闲置__JAPAN_28.png",
+  "path": "/assets/JAPAN/__闲置__JAPAN_28.webp",
   "sha256": "7de65c024032a884d8c93c90b7dac8766cf28b6c898f77bf26ed3e1c3cfb9e53",
   "W": 768,
   "H": 1024,
@@ -4332,7 +4332,7 @@
   "score": 0.8977923393249512
  },
  {
-  "path": "/assets/JAPAN/__闲置__JAPAN_29.png",
+  "path": "/assets/JAPAN/__闲置__JAPAN_29.webp",
   "sha256": "6dd713faf474dc14a9c0a12b9369bb3d646625187b71bd88e15bc9a49bb7885c",
   "W": 768,
   "H": 1024,
@@ -4344,7 +4344,7 @@
   "score": 0.9061136245727539
  },
  {
-  "path": "/assets/JAPAN/__闲置__JAPAN_30.png",
+  "path": "/assets/JAPAN/__闲置__JAPAN_30.webp",
   "sha256": "b3d2dae5ef19da9ee7f65b220db8803e43e907cdda67031bda0a15db3acd9890",
   "W": 768,
   "H": 1024,
@@ -4356,7 +4356,7 @@
   "score": 0.9047787189483643
  },
  {
-  "path": "/assets/JAPAN/__闲置__JAPAN_31.png",
+  "path": "/assets/JAPAN/__闲置__JAPAN_31.webp",
   "sha256": "331a783ebc432f186503adc764e9da2baf984102ed6c147c5645d1165d152c25",
   "W": 765,
   "H": 1024,
@@ -4368,7 +4368,7 @@
   "score": 0.8972961902618408
  },
  {
-  "path": "/assets/JAPAN/__闲置__JAPAN_32.png",
+  "path": "/assets/JAPAN/__闲置__JAPAN_32.webp",
   "sha256": "82c1a9af6f1626dbbcd00cac56ca0f88e4f2f0c3f06795b3c277ef0393b7e98c",
   "W": 768,
   "H": 1024,
@@ -4380,7 +4380,7 @@
   "score": 0.9260730743408203
  },
  {
-  "path": "/assets/JAPAN/__闲置__JAPAN_33.png",
+  "path": "/assets/JAPAN/__闲置__JAPAN_33.webp",
   "sha256": "9f445a932989fcffd043a12e4046f8e6342c660d67a1ba6f7fb742500687cef3",
   "W": 768,
   "H": 1024,
@@ -4392,7 +4392,7 @@
   "score": 0.9142568111419678
  },
  {
-  "path": "/assets/JAPAN/aizu_pushengshixiang.png",
+  "path": "/assets/JAPAN/aizu_pushengshixiang.webp",
   "sha256": "b60cedeb89ee3a412c1c0103fc665a6ea9c0aadb0d5348ac824808d31a2f216c",
   "W": 768,
   "H": 1024,
@@ -4404,7 +4404,7 @@
   "score": 0.9138198494911194
  },
  {
-  "path": "/assets/JAPAN/aki_maoliyuanjiu.png",
+  "path": "/assets/JAPAN/aki_maoliyuanjiu.webp",
   "sha256": "4887c4ca875f257bd27f9c04fda7c692ce63f2ad9f7dc9d0d7ec470fccfc63cd",
   "W": 768,
   "H": 1024,
@@ -4416,7 +4416,7 @@
   "score": 0.9014632105827332
  },
  {
-  "path": "/assets/JAPAN/anmei_yuwandaqin.png",
+  "path": "/assets/JAPAN/anmei_yuwandaqin.webp",
   "sha256": "a242f59952926a66a7b1ab7248879b276136afda073e3f0974a8f5747a8404bb",
   "W": 768,
   "H": 1024,
@@ -4428,7 +4428,7 @@
   "score": 0.9085108637809753
  },
  {
-  "path": "/assets/JAPAN/ashikaga_zulizunshi.png",
+  "path": "/assets/JAPAN/ashikaga_zulizunshi.webp",
   "sha256": "da0e648919321692f96bc5e1efa20ffb4100a6d2833db2af7005a9aa58e2d40f",
   "W": 765,
   "H": 1024,
@@ -4440,7 +4440,7 @@
   "score": 0.9112763404846191
  },
  {
-  "path": "/assets/JAPAN/beihai_shamusheyun.png",
+  "path": "/assets/JAPAN/beihai_shamusheyun.webp",
   "sha256": "e1f6beaf023160fdc46abc51e8e6addab0632a04144acb4b3d4e4312a7d223c6",
   "W": 765,
   "H": 1024,
@@ -4452,7 +4452,7 @@
   "score": 0.9275368452072144
  },
  {
-  "path": "/assets/JAPAN/chosokabe_changzongwobuyuanqin.png",
+  "path": "/assets/JAPAN/chosokabe_changzongwobuyuanqin.webp",
   "sha256": "7a30dd47dfa59146ca3fd3a372d2070e0ee3d35e114833bfbea1fca09942c5b0",
   "W": 768,
   "H": 1024,
@@ -4464,7 +4464,7 @@
   "score": 0.887677788734436
  },
  {
-  "path": "/assets/JAPAN/date_d_yidazhengzong.png",
+  "path": "/assets/JAPAN/date_d_yidazhengzong.webp",
   "sha256": "2534c24d1acc30190794eb2a2200b8b3a6b44274f7ad7dd3e33767fa5dbfd947",
   "W": 765,
   "H": 1024,
@@ -4476,7 +4476,7 @@
   "score": 0.8990967273712158
  },
  {
-  "path": "/assets/JAPAN/echigo_shangshanqianxin.png",
+  "path": "/assets/JAPAN/echigo_shangshanqianxin.webp",
   "sha256": "f36b739173a898ad70dc143e7c0c2e6373ccc81480b35631acf81523991414ad",
   "W": 768,
   "H": 1024,
@@ -4488,7 +4488,7 @@
   "score": 0.8857362866401672
  },
  {
-  "path": "/assets/JAPAN/edo_dechuanjiakang.png",
+  "path": "/assets/JAPAN/edo_dechuanjiakang.webp",
   "sha256": "f42c573ec8a8d70d3b05a3ad48fa044f9d4a83626be634e93b46557e98f288f1",
   "W": 768,
   "H": 1024,
@@ -4500,7 +4500,7 @@
   "score": 0.9160662293434143
  },
  {
-  "path": "/assets/JAPAN/fujiwara_yuanyijing.png",
+  "path": "/assets/JAPAN/fujiwara_yuanyijing.webp",
   "sha256": "f583f5f2b1349475d4352f7ec5d281039823a7210026a365d5dbe763df0340e6",
   "W": 765,
   "H": 1024,
@@ -4512,7 +4512,7 @@
   "score": 0.9197130799293518
  },
  {
-  "path": "/assets/JAPAN/gonggu_gonggudaozhu.png",
+  "path": "/assets/JAPAN/gonggu_gonggudaozhu.webp",
   "sha256": "da71c52415226caeacc5dc9d9661b664b6ef6ea10efad5e3fa31c288920efbd1",
   "W": 765,
   "H": 1024,
@@ -4524,7 +4524,7 @@
   "score": 0.8956719040870667
  },
  {
-  "path": "/assets/JAPAN/hashiba_fengchenxiuji.png",
+  "path": "/assets/JAPAN/hashiba_fengchenxiuji.webp",
   "sha256": "f1fcd2fb33df13cf7f6d7d86051f688df22dbbf7a3432e8807e9f3f23e06418f",
   "W": 765,
   "H": 1024,
@@ -4536,7 +4536,7 @@
   "score": 0.9135023355484009
  },
  {
-  "path": "/assets/JAPAN/higo_d_juchiwuguang.png",
+  "path": "/assets/JAPAN/higo_d_juchiwuguang.webp",
   "sha256": "3d6d2732a8bc241f6496637ea06078db1c9468c32c726334e87b105deace04ee",
   "W": 765,
   "H": 1024,
@@ -4548,7 +4548,7 @@
   "score": 0.9185954332351685
  },
  {
-  "path": "/assets/JAPAN/iga_d_baididanbo.png",
+  "path": "/assets/JAPAN/iga_d_baididanbo.webp",
   "sha256": "25e678d98638f871c6f347862db1f9fb5487f780e267d00be52e4d2eb44b5695",
   "W": 765,
   "H": 1024,
@@ -4560,7 +4560,7 @@
   "score": 0.8957241177558899
  },
  {
-  "path": "/assets/JAPAN/iyo_d_cunshangwuji.png",
+  "path": "/assets/JAPAN/iyo_d_cunshangwuji.webp",
   "sha256": "1e49640d6ba8b133076aebda651803278e87deba231ff65de5d257051f202246",
   "W": 765,
   "H": 1024,
@@ -4572,7 +4572,7 @@
   "score": 0.8912556171417236
  },
  {
-  "path": "/assets/JAPAN/izumo_shanzhonglujie.png",
+  "path": "/assets/JAPAN/izumo_shanzhonglujie.webp",
   "sha256": "5b212cc9e8b680af46695f5ee4331eebe9fb7a46922a2d30d4330f68421c1867",
   "W": 768,
   "H": 1024,
@@ -4584,7 +4584,7 @@
   "score": 0.9011563062667847
  },
  {
-  "path": "/assets/JAPAN/jibei2_qingshuizongzhi.png",
+  "path": "/assets/JAPAN/jibei2_qingshuizongzhi.webp",
   "sha256": "08a3db85f7d5dae44b860be14a465336e91ad9914efa1367744e2043348ff0a3",
   "W": 768,
   "H": 1024,
@@ -4596,7 +4596,7 @@
   "score": 0.9063057899475098
  },
  {
-  "path": "/assets/JAPAN/jinchuan_jinchuanyiyuan.png",
+  "path": "/assets/JAPAN/jinchuan_jinchuanyiyuan.webp",
   "sha256": "95f2d2feb53c1a3c31e7df26c80079cca4a3db1155ce3c21ddc45ea7bc6e2c94",
   "W": 765,
   "H": 1024,
@@ -4608,7 +4608,7 @@
   "score": 0.9052734375
  },
  {
-  "path": "/assets/JAPAN/kaga_d_xiajianlailian.png",
+  "path": "/assets/JAPAN/kaga_d_xiajianlailian.webp",
   "sha256": "e897d6e760697b339d0febc9bf4542b34ebf50d3e3fd455b3e5e1c420703fda8",
   "W": 768,
   "H": 1024,
@@ -4620,7 +4620,7 @@
   "score": 0.9288124442100525
  },
  {
-  "path": "/assets/JAPAN/kai_wutianxinxuan.png",
+  "path": "/assets/JAPAN/kai_wutianxinxuan.webp",
   "sha256": "b57166ecb3cd32ef087f64ed78861077a32d8a4eeaec7f43027a1fdce5bc3d96",
   "W": 768,
   "H": 1024,
@@ -4632,7 +4632,7 @@
   "score": 0.9081332087516785
  },
  {
-  "path": "/assets/JAPAN/kakizaki_liqiqingguang.png",
+  "path": "/assets/JAPAN/kakizaki_liqiqingguang.webp",
   "sha256": "1bf3afc2e5b8cbf621ede56bbcfd839ba87e0bca8744f2025b0dc0c87fb48390",
   "W": 768,
   "H": 1024,
@@ -4644,7 +4644,7 @@
   "score": 0.9124682545661926
  },
  {
-  "path": "/assets/JAPAN/mino_dagujiji.png",
+  "path": "/assets/JAPAN/mino_dagujiji.webp",
   "sha256": "9e8cb3148dcc5644a0022e81e4a754ecf306ee9d7529eef3e8b757ceaff3980e",
   "W": 765,
   "H": 1024,
@@ -4656,7 +4656,7 @@
   "score": 0.8962679505348206
  },
  {
-  "path": "/assets/JAPAN/nanbu_nanbuqingzheng.png",
+  "path": "/assets/JAPAN/nanbu_nanbuqingzheng.webp",
   "sha256": "7961d9892adc42ee684f68bafce14a447f23445118eb18f5ba89d4876061b4ce",
   "W": 768,
   "H": 1024,
@@ -4668,7 +4668,7 @@
   "score": 0.9263741374015808
  },
  {
-  "path": "/assets/JAPAN/osumi_ganfujianxu.png",
+  "path": "/assets/JAPAN/osumi_ganfujianxu.webp",
   "sha256": "0c677503ddead92a13b0e8b37c78b9f943706e8baad141ed29097c6f8d5edfde",
   "W": 765,
   "H": 1024,
@@ -4680,7 +4680,7 @@
   "score": 0.895521879196167
  },
  {
-  "path": "/assets/JAPAN/otomo_d_lihuadaoxue.png",
+  "path": "/assets/JAPAN/otomo_d_lihuadaoxue.webp",
   "sha256": "ee4259011e7539be219824ef4823c59508d1e9a68baba2bd8904f1d5345676bb",
   "W": 765,
   "H": 1024,
@@ -4692,7 +4692,7 @@
   "score": 0.9219340085983276
  },
  {
-  "path": "/assets/JAPAN/owari_zhitianxinchang.png",
+  "path": "/assets/JAPAN/owari_zhitianxinchang.webp",
   "sha256": "453dea844a9e136d99fefa092a869fa090ad83c0a63b8ee89404f107eab07191",
   "W": 765,
   "H": 1024,
@@ -4704,7 +4704,7 @@
   "score": 0.93243408203125
  },
  {
-  "path": "/assets/JAPAN/ryukyu_shangbazhi.png",
+  "path": "/assets/JAPAN/ryukyu_shangbazhi.webp",
   "sha256": "185f5e939feb072f813b79fd02813917ea6c8c3a40f3dc799c006846ad557824",
   "W": 765,
   "H": 1024,
@@ -4716,7 +4716,7 @@
   "score": 0.8984839916229248
  },
  {
-  "path": "/assets/JAPAN/sagami_beitiaoshikang.png",
+  "path": "/assets/JAPAN/sagami_beitiaoshikang.webp",
   "sha256": "33a8d6382b37e21163905863d5999d73e28ecfab96847070977496fc89d46d3c",
   "W": 765,
   "H": 1024,
@@ -4728,7 +4728,7 @@
   "score": 0.9174509644508362
  },
  {
-  "path": "/assets/JAPAN/sanada_d_zhentianxingcun.png",
+  "path": "/assets/JAPAN/sanada_d_zhentianxingcun.webp",
   "sha256": "6f17b14a8217a55a43f25e837daa34d50ed9ceeaa1d0694585e5670f12171bc5",
   "W": 765,
   "H": 1024,
@@ -4740,7 +4740,7 @@
   "score": 0.894722580909729
  },
  {
-  "path": "/assets/JAPAN/satsuma_daojinjiajiu.png",
+  "path": "/assets/JAPAN/satsuma_daojinjiajiu.webp",
   "sha256": "9878e882eb7d1c00f7633617d29b0ea9cbe176eb5e2585a4e7999ac62d0aa081",
   "W": 765,
   "H": 1024,
@@ -4752,7 +4752,7 @@
   "score": 0.9025800824165344
  },
  {
-  "path": "/assets/JAPAN/shimotsuke_yudougongguanggang.png",
+  "path": "/assets/JAPAN/shimotsuke_yudougongguanggang.webp",
   "sha256": "b399d3ccfc0950f2a0b5598ae8e2da2c7ed0a3cd73bed60ce6e7fdb04c29937f",
   "W": 768,
   "H": 1024,
@@ -4764,7 +4764,7 @@
   "score": 0.8876678347587585
  },
  {
-  "path": "/assets/JAPAN/so_zongyizhi.png",
+  "path": "/assets/JAPAN/so_zongyizhi.webp",
   "sha256": "330070a272ccb4f5891fc70bb8580ec7d6ff66f4d34905dcca7db9e5d2408992",
   "W": 768,
   "H": 1024,
@@ -4776,7 +4776,7 @@
   "score": 0.906822144985199
  },
  {
-  "path": "/assets/JAPAN/suwa_d_zoufanglaizhong.png",
+  "path": "/assets/JAPAN/suwa_d_zoufanglaizhong.webp",
   "sha256": "ac4f78e09e14aeb9b4dfa8d2dce76f0084d9799644283d435e8f1059859c62c1",
   "W": 768,
   "H": 1024,
@@ -4788,7 +4788,7 @@
   "score": 0.9062197804450989
  },
  {
-  "path": "/assets/JAPAN/taira_pingzhisheng.png",
+  "path": "/assets/JAPAN/taira_pingzhisheng.webp",
   "sha256": "e8539524d92909400fe6b60ab58db9d4bfb99756d4099f5cb7f882de5c6dd9e6",
   "W": 768,
   "H": 1024,
@@ -4800,7 +4800,7 @@
   "score": 0.927497148513794
  },
  {
-  "path": "/assets/JAPAN/totomi_jiujingzhongci.png",
+  "path": "/assets/JAPAN/totomi_jiujingzhongci.webp",
   "sha256": "a553627c450bd016d7f49bc59251157bf0547379381592edd26247fc6d7fcabe",
   "W": 768,
   "H": 1024,
@@ -4812,7 +4812,7 @@
   "score": 0.9169849753379822
  },
  {
-  "path": "/assets/JAPAN/yamato_nanmuzhengcheng.png",
+  "path": "/assets/JAPAN/yamato_nanmuzhengcheng.webp",
   "sha256": "4fb1f11f0a3b2ed9763ec276a0ffbcc4d3f66db35e8915381888addfb72a6659",
   "W": 768,
   "H": 1024,
@@ -4824,7 +4824,7 @@
   "score": 0.9122443199157715
  },
  {
-  "path": "/assets/JAPAN/yizhi_beigou.png",
+  "path": "/assets/JAPAN/yizhi_beigou.webp",
   "sha256": "bcb57339cbbcd99a460fefd9aa8797e6b0094655f7fe96e26b18668c2b33c08d",
   "W": 768,
   "H": 1024,
@@ -4836,7 +4836,7 @@
   "score": 0.9255080819129944
  },
  {
-  "path": "/assets/JAPAN/zhuqian_shaoerzineng.png",
+  "path": "/assets/JAPAN/zhuqian_shaoerzineng.webp",
   "sha256": "e1c73db482bd0cecc54193837b15ca3491b323045a409e3a487b3ba1b214ab76",
   "W": 765,
   "H": 1024,
@@ -4848,7 +4848,7 @@
   "score": 0.9330043792724609
  },
  {
-  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_01.png",
+  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_01.webp",
   "sha256": "f919117bb1d430a5179c4b368ef7d89ae6c3ba6d70fdbdde749f0cf4c767a807",
   "W": 765,
   "H": 1024,
@@ -4860,7 +4860,7 @@
   "score": 0.924213707447052
  },
  {
-  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_05.png",
+  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_05.webp",
   "sha256": "d4055c106467cfbeabbfa84438254c1f7df76d82bd07cb19e719367060c7c804",
   "W": 765,
   "H": 1024,
@@ -4872,7 +4872,7 @@
   "score": 0.9208690524101257
  },
  {
-  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_11.png",
+  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_11.webp",
   "sha256": "f91095d6dddb8884d4f9946c19df79b0c503db712ffc225e7711a9c7735422e4",
   "W": 765,
   "H": 1024,
@@ -4884,7 +4884,7 @@
   "score": 0.9223442077636719
  },
  {
-  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_16.png",
+  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_16.webp",
   "sha256": "3e3d91d226f701c5f65818126c03db99dcb093e5885707aca03510c5c91a8e22",
   "W": 765,
   "H": 1024,
@@ -4896,7 +4896,7 @@
   "score": 0.9080758094787598
  },
  {
-  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_19.png",
+  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_19.webp",
   "sha256": "6a27d8676a88492669fb0444a4c05aa5238025f86114283256f764bc8cd9c0cb",
   "W": 765,
   "H": 1024,
@@ -4908,7 +4908,7 @@
   "score": 0.8872636556625366
  },
  {
-  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_22.png",
+  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_22.webp",
   "sha256": "35083e7b022d9dbc40fb38e51f64dbaa5b6d3707e07a94b3767c06c26cba0db8",
   "W": 765,
   "H": 1024,
@@ -4920,7 +4920,7 @@
   "score": 0.9075711369514465
  },
  {
-  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_23.png",
+  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_23.webp",
   "sha256": "74b1a96e4168129d923e84acf933ad52991d0af6612c2018656e8f7ea93da9fb",
   "W": 765,
   "H": 1024,
@@ -4932,7 +4932,7 @@
   "score": 0.9296920895576477
  },
  {
-  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_25.png",
+  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_25.webp",
   "sha256": "7fa15bc972efdbe561434d36a7b1ad3a0d453cb4a001e41a190db62421c59c3d",
   "W": 765,
   "H": 1024,
@@ -4944,7 +4944,7 @@
   "score": 0.8888393044471741
  },
  {
-  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_27.png",
+  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_27.webp",
   "sha256": "1b17a0fd7098cf09239358f4632b0daecf3bebca07e439b7d70d9a79e66edc35",
   "W": 765,
   "H": 1024,
@@ -4956,7 +4956,7 @@
   "score": 0.9087676405906677
  },
  {
-  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_28.png",
+  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_28.webp",
   "sha256": "b71b91198fafaa25725318ababff06e98bec3e1ed82a3d1476a079d7fb7f0031",
   "W": 765,
   "H": 1024,
@@ -4968,7 +4968,7 @@
   "score": 0.8967779874801636
  },
  {
-  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_29.png",
+  "path": "/assets/JIANGNAN/__闲置__JIANGNAN_29.webp",
   "sha256": "d0aad3d98122a2f52baf766c85755e2732d41a9cb0439dbd36828033a08a7d4c",
   "W": 768,
   "H": 1024,
@@ -4980,7 +4980,7 @@
   "score": 0.883531391620636
  },
  {
-  "path": "/assets/JIANGNAN/__闲置__LINGNAN_04.png",
+  "path": "/assets/JIANGNAN/__闲置__LINGNAN_04.webp",
   "sha256": "8a2ea1e373878fdbcf5473b0c678c8ceec3d5283c6ddc0ac66fcfbc7c9318377",
   "W": 765,
   "H": 1024,
@@ -4992,7 +4992,7 @@
   "score": 0.9410361647605896
  },
  {
-  "path": "/assets/JIANGNAN/chen_chenbaxian.png",
+  "path": "/assets/JIANGNAN/chen_chenbaxian.webp",
   "sha256": "5da142208421ba84a8a52824d9c5656998469dae04d5c9c121abd4d476984a73",
   "W": 765,
   "H": 1024,
@@ -5004,7 +5004,7 @@
   "score": 0.8812809586524963
  },
  {
-  "path": "/assets/JIANGNAN/danyang_huanwen.png",
+  "path": "/assets/JIANGNAN/danyang_huanwen.webp",
   "sha256": "15d224f51ae7a5ece77bbd26916cfcda93fcac98dae9f012df6f9cfc3ced2ae5",
   "W": 765,
   "H": 1024,
@@ -5016,7 +5016,7 @@
   "score": 0.8700597286224365
  },
  {
-  "path": "/assets/JIANGNAN/fang_guozhen_fangguozhen.png",
+  "path": "/assets/JIANGNAN/fang_guozhen_fangguozhen.webp",
   "sha256": "b921e525262181db1dd59d8cf534796555a32e81840564c5a1fd3df344decffd",
   "W": 765,
   "H": 1024,
@@ -5028,7 +5028,7 @@
   "score": 0.9065045118331909
  },
  {
-  "path": "/assets/JIANGNAN/fu2_zhoudi.png",
+  "path": "/assets/JIANGNAN/fu2_zhoudi.webp",
   "sha256": "e9ed10ef632ed87353fc510f878a2e801ea251eb145299cbfc69513577a7de8b",
   "W": 765,
   "H": 1024,
@@ -5040,7 +5040,7 @@
   "score": 0.9266124963760376
  },
  {
-  "path": "/assets/JIANGNAN/hao_d_weirui.png",
+  "path": "/assets/JIANGNAN/hao_d_weirui.webp",
   "sha256": "35f6d49747ac3a54e38cf7d84a0bc986ff0bd16943961fd7108a614cac0bcd5c",
   "W": 768,
   "H": 1024,
@@ -5052,7 +5052,7 @@
   "score": 0.9124616980552673
  },
  {
-  "path": "/assets/JIANGNAN/heng_hetengjiao.png",
+  "path": "/assets/JIANGNAN/heng_hetengjiao.webp",
   "sha256": "5efd80ee202bbd030a7c34ac266cc44f335b5048c3e52ad442a915c9ddfc6e7d",
   "W": 765,
   "H": 1024,
@@ -5064,7 +5064,7 @@
   "score": 0.9214794039726257
  },
  {
-  "path": "/assets/JIANGNAN/hongzhou_zhuwenzheng.png",
+  "path": "/assets/JIANGNAN/hongzhou_zhuwenzheng.webp",
   "sha256": "d9867c4541e534860cc017bc2c91cba46d6e0be2eb1229c485db2802e5e200c1",
   "W": 765,
   "H": 1024,
@@ -5076,7 +5076,7 @@
   "score": 0.9161293506622314
  },
  {
-  "path": "/assets/JIANGNAN/hu_d_husansheng.png",
+  "path": "/assets/JIANGNAN/hu_d_husansheng.webp",
   "sha256": "873ae617c2f606c7c59b5732481aab072d4cda5bf47c41878efb6b2bb84eecce",
   "W": 765,
   "H": 1024,
@@ -5088,7 +5088,7 @@
   "score": 0.8994123339653015
  },
  {
-  "path": "/assets/JIANGNAN/jiang_s_huanggai.png",
+  "path": "/assets/JIANGNAN/jiang_s_huanggai.webp",
   "sha256": "9d8d7f7f846b0010716dfc8b461af6b1f5255b72c4fad4e493b4baf44f5f4dd2",
   "W": 765,
   "H": 1024,
@@ -5100,7 +5100,7 @@
   "score": 0.8082391619682312
  },
  {
-  "path": "/assets/JIANGNAN/jinling_tandaoji.png",
+  "path": "/assets/JIANGNAN/jinling_tandaoji.webp",
   "sha256": "ed08b60cfa34bf49ad572b496b10b5200356035601a99697220c147e3cc08d48",
   "W": 765,
   "H": 1024,
@@ -5112,7 +5112,7 @@
   "score": 0.8933567404747009
  },
  {
-  "path": "/assets/JIANGNAN/jiujiang_zhouyu.png",
+  "path": "/assets/JIANGNAN/jiujiang_zhouyu.webp",
   "sha256": "fa332bae2dea55259634b1ed7ca733617b5083716af0d3c321a80c0a21d90e88",
   "W": 765,
   "H": 1024,
@@ -5124,7 +5124,7 @@
   "score": 0.9224558472633362
  },
  {
-  "path": "/assets/JIANGNAN/kejia_huangfeng.png",
+  "path": "/assets/JIANGNAN/kejia_huangfeng.webp",
   "sha256": "fb8e8665e9c7ba931730752da431de9940b8486e7358fb0c6459e89ec488b7fb",
   "W": 765,
   "H": 1024,
@@ -5136,7 +5136,7 @@
   "score": 0.9147197604179382
  },
  {
-  "path": "/assets/JIANGNAN/linshihong_linshihong.png",
+  "path": "/assets/JIANGNAN/linshihong_linshihong.webp",
   "sha256": "2958ec848af431a07c596ef1816f62f3aab36e8f2501820b9c6a2b7ff790807e",
   "W": 765,
   "H": 1024,
@@ -5148,7 +5148,7 @@
   "score": 0.8909616470336914
  },
  {
-  "path": "/assets/JIANGNAN/liu_yingbu.png",
+  "path": "/assets/JIANGNAN/liu_yingbu.webp",
   "sha256": "0768f88e8faf5acb42ca0da204416b4cdfa0b834f0a4fabf10c0a6ad58485558",
   "W": 765,
   "H": 1024,
@@ -5160,7 +5160,7 @@
   "score": 0.9059162139892578
  },
  {
-  "path": "/assets/JIANGNAN/lujian_zhanghuangyan.png",
+  "path": "/assets/JIANGNAN/lujian_zhanghuangyan.webp",
   "sha256": "8715d4d99a4d2d1f50d20d8ab878a6251df77cc17d557564d514ef4f37868c11",
   "W": 765,
   "H": 1024,
@@ -5172,7 +5172,7 @@
   "score": 0.9246439933776855
  },
  {
-  "path": "/assets/JIANGNAN/min_wangshenzhi.png",
+  "path": "/assets/JIANGNAN/min_wangshenzhi.webp",
   "sha256": "7c4344baf4d357e4bb1dda2946de1d2776581e203116d667dcdf127d5f14737f",
   "W": 765,
   "H": 1024,
@@ -5184,7 +5184,7 @@
   "score": 0.9124111533164978
  },
  {
-  "path": "/assets/JIANGNAN/ouyang_ouyangwei.png",
+  "path": "/assets/JIANGNAN/ouyang_ouyangwei.webp",
   "sha256": "5f5f9e5aae5fd478444f78bc0370f2af7409bb9bace138ea72a7a9f590a05720",
   "W": 765,
   "H": 1024,
@@ -5196,7 +5196,7 @@
   "score": 0.899768054485321
  },
  {
-  "path": "/assets/JIANGNAN/qian_d_yudayou.png",
+  "path": "/assets/JIANGNAN/qian_d_yudayou.webp",
   "sha256": "84b0d8ae2e35623620608de1d56a604ce0fd380bcfed9e1be977b566e0630137",
   "W": 765,
   "H": 1024,
@@ -5208,7 +5208,7 @@
   "score": 0.9075597524642944
  },
  {
-  "path": "/assets/JIANGNAN/qiufu_qiufu.png",
+  "path": "/assets/JIANGNAN/qiufu_qiufu.webp",
   "sha256": "bc044be28ed659437852a43e6b2c48931195d42ce1eb201ce677150de75a2442",
   "W": 765,
   "H": 1024,
@@ -5220,7 +5220,7 @@
   "score": 0.9053293466567993
  },
  {
-  "path": "/assets/JIANGNAN/quanzhou_liucongxiao.png",
+  "path": "/assets/JIANGNAN/quanzhou_liucongxiao.webp",
   "sha256": "7fc0c93ddb87324225175476e409f86329d937a505be5e82a6651b8927b2ff9e",
   "W": 723,
   "H": 1024,
@@ -5232,7 +5232,7 @@
   "score": 0.9155261516571045
  },
  {
-  "path": "/assets/JIANGNAN/ruochu_doulian.png",
+  "path": "/assets/JIANGNAN/ruochu_doulian.webp",
   "sha256": "9cc9106a8e72f98760a609bc1cf0aed9ab420693ada51990b20bef62722ebb1d",
   "W": 765,
   "H": 1024,
@@ -5244,7 +5244,7 @@
   "score": 0.91929030418396
  },
  {
-  "path": "/assets/JIANGNAN/shanyue_sunce.png",
+  "path": "/assets/JIANGNAN/shanyue_sunce.webp",
   "sha256": "45ae78a40a5890f8806eb8349be88841b5d80973ce87c45fc33c6c68bcc17888",
   "W": 768,
   "H": 1024,
@@ -5256,7 +5256,7 @@
   "score": 0.9014738202095032
  },
  {
-  "path": "/assets/JIANGNAN/shaozhou_d_mayin.png",
+  "path": "/assets/JIANGNAN/shaozhou_d_mayin.webp",
   "sha256": "eb112266d9e78358e2b91096a8a7c7a67d206da56c4194a361202df3e614fe01",
   "W": 765,
   "H": 1024,
@@ -5268,7 +5268,7 @@
   "score": 0.8980191349983215
  },
  {
-  "path": "/assets/JIANGNAN/she_ethnic_leiwanxing.png",
+  "path": "/assets/JIANGNAN/she_ethnic_leiwanxing.webp",
   "sha256": "2a5e1a2a7281698804db6eed8d6e53bbc924eee99a0de6a5c132471947dd1c19",
   "W": 765,
   "H": 1024,
@@ -5280,7 +5280,7 @@
   "score": 0.8721981644630432
  },
  {
-  "path": "/assets/JIANGNAN/sui_yangjian.png",
+  "path": "/assets/JIANGNAN/sui_yangjian.webp",
   "sha256": "e95feecf54cc9f7b20ae0c47baf886b5a92de1b1ff4ecad598b58778717b1e73",
   "W": 765,
   "H": 1024,
@@ -5292,7 +5292,7 @@
   "score": 0.8722115159034729
  },
  {
-  "path": "/assets/JIANGNAN/sunwu_d_sunquan.png",
+  "path": "/assets/JIANGNAN/sunwu_d_sunquan.webp",
   "sha256": "b7ff1639c9f81ef0f1d218959d3134cb89ebcc2c67bf4d3b3e88eef9d4e82b6c",
   "W": 765,
   "H": 1024,
@@ -5304,7 +5304,7 @@
   "score": 0.9185760617256165
  },
  {
-  "path": "/assets/JIANGNAN/taizhou_libian.png",
+  "path": "/assets/JIANGNAN/taizhou_libian.webp",
   "sha256": "764496563901889c8af3ae9793b0128eea24b2b50d585b29644313d8561c7694",
   "W": 765,
   "H": 1024,
@@ -5316,7 +5316,7 @@
   "score": 0.9066054224967957
  },
  {
-  "path": "/assets/JIANGNAN/tongma_taishici.png",
+  "path": "/assets/JIANGNAN/tongma_taishici.webp",
   "sha256": "bd2027bcaf20d8bd6b77472f7be9f014e800b55337fcb9b00b1c5669e71a2862",
   "W": 768,
   "H": 1024,
@@ -5328,7 +5328,7 @@
   "score": 0.9106891751289368
  },
  {
-  "path": "/assets/JIANGNAN/wan_liuyuan.png",
+  "path": "/assets/JIANGNAN/wan_liuyuan.webp",
   "sha256": "6d1062f67d9b790609b3854f367aec218e58f5e6fae7fbdfc048a3b108ee2c9f",
   "W": 765,
   "H": 1024,
@@ -5340,7 +5340,7 @@
   "score": 0.9035405516624451
  },
  {
-  "path": "/assets/JIANGNAN/wan_lukang.png",
+  "path": "/assets/JIANGNAN/wan_lukang.webp",
   "sha256": "9849ada63fee88e64363d448b08a76585c77d6a09af5ccc4c2d4ff497ccaf6d0",
   "W": 765,
   "H": 1024,
@@ -5352,7 +5352,7 @@
   "score": 0.9271493554115295
  },
  {
-  "path": "/assets/JIANGNAN/wang_d_liuyu.png",
+  "path": "/assets/JIANGNAN/wang_d_liuyu.webp",
   "sha256": "533429dea9789059126c410e1217eef59dad2d2a85133368645227cf6bbae48b",
   "W": 765,
   "H": 1024,
@@ -5364,7 +5364,7 @@
   "score": 0.9064850211143494
  },
  {
-  "path": "/assets/JIANGNAN/wang_s_wanghua.png",
+  "path": "/assets/JIANGNAN/wang_s_wanghua.webp",
   "sha256": "dbab28e20b7d135443aa4dfa85d794866a3129e0575fca80ec2abbbc300112e6",
   "W": 765,
   "H": 1024,
@@ -5376,7 +5376,7 @@
   "score": 0.915205180644989
  },
  {
-  "path": "/assets/JIANGNAN/wenling_shilang.png",
+  "path": "/assets/JIANGNAN/wenling_shilang.webp",
   "sha256": "fb4a43f6814a86a02ca00ff45dd701d948891e81cb93ec8f353cf731c6410ecb",
   "W": 765,
   "H": 1024,
@@ -5388,7 +5388,7 @@
   "score": 0.9098663926124573
  },
  {
-  "path": "/assets/JIANGNAN/wenzhou_fangguozhen.png",
+  "path": "/assets/JIANGNAN/wenzhou_fangguozhen.webp",
   "sha256": "04252f26cc152048a53e804c450d0ab8d980cd1019df88bff0b8eb43b6957ae9",
   "W": 765,
   "H": 1024,
@@ -5400,7 +5400,7 @@
   "score": 0.9101225733757019
  },
  {
-  "path": "/assets/JIANGNAN/wuling_xiangdancheng.png",
+  "path": "/assets/JIANGNAN/wuling_xiangdancheng.webp",
   "sha256": "7268361cd3a6e0c08f8cf582e3a6fc39c8abe31f848c88accbdc10a785079c8c",
   "W": 765,
   "H": 1024,
@@ -5412,7 +5412,7 @@
   "score": 0.9035805463790894
  },
  {
-  "path": "/assets/JIANGNAN/wuwu_d_lvmeng.png",
+  "path": "/assets/JIANGNAN/wuwu_d_lvmeng.webp",
   "sha256": "859f6ed06b2b1f2cce9c3b44dac6e6719a22048fa88cdda6bdbb6447f7a3e4c0",
   "W": 765,
   "H": 1024,
@@ -5424,7 +5424,7 @@
   "score": 0.8655021786689758
  },
  {
-  "path": "/assets/JIANGNAN/wuyue_qianliu.png",
+  "path": "/assets/JIANGNAN/wuyue_qianliu.webp",
   "sha256": "4d6a8c1a1c5928adfa511e5a39ec07d4da5c9ed28234c693e66ff405b005faac",
   "W": 765,
   "H": 1024,
@@ -5436,7 +5436,7 @@
   "score": 0.9344934225082397
  },
  {
-  "path": "/assets/JIANGNAN/xiao_d_xiaoyan.png",
+  "path": "/assets/JIANGNAN/xiao_d_xiaoyan.webp",
   "sha256": "c997e1806fd1a34de9494d61d850f69b5fdab269e5226f92a9a782fb87813afb",
   "W": 765,
   "H": 1024,
@@ -5448,7 +5448,7 @@
   "score": 0.8987493515014648
  },
  {
-  "path": "/assets/JIANGNAN/xie_xiefangde.png",
+  "path": "/assets/JIANGNAN/xie_xiefangde.webp",
   "sha256": "38e753de9f4673b92966475982c30d6fdd86d06e73056bc4984096db8ba6da78",
   "W": 765,
   "H": 1024,
@@ -5460,7 +5460,7 @@
   "score": 0.902897834777832
  },
  {
-  "path": "/assets/JIANGNAN/yang_zhou_yangxingmi.png",
+  "path": "/assets/JIANGNAN/yang_zhou_yangxingmi.webp",
   "sha256": "e6f4861a487b60c1e30152a33b6b9cc9b989a8098e52a7e6ee588bdecd7602b3",
   "W": 765,
   "H": 1024,
@@ -5472,7 +5472,7 @@
   "score": 0.9212262034416199
  },
  {
-  "path": "/assets/JIANGNAN/yezongliu_yezongliu.png",
+  "path": "/assets/JIANGNAN/yezongliu_yezongliu.webp",
   "sha256": "fe5f0499a06814af70c7e282068dcdc8b808a7a842cbbf68ef69daa4a2c8f6b5",
   "W": 765,
   "H": 1024,
@@ -5484,7 +5484,7 @@
   "score": 0.9268970489501953
  },
  {
-  "path": "/assets/JIANGNAN/ying_caojingzong.png",
+  "path": "/assets/JIANGNAN/ying_caojingzong.webp",
   "sha256": "40b21d92183f0d1c6b22f747fc73d5731473b265d2f27b746ebcc8683554d57a",
   "W": 765,
   "H": 1024,
@@ -5496,7 +5496,7 @@
   "score": 0.9176428318023682
  },
  {
-  "path": "/assets/JIANGNAN/yiyang_d_mengzongzheng.png",
+  "path": "/assets/JIANGNAN/yiyang_d_mengzongzheng.webp",
   "sha256": "7c0c74c68f8e0b78a6bdf79eeefe8a146b44a9408e206326224b1e88c9bfdd7c",
   "W": 765,
   "H": 1024,
@@ -5508,7 +5508,7 @@
   "score": 0.9088908433914185
  },
  {
-  "path": "/assets/JIANGNAN/yue_d_lusu.png",
+  "path": "/assets/JIANGNAN/yue_d_lusu.webp",
   "sha256": "9573e68789f3eda9f7db3481e695df7bdae68707488b92ad792d3fc7b92c66ac",
   "W": 765,
   "H": 1024,
@@ -5520,7 +5520,7 @@
   "score": 0.8752264380455017
  },
  {
-  "path": "/assets/JIANGNAN/zhong_xiexuan.png",
+  "path": "/assets/JIANGNAN/zhong_xiexuan.webp",
   "sha256": "f52af99eaa7b7432f4071df985f3685970648c6fdc053e61fefee031fa43a288",
   "W": 765,
   "H": 1024,
@@ -5532,7 +5532,7 @@
   "score": 0.9019111394882202
  },
  {
-  "path": "/assets/KOREA/__闲置__KOREA_02.png",
+  "path": "/assets/KOREA/__闲置__KOREA_02.webp",
   "sha256": "1fe96fc214a589ce0fa29dc9e869f0dfffb106c3f84e282e9a454ec222e86728",
   "W": 768,
   "H": 1024,
@@ -5544,7 +5544,7 @@
   "score": 0.9004151225090027
  },
  {
-  "path": "/assets/KOREA/__闲置__KOREA_08.png",
+  "path": "/assets/KOREA/__闲置__KOREA_08.webp",
   "sha256": "48bdba256b19ae80926d55649bd6a848435c01abfc1f647937b658d3a46dcf35",
   "W": 765,
   "H": 1023,
@@ -5556,7 +5556,7 @@
   "score": 0.8904321789741516
  },
  {
-  "path": "/assets/KOREA/__闲置__KOREA_09.png",
+  "path": "/assets/KOREA/__闲置__KOREA_09.webp",
   "sha256": "5bd48230cf57364732768f16cae36f2e2ac5184426e4593064f4319055bcb923",
   "W": 765,
   "H": 1024,
@@ -5568,7 +5568,7 @@
   "score": 0.8720948696136475
  },
  {
-  "path": "/assets/KOREA/baiji_jiebo.png",
+  "path": "/assets/KOREA/baiji_jiebo.webp",
   "sha256": "3cb2bef8d850e740b675f9e0fc873c6ddde0fca4e804e83dc010b2b614218264",
   "W": 768,
   "H": 1024,
@@ -5580,7 +5580,7 @@
   "score": 0.8665263652801514
  },
  {
-  "path": "/assets/KOREA/chen3_jizhun.png",
+  "path": "/assets/KOREA/chen3_jizhun.webp",
   "sha256": "6e9828afdd292a34b2d8b068b5a1d55160b924d1481a9934a828ebf36f99f2b8",
   "W": 768,
   "H": 1024,
@@ -5592,7 +5592,7 @@
   "score": 0.9282050728797913
  },
  {
-  "path": "/assets/KOREA/chungju_d_quanli.png",
+  "path": "/assets/KOREA/chungju_d_quanli.webp",
   "sha256": "dd9e2747270b56d6dedf65362cdf719d75964966526b220e36ae01a8153738fe",
   "W": 768,
   "H": 1024,
@@ -5604,7 +5604,7 @@
   "score": 0.9174334406852722
  },
  {
-  "path": "/assets/KOREA/danluo_jintongjing.png",
+  "path": "/assets/KOREA/danluo_jintongjing.webp",
   "sha256": "61f66981daceccf353ba08bf9190df265bfb835fca38bce388c53c3c0c866d9d",
   "W": 768,
   "H": 1024,
@@ -5616,7 +5616,7 @@
   "score": 0.9092832207679749
  },
  {
-  "path": "/assets/KOREA/donghui_nanlv.png",
+  "path": "/assets/KOREA/donghui_nanlv.webp",
   "sha256": "a4dd93f838c84369e4a534952bd279ce7b613d11f4424fb8586a13124954c66c",
   "W": 768,
   "H": 1024,
@@ -5628,7 +5628,7 @@
   "score": 0.8987607359886169
  },
  {
-  "path": "/assets/KOREA/gaogouli_yizhiwende.png",
+  "path": "/assets/KOREA/gaogouli_yizhiwende.webp",
   "sha256": "973db13e8f80b04f1bb2d4b243c87fca703cfe14e84e8c4e18a8a1d5c0b180bd",
   "W": 765,
   "H": 1024,
@@ -5640,7 +5640,7 @@
   "score": 0.9130309224128723
  },
  {
-  "path": "/assets/KOREA/gaya_jinshoulu.png",
+  "path": "/assets/KOREA/gaya_jinshoulu.webp",
   "sha256": "81e3bcf392452ec7d05d907c65dffacd0a8043e5a7bb90e097df57e40ac55e9e",
   "W": 765,
   "H": 1024,
@@ -5652,7 +5652,7 @@
   "score": 0.9103773832321167
  },
  {
-  "path": "/assets/KOREA/goryeo_jianghanzan.png",
+  "path": "/assets/KOREA/goryeo_jianghanzan.webp",
   "sha256": "b72b2cab80db21681a36e1e9b4414759f179d06e1bc1a629dae8fc891869eb23",
   "W": 768,
   "H": 1024,
@@ -5664,7 +5664,7 @@
   "score": 0.8968656063079834
  },
  {
-  "path": "/assets/KOREA/hui_bunaihou.png",
+  "path": "/assets/KOREA/hui_bunaihou.webp",
   "sha256": "f3cc6202bc84048fe2a576e892725a6ff8c8938b170a60c09c5b95b0564e0d63",
   "W": 765,
   "H": 1024,
@@ -5676,7 +5676,7 @@
   "score": 0.9053704738616943
  },
  {
-  "path": "/assets/KOREA/jingcheng_d_yuyouzhao.png",
+  "path": "/assets/KOREA/jingcheng_d_yuyouzhao.webp",
   "sha256": "bf36b09b0097ac925283c306df7c3db236724eff0c46aa5c5959cd78c1d9e3ab",
   "W": 768,
   "H": 1024,
@@ -5688,7 +5688,7 @@
   "score": 0.8755972385406494
  },
  {
-  "path": "/assets/KOREA/joseon_lichenggui.png",
+  "path": "/assets/KOREA/joseon_lichenggui.webp",
   "sha256": "e8a2a8e1272a92d1c169826568292c60a69cffa98d2431705b4e03926fb8593b",
   "W": 768,
   "H": 1024,
@@ -5700,7 +5700,7 @@
   "score": 0.9042068719863892
  },
  {
-  "path": "/assets/KOREA/lelang_wangqi.png",
+  "path": "/assets/KOREA/lelang_wangqi.webp",
   "sha256": "19fbded104c1d8f849ed397e6016166ce48c9e973a48515fa739ee512aa1bb14",
   "W": 765,
   "H": 1023,
@@ -5712,7 +5712,7 @@
   "score": 0.7334850430488586
  },
  {
-  "path": "/assets/KOREA/luzhou_zhangwenxiu.png",
+  "path": "/assets/KOREA/luzhou_zhangwenxiu.webp",
   "sha256": "d8deedda5b30b7ba75a30d9a4a1076f0c4427afd55fa29be1763babb46d2b8a7",
   "W": 768,
   "H": 1024,
@@ -5724,7 +5724,7 @@
   "score": 0.898600697517395
  },
  {
-  "path": "/assets/KOREA/naju_d_wangjian_wangye.png",
+  "path": "/assets/KOREA/naju_d_wangjian_wangye.webp",
   "sha256": "50609fdfbc94f19b9fffa79415951aa36c05c2818def456e7be97cb995512fd2",
   "W": 768,
   "H": 1024,
@@ -5736,7 +5736,7 @@
   "score": 0.9106873869895935
  },
  {
-  "path": "/assets/KOREA/sabeol_jinshimin.png",
+  "path": "/assets/KOREA/sabeol_jinshimin.webp",
   "sha256": "bf9170187a84b1174439254c23a0a549e32d55fdda859c5b8a2674cdcaa01c00",
   "W": 765,
   "H": 1024,
@@ -5748,7 +5748,7 @@
   "score": 0.9178962111473083
  },
  {
-  "path": "/assets/KOREA/sambyeol_lishunchen.png",
+  "path": "/assets/KOREA/sambyeol_lishunchen.webp",
   "sha256": "18da142c52503e97b26eede8763217531329995da032f193badf3f868871e7d6",
   "W": 768,
   "H": 1024,
@@ -5760,7 +5760,7 @@
   "score": 0.8869704604148865
  },
  {
-  "path": "/assets/KOREA/sheng_d_liyiqi.png",
+  "path": "/assets/KOREA/sheng_d_liyiqi.webp",
   "sha256": "5b5aad4ffa81a0bfe5a7673889fca00ca9207b3cd28cd6cd0e429a48dc96d02e",
   "W": 768,
   "H": 1024,
@@ -5772,7 +5772,7 @@
   "score": 0.904888391494751
  },
  {
-  "path": "/assets/KOREA/ssangseong_cuiying.png",
+  "path": "/assets/KOREA/ssangseong_cuiying.webp",
   "sha256": "e32ecc0542112b0d17d2477f0997106faa2a71d759bd4504a35be93e12643b07",
   "W": 768,
   "H": 1024,
@@ -5784,7 +5784,7 @@
   "score": 0.9014832377433777
  },
  {
-  "path": "/assets/KOREA/ssangseong_lizichun.png",
+  "path": "/assets/KOREA/ssangseong_lizichun.webp",
   "sha256": "14325e5245d28afb00b012c9487a8421b5c3e46d8bb8629a414717c543bfebf1",
   "W": 765,
   "H": 1024,
@@ -5796,7 +5796,7 @@
   "score": 0.8979886174201965
  },
  {
-  "path": "/assets/KOREA/woju_yinguan.png",
+  "path": "/assets/KOREA/woju_yinguan.webp",
   "sha256": "abe06197d74acae02cafe7ad7b6945cd5668066406f82eb029a51e2aaf8011c2",
   "W": 765,
   "H": 1024,
@@ -5808,7 +5808,7 @@
   "score": 0.9192717671394348
  },
  {
-  "path": "/assets/KOREA/xingliao_dayanlin.png",
+  "path": "/assets/KOREA/xingliao_dayanlin.webp",
   "sha256": "47b9bad0baa69e5fefecf8401d0d044808978965a94079b0b38c720897a6cca9",
   "W": 768,
   "H": 1024,
@@ -5820,7 +5820,7 @@
   "score": 0.8719772100448608
  },
  {
-  "path": "/assets/KOREA/xinluo_jinyuxin.png",
+  "path": "/assets/KOREA/xinluo_jinyuxin.webp",
   "sha256": "8d1dba4160e26bf3cb4f6f0b8a95f87df115e2f9da4c47165a7851ff08359ab5",
   "W": 768,
   "H": 1024,
@@ -5832,7 +5832,7 @@
   "score": 0.8927798867225647
  },
  {
-  "path": "/assets/KOREA/xuantu_yuangaisuwen.png",
+  "path": "/assets/KOREA/xuantu_yuangaisuwen.webp",
   "sha256": "50f60f8e18f5f9336d70dcc6261ce2b40a24f2e007705db71ccbf39ca13aa31e",
   "W": 765,
   "H": 1024,
@@ -5844,7 +5844,7 @@
   "score": 0.9277086853981018
  },
  {
-  "path": "/assets/KOREA/zhen_zhenxuan.png",
+  "path": "/assets/KOREA/zhen_zhenxuan.webp",
   "sha256": "b612267cc5be184db000e44329126dd812c44ce617e04698211822f17f08ab0f",
   "W": 768,
   "H": 1024,
@@ -5856,7 +5856,7 @@
   "score": 0.8857901096343994
  },
  {
-  "path": "/assets/LATIN/5234acf6-ba65-4ea8-8550-44665b66061c.png",
+  "path": "/assets/LATIN/5234acf6-ba65-4ea8-8550-44665b66061c.webp",
   "sha256": "23b5fa14db67c7902425d536eecbc822a84cbcea06dd0583f8d9363368600bfc",
   "W": 765,
   "H": 1024,
@@ -5868,7 +5868,7 @@
   "score": 0.9193986058235168
  },
  {
-  "path": "/assets/LATIN/__闲置__LATIN_01.png",
+  "path": "/assets/LATIN/__闲置__LATIN_01.webp",
   "sha256": "6f040e6ad0ceeb13caea06d78e884fc6e78cb3e505755eb7a8fb257c8f966f8e",
   "W": 765,
   "H": 1024,
@@ -5880,7 +5880,7 @@
   "score": 0.8675293922424316
  },
  {
-  "path": "/assets/LATIN/__闲置__LATIN_02.png",
+  "path": "/assets/LATIN/__闲置__LATIN_02.webp",
   "sha256": "cfe8619a35d137bcf938fc1a6f16876c13fd2fdd198e01824892695660260b50",
   "W": 765,
   "H": 1024,
@@ -5892,7 +5892,7 @@
   "score": 0.9220504760742188
  },
  {
-  "path": "/assets/LATIN/__闲置__LATIN_03.png",
+  "path": "/assets/LATIN/__闲置__LATIN_03.webp",
   "sha256": "b43af081588c503ad059d3146333980aa86b833ef546fd16b1d027ba57fb28fd",
   "W": 765,
   "H": 1024,
@@ -5904,7 +5904,7 @@
   "score": 0.9207449555397034
  },
  {
-  "path": "/assets/LATIN/__闲置__LATIN_04.png",
+  "path": "/assets/LATIN/__闲置__LATIN_04.webp",
   "sha256": "c4f8e3a9c19e109b3ffc6b72841fefdbd54c920565e355008f761078cea771e6",
   "W": 765,
   "H": 1024,
@@ -5916,7 +5916,7 @@
   "score": 0.8595224022865295
  },
  {
-  "path": "/assets/LATIN/__闲置__LATIN_05.png",
+  "path": "/assets/LATIN/__闲置__LATIN_05.webp",
   "sha256": "259d5cd89c1bd854cca8e60f8254c625d29556c24eded6b4ee5b53fdecfd4958",
   "W": 765,
   "H": 1024,
@@ -5928,7 +5928,7 @@
   "score": 0.9176251292228699
  },
  {
-  "path": "/assets/LATIN/aermolika_jierdeleisi.png",
+  "path": "/assets/LATIN/aermolika_jierdeleisi.webp",
   "sha256": "e7597e77c837cd57ca8160ee6c92451d01b5f92392f19c591c046c231270b679",
   "W": 765,
   "H": 1024,
@@ -5940,7 +5940,7 @@
   "score": 0.9175770878791809
  },
  {
-  "path": "/assets/LATIN/aguelabu_aokeba.png",
+  "path": "/assets/LATIN/aguelabu_aokeba.webp",
   "sha256": "20f550e62ef8520d6bbaffdb6afafa2119dcc32dff8ff7791ee6f63e639e8642",
   "W": 765,
   "H": 1024,
@@ -5952,7 +5952,7 @@
   "score": 0.9157151579856873
  },
  {
-  "path": "/assets/LATIN/alagong_haimei.png",
+  "path": "/assets/LATIN/alagong_haimei.webp",
   "sha256": "4ac7af8529110e4118689db3f9030237b24773d4256c04cf5ad3ad2fe916145e",
   "W": 765,
   "H": 1024,
@@ -5964,7 +5964,7 @@
   "score": 0.8832483887672424
  },
  {
-  "path": "/assets/LATIN/andaluoxiya_abudula.png",
+  "path": "/assets/LATIN/andaluoxiya_abudula.webp",
   "sha256": "3846643dabbeb742094a109f3baef9ffa3940893e23ea7ab975b38b14053a4db",
   "W": 765,
   "H": 1024,
@@ -5976,7 +5976,7 @@
   "score": 0.9088159799575806
  },
  {
-  "path": "/assets/LATIN/anuo_wugelinuo.png",
+  "path": "/assets/LATIN/anuo_wugelinuo.webp",
   "sha256": "cc721490388416975c2384537b362c5522ccb704ed7790f48f9b01f017af8c02",
   "W": 765,
   "H": 1024,
@@ -5988,7 +5988,7 @@
   "score": 0.9119653701782227
  },
  {
-  "path": "/assets/LATIN/aquidan_heitaizi.png",
+  "path": "/assets/LATIN/aquidan_heitaizi.webp",
   "sha256": "5345a8456c541b5dffa2b44772c5c4be031bb531e64b9c70bb13024e6d7d456b",
   "W": 765,
   "H": 1024,
@@ -6000,7 +6000,7 @@
   "score": 0.8935943841934204
  },
  {
-  "path": "/assets/LATIN/b5f6ca2d-7575-417d-85ad-9b4aa4a91115.png",
+  "path": "/assets/LATIN/b5f6ca2d-7575-417d-85ad-9b4aa4a91115.webp",
   "sha256": "b6471ac57d5a36c160ffeda636b45cc84606f8b0891fc9688c0ad71ff82f2150",
   "W": 765,
   "H": 1024,
@@ -6012,7 +6012,7 @@
   "score": 0.9044032096862793
  },
  {
-  "path": "/assets/LATIN/babali_babaluosa.png",
+  "path": "/assets/LATIN/babali_babaluosa.webp",
   "sha256": "8c8be71f237e7b9ca6b3ed57729dc2c1cecfe74284d2b4b8a93efbc0f0aded3f",
   "W": 765,
   "H": 1024,
@@ -6024,7 +6024,7 @@
   "score": 0.8894400000572205
  },
  {
-  "path": "/assets/LATIN/balunxiya_xide.png",
+  "path": "/assets/LATIN/balunxiya_xide.webp",
   "sha256": "e527427976384ab03ffb2ece4e04b08cb022050fc1ddae32262d0a04573ca511",
   "W": 765,
   "H": 1024,
@@ -6036,7 +6036,7 @@
   "score": 0.9108944535255432
  },
  {
-  "path": "/assets/LATIN/bohepingyuan_diaoduolike.png",
+  "path": "/assets/LATIN/bohepingyuan_diaoduolike.webp",
   "sha256": "8fbe2ee21210c342b48b137e835f312ba491a6dc6ec62fe5db8735823c859631",
   "W": 765,
   "H": 1024,
@@ -6048,7 +6048,7 @@
   "score": 0.8865033984184265
  },
  {
-  "path": "/assets/LATIN/boootiya_yibaminongda.png",
+  "path": "/assets/LATIN/boootiya_yibaminongda.webp",
   "sha256": "07c1bf9796db0e1e8d92b87f6cd3aa28ebc765e3b5c65216834886ff2bc2b878",
   "W": 765,
   "H": 1024,
@@ -6060,7 +6060,7 @@
   "score": 0.8865203857421875
  },
  {
-  "path": "/assets/LATIN/bulietani_alan.png",
+  "path": "/assets/LATIN/bulietani_alan.webp",
   "sha256": "7fefe0e7a38eb3e9e079dcf9c2d77c36900f22092536f0166776f0ab911c9b68",
   "W": 765,
   "H": 1024,
@@ -6072,7 +6072,7 @@
   "score": 0.8918806314468384
  },
  {
-  "path": "/assets/LATIN/buni_hanniba.png",
+  "path": "/assets/LATIN/buni_hanniba.webp",
   "sha256": "f1f0b0b2838c8b562e9385be469dfde38ae01f825fcdf50a1e4162e09fa5b3d4",
   "W": 765,
   "H": 1024,
@@ -6084,7 +6084,7 @@
   "score": 0.9197858572006226
  },
  {
-  "path": "/assets/LATIN/donggete_diaoduolike.png",
+  "path": "/assets/LATIN/donggete_diaoduolike.webp",
   "sha256": "9cb7403cc6053c0782cc66f1a8cbaa49f82a42a4ef938a3735e348cdac560ee5",
   "W": 765,
   "H": 1024,
@@ -6096,7 +6096,7 @@
   "score": 0.887789785861969
  },
  {
-  "path": "/assets/LATIN/feiniqi_hamierka.png",
+  "path": "/assets/LATIN/feiniqi_hamierka.webp",
   "sha256": "b09b4bb77e8cc9f2dd6bb48c9f1ddb836721af5a7fee421c9c6a459231e23b3e",
   "W": 765,
   "H": 1024,
@@ -6108,7 +6108,7 @@
   "score": 0.8819461464881897
  },
  {
-  "path": "/assets/LATIN/fulandesi_luobeierershi.png",
+  "path": "/assets/LATIN/fulandesi_luobeierershi.webp",
   "sha256": "d0099fcd731c8f67b689f0253688038a7c3644549078da316f58ed60e01aa439",
   "W": 765,
   "H": 1024,
@@ -6120,7 +6120,7 @@
   "score": 0.867259681224823
  },
  {
-  "path": "/assets/LATIN/gaolu_chaliqishi.png",
+  "path": "/assets/LATIN/gaolu_chaliqishi.webp",
   "sha256": "7a696288be094a1d74d1147ab9bcbcd2f62fe38b4b17906b3b0e20eb1648b3b1",
   "W": 765,
   "H": 1024,
@@ -6132,7 +6132,7 @@
   "score": 0.9159620404243469
  },
  {
-  "path": "/assets/LATIN/gaolu_luoma_keluowei.png",
+  "path": "/assets/LATIN/gaolu_luoma_keluowei.webp",
   "sha256": "e480f2a986a971731616bb71dbf7e32aa4b3ce6adb35d7770b9a3e3fd8e9943e",
   "W": 765,
   "H": 1024,
@@ -6144,7 +6144,7 @@
   "score": 0.8572379350662231
  },
  {
-  "path": "/assets/LATIN/guadaer_feiernanduo.png",
+  "path": "/assets/LATIN/guadaer_feiernanduo.webp",
   "sha256": "6d166f4317aa0472e9fddc4b5788fb9609d7fecf30cb72e220b68a9cf57b83b8",
   "W": 765,
   "H": 1024,
@@ -6156,7 +6156,7 @@
   "score": 0.9189432859420776
  },
  {
-  "path": "/assets/LATIN/hamade_hamade.png",
+  "path": "/assets/LATIN/hamade_hamade.webp",
   "sha256": "cad4dfb74a7551fff1774fb19a72fadf87053df23d3c0ea8f8d8f89d7cb6c5a2",
   "W": 765,
   "H": 1024,
@@ -6168,7 +6168,7 @@
   "score": 0.9007792472839355
  },
  {
-  "path": "/assets/LATIN/jiatailuoniya_weifuleide.png",
+  "path": "/assets/LATIN/jiatailuoniya_weifuleide.webp",
   "sha256": "dd90453212ee982a12dbb2c080f9a69be590b1eb39229898f4abf794364b9b6e",
   "W": 765,
   "H": 1024,
@@ -6180,7 +6180,7 @@
   "score": 0.8898312449455261
  },
  {
-  "path": "/assets/LATIN/jileinaijia_majiasi.png",
+  "path": "/assets/LATIN/jileinaijia_majiasi.webp",
   "sha256": "731a36dcbb3519ce66b7a1a4ebfb3a49a1ac340cd87596105cb72ae102eb5902",
   "W": 765,
   "H": 1024,
@@ -6192,7 +6192,7 @@
   "score": 0.9297166466712952
  },
  {
-  "path": "/assets/LATIN/kanpaniya_kaluo.png",
+  "path": "/assets/LATIN/kanpaniya_kaluo.webp",
   "sha256": "226b4e8c13a7ffc679b67674feaaa9c83c63b81c7eebbc0fb65b021e65af0d0b",
   "W": 765,
   "H": 1024,
@@ -6204,7 +6204,7 @@
   "score": 0.9119506478309631
  },
  {
-  "path": "/assets/LATIN/kejila_shulunbao.png",
+  "path": "/assets/LATIN/kejila_shulunbao.webp",
   "sha256": "716278b693650c80ec8e3142d0c53c7124b24c0e5539eb1cdc47720551cb2364",
   "W": 765,
   "H": 1024,
@@ -6216,7 +6216,7 @@
   "score": 0.9062629342079163
  },
  {
-  "path": "/assets/LATIN/kelite_minuosi.png",
+  "path": "/assets/LATIN/kelite_minuosi.webp",
   "sha256": "3fc58d2b585e33e1253958a1cf4d9125a1f9dd014504607ecb052988973551ae",
   "W": 765,
   "H": 1024,
@@ -6228,7 +6228,7 @@
   "score": 0.880357563495636
  },
  {
-  "path": "/assets/LATIN/lagoniya_lieaonida.png",
+  "path": "/assets/LATIN/lagoniya_lieaonida.webp",
   "sha256": "705423792a066452bb4adc054e9f4fa088db82e5b7f657a33af7cba8ba37441c",
   "W": 765,
   "H": 1024,
@@ -6240,7 +6240,7 @@
   "score": 0.8862227201461792
  },
  {
-  "path": "/assets/LATIN/langgeduoke_leimengwushi.png",
+  "path": "/assets/LATIN/langgeduoke_leimengwushi.webp",
   "sha256": "b7a834d25e4e7437ac5b1057e07098e873a1116758c39d63f69ea841d76bb135",
   "W": 765,
   "H": 1024,
@@ -6252,7 +6252,7 @@
   "score": 0.9073674082756042
  },
  {
-  "path": "/assets/LATIN/leangongguo_afangsuojiushi.png",
+  "path": "/assets/LATIN/leangongguo_afangsuojiushi.webp",
   "sha256": "2d19b70a952ea67ab181165364c4474cf4e417a85bc73b922d67ba014dba2fca",
   "W": 765,
   "H": 1024,
@@ -6264,7 +6264,7 @@
   "score": 0.9105832576751709
  },
  {
-  "path": "/assets/LATIN/liguliya_andelieya.png",
+  "path": "/assets/LATIN/liguliya_andelieya.webp",
   "sha256": "e8a3c5658b44abeac5eb51c453233cf7199420821047f5d7e9519e3274422b6f",
   "W": 765,
   "H": 1024,
@@ -6276,7 +6276,7 @@
   "score": 0.863114595413208
  },
  {
-  "path": "/assets/LATIN/lunbadi_sifuerzha.png",
+  "path": "/assets/LATIN/lunbadi_sifuerzha.webp",
   "sha256": "a87a098ee0e960120e97591d5700d8d955306a350d9b4fce194a36f278e68d3c",
   "W": 765,
   "H": 1024,
@@ -6288,7 +6288,7 @@
   "score": 0.8962001204490662
  },
  {
-  "path": "/assets/LATIN/luodesi_boliaokete.png",
+  "path": "/assets/LATIN/luodesi_boliaokete.webp",
   "sha256": "6bd66542a787a5de93113fb30ffa508e34f5137ab2acbf93a128220583e2355a",
   "W": 765,
   "H": 1024,
@@ -6300,7 +6300,7 @@
   "score": 0.8858698010444641
  },
  {
-  "path": "/assets/LATIN/luoma_diguo_kaisa.png",
+  "path": "/assets/LATIN/luoma_diguo_kaisa.webp",
   "sha256": "6b2c6fdb33ac28a5e54091ea2784eb3a88291a78ffc91040f186caa9881f4af4",
   "W": 765,
   "H": 1024,
@@ -6312,7 +6312,7 @@
   "score": 0.9285211563110352
  },
  {
-  "path": "/assets/LATIN/maqidun_yalishanda.png",
+  "path": "/assets/LATIN/maqidun_yalishanda.webp",
   "sha256": "abcb66d55b95cedc6163da357ef739a7b7ee5fd63b0335ac0a27fcf1c56afebb",
   "W": 765,
   "H": 1024,
@@ -6324,7 +6324,7 @@
   "score": 0.8778900504112244
  },
  {
-  "path": "/assets/LATIN/mengtainiya_basalabu.png",
+  "path": "/assets/LATIN/mengtainiya_basalabu.webp",
   "sha256": "3d84f2f726f3b0d2692d8811ea3599be55ebc894e74de4268cb9e5ae1d7ed2a2",
   "W": 765,
   "H": 1024,
@@ -6336,7 +6336,7 @@
   "score": 0.8950234055519104
  },
  {
-  "path": "/assets/LATIN/moxina_luojie.png",
+  "path": "/assets/LATIN/moxina_luojie.webp",
   "sha256": "70e719ffe9ac9befd65a8986f2f31e97fa1322490c238f8ac6d7269461e94f77",
   "W": 765,
   "H": 1024,
@@ -6348,7 +6348,7 @@
   "score": 0.8777850866317749
  },
  {
-  "path": "/assets/LATIN/mulabite_tashenfen.png",
+  "path": "/assets/LATIN/mulabite_tashenfen.webp",
   "sha256": "8062930503970d57724592ad03d891afc6a07d8688e9700043215be1cb5395cf",
   "W": 765,
   "H": 1024,
@@ -6360,7 +6360,7 @@
   "score": 0.9175450801849365
  },
  {
-  "path": "/assets/LATIN/nasier_muhanmode.png",
+  "path": "/assets/LATIN/nasier_muhanmode.webp",
   "sha256": "4b45a663a121ab694b95e303f250c52ccab2ea1f4bbe1580df5ae4b2653a1dff",
   "W": 765,
   "H": 1024,
@@ -6372,7 +6372,7 @@
   "score": 0.9109351634979248
  },
  {
-  "path": "/assets/LATIN/puluowangsi_leimengsishi.png",
+  "path": "/assets/LATIN/puluowangsi_leimengsishi.webp",
   "sha256": "b1e98890cd087a530c5f5d36a966d1c542b975e248fd5839d0cf6001537ddd37",
   "W": 765,
   "H": 1024,
@@ -6384,7 +6384,7 @@
   "score": 0.8646469116210938
  },
  {
-  "path": "/assets/LATIN/putaoya_afangsuo.png",
+  "path": "/assets/LATIN/putaoya_afangsuo.webp",
   "sha256": "27f52dff9630c47f79bf8c5d1850371efea400ec617c409e6de3a02d3d52fb0a",
   "W": 765,
   "H": 1024,
@@ -6396,7 +6396,7 @@
   "score": 0.8822858333587646
  },
  {
-  "path": "/assets/LATIN/sading_ailaiaonuola.png",
+  "path": "/assets/LATIN/sading_ailaiaonuola.webp",
   "sha256": "6c7c0dd890edfaf155c6f531518234d105971e22ed28691e27bea4ba57cc2479",
   "W": 765,
   "H": 1024,
@@ -6408,7 +6408,7 @@
   "score": 0.9243379235267639
  },
  {
-  "path": "/assets/LATIN/telibolisi_delagute.png",
+  "path": "/assets/LATIN/telibolisi_delagute.webp",
   "sha256": "a1cd8740e27398327626b8a0aa91252afcd510239af97eae8d5b3b2ff26a64e7",
   "W": 765,
   "H": 1024,
@@ -6420,7 +6420,7 @@
   "score": 0.9213411808013916
  },
  {
-  "path": "/assets/LATIN/tuosikana_luolunzuo.png",
+  "path": "/assets/LATIN/tuosikana_luolunzuo.webp",
   "sha256": "013a778ec93438a08c95ad107546a445d3418cbd28cbfb925f53a3e28d77d572",
   "W": 765,
   "H": 1024,
@@ -6432,7 +6432,7 @@
   "score": 0.9023517966270447
  },
  {
-  "path": "/assets/LATIN/xigete_afangsuoliushi.png",
+  "path": "/assets/LATIN/xigete_afangsuoliushi.webp",
   "sha256": "30bf064c3c735349cd96a18e15600dc1607100fef695dc740a989cdead9816bb",
   "W": 765,
   "H": 1024,
@@ -6444,7 +6444,7 @@
   "score": 0.8962352275848389
  },
  {
-  "path": "/assets/LATIN/xila_dimisituokeli.png",
+  "path": "/assets/LATIN/xila_dimisituokeli.webp",
   "sha256": "1c202ff4abd4744bc14f331409745032a2e413e99a9fd893d68dd492b42c22a8",
   "W": 765,
   "H": 1024,
@@ -6456,7 +6456,7 @@
   "score": 0.885954737663269
  },
  {
-  "path": "/assets/LATIN/xilagu_ajiasuokeli.png",
+  "path": "/assets/LATIN/xilagu_ajiasuokeli.webp",
   "sha256": "aaa37c2c53cbf5850e18fce8bc19dad07882cb77debc87d7b2c96eb9869606cf",
   "W": 765,
   "H": 1024,
@@ -6468,7 +6468,7 @@
   "score": 0.8955225348472595
  },
  {
-  "path": "/assets/LATIN/xixiliwangguo_feitelieershi.png",
+  "path": "/assets/LATIN/xixiliwangguo_feitelieershi.webp",
   "sha256": "bbea4d70a9b9520bffc45519703ce9f1ea5f3a64a0f3edcbb027acb3241e45b9",
   "W": 765,
   "H": 1024,
@@ -6480,7 +6480,7 @@
   "score": 0.9233182072639465
  },
  {
-  "path": "/assets/LATIN/yadelaiya_danduoluo.png",
+  "path": "/assets/LATIN/yadelaiya_danduoluo.webp",
   "sha256": "30b23c04d1150b8418c00639dc1aa8a909ff846237ab8e70c094bcba97abce97",
   "W": 765,
   "H": 1024,
@@ -6492,7 +6492,7 @@
   "score": 0.9051157236099243
  },
  {
-  "path": "/assets/LATIN/yidelisi_yidelisi.png",
+  "path": "/assets/LATIN/yidelisi_yidelisi.webp",
   "sha256": "0bcad65b74ba6facbbf019c498a8fe5f90e498c4ef9497072f6f386995d794fc",
   "W": 765,
   "H": 1024,
@@ -6504,7 +6504,7 @@
   "score": 0.9109391570091248
  },
  {
-  "path": "/assets/LATIN/zhayan_yalimoluo.png",
+  "path": "/assets/LATIN/zhayan_yalimoluo.webp",
   "sha256": "99b503ac3b507ad97fda308d80eb2ec04c6838e89ac4f1161cd3d869f0981e10",
   "W": 765,
   "H": 1024,
@@ -6516,7 +6516,7 @@
   "score": 0.925216555595398
  },
  {
-  "path": "/assets/LATIN/zhibuluotuo_enlike.png",
+  "path": "/assets/LATIN/zhibuluotuo_enlike.webp",
   "sha256": "4c9b4f910c900ef93ed13102cd61ae1eaecccefd446dd57660b5d73f1ec81a6a",
   "W": 765,
   "H": 1024,
@@ -7668,7 +7668,7 @@
   "score": 0.9068143963813782
  },
  {
-  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_09.png",
+  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_09.webp",
   "sha256": "c0ea67f7262020dfec327a38e7b4474dbea1c0d8ad564c02b3a6983abbc6cfaa",
   "W": 765,
   "H": 1024,
@@ -7680,7 +7680,7 @@
   "score": 0.9041362404823303
  },
  {
-  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_14.png",
+  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_14.webp",
   "sha256": "44f93d32d5875132f4a75d6f379f86ef45810ea5cbe73e451ac2699c21000285",
   "W": 765,
   "H": 1024,
@@ -7692,7 +7692,7 @@
   "score": 0.8975421786308289
  },
  {
-  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_15.png",
+  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_15.webp",
   "sha256": "b1afe81f5e721440c48f94c8191736ee45e353116d8a6361e7a4eb24f5f9dc6a",
   "W": 765,
   "H": 1024,
@@ -7704,7 +7704,7 @@
   "score": 0.8845286965370178
  },
  {
-  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_17.png",
+  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_17.webp",
   "sha256": "7e43dc283b4fbac106413d2ddd9372d35063ff1a2190b9ff6d76fddf3bb7050f",
   "W": 765,
   "H": 1024,
@@ -7716,7 +7716,7 @@
   "score": 0.9229602813720703
  },
  {
-  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_26.png",
+  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_26.webp",
   "sha256": "b2bca491aa0e2ae020e63e4b4acb02c9b706306badf5b50a633aa401f297abe5",
   "W": 683,
   "H": 1024,
@@ -7728,7 +7728,7 @@
   "score": 0.8891173601150513
  },
  {
-  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_28.png",
+  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_28.webp",
   "sha256": "6b81c7fd66c65861bd6a1316dbd494ec2668c63407949573b6a3414e0ee341a3",
   "W": 765,
   "H": 1024,
@@ -7740,7 +7740,7 @@
   "score": 0.9027281999588013
  },
  {
-  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_32.png",
+  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_32.webp",
   "sha256": "eea67f12e2113a11feba40e4709b8e42d1a99e4e2659a6c719da03f7613a2d95",
   "W": 683,
   "H": 1024,
@@ -7752,7 +7752,7 @@
   "score": 0.9140791296958923
  },
  {
-  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_33.png",
+  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_33.webp",
   "sha256": "e5df1d2290c6e761f51bc1653e1354d86a4a3ef460de166fafc7da868b457368",
   "W": 765,
   "H": 1024,
@@ -7764,7 +7764,7 @@
   "score": 0.8974555730819702
  },
  {
-  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_34.png",
+  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_34.webp",
   "sha256": "f2e96b82bbe711c31b390ed353b99ce796b458917bc455b55e54f4befda9efd3",
   "W": 765,
   "H": 1024,
@@ -7776,7 +7776,7 @@
   "score": 0.9115167260169983
  },
  {
-  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_36.png",
+  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_36.webp",
   "sha256": "5109a24faf8bec5ae367ddf015c217d7dbd11ef3132b5eff5fa3adbfd253374d",
   "W": 765,
   "H": 1024,
@@ -7788,7 +7788,7 @@
   "score": 0.8655696511268616
  },
  {
-  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_37.png",
+  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_37.webp",
   "sha256": "4dc54cb6097ff0073ed1ecc1d99b0599013a7dfa560d46dd1f9e79d56b4752c5",
   "W": 765,
   "H": 1024,
@@ -7800,7 +7800,7 @@
   "score": 0.8881199359893799
  },
  {
-  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_38.png",
+  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_38.webp",
   "sha256": "6d1bd6f13089e6e25c51b9815213fe6557b51bb343680c04f6b37aa6bd7b05e1",
   "W": 765,
   "H": 1024,
@@ -7812,7 +7812,7 @@
   "score": 0.8782846331596375
  },
  {
-  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_39.png",
+  "path": "/assets/NORTHEAST/__闲置__NORTHEAST_39.webp",
   "sha256": "bdd9a2904277336e190d2091bc019a55f805bbe5d7345376051e056f7cc084db",
   "W": 765,
   "H": 1024,
@@ -7824,7 +7824,7 @@
   "score": 0.9111765027046204
  },
  {
-  "path": "/assets/NORTHEAST/__闲置__wuzhou_05.png",
+  "path": "/assets/NORTHEAST/__闲置__wuzhou_05.webp",
   "sha256": "8b94441ca198ecd59d7afbbbf195037a60d7f4efaca8b33f005b7828b3db3770",
   "W": 765,
   "H": 1024,
@@ -7836,7 +7836,7 @@
   "score": 0.9402595162391663
  },
  {
-  "path": "/assets/NORTHEAST/__闲置__wuzhou_07.png",
+  "path": "/assets/NORTHEAST/__闲置__wuzhou_07.webp",
   "sha256": "16f52fa36365cf74c2d78d4b428002201a00c7daec0c60e73acf43c28bec4d3d",
   "W": 765,
   "H": 1024,
@@ -7848,7 +7848,7 @@
   "score": 0.9299094676971436
  },
  {
-  "path": "/assets/NORTHEAST/aola_menglielun.png",
+  "path": "/assets/NORTHEAST/aola_menglielun.webp",
   "sha256": "5489fd2f8822eb1f9c653259adb782064c98f82d436b7a90d8fa7187e597e808",
   "W": 765,
   "H": 1024,
@@ -7860,7 +7860,7 @@
   "score": 0.9434421062469482
  },
  {
-  "path": "/assets/NORTHEAST/ayinu_ezo_keshamayin.png",
+  "path": "/assets/NORTHEAST/ayinu_ezo_keshamayin.webp",
   "sha256": "ab53459002f145280d6b18cbb34eda56a73dac540d2bb914ae0958920563491b",
   "W": 765,
   "H": 1024,
@@ -7872,7 +7872,7 @@
   "score": 0.8890143632888794
  },
  {
-  "path": "/assets/NORTHEAST/bohai_dazuorong.png",
+  "path": "/assets/NORTHEAST/bohai_dazuorong.webp",
   "sha256": "3de75299f31c7cd8004247e9d7c70e1d33ebc62a31456859e29b4c8fa0cdffd8",
   "W": 765,
   "H": 1024,
@@ -7884,7 +7884,7 @@
   "score": 0.9152936935424805
  },
  {
-  "path": "/assets/NORTHEAST/dajin_wanyanaguda.png",
+  "path": "/assets/NORTHEAST/dajin_wanyanaguda.webp",
   "sha256": "fb0b816ee94c222e1f9f3b348f0d89f3d72151186ce12c9b7c3407ca3ff09376",
   "W": 765,
   "H": 1024,
@@ -7896,7 +7896,7 @@
   "score": 0.8808154463768005
  },
  {
-  "path": "/assets/NORTHEAST/dawoer_baerdaqi.png",
+  "path": "/assets/NORTHEAST/dawoer_baerdaqi.webp",
   "sha256": "b9d89f9f66de6133aab0ed6fb85197756272804ad598c0475eeac337f7365eb7",
   "W": 765,
   "H": 1024,
@@ -7908,7 +7908,7 @@
   "score": 0.9206350445747375
  },
  {
-  "path": "/assets/NORTHEAST/dazhen_wanyantiege.png",
+  "path": "/assets/NORTHEAST/dazhen_wanyantiege.webp",
   "sha256": "e2b3b02d275a11d6a63e89bbfadab01f3f9540ec037a52553f6c700762dfafdf",
   "W": 765,
   "H": 1024,
@@ -7920,7 +7920,7 @@
   "score": 0.896221935749054
  },
  {
-  "path": "/assets/NORTHEAST/dongping_langtan.png",
+  "path": "/assets/NORTHEAST/dongping_langtan.webp",
   "sha256": "db1c0f7f71dc66e33d91ef0e7b0ffc3d03bf7af5ffc3ee9e3ddd419edc303d43",
   "W": 768,
   "H": 1024,
@@ -7932,7 +7932,7 @@
   "score": 0.9168815612792969
  },
  {
-  "path": "/assets/NORTHEAST/dongxia_puxianwannu.png",
+  "path": "/assets/NORTHEAST/dongxia_puxianwannu.webp",
   "sha256": "b96cb8291dc44a441b7f57d1ecdf7500bb3deadef94a2befb3a05b8e020ed420",
   "W": 765,
   "H": 1024,
@@ -7944,7 +7944,7 @@
   "score": 0.9063894748687744
  },
  {
-  "path": "/assets/NORTHEAST/elunchunzu_gaishan.png",
+  "path": "/assets/NORTHEAST/elunchunzu_gaishan.webp",
   "sha256": "854d85d46fbeb31944ce58336a54126de00bc4008e786a2d43dd61deb1c5f66a",
   "W": 765,
   "H": 1024,
@@ -7956,7 +7956,7 @@
   "score": 0.8982623219490051
  },
  {
-  "path": "/assets/NORTHEAST/eluoke_amuhaer.png",
+  "path": "/assets/NORTHEAST/eluoke_amuhaer.webp",
   "sha256": "73c58612c449dd1479117e148cd18d3d19736a7702465f65b4517f1d25ff7035",
   "W": 765,
   "H": 1024,
@@ -7968,7 +7968,7 @@
   "score": 0.9232942461967468
  },
  {
-  "path": "/assets/NORTHEAST/ewenki_gentemuer.png",
+  "path": "/assets/NORTHEAST/ewenki_gentemuer.webp",
   "sha256": "b1ead36144744968d4a93b33bdd05abad830c24835e99bdfe7b36d441e63d4a5",
   "W": 765,
   "H": 1024,
@@ -7980,7 +7980,7 @@
   "score": 0.8673971891403198
  },
  {
-  "path": "/assets/NORTHEAST/feiyaka_cemutehe.png",
+  "path": "/assets/NORTHEAST/feiyaka_cemutehe.webp",
   "sha256": "b9e12d10a0ebf2108f037a5f683d074cd4adc76902d9673fd1f7bcda218a163c",
   "W": 765,
   "H": 1024,
@@ -7992,7 +7992,7 @@
   "score": 0.9340393543243408
  },
  {
-  "path": "/assets/NORTHEAST/fuyu_weichoutai.png",
+  "path": "/assets/NORTHEAST/fuyu_weichoutai.webp",
   "sha256": "a06b87407188d9964963e25808241b4b13308cc63d10247c6b23e6811c4b3972",
   "W": 765,
   "H": 1024,
@@ -8004,7 +8004,7 @@
   "score": 0.9055134057998657
  },
  {
-  "path": "/assets/NORTHEAST/haixi_nvzhen_baiyindali.png",
+  "path": "/assets/NORTHEAST/haixi_nvzhen_baiyindali.webp",
   "sha256": "73c07edbc2cb147a573f212b67853cd6fd3b5a4e1077357e68a15685268efadb",
   "W": 768,
   "H": 1024,
@@ -8016,7 +8016,7 @@
   "score": 0.8932965397834778
  },
  {
-  "path": "/assets/NORTHEAST/heishui_nishuli.png",
+  "path": "/assets/NORTHEAST/heishui_nishuli.webp",
   "sha256": "e7ee66d6a7b24100c758585e68dfa4ab8673b24416f07fa7f9b353fb972a62d9",
   "W": 765,
   "H": 1024,
@@ -8028,7 +8028,7 @@
   "score": 0.9282108545303345
  },
  {
-  "path": "/assets/NORTHEAST/hezhe_shaerhuda.png",
+  "path": "/assets/NORTHEAST/hezhe_shaerhuda.webp",
   "sha256": "b38b31d3d30dc15f463a48b0f54dcbb0cedd4d58ec82520c62f49af5b768e21e",
   "W": 765,
   "H": 1024,
@@ -8040,7 +8040,7 @@
   "score": 0.9051234126091003
  },
  {
-  "path": "/assets/NORTHEAST/huimo_gaoyanshou.png",
+  "path": "/assets/NORTHEAST/huimo_gaoyanshou.webp",
   "sha256": "40e09970a6421175f117712c6cce66a1b46af805071c65e6d7bcc800b9776d15",
   "W": 765,
   "H": 1024,
@@ -8052,7 +8052,7 @@
   "score": 0.8877113461494446
  },
  {
-  "path": "/assets/NORTHEAST/jilimi_takuna.png",
+  "path": "/assets/NORTHEAST/jilimi_takuna.webp",
   "sha256": "6bd5945c39e7f2676b0b3c95dd4a6ea3440207b2ceb040cd9456d52fec3226ed",
   "W": 765,
   "H": 1024,
@@ -8064,7 +8064,7 @@
   "score": 0.9165336489677429
  },
  {
-  "path": "/assets/NORTHEAST/jilin_fujun.png",
+  "path": "/assets/NORTHEAST/jilin_fujun.webp",
   "sha256": "b2976efb3f7a0ab67867b4f77db649a67a9a0f7fef86972d8fdfe3c6991c4936",
   "W": 682,
   "H": 1024,
@@ -8076,7 +8076,7 @@
   "score": 0.9286004900932312
  },
  {
-  "path": "/assets/NORTHEAST/jilizhou_chengmingzhen.png",
+  "path": "/assets/NORTHEAST/jilizhou_chengmingzhen.webp",
   "sha256": "ca216b0aac7f5dc8bd8f1befeeab5ddf9bfb8e1686d4ed0d8bbbbc2597430a37",
   "W": 768,
   "H": 1024,
@@ -8088,7 +8088,7 @@
   "score": 0.8350820541381836
  },
  {
-  "path": "/assets/NORTHEAST/jurchen_wanyanzongbi.png",
+  "path": "/assets/NORTHEAST/jurchen_wanyanzongbi.webp",
   "sha256": "d24979cc926bab5e68628b9db9e97cd37becb6c46cf4ad031b5ea98d38cc4d4f",
   "W": 765,
   "H": 1024,
@@ -8100,7 +8100,7 @@
   "score": 0.9133654236793518
  },
  {
-  "path": "/assets/NORTHEAST/keerqin_aoba.png",
+  "path": "/assets/NORTHEAST/keerqin_aoba.webp",
   "sha256": "793b44edac4e840aebe55d9774be05603a58f1e4c692d7240335d094d32f5cc1",
   "W": 768,
   "H": 1024,
@@ -8112,7 +8112,7 @@
   "score": 0.8833454251289368
  },
  {
-  "path": "/assets/NORTHEAST/kuye_kuye_qichayi.png",
+  "path": "/assets/NORTHEAST/kuye_kuye_qichayi.webp",
   "sha256": "7d81f1bf92293fb90c9b68d6e18e82be79392ffc4b4002030141d02fc331eeea",
   "W": 765,
   "H": 1024,
@@ -8124,7 +8124,7 @@
   "score": 0.8997111320495605
  },
  {
-  "path": "/assets/NORTHEAST/mao_wenlong_maowenlong.png",
+  "path": "/assets/NORTHEAST/mao_wenlong_maowenlong.webp",
   "sha256": "1602f22c19b2d563e093c4856e65eb652283551f04d74042b8cd2d5d3317843b",
   "W": 765,
   "H": 1024,
@@ -8136,7 +8136,7 @@
   "score": 0.9026910066604614
  },
  {
-  "path": "/assets/NORTHEAST/mohe_wanyanzonghan.png",
+  "path": "/assets/NORTHEAST/mohe_wanyanzonghan.webp",
   "sha256": "487eadd9b8b02ae5a4b504ed03656bfb91eaaaa20df150cb0f2a3c0c1df305c6",
   "W": 765,
   "H": 1024,
@@ -8148,7 +8148,7 @@
   "score": 0.9054545760154724
  },
  {
-  "path": "/assets/NORTHEAST/nanai_zhahaluo.png",
+  "path": "/assets/NORTHEAST/nanai_zhahaluo.webp",
   "sha256": "da3f6cf87ba048bed3af4244def1c8a943466fc996e6c0debb58360dda68747c",
   "W": 765,
   "H": 1024,
@@ -8160,7 +8160,7 @@
   "score": 0.9163669347763062
  },
  {
-  "path": "/assets/NORTHEAST/nifuhe_baerhudai.png",
+  "path": "/assets/NORTHEAST/nifuhe_baerhudai.webp",
   "sha256": "04a52fe7816bac6c80c087233d7bb6498da3f176976c9db31cefa1a75e33c1b8",
   "W": 765,
   "H": 1024,
@@ -8172,7 +8172,7 @@
   "score": 0.9406217932701111
  },
  {
-  "path": "/assets/NORTHEAST/nuergan_kangwang.png",
+  "path": "/assets/NORTHEAST/nuergan_kangwang.webp",
   "sha256": "3454c70863274a419a8476a51cff690d6223294ffbef35e621dd42c76a93d670",
   "W": 765,
   "H": 1024,
@@ -8184,7 +8184,7 @@
   "score": 0.9249550104141235
  },
  {
-  "path": "/assets/NORTHEAST/suolun_bomuboguoer.png",
+  "path": "/assets/NORTHEAST/suolun_bomuboguoer.webp",
   "sha256": "5bc245c335d9a9d3369bfb634472163bebb009204b00c75aeff5b92929273cd4",
   "W": 765,
   "H": 1024,
@@ -8196,7 +8196,7 @@
   "score": 0.8999567031860352
  },
  {
-  "path": "/assets/NORTHEAST/sushen_tudiji.png",
+  "path": "/assets/NORTHEAST/sushen_tudiji.webp",
   "sha256": "204d7e24cd9de7c7de03c46f0303e801e5c0e5149d313d4687ac44ad4587fd80",
   "W": 765,
   "H": 1024,
@@ -8208,7 +8208,7 @@
   "score": 0.9313001036643982
  },
  {
-  "path": "/assets/NORTHEAST/wuji_yilizhi.png",
+  "path": "/assets/NORTHEAST/wuji_yilizhi.webp",
   "sha256": "d3d559ac613f8a0dba8671719ebb0b8fdb256726f1d252816fbd5d44309435fc",
   "W": 765,
   "H": 1024,
@@ -8220,7 +8220,7 @@
   "score": 0.9017981290817261
  },
  {
-  "path": "/assets/NORTHEAST/wula_buzhantai.png",
+  "path": "/assets/NORTHEAST/wula_buzhantai.webp",
   "sha256": "0b87756c80706d4abe1a6feb24c63b8b7652160cd76c6642ecc274a04b0641e6",
   "W": 765,
   "H": 1024,
@@ -8232,7 +8232,7 @@
   "score": 0.9088032841682434
  },
  {
-  "path": "/assets/NORTHEAST/wure_wuzhaodu.png",
+  "path": "/assets/NORTHEAST/wure_wuzhaodu.webp",
   "sha256": "df346054ae5ebc6225eae8a00547d2c63e9de1646f9d2a8503251ea4e45a9d33",
   "W": 765,
   "H": 1024,
@@ -8244,7 +8244,7 @@
   "score": 0.9269903302192688
  },
  {
-  "path": "/assets/NORTHEAST/xiqin_wanyanchenheshang.png",
+  "path": "/assets/NORTHEAST/xiqin_wanyanchenheshang.webp",
   "sha256": "6a5edfa540bec7d4f24b88875eac0f8076254788aeac57574dcaa60ae450ae6f",
   "W": 765,
   "H": 1024,
@@ -8256,7 +8256,7 @@
   "score": 0.8744176030158997
  },
  {
-  "path": "/assets/NORTHEAST/yehe_jintaiji.png",
+  "path": "/assets/NORTHEAST/yehe_jintaiji.webp",
   "sha256": "f1daccddc42c305bbf2a64646f4c25f1a31c0a0bce736c26b1cb6e4fb28ad97b",
   "W": 765,
   "H": 1024,
@@ -8268,7 +8268,7 @@
   "score": 0.9239134788513184
  },
  {
-  "path": "/assets/NORTHEAST/yeren_nvzhen_boke.png",
+  "path": "/assets/NORTHEAST/yeren_nvzhen_boke.webp",
   "sha256": "74363bbfe975b3133fe2f8969c29507ada74635d8d00ae5af3790a746c359a82",
   "W": 765,
   "H": 1024,
@@ -8280,7 +8280,7 @@
   "score": 0.908087968826294
  },
  {
-  "path": "/assets/NORTHEAST/yilou_naoya.png",
+  "path": "/assets/NORTHEAST/yilou_naoya.webp",
   "sha256": "e13ca4294d7812df97781749611ddea03465141335541fcdc37d18e18971e1a2",
   "W": 683,
   "H": 1024,
@@ -8292,7 +8292,7 @@
   "score": 0.730034351348877
  },
  {
-  "path": "/assets/NORTHEAST/yizhou_wanyanloushi.png",
+  "path": "/assets/NORTHEAST/yizhou_wanyanloushi.webp",
   "sha256": "b51721f448be61b377605cded3eb2fe8acab033ed302dcba63b4c9667965c206",
   "W": 765,
   "H": 1024,
@@ -8304,7 +8304,7 @@
   "score": 0.8872408866882324
  },
  {
-  "path": "/assets/SLAVIC/__闲置__SLAVIC_01.png",
+  "path": "/assets/SLAVIC/__闲置__SLAVIC_01.webp",
   "sha256": "b85bf74a57c2078e3f5ca4740e6c1d57ca0a764a337e030d974e9b3c119f9dda",
   "W": 765,
   "H": 1024,
@@ -8316,7 +8316,7 @@
   "score": 0.8989099860191345
  },
  {
-  "path": "/assets/SLAVIC/__闲置__SLAVIC_02.png",
+  "path": "/assets/SLAVIC/__闲置__SLAVIC_02.webp",
   "sha256": "9380532e8eb4d05f252aa5a7b8557d20489faf54e7b7e07dc270aab504c45eb3",
   "W": 765,
   "H": 1024,
@@ -8328,7 +8328,7 @@
   "score": 0.9047276973724365
  },
  {
-  "path": "/assets/SLAVIC/__闲置__SLAVIC_03.png",
+  "path": "/assets/SLAVIC/__闲置__SLAVIC_03.webp",
   "sha256": "458aa0dfb839c6415936676b74b7eb03d7705ce1a7689e72f08f8b45dcb25efb",
   "W": 765,
   "H": 1024,
@@ -8340,7 +8340,7 @@
   "score": 0.888657808303833
  },
  {
-  "path": "/assets/SLAVIC/__闲置__SLAVIC_04.png",
+  "path": "/assets/SLAVIC/__闲置__SLAVIC_04.webp",
   "sha256": "82ee99dcfe4fdaf4b07df730fc396f2afb6921ebb007677aa912019d2ea488a7",
   "W": 765,
   "H": 1024,
@@ -8352,7 +8352,7 @@
   "score": 0.8669126033782959
  },
  {
-  "path": "/assets/SLAVIC/__闲置__SLAVIC_05.png",
+  "path": "/assets/SLAVIC/__闲置__SLAVIC_05.webp",
   "sha256": "d7253f90a314a365566a153efb90bab50743e5b12389ac47df5df22ab624fec9",
   "W": 765,
   "H": 1024,
@@ -8364,7 +8364,7 @@
   "score": 0.9111822247505188
  },
  {
-  "path": "/assets/SLAVIC/__闲置__SLAVIC_06.png",
+  "path": "/assets/SLAVIC/__闲置__SLAVIC_06.webp",
   "sha256": "a7d9b008463b1d8875ee78a330994c1ce85c553d42999e626162d08a140ee5cf",
   "W": 765,
   "H": 1024,
@@ -8376,7 +8376,7 @@
   "score": 0.8712373375892639
  },
  {
-  "path": "/assets/SLAVIC/baizanting_fulajimier.png",
+  "path": "/assets/SLAVIC/baizanting_fulajimier.webp",
   "sha256": "2ac746ef9ac204d9dc942272a345d8c1cd994c127e35472526901e36b266d3fa",
   "W": 765,
   "H": 1024,
@@ -8388,7 +8388,7 @@
   "score": 0.8968767523765564
  },
  {
-  "path": "/assets/SLAVIC/baojiaer_wuluhei.png",
+  "path": "/assets/SLAVIC/baojiaer_wuluhei.webp",
   "sha256": "c3314b19dde372a979b3a5ebd9d4a9d8aaffadd9ca07e3d7016cf09e0dafd5f4",
   "W": 765,
   "H": 1024,
@@ -8400,7 +8400,7 @@
   "score": 0.9170728921890259
  },
  {
-  "path": "/assets/SLAVIC/baojian_qishi_aerbote.png",
+  "path": "/assets/SLAVIC/baojian_qishi_aerbote.webp",
   "sha256": "e48f2df4512f3d01ff986e524c84e193a11de16d2d2a54c1fc58c7c8304a065e",
   "W": 765,
   "H": 1024,
@@ -8412,7 +8412,7 @@
   "score": 0.8883872628211975
  },
  {
-  "path": "/assets/SLAVIC/beisilafu_xieergai.png",
+  "path": "/assets/SLAVIC/beisilafu_xieergai.webp",
   "sha256": "98bcf74a362f4dfb38f47e9e1b0911f59e3207772e43aced653f6c9021c18a80",
   "W": 765,
   "H": 1024,
@@ -8424,7 +8424,7 @@
   "score": 0.9027500748634338
  },
  {
-  "path": "/assets/SLAVIC/bolan_yagaiwo.png",
+  "path": "/assets/SLAVIC/bolan_yagaiwo.webp",
   "sha256": "f1af1a133c9388a09a84c514aa3404a004c95258c285f606367b28e6af544cf1",
   "W": 765,
   "H": 1024,
@@ -8436,7 +8436,7 @@
   "score": 0.8821935653686523
  },
  {
-  "path": "/assets/SLAVIC/bolisiya_jiasituoerde.png",
+  "path": "/assets/SLAVIC/bolisiya_jiasituoerde.webp",
   "sha256": "17f8c527134607ec13932801cef2bc6a6336617eacd9af21e8dd6fe7b80c0019",
   "W": 765,
   "H": 1024,
@@ -8448,7 +8448,7 @@
   "score": 0.9230465888977051
  },
  {
-  "path": "/assets/SLAVIC/bosiniya_tefuerteke.png",
+  "path": "/assets/SLAVIC/bosiniya_tefuerteke.webp",
   "sha256": "9fc259743eeecaae6693dc3ffc20aba763fb9cafa8408797b1ef007abda2e578",
   "W": 765,
   "H": 1024,
@@ -8460,7 +8460,7 @@
   "score": 0.9156901240348816
  },
  {
-  "path": "/assets/SLAVIC/chude_weiqiesilafu.png",
+  "path": "/assets/SLAVIC/chude_weiqiesilafu.webp",
   "sha256": "dac0ea6d051ea3e0fd10540b077d8ab8281adaf3090f0ef371d00298bbea2fd0",
   "W": 765,
   "H": 1024,
@@ -8472,7 +8472,7 @@
   "score": 0.8908162713050842
  },
  {
-  "path": "/assets/SLAVIC/dajiya_deqiebalusi.png",
+  "path": "/assets/SLAVIC/dajiya_deqiebalusi.webp",
   "sha256": "10e534cc882b2fc8657c6df6a15db4e5d28b0780d1d0ad372869deb75da4b426",
   "W": 765,
   "H": 1024,
@@ -8484,7 +8484,7 @@
   "score": 0.8944759368896484
  },
  {
-  "path": "/assets/SLAVIC/daniebo_luomushenlafu.png",
+  "path": "/assets/SLAVIC/daniebo_luomushenlafu.webp",
   "sha256": "b2e5780d18bd6222c86ed3ee21749179ca0fe6072b5efaddba9b674f46a6368e",
   "W": 765,
   "H": 1024,
@@ -8496,7 +8496,7 @@
   "score": 0.8580223321914673
  },
  {
-  "path": "/assets/SLAVIC/deniesite_muhanmodegeli.png",
+  "path": "/assets/SLAVIC/deniesite_muhanmodegeli.webp",
   "sha256": "a31f10b2399ad550fe15dbb41cc21891c6c82ff7029a7efad05c5c891aaad90b",
   "W": 765,
   "H": 1024,
@@ -8508,7 +8508,7 @@
   "score": 0.9236570000648499
  },
  {
-  "path": "/assets/SLAVIC/fulajimier_gongguo_andelie.png",
+  "path": "/assets/SLAVIC/fulajimier_gongguo_andelie.webp",
   "sha256": "34bd05babca757bc1ff473111083fa84a283ed8b40b5d1d3d0cb9b0f6bd8b59d",
   "W": 765,
   "H": 1024,
@@ -8520,7 +8520,7 @@
   "score": 0.8020034432411194
  },
  {
-  "path": "/assets/SLAVIC/gesake_hemeili.png",
+  "path": "/assets/SLAVIC/gesake_hemeili.webp",
   "sha256": "19a1eb6e426e6905bec5648e37a5d3383fdd056edbece6f4d91a034204823c43",
   "W": 765,
   "H": 1024,
@@ -8532,7 +8532,7 @@
   "score": 0.9026839733123779
  },
  {
-  "path": "/assets/SLAVIC/jialixiya_dannier.png",
+  "path": "/assets/SLAVIC/jialixiya_dannier.webp",
   "sha256": "11c4d8cef9d02c457923057c115cf370e96da5e2e5edb91de2f586b1b1915aa4",
   "W": 765,
   "H": 1024,
@@ -8544,7 +8544,7 @@
   "score": 0.8995087742805481
  },
  {
-  "path": "/assets/SLAVIC/jinzhang_badou.png",
+  "path": "/assets/SLAVIC/jinzhang_badou.webp",
   "sha256": "914470287abb309ee8cbad89529f229c9b33ec04e687f5711e57e9634fb23867",
   "W": 765,
   "H": 1024,
@@ -8556,7 +8556,7 @@
   "score": 0.9055059552192688
  },
  {
-  "path": "/assets/SLAVIC/kelimiya_hajigelai.png",
+  "path": "/assets/SLAVIC/kelimiya_hajigelai.webp",
   "sha256": "b8b41d772a19996066036615e02360cbf84cd754b53262b14eb22c0b2b3fe6f9",
   "W": 765,
   "H": 1024,
@@ -8568,7 +8568,7 @@
   "score": 0.9070746898651123
  },
  {
-  "path": "/assets/SLAVIC/lagusa_delagan.png",
+  "path": "/assets/SLAVIC/lagusa_delagan.webp",
   "sha256": "b602d191226684563d9da2a98202f3a973551f821c47210c24d24d0674063f5d",
   "W": 765,
   "H": 1024,
@@ -8580,7 +8580,7 @@
   "score": 0.8935882449150085
  },
  {
-  "path": "/assets/SLAVIC/litaowan_gediminasi.png",
+  "path": "/assets/SLAVIC/litaowan_gediminasi.webp",
   "sha256": "02f8ca0b83604a09403b56d63a94b641b640b3465077bd0f62918c9f2305c23f",
   "W": 765,
   "H": 1024,
@@ -8592,7 +8592,7 @@
   "score": 0.8791377544403076
  },
  {
-  "path": "/assets/SLAVIC/liulike_niefusiji.png",
+  "path": "/assets/SLAVIC/liulike_niefusiji.webp",
   "sha256": "f7c003417f02ec4754759bc2ecd6ffe29cbe5a7cb82e22ba188c91d2d894cccf",
   "W": 765,
   "H": 1024,
@@ -8604,7 +8604,7 @@
   "score": 0.8813220262527466
  },
  {
-  "path": "/assets/SLAVIC/liwoniya_puleitebeige.png",
+  "path": "/assets/SLAVIC/liwoniya_puleitebeige.webp",
   "sha256": "97140a9ea424f46f7f876206816864a85d385ea6b342b35beed3f2e971809e7c",
   "W": 765,
   "H": 1024,
@@ -8616,7 +8616,7 @@
   "score": 0.8894720077514648
  },
  {
-  "path": "/assets/SLAVIC/luosi_yaluosilafu.png",
+  "path": "/assets/SLAVIC/luosi_yaluosilafu.webp",
   "sha256": "435f0a8419fee968fa2a417ed2f69b9bd176ecaaee732879ecd5d23f80ca7d32",
   "W": 765,
   "H": 1024,
@@ -8628,7 +8628,7 @@
   "score": 0.8875883221626282
  },
  {
-  "path": "/assets/SLAVIC/moerdaweiya_sidifendadi.png",
+  "path": "/assets/SLAVIC/moerdaweiya_sidifendadi.webp",
   "sha256": "ad0c279211dd3466b22950b2a9d948314e9efdd9e3df712428498637132e9dfb",
   "W": 765,
   "H": 1024,
@@ -8640,7 +8640,7 @@
   "score": 0.8809120059013367
  },
  {
-  "path": "/assets/SLAVIC/mosike_gongguo_dunsikeyi.png",
+  "path": "/assets/SLAVIC/mosike_gongguo_dunsikeyi.webp",
   "sha256": "7dfd051897d51ed3f51a3cbd4869950922ae2898dcb33d915c281cf13f0bf4a3",
   "W": 765,
   "H": 1024,
@@ -8652,7 +8652,7 @@
   "score": 0.9063019752502441
  },
  {
-  "path": "/assets/SLAVIC/nieman_weituofute.png",
+  "path": "/assets/SLAVIC/nieman_weituofute.webp",
   "sha256": "eba543af885e531a6fae19a3c2533081a43a843689f389f4e79269ede2c19ac5",
   "W": 765,
   "H": 1024,
@@ -8664,7 +8664,7 @@
   "score": 0.8863836526870728
  },
  {
-  "path": "/assets/SLAVIC/ouka_youli.png",
+  "path": "/assets/SLAVIC/ouka_youli.webp",
   "sha256": "fd1c9d90ff55718453fa7f19479317457d0ead9b88c5a8b4a4afb519765cc714",
   "W": 765,
   "H": 1024,
@@ -8676,7 +8676,7 @@
   "score": 0.9107444286346436
  },
  {
-  "path": "/assets/SLAVIC/peilieya_gongguo_monuomahe.png",
+  "path": "/assets/SLAVIC/peilieya_gongguo_monuomahe.webp",
   "sha256": "b8eac8762f78e1ee36cedd7883cb3fc5e13ada7a3aa4feae438bdb63941428a4",
   "W": 765,
   "H": 1024,
@@ -8688,7 +8688,7 @@
   "score": 0.8986697196960449
  },
  {
-  "path": "/assets/SLAVIC/piyasite_kaqimiri.png",
+  "path": "/assets/SLAVIC/piyasite_kaqimiri.webp",
   "sha256": "27872c70c2029bede75095a96769daac21b9a1b3532c9c981c0baffdcabf4b18",
   "W": 765,
   "H": 1024,
@@ -8700,7 +8700,7 @@
   "score": 0.87908536195755
  },
  {
-  "path": "/assets/SLAVIC/pusikefu_gongheguo_daomantasi.png",
+  "path": "/assets/SLAVIC/pusikefu_gongheguo_daomantasi.webp",
   "sha256": "f998f0c42426cc87ad65208e7f3f6c2ff1085cce4ddfe19853a0ca4b5eddc589",
   "W": 765,
   "H": 1024,
@@ -8712,7 +8712,7 @@
   "score": 0.8952091932296753
  },
  {
-  "path": "/assets/SLAVIC/qiekase_weishenniao.png",
+  "path": "/assets/SLAVIC/qiekase_weishenniao.webp",
   "sha256": "c63e73c20a296dbb64936eb401efc536ec27af81f305a6e1d3682c9e62688ae9",
   "W": 765,
   "H": 1024,
@@ -8724,7 +8724,7 @@
   "score": 0.892337441444397
  },
  {
-  "path": "/assets/SLAVIC/qiernigeweifu_gongguo_musidi.png",
+  "path": "/assets/SLAVIC/qiernigeweifu_gongguo_musidi.webp",
   "sha256": "fe210ba908961e6f3055eb67750066da88d4fac5aa911f377729dd1ab4dc175b",
   "W": 765,
   "H": 1024,
@@ -8736,7 +8736,7 @@
   "score": 0.8471424579620361
  },
  {
-  "path": "/assets/SLAVIC/saierdika_kelumu.png",
+  "path": "/assets/SLAVIC/saierdika_kelumu.webp",
   "sha256": "b500001776f18d2837d47ca4be1837faf69cf7664024615c0ff1deac0d2af067",
   "W": 765,
   "H": 1024,
@@ -8748,7 +8748,7 @@
   "score": 0.8681063652038574
  },
  {
-  "path": "/assets/SLAVIC/saierweiya_sidifendushang.png",
+  "path": "/assets/SLAVIC/saierweiya_sidifendushang.webp",
   "sha256": "2ddb7be0c63deefaf15819c215ccddf60313205e66d750779a26f9f5bac5beaa",
   "W": 765,
   "H": 1024,
@@ -8760,7 +8760,7 @@
   "score": 0.8978124856948853
  },
  {
-  "path": "/assets/SLAVIC/seleisi_ximeiang.png",
+  "path": "/assets/SLAVIC/seleisi_ximeiang.webp",
   "sha256": "d5b31b34e08ac98d119d50007de1c6f3e6b30bcd96adb78a8f5f951cf5f76656",
   "W": 765,
   "H": 1024,
@@ -8772,7 +8772,7 @@
   "score": 0.9017142057418823
  },
  {
-  "path": "/assets/SLAVIC/shaiyue_duoboyi.png",
+  "path": "/assets/SLAVIC/shaiyue_duoboyi.webp",
   "sha256": "733afa8b42903bccdc688d87142a50865173eaf7a24f02ff9f074c150335307e",
   "W": 765,
   "H": 1024,
@@ -8784,7 +8784,7 @@
   "score": 0.8937045335769653
  },
  {
-  "path": "/assets/SLAVIC/suzidaer_kangsitandingnuo.png",
+  "path": "/assets/SLAVIC/suzidaer_kangsitandingnuo.webp",
   "sha256": "a499b5522be92f31330d27f6bd3f563e2a09e6c764250bd93d3e32ef90ea5eb7",
   "W": 765,
   "H": 1024,
@@ -8796,7 +8796,7 @@
   "score": 0.8954135775566101
  },
  {
-  "path": "/assets/SLAVIC/taolika_asipuergesi.png",
+  "path": "/assets/SLAVIC/taolika_asipuergesi.webp",
   "sha256": "a046e21a23ae00f56db3b2bd85149a7c8e60f83c47fd0b3b3547a5852ff4f9ca",
   "W": 765,
   "H": 1024,
@@ -8808,7 +8808,7 @@
   "score": 0.8989078402519226
  },
  {
-  "path": "/assets/SLAVIC/teweier_gongguo_mihayier.png",
+  "path": "/assets/SLAVIC/teweier_gongguo_mihayier.webp",
   "sha256": "a6a325d59791702b07b0411d47d3116f58ce6e001e2f921a23fe918264b879d4",
   "W": 765,
   "H": 1024,
@@ -8820,7 +8820,7 @@
   "score": 0.8569912314414978
  },
  {
-  "path": "/assets/SLAVIC/walajiyia_fuladesanshi.png",
+  "path": "/assets/SLAVIC/walajiyia_fuladesanshi.webp",
   "sha256": "76e41580e117f939c5e9c0a37b530070b28151e10319705b62469ad485e9fc50",
   "W": 765,
   "H": 1024,
@@ -8832,7 +8832,7 @@
   "score": 0.8944826722145081
  },
  {
-  "path": "/assets/SLAVIC/weijiebusike_gongguo_aoergeerde.png",
+  "path": "/assets/SLAVIC/weijiebusike_gongguo_aoergeerde.webp",
   "sha256": "82804617198e58fb5aaaa242cc5764e53a99958af25b2a32e726db2923d38305",
   "W": 765,
   "H": 1024,
@@ -8844,7 +8844,7 @@
   "score": 0.9254172444343567
  },
  {
-  "path": "/assets/SLAVIC/xideweina_buliesilafu.png",
+  "path": "/assets/SLAVIC/xideweina_buliesilafu.webp",
   "sha256": "c046fafa3930de4748cebf645207ecb6a23607f6079dd37ba741f30e3fb03ad0",
   "W": 765,
   "H": 1024,
@@ -8856,7 +8856,7 @@
   "score": 0.8920972943305969
  },
  {
-  "path": "/assets/SLAVIC/zhituo_rituomier.png",
+  "path": "/assets/SLAVIC/zhituo_rituomier.webp",
   "sha256": "d7327abc87eb446240d8bb8a330ac48eed095dac7767dd2717ca68387f83100d",
   "W": 765,
   "H": 1024,
@@ -10320,7 +10320,7 @@
   "score": 0.9366381168365479
  },
  {
-  "path": "/assets/TIBET/__多余__CENTRAL_ASIA_04.png",
+  "path": "/assets/TIBET/__多余__CENTRAL_ASIA_04.webp",
   "sha256": "eb0a9f80ec60c5a8594cb89aa8b80c728453da39073835e0281c6ab3250f607a",
   "W": 768,
   "H": 1024,
@@ -10332,7 +10332,7 @@
   "score": 0.9268119931221008
  },
  {
-  "path": "/assets/TIBET/__多余__TIBET_01.png",
+  "path": "/assets/TIBET/__多余__TIBET_01.webp",
   "sha256": "6f4facb059b49377efca6b5792fa5f3afb7dba66f1d954c8f1958c0d0dc95a66",
   "W": 768,
   "H": 1024,
@@ -10344,7 +10344,7 @@
   "score": 0.923387348651886
  },
  {
-  "path": "/assets/TIBET/__多余__TIBET_02.png",
+  "path": "/assets/TIBET/__多余__TIBET_02.webp",
   "sha256": "23a51d182cf401ab01e392cb34c02bd7b7920d39537f7534f22975b5abf4ea1d",
   "W": 765,
   "H": 1024,
@@ -10356,7 +10356,7 @@
   "score": 0.9266427755355835
  },
  {
-  "path": "/assets/TIBET/__多余__TIBET_04.png",
+  "path": "/assets/TIBET/__多余__TIBET_04.webp",
   "sha256": "c31bc47905febac4966a73d7519ed8a6c63a56bd193c7bbf540abf918fb86aad",
   "W": 768,
   "H": 1024,
@@ -10368,7 +10368,7 @@
   "score": 0.9140158295631409
  },
  {
-  "path": "/assets/TIBET/__多余__TIBET_08.png",
+  "path": "/assets/TIBET/__多余__TIBET_08.webp",
   "sha256": "8cdbfa25e3743eb5f80ae70aaecb98ee2271520b1010f6045ae2c4b2cfd3bb20",
   "W": 768,
   "H": 1024,
@@ -10380,7 +10380,7 @@
   "score": 0.9189255833625793
  },
  {
-  "path": "/assets/TIBET/__多余__TIBET_09.png",
+  "path": "/assets/TIBET/__多余__TIBET_09.webp",
   "sha256": "da5f5b94c27ddca26d6c12e8a56bbfd197995def02cd36c703b29c85be8e2346",
   "W": 765,
   "H": 1024,
@@ -10392,7 +10392,7 @@
   "score": 0.8993715643882751
  },
  {
-  "path": "/assets/TIBET/__多余__WESTERN_08.png",
+  "path": "/assets/TIBET/__多余__WESTERN_08.webp",
   "sha256": "91beb383d0b50d3673e33e849735a899959fd47587b0e6dead95a811afe842f2",
   "W": 765,
   "H": 1024,
@@ -10404,7 +10404,7 @@
   "score": 0.9276613593101501
  },
  {
-  "path": "/assets/TIBET/__闲置__TIBET_01.png",
+  "path": "/assets/TIBET/__闲置__TIBET_01.webp",
   "sha256": "b22d057cd2c6486001d749b002ec7d41c1264fbc24063523fc218bfd4ff07a90",
   "W": 765,
   "H": 1024,
@@ -10416,7 +10416,7 @@
   "score": 0.9194597005844116
  },
  {
-  "path": "/assets/TIBET/__闲置__TIBET_02.png",
+  "path": "/assets/TIBET/__闲置__TIBET_02.webp",
   "sha256": "5b3f14b49efe3b501440263c7f6d6eb053ea5ec50008f91655451b88de9c641d",
   "W": 765,
   "H": 1024,
@@ -10428,7 +10428,7 @@
   "score": 0.8989571928977966
  },
  {
-  "path": "/assets/TIBET/ali_gandancaiwang.png",
+  "path": "/assets/TIBET/ali_gandancaiwang.webp",
   "sha256": "28d6f14261eefdca1a9f8483142b298b7a1280a5f691ef6703f5c3ee42633706",
   "W": 768,
   "H": 1024,
@@ -10440,7 +10440,7 @@
   "score": 0.9011963605880737
  },
  {
-  "path": "/assets/TIBET/bailan_pabala.png",
+  "path": "/assets/TIBET/bailan_pabala.webp",
   "sha256": "ac3f2db4937e2f0558d71766c823cf36237b5187b5518db7df25313ba675cab3",
   "W": 765,
   "H": 1024,
@@ -10452,7 +10452,7 @@
   "score": 0.9151053428649902
  },
  {
-  "path": "/assets/TIBET/bailang_tangzeng.png",
+  "path": "/assets/TIBET/bailang_tangzeng.webp",
   "sha256": "d2ad0ab4a92959080bd28cfe37322071daf4630d527a906635f322ad5be0dcd5",
   "W": 768,
   "H": 1024,
@@ -10464,7 +10464,7 @@
   "score": 0.9156489968299866
  },
  {
-  "path": "/assets/TIBET/beidi_yaochang.png",
+  "path": "/assets/TIBET/beidi_yaochang.webp",
   "sha256": "09e48671541ba867e639e37678201bcef852fd84e93666bdd573c00ad3975dd5",
   "W": 765,
   "H": 1024,
@@ -10476,7 +10476,7 @@
   "score": 0.9110550880432129
  },
  {
-  "path": "/assets/TIBET/daca_dacajilong.png",
+  "path": "/assets/TIBET/daca_dacajilong.webp",
   "sha256": "92f895842930eb4e1270fb73bb35f74bced051e1783556c869fe820e8d720633",
   "W": 768,
   "H": 1024,
@@ -10488,7 +10488,7 @@
   "score": 0.9232226014137268
  },
  {
-  "path": "/assets/TIBET/dalung_sangjiwen.png",
+  "path": "/assets/TIBET/dalung_sangjiwen.webp",
   "sha256": "89242eca03d4e2405161d90befada0d2da4aef106958674a64ead3b519e9bae2",
   "W": 768,
   "H": 1024,
@@ -10500,7 +10500,7 @@
   "score": 0.8961115479469299
  },
  {
-  "path": "/assets/TIBET/dong_nangqianjiabo.png",
+  "path": "/assets/TIBET/dong_nangqianjiabo.webp",
   "sha256": "7d71ff4e0c4ee66ecad83b2eb7d749866cd77a80121dc3e8aeca459d906c0ed6",
   "W": 768,
   "H": 1024,
@@ -10512,7 +10512,7 @@
   "score": 0.9333866834640503
  },
  {
-  "path": "/assets/TIBET/dulan_dashibatuer.png",
+  "path": "/assets/TIBET/dulan_dashibatuer.webp",
   "sha256": "b554e5c23b1dae3a03ef26db3c8fd8eb8b6a194996b785007c2223aaee726640",
   "W": 768,
   "H": 1024,
@@ -10524,7 +10524,7 @@
   "score": 0.92971271276474
  },
  {
-  "path": "/assets/TIBET/duomi_lunkongre.png",
+  "path": "/assets/TIBET/duomi_lunkongre.webp",
   "sha256": "5437afc3cc83324e6af810ed13c88639ebb2317dc032dba86184b4b19ed95b45",
   "W": 891,
   "H": 1024,
@@ -10536,7 +10536,7 @@
   "score": 0.8991973400115967
  },
  {
-  "path": "/assets/TIBET/faqiang_niechizanpu.png",
+  "path": "/assets/TIBET/faqiang_niechizanpu.webp",
   "sha256": "8cdbfa25e3743eb5f80ae70aaecb98ee2271520b1010f6045ae2c4b2cfd3bb20",
   "W": 768,
   "H": 1024,
@@ -10548,7 +10548,7 @@
   "score": 0.9189255833625793
  },
  {
-  "path": "/assets/TIBET/fuguo_yizeng.png",
+  "path": "/assets/TIBET/fuguo_yizeng.webp",
   "sha256": "c29d28828918b1a2a32b24518efe650098961d89d3a82db2eb4bc131af69993d",
   "W": 765,
   "H": 1024,
@@ -10560,7 +10560,7 @@
   "score": 0.929928183555603
  },
  {
-  "path": "/assets/TIBET/galangdiba_wangqindundui.png",
+  "path": "/assets/TIBET/galangdiba_wangqindundui.webp",
   "sha256": "614a02541cd3f0e6bc864ca74a8ebc8272038410e5af08e75bfa3a2e89cd9b5f",
   "W": 765,
   "H": 1024,
@@ -10572,7 +10572,7 @@
   "score": 0.8503171801567078
  },
  {
-  "path": "/assets/TIBET/ganden_zongkaba.png",
+  "path": "/assets/TIBET/ganden_zongkaba.webp",
   "sha256": "ab9d8500d9e33822fa33191b3b8a85cd085922c168ece176af4e79243b6e71e0",
   "W": 765,
   "H": 1024,
@@ -10584,7 +10584,7 @@
   "score": 0.9002127051353455
  },
  {
-  "path": "/assets/TIBET/gandenpozhang_dibasangjiejiacuo.png",
+  "path": "/assets/TIBET/gandenpozhang_dibasangjiejiacuo.webp",
   "sha256": "80db8f468a570238d9a69e849985bb44d0b5cfaccda0292d98750bfe009065a8",
   "W": 768,
   "H": 1024,
@@ -10596,7 +10596,7 @@
   "score": 0.9068289399147034
  },
  {
-  "path": "/assets/TIBET/gar_kham_dengbazeren.png",
+  "path": "/assets/TIBET/gar_kham_dengbazeren.webp",
   "sha256": "95f11a03fc0d79ba1feddb0f918472a377f37b586c3788ee5e61b608c58e309c",
   "W": 768,
   "H": 1024,
@@ -10608,7 +10608,7 @@
   "score": 0.9182862639427185
  },
  {
-  "path": "/assets/TIBET/gar_lunqinling.png",
+  "path": "/assets/TIBET/gar_lunqinling.webp",
   "sha256": "7d84035cdf00386f0f24ea666048bf77aa8999fa1b96b40140e09bfea0205c25",
   "W": 765,
   "H": 1023,
@@ -10620,7 +10620,7 @@
   "score": 0.9221944212913513
  },
  {
-  "path": "/assets/TIBET/gaxa_zhashenduanzhubu.png",
+  "path": "/assets/TIBET/gaxa_zhashenduanzhubu.webp",
   "sha256": "4328e14fbaeb923f4c87d71e6f0954c0ceaeb9ab2b778f36873d163176936535",
   "W": 765,
   "H": 1024,
@@ -10632,7 +10632,7 @@
   "score": 0.907042920589447
  },
  {
-  "path": "/assets/TIBET/gling_gesaer.png",
+  "path": "/assets/TIBET/gling_gesaer.webp",
   "sha256": "0f4183d3cf21e4449c5b2a97650c0ea0d76018a237dac16dd2f90687381c116d",
   "W": 765,
   "H": 1024,
@@ -10644,7 +10644,7 @@
   "score": 0.8708958625793457
  },
  {
-  "path": "/assets/TIBET/golog_wandezhaxi.png",
+  "path": "/assets/TIBET/golog_wandezhaxi.webp",
   "sha256": "dbc1d221c8ef015245aec97a663409331607158436209e19f87263e217e75ae4",
   "W": 765,
   "H": 1024,
@@ -10656,7 +10656,7 @@
   "score": 0.9285688996315002
  },
  {
-  "path": "/assets/TIBET/gongbu_gongbumangbuzhi.png",
+  "path": "/assets/TIBET/gongbu_gongbumangbuzhi.webp",
   "sha256": "f07ac539c938e2cff37c63c9138ac54436bd65a5d8fdc8479753887ab84e74e9",
   "W": 768,
   "H": 1024,
@@ -10668,7 +10668,7 @@
   "score": 0.9191070795059204
  },
  {
-  "path": "/assets/TIBET/gongtang_gongtangcang.png",
+  "path": "/assets/TIBET/gongtang_gongtangcang.webp",
   "sha256": "7747ee505099527ca6209fc0275c090e0b8434b51769b0a3ca1603aadf9629cb",
   "W": 765,
   "H": 1024,
@@ -10680,7 +10680,7 @@
   "score": 0.9374781847000122
  },
  {
-  "path": "/assets/TIBET/guge_chizhaxichabade.png",
+  "path": "/assets/TIBET/guge_chizhaxichabade.webp",
   "sha256": "eb0a9f80ec60c5a8594cb89aa8b80c728453da39073835e0281c6ab3250f607a",
   "W": 768,
   "H": 1024,
@@ -10692,7 +10692,7 @@
   "score": 0.9268119931221008
  },
  {
-  "path": "/assets/TIBET/gurkha_baduersaye.png",
+  "path": "/assets/TIBET/gurkha_baduersaye.webp",
   "sha256": "410a61014ac6165b231680e505496e5a27316d684795d23e7a90b053fecff949",
   "W": 768,
   "H": 1024,
@@ -10704,7 +10704,7 @@
   "score": 0.879691481590271
  },
  {
-  "path": "/assets/TIBET/hor_chisang.png",
+  "path": "/assets/TIBET/hor_chisang.webp",
   "sha256": "326826d742d012abc64b3d8d50495991178184f231877d45f9f6ae49ff003295",
   "W": 765,
   "H": 1024,
@@ -10716,7 +10716,7 @@
   "score": 0.9000664353370667
  },
  {
-  "path": "/assets/TIBET/humi_zhentan.png",
+  "path": "/assets/TIBET/humi_zhentan.webp",
   "sha256": "b0b292066033a6d0f08033e30714f6b398e7eb8aad257c0799f92cae262c0e4a",
   "W": 768,
   "H": 1024,
@@ -10728,7 +10728,7 @@
   "score": 0.9258820414543152
  },
  {
-  "path": "/assets/TIBET/jiantang_sangjiejiacuo.png",
+  "path": "/assets/TIBET/jiantang_sangjiejiacuo.webp",
   "sha256": "4d2829a140863ed3b32bff194d107669e61d899bd65b3b40711469f643decfb1",
   "W": 765,
   "H": 1024,
@@ -10740,7 +10740,7 @@
   "score": 0.9188687801361084
  },
  {
-  "path": "/assets/TIBET/jinchuan_g_shaluoben.png",
+  "path": "/assets/TIBET/jinchuan_g_shaluoben.webp",
   "sha256": "3070c47ee25d340b474dc6f986cb8312e805a5d0fc41f95c330b2f41fad10916",
   "W": 765,
   "H": 1024,
@@ -10752,7 +10752,7 @@
   "score": 0.9053946137428284
  },
  {
-  "path": "/assets/TIBET/kalun_dexinga.png",
+  "path": "/assets/TIBET/kalun_dexinga.webp",
   "sha256": "a5ee4506dcdf8ab850112c5b4339a140fa711fcce1ad5bb8174a371d3439c7b1",
   "W": 768,
   "H": 1024,
@@ -10764,7 +10764,7 @@
   "score": 0.9143223166465759
  },
  {
-  "path": "/assets/TIBET/kangba_suonuomugunbu.png",
+  "path": "/assets/TIBET/kangba_suonuomugunbu.webp",
   "sha256": "91beb383d0b50d3673e33e849735a899959fd47587b0e6dead95a811afe842f2",
   "W": 765,
   "H": 1024,
@@ -10776,7 +10776,7 @@
   "score": 0.9276613593101501
  },
  {
-  "path": "/assets/TIBET/karmapa_queyingduoji.png",
+  "path": "/assets/TIBET/karmapa_queyingduoji.webp",
   "sha256": "2e76d3ce4b7ff71e0f00880326c605aabac71461c1ab593b2996c88503999793",
   "W": 765,
   "H": 1024,
@@ -10788,7 +10788,7 @@
   "score": 0.8904134035110474
  },
  {
-  "path": "/assets/TIBET/keliya_fuduxin.png",
+  "path": "/assets/TIBET/keliya_fuduxin.webp",
   "sha256": "14b51c49e90e8096abbb0457e8a06e023b6260bba4780cbfae1d8dbe26b4e7ac",
   "W": 765,
   "H": 1024,
@@ -10800,7 +10800,7 @@
   "score": 0.9062771797180176
  },
  {
-  "path": "/assets/TIBET/khon_basiba.png",
+  "path": "/assets/TIBET/khon_basiba.webp",
   "sha256": "153de90245acc05039ce9e675d4687ab0e97e5487d44e0249a10ca1d492a8d71",
   "W": 765,
   "H": 1024,
@@ -10812,7 +10812,7 @@
   "score": 0.8909794688224792
  },
  {
-  "path": "/assets/TIBET/khyungpo_qiongbobangse.png",
+  "path": "/assets/TIBET/khyungpo_qiongbobangse.webp",
   "sha256": "0d187da6dcf21aa308234b8863989866e439553c6e6ab33788b1be9094a1da0a",
   "W": 765,
   "H": 1024,
@@ -10824,7 +10824,7 @@
   "score": 0.8871616721153259
  },
  {
-  "path": "/assets/TIBET/kongsa_kongsayiduo.png",
+  "path": "/assets/TIBET/kongsa_kongsayiduo.webp",
   "sha256": "a7dab13500b96a5ca0a30494917f986b2fae6898a9e8271b003cbd371a86cc1c",
   "W": 765,
   "H": 1024,
@@ -10836,7 +10836,7 @@
   "score": 0.9290547370910645
  },
  {
-  "path": "/assets/TIBET/ladakh_senggelangjie.png",
+  "path": "/assets/TIBET/ladakh_senggelangjie.webp",
   "sha256": "58d6c374006761f451c048ada3c76b2c618953748973899de6755f587b4068b8",
   "W": 765,
   "H": 1024,
@@ -10848,7 +10848,7 @@
   "score": 0.9126060605049133
  },
  {
-  "path": "/assets/TIBET/lang_clan_jiangqujianzan.png",
+  "path": "/assets/TIBET/lang_clan_jiangqujianzan.webp",
   "sha256": "29be0907a866731120737da223659447a18810f74b2ed6b191343f76ea760bf8",
   "W": 765,
   "H": 1024,
@@ -10860,7 +10860,7 @@
   "score": 0.9149683117866516
  },
  {
-  "path": "/assets/TIBET/lopi_abo.png",
+  "path": "/assets/TIBET/lopi_abo.webp",
   "sha256": "4356be402e9744051e92e537aec6bfb6b084bd453693c6c3671e237190700ce1",
   "W": 766,
   "H": 1024,
@@ -10872,7 +10872,7 @@
   "score": 0.9130631685256958
  },
  {
-  "path": "/assets/TIBET/monpa_luozhujiacuo.png",
+  "path": "/assets/TIBET/monpa_luozhujiacuo.webp",
   "sha256": "4c95582bd13b85f1a61741662d2c942fb1f9009f7c2017134f8618f8c5100352",
   "W": 765,
   "H": 1024,
@@ -10884,7 +10884,7 @@
   "score": 0.9052495360374451
  },
  {
-  "path": "/assets/TIBET/nandou_sushili.png",
+  "path": "/assets/TIBET/nandou_sushili.webp",
   "sha256": "d41fb09f43a2a146a64860ce4f4c85b61e6658b83e5e339d2830eb8157081315",
   "W": 765,
   "H": 1024,
@@ -10896,7 +10896,7 @@
   "score": 0.8859979510307312
  },
  {
-  "path": "/assets/TIBET/nanjie_nanjiewangqiu.png",
+  "path": "/assets/TIBET/nanjie_nanjiewangqiu.webp",
   "sha256": "291d0d40cc07e23c998f30b7703d138b8fb38b2db37991276269187a8191bee3",
   "W": 765,
   "H": 1024,
@@ -10908,7 +10908,7 @@
   "score": 0.8982117176055908
  },
  {
-  "path": "/assets/TIBET/niang_suonanjiabo.png",
+  "path": "/assets/TIBET/niang_suonanjiabo.webp",
   "sha256": "223dc2366cc4a2946987e55e8df2b02995762025f75c56e0f8aebe0b57e31935",
   "W": 768,
   "H": 1024,
@@ -10920,7 +10920,7 @@
   "score": 0.9327540397644043
  },
  {
-  "path": "/assets/TIBET/nvguo_mojie.png",
+  "path": "/assets/TIBET/nvguo_mojie.webp",
   "sha256": "da5f5b94c27ddca26d6c12e8a56bbfd197995def02cd36c703b29c85be8e2346",
   "W": 765,
   "H": 1024,
@@ -10932,7 +10932,7 @@
   "score": 0.8993715643882751
  },
  {
-  "path": "/assets/TIBET/pazhu_redangunsangpa.png",
+  "path": "/assets/TIBET/pazhu_redangunsangpa.webp",
   "sha256": "d9619eac6ae60e1b4287044f0fdf99c6074a2775a6a89b50c149af464a85dc65",
   "W": 768,
   "H": 1024,
@@ -10944,7 +10944,7 @@
   "score": 0.932126522064209
  },
  {
-  "path": "/assets/TIBET/qiuchi_yangnandang.png",
+  "path": "/assets/TIBET/qiuchi_yangnandang.webp",
   "sha256": "99531918b6dcd683e03a652d9a6940be9f285bce048db67039c737e7c395b0a3",
   "W": 765,
   "H": 1024,
@@ -10956,7 +10956,7 @@
   "score": 0.9279570579528809
  },
  {
-  "path": "/assets/TIBET/shaodang_mitang.png",
+  "path": "/assets/TIBET/shaodang_mitang.webp",
   "sha256": "29b2013ece4cdc1960b7fb252e37c400e68eb97d0ba260a86a514f33bf39a9bf",
   "W": 768,
   "H": 1024,
@@ -10968,7 +10968,7 @@
   "score": 0.8897714018821716
  },
  {
-  "path": "/assets/TIBET/spurgyal_dariniansai.png",
+  "path": "/assets/TIBET/spurgyal_dariniansai.webp",
   "sha256": "05ac041208a3cafffbe6569d3c57db7e0578a4a1cea66fbfdee317f90c576577",
   "W": 765,
   "H": 1024,
@@ -10980,7 +10980,7 @@
   "score": 0.8684573173522949
  },
  {
-  "path": "/assets/TIBET/supi_xinuoluo.png",
+  "path": "/assets/TIBET/supi_xinuoluo.webp",
   "sha256": "1fb058e3d0af2bab1aa262d0913d9f0c711157313ffb595c6a395ec89e32bdd7",
   "W": 765,
   "H": 1024,
@@ -10992,7 +10992,7 @@
   "score": 0.9111806750297546
  },
  {
-  "path": "/assets/TIBET/tsangpa_pengcuonanjie.png",
+  "path": "/assets/TIBET/tsangpa_pengcuonanjie.webp",
   "sha256": "3cad2405b156bcee15a259b4f67ddf5c006d474981dadcd0e5924b2b0126adac",
   "W": 768,
   "H": 1024,
@@ -11004,7 +11004,7 @@
   "score": 0.9243216514587402
  },
  {
-  "path": "/assets/TIBET/tubo_songzanganbu.png",
+  "path": "/assets/TIBET/tubo_songzanganbu.webp",
   "sha256": "a43e1c76b974a5dc4c994854e352f97ee8a5187f25c203871a5623bc07bc50c4",
   "W": 765,
   "H": 1024,
@@ -11016,7 +11016,7 @@
   "score": 0.9241182804107666
  },
  {
-  "path": "/assets/TIBET/tufa_d_tufanutan.png",
+  "path": "/assets/TIBET/tufa_d_tufanutan.webp",
   "sha256": "a4aad996bb13ccdf390a49764e2a8261716206394f1e9b3b0c3e5ed5307177f8",
   "W": 765,
   "H": 1024,
@@ -11028,7 +11028,7 @@
   "score": 0.9167029857635498
  },
  {
-  "path": "/assets/TIBET/tuyu_d_kualv.png",
+  "path": "/assets/TIBET/tuyu_d_kualv.webp",
   "sha256": "611fb843697f225ad13be2a556a150e90daa0c92ac2081ef38a15f6f3520256e",
   "W": 768,
   "H": 1024,
@@ -11040,7 +11040,7 @@
   "score": 0.9202102422714233
  },
  {
-  "path": "/assets/TIBET/xiadun_awanglangjie.png",
+  "path": "/assets/TIBET/xiadun_awanglangjie.webp",
   "sha256": "bd44b000d217695541c7e247b4db00c9c213858ac4b07d3774ca0922c85ca8c0",
   "W": 765,
   "H": 1024,
@@ -11052,7 +11052,7 @@
   "score": 0.9119167923927307
  },
  {
-  "path": "/assets/TIBET/xiangxiong_limixia.png",
+  "path": "/assets/TIBET/xiangxiong_limixia.webp",
   "sha256": "71fd9a331816d3bf4094efc5a7d88ed8e68e9fb58bd70909d7eb30e1cb53e2a3",
   "W": 765,
   "H": 1024,
@@ -11064,7 +11064,7 @@
   "score": 0.7802727222442627
  },
  {
-  "path": "/assets/TIBET/xianlingqiang_dianling.png",
+  "path": "/assets/TIBET/xianlingqiang_dianling.webp",
   "sha256": "ab13f064d1155a6a0e2fb5d41408dbf5726b9d01e338484d96a4b9e60603d95f",
   "W": 765,
   "H": 1024,
@@ -11076,7 +11076,7 @@
   "score": 0.88734370470047
  },
  {
-  "path": "/assets/TIBET/xihai_d_fulianchou.png",
+  "path": "/assets/TIBET/xihai_d_fulianchou.webp",
   "sha256": "fb1ab25dff07d55c069f1fb1ac7b3a031ed9f6c967272028cf97bbd00aebfdcf",
   "W": 765,
   "H": 1024,
@@ -11088,7 +11088,7 @@
   "score": 0.9253580570220947
  },
  {
-  "path": "/assets/TIBET/xiutu_jinridi.png",
+  "path": "/assets/TIBET/xiutu_jinridi.webp",
   "sha256": "4fd8d15c99e08f43340fc91ca3eba5dcf349861b9adffe9af1e570d2a0231eea",
   "W": 765,
   "H": 1024,
@@ -11100,7 +11100,7 @@
   "score": 0.9385612607002258
  },
  {
-  "path": "/assets/TIBET/yangtong_chisongdezan.png",
+  "path": "/assets/TIBET/yangtong_chisongdezan.webp",
   "sha256": "28fb1ac6d6c07a00f3edc350219c5f489027e8d507f2166d1725ae479c1614bc",
   "W": 765,
   "H": 1024,
@@ -11112,7 +11112,7 @@
   "score": 0.9167293906211853
  },
  {
-  "path": "/assets/WESTERN/__多余__WESTERN_01.png",
+  "path": "/assets/WESTERN/__多余__WESTERN_01.webp",
   "sha256": "c31bc47905febac4966a73d7519ed8a6c63a56bd193c7bbf540abf918fb86aad",
   "W": 768,
   "H": 1024,
@@ -11124,7 +11124,7 @@
   "score": 0.9140158295631409
  },
  {
-  "path": "/assets/WESTERN/__多余__WESTERN_02.png",
+  "path": "/assets/WESTERN/__多余__WESTERN_02.webp",
   "sha256": "28ba435168c0c1b34c562255365248c23af3811f4420bac9a71224278e562579",
   "W": 765,
   "H": 1024,
@@ -11136,7 +11136,7 @@
   "score": 0.9120066165924072
  },
  {
-  "path": "/assets/WESTERN/__多余__WESTERN_04.png",
+  "path": "/assets/WESTERN/__多余__WESTERN_04.webp",
   "sha256": "d5568a568d8c6c73c304f96054ed9fb016ef04858a9a0a52521f5619d308ab2a",
   "W": 765,
   "H": 1024,
@@ -11148,7 +11148,7 @@
   "score": 0.9335017800331116
  },
  {
-  "path": "/assets/WESTERN/__多余__WESTERN_05.png",
+  "path": "/assets/WESTERN/__多余__WESTERN_05.webp",
   "sha256": "eb0a9f80ec60c5a8594cb89aa8b80c728453da39073835e0281c6ab3250f607a",
   "W": 768,
   "H": 1024,
@@ -11160,7 +11160,7 @@
   "score": 0.9268119931221008
  },
  {
-  "path": "/assets/WESTERN/__闲置__WESTERN_28.png",
+  "path": "/assets/WESTERN/__闲置__WESTERN_28.webp",
   "sha256": "105bbf39e791f1503075ef24126b4a1df80d825ef3b9830edd6d742f6fad43de",
   "W": 765,
   "H": 1024,
@@ -11172,7 +11172,7 @@
   "score": 0.9188250303268433
  },
  {
-  "path": "/assets/WESTERN/__闲置__WESTERN_29.png",
+  "path": "/assets/WESTERN/__闲置__WESTERN_29.webp",
   "sha256": "ae9e7fc82ffd6c624bae005b7e2097d2cc11032196a3e007cbda3f5670ddaec8",
   "W": 765,
   "H": 1024,
@@ -11184,7 +11184,7 @@
   "score": 0.835645318031311
  },
  {
-  "path": "/assets/WESTERN/__闲置__WESTERN_31.png",
+  "path": "/assets/WESTERN/__闲置__WESTERN_31.webp",
   "sha256": "af40828b36608b2778f360e7c0d6aeb5634e9cfcb3c55cbc5c12e06fe9fd1edc",
   "W": 765,
   "H": 1024,
@@ -11196,7 +11196,7 @@
   "score": 0.8614221811294556
  },
  {
-  "path": "/assets/WESTERN/__闲置__WESTERN_32.png",
+  "path": "/assets/WESTERN/__闲置__WESTERN_32.webp",
   "sha256": "9f89b8526d6ca5959cbe60df8fedfc84e711069f99e89e572857564a042d40b7",
   "W": 765,
   "H": 1024,
@@ -11208,7 +11208,7 @@
   "score": 0.9048775434494019
  },
  {
-  "path": "/assets/WESTERN/__闲置__WESTERN_33.png",
+  "path": "/assets/WESTERN/__闲置__WESTERN_33.webp",
   "sha256": "66f2b00a6562ff98b5ea5ae08440d1580502390ad40cbcce64d225a4f7e3097a",
   "W": 765,
   "H": 1024,
@@ -11220,7 +11220,7 @@
   "score": 0.8491357564926147
  },
  {
-  "path": "/assets/WESTERN/__闲置__WESTERN_35.png",
+  "path": "/assets/WESTERN/__闲置__WESTERN_35.webp",
   "sha256": "12c4aa093b0012e532dc44d521fd3e1f0665892f581156242b07a24f0dc24f8b",
   "W": 765,
   "H": 1024,
@@ -11232,7 +11232,7 @@
   "score": 0.8957685828208923
  },
  {
-  "path": "/assets/WESTERN/__闲置__WESTERN_36.png",
+  "path": "/assets/WESTERN/__闲置__WESTERN_36.webp",
   "sha256": "9c515f90442d240b503d2b7067cf8d35c83af888f15ba9a5a044a850cbfab360",
   "W": 765,
   "H": 1024,
@@ -11244,7 +11244,7 @@
   "score": 0.9461354613304138
  },
  {
-  "path": "/assets/WESTERN/__闲置__WESTERN_37.png",
+  "path": "/assets/WESTERN/__闲置__WESTERN_37.webp",
   "sha256": "6960c0aea6a76657c7b826d50c2c187910e716a669ca512871c3e32cd69932c5",
   "W": 765,
   "H": 1024,
@@ -11256,7 +11256,7 @@
   "score": 0.8653848767280579
  },
  {
-  "path": "/assets/WESTERN/adao_d_mafushou.png",
+  "path": "/assets/WESTERN/adao_d_mafushou.webp",
   "sha256": "af7a356893ac3948bb5bdf282f3055d67df6cbdf2b1dbc600e30d8789280c4fa",
   "W": 765,
   "H": 1024,
@@ -11268,7 +11268,7 @@
   "score": 0.8871395587921143
  },
  {
-  "path": "/assets/WESTERN/bailong_suomai.png",
+  "path": "/assets/WESTERN/bailong_suomai.webp",
   "sha256": "152d3f9565b7a4300ebae32e09fe0fd221ba4d78fd8f4b2339d079943ec739bd",
   "W": 765,
   "H": 1024,
@@ -11280,7 +11280,7 @@
   "score": 0.9173170924186707
  },
  {
-  "path": "/assets/WESTERN/chuyue_shatuonasu.png",
+  "path": "/assets/WESTERN/chuyue_shatuonasu.webp",
   "sha256": "79c758b39a2bf031d5d1668c3b5f66189fe69fd27d0086f9a7cb23a2b0a3f435",
   "W": 765,
   "H": 1024,
@@ -11292,7 +11292,7 @@
   "score": 0.8774097561836243
  },
  {
-  "path": "/assets/WESTERN/dayuan_wugua.png",
+  "path": "/assets/WESTERN/dayuan_wugua.webp",
   "sha256": "3903f2e8765e58cbc1d11e7dc852f954dccf55d194e975c3ff4380c0ed64a68b",
   "W": 765,
   "H": 1024,
@@ -11304,7 +11304,7 @@
   "score": 0.9289420247077942
  },
  {
-  "path": "/assets/WESTERN/duerbote_duerbote_taiji.png",
+  "path": "/assets/WESTERN/duerbote_duerbote_taiji.webp",
   "sha256": "774c197f98b684f49d73a41898e37167b19a2d1bc92df2e206f25f312b49673e",
   "W": 768,
   "H": 1024,
@@ -11316,7 +11316,7 @@
   "score": 0.9132950901985168
  },
  {
-  "path": "/assets/WESTERN/gaochang_quwentai.png",
+  "path": "/assets/WESTERN/gaochang_quwentai.webp",
   "sha256": "e5e3d0c6a1a2bc5e8a4bb620e592bcc97e517d3daf348e1e4ef92fa7b2c9c6a6",
   "W": 765,
   "H": 1024,
@@ -11328,7 +11328,7 @@
   "score": 0.9011510014533997
  },
  {
-  "path": "/assets/WESTERN/kala_satuke.png",
+  "path": "/assets/WESTERN/kala_satuke.webp",
   "sha256": "20ac0550737a61877b16bba19a1a1fb400f1c4a0e6bd2eec6e7dcb9c9f16cfb9",
   "W": 765,
   "H": 1024,
@@ -11340,7 +11340,7 @@
   "score": 0.9221557974815369
  },
  {
-  "path": "/assets/WESTERN/keerkezi_manasi.png",
+  "path": "/assets/WESTERN/keerkezi_manasi.webp",
   "sha256": "c22b61bdaf3b56f05825a639d6bcee6a8b0e36b23a2b82497334b2165964ce55",
   "W": 765,
   "H": 1024,
@@ -11352,7 +11352,7 @@
   "score": 0.8922815322875977
  },
  {
-  "path": "/assets/WESTERN/kepantuo_dulimi.png",
+  "path": "/assets/WESTERN/kepantuo_dulimi.webp",
   "sha256": "15d8036e9e24641943a2841aed91821f70fb7f1c643187ce57e78b99e1e3a683",
   "W": 765,
   "H": 1024,
@@ -11364,7 +11364,7 @@
   "score": 0.9300501942634583
  },
  {
-  "path": "/assets/WESTERN/khoja_apakehezhuo.png",
+  "path": "/assets/WESTERN/khoja_apakehezhuo.webp",
   "sha256": "02f3d059cc217c942d45affec10a5d53430f501990ff2a3300a1e07999aad4d3",
   "W": 765,
   "H": 1024,
@@ -11376,7 +11376,7 @@
   "score": 0.8893852829933167
  },
  {
-  "path": "/assets/WESTERN/loulan_suojie.png",
+  "path": "/assets/WESTERN/loulan_suojie.webp",
   "sha256": "390939cfec0eaf42628d7f7312c54ab86f4a84df58f226a4e95fb12b39dcd53a",
   "W": 765,
   "H": 1024,
@@ -11388,7 +11388,7 @@
   "score": 0.912013053894043
  },
  {
-  "path": "/assets/WESTERN/pisha_weichisheng.png",
+  "path": "/assets/WESTERN/pisha_weichisheng.webp",
   "sha256": "3ead602b0b8301ec4a87691bddee8d28ae883b6e45e6a32a0914ae0a2b1ec6ee",
   "W": 768,
   "H": 1024,
@@ -11400,7 +11400,7 @@
   "score": 0.9132475256919861
  },
  {
-  "path": "/assets/WESTERN/pishan_daihu.png",
+  "path": "/assets/WESTERN/pishan_daihu.webp",
   "sha256": "5de3630cec955a143e73272a0bbe73fe9af3da63306eed73ec44954590d08d46",
   "W": 765,
   "H": 1024,
@@ -11412,7 +11412,7 @@
   "score": 0.9149081110954285
  },
  {
-  "path": "/assets/WESTERN/qiemo_anmoshenpan.png",
+  "path": "/assets/WESTERN/qiemo_anmoshenpan.webp",
   "sha256": "10eb2cf36d0738d004e9d837f13955c81cee848c5bfac66daea2e514d82320af",
   "W": 765,
   "H": 1024,
@@ -11424,7 +11424,7 @@
   "score": 0.9059016704559326
  },
  {
-  "path": "/assets/WESTERN/qiuci_baiba.png",
+  "path": "/assets/WESTERN/qiuci_baiba.webp",
   "sha256": "9d0c339f8b35670833ad8b4a1c4bb7921ed84145b85751b17475eeb3b32c2b7f",
   "W": 765,
   "H": 1024,
@@ -11436,7 +11436,7 @@
   "score": 0.868840217590332
  },
  {
-  "path": "/assets/WESTERN/ruoqiang_quhulai.png",
+  "path": "/assets/WESTERN/ruoqiang_quhulai.webp",
   "sha256": "fab01b30f48766dfad0ec66e204d7af3eb3c7b677c538591475451427466b455",
   "W": 768,
   "H": 1024,
@@ -11448,7 +11448,7 @@
   "score": 0.8988066911697388
  },
  {
-  "path": "/assets/WESTERN/sai_gaijiayun.png",
+  "path": "/assets/WESTERN/sai_gaijiayun.webp",
   "sha256": "6b80bc58b21598e953c13935f038d9fa7c374e2bd7072db4bac5f2ea1583ff3c",
   "W": 765,
   "H": 1024,
@@ -11460,7 +11460,7 @@
   "score": 0.9394271969795227
  },
  {
-  "path": "/assets/WESTERN/shache_xian_suoche_shachexian.png",
+  "path": "/assets/WESTERN/shache_xian_suoche_shachexian.webp",
   "sha256": "ddbd13aba300fa6a2763afb29c7e2825591ff19987736bb430faa3fe334870c0",
   "W": 765,
   "H": 1024,
@@ -11472,7 +11472,7 @@
   "score": 0.9240443110466003
  },
  {
-  "path": "/assets/WESTERN/shanshan_weituqi.png",
+  "path": "/assets/WESTERN/shanshan_weituqi.webp",
   "sha256": "faf48555dfeeb3655c5c6cca01812b8b6bce63f3a845caa9f72e80b103ce085e",
   "W": 765,
   "H": 1024,
@@ -11484,7 +11484,7 @@
   "score": 0.9097542762756348
  },
  {
-  "path": "/assets/WESTERN/shule_aersilan.png",
+  "path": "/assets/WESTERN/shule_aersilan.webp",
   "sha256": "b07826b6f0bb915709ac6ede88f039c4365b8d3a473e0483a5ae24fdb748c016",
   "W": 765,
   "H": 1024,
@@ -11496,7 +11496,7 @@
   "score": 0.9102075099945068
  },
  {
-  "path": "/assets/WESTERN/tajikezu_kuerban.png",
+  "path": "/assets/WESTERN/tajikezu_kuerban.webp",
   "sha256": "9774678403e81c3f6e8d7402e9f3c559c19744f66cf68a09fc9bf483908e4e82",
   "W": 765,
   "H": 1024,
@@ -11508,7 +11508,7 @@
   "score": 0.9110254645347595
  },
  {
-  "path": "/assets/WESTERN/tuerhute_wobaxi.png",
+  "path": "/assets/WESTERN/tuerhute_wobaxi.webp",
   "sha256": "beb329570ca8d7ec806f439f77f414e36116df9e54847d8049dd8a827d3b2315",
   "W": 765,
   "H": 1024,
@@ -11520,7 +11520,7 @@
   "score": 0.9077866673469543
  },
  {
-  "path": "/assets/WESTERN/tujishi_sulu.png",
+  "path": "/assets/WESTERN/tujishi_sulu.webp",
   "sha256": "d579d6e6ad6f2b2794c87c375f1d6ebd8b15bcebad00bf1b6b43183d6974718a",
   "W": 765,
   "H": 1024,
@@ -11532,7 +11532,7 @@
   "score": 0.9055081009864807
  },
  {
-  "path": "/assets/WESTERN/tuoming_tuomin.png",
+  "path": "/assets/WESTERN/tuoming_tuomin.webp",
   "sha256": "7f22c7643e9a42c45ea0b924f619ff697e6dc241e5816eb06eaeeb1a252259ff",
   "W": 768,
   "H": 1024,
@@ -11544,7 +11544,7 @@
   "score": 0.9340908527374268
  },
  {
-  "path": "/assets/WESTERN/weili_weilifan.png",
+  "path": "/assets/WESTERN/weili_weilifan.webp",
   "sha256": "ee012a82a948457521c84bdd59db4c7198033c1d4e59ab35fed371cf1e1513c3",
   "W": 765,
   "H": 1024,
@@ -11556,7 +11556,7 @@
   "score": 0.9290727376937866
  },
  {
-  "path": "/assets/WESTERN/weitou_douti.png",
+  "path": "/assets/WESTERN/weitou_douti.webp",
   "sha256": "58a8ca606274886c996c5e93c87be67d14d8bf9a08a0a189851e760745fbb36b",
   "W": 765,
   "H": 1024,
@@ -11568,7 +11568,7 @@
   "score": 0.8853625655174255
  },
  {
-  "path": "/assets/WESTERN/weiwuer_yusubu.png",
+  "path": "/assets/WESTERN/weiwuer_yusubu.webp",
   "sha256": "56409306d566eeda414623affcf48a177d1cf6e02a6ffdfd0c0504fd67a43d48",
   "W": 765,
   "H": 1024,
@@ -11580,7 +11580,7 @@
   "score": 0.9020246267318726
  },
  {
-  "path": "/assets/WESTERN/wensu_guyi.png",
+  "path": "/assets/WESTERN/wensu_guyi.webp",
   "sha256": "43c9f5ade413368b608a208d9618c98d31cd29baf6d81bd2ad908372cbc53024",
   "W": 765,
   "H": 1024,
@@ -11592,7 +11592,7 @@
   "score": 0.9211626648902893
  },
  {
-  "path": "/assets/WESTERN/wulianghai_chelingwubashen.png",
+  "path": "/assets/WESTERN/wulianghai_chelingwubashen.webp",
   "sha256": "20dd3a6fee0c1a7a3eba63974ca95f40f72463b4ffbc96c4c30a10d1bfe2df30",
   "W": 765,
   "H": 1024,
@@ -11604,7 +11604,7 @@
   "score": 0.9129795432090759
  },
  {
-  "path": "/assets/WESTERN/wusun_liejiaomi.png",
+  "path": "/assets/WESTERN/wusun_liejiaomi.webp",
   "sha256": "37de2b0ae1d1098e8599becaee5ac86ea38e2b9f7aeac4734fccaa6278808c3a",
   "W": 765,
   "H": 1024,
@@ -11616,7 +11616,7 @@
   "score": 0.869321346282959
  },
  {
-  "path": "/assets/WESTERN/xiye_zihe.png",
+  "path": "/assets/WESTERN/xiye_zihe.webp",
   "sha256": "a120355a81cdf0453d39a1c6474673b7ee9229e665b8355306a0a1edb1a3f6e9",
   "W": 768,
   "H": 1024,
@@ -11628,7 +11628,7 @@
   "score": 0.9178872108459473
  },
  {
-  "path": "/assets/WESTERN/yanqi_longtuqizhi.png",
+  "path": "/assets/WESTERN/yanqi_longtuqizhi.webp",
   "sha256": "8c2f267e25dbc0eb139a4df41820f75595303b63bcf4594cb50bef7bb502d943",
   "W": 765,
   "H": 1024,
@@ -11640,7 +11640,7 @@
   "score": 0.8988491892814636
  },
  {
-  "path": "/assets/WESTERN/yarkand_latifu.png",
+  "path": "/assets/WESTERN/yarkand_latifu.webp",
   "sha256": "aeedf75db9ec0e5f6786331feafbc86d9882de6f001edcdb5440af17f6d734cc",
   "W": 765,
   "H": 1024,
@@ -11652,7 +11652,7 @@
   "score": 0.8535196781158447
  },
  {
-  "path": "/assets/WESTERN/yiduhu_baershu.png",
+  "path": "/assets/WESTERN/yiduhu_baershu.webp",
   "sha256": "e80524fd6980b39a6ca366259a3ee33585f4b06368f96c077cef550c8a95ddd6",
   "W": 765,
   "H": 1024,
@@ -11664,7 +11664,7 @@
   "score": 0.9276731014251709
  },
  {
-  "path": "/assets/WESTERN/yiwu_hanshen.png",
+  "path": "/assets/WESTERN/yiwu_hanshen.webp",
   "sha256": "29d62a13fb8ad4860fbaaf26aa1776dd8b93d32fd9a3f88504b7853ff2df3f62",
   "W": 765,
   "H": 1024,
@@ -11676,7 +11676,7 @@
   "score": 0.9205220341682434
  },
  {
-  "path": "/assets/WESTERN/yuchi_weichiyao.png",
+  "path": "/assets/WESTERN/yuchi_weichiyao.webp",
   "sha256": "3cbd667cfe23acba0c9bd2db05649e907e08dcc5af1e2240d26361c2ce573f86",
   "W": 768,
   "H": 1024,
@@ -11688,7 +11688,7 @@
   "score": 0.9006857872009277
  },
  {
-  "path": "/assets/WESTERN/yumi_anguo.png",
+  "path": "/assets/WESTERN/yumi_anguo.webp",
   "sha256": "80f6a53a4286e2bf3072dcf57b1b2643f9d9bb4c6da31c567fea31c35b0b34f2",
   "W": 768,
   "H": 1024,

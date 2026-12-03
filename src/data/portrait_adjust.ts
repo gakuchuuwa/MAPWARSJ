@@ -4,7 +4,7 @@
  * 读取见 PortraitAdjust.ts#resolvePortraitAdjust：自身路径 → canonical 兜底 → 文件夹默认。
  *
  * folders 键示例："/assets/daming/"
- * images 键示例："/assets/daming/daming (1).png"
+ * images 键示例："/assets/daming/daming (1).webp"
  */
 export interface PortraitAdjustValues {
     /** 相对缩放，默认 1 */
@@ -167,12787 +167,12787 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
         }
     },
     "images": {
-        "/assets/CENTRAL/shang_fuhao.png": {
+        "/assets/CENTRAL/shang_fuhao.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/CENTRAL/tang_lishimin.png": {
+        "/assets/CENTRAL/tang_lishimin.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/CENTRAL/yangshao_zhoubo.png": {
+        "/assets/CENTRAL/yangshao_zhoubo.webp": {
             "scale": 1.22,
             "offsetX": 13,
             "offsetY": -9
         },
-        "/assets/CENTRAL/yin_dixin.png": {
+        "/assets/CENTRAL/yin_dixin.webp": {
             "scale": 0.97,
             "offsetX": 20,
             "offsetY": -33
         },
-        "/assets/KHMER/siam_nalixuan.png": {
+        "/assets/KHMER/siam_nalixuan.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -36
         },
-        "/assets/CENTRAL/wuzhou_d_wuzetian.png": {
+        "/assets/CENTRAL/wuzhou_d_wuzetian.webp": {
             "scale": 1.38,
             "offsetX": 1,
             "offsetY": 23
         },
-        "/assets/CENTRAL/song_zhaokuangyin.png": {
+        "/assets/CENTRAL/song_zhaokuangyin.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/CENTRAL/heyuan_d_heichichangzhi.png": {
+        "/assets/CENTRAL/heyuan_d_heichichangzhi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/HUGUANG/chunshen_huangxie.png": {
+        "/assets/HUGUANG/chunshen_huangxie.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/CENTRAL/dongxian_sunbin.png": {
+        "/assets/CENTRAL/dongxian_sunbin.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/JIANGNAN/wu_sunwu.png": {
+        "/assets/JIANGNAN/wu_sunwu.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/BASHU/gouding_wubo.png": {
+        "/assets/BASHU/gouding_wubo.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 22
         },
-        "/assets/JIANGNAN/jinling_tandaoji.png": {
+        "/assets/JIANGNAN/jinling_tandaoji.webp": {
             "scale": 1.15,
             "offsetX": 19,
             "offsetY": -2
         },
-        "/assets/BURMESE/dai_daoyingmeng.png": {
+        "/assets/BURMESE/dai_daoyingmeng.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -32
         },
-        "/assets/WEI/lingqiu_zhaowuling.png": {
+        "/assets/WEI/lingqiu_zhaowuling.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL/huaiyang_zhouyafu.png": {
+        "/assets/CENTRAL/huaiyang_zhouyafu.webp": {
             "scale": 1.02,
             "offsetX": 12,
             "offsetY": 20
         },
-        "/assets/HUGUANG/dacheng_chenkai.png": {
+        "/assets/HUGUANG/dacheng_chenkai.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": -49
         },
-        "/assets/CENTRAL/qianzhou_lisheng.png": {
+        "/assets/CENTRAL/qianzhou_lisheng.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/CENTRAL/shangzhou_shangyang.png": {
+        "/assets/CENTRAL/shangzhou_shangyang.webp": {
             "scale": 1.08,
             "offsetX": 4,
             "offsetY": -8
         },
-        "/assets/HEXI/shazhou_zhangyichao.png": {
+        "/assets/HEXI/shazhou_zhangyichao.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/CENTRAL/chanzhou_chairong.png": {
+        "/assets/CENTRAL/chanzhou_chairong.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/WEI/zhuozhou_anlushan.png": {
+        "/assets/WEI/zhuozhou_anlushan.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": -49
         },
-        "/assets/WEI/linyu_wusangui.png": {
+        "/assets/WEI/linyu_wusangui.webp": {
             "scale": 1.07,
             "offsetX": 11,
             "offsetY": -6
         },
-        "/assets/WEI/jingdong_taohong.png": {
+        "/assets/WEI/jingdong_taohong.webp": {
             "scale": 0.98,
             "offsetX": 1,
             "offsetY": -27
         },
-        "/assets/CENTRAL/han_baoyuan.png": {
+        "/assets/CENTRAL/han_baoyuan.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/BASHU/chu_guanyu.png": {
+        "/assets/BASHU/chu_guanyu.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/BASHU/jingmen_zhaoyun.png": {
+        "/assets/BASHU/jingmen_zhaoyun.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/VIETNAMESE/luoyue_zhengce.png": {
+        "/assets/VIETNAMESE/luoyue_zhengce.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -40
         },
-        "/assets/CENTRAL/qin_simacuo.png": {
+        "/assets/CENTRAL/qin_simacuo.webp": {
             "scale": 1.24,
             "offsetX": 14,
             "offsetY": -2
         },
-        "/assets/CENTRAL/zhou_jifa.png": {
+        "/assets/CENTRAL/zhou_jifa.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/WEI/dangzhou_qiangduan.png": {
+        "/assets/WEI/dangzhou_qiangduan.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/CENTRAL/fengzhou_wujie.png": {
+        "/assets/CENTRAL/fengzhou_wujie.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -34
         },
-        "/assets/WEI/jinzhou_lichengliang.png": {
+        "/assets/WEI/jinzhou_lichengliang.webp": {
             "scale": 1.08,
             "offsetX": 10,
             "offsetY": -63
         },
-        "/assets/JIANGNAN/wuwu_d_lvmeng.png": {
+        "/assets/JIANGNAN/wuwu_d_lvmeng.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/JIANGNAN/ruzhou_sunjian.png": {
+        "/assets/JIANGNAN/ruzhou_sunjian.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/CENTRAL/dizhou_wangyanzhang.png": {
+        "/assets/CENTRAL/dizhou_wangyanzhang.webp": {
             "scale": 0.95,
             "offsetX": 15,
             "offsetY": 6
         },
-        "/assets/BASHU/baiman_gaoshengtai.png": {
+        "/assets/BASHU/baiman_gaoshengtai.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -51
         },
-        "/assets/JIANGNAN/zhong_xiexuan.png": {
+        "/assets/JIANGNAN/zhong_xiexuan.webp": {
             "scale": 1.02,
             "offsetX": 14,
             "offsetY": 16
         },
-        "/assets/WEI/huang_d_sunshuao.png": {
+        "/assets/WEI/huang_d_sunshuao.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/CENTRAL/yanchuan_d_yuefei.png": {
+        "/assets/CENTRAL/yanchuan_d_yuefei.webp": {
             "scale": 1.14,
             "offsetX": 6,
             "offsetY": -30
         },
-        "/assets/KHMER/champa_zhipenge.png": {
+        "/assets/KHMER/champa_zhipenge.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/KHMER/luohu_ganmuding.png": {
+        "/assets/KHMER/luohu_ganmuding.webp": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": -37
         },
-        "/assets/KOREA/baiji_jiebo.png": {
+        "/assets/KOREA/baiji_jiebo.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/CENTRAL_ASIA/tiemuer_tiemuer.png": {
+        "/assets/CENTRAL_ASIA/tiemuer_tiemuer.webp": {
             "scale": 0.98,
             "offsetX": 4,
             "offsetY": -7
         },
-        "/assets/JAPAN/ashikaga_zulizunshi.png": {
+        "/assets/JAPAN/ashikaga_zulizunshi.webp": {
             "scale": 0.96,
             "offsetX": 5,
             "offsetY": -30
         },
-        "/assets/NORTHEAST/fuyu_weichoutai.png": {
+        "/assets/NORTHEAST/fuyu_weichoutai.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/HEXI/liangzhou_zhanggui.png": {
+        "/assets/HEXI/liangzhou_zhanggui.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/TIBET/gar_lunqinling.png": {
+        "/assets/TIBET/gar_lunqinling.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/MONGOL/borjigin_tuolei.png": {
+        "/assets/MONGOL/borjigin_tuolei.webp": {
             "scale": 1.15,
             "offsetX": 11,
             "offsetY": -14
         },
-        "/assets/XIANBEI/liao_d_yelvabaoji.png": {
+        "/assets/XIANBEI/liao_d_yelvabaoji.webp": {
             "scale": 1.03,
             "offsetX": 12,
             "offsetY": -6
         },
-        "/assets/JAPAN/edo_dechuanjiakang.png": {
+        "/assets/JAPAN/edo_dechuanjiakang.webp": {
             "scale": 0.9,
             "offsetX": 7,
             "offsetY": -11
         },
-        "/assets/MONGOL/wulianghai_chelingwubashen.png": {
+        "/assets/MONGOL/wulianghai_chelingwubashen.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/HUGUANG/chendiaoyan_chendiaoyan.png": {
+        "/assets/HUGUANG/chendiaoyan_chendiaoyan.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/MONGOL/huige_gulipeiluo.png": {
+        "/assets/MONGOL/huige_gulipeiluo.webp": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/NORTHEAST/bohai_dazuorong.png": {
+        "/assets/NORTHEAST/bohai_dazuorong.webp": {
             "scale": 1,
             "offsetX": 11,
             "offsetY": 14
         },
-        "/assets/WEI/chijin_qiewangshijia.png": {
+        "/assets/WEI/chijin_qiewangshijia.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/WEI/cao_d_caocao.png": {
+        "/assets/WEI/cao_d_caocao.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/TIBET/bailang_tangzeng.png": {
+        "/assets/TIBET/bailang_tangzeng.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/NORTHEAST/aola_menglielun.png": {
+        "/assets/NORTHEAST/aola_menglielun.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/NORTHEAST/dajin_wanyanaguda.png": {
+        "/assets/NORTHEAST/dajin_wanyanaguda.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/HUGUANG/heng_hetengjiao.png": {
+        "/assets/HUGUANG/heng_hetengjiao.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/NORTHEAST/eluoke_amuhaer.png": {
+        "/assets/NORTHEAST/eluoke_amuhaer.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 20
         },
-        "/assets/NORTHEAST/jilimi_takuna.png": {
+        "/assets/NORTHEAST/jilimi_takuna.webp": {
             "scale": 0.85,
             "offsetX": 8,
             "offsetY": -14
         },
-        "/assets/JIANGNAN/yue_goujian.png": {
+        "/assets/JIANGNAN/yue_goujian.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/MONGOL/pugu_ashinaguduolu.png": {
+        "/assets/MONGOL/pugu_ashinaguduolu.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/BASHU/fu_zhou_yanyan.png": {
+        "/assets/BASHU/fu_zhou_yanyan.webp": {
             "scale": 1.3,
             "offsetX": 0,
             "offsetY": 28
         },
-        "/assets/NORTHEAST/manzhou_d_duoergun.png": {
+        "/assets/NORTHEAST/manzhou_d_duoergun.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/HUGUANG/bailian_wangconger.png": {
+        "/assets/HUGUANG/bailian_wangconger.webp": {
             "scale": 1.41,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/MONGOL/keerkezi_manasi.png": {
+        "/assets/MONGOL/keerkezi_manasi.webp": {
             "scale": 1,
             "offsetX": 17,
             "offsetY": -20
         },
-        "/assets/BASHU/yangzhou_wangping.png": {
+        "/assets/BASHU/yangzhou_wangping.webp": {
             "scale": 0.91,
             "offsetX": 7,
             "offsetY": 5
         },
-        "/assets/WEI/hongzhou_zhuwenzheng.png": {
+        "/assets/WEI/hongzhou_zhuwenzheng.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/JIANGNAN/linshihong_linshihong.png": {
+        "/assets/JIANGNAN/linshihong_linshihong.webp": {
             "scale": 1.04,
             "offsetX": 8,
             "offsetY": 21
         },
-        "/assets/BASHU/chenghan_lite.png": {
+        "/assets/BASHU/chenghan_lite.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/BASHU/shu_liubei.png": {
+        "/assets/BASHU/shu_liubei.webp": {
             "scale": 0.89,
             "offsetX": -1,
             "offsetY": -11
         },
-        "/assets/liuhan/__闲置__liuhan_16.png": {
+        "/assets/liuhan/__闲置__liuhan_16.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/WEI/pingnan_muying.png": {
+        "/assets/WEI/pingnan_muying.webp": {
             "scale": 0.91,
             "offsetX": 9,
             "offsetY": -6
         },
-        "/assets/BASHU/qingyi_fanchangsheng.png": {
+        "/assets/BASHU/qingyi_fanchangsheng.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/JAPAN/hashiba_fengchenxiuji.png": {
+        "/assets/JAPAN/hashiba_fengchenxiuji.webp": {
             "scale": 1.06,
             "offsetX": 5,
             "offsetY": -83
         },
-        "/assets/WEI/fang_guozhen_fangguozhen.png": {
+        "/assets/WEI/fang_guozhen_fangguozhen.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/JIANGNAN/ouyue_zouyao.png": {
+        "/assets/JIANGNAN/ouyue_zouyao.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/WEI/gongsun_d_gongsundu.png": {
+        "/assets/WEI/gongsun_d_gongsundu.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/BASHU/huizhou_zhugeliang.png": {
+        "/assets/BASHU/huizhou_zhugeliang.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 20
         },
-        "/assets/CENTRAL/xiangzhou_lvwenhuan.png": {
+        "/assets/CENTRAL/xiangzhou_lvwenhuan.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/JIANGNAN/wuyue_qianliu.png": {
+        "/assets/JIANGNAN/wuyue_qianliu.webp": {
             "scale": 0.84,
             "offsetX": 9,
             "offsetY": -4
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_12.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_12.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/WEI/tianxiong_tianchengsi.png": {
+        "/assets/WEI/tianxiong_tianchengsi.webp": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/WEI/zhao_lianpo.png": {
+        "/assets/WEI/zhao_lianpo.webp": {
             "scale": 0.85,
             "offsetX": 8,
             "offsetY": 5
         },
-        "/assets/JAPAN/shimotsuke_yudougongguanggang.png": {
+        "/assets/JAPAN/shimotsuke_yudougongguanggang.webp": {
             "scale": 1,
             "offsetX": -4,
             "offsetY": -41
         },
-        "/assets/SASANIAN/hali_gedaerzi.png": {
+        "/assets/SASANIAN/hali_gedaerzi.webp": {
             "scale": 0.85,
             "offsetX": 13,
             "offsetY": 26
         },
-        "/assets/WESTERN/yuchi_weichiyao.png": {
+        "/assets/WESTERN/yuchi_weichiyao.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/WESTERN/yumi_anguo.png": {
+        "/assets/WESTERN/yumi_anguo.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/MONGOL/kaerka_abadaihan.png": {
+        "/assets/MONGOL/kaerka_abadaihan.webp": {
             "scale": 0.99,
             "offsetX": 1,
             "offsetY": -23
         },
-        "/assets/WEI/sima_d_simayi.png": {
+        "/assets/WEI/sima_d_simayi.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/JIANGNAN/quanzhou_liucongxiao.png": {
+        "/assets/JIANGNAN/quanzhou_liucongxiao.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/BASHU/lizhou_d_liaohua.png": {
+        "/assets/BASHU/lizhou_d_liaohua.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/CENTRAL/huizhou_yaosi.png": {
+        "/assets/CENTRAL/huizhou_yaosi.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -27
         },
-        "/assets/CENTRAL/xiayang_d_dengyu.png": {
+        "/assets/CENTRAL/xiayang_d_dengyu.webp": {
             "scale": 1.1,
             "offsetX": 5,
             "offsetY": 17
         },
-        "/assets/CENTRAL/pizhou_lvbu.png": {
+        "/assets/CENTRAL/pizhou_lvbu.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -30
         },
-        "/assets/WEI/hejian_gongsunzan.png": {
+        "/assets/WEI/hejian_gongsunzan.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/BASHU/wumeng_azi.png": {
+        "/assets/BASHU/wumeng_azi.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/CENTRAL/mengcheng_d_gaoqiong.png": {
+        "/assets/CENTRAL/mengcheng_d_gaoqiong.webp": {
             "scale": 1.03,
             "offsetX": 20,
             "offsetY": -18
         },
-        "/assets/CENTRAL/beidi_yaochang.png": {
+        "/assets/CENTRAL/beidi_yaochang.webp": {
             "scale": 1,
             "offsetX": 12,
             "offsetY": -6
         },
-        "/assets/CENTRAL/yingzhou_d_liuqi.png": {
+        "/assets/CENTRAL/yingzhou_d_liuqi.webp": {
             "scale": 1.08,
             "offsetX": -2,
             "offsetY": -35
         },
-        "/assets/WEI/lu_zhangliao.png": {
+        "/assets/WEI/lu_zhangliao.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/CENTRAL/qi_simarangju.png": {
+        "/assets/CENTRAL/qi_simarangju.webp": {
             "scale": 1.05,
             "offsetX": 4,
             "offsetY": 5
         },
-        "/assets/KOREA/sheng_d_liyiqi.png": {
+        "/assets/KOREA/sheng_d_liyiqi.webp": {
             "scale": 0.99,
             "offsetX": -2,
             "offsetY": -3
         },
-        "/assets/KOREA/zhen_zhenxuan.png": {
+        "/assets/KOREA/zhen_zhenxuan.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/CENTRAL/xin_baiqi.png": {
+        "/assets/CENTRAL/xin_baiqi.webp": {
             "scale": 1.03,
             "offsetX": 4,
             "offsetY": 13
         },
-        "/assets/BASHU/ba_bamanzi.png": {
+        "/assets/BASHU/ba_bamanzi.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/CENTRAL/baishui_yanghuai.png": {
+        "/assets/CENTRAL/baishui_yanghuai.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/CENTRAL/chenzhou_d_zhanghao.png": {
+        "/assets/CENTRAL/chenzhou_d_zhanghao.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/HUGUANG/jingjiang_qushisi.png": {
+        "/assets/HUGUANG/jingjiang_qushisi.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/TIBET/dangchang_liangmiding.png": {
+        "/assets/TIBET/dangchang_liangmiding.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/BASHU/daxi_ming_zhangxianzhong.png": {
+        "/assets/BASHU/daxi_ming_zhangxianzhong.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/CENTRAL/guo_jixin.png": {
+        "/assets/CENTRAL/guo_jixin.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/BASHU/miao_amishi.png": {
+        "/assets/BASHU/miao_amishi.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/BASHU/liao_houhongyuan.png": {
+        "/assets/BASHU/liao_houhongyuan.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/WEI/ran_d_ranshouzhong.png": {
+        "/assets/WEI/ran_d_ranshouzhong.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/JIANGNAN/zhangshicheng_zhangshicheng.png": {
+        "/assets/JIANGNAN/zhangshicheng_zhangshicheng.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/CENTRAL/chaozhou_d_mafa.png": {
+        "/assets/CENTRAL/chaozhou_d_mafa.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/WEI/qu_d_quyi.png": {
+        "/assets/WEI/qu_d_quyi.webp": {
             "scale": 0.84,
             "offsetX": 5,
             "offsetY": -40
         },
-        "/assets/BASHU/sou_gaodingyuan.png": {
+        "/assets/BASHU/sou_gaodingyuan.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/BASHU/shuixi_anbangyan.png": {
+        "/assets/BASHU/shuixi_anbangyan.webp": {
             "scale": 0.96,
             "offsetX": 25,
             "offsetY": 4
         },
-        "/assets/BASHU/chen2_zhaofan.png": {
+        "/assets/BASHU/chen2_zhaofan.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -33
         },
-        "/assets/BASHU/langzhou_zhangfei.png": {
+        "/assets/BASHU/langzhou_zhangfei.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/JIANGNAN/yuzhou_zuti.png": {
+        "/assets/JIANGNAN/yuzhou_zuti.webp": {
             "scale": 0.84,
             "offsetX": 1,
             "offsetY": 4
         },
-        "/assets/WEI/xiang_d_xiangdakun.png": {
+        "/assets/WEI/xiang_d_xiangdakun.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/BASHU/yang_bozhou_yangyinglong.png": {
+        "/assets/BASHU/yang_bozhou_yangyinglong.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/WEI/zuo_d_wufu.png": {
+        "/assets/WEI/zuo_d_wufu.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 43
         },
-        "/assets/CENTRAL_ASIA/wuhu_dukake.png": {
+        "/assets/CENTRAL_ASIA/wuhu_dukake.webp": {
             "scale": 0.94,
             "offsetX": 2,
             "offsetY": 5
         },
-        "/assets/CENTRAL_ASIA/yada_ahexiong.png": {
+        "/assets/CENTRAL_ASIA/yada_ahexiong.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/WESTERN/yiwu_hanshen.png": {
+        "/assets/WESTERN/yiwu_hanshen.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL_ASIA/sogdian_dewasitiqi.png": {
+        "/assets/CENTRAL_ASIA/sogdian_dewasitiqi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/CENTRAL_ASIA/shi_clan_moheduotutun.png": {
+        "/assets/CENTRAL_ASIA/shi_clan_moheduotutun.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/TIBET/guge_chizhaxichabade.png": {
+        "/assets/TIBET/guge_chizhaxichabade.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/CENTRAL_ASIA/kazakh_hasimu.png": {
+        "/assets/CENTRAL_ASIA/kazakh_hasimu.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/WESTERN/tuoming_tuomin.png": {
+        "/assets/WESTERN/tuoming_tuomin.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 30
         },
-        "/assets/CENTRAL_ASIA/shule_aersilan.png": {
+        "/assets/CENTRAL_ASIA/shule_aersilan.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/SASANIAN/kalan_suhela.png": {
+        "/assets/SASANIAN/kalan_suhela.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/CENTRAL_ASIA/jie_sijinti.png": {
+        "/assets/CENTRAL_ASIA/jie_sijinti.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/TIBET/faqiang_niechizanpu.png": {
+        "/assets/TIBET/faqiang_niechizanpu.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/WESTERN/pishan_daihu.png": {
+        "/assets/WESTERN/pishan_daihu.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/MUGHAL/baha_gaiwamu.png": {
+        "/assets/MUGHAL/baha_gaiwamu.webp": {
             "scale": 1.21,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_05.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_05.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/CENTRAL/duanzhou_d_caojin.png": {
+        "/assets/CENTRAL/duanzhou_d_caojin.webp": {
             "scale": 0.89,
             "offsetX": 16,
             "offsetY": 6
         },
-        "/assets/zhaosong/__闲置__zhaosong_24.png": {
+        "/assets/zhaosong/__闲置__zhaosong_24.webp": {
             "scale": 1,
             "offsetX": 12,
             "offsetY": -14
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_43.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_43.webp": {
             "scale": 0.94,
             "offsetX": 3,
             "offsetY": 7
         },
-        "/assets/WEI/shatuo_likeyong.png": {
+        "/assets/WEI/shatuo_likeyong.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 22
         },
-        "/assets/BASHU/mi_mizhu.png": {
+        "/assets/BASHU/mi_mizhu.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_40.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_40.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/CENTRAL/yaozhou_limaozhen.png": {
+        "/assets/CENTRAL/yaozhou_limaozhen.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_41.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_41.webp": {
             "scale": 0.78,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/CENTRAL/zhe_d_zheyuqing.png": {
+        "/assets/CENTRAL/zhe_d_zheyuqing.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/CENTRAL/wanzhou_shangguankui.png": {
+        "/assets/CENTRAL/wanzhou_shangguankui.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/CENTRAL/zi_changhong.png": {
+        "/assets/CENTRAL/zi_changhong.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/WEI/gaoqi_d_gaohuan.png": {
+        "/assets/WEI/gaoqi_d_gaohuan.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/WEI/sunqin_sunchuanting.png": {
+        "/assets/WEI/sunqin_sunchuanting.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/WEI/suzhou_d_shikefa.png": {
+        "/assets/WEI/suzhou_d_shikefa.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/WEI/ming_d_zhudi.png": {
+        "/assets/WEI/ming_d_zhudi.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -27
         },
-        "/assets/JIANGNAN/jinan_tiexuan.png": {
+        "/assets/JIANGNAN/jinan_tiexuan.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -55
         },
-        "/assets/daming/__闲置__JIANGNAN_22.png": {
+        "/assets/daming/__闲置__JIANGNAN_22.webp": {
             "scale": 1.25,
             "offsetX": 0,
             "offsetY": -78
         },
-        "/assets/daming/__闲置__daming_14.png": {
+        "/assets/daming/__闲置__daming_14.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/KHMER/basha_d_daogengmeng.png": {
+        "/assets/KHMER/basha_d_daogengmeng.webp": {
             "scale": 1.23,
             "offsetX": -31,
             "offsetY": 51
         },
-        "/assets/DIANQIAN/__闲置__DIANQIAN_21.png": {
+        "/assets/DIANQIAN/__闲置__DIANQIAN_21.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": -43
         },
-        "/assets/CENTRAL/kunming_yi_lucheng.png": {
+        "/assets/CENTRAL/kunming_yi_lucheng.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/DIANQIAN/__闲置__DIANQIAN_26.png": {
+        "/assets/DIANQIAN/__闲置__DIANQIAN_26.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/WEI/mu_lijiang_muzeng.png": {
+        "/assets/WEI/mu_lijiang_muzeng.webp": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/BURMESE/pyu_moluo.png": {
+        "/assets/BURMESE/pyu_moluo.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/WEI/shuizhen_qudaren.png": {
+        "/assets/WEI/shuizhen_qudaren.webp": {
             "scale": 0.81,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/BURMESE/hantawadi_mangyinglong.png": {
+        "/assets/BURMESE/hantawadi_mangyinglong.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/WESTERN/humi_zhentan.png": {
+        "/assets/WESTERN/humi_zhentan.webp": {
             "scale": 1.06,
             "offsetX": 4,
             "offsetY": -4
         },
-        "/assets/WEI/chile_hulvjin.png": {
+        "/assets/WEI/chile_hulvjin.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/WEI/erzhu_erzhurong.png": {
+        "/assets/WEI/erzhu_erzhurong.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/HEXI/__闲置__HEXI_14.png": {
+        "/assets/HEXI/__闲置__HEXI_14.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -45
         },
-        "/assets/HEXI/__闲置__HEXI_20.png": {
+        "/assets/HEXI/__闲置__HEXI_20.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/HEXI/__闲置__HEXI_15.png": {
+        "/assets/HEXI/__闲置__HEXI_15.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/CENTRAL/xingxingxia_guoxiaoke.png": {
+        "/assets/CENTRAL/xingxingxia_guoxiaoke.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/XIANBEI/da_yuan_kuokuotiemuer.png": {
+        "/assets/XIANBEI/da_yuan_kuokuotiemuer.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/HEXI/yingli_jilasiyi.png": {
+        "/assets/HEXI/yingli_jilasiyi.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/HEXI/__闲置__HEXI_05.png": {
+        "/assets/HEXI/__闲置__HEXI_05.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/JAPAN/totomi_jiujingzhongci.png": {
+        "/assets/JAPAN/totomi_jiujingzhongci.webp": {
             "scale": 0.97,
             "offsetX": 3,
             "offsetY": -28
         },
-        "/assets/JAPAN/__闲置__JAPAN_06.png": {
+        "/assets/JAPAN/__闲置__JAPAN_06.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/JAPAN/__闲置__JAPAN_08.png": {
+        "/assets/JAPAN/__闲置__JAPAN_08.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -47
         },
-        "/assets/JAPAN/__闲置__JAPAN_09.png": {
+        "/assets/JAPAN/__闲置__JAPAN_09.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/JAPAN/__闲置__JAPAN_14.png": {
+        "/assets/JAPAN/__闲置__JAPAN_14.webp": {
             "scale": 1.12,
             "offsetX": 21,
             "offsetY": -11
         },
-        "/assets/JAPAN/aizu_pushengshixiang.png": {
+        "/assets/JAPAN/aizu_pushengshixiang.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/JAPAN/anmei_yuwandaqin.png": {
+        "/assets/JAPAN/anmei_yuwandaqin.webp": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/JAPAN/higo_d_juchiwuguang.png": {
+        "/assets/JAPAN/higo_d_juchiwuguang.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/JAPAN/iyo_d_cunshangwuji.png": {
+        "/assets/JAPAN/iyo_d_cunshangwuji.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/JAPAN/izumo_shanzhonglujie.png": {
+        "/assets/JAPAN/izumo_shanzhonglujie.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -55
         },
-        "/assets/JAPAN/jinchuan_jinchuanyiyuan.png": {
+        "/assets/JAPAN/jinchuan_jinchuanyiyuan.webp": {
             "scale": 1.07,
             "offsetX": 21,
             "offsetY": -14
         },
-        "/assets/JAPAN/kai_wutianxinxuan.png": {
+        "/assets/JAPAN/kai_wutianxinxuan.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -34
         },
-        "/assets/JAPAN/kakizaki_liqiqingguang.png": {
+        "/assets/JAPAN/kakizaki_liqiqingguang.webp": {
             "scale": 0.92,
             "offsetX": 1,
             "offsetY": -2
         },
-        "/assets/JAPAN/mino_dagujiji.png": {
+        "/assets/JAPAN/mino_dagujiji.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 26
         },
-        "/assets/JAPAN/otomo_d_lihuadaoxue.png": {
+        "/assets/JAPAN/otomo_d_lihuadaoxue.webp": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/JAPAN/owari_zhitianxinchang.png": {
+        "/assets/JAPAN/owari_zhitianxinchang.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -39
         },
-        "/assets/JAPAN/sagami_beitiaoshikang.png": {
+        "/assets/JAPAN/sagami_beitiaoshikang.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/JAPAN/sanada_d_zhentianxingcun.png": {
+        "/assets/JAPAN/sanada_d_zhentianxingcun.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/JAPAN/satsuma_daojinjiajiu.png": {
+        "/assets/JAPAN/satsuma_daojinjiajiu.webp": {
             "scale": 0.91,
             "offsetX": 6,
             "offsetY": -22
         },
-        "/assets/JAPAN/suwa_d_zoufanglaizhong.png": {
+        "/assets/JAPAN/suwa_d_zoufanglaizhong.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/JAPAN/taira_pingzhisheng.png": {
+        "/assets/JAPAN/taira_pingzhisheng.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/JAPAN/zhuqian_shaoerzineng.png": {
+        "/assets/JAPAN/zhuqian_shaoerzineng.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/JIANGNAN/fu2_zhoudi.png": {
+        "/assets/JIANGNAN/fu2_zhoudi.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/WEI/hu_d_husansheng.png": {
+        "/assets/WEI/hu_d_husansheng.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/JIANGNAN/jiang_s_huanggai.png": {
+        "/assets/JIANGNAN/jiang_s_huanggai.webp": {
             "scale": 1.36,
             "offsetX": 0,
             "offsetY": -29
         },
-        "/assets/JIANGNAN/jiujiang_zhouyu.png": {
+        "/assets/JIANGNAN/jiujiang_zhouyu.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/JIANGNAN/lujian_zhanghuangyan.png": {
+        "/assets/JIANGNAN/lujian_zhanghuangyan.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/WEI/qian_d_yudayou.png": {
+        "/assets/WEI/qian_d_yudayou.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/JIANGNAN/shanyue_sunce.png": {
+        "/assets/JIANGNAN/shanyue_sunce.webp": {
             "scale": 0.99,
             "offsetX": 3,
             "offsetY": -26
         },
-        "/assets/CENTRAL/wan_liuyuan.png": {
+        "/assets/CENTRAL/wan_liuyuan.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/CENTRAL/wan_lukang.png": {
+        "/assets/CENTRAL/wan_lukang.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -29
         },
-        "/assets/CENTRAL/wang_s_wanghua.png": {
+        "/assets/CENTRAL/wang_s_wanghua.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/NORTHEAST/wenling_shilang.png": {
+        "/assets/NORTHEAST/wenling_shilang.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/CENTRAL/xie_xiefangde.png": {
+        "/assets/CENTRAL/xie_xiefangde.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/JIANGNAN/yezongliu_yezongliu.png": {
+        "/assets/JIANGNAN/yezongliu_yezongliu.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/JIANGNAN/ying_caojingzong.png": {
+        "/assets/JIANGNAN/ying_caojingzong.webp": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/KOREA/chungju_d_quanli.png": {
+        "/assets/KOREA/chungju_d_quanli.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/KOREA/danluo_jintongjing.png": {
+        "/assets/KOREA/danluo_jintongjing.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -43
         },
-        "/assets/KOREA/donghui_nanlv.png": {
+        "/assets/KOREA/donghui_nanlv.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/KOREA/gaya_jinshoulu.png": {
+        "/assets/KOREA/gaya_jinshoulu.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/KOREA/hui_bunaihou.png": {
+        "/assets/KOREA/hui_bunaihou.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/KOREA/jingcheng_d_yuyouzhao.png": {
+        "/assets/KOREA/jingcheng_d_yuyouzhao.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/KOREA/joseon_lichenggui.png": {
+        "/assets/KOREA/joseon_lichenggui.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/WEI/lelang_wangqi.png": {
+        "/assets/WEI/lelang_wangqi.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/NORTHEAST/luzhou_zhangwenxiu.png": {
+        "/assets/NORTHEAST/luzhou_zhangwenxiu.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/KOREA/naju_d_wangjian_wangye.png": {
+        "/assets/KOREA/naju_d_wangjian_wangye.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/KOREA/sambyeol_lishunchen.png": {
+        "/assets/KOREA/sambyeol_lishunchen.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/KOREA/ssangseong_cuiying.png": {
+        "/assets/KOREA/ssangseong_cuiying.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -29
         },
-        "/assets/KOREA/ssangseong_lizichun.png": {
+        "/assets/KOREA/ssangseong_lizichun.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/BASHU/buyi_d_weichaoyuan.png": {
+        "/assets/BASHU/buyi_d_weichaoyuan.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -33
         },
-        "/assets/HUGUANG/cen_d_cenmeng.png": {
+        "/assets/HUGUANG/cen_d_cenmeng.webp": {
             "scale": 1.21,
             "offsetX": 17,
             "offsetY": 11
         },
-        "/assets/WEI/yangshe_yangshezhi.png": {
+        "/assets/WEI/yangshe_yangshezhi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 20
         },
-        "/assets/BASHU/dongzu_wumian.png": {
+        "/assets/BASHU/dongzu_wumian.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/HUGUANG/guangzhou_liuyin.png": {
+        "/assets/HUGUANG/guangzhou_liuyin.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/KHMER/linyi_fanyangmai.png": {
+        "/assets/KHMER/linyi_fanyangmai.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/HUGUANG/longwu_huangdaozhou.png": {
+        "/assets/HUGUANG/longwu_huangdaozhou.webp": {
             "scale": 0.8,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/XIANBEI/miao_qing_yangwanzhe.png": {
+        "/assets/XIANBEI/miao_qing_yangwanzhe.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/CENTRAL/shen_shenbo.png": {
+        "/assets/CENTRAL/shen_shenbo.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/WEI/yan_leyi.png": {
+        "/assets/WEI/yan_leyi.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/CENTRAL/guide_d_xiaohe.png": {
+        "/assets/CENTRAL/guide_d_xiaohe.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/HUGUANG/yingzhou_liuyan.png": {
+        "/assets/HUGUANG/yingzhou_liuyan.webp": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/litang/__闲置__litang_05.png": {
+        "/assets/litang/__闲置__litang_05.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/CENTRAL/suzhou_huoqubing.png": {
+        "/assets/CENTRAL/suzhou_huoqubing.webp": {
             "scale": 1,
             "offsetX": 1,
             "offsetY": -11
         },
-        "/assets/CENTRAL/ningkou_liling.png": {
+        "/assets/CENTRAL/ningkou_liling.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/CENTRAL/dongsheng_weishang.png": {
+        "/assets/CENTRAL/dongsheng_weishang.webp": {
             "scale": 1.3,
             "offsetX": 0,
             "offsetY": -74
         },
-        "/assets/CENTRAL/dixiang_wangmang.png": {
+        "/assets/CENTRAL/dixiang_wangmang.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/CENTRAL/quli_chentang.png": {
+        "/assets/CENTRAL/quli_chentang.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": -29
         },
-        "/assets/NORTHEAST/qinghai_yuezhongqi.png": {
+        "/assets/NORTHEAST/qinghai_yuezhongqi.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/NORTHEAST/dawoer_baerdaqi.png": {
+        "/assets/NORTHEAST/dawoer_baerdaqi.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/NORTHEAST/wula_buzhantai.png": {
+        "/assets/NORTHEAST/wula_buzhantai.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": -30
         },
-        "/assets/manqing/__闲置__manqing_06.png": {
+        "/assets/manqing/__闲置__manqing_06.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -27
         },
-        "/assets/CENTRAL/pinghai_laihuer.png": {
+        "/assets/CENTRAL/pinghai_laihuer.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/WEI/qingyuan_bd_zhoudewei.png": {
+        "/assets/WEI/qingyuan_bd_zhoudewei.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/NORTH/__闲置__NORTH_04.png": {
+        "/assets/NORTH/__闲置__NORTH_04.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/WEI/guzhu_tianyu.png": {
+        "/assets/WEI/guzhu_tianyu.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/NORTHEAST/haixi_nvzhen_baiyindali.png": {
+        "/assets/NORTHEAST/haixi_nvzhen_baiyindali.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/NORTHEAST/heishui_nishuli.png": {
+        "/assets/NORTHEAST/heishui_nishuli.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/NORTHEAST/jilin_fujun.png": {
+        "/assets/NORTHEAST/jilin_fujun.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/XIANBEI/keerqin_aoba.png": {
+        "/assets/XIANBEI/keerqin_aoba.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/NORTHEAST/kuye_kuye_qichayi.png": {
+        "/assets/NORTHEAST/kuye_kuye_qichayi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/WEI/mao_wenlong_maowenlong.png": {
+        "/assets/WEI/mao_wenlong_maowenlong.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 32
         },
-        "/assets/NORTHEAST/nifuhe_baerhudai.png": {
+        "/assets/NORTHEAST/nifuhe_baerhudai.webp": {
             "scale": 0.78,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/WEI/nuergan_kangwang.png": {
+        "/assets/WEI/nuergan_kangwang.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/NORTHEAST/suolun_bomuboguoer.png": {
+        "/assets/NORTHEAST/suolun_bomuboguoer.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/NORTHEAST/sushen_tudiji.png": {
+        "/assets/NORTHEAST/sushen_tudiji.webp": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/NORTHEAST/wure_wuzhaodu.png": {
+        "/assets/NORTHEAST/wure_wuzhaodu.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -35
         },
-        "/assets/NORTHEAST/yehe_jintaiji.png": {
+        "/assets/NORTHEAST/yehe_jintaiji.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/NORTHEAST/dongping_langtan.png": {
+        "/assets/NORTHEAST/dongping_langtan.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/panjun/__闲置__panjun_24.png": {
+        "/assets/panjun/__闲置__panjun_24.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/panjun/__闲置__PANJUN_14.png": {
+        "/assets/panjun/__闲置__PANJUN_14.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/panjun/__闲置__PANJUN_18.png": {
+        "/assets/panjun/__闲置__PANJUN_18.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/WEI/baibo_guotai.png": {
+        "/assets/WEI/baibo_guotai.webp": {
             "scale": 1,
             "offsetX": 11,
             "offsetY": 20
         },
-        "/assets/CENTRAL/dashun_lizicheng.png": {
+        "/assets/CENTRAL/dashun_lizicheng.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/panjun/__闲置__PANJUN_04.png": {
+        "/assets/panjun/__闲置__PANJUN_04.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -38
         },
-        "/assets/LINGNAN/__闲置__WESTERN_24.png": {
+        "/assets/LINGNAN/__闲置__WESTERN_24.webp": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/panjun/__闲置__PANJUN_12.png": {
+        "/assets/panjun/__闲置__PANJUN_12.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 33
         },
-        "/assets/TIBET/gar_kham_dengbazeren.png": {
+        "/assets/TIBET/gar_kham_dengbazeren.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/MONGOL/bayegu_qulishi.png": {
+        "/assets/MONGOL/bayegu_qulishi.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/MONGOL/bulat_beiduanchaer.png": {
+        "/assets/MONGOL/bulat_beiduanchaer.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/MONGOL/buriat_tumenjiergale.png": {
+        "/assets/MONGOL/buriat_tumenjiergale.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/MONGOL/dingling_weilu.png": {
+        "/assets/MONGOL/dingling_weilu.webp": {
             "scale": 1.22,
             "offsetX": 27,
             "offsetY": -7
         },
-        "/assets/CENTRAL_ASIA/geluolu_chisipijia.png": {
+        "/assets/CENTRAL_ASIA/geluolu_chisipijia.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/MONGOL/heisha_d_houlihu.png": {
+        "/assets/MONGOL/heisha_d_houlihu.webp": {
             "scale": 0.9,
             "offsetX": 8,
             "offsetY": 2
         },
-        "/assets/MONGOL/huyan_peicen.png": {
+        "/assets/MONGOL/huyan_peicen.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/TIBET/ali_gandancaiwang.png": {
+        "/assets/TIBET/ali_gandancaiwang.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/TIBET/gongbu_gongbumangbuzhi.png": {
+        "/assets/TIBET/gongbu_gongbumangbuzhi.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/MONGOL/kiyad_yesugai.png": {
+        "/assets/MONGOL/kiyad_yesugai.webp": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/XIANBEI/kumo_xiwanghuilibao.png": {
+        "/assets/XIANBEI/kumo_xiwanghuilibao.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/XIANBEI/kumoxi_ahuihui.png": {
+        "/assets/XIANBEI/kumoxi_ahuihui.webp": {
             "scale": 0.78,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/TIBET/pazhu_redangunsangpa.png": {
+        "/assets/TIBET/pazhu_redangunsangpa.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/MONGOL/naiman_taiyanghan.png": {
+        "/assets/MONGOL/naiman_taiyanghan.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/MONGOL/nuoyan_d_sanyinnuoyan.png": {
+        "/assets/MONGOL/nuoyan_d_sanyinnuoyan.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": 22
         },
-        "/assets/TIBET/niang_suonanjiabo.png": {
+        "/assets/TIBET/niang_suonanjiabo.webp": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": 32
         },
-        "/assets/XIANBEI/ongut_alawusi.png": {
+        "/assets/XIANBEI/ongut_alawusi.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/XIANBEI/qidan_shulvping.png": {
+        "/assets/XIANBEI/qidan_shulvping.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/MONGOL/shiwei_saihou.png": {
+        "/assets/MONGOL/shiwei_saihou.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/XIANBEI/sunite_sousai.png": {
+        "/assets/XIANBEI/sunite_sousai.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -29
         },
-        "/assets/MONGOL/tatar_mieguzhen.png": {
+        "/assets/MONGOL/tatar_mieguzhen.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/XIANBEI/tumed_andahan.png": {
+        "/assets/XIANBEI/tumed_andahan.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/MONGOL/tumengken_tumengken.png": {
+        "/assets/MONGOL/tumengken_tumengken.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/MONGOL/tushetu_tuxietuhan.png": {
+        "/assets/MONGOL/tushetu_tuxietuhan.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/TIBET/kangba_suonuomugunbu.png": {
+        "/assets/TIBET/kangba_suonuomugunbu.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/WESTERN/qiuci_baiba.png": {
+        "/assets/WESTERN/qiuci_baiba.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/XIANBEI/wuzhumuqin_duoerji.png": {
+        "/assets/XIANBEI/wuzhumuqin_duoerji.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -35
         },
-        "/assets/TIBET/__闲置__TIBET_06.png": {
+        "/assets/TIBET/__闲置__TIBET_06.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/TIBET/xihai_d_fulianchou.png": {
+        "/assets/TIBET/xihai_d_fulianchou.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 30
         },
-        "/assets/MONGOL/yaoluoge_yaoluogepusa.png": {
+        "/assets/MONGOL/yaoluoge_yaoluogepusa.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/XIANBEI/yuan_d_hubilie.png": {
+        "/assets/XIANBEI/yuan_d_hubilie.webp": {
             "scale": 1.13,
             "offsetX": 4,
             "offsetY": -14
         },
-        "/assets/MONGOL/yujiulu_yujiulv.png": {
+        "/assets/MONGOL/yujiulu_yujiulv.webp": {
             "scale": 1.25,
             "offsetX": 18,
             "offsetY": -3
         },
-        "/assets/TIBET/tuyu_d_kualv.png": {
+        "/assets/TIBET/tuyu_d_kualv.webp": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/MONGOL/zhadalan_zhamuhe.png": {
+        "/assets/MONGOL/zhadalan_zhamuhe.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/MONGOL/zhuerqi_sachabieqi.png": {
+        "/assets/MONGOL/zhuerqi_sachabieqi.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/XIANBEI/tufa_d_tufanutan.png": {
+        "/assets/XIANBEI/tufa_d_tufanutan.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 30
         },
-        "/assets/TIBET/gongtang_gongtangcang.png": {
+        "/assets/TIBET/gongtang_gongtangcang.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/TIBET/bailan_pabala.png": {
+        "/assets/TIBET/bailan_pabala.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/TIBET/dalung_sangjiwen.png": {
+        "/assets/TIBET/dalung_sangjiwen.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/MONGOL/dulan_dashibatuer.png": {
+        "/assets/MONGOL/dulan_dashibatuer.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/TIBET/fuguo_yizeng.png": {
+        "/assets/TIBET/fuguo_yizeng.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/TIBET/gandenpozhang_dibasangjiejiacuo.png": {
+        "/assets/TIBET/gandenpozhang_dibasangjiejiacuo.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/TIBET/jinchuan_g_shaluoben.png": {
+        "/assets/TIBET/jinchuan_g_shaluoben.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/NORTHEAST/kalun_dexinga.png": {
+        "/assets/NORTHEAST/kalun_dexinga.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -31
         },
-        "/assets/TIBET/karmapa_queyingduoji.png": {
+        "/assets/TIBET/karmapa_queyingduoji.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -34
         },
-        "/assets/WESTERN/keliya_fuduxin.png": {
+        "/assets/WESTERN/keliya_fuduxin.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/TIBET/khyungpo_qiongbobangse.png": {
+        "/assets/TIBET/khyungpo_qiongbobangse.webp": {
             "scale": 1,
             "offsetX": 32,
             "offsetY": 5
         },
-        "/assets/TIBET/kongsa_kongsayiduo.png": {
+        "/assets/TIBET/kongsa_kongsayiduo.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/TIBET/tubo_songzanganbu.png": {
+        "/assets/TIBET/tubo_songzanganbu.webp": {
             "scale": 1.05,
             "offsetX": 14,
             "offsetY": 5
         },
-        "/assets/TIBET/yangtong_chisongdezan.png": {
+        "/assets/TIBET/yangtong_chisongdezan.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/JIANGNAN/bailong_suomai.png": {
+        "/assets/JIANGNAN/bailong_suomai.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/MONGOL/duerbote_duerbote_taiji.png": {
+        "/assets/MONGOL/duerbote_duerbote_taiji.webp": {
             "scale": 0.81,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/CENTRAL_ASIA/kala_satuke.png": {
+        "/assets/CENTRAL_ASIA/kala_satuke.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 33
         },
-        "/assets/WESTERN/ruoqiang_quhulai.png": {
+        "/assets/WESTERN/ruoqiang_quhulai.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/WESTERN/xiye_zihe.png": {
+        "/assets/WESTERN/xiye_zihe.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -36
         },
-        "/assets/wuzhou/__闲置__wuzhou_02.png": {
+        "/assets/wuzhou/__闲置__wuzhou_02.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/wuzhou/__闲置__wuzhou_04.png": {
+        "/assets/wuzhou/__闲置__wuzhou_04.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/wuzhou/__闲置__wuzhou_08.png": {
+        "/assets/wuzhou/__闲置__wuzhou_08.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/wuzhou/__闲置__wuzhou_10.png": {
+        "/assets/wuzhou/__闲置__wuzhou_10.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/wuzhou/__闲置__wuzhou_11.png": {
+        "/assets/wuzhou/__闲置__wuzhou_11.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/wuzhou/__闲置__wuzhou_14.png": {
+        "/assets/wuzhou/__闲置__wuzhou_14.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/wuzhou/__闲置__wuzhou_15.png": {
+        "/assets/wuzhou/__闲置__wuzhou_15.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/wuzhou/__闲置__wuzhou_16.png": {
+        "/assets/wuzhou/__闲置__wuzhou_16.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/wuzhou/__闲置__wuzhou_18.png": {
+        "/assets/wuzhou/__闲置__wuzhou_18.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/wuzhou/__闲置__wuzhou_19.png": {
+        "/assets/wuzhou/__闲置__wuzhou_19.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/xianqin/__闲置__xianqin_06.png": {
+        "/assets/xianqin/__闲置__xianqin_06.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -31
         },
-        "/assets/xianqin/__闲置__xianqin_08.png": {
+        "/assets/xianqin/__闲置__xianqin_08.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/xianqin/__闲置__xianqin_11.png": {
+        "/assets/xianqin/__闲置__xianqin_11.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/yingqin/__闲置__yingqin_01.png": {
+        "/assets/yingqin/__闲置__yingqin_01.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/yingqin/__闲置__yingqin_04.png": {
+        "/assets/yingqin/__闲置__yingqin_04.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/yingqin/__闲置__yingqin_05.png": {
+        "/assets/yingqin/__闲置__yingqin_05.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/yingqin/__闲置__yingqin_06.png": {
+        "/assets/yingqin/__闲置__yingqin_06.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/yingqin/__闲置__yingqin_08.png": {
+        "/assets/yingqin/__闲置__yingqin_08.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/yingqin/__闲置__yingqin_09.png": {
+        "/assets/yingqin/__闲置__yingqin_09.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/yingqin/__闲置__yingqin_10.png": {
+        "/assets/yingqin/__闲置__yingqin_10.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/CENTRAL/ruo_wangjian.png": {
+        "/assets/CENTRAL/ruo_wangjian.webp": {
             "scale": 1.05,
             "offsetX": 4,
             "offsetY": 11
         },
-        "/assets/CENTRAL/sizhou_hanshizhong.png": {
+        "/assets/CENTRAL/sizhou_hanshizhong.webp": {
             "scale": 1.23,
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/CENTRAL/tingzhou_d_chenmin.png": {
+        "/assets/CENTRAL/tingzhou_d_chenmin.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/CENTRAL/zaoyang_d_menggong.png": {
+        "/assets/CENTRAL/zaoyang_d_menggong.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/zhaosong/__闲置__zhaosong_17.png": {
+        "/assets/zhaosong/__闲置__zhaosong_17.webp": {
             "scale": 1,
             "offsetX": 10,
             "offsetY": 24
         },
-        "/assets/CENTRAL/changshaguo_xinqiji.png": {
+        "/assets/CENTRAL/changshaguo_xinqiji.webp": {
             "scale": 0.9,
             "offsetX": 3,
             "offsetY": -39
         },
-        "/assets/CENTRAL/luoping_zhangshijie.png": {
+        "/assets/CENTRAL/luoping_zhangshijie.webp": {
             "scale": 1.15,
             "offsetX": 7,
             "offsetY": 24
         },
-        "/assets/CENTRAL/chagatai_genggong.png": {
+        "/assets/CENTRAL/chagatai_genggong.webp": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/CENTRAL/xiutu_jinridi.png": {
+        "/assets/CENTRAL/xiutu_jinridi.webp": {
             "scale": 0.95,
             "offsetX": 15,
             "offsetY": 18
         },
-        "/assets/NORTHEAST/weiyuan_d_niangengyao.png": {
+        "/assets/NORTHEAST/weiyuan_d_niangengyao.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/HEXI/lushui_dongzhuo.png": {
+        "/assets/HEXI/lushui_dongzhuo.webp": {
             "scale": 1.13,
             "offsetX": 12,
             "offsetY": -31
         },
-        "/assets/WEI/bozhou_d_yujin.png": {
+        "/assets/WEI/bozhou_d_yujin.webp": {
             "scale": 1.03,
             "offsetX": 7,
             "offsetY": 27
         },
-        "/assets/CENTRAL/shanzhou_wangzhongsi.png": {
+        "/assets/CENTRAL/shanzhou_wangzhongsi.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/WEI/tujia_d_qinliangyu.png": {
+        "/assets/WEI/tujia_d_qinliangyu.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_42.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_42.webp": {
             "scale": 1.24,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/xianqin/__闲置__xianqin_15.png": {
+        "/assets/xianqin/__闲置__xianqin_15.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/HUGUANG/xichu_xiangyu.png": {
+        "/assets/HUGUANG/xichu_xiangyu.webp": {
             "scale": 1.26,
             "offsetX": -29,
             "offsetY": -30
         },
-        "/assets/liuhan/__闲置__liuhan_13.png": {
+        "/assets/liuhan/__闲置__liuhan_13.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/VIETNAMESE/jing_dingbuling.png": {
+        "/assets/VIETNAMESE/jing_dingbuling.webp": {
             "scale": 1.05,
             "offsetX": -1,
             "offsetY": 21
         },
-        "/assets/CENTRAL/zhuoshi_gaopian.png": {
+        "/assets/CENTRAL/zhuoshi_gaopian.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/JIANGNAN/liu_yingbu.png": {
+        "/assets/JIANGNAN/liu_yingbu.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/JIANGNAN/ouyang_ouyangwei.png": {
+        "/assets/JIANGNAN/ouyang_ouyangwei.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/CENTRAL/sui_yangjian.png": {
+        "/assets/CENTRAL/sui_yangjian.webp": {
             "scale": 1.05,
             "offsetX": 13,
             "offsetY": -12
         },
-        "/assets/JIANGNAN/danyang_huanwen.png": {
+        "/assets/JIANGNAN/danyang_huanwen.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/JIANGNAN/yidou_luxun.png": {
+        "/assets/JIANGNAN/yidou_luxun.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/CENTRAL/heng1_yangye.png": {
+        "/assets/CENTRAL/heng1_yangye.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/JIANGNAN/__闲置__JIANGNAN_01.png": {
+        "/assets/JIANGNAN/__闲置__JIANGNAN_01.webp": {
             "scale": 0.79,
             "offsetX": 0,
             "offsetY": -34
         },
-        "/assets/CENTRAL/yiyang_d_mengzongzheng.png": {
+        "/assets/CENTRAL/yiyang_d_mengzongzheng.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/HEXI/yuezhi_xihou.png": {
+        "/assets/HEXI/yuezhi_xihou.webp": {
             "scale": 1.16,
             "offsetX": -10,
             "offsetY": -7
         },
-        "/assets/LINGNAN/__闲置__LINGNAN_15.png": {
+        "/assets/LINGNAN/__闲置__LINGNAN_15.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/VIETNAMESE/leloi.png": {
+        "/assets/VIETNAMESE/leloi.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/WEI/liuzhou_shenxiyi.png": {
+        "/assets/WEI/liuzhou_shenxiyi.webp": {
             "scale": 1.19,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/HUGUANG/minyue_wuzhu.png": {
+        "/assets/HUGUANG/minyue_wuzhu.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/JIANGNAN/zhongxiang_ganning.png": {
+        "/assets/JIANGNAN/zhongxiang_ganning.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/BENGALIS/ahaomu_laqite.png": {
+        "/assets/BENGALIS/ahaomu_laqite.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/BURMESE/jingpozu_zaodan.png": {
+        "/assets/BURMESE/jingpozu_zaodan.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/BASHU/shuizu_panxinjian.png": {
+        "/assets/BASHU/shuizu_panxinjian.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/NORTHEAST/wazu_banhongwang.png": {
+        "/assets/NORTHEAST/wazu_banhongwang.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/BASHU/dali_duansiping.png": {
+        "/assets/BASHU/dali_duansiping.webp": {
             "scale": 0.99,
             "offsetX": 10,
             "offsetY": 5
         },
-        "/assets/LINGNAN/__闲置__LINGNAN_08.png": {
+        "/assets/LINGNAN/__闲置__LINGNAN_08.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/JIANGNAN/sunwu_d_sunquan.png": {
+        "/assets/JIANGNAN/sunwu_d_sunquan.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/HUGUANG/xushouhui_zhaopusheng.png": {
+        "/assets/HUGUANG/xushouhui_zhaopusheng.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/BURMESE/dongxu_mangruiti.png": {
+        "/assets/BURMESE/dongxu_mangruiti.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": -34
         },
-        "/assets/NORTHEAST/xining_yangyingju.png": {
+        "/assets/NORTHEAST/xining_yangyingju.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/panjun/__闲置__PANJUN_20.png": {
+        "/assets/panjun/__闲置__PANJUN_20.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/JIANGNAN/shuntian_linshuangwen.png": {
+        "/assets/JIANGNAN/shuntian_linshuangwen.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/zhaosong/__闲置__zhaosong_15.png": {
+        "/assets/zhaosong/__闲置__zhaosong_15.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/JIANGNAN/hao_d_weirui.png": {
+        "/assets/JIANGNAN/hao_d_weirui.webp": {
             "scale": 1.01,
             "offsetX": 13,
             "offsetY": 6
         },
-        "/assets/LINGNAN/__闲置__LINGNAN_11.png": {
+        "/assets/LINGNAN/__闲置__LINGNAN_11.webp": {
             "scale": 0.93,
             "offsetX": -13,
             "offsetY": 26
         },
-        "/assets/HUGUANG/nong2_nongzhigao.png": {
+        "/assets/HUGUANG/nong2_nongzhigao.webp": {
             "scale": 0.95,
             "offsetX": -10,
             "offsetY": 21
         },
-        "/assets/HEXI/__闲置__HEXI_07.png": {
+        "/assets/HEXI/__闲置__HEXI_07.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/CENTRAL/li_lx_d_liguang.png": {
+        "/assets/CENTRAL/li_lx_d_liguang.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/HEXI/__闲置__HEXI_09.png": {
+        "/assets/HEXI/__闲置__HEXI_09.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/CENTRAL/wei2_hunjian.png": {
+        "/assets/CENTRAL/wei2_hunjian.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/HUGUANG/mi_chu_xionglv.png": {
+        "/assets/HUGUANG/mi_chu_xionglv.webp": {
             "scale": 0.9,
             "offsetX": 15,
             "offsetY": -13
         },
-        "/assets/CENTRAL/lulin_liuxiu.png": {
+        "/assets/CENTRAL/lulin_liuxiu.webp": {
             "scale": 1.07,
             "offsetX": 10,
             "offsetY": 0
         },
-        "/assets/CENTRAL/shaozhou_zhangzhensun.png": {
+        "/assets/CENTRAL/shaozhou_zhangzhensun.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/CENTRAL/li_s_mayuan.png": {
+        "/assets/CENTRAL/li_s_mayuan.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/CENTRAL/fushi_wangmeng.png": {
+        "/assets/CENTRAL/fushi_wangmeng.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/LINGNAN/__闲置__LINGNAN_12.png": {
+        "/assets/LINGNAN/__闲置__LINGNAN_12.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -30
         },
-        "/assets/HUGUANG/monong_anong.png": {
+        "/assets/HUGUANG/monong_anong.webp": {
             "scale": 0.79,
             "offsetX": 0,
             "offsetY": -32
         },
-        "/assets/CENTRAL_ASIA/seljuq_sangjiaer.png": {
+        "/assets/CENTRAL_ASIA/seljuq_sangjiaer.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/HEXI/__闲置__HEXI_10.png": {
+        "/assets/HEXI/__闲置__HEXI_10.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/CENTRAL/qing_quduan.png": {
+        "/assets/CENTRAL/qing_quduan.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_28.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_28.webp": {
             "scale": 1.19,
             "offsetX": 0,
             "offsetY": 37
         },
-        "/assets/WEI/luming_luxiangsheng.png": {
+        "/assets/WEI/luming_luxiangsheng.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/daming/__闲置__daming_09.png": {
+        "/assets/daming/__闲置__daming_09.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/WEI/huai_zhuyuanzhang.png": {
+        "/assets/WEI/huai_zhuyuanzhang.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/HEXI/__闲置__HEXI_16.png": {
+        "/assets/HEXI/__闲置__HEXI_16.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/HEXI/xiazhou_lijiqian.png": {
+        "/assets/HEXI/xiazhou_lijiqian.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/CENTRAL/guazhou_zhangshougui.png": {
+        "/assets/CENTRAL/guazhou_zhangshougui.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/HEXI/dangxiang_liyuanhao.png": {
+        "/assets/HEXI/dangxiang_liyuanhao.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/CENTRAL/pingyuan_yanzhenqing.png": {
+        "/assets/CENTRAL/pingyuan_yanzhenqing.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/JIANGNAN/__闲置__JIANGNAN_05.png": {
+        "/assets/JIANGNAN/__闲置__JIANGNAN_05.webp": {
             "scale": 0.81,
             "offsetX": 0,
             "offsetY": -31
         },
-        "/assets/WEI/tongzhou_liuzhiyuan.png": {
+        "/assets/WEI/tongzhou_liuzhiyuan.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/JIANGNAN/she_ethnic_leiwanxing.png": {
+        "/assets/JIANGNAN/she_ethnic_leiwanxing.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/HUGUANG/wuling_xiangdancheng.png": {
+        "/assets/HUGUANG/wuling_xiangdancheng.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/LINGNAN/__闲置__LINGNAN_13.png": {
+        "/assets/LINGNAN/__闲置__LINGNAN_13.webp": {
             "scale": 0.82,
             "offsetX": 10,
             "offsetY": 9
         },
-        "/assets/CENTRAL/bing_liji.png": {
+        "/assets/CENTRAL/bing_liji.webp": {
             "scale": 0.88,
             "offsetX": 1,
             "offsetY": -40
         },
-        "/assets/VIETNAMESE/dayue_chenguojun.png": {
+        "/assets/VIETNAMESE/dayue_chenguojun.webp": {
             "scale": 1.02,
             "offsetX": 9,
             "offsetY": 3
         },
-        "/assets/CENTRAL/loufan_xuerengui.png": {
+        "/assets/CENTRAL/loufan_xuerengui.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/CENTRAL/cangzhou_liurengong.png": {
+        "/assets/CENTRAL/cangzhou_liurengong.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/JIANGNAN/taiping_shidakai.png": {
+        "/assets/JIANGNAN/taiping_shidakai.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/panjun/__闲置__PANJUN_22.png": {
+        "/assets/panjun/__闲置__PANJUN_22.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/CENTRAL/woye_huangfugui.png": {
+        "/assets/CENTRAL/woye_huangfugui.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/JIANGNAN/chuzhou_d_huangfuhui.png": {
+        "/assets/JIANGNAN/chuzhou_d_huangfuhui.webp": {
             "scale": 1.43,
             "offsetX": 10,
             "offsetY": 27
         },
-        "/assets/CENTRAL/jingzhou_gs_huangfusong.png": {
+        "/assets/CENTRAL/jingzhou_gs_huangfusong.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_27.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_27.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_29.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_29.webp": {
             "scale": 1.3,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_30.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_30.webp": {
             "scale": 1.26,
             "offsetX": 21,
             "offsetY": -34
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_31.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_31.webp": {
             "scale": 1.3,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/XIANBEI/chahar_yantiemuer.png": {
+        "/assets/XIANBEI/chahar_yantiemuer.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/HEXI/xianlingqiang_dianling.png": {
+        "/assets/HEXI/xianlingqiang_dianling.webp": {
             "scale": 1.09,
             "offsetX": 8,
             "offsetY": -2
         },
-        "/assets/MONGOL/oirat_ming_gaerdan.png": {
+        "/assets/MONGOL/oirat_ming_gaerdan.webp": {
             "scale": 1.21,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/MONGOL/wala_yexian.png": {
+        "/assets/MONGOL/wala_yexian.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/STEPPE/__闲置__STEPPE_47.png": {
+        "/assets/STEPPE/__闲置__STEPPE_47.webp": {
             "scale": 1.05,
             "offsetX": 4,
             "offsetY": -7
         },
-        "/assets/MONGOL/wuliangha_subutai.png": {
+        "/assets/MONGOL/wuliangha_subutai.webp": {
             "scale": 1.03,
             "offsetX": 6,
             "offsetY": -17
         },
-        "/assets/JAPAN/nanbu_nanbuqingzheng.png": {
+        "/assets/JAPAN/nanbu_nanbuqingzheng.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/CENTRAL/yuwen_yuwentai.png": {
+        "/assets/CENTRAL/yuwen_yuwentai.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 20
         },
-        "/assets/WEI/shizhao_d_shihu.png": {
+        "/assets/WEI/shizhao_d_shihu.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/XIANBEI/yingzhou_ying_d_muronghuang.png": {
+        "/assets/XIANBEI/yingzhou_ying_d_muronghuang.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/XIANBEI/dingzhou_d_murongchui.png": {
+        "/assets/XIANBEI/dingzhou_d_murongchui.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/MONGOL/huite_amuersana.png": {
+        "/assets/MONGOL/huite_amuersana.webp": {
             "scale": 1.15,
             "offsetX": 10,
             "offsetY": 3
         },
-        "/assets/NORTHEAST/wuji_yilizhi.png": {
+        "/assets/NORTHEAST/wuji_yilizhi.webp": {
             "scale": 1.14,
             "offsetX": 7,
             "offsetY": 3
         },
-        "/assets/XIANBEI/murong_murongke.png": {
+        "/assets/XIANBEI/murong_murongke.webp": {
             "scale": 0.85,
             "offsetX": 3,
             "offsetY": 10
         },
-        "/assets/NORTHEAST/yeren_nvzhen_boke.png": {
+        "/assets/NORTHEAST/yeren_nvzhen_boke.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/KOREA/huimo_gaoyanshou.png": {
+        "/assets/KOREA/huimo_gaoyanshou.webp": {
             "scale": 1.12,
             "offsetX": 3,
             "offsetY": -7
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_14.png": {
+        "/assets/NORTHEAST/__闲置__NORTHEAST_14.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/XIANBEI/xiongding_murongyong.png": {
+        "/assets/XIANBEI/xiongding_murongyong.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 37
         },
-        "/assets/XIANBEI/baidi_baidizi.png": {
+        "/assets/XIANBEI/baidi_baidizi.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/WESTERN/cheshihou_angui.png": {
+        "/assets/WESTERN/cheshihou_angui.webp": {
             "scale": 0.93,
             "offsetX": 3,
             "offsetY": 0
         },
-        "/assets/WEI/wudu_dengai.png": {
+        "/assets/WEI/wudu_dengai.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/JAPAN/fujiwara_yuanyijing.png": {
+        "/assets/JAPAN/fujiwara_yuanyijing.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/JAPAN/__闲置__JAPAN_17.png": {
+        "/assets/JAPAN/__闲置__JAPAN_17.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/XIANBEI/mushi_muchong.png": {
+        "/assets/XIANBEI/mushi_muchong.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": -52
         },
-        "/assets/JIANGNAN/xiao_d_xiaoyan.png": {
+        "/assets/JIANGNAN/xiao_d_xiaoyan.webp": {
             "scale": 1.1,
             "offsetX": 4,
             "offsetY": -30
         },
-        "/assets/CENTRAL/song2_houjunji.png": {
+        "/assets/CENTRAL/song2_houjunji.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/CENTRAL/liwang_liguangbi.png": {
+        "/assets/CENTRAL/liwang_liguangbi.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -37
         },
-        "/assets/CENTRAL/jiashi_wangxuance.png": {
+        "/assets/CENTRAL/jiashi_wangxuance.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/WEI/tuoba_tuobagui.png": {
+        "/assets/WEI/tuoba_tuobagui.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/XIANBEI/yunzhong_tuobaliwei.png": {
+        "/assets/XIANBEI/yunzhong_tuobaliwei.webp": {
             "scale": 1.13,
             "offsetX": -22,
             "offsetY": 28
         },
-        "/assets/XIANBEI/xianbei_tuobamao.png": {
+        "/assets/XIANBEI/xianbei_tuobamao.webp": {
             "scale": 1.23,
             "offsetX": 0,
             "offsetY": 36
         },
-        "/assets/STEPPE/__闲置__STEPPE_56.png": {
+        "/assets/STEPPE/__闲置__STEPPE_56.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/CENTRAL/pugu_puguhuaien.png": {
+        "/assets/CENTRAL/pugu_puguhuaien.webp": {
             "scale": 1.03,
             "offsetX": 3,
             "offsetY": -21
         },
-        "/assets/WEI/yao_liuyuan.png": {
+        "/assets/WEI/yao_liuyuan.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/CENTRAL/zangke_xielongyu.png": {
+        "/assets/CENTRAL/zangke_xielongyu.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": -31
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_17.png": {
+        "/assets/NORTHEAST/__闲置__NORTHEAST_17.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -36
         },
-        "/assets/WESTERN/xiliao_yelvdashi.png": {
+        "/assets/WESTERN/xiliao_yelvdashi.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/KOREA/xuantu_yuangaisuwen.png": {
+        "/assets/KOREA/xuantu_yuangaisuwen.webp": {
             "scale": 1.34,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/NORTHEAST/yizhou_wanyanloushi.png": {
+        "/assets/NORTHEAST/yizhou_wanyanloushi.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/NORTHEAST/dazhen_wanyantiege.png": {
+        "/assets/NORTHEAST/dazhen_wanyantiege.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/NORTHEAST/jurchen_wanyanzongbi.png": {
+        "/assets/NORTHEAST/jurchen_wanyanzongbi.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_28.png": {
+        "/assets/NORTHEAST/__闲置__NORTHEAST_28.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/NORTHEAST/mohe_wanyanzonghan.png": {
+        "/assets/NORTHEAST/mohe_wanyanzonghan.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/WEI/xuan_xuda.png": {
+        "/assets/WEI/xuan_xuda.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/JIANGNAN/shixing_houandou.png": {
+        "/assets/JIANGNAN/shixing_houandou.webp": {
             "scale": 1,
             "offsetX": 14,
             "offsetY": -8
         },
-        "/assets/WEI/yingzhou_d2_licunxu.png": {
+        "/assets/WEI/yingzhou_d2_licunxu.webp": {
             "scale": 0.87,
             "offsetX": 7,
             "offsetY": 4
         },
-        "/assets/XIANBEI/kang_liangshidou.png": {
+        "/assets/XIANBEI/kang_liangshidou.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL/shuofang_weiqing.png": {
+        "/assets/CENTRAL/shuofang_weiqing.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/CENTRAL_ASIA/kawusi_haidaer.png": {
+        "/assets/CENTRAL_ASIA/kawusi_haidaer.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/WEI/dai_d_shijingtang.png": {
+        "/assets/WEI/dai_d_shijingtang.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/MONGOL/tuerhute_wobaxi.png": {
+        "/assets/MONGOL/tuerhute_wobaxi.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/WEI/shanrong_lanyu.png": {
+        "/assets/WEI/shanrong_lanyu.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/JAPAN/__闲置__JAPAN_21.png": {
+        "/assets/JAPAN/__闲置__JAPAN_21.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -27
         },
-        "/assets/JAPAN/aki_maoliyuanjiu.png": {
+        "/assets/JAPAN/aki_maoliyuanjiu.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/JAPAN/jibei2_qingshuizongzhi.png": {
+        "/assets/JAPAN/jibei2_qingshuizongzhi.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/CENTRAL/pulei_dougu.png": {
+        "/assets/CENTRAL/pulei_dougu.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/XIANBEI/merkit_boyan.png": {
+        "/assets/XIANBEI/merkit_boyan.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/CENTRAL/zhongshan_yangaoqing.png": {
+        "/assets/CENTRAL/zhongshan_yangaoqing.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/CENTRAL/__多余__CENTRAL_01.png": {
+        "/assets/CENTRAL/__多余__CENTRAL_01.webp": {
             "scale": 1.15,
             "offsetX": 13,
             "offsetY": 27
         },
-        "/assets/WEI/jiyuan_huluguang.png": {
+        "/assets/WEI/jiyuan_huluguang.webp": {
             "scale": 0.93,
             "offsetX": 9,
             "offsetY": -5
         },
-        "/assets/MONGOL/kelie_zhaheganbu.png": {
+        "/assets/MONGOL/kelie_zhaheganbu.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/MONGOL/xijue_ganyanshou.png": {
+        "/assets/MONGOL/xijue_ganyanshou.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/CENTRAL/hezhou_wangjian.png": {
+        "/assets/CENTRAL/hezhou_wangjian.webp": {
             "scale": 1,
             "offsetX": 14,
             "offsetY": 7
         },
-        "/assets/BASHU/cuanshi_cuanlongyan.png": {
+        "/assets/BASHU/cuanshi_cuanlongyan.webp": {
             "scale": 0.8809,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/NORTH/__闲置__NORTH_03.png": {
+        "/assets/NORTH/__闲置__NORTH_03.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/CENTRAL/wangyan_wangyan.png": {
+        "/assets/CENTRAL/wangyan_wangyan.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/JAPAN/haikou_wangzhi.png": {
+        "/assets/JAPAN/haikou_wangzhi.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/CENTRAL/shenshi_wentianxiang.png": {
+        "/assets/CENTRAL/shenshi_wentianxiang.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/HUGUANG/zhuang_d_washifuren.png": {
+        "/assets/HUGUANG/zhuang_d_washifuren.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_32.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_32.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": -27
         },
-        "/assets/JIANGNAN/wang_d_liuyu.png": {
+        "/assets/JIANGNAN/wang_d_liuyu.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/HUGUANG/shaozhou_d_mayin.png": {
+        "/assets/HUGUANG/shaozhou_d_mayin.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/JIANGNAN/yue_d_lusu.png": {
+        "/assets/JIANGNAN/yue_d_lusu.webp": {
             "scale": 1.11,
             "offsetX": -1,
             "offsetY": -3
         },
-        "/assets/CENTRAL/kong_d_caogui.png": {
+        "/assets/CENTRAL/kong_d_caogui.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/NORTHEAST/gumie_liuyu.png": {
+        "/assets/NORTHEAST/gumie_liuyu.webp": {
             "scale": 1.1,
             "offsetX": 14,
             "offsetY": -8
         },
-        "/assets/WEI/cai_lishuo.png": {
+        "/assets/WEI/cai_lishuo.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/NORTHEAST/agui.png": {
+        "/assets/NORTHEAST/agui.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_33.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_33.webp": {
             "scale": 0.71,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/CENTRAL/hongnong_jun_yangsu.png": {
+        "/assets/CENTRAL/hongnong_jun_yangsu.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/CENTRAL/weihaiwei_sudingfang.png": {
+        "/assets/CENTRAL/weihaiwei_sudingfang.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_34.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_34.webp": {
             "scale": 0.96,
             "offsetX": 12,
             "offsetY": -6
         },
-        "/assets/HUGUANG/guizhou_lidingguo.png": {
+        "/assets/HUGUANG/guizhou_lidingguo.webp": {
             "scale": 0.85,
             "offsetX": 4,
             "offsetY": -1
         },
-        "/assets/CENTRAL/juandu_peixingjian.png": {
+        "/assets/CENTRAL/juandu_peixingjian.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/CENTRAL/lingwu_guoziyi.png": {
+        "/assets/CENTRAL/lingwu_guoziyi.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/CENTRAL/hepan_gaoxianzhi.png": {
+        "/assets/CENTRAL/hepan_gaoxianzhi.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/WEI/chizhou_changyuchun.png": {
+        "/assets/WEI/chizhou_changyuchun.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -45
         },
-        "/assets/JIANGNAN/fangla_fangla.png": {
+        "/assets/JIANGNAN/fangla_fangla.webp": {
             "scale": 1.26,
             "offsetX": -8,
             "offsetY": -38
         },
-        "/assets/BASHU/luodian_shexiang.png": {
+        "/assets/BASHU/luodian_shexiang.webp": {
             "scale": 0.77,
             "offsetX": 1,
             "offsetY": -4
         },
-        "/assets/BASHU/nanzhao_geluofeng.png": {
+        "/assets/BASHU/nanzhao_geluofeng.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/BASHU/dian_cuanchongdao.png": {
+        "/assets/BASHU/dian_cuanchongdao.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/SASANIAN/guzgan_abuhalisi.png": {
+        "/assets/SASANIAN/guzgan_abuhalisi.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/CENTRAL_ASIA/mamon_mameng.png": {
+        "/assets/CENTRAL_ASIA/mamon_mameng.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_97.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_97.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/CENTRAL_ASIA/jiazini_mahamaode.png": {
+        "/assets/CENTRAL_ASIA/jiazini_mahamaode.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/HUGUANG/nongzhigao_huangshimi.png": {
+        "/assets/HUGUANG/nongzhigao_huangshimi.webp": {
             "scale": 1.03,
             "offsetX": 14,
             "offsetY": 24
         },
-        "/assets/JIANGNAN/taizhou_libian.png": {
+        "/assets/JIANGNAN/taizhou_libian.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/JAPAN/gonggu_gonggudaozhu.png": {
+        "/assets/JAPAN/gonggu_gonggudaozhu.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/daming/__闲置__daming_13.png": {
+        "/assets/daming/__闲置__daming_13.webp": {
             "scale": 0.98,
             "offsetX": 9,
             "offsetY": -38
         },
-        "/assets/WEI/yi_yuqian.png": {
+        "/assets/WEI/yi_yuqian.webp": {
             "scale": 0.97,
             "offsetX": 14,
             "offsetY": 6
         },
-        "/assets/CENTRAL/jiaodong_tiandan.png": {
+        "/assets/CENTRAL/jiaodong_tiandan.webp": {
             "scale": 0.92,
             "offsetX": 32,
             "offsetY": -49
         },
-        "/assets/DIANQIAN/__闲置__DIANQIAN_27.png": {
+        "/assets/DIANQIAN/__闲置__DIANQIAN_27.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -34
         },
-        "/assets/MONGOL/jalair_muhuali.png": {
+        "/assets/MONGOL/jalair_muhuali.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/CENTRAL/baiyang_mengtian.png": {
+        "/assets/CENTRAL/baiyang_mengtian.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/JIANGNAN/__闲置__JIANGNAN_19.png": {
+        "/assets/JIANGNAN/__闲置__JIANGNAN_19.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/JIANGNAN/yang_zhou_yangxingmi.png": {
+        "/assets/JIANGNAN/yang_zhou_yangxingmi.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/BURMESE/pagan_anulvtuo.png": {
+        "/assets/BURMESE/pagan_anulvtuo.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -43
         },
-        "/assets/TIBET/duomi_lunkongre.png": {
+        "/assets/TIBET/duomi_lunkongre.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/TIBET/galangdiba_wangqindundui.png": {
+        "/assets/TIBET/galangdiba_wangqindundui.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/NORTHEAST/mingzheng_jianzandechang.png": {
+        "/assets/NORTHEAST/mingzheng_jianzandechang.webp": {
             "scale": 0.78,
             "offsetX": 6,
             "offsetY": 8
         },
-        "/assets/WEI/hani_d_zhebi.png": {
+        "/assets/WEI/hani_d_zhebi.webp": {
             "scale": 0.8,
             "offsetX": 0,
             "offsetY": -33
         },
-        "/assets/WEI/zu_d_yuanchonghuan.png": {
+        "/assets/WEI/zu_d_yuanchonghuan.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/zhaosong/__闲置__zhaosong_18.png": {
+        "/assets/zhaosong/__闲置__zhaosong_18.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/CENTRAL/yanzhou_zhongshiheng.png": {
+        "/assets/CENTRAL/yanzhou_zhongshiheng.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/zhaosong/__闲置__zhaosong_16.png": {
+        "/assets/zhaosong/__闲置__zhaosong_16.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/zhaosong/__闲置__zhaosong_20.png": {
+        "/assets/zhaosong/__闲置__zhaosong_20.webp": {
             "scale": 1.32,
             "offsetX": 0,
             "offsetY": 22
         },
-        "/assets/zhaosong/__闲置__zhaosong_21.png": {
+        "/assets/zhaosong/__闲置__zhaosong_21.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/zhaosong/__闲置__zhaosong_22.png": {
+        "/assets/zhaosong/__闲置__zhaosong_22.webp": {
             "scale": 1.34,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/zhaosong/__闲置__zhaosong_27.png": {
+        "/assets/zhaosong/__闲置__zhaosong_27.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/CENTRAL/huan_zhongshidao.png": {
+        "/assets/CENTRAL/huan_zhongshidao.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/XIANBEI/dongdan_yelvbei.png": {
+        "/assets/XIANBEI/dongdan_yelvbei.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/XIANBEI/houliao_yelvliuge.png": {
+        "/assets/XIANBEI/houliao_yelvliuge.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/XIANBEI/yel_yelvxiuge.png": {
+        "/assets/XIANBEI/yel_yelvxiuge.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_36.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_36.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/JIANGNAN/tongma_taishici.png": {
+        "/assets/JIANGNAN/tongma_taishici.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -29
         },
-        "/assets/CENTRAL/huangwang_huangchao.png": {
+        "/assets/CENTRAL/huangwang_huangchao.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/BASHU/dianguo_zhuangqiao.png": {
+        "/assets/BASHU/dianguo_zhuangqiao.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -32
         },
-        "/assets/CENTRAL_ASIA/jibin_jianisejia.png": {
+        "/assets/CENTRAL_ASIA/jibin_jianisejia.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/JAPAN/__闲置__JAPAN_24.png": {
+        "/assets/JAPAN/__闲置__JAPAN_24.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": -38
         },
-        "/assets/JAPAN/echigo_shangshanqianxin.png": {
+        "/assets/JAPAN/echigo_shangshanqianxin.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/JAPAN/iga_d_baididanbo.png": {
+        "/assets/JAPAN/iga_d_baididanbo.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/panjun/__闲置__PANJUN_23.png": {
+        "/assets/panjun/__闲置__PANJUN_23.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/MALAY/ketagalan_huangqingyun.png": {
+        "/assets/MALAY/ketagalan_huangqingyun.webp": {
             "scale": 0.94,
             "offsetX": 7,
             "offsetY": 28
         },
-        "/assets/CENTRAL_ASIA/chuyue_shatuonasu.png": {
+        "/assets/CENTRAL_ASIA/chuyue_shatuonasu.webp": {
             "scale": 1.34,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/JAPAN/__闲置__JAPAN_26.png": {
+        "/assets/JAPAN/__闲置__JAPAN_26.webp": {
             "scale": 0.84,
             "offsetX": 7,
             "offsetY": -20
         },
-        "/assets/JAPAN/date_d_yidazhengzong.png": {
+        "/assets/JAPAN/date_d_yidazhengzong.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/HUGUANG/liren_funanshe.png": {
+        "/assets/HUGUANG/liren_funanshe.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL/leizhou_limao.png": {
+        "/assets/CENTRAL/leizhou_limao.webp": {
             "scale": 1.02,
             "offsetX": 30,
             "offsetY": -9
         },
-        "/assets/CENTRAL/xinjiang_maji.png": {
+        "/assets/CENTRAL/xinjiang_maji.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/BASHU/qingqiang_jiangwei.png": {
+        "/assets/BASHU/qingqiang_jiangwei.webp": {
             "scale": 1,
             "offsetX": -13,
             "offsetY": -16
         },
-        "/assets/BASHU/ailao_leilao.png": {
+        "/assets/BASHU/ailao_leilao.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/DIANQIAN/__闲置__DIANQIAN_20.png": {
+        "/assets/DIANQIAN/__闲置__DIANQIAN_20.webp": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": -30
         },
-        "/assets/KHMER/zhancheng_zhimin.png": {
+        "/assets/KHMER/zhancheng_zhimin.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/CENTRAL/gaoliang_geshuhan.png": {
+        "/assets/CENTRAL/gaoliang_geshuhan.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": 20
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_26.png": {
+        "/assets/NORTHEAST/__闲置__NORTHEAST_26.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 27
         },
-        "/assets/CENTRAL/yuan_cj_d_lishuo.png": {
+        "/assets/CENTRAL/yuan_cj_d_lishuo.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/CENTRAL/liang_d_zhangxun.png": {
+        "/assets/CENTRAL/liang_d_zhangxun.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL/weizhou_weigao.png": {
+        "/assets/CENTRAL/weizhou_weigao.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/WEI/dayu_wangshouren.png": {
+        "/assets/WEI/dayu_wangshouren.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/manqing/__闲置__NORTHEAST_30.png": {
+        "/assets/manqing/__闲置__NORTHEAST_30.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": -62
         },
-        "/assets/CENTRAL/jilizhou_chengmingzhen.png": {
+        "/assets/CENTRAL/jilizhou_chengmingzhen.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_22.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_22.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_19.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_19.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/WEI/qi_d_qijiguang.png": {
+        "/assets/WEI/qi_d_qijiguang.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -56
         },
-        "/assets/daming/__闲置__JIANGNAN_20.png": {
+        "/assets/daming/__闲置__JIANGNAN_20.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/CENTRAL/yang_aner_yangan.png": {
+        "/assets/CENTRAL/yang_aner_yangan.webp": {
             "scale": 1.21,
             "offsetX": 10,
             "offsetY": -18
         },
-        "/assets/MONGOL/rouran_shelun.png": {
+        "/assets/MONGOL/rouran_shelun.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/HUGUANG/nanyue_zhaotuo.png": {
+        "/assets/HUGUANG/nanyue_zhaotuo.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -42
         },
-        "/assets/HUGUANG/yong_lujili.png": {
+        "/assets/HUGUANG/yong_lujili.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": -42
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_98.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_98.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/MONGOL/dzungar_galedanceling.png": {
+        "/assets/MONGOL/dzungar_galedanceling.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_39.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_39.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/BASHU/cangsong_machao.png": {
+        "/assets/BASHU/cangsong_machao.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -37
         },
-        "/assets/xianqin/__闲置__xianqin_36.png": {
+        "/assets/xianqin/__闲置__xianqin_36.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/xianqin/__闲置__xianqin_34.png": {
+        "/assets/xianqin/__闲置__xianqin_34.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -40
         },
-        "/assets/daming/__闲置__JIANGNAN_21.png": {
+        "/assets/daming/__闲置__JIANGNAN_21.webp": {
             "scale": 1.1,
             "offsetX": 6,
             "offsetY": 3
         },
-        "/assets/JIANGNAN/ming_zheng_zhengchenggong.png": {
+        "/assets/JIANGNAN/ming_zheng_zhengchenggong.webp": {
             "scale": 0.99,
             "offsetX": 10,
             "offsetY": -2
         },
-        "/assets/WEI/wei_wuqi.png": {
+        "/assets/WEI/wei_wuqi.webp": {
             "scale": 1.25,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/WEI/jin_xianzhen.png": {
+        "/assets/WEI/jin_xianzhen.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/xianqin/__闲置__xianqin_29.png": {
+        "/assets/xianqin/__闲置__xianqin_29.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -37
         },
-        "/assets/xianqin/__闲置__xianqin_30.png": {
+        "/assets/xianqin/__闲置__xianqin_30.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/xianqin/__闲置__xianqin_31.png": {
+        "/assets/xianqin/__闲置__xianqin_31.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/NORTHEAST/xiqin_wanyanchenheshang.png": {
+        "/assets/NORTHEAST/xiqin_wanyanchenheshang.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/MONGOL/choros_tuohuan.png": {
+        "/assets/MONGOL/choros_tuohuan.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/CENTRAL/guangxin_shixie.png": {
+        "/assets/CENTRAL/guangxin_shixie.webp": {
             "scale": 0.82,
             "offsetX": 1,
             "offsetY": -12
         },
-        "/assets/JAPAN/__闲置__JAPAN_27.png": {
+        "/assets/JAPAN/__闲置__JAPAN_27.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -29
         },
-        "/assets/JAPAN/chosokabe_changzongwobuyuanqin.png": {
+        "/assets/JAPAN/chosokabe_changzongwobuyuanqin.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/litang/__闲置__litang_10.png": {
+        "/assets/litang/__闲置__litang_10.webp": {
             "scale": 1.07,
             "offsetX": 11,
             "offsetY": -5
         },
-        "/assets/xianqin/__闲置__xianqin_33.png": {
+        "/assets/xianqin/__闲置__xianqin_33.webp": {
             "scale": 1.27,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/TIBET/lang_clan_jiangqujianzan.png": {
+        "/assets/TIBET/lang_clan_jiangqujianzan.webp": {
             "scale": 1.07,
             "offsetX": 12,
             "offsetY": -15
         },
-        "/assets/STEPPE/__闲置__STEPPE_69.png": {
+        "/assets/STEPPE/__闲置__STEPPE_69.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 33
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_36.png": {
+        "/assets/NORTHEAST/__闲置__NORTHEAST_36.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/MONGOL/manghuti_weidaer.png": {
+        "/assets/MONGOL/manghuti_weidaer.webp": {
             "scale": 1.34,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/HUGUANG/chenli_d_zuoxianwang.png": {
+        "/assets/HUGUANG/chenli_d_zuoxianwang.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 32
         },
-        "/assets/HEXI/weiming_weiminglinggong.png": {
+        "/assets/HEXI/weiming_weiminglinggong.webp": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/MONGOL/mengwu_hebulehan.png": {
+        "/assets/MONGOL/mengwu_hebulehan.webp": {
             "scale": 1.05,
             "offsetX": -18,
             "offsetY": -28
         },
-        "/assets/zhaosong/__闲置__zhaosong_25.png": {
+        "/assets/zhaosong/__闲置__zhaosong_25.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/CENTRAL/didao_wangshao.png": {
+        "/assets/CENTRAL/didao_wangshao.webp": {
             "scale": 0.92,
             "offsetX": 19,
             "offsetY": 0
         },
-        "/assets/TIBET/daca_dacajilong.png": {
+        "/assets/TIBET/daca_dacajilong.webp": {
             "scale": 1.1,
             "offsetX": 23,
             "offsetY": 14
         },
-        "/assets/BASHU/kui_gongsunshu.png": {
+        "/assets/BASHU/kui_gongsunshu.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/CENTRAL/lai_wangshifan.png": {
+        "/assets/CENTRAL/lai_wangshifan.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -38
         },
-        "/assets/BASHU/cong_puhu.png": {
+        "/assets/BASHU/cong_puhu.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/HUGUANG/ruochu_doulian.png": {
+        "/assets/HUGUANG/ruochu_doulian.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/INDIA/__闲置__CENTRAL_ASIA_20.png": {
+        "/assets/INDIA/__闲置__CENTRAL_ASIA_20.webp": {
             "scale": 0.76,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/TIBET/xiaobolu_meijinmang.png": {
+        "/assets/TIBET/xiaobolu_meijinmang.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -53
         },
-        "/assets/xianqin/__闲置__xianqin_37.png": {
+        "/assets/xianqin/__闲置__xianqin_37.webp": {
             "scale": 1.23,
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/HEXI/quanrong_yiquhai.png": {
+        "/assets/HEXI/quanrong_yiquhai.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -40
         },
-        "/assets/CENTRAL/chimei_fanchong.png": {
+        "/assets/CENTRAL/chimei_fanchong.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/CENTRAL_ASIA/badakhshan_yaerbeige.png": {
+        "/assets/CENTRAL_ASIA/badakhshan_yaerbeige.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/JAPAN/__闲置__JAPAN_28.png": {
+        "/assets/JAPAN/__闲置__JAPAN_28.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/JAPAN/yizhi_beigou.png": {
+        "/assets/JAPAN/yizhi_beigou.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/JAPAN/osumi_ganfujianxu.png": {
+        "/assets/JAPAN/osumi_ganfujianxu.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/JAPAN/__闲置__JAPAN_30.png": {
+        "/assets/JAPAN/__闲置__JAPAN_30.webp": {
             "scale": 1.11,
             "offsetX": 22,
             "offsetY": -8
         },
-        "/assets/JAPAN/so_zongyizhi.png": {
+        "/assets/JAPAN/so_zongyizhi.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_37.png": {
+        "/assets/NORTHEAST/__闲置__NORTHEAST_37.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/NORTHEAST/maomingan_suoetu.png": {
+        "/assets/NORTHEAST/maomingan_suoetu.webp": {
             "scale": 1,
             "offsetX": 13,
             "offsetY": -25
         },
-        "/assets/KOREA/xinluo_jinyuxin.png": {
+        "/assets/KOREA/xinluo_jinyuxin.webp": {
             "scale": 0.89,
             "offsetX": 2,
             "offsetY": 0
         },
-        "/assets/KOREA/__闲置__KOREA_09.png": {
+        "/assets/KOREA/__闲置__KOREA_09.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/KOREA/goryeo_jianghanzan.png": {
+        "/assets/KOREA/goryeo_jianghanzan.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/BURMESE/xingwei_hanba.png": {
+        "/assets/BURMESE/xingwei_hanba.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/NORTHEAST/adao_d_mafushou.png": {
+        "/assets/NORTHEAST/adao_d_mafushou.webp": {
             "scale": 1.11,
             "offsetX": 1,
             "offsetY": -23
         },
-        "/assets/liuhan/__闲置__liuhan_23.png": {
+        "/assets/liuhan/__闲置__liuhan_23.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -32
         },
-        "/assets/BASHU/shengmiao_baoli.png": {
+        "/assets/BASHU/shengmiao_baoli.webp": {
             "scale": 0.94,
             "offsetX": 5,
             "offsetY": -2
         },
-        "/assets/HEXI/yangguan_lihao.png": {
+        "/assets/HEXI/yangguan_lihao.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_44.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_44.webp": {
             "scale": 0.76,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/xianqin/__闲置__xianqin_38.png": {
+        "/assets/xianqin/__闲置__xianqin_38.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/wuzhou/__闲置__wuzhou_20.png": {
+        "/assets/wuzhou/__闲置__wuzhou_20.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/JAPAN/__闲置__JAPAN_32.png": {
+        "/assets/JAPAN/__闲置__JAPAN_32.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/JAPAN/kaga_d_xiajianlailian.png": {
+        "/assets/JAPAN/kaga_d_xiajianlailian.webp": {
             "scale": 0.81,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/wuzhou/__闲置__wuzhou_25.png": {
+        "/assets/wuzhou/__闲置__wuzhou_25.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": -45
         },
-        "/assets/liuhan/__闲置__liuhan_24.png": {
+        "/assets/liuhan/__闲置__liuhan_24.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/daming/__闲置__JIANGNAN_23.png": {
+        "/assets/daming/__闲置__JIANGNAN_23.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -43
         },
-        "/assets/wuzhou/__闲置__wuzhou_22.png": {
+        "/assets/wuzhou/__闲置__wuzhou_22.webp": {
             "scale": 0.81,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/wuzhou/__闲置__wuzhou_23.png": {
+        "/assets/wuzhou/__闲置__wuzhou_23.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 29
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_45.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_45.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/wuzhou/__闲置__wuzhou_24.png": {
+        "/assets/wuzhou/__闲置__wuzhou_24.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/BASHU/yueyi_zhangyi.png": {
+        "/assets/BASHU/yueyi_zhangyi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 22
         },
-        "/assets/CENTRAL_ASIA/mangshi_mangewang.png": {
+        "/assets/CENTRAL_ASIA/mangshi_mangewang.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/CUMAN/xiemian_xiemianwang.png": {
+        "/assets/CUMAN/xiemian_xiemianwang.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/SASANIAN/xierwan_farukusha.png": {
+        "/assets/SASANIAN/xierwan_farukusha.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/ORIE/dedan_dedanwang.png": {
+        "/assets/ORIE/dedan_dedanwang.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/MACEDONIAN/beileinisi_tuolemiershi.png": {
+        "/assets/MACEDONIAN/beileinisi_tuolemiershi.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/ORIE/nabatai_aleitasi.png": {
+        "/assets/ORIE/nabatai_aleitasi.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/SASANIAN/ansxi_aershake.png": {
+        "/assets/SASANIAN/ansxi_aershake.webp": {
             "scale": 1.1,
             "offsetX": 2,
             "offsetY": 26
         },
-        "/assets/ORIE/guyashu_shamushi.png": {
+        "/assets/ORIE/guyashu_shamushi.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/FRANKS/jialatai_deaota.png": {
+        "/assets/FRANKS/jialatai_deaota.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/GREECE/aiaoniya_alisita.png": {
+        "/assets/GREECE/aiaoniya_alisita.webp": {
             "scale": 1.28,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/CUMAN/kesa_bulan.png": {
+        "/assets/CUMAN/kesa_bulan.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/ORIE/aiji_lameisisi.png": {
+        "/assets/ORIE/aiji_lameisisi.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/PERSIAN/__闲置__PERSIAN_03.png": {
+        "/assets/PERSIAN/__闲置__PERSIAN_03.webp": {
             "scale": 1.03,
             "offsetX": 7,
             "offsetY": 2
         },
-        "/assets/CENTRAL/dang_d_zhuwen.png": {
+        "/assets/CENTRAL/dang_d_zhuwen.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_46.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_46.webp": {
             "scale": 0.96,
             "offsetX": 13,
             "offsetY": 7
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_47.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_47.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/SASANIAN/saerbadaer_lazhake.png": {
+        "/assets/SASANIAN/saerbadaer_lazhake.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/JIANGNAN/__闲置__JIANGNAN_29.png": {
+        "/assets/JIANGNAN/__闲置__JIANGNAN_29.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/PERSIAN/aqimeinide_daliushi.png": {
+        "/assets/PERSIAN/aqimeinide_daliushi.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/SASANIAN/safawei_d_abasi.png": {
+        "/assets/SASANIAN/safawei_d_abasi.webp": {
             "scale": 1.04,
             "offsetX": 13,
             "offsetY": -8
         },
-        "/assets/BYZANTINE/bendou_alikesai.png": {
+        "/assets/BYZANTINE/bendou_alikesai.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/TURKS/heti_muwatali.png": {
+        "/assets/TURKS/heti_muwatali.webp": {
             "scale": 1.29,
             "offsetX": -9,
             "offsetY": 0
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_21.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_21.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/TURKS/fulijiya_maidasi.png": {
+        "/assets/TURKS/fulijiya_maidasi.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/TURKS/ldiya_keluoyisi.png": {
+        "/assets/TURKS/ldiya_keluoyisi.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/GREECE/pajiama_oumainisi.png": {
+        "/assets/GREECE/pajiama_oumainisi.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/BYZANTINE/bitiniya_diaoduoer.png": {
+        "/assets/BYZANTINE/bitiniya_diaoduoer.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_55.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_55.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/TURKS/luomu_jilijie.png": {
+        "/assets/TURKS/luomu_jilijie.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": 22
         },
-        "/assets/MACEDONIAN/sailiugu_antiaoke.png": {
+        "/assets/MACEDONIAN/sailiugu_antiaoke.webp": {
             "scale": 1.21,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/ORIE/womaya_muaweiye.png": {
+        "/assets/ORIE/womaya_muaweiye.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_42.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_42.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/ORIE/xibolai_dawei.png": {
+        "/assets/ORIE/xibolai_dawei.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/MACEDONIAN/tuolemi_tuolemi.png": {
+        "/assets/MACEDONIAN/tuolemi_tuolemi.webp": {
             "scale": 1.55,
             "offsetX": 0,
             "offsetY": 34
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_39.png": {
+        "/assets/NORTHEAST/__闲置__NORTHEAST_39.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/ORIE/jialedi_nibujianisa.png": {
+        "/assets/ORIE/jialedi_nibujianisa.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/ORIE/paermila_zhinuobiya.png": {
+        "/assets/ORIE/paermila_zhinuobiya.webp": {
             "scale": 1,
             "offsetX": 1,
             "offsetY": 5
         },
-        "/assets/litang/__闲置__litang_14.png": {
+        "/assets/litang/__闲置__litang_14.webp": {
             "scale": 1.26,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_02.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_02.webp": {
             "scale": 0.81,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/ORIE/abasi_mansuer.png": {
+        "/assets/ORIE/abasi_mansuer.webp": {
             "scale": 0.94,
             "offsetX": 4,
             "offsetY": 25
         },
-        "/assets/ORIE/xikesuosi_salidi.png": {
+        "/assets/ORIE/xikesuosi_salidi.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/ORIE/yashu_saergong.png": {
+        "/assets/ORIE/yashu_saergong.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/xianqin/__闲置__xianqin_39.png": {
+        "/assets/xianqin/__闲置__xianqin_39.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/ORIE/youfaladi_yehaiya.png": {
+        "/assets/ORIE/youfaladi_yehaiya.webp": {
             "scale": 1.1,
             "offsetX": 4,
             "offsetY": 30
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_57.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_57.webp": {
             "scale": 0.95,
             "offsetX": 2,
             "offsetY": 7
         },
-        "/assets/ROMA/qiliqiya_pangpei.png": {
+        "/assets/ROMA/qiliqiya_pangpei.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/STEPPE/__闲置__STEPPE_50.png": {
+        "/assets/STEPPE/__闲置__STEPPE_50.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_46.png": {
+        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_46.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 20
         },
-        "/assets/ORIE/gulaishi_aibu.png": {
+        "/assets/ORIE/gulaishi_aibu.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_48.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_48.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_50.png": {
+        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_50.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 36
         },
-        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_51.png": {
+        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_51.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 26
         },
-        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_52.png": {
+        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_52.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 32
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_54.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_54.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -45
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_03.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_03.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -29
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_04.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_04.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_05.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_05.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -30
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_06.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_06.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_07.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_07.webp": {
             "scale": 1.34,
             "offsetX": 0,
             "offsetY": 22
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_09.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_09.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_11.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_11.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 26
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_12.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_12.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_13.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_13.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_17.png": {
+        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_17.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/STEPPE/__闲置__WEST_ASIA_20.png": {
+        "/assets/STEPPE/__闲置__WEST_ASIA_20.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_22.png": {
+        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_22.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/zhaosong/__闲置__zhaosong_26.png": {
+        "/assets/zhaosong/__闲置__zhaosong_26.webp": {
             "scale": 0.97,
             "offsetX": 14,
             "offsetY": -13
         },
-        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_23.png": {
+        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_23.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 26
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_30.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_30.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_31.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_31.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_33.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_33.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_35.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_35.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_36.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_36.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_37.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_37.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_39.png": {
+        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_39.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_38.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_38.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 38
         },
-        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_40.png": {
+        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_40.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 26
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_41.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_41.webp": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_42.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_42.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_43.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_43.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_44.png": {
+        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_44.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/ORIE/ayoubu_salaheding.png": {
+        "/assets/ORIE/ayoubu_salaheding.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 26
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_45.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_45.webp": {
             "scale": 0.77,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/WEST_ASIA/__闲置__CENTRAL_ASIA_21.png": {
+        "/assets/WEST_ASIA/__闲置__CENTRAL_ASIA_21.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_25.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_25.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 37
         },
-        "/assets/INDIA/__闲置__CENTRAL_ASIA_24.png": {
+        "/assets/INDIA/__闲置__CENTRAL_ASIA_24.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/INDIA/__闲置__CENTRAL_ASIA_27.png": {
+        "/assets/INDIA/__闲置__CENTRAL_ASIA_27.webp": {
             "scale": 1.44,
             "offsetX": 0,
             "offsetY": 29
         },
-        "/assets/WEST_ASIA/__闲置__CENTRAL_ASIA_28.png": {
+        "/assets/WEST_ASIA/__闲置__CENTRAL_ASIA_28.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/WEST_ASIA/__闲置__CENTRAL_ASIA_30.png": {
+        "/assets/WEST_ASIA/__闲置__CENTRAL_ASIA_30.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/INDIA/__闲置__CENTRAL_ASIA_31.png": {
+        "/assets/INDIA/__闲置__CENTRAL_ASIA_31.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -30
         },
-        "/assets/WEST_ASIA/__闲置__CENTRAL_ASIA_50.png": {
+        "/assets/WEST_ASIA/__闲置__CENTRAL_ASIA_50.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_55.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_55.webp": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_57.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_57.webp": {
             "scale": 1.47,
             "offsetX": 0,
             "offsetY": 48
         },
-        "/assets/WEST_ASIA/__闲置__CENTRAL_ASIA_61.png": {
+        "/assets/WEST_ASIA/__闲置__CENTRAL_ASIA_61.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_62.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_62.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_65.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_65.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_66.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_66.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_68.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_68.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/STEPPE/__闲置__CENTRAL_ASIA_72.png": {
+        "/assets/STEPPE/__闲置__CENTRAL_ASIA_72.webp": {
             "scale": 1.25,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_73.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_73.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_76.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_76.webp": {
             "scale": 1.32,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/WEST_ASIA/__闲置__CENTRAL_ASIA_77.png": {
+        "/assets/WEST_ASIA/__闲置__CENTRAL_ASIA_77.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/STEPPE/__闲置__CENTRAL_ASIA_83.png": {
+        "/assets/STEPPE/__闲置__CENTRAL_ASIA_83.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_88.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_88.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_91.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_91.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_93.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_93.webp": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/CENTRAL_ASIA/saman_yisimayi.png": {
+        "/assets/CENTRAL_ASIA/saman_yisimayi.webp": {
             "scale": 1.21,
             "offsetX": 12,
             "offsetY": 21
         },
-        "/assets/CENTRAL_ASIA/yanda_touluoman.png": {
+        "/assets/CENTRAL_ASIA/yanda_touluoman.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/PERSIAN/xisi_safaer.png": {
+        "/assets/PERSIAN/xisi_safaer.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_96.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_96.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/SASANIAN/delan_sulun.png": {
+        "/assets/SASANIAN/delan_sulun.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/MACEDONIAN/najie_minande.png": {
+        "/assets/MACEDONIAN/najie_minande.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_104.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_104.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/CENTRAL_ASIA/wugu_d_tugelile.png": {
+        "/assets/CENTRAL_ASIA/wugu_d_tugelile.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/CENTRAL_ASIA/kumisi_aerpu.png": {
+        "/assets/CENTRAL_ASIA/kumisi_aerpu.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_119.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_119.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/PERSIAN/ribale_faheerdaolai.png": {
+        "/assets/PERSIAN/ribale_faheerdaolai.webp": {
             "scale": 1.07,
             "offsetX": -2,
             "offsetY": -17
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_107.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_107.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/SASANIAN/yilihanguo_d_hezan.png": {
+        "/assets/SASANIAN/yilihanguo_d_hezan.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/STEPPE/__闲置__STEPPE_52.png": {
+        "/assets/STEPPE/__闲置__STEPPE_52.webp": {
             "scale": 0.76,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/SASANIAN/asaibaijiang_xuliewu.png": {
+        "/assets/SASANIAN/asaibaijiang_xuliewu.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/ARMENIANS/wulaertu_ajishenti.png": {
+        "/assets/ARMENIANS/wulaertu_ajishenti.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/GEORGIANS/gelujiya_tamaer.png": {
+        "/assets/GEORGIANS/gelujiya_tamaer.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/GEORGIANS/keerjisi_bagelate.png": {
+        "/assets/GEORGIANS/keerjisi_bagelate.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/PERSIAN/midi_daiaokaisi.png": {
+        "/assets/PERSIAN/midi_daiaokaisi.webp": {
             "scale": 1.21,
             "offsetX": -2,
             "offsetY": 18
         },
-        "/assets/CENTRAL/wuyuan_d_chengui.png": {
+        "/assets/CENTRAL/wuyuan_d_chengui.webp": {
             "scale": 0.99,
             "offsetX": 1,
             "offsetY": -7
         },
-        "/assets/liuhan/__闲置__liuhan_22.png": {
+        "/assets/liuhan/__闲置__liuhan_22.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -43
         },
-        "/assets/HUGUANG/wuxi_shamoke.png": {
+        "/assets/HUGUANG/wuxi_shamoke.webp": {
             "scale": 1.07,
             "offsetX": 16,
             "offsetY": 13
         },
-        "/assets/TIBET/shaodang_mitang.png": {
+        "/assets/TIBET/shaodang_mitang.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/TIBET/golog_wandezhaxi.png": {
+        "/assets/TIBET/golog_wandezhaxi.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/TIBET/nanjie_nanjiewangqiu.png": {
+        "/assets/TIBET/nanjie_nanjiewangqiu.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -63
         },
-        "/assets/TIBET/nandou_sushili.png": {
+        "/assets/TIBET/nandou_sushili.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/CENTRAL/jiluo_d_douxian.png": {
+        "/assets/CENTRAL/jiluo_d_douxian.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/MONGOL/kereyid_wanghan.png": {
+        "/assets/MONGOL/kereyid_wanghan.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/MONGOL/xiongnu_maodun.png": {
+        "/assets/MONGOL/xiongnu_maodun.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/TIBET/monpa_luozhujiacuo.png": {
+        "/assets/TIBET/monpa_luozhujiacuo.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/TIBET/gling_gesaer.png": {
+        "/assets/TIBET/gling_gesaer.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/TIBET/lopi_abo.png": {
+        "/assets/TIBET/lopi_abo.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -30
         },
-        "/assets/TIBET/jiantang_sangjiejiacuo.png": {
+        "/assets/TIBET/jiantang_sangjiejiacuo.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/XIANBEI/wuhuan_tadun.png": {
+        "/assets/XIANBEI/wuhuan_tadun.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/HEXI/loulan_suojie.png": {
+        "/assets/HEXI/loulan_suojie.webp": {
             "scale": 1,
             "offsetX": -1,
             "offsetY": -12
         },
-        "/assets/WESTERN/__闲置__WESTERN_38.png": {
+        "/assets/WESTERN/__闲置__WESTERN_38.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/BASHU/boren_ada.png": {
+        "/assets/BASHU/boren_ada.webp": {
             "scale": 0.9709,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/daming/__闲置__daming_12.png": {
+        "/assets/daming/__闲置__daming_12.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_15.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_15.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_34.png": {
+        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_34.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/KOREA/woju_yinguan.png": {
+        "/assets/KOREA/woju_yinguan.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/CENTRAL/jibei_wangkuang.png": {
+        "/assets/CENTRAL/jibei_wangkuang.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 20
         },
-        "/assets/CENTRAL_ASIA/huarazim_mohemo.png": {
+        "/assets/CENTRAL_ASIA/huarazim_mohemo.webp": {
             "scale": 1.21,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/HUGUANG/qianzhong_wubayue.png": {
+        "/assets/HUGUANG/qianzhong_wubayue.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/CENTRAL/kuai_kuaiyue.png": {
+        "/assets/CENTRAL/kuai_kuaiyue.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/HUGUANG/xiou_yixusong.png": {
+        "/assets/HUGUANG/xiou_yixusong.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/BASHU/qiong_rengui.png": {
+        "/assets/BASHU/qiong_rengui.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/BASHU/she_shechongming.png": {
+        "/assets/BASHU/she_shechongming.webp": {
             "scale": 0.93,
             "offsetX": 9,
             "offsetY": -10
         },
-        "/assets/JIANGNAN/wenzhou_fangguozhen.png": {
+        "/assets/JIANGNAN/wenzhou_fangguozhen.webp": {
             "scale": 0.96,
             "offsetX": 9,
             "offsetY": -5
         },
-        "/assets/TIBET/gaxa_zhashenduanzhubu.png": {
+        "/assets/TIBET/gaxa_zhashenduanzhubu.webp": {
             "scale": 0.81,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/MONGOL/khoshut_gushihan.png": {
+        "/assets/MONGOL/khoshut_gushihan.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/TIBET/spurgyal_dariniansai.png": {
+        "/assets/TIBET/spurgyal_dariniansai.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 27
         },
-        "/assets/TIBET/xiangxiong_limixia.png": {
+        "/assets/TIBET/xiangxiong_limixia.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/HUGUANG/miaomin_shiliudeng.png": {
+        "/assets/HUGUANG/miaomin_shiliudeng.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 22
         },
-        "/assets/CENTRAL/tian_sizhou_tianyougong.png": {
+        "/assets/CENTRAL/tian_sizhou_tianyougong.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/VIETNAMESE/guangping_ruanwenzhang.png": {
+        "/assets/VIETNAMESE/guangping_ruanwenzhang.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/HUGUANG/paiyao_huangguasi.png": {
+        "/assets/HUGUANG/paiyao_huangguasi.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/BASHU/yelang_duotong.png": {
+        "/assets/BASHU/yelang_duotong.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/TIBET/hor_chisang.png": {
+        "/assets/TIBET/hor_chisang.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/NORTHEAST/geng_gengjingzhong.png": {
+        "/assets/NORTHEAST/geng_gengjingzhong.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/MALAY/paiwan_alugu.png": {
+        "/assets/MALAY/paiwan_alugu.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/KHMER/lancang_faang.png": {
+        "/assets/KHMER/lancang_faang.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/HUGUANG/dengmaoqi_dengmaoqi.png": {
+        "/assets/HUGUANG/dengmaoqi_dengmaoqi.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/VIETNAMESE/nguyen_guangnan_ruanfuying.png": {
+        "/assets/VIETNAMESE/nguyen_guangnan_ruanfuying.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/TIBET/xiadun_awanglangjie.png": {
+        "/assets/TIBET/xiadun_awanglangjie.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/TIBET/ladakh_senggelangjie.png": {
+        "/assets/TIBET/ladakh_senggelangjie.webp": {
             "scale": 0.95,
             "offsetX": 23,
             "offsetY": 2
         },
-        "/assets/WESTERN/yanqi_longtuqizhi.png": {
+        "/assets/WESTERN/yanqi_longtuqizhi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/WESTERN/wensu_guyi.png": {
+        "/assets/WESTERN/wensu_guyi.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/WESTERN/weitou_douti.png": {
+        "/assets/WESTERN/weitou_douti.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/JAPAN/ryukyu_shangbazhi.png": {
+        "/assets/JAPAN/ryukyu_shangbazhi.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/HEXI/yeli_yeliwangrong.png": {
+        "/assets/HEXI/yeli_yeliwangrong.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/HEXI/yun_wuli.png": {
+        "/assets/HEXI/yun_wuli.webp": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": -31
         },
-        "/assets/VIETNAMESE/__闲置__VIETNAMESE_01.png": {
+        "/assets/VIETNAMESE/__闲置__VIETNAMESE_01.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/JAPAN/ayinu_hushemoquan.png": {
+        "/assets/JAPAN/ayinu_hushemoquan.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/WESTERN/qiepantuo_luozhentan.png": {
+        "/assets/WESTERN/qiepantuo_luozhentan.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/WESTERN/dayuan_wugua.png": {
+        "/assets/WESTERN/dayuan_wugua.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/TIBET/khon_basiba.png": {
+        "/assets/TIBET/khon_basiba.webp": {
             "scale": 1.19,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/WESTERN/weili_weilifan.png": {
+        "/assets/WESTERN/weili_weilifan.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/WESTERN/qiemo_anmoshenpan.png": {
+        "/assets/WESTERN/qiemo_anmoshenpan.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/TIBET/ganden_zongkaba.png": {
+        "/assets/TIBET/ganden_zongkaba.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/TIBET/nvguo_mojie.png": {
+        "/assets/TIBET/nvguo_mojie.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/WESTERN/shanshan_weituqi.png": {
+        "/assets/WESTERN/shanshan_weituqi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/WESTERN/wusun_liejiaomi.png": {
+        "/assets/WESTERN/wusun_liejiaomi.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/STEPPE/__闲置__STEPPE_59.png": {
+        "/assets/STEPPE/__闲置__STEPPE_59.webp": {
             "scale": 0.76,
             "offsetX": 2,
             "offsetY": -25
         },
-        "/assets/XIANBEI/dada_ming_dayanhan.png": {
+        "/assets/XIANBEI/dada_ming_dayanhan.webp": {
             "scale": 0.95,
             "offsetX": 2,
             "offsetY": 42
         },
-        "/assets/HEXI/juqu_d_juqumengxun.png": {
+        "/assets/HEXI/juqu_d_juqumengxun.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/TIBET/__闲置__TIBET_02.png": {
+        "/assets/TIBET/__闲置__TIBET_02.webp": {
             "scale": 1.36,
             "offsetX": 0,
             "offsetY": 32
         },
-        "/assets/BASHU/qiuchi_yangnandang.png": {
+        "/assets/BASHU/qiuchi_yangnandang.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_49.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_49.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_78.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_78.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/SASANIAN/aba_shapuer.png": {
+        "/assets/SASANIAN/aba_shapuer.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/CENTRAL_ASIA/guishuang_qiujiuque.png": {
+        "/assets/CENTRAL_ASIA/guishuang_qiujiuque.webp": {
             "scale": 1.19,
             "offsetX": -2,
             "offsetY": -6
         },
-        "/assets/CENTRAL_ASIA/muer_mujier.png": {
+        "/assets/CENTRAL_ASIA/muer_mujier.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/SASANIAN/yilihanguo_yisimeier.png": {
+        "/assets/SASANIAN/yilihanguo_yisimeier.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/HUGUANG/xian_d_xianfuren.png": {
+        "/assets/HUGUANG/xian_d_xianfuren.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/DIANQIAN/__闲置__DIANQIAN_23.png": {
+        "/assets/DIANQIAN/__闲置__DIANQIAN_23.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/DIANQIAN/__闲置__DIANQIAN_24.png": {
+        "/assets/DIANQIAN/__闲置__DIANQIAN_24.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 33
         },
-        "/assets/DIANQIAN/__闲置__DIANQIAN_25.png": {
+        "/assets/DIANQIAN/__闲置__DIANQIAN_25.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/KHMER/suke_langanheng.png": {
+        "/assets/KHMER/suke_langanheng.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/HEXI/__闲置__HEXI_17.png": {
+        "/assets/HEXI/__闲置__HEXI_17.webp": {
             "scale": 1.24,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/XIANBEI/qifu_d_qifuchipan.png": {
+        "/assets/XIANBEI/qifu_d_qifuchipan.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/CENTRAL_ASIA/__多余__CENTRAL_ASIA_01.png": {
+        "/assets/CENTRAL_ASIA/__多余__CENTRAL_ASIA_01.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/WESTERN/khoja_apakehezhuo.png": {
+        "/assets/WESTERN/khoja_apakehezhuo.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/WESTERN/__闲置__WESTERN_33.png": {
+        "/assets/WESTERN/__闲置__WESTERN_33.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/WEI/zhuxie_zhuxiechixin.png": {
+        "/assets/WEI/zhuxie_zhuxiechixin.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/WESTERN/pisha_weichisheng.png": {
+        "/assets/WESTERN/pisha_weichisheng.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL_ASIA/tajikezu_kuerban.png": {
+        "/assets/CENTRAL_ASIA/tajikezu_kuerban.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/WESTERN/yiduhu_baershu.png": {
+        "/assets/WESTERN/yiduhu_baershu.webp": {
             "scale": 0.78,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/WESTERN/__闲置__WESTERN_36.png": {
+        "/assets/WESTERN/__闲置__WESTERN_36.webp": {
             "scale": 0.88,
             "offsetX": 11,
             "offsetY": -12
         },
-        "/assets/CENTRAL_ASIA/tujishi_sulu.png": {
+        "/assets/CENTRAL_ASIA/tujishi_sulu.webp": {
             "scale": 1.06,
             "offsetX": 11,
             "offsetY": 1
         },
-        "/assets/JAPAN/__闲置__JAPAN_38.png": {
+        "/assets/JAPAN/__闲置__JAPAN_38.webp": {
             "scale": 1.26,
             "offsetX": 0,
             "offsetY": 52
         },
-        "/assets/ROMA/gen_julian_apostate.png": {
+        "/assets/ROMA/gen_julian_apostate.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/LATIN/__多余__LATIN_03.png": {
+        "/assets/LATIN/__多余__LATIN_03.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/ROMA/gen_julius_caesar.png": {
+        "/assets/ROMA/gen_julius_caesar.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 31
         },
-        "/assets/LATIN/__多余__LATIN_02.png": {
+        "/assets/LATIN/__多余__LATIN_02.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/SPANISH/gen_alfonso_ix.png": {
+        "/assets/SPANISH/gen_alfonso_ix.webp": {
             "scale": 1.28,
             "offsetX": 0,
             "offsetY": 52
         },
-        "/assets/LATIN/kejila_shulunbao.png": {
+        "/assets/LATIN/kejila_shulunbao.webp": {
             "scale": 1.19,
             "offsetX": 7,
             "offsetY": 17
         },
-        "/assets/LATIN/bohepingyuan_diaoduolike.png": {
+        "/assets/LATIN/bohepingyuan_diaoduolike.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/LATIN/__闲置__LATIN_03.png": {
+        "/assets/LATIN/__闲置__LATIN_03.webp": {
             "scale": 1.21,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/BYZANTINE/gen_aspurgus.png": {
+        "/assets/BYZANTINE/gen_aspurgus.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 32
         },
-        "/assets/SICILIANS/gen_frederic_ii.png": {
+        "/assets/SICILIANS/gen_frederic_ii.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/FRANKS/gen_ansgar.png": {
+        "/assets/FRANKS/gen_ansgar.webp": {
             "scale": 1.42,
             "offsetX": -1,
             "offsetY": 33
         },
-        "/assets/SPARTANS/gen_leonidas.png": {
+        "/assets/SPARTANS/gen_leonidas.webp": {
             "scale": 1.17,
             "offsetX": 16,
             "offsetY": -2
         },
-        "/assets/LATIN/lagusa_delagan.png": {
+        "/assets/LATIN/lagusa_delagan.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/GERMANIC/bafaliya_taxiluosanshi.png": {
+        "/assets/GERMANIC/bafaliya_taxiluosanshi.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/VIKINGS/gen_charles_ix.png": {
+        "/assets/VIKINGS/gen_charles_ix.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/PORTUGUESE/gen_afonso_henriques.png": {
+        "/assets/PORTUGUESE/gen_afonso_henriques.webp": {
             "scale": 1,
             "offsetX": 4,
             "offsetY": 2
         },
-        "/assets/POLES/meikelunbao_hengliboluo.png": {
+        "/assets/POLES/meikelunbao_hengliboluo.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 26
         },
-        "/assets/CELTS/gen_domhnall.png": {
+        "/assets/CELTS/gen_domhnall.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/BURGUNDIANS/gen_willem_juliette.png": {
+        "/assets/BURGUNDIANS/gen_willem_juliette.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/LATIN/anuo_wugelinuo.png": {
+        "/assets/LATIN/anuo_wugelinuo.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/SPANISH/gen_fernando_iii.png": {
+        "/assets/SPANISH/gen_fernando_iii.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/SPANISH/gen_el_cid.png": {
+        "/assets/SPANISH/gen_el_cid.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/LATIN/__多余__LATIN_01.png": {
+        "/assets/LATIN/__多余__LATIN_01.webp": {
             "scale": 1.21,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/SICILIANS/gen_roger_i.png": {
+        "/assets/SICILIANS/gen_roger_i.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/SICILIANS/gen_eleanor.png": {
+        "/assets/SICILIANS/gen_eleanor.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/BERBER/yidelisi_yidelisi.png": {
+        "/assets/BERBER/yidelisi_yidelisi.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/CUMAN/qiekase_weishenniao.png": {
+        "/assets/CUMAN/qiekase_weishenniao.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/GERMANIC/gen_albert_riga.png": {
+        "/assets/GERMANIC/gen_albert_riga.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/BULGARIANS/gen_krum.png": {
+        "/assets/BULGARIANS/gen_krum.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/SLAVIC/bosiniya_tefuerteke.png": {
+        "/assets/SLAVIC/bosiniya_tefuerteke.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/BERBER/mulabite_tashenfen.png": {
+        "/assets/BERBER/mulabite_tashenfen.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/BERBER/zhayan_yalimoluo.png": {
+        "/assets/BERBER/zhayan_yalimoluo.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/TURKS/babali_babaluosa.png": {
+        "/assets/TURKS/babali_babaluosa.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/BERBER/hamade_hamade.png": {
+        "/assets/BERBER/hamade_hamade.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_109.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_109.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/ORIE/aguelabu_aokeba.png": {
+        "/assets/ORIE/aguelabu_aokeba.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/TURKS/telibolisi_delagute.png": {
+        "/assets/TURKS/telibolisi_delagute.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/GREECE/gen_magas.png": {
+        "/assets/GREECE/gen_magas.webp": {
             "scale": 0.81,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/GERMANIC/habusibao_makeximi.png": {
+        "/assets/GERMANIC/habusibao_makeximi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 31
         },
-        "/assets/ROMA/gen_constantine_great.png": {
+        "/assets/ROMA/gen_constantine_great.webp": {
             "scale": 1.15,
             "offsetX": 2,
             "offsetY": 29
         },
-        "/assets/BRITONS/gen_offa_mercia.png": {
+        "/assets/BRITONS/gen_offa_mercia.webp": {
             "scale": 1.18,
             "offsetX": 6,
             "offsetY": 15
         },
-        "/assets/BURGUNDIANS/gen_robert_ii.png": {
+        "/assets/BURGUNDIANS/gen_robert_ii.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/GERMANIC/__闲置__GERMANIC_16.png": {
+        "/assets/GERMANIC/__闲置__GERMANIC_16.webp": {
             "scale": 1.0533,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/LITHUANIANS/gen_algirdas.png": {
+        "/assets/LITHUANIANS/gen_algirdas.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/GERMANIC/nidelan_weilian.png": {
+        "/assets/GERMANIC/nidelan_weilian.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/VIKINGS/gen_olaf_skotkonung.png": {
+        "/assets/VIKINGS/gen_olaf_skotkonung.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/POLES/gen_casimir_iv.png": {
+        "/assets/POLES/gen_casimir_iv.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 22
         },
-        "/assets/FRANKS/gen_charles_martel.png": {
+        "/assets/FRANKS/gen_charles_martel.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 26
         },
-        "/assets/FRANKS/gen_raymond_v.png": {
+        "/assets/FRANKS/gen_raymond_v.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/CELTS/gen_gilles_de_rais.png": {
+        "/assets/CELTS/gen_gilles_de_rais.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/SICILIANS/gen_city_syracuse.png": {
+        "/assets/SICILIANS/gen_city_syracuse.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/LATIN/tuosikana_luolunzuo.png": {
+        "/assets/LATIN/tuosikana_luolunzuo.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/LATIN/yadelaiya_danduoluo.png": {
+        "/assets/LATIN/yadelaiya_danduoluo.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/FRANKS/kanpaniya_kaluo.png": {
+        "/assets/FRANKS/kanpaniya_kaluo.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/SPANISH/jiatailuoniya_weifuleide.png": {
+        "/assets/SPANISH/jiatailuoniya_weifuleide.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/ORIE/gen_muhammad_i.png": {
+        "/assets/ORIE/gen_muhammad_i.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/LATIN/liguliya_andelieya.png": {
+        "/assets/LATIN/liguliya_andelieya.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/BULGARIANS/gen_simeon_great.png": {
+        "/assets/BULGARIANS/gen_simeon_great.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/SLAVIC/gen_stefan_dusan.png": {
+        "/assets/SLAVIC/gen_stefan_dusan.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 33
         },
-        "/assets/LITHUANIANS/gen_gastold.png": {
+        "/assets/LITHUANIANS/gen_gastold.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/SLAVIC/teweier_gongguo_mihayier.png": {
+        "/assets/SLAVIC/teweier_gongguo_mihayier.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/SLAVIC/zhituo_rituomier.png": {
+        "/assets/SLAVIC/zhituo_rituomier.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/SAXONS/gen_gero_margrave.png": {
+        "/assets/SAXONS/gen_gero_margrave.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 28
         },
-        "/assets/GERMANIC/pufaerci_ludeweixi.png": {
+        "/assets/GERMANIC/pufaerci_ludeweixi.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 30
         },
-        "/assets/GERMANIC/__闲置__GERMANIC_15.png": {
+        "/assets/GERMANIC/__闲置__GERMANIC_15.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/SAXONS/hansa_kelaosi.png": {
+        "/assets/SAXONS/hansa_kelaosi.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/GERMANIC/__闲置__GERMANIC_01.png": {
+        "/assets/GERMANIC/__闲置__GERMANIC_01.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/VIKINGS/gen_eric_bloodaxe.png": {
+        "/assets/VIKINGS/gen_eric_bloodaxe.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/GERMANIC/asikanani_aerbulei.png": {
+        "/assets/GERMANIC/asikanani_aerbulei.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/GERMANIC/huohengsuolun_feitelieyishi.png": {
+        "/assets/GERMANIC/huohengsuolun_feitelieyishi.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/GERMANIC/__闲置__GERMANIC_02.png": {
+        "/assets/GERMANIC/__闲置__GERMANIC_02.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 39
         },
-        "/assets/FRANKS/gen_charlemagne.png": {
+        "/assets/FRANKS/gen_charlemagne.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/BOHEMIANS/gen_jan_zizka.png": {
+        "/assets/BOHEMIANS/gen_jan_zizka.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/GERMANIC/__闲置__GERMANIC_03.png": {
+        "/assets/GERMANIC/__闲置__GERMANIC_03.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 38
         },
-        "/assets/FRANKS/gen_charles_vii.png": {
+        "/assets/FRANKS/gen_charles_vii.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/BRITONS/gen_alfred_great.png": {
+        "/assets/BRITONS/gen_alfred_great.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/GERMANIC/__闲置__GERMANIC_06.png": {
+        "/assets/GERMANIC/__闲置__GERMANIC_06.webp": {
             "scale": 1.0318,
             "offsetX": 0,
             "offsetY": 31
         },
-        "/assets/SAXONS/gen_otto_great.png": {
+        "/assets/SAXONS/gen_otto_great.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/GERMANIC/__闲置__GERMANIC_07.png": {
+        "/assets/GERMANIC/__闲置__GERMANIC_07.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/GERMANIC/batawei_xiweilisi.png": {
+        "/assets/GERMANIC/batawei_xiweilisi.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 20
         },
-        "/assets/FRANKS/gen_clovis_i.png": {
+        "/assets/FRANKS/gen_clovis_i.webp": {
             "scale": 1.04,
             "offsetX": 5,
             "offsetY": 12
         },
-        "/assets/CELTS/gen_william_wallace.png": {
+        "/assets/CELTS/gen_william_wallace.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 29
         },
-        "/assets/BRITONS/gen_black_prince.png": {
+        "/assets/BRITONS/gen_black_prince.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/FRANKS/gen_raymond_iv.png": {
+        "/assets/FRANKS/gen_raymond_iv.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/LATIN/__闲置__LATIN_21.png": {
+        "/assets/LATIN/__闲置__LATIN_21.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 32
         },
-        "/assets/GOTHS/gen_theodoric_great.png": {
+        "/assets/GOTHS/gen_theodoric_great.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/SPANISH/gen_alfonso_vi.png": {
+        "/assets/SPANISH/gen_alfonso_vi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/ORIE/gen_abd_al_rahman_iii.png": {
+        "/assets/ORIE/gen_abd_al_rahman_iii.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 29
         },
-        "/assets/SPANISH/gen_james_i_aragon.png": {
+        "/assets/SPANISH/gen_james_i_aragon.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/CELTS/gen_alain_i.png": {
+        "/assets/CELTS/gen_alain_i.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/GERMANIC/__闲置__GERMANIC_09.png": {
+        "/assets/GERMANIC/__闲置__GERMANIC_09.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/GERMANIC/__闲置__GERMANIC_12.png": {
+        "/assets/GERMANIC/__闲置__GERMANIC_12.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/GERMANIC/__闲置__GERMANIC_13.png": {
+        "/assets/GERMANIC/__闲置__GERMANIC_13.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/GERMANIC/__闲置__GERMANIC_08.png": {
+        "/assets/GERMANIC/__闲置__GERMANIC_08.webp": {
             "scale": 0.98,
             "offsetX": -1,
             "offsetY": 1
         },
-        "/assets/SLAVIC/fulajimier_gongguo_andelie.png": {
+        "/assets/SLAVIC/fulajimier_gongguo_andelie.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/VARANGIANS/pusikefu_gongheguo_daomantasi.png": {
+        "/assets/VARANGIANS/pusikefu_gongheguo_daomantasi.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/SLAVIC/jialixiya_dannier.png": {
+        "/assets/SLAVIC/jialixiya_dannier.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/SLAVIC/qiernigeweifu_gongguo_musidi.png": {
+        "/assets/SLAVIC/qiernigeweifu_gongguo_musidi.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/BOHEMIANS/gen_mojmir_i.png": {
+        "/assets/BOHEMIANS/gen_mojmir_i.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/SLAVIC/daniebo_luomushenlafu.png": {
+        "/assets/SLAVIC/daniebo_luomushenlafu.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/BOHEMIANS/gen_swatopluk.png": {
+        "/assets/BOHEMIANS/gen_swatopluk.webp": {
             "scale": 1.12,
             "offsetX": -19,
             "offsetY": 11
         },
-        "/assets/VARANGIANS/luosi_yaluosilafu.png": {
+        "/assets/VARANGIANS/luosi_yaluosilafu.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/VARANGIANS/liulike_niefusiji.png": {
+        "/assets/VARANGIANS/liulike_niefusiji.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/SLAVIC/__闲置__SLAVIC_10.png": {
+        "/assets/SLAVIC/__闲置__SLAVIC_10.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/SLAVIC/beisilafu_xieergai.png": {
+        "/assets/SLAVIC/beisilafu_xieergai.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/CENTRAL_ASIA/gen_batu.png": {
+        "/assets/CENTRAL_ASIA/gen_batu.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/SLAVIC/suzidaer_kangsitandingnuo.png": {
+        "/assets/SLAVIC/suzidaer_kangsitandingnuo.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/SLAVIC/moerdaweiya_sidifendadi.png": {
+        "/assets/SLAVIC/moerdaweiya_sidifendadi.webp": {
             "scale": 1.22,
             "offsetX": 11,
             "offsetY": 8
         },
-        "/assets/SLAVIC/mosike_gongguo_dunsikeyi.png": {
+        "/assets/SLAVIC/mosike_gongguo_dunsikeyi.webp": {
             "scale": 1.23,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/SLAVIC/walajiyia_fuladesanshi.png": {
+        "/assets/SLAVIC/walajiyia_fuladesanshi.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/CENTRAL_ASIA/gen_ulugh_muhammad.png": {
+        "/assets/CENTRAL_ASIA/gen_ulugh_muhammad.webp": {
             "scale": 1.26,
             "offsetX": -6,
             "offsetY": 18
         },
-        "/assets/LITHUANIANS/gen_vytautas_great.png": {
+        "/assets/LITHUANIANS/gen_vytautas_great.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/GERMANIC/tiaodun_qishi_wuerlixi.png": {
+        "/assets/GERMANIC/tiaodun_qishi_wuerlixi.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/LITHUANIANS/gen_gediminas.png": {
+        "/assets/LITHUANIANS/gen_gediminas.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/SLAVIC/peilieya_gongguo_monuomahe.png": {
+        "/assets/SLAVIC/peilieya_gongguo_monuomahe.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/GERMANIC/gen_prettenberg.png": {
+        "/assets/GERMANIC/gen_prettenberg.webp": {
             "scale": 1.13,
             "offsetX": 6,
             "offsetY": 14
         },
-        "/assets/SLAVIC/__闲置__SLAVIC_08.png": {
+        "/assets/SLAVIC/__闲置__SLAVIC_08.webp": {
             "scale": 1.31,
             "offsetX": 7,
             "offsetY": 17
         },
-        "/assets/VARANGIANS/gen_vyacheslav_tartu.png": {
+        "/assets/VARANGIANS/gen_vyacheslav_tartu.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/SLAVIC/gen_basarab_i.png": {
+        "/assets/SLAVIC/gen_basarab_i.webp": {
             "scale": 1.22,
             "offsetX": 16,
             "offsetY": 8
         },
-        "/assets/TURKS/gen_mehmed_giray.png": {
+        "/assets/TURKS/gen_mehmed_giray.webp": {
             "scale": 1.26,
             "offsetX": 1,
             "offsetY": 14
         },
-        "/assets/CENTRAL_ASIA/gen_astrakhan_khan.png": {
+        "/assets/CENTRAL_ASIA/gen_astrakhan_khan.webp": {
             "scale": 1.25,
             "offsetX": 9,
             "offsetY": -10
         },
-        "/assets/CENTRAL_ASIA/gen_onas_khan.png": {
+        "/assets/CENTRAL_ASIA/gen_onas_khan.webp": {
             "scale": 1.34,
             "offsetX": 5,
             "offsetY": 1
         },
-        "/assets/CENTRAL_ASIA/gen_karasakal.png": {
+        "/assets/CENTRAL_ASIA/gen_karasakal.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/CENTRAL_ASIA/xierhe_saerjue.png": {
+        "/assets/CENTRAL_ASIA/xierhe_saerjue.webp": {
             "scale": 1.23,
             "offsetX": 14,
             "offsetY": -7
         },
-        "/assets/SLAVIC/xideweina_buliesilafu.png": {
+        "/assets/SLAVIC/xideweina_buliesilafu.webp": {
             "scale": 1.1,
             "offsetX": -5,
             "offsetY": 4
         },
-        "/assets/LATIN/__闲置__LATIN_24.png": {
+        "/assets/LATIN/__闲置__LATIN_24.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/LATIN/__闲置__LATIN_19.png": {
+        "/assets/LATIN/__闲置__LATIN_19.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/GERMANIC/shiwaben_shengwuerlixi.png": {
+        "/assets/GERMANIC/shiwaben_shengwuerlixi.webp": {
             "scale": 1.0547,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/GERMANIC/ruishi_ciwenli.png": {
+        "/assets/GERMANIC/ruishi_ciwenli.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/FRANKS/shengdian_qishi_demolai.png": {
+        "/assets/FRANKS/shengdian_qishi_demolai.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/LATIN/maerta_qishi_walaite.png": {
+        "/assets/LATIN/maerta_qishi_walaite.webp": {
             "scale": 0.8774,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/BASHU/zizhou_wangjian.png": {
+        "/assets/BASHU/zizhou_wangjian.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_26.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_26.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_49.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_49.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_51.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_51.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_52.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_52.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_53.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_53.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_54.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_54.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_56.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_56.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_55.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_55.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_58.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_58.webp": {
             "scale": 1.55,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_59.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_59.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_120.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_120.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_08.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_08.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/LATIN/__闲置__LATIN_07.png": {
+        "/assets/LATIN/__闲置__LATIN_07.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/LATIN/__闲置__LATIN_11.png": {
+        "/assets/LATIN/__闲置__LATIN_11.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/POLES/gen_przemysl_ii.png": {
+        "/assets/POLES/gen_przemysl_ii.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/SLAVIC/siluoboda_duonieci.png": {
+        "/assets/SLAVIC/siluoboda_duonieci.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -31
         },
-        "/assets/LATIN/__闲置__LATIN_23.png": {
+        "/assets/LATIN/__闲置__LATIN_23.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/BENGALIS/boluo_damoboluo.png": {
+        "/assets/BENGALIS/boluo_damoboluo.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/CENTRAL_ASIA/fanyanna_xieer.png": {
+        "/assets/CENTRAL_ASIA/fanyanna_xieer.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/MUGHAL/deli_alawuding.png": {
+        "/assets/MUGHAL/deli_alawuding.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/MUGHAL/jiashi_jiashiwang_d.png": {
+        "/assets/MUGHAL/jiashi_jiashiwang_d.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/MUGHAL/jieri_jieriwang.png": {
+        "/assets/MUGHAL/jieri_jieriwang.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/MUGHAL/kongque_zhantuoluo.png": {
+        "/assets/MUGHAL/kongque_zhantuoluo.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/MUGHAL/mojietuo_pinbisuoluo.png": {
+        "/assets/MUGHAL/mojietuo_pinbisuoluo.webp": {
             "scale": 0.99,
             "offsetX": 2,
             "offsetY": 9
         },
-        "/assets/MUGHAL/mowoer_akeba.png": {
+        "/assets/MUGHAL/mowoer_akeba.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/PURU/xike_lanjite.png": {
+        "/assets/PURU/xike_lanjite.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/BENGALIS/sumo_sumowang.png": {
+        "/assets/BENGALIS/sumo_sumowang.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/LATIN/gen_villaret.png": {
+        "/assets/LATIN/gen_villaret.webp": {
             "scale": 0.94,
             "offsetX": 4,
             "offsetY": 0
         },
-        "/assets/SLAVIC/__闲置__SLAVIC_01.png": {
+        "/assets/SLAVIC/__闲置__SLAVIC_01.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/SLAVIC/yedi_sabuluofu.png": {
+        "/assets/SLAVIC/yedi_sabuluofu.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/JAPAN/__闲置__JAPAN_29.png": {
+        "/assets/JAPAN/__闲置__JAPAN_29.webp": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": -36
         },
-        "/assets/JAPAN/__闲置__JAPAN_31.png": {
+        "/assets/JAPAN/__闲置__JAPAN_31.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/JAPAN/__闲置__JAPAN_34.png": {
+        "/assets/JAPAN/__闲置__JAPAN_34.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 30
         },
-        "/assets/JAPAN/yamato_nanmuzhengcheng.png": {
+        "/assets/JAPAN/yamato_nanmuzhengcheng.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/KOREA/__闲置__KOREA_10.png": {
+        "/assets/KOREA/__闲置__KOREA_10.webp": {
             "scale": 1.17,
             "offsetX": -5,
             "offsetY": 0
         },
-        "/assets/CENTRAL/lanzhou_zhaochongguo.png": {
+        "/assets/CENTRAL/lanzhou_zhaochongguo.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/liuhan/__闲置__liuhan_26.png": {
+        "/assets/liuhan/__闲置__liuhan_26.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/CENTRAL/xiyuduhu_banchao.png": {
+        "/assets/CENTRAL/xiyuduhu_banchao.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/STEPPE/__闲置__STEPPE_48.png": {
+        "/assets/STEPPE/__闲置__STEPPE_48.webp": {
             "scale": 1.27,
             "offsetX": 0,
             "offsetY": 33
         },
-        "/assets/STEPPE/__闲置__STEPPE_49.png": {
+        "/assets/STEPPE/__闲置__STEPPE_49.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/TIBET/dafeichuan_nuohebo.png": {
+        "/assets/TIBET/dafeichuan_nuohebo.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_110.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_110.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/CUMAN/qincha_baqiman.png": {
+        "/assets/CUMAN/qincha_baqiman.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/NORTHEAST/xingliao_dayanlin.png": {
+        "/assets/NORTHEAST/xingliao_dayanlin.webp": {
             "scale": 1.23,
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/STEPPE/__闲置__STEPPE_46.png": {
+        "/assets/STEPPE/__闲置__STEPPE_46.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/STEPPE/__闲置__STEPPE_63.png": {
+        "/assets/STEPPE/__闲置__STEPPE_63.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/CENTRAL_ASIA/kangju_chebishi.png": {
+        "/assets/CENTRAL_ASIA/kangju_chebishi.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_09.png": {
+        "/assets/NORTHEAST/__闲置__NORTHEAST_09.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/NORTHEAST/elunchunzu_gaishan.png": {
+        "/assets/NORTHEAST/elunchunzu_gaishan.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/JAPAN/__闲置__JAPAN_35.png": {
+        "/assets/JAPAN/__闲置__JAPAN_35.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/JAPAN/beihai_shamusheyun.png": {
+        "/assets/JAPAN/beihai_shamusheyun.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/LINGNAN/__闲置__LINGNAN_16.png": {
+        "/assets/LINGNAN/__闲置__LINGNAN_16.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/KHMER/funan_fanman.png": {
+        "/assets/KHMER/funan_fanman.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/TIBET/gurkha_badouersaye.png": {
+        "/assets/TIBET/gurkha_badouersaye.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_17.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_17.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/MUGHAL/babuer_babuer.png": {
+        "/assets/MUGHAL/babuer_babuer.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/DANES/danmai_abusalong.png": {
+        "/assets/DANES/danmai_abusalong.webp": {
             "scale": 0.98,
             "offsetX": 22,
             "offsetY": 10
         },
-        "/assets/VIKINGS/ruidian_si_biergeyaer.png": {
+        "/assets/VIKINGS/ruidian_si_biergeyaer.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/SPANISH/kasidiliya_afangsuoshiyi.png": {
+        "/assets/SPANISH/kasidiliya_afangsuoshiyi.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/PORTUGUESE/duluo_sangqiao.png": {
+        "/assets/PORTUGUESE/duluo_sangqiao.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/TURKS/teluoyi_heketuoer.png": {
+        "/assets/TURKS/teluoyi_heketuoer.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/ORIE/alabo_qiyade.png": {
+        "/assets/ORIE/alabo_qiyade.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/DIANQIAN/__闲置__DIANQIAN_28.png": {
+        "/assets/DIANQIAN/__闲置__DIANQIAN_28.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -48
         },
-        "/assets/BURMESE/mon_monuhe.png": {
+        "/assets/BURMESE/mon_monuhe.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/JIANGNAN/__闲置__JIANGNAN_27.png": {
+        "/assets/JIANGNAN/__闲置__JIANGNAN_27.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/DIANQIAN/__闲置__DIANQIAN_29.png": {
+        "/assets/DIANQIAN/__闲置__DIANQIAN_29.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -63
         },
-        "/assets/STEPPE/__闲置__STEPPE_64.png": {
+        "/assets/STEPPE/__闲置__STEPPE_64.webp": {
             "scale": 1.26,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/STEPPE/__闲置__STEPPE_67.png": {
+        "/assets/STEPPE/__闲置__STEPPE_67.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/STEPPE/__闲置__STEPPE_65.png": {
+        "/assets/STEPPE/__闲置__STEPPE_65.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": -37
         },
-        "/assets/MONGOL/menggu_d_chengjisihan.png": {
+        "/assets/MONGOL/menggu_d_chengjisihan.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": -29
         },
-        "/assets/WESTERN/__闲置__WESTERN_39.png": {
+        "/assets/WESTERN/__闲置__WESTERN_39.webp": {
             "scale": 0.71,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/WESTERN/kepantuo_dulimi.png": {
+        "/assets/WESTERN/kepantuo_dulimi.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/KOREA/__闲置__KOREA_13.png": {
+        "/assets/KOREA/__闲置__KOREA_13.webp": {
             "scale": 0.81,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/KOREA/sabeol_jinshimin.png": {
+        "/assets/KOREA/sabeol_jinshimin.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/KOREA/__闲置__KOREA_14.png": {
+        "/assets/KOREA/__闲置__KOREA_14.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -54
         },
-        "/assets/KOREA/chen3_jizhun.png": {
+        "/assets/KOREA/chen3_jizhun.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_40.png": {
+        "/assets/NORTHEAST/__闲置__NORTHEAST_40.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/NORTHEAST/dongxia_puxianwannu.png": {
+        "/assets/NORTHEAST/dongxia_puxianwannu.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/litang/__闲置__litang_17.png": {
+        "/assets/litang/__闲置__litang_17.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/NORTH/__闲置__NORTH_05.png": {
+        "/assets/NORTH/__闲置__NORTH_05.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/WEI/liangshidu_longjia.png": {
+        "/assets/WEI/liangshidu_longjia.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/NORTHEAST/ewenki_gentemuer.png": {
+        "/assets/NORTHEAST/ewenki_gentemuer.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/litang/__闲置__litang_11.png": {
+        "/assets/litang/__闲置__litang_11.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/litang/__闲置__litang_16.png": {
+        "/assets/litang/__闲置__litang_16.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/litang/__闲置__litang_15.png": {
+        "/assets/litang/__闲置__litang_15.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/CENTRAL/dingxiang_d_lijing.png": {
+        "/assets/CENTRAL/dingxiang_d_lijing.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/LINGNAN/__闲置__LINGNAN_05.png": {
+        "/assets/LINGNAN/__闲置__LINGNAN_05.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/xianqin/__闲置__liuhan_21.png": {
+        "/assets/xianqin/__闲置__liuhan_21.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/GERMANIC/__闲置__GERMANIC_14.png": {
+        "/assets/GERMANIC/__闲置__GERMANIC_14.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL_ASIA/dayuzi_yinalechihei.png": {
+        "/assets/CENTRAL_ASIA/dayuzi_yinalechihei.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/WEI/yansui_wangwei.png": {
+        "/assets/WEI/yansui_wangwei.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/SLAVIC/__闲置__SLAVIC_02.png": {
+        "/assets/SLAVIC/__闲置__SLAVIC_02.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/MAGYAR/shaiyue_aerpade.png": {
+        "/assets/MAGYAR/shaiyue_aerpade.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/STEPPE/__闲置__STEPPE_70.png": {
+        "/assets/STEPPE/__闲置__STEPPE_70.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/STEPPE/__闲置__STEPPE_71.png": {
+        "/assets/STEPPE/__闲置__STEPPE_71.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/CUMAN/yidier_yidiewang.png": {
+        "/assets/CUMAN/yidier_yidiewang.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/STEPPE/__闲置__STEPPE_73.png": {
+        "/assets/STEPPE/__闲置__STEPPE_73.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/CENTRAL_ASIA/salai_salaiwang.png": {
+        "/assets/CENTRAL_ASIA/salai_salaiwang.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -32
         },
-        "/assets/STEPPE/__闲置__STEPPE_74.png": {
+        "/assets/STEPPE/__闲置__STEPPE_74.webp": {
             "scale": 0.8,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/MONGOL/huihu_dunmohedagan.png": {
+        "/assets/MONGOL/huihu_dunmohedagan.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/STEPPE/__闲置__STEPPE_75.png": {
+        "/assets/STEPPE/__闲置__STEPPE_75.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/MONGOL/ogodei_chuoermahan.png": {
+        "/assets/MONGOL/ogodei_chuoermahan.webp": {
             "scale": 1.08,
             "offsetX": 22,
             "offsetY": -6
         },
-        "/assets/MONGOL/xueyantuo_yinan.png": {
+        "/assets/MONGOL/xueyantuo_yinan.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/daming/__闲置__daming_16.png": {
+        "/assets/daming/__闲置__daming_16.webp": {
             "scale": 0.94,
             "offsetX": 19,
             "offsetY": 37
         },
-        "/assets/WEI/dongshengwei_wangyue.png": {
+        "/assets/WEI/dongshengwei_wangyue.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/LINGNAN/__闲置__LINGNAN_17.png": {
+        "/assets/LINGNAN/__闲置__LINGNAN_17.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/BASHU/xinggu_cuanxi.png": {
+        "/assets/BASHU/xinggu_cuanxi.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/DIANQIAN/__闲置__DIANQIAN_30.png": {
+        "/assets/DIANQIAN/__闲置__DIANQIAN_30.webp": {
             "scale": 1.04,
             "offsetX": 13,
             "offsetY": 19
         },
-        "/assets/BASHU/wuman_cuangui.png": {
+        "/assets/BASHU/wuman_cuangui.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -33
         },
-        "/assets/HUGUANG/tan_d_qinhou.png": {
+        "/assets/HUGUANG/tan_d_qinhou.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/GERMANIC/gen_nikola_zrinski.png": {
+        "/assets/GERMANIC/gen_nikola_zrinski.webp": {
             "scale": 1.08,
             "offsetX": 6,
             "offsetY": 3
         },
-        "/assets/CUMAN/dunhe_tatalinuofu.png": {
+        "/assets/CUMAN/dunhe_tatalinuofu.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 31
         },
-        "/assets/STEPPE/__闲置__STEPPE_77.png": {
+        "/assets/STEPPE/__闲置__STEPPE_77.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/MONGOL/tuva_qinggunzabu.png": {
+        "/assets/MONGOL/tuva_qinggunzabu.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/STEPPE/__闲置__STEPPE_79.png": {
+        "/assets/STEPPE/__闲置__STEPPE_79.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/MONGOL/ashide_ashidejieli.png": {
+        "/assets/MONGOL/ashide_ashidejieli.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/STEPPE/__闲置__STEPPE_80.png": {
+        "/assets/STEPPE/__闲置__STEPPE_80.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/MONGOL/ashina_ashinayandou.png": {
+        "/assets/MONGOL/ashina_ashinayandou.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/STEPPE/__闲置__STEPPE_81.png": {
+        "/assets/STEPPE/__闲置__STEPPE_81.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/CENTRAL_ASIA/duolu_ashinahelu.png": {
+        "/assets/CENTRAL_ASIA/duolu_ashinahelu.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/STEPPE/__闲置__STEPPE_82.png": {
+        "/assets/STEPPE/__闲置__STEPPE_82.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/MONGOL/tujue_ashinatumen.png": {
+        "/assets/MONGOL/tujue_ashinatumen.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 20
         },
-        "/assets/DIANQIAN/__闲置__DIANQIAN_31.png": {
+        "/assets/DIANQIAN/__闲置__DIANQIAN_31.webp": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": -44
         },
-        "/assets/KHMER/chenla_duyebamo.png": {
+        "/assets/KHMER/chenla_duyebamo.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/NORTHEAST/yilou_naoya.png": {
+        "/assets/NORTHEAST/yilou_naoya.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/NORTHEAST/feiyaka_cemutehe.png": {
+        "/assets/NORTHEAST/feiyaka_cemutehe.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -29
         },
-        "/assets/LATIN/__闲置__LATIN_14.png": {
+        "/assets/LATIN/__闲置__LATIN_14.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/LATIN/__闲置__LATIN_13.png": {
+        "/assets/LATIN/__闲置__LATIN_13.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/BYZANTINE/gen_basil_ii.png": {
+        "/assets/BYZANTINE/gen_basil_ii.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/BASHU/__闲置__BASHU_01.png": {
+        "/assets/BASHU/__闲置__BASHU_01.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/BASHU/bandun_fanmu.png": {
+        "/assets/BASHU/bandun_fanmu.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 33
         },
-        "/assets/HUGUANG/panyao_pandaxiao.png": {
+        "/assets/HUGUANG/panyao_pandaxiao.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/GREECE/yipilusi_piluoshi.png": {
+        "/assets/GREECE/yipilusi_piluoshi.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/BULGARIANS/baojialiya_aseni.png": {
+        "/assets/BULGARIANS/baojialiya_aseni.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/GREECE/talanduo_aqita.png": {
+        "/assets/GREECE/talanduo_aqita.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/BURGUNDIANS/safuyi_ameidi.png": {
+        "/assets/BURGUNDIANS/safuyi_ameidi.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/BYZANTINE/bosi_puluosi_liukong.png": {
+        "/assets/BYZANTINE/bosi_puluosi_liukong.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/FRANKS/saipulusi_juyi.png": {
+        "/assets/FRANKS/saipulusi_juyi.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/LATIN/__闲置__LATIN_15.png": {
+        "/assets/LATIN/__闲置__LATIN_15.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_57.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_57.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 30
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_56.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_56.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/HEXI/guiyi_caoyijin.png": {
+        "/assets/HEXI/guiyi_caoyijin.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/TURKS/osman_mehmed_ii.png": {
+        "/assets/TURKS/osman_mehmed_ii.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/BERBER/buni_hanniba.png": {
+        "/assets/BERBER/buni_hanniba.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL/__闲置__NORTHEAST_41.png": {
+        "/assets/CENTRAL/__闲置__NORTHEAST_41.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_60.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_60.webp": {
             "scale": 1.53,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/LINGNAN/__闲置__LINGNAN_20.png": {
+        "/assets/LINGNAN/__闲置__LINGNAN_20.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/CENTRAL/qian_songjingyang.png": {
+        "/assets/CENTRAL/qian_songjingyang.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/LINGNAN/__闲置__LINGNAN_21.png": {
+        "/assets/LINGNAN/__闲置__LINGNAN_21.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/BASHU/nanzhong_mazhong.png": {
+        "/assets/BASHU/nanzhong_mazhong.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/DIANQIAN/__闲置__DIANQIAN_36.png": {
+        "/assets/DIANQIAN/__闲置__DIANQIAN_36.webp": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/DIANQIAN/__闲置__DIANQIAN_37.png": {
+        "/assets/DIANQIAN/__闲置__DIANQIAN_37.webp": {
             "scale": 1.23,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/BURMESE/konbaung_yongjiya.png": {
+        "/assets/BURMESE/konbaung_yongjiya.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -33
         },
-        "/assets/NORTH/__闲置__NORTH_06.png": {
+        "/assets/NORTH/__闲置__NORTH_06.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/CENTRAL/huo_songlaosheng.png": {
+        "/assets/CENTRAL/huo_songlaosheng.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/HEXI/__闲置__HEXI_18.png": {
+        "/assets/HEXI/__闲置__HEXI_18.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": -29
         },
-        "/assets/HEXI/__闲置__HEXI_19.png": {
+        "/assets/HEXI/__闲置__HEXI_19.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/XIANBEI/helian_helianbobo.png": {
+        "/assets/XIANBEI/helian_helianbobo.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -36
         },
-        "/assets/STEPPE/__闲置__STEPPE_83.png": {
+        "/assets/STEPPE/__闲置__STEPPE_83.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/WEI/shizhou_liucong.png": {
+        "/assets/WEI/shizhou_liucong.webp": {
             "scale": 1.09,
             "offsetX": 10,
             "offsetY": -10
         },
-        "/assets/liuhan/__闲置__liuhan_29.png": {
+        "/assets/liuhan/__闲置__liuhan_29.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -46
         },
-        "/assets/CENTRAL/guangwu_xinwuxian.png": {
+        "/assets/CENTRAL/guangwu_xinwuxian.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -30
         },
-        "/assets/liuhan/__闲置__liuhan_30.png": {
+        "/assets/liuhan/__闲置__liuhan_30.webp": {
             "scale": 1.02,
             "offsetX": 9,
             "offsetY": -30
         },
-        "/assets/CENTRAL/ganzhou_dourong.png": {
+        "/assets/CENTRAL/ganzhou_dourong.webp": {
             "scale": 0.94,
             "offsetX": 2,
             "offsetY": -29
         },
-        "/assets/NORTHEAST/xibo_d_tubote.png": {
+        "/assets/NORTHEAST/xibo_d_tubote.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/DIANQIAN/__闲置__DIANQIAN_35.png": {
+        "/assets/DIANQIAN/__闲置__DIANQIAN_35.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/BURMESE/ava_minye_kyawswa.png": {
+        "/assets/BURMESE/ava_minye_kyawswa.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_45.png": {
+        "/assets/NORTHEAST/__闲置__NORTHEAST_45.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/NORTHEAST/nanai_zhahaluo.png": {
+        "/assets/NORTHEAST/nanai_zhahaluo.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/AMERICA/aztec_kuaotemoke.png": {
+        "/assets/AMERICA/aztec_kuaotemoke.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/MAYANS/gen_jasawchan.png": {
+        "/assets/MAYANS/gen_jasawchan.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/MAPUCHE/gen_lautaro.png": {
+        "/assets/MAPUCHE/gen_lautaro.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/MUISCA/gen_saguamanchica.png": {
+        "/assets/MUISCA/gen_saguamanchica.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/TUPI/gen_arariboia.png": {
+        "/assets/TUPI/gen_arariboia.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -54
         },
-        "/assets/AFRICA/manding_songdiyata.png": {
+        "/assets/AFRICA/manding_songdiyata.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/MALAY/malacca_bailimisula.png": {
+        "/assets/MALAY/malacca_bailimisula.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/GURJARAS/gen_mihirabhoja.png": {
+        "/assets/GURJARAS/gen_mihirabhoja.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/SPANISH/xibanya_pisaluo.png": {
+        "/assets/SPANISH/xibanya_pisaluo.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/INDIA/__闲置__india_01.png": {
+        "/assets/INDIA/__闲置__india_01.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 34
         },
-        "/assets/INDIA/__多余__INDIA_01.png": {
+        "/assets/INDIA/__多余__INDIA_01.webp": {
             "scale": 1.03,
             "offsetX": -7,
             "offsetY": -14
         },
-        "/assets/INDIA/__多余__INDIA_02.png": {
+        "/assets/INDIA/__多余__INDIA_02.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/INDIA/__闲置__INDIA_03.png": {
+        "/assets/INDIA/__闲置__INDIA_03.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/ETHIOPIANS/gen_ezana.png": {
+        "/assets/ETHIOPIANS/gen_ezana.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/BURMESE/meitai_hagenba.png": {
+        "/assets/BURMESE/meitai_hagenba.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_111.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_111.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_25.png": {
+        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_25.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 27
         },
-        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_27.png": {
+        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_27.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/ARMENIANS/wulaertu_guo_saerdu.png": {
+        "/assets/ARMENIANS/wulaertu_guo_saerdu.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/STEPPE/__闲置__STEPPE_78.png": {
+        "/assets/STEPPE/__闲置__STEPPE_78.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/STEPPE/__闲置__STEPPE_84.png": {
+        "/assets/STEPPE/__闲置__STEPPE_84.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/STEPPE/__多余__STEPPE_02.png": {
+        "/assets/STEPPE/__多余__STEPPE_02.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/MAGYAR/xiongyati_yannuoshi.png": {
+        "/assets/MAGYAR/xiongyati_yannuoshi.webp": {
             "scale": 1.04,
             "offsetX": 12,
             "offsetY": 9
         },
-        "/assets/GERMANIC/__多余__GERMANIC_02.png": {
+        "/assets/GERMANIC/__多余__GERMANIC_02.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/POLES/pomeilaniya_bojisilafu.png": {
+        "/assets/POLES/pomeilaniya_bojisilafu.webp": {
             "scale": 1.25,
             "offsetX": 12,
             "offsetY": 29
         },
-        "/assets/CENTRAL_ASIA/__多余__CENTRAL_ASIA_02.png": {
+        "/assets/CENTRAL_ASIA/__多余__CENTRAL_ASIA_02.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/SASANIAN/sashan_aerdaxier.png": {
+        "/assets/SASANIAN/sashan_aerdaxier.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/SLAVIC/__多余__SLAVIC_01.png": {
+        "/assets/SLAVIC/__多余__SLAVIC_01.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/SLAVIC/xieerpuhuofu_gongguo_yongzhefulaji.png": {
+        "/assets/SLAVIC/xieerpuhuofu_gongguo_yongzhefulaji.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/STEPPE/__多余__STEPPE_01.png": {
+        "/assets/STEPPE/__多余__STEPPE_01.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/HUNS/xiongren_atila.png": {
+        "/assets/HUNS/xiongren_atila.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/GERMANIC/__多余__GERMANIC_01.png": {
+        "/assets/GERMANIC/__多余__GERMANIC_01.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/BERBER/__多余__BERBER_01.png": {
+        "/assets/BERBER/__多余__BERBER_01.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/ORIE/talike_talike.png": {
+        "/assets/ORIE/talike_talike.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/AMERICA/__闲置__AMERICA_01.png": {
+        "/assets/AMERICA/__闲置__AMERICA_01.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/AMERICA/__多余__AMERICA_01.png": {
+        "/assets/AMERICA/__多余__AMERICA_01.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -49
         },
-        "/assets/AMERICA/__多余__AMERICA_02.png": {
+        "/assets/AMERICA/__多余__AMERICA_02.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/AMERICA/__多余__AMERICA_03.png": {
+        "/assets/AMERICA/__多余__AMERICA_03.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/AMERICA/__多余__AMERICA_04.png": {
+        "/assets/AMERICA/__多余__AMERICA_04.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/AMERICA/__多余__AMERICA_05.png": {
+        "/assets/AMERICA/__多余__AMERICA_05.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/AMERICA/__多余__AMERICA_06.png": {
+        "/assets/AMERICA/__多余__AMERICA_06.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/AMERICA/__多余__AMERICA_07.png": {
+        "/assets/AMERICA/__多余__AMERICA_07.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -31
         },
-        "/assets/AMERICA/__闲置__AMERICA_04.png": {
+        "/assets/AMERICA/__闲置__AMERICA_04.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/AMERICA/__闲置__AMERICA_03.png": {
+        "/assets/AMERICA/__闲置__AMERICA_03.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -31
         },
-        "/assets/AMERICA/__闲置__AMERICA_02.png": {
+        "/assets/AMERICA/__闲置__AMERICA_02.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/BERBER/gen_bentejui.png": {
+        "/assets/BERBER/gen_bentejui.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/PORTUGUESE/gen_noli.png": {
+        "/assets/PORTUGUESE/gen_noli.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/PORTUGUESE/gen_tome_sousa.png": {
+        "/assets/PORTUGUESE/gen_tome_sousa.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/PORTUGUESE/gen_cipriano_figueiredo.png": {
+        "/assets/PORTUGUESE/gen_cipriano_figueiredo.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/INDIA/4e400b15-4ab8-459d-86cd-dba94bdb809d.png": {
+        "/assets/INDIA/4e400b15-4ab8-459d-86cd-dba94bdb809d.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/INDIA/__多余__INDIA_03.png": {
+        "/assets/INDIA/__多余__INDIA_03.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/INDIA/__多余__INDIA_04.png": {
+        "/assets/INDIA/__多余__INDIA_04.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/INDIA/__多余__INDIA_05.png": {
+        "/assets/INDIA/__多余__INDIA_05.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 28
         },
-        "/assets/LATIN/__多余__LATIN_04.png": {
+        "/assets/LATIN/__多余__LATIN_04.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/LATIN/__闲置__LATIN_20.png": {
+        "/assets/LATIN/__闲置__LATIN_20.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/AFRICA/__多余__AFRICA_02.png": {
+        "/assets/AFRICA/__多余__AFRICA_02.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 27
         },
-        "/assets/MUGHAL/jiaye_punafamo.png": {
+        "/assets/MUGHAL/jiaye_punafamo.webp": {
             "scale": 1.15,
             "offsetX": -12,
             "offsetY": 5
         },
-        "/assets/PURU/__闲置__PURU_01.png": {
+        "/assets/PURU/__闲置__PURU_01.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/ORIE/wuer_wuernamu.png": {
+        "/assets/ORIE/wuer_wuernamu.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": 20
         },
-        "/assets/CENTRAL_ASIA/__多余__CENTRAL_ASIA_03.png": {
+        "/assets/CENTRAL_ASIA/__多余__CENTRAL_ASIA_03.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/ROMA/disidelusi_disidelusi.png": {
+        "/assets/ROMA/disidelusi_disidelusi.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/AFRICA/__闲置__AFRICA_04.png": {
+        "/assets/AFRICA/__闲置__AFRICA_04.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 27
         },
-        "/assets/GERMANIC/__多余__GERMANIC_03.png": {
+        "/assets/GERMANIC/__多余__GERMANIC_03.webp": {
             "scale": 1.15,
             "offsetX": -6,
             "offsetY": 11
         },
-        "/assets/ATHENIANS/fujisi_fujiweng.png": {
+        "/assets/ATHENIANS/fujisi_fujiweng.webp": {
             "scale": 1.23,
             "offsetX": -17,
             "offsetY": 53
         },
-        "/assets/MUGHAL/adile_adilesha.png": {
+        "/assets/MUGHAL/adile_adilesha.webp": {
             "scale": 1.01,
             "offsetX": -7,
             "offsetY": 12
         },
-        "/assets/INDIA/kanata_lamalaya.png": {
+        "/assets/INDIA/kanata_lamalaya.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 28
         },
-        "/assets/INDIA/aolisha_anatabamo.png": {
+        "/assets/INDIA/aolisha_anatabamo.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/AFRICA/__多余__AFRICA_01.png": {
+        "/assets/AFRICA/__多余__AFRICA_01.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/ETHIOPIANS/kushi_amanilunnasi.png": {
+        "/assets/ETHIOPIANS/kushi_amanilunnasi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/DIANQIAN/__多余__DIANQIAN_01.png": {
+        "/assets/DIANQIAN/__多余__DIANQIAN_01.webp": {
             "scale": 1.05,
             "offsetX": -3,
             "offsetY": 4
         },
-        "/assets/KHMER/liaozu_saitatila.png": {
+        "/assets/KHMER/liaozu_saitatila.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/GERMANIC/__多余__GERMANIC_04.png": {
+        "/assets/GERMANIC/__多余__GERMANIC_04.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_28.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_28.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/WEST_ASIA/__多余__WEST_ASIA_01.png": {
+        "/assets/WEST_ASIA/__多余__WEST_ASIA_01.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/FRANKS/gen_baodewen_iv.png": {
+        "/assets/FRANKS/gen_baodewen_iv.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/SLAVIC/__多余__SLAVIC_02.png": {
+        "/assets/SLAVIC/__多余__SLAVIC_02.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/SLAVIC/__闲置__SLAVIC_04.png": {
+        "/assets/SLAVIC/__闲置__SLAVIC_04.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/INCA/aimala_katali.png": {
+        "/assets/INCA/aimala_katali.webp": {
             "scale": 1,
             "offsetX": -4,
             "offsetY": -1
         },
-        "/assets/AMERICA/54a7b0d4-53b4-436a-82e5-f691606c836d.png": {
+        "/assets/AMERICA/54a7b0d4-53b4-436a-82e5-f691606c836d.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/TUPI/gualani_nicolas.png": {
+        "/assets/TUPI/gualani_nicolas.webp": {
             "scale": 1.17,
             "offsetX": 8,
             "offsetY": -11
         },
-        "/assets/AMERICA/284a4093-ed85-4ceb-958c-76574fb2fb62.png": {
+        "/assets/AMERICA/284a4093-ed85-4ceb-958c-76574fb2fb62.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/MUISCA/yilaka_tundama.png": {
+        "/assets/MUISCA/yilaka_tundama.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/TURKS/lumiliya_lalashahin.png": {
+        "/assets/TURKS/lumiliya_lalashahin.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/WEST_ASIA/f6b4e1a8-c6d2-4a83-893c-06778ad9e37f.png": {
+        "/assets/WEST_ASIA/f6b4e1a8-c6d2-4a83-893c-06778ad9e37f.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/BENGALIS/varendra_devapala.png": {
+        "/assets/BENGALIS/varendra_devapala.webp": {
             "scale": 1.13,
             "offsetX": -7,
             "offsetY": -16
         },
-        "/assets/MALAY/gen_panangkaran.png": {
+        "/assets/MALAY/gen_panangkaran.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/AFRICA/__多余__AFRICA_03.png": {
+        "/assets/AFRICA/__多余__AFRICA_03.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/ORIE/samaila_muataisuimu.png": {
+        "/assets/ORIE/samaila_muataisuimu.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/SAXONS/pelianci_hengliershi.png": {
+        "/assets/SAXONS/pelianci_hengliershi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/CELTS/mangsite_bulaienbolu.png": {
+        "/assets/CELTS/mangsite_bulaienbolu.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/BURGUNDIANS/bulabante_yuehanyishi.png": {
+        "/assets/BURGUNDIANS/bulabante_yuehanyishi.webp": {
             "scale": 1.17,
             "offsetX": -6,
             "offsetY": 11
         },
-        "/assets/SPANISH/jialebi_brasilesuo.png": {
+        "/assets/SPANISH/jialebi_brasilesuo.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/SLAVIC/eluosi_diguo_peter.png": {
+        "/assets/SLAVIC/eluosi_diguo_peter.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/ETHIOPIANS/zhagewei_gebulei.png": {
+        "/assets/ETHIOPIANS/zhagewei_gebulei.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/ORIE/adal_ghazi.png": {
+        "/assets/ORIE/adal_ghazi.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/MALAY/ternate_babula.png": {
+        "/assets/MALAY/ternate_babula.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -35
         },
-        "/assets/MALAY/sulu_paduka.png": {
+        "/assets/MALAY/sulu_paduka.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/SPANISH/xishudongyin_lijiasipi.png": {
+        "/assets/SPANISH/xishudongyin_lijiasipi.webp": {
             "scale": 0.87,
             "offsetX": 1,
             "offsetY": -17
         },
-        "/assets/INDIA/sengjialuo_dutugamo.png": {
+        "/assets/INDIA/sengjialuo_dutugamo.webp": {
             "scale": 1.02,
             "offsetX": 7,
             "offsetY": -28
         },
-        "/assets/PORTUGUESE/puxiangyindu_albukeerke.png": {
+        "/assets/PORTUGUESE/puxiangyindu_albukeerke.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/SPANISH/xingelana_dawila.png": {
+        "/assets/SPANISH/xingelana_dawila.webp": {
             "scale": 0.99,
             "offsetX": 13,
             "offsetY": -29
         },
-        "/assets/SPANISH/xiyindu_batuoluome.png": {
+        "/assets/SPANISH/xiyindu_batuoluome.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/GURJARAS/suomunate_kumalapala.png": {
+        "/assets/GURJARAS/suomunate_kumalapala.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/zhaosong/__闲置__zhaosong_28.png": {
+        "/assets/zhaosong/__闲置__zhaosong_28.webp": {
             "scale": 0.81,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/CENTRAL/changshan_yangyanzhao.png": {
+        "/assets/CENTRAL/changshan_yangyanzhao.webp": {
             "scale": 1.06,
             "offsetX": 12,
             "offsetY": -19
         },
-        "/assets/TIBET/__闲置__TIBET_04.png": {
+        "/assets/TIBET/__闲置__TIBET_04.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/TIBET/tsangpa_pengcuonanjie.png": {
+        "/assets/TIBET/tsangpa_pengcuonanjie.webp": {
             "scale": 1.07,
             "offsetX": 11,
             "offsetY": -1
         },
-        "/assets/PORTUGUESE/gen_henry_navigator.png": {
+        "/assets/PORTUGUESE/gen_henry_navigator.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/PURU/gen_bolusi.png": {
+        "/assets/PURU/gen_bolusi.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_113.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_113.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 34
         },
-        "/assets/CENTRAL_ASIA/anushidgin_yile.png": {
+        "/assets/CENTRAL_ASIA/anushidgin_yile.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_114.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_114.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/PERSIAN/dulan_d_aihamaide.png": {
+        "/assets/PERSIAN/dulan_d_aihamaide.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/LATIN/__闲置__LATIN_18.png": {
+        "/assets/LATIN/__闲置__LATIN_18.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/BERBER/gen_hamilcar.png": {
+        "/assets/BERBER/gen_hamilcar.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/LATIN/gen_hamilcar.png": {
+        "/assets/LATIN/gen_hamilcar.webp": {
             "scale": 1.09,
             "offsetX": -1,
             "offsetY": -2
         },
-        "/assets/MACEDONIAN/gen_alexander_great.png": {
+        "/assets/MACEDONIAN/gen_alexander_great.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/PERSIAN/xiaofulijiya_aerxitis.png": {
+        "/assets/PERSIAN/xiaofulijiya_aerxitis.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/GERMANIC/__闲置__GERMANIC_19.png": {
+        "/assets/GERMANIC/__闲置__GERMANIC_19.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 20
         },
-        "/assets/CELTS/gen_onuist_i.png": {
+        "/assets/CELTS/gen_onuist_i.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/GERMANIC/gen_onuist_i.png": {
+        "/assets/GERMANIC/gen_onuist_i.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/FRANKS/gen_kaernute_kotuatousi.png": {
+        "/assets/FRANKS/gen_kaernute_kotuatousi.webp": {
             "scale": 1.21,
             "offsetX": -7,
             "offsetY": 30
         },
-        "/assets/CELTS/keernuwaye_geladelong.png": {
+        "/assets/CELTS/keernuwaye_geladelong.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": 26
         },
-        "/assets/GREEK/__闲置__LATIN_04.png": {
+        "/assets/GREEK/__闲置__LATIN_04.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/GREEK/__闲置__LATIN_08.png": {
+        "/assets/GREEK/__闲置__LATIN_08.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 36
         },
-        "/assets/GREEK/__多余__GREEK_01.png": {
+        "/assets/GREEK/__多余__GREEK_01.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/GREEK/__多余__GREEK_02.png": {
+        "/assets/GREEK/__多余__GREEK_02.webp": {
             "scale": 1.21,
             "offsetX": -17,
             "offsetY": 53
         },
-        "/assets/GREEK/__多余__GREEK_03.png": {
+        "/assets/GREEK/__多余__GREEK_03.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/GREEK/__闲置__GREEK_01.png": {
+        "/assets/GREEK/__闲置__GREEK_01.webp": {
             "scale": 1.44,
             "offsetX": 0,
             "offsetY": 58
         },
-        "/assets/SLAVIC/mengtainiya_radu_iii.png": {
+        "/assets/SLAVIC/mengtainiya_radu_iii.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/GREEK/__多余__GREEK_04.png": {
+        "/assets/GREEK/__多余__GREEK_04.webp": {
             "scale": 1.17,
             "offsetX": 7,
             "offsetY": -2
         },
-        "/assets/GREEK/__多余__GREEK_05.png": {
+        "/assets/GREEK/__多余__GREEK_05.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/GREEK/__多余__GREEK_06.png": {
+        "/assets/GREEK/__多余__GREEK_06.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/GREEK/__闲置__GREEK_02.png": {
+        "/assets/GREEK/__闲置__GREEK_02.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/GREEK/__多余__GREEK_07.png": {
+        "/assets/GREEK/__多余__GREEK_07.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/GREECE/yilisi_yifeituosi.png": {
+        "/assets/GREECE/yilisi_yifeituosi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/GREEK/__多余__GREEK_08.png": {
+        "/assets/GREEK/__多余__GREEK_08.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/GREEK/__多余__GREEK_09.png": {
+        "/assets/GREEK/__多余__GREEK_09.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/ATHENIANS/gen_chabrias.png": {
+        "/assets/ATHENIANS/gen_chabrias.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/THRACIAN/gen_seuthes_iii.png": {
+        "/assets/THRACIAN/gen_seuthes_iii.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/SPANISH/__多余__SPANISH_06.png": {
+        "/assets/SPANISH/__多余__SPANISH_06.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/SPANISH/__多余__SPANISH_07.png": {
+        "/assets/SPANISH/__多余__SPANISH_07.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/SPANISH/__多余__SPANISH_03.png": {
+        "/assets/SPANISH/__多余__SPANISH_03.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/SPANISH/__多余__SPANISH_08.png": {
+        "/assets/SPANISH/__多余__SPANISH_08.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/SPANISH/foluolida_meinendeshi.png": {
+        "/assets/SPANISH/foluolida_meinendeshi.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/SPANISH/__多余__SPANISH_01.png": {
+        "/assets/SPANISH/__多余__SPANISH_01.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/SPANISH/__多余__SPANISH_02.png": {
+        "/assets/SPANISH/__多余__SPANISH_02.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/SPANISH/__多余__SPANISH_09.png": {
+        "/assets/SPANISH/__多余__SPANISH_09.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/SPANISH/__多余__SPANISH_04.png": {
+        "/assets/SPANISH/__多余__SPANISH_04.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/SPANISH/__多余__SPANISH_05.png": {
+        "/assets/SPANISH/__多余__SPANISH_05.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/SPANISH/__多余__SPANISH_10.png": {
+        "/assets/SPANISH/__多余__SPANISH_10.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/SPANISH/__多余__SPANISH_11.png": {
+        "/assets/SPANISH/__多余__SPANISH_11.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/SPANISH/trastamara_feidinanershi.png": {
+        "/assets/SPANISH/trastamara_feidinanershi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/PORTUGUESE/gen_joao_i.png": {
+        "/assets/PORTUGUESE/gen_joao_i.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/PERSIAN/__多余__PERSIAN_07.png": {
+        "/assets/PERSIAN/__多余__PERSIAN_07.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/PERSIAN/__多余__PERSIAN_01.png": {
+        "/assets/PERSIAN/__多余__PERSIAN_01.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/PERSIAN/__多余__PERSIAN_02.png": {
+        "/assets/PERSIAN/__多余__PERSIAN_02.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/PERSIAN/__多余__PERSIAN_08.png": {
+        "/assets/PERSIAN/__多余__PERSIAN_08.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/PERSIAN/__多余__PERSIAN_03.png": {
+        "/assets/PERSIAN/__多余__PERSIAN_03.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/PERSIAN/__多余__PERSIAN_06.png": {
+        "/assets/PERSIAN/__多余__PERSIAN_06.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/PERSIAN/__多余__PERSIAN_10.png": {
+        "/assets/PERSIAN/__多余__PERSIAN_10.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/PERSIAN/__多余__PERSIAN_11.png": {
+        "/assets/PERSIAN/__多余__PERSIAN_11.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/PERSIAN/__多余__PERSIAN_04.png": {
+        "/assets/PERSIAN/__多余__PERSIAN_04.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/PERSIAN/__多余__PERSIAN_05.png": {
+        "/assets/PERSIAN/__多余__PERSIAN_05.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/PERSIAN/__多余__PERSIAN_12.png": {
+        "/assets/PERSIAN/__多余__PERSIAN_12.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/PERSIAN/__多余__PERSIAN_13.png": {
+        "/assets/PERSIAN/__多余__PERSIAN_13.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/PERSIAN/__多余__PERSIAN_14.png": {
+        "/assets/PERSIAN/__多余__PERSIAN_14.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": 20
         },
-        "/assets/PERSIAN/__多余__PERSIAN_15.png": {
+        "/assets/PERSIAN/__多余__PERSIAN_15.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/SASANIAN/yisatisi_falukezhade.png": {
+        "/assets/SASANIAN/yisatisi_falukezhade.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/PERSIAN/__闲置__PERSIAN_02.png": {
+        "/assets/PERSIAN/__闲置__PERSIAN_02.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/MAYANS/gen_chan_chak.png": {
+        "/assets/MAYANS/gen_chan_chak.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -49
         },
-        "/assets/AFRICA/__闲置__AFRICA_02.png": {
+        "/assets/AFRICA/__闲置__AFRICA_02.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_01.png": {
+        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_01.webp": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_02.png": {
+        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_02.webp": {
             "scale": 1.23,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_03.png": {
+        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_03.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_04.png": {
+        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_04.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -32
         },
-        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_05.png": {
+        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_05.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -33
         },
-        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_06.png": {
+        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_06.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_07.png": {
+        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_07.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/BURMESE/luchuan_sirenfa.png": {
+        "/assets/BURMESE/luchuan_sirenfa.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_08.png": {
+        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_08.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_09.png": {
+        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_09.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_10.png": {
+        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_10.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_11.png": {
+        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_11.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_12.png": {
+        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_12.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -35
         },
-        "/assets/MALAY/gen_adityawarman.png": {
+        "/assets/MALAY/gen_adityawarman.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": -30
         },
-        "/assets/MUGHAL/gen_ibrahim_qutb.png": {
+        "/assets/MUGHAL/gen_ibrahim_qutb.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/WEST_ASIA/__多余__WEST_ASIA_02.png": {
+        "/assets/WEST_ASIA/__多余__WEST_ASIA_02.webp": {
             "scale": 0.94,
             "offsetX": 4,
             "offsetY": 25
         },
-        "/assets/GEORGIANS/gen_sargis_jaqeli.png": {
+        "/assets/GEORGIANS/gen_sargis_jaqeli.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/FRANKS/gen_francis_i.png": {
+        "/assets/FRANKS/gen_francis_i.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/BULGARIANS/gen_ivan_sratsimir.png": {
+        "/assets/BULGARIANS/gen_ivan_sratsimir.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/AFRICA/a8086659-75b7-434b-b8ec-4bf3dd259ff9.png": {
+        "/assets/AFRICA/a8086659-75b7-434b-b8ec-4bf3dd259ff9.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/ETHIOPIANS/gen_fasilides.png": {
+        "/assets/ETHIOPIANS/gen_fasilides.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/SLAVIC/__闲置__SLAVIC_05.png": {
+        "/assets/SLAVIC/__闲置__SLAVIC_05.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 22
         },
-        "/assets/POLES/gen_casimir_great.png": {
+        "/assets/POLES/gen_casimir_great.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/INCA/gen_pachacuti.png": {
+        "/assets/INCA/gen_pachacuti.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/POLES/gen_boleslaw_brave.png": {
+        "/assets/POLES/gen_boleslaw_brave.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 28
         },
-        "/assets/INCA/gen_topa_inca.png": {
+        "/assets/INCA/gen_topa_inca.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/GREEK/gen_epaminondas.png": {
+        "/assets/GREEK/gen_epaminondas.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/GREEK/__多余__GREEK_15.png": {
+        "/assets/GREEK/__多余__GREEK_15.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/ATHENIANS/gen_themistocles.png": {
+        "/assets/ATHENIANS/gen_themistocles.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_58.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_58.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -30
         },
-        "/assets/ORIE/sumeier_zhajixi.png": {
+        "/assets/ORIE/sumeier_zhajixi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 22
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_59.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_59.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": 20
         },
-        "/assets/PERSIAN/huluo_jiyasiding.png": {
+        "/assets/PERSIAN/huluo_jiyasiding.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/MUGHAL/chatigangren_wumeide.png": {
+        "/assets/MUGHAL/chatigangren_wumeide.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/BENGALIS/gen_bir_hambir.png": {
+        "/assets/BENGALIS/gen_bir_hambir.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/WEI/ranwei_d_ranmin.png": {
+        "/assets/WEI/ranwei_d_ranmin.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/BURGUNDIANS/bogendi_chali.png": {
+        "/assets/BURGUNDIANS/bogendi_chali.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/SOUTHEAST_ASIA/__闲置__MALAY_02.png": {
+        "/assets/SOUTHEAST_ASIA/__闲置__MALAY_02.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/CELTS/tuomengde_aobulaien.png": {
+        "/assets/CELTS/tuomengde_aobulaien.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_116.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_116.webp": {
             "scale": 0.81,
             "offsetX": 0,
             "offsetY": -35
         },
-        "/assets/CENTRAL_ASIA/xianhai_shamalike.png": {
+        "/assets/CENTRAL_ASIA/xianhai_shamalike.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/SLAVIC/__多余__SLAVIC_04.png": {
+        "/assets/SLAVIC/__多余__SLAVIC_04.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/SLAVIC/__闲置__SLAVIC_06.png": {
+        "/assets/SLAVIC/__闲置__SLAVIC_06.webp": {
             "scale": 1.19,
             "offsetX": 10,
             "offsetY": 37
         },
-        "/assets/POLES/bolan_suobiesiji.png": {
+        "/assets/POLES/bolan_suobiesiji.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/GERMANIC/__闲置__GERMANIC_17.png": {
+        "/assets/GERMANIC/__闲置__GERMANIC_17.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/GERMANIC/gen_henry_v.png": {
+        "/assets/GERMANIC/gen_henry_v.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/STEPPE/__闲置__STEPPE_89.png": {
+        "/assets/STEPPE/__闲置__STEPPE_89.webp": {
             "scale": 1.24,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/BRITONS/gen_henry_v.png": {
+        "/assets/BRITONS/gen_henry_v.webp": {
             "scale": 1,
             "offsetX": 6,
             "offsetY": 17
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_117.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_117.webp": {
             "scale": 1.21,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/CENTRAL_ASIA/an_xibanni.png": {
+        "/assets/CENTRAL_ASIA/an_xibanni.webp": {
             "scale": 1.15,
             "offsetX": 6,
             "offsetY": -17
         },
-        "/assets/JIANGNAN/__闲置__JIANGNAN_30.png": {
+        "/assets/JIANGNAN/__闲置__JIANGNAN_30.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 28
         },
-        "/assets/HUGUANG/min_wangshenzhi.png": {
+        "/assets/HUGUANG/min_wangshenzhi.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -48
         },
-        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_13.png": {
+        "/assets/SOUTHEAST_ASIA/__多余__SOUTHEAST_ASIA_13.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/MALAY/sanfoqi_dapunta.png": {
+        "/assets/MALAY/sanfoqi_dapunta.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/STEPPE/__闲置__STEPPE_87.png": {
+        "/assets/STEPPE/__闲置__STEPPE_87.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/STEPPE/__闲置__STEPPE_88.png": {
+        "/assets/STEPPE/__闲置__STEPPE_88.webp": {
             "scale": 1.26,
             "offsetX": 0,
             "offsetY": 28
         },
-        "/assets/STEPPE/__多余__STEPPE_04.png": {
+        "/assets/STEPPE/__多余__STEPPE_04.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/CUMAN/sijitai_ateas.png": {
+        "/assets/CUMAN/sijitai_ateas.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/ETHIOPIANS/gen_yodit.png": {
+        "/assets/ETHIOPIANS/gen_yodit.webp": {
             "scale": 1.42,
             "offsetX": -18,
             "offsetY": 18
         },
-        "/assets/AFRICA/suosuo_sumangulu.png": {
+        "/assets/AFRICA/suosuo_sumangulu.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/INDIA/taimier_lajialamu.png": {
+        "/assets/INDIA/taimier_lajialamu.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/MUGHAL/gen_man_singh_tomar.png": {
+        "/assets/MUGHAL/gen_man_singh_tomar.webp": {
             "scale": 1.06,
             "offsetX": 3,
             "offsetY": -5
         },
-        "/assets/INDIA/__闲置__INDIA_06.png": {
+        "/assets/INDIA/__闲置__INDIA_06.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/INDIA/zhuluo_lajialajiayishi.png": {
+        "/assets/INDIA/zhuluo_lajialajiayishi.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/FRANKS/gen_bernard_armagnac.png": {
+        "/assets/FRANKS/gen_bernard_armagnac.webp": {
             "scale": 1.06,
             "offsetX": -12,
             "offsetY": -5
         },
-        "/assets/LATIN/__闲置__LATIN_22.png": {
+        "/assets/LATIN/__闲置__LATIN_22.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/FRANKS/gen_joanofarc.png": {
+        "/assets/FRANKS/gen_joanofarc.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/SICILIANS/gen_robert_guiscard.png": {
+        "/assets/SICILIANS/gen_robert_guiscard.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/ROMA/zeta_bolangjiabin.png": {
+        "/assets/ROMA/zeta_bolangjiabin.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/SPANISH/gen_urdaneta.png": {
+        "/assets/SPANISH/gen_urdaneta.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/GERMANIC/gen_stuyvesant.png": {
+        "/assets/GERMANIC/gen_stuyvesant.webp": {
             "scale": 1.04,
             "offsetX": 3,
             "offsetY": 0
         },
-        "/assets/FRANKS/gen_champlain.png": {
+        "/assets/FRANKS/gen_champlain.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/NORTH/__闲置__daming_11.png": {
+        "/assets/NORTH/__闲置__daming_11.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/panjun/baodi.png": {
+        "/assets/panjun/baodi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/PERSIAN/gen_datis.png": {
+        "/assets/PERSIAN/gen_datis.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/POLES/gen_jadwiga.png": {
+        "/assets/POLES/gen_jadwiga.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/LITHUANIANS/gen_kestutis.png": {
+        "/assets/LITHUANIANS/gen_kestutis.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/MAPUCHE/gen_casimiro_bigua.png": {
+        "/assets/MAPUCHE/gen_casimiro_bigua.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/TUPI/gen_cunhambebe.png": {
+        "/assets/TUPI/gen_cunhambebe.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/MUISCA/gen_cuchacique.png": {
+        "/assets/MUISCA/gen_cuchacique.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/INCA/gen_minchancaman.png": {
+        "/assets/INCA/gen_minchancaman.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/MUISCA/gen_pacanchiq.png": {
+        "/assets/MUISCA/gen_pacanchiq.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -42
         },
-        "/assets/MAPUCHE/gen_galvarino.png": {
+        "/assets/MAPUCHE/gen_galvarino.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/MAPUCHE/gen_guacolda.png": {
+        "/assets/MAPUCHE/gen_guacolda.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/VIETNAMESE/gen_dinhle.png": {
+        "/assets/VIETNAMESE/gen_dinhle.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/MALAY/gen_sang_nila_utama.png": {
+        "/assets/MALAY/gen_sang_nila_utama.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/BURMESE/gen_maha_thiha_thura.png": {
+        "/assets/BURMESE/gen_maha_thiha_thura.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/STEPPE/__闲置__STEPPE_91.png": {
+        "/assets/STEPPE/__闲置__STEPPE_91.webp": {
             "scale": 1.05,
             "offsetX": 1,
             "offsetY": 4
         },
-        "/assets/MONGOL/gen_kuchlug.png": {
+        "/assets/MONGOL/gen_kuchlug.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/CUMAN/gen_girgen.png": {
+        "/assets/CUMAN/gen_girgen.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/WESTERN/shache_xian_suoche_shachexian.png": {
+        "/assets/WESTERN/shache_xian_suoche_shachexian.webp": {
             "scale": 1.11,
             "offsetX": 1,
             "offsetY": -23
         },
-        "/assets/WESTERN/__多余__WESTERN_01.png": {
+        "/assets/WESTERN/__多余__WESTERN_01.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/WESTERN/shache_shachexian.png": {
+        "/assets/WESTERN/shache_shachexian.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/GREECE/gen_artemisia.png": {
+        "/assets/GREECE/gen_artemisia.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/SPARTANS/gen_lysander.png": {
+        "/assets/SPARTANS/gen_lysander.webp": {
             "scale": 1.38,
             "offsetX": -2,
             "offsetY": 43
         },
-        "/assets/BULGARIANS/gen_ivaylo.png": {
+        "/assets/BULGARIANS/gen_ivaylo.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/SLAVIC/image.png": {
+        "/assets/SLAVIC/image.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/BULGARIANS/jialiboli_kaluoyang.png": {
+        "/assets/BULGARIANS/jialiboli_kaluoyang.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/WEST_ASIA/daliushi_iii.png": {
+        "/assets/WEST_ASIA/daliushi_iii.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_60.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_60.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/PERSIAN/daliushi_iii.png": {
+        "/assets/PERSIAN/daliushi_iii.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/CENTRAL_ASIA/daliushi_iii.png": {
+        "/assets/CENTRAL_ASIA/daliushi_iii.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/ORIE/kanan_azemier.png": {
+        "/assets/ORIE/kanan_azemier.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_61.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_61.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/PERSIAN/feilisidin_batisi.png": {
+        "/assets/PERSIAN/feilisidin_batisi.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/PERSIAN/aqimeinide_aertabazanuosi.png": {
+        "/assets/PERSIAN/aqimeinide_aertabazanuosi.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/ARMENIANS/gen_thoros.png": {
+        "/assets/ARMENIANS/gen_thoros.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/STEPPE/__闲置__STEPPE_92.png": {
+        "/assets/STEPPE/__闲置__STEPPE_92.webp": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/STEPPE/__闲置__STEPPE_93.png": {
+        "/assets/STEPPE/__闲置__STEPPE_93.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/MONGOL/hongirad_dexuechan.png": {
+        "/assets/MONGOL/hongirad_dexuechan.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/MACEDONIAN/gen_cleitus.png": {
+        "/assets/MACEDONIAN/gen_cleitus.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/SPARTANS/gen_brasidas.png": {
+        "/assets/SPARTANS/gen_brasidas.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/TURKS/gen_osman_i.png": {
+        "/assets/TURKS/gen_osman_i.webp": {
             "scale": 1.18,
             "offsetX": -26,
             "offsetY": 30
         },
-        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_118.png": {
+        "/assets/CENTRAL_ASIA/__闲置__CENTRAL_ASIA_118.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/CENTRAL_ASIA/zhaowu_timuermieli.png": {
+        "/assets/CENTRAL_ASIA/zhaowu_timuermieli.webp": {
             "scale": 0.94,
             "offsetX": 19,
             "offsetY": -10
         },
-        "/assets/WESTERN/gen_qutlugh.png": {
+        "/assets/WESTERN/gen_qutlugh.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/JIANGNAN/__闲置__JIANGNAN_31.png": {
+        "/assets/JIANGNAN/__闲置__JIANGNAN_31.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/JIANGNAN/qiufu_qiufu.png": {
+        "/assets/JIANGNAN/qiufu_qiufu.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/WEI/linhu_mafang.png": {
+        "/assets/WEI/linhu_mafang.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_43.png": {
+        "/assets/NORTHEAST/__闲置__NORTHEAST_43.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_44.png": {
+        "/assets/NORTHEAST/__闲置__NORTHEAST_44.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_42.png": {
+        "/assets/NORTHEAST/__闲置__NORTHEAST_42.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/NORTH/__闲置__NORTH_08.png": {
+        "/assets/NORTH/__闲置__NORTH_08.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/NORTHEAST/jianzhou_nvzhen_limanzhu.png": {
+        "/assets/NORTHEAST/jianzhou_nvzhen_limanzhu.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/CUMAN/sijitai_satraces.png": {
+        "/assets/CUMAN/sijitai_satraces.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/STEPPE/__闲置__STEPPE_94.png": {
+        "/assets/STEPPE/__闲置__STEPPE_94.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/MONGOL/chechen_chechenhanshuolei.png": {
+        "/assets/MONGOL/chechen_chechenhanshuolei.webp": {
             "scale": 0.81,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/STEPPE/chechen_chechenhanshuolei.png": {
+        "/assets/STEPPE/chechen_chechenhanshuolei.webp": {
             "scale": 0.81,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/JAPAN/fujiwara_tengyuanxiuheng.png": {
+        "/assets/JAPAN/fujiwara_tengyuanxiuheng.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/JAPAN/genji_yuanlaichao.png": {
+        "/assets/JAPAN/genji_yuanlaichao.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/ATHENIANS/gen_aristides.png": {
+        "/assets/ATHENIANS/gen_aristides.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/JIANGNAN/zhengzhou_chenqingzhi.png": {
+        "/assets/JIANGNAN/zhengzhou_chenqingzhi.webp": {
             "scale": 1.21,
             "offsetX": -7,
             "offsetY": 0
         },
-        "/assets/STEPPE/__闲置__STEPPE_95.png": {
+        "/assets/STEPPE/__闲置__STEPPE_95.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/XIANBEI/donghu_tuiyin.png": {
+        "/assets/XIANBEI/donghu_tuiyin.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/SASANIAN/maer_d_bahelamuchubin.png": {
+        "/assets/SASANIAN/maer_d_bahelamuchubin.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/PERSIAN/zhageluosi_guanjiang.png": {
+        "/assets/PERSIAN/zhageluosi_guanjiang.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/PERSIAN/ailan_shuteluke.png": {
+        "/assets/PERSIAN/ailan_shuteluke.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/THRACIAN/dasaleiti_kleitos.png": {
+        "/assets/THRACIAN/dasaleiti_kleitos.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/THRACIAN/jite_shouling.png": {
+        "/assets/THRACIAN/jite_shouling.webp": {
             "scale": 1.1,
             "offsetX": -6,
             "offsetY": 8
         },
-        "/assets/GREECE/dibisi_phoinix.png": {
+        "/assets/GREECE/dibisi_phoinix.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/PERSIAN/yiaoniya_hegesistratus.png": {
+        "/assets/PERSIAN/yiaoniya_hegesistratus.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/PERSIAN/halikanasu_memnon.png": {
+        "/assets/PERSIAN/halikanasu_memnon.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/CENTRAL_ASIA/suogediyana_alimazeshi.png": {
+        "/assets/CENTRAL_ASIA/suogediyana_alimazeshi.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/PURU/aswaka_cleophis.png": {
+        "/assets/PURU/aswaka_cleophis.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/PURU/aornos_aphrikes.png": {
+        "/assets/PURU/aornos_aphrikes.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/PURU/malli_malavapala.png": {
+        "/assets/PURU/malli_malavapala.webp": {
             "scale": 1.08,
             "offsetX": -3,
             "offsetY": 16
         },
-        "/assets/WEI/caoren.png": {
+        "/assets/WEI/caoren.webp": {
             "scale": 1.25,
             "offsetX": -9,
             "offsetY": 2
         },
-        "/assets/CENTRAL_ASIA/julushi_kataniesi.png": {
+        "/assets/CENTRAL_ASIA/julushi_kataniesi.webp": {
             "scale": 1.29,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_63.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_63.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/PERSIAN/lulisitan_shoujiang.png": {
+        "/assets/PERSIAN/lulisitan_shoujiang.webp": {
             "scale": 1.16,
             "offsetX": 1,
             "offsetY": -17
         },
-        "/assets/INDIA/__闲置__INDIA_04.png": {
+        "/assets/INDIA/__闲置__INDIA_04.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/MUGHAL/muertan_naxierding.png": {
+        "/assets/MUGHAL/muertan_naxierding.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/PURU/muxikani_muxikanuosi.png": {
+        "/assets/PURU/muxikani_muxikanuosi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/INDIA/pandiya_jiatawaerman.png": {
+        "/assets/INDIA/pandiya_jiatawaerman.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/PURU/pangzha_halixinge.png": {
+        "/assets/PURU/pangzha_halixinge.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/MACEDONIAN/shiyuzu_aolaqiuzhang.png": {
+        "/assets/MACEDONIAN/shiyuzu_aolaqiuzhang.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/INDIA/__闲置__INDIA_05.png": {
+        "/assets/INDIA/__闲置__INDIA_05.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/MUGHAL/xindu_bahelamuhan.png": {
+        "/assets/MUGHAL/xindu_bahelamuhan.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/ORIE/ameng_jisi.png": {
+        "/assets/ORIE/ameng_jisi.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/BYZANTINE/duonaobaojia_tzimiskes.png": {
+        "/assets/BYZANTINE/duonaobaojia_tzimiskes.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/WEST_ASIA/__闲置__WEST_ASIA_62.png": {
+        "/assets/WEST_ASIA/__闲置__WEST_ASIA_62.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 30
         },
-        "/assets/ORIE/maidina_halide.png": {
+        "/assets/ORIE/maidina_halide.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/GREECE/hesitiya_yiasong.png": {
+        "/assets/GREECE/hesitiya_yiasong.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/MACEDONIAN/gen_philip_ii.png": {
+        "/assets/MACEDONIAN/gen_philip_ii.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/PERSIAN/gen_artaphernes.png": {
+        "/assets/PERSIAN/gen_artaphernes.webp": {
             "scale": 0.92,
             "offsetX": 6,
             "offsetY": 0
         },
-        "/assets/MACEDONIAN/gen_parmenion.png": {
+        "/assets/MACEDONIAN/gen_parmenion.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/PERSIAN/kuida_chakar.png": {
+        "/assets/PERSIAN/kuida_chakar.webp": {
             "scale": 1.11,
             "offsetX": 13,
             "offsetY": 2
         },
-        "/assets/BRITONS/gen_edward_longshanks.png": {
+        "/assets/BRITONS/gen_edward_longshanks.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/CELTS/gen_dafydd.png": {
+        "/assets/CELTS/gen_dafydd.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/TURKS/kapaduoxiya_sabiktas.png": {
+        "/assets/TURKS/kapaduoxiya_sabiktas.webp": {
             "scale": 1.14,
             "offsetX": -9,
             "offsetY": -5
         },
-        "/assets/MALAY/gen_hurao.png": {
+        "/assets/MALAY/gen_hurao.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/ORIE/emesene_xierkuhe.png": {
+        "/assets/ORIE/emesene_xierkuhe.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/GERMANIC/__闲置__GERMANIC_18.png": {
+        "/assets/GERMANIC/__闲置__GERMANIC_18.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/PERSIAN/eerbulushi_beisusi.png": {
+        "/assets/PERSIAN/eerbulushi_beisusi.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/CENTRAL_ASIA/sute_sipitaminisi.png": {
+        "/assets/CENTRAL_ASIA/sute_sipitaminisi.webp": {
             "scale": 1.11,
             "offsetX": 4,
             "offsetY": -5
         },
-        "/assets/BURGUNDIANS/gen_john_fearless.png": {
+        "/assets/BURGUNDIANS/gen_john_fearless.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/AFRICA/__闲置__AFRICA_03.png": {
+        "/assets/AFRICA/__闲置__AFRICA_03.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/LATIN/kelimiya_aobeituosikuaer.png": {
+        "/assets/LATIN/kelimiya_aobeituosikuaer.webp": {
             "scale": 1.28,
             "offsetX": 2,
             "offsetY": 3
         },
-        "/assets/MONGOL/porbazhyn_mouyu.png": {
+        "/assets/MONGOL/porbazhyn_mouyu.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/SLAVIC/eguo_zasekin.png": {
+        "/assets/SLAVIC/eguo_zasekin.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -40
         },
-        "/assets/CENTRAL/zhou_jifu.png": {
+        "/assets/CENTRAL/zhou_jifu.webp": {
             "scale": 1.21,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/WEST_ASIA/__多余__WEST_ASIA_03.png": {
+        "/assets/WEST_ASIA/__多余__WEST_ASIA_03.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/ORIE/aosiruowen_abujiaer.png": {
+        "/assets/ORIE/aosiruowen_abujiaer.webp": {
             "scale": 1.32,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/ORIE/bfe2_shalmaneser_iii.png": {
+        "/assets/ORIE/bfe2_shalmaneser_iii.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/PERSIAN/teluoyi_maniya.png": {
+        "/assets/PERSIAN/teluoyi_maniya.webp": {
             "scale": 1.14,
             "offsetX": -2,
             "offsetY": 28
         },
-        "/assets/PERSIAN/meisuobudamiya_shoujiang.png": {
+        "/assets/PERSIAN/meisuobudamiya_shoujiang.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL/bfe3_57.png": {
+        "/assets/CENTRAL/bfe3_57.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/PERSIAN/xuliya_shoujiang.png": {
+        "/assets/PERSIAN/xuliya_shoujiang.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/WEI/bfe3_76.png": {
+        "/assets/WEI/bfe3_76.webp": {
             "scale": 1.19,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/WEI/gen_wang_qiaonian.png": {
+        "/assets/WEI/gen_wang_qiaonian.webp": {
             "scale": 1.27,
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/SLAVIC/gen_vasili_iii.png": {
+        "/assets/SLAVIC/gen_vasili_iii.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/CENTRAL/tang_limi.png": {
+        "/assets/CENTRAL/tang_limi.webp": {
             "scale": 1.41,
             "offsetX": -11,
             "offsetY": 15
         },
-        "/assets/BURMESE/gen_nanda_bayin.png": {
+        "/assets/BURMESE/gen_nanda_bayin.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/INDIA/gen_sadashivrao.png": {
+        "/assets/INDIA/gen_sadashivrao.webp": {
             "scale": 1.02,
             "offsetX": 8,
             "offsetY": -20
         },
-        "/assets/WEI/gen_wang_ji.png": {
+        "/assets/WEI/gen_wang_ji.webp": {
             "scale": 1.32,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/TURKS/gen_kara_mustafa.png": {
+        "/assets/TURKS/gen_kara_mustafa.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/MAGYAR/gen_lajos_ii.png": {
+        "/assets/MAGYAR/gen_lajos_ii.webp": {
             "scale": 1.28,
             "offsetX": 33,
             "offsetY": 34
         },
-        "/assets/GOTHS/wangdaer_gaisalike.png": {
+        "/assets/GOTHS/wangdaer_gaisalike.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 43
         },
-        "/assets/LATIN/lunbadi_desiderius.png": {
+        "/assets/LATIN/lunbadi_desiderius.webp": {
             "scale": 1.18,
             "offsetX": -31,
             "offsetY": 42
         },
-        "/assets/DANES/danmai_guthrum.png": {
+        "/assets/DANES/danmai_guthrum.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/BERBER/malin_abulhasan.png": {
+        "/assets/BERBER/malin_abulhasan.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 30
         },
-        "/assets/ORIE/womaya_muslim.png": {
+        "/assets/ORIE/womaya_muslim.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/CENTRAL_ASIA/xiliao_uthman.png": {
+        "/assets/CENTRAL_ASIA/xiliao_uthman.webp": {
             "scale": 1.23,
             "offsetX": 12,
             "offsetY": 6
         },
-        "/assets/MUGHAL/bfe3_27.png": {
+        "/assets/MUGHAL/bfe3_27.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/MONGOL/huihu_wusa.png": {
+        "/assets/MONGOL/huihu_wusa.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/MONGOL/__闲置__MONGOL_01.png": {
+        "/assets/MONGOL/__闲置__MONGOL_01.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/MONGOL/xiajiasi_are.png": {
+        "/assets/MONGOL/xiajiasi_are.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/CENTRAL/song_zhangjun.png": {
+        "/assets/CENTRAL/song_zhangjun.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/CENTRAL/bfe_niu_han.png": {
+        "/assets/CENTRAL/bfe_niu_han.webp": {
             "scale": 1.15,
             "offsetX": -1,
             "offsetY": -10
         },
-        "/assets/WEI/gen_hong_chengchou.png": {
+        "/assets/WEI/gen_hong_chengchou.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/NORTHEAST/aisin_d_huangtaiji.png": {
+        "/assets/NORTHEAST/aisin_d_huangtaiji.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/INCA/bfe_chanca_chief.png": {
+        "/assets/INCA/bfe_chanca_chief.webp": {
             "scale": 1.26,
             "offsetX": 14,
             "offsetY": -39
         },
-        "/assets/CENTRAL/shuofang_sujian.png": {
+        "/assets/CENTRAL/shuofang_sujian.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/MONGOL/menggu_d_mongke.png": {
+        "/assets/MONGOL/menggu_d_mongke.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/CENTRAL/han_d_lixi.png": {
+        "/assets/CENTRAL/han_d_lixi.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/HEXI/bfe3_67.png": {
+        "/assets/HEXI/bfe3_67.webp": {
             "scale": 1.14,
             "offsetX": 15,
             "offsetY": 22
         },
-        "/assets/MONGOL/bfe_huyan_wang.png": {
+        "/assets/MONGOL/bfe_huyan_wang.webp": {
             "scale": 1.04,
             "offsetX": 5,
             "offsetY": 5
         },
-        "/assets/CENTRAL/tang_guoyuanzhen.png": {
+        "/assets/CENTRAL/tang_guoyuanzhen.webp": {
             "scale": 1.2,
             "offsetX": 13,
             "offsetY": 14
         },
-        "/assets/HUGUANG/bfe3_16.png": {
+        "/assets/HUGUANG/bfe3_16.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/XIANBEI/gen_zhang_rou.png": {
+        "/assets/XIANBEI/gen_zhang_rou.webp": {
             "scale": 1.18,
             "offsetX": 1,
             "offsetY": 1
         },
-        "/assets/WEI/bfe_qijie.png": {
+        "/assets/WEI/bfe_qijie.webp": {
             "scale": 1.1,
             "offsetX": -1,
             "offsetY": -13
         },
-        "/assets/WEI/ming_d_hanqing.png": {
+        "/assets/WEI/ming_d_hanqing.webp": {
             "scale": 1.14,
             "offsetX": 6,
             "offsetY": -5
         },
-        "/assets/BURMESE/halapeng_yiba.png": {
+        "/assets/BURMESE/halapeng_yiba.webp": {
             "scale": 1.06,
             "offsetX": 6,
             "offsetY": -16
         },
-        "/assets/HEXI/bfe3_69.png": {
+        "/assets/HEXI/bfe3_69.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/WEI/gen_wang_tong.png": {
+        "/assets/WEI/gen_wang_tong.webp": {
             "scale": 1.44,
             "offsetX": -22,
             "offsetY": 40
         },
-        "/assets/XIANBEI/bfe_umar.png": {
+        "/assets/XIANBEI/bfe_umar.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/ROMA/bfe3_81.png": {
+        "/assets/ROMA/bfe3_81.webp": {
             "scale": 1.16,
             "offsetX": 4,
             "offsetY": 3
         },
-        "/assets/CENTRAL_ASIA/jiazini_masud.png": {
+        "/assets/CENTRAL_ASIA/jiazini_masud.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/BYZANTINE/bfe_andronikos_komnenos.png": {
+        "/assets/BYZANTINE/bfe_andronikos_komnenos.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/ORIE/antiaokegongguo_nuerding.png": {
+        "/assets/ORIE/antiaokegongguo_nuerding.webp": {
             "scale": 1.32,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/GEORGIANS/yibiluliya_pharnavaz.png": {
+        "/assets/GEORGIANS/yibiluliya_pharnavaz.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/MACEDONIAN/bfe_mendenus.png": {
+        "/assets/MACEDONIAN/bfe_mendenus.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/SASANIAN/shahelude_weisitamu.png": {
+        "/assets/SASANIAN/shahelude_weisitamu.webp": {
             "scale": 1,
             "offsetX": -11,
             "offsetY": -21
         },
-        "/assets/PERSIAN/hekaniya_aertabazuosi.png": {
+        "/assets/PERSIAN/hekaniya_aertabazuosi.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/CUMAN/kuman_tugorkan.png": {
+        "/assets/CUMAN/kuman_tugorkan.webp": {
             "scale": 0.8,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/BYZANTINE/baizanting_isaac_ii.png": {
+        "/assets/BYZANTINE/baizanting_isaac_ii.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 26
         },
-        "/assets/SASANIAN/__闲置__SASANIAN_02.png": {
+        "/assets/SASANIAN/__闲置__SASANIAN_02.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/ARMENIANS/wulaertu_davit_bek.png": {
+        "/assets/ARMENIANS/wulaertu_davit_bek.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/ARMENIANS/wulaertu_ashot3.png": {
+        "/assets/ARMENIANS/wulaertu_ashot3.webp": {
             "scale": 1,
             "offsetX": 15,
             "offsetY": 0
         },
-        "/assets/CENTRAL_ASIA/gen_mamai.png": {
+        "/assets/CENTRAL_ASIA/gen_mamai.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/BYZANTINE/bfe_vahan.png": {
+        "/assets/BYZANTINE/bfe_vahan.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/GERMANIC/bfe_kniprode.png": {
+        "/assets/GERMANIC/bfe_kniprode.webp": {
             "scale": 1.04,
             "offsetX": 1,
             "offsetY": 12
         },
-        "/assets/LITHUANIANS/__闲置__LITHUANIANS_01.png": {
+        "/assets/LITHUANIANS/__闲置__LITHUANIANS_01.webp": {
             "scale": 0.9,
             "offsetX": 5,
             "offsetY": -22
         },
-        "/assets/JAPAN/bfe_sue_harutaka.png": {
+        "/assets/JAPAN/bfe_sue_harutaka.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/SASANIAN/bfe3_73.png": {
+        "/assets/SASANIAN/bfe3_73.webp": {
             "scale": 1.04,
             "offsetX": 25,
             "offsetY": -5
         },
-        "/assets/PERSIAN/ailan_julushiershi.png": {
+        "/assets/PERSIAN/ailan_julushiershi.webp": {
             "scale": 1.4,
             "offsetX": -5,
             "offsetY": 0
         },
-        "/assets/ORIE/sumeier_nabopalasa.png": {
+        "/assets/ORIE/sumeier_nabopalasa.webp": {
             "scale": 1.26,
             "offsetX": 14,
             "offsetY": 12
         },
-        "/assets/BURMESE/arakan_mingbin.png": {
+        "/assets/BURMESE/arakan_mingbin.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/GURJARAS/gurjara_vatsaraja.png": {
+        "/assets/GURJARAS/gurjara_vatsaraja.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/CENTRAL_ASIA/bfe_arslan_shah.png": {
+        "/assets/CENTRAL_ASIA/bfe_arslan_shah.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/CENTRAL/bfe3_58.png": {
+        "/assets/CENTRAL/bfe3_58.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/WEI/__闲置__WEI_02.png": {
+        "/assets/WEI/__闲置__WEI_02.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/CENTRAL/you_gengyan.png": {
+        "/assets/CENTRAL/you_gengyan.webp": {
             "scale": 1.36,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/XIANBEI/liao_d_tianzuodi.png": {
+        "/assets/XIANBEI/liao_d_tianzuodi.webp": {
             "scale": 0.9,
             "offsetX": 2,
             "offsetY": -3
         },
-        "/assets/CENTRAL/bfe3_56.png": {
+        "/assets/CENTRAL/bfe3_56.webp": {
             "scale": 1.29,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_67.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_67.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/MONGOL/bfe_youxian.png": {
+        "/assets/MONGOL/bfe_youxian.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/WEI/bfe_taobao.png": {
+        "/assets/WEI/bfe_taobao.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/CENTRAL/liang_d_wangjingren.png": {
+        "/assets/CENTRAL/liang_d_wangjingren.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/XIANBEI/yuan_d_manzihaiya.png": {
+        "/assets/XIANBEI/yuan_d_manzihaiya.webp": {
             "scale": 1.22,
             "offsetX": 10,
             "offsetY": -9
         },
-        "/assets/BYZANTINE/bfe3_92.png": {
+        "/assets/BYZANTINE/bfe3_92.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/GOTHS/gepids_cunimund.png": {
+        "/assets/GOTHS/gepids_cunimund.webp": {
             "scale": 0.86,
             "offsetX": 8,
             "offsetY": -13
         },
-        "/assets/JIANGNAN/__闲置__JIANGNAN_33.png": {
+        "/assets/JIANGNAN/__闲置__JIANGNAN_33.webp": {
             "scale": 1.14,
             "offsetX": 8,
             "offsetY": -10
         },
-        "/assets/JIANGNAN/nanqi_xiaobaojuan.png": {
+        "/assets/JIANGNAN/nanqi_xiaobaojuan.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/CENTRAL/qi_tianji.png": {
+        "/assets/CENTRAL/qi_tianji.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/WEI/bfe2_pang_juan.png": {
+        "/assets/WEI/bfe2_pang_juan.webp": {
             "scale": 1.14,
             "offsetX": 16,
             "offsetY": 21
         },
-        "/assets/CENTRAL/bfe_wu_yuanji.png": {
+        "/assets/CENTRAL/bfe_wu_yuanji.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 20
         },
-        "/assets/CENTRAL/__闲置__wuzhou_24.png": {
+        "/assets/CENTRAL/__闲置__wuzhou_24.webp": {
             "scale": 1.03,
             "offsetX": 8,
             "offsetY": 19
         },
-        "/assets/WEI/gaoqi_d_xiaogui.png": {
+        "/assets/WEI/gaoqi_d_xiaogui.webp": {
             "scale": 1.26,
             "offsetX": 24,
             "offsetY": 8
         },
-        "/assets/ORIE/guyashu_tigelate.png": {
+        "/assets/ORIE/guyashu_tigelate.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/ORIE/gen_sayf_al_dawla.png": {
+        "/assets/ORIE/gen_sayf_al_dawla.webp": {
             "scale": 1.02,
             "offsetX": 8,
             "offsetY": -5
         },
-        "/assets/NORTHEAST/bohai_dayinzhuan.png": {
+        "/assets/NORTHEAST/bohai_dayinzhuan.webp": {
             "scale": 1.1,
             "offsetX": 11,
             "offsetY": 15
         },
-        "/assets/CENTRAL/bfe_likaigu.png": {
+        "/assets/CENTRAL/bfe_likaigu.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/WEI/ming_yanghong.png": {
+        "/assets/WEI/ming_yanghong.webp": {
             "scale": 1.2,
             "offsetX": -18,
             "offsetY": -22
         },
-        "/assets/CENTRAL/bfe_chengong.png": {
+        "/assets/CENTRAL/bfe_chengong.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/WEI/gen_feng_sheng.png": {
+        "/assets/WEI/gen_feng_sheng.webp": {
             "scale": 1.18,
             "offsetX": 31,
             "offsetY": 5
         },
-        "/assets/XIANBEI/yuan_nahachu.png": {
+        "/assets/XIANBEI/yuan_nahachu.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/INDIA/sengjialuo_mahinda_v.png": {
+        "/assets/INDIA/sengjialuo_mahinda_v.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL/han_d_wangliang.png": {
+        "/assets/CENTRAL/han_d_wangliang.webp": {
             "scale": 1.11,
             "offsetX": 16,
             "offsetY": 1
         },
-        "/assets/BYZANTINE/__闲置__BYZANTINE_01.png": {
+        "/assets/BYZANTINE/__闲置__BYZANTINE_01.webp": {
             "scale": 1.14,
             "offsetX": 11,
             "offsetY": 24
         },
-        "/assets/GOTHS/gen_alaric.png": {
+        "/assets/GOTHS/gen_alaric.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/ROMA/bfe3_91.png": {
+        "/assets/ROMA/bfe3_91.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 27
         },
-        "/assets/GERMANIC/baojian_herman.png": {
+        "/assets/GERMANIC/baojian_herman.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -34
         },
-        "/assets/VARANGIANS/luosi_dmitry_aleksandrovich.png": {
+        "/assets/VARANGIANS/luosi_dmitry_aleksandrovich.webp": {
             "scale": 0.98,
             "offsetX": 5,
             "offsetY": -8
         },
-        "/assets/FRANKS/bfe3_46.png": {
+        "/assets/FRANKS/bfe3_46.webp": {
             "scale": 1.32,
             "offsetX": 0,
             "offsetY": 41
         },
-        "/assets/BURGUNDIANS/gen_philip_good.png": {
+        "/assets/BURGUNDIANS/gen_philip_good.webp": {
             "scale": 0.98,
             "offsetX": 6,
             "offsetY": 13
         },
-        "/assets/MONGOL/gen_chogtu_khan.png": {
+        "/assets/MONGOL/gen_chogtu_khan.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/CENTRAL/dang_d_pangshigu.png": {
+        "/assets/CENTRAL/dang_d_pangshigu.webp": {
             "scale": 1.05,
             "offsetX": 1,
             "offsetY": 12
         },
-        "/assets/CENTRAL/tang_zhuci.png": {
+        "/assets/CENTRAL/tang_zhuci.webp": {
             "scale": 1.31,
             "offsetX": -8,
             "offsetY": 15
         },
-        "/assets/CENTRAL/bfe3_7.png": {
+        "/assets/CENTRAL/bfe3_7.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/WEI/zhao_gerong.png": {
+        "/assets/WEI/zhao_gerong.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/CENTRAL/bfe_sun_ru.png": {
+        "/assets/CENTRAL/bfe_sun_ru.webp": {
             "scale": 0.96,
             "offsetX": 3,
             "offsetY": -6
         },
-        "/assets/CELTS/gen_john_comyn.png": {
+        "/assets/CELTS/gen_john_comyn.webp": {
             "scale": 1.26,
             "offsetX": 0,
             "offsetY": 29
         },
-        "/assets/CELTS/gen_llywelyn.png": {
+        "/assets/CELTS/gen_llywelyn.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/CELTS/scotland_hughmackay.png": {
+        "/assets/CELTS/scotland_hughmackay.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/ROMA/luoma_xiageliwusi.png": {
+        "/assets/ROMA/luoma_xiageliwusi.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/VIKINGS/gaer_sigtrygg.png": {
+        "/assets/VIKINGS/gaer_sigtrygg.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": 37
         },
-        "/assets/PORTUGUESE/luxitaniya_viriathus.png": {
+        "/assets/PORTUGUESE/luxitaniya_viriathus.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/ROMA/bfe_vetilius.png": {
+        "/assets/ROMA/bfe_vetilius.webp": {
             "scale": 1.08,
             "offsetX": 2,
             "offsetY": 14
         },
-        "/assets/INCA/gen_atahualpa.png": {
+        "/assets/INCA/gen_atahualpa.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/HUGUANG/gen_chen_youliang.png": {
+        "/assets/HUGUANG/gen_chen_youliang.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/NORTHEAST/bfe_zengguoquan.png": {
+        "/assets/NORTHEAST/bfe_zengguoquan.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/MONGOL/gen_lobsang_danjin.png": {
+        "/assets/MONGOL/gen_lobsang_danjin.webp": {
             "scale": 1.17,
             "offsetX": 23,
             "offsetY": 21
         },
-        "/assets/TIBET/khon_wangzun.png": {
+        "/assets/TIBET/khon_wangzun.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/MALAY/bfe_rajah_sulayman.png": {
+        "/assets/MALAY/bfe_rajah_sulayman.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/JIANGNAN/dayu_liqianshi.png": {
+        "/assets/JIANGNAN/dayu_liqianshi.webp": {
             "scale": 1.1,
             "offsetX": 12,
             "offsetY": 24
         },
-        "/assets/VIETNAMESE/yuenan_ruanguangzuan.png": {
+        "/assets/VIETNAMESE/yuenan_ruanguangzuan.webp": {
             "scale": 1.14,
             "offsetX": 16,
             "offsetY": 0
         },
-        "/assets/CENTRAL/yuwen_yuwenxian.png": {
+        "/assets/CENTRAL/yuwen_yuwenxian.webp": {
             "scale": 1.02,
             "offsetX": 9,
             "offsetY": 18
         },
-        "/assets/CENTRAL/tuoba_yuanying.png": {
+        "/assets/CENTRAL/tuoba_yuanying.webp": {
             "scale": 1.29,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/CENTRAL/__闲置__wuzhou_02.png": {
+        "/assets/CENTRAL/__闲置__wuzhou_02.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/CENTRAL/__闲置__wuzhou_23.png": {
+        "/assets/CENTRAL/__闲置__wuzhou_23.webp": {
             "scale": 0.97,
             "offsetX": 2,
             "offsetY": 29
         },
-        "/assets/HUGUANG/bfe3_13.png": {
+        "/assets/HUGUANG/bfe3_13.webp": {
             "scale": 1.2,
             "offsetX": 23,
             "offsetY": -4
         },
-        "/assets/TIBET/bfe_jaya_prakash.png": {
+        "/assets/TIBET/bfe_jaya_prakash.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/MUGHAL/bfe_pushyamitra.png": {
+        "/assets/MUGHAL/bfe_pushyamitra.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/MUGHAL/gen_ibrahim_lodi.png": {
+        "/assets/MUGHAL/gen_ibrahim_lodi.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/MUGHAL/bfe_prasenajit.png": {
+        "/assets/MUGHAL/bfe_prasenajit.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/MUGHAL/bfe_anga_king.png": {
+        "/assets/MUGHAL/bfe_anga_king.webp": {
             "scale": 1.06,
             "offsetX": -1,
             "offsetY": -4
         },
-        "/assets/GURJARAS/xisa_chastana.png": {
+        "/assets/GURJARAS/xisa_chastana.webp": {
             "scale": 0.88,
             "offsetX": 11,
             "offsetY": -1
         },
-        "/assets/MACEDONIAN/bfe3_6.png": {
+        "/assets/MACEDONIAN/bfe3_6.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/HUGUANG/gen_xiao_xian.png": {
+        "/assets/HUGUANG/gen_xiao_xian.webp": {
             "scale": 1.16,
             "offsetX": -3,
             "offsetY": 14
         },
-        "/assets/AFRICA/songhai_askia_muhammad.png": {
+        "/assets/AFRICA/songhai_askia_muhammad.webp": {
             "scale": 0.92,
             "offsetX": 10,
             "offsetY": -9
         },
-        "/assets/AFRICA/bfe_sonni_baru.png": {
+        "/assets/AFRICA/bfe_sonni_baru.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -31
         },
-        "/assets/PORTUGUESE/bfe_portuguese_officer.png": {
+        "/assets/PORTUGUESE/bfe_portuguese_officer.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/PORTUGUESE/tupinijin_madingafangsuo.png": {
+        "/assets/PORTUGUESE/tupinijin_madingafangsuo.webp": {
             "scale": 1.3,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/BASHU/bfe3_83.png": {
+        "/assets/BASHU/bfe3_83.webp": {
             "scale": 1.16,
             "offsetX": 30,
             "offsetY": -17
         },
-        "/assets/CENTRAL/bfe3_17.png": {
+        "/assets/CENTRAL/bfe3_17.webp": {
             "scale": 1.01,
             "offsetX": 12,
             "offsetY": 8
         },
-        "/assets/LATIN/bfe_albert_lombard.png": {
+        "/assets/LATIN/bfe_albert_lombard.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 35
         },
-        "/assets/POLES/bfe_potocki.png": {
+        "/assets/POLES/bfe_potocki.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/GEORGIANS/gelujiya_erekle_ii.png": {
+        "/assets/GEORGIANS/gelujiya_erekle_ii.webp": {
             "scale": 1.32,
             "offsetX": 8,
             "offsetY": 15
         },
-        "/assets/SLAVIC/gen_vukasin.png": {
+        "/assets/SLAVIC/gen_vukasin.webp": {
             "scale": 1.24,
             "offsetX": 0,
             "offsetY": 29
         },
-        "/assets/SPARTANS/xilawangguo_petros.png": {
+        "/assets/SPARTANS/xilawangguo_petros.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/ROMA/luoma_diguo_leo_ix.png": {
+        "/assets/ROMA/luoma_diguo_leo_ix.webp": {
             "scale": 1.06,
             "offsetX": 25,
             "offsetY": 15
         },
-        "/assets/LATIN/kelite_moluoxini.png": {
+        "/assets/LATIN/kelite_moluoxini.webp": {
             "scale": 1.24,
             "offsetX": 13,
             "offsetY": 28
         },
-        "/assets/LATIN/__闲置__LATIN_25.png": {
+        "/assets/LATIN/__闲置__LATIN_25.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/BURGUNDIANS/bogendigongguo_rangdepuleixi.png": {
+        "/assets/BURGUNDIANS/bogendigongguo_rangdepuleixi.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/WEI/xin_liuchong.png": {
+        "/assets/WEI/xin_liuchong.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/PERSIAN/bfe_agha_mohammad.png": {
+        "/assets/PERSIAN/bfe_agha_mohammad.webp": {
             "scale": 1.22,
             "offsetX": 13,
             "offsetY": -24
         },
-        "/assets/PERSIAN/keerman_huosilao.png": {
+        "/assets/PERSIAN/keerman_huosilao.webp": {
             "scale": 1.26,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/JAPAN/bfe_ukita_hideie.png": {
+        "/assets/JAPAN/bfe_ukita_hideie.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -31
         },
-        "/assets/KHMER/champa_jaya_indravarman_iv.png": {
+        "/assets/KHMER/champa_jaya_indravarman_iv.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/THRACIAN/yili_bato.png": {
+        "/assets/THRACIAN/yili_bato.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/FRANKS/falanji_kalman.png": {
+        "/assets/FRANKS/falanji_kalman.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 41
         },
-        "/assets/LATIN/gen_maximilian_sforza.png": {
+        "/assets/LATIN/gen_maximilian_sforza.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 39
         },
-        "/assets/ORIE/aiji_neiketaneibu.png": {
+        "/assets/ORIE/aiji_neiketaneibu.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/PERSIAN/bfe2_pharnabazus.png": {
+        "/assets/PERSIAN/bfe2_pharnabazus.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 48
         },
-        "/assets/PERSIAN/xisi_amr.png": {
+        "/assets/PERSIAN/xisi_amr.webp": {
             "scale": 1.04,
             "offsetX": 25,
             "offsetY": -9
         },
-        "/assets/GERMANIC/hre_siegfried.png": {
+        "/assets/GERMANIC/hre_siegfried.webp": {
             "scale": 1.18,
             "offsetX": 19,
             "offsetY": 32
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_68.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_68.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/WEI/bfe_wangjing.png": {
+        "/assets/WEI/bfe_wangjing.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/POLES/bfe_bogislaw_i.png": {
+        "/assets/POLES/bfe_bogislaw_i.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/FRANKS/gen_louis_xi.png": {
+        "/assets/FRANKS/gen_louis_xi.webp": {
             "scale": 1.22,
             "offsetX": 1,
             "offsetY": 39
         },
-        "/assets/JAPAN/gen_akechi_mitsuhide.png": {
+        "/assets/JAPAN/gen_akechi_mitsuhide.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/ROMA/wangdaer_bonifatiwusi.png": {
+        "/assets/ROMA/wangdaer_bonifatiwusi.webp": {
             "scale": 1.24,
             "offsetX": 6,
             "offsetY": 21
         },
-        "/assets/CENTRAL/song_peiji.png": {
+        "/assets/CENTRAL/song_peiji.webp": {
             "scale": 1.14,
             "offsetX": 16,
             "offsetY": 16
         },
-        "/assets/MUGHAL/bfe2_dhanananda.png": {
+        "/assets/MUGHAL/bfe2_dhanananda.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/BASHU/bfe3_75.png": {
+        "/assets/BASHU/bfe3_75.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/HUGUANG/longwu_zhengcai.png": {
+        "/assets/HUGUANG/longwu_zhengcai.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/HUGUANG/bfe2_zi_chang.png": {
+        "/assets/HUGUANG/bfe2_zi_chang.webp": {
             "scale": 1.3,
             "offsetX": 16,
             "offsetY": 4
         },
-        "/assets/JIANGNAN/__闲置__JIANGNAN_34.png": {
+        "/assets/JIANGNAN/__闲置__JIANGNAN_34.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/CENTRAL/daozhou_yangzaixing.png": {
+        "/assets/CENTRAL/daozhou_yangzaixing.webp": {
             "scale": 1.27,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/BASHU/bfe3_78.png": {
+        "/assets/BASHU/bfe3_78.webp": {
             "scale": 1.24,
             "offsetX": 0,
             "offsetY": 29
         },
-        "/assets/PERSIAN/dulan_muzaffarkhan.png": {
+        "/assets/PERSIAN/dulan_muzaffarkhan.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/SLAVIC/eluosi_diguo_apraksin.png": {
+        "/assets/SLAVIC/eluosi_diguo_apraksin.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/SLAVIC/kaleiliya_kelimusuoboliefu.png": {
+        "/assets/SLAVIC/kaleiliya_kelimusuoboliefu.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/VARANGIANS/gen_sineus.png": {
+        "/assets/VARANGIANS/gen_sineus.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 42
         },
-        "/assets/SLAVIC/ante_boz.png": {
+        "/assets/SLAVIC/ante_boz.webp": {
             "scale": 0.9,
             "offsetX": 8,
             "offsetY": 10
         },
-        "/assets/ATHENIANS/bfe2_cleon.png": {
+        "/assets/ATHENIANS/bfe2_cleon.webp": {
             "scale": 1.16,
             "offsetX": -14,
             "offsetY": 29
         },
-        "/assets/SAXONS/wende_heinrich_loewe.png": {
+        "/assets/SAXONS/wende_heinrich_loewe.webp": {
             "scale": 0.96,
             "offsetX": 4,
             "offsetY": 0
         },
-        "/assets/DANES/danmai_godfred.png": {
+        "/assets/DANES/danmai_godfred.webp": {
             "scale": 1.18,
             "offsetX": -9,
             "offsetY": 29
         },
-        "/assets/ORIE/abasi_mustasim.png": {
+        "/assets/ORIE/abasi_mustasim.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/ATHENIANS/bfe2_conon.png": {
+        "/assets/ATHENIANS/bfe2_conon.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": 49
         },
-        "/assets/BERBER/womaya_yahya.png": {
+        "/assets/BERBER/womaya_yahya.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 31
         },
-        "/assets/SPANISH/kasidiliya_peideluobeilaerde.png": {
+        "/assets/SPANISH/kasidiliya_peideluobeilaerde.webp": {
             "scale": 0.94,
             "offsetX": 4,
             "offsetY": -9
         },
-        "/assets/SPANISH/gen_ramiro_ii.png": {
+        "/assets/SPANISH/gen_ramiro_ii.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 36
         },
-        "/assets/BRITONS/gen_gilbert.png": {
+        "/assets/BRITONS/gen_gilbert.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/BULGARIANS/duonaobaojia_samuel.png": {
+        "/assets/BULGARIANS/duonaobaojia_samuel.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/VARANGIANS/luosi_svyatopolk.png": {
+        "/assets/VARANGIANS/luosi_svyatopolk.webp": {
             "scale": 0.9,
             "offsetX": 5,
             "offsetY": -23
         },
-        "/assets/SICILIANS/hre_manfred.png": {
+        "/assets/SICILIANS/hre_manfred.webp": {
             "scale": 1.08,
             "offsetX": 23,
             "offsetY": 44
         },
-        "/assets/JAPAN/bfe_sogo_kazumasa.png": {
+        "/assets/JAPAN/bfe_sogo_kazumasa.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/JAPAN/bfe_oda_nobuhide.png": {
+        "/assets/JAPAN/bfe_oda_nobuhide.webp": {
             "scale": 0.92,
             "offsetX": 2,
             "offsetY": 6
         },
-        "/assets/FRANKS/gen_boucicaut.png": {
+        "/assets/FRANKS/gen_boucicaut.webp": {
             "scale": 1.18,
             "offsetX": 7,
             "offsetY": 37
         },
-        "/assets/GURJARAS/bfe_muzaffar_shah.png": {
+        "/assets/GURJARAS/bfe_muzaffar_shah.webp": {
             "scale": 0.96,
             "offsetX": 7,
             "offsetY": -26
         },
-        "/assets/ORIE/gen_aristobulus_ii.png": {
+        "/assets/ORIE/gen_aristobulus_ii.webp": {
             "scale": 1.16,
             "offsetX": 14,
             "offsetY": 18
         },
-        "/assets/MAYANS/gen_uaxaclajuun.png": {
+        "/assets/MAYANS/gen_uaxaclajuun.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -71
         },
-        "/assets/MAYANS/yicha_canek.png": {
+        "/assets/MAYANS/yicha_canek.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/SPANISH/tuotuonake_keertesi.png": {
+        "/assets/SPANISH/tuotuonake_keertesi.webp": {
             "scale": 1.24,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/KOREA/bfe_wanggeon.png": {
+        "/assets/KOREA/bfe_wanggeon.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/JIANGNAN/bfe_gao_zhihui.png": {
+        "/assets/JIANGNAN/bfe_gao_zhihui.webp": {
             "scale": 1.1,
             "offsetX": -13,
             "offsetY": 11
         },
-        "/assets/XIANBEI/yuan_d_daulashah.png": {
+        "/assets/XIANBEI/yuan_d_daulashah.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/MUGHAL/gen_hemu.png": {
+        "/assets/MUGHAL/gen_hemu.webp": {
             "scale": 1,
             "offsetX": 1,
             "offsetY": -20
         },
-        "/assets/INDIA/bfe_kalinga_king.png": {
+        "/assets/INDIA/bfe_kalinga_king.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/PERSIAN/mixiya_arsames.png": {
+        "/assets/PERSIAN/mixiya_arsames.webp": {
             "scale": 1.1,
             "offsetX": 20,
             "offsetY": 13
         },
-        "/assets/ATHENIANS/yadian_gongguo_otto.png": {
+        "/assets/ATHENIANS/yadian_gongguo_otto.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/GREECE/__闲置__LATIN_08.png": {
+        "/assets/GREECE/__闲置__LATIN_08.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 36
         },
-        "/assets/PERSIAN/bfe_achaemenes.png": {
+        "/assets/PERSIAN/bfe_achaemenes.webp": {
             "scale": 0.88,
             "offsetX": 8,
             "offsetY": -2
         },
-        "/assets/ORIE/gen_harkhuf.png": {
+        "/assets/ORIE/gen_harkhuf.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/ROMA/bfe_crassus.png": {
+        "/assets/ROMA/bfe_crassus.webp": {
             "scale": 0.89,
             "offsetX": 5,
             "offsetY": 13
         },
-        "/assets/HEXI/bfe3_44.png": {
+        "/assets/HEXI/bfe3_44.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/HEXI/bfe3_43.png": {
+        "/assets/HEXI/bfe3_43.webp": {
             "scale": 1.18,
             "offsetX": 10,
             "offsetY": 18
         },
-        "/assets/TIBET/tubo_muzheng.png": {
+        "/assets/TIBET/tubo_muzheng.webp": {
             "scale": 1.22,
             "offsetX": 24,
             "offsetY": 23
         },
-        "/assets/WESTERN/bfe_shulezhong.png": {
+        "/assets/WESTERN/bfe_shulezhong.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/CENTRAL/sai_gaijiayun.png": {
+        "/assets/CENTRAL/sai_gaijiayun.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/ATHENIANS/bfe_gouras.png": {
+        "/assets/ATHENIANS/bfe_gouras.webp": {
             "scale": 0.91,
             "offsetX": 8,
             "offsetY": 10
         },
-        "/assets/TURKS/osman_kapadan.png": {
+        "/assets/TURKS/osman_kapadan.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/BULGARIANS/baojialiya_mikhail.png": {
+        "/assets/BULGARIANS/baojialiya_mikhail.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/BYZANTINE/baizanting_alexios_v.png": {
+        "/assets/BYZANTINE/baizanting_alexios_v.webp": {
             "scale": 1.1,
             "offsetX": 8,
             "offsetY": 26
         },
-        "/assets/GERMANIC/bfe3_86.png": {
+        "/assets/GERMANIC/bfe3_86.webp": {
             "scale": 1.24,
             "offsetX": 0,
             "offsetY": 51
         },
-        "/assets/MONGOL/tujue_abo_dagan.png": {
+        "/assets/MONGOL/tujue_abo_dagan.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/TIBET/xihai_d_fuyun.png": {
+        "/assets/TIBET/xihai_d_fuyun.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/MONGOL/__闲置__MONGOL_02.png": {
+        "/assets/MONGOL/__闲置__MONGOL_02.webp": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/MONGOL/__闲置__STEPPE_83.png": {
+        "/assets/MONGOL/__闲置__STEPPE_83.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/WEI/ming_d_zhouyuji.png": {
+        "/assets/WEI/ming_d_zhouyuji.webp": {
             "scale": 1.16,
             "offsetX": 12,
             "offsetY": 4
         },
-        "/assets/MONGOL/tujue_xielikehan.png": {
+        "/assets/MONGOL/tujue_xielikehan.webp": {
             "scale": 1.24,
             "offsetX": 6,
             "offsetY": 0
         },
-        "/assets/XIANBEI/liao_d_xiaoduli.png": {
+        "/assets/XIANBEI/liao_d_xiaoduli.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/XIANBEI/bfe_murongbao.png": {
+        "/assets/XIANBEI/bfe_murongbao.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/CENTRAL/song_renfu.png": {
+        "/assets/CENTRAL/song_renfu.webp": {
             "scale": 1.21,
             "offsetX": 44,
             "offsetY": 7
         },
-        "/assets/BENGALIS/mengjiala_shamsuddin.png": {
+        "/assets/BENGALIS/mengjiala_shamsuddin.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/HUGUANG/longwu_jiaolian.png": {
+        "/assets/HUGUANG/longwu_jiaolian.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/HUGUANG/zhongxiang_zhongxiang.png": {
+        "/assets/HUGUANG/zhongxiang_zhongxiang.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/MACEDONIAN/bfe_antigonus.png": {
+        "/assets/MACEDONIAN/bfe_antigonus.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -32
         },
-        "/assets/CENTRAL_ASIA/jinzhang_nogai.png": {
+        "/assets/CENTRAL_ASIA/jinzhang_nogai.webp": {
             "scale": 1.19,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_48.png": {
+        "/assets/NORTHEAST/__闲置__NORTHEAST_48.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/NORTHEAST/hezhe_shaerhuda.png": {
+        "/assets/NORTHEAST/hezhe_shaerhuda.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/ORIE/womaya_abdrahman.png": {
+        "/assets/ORIE/womaya_abdrahman.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 42
         },
-        "/assets/BRITONS/yinggelan_warenne.png": {
+        "/assets/BRITONS/yinggelan_warenne.webp": {
             "scale": 1.32,
             "offsetX": 0,
             "offsetY": 51
         },
-        "/assets/JIANGNAN/bfe_wangyan.png": {
+        "/assets/JIANGNAN/bfe_wangyan.webp": {
             "scale": 1.15,
             "offsetX": -16,
             "offsetY": 6
         },
-        "/assets/CENTRAL/bfe_liuping.png": {
+        "/assets/CENTRAL/bfe_liuping.webp": {
             "scale": 0.91,
             "offsetX": 2,
             "offsetY": -30
         },
-        "/assets/BURMESE/gen_si_lunfa.png": {
+        "/assets/BURMESE/gen_si_lunfa.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/INDIA/bfe3_25.png": {
+        "/assets/INDIA/bfe3_25.webp": {
             "scale": 0.96,
             "offsetX": 11,
             "offsetY": -21
         },
-        "/assets/INDIA/zhuluo_lajindela.png": {
+        "/assets/INDIA/zhuluo_lajindela.webp": {
             "scale": 1.28,
             "offsetX": 13,
             "offsetY": -29
         },
-        "/assets/GURJARAS/zhelouqi_puliteweilajie.png": {
+        "/assets/GURJARAS/zhelouqi_puliteweilajie.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/BYZANTINE/baizanting_nikephoros_phokas.png": {
+        "/assets/BYZANTINE/baizanting_nikephoros_phokas.webp": {
             "scale": 1.36,
             "offsetX": -6,
             "offsetY": 39
         },
-        "/assets/ATHENIANS/xilawangguo_kolokotronis.png": {
+        "/assets/ATHENIANS/xilawangguo_kolokotronis.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/TURKS/bfe_kehaya_mustafa.png": {
+        "/assets/TURKS/bfe_kehaya_mustafa.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/GERMANIC/habusibao_eugene.png": {
+        "/assets/GERMANIC/habusibao_eugene.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 38
         },
-        "/assets/TURKS/bfe_mustafa_ii.png": {
+        "/assets/TURKS/bfe_mustafa_ii.webp": {
             "scale": 0.94,
             "offsetX": 5,
             "offsetY": -8
         },
-        "/assets/MAGYAR/mazhaer_bela_iv.png": {
+        "/assets/MAGYAR/mazhaer_bela_iv.webp": {
             "scale": 1.22,
             "offsetX": 20,
             "offsetY": 46
         },
-        "/assets/WEI/bfe3_71.png": {
+        "/assets/WEI/bfe3_71.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/WEI/houhan_lishouzhen.png": {
+        "/assets/WEI/houhan_lishouzhen.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/CENTRAL/hou_zhou_guowei.png": {
+        "/assets/CENTRAL/hou_zhou_guowei.webp": {
             "scale": 1.25,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/MONGOL/xijue_ashina_funian.png": {
+        "/assets/MONGOL/xijue_ashina_funian.webp": {
             "scale": 1.17,
             "offsetX": 5,
             "offsetY": 16
         },
-        "/assets/KHMER/bfe_mahathammaracha.png": {
+        "/assets/KHMER/bfe_mahathammaracha.webp": {
             "scale": 1.28,
             "offsetX": 1,
             "offsetY": -70
         },
-        "/assets/ATHENIANS/gen_miltiades.png": {
+        "/assets/ATHENIANS/gen_miltiades.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/VIKINGS/gen_charles_xii.png": {
+        "/assets/VIKINGS/gen_charles_xii.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/GERMANIC/bfe_sigismund.png": {
+        "/assets/GERMANIC/bfe_sigismund.webp": {
             "scale": 1.16,
             "offsetX": 14,
             "offsetY": 25
         },
-        "/assets/WESTERN/__闲置__WESTERN_41.png": {
+        "/assets/WESTERN/__闲置__WESTERN_41.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/WESTERN/yarkand_abudulatifu.png": {
+        "/assets/WESTERN/yarkand_abudulatifu.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/ORIE/xibolai_youdamajiabi.png": {
+        "/assets/ORIE/xibolai_youdamajiabi.webp": {
             "scale": 1.22,
             "offsetX": -17,
             "offsetY": 29
         },
-        "/assets/CENTRAL_ASIA/kokand_alimukuli.png": {
+        "/assets/CENTRAL_ASIA/kokand_alimukuli.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -33
         },
-        "/assets/WEI/bfe2_xun_linfu.png": {
+        "/assets/WEI/bfe2_xun_linfu.webp": {
             "scale": 1.19,
             "offsetX": 21,
             "offsetY": 9
         },
-        "/assets/VIETNAMESE/__闲置__LINGNAN_16.png": {
+        "/assets/VIETNAMESE/__闲置__LINGNAN_16.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/MONGOL/__闲置__MONGOL_03.png": {
+        "/assets/MONGOL/__闲置__MONGOL_03.webp": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": -32
         },
-        "/assets/MONGOL/gaoche_afuzhiluo.png": {
+        "/assets/MONGOL/gaoche_afuzhiluo.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/WEI/yin_yuejin.png": {
+        "/assets/WEI/yin_yuejin.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/WESTERN/__闲置__WESTERN_42.png": {
+        "/assets/WESTERN/__闲置__WESTERN_42.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/WESTERN/weiwuer_yusubu.png": {
+        "/assets/WESTERN/weiwuer_yusubu.webp": {
             "scale": 1.25,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/BURGUNDIANS/bogendi_gundioc.png": {
+        "/assets/BURGUNDIANS/bogendi_gundioc.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/GERMANIC/shiwaben_barbarossa.png": {
+        "/assets/GERMANIC/shiwaben_barbarossa.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/MONGOL/__闲置__MONGOL_04.png": {
+        "/assets/MONGOL/__闲置__MONGOL_04.webp": {
             "scale": 0.78,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/MONGOL/zubu_mogusi.png": {
+        "/assets/MONGOL/zubu_mogusi.webp": {
             "scale": 1.1,
             "offsetX": 7,
             "offsetY": 18
         },
-        "/assets/MONGOL/zhasaketu_zhasakesubadi.png": {
+        "/assets/MONGOL/zhasaketu_zhasakesubadi.webp": {
             "scale": 1.24,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/JAPAN/bfe_todo_takakage.png": {
+        "/assets/JAPAN/bfe_todo_takakage.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/JAPAN/otomo_sorin.png": {
+        "/assets/JAPAN/otomo_sorin.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/KOREA/bfe3_31.png": {
+        "/assets/KOREA/bfe3_31.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/WEI/gen_yang_hao.png": {
+        "/assets/WEI/gen_yang_hao.webp": {
             "scale": 1.16,
             "offsetX": 8,
             "offsetY": -20
         },
-        "/assets/MAGYAR/bfe_bulcsu.png": {
+        "/assets/MAGYAR/bfe_bulcsu.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL/han_fengting.png": {
+        "/assets/CENTRAL/han_fengting.webp": {
             "scale": 1.11,
             "offsetX": 20,
             "offsetY": -6
         },
-        "/assets/TURKS/gen_mustafa_pasha.png": {
+        "/assets/TURKS/gen_mustafa_pasha.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/SPARTANS/bfe2_cleombrotus_i.png": {
+        "/assets/SPARTANS/bfe2_cleombrotus_i.webp": {
             "scale": 1.26,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/LITHUANIANS/litaowan_ostrogski.png": {
+        "/assets/LITHUANIANS/litaowan_ostrogski.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/CENTRAL/sui_yuwenshu.png": {
+        "/assets/CENTRAL/sui_yuwenshu.webp": {
             "scale": 1.47,
             "offsetX": -25,
             "offsetY": 50
         },
-        "/assets/XIANBEI/bfe_yibula.png": {
+        "/assets/XIANBEI/bfe_yibula.webp": {
             "scale": 1.18,
             "offsetX": -2,
             "offsetY": -10
         },
-        "/assets/CENTRAL/bfe3_70.png": {
+        "/assets/CENTRAL/bfe3_70.webp": {
             "scale": 1.22,
             "offsetX": 12,
             "offsetY": 20
         },
-        "/assets/SPANISH/gen_juan_i_castile.png": {
+        "/assets/SPANISH/gen_juan_i_castile.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/WEI/ming_shenyourong.png": {
+        "/assets/WEI/ming_shenyourong.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/HUGUANG/longwu_zhengzhilong.png": {
+        "/assets/HUGUANG/longwu_zhengzhilong.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/JIANGNAN/__闲置__zhaosong_24.png": {
+        "/assets/JIANGNAN/__闲置__zhaosong_24.webp": {
             "scale": 0.94,
             "offsetX": 12,
             "offsetY": -14
         },
-        "/assets/VIETNAMESE/__闲置__LINGNAN_15.png": {
+        "/assets/VIETNAMESE/__闲置__LINGNAN_15.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/GREECE/bfe_ypsilantis.png": {
+        "/assets/GREECE/bfe_ypsilantis.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/CENTRAL/__多余__CENTRAL_02.png": {
+        "/assets/CENTRAL/__多余__CENTRAL_02.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/CENTRAL/zhangchu_chensheng.png": {
+        "/assets/CENTRAL/zhangchu_chensheng.webp": {
             "scale": 0.97,
             "offsetX": 13,
             "offsetY": -10
         },
-        "/assets/WEI/gen_qiu_luan.png": {
+        "/assets/WEI/gen_qiu_luan.webp": {
             "scale": 1.24,
             "offsetX": 24,
             "offsetY": -22
         },
-        "/assets/NORTHEAST/__多余__NORTHEAST_01.png": {
+        "/assets/NORTHEAST/__多余__NORTHEAST_01.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/NORTHEAST/gen_zengguofan.png": {
+        "/assets/NORTHEAST/gen_zengguofan.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/KHMER/66cc862e-676b-4ac9-8bf1-d4125fe1e3e8.png": {
+        "/assets/KHMER/66cc862e-676b-4ac9-8bf1-d4125fe1e3e8.webp": {
             "scale": 1.13,
             "offsetX": -5,
             "offsetY": -19
         },
-        "/assets/MALAY/__闲置__MALAY_03.png": {
+        "/assets/MALAY/__闲置__MALAY_03.webp": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/KHMER/taiyuan_menglai.png": {
+        "/assets/KHMER/taiyuan_menglai.webp": {
             "scale": 1.17,
             "offsetX": -5,
             "offsetY": -19
         },
-        "/assets/MALAY/gen_rajah_hijau.png": {
+        "/assets/MALAY/gen_rajah_hijau.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/BASHU/dali_gaoliangcheng.png": {
+        "/assets/BASHU/dali_gaoliangcheng.webp": {
             "scale": 1,
             "offsetX": 14,
             "offsetY": 3
         },
-        "/assets/BASHU/nanzhao_duanqiuxian.png": {
+        "/assets/BASHU/nanzhao_duanqiuxian.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/BURMESE/pyu_duttabaung.png": {
+        "/assets/BURMESE/pyu_duttabaung.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/CENTRAL/__多余__CENTRAL_03.png": {
+        "/assets/CENTRAL/__多余__CENTRAL_03.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/CENTRAL/tiele_qibiheli.png": {
+        "/assets/CENTRAL/tiele_qibiheli.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/HEXI/ganzhou_huihu_yeluohu.png": {
+        "/assets/HEXI/ganzhou_huihu_yeluohu.webp": {
             "scale": 1.24,
             "offsetX": 11,
             "offsetY": 24
         },
-        "/assets/CENTRAL/tang_zhangchengjian.png": {
+        "/assets/CENTRAL/tang_zhangchengjian.webp": {
             "scale": 1.02,
             "offsetX": 19,
             "offsetY": -31
         },
-        "/assets/CENTRAL/han_d_wangji.png": {
+        "/assets/CENTRAL/han_d_wangji.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/LATIN/gen_pietro_tiepolo.png": {
+        "/assets/LATIN/gen_pietro_tiepolo.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 42
         },
-        "/assets/LATIN/pisa_manfuleidi.png": {
+        "/assets/LATIN/pisa_manfuleidi.webp": {
             "scale": 0.88,
             "offsetX": 1,
             "offsetY": -13
         },
-        "/assets/SICILIANS/bfe_landi.png": {
+        "/assets/SICILIANS/bfe_landi.webp": {
             "scale": 1.24,
             "offsetX": 24,
             "offsetY": 0
         },
-        "/assets/HUGUANG/bfe_xiangliang.png": {
+        "/assets/HUGUANG/bfe_xiangliang.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/SLAVIC/nuogai_wotehuofusiji_v2.png": {
+        "/assets/SLAVIC/nuogai_wotehuofusiji_v2.webp": {
             "scale": 1.3,
             "offsetX": 5,
             "offsetY": 21
         },
-        "/assets/CUMAN/gesake_khmelnytsky.png": {
+        "/assets/CUMAN/gesake_khmelnytsky.webp": {
             "scale": 1.2,
             "offsetX": 2,
             "offsetY": 10
         },
-        "/assets/WEI/__闲置__daming_13.png": {
+        "/assets/WEI/__闲置__daming_13.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -35
         },
-        "/assets/XIANBEI/qingyuan_yijun_ounanxi.png": {
+        "/assets/XIANBEI/qingyuan_yijun_ounanxi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/BURMESE/bfe_mingyiswa.png": {
+        "/assets/BURMESE/bfe_mingyiswa.webp": {
             "scale": 0.88,
             "offsetX": -6,
             "offsetY": -20
         },
-        "/assets/JIANGNAN/wuyue_caoxin.png": {
+        "/assets/JIANGNAN/wuyue_caoxin.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/MUISCA/cueva_panjiyake.png": {
+        "/assets/MUISCA/cueva_panjiyake.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/MAYANS/mayapan_hunac_ceel.png": {
+        "/assets/MAYANS/mayapan_hunac_ceel.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -33
         },
-        "/assets/MAYANS/gen_pakal.png": {
+        "/assets/MAYANS/gen_pakal.webp": {
             "scale": 1.04,
             "offsetX": 7,
             "offsetY": -19
         },
-        "/assets/WESTERN/bfe_guangde.png": {
+        "/assets/WESTERN/bfe_guangde.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/INDIA/zhamolin_trimumpala.png": {
+        "/assets/INDIA/zhamolin_trimumpala.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/MACEDONIAN/bfe3_23.png": {
+        "/assets/MACEDONIAN/bfe3_23.webp": {
             "scale": 1.1,
             "offsetX": 9,
             "offsetY": 19
         },
-        "/assets/MAGYAR/mazhaer_charles_i.png": {
+        "/assets/MAGYAR/mazhaer_charles_i.webp": {
             "scale": 1.16,
             "offsetX": 31,
             "offsetY": 45
         },
-        "/assets/VARANGIANS/luosi_siweinieerde.png": {
+        "/assets/VARANGIANS/luosi_siweinieerde.webp": {
             "scale": 0.94,
             "offsetX": 8,
             "offsetY": -8
         },
-        "/assets/SLAVIC/moerdaweiya_lepushenneiyanu.png": {
+        "/assets/SLAVIC/moerdaweiya_lepushenneiyanu.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/LITHUANIANS/bfe_smolensk_voivode.png": {
+        "/assets/LITHUANIANS/bfe_smolensk_voivode.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/TIBET/tubo_lunmangre.png": {
+        "/assets/TIBET/tubo_lunmangre.webp": {
             "scale": 1.17,
             "offsetX": 19,
             "offsetY": 27
         },
-        "/assets/BASHU/shu_wangsi.png": {
+        "/assets/BASHU/shu_wangsi.webp": {
             "scale": 1.2,
             "offsetX": 23,
             "offsetY": -11
         },
-        "/assets/XIANBEI/gen_toghus_temur.png": {
+        "/assets/XIANBEI/gen_toghus_temur.webp": {
             "scale": 1.22,
             "offsetX": 22,
             "offsetY": 17
         },
-        "/assets/WEI/tuoba_yuanying.png": {
+        "/assets/WEI/tuoba_yuanying.webp": {
             "scale": 1.3,
             "offsetX": 0,
             "offsetY": 20
         },
-        "/assets/TUPI/gen_hatuey.png": {
+        "/assets/TUPI/gen_hatuey.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 26
         },
-        "/assets/MONGOL/__闲置__STEPPE_87.png": {
+        "/assets/MONGOL/__闲置__STEPPE_87.webp": {
             "scale": 1.2,
             "offsetX": 5,
             "offsetY": -9
         },
-        "/assets/BURMESE/__闲置__DIANQIAN_23.png": {
+        "/assets/BURMESE/__闲置__DIANQIAN_23.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/BURMESE/__闲置__DIANQIAN_24.png": {
+        "/assets/BURMESE/__闲置__DIANQIAN_24.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 33
         },
-        "/assets/BURMESE/__闲置__DIANQIAN_25.png": {
+        "/assets/BURMESE/__闲置__DIANQIAN_25.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/BURMESE/__闲置__DIANQIAN_30.png": {
+        "/assets/BURMESE/__闲置__DIANQIAN_30.webp": {
             "scale": 1.04,
             "offsetX": 13,
             "offsetY": 19
         },
-        "/assets/BURMESE/__闲置__DIANQIAN_35.png": {
+        "/assets/BURMESE/__闲置__DIANQIAN_35.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/BURMESE/__闲置__DIANQIAN_36.png": {
+        "/assets/BURMESE/__闲置__DIANQIAN_36.webp": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/BYZANTINE/__闲置__WEST_ASIA_13.png": {
+        "/assets/BYZANTINE/__闲置__WEST_ASIA_13.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/BYZANTINE/__闲置__WEST_ASIA_28.png": {
+        "/assets/BYZANTINE/__闲置__WEST_ASIA_28.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/BYZANTINE/__闲置__WEST_ASIA_30.png": {
+        "/assets/BYZANTINE/__闲置__WEST_ASIA_30.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/BYZANTINE/__闲置__WEST_ASIA_55.png": {
+        "/assets/BYZANTINE/__闲置__WEST_ASIA_55.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/BYZANTINE/__闲置__WEST_ASIA_60.png": {
+        "/assets/BYZANTINE/__闲置__WEST_ASIA_60.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/CENTRAL/bfe3_14.png": {
+        "/assets/CENTRAL/bfe3_14.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/CENTRAL/__闲置__litang_05.png": {
+        "/assets/CENTRAL/__闲置__litang_05.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/CENTRAL/__闲置__litang_10.png": {
+        "/assets/CENTRAL/__闲置__litang_10.webp": {
             "scale": 1.07,
             "offsetX": 11,
             "offsetY": -5
         },
-        "/assets/CENTRAL/__闲置__litang_11.png": {
+        "/assets/CENTRAL/__闲置__litang_11.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/CENTRAL/__闲置__litang_14.png": {
+        "/assets/CENTRAL/__闲置__litang_14.webp": {
             "scale": 1.26,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/CENTRAL/__闲置__litang_15.png": {
+        "/assets/CENTRAL/__闲置__litang_15.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/CENTRAL/__闲置__litang_16.png": {
+        "/assets/CENTRAL/__闲置__litang_16.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/CENTRAL/__闲置__litang_17.png": {
+        "/assets/CENTRAL/__闲置__litang_17.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/CENTRAL/__闲置__liuhan_13.png": {
+        "/assets/CENTRAL/__闲置__liuhan_13.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/CENTRAL/__闲置__liuhan_16.png": {
+        "/assets/CENTRAL/__闲置__liuhan_16.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/CENTRAL/__闲置__liuhan_22.png": {
+        "/assets/CENTRAL/__闲置__liuhan_22.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -43
         },
-        "/assets/CENTRAL/__闲置__liuhan_23.png": {
+        "/assets/CENTRAL/__闲置__liuhan_23.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -32
         },
-        "/assets/CENTRAL/__闲置__liuhan_24.png": {
+        "/assets/CENTRAL/__闲置__liuhan_24.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/CENTRAL/__闲置__liuhan_26.png": {
+        "/assets/CENTRAL/__闲置__liuhan_26.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/CENTRAL/__闲置__liuhan_29.png": {
+        "/assets/CENTRAL/__闲置__liuhan_29.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -46
         },
-        "/assets/CENTRAL/__闲置__liuhan_30.png": {
+        "/assets/CENTRAL/__闲置__liuhan_30.webp": {
             "scale": 1.02,
             "offsetX": 9,
             "offsetY": -30
         },
-        "/assets/CENTRAL/__闲置__wuzhou_04.png": {
+        "/assets/CENTRAL/__闲置__wuzhou_04.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/CENTRAL/__闲置__wuzhou_08.png": {
+        "/assets/CENTRAL/__闲置__wuzhou_08.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/CENTRAL/__闲置__wuzhou_10.png": {
+        "/assets/CENTRAL/__闲置__wuzhou_10.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/CENTRAL/__闲置__wuzhou_11.png": {
+        "/assets/CENTRAL/__闲置__wuzhou_11.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/CENTRAL/__闲置__wuzhou_14.png": {
+        "/assets/CENTRAL/__闲置__wuzhou_14.webp": {
             "scale": 1.06,
             "offsetX": 6,
             "offsetY": 10
         },
-        "/assets/CENTRAL/__闲置__wuzhou_15.png": {
+        "/assets/CENTRAL/__闲置__wuzhou_15.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/CENTRAL/__闲置__wuzhou_16.png": {
+        "/assets/CENTRAL/__闲置__wuzhou_16.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/CENTRAL/__闲置__wuzhou_18.png": {
+        "/assets/CENTRAL/__闲置__wuzhou_18.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/CENTRAL/__闲置__wuzhou_19.png": {
+        "/assets/CENTRAL/__闲置__wuzhou_19.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/CENTRAL/__闲置__wuzhou_20.png": {
+        "/assets/CENTRAL/__闲置__wuzhou_20.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/CENTRAL/__闲置__wuzhou_22.png": {
+        "/assets/CENTRAL/__闲置__wuzhou_22.webp": {
             "scale": 0.81,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/CENTRAL/__闲置__wuzhou_25.png": {
+        "/assets/CENTRAL/__闲置__wuzhou_25.webp": {
             "scale": 0.85,
             "offsetX": 0,
             "offsetY": -45
         },
-        "/assets/GREECE/__闲置__CENTRAL_ASIA_21.png": {
+        "/assets/GREECE/__闲置__CENTRAL_ASIA_21.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/GREECE/__闲置__CENTRAL_ASIA_28.png": {
+        "/assets/GREECE/__闲置__CENTRAL_ASIA_28.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/GREECE/__闲置__CENTRAL_ASIA_50.png": {
+        "/assets/GREECE/__闲置__CENTRAL_ASIA_50.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/GREECE/__闲置__CENTRAL_ASIA_61.png": {
+        "/assets/GREECE/__闲置__CENTRAL_ASIA_61.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/GREECE/__闲置__GREEK_01.png": {
+        "/assets/GREECE/__闲置__GREEK_01.webp": {
             "scale": 1.44,
             "offsetX": 0,
             "offsetY": 58
         },
-        "/assets/GREECE/__闲置__GREEK_02.png": {
+        "/assets/GREECE/__闲置__GREEK_02.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/GREECE/__闲置__WEST_ASIA_07.png": {
+        "/assets/GREECE/__闲置__WEST_ASIA_07.webp": {
             "scale": 1.34,
             "offsetX": 0,
             "offsetY": 22
         },
-        "/assets/GREECE/__闲置__WEST_ASIA_09.png": {
+        "/assets/GREECE/__闲置__WEST_ASIA_09.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/GREECE/__闲置__WEST_ASIA_31.png": {
+        "/assets/GREECE/__闲置__WEST_ASIA_31.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/GREECE/__闲置__WEST_ASIA_33.png": {
+        "/assets/GREECE/__闲置__WEST_ASIA_33.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/GREECE/__闲置__WEST_ASIA_35.png": {
+        "/assets/GREECE/__闲置__WEST_ASIA_35.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/GREECE/__闲置__WEST_ASIA_38.png": {
+        "/assets/GREECE/__闲置__WEST_ASIA_38.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 38
         },
-        "/assets/GREECE/__闲置__WEST_ASIA_48.png": {
+        "/assets/GREECE/__闲置__WEST_ASIA_48.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/GREECE/__闲置__WEST_ASIA_57.png": {
+        "/assets/GREECE/__闲置__WEST_ASIA_57.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 30
         },
-        "/assets/GREECE/__闲置__WEST_ASIA_58.png": {
+        "/assets/GREECE/__闲置__WEST_ASIA_58.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -30
         },
-        "/assets/GREECE/__闲置__WEST_ASIA_59.png": {
+        "/assets/GREECE/__闲置__WEST_ASIA_59.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": 20
         },
-        "/assets/GREECE/__闲置__WEST_ASIA_61.png": {
+        "/assets/GREECE/__闲置__WEST_ASIA_61.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/GREECE/__闲置__WEST_ASIA_62.png": {
+        "/assets/GREECE/__闲置__WEST_ASIA_62.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 30
         },
-        "/assets/GREECE/__闲置__WEST_ASIA_63.png": {
+        "/assets/GREECE/__闲置__WEST_ASIA_63.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/MUGHAL/mowoer_mukelabuhan.png": {
+        "/assets/MUGHAL/mowoer_mukelabuhan.webp": {
             "scale": 0.83,
             "offsetX": -1,
             "offsetY": 2
         },
-        "/assets/JIANGNAN/__多余__JIANGNAN_01.png": {
+        "/assets/JIANGNAN/__多余__JIANGNAN_01.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/JIANGNAN/__闲置__zhaosong_15.png": {
+        "/assets/JIANGNAN/__闲置__zhaosong_15.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/JIANGNAN/__闲置__zhaosong_16.png": {
+        "/assets/JIANGNAN/__闲置__zhaosong_16.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/JIANGNAN/__闲置__zhaosong_17.png": {
+        "/assets/JIANGNAN/__闲置__zhaosong_17.webp": {
             "scale": 1,
             "offsetX": 10,
             "offsetY": 24
         },
-        "/assets/JIANGNAN/__闲置__zhaosong_18.png": {
+        "/assets/JIANGNAN/__闲置__zhaosong_18.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/JIANGNAN/__闲置__zhaosong_20.png": {
+        "/assets/JIANGNAN/__闲置__zhaosong_20.webp": {
             "scale": 1.32,
             "offsetX": 0,
             "offsetY": 22
         },
-        "/assets/JIANGNAN/__闲置__zhaosong_21.png": {
+        "/assets/JIANGNAN/__闲置__zhaosong_21.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/JIANGNAN/__闲置__zhaosong_22.png": {
+        "/assets/JIANGNAN/__闲置__zhaosong_22.webp": {
             "scale": 1.34,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/JIANGNAN/__闲置__zhaosong_25.png": {
+        "/assets/JIANGNAN/__闲置__zhaosong_25.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/JIANGNAN/__闲置__zhaosong_26.png": {
+        "/assets/JIANGNAN/__闲置__zhaosong_26.webp": {
             "scale": 0.97,
             "offsetX": 14,
             "offsetY": -13
         },
-        "/assets/JIANGNAN/__闲置__zhaosong_27.png": {
+        "/assets/JIANGNAN/__闲置__zhaosong_27.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/JIANGNAN/__闲置__zhaosong_28.png": {
+        "/assets/JIANGNAN/__闲置__zhaosong_28.webp": {
             "scale": 0.81,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/LATIN/__闲置__WEST_ASIA_06.png": {
+        "/assets/LATIN/__闲置__WEST_ASIA_06.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/MALAY/__闲置__MALAY_02.png": {
+        "/assets/MALAY/__闲置__MALAY_02.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/MONGOL/__闲置__CENTRAL_ASIA_72.png": {
+        "/assets/MONGOL/__闲置__CENTRAL_ASIA_72.webp": {
             "scale": 1.25,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/MONGOL/__闲置__CENTRAL_ASIA_83.png": {
+        "/assets/MONGOL/__闲置__CENTRAL_ASIA_83.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/MONGOL/__闲置__STEPPE_46.png": {
+        "/assets/MONGOL/__闲置__STEPPE_46.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/MONGOL/__闲置__STEPPE_47.png": {
+        "/assets/MONGOL/__闲置__STEPPE_47.webp": {
             "scale": 1.05,
             "offsetX": 4,
             "offsetY": -7
         },
-        "/assets/MONGOL/__闲置__STEPPE_48.png": {
+        "/assets/MONGOL/__闲置__STEPPE_48.webp": {
             "scale": 1.27,
             "offsetX": 0,
             "offsetY": 33
         },
-        "/assets/MONGOL/__闲置__STEPPE_49.png": {
+        "/assets/MONGOL/__闲置__STEPPE_49.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/MONGOL/__闲置__STEPPE_63.png": {
+        "/assets/MONGOL/__闲置__STEPPE_63.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/MONGOL/__闲置__STEPPE_64.png": {
+        "/assets/MONGOL/__闲置__STEPPE_64.webp": {
             "scale": 1.26,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/MONGOL/__闲置__STEPPE_69.png": {
+        "/assets/MONGOL/__闲置__STEPPE_69.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": 33
         },
-        "/assets/MONGOL/__闲置__STEPPE_71.png": {
+        "/assets/MONGOL/__闲置__STEPPE_71.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/MONGOL/__闲置__STEPPE_78.png": {
+        "/assets/MONGOL/__闲置__STEPPE_78.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/MONGOL/__闲置__STEPPE_80.png": {
+        "/assets/MONGOL/__闲置__STEPPE_80.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/MONGOL/__闲置__STEPPE_81.png": {
+        "/assets/MONGOL/__闲置__STEPPE_81.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/MONGOL/__闲置__STEPPE_84.png": {
+        "/assets/MONGOL/__闲置__STEPPE_84.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/MONGOL/__闲置__STEPPE_88.png": {
+        "/assets/MONGOL/__闲置__STEPPE_88.webp": {
             "scale": 1.26,
             "offsetX": 0,
             "offsetY": 28
         },
-        "/assets/MONGOL/__闲置__STEPPE_91.png": {
+        "/assets/MONGOL/__闲置__STEPPE_91.webp": {
             "scale": 1.05,
             "offsetX": 1,
             "offsetY": 4
         },
-        "/assets/MONGOL/__闲置__STEPPE_92.png": {
+        "/assets/MONGOL/__闲置__STEPPE_92.webp": {
             "scale": 0.82,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/MONGOL/__闲置__STEPPE_93.png": {
+        "/assets/MONGOL/__闲置__STEPPE_93.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/MONGOL/__闲置__STEPPE_94.png": {
+        "/assets/MONGOL/__闲置__STEPPE_94.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/MONGOL/__闲置__STEPPE_95.png": {
+        "/assets/MONGOL/__闲置__STEPPE_95.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/MONGOL/__闲置__WEST_ASIA_20.png": {
+        "/assets/MONGOL/__闲置__WEST_ASIA_20.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/NORTHEAST/__闲置__manqing_06.png": {
+        "/assets/NORTHEAST/__闲置__manqing_06.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -27
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_30.png": {
+        "/assets/NORTHEAST/__闲置__NORTHEAST_30.webp": {
             "scale": 0.86,
             "offsetX": 0,
             "offsetY": -62
         },
-        "/assets/VIETNAMESE/__闲置__LINGNAN_05.png": {
+        "/assets/VIETNAMESE/__闲置__LINGNAN_05.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/VIETNAMESE/__闲置__LINGNAN_08.png": {
+        "/assets/VIETNAMESE/__闲置__LINGNAN_08.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/VIETNAMESE/__闲置__LINGNAN_11.png": {
+        "/assets/VIETNAMESE/__闲置__LINGNAN_11.webp": {
             "scale": 0.93,
             "offsetX": -13,
             "offsetY": 26
         },
-        "/assets/VIETNAMESE/__闲置__LINGNAN_12.png": {
+        "/assets/VIETNAMESE/__闲置__LINGNAN_12.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -30
         },
-        "/assets/VIETNAMESE/__闲置__LINGNAN_13.png": {
+        "/assets/VIETNAMESE/__闲置__LINGNAN_13.webp": {
             "scale": 0.82,
             "offsetX": 10,
             "offsetY": 9
         },
-        "/assets/VIETNAMESE/__闲置__LINGNAN_17.png": {
+        "/assets/VIETNAMESE/__闲置__LINGNAN_17.webp": {
             "scale": 0.87,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/VIETNAMESE/__闲置__LINGNAN_20.png": {
+        "/assets/VIETNAMESE/__闲置__LINGNAN_20.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/VIETNAMESE/__闲置__LINGNAN_21.png": {
+        "/assets/VIETNAMESE/__闲置__LINGNAN_21.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/VIETNAMESE/__闲置__WESTERN_24.png": {
+        "/assets/VIETNAMESE/__闲置__WESTERN_24.webp": {
             "scale": 0.84,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/WEI/__闲置__daming_09.png": {
+        "/assets/WEI/__闲置__daming_09.webp": {
             "scale": 0.99,
             "offsetX": 19,
             "offsetY": -22
         },
-        "/assets/WEI/__闲置__daming_12.png": {
+        "/assets/WEI/__闲置__daming_12.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/WEI/__闲置__daming_14.png": {
+        "/assets/WEI/__闲置__daming_14.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/WEI/__闲置__daming_16.png": {
+        "/assets/WEI/__闲置__daming_16.webp": {
             "scale": 0.94,
             "offsetX": 19,
             "offsetY": 37
         },
-        "/assets/WEI/__闲置__JIANGNAN_20.png": {
+        "/assets/WEI/__闲置__JIANGNAN_20.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/WEI/__闲置__JIANGNAN_21.png": {
+        "/assets/WEI/__闲置__JIANGNAN_21.webp": {
             "scale": 1.1,
             "offsetX": 6,
             "offsetY": 3
         },
-        "/assets/WEI/__闲置__JIANGNAN_22.png": {
+        "/assets/WEI/__闲置__JIANGNAN_22.webp": {
             "scale": 1.25,
             "offsetX": 0,
             "offsetY": -78
         },
-        "/assets/WEI/__闲置__JIANGNAN_23.png": {
+        "/assets/WEI/__闲置__JIANGNAN_23.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -43
         },
-        "/assets/WEI/__闲置__NORTH_03.png": {
+        "/assets/WEI/__闲置__NORTH_03.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/WEI/__闲置__NORTH_04.png": {
+        "/assets/WEI/__闲置__NORTH_04.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/WEI/__闲置__NORTH_05.png": {
+        "/assets/WEI/__闲置__NORTH_05.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/WEI/__闲置__NORTH_06.png": {
+        "/assets/WEI/__闲置__NORTH_06.webp": {
             "scale": 0.83,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/WEI/__闲置__NORTH_08.png": {
+        "/assets/WEI/__闲置__NORTH_08.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/xianqin/__闲置__yingqin_01.png": {
+        "/assets/xianqin/__闲置__yingqin_01.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/xianqin/__闲置__yingqin_04.png": {
+        "/assets/xianqin/__闲置__yingqin_04.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/xianqin/__闲置__yingqin_05.png": {
+        "/assets/xianqin/__闲置__yingqin_05.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/xianqin/__闲置__yingqin_06.png": {
+        "/assets/xianqin/__闲置__yingqin_06.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/xianqin/__闲置__yingqin_08.png": {
+        "/assets/xianqin/__闲置__yingqin_08.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/xianqin/__闲置__yingqin_09.png": {
+        "/assets/xianqin/__闲置__yingqin_09.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/xianqin/__闲置__yingqin_10.png": {
+        "/assets/xianqin/__闲置__yingqin_10.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/BURMESE/gen_razadarit.png": {
+        "/assets/BURMESE/gen_razadarit.webp": {
             "scale": 1.12,
             "offsetX": 22,
             "offsetY": -29
         },
-        "/assets/CENTRAL/bfe3_45.png": {
+        "/assets/CENTRAL/bfe3_45.webp": {
             "scale": 1.22,
             "offsetX": 26,
             "offsetY": 17
         },
-        "/assets/MONGOL/khoshut_lhasang.png": {
+        "/assets/MONGOL/khoshut_lhasang.webp": {
             "scale": 0.97,
             "offsetX": -3,
             "offsetY": 0
         },
-        "/assets/BENGALIS/gen_shashanka.png": {
+        "/assets/BENGALIS/gen_shashanka.webp": {
             "scale": 1.08,
             "offsetX": 26,
             "offsetY": -8
         },
-        "/assets/NORTHEAST/dajin_wanyanchengyu.png": {
+        "/assets/NORTHEAST/dajin_wanyanchengyu.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/LITHUANIANS/gen_jogaila.png": {
+        "/assets/LITHUANIANS/gen_jogaila.webp": {
             "scale": 1.18,
             "offsetX": 45,
             "offsetY": 18
         },
-        "/assets/BERBER/mulabite_abubakr.png": {
+        "/assets/BERBER/mulabite_abubakr.webp": {
             "scale": 1.21,
             "offsetX": 0,
             "offsetY": 30
         },
-        "/assets/INCA/inca_huayna.png": {
+        "/assets/INCA/inca_huayna.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": -34
         },
-        "/assets/SPANISH/xibanya_cordoba.png": {
+        "/assets/SPANISH/xibanya_cordoba.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/ORIE/abasi_imam.png": {
+        "/assets/ORIE/abasi_imam.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/ORIE/__多余__ORIE_01.png": {
+        "/assets/ORIE/__多余__ORIE_01.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/ORIE/ayoubu_turanshah.png": {
+        "/assets/ORIE/ayoubu_turanshah.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/PORTUGUESE/__多余__PORTUGUESE_01.png": {
+        "/assets/PORTUGUESE/__多余__PORTUGUESE_01.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/PORTUGUESE/putaoya_raposo.png": {
+        "/assets/PORTUGUESE/putaoya_raposo.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/BRITONS/gen_suffolk.png": {
+        "/assets/BRITONS/gen_suffolk.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": 27
         },
-        "/assets/BRITONS/gen_vernon.png": {
+        "/assets/BRITONS/gen_vernon.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 47
         },
-        "/assets/CELTS/weiershi_arthur.png": {
+        "/assets/CELTS/weiershi_arthur.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/CELTS/weiershi_mordred.png": {
+        "/assets/CELTS/weiershi_mordred.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/BRITONS/yinggelan_clare.png": {
+        "/assets/BRITONS/yinggelan_clare.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/BRITONS/yinggelan_delake.png": {
+        "/assets/BRITONS/yinggelan_delake.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/CELTS/yinggelan_gawain.png": {
+        "/assets/CELTS/yinggelan_gawain.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/BRITONS/yinggelan_friartuck.png": {
+        "/assets/BRITONS/yinggelan_friartuck.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/BRITONS/yinggelan_fastolf.png": {
+        "/assets/BRITONS/yinggelan_fastolf.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/BRITONS/yinggelan_henlimogen.png": {
+        "/assets/BRITONS/yinggelan_henlimogen.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/BRITONS/yinggelan_henryii.png": {
+        "/assets/BRITONS/yinggelan_henryii.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/CELTS/yinggelan_lancelot.png": {
+        "/assets/CELTS/yinggelan_lancelot.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/BRITONS/yinggelan_lionheart.png": {
+        "/assets/BRITONS/yinggelan_lionheart.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/BRITONS/yinggelan_littlejohn.png": {
+        "/assets/BRITONS/yinggelan_littlejohn.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/BRITONS/yinggelan_nottingham.png": {
+        "/assets/BRITONS/yinggelan_nottingham.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/BRITONS/yinggelan_robinhood.png": {
+        "/assets/BRITONS/yinggelan_robinhood.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/CELTS/yinggelan_tristan.png": {
+        "/assets/CELTS/yinggelan_tristan.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/BRITONS/yinggelan_yuehansimisi.png": {
+        "/assets/BRITONS/yinggelan_yuehansimisi.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/BRITONS/yinggelan_yuehanjifade.png": {
+        "/assets/BRITONS/yinggelan_yuehanjifade.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/TURKS/bfe_sinan_pasha.png": {
+        "/assets/TURKS/bfe_sinan_pasha.webp": {
             "scale": 1.1,
             "offsetX": 8,
             "offsetY": -7
         },
-        "/assets/CENTRAL/song_bizaiyu.png": {
+        "/assets/CENTRAL/song_bizaiyu.webp": {
             "scale": 1.03,
             "offsetX": 14,
             "offsetY": -30
         },
-        "/assets/WEI/wei_xuchu.png": {
+        "/assets/WEI/wei_xuchu.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_70.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_70.webp": {
             "scale": 1.21,
             "offsetX": 22,
             "offsetY": 17
         },
-        "/assets/FRANKS/gen_raymond_berenguer_iv.png": {
+        "/assets/FRANKS/gen_raymond_berenguer_iv.webp": {
             "scale": 1.16,
             "offsetX": 18,
             "offsetY": 3
         },
-        "/assets/HUNS/awaer_bayan.png": {
+        "/assets/HUNS/awaer_bayan.webp": {
             "scale": 1.2,
             "offsetX": -16,
             "offsetY": 29
         },
-        "/assets/TURKS/bfe_suleiman_pasha.png": {
+        "/assets/TURKS/bfe_suleiman_pasha.webp": {
             "scale": 1.1,
             "offsetX": 9,
             "offsetY": -19
         },
-        "/assets/LATIN/__闲置__LATIN_26.png": {
+        "/assets/LATIN/__闲置__LATIN_26.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/LATIN/lunbadi_alboin.png": {
+        "/assets/LATIN/lunbadi_alboin.webp": {
             "scale": 1.21,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/JAPAN/__闲置__JAPAN_36.png": {
+        "/assets/JAPAN/__闲置__JAPAN_36.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/JAPAN/__多余__JAPAN_01.png": {
+        "/assets/JAPAN/__多余__JAPAN_01.webp": {
             "scale": 1.23,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/JAPAN/toyotomi_asai_chacha.png": {
+        "/assets/JAPAN/toyotomi_asai_chacha.webp": {
             "scale": 1.23,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/BURMESE/gen_binnya_dala.png": {
+        "/assets/BURMESE/gen_binnya_dala.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/BYZANTINE/baizanting_peiteluonasi.png": {
+        "/assets/BYZANTINE/baizanting_peiteluonasi.webp": {
             "scale": 1.32,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/VIETNAMESE/yuenan_buibi.png": {
+        "/assets/VIETNAMESE/yuenan_buibi.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/ROMA/bfe_gaius_livius.png": {
+        "/assets/ROMA/bfe_gaius_livius.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 41
         },
-        "/assets/HUGUANG/han_liubiao.png": {
+        "/assets/HUGUANG/han_liubiao.webp": {
             "scale": 1.16,
             "offsetX": 26,
             "offsetY": 9
         },
-        "/assets/CENTRAL/bfe_chuzi.png": {
+        "/assets/CENTRAL/bfe_chuzi.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/JIANGNAN/liusong_tanshao.png": {
+        "/assets/JIANGNAN/liusong_tanshao.webp": {
             "scale": 1.31,
             "offsetX": 33,
             "offsetY": -8
         },
-        "/assets/WEI/tuoba_weijingxin.png": {
+        "/assets/WEI/tuoba_weijingxin.webp": {
             "scale": 1.23,
             "offsetX": 0,
             "offsetY": -9
         },
-        "/assets/CENTRAL/song_weisheng.png": {
+        "/assets/CENTRAL/song_weisheng.webp": {
             "scale": 1.07,
             "offsetX": 5,
             "offsetY": -7
         },
-        "/assets/SASANIAN/__闲置__SASANIAN_01.png": {
+        "/assets/SASANIAN/__闲置__SASANIAN_01.webp": {
             "scale": 0.96,
             "offsetX": 9,
             "offsetY": -4
         },
-        "/assets/SASANIAN/safawei_d_tahmasp.png": {
+        "/assets/SASANIAN/safawei_d_tahmasp.webp": {
             "scale": 0.86,
             "offsetX": 13,
             "offsetY": -35
         },
-        "/assets/SPANISH/xibanya_hurtado_mendoza.png": {
+        "/assets/SPANISH/xibanya_hurtado_mendoza.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/CENTRAL/song_dongxian.png": {
+        "/assets/CENTRAL/song_dongxian.webp": {
             "scale": 1.2,
             "offsetX": 1,
             "offsetY": 4
         },
-        "/assets/PERSIAN/kesaiya_kashtiliash.png": {
+        "/assets/PERSIAN/kesaiya_kashtiliash.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/CENTRAL/han_d_wangbiao.png": {
+        "/assets/CENTRAL/han_d_wangbiao.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_72.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_72.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/HEXI/qianhui_baiyanhu.png": {
+        "/assets/HEXI/qianhui_baiyanhu.webp": {
             "scale": 0.91,
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/BERBER/__闲置__BERBER_01.png": {
+        "/assets/BERBER/__闲置__BERBER_01.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/BERBER/bfe_bomilcar.png": {
+        "/assets/BERBER/bfe_bomilcar.webp": {
             "scale": 1.17,
             "offsetX": 3,
             "offsetY": 48
         },
-        "/assets/SLAVIC/saierweiya_xingeliqi.png": {
+        "/assets/SLAVIC/saierweiya_xingeliqi.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/BERBER/bfe_abdulaziz_crete.png": {
+        "/assets/BERBER/bfe_abdulaziz_crete.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/BERBER/muwaxide_axatafu.png": {
+        "/assets/BERBER/muwaxide_axatafu.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/BERBER/muwaxide_yakubu.png": {
+        "/assets/BERBER/muwaxide_yakubu.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/BERBER/gen_kusaila.png": {
+        "/assets/BERBER/gen_kusaila.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 39
         },
-        "/assets/BERBER/gen_ali_ibn_yusuf.png": {
+        "/assets/BERBER/gen_ali_ibn_yusuf.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 37
         },
-        "/assets/BERBER/gen_abu_yahya.png": {
+        "/assets/BERBER/gen_abu_yahya.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": 38
         },
-        "/assets/BERBER/buni_mathos.png": {
+        "/assets/BERBER/buni_mathos.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/BASHU/shu_hezhi.png": {
+        "/assets/BASHU/shu_hezhi.webp": {
             "scale": 1,
             "offsetX": -11,
             "offsetY": -29
         },
-        "/assets/SASANIAN/sashan_beilusi.png": {
+        "/assets/SASANIAN/sashan_beilusi.webp": {
             "scale": 1.08,
             "offsetX": 21,
             "offsetY": -7
         },
-        "/assets/CELTS/bfe_dalriada_king.png": {
+        "/assets/CELTS/bfe_dalriada_king.webp": {
             "scale": 1.22,
             "offsetX": -19,
             "offsetY": 25
         },
-        "/assets/CENTRAL/liang_d_zhuyouning.png": {
+        "/assets/CENTRAL/liang_d_zhuyouning.webp": {
             "scale": 1.11,
             "offsetX": 20,
             "offsetY": -6
         },
-        "/assets/NORTHEAST/gen_furdan.png": {
+        "/assets/NORTHEAST/gen_furdan.webp": {
             "scale": 1.02,
             "offsetX": 10,
             "offsetY": -37
         },
-        "/assets/ORIE/abasi_muwafake.png": {
+        "/assets/ORIE/abasi_muwafake.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/GERMANIC/bfe_coyett.png": {
+        "/assets/GERMANIC/bfe_coyett.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/JAPAN/oda_kukiyoshitaka.png": {
+        "/assets/JAPAN/oda_kukiyoshitaka.webp": {
             "scale": 1.22,
             "offsetX": 29,
             "offsetY": 10
         },
-        "/assets/ROMA/aitiliusi.png": {
+        "/assets/ROMA/aitiliusi.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 26
         },
-        "/assets/SLAVIC/bfe_chelyadnin.png": {
+        "/assets/SLAVIC/bfe_chelyadnin.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/XIANBEI/yuan_d_tuotuo.png": {
+        "/assets/XIANBEI/yuan_d_tuotuo.webp": {
             "scale": 1.04,
             "offsetX": 2,
             "offsetY": 0
         },
-        "/assets/CENTRAL_ASIA/jiazini_khusrau_malik.png": {
+        "/assets/CENTRAL_ASIA/jiazini_khusrau_malik.webp": {
             "scale": 1.07,
             "offsetX": 5,
             "offsetY": 4
         },
-        "/assets/BASHU/shu_zhangyi.png": {
+        "/assets/BASHU/shu_zhangyi.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/KHMER/siam_zhengxin.png": {
+        "/assets/KHMER/siam_zhengxin.webp": {
             "scale": 1.04,
             "offsetX": 4,
             "offsetY": -25
         },
-        "/assets/WEI/bfe_zhanghe.png": {
+        "/assets/WEI/bfe_zhanghe.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/BASHU/qianshu_wangzongshou.png": {
+        "/assets/BASHU/qianshu_wangzongshou.webp": {
             "scale": 1.08,
             "offsetX": 11,
             "offsetY": -4
         },
-        "/assets/SPANISH/gen_ignacio_loyola.png": {
+        "/assets/SPANISH/gen_ignacio_loyola.webp": {
             "scale": 1.16,
             "offsetX": 19,
             "offsetY": 25
         },
-        "/assets/SPANISH/gen_fernan_gonzalez.png": {
+        "/assets/SPANISH/gen_fernan_gonzalez.webp": {
             "scale": 0.92,
             "offsetX": 6,
             "offsetY": 2
         },
-        "/assets/VARANGIANS/gen_rurik.png": {
+        "/assets/VARANGIANS/gen_rurik.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 26
         },
-        "/assets/LATIN/yidali_wangguo_garibaldi.png": {
+        "/assets/LATIN/yidali_wangguo_garibaldi.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/ROMA/waluo.png": {
+        "/assets/ROMA/waluo.webp": {
             "scale": 1.19,
             "offsetX": 0,
             "offsetY": 30
         },
-        "/assets/ROMA/jiaohuangguo_leoi.png": {
+        "/assets/ROMA/jiaohuangguo_leoi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -37
         },
-        "/assets/ROMA/luoma_catulus.png": {
+        "/assets/ROMA/luoma_catulus.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/ROMA/bfe3_79.png": {
+        "/assets/ROMA/bfe3_79.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 47
         },
-        "/assets/ROMA/bfe3_77.png": {
+        "/assets/ROMA/bfe3_77.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/ROMA/bfe3_63.png": {
+        "/assets/ROMA/bfe3_63.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 15
         },
-        "/assets/ROMA/bfe3_51.png": {
+        "/assets/ROMA/bfe3_51.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 48
         },
-        "/assets/ROMA/bfe3_4.png": {
+        "/assets/ROMA/bfe3_4.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/ROMA/baolusi.png": {
+        "/assets/ROMA/baolusi.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 26
         },
-        "/assets/ROMA/__闲置__WEST_ASIA_09.png": {
+        "/assets/ROMA/__闲置__WEST_ASIA_09.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/HUGUANG/bfe2_ziyu.png": {
+        "/assets/HUGUANG/bfe2_ziyu.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL/han_d_pengyue.png": {
+        "/assets/CENTRAL/han_d_pengyue.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/JIANGNAN/wu_taohuang.png": {
+        "/assets/JIANGNAN/wu_taohuang.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/CENTRAL/song_xielin.png": {
+        "/assets/CENTRAL/song_xielin.webp": {
             "scale": 1.2,
             "offsetX": 29,
             "offsetY": 8
         },
-        "/assets/JIANGNAN/taiping_yangxiuqing.png": {
+        "/assets/JIANGNAN/taiping_yangxiuqing.webp": {
             "scale": 1.08,
             "offsetX": 6,
             "offsetY": -10
         },
-        "/assets/JIANGNAN/__闲置__JIANGNAN_32.png": {
+        "/assets/JIANGNAN/__闲置__JIANGNAN_32.webp": {
             "scale": 1.02,
             "offsetX": 6,
             "offsetY": 1
         },
-        "/assets/WEI/ming_d_wuweizhong.png": {
+        "/assets/WEI/ming_d_wuweizhong.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/CENTRAL/kejia_wentianxiang.png": {
+        "/assets/CENTRAL/kejia_wentianxiang.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/CENTRAL/bfe3_88.png": {
+        "/assets/CENTRAL/bfe3_88.webp": {
             "scale": 1.13,
             "offsetX": 16,
             "offsetY": 6
         },
-        "/assets/NORTHEAST/manzhou_nuerhachi.png": {
+        "/assets/NORTHEAST/manzhou_nuerhachi.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/NORTHEAST/dajin_wanyan_zhongde.png": {
+        "/assets/NORTHEAST/dajin_wanyan_zhongde.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -29
         },
-        "/assets/NORTHEAST/dajin_wanyaneke.png": {
+        "/assets/NORTHEAST/dajin_wanyaneke.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/CENTRAL/bfe_liu_shang.png": {
+        "/assets/CENTRAL/bfe_liu_shang.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/MALAY/sumuroyi_sumuroy.png": {
+        "/assets/MALAY/sumuroyi_sumuroy.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/MALAY/gen_gajah_mada.png": {
+        "/assets/MALAY/gen_gajah_mada.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/JAPAN/__闲置__JAPAN_37.png": {
+        "/assets/JAPAN/__闲置__JAPAN_37.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/JAPAN/bfe_ajibaldo.png": {
+        "/assets/JAPAN/bfe_ajibaldo.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/HUGUANG/chuguo_yangyouji.png": {
+        "/assets/HUGUANG/chuguo_yangyouji.webp": {
             "scale": 1.02,
             "offsetX": -9,
             "offsetY": -47
         },
-        "/assets/WEI/zhuozhou_anshouzhong.png": {
+        "/assets/WEI/zhuozhou_anshouzhong.webp": {
             "scale": 0.99,
             "offsetX": 12,
             "offsetY": 4
         },
-        "/assets/CENTRAL/han_d_sunang.png": {
+        "/assets/CENTRAL/han_d_sunang.webp": {
             "scale": 1.29,
             "offsetX": 22,
             "offsetY": 10
         },
-        "/assets/BURMESE/bfe_takayutpi.png": {
+        "/assets/BURMESE/bfe_takayutpi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -40
         },
-        "/assets/JAPAN/toyotomi_horiuchiujiyoshi.png": {
+        "/assets/JAPAN/toyotomi_horiuchiujiyoshi.webp": {
             "scale": 1.08,
             "offsetX": 33,
             "offsetY": 12
         },
-        "/assets/MONGOL/rouran_anagui.png": {
+        "/assets/MONGOL/rouran_anagui.webp": {
             "scale": 1.24,
             "offsetX": 11,
             "offsetY": 0
         },
-        "/assets/MONGOL/rouran_doulun.png": {
+        "/assets/MONGOL/rouran_doulun.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/JAPAN/haikou_maohaifeng.png": {
+        "/assets/JAPAN/haikou_maohaifeng.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/JIANGNAN/wuzhou_wangwenjin.png": {
+        "/assets/JIANGNAN/wuzhou_wangwenjin.webp": {
             "scale": 1.32,
             "offsetX": 11,
             "offsetY": 24
         },
-        "/assets/CENTRAL/song_zhangru.png": {
+        "/assets/CENTRAL/song_zhangru.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/CENTRAL/tang_tianjun.png": {
+        "/assets/CENTRAL/tang_tianjun.webp": {
             "scale": 1.02,
             "offsetX": 16,
             "offsetY": -19
         },
-        "/assets/JIANGNAN/gen_liu_guoxuan.png": {
+        "/assets/JIANGNAN/gen_liu_guoxuan.webp": {
             "scale": 1.26,
             "offsetX": 20,
             "offsetY": 6
         },
-        "/assets/SASANIAN/yilihanguo_kitbuqa.png": {
+        "/assets/SASANIAN/yilihanguo_kitbuqa.webp": {
             "scale": 1.1,
             "offsetX": 12,
             "offsetY": 16
         },
-        "/assets/MONGOL/bfe3_38.png": {
+        "/assets/MONGOL/bfe3_38.webp": {
             "scale": 1.3,
             "offsetX": 42,
             "offsetY": -17
         },
-        "/assets/FRANKS/aosiruowen_baodewen.png": {
+        "/assets/FRANKS/aosiruowen_baodewen.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 27
         },
-        "/assets/ORIE/gen_toghtekin.png": {
+        "/assets/ORIE/gen_toghtekin.webp": {
             "scale": 1.14,
             "offsetX": 33,
             "offsetY": 12
         },
-        "/assets/MACEDONIAN/gen_perdiccas.png": {
+        "/assets/MACEDONIAN/gen_perdiccas.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/KOREA/baiji_shenjian.png": {
+        "/assets/KOREA/baiji_shenjian.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_54.png": {
+        "/assets/NORTHEAST/__闲置__NORTHEAST_54.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/NORTHEAST/xingan_hailancha.png": {
+        "/assets/NORTHEAST/xingan_hailancha.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/NORTHEAST/bfe_fuquan.png": {
+        "/assets/NORTHEAST/bfe_fuquan.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -55
         },
-        "/assets/NORTHEAST/gen_kangxi.png": {
+        "/assets/NORTHEAST/gen_kangxi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/NORTHEAST/gen_mingrui.png": {
+        "/assets/NORTHEAST/gen_mingrui.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/NORTHEAST/gen_nikan.png": {
+        "/assets/NORTHEAST/gen_nikan.webp": {
             "scale": 0.93,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/NORTHEAST/manzhou_d_sabusu.png": {
+        "/assets/NORTHEAST/manzhou_d_sabusu.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -40
         },
-        "/assets/ORIE/bfe2_enlil_nadin_ahi.png": {
+        "/assets/ORIE/bfe2_enlil_nadin_ahi.webp": {
             "scale": 1.04,
             "offsetX": 7,
             "offsetY": 3
         },
-        "/assets/WEI/zhuozhou_shisiming.png": {
+        "/assets/WEI/zhuozhou_shisiming.webp": {
             "scale": 1.14,
             "offsetX": 5,
             "offsetY": 19
         },
-        "/assets/CENTRAL/song_lijilong.png": {
+        "/assets/CENTRAL/song_lijilong.webp": {
             "scale": 1.17,
             "offsetX": 14,
             "offsetY": 4
         },
-        "/assets/CENTRAL/long2_weixiaokuan.png": {
+        "/assets/CENTRAL/long2_weixiaokuan.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/PERSIAN/__闲置__PERSIAN_05.png": {
+        "/assets/PERSIAN/__闲置__PERSIAN_05.webp": {
             "scale": 1,
             "offsetX": 11,
             "offsetY": -5
         },
-        "/assets/PERSIAN/gen_cambyses.png": {
+        "/assets/PERSIAN/gen_cambyses.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/CENTRAL/bfe2_bao_shuya.png": {
+        "/assets/CENTRAL/bfe2_bao_shuya.webp": {
             "scale": 1.21,
             "offsetX": 12,
             "offsetY": 12
         },
-        "/assets/WEI/erzhu_erzhuzhao.png": {
+        "/assets/WEI/erzhu_erzhuzhao.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/CENTRAL/bfe_prince_chao.png": {
+        "/assets/CENTRAL/bfe_prince_chao.webp": {
             "scale": 1.19,
             "offsetX": 25,
             "offsetY": -4
         },
-        "/assets/WEI/zhanger.png": {
+        "/assets/WEI/zhanger.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/WEI/baibo_zhangjue.png": {
+        "/assets/WEI/baibo_zhangjue.webp": {
             "scale": 1.28,
             "offsetX": 17,
             "offsetY": 1
         },
-        "/assets/WEI/ming_d_tanlun.png": {
+        "/assets/WEI/ming_d_tanlun.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -40
         },
-        "/assets/WEI/bfe3_85.png": {
+        "/assets/WEI/bfe3_85.webp": {
             "scale": 1.28,
             "offsetX": 34,
             "offsetY": 10
         },
-        "/assets/WEI/__闲置__daming_15.png": {
+        "/assets/WEI/__闲置__daming_15.webp": {
             "scale": 1.28,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/CENTRAL/bfe_cb_qin_1.png": {
+        "/assets/CENTRAL/bfe_cb_qin_1.webp": {
             "scale": 1.05,
             "offsetX": 7,
             "offsetY": -5
         },
-        "/assets/CENTRAL/han_d_jiazong.png": {
+        "/assets/CENTRAL/han_d_jiazong.webp": {
             "scale": 1.04,
             "offsetX": 3,
             "offsetY": -16
         },
-        "/assets/XIANBEI/bfe3_74.png": {
+        "/assets/XIANBEI/bfe3_74.webp": {
             "scale": 1.3,
             "offsetX": 25,
             "offsetY": 22
         },
-        "/assets/XIANBEI/bfe3_87.png": {
+        "/assets/XIANBEI/bfe3_87.webp": {
             "scale": 1.2,
             "offsetX": 15,
             "offsetY": 0
         },
-        "/assets/JIANGNAN/dongjin_simachi.png": {
+        "/assets/JIANGNAN/dongjin_simachi.webp": {
             "scale": 1.15,
             "offsetX": 4,
             "offsetY": -2
         },
-        "/assets/CENTRAL/__闲置__xianqin_08.png": {
+        "/assets/CENTRAL/__闲置__xianqin_08.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/CENTRAL/__闲置__xianqin_29.png": {
+        "/assets/CENTRAL/__闲置__xianqin_29.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -37
         },
-        "/assets/CENTRAL/__闲置__xianqin_30.png": {
+        "/assets/CENTRAL/__闲置__xianqin_30.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/CENTRAL/__闲置__xianqin_33.png": {
+        "/assets/CENTRAL/__闲置__xianqin_33.webp": {
             "scale": 1.27,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/CENTRAL/__闲置__xianqin_37.png": {
+        "/assets/CENTRAL/__闲置__xianqin_37.webp": {
             "scale": 1.23,
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/CENTRAL/__闲置__xianqin_38.png": {
+        "/assets/CENTRAL/__闲置__xianqin_38.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/CENTRAL/__闲置__xianqin_39.png": {
+        "/assets/CENTRAL/__闲置__xianqin_39.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/CENTRAL/__闲置__yingqin_05.png": {
+        "/assets/CENTRAL/__闲置__yingqin_05.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/CENTRAL/__闲置__yingqin_08.png": {
+        "/assets/CENTRAL/__闲置__yingqin_08.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/SASANIAN/yisatisi_yisatisi.png": {
+        "/assets/SASANIAN/yisatisi_yisatisi.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/PERSIAN/kamanniyaxingsheng_asipulansi.png": {
+        "/assets/PERSIAN/kamanniyaxingsheng_asipulansi.webp": {
             "scale": 1.24,
             "offsetX": -13,
             "offsetY": -8
         },
-        "/assets/SASANIAN/sashan_shah.png": {
+        "/assets/SASANIAN/sashan_shah.webp": {
             "scale": 0.92,
             "offsetX": 1,
             "offsetY": -17
         },
-        "/assets/PERSIAN/midi_astyages.png": {
+        "/assets/PERSIAN/midi_astyages.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/PERSIAN/aqimeinide_mazares.png": {
+        "/assets/PERSIAN/aqimeinide_mazares.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/TURKS/ldiya_pactyes.png": {
+        "/assets/TURKS/ldiya_pactyes.webp": {
             "scale": 1.08,
             "offsetX": 3,
             "offsetY": -15
         },
-        "/assets/PERSIAN/aqimeinide_harpagus.png": {
+        "/assets/PERSIAN/aqimeinide_harpagus.webp": {
             "scale": 1.24,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/GREECE/aiaoniya_charopinus.png": {
+        "/assets/GREECE/aiaoniya_charopinus.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/GREECE/lycia_shouling.png": {
+        "/assets/GREECE/lycia_shouling.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -15
         },
-        "/assets/ORIE/wuer_boshasha.png": {
+        "/assets/ORIE/wuer_boshasha.webp": {
             "scale": 1.16,
             "offsetX": -7,
             "offsetY": -2
         },
-        "/assets/CUMAN/sijitai_tomyris.png": {
+        "/assets/CUMAN/sijitai_tomyris.webp": {
             "scale": 1.25,
             "offsetX": 12,
             "offsetY": 13
         },
-        "/assets/ORIE/bfe_achish.png": {
+        "/assets/ORIE/bfe_achish.webp": {
             "scale": 1.18,
             "offsetX": 4,
             "offsetY": -37
         },
-        "/assets/ORIE/aiji_psamtik_iii.png": {
+        "/assets/ORIE/aiji_psamtik_iii.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/ORIE/bfe2_nidintu_bel.png": {
+        "/assets/ORIE/bfe2_nidintu_bel.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/PERSIAN/midi_phraortes.png": {
+        "/assets/PERSIAN/midi_phraortes.webp": {
             "scale": 1.12,
             "offsetX": -17,
             "offsetY": -27
         },
-        "/assets/PERSIAN/aqimeinide_megabazus.png": {
+        "/assets/PERSIAN/aqimeinide_megabazus.webp": {
             "scale": 0.98,
             "offsetX": 7,
             "offsetY": 15
         },
-        "/assets/PERSIAN/aqimeinide_megabates.png": {
+        "/assets/PERSIAN/aqimeinide_megabates.webp": {
             "scale": 1.18,
             "offsetX": 13,
             "offsetY": 1
         },
-        "/assets/GREECE/naxos_lgedamisi.png": {
+        "/assets/GREECE/naxos_lgedamisi.webp": {
             "scale": 1.1,
             "offsetX": 4,
             "offsetY": 15
         },
-        "/assets/ORIE/bfe_abdulaziz_crete.png": {
+        "/assets/ORIE/bfe_abdulaziz_crete.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/ORIE/bfe2_nabonidus.png": {
+        "/assets/ORIE/bfe2_nabonidus.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/GREECE/aiaoniya_dionysius.png": {
+        "/assets/GREECE/aiaoniya_dionysius.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/PERSIAN/bfe2_mardonius.png": {
+        "/assets/PERSIAN/bfe2_mardonius.webp": {
             "scale": 1.02,
             "offsetX": 11,
             "offsetY": 10
         },
-        "/assets/SPARTANS/lagoniya_leotychidas.png": {
+        "/assets/SPARTANS/lagoniya_leotychidas.webp": {
             "scale": 1.24,
             "offsetX": 15,
             "offsetY": -6
         },
-        "/assets/PERSIAN/aqimeinide_artaphernes_younger.png": {
+        "/assets/PERSIAN/aqimeinide_artaphernes_younger.webp": {
             "scale": 1.18,
             "offsetX": 13,
             "offsetY": -3
         },
-        "/assets/ATHENIANS/xila_cimon.png": {
+        "/assets/ATHENIANS/xila_cimon.webp": {
             "scale": 1.2,
             "offsetX": 30,
             "offsetY": 0
         },
-        "/assets/GREECE/thasos_shouling.png": {
+        "/assets/GREECE/thasos_shouling.webp": {
             "scale": 1.18,
             "offsetX": 4,
             "offsetY": -6
         },
-        "/assets/SPARTANS/lagoniya_archidamus_ii.png": {
+        "/assets/SPARTANS/lagoniya_archidamus_ii.webp": {
             "scale": 1.14,
             "offsetX": 22,
             "offsetY": -25
         },
-        "/assets/GREECE/messenia_shouling.png": {
+        "/assets/GREECE/messenia_shouling.webp": {
             "scale": 1.24,
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/ATHENIANS/xila_pericles.png": {
+        "/assets/ATHENIANS/xila_pericles.webp": {
             "scale": 1.28,
             "offsetX": 0,
             "offsetY": 31
         },
-        "/assets/GREECE/boootiya_pagondas.png": {
+        "/assets/GREECE/boootiya_pagondas.webp": {
             "scale": 1.18,
             "offsetX": 3,
             "offsetY": 0
         },
-        "/assets/ATHENIANS/xila_myronides.png": {
+        "/assets/ATHENIANS/xila_myronides.webp": {
             "scale": 1.26,
             "offsetX": 12,
             "offsetY": 6
         },
-        "/assets/ATHENIANS/xila_tolmides.png": {
+        "/assets/ATHENIANS/xila_tolmides.webp": {
             "scale": 1,
             "offsetX": 4,
             "offsetY": 0
         },
-        "/assets/ATHENIANS/xila_feiluokelisi.png": {
+        "/assets/ATHENIANS/xila_feiluokelisi.webp": {
             "scale": 0.98,
             "offsetX": 29,
             "offsetY": 0
         },
-        "/assets/ROMA/luoma_gongheguo_gen_63.png": {
+        "/assets/ROMA/luoma_gongheguo_gen_63.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/TIBET/bfe_cb_tubo_1.png": {
+        "/assets/TIBET/bfe_cb_tubo_1.webp": {
             "scale": 1.17,
             "offsetX": 35,
             "offsetY": 19
         },
-        "/assets/XIANBEI/yongxiebu_gen_133.png": {
+        "/assets/XIANBEI/yongxiebu_gen_133.webp": {
             "scale": 1.22,
             "offsetX": 31,
             "offsetY": -6
         },
-        "/assets/JIANGNAN/bfe_cb_dongjin_3.png": {
+        "/assets/JIANGNAN/bfe_cb_dongjin_3.webp": {
             "scale": 1.49,
             "offsetX": 69,
             "offsetY": -1
         },
-        "/assets/SAXONS/wende_johnfriedrich.png": {
+        "/assets/SAXONS/wende_johnfriedrich.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/VIETNAMESE/bfe_tran_duc_tong.png": {
+        "/assets/VIETNAMESE/bfe_tran_duc_tong.webp": {
             "scale": 1.16,
             "offsetX": 57,
             "offsetY": -5
         },
-        "/assets/WEI/tuoba_gen_383.png": {
+        "/assets/WEI/tuoba_gen_383.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/MONGOL/bfe_xiaoceling.png": {
+        "/assets/MONGOL/bfe_xiaoceling.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/TIBET/tubo_shouling_2.png": {
+        "/assets/TIBET/tubo_shouling_2.webp": {
             "scale": 1.01,
             "offsetX": 5,
             "offsetY": -5
         },
-        "/assets/HUGUANG/bfe_cb_jingzhou_1.png": {
+        "/assets/HUGUANG/bfe_cb_jingzhou_1.webp": {
             "scale": 1.32,
             "offsetX": 17,
             "offsetY": -17
         },
-        "/assets/XIANBEI/xianbei_gen_312.png": {
+        "/assets/XIANBEI/xianbei_gen_312.webp": {
             "scale": 1.08,
             "offsetX": 5,
             "offsetY": 28
         },
-        "/assets/ORIE/gen_muhammad_xii.png": {
+        "/assets/ORIE/gen_muhammad_xii.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 30
         },
-        "/assets/CENTRAL_ASIA/fergana_aleda_gen_479.png": {
+        "/assets/CENTRAL_ASIA/fergana_aleda_gen_479.webp": {
             "scale": 1.17,
             "offsetX": 32,
             "offsetY": 8
         },
-        "/assets/WEI/bfe_lifu.png": {
+        "/assets/WEI/bfe_lifu.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/TIBET/tubo_gen_500.png": {
+        "/assets/TIBET/tubo_gen_500.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/MACEDONIAN/maqidun_gen_61.png": {
+        "/assets/MACEDONIAN/maqidun_gen_61.webp": {
             "scale": 1,
             "offsetX": 10,
             "offsetY": -30
         },
-        "/assets/JIANGNAN/dongjin_gen_375.png": {
+        "/assets/JIANGNAN/dongjin_gen_375.webp": {
             "scale": 1.18,
             "offsetX": 12,
             "offsetY": -2
         },
-        "/assets/CENTRAL/tang_gen_467.png": {
+        "/assets/CENTRAL/tang_gen_467.webp": {
             "scale": 1.19,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/CENTRAL/han_d_shouling.png": {
+        "/assets/CENTRAL/han_d_shouling.webp": {
             "scale": 1.05,
             "offsetX": 3,
             "offsetY": 0
         },
-        "/assets/MONGOL/nan_xiongnu_gen_165.png": {
+        "/assets/MONGOL/nan_xiongnu_gen_165.webp": {
             "scale": 1.16,
             "offsetX": 9,
             "offsetY": 6
         },
-        "/assets/JIANGNAN/nan_liang_gen_402.png": {
+        "/assets/JIANGNAN/nan_liang_gen_402.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": 26
         },
-        "/assets/BRITONS/bfe_harold_godwinson.png": {
+        "/assets/BRITONS/bfe_harold_godwinson.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/VIKINGS/nuowei_erikred.png": {
+        "/assets/VIKINGS/nuowei_erikred.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/MALAY/bfe_purnavarman.png": {
+        "/assets/MALAY/bfe_purnavarman.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -22
         },
-        "/assets/CENTRAL/tang_gen_468.png": {
+        "/assets/CENTRAL/tang_gen_468.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/WEI/zhao_yi_gen_524.png": {
+        "/assets/WEI/zhao_yi_gen_524.webp": {
             "scale": 1.44,
             "offsetX": 32,
             "offsetY": 35
         },
-        "/assets/TIBET/tubo_gen_493.png": {
+        "/assets/TIBET/tubo_gen_493.webp": {
             "scale": 1.15,
             "offsetX": 2,
             "offsetY": -17
         },
-        "/assets/MONGOL/huihu_gen_451.png": {
+        "/assets/MONGOL/huihu_gen_451.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/ROMA/bfe_cb_gallic_empire_1.png": {
+        "/assets/ROMA/bfe_cb_gallic_empire_1.webp": {
             "scale": 1.08,
             "offsetX": -9,
             "offsetY": -29
         },
-        "/assets/CENTRAL/han_d_gen_144.png": {
+        "/assets/CENTRAL/han_d_gen_144.webp": {
             "scale": 1.27,
             "offsetX": 5,
             "offsetY": 16
         },
-        "/assets/XIANBEI/yuan_d_gen_660.png": {
+        "/assets/XIANBEI/yuan_d_gen_660.webp": {
             "scale": 1.16,
             "offsetX": -3,
             "offsetY": 7
         },
-        "/assets/XIANBEI/liao_d_gen_28.png": {
+        "/assets/XIANBEI/liao_d_gen_28.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/WEI/hou_jin_gen_549.png": {
+        "/assets/WEI/hou_jin_gen_549.webp": {
             "scale": 1.28,
             "offsetX": 2,
             "offsetY": 0
         },
-        "/assets/CENTRAL/chengdu_ying_gen_327.png": {
+        "/assets/CENTRAL/chengdu_ying_gen_327.webp": {
             "scale": 1.25,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/JIANGNAN/dongjin_gen_328.png": {
+        "/assets/JIANGNAN/dongjin_gen_328.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/BRITONS/buliedian_gen_731.png": {
+        "/assets/BRITONS/buliedian_gen_731.webp": {
             "scale": 1.06,
             "offsetX": 6,
             "offsetY": -14
         },
-        "/assets/PURU/xike_gen_732.png": {
+        "/assets/PURU/xike_gen_732.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/MONGOL/xiongnu_shouling.png": {
+        "/assets/MONGOL/xiongnu_shouling.webp": {
             "scale": 1.14,
             "offsetX": 5,
             "offsetY": -7
         },
-        "/assets/XIANBEI/bfe3_90.png": {
+        "/assets/XIANBEI/bfe3_90.webp": {
             "scale": 1.1,
             "offsetX": 23,
             "offsetY": 20
         },
-        "/assets/ORIE/feilisidin_gaza_shouling.png": {
+        "/assets/ORIE/feilisidin_gaza_shouling.webp": {
             "scale": 0.86,
             "offsetX": 3,
             "offsetY": -7
         },
-        "/assets/ETHIOPIANS/kushi_border_shouling.png": {
+        "/assets/ETHIOPIANS/kushi_border_shouling.webp": {
             "scale": 1,
             "offsetX": 19,
             "offsetY": -10
         },
-        "/assets/GREECE/naxos_shouling.png": {
+        "/assets/GREECE/naxos_shouling.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -27
         },
-        "/assets/THRACIAN/seleisi_brygi_shouling.png": {
+        "/assets/THRACIAN/seleisi_brygi_shouling.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/PERSIAN/aqimeinide_tigranes.png": {
+        "/assets/PERSIAN/aqimeinide_tigranes.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/PERSIAN/aqimeinide_byzantium_shouling.png": {
+        "/assets/PERSIAN/aqimeinide_byzantium_shouling.webp": {
             "scale": 1.32,
             "offsetX": 25,
             "offsetY": -17
         },
-        "/assets/PERSIAN/aqimeinide_tithraustes.png": {
+        "/assets/PERSIAN/aqimeinide_tithraustes.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/SPARTANS/lagoniya_nicomedes.png": {
+        "/assets/SPARTANS/lagoniya_nicomedes.webp": {
             "scale": 1,
             "offsetX": 10,
             "offsetY": 10
         },
-        "/assets/GREECE/boootiya_shouling.png": {
+        "/assets/GREECE/boootiya_shouling.webp": {
             "scale": 1.62,
             "offsetX": 3,
             "offsetY": 47
         },
-        "/assets/SPARTANS/lagoniya_gythium_shouling.png": {
+        "/assets/SPARTANS/lagoniya_gythium_shouling.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/PERSIAN/aqimeinide_artabazus.png": {
+        "/assets/PERSIAN/aqimeinide_artabazus.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/GREECE/boootiya_sparton.png": {
+        "/assets/GREECE/boootiya_sparton.webp": {
             "scale": 1.16,
             "offsetX": 10,
             "offsetY": -11
         },
-        "/assets/ATHENIANS/xila_hagenong.png": {
+        "/assets/ATHENIANS/xila_hagenong.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/THRACIAN/seleisi_edoni_shouling.png": {
+        "/assets/THRACIAN/seleisi_edoni_shouling.webp": {
             "scale": 0.98,
             "offsetX": 16,
             "offsetY": 0
         },
-        "/assets/GREECE/corcyra_meiciades.png": {
+        "/assets/GREECE/corcyra_meiciades.webp": {
             "scale": 1.08,
             "offsetX": -5,
             "offsetY": -19
         },
-        "/assets/GREECE/corinth_timanor.png": {
+        "/assets/GREECE/corinth_timanor.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/GREECE/chalkidike_aristeus.png": {
+        "/assets/GREECE/chalkidike_aristeus.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/ATHENIANS/xila_callias.png": {
+        "/assets/ATHENIANS/xila_callias.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 39
         },
-        "/assets/ATHENIANS/xila_phormio.png": {
+        "/assets/ATHENIANS/xila_phormio.webp": {
             "scale": 0.98,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/ATHENIANS/xila_paches.png": {
+        "/assets/ATHENIANS/xila_paches.webp": {
             "scale": 1.06,
             "offsetX": 2,
             "offsetY": 12
         },
-        "/assets/GREECE/mytilene_shouling.png": {
+        "/assets/GREECE/mytilene_shouling.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/ATHENIANS/xila_nixiyasi.png": {
+        "/assets/ATHENIANS/xila_nixiyasi.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/SICILIANS/syracuse_gylippus.png": {
+        "/assets/SICILIANS/syracuse_gylippus.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 9
         },
-        "/assets/SPARTANS/lagoniya_mindarus.png": {
+        "/assets/SPARTANS/lagoniya_mindarus.webp": {
             "scale": 0.9,
             "offsetX": 15,
             "offsetY": -2
         },
-        "/assets/ATHENIANS/xila_alcibiades.png": {
+        "/assets/ATHENIANS/xila_alcibiades.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/SPARTANS/lagoniya_helixus.png": {
+        "/assets/SPARTANS/lagoniya_helixus.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": -43
         },
-        "/assets/SPARTANS/lagoniya_callicratidas.png": {
+        "/assets/SPARTANS/lagoniya_callicratidas.webp": {
             "scale": 1.24,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/ATHENIANS/xila_thrasyllus.png": {
+        "/assets/ATHENIANS/xila_thrasyllus.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/ATHENIANS/xila_theramenes.png": {
+        "/assets/ATHENIANS/xila_theramenes.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/ATHENIANS/xila_thrasybulus.png": {
+        "/assets/ATHENIANS/xila_thrasybulus.webp": {
             "scale": 1.34,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/SPARTANS/lagoniya_critias.png": {
+        "/assets/SPARTANS/lagoniya_critias.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/GREECE/yilisi_thrasydaeus.png": {
+        "/assets/GREECE/yilisi_thrasydaeus.webp": {
             "scale": 1.28,
             "offsetX": 30,
             "offsetY": 12
         },
-        "/assets/SPARTANS/lagoniya_agis_ii.png": {
+        "/assets/SPARTANS/lagoniya_agis_ii.webp": {
             "scale": 1.24,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/ATHENIANS/xila_xenophon.png": {
+        "/assets/ATHENIANS/xila_xenophon.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/PERSIAN/aqimeinide_artaxerxes_ii.png": {
+        "/assets/PERSIAN/aqimeinide_artaxerxes_ii.webp": {
             "scale": 1.12,
             "offsetX": 21,
             "offsetY": 4
         },
-        "/assets/PERSIAN/aqimeinide_orontes.png": {
+        "/assets/PERSIAN/aqimeinide_orontes.webp": {
             "scale": 1.2,
             "offsetX": 30,
             "offsetY": -21
         },
-        "/assets/SPARTANS/lagoniya_dercylidas.png": {
+        "/assets/SPARTANS/lagoniya_dercylidas.webp": {
             "scale": 1.26,
             "offsetX": 30,
             "offsetY": 23
         },
-        "/assets/GREECE/boootiya_ismenias.png": {
+        "/assets/GREECE/boootiya_ismenias.webp": {
             "scale": 1.14,
             "offsetX": 17,
             "offsetY": 15
         },
-        "/assets/SPARTANS/lagoniya_peisander.png": {
+        "/assets/SPARTANS/lagoniya_peisander.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/SPARTANS/lagoniya_cythera_shouling.png": {
+        "/assets/SPARTANS/lagoniya_cythera_shouling.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/SPARTANS/lagoniya_lechaeum_shouling.png": {
+        "/assets/SPARTANS/lagoniya_lechaeum_shouling.webp": {
             "scale": 0.96,
             "offsetX": 6,
             "offsetY": -29
         },
-        "/assets/ATHENIANS/xila_iphicrates.png": {
+        "/assets/ATHENIANS/xila_iphicrates.webp": {
             "scale": 1.1,
             "offsetX": 16,
             "offsetY": 6
         },
-        "/assets/SPARTANS/lagoniya_gorgopas.png": {
+        "/assets/SPARTANS/lagoniya_gorgopas.webp": {
             "scale": 1,
             "offsetX": 2,
             "offsetY": 3
         },
-        "/assets/GREECE/mantinea_shouling.png": {
+        "/assets/GREECE/mantinea_shouling.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/SPARTANS/lagoniya_agesipolis_i.png": {
+        "/assets/SPARTANS/lagoniya_agesipolis_i.webp": {
             "scale": 1.26,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/SPARTANS/lagoniya_phoebidas.png": {
+        "/assets/SPARTANS/lagoniya_phoebidas.webp": {
             "scale": 1.26,
             "offsetX": 23,
             "offsetY": -7
         },
-        "/assets/SPARTANS/lagoniya_teleutias.png": {
+        "/assets/SPARTANS/lagoniya_teleutias.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/GREECE/chalkidike_torone_shouling.png": {
+        "/assets/GREECE/chalkidike_torone_shouling.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/SPARTANS/lagoniya_lysanoridas.png": {
+        "/assets/SPARTANS/lagoniya_lysanoridas.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/GREECE/boootiya_pelopidas.png": {
+        "/assets/GREECE/boootiya_pelopidas.webp": {
             "scale": 1.14,
             "offsetX": 34,
             "offsetY": 34
         },
-        "/assets/SPARTANS/bfe2_pollis.png": {
+        "/assets/SPARTANS/bfe2_pollis.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 34
         },
-        "/assets/SPARTANS/lagoniya_gorgoleon.png": {
+        "/assets/SPARTANS/lagoniya_gorgoleon.webp": {
             "scale": 1.18,
             "offsetX": 7,
             "offsetY": -16
         },
-        "/assets/SPARTANS/lagoniya_nicolochus.png": {
+        "/assets/SPARTANS/lagoniya_nicolochus.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/ATHENIANS/xila_timotheus.png": {
+        "/assets/ATHENIANS/xila_timotheus.webp": {
             "scale": 1.12,
             "offsetX": 7,
             "offsetY": -8
         },
-        "/assets/VIKINGS/nuowei_hardrada.png": {
+        "/assets/VIKINGS/nuowei_hardrada.webp": {
             "scale": 0.98,
             "offsetX": 15,
             "offsetY": 0
         },
-        "/assets/DANES/danmai_gen_589.png": {
+        "/assets/DANES/danmai_gen_589.webp": {
             "scale": 1.02,
             "offsetX": 2,
             "offsetY": 10
         },
-        "/assets/JIANGNAN/jianwen_gen_662.png": {
+        "/assets/JIANGNAN/jianwen_gen_662.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/WEI/ming_d_gen_663.png": {
+        "/assets/WEI/ming_d_gen_663.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/VIETNAMESE/dayu_ho_gen_664.png": {
+        "/assets/VIETNAMESE/dayu_ho_gen_664.webp": {
             "scale": 1.2,
             "offsetX": 7,
             "offsetY": 7
         },
-        "/assets/GREECE/aiaoniya_phocaea_shouling.png": {
+        "/assets/GREECE/aiaoniya_phocaea_shouling.webp": {
             "scale": 1.22,
             "offsetX": 23,
             "offsetY": -11
         },
-        "/assets/MACEDONIAN/antigonid_demetrius.png": {
+        "/assets/MACEDONIAN/antigonid_demetrius.webp": {
             "scale": 1.3,
             "offsetX": 10,
             "offsetY": 0
         },
-        "/assets/WEI/bfe_dou_jiande.png": {
+        "/assets/WEI/bfe_dou_jiande.webp": {
             "scale": 1.03,
             "offsetX": 13,
             "offsetY": 10
         },
-        "/assets/CENTRAL/yuwen_xu_gen_443.png": {
+        "/assets/CENTRAL/yuwen_xu_gen_443.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/JIANGNAN/sunwu_d_gen_256.png": {
+        "/assets/JIANGNAN/sunwu_d_gen_256.webp": {
             "scale": 1.2,
             "offsetX": 9,
             "offsetY": 4
         },
-        "/assets/JIANGNAN/sunwu_d_gen_263.png": {
+        "/assets/JIANGNAN/sunwu_d_gen_263.webp": {
             "scale": 1.04,
             "offsetX": 2,
             "offsetY": -6
         },
-        "/assets/WEI/gaoqi_d_gen_414.png": {
+        "/assets/WEI/gaoqi_d_gen_414.webp": {
             "scale": 1.06,
             "offsetX": 8,
             "offsetY": -5
         },
-        "/assets/GREECE/plataea_eupompides.png": {
+        "/assets/GREECE/plataea_eupompides.webp": {
             "scale": 1.26,
             "offsetX": 13,
             "offsetY": -15
         },
-        "/assets/SPARTANS/lagoniya_eurylochus.png": {
+        "/assets/SPARTANS/lagoniya_eurylochus.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/ATHENIANS/xila_demosthenes.png": {
+        "/assets/ATHENIANS/xila_demosthenes.webp": {
             "scale": 1.16,
             "offsetX": 22,
             "offsetY": 5
         },
-        "/assets/SPARTANS/lagoniya_epitadas.png": {
+        "/assets/SPARTANS/lagoniya_epitadas.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/ATHENIANS/xila_hippocrates.png": {
+        "/assets/ATHENIANS/xila_hippocrates.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/SPARTANS/lagoniya_scione_shouling.png": {
+        "/assets/SPARTANS/lagoniya_scione_shouling.webp": {
             "scale": 1.04,
             "offsetX": 6,
             "offsetY": -2
         },
-        "/assets/GREECE/epidaurus_shouling.png": {
+        "/assets/GREECE/epidaurus_shouling.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/GREECE/argos_thrasyllus.png": {
+        "/assets/GREECE/argos_thrasyllus.webp": {
             "scale": 1.26,
             "offsetX": 0,
             "offsetY": -20
         },
-        "/assets/GREECE/melos_shouling.png": {
+        "/assets/GREECE/melos_shouling.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": -32
         },
-        "/assets/ATHENIANS/xila_cleomedes.png": {
+        "/assets/ATHENIANS/xila_cleomedes.webp": {
             "scale": 1.21,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/SICILIANS/syracuse_hermocrates.png": {
+        "/assets/SICILIANS/syracuse_hermocrates.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": -31
         },
-        "/assets/PERSIAN/1795090587302-2dab7cac-5a34-485d-a901-8b742d141b55-01a1f3bc-2466-7b23-bca9-9e768c14f29f.png": {
+        "/assets/PERSIAN/1795090587302-2dab7cac-5a34-485d-a901-8b742d141b55-01a1f3bc-2466-7b23-bca9-9e768c14f29f.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/PERSIAN/__闲置__PERSIAN_06.png": {
+        "/assets/PERSIAN/__闲置__PERSIAN_06.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/PERSIAN/bfe2_xerxes_i.png": {
+        "/assets/PERSIAN/bfe2_xerxes_i.webp": {
             "scale": 1.04,
             "offsetX": 24,
             "offsetY": 16
         },
-        "/assets/PERSIAN/aliya_satibazanishi.png": {
+        "/assets/PERSIAN/aliya_satibazanishi.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/PERSIAN/aqimeinide_boges.png": {
+        "/assets/PERSIAN/aqimeinide_boges.webp": {
             "scale": 0.88,
             "offsetX": 5,
             "offsetY": 9
         },
-        "/assets/PERSIAN/aqimeinide_kyprothemis.png": {
+        "/assets/PERSIAN/aqimeinide_kyprothemis.webp": {
             "scale": 0.92,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/PERSIAN/atropatene_gen_114.png": {
+        "/assets/PERSIAN/atropatene_gen_114.webp": {
             "scale": 1.17,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/PERSIAN/bfe_cb_zand_dynasty_1.png": {
+        "/assets/PERSIAN/bfe_cb_zand_dynasty_1.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 28
         },
-        "/assets/PERSIAN/golpayegan_yicheng.png": {
+        "/assets/PERSIAN/golpayegan_yicheng.webp": {
             "scale": 1.13,
             "offsetX": -10,
             "offsetY": -18
         },
-        "/assets/PERSIAN/kakuyids_gen_581.png": {
+        "/assets/PERSIAN/kakuyids_gen_581.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/MACEDONIAN/jiduoluoxiya_xibiertiwusi.png": {
+        "/assets/MACEDONIAN/jiduoluoxiya_xibiertiwusi.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/CENTRAL_ASIA/maikelan_punong.png": {
+        "/assets/CENTRAL_ASIA/maikelan_punong.webp": {
             "scale": 1.01,
             "offsetX": -7,
             "offsetY": 3
         },
-        "/assets/PERSIAN/midi_gaumata.png": {
+        "/assets/PERSIAN/midi_gaumata.webp": {
             "scale": 1.17,
             "offsetX": 2,
             "offsetY": -5
         },
-        "/assets/PERSIAN/nizari_gen_631.png": {
+        "/assets/PERSIAN/nizari_gen_631.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/PERSIAN/tirmidh_musa_gen_473.png": {
+        "/assets/PERSIAN/tirmidh_musa_gen_473.webp": {
             "scale": 1.11,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/PERSIAN/xisi_yakubusafaer.png": {
+        "/assets/PERSIAN/xisi_yakubusafaer.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 2
         },
-        "/assets/PERSIAN/zhalange_baersaientesi.png": {
+        "/assets/PERSIAN/zhalange_baersaientesi.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/XIANBEI/yuan_d_gen_638.png": {
+        "/assets/XIANBEI/yuan_d_gen_638.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/FRANKS/gaolu_gen_642.png": {
+        "/assets/FRANKS/gaolu_gen_642.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": 14
         },
-        "/assets/BRITONS/yinggelan_gen_641.png": {
+        "/assets/BRITONS/yinggelan_gen_641.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": -35
         },
-        "/assets/CENTRAL/tang_gen_452.png": {
+        "/assets/CENTRAL/tang_gen_452.webp": {
             "scale": 1.27,
             "offsetX": 5,
             "offsetY": 4
         },
-        "/assets/JAPAN/yamato_gen_453.png": {
+        "/assets/JAPAN/yamato_gen_453.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_75.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_75.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/CENTRAL/__闲置__PANJUN_04.png": {
+        "/assets/CENTRAL/__闲置__PANJUN_04.webp": {
             "scale": 0.97,
             "offsetX": 0,
             "offsetY": -38
         },
-        "/assets/CENTRAL/__闲置__PANJUN_12.png": {
+        "/assets/CENTRAL/__闲置__PANJUN_12.webp": {
             "scale": 0.99,
             "offsetX": 0,
             "offsetY": 33
         },
-        "/assets/CENTRAL/__闲置__PANJUN_14.png": {
+        "/assets/CENTRAL/__闲置__PANJUN_14.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/CENTRAL/__闲置__PANJUN_18.png": {
+        "/assets/CENTRAL/__闲置__PANJUN_18.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -6
         },
-        "/assets/CENTRAL/__闲置__PANJUN_20.png": {
+        "/assets/CENTRAL/__闲置__PANJUN_20.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/CENTRAL/__闲置__PANJUN_22.png": {
+        "/assets/CENTRAL/__闲置__PANJUN_22.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/CENTRAL/__闲置__PANJUN_23.png": {
+        "/assets/CENTRAL/__闲置__PANJUN_23.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/CENTRAL/__闲置__panjun_24.png": {
+        "/assets/CENTRAL/__闲置__panjun_24.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/MONGOL/xiongnu_gen_204.png": {
+        "/assets/MONGOL/xiongnu_gen_204.webp": {
             "scale": 1.36,
             "offsetX": -11,
             "offsetY": 13
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_76.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_76.webp": {
             "scale": 1.25,
             "offsetX": 31,
             "offsetY": 11
         },
-        "/assets/CENTRAL/han_d_gen_16.png": {
+        "/assets/CENTRAL/han_d_gen_16.webp": {
             "scale": 1.23,
             "offsetX": 19,
             "offsetY": -15
         },
-        "/assets/SPARTANS/lagoniya_archidamus_iii.png": {
+        "/assets/SPARTANS/lagoniya_archidamus_iii.webp": {
             "scale": 1.28,
             "offsetX": 25,
             "offsetY": -13
         },
-        "/assets/GREECE/arcadia_lycomedes.png": {
+        "/assets/GREECE/arcadia_lycomedes.webp": {
             "scale": 1,
             "offsetX": 13,
             "offsetY": -31
         },
-        "/assets/CENTRAL/bfe3_36.png": {
+        "/assets/CENTRAL/bfe3_36.webp": {
             "scale": 1.21,
             "offsetX": 34,
             "offsetY": 25
         },
-        "/assets/MONGOL/xiongnu_gen_83.png": {
+        "/assets/MONGOL/xiongnu_gen_83.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": -26
         },
-        "/assets/GREECE/chalkidike_olynthus_shouling.png": {
+        "/assets/GREECE/chalkidike_olynthus_shouling.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/GREECE/chalkidike_potidaea_shouling.png": {
+        "/assets/GREECE/chalkidike_potidaea_shouling.webp": {
             "scale": 1.28,
             "offsetX": 10,
             "offsetY": -18
         },
-        "/assets/SPARTANS/lagoniya_agesilaus.png": {
+        "/assets/SPARTANS/lagoniya_agesilaus.webp": {
             "scale": 1.28,
             "offsetX": 16,
             "offsetY": 8
         },
-        "/assets/MACEDONIAN/maqidun_perdiccas_iii.png": {
+        "/assets/MACEDONIAN/maqidun_perdiccas_iii.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/THRACIAN/yili_bardylis.png": {
+        "/assets/THRACIAN/yili_bardylis.webp": {
             "scale": 1.2,
             "offsetX": 5,
             "offsetY": -9
         },
-        "/assets/ATHENIANS/xila_argaeus_ii.png": {
+        "/assets/ATHENIANS/xila_argaeus_ii.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/GREECE/phokis_feiluomoluosi.png": {
+        "/assets/GREECE/phokis_feiluomoluosi.webp": {
             "scale": 1.22,
             "offsetX": -8,
             "offsetY": -4
         },
-        "/assets/GREECE/methone_shouling.png": {
+        "/assets/GREECE/methone_shouling.webp": {
             "scale": 1.1,
             "offsetX": 12,
             "offsetY": -12
         },
-        "/assets/GREECE/phokis_aonuomakusi.png": {
+        "/assets/GREECE/phokis_aonuomakusi.webp": {
             "scale": 1.08,
             "offsetX": 0,
             "offsetY": 28
         },
-        "/assets/GREECE/chalkidike_outikelatesi.png": {
+        "/assets/GREECE/chalkidike_outikelatesi.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/THRACIAN/yili_pleuratus_i.png": {
+        "/assets/THRACIAN/yili_pleuratus_i.webp": {
             "scale": 1.18,
             "offsetX": 16,
             "offsetY": -10
         },
-        "/assets/THRACIAN/seleisi_kersobleptes.png": {
+        "/assets/THRACIAN/seleisi_kersobleptes.webp": {
             "scale": 1.02,
             "offsetX": 5,
             "offsetY": -5
         },
-        "/assets/GREECE/bfe2_theagenes.png": {
+        "/assets/GREECE/bfe2_theagenes.webp": {
             "scale": 1.18,
             "offsetX": 8,
             "offsetY": 42
         },
-        "/assets/THRACIAN/yili_pleurias.png": {
+        "/assets/THRACIAN/yili_pleurias.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/ATHENIANS/xila_leosthenes.png": {
+        "/assets/ATHENIANS/xila_leosthenes.webp": {
             "scale": 1.09,
             "offsetX": 11,
             "offsetY": 35
         },
-        "/assets/MACEDONIAN/maqidun_antipater.png": {
+        "/assets/MACEDONIAN/maqidun_antipater.webp": {
             "scale": 1.3,
             "offsetX": 0,
             "offsetY": 53
         },
-        "/assets/ATHENIANS/xila_antiphilus.png": {
+        "/assets/ATHENIANS/xila_antiphilus.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": 45
         },
-        "/assets/MACEDONIAN/bfe_cb_maqidun_1.png": {
+        "/assets/MACEDONIAN/bfe_cb_maqidun_1.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/MACEDONIAN/maqidun_craterus.png": {
+        "/assets/MACEDONIAN/maqidun_craterus.webp": {
             "scale": 1.16,
             "offsetX": 0,
             "offsetY": 41
         },
-        "/assets/GREECE/rhodes_shouling.png": {
+        "/assets/GREECE/rhodes_shouling.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/MACEDONIAN/bactria_shouling.png": {
+        "/assets/MACEDONIAN/bactria_shouling.webp": {
             "scale": 1.21,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/MACEDONIAN/__闲置__MACEDONIAN_02.png": {
+        "/assets/MACEDONIAN/__闲置__MACEDONIAN_02.webp": {
             "scale": 1.16,
             "offsetX": 16,
             "offsetY": -12
         },
-        "/assets/MACEDONIAN/maqidun_coenus.png": {
+        "/assets/MACEDONIAN/maqidun_coenus.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/GREECE/chalcis_shouling.png": {
+        "/assets/GREECE/chalcis_shouling.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/PERSIAN/__闲置__PERSIAN_07.png": {
+        "/assets/PERSIAN/__闲置__PERSIAN_07.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/PERSIAN/aqimeinide_aerxitesi.png": {
+        "/assets/PERSIAN/aqimeinide_aerxitesi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -14
         },
-        "/assets/MACEDONIAN/bfe3_19.png": {
+        "/assets/MACEDONIAN/bfe3_19.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/HUGUANG/__闲置__HUGUANG_01.png": {
+        "/assets/HUGUANG/__闲置__HUGUANG_01.webp": {
             "scale": 1.1,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/WEI/wei_mangmao.png": {
+        "/assets/WEI/wei_mangmao.webp": {
             "scale": 1.12,
             "offsetX": 10,
             "offsetY": -22
         },
-        "/assets/CENTRAL/han_nanyang_shoujiang.png": {
+        "/assets/CENTRAL/han_nanyang_shoujiang.webp": {
             "scale": 1.41,
             "offsetX": 64,
             "offsetY": -16
         },
-        "/assets/WEI/shang_weiwuji.png": {
+        "/assets/WEI/shang_weiwuji.webp": {
             "scale": 1.24,
             "offsetX": -26,
             "offsetY": 13
         },
-        "/assets/CENTRAL/bfe3_9.png": {
+        "/assets/CENTRAL/bfe3_9.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/CENTRAL/zhou_xizhouwengong.png": {
+        "/assets/CENTRAL/zhou_xizhouwengong.webp": {
             "scale": 1.05,
             "offsetX": 6,
             "offsetY": -15
         },
-        "/assets/CENTRAL/zhou_dongzhoujun.png": {
+        "/assets/CENTRAL/zhou_dongzhoujun.webp": {
             "scale": 1.01,
             "offsetX": 9,
             "offsetY": -41
         },
-        "/assets/WEI/zhao_taiyuan_shoujiang.png": {
+        "/assets/WEI/zhao_taiyuan_shoujiang.webp": {
             "scale": 0.94,
             "offsetX": 19,
             "offsetY": -21
         },
-        "/assets/MACEDONIAN/塞琉古帝国 · 塞琉古一世.png": {
+        "/assets/MACEDONIAN/塞琉古帝国 · 塞琉古一世.webp": {
             "scale": 1.16,
             "offsetX": -21,
             "offsetY": -21
         },
-        "/assets/MACEDONIAN/__闲置__MACEDONIAN_03.png": {
+        "/assets/MACEDONIAN/__闲置__MACEDONIAN_03.webp": {
             "scale": 1.1,
             "offsetX": 8,
             "offsetY": 7
         },
-        "/assets/MACEDONIAN/gen_seleucus_i.png": {
+        "/assets/MACEDONIAN/gen_seleucus_i.webp": {
             "scale": 1.18,
             "offsetX": 4,
             "offsetY": -21
         },
-        "/assets/WEI/__多余__WEI_02.png": {
+        "/assets/WEI/__多余__WEI_02.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/WEI/baibo_gen_209.png": {
+        "/assets/WEI/baibo_gen_209.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/WEI/zhongshan_wangshang.png": {
+        "/assets/WEI/zhongshan_wangshang.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/WEI/__多余__WEI_01.png": {
+        "/assets/WEI/__多余__WEI_01.webp": {
             "scale": 1,
             "offsetX": 7,
             "offsetY": -10
         },
-        "/assets/WEI/zhongshan_simazhou.png": {
+        "/assets/WEI/zhongshan_simazhou.webp": {
             "scale": 1,
             "offsetX": 7,
             "offsetY": -10
         },
-        "/assets/XIANBEI/__多余__XIANBEI_01.png": {
+        "/assets/XIANBEI/__多余__XIANBEI_01.webp": {
             "scale": 1,
             "offsetX": 10,
             "offsetY": -18
         },
-        "/assets/XIANBEI/__闲置__XIANBEI_03.png": {
+        "/assets/XIANBEI/__闲置__XIANBEI_03.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": -1
         },
-        "/assets/XIANBEI/linhu_shouling.png": {
+        "/assets/XIANBEI/linhu_shouling.webp": {
             "scale": 1,
             "offsetX": 10,
             "offsetY": -18
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_78.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_78.webp": {
             "scale": 1.15,
             "offsetX": 9,
             "offsetY": -16
         },
-        "/assets/MONGOL/xiongnu_early_chanyu.png": {
+        "/assets/MONGOL/xiongnu_early_chanyu.webp": {
             "scale": 0.95,
             "offsetX": 9,
             "offsetY": 21
         },
-        "/assets/WEI/zhao_zhangshui_shoujiang.png": {
+        "/assets/WEI/zhao_zhangshui_shoujiang.webp": {
             "scale": 1.02,
             "offsetX": 9,
             "offsetY": -33
         },
-        "/assets/WEI/zhao_huzhe.png": {
+        "/assets/WEI/zhao_huzhe.webp": {
             "scale": 1.02,
             "offsetX": 13,
             "offsetY": -23
         },
-        "/assets/CENTRAL/han_wangan.png": {
+        "/assets/CENTRAL/han_wangan.webp": {
             "scale": 1.15,
             "offsetX": 24,
             "offsetY": -6
         },
-        "/assets/WEI/zhao_zhaocong.png": {
+        "/assets/WEI/zhao_zhaocong.webp": {
             "scale": 1.22,
             "offsetX": 13,
             "offsetY": -31
         },
-        "/assets/NORTHEAST/__闲置__NORTHEAST_56.png": {
+        "/assets/NORTHEAST/__闲置__NORTHEAST_56.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -7
         },
-        "/assets/NORTHEAST/wuli_d_celeng.png": {
+        "/assets/NORTHEAST/wuli_d_celeng.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/XIANBEI/bfe_xiaotalin.png": {
+        "/assets/XIANBEI/bfe_xiaotalin.webp": {
             "scale": 1.36,
             "offsetX": 34,
             "offsetY": -20
         },
-        "/assets/CENTRAL/han_d_gen_15.png": {
+        "/assets/CENTRAL/han_d_gen_15.webp": {
             "scale": 1.37,
             "offsetX": 41,
             "offsetY": 16
         },
-        "/assets/TIBET/shaodang_gen_197.png": {
+        "/assets/TIBET/shaodang_gen_197.webp": {
             "scale": 1.21,
             "offsetX": 29,
             "offsetY": 3
         },
-        "/assets/MONGOL/xiongnu_gen_199.png": {
+        "/assets/MONGOL/xiongnu_gen_199.webp": {
             "scale": 1.26,
             "offsetX": 32,
             "offsetY": -6
         },
-        "/assets/ROMA/luoma_gongheguo_shouling.png": {
+        "/assets/ROMA/luoma_gongheguo_shouling.webp": {
             "scale": 1.24,
             "offsetX": 7,
             "offsetY": -26
         },
-        "/assets/SPANISH/arevaci_shouling.png": {
+        "/assets/SPANISH/arevaci_shouling.webp": {
             "scale": 1.24,
             "offsetX": 9,
             "offsetY": -14
         },
-        "/assets/CENTRAL/song_gen_604.png": {
+        "/assets/CENTRAL/song_gen_604.webp": {
             "scale": 1.23,
             "offsetX": 37,
             "offsetY": 13
         },
-        "/assets/BYZANTINE/baizanting_gen_594.png": {
+        "/assets/BYZANTINE/baizanting_gen_594.webp": {
             "scale": 1.28,
             "offsetX": 27,
             "offsetY": 0
         },
-        "/assets/MONGOL/dongdao_zongwang_gen_639.png": {
+        "/assets/MONGOL/dongdao_zongwang_gen_639.webp": {
             "scale": 1.1,
             "offsetX": 27,
             "offsetY": 7
         },
-        "/assets/WEI/lulong_gen_538.png": {
+        "/assets/WEI/lulong_gen_538.webp": {
             "scale": 1.36,
             "offsetX": 46,
             "offsetY": 24
         },
-        "/assets/WEI/yichang_gen_539.png": {
+        "/assets/WEI/yichang_gen_539.webp": {
             "scale": 1.38,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/CENTRAL/hou_liang_gen_540.png": {
+        "/assets/CENTRAL/hou_liang_gen_540.webp": {
             "scale": 1.43,
             "offsetX": 10,
             "offsetY": 28
         },
-        "/assets/WEI/liuzhen_gen_409.png": {
+        "/assets/WEI/liuzhen_gen_409.webp": {
             "scale": 1,
             "offsetX": 10,
             "offsetY": -16
         },
-        "/assets/CENTRAL/tang_gen_496.png": {
+        "/assets/CENTRAL/tang_gen_496.webp": {
             "scale": 1.31,
             "offsetX": 40,
             "offsetY": -1
         },
-        "/assets/WEI/tianxiong_gen_497.png": {
+        "/assets/WEI/tianxiong_gen_497.webp": {
             "scale": 1.28,
             "offsetX": 40,
             "offsetY": -6
         },
-        "/assets/WEI/bfe_cb_gongsun_d_1.png": {
+        "/assets/WEI/bfe_cb_gongsun_d_1.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/ORIE/hatra_gen_293.png": {
+        "/assets/ORIE/hatra_gen_293.webp": {
             "scale": 1.04,
             "offsetX": 18,
             "offsetY": 5
         },
-        "/assets/WEI/caowei_shouling.png": {
+        "/assets/WEI/caowei_shouling.webp": {
             "scale": 1.2,
             "offsetX": 5,
             "offsetY": -2
         },
-        "/assets/KOREA/gaogouli_gen_284.png": {
+        "/assets/KOREA/gaogouli_gen_284.webp": {
             "scale": 1.21,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/WEI/caowei_gen_18.png": {
+        "/assets/WEI/caowei_gen_18.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/GERMANIC/ruishi_gen_682.png": {
+        "/assets/GERMANIC/ruishi_gen_682.webp": {
             "scale": 1.3,
             "offsetX": 13,
             "offsetY": 23
         },
-        "/assets/BURGUNDIANS/bogendigongguo_gen_683.png": {
+        "/assets/BURGUNDIANS/bogendigongguo_gen_683.webp": {
             "scale": 1.12,
             "offsetX": 11,
             "offsetY": -2
         },
-        "/assets/GERMANIC/ruishi_gen_684.png": {
+        "/assets/GERMANIC/ruishi_gen_684.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 8
         },
-        "/assets/MONGOL/menggu_d_gen_625.png": {
+        "/assets/MONGOL/menggu_d_gen_625.webp": {
             "scale": 1.26,
             "offsetX": 29,
             "offsetY": 8
         },
-        "/assets/CENTRAL/song_gen_626.png": {
+        "/assets/CENTRAL/song_gen_626.webp": {
             "scale": 1.35,
             "offsetX": 2,
             "offsetY": -6
         },
-        "/assets/GERMANIC/bfe_arminius.png": {
+        "/assets/GERMANIC/bfe_arminius.webp": {
             "scale": 1.08,
             "offsetX": 11,
             "offsetY": -20
         },
-        "/assets/ROMA/luoma_diguo_gen_127.png": {
+        "/assets/ROMA/luoma_diguo_gen_127.webp": {
             "scale": 1.06,
             "offsetX": 14,
             "offsetY": -18
         },
-        "/assets/CENTRAL/dixiang_shouling.png": {
+        "/assets/CENTRAL/dixiang_shouling.webp": {
             "scale": 1.19,
             "offsetX": 6,
             "offsetY": -8
         },
-        "/assets/GREECE/aqimeinide_cyrus_younger.png": {
+        "/assets/GREECE/aqimeinide_cyrus_younger.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/GREECE/__闲置__GREECE_10.png": {
+        "/assets/GREECE/__闲置__GREECE_10.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 17
         },
-        "/assets/GREECE/gen_epaminondas.png": {
+        "/assets/GREECE/gen_epaminondas.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/CENTRAL/qin_jiu.png": {
+        "/assets/CENTRAL/qin_jiu.webp": {
             "scale": 1.11,
             "offsetX": 4,
             "offsetY": 12
         },
-        "/assets/CENTRAL/qin_lvbuwei.png": {
+        "/assets/CENTRAL/qin_lvbuwei.webp": {
             "scale": 1.21,
             "offsetX": 0,
             "offsetY": 3
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_93.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_93.webp": {
             "scale": 1.05,
             "offsetX": 7,
             "offsetY": -6
         },
-        "/assets/CENTRAL/qin_mengao.png": {
+        "/assets/CENTRAL/qin_mengao.webp": {
             "scale": 1.03,
             "offsetX": 10,
             "offsetY": 18
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_94.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_94.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_96.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_96.webp": {
             "scale": 1.29,
             "offsetX": 3,
             "offsetY": 3
         },
-        "/assets/CENTRAL/qin_teng.png": {
+        "/assets/CENTRAL/qin_teng.webp": {
             "scale": 1.17,
             "offsetX": 5,
             "offsetY": 27
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_97.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_97.webp": {
             "scale": 1.31,
             "offsetX": 17,
             "offsetY": 0
         },
-        "/assets/CENTRAL/qin_wangben.png": {
+        "/assets/CENTRAL/qin_wangben.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/WEI/yan_wangxi.png": {
+        "/assets/WEI/yan_wangxi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -30
         },
-        "/assets/CENTRAL/qi_wangjian.png": {
+        "/assets/CENTRAL/qi_wangjian.webp": {
             "scale": 0.95,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/MONGOL/bfe_touman.png": {
+        "/assets/MONGOL/bfe_touman.webp": {
             "scale": 0.96,
             "offsetX": 0,
             "offsetY": 23
         },
-        "/assets/HUGUANG/xiou_qushuai.png": {
+        "/assets/HUGUANG/xiou_qushuai.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -23
         },
-        "/assets/HUGUANG/__多余__HUGUANG_01.png": {
+        "/assets/HUGUANG/__多余__HUGUANG_01.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": 27
         },
-        "/assets/HUGUANG/chuguo_fuchu.png": {
+        "/assets/HUGUANG/chuguo_fuchu.webp": {
             "scale": 1.12,
             "offsetX": 10,
             "offsetY": 27
         },
-        "/assets/HUGUANG/__多余__HUGUANG_02.png": {
+        "/assets/HUGUANG/__多余__HUGUANG_02.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_99.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_99.webp": {
             "scale": 1.14,
             "offsetX": 3,
             "offsetY": 1
         },
-        "/assets/HUGUANG/chuguo_qingxiangwang.png": {
+        "/assets/HUGUANG/chuguo_qingxiangwang.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/HUGUANG/__闲置__HUGUANG_02.png": {
+        "/assets/HUGUANG/__闲置__HUGUANG_02.webp": {
             "scale": 1.33,
             "offsetX": 36,
             "offsetY": -26
         },
-        "/assets/HUGUANG/cen_d_cenyunhan.png": {
+        "/assets/HUGUANG/cen_d_cenyunhan.webp": {
             "scale": 0.94,
             "offsetX": 0,
             "offsetY": -18
         },
-        "/assets/HUGUANG/chuguo_doubobi.png": {
+        "/assets/HUGUANG/chuguo_doubobi.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/HUGUANG/chuguo_caojiu.png": {
+        "/assets/HUGUANG/chuguo_caojiu.webp": {
             "scale": 1.21,
             "offsetX": 0,
             "offsetY": -8
         },
-        "/assets/HUGUANG/chuguo_pandang.png": {
+        "/assets/HUGUANG/chuguo_pandang.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -30
         },
-        "/assets/HUGUANG/desheng_liutong.png": {
+        "/assets/HUGUANG/desheng_liutong.webp": {
             "scale": 1.12,
             "offsetX": 0,
             "offsetY": -13
         },
-        "/assets/MONGOL/yuan_d_hudu.png": {
+        "/assets/MONGOL/yuan_d_hudu.webp": {
             "scale": 1.06,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/MONGOL/menggu_d_wulianghetai.png": {
+        "/assets/MONGOL/menggu_d_wulianghetai.webp": {
             "scale": 1.04,
             "offsetX": -5,
             "offsetY": -3
         },
-        "/assets/MONGOL/yuan_d_xindu.png": {
+        "/assets/MONGOL/yuan_d_xindu.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/MONGOL/menggu_d_baiju.png": {
+        "/assets/MONGOL/menggu_d_baiju.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -3
         },
-        "/assets/MONGOL/jinzhang_baidaer.png": {
+        "/assets/MONGOL/jinzhang_baidaer.webp": {
             "scale": 1.42,
             "offsetX": 47,
             "offsetY": 26
         },
-        "/assets/MONGOL/menggu_d_salita.png": {
+        "/assets/MONGOL/menggu_d_salita.webp": {
             "scale": 1.18,
             "offsetX": 15,
             "offsetY": -3
         },
-        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_20.png": {
+        "/assets/CENTRAL_ASIA/__闲置__WEST_ASIA_20.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 6
         },
-        "/assets/CUMAN/__闲置__CENTRAL_ASIA_72.png": {
+        "/assets/CUMAN/__闲置__CENTRAL_ASIA_72.webp": {
             "scale": 1.25,
             "offsetX": 0,
             "offsetY": 18
         },
-        "/assets/CUMAN/__闲置__CENTRAL_ASIA_83.png": {
+        "/assets/CUMAN/__闲置__CENTRAL_ASIA_83.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/CUMAN/__闲置__STEPPE_48.png": {
+        "/assets/CUMAN/__闲置__STEPPE_48.webp": {
             "scale": 1.27,
             "offsetX": 0,
             "offsetY": 33
         },
-        "/assets/CUMAN/__闲置__STEPPE_49.png": {
+        "/assets/CUMAN/__闲置__STEPPE_49.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -4
         },
-        "/assets/CUMAN/__闲置__STEPPE_63.png": {
+        "/assets/CUMAN/__闲置__STEPPE_63.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/CUMAN/__闲置__STEPPE_64.png": {
+        "/assets/CUMAN/__闲置__STEPPE_64.webp": {
             "scale": 1.26,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/WEI/__闲置__WEI_25.png": {
+        "/assets/WEI/__闲置__WEI_25.webp": {
             "scale": 1,
             "offsetX": 16,
             "offsetY": -23
         },
-        "/assets/WEI/yan_taizidan.png": {
+        "/assets/WEI/yan_taizidan.webp": {
             "scale": 1.1,
             "offsetX": -3,
             "offsetY": 12
         },
-        "/assets/ATHENIANS/xila_xanthippus.png": {
+        "/assets/ATHENIANS/xila_xanthippus.webp": {
             "scale": 1.09,
             "offsetX": -17,
             "offsetY": 38
         },
-        "/assets/BURMESE/pagan_narathihapate.png": {
+        "/assets/BURMESE/pagan_narathihapate.webp": {
             "scale": 1.23,
             "offsetX": 0,
             "offsetY": -16
         },
-        "/assets/CENTRAL/qin_weisili.png": {
+        "/assets/CENTRAL/qin_weisili.webp": {
             "scale": 1.31,
             "offsetX": 29,
             "offsetY": 36
         },
-        "/assets/KOREA/goryeo_piaoxi.png": {
+        "/assets/KOREA/goryeo_piaoxi.webp": {
             "scale": 1.14,
             "offsetX": 0,
             "offsetY": -10
         },
-        "/assets/ROMA/luoma_gongheguo_marcius.png": {
+        "/assets/ROMA/luoma_gongheguo_marcius.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -25
         },
-        "/assets/CENTRAL/qin_renxiao.png": {
+        "/assets/CENTRAL/qin_renxiao.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": 16
         },
-        "/assets/CENTRAL/zhao_pangnuan.png": {
+        "/assets/CENTRAL/zhao_pangnuan.webp": {
             "scale": 1.03,
             "offsetX": 7,
             "offsetY": -16
         },
-        "/assets/ATHENIANS/bfe_cb_xila_1.png": {
+        "/assets/ATHENIANS/bfe_cb_xila_1.webp": {
             "scale": 0.9,
             "offsetX": 0,
             "offsetY": 4
         },
-        "/assets/ATHENIANS/bfe_karaiskakis.png": {
+        "/assets/ATHENIANS/bfe_karaiskakis.webp": {
             "scale": 0.88,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/ATHENIANS/xila_anaxicrates.png": {
+        "/assets/ATHENIANS/xila_anaxicrates.webp": {
             "scale": 1.09,
             "offsetX": -14,
             "offsetY": 26
         },
-        "/assets/ATHENIANS/xila_callimachus.png": {
+        "/assets/ATHENIANS/xila_callimachus.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 7
         },
-        "/assets/SPARTANS/lagoniya_pausanias.png": {
+        "/assets/SPARTANS/lagoniya_pausanias.webp": {
             "scale": 1.14,
             "offsetX": 20,
             "offsetY": -42
         },
-        "/assets/THRACIAN/__闲置__THRACIAN_02.png": {
+        "/assets/THRACIAN/__闲置__THRACIAN_02.webp": {
             "scale": 1.22,
             "offsetX": 0,
             "offsetY": -34
         },
-        "/assets/THRACIAN/paeonia_shouling.png": {
+        "/assets/THRACIAN/paeonia_shouling.webp": {
             "scale": 1,
             "offsetX": -10,
             "offsetY": 13
         },
-        "/assets/GREECE/__闲置__GREECE_08.png": {
+        "/assets/GREECE/__闲置__GREECE_08.webp": {
             "scale": 1.08,
             "offsetX": 25,
             "offsetY": -14
         },
-        "/assets/SICILIANS/gen_bohemond.png": {
+        "/assets/SICILIANS/gen_bohemond.webp": {
             "scale": 1.19,
             "offsetX": 0,
             "offsetY": 38
         },
-        "/assets/WEI/__闲置__WEI_26.png": {
+        "/assets/WEI/__闲置__WEI_26.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/WEI/liguo_zhaoshe.png": {
+        "/assets/WEI/liguo_zhaoshe.webp": {
             "scale": 1.06,
             "offsetX": -12,
             "offsetY": -1
         },
-        "/assets/WEI/__闲置__WEI_27.png": {
+        "/assets/WEI/__闲置__WEI_27.webp": {
             "scale": 1.16,
             "offsetX": 9,
             "offsetY": -22
         },
-        "/assets/WEI/zhao_zhaokuo.png": {
+        "/assets/WEI/zhao_zhaokuo.webp": {
             "scale": 1,
             "offsetX": -3,
             "offsetY": -23
         },
-        "/assets/WEI/__闲置__WEI_28.png": {
+        "/assets/WEI/__闲置__WEI_28.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/CENTRAL/wuzhou_limu.png": {
+        "/assets/CENTRAL/wuzhou_limu.webp": {
             "scale": 0.89,
             "offsetX": 0,
             "offsetY": -19
         },
-        "/assets/WEI/__闲置__WEI_29.png": {
+        "/assets/WEI/__闲置__WEI_29.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": -11
         },
-        "/assets/WEI/wei_wangjia.png": {
+        "/assets/WEI/wei_wangjia.webp": {
             "scale": 1.12,
             "offsetX": 6,
             "offsetY": -6
         },
-        "/assets/CENTRAL/qin_hengyi.png": {
+        "/assets/CENTRAL/qin_hengyi.webp": {
             "scale": 1.11,
             "offsetX": 18,
             "offsetY": 2
         },
-        "/assets/CENTRAL/qin_chenjun_shoucheng.png": {
+        "/assets/CENTRAL/qin_chenjun_shoucheng.webp": {
             "scale": 1.07,
             "offsetX": 15,
             "offsetY": 4
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_102.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_102.webp": {
             "scale": 1.05,
             "offsetX": 0,
             "offsetY": 5
         },
-        "/assets/CENTRAL/gen_li_xin.png": {
+        "/assets/CENTRAL/gen_li_xin.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 10
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_103.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_103.webp": {
             "scale": 1.02,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/CENTRAL/wazhai_zhanghan.png": {
+        "/assets/CENTRAL/wazhai_zhanghan.webp": {
             "scale": 1.03,
             "offsetX": 8,
             "offsetY": 27
         },
-        "/assets/WEI/__闲置__WEI_30.png": {
+        "/assets/WEI/__闲置__WEI_30.webp": {
             "scale": 1.2,
             "offsetX": 0,
             "offsetY": -17
         },
-        "/assets/WEI/wei_yuanyi_shoujiang.png": {
+        "/assets/WEI/wei_yuanyi_shoujiang.webp": {
             "scale": 1.56,
             "offsetX": -24,
             "offsetY": 21
         },
-        "/assets/BYZANTINE/belli_shouling.png": {
+        "/assets/BYZANTINE/belli_shouling.webp": {
             "scale": 1.04,
             "offsetX": 0,
             "offsetY": 19
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_104.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_104.webp": {
             "scale": 1.03,
             "offsetX": 0,
             "offsetY": -5
         },
-        "/assets/CENTRAL/han_d_liubang.png": {
+        "/assets/CENTRAL/han_d_liubang.webp": {
             "scale": 1.11,
             "offsetX": 13,
             "offsetY": 27
         },
-        "/assets/CENTRAL/__闲置__CENTRAL_105.png": {
+        "/assets/CENTRAL/__闲置__CENTRAL_105.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 12
         },
-        "/assets/CENTRAL/xianyu_hanxin.png": {
+        "/assets/CENTRAL/xianyu_hanxin.webp": {
             "scale": 1.07,
             "offsetX": 0,
             "offsetY": 25
         },
-        "/assets/WEI/bfe3_18.png": {
+        "/assets/WEI/bfe3_18.webp": {
             "scale": 1.16,
             "offsetX": 6,
             "offsetY": 8
         },
-        "/assets/MONGOL/xiongnu_gen_42.png": {
+        "/assets/MONGOL/xiongnu_gen_42.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": 13
         },
-        "/assets/WEI/zhao_han_gen_43.png": {
+        "/assets/WEI/zhao_han_gen_43.webp": {
             "scale": 1,
             "offsetX": 15,
             "offsetY": -30
         },
-        "/assets/WEI/dai_chenxi_gen_44.png": {
+        "/assets/WEI/dai_chenxi_gen_44.webp": {
             "scale": 1.16,
             "offsetX": 5,
             "offsetY": -7
         },
-        "/assets/CENTRAL/han_d_gen_48.png": {
+        "/assets/CENTRAL/han_d_gen_48.webp": {
             "scale": 1.25,
             "offsetX": 15,
             "offsetY": -7
         },
-        "/assets/WEI/yan_luwan_gen_50.png": {
+        "/assets/WEI/yan_luwan_gen_50.webp": {
             "scale": 1.1,
             "offsetX": 23,
             "offsetY": -4
         },
-        "/assets/HUGUANG/__闲置__HUGUANG_03.png": {
+        "/assets/HUGUANG/__闲置__HUGUANG_03.webp": {
             "scale": 1.13,
             "offsetX": 0,
             "offsetY": -12
         },
-        "/assets/WEI/chuguo_longju.png": {
+        "/assets/WEI/chuguo_longju.webp": {
             "scale": 1.2,
             "offsetX": -29,
             "offsetY": -5
         },
-        "/assets/ROMA/luoma_gongheguo_gen_51.png": {
+        "/assets/ROMA/luoma_gongheguo_gen_51.webp": {
             "scale": 1.06,
             "offsetX": 1,
             "offsetY": -24
         },
-        "/assets/ROMA/__闲置__ROMA_03.png": {
+        "/assets/ROMA/__闲置__ROMA_03.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -24
         },
-        "/assets/ROMA/1796274309287-1719dd4e-5519-4daf-bf24-f90d2f9c9563-01a23a4a-6917-7e31-b7c2-6fce3c0fe231.png": {
+        "/assets/ROMA/1796274309287-1719dd4e-5519-4daf-bf24-f90d2f9c9563-01a23a4a-6917-7e31-b7c2-6fce3c0fe231.webp": {
             "scale": 1.04,
             "offsetX": 19,
             "offsetY": 0
         },
-        "/assets/ROMA/1796274703794-c9118bdd-a744-4adb-9e85-7523b1e76484-01a23a50-9287-7f59-a708-49dbaa55bebd.png": {
+        "/assets/ROMA/1796274703794-c9118bdd-a744-4adb-9e85-7523b1e76484-01a23a50-9287-7f59-a708-49dbaa55bebd.webp": {
             "scale": 1.01,
             "offsetX": 0,
             "offsetY": -28
         },
-        "/assets/ROMA/1796274835445-5fa18788-d6a2-4491-970c-9057a5a5b7ea-01a23a52-accd-74a8-9029-1005c640e73a.png": {
+        "/assets/ROMA/1796274835445-5fa18788-d6a2-4491-970c-9057a5a5b7ea-01a23a52-accd-74a8-9029-1005c640e73a.webp": {
             "scale": 1.18,
             "offsetX": 0,
             "offsetY": -21
         },
-        "/assets/ROMA/1796274881828-cbae02d6-8c50-4896-b00b-3f030250ad77-01a23a52-ebe3-7fc0-b7b7-c1785130d869.png": {
+        "/assets/ROMA/1796274881828-cbae02d6-8c50-4896-b00b-3f030250ad77-01a23a52-ebe3-7fc0-b7b7-c1785130d869.webp": {
             "scale": 1.1,
             "offsetX": -7,
             "offsetY": 18
         },
-        "/assets/ROMA/__闲置__ROMA_04.png": {
+        "/assets/ROMA/__闲置__ROMA_04.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 0
         },
-        "/assets/ROMA/bfe_cb_luoma_diguo_5.png": {
+        "/assets/ROMA/bfe_cb_luoma_diguo_5.webp": {
             "scale": 1.1,
             "offsetX": -7,
             "offsetY": 18
         },
-        "/assets/ROMA/aijidiusi.png": {
+        "/assets/ROMA/aijidiusi.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 11
         },
-        "/assets/ROMA/罗马帝国｜蒂斯德鲁斯督造.png": {
+        "/assets/ROMA/罗马帝国｜蒂斯德鲁斯督造.webp": {
             "scale": 1.15,
             "offsetX": 0,
             "offsetY": 21
         },
-        "/assets/ROMA/罗马帝国｜戈尔迪安三世.png": {
+        "/assets/ROMA/罗马帝国｜戈尔迪安三世.webp": {
             "scale": 1.1,
             "offsetX": -3,
             "offsetY": 13
         },
-        "/assets/ROMA/bfe_cb_luoma_diguo_8.png": {
+        "/assets/ROMA/bfe_cb_luoma_diguo_8.webp": {
             "scale": 1.1,
             "offsetX": -3,
             "offsetY": 13
         },
-        "/assets/ROMA/罗马帝国｜凯里亚利斯.png": {
+        "/assets/ROMA/罗马帝国｜凯里亚利斯.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/ROMA/bfe_cb_luoma_diguo_7.png": {
+        "/assets/ROMA/bfe_cb_luoma_diguo_7.webp": {
             "scale": 1.09,
             "offsetX": 0,
             "offsetY": 24
         },
-        "/assets/ROMA/罗马共和国｜科塔.png": {
+        "/assets/ROMA/罗马共和国｜科塔.webp": {
             "scale": 0.95,
             "offsetX": 13,
             "offsetY": 18
         },
-        "/assets/ROMA/bfe_cb_luoma_diguo_6.png": {
+        "/assets/ROMA/bfe_cb_luoma_diguo_6.webp": {
             "scale": 0.95,
             "offsetX": 13,
             "offsetY": 18
         },
-        "/assets/ROMA/罗马帝国｜李锡尼.png": {
+        "/assets/ROMA/罗马帝国｜李锡尼.webp": {
             "scale": 1,
             "offsetX": 12,
             "offsetY": -10
         },
-        "/assets/ROMA/bfe_cb_luoma_diguo_9.png": {
+        "/assets/ROMA/bfe_cb_luoma_diguo_9.webp": {
             "scale": 1,
             "offsetX": 12,
             "offsetY": -10
         },
-        "/assets/ROMA/1796276835639-4b6ae769-4845-4806-a68a-78c2472da8f0-01a23a70-1ba9-70b6-b302-9c4b4bfa67b4.png": {
+        "/assets/ROMA/1796276835639-4b6ae769-4845-4806-a68a-78c2472da8f0-01a23a70-1ba9-70b6-b302-9c4b4bfa67b4.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/ROMA/bfe_cb_luoma_diguo_3.png": {
+        "/assets/ROMA/bfe_cb_luoma_diguo_3.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": -2
         },
-        "/assets/ROMA/高卢帝国｜泰特里库斯一世.png": {
+        "/assets/ROMA/高卢帝国｜泰特里库斯一世.webp": {
             "scale": 1.08,
             "offsetX": -9,
             "offsetY": -29
         },
-        "/assets/ROMA/罗马共和国｜西庇阿.png": {
+        "/assets/ROMA/罗马共和国｜西庇阿.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 1
         },
-        "/assets/ROMA/bfe_cb_luoma_diguo_4.png": {
+        "/assets/ROMA/bfe_cb_luoma_diguo_4.webp": {
             "scale": 1,
             "offsetX": 0,
             "offsetY": 1

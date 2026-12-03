@@ -84,7 +84,7 @@ def list_pngs():
         if not os.path.isdir(p):
             continue
         for f in sorted(os.listdir(p)):
-            if f.lower().endswith('.png'):
+            if f.lower().endswith('.webp'):
                 out.append(f'/assets/{d}/{f}')
     return out
 

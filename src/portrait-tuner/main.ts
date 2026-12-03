@@ -946,7 +946,7 @@ function updateBindPanel(): void {
         ? `应属文件夹：<strong style="color:#f5d78e;">${gen.portraitFolder}</strong>（<code>/assets/${gen.portraitFolder}/</code> · ${gen.cultureLabel}${gen.cityName ? ` · ${gen.cityName}` : ''}）<br>当前立绘：<code>${gen.portrait || '(无)'}</code>`
         : '';
     if (gen?.portrait) {
-        const previewSrc = /^\/assets\/[^/]+\/[^/]+\.png$/i.test(gen.portrait) ? buildThumbUrl(gen.portrait) : gen.portrait;
+        const previewSrc = /^\/assets\/[^/]+\/[^/]+\.webp$/i.test(gen.portrait) ? buildThumbUrl(gen.portrait) : gen.portrait;
         els.genPortrait.innerHTML = `<img src="${previewSrc}" alt="${gen.generalName}" />`;
         els.genPortrait.classList.add('has-img');
     } else {
@@ -966,8 +966,8 @@ function bindSelectedImageToGeneral(): Promise<void> {
 async function bindSelectedImageToGeneralInner(): Promise<void> {
     const gen = generals.find((g) => g.generalId === selectedGeneralId);
     if (!gen || !selectedImage) return;
-    if (!selectedImage.toLowerCase().endsWith('.png')) {
-        els.bindStatus.textContent = '⚠ 立绘必须是 .png';
+    if (!selectedImage.toLowerCase().endsWith('.webp')) {
+        els.bindStatus.textContent = '⚠ 立绘必须是 .webp';
         els.bindStatus.style.color = '#e08a7a';
         return;
     }
@@ -1075,7 +1075,7 @@ function checkMissingPortraits(): void {
         const p = (g.portrait ?? '').trim();
         if (!p) {
             missing.push({ gen: g, reason: '未配置立绘路径' });
-        } else if (!/\.png$/i.test(p)) {
+        } else if (!/\.webp$/i.test(p)) {
             missing.push({ gen: g, reason: `立绘格式非 PNG：${p}` });
         } else if (pathToHash.size > 0 && !pathToHash.has(p)) {
             missing.push({ gen: g, reason: `立绘文件不存在：${p}` });

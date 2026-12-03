@@ -68,7 +68,7 @@ function buildDiskSet() {
             const st = fs.statSync(abs);
             if (st.isDirectory()) {
                 if (!['avg', 'chongfu', 'inbox', 'bgm_backup'].includes(f)) walk(abs);
-            } else if (f.toLowerCase().endsWith('.png')) {
+            } else if (f.toLowerCase().endsWith('.webp')) {
                 set.add('/' + path.relative(path.join(ROOT, 'public'), abs).replace(/\\/g, '/'));
             }
         }
@@ -93,8 +93,8 @@ function main() {
         if (base.startsWith('__多余__')) c = '多余';
         else if (base.startsWith('__暂留__')) c = '暂留';
         else if (base.startsWith('__闲置__')) c = '闲置';
-        else if (/^[0-9a-f-]{36}\.png$/i.test(base)) c = 'uuid';
-        else if (/^image \(\d+\)\.png$/.test(base)) c = 'image(N)';
+        else if (/^[0-9a-f-]{36}\.webp$/i.test(base)) c = 'uuid';
+        else if (/^image \(\d+\)\.webp$/.test(base)) c = 'image(N)';
         cats[c] = (cats[c] ?? 0) + 1;
     }
     console.log('死键构成:', JSON.stringify(cats));
