@@ -15496,7 +15496,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_zhaoge",
-                                "name": "河内",
+                                "name": "朝歌",
                                 "lat": 35.6,
                                 "lng": 114.18
                             }
@@ -21261,7 +21261,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [
                     {
                         "id": "city_zhaoge",
-                        "name": "河内",
+                        "name": "朝歌",
                         "lat": 35.6,
                         "lng": 114.18
                     }
@@ -21728,7 +21728,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "东郡白马城至延津河南岸",
             "routeVia": [
                 {
-                    "name": "河内",
+                    "name": "朝歌",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -21898,7 +21898,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "河内",
+                    "name": "朝歌",
                     "lat": 35.6,
                     "lng": 114.18
                 },
@@ -21911,7 +21911,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_zhaoge",
-                                "name": "河内",
+                                "name": "朝歌",
                                 "lat": 35.6,
                                 "lng": 114.18
                             }
@@ -22048,7 +22048,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "河内",
+                    "name": "朝歌",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -24369,7 +24369,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_zhaoge",
-                                "name": "河内",
+                                "name": "朝歌",
                                 "lat": 35.6,
                                 "lng": 114.18
                             }
@@ -26542,7 +26542,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "司州温县黄桥",
             "routeVia": [
                 {
-                    "name": "河内",
+                    "name": "朝歌",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -26697,7 +26697,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     "lng": 113.66
                 },
                 {
-                    "name": "河内",
+                    "name": "朝歌",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -28035,7 +28035,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                             },
                             {
                                 "id": "city_zhaoge",
-                                "name": "河内",
+                                "name": "朝歌",
                                 "lat": 35.6,
                                 "lng": 114.18
                             },
@@ -28846,7 +28846,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "司州汲郡枋头至豫州襄邑",
             "routeVia": [
                 {
-                    "name": "河内",
+                    "name": "朝歌",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -29329,7 +29329,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "河内",
+                    "name": "朝歌",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -31344,7 +31344,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "河内",
+                    "name": "朝歌",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -31850,7 +31850,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "河内",
+                    "name": "朝歌",
                     "lat": 35.6,
                     "lng": 114.18
                 },
@@ -31863,7 +31863,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_zhaoge",
-                                "name": "河内",
+                                "name": "朝歌",
                                 "lat": 35.6,
                                 "lng": 114.18
                             }
@@ -32005,7 +32005,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "河内",
+                "name": "朝歌",
                 "lat": 35.6,
                 "lng": 114.18
             }
@@ -34862,7 +34862,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             "targetName": "彭城东南泗水寒山堰",
             "routeVia": [
                 {
-                    "name": "河内",
+                    "name": "朝歌",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -35965,7 +35965,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "河内",
+                    "name": "朝歌",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -36315,7 +36315,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                     }
                 },
                 {
-                    "name": "河内",
+                    "name": "朝歌",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -37374,7 +37374,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                 "hops": [
                     {
                         "id": "city_zhaoge",
-                        "name": "河内",
+                        "name": "卫县",
                         "lat": 35.6,
                         "lng": 114.18
                     },
@@ -38270,7 +38270,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_zhaoge",
-                                "name": "河内",
+                                "name": "卫县",
                                 "lat": 35.6,
                                 "lng": 114.18
                             }
@@ -43605,7 +43605,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
         "strategicAnchors": [
             {
                 "kind": "depart",
-                "name": "河内",
+                "name": "卫县",
                 "lat": 35.6,
                 "lng": 114.18
             }
@@ -48198,7 +48198,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "河内",
+                    "name": "卫县",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {
@@ -49909,7 +49909,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
                         "hops": [
                             {
                                 "id": "city_zhaoge",
-                                "name": "河内",
+                                "name": "卫县",
                                 "lat": 35.6,
                                 "lng": 114.18
                             },
@@ -59743,7 +59743,7 @@ export const CHRONICLE_MAINLINE: readonly ChronicleMainlineEvent[] = [
             },
             "routeVia": [
                 {
-                    "name": "河内",
+                    "name": "淇县",
                     "lat": 35.6,
                     "lng": 114.18,
                     "leg": {

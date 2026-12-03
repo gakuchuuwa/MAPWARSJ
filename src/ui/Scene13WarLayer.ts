@@ -597,6 +597,7 @@ export class Scene13WarLayer {
     /** 尸体保留累加器（每方一个，攒够 1 留一具）：确定性均匀，不随机斑驳。见 corpseKeepChance */
     private corpseAcc: [number, number] = [0, 0];
     private riverCorpseCount = 0;
+    private readonly riverCorpseFlow = new WeakMap<Scene13GroundLayerGL, { x: number; y: number }>();
     /** 各方已阵亡人口（象车按 pop 加权，与 initPool 同口径），算留尸/溃逃比例用；每场开局在 initPool 处清零 */
     private deadPop: [number, number] = [0, 0];
     /** 本场已打了多少秒（真实秒，开场列阵也算）。见 HARD_STOP_SEC / NO_KILL_SEC */
@@ -10617,6 +10618,28 @@ export class Scene13WarLayer {
         this.skillKillQueue = rest;
     }
 
+    /** 地形未记录上下游，按整条河的水域主轴确定统一的画面流向。 */
+    private getRiverCorpseFlow(ground: Scene13GroundLayerGL): { x: number; y: number } {
+        const cached = this.riverCorpseFlow.get(ground);
+        if (cached) return cached;
+        const { width, height } = ground.data;
+        let count = 0, sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+        for (let row = 0; row < height; row++) {
+            for (let col = 0; col < width; col++) {
+                if (ground.smoothWater[row * width + col] < 0.6) continue;
+                const x = col * TAC_TILE_W, y = row * TAC_TILE_H;
+                count++;
+                sx += x; sy += y; sxx += x * x; syy += y * y; sxy += x * y;
+            }
+        }
+        const angle = Math.atan2(2 * (count * sxy - sx * sy), count * (sxx - syy) - sx * sx + sy * sy) / 2;
+        const x = Math.cos(angle), y = Math.sin(angle);
+        const sign = Math.abs(y) > Math.abs(x) && y < 0 ? -1 : 1;
+        const flow = { x: x * sign, y: y * sign };
+        this.riverCorpseFlow.set(ground, flow);
+        return flow;
+    }
+
     /**
      * 尸体推进：死亡动画播完后，部分河中尸体先漂行，再烙进地面。
      * 🔴 [2026-10-27 主人报「释放败战计，就是减兵，会卡一下」] 【败】同一帧折损几百人且全部留尸 ⇒ 3 秒后几百具同帧播完、
@@ -10642,24 +10665,33 @@ export class Scene13WarLayer {
 
             if (c.drift === undefined) {
                 c.drift = false;
-                if (hasCurrent(c.x, c.y) && ++this.riverCorpseCount % RIVER_CORPSE_DRIFT_INTERVAL === 0
+                if (river && hasCurrent(c.x, c.y) && ++this.riverCorpseCount % RIVER_CORPSE_DRIFT_INTERVAL === 0
                     && drifting < RIVER_CORPSE_DRIFT_LIMIT) {
                     const driftIndex = this.riverCorpseCount / RIVER_CORPSE_DRIFT_INTERVAL - 1;
                     const duration = RIVER_CORPSE_DRIFT_MIN_SEC + driftIndex % (RIVER_CORPSE_DRIFT_MAX_SEC - RIVER_CORPSE_DRIFT_MIN_SEC + 1);
                     const stopAge = DEATH_ANIM + duration;
-                    // 地形只有水域，沿局部连续水面最长的方向模拟漂流。
+                    // 局部方向贴合河弯，但始终取与全河流向一致的一端。
+                    const flow = this.getRiverCorpseFlow(river);
                     let bestLength = 1;
+                    let bestAlignment = 0;
                     for (const axis of RIVER_CORPSE_AXES) {
+                        const dot = axis.x * flow.x + axis.y * flow.y;
+                        const alignment = Math.abs(dot);
+                        if (alignment < 0.5) continue;
+                        const sign = Math.sign(dot);
+                        const x = axis.x * sign, y = axis.y * sign;
+                        if (!hasCurrent(c.x + x * 24, c.y + y * 24)) continue;
                         let length = 0;
-                        for (const sign of [-1, 1]) {
+                        for (const probeSide of [-1, 1]) {
                             for (let distance = 24; distance <= 720; distance += 48) {
-                                if (!hasCurrent(c.x + sign * axis.x * distance, c.y + sign * axis.y * distance)) break;
+                                if (!hasCurrent(c.x + probeSide * x * distance, c.y + probeSide * y * distance)) break;
                                 length++;
                             }
                         }
-                        if (length > bestLength && hasCurrent(c.x + axis.x * 24, c.y + axis.y * 24)) {
+                        if (length > bestLength || (length === bestLength && alignment > bestAlignment)) {
                             bestLength = length;
-                            c.drift = { ...axis, stopAge };
+                            bestAlignment = alignment;
+                            c.drift = { x, y, stopAge };
                         }
                     }
                 }
