@@ -31,7 +31,7 @@ import { clampMapWaterRatio, enrichDeBattlefieldMidfield } from './Scene13MapWat
 import { BATTLEFIELDS } from '../../data/Battlefields';
 
 /** 已制作专属古地理烘焙图（public/battlefields/site_bf_*.json）的野战战场白名单 */
-const BAKED_BATTLEFIELD_SITE_IDS = new Set<string>(['bf_wenquanguan', 'bf_bosimen', 'bf_haidasipaisihe', 'bf_changping']);
+const BAKED_BATTLEFIELD_SITE_IDS = new Set<string>(['bf_wenquanguan', 'bf_bosimen', 'bf_haidasipaisihe', 'bf_changping', 'bf_kanni']);
 const BAKED_EVENT_SITE_IDS = new Set([
     'evt_0266', 'evt_0273', 'evt_0290', 'evt_0299', 'evt_0335', 'evt_0336', 'evt_0342', 'evt_0343', 'evt_0352', 'evt_0357',
     'evt_0368', 'evt_0372', 'evt_0373', 'evt_0374', 'evt_0375', 'evt_0380',
@@ -143,7 +143,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 const wRatio = calcWaterRatio(site);
                 const skelHmin = site?.header?.skeleton?.hmin ?? (this.environmentPlan?.elevationM ?? 0);
                 const skelHmax = site?.header?.skeleton?.hmax ?? skelHmin;
-                if (eventSiteId === siteId && this.environmentPlan) {
+                if ((eventSiteId === siteId || siteId === 'bf_kanni') && this.environmentPlan) {
                     this.environmentPlan.waterKind = site.header?.waterVariant === 'river' ? 'river' : 'none';
                 }
                 if (this.environmentPlan && this.environmentPlan.elevationM === null && site?.header?.skeleton?.hmin !== undefined) {
@@ -255,6 +255,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
         const isJaxartes329 = rawMapData?.header?.skeleton?.siteId === 'bf_xierhe';
         const isHydaspes = rawMapData?.header?.skeleton?.siteId === 'bf_haidasipaisihe';
         const isChangping = rawMapData?.header?.skeleton?.siteId === 'bf_changping';
+        const isCannae = rawMapData?.header?.skeleton?.siteId === 'bf_kanni';
         const isYique = rawMapData?.header?.skeleton?.siteId === 'evt_0273';
         const isEyu = rawMapData?.header?.skeleton?.siteId === 'evt_0299';
         const isBakedEvent = BAKED_EVENT_SITE_IDS.has(rawMapData?.header?.skeleton?.siteId);
@@ -363,7 +364,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 for (const sp of siegeBuildings) foundations.push({ x: sp.x, y: sp.y, r: 2.5, dirt: 0.86 });
                 for (const fd of foundations) glLayer.carveFoundation(fd.x, fd.y, VW, VH, fd.r, isSogdianRock ? 0 : fd.dirt ?? 0.88);
                 // 这些专用野战图已设定谷地或河岸高程，跳过会覆盖全图高程的通用造丘。
-                if (!this.deCity && !isPersianGate && !isJaxartes329 && !isHydaspes && !isChangping && !isBakedEvent) {
+                if (!this.deCity && !isPersianGate && !isJaxartes329 && !isHydaspes && !isChangping && !isCannae && !isBakedEvent) {
                     const fieldProtect = [...foundations];
                     for (const sp of this.spawns) {
                         if (!sp.commander) fieldProtect.push({ x: sp.x, y: sp.y, r: 2.8 });

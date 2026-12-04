@@ -699,7 +699,9 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 41.2966,
         lng: 16.1513,
         scriptYear: -216,
-        note: '坎尼会战（前216，汉尼拔破罗马军）。按史：今意大利巴列塔市坎内德拉巴塔利亚（Canne della Battaglia）遗址，考古确认。本批只加战场点，未配剧本事件、不画路。',
+        // 《通史》3.113–114：罗马面南、迦太基面北，罗马右翼和迦太基左翼临河。
+        fronts: { luoma_gongheguo: 'N', buni: 'S' },
+        note: '坎尼会战（公元前216年）。波利比乌斯《通史》第三卷载会战发生于奥菲杜斯河畔。地图以今意大利巴列塔市坎内德拉巴塔利亚遗址附近为代表点，交战的精确位置尚无定论。',
     },
     {
         id: 'bf_bingshang',

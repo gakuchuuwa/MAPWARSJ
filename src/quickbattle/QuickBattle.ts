@@ -34,10 +34,11 @@ import {
     getFactionEliteConfig,
     getEliteTierDisplayName,
 } from '../data/ExpeditionLegions';
-import type { GeneralFirstBattle } from '../data/GeneralFirstBattles';
+import { GENERAL_FIRST_BATTLES, type GeneralFirstBattle } from '../data/GeneralFirstBattles';
 import {
     FIRST_BATTLE_KIND_LABEL,
     firstBattleKindOf,
+    getFirstBattleBackground,
     type FirstBattleKind,
 } from '../data/GeneralFirstBattleBackgrounds';
 import { CHRONICLE_MAINLINE } from '../data/chronicle/ChronicleMainline.generated';
@@ -100,6 +101,35 @@ const CITY_TYPE_LABEL: Record<string, string> = {
  *  🔴 [2026-11-19 主人令] 名将经典战役（1022 场）兵力必须与历史模式同一场一致，改用编年史 myTroops/enemyTroops。 */
 const QUICK_BATTLE_FIELD_TROOPS = 20_000;
 const QUICK_BATTLE_SIEGE_TROOPS = 15_000;
+
+/**
+ * 🔴 [2026-12-04 主人令「在即时战斗中添加坎尼会战」] 主线不补名战，只在即时战斗的史实战役里打。
+ * 武将、地点取 GENERAL_FIRST_BATTLES；背景取该场已有的史料文案（ClassicBattleBriefings，出处波利比乌斯、李维）。
+ * 🔴 [2026-12-04 主人令「先设计兵力，只改这场会战，兵力就一波。罗马 1,000 人 vs 迦太基 581 人」]
+ *   oneWave：兵力按史实原数（不夹 3 万），战术层按兵多方折成 1000 模、一波全上，不分批补兵。
+ *   坎尼：罗马步兵 8 万＋骑兵 6000＝8.6 万，迦太基步兵 4 万＋骑兵 1 万＝5 万（波利比乌斯·通史·第三卷）。
+ */
+const QUICK_EXTRA_CLASSICS = [
+    { generalId: 'gen_hannibal', season: Season.夏, myTroops: 50_000, enemyTroops: 86_000, oneWave: true },
+];
+/** 一波上场的史实战役（键＝经典战 key） */
+const ONE_WAVE_CLASSIC_KEYS = new Set(QUICK_EXTRA_CLASSICS.filter((x) => x.oneWave).map((x) => x.generalId));
+
+function quickExtraClassicEvents() {
+    return QUICK_EXTRA_CLASSICS.map((x) => {
+        const base = GENERAL_FIRST_BATTLES[x.generalId];
+        if (!base) throw new Error(`即时战斗史实战役缺武将首战数据：${x.generalId}`);
+        return {
+            id: x.generalId,
+            kind: 'battle' as const,
+            season: x.season as number,
+            // battleId＝首战表键：开战后战术层按它取史实年份与进场播报（getClassicBattleById）
+            battle: { ...base, battleId: x.generalId, myTroops: x.myTroops, enemyTroops: x.enemyTroops } as GeneralFirstBattle,
+            strategic: [] as string[],
+            tactical: [getFirstBattleBackground(x.generalId)],
+        };
+    });
+}
 
 function rand<T>(arr: readonly T[]): T | undefined {
     return arr.length ? arr[Math.floor(Math.random() * arr.length)] : undefined;
@@ -429,8 +459,9 @@ class QuickBattle {
     private buildClassicEntries(): ClassicBattleEntry[] {
         const cm = this.app.cityManager;
         const rows: { entry: ClassicBattleEntry; season: number; order: number }[] = [];
-        for (let i = 0; i < CHRONICLE_MAINLINE.length; i++) {
-            const ev = CHRONICLE_MAINLINE[i];
+        const sources = [...CHRONICLE_MAINLINE, ...quickExtraClassicEvents()];
+        for (let i = 0; i < sources.length; i++) {
+            const ev = sources[i];
             if (ev.kind !== 'battle' || !ev.battle) continue;
             const fb = ev.battle;
             const hero = this.resolveGeneral(fb.generalId, undefined, fb.targetCityId);
@@ -1615,6 +1646,7 @@ class QuickBattle {
         at.isFirstBattleHero = true;
         at.firstBattleRole = 'attacker';
         at.forceFirstBattleField = true;            // 靠近据点也打野战，不转攻城
+        if (classic && ONE_WAVE_CLASSIC_KEYS.has(classic.key)) at.oneWaveTroops = dt.oneWaveTroops = true;
         at.firstBattlePairEnemyId = defender.id;     // 只和对方接战
         dt.isFirstBattleFieldEnemy = true;
         dt.firstBattlePairHeroId = attacker.id;
@@ -2088,43 +2120,4 @@ const PANEL_CSS = `
 #quick-battle-backdrop .qb-lh-name{font-size:18px;font-weight:700;color:#fff2d6;margin:2px 0}
 #quick-battle-backdrop .qb-lh-meta{font-size:12px;color:#c9ba9b}
 #quick-battle-backdrop .qb-loading-vs-tag{font-size:20px;font-weight:800;color:#e0b458;padding:0 4px}
-#quick-battle-backdrop .qb-loading-bg{font-size:14px;line-height:1.65;color:#e8dec8;background:rgba(0,0,0,.32);padding:10px 12px;border-radius:6px;border-left:3px solid #c9a050}
-`;
-
-function appReady(app: GameApp): boolean {
-    const a = app as unknown as Record<string, unknown>;
-    return !!(app.cityManager && app.combatSystem && app.historicalEventManager
-        && a.aiController && a.recruitmentSystem && app.cameraFollowUI && a.saveManager);
-}
-
-/** 等游戏本体初始化完（军团管理器、战斗钩子都就位）再挂面板；从一打开就用深色底盖住战略地图 */
-export function startQuickBattleMode(app: GameApp): void {
-    document.title = 'MAPWAR·即时战斗';
-    const backdrop = new Backdrop();
-    backdrop.say('即时战斗：等游戏加载完…');
-    const t0 = performance.now();
-    const timer = setInterval(() => {
-        if (!appReady(app)) {
-            if (performance.now() - t0 > 120_000) backdrop.say('即时战斗：游戏两分钟还没加载完，请刷新页面');
-            return;
-        }
-        clearInterval(timer);
-        try {
-            // 先解除历史模式/剧本年份闸门，再采集武将（否则开局默认历史模式前 800 年会把未登场名将名字改称「XX将军」、把势力名改称古典泛称）
-            if (app.playerHero) (app.playerHero as unknown as Record<string, unknown>).autoPlan = 'melee';
-            setGameModeProvider(() => 'melee');
-            setCentenarianYearProvider(() => null);
-            setScriptYearProvider(() => null);
-            setWonderGateYearProvider(() => null);
-            refreshEraFactionDisplays(null);
-            (app as unknown as { syncCityFoundedTypes?: () => void }).syncCityFoundedTypes?.();
-
-            const qb = new QuickBattle(app, backdrop);
-            qb.init();
-            (window as unknown as { quickBattle?: QuickBattle }).quickBattle = qb;
-        } catch (e) {
-            console.error('[即时战斗] 面板初始化失败', e);
-            backdrop.say(`即时战斗初始化失败：${e instanceof Error ? e.message : String(e)}`);
-        }
-    }, 300);
-}
+#quick-battle-backdrop .qb-loading-bg{font-size:14px;line-height:1.65;color:#e8dec8;background:rgba(0,0,0,.32);padding:10px 12px;border-radius:6
