@@ -664,7 +664,11 @@ function startScene13War(
     // 🔴 [2026-11-18 主人令] 陆战进场兵力＝数据层史实兵力原样夹到 3 万以内（不再 1:1 取胜方）；
     //    战后残兵按「剩下几成」折回战略地图上的真实兵力
     // 🔴 [2026-11-18 主人令「改为分三批，兵力上限改为 3 万」] 陆战上限现为 3 万（TACTICAL_TROOPS_MAX）。
-    const tac = tacticalTroops(attacker.troops, defender.troops, historicalWinner);
+    // 🔴 [2026-12-04 主人令「只改这场会战，兵力就一波」] 即时战斗标了一波上场的史实战役（坎尼）：兵力按史实原数，不夹 3 万
+    const oneWave = [attacker, defender].some((u) => u.getEntity?.()?.oneWaveTroops === true);
+    const tac = oneWave
+        ? { attacker: Math.max(1, Math.round(attacker.troops)), defender: Math.max(1, Math.round(defender.troops)) }
+        : tacticalTroops(attacker.troops, defender.troops, historicalWinner);
     const backToReal = (sv: number, tacN: number, real: number) =>
         Math.max(0, Math.round(real * Math.max(0, Math.min(1, sv / Math.max(1, tacN)))));
     app.scene13War.onDecision = (winner, survivors) => {
@@ -684,6 +688,7 @@ function startScene13War(
         defenderGeneralId,
         attackerTroops: tac.attacker,
         defenderTroops: tac.defender,
+        oneWave,
         attackerBonus: bonus?.attacker,
         defenderBonus: bonus?.defender,
         // [2026-09-19] 双方史实精锐番号传递给战术演出及 CombatUI 战术布局展示

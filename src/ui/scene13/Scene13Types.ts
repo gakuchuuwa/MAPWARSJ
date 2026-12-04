@@ -693,6 +693,8 @@ export interface Scene13WarInit {
     attackerTroops: number;
     /** 守方总兵力 */
     defenderTroops: number;
+    /** 🔴 [2026-12-04 主人令] 一波上场：按兵多方折成 SIDE_CAP 模，双方全部兵力开局一次出完，不分批补兵（即时战斗坎尼） */
+    oneWave?: boolean;
     /** [2026-08-11] 每兵总加成（八环战力比除掉兵力后的部分，作用在伤害上）；缺省 1 = 无加成 */
     attackerBonus?: number;
     /** 🔴 [2026-11-09] 经典战（名将军团 isFirstBattleHero 参战）——只给探针分类统计用 */

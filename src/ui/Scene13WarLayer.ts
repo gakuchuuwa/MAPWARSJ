@@ -3050,6 +3050,11 @@ export class Scene13WarLayer {
             this.troopsPerSprite = 1;
             this.sideCap = SIDE_CAP;
             this.trigger = TRIGGER;
+        } else if (init.oneWave) {
+            // 一波上场：兵多方正好 SIDE_CAP 模（坎尼 8.6 万 → 1 模＝86 兵，罗马 1000 对迦太基约 581）
+            this.troopsPerSprite = Math.max(1, Math.ceil(Math.max(init.attackerTroops, init.defenderTroops) / SIDE_CAP));
+            this.sideCap = SIDE_CAP;
+            this.trigger = TRIGGER;
         } else {
             this.troopsPerSprite = SPRITE_TROOPS;
             this.sideCap = SIDE_CAP;
@@ -3261,6 +3266,8 @@ export class Scene13WarLayer {
                 const lanes2 = lanes;
                 // 兵力按总量平分到各口（1 精灵 = 本场 troopsPerSprite 兵；口少的一边每口出得快）
                 const poolPer = Math.max(1, Math.round(side.troops / this.troopsPerSprite / n));
+                // 一波上场：取整丢掉的余数逐口补 1，总数对上史实折算（坎尼迦太基 5 万 ÷ 86 ＝ 581）
+                const extraLanes = init.oneWave ? Math.max(0, Math.round(side.troops / this.troopsPerSprite) - poolPer * n) : 0;
                 // 每一排里最宽那一队的横宽（px）：列数 × 本兵种列距 + 体宽；队距按它拉开（见下 colSpacing）
                 const LANE_GAP = 120;
                 /** 主将队与同排邻队之间至少留出的空隙（px）：普通队之间是 LANE_GAP，主将队左右各占一半，取一半即可看起来一样空 */
@@ -3348,7 +3355,7 @@ export class Scene13WarLayer {
                     this.spawns.push({
                         f: side.f, key, x, y,
                         // 人口折算：象/车 2、炮 3 → 精灵数按比例减少，单个精灵代表的兵额同比增加，总兵力守恒
-                        pool: Math.max(1, Math.round(poolPer / popCostOf(key))),
+                        pool: Math.max(1, Math.round((poolPer + (idx < extraLanes ? 1 : 0)) / popCostOf(key))),
                         pop: popCostOf(key),
                         spawned: 0,
                         slotN: 0,
@@ -3386,6 +3393,11 @@ export class Scene13WarLayer {
             this.initPool = [0, 1].map(f =>
                 Math.max(1, this.spawns.reduce((n, s) => n + (s.f === f ? s.pool * s.pop : 0), 0)),
             ) as [number, number];
+            // 一波上场：每口出兵额度放宽到装得下本口全部兵源（多人口兵种、口数不足 10 时也不留到第二批）
+            if (init.oneWave && !this.skirmish) {
+                const need = this.spawns.reduce((m, s) => Math.max(m, s.pool * Math.max(1, s.pop)), 0);
+                this.sideCap = Math.max(SIDE_CAP, need * SIDE_LANES);
+            }
 
             // 🔴 [2026-08-22 主人定] 攻城战：按守方城级给攻方配备攻城武器（正常参战兵种，前置到攻方前排）
             // 🔴 [2026-09-03 主人定] 城寨(stockade)攻击方不带攻城武器——和野战一样直接开战

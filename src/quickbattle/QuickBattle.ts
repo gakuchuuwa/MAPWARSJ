@@ -48,6 +48,7 @@ import { CULTURE_NAMES, getCityRegion, type RegionType } from '../systems/Region
 import { setEraTimeGateProvider } from '../systems/MilitaryTechState';
 import { setStrategicSkillsOffProvider } from '../combat/GeneralSkillCombat';
 import { TerrainSpeedSystem } from '../core/TerrainSpeedSystem';
+import { findBattlefieldOfGeneralEvent } from '../data/Battlefields';
 import { GameConfig } from '../config/GameConfig';
 import { releaseDeploy } from '../legion/DeployGate';
 import {
@@ -245,6 +246,7 @@ class SearchSelect {
             this.input.value = this.labelOf(this.value);   // 敲了一半没选 → 还原成当前选中项
         }, 150));
         this.input.addEventListener('keydown', (e) => {
+            e.stopPropagation();
             if (e.key === 'Enter') {
                 const first = this.list.querySelector<HTMLDivElement>('.qb-opt');
                 first?.dispatchEvent(new MouseEvent('mousedown'));
@@ -313,6 +315,39 @@ class SearchSelect {
 
 function escapeHtml(s: string): string {
     return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+}
+
+type YearQuery =
+    | { kind: 'single'; year: number }
+    | { kind: 'range'; min: number; max: number };
+
+function parseSingleYearToken(raw: string): number | null {
+    const s = raw.trim().toLowerCase().replace(/年/g, '').replace(/\s+/g, '');
+    if (!s) return null;
+    const isBc = /^(?:公元前|前|bc|-)/.test(s) || /bc$/.test(s);
+    const numStr = s.replace(/^(?:公元前|公元|前|bc|ad|[+-])/, '').replace(/(?:bc|ad)$/, '');
+    if (!/^\d+$/.test(numStr)) return null;
+    const n = parseInt(numStr, 10);
+    if (!Number.isFinite(n) || n === 0) return null;
+    return isBc ? -n : n;
+}
+
+/** 解析年份查找输入：支持单年（如 前216 / -216 / 208 / 1560）与区间（如 -300~-200 / 前300-前200 / 200~300） */
+function parseYearQuery(raw: string): YearQuery | null {
+    const text = raw.trim();
+    if (!text) return null;
+    // 先试区间分隔：~ / ～ / 到 / 至 / 空格- / 非开头的 -
+    const rangeSep = text.match(/^(.+?)\s*(?:[~～到至]|(?<=[\d年])\s*[-—–]\s*)(.+)$/);
+    if (rangeSep) {
+        const a = parseSingleYearToken(rangeSep[1]);
+        const b = parseSingleYearToken(rangeSep[2]);
+        if (a !== null && b !== null) {
+            return { kind: 'range', min: Math.min(a, b), max: Math.max(a, b) };
+        }
+    }
+    const single = parseSingleYearToken(text);
+    if (single !== null) return { kind: 'single', year: single };
+    return null;
 }
 
 // ───────────────────────────── 即时战斗主体 ─────────────────────────────
@@ -425,12 +460,17 @@ class QuickBattle {
     private status!: HTMLDivElement;
     private mode: PanelMode = 'classic';
     private classicFilter: ClassicKindFilter = 'all';
+    private classicYearInput!: HTMLInputElement;
+    private classicYearQuery: YearQuery | null = null;
     private classicSel!: SearchSelect;
     private metaCard!: HTMLDivElement;
     private attPortraitBox!: HTMLDivElement;
     private defPortraitBox!: HTMLDivElement;
     private customControlsWrap!: HTMLDivElement;
     private classicControlsWrap!: HTMLDivElement;
+    private vsBadgeEl!: HTMLDivElement;
+    private autoNextEnabled = false;
+    private autoNextChk: HTMLInputElement | null = null;
 
     private attFaction!: SearchSelect;
     private attGeneral!: SearchSelect;
@@ -585,13 +625,13 @@ class QuickBattle {
         this.clearWorldLegions();
         this.captureErrors();
         this.buildPanel();
+        this.setLobbyVisible(true);
         this.backdrop.say('');
-        // 默认按年代顺序从第一场历史战役开始，逐场自动推进
+        // 默认按年代顺序从第一场史实战役开始
         this.pickNextClassic();
-        // 打开页面第一次出选择画面也倒计时 30 秒自动开局（主人：「不是让你设计30秒开局吗」）
-        this.say(`已载入 ${this.classics.length} 场历史真实战役（按年代顺序）。${QuickBattle.AUTO_NEXT_SEC} 秒内可自由选择战役或切换随机战斗，到时自动开局。`);
-        this.startCountdown();
-        // 🔴 [2026-11-07] 下注窗口就在这 30 秒里开着（回到选择画面即开窗，开战封盘）
+        this.say(`已载入 ${this.classics.length} 场史实战役。可按年份、战型或关键词检索，选好后点击「开始战斗」。`);
+        if (this.autoNextEnabled) this.startCountdown();
+        // 🔴 [2026-11-07] 下注窗口就在选人阶段开着（回到选择画面即开窗，开战封盘）
         this.app.live?.beginBetRound?.();
         setInterval(() => this.watch(), 400);
         // 遮罩跟着战术画面走：选人、等进场、战术素材载入中、收场都盖住战略地图；战术画面开始淡入才撤。
@@ -705,6 +745,11 @@ class QuickBattle {
 
     // ── 界面 ──
 
+    private setLobbyVisible(visible: boolean): void {
+        this.panel.classList.toggle('qb-hidden', !visible);
+        document.body.classList.toggle('qb-lobby-open', visible);
+    }
+
     private buildPanel(): void {
         const style = document.createElement('style');
         style.textContent = PANEL_CSS;
@@ -714,29 +759,29 @@ class QuickBattle {
         p.id = 'quick-battle-panel';
         this.panel = p;
 
-        // 1. 顶部标题与模式切换栏（经典战役 531 场 vs 随机/自由战斗）
+        // 1. 顶部标题与模式切换栏（史实战役 vs 随机战役）
         const header = document.createElement('div');
         header.className = 'qb-header';
-        header.innerHTML = `<div class="qb-title">MAPWAR · 即时战术对战</div>`;
+        header.innerHTML = `<div class="qb-title-wrap"><div class="qb-title">MAPWAR · 即时战斗</div><div class="qb-subtitle">跨时代历史战术沙盘对战</div></div>`;
 
         const modeTabs = document.createElement('div');
         modeTabs.className = 'qb-mode-tabs';
         const btnClassic = document.createElement('button');
         btnClassic.type = 'button';
         btnClassic.dataset.mode = 'classic';
-        btnClassic.textContent = `📜 名将经典战役（${this.classics.length} 场）`;
+        btnClassic.textContent = `📜 史实战役（${this.classics.length} 场）`;
         btnClassic.addEventListener('click', () => this.setMode('classic'));
 
         const btnRandom = document.createElement('button');
         btnRandom.type = 'button';
         btnRandom.dataset.mode = 'random';
-        btnRandom.textContent = '🎲 随机 / 自由战斗';
+        btnRandom.textContent = '🎲 随机战役';
         btnRandom.addEventListener('click', () => this.setMode('random'));
 
         modeTabs.append(btnClassic, btnRandom);
         header.appendChild(modeTabs);
 
-        // 2. 经典战役专属选择栏（分类过滤 + 搜索下拉 + 随机抽取按钮）
+        // 2. 史实战役专属筛选栏（战型过滤 + 年份查找 + 战役搜索下拉）
         this.classicControlsWrap = document.createElement('div');
         this.classicControlsWrap.className = 'qb-classic-bar';
 
@@ -764,44 +809,71 @@ class QuickBattle {
             fb.addEventListener('click', () => {
                 this.classicFilter = fk;
                 this.syncClassicFilterButtons();
-                this.classicSel.setOptions(this.classicOptions(fk), true);
-                if (!this.classicSel.get()) this.pickNextClassic();
-                else this.refreshPreview();
+                this.applyClassicFilters(true);
             });
             filterRow.appendChild(fb);
         }
 
         const classicPickRow = document.createElement('div');
         classicPickRow.className = 'qb-classic-pick-row';
+
+        // 年份查找框
+        const yearField = document.createElement('div');
+        yearField.className = 'qb-field qb-year-field';
+        const yearCap = document.createElement('div');
+        yearCap.className = 'qb-cap';
+        yearCap.textContent = '📅 按年份查找（支持负数/前/区间）';
+        const yearRow = document.createElement('div');
+        yearRow.className = 'qb-row';
+        const yearInput = document.createElement('input');
+        yearInput.type = 'text';
+        yearInput.placeholder = '如 前216、-216、208、-300~-200';
+        yearInput.title = '输入公元前或公元年份（如 前216、-216、208、1560）或区间（如 -300~-200）快速筛选战役';
+        this.classicYearInput = yearInput;
+        const yearClear = document.createElement('button');
+        yearClear.type = 'button';
+        yearClear.className = 'qb-clear';
+        yearClear.textContent = '×';
+        yearClear.title = '清空年份筛选';
+        yearClear.addEventListener('click', () => {
+            yearInput.value = '';
+            this.classicYearQuery = null;
+            this.applyClassicFilters(true);
+            yearInput.focus();
+        });
+        yearInput.addEventListener('keydown', (e) => {
+            e.stopPropagation();
+            if (e.key === 'Enter') {
+                this.onYearQueryChange(true);
+                yearInput.blur();
+            } else if (e.key === 'Escape') {
+                yearInput.blur();
+            }
+        });
+        yearInput.addEventListener('input', () => this.onYearQueryChange(false));
+        yearRow.append(yearInput, yearClear);
+        yearField.append(yearCap, yearRow);
+
         this.classicSel = new SearchSelect(
-            '选择名将经典战役（可搜战役名、年份、地点、双方名将、势力）',
-            `输入关键词搜索 ${this.classics.length} 场经典战役（不选＝随机经典战役）`,
+            '🔍 选择史实战役（可搜战役名、年份、地点、双方名将、势力）',
+            `输入关键词搜索 ${this.classics.length} 场史实战役`,
             Math.max(1200, this.classics.length),
         );
-        this.classicSel.setOptions(this.classicOptions('all'));
+        this.classicSel.setOptions(this.classicOptions('all').options);
         this.classicSel.onChange = () => {
             if (this.classicSel.get()) this.mode = 'classic';
             this.syncModeTabs();
             this.refreshPreview();
         };
 
-        const btnRandClassic = document.createElement('button');
-        btnRandClassic.type = 'button';
-        btnRandClassic.className = 'qb-rand-classic-btn';
-        btnRandClassic.textContent = '🎲 随机换一场经典战';
-        btnRandClassic.addEventListener('click', () => {
-            this.setMode('classic');
-            this.pickRandomClassic();
-        });
-
-        classicPickRow.append(this.classicSel.root, btnRandClassic);
+        classicPickRow.append(yearField, this.classicSel.root);
         this.classicControlsWrap.append(filterRow, classicPickRow);
 
         // 3. 时间 · 地点 · 背景介绍 信息卡
         this.metaCard = document.createElement('div');
         this.metaCard.className = 'qb-meta-card';
 
-        // 4. 左右攻守双方卡片（含武将立绘 + 自由对战选择器）
+        // 4. 左右攻守双方卡片（含自由对战选择器与居中 VS 徽章）
         const facOpts: Opt[] = FACTIONS
             .filter((f) => this.generals.some((g) => g.factionId === f.id))
             .map((f) => ({ value: f.id, label: f.name, sub: f.id, search: `${f.name} ${f.id}`.toLowerCase() }));
@@ -844,6 +916,11 @@ class QuickBattle {
         this.attPortraitBox = attPortrait;
         this.defPortraitBox = defPortrait;
 
+        const vsBadge = document.createElement('div');
+        vsBadge.className = 'qb-vs-badge';
+        vsBadge.innerHTML = '<span>VS</span>';
+        this.vsBadgeEl = vsBadge;
+
         const mid = document.createElement('div');
         mid.className = 'qb-mid';
         const midTitle = document.createElement('div');
@@ -871,43 +948,27 @@ class QuickBattle {
         this.regionSel.setOptions(this.regionOptions());
         this.regionSel.onChange = () => this.refreshPreview();
 
-        const randCustomBtn = document.createElement('button');
-        randCustomBtn.type = 'button';
-        randCustomBtn.className = 'qb-rand-custom-btn';
-        randCustomBtn.textContent = '🎲 随机抽取攻守武将';
-        randCustomBtn.addEventListener('click', () => this.pickRandomCustomPreview());
-
-        mid.append(midTitle, kindRow, this.citySel.root, this.regionSel.root, randCustomBtn);
+        mid.append(midTitle, kindRow, this.citySel.root, this.regionSel.root);
 
         this.customControlsWrap = document.createElement('div');
         this.customControlsWrap.className = 'qb-body';
-        this.customControlsWrap.append(attBox, mid, defBox);
-        // 把自定义下拉挂在数组里供模式切换显隐（立绘始终显示）
+        this.customControlsWrap.append(attBox, vsBadge, mid, defBox);
+        // 把自定义下拉挂在数组里供模式切换显隐
         (this.customControlsWrap as unknown as { _sideCustoms: HTMLElement[] })._sideCustoms = [attCustom, defCustom, mid];
 
         const actions = document.createElement('div');
         actions.className = 'qb-actions';
-        const go = document.createElement('button');
-        go.type = 'button';
-        go.className = 'qb-go';
-        go.textContent = '⚔ 开战';
-        go.addEventListener('click', () => this.launch());
-        this.goBtn = go;
 
-        const nextClassicBtn = document.createElement('button');
-        nextClassicBtn.type = 'button';
-        nextClassicBtn.textContent = '📜 随机经典战';
-        nextClassicBtn.addEventListener('click', () => {
-            this.setMode('classic');
-            this.pickRandomClassic();
-        });
+        const leftActions = document.createElement('div');
+        leftActions.className = 'qb-actions-group';
 
-        const reset = document.createElement('button');
-        reset.type = 'button';
-        reset.textContent = '🎲 随机自由战';
-        reset.addEventListener('click', () => {
-            this.setMode('random');
-            this.pickRandomCustomPreview();
+        const randOneBtn = document.createElement('button');
+        randOneBtn.type = 'button';
+        randOneBtn.className = 'qb-btn-secondary';
+        randOneBtn.textContent = '🎲 随机换一场';
+        randOneBtn.addEventListener('click', () => {
+            if (this.mode === 'classic') this.pickRandomClassic();
+            else this.pickRandomCustomPreview();
         });
 
         const replayBtn = document.createElement('button');
@@ -919,7 +980,41 @@ class QuickBattle {
         replayBtn.addEventListener('click', () => this.replayLastBattle());
         this.replayBtn = replayBtn;
 
-        actions.append(nextClassicBtn, reset, replayBtn, go);
+        leftActions.append(randOneBtn, replayBtn);
+
+        const rightActions = document.createElement('div');
+        rightActions.className = 'qb-actions-group';
+
+        const autoLabel = document.createElement('label');
+        autoLabel.className = 'qb-auto-toggle';
+        autoLabel.title = '勾选后，选人界面将在 30 秒后自动开战并连续播放';
+        const autoChk = document.createElement('input');
+        autoChk.type = 'checkbox';
+        autoChk.checked = this.autoNextEnabled;
+        autoChk.addEventListener('change', () => {
+            this.autoNextEnabled = autoChk.checked;
+            if (this.autoNextEnabled && !this.active) {
+                this.startCountdown();
+                this.say(`已开启自动连播：${QuickBattle.AUTO_NEXT_SEC} 秒后自动开战。`);
+            } else {
+                this.stopCountdown();
+                this.say('已关闭自动连播，可自由挑选战役后手动开战。');
+            }
+        });
+        this.autoNextChk = autoChk;
+        const autoText = document.createElement('span');
+        autoText.textContent = `自动连播（${QuickBattle.AUTO_NEXT_SEC}秒）`;
+        autoLabel.append(autoChk, autoText);
+
+        const go = document.createElement('button');
+        go.type = 'button';
+        go.className = 'qb-go';
+        go.textContent = '⚔ 开始战斗';
+        go.addEventListener('click', () => this.launch());
+        this.goBtn = go;
+
+        rightActions.append(autoLabel, go);
+        actions.append(leftActions, rightActions);
 
         this.status = document.createElement('div');
         this.status.className = 'qb-status';
@@ -929,6 +1024,45 @@ class QuickBattle {
         this.syncModeTabs();
         this.syncClassicFilterButtons();
         this.syncKind();
+    }
+
+    private onYearQueryChange(explicitEnter: boolean): void {
+        const raw = this.classicYearInput.value.trim();
+        if (!raw) {
+            this.classicYearQuery = null;
+            this.applyClassicFilters(true);
+            return;
+        }
+        const parsed = parseYearQuery(raw);
+        if (!parsed) {
+            if (explicitEnter) {
+                this.say('年份格式未识别：请输入如「前216」「-216」「208」或区间「-300~-200」。', true);
+            }
+            return;
+        }
+        this.classicYearQuery = parsed;
+        this.applyClassicFilters(false);
+    }
+
+    private applyClassicFilters(keepCurrent: boolean): void {
+        const res = this.classicOptions(this.classicFilter, this.classicYearQuery);
+        this.classicSel.setOptions(res.options, keepCurrent);
+        if (!this.classicSel.get() && res.options.length > 0) {
+            this.classicSel.set(res.options[0].value, true);
+        }
+        this.refreshPreview();
+        if (this.classicYearQuery) {
+            const qLabel = this.classicYearQuery.kind === 'single'
+                ? formatYear(this.classicYearQuery.year)
+                : `${formatYear(this.classicYearQuery.min)} 至 ${formatYear(this.classicYearQuery.max)}`;
+            if (res.exactCount > 0) {
+                this.say(`年份检索【${qLabel}】：找到 ${res.exactCount} 场史实战役（可在下拉框切换）。`);
+            } else if (res.options.length > 0) {
+                this.say(`【${qLabel}】暂无精确匹配战役，已按时间远近列出最近的 ${res.options.length} 场史实战役。`, true);
+            } else {
+                this.say(`当前战型分类下没有可匹配的战役。`, true);
+            }
+        }
     }
 
     private setMode(m: PanelMode): void {
@@ -951,6 +1085,7 @@ class QuickBattle {
         for (const el of sideCustoms) {
             el.style.display = this.mode === 'random' ? '' : 'none';
         }
+        this.vsBadgeEl.style.display = this.mode === 'classic' ? 'flex' : 'none';
         this.customControlsWrap.classList.toggle('qb-classic-dual', this.mode === 'classic');
     }
 
@@ -966,17 +1101,54 @@ class QuickBattle {
         this.regionSel.root.style.display = this.kind === 'siege' || this.kind === 'naval' ? 'none' : '';
     }
 
-    private classicOptions(filter: ClassicKindFilter): Opt[] {
-        return this.classics
-            .filter((c) => filter === 'all' || c.kind === filter)
-            .map((c) => {
-                const attText = `${c.att.displayFactionName ?? this.fname(c.att.factionId)}·${c.att.general.generalName}`;
-                const defText = `${c.def.displayFactionName ?? this.fname(c.def.factionId)}·${c.def.general.generalName}`;
-                const label = `【${c.yearText}·${c.kindLabel}】${c.fb.battleName}`;
-                const sub = `${attText} vs ${defText} · ${c.fb.targetName}`;
-                const search = `${c.fb.battleName} ${c.yearText} ${c.fb.battleYear} ${c.kindLabel} ${c.fb.targetName} ${c.placeText} ${attText} ${defText} ${c.key}`.toLowerCase();
-                return { value: c.key, label, sub, search };
-            });
+    private classicOptions(filter: ClassicKindFilter, yearQuery: YearQuery | null = null): { options: Opt[]; exactCount: number } {
+        const base = this.classics.filter((c) => filter === 'all' || c.kind === filter);
+        const toOpt = (c: ClassicBattleEntry, gapNote?: string): Opt => {
+            const attText = `${c.att.displayFactionName ?? this.fname(c.att.factionId)}·${c.att.general.generalName}`;
+            const defText = `${c.def.displayFactionName ?? this.fname(c.def.factionId)}·${c.def.general.generalName}`;
+            const label = `【${c.yearText}·${c.kindLabel}】${c.fb.battleName}`;
+            const subBase = `${attText} vs ${defText} · ${c.fb.targetName}`;
+            const sub = gapNote ? `${gapNote}｜${subBase}` : subBase;
+            const search = `${c.fb.battleName} ${c.yearText} ${c.fb.battleYear} ${c.kindLabel} ${c.fb.targetName} ${c.placeText} ${attText} ${defText} ${c.key}`.toLowerCase();
+            return { value: c.key, label, sub, search };
+        };
+
+        if (!yearQuery) {
+            return { options: base.map((c) => toOpt(c)), exactCount: base.length };
+        }
+
+        if (yearQuery.kind === 'range') {
+            const exact = base.filter((c) => c.fb.battleYear >= yearQuery.min && c.fb.battleYear <= yearQuery.max);
+            if (exact.length > 0) {
+                return { options: exact.map((c) => toOpt(c)), exactCount: exact.length };
+            }
+            const nearest = [...base]
+                .map((c) => ({
+                    c,
+                    dist: c.fb.battleYear < yearQuery.min
+                        ? yearQuery.min - c.fb.battleYear
+                        : c.fb.battleYear - yearQuery.max,
+                }))
+                .sort((a, b) => a.dist - b.dist || a.c.fb.battleYear - b.c.fb.battleYear)
+                .slice(0, 20);
+            return {
+                options: nearest.map(({ c, dist }) => toOpt(c, `距区间 ${dist} 年`)),
+                exactCount: 0,
+            };
+        }
+
+        const exact = base.filter((c) => c.fb.battleYear === yearQuery.year);
+        if (exact.length > 0) {
+            return { options: exact.map((c) => toOpt(c)), exactCount: exact.length };
+        }
+        const nearest = [...base]
+            .map((c) => ({ c, dist: Math.abs(c.fb.battleYear - yearQuery.year) }))
+            .sort((a, b) => a.dist - b.dist || a.c.fb.battleYear - b.c.fb.battleYear)
+            .slice(0, 20);
+        return {
+            options: nearest.map(({ c, dist }) => toOpt(c, `差 ${dist} 年`)),
+            exactCount: 0,
+        };
     }
 
     /** 按年代顺序选取下一场经典战役（无上一场时取当前分类第一场，打完最后一场后回到第一场） */
@@ -1013,6 +1185,11 @@ class QuickBattle {
             bannedKeys.add(k);
             const bName = this.classicByKey.get(k)?.fb.battleName;
             if (bName) bannedNames.add(bName);
+        }
+        if (this.classicYearQuery) {
+            this.classicYearQuery = null;
+            if (this.classicYearInput) this.classicYearInput.value = '';
+            this.classicSel.setOptions(this.classicOptions(this.classicFilter, null).options, true);
         }
         const basePool = this.classics.filter(
             (c) => this.classicFilter === 'all' || c.kind === this.classicFilter,
@@ -1172,12 +1349,12 @@ class QuickBattle {
         this.metaCard.innerHTML = `
             <div class="qb-meta-head">
                 <span class="qb-meta-badge qb-badge-random">${escapeHtml(kindText)}</span>
-                <span class="qb-meta-battle-title">自由 / 随机战术对战</span>
+                <span class="qb-meta-battle-title">随机战役</span>
                 <span class="qb-meta-Chip">🕒 时间：<b>跨时代乱斗（不限年份）</b></span>
                 <span class="qb-meta-Chip">📍 地点：<b>${escapeHtml(placeStr)}</b></span>
             </div>
             <div class="qb-meta-bg">
-                <span class="qb-meta-bg-label">📖 对战说明：</span>当前攻方为 <b>${escapeHtml(attDesc)}</b>，守方为 <b>${escapeHtml(defDesc)}</b>。未指定项将在开战时自动随机抽取；也可切回上方「📜 名将经典战役（${this.classics.length} 场）」体验真实历史名将对决。
+                <span class="qb-meta-bg-label">📖 对战说明：</span>当前攻方为 <b>${escapeHtml(attDesc)}</b>，守方为 <b>${escapeHtml(defDesc)}</b>。未指定项将在开战时自动随机抽取；也可切回上方「📜 史实战役（${this.classics.length} 场）」按年份查找真实历史战役。
             </div>
         `;
     }
@@ -1280,22 +1457,23 @@ class QuickBattle {
 
     private startCountdown(): void {
         this.stopCountdown();
+        if (!this.autoNextEnabled) return;
         let left = QuickBattle.AUTO_NEXT_SEC;
-        const paint = () => { if (this.goBtn) this.goBtn.textContent = `⚔ 开战（${left} 秒后自动开战）`; };
+        const paint = () => { if (this.goBtn) this.goBtn.textContent = `⚔ 开始战斗（${left}秒）`; };
         paint();
         this.countdownTimer = window.setInterval(() => {
             left--;
             if (left > 0) { paint(); return; }
             this.stopCountdown();
             this.launch();
-            if (!this.active) this.startCountdown();
+            if (!this.active && this.autoNextEnabled) this.startCountdown();
         }, 1000);
     }
 
     private stopCountdown(): void {
         if (this.countdownTimer !== null) window.clearInterval(this.countdownTimer);
         this.countdownTimer = null;
-        if (this.goBtn) this.goBtn.textContent = '⚔ 开战';
+        if (this.goBtn) this.goBtn.textContent = '⚔ 开始战斗';
     }
 
     private launch(): void {
@@ -1314,10 +1492,10 @@ class QuickBattle {
             this.report('launchError', this.active, { error: msg, stack: e instanceof Error ? e.stack?.slice(0, 1500) : undefined });
             this.say(`开战失败：${msg}`, true);
             this.cleanup();
-            this.panel.classList.remove('qb-hidden');
+            this.setLobbyVisible(true);
             this.app.live?.refundBetRound?.();
             this.app.live?.beginBetRound?.();
-            this.startCountdown();
+            if (this.autoNextEnabled) this.startCountdown();
         }
     }
 
@@ -1373,10 +1551,10 @@ class QuickBattle {
             console.error('[即时战斗] 重复上一局失败', e);
             this.say(`重复上一局失败：${msg}`, true);
             this.cleanup();
-            this.panel.classList.remove('qb-hidden');
+            this.setLobbyVisible(true);
             this.app.live?.refundBetRound?.();
             this.app.live?.beginBetRound?.();
-            this.startCountdown();
+            if (this.autoNextEnabled) this.startCountdown();
         }
     }
 
@@ -1701,6 +1879,18 @@ class QuickBattle {
             return false;
         };
 
+        // 🔴 [2026-12-04 主人「战役和战场对不上呀」「以后能套用一套机制吗」] 这一仗登记了战场（Battlefields.ts，同年＋坐标，
+        //    与战略地图同一判据 findBattlefieldOfGeneralEvent）→ 就在战场点上打，不做下面的避海挪位：
+        //    坎尼离海岸约 10 km，原来被挪进内陆二三十公里，战术层按中心 15 km 找烘焙战场图就套不上 site_bf_kanni。
+        const bf = findBattlefieldOfGeneralEvent(fb.battleYear, { lat: fb.targetLat, lng: fb.targetLng });
+        if (bf) {
+            return {
+                att: { lat: bf.lat, lng: bf.lng - 0.03 },
+                def: { lat: bf.lat, lng: bf.lng + 0.03 },
+                label: `${fb.battleName}（${bf.name}）`,
+            };
+        }
+
         let mid = { lat: fb.targetLat, lng: fb.targetLng };
         const checkSpot = (m: { lat: number; lng: number }) => {
             const a = { lat: m.lat, lng: m.lng - 0.03 };
@@ -1810,7 +2000,7 @@ class QuickBattle {
         const attFac = a.att.displayFactionName ?? this.fname(a.att.factionId);
         const defFac = a.def.displayFactionName ?? this.fname(a.def.factionId);
         this.say(`${kindLabel}·${a.placeName}：${attFac} ${a.att.general.generalName}（${a.att.troops}）vs ${defFac} ${a.def.general.generalName}（${a.def.troops}）`);
-        this.panel.classList.add('qb-hidden');
+        this.setLobbyVisible(false);
         this.backdrop.setBattleBriefCard(this.buildBackdropBriefHtml(a));
         this.backdrop.say('正在进入战术模式…');
     }
@@ -1968,12 +2158,14 @@ class QuickBattle {
         this.cleanup();
         if (this.mode === 'classic') this.pickNextClassic(prevClassicKey);
         else this.pickRandomCustomPreview();
-        this.say(`本局时间到（${Math.round(QuickBattle.ROUND_LIMIT_MS / 60_000)} 分钟）未分胜负，算和。${QuickBattle.AUTO_NEXT_SEC} 秒内可以重选，到时自动开下一局。`);
+        this.say(this.autoNextEnabled
+            ? `本局时间到（${Math.round(QuickBattle.ROUND_LIMIT_MS / 60_000)} 分钟）未分胜负，算和。${QuickBattle.AUTO_NEXT_SEC} 秒后自动开下一局。`
+            : `本局时间到（${Math.round(QuickBattle.ROUND_LIMIT_MS / 60_000)} 分钟）未分胜负，算和。可重新选战后点击「开始战斗」。`);
         this.backdrop.setBattleBriefCard(null);
         this.backdrop.say('');
-        this.panel.classList.remove('qb-hidden');
+        this.setLobbyVisible(true);
         this.app.live?.beginBetRound?.();
-        this.startCountdown();
+        if (this.autoNextEnabled) this.startCountdown();
     }
 
     private finish(fought: boolean): void {
@@ -2000,13 +2192,17 @@ class QuickBattle {
         } else {
             this.pickRandomCustomPreview();
         }
-        if (fought) this.say(`上一仗结果：${result}。${QuickBattle.AUTO_NEXT_SEC} 秒内可以重选，到时自动开下一局。`);
+        if (fought) {
+            this.say(this.autoNextEnabled
+                ? `上一仗结果：${result}。${QuickBattle.AUTO_NEXT_SEC} 秒后自动开下一局。`
+                : `上一仗结果：${result}。可继续挑选中意的战役或直接开始下一局。`);
+        }
         this.backdrop.setBattleBriefCard(null);
         this.backdrop.say('');
-        this.panel.classList.remove('qb-hidden');
+        this.setLobbyVisible(true);
         if (!fought) this.app.live?.refundBetRound?.();
         this.app.live?.beginBetRound?.();
-        this.startCountdown();
+        if (this.autoNextEnabled) this.startCountdown();
     }
 
     /** 撤掉本场军团、还原据点、暂停 */
@@ -2029,84 +2225,105 @@ class QuickBattle {
 }
 
 const PANEL_CSS = `
-#quick-battle-panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20050;width:min(1080px,95vw);max-height:94vh;overflow-y:auto;
-  background:rgba(18,16,12,.96);border:1px solid #b08d4a;border-radius:12px;padding:16px 22px;color:#eadfc8;
-  font-family:'Noto Serif SC',serif;box-shadow:0 12px 48px rgba(0,0,0,.75)}
+body.qb-lobby-open #viewer-live-panel,
+body.qb-lobby-open #player-panel-drawer-btn,
+body.qb-lobby-open #event-panel-drawer-btn,
+body.qb-lobby-open #army-panel-drawer-btn{display:none!important}
+
+#quick-battle-panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20050;width:min(1240px,94vw);max-height:92vh;overflow-y:auto;
+  background:linear-gradient(180deg,rgba(24,20,14,.98) 0%,rgba(14,12,9,.98) 100%);
+  border:1px solid rgba(196,158,84,.65);border-top:2px solid #e0bb6a;border-radius:14px;padding:22px 28px 20px;color:#eadfc8;
+  font-family:'Noto Serif SC',serif;box-shadow:0 20px 64px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,232,175,.14)}
 #quick-battle-panel.qb-hidden{display:none}
-#quick-battle-panel .qb-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;border-bottom:1px solid rgba(176,141,74,.28);padding-bottom:10px}
-#quick-battle-panel .qb-title{font-size:22px;font-weight:700;letter-spacing:4px;color:#f3d48a}
-#quick-battle-panel .qb-mode-tabs{display:flex;gap:8px}
-#quick-battle-panel .qb-mode-tabs button{padding:7px 18px;border-radius:6px;background:#241e14;border:1px solid #6b5a38;color:#d8c49a;cursor:pointer;font-size:15px;font-weight:600;transition:all .15s}
-#quick-battle-panel .qb-mode-tabs button.qb-on{background:linear-gradient(180deg,#9c7428,#6e4f16);color:#fff;border-color:#f0ca78;box-shadow:0 0 12px rgba(240,202,120,.3)}
+#quick-battle-panel .qb-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:16px;border-bottom:1px solid rgba(196,158,84,.28);padding-bottom:14px}
+#quick-battle-panel .qb-title-wrap{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#quick-battle-panel .qb-title{font-size:26px;font-weight:700;letter-spacing:4px;color:#f5d78e;text-shadow:0 2px 10px rgba(0,0,0,.7)}
+#quick-battle-panel .qb-subtitle{font-size:13px;color:#9f8f6f;letter-spacing:1.5px}
+#quick-battle-panel .qb-mode-tabs{display:flex;gap:10px}
+#quick-battle-panel .qb-mode-tabs button{padding:9px 22px;border-radius:8px;background:#221c13;border:1px solid #6b5a38;color:#d8c49a;cursor:pointer;font-size:15px;font-weight:700;transition:all .16s ease}
+#quick-battle-panel .qb-mode-tabs button:hover{border-color:#c8a458;color:#fff4d6}
+#quick-battle-panel .qb-mode-tabs button.qb-on{background:linear-gradient(180deg,#a87d2a,#735115);color:#fff;border-color:#f5d27a;box-shadow:0 0 16px rgba(240,202,120,.32)}
 
-#quick-battle-panel .qb-classic-bar{background:rgba(255,255,255,.03);border:1px solid rgba(176,141,74,.25);border-radius:8px;padding:10px 12px;margin-bottom:12px}
-#quick-battle-panel .qb-classic-filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-#quick-battle-panel .qb-classic-filters button{padding:4px 12px;border-radius:4px;background:#1e1911;border:1px solid #594a2e;color:#c7b48b;cursor:pointer;font-size:13px}
-#quick-battle-panel .qb-classic-filters button.qb-on{background:#7a5c22;color:#fff;border-color:#e0bb6a}
-#quick-battle-panel .qb-classic-pick-row{display:flex;align-items:flex-end;gap:10px}
-#quick-battle-panel .qb-classic-pick-row .qb-field{flex:1;margin-bottom:0}
-#quick-battle-panel .qb-rand-classic-btn{padding:8px 16px;border-radius:6px;background:#3a2d18;border:1px solid #a88642;color:#f3d48a;cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap;height:36px}
-#quick-battle-panel .qb-rand-classic-btn:hover{background:#523f21}
+#quick-battle-panel .qb-classic-bar{background:rgba(255,255,255,.035);border:1px solid rgba(196,158,84,.26);border-radius:10px;padding:12px 16px;margin-bottom:14px}
+#quick-battle-panel .qb-classic-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:11px}
+#quick-battle-panel .qb-classic-filters button{padding:5px 14px;border-radius:6px;background:#1d1811;border:1px solid #594a2e;color:#cbb88f;cursor:pointer;font-size:13.5px;font-weight:600;transition:all .14s}
+#quick-battle-panel .qb-classic-filters button:hover{border-color:#a88642;color:#fff2d0}
+#quick-battle-panel .qb-classic-filters button.qb-on{background:#826122;color:#fff;border-color:#e8c474;box-shadow:0 0 8px rgba(232,196,116,.24)}
+#quick-battle-panel .qb-classic-pick-row{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+#quick-battle-panel .qb-classic-pick-row .qb-field{flex:1;min-width:260px;margin-bottom:0}
+#quick-battle-panel .qb-classic-pick-row .qb-year-field{flex:0 0 260px;min-width:220px}
 
-#quick-battle-panel .qb-meta-card{background:linear-gradient(180deg,rgba(42,34,22,.85),rgba(24,20,14,.9));border:1px solid rgba(196,158,84,.42);border-radius:8px;padding:11px 14px;margin-bottom:12px}
-#quick-battle-panel .qb-meta-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:7px}
-#quick-battle-panel .qb-meta-badge{display:inline-block;padding:2px 9px;border-radius:4px;font-size:12px;font-weight:700;background:#7a3b1e;color:#ffd9b3;border:1px solid #d48455}
+#quick-battle-panel .qb-meta-card{background:linear-gradient(180deg,rgba(44,35,23,.88),rgba(24,20,14,.92));border:1px solid rgba(196,158,84,.45);border-radius:10px;padding:14px 18px;margin-bottom:16px}
+#quick-battle-panel .qb-meta-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:9px}
+#quick-battle-panel .qb-meta-badge{display:inline-block;padding:3px 10px;border-radius:5px;font-size:12.5px;font-weight:700;background:#7a3b1e;color:#ffd9b3;border:1px solid #d48455}
 #quick-battle-panel .qb-badge-field{background:#2d5236;color:#d6f5dc;border-color:#68a878}
 #quick-battle-panel .qb-badge-naval{background:#1d4868;color:#cceaff;border-color:#4fa3d8}
 #quick-battle-panel .qb-badge-siege_attack{background:#6e2820;color:#ffd4cc;border-color:#d46a5a}
 #quick-battle-panel .qb-badge-siege_defend{background:#244466;color:#cce6ff;border-color:#5a94d4}
 #quick-battle-panel .qb-badge-random{background:#4f3d66;color:#e8d9ff;border-color:#9678bd}
-#quick-battle-panel .qb-meta-battle-title{font-size:18px;font-weight:700;color:#f7dfa0;letter-spacing:1px;margin-right:6px}
-#quick-battle-panel .qb-meta-Chip{font-size:13px;color:#d4c39e;background:rgba(0,0,0,.35);padding:3px 9px;border-radius:4px;border:1px solid rgba(176,141,74,.22)}
+#quick-battle-panel .qb-meta-battle-title{font-size:21px;font-weight:700;color:#fae2a6;letter-spacing:1.5px;margin-right:6px}
+#quick-battle-panel .qb-meta-Chip{font-size:13.5px;color:#d4c39e;background:rgba(0,0,0,.38);padding:4px 10px;border-radius:5px;border:1px solid rgba(176,141,74,.25)}
 #quick-battle-panel .qb-meta-Chip b{color:#fff3d1}
-#quick-battle-panel .qb-meta-bg{font-size:14px;line-height:1.65;color:#e8dec8;background:rgba(0,0,0,.28);padding:8px 11px;border-radius:6px;border-left:3px solid #c9a050}
-#quick-battle-panel .qb-meta-bg-label{color:#f3d48a;font-weight:700}
+#quick-battle-panel .qb-meta-bg{font-size:14.5px;line-height:1.72;color:#ebe1cc;background:rgba(0,0,0,.3);padding:10px 14px;border-radius:7px;border-left:3px solid #d4a852}
+#quick-battle-panel .qb-meta-bg-label{color:#f5d78e;font-weight:700}
 
-#quick-battle-panel .qb-body{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-#quick-battle-panel .qb-body.qb-classic-dual{grid-template-columns:1fr 1fr}
-#quick-battle-panel .qb-side,#quick-battle-panel .qb-mid{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px}
-#quick-battle-panel .qb-side-title{font-size:16px;font-weight:700;margin-bottom:8px}
-#quick-battle-panel .qb-att .qb-side-title{color:#ff9b8a}
-#quick-battle-panel .qb-def .qb-side-title{color:#8ac4ff}
-#quick-battle-panel .qb-mid-title{color:#e6c983}
+#quick-battle-panel .qb-body{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;align-items:stretch}
+#quick-battle-panel .qb-body.qb-classic-dual{grid-template-columns:1fr auto 1fr;align-items:center}
+#quick-battle-panel .qb-side,#quick-battle-panel .qb-mid{background:rgba(255,255,255,.035);border:1px solid rgba(196,158,84,.22);border-radius:10px;padding:14px 16px}
+#quick-battle-panel .qb-side.qb-att{border-color:rgba(218,108,88,.45);background:linear-gradient(135deg,rgba(78,28,22,.32),rgba(20,16,12,.55))}
+#quick-battle-panel .qb-side.qb-def{border-color:rgba(104,158,218,.45);background:linear-gradient(135deg,rgba(24,44,74,.32),rgba(20,16,12,.55))}
+#quick-battle-panel .qb-side-title{font-size:16px;font-weight:700;margin-bottom:10px;letter-spacing:1px}
+#quick-battle-panel .qb-att .qb-side-title{color:#ffa08f}
+#quick-battle-panel .qb-def .qb-side-title{color:#91c9ff}
+#quick-battle-panel .qb-mid-title{color:#ebd08e}
+#quick-battle-panel .qb-vs-badge{display:none;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#4e3a18,#1d160c);border:2px solid #d8af56;
+  color:#fae09c;font-size:18px;font-weight:900;letter-spacing:1px;box-shadow:0 0 22px rgba(216,175,86,.32);user-select:none}
 
-#quick-battle-panel .qb-portrait-card{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.38);border:1px solid rgba(176,141,74,.32);border-radius:8px;padding:9px 11px;margin-bottom:8px}
+#quick-battle-panel .qb-portrait-card{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.42);border:1px solid rgba(176,141,74,.32);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+#quick-battle-panel .qb-classic-dual .qb-portrait-card{margin-bottom:0}
 #quick-battle-panel .qb-portrait-wrap{width:72px;height:90px;flex-shrink:0;border-radius:6px;overflow:hidden;border:1px solid #b8934b;background:#1a1610;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.5)}
 #quick-battle-panel .qb-portrait-empty span{font-size:28px;opacity:.65}
 #quick-battle-panel .qb-portrait-img{width:100%;height:100%;object-fit:cover;display:block}
 #quick-battle-panel .qb-portrait-meta{flex:1;min-width:0}
-#quick-battle-panel .qb-p-name{font-size:17px;font-weight:700;color:#fff2d6;margin-bottom:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-#quick-battle-panel .qb-p-hero-badge{font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;background:linear-gradient(180deg,#b88928,#7d5910);color:#fff8dc;border:1px solid #f5d27a}
-#quick-battle-panel .qb-p-tag{font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;background:rgba(255,255,255,.1);color:#cbbba0}
-#quick-battle-panel .qb-p-line{font-size:13px;color:#d6c7a9;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#quick-battle-panel .qb-p-name{font-size:19px;font-weight:700;color:#fff4dc;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#quick-battle-panel .qb-p-hero-badge{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:4px;background:linear-gradient(180deg,#b88928,#7d5910);color:#fff8dc;border:1px solid #f5d27a}
+#quick-battle-panel .qb-p-tag{font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:4px;background:rgba(255,255,255,.1);color:#d2c3a8}
+#quick-battle-panel .qb-p-line{font-size:14px;color:#d9caa9;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #quick-battle-panel .qb-p-line span{color:#9e8e6e}
-#quick-battle-panel .qb-p-line b{color:#f5dfb0}
+#quick-battle-panel .qb-p-line b{color:#f7e2b6}
 
-#quick-battle-panel .qb-field{position:relative;margin-bottom:9px}
-#quick-battle-panel .qb-cap{font-size:12px;color:#b9a988;margin-bottom:3px}
-#quick-battle-panel .qb-row{display:flex;gap:4px}
-#quick-battle-panel input{flex:1;min-width:0;background:#0d0c0a;border:1px solid #6b5a38;color:#f5ead2;border-radius:5px;padding:7px 9px;font-size:14px;font-family:inherit}
-#quick-battle-panel .qb-clear{background:#2a2419;border:1px solid #6b5a38;color:#d8c49a;border-radius:5px;width:30px;cursor:pointer}
-#quick-battle-panel .qb-list{display:none;position:absolute;left:0;right:0;top:100%;z-index:30;max-height:320px;overflow:auto;background:#14120e;border:1px solid #8a7444;border-radius:5px;margin-top:2px;box-shadow:0 8px 24px rgba(0,0,0,.7)}
-#quick-battle-panel .qb-opt{padding:6px 9px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-size:13.5px}
-#quick-battle-panel .qb-opt small{color:#9a8b6c;font-size:12px;white-space:nowrap}
-#quick-battle-panel .qb-opt:hover,#quick-battle-panel .qb-opt.qb-on{background:#3a3020}
-#quick-battle-panel .qb-more{padding:5px 9px;font-size:12px;color:#8a7c60}
-#quick-battle-panel .qb-kind{display:flex;gap:6px;margin-bottom:10px}
+#quick-battle-panel .qb-field{position:relative;margin-bottom:10px}
+#quick-battle-panel .qb-cap{font-size:12.5px;color:#bfa984;margin-bottom:4px}
+#quick-battle-panel .qb-row{display:flex;gap:5px}
+#quick-battle-panel input[type="text"]{flex:1;min-width:0;background:#0c0b09;border:1px solid #6b5a38;color:#f5ead2;border-radius:6px;padding:8px 11px;font-size:14px;font-family:inherit;outline:none;transition:border-color .15s}
+#quick-battle-panel input[type="text"]:focus{border-color:#e2be6e;box-shadow:0 0 0 2px rgba(226,190,110,.16)}
+#quick-battle-panel .qb-clear{background:#2a2419;border:1px solid #6b5a38;color:#d8c49a;border-radius:6px;width:34px;cursor:pointer;font-size:15px}
+#quick-battle-panel .qb-clear:hover{background:#3d3323;color:#fff}
+#quick-battle-panel .qb-list{display:none;position:absolute;left:0;right:0;top:100%;z-index:30;max-height:340px;overflow:auto;background:#14120e;border:1px solid #967e4a;border-radius:6px;margin-top:3px;box-shadow:0 12px 28px rgba(0,0,0,.8)}
+#quick-battle-panel .qb-opt{padding:7px 11px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;font-size:13.5px;border-bottom:1px solid rgba(255,255,255,.04)}
+#quick-battle-panel .qb-opt small{color:#a29272;font-size:12px;white-space:nowrap}
+#quick-battle-panel .qb-opt:hover,#quick-battle-panel .qb-opt.qb-on{background:#3d3220}
+#quick-battle-panel .qb-more{padding:6px 11px;font-size:12px;color:#8e8064}
+#quick-battle-panel .qb-kind{display:flex;gap:6px;margin-bottom:12px}
 #quick-battle-panel button{font-family:inherit}
-#quick-battle-panel .qb-kind button{flex:1;padding:7px 0;background:#2a2419;border:1px solid #6b5a38;color:#d8c49a;border-radius:5px;cursor:pointer;font-size:14px}
-#quick-battle-panel .qb-kind button.qb-on{background:#8a6a2c;color:#fff;border-color:#e0bb6a}
-#quick-battle-panel .qb-rand-custom-btn{width:100%;padding:7px 10px;margin-top:4px;border-radius:5px;background:#332818;border:1px solid #7d6536;color:#ead49c;cursor:pointer;font-size:13px}
-#quick-battle-panel .qb-rand-custom-btn:hover{background:#463720}
-#quick-battle-panel .qb-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:14px}
-#quick-battle-panel .qb-actions button{padding:8px 20px;border-radius:6px;cursor:pointer;font-size:15px;background:#2a2419;border:1px solid #6b5a38;color:#d8c49a}
+#quick-battle-panel .qb-kind button{flex:1;padding:7px 0;background:#262016;border:1px solid #6b5a38;color:#d8c49a;border-radius:6px;cursor:pointer;font-size:13.5px;font-weight:600}
+#quick-battle-panel .qb-kind button.qb-on{background:#8a6a2c;color:#fff;border-color:#e8c474}
+
+#quick-battle-panel .qb-actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(196,158,84,.24)}
+#quick-battle-panel .qb-actions-group{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#quick-battle-panel .qb-actions button{padding:9px 20px;border-radius:7px;cursor:pointer;font-size:15px;font-weight:600;background:#262016;border:1px solid #75623d;color:#e0cca2;transition:all .15s}
+#quick-battle-panel .qb-actions button:hover:not(:disabled){border-color:#d8b360;color:#fff6dc;background:#352c1d}
 #quick-battle-panel .qb-actions button:disabled{opacity:.42;cursor:not-allowed}
 #quick-battle-panel .qb-actions .qb-replay{border-color:#9e7d3b;color:#f3d48a}
-#quick-battle-panel .qb-actions .qb-go{background:#9a2f22;border-color:#e07a5a;color:#fff;font-weight:700;padding:8px 36px}
+#quick-battle-panel .qb-actions .qb-go{background:linear-gradient(180deg,#b53728,#852217);border-color:#eb8a6b;color:#fff;font-weight:700;padding:10px 40px;font-size:16px;letter-spacing:2px;box-shadow:0 4px 18px rgba(181,55,40,.42)}
+#quick-battle-panel .qb-actions .qb-go:hover{background:linear-gradient(180deg,#c94131,#94271b);border-color:#ffb094}
+#quick-battle-panel .qb-auto-toggle{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:#cbb88f;cursor:pointer;user-select:none;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid rgba(176,141,74,.24)}
+#quick-battle-panel .qb-auto-toggle input{accent-color:#d8af56;width:15px;height:15px;cursor:pointer;margin:0}
 #quick-battle-panel .qb-status{margin-top:10px;text-align:center;font-size:13.5px;color:#cdbf9f;min-height:18px}
 #quick-battle-panel .qb-status.qb-warn{color:#ffb366}
 
-#quick-battle-backdrop .qb-loading-card{background:rgba(20,17,12,.92);border:1px solid #b08d4a;border-radius:10px;padding:18px 22px;color:#eadfc8;font-family:'Noto Serif SC',serif;box-shadow:0 10px 36px rgba(0,0,0,.65)}
+#quick-battle-backdrop .qb-loading-card{background:rgba(20,17,12,.94);border:1px solid #b08d4a;border-radius:10px;padding:18px 22px;color:#eadfc8;font-family:'Noto Serif SC',serif;box-shadow:0 10px 36px rgba(0,0,0,.65)}
 #quick-battle-backdrop .qb-loading-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 #quick-battle-backdrop .qb-loading-title{font-size:22px;font-weight:700;color:#f3d48a;letter-spacing:2px}
 #quick-battle-backdrop .qb-loading-sub{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:#d4c39e;margin-bottom:14px}
@@ -2120,4 +2337,43 @@ const PANEL_CSS = `
 #quick-battle-backdrop .qb-lh-name{font-size:18px;font-weight:700;color:#fff2d6;margin:2px 0}
 #quick-battle-backdrop .qb-lh-meta{font-size:12px;color:#c9ba9b}
 #quick-battle-backdrop .qb-loading-vs-tag{font-size:20px;font-weight:800;color:#e0b458;padding:0 4px}
-#quick-battle-backdrop .qb-loading-bg{font-size:14px;line-height:1.65;color:#e8dec8;background:rgba(0,0,0,.32);padding:10px 12px;border-radius:6
+#quick-battle-backdrop .qb-loading-bg{font-size:14px;line-height:1.65;color:#e8dec8;background:rgba(0,0,0,.32);padding:10px 12px;border-radius:6px;border-left:3px solid #c9a050}
+`;
+
+function appReady(app: GameApp): boolean {
+    const a = app as unknown as Record<string, unknown>;
+    return !!(app.cityManager && app.combatSystem && app.historicalEventManager
+        && a.aiController && a.recruitmentSystem && app.cameraFollowUI && a.saveManager);
+}
+
+/** 等游戏本体初始化完（军团管理器、战斗钩子都就位）再挂面板；从一打开就用深色底盖住战略地图 */
+export function startQuickBattleMode(app: GameApp): void {
+    document.title = 'MAPWAR·即时战斗';
+    const backdrop = new Backdrop();
+    backdrop.say('即时战斗：等游戏加载完…');
+    const t0 = performance.now();
+    const timer = setInterval(() => {
+        if (!appReady(app)) {
+            if (performance.now() - t0 > 120_000) backdrop.say('即时战斗：游戏两分钟还没加载完，请刷新页面');
+            return;
+        }
+        clearInterval(timer);
+        try {
+            // 先解除历史模式/剧本年份闸门，再采集武将（否则开局默认历史模式前 800 年会把未登场名将名字改称「XX将军」、把势力名改称古典泛称）
+            if (app.playerHero) (app.playerHero as unknown as Record<string, unknown>).autoPlan = 'melee';
+            setGameModeProvider(() => 'melee');
+            setCentenarianYearProvider(() => null);
+            setScriptYearProvider(() => null);
+            setWonderGateYearProvider(() => null);
+            refreshEraFactionDisplays(null);
+            (app as unknown as { syncCityFoundedTypes?: () => void }).syncCityFoundedTypes?.();
+
+            const qb = new QuickBattle(app, backdrop);
+            qb.init();
+            (window as unknown as { quickBattle?: QuickBattle }).quickBattle = qb;
+        } catch (e) {
+            console.error('[即时战斗] 面板初始化失败', e);
+            backdrop.say(`即时战斗初始化失败：${e instanceof Error ? e.message : String(e)}`);
+        }
+    }, 300);
+}

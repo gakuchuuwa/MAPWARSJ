@@ -15,6 +15,7 @@ const dryGrass = 100;
 const terrain = new Array(size * size);
 const layer = new Array(size * size).fill(-1);
 const elev = new Array(size * size);
+const objects = [];
 
 function hill(value, center, radius) {
     return Math.exp(-(((value - center) / radius) ** 2));
@@ -42,6 +43,7 @@ for (let x = 0; x < size; x++) {
     // 沿河从上游采样到下游。主战地在河与坎尼台地之间的开阔右岸。
     const riverAxis = 22 + 7 * hill(x, 27, 17) - 8 * hill(x, 82, 23) + 1.7 * Math.sin(x / 10);
     const shoal = hill(x, 30, 8);
+    const innerBar = hill(x, 82, 9);
     const halfWidth = 2.25 + 0.44 * Math.sin(x / 11) + 0.24 * Math.sin(x / 4.3);
     const terraceEdge = 94 - 10 * hill(x, 89, 21) + 5 * hill(x, 30, 24) + 1.4 * Math.sin(x / 8);
 
@@ -56,7 +58,7 @@ for (let x = 0; x < size; x++) {
         if (distance < halfWidth) {
             terrain[cell] = distance < halfWidth - 0.85 - 1.55 * shoal ? river : shallow;
             elev[cell] = 0;
-        } else if (distance < halfWidth + 1.2 + shoal + 0.55 * variation) {
+        } else if (distance < halfWidth + 1.2 + shoal + (y > riverAxis ? 2.8 * innerBar : 0) + 0.55 * variation) {
             terrain[cell] = bank;
             elev[cell] = 0;
         } else {
@@ -69,6 +71,15 @@ for (let x = 0; x < size; x++) {
                 terrain[cell] = distance < 10 && variation < 0.23 ? grass : variation > 0.33 ? dirt : dryGrass;
             }
         }
+
+        // 三段错开的湿岸草丛，中间留出裸露泥沙；碎石只在东侧台地坡脚集中。
+        const patch = Math.max(hill(x, 23, 3), hill(x, 55, 4), hill(x, 90, 3));
+        const scatter = lattice(x + 9, y);
+        let name;
+        if (y > riverAxis && terrain[cell] === bank && scatter < 0.62 * patch) name = 'REEDS';
+        else if (y > riverAxis && distance < halfWidth + 6 && terrain[cell] === grass && scatter < 0.38 * patch) name = 'SHRUB_GREEN';
+        else if (terraceDepth > 2 && terraceDepth < 8 && variation > 0.05 && scatter < 0.06) name = 'ROCK_LIMESTONE';
+        if (name) objects.push({ name, x: size - 1 - x + 0.5, y: y + 0.5, cell });
     }
 }
 
@@ -91,7 +102,7 @@ const map = {
     terrain,
     layer,
     elev,
-    objects: [],
+    objects,
 };
 
 writeFileSync(new URL('../public/battlefields/site_bf_kanni.json', import.meta.url), `${JSON.stringify(map)}\n`);

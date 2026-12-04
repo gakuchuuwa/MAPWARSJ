@@ -899,7 +899,8 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                     }
                 }
             }
-            spawnBattlefieldRelics.call(this, glLayer, VW, VH);
+            // 坎尼会战发生在河岸开阔地。通用遗存会在野战图铺入村落、教堂、风车和矿点。
+            if (!isCannae) spawnBattlefieldRelics.call(this, glLayer, VW, VH);
             // 🔴 [2026-10-31 主人问「高昌的冬天，植被上有雪吗？」] 非真积雪区兜底：高昌这类极旱区（冬季标志 4＝零星残雪）
             //    场景里不许出现任何挂雪树 —— 不管这棵树是 DE 烘焙物件、气候主题主树还是城郊庭院树走哪条支路带进来的，
             //    收尾时统一把 SNOW_* 剥回同族无雪树（真积雪区 1/2/3 不动，数据查不到也不动）。
@@ -2632,7 +2633,7 @@ function populateBattlefieldMicroDecor(
             placedRocks.push({ x: sp.x, y: sp.y });
         }
     }
-    const targetRocks = isField ? 36 : 26;
+    const targetRocks = glLayer.data?.header?.skeleton?.siteId === 'bf_kanni' ? 4 : isField ? 36 : 26;
     const minRockGap = isField ? 350 : 380;
     const rockPool = validSolid.length > 0 ? validSolid : ['ROCK1', 'ROCK2'];
 

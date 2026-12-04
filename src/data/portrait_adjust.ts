@@ -4,7 +4,7 @@
  * 读取见 PortraitAdjust.ts#resolvePortraitAdjust：自身路径 → canonical 兜底 → 文件夹默认。
  *
  * folders 键示例："/assets/daming/"
- * images 键示例："/assets/daming/daming (1).webp"
+ * images 键示例："/assets/daming/daming (1).png"
  */
 export interface PortraitAdjustValues {
     /** 相对缩放，默认 1 */
@@ -5973,8 +5973,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 2
         },
         "/assets/BERBER/buni_hanniba.webp": {
-            "scale": 1.04,
-            "offsetX": 0,
+            "scale": 1.06,
+            "offsetX": 16,
             "offsetY": 0
         },
         "/assets/CENTRAL/__闲置__NORTHEAST_41.webp": {
@@ -10658,8 +10658,8 @@ export const DEFAULT_PORTRAIT_ADJUST: PortraitAdjustData = {
             "offsetY": 11
         },
         "/assets/ROMA/waluo.webp": {
-            "scale": 1.19,
-            "offsetX": 0,
+            "scale": 1.23,
+            "offsetX": -8,
             "offsetY": 30
         },
         "/assets/ROMA/jiaohuangguo_leoi.webp": {
