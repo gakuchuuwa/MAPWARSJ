@@ -157,6 +157,7 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 36.7525,
         lng: 36.1923,
         scriptYear: -333,
+        fronts: { maqidun: 'S', aqimeinide: 'N' }, // 阿里安《亚历山大远征记》II.7–11。
         // 🔴 [2026-09-12 主人令「怎么战场还显示武将名字呢，删除，别乱加」]
         //    原先这里挂 `storyGeneralId: 'daliushi_iii'`（标牌上多印一行大流士三世）——已删除。
         //    大流士三世照旧在剧本里当主帅：`HistoricalEventScript` -333 的 `defenderGeneralId`。

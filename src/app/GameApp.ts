@@ -1044,7 +1044,8 @@ export class GameApp {
 
     /** 🔴 [2026-10-23] 直播观众互动：观众发字替一方放计（F9 测试面板；控制台 `game.live.onChat('某某', '攻', true)`） */
     //  🔴 [2026-11-05 主人「直播控将选势力这套模式没必要上传到 mapwar.vercel.app」]
-    //     线上构建（PROD）不建弹幕控将三件套，也不建玩家乱入者（见 setupPlayer 开头）；本地开发照旧。
+    //     线上构建（PROD）不建弹幕控将三件套；本地开发照旧。
+    //     🔴 [2026-12-04] 乱入者已恢复进线上（setupPlayer），否则编年史无法推进。
     public readonly live: ViewerLive | null = import.meta.env.PROD ? null : new ViewerLive(this);
     /** 🔴 [2026-10-27] YouTube 单平台：官方聊天流、Super Chat 与持久账务。 */
     private readonly liveLink: YouTubeOfficialBridge | null = this.live ? new YouTubeOfficialBridge(this.live) : null;
@@ -1092,8 +1093,8 @@ export class GameApp {
     }
 
     private setupPlayer(legionManager: LegionManager): void {
-        // 🔴 [2026-11-05] 线上不带玩家乱入者（选势力/投奔/官职 + 弹幕控将），只看各势力自己打
-        if (import.meta.env.PROD) return;
+        // 🔴 [2026-12-04 主人改] 线上也要乱入者：编年史剧情推进、镜头跟随、历年归属都靠这条链。
+        //    弹幕控将仍仅本地（见上方 `live` 的 PROD 闸门）。
         const allCities = this.cityManager.getCities();
         if (allCities.length === 0) return;
         // 🔴 [2026-09-23 主人定「把玩家拉到附近」] 剧本模式：出生在当前这一场历史事件

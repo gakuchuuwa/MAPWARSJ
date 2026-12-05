@@ -33,7 +33,7 @@ import { BATTLEFIELDS } from '../../data/Battlefields';
 /** 已制作专属古地理烘焙图（public/battlefields/site_bf_*.json）的野战战场白名单 */
 const BAKED_BATTLEFIELD_SITE_IDS = new Set<string>(['bf_wenquanguan', 'bf_bosimen', 'bf_haidasipaisihe', 'bf_changping', 'bf_kanni']);
 const BAKED_EVENT_SITE_IDS = new Set([
-    'evt_0266', 'evt_0273', 'evt_0290', 'evt_0299', 'evt_0335', 'evt_0336', 'evt_0342', 'evt_0343', 'evt_0352', 'evt_0357',
+    'evt_0226', 'evt_0229', 'evt_0266', 'evt_0273', 'evt_0290', 'evt_0299', 'evt_0335', 'evt_0336', 'evt_0342', 'evt_0343', 'evt_0352', 'evt_0357',
     'evt_0368', 'evt_0372', 'evt_0373', 'evt_0374', 'evt_0375', 'evt_0380',
 ]);
 
@@ -256,6 +256,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
         const isHydaspes = rawMapData?.header?.skeleton?.siteId === 'bf_haidasipaisihe';
         const isChangping = rawMapData?.header?.skeleton?.siteId === 'bf_changping';
         const isCannae = rawMapData?.header?.skeleton?.siteId === 'bf_kanni';
+        const isIssus = rawMapData?.header?.skeleton?.siteId === 'evt_0226';
         const isYique = rawMapData?.header?.skeleton?.siteId === 'evt_0273';
         const isEyu = rawMapData?.header?.skeleton?.siteId === 'evt_0299';
         const isBakedEvent = BAKED_EVENT_SITE_IDS.has(rawMapData?.header?.skeleton?.siteId);
@@ -899,8 +900,8 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                     }
                 }
             }
-            // 坎尼会战发生在河岸开阔地。通用遗存会在野战图铺入村落、教堂、风车和矿点。
-            if (!isCannae) spawnBattlefieldRelics.call(this, glLayer, VW, VH);
+            // 专用会战地形排除通用村落和矿点。
+            if (!isCannae && !isIssus && rawMapData?.header?.skeleton?.siteId !== 'evt_0229') spawnBattlefieldRelics.call(this, glLayer, VW, VH);
             // 🔴 [2026-10-31 主人问「高昌的冬天，植被上有雪吗？」] 非真积雪区兜底：高昌这类极旱区（冬季标志 4＝零星残雪）
             //    场景里不许出现任何挂雪树 —— 不管这棵树是 DE 烘焙物件、气候主题主树还是城郊庭院树走哪条支路带进来的，
             //    收尾时统一把 SNOW_* 剥回同族无雪树（真积雪区 1/2/3 不动，数据查不到也不动）。
