@@ -8,7 +8,7 @@
 
 [▶ Live demo · mapwar.vercel.app](https://mapwar.vercel.app) &nbsp;·&nbsp; [📺 YouTube live channel](https://www.youtube.com/@%E5%B2%B3%E4%B8%89%E5%86%A0) &nbsp;·&nbsp; TypeScript · Vite · Leaflet · Canvas 2D
 
-![Siege battle: Đại Việt defenders vs. Han army](docs/screenshots/siege-battle.jpg)
+![Battle of Xiangyang, 1134: Yue Fei's Song army against the Qi](docs/screenshots/battle-yue-fei.jpg)
 
 </div>
 
@@ -29,18 +29,19 @@ Viewers watch the campaign unfold and can join as a wandering soldier who attach
 | 🗺️ **Real-world strategic map** | Leaflet map with hillshade terrain, land/sea mask, rivers, vector road network and sea routes; about 1,500 strongholds, each with its own founding year and culture. |
 | 📜 **Chronicle engine** | Nine acts and 817 historical events (550 BC – 1864 AD), from the rise of Persia to the 19th century, advanced automatically with narrated strategic broadcasts. |
 | ⚔️ **Tactical battles** | Isometric siege and field battles with three-row formations, per-culture legions, elite tiers, siege weapons by era, and naval battles between fleets. |
+| 🎯 **Quick battle** | Pick any of 816 historical battles by year, type or commander and fight it straight away. |
 | 🏯 **Culture-driven look** | City walls, buildings and banners chosen by the stronghold's culture and era; generals carry hand-painted portraits. |
 | 📺 **Live-stream interaction** | YouTube Live integration: viewers join as player heroes, earn merit and ranks, and influence battles. |
 | 🛠️ **In-house editors** | Legion editor, battlefield editor, naval fleet editor, portrait tuner, skill editor and batch manager, all running in the browser. |
 
 <table>
 <tr>
-<td><img src="docs/screenshots/strategic-map.jpg" alt="Strategic map"></td>
-<td><img src="docs/screenshots/tactical-map-preview.jpg" alt="Tactical map editor"></td>
+<td><img src="docs/screenshots/strategic-map.jpg" alt="Strategic map, 550 BC"></td>
+<td><img src="docs/screenshots/battle-pasargadae.jpg" alt="Battle of Pasargadae, 550 BC"></td>
 </tr>
 <tr>
-<td align="center">Strategic map · 800 BC</td>
-<td align="center">Tactical map preview tool</td>
+<td align="center">Strategic map · Anatolia, 550 BC</td>
+<td align="center">Battle of Pasargadae, 550 BC · Cyrus II vs. Astyages</td>
 </tr>
 </table>
 
@@ -82,6 +83,7 @@ MAPWAR 是一款面向直播的观赏型历史战争游戏。编年史引擎从�
 - **战略地图**：真实地形晕渲、海陆掩膜、河流、道路与海路，约 1500 个据点各有建城年和文化。
 - **编年史**：九幕 817 场史实事件（前 550 年—1864 年）自动推进，配战略播报。
 - **战术战斗**：攻城战、野战、海战；三排阵型、按文化编成的军团、精锐分级、按时代开放的攻城器械。
+- **即时战斗**：816 场史实战役可按年份、战型、名将直接挑一场开打。
 - **直播互动**：接入 YouTube 直播，观众以乱入者身份参战。
 - **编辑器**：军团、战场、舰队、立绘调校、技能、批量管理，全部在浏览器里运行。
 
