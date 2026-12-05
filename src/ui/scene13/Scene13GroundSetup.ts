@@ -33,7 +33,7 @@ import { BATTLEFIELDS } from '../../data/Battlefields';
 /** 已制作专属古地理烘焙图（public/battlefields/site_bf_*.json）的野战战场白名单 */
 const BAKED_BATTLEFIELD_SITE_IDS = new Set<string>(['bf_wenquanguan', 'bf_bosimen', 'bf_haidasipaisihe', 'bf_changping', 'bf_kanni']);
 const BAKED_EVENT_SITE_IDS = new Set([
-    'evt_0072', 'evt_0083', 'evt_0226', 'evt_0229', 'evt_0266', 'evt_0273', 'evt_0290', 'evt_0299', 'evt_0335', 'evt_0336', 'evt_0342', 'evt_0343', 'evt_0352', 'evt_0357',
+    'evt_0072', 'evt_0083', 'evt_0084', 'evt_0226', 'evt_0229', 'evt_0266', 'evt_0273', 'evt_0290', 'evt_0299', 'evt_0335', 'evt_0336', 'evt_0342', 'evt_0343', 'evt_0352', 'evt_0357',
     'evt_0368', 'evt_0372', 'evt_0373', 'evt_0374', 'evt_0375', 'evt_0380',
 ]);
 
@@ -260,7 +260,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
         const isIssus = rawMapData?.header?.skeleton?.siteId === 'evt_0226';
         const isMarathon = rawMapData?.header?.skeleton?.siteId === 'evt_0072';
         const isPlataea = rawMapData?.header?.skeleton?.siteId === 'evt_0083';
-        const hasAuthoredGroundDecor = isMarathon || isPlataea;
+        const hasAuthoredGroundDecor = isMarathon || isPlataea || rawMapData?.header?.skeleton?.siteId === 'evt_0084';
         const isYique = rawMapData?.header?.skeleton?.siteId === 'evt_0273';
         const isEyu = rawMapData?.header?.skeleton?.siteId === 'evt_0299';
         const isBakedEvent = BAKED_EVENT_SITE_IDS.has(rawMapData?.header?.skeleton?.siteId);
