@@ -144,3 +144,9 @@ desktop.ini
 剧本模式/**/*.bak*
 .dd_check_*/
 .gg_tmp/
+
+# 根目录临时产物（2026-12-06 停止跟踪，本地保留）
+/_tmp_*
+/_dd_*
+/_bb_*
+/_bgm_durations.csv

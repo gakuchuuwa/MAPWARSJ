@@ -1470,6 +1470,8 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 38.12,
         lng: 23.97,
         scriptYear: -490,
+        // 双方营地所在的大致方向。具体列阵地点仍有争议。
+        fronts: { aqimeinide: 'NE', xila: 'SW' },
         note: '编年史 evt_0072 第一次希波战争马拉松平原决战（前490，雅典米太亚德破波斯达提斯）。距最近据点雅典 26.9km。',
     },
     {
