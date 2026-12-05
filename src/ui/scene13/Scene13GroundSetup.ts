@@ -33,7 +33,7 @@ import { BATTLEFIELDS } from '../../data/Battlefields';
 /** 已制作专属古地理烘焙图（public/battlefields/site_bf_*.json）的野战战场白名单 */
 const BAKED_BATTLEFIELD_SITE_IDS = new Set<string>(['bf_wenquanguan', 'bf_bosimen', 'bf_haidasipaisihe', 'bf_changping', 'bf_kanni']);
 const BAKED_EVENT_SITE_IDS = new Set([
-    'evt_0072', 'evt_0226', 'evt_0229', 'evt_0266', 'evt_0273', 'evt_0290', 'evt_0299', 'evt_0335', 'evt_0336', 'evt_0342', 'evt_0343', 'evt_0352', 'evt_0357',
+    'evt_0072', 'evt_0083', 'evt_0226', 'evt_0229', 'evt_0266', 'evt_0273', 'evt_0290', 'evt_0299', 'evt_0335', 'evt_0336', 'evt_0342', 'evt_0343', 'evt_0352', 'evt_0357',
     'evt_0368', 'evt_0372', 'evt_0373', 'evt_0374', 'evt_0375', 'evt_0380',
 ]);
 
@@ -259,6 +259,8 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
         const isCannae = rawMapData?.header?.skeleton?.siteId === 'bf_kanni';
         const isIssus = rawMapData?.header?.skeleton?.siteId === 'evt_0226';
         const isMarathon = rawMapData?.header?.skeleton?.siteId === 'evt_0072';
+        const isPlataea = rawMapData?.header?.skeleton?.siteId === 'evt_0083';
+        const hasAuthoredGroundDecor = isMarathon || isPlataea;
         const isYique = rawMapData?.header?.skeleton?.siteId === 'evt_0273';
         const isEyu = rawMapData?.header?.skeleton?.siteId === 'evt_0299';
         const isBakedEvent = BAKED_EVENT_SITE_IDS.has(rawMapData?.header?.skeleton?.siteId);
@@ -281,6 +283,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
         const groundTiles = isSogdianRock ? { ...bakedGroundTiles, grass: 'sno', dirt: 'rck', dry: 'sn2', forest: 'snf' }
             : isPersianGate ? { ...bakedGroundTiles, dirt: 'rck' }
             : isMarathon ? { ...bakedGroundTiles, grass: 'gr7', dry: 'gr5', dirt: 'ds3', forest: 'qs2', sand: 'bch' }
+            : isPlataea ? { ...bakedGroundTiles, grass: 'gr7', dry: 'gr5', dirt: 'ds3', sand: 'beach_wet', water: 'river_clean_green' }
             : isYique ? { ...bakedGroundTiles, dirt: 'rck', sand: 'beach_wet', water: 'river_clean_green' }
             : isEyu ? { ...bakedGroundTiles, dirt: 'ds3' }
             : isYiRiver ? { ...bakedGroundTiles, grass: groundBaseTerrain, dry: 'gr5', dirt: 'ds3', forest: 'for', sand: 'beach_wet', water: 'river_clean_green' }
@@ -656,7 +659,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                             }
                         } else if (asset === 'MINE_GOLD') {
                             continue;
-                        } else if (!isMarathon && asset !== 'MINE_STONE') {
+                        } else if (!hasAuthoredGroundDecor && asset !== 'MINE_STONE') {
                             // 按 DecorFit 将底图不匹配的通用岩石/花草映射为当前底图同色系装饰
                             if (/^ROCK/.test(asset)) {
                                 if (decorSet.solid.length === 0) continue;
@@ -818,9 +821,9 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                     }
                 }
 
-                if (!isMarathon) runMicroDecor = () => populateBattlefieldMicroDecor.call(this, glLayer, VW, VH, baseTerrain, decorSet, decorCtx, onFoundation);
+                if (!hasAuthoredGroundDecor) runMicroDecor = () => populateBattlefieldMicroDecor.call(this, glLayer, VW, VH, baseTerrain, decorSet, decorCtx, onFoundation);
                 // 🔴 [2026-10-30] 浅海海带（DE n_plant_kelp_seaweeds）：只在海边图的浅海带（水体密度 0.5~0.72）稀疏点缀，冰海不长
-                if (!isMarathon && this.environmentPlan?.waterKind === 'sea' && !glLayer.isIce && !isSnowBase) {
+                if (!hasAuthoredGroundDecor && this.environmentPlan?.waterKind === 'sea' && !glLayer.isIce && !isSnowBase) {
                     this.ensureNatureAsset('KELP_SEAWEEDS');
                     for (let gy = 5; gy < 115; gy += 3) {
                         for (let gx = 5; gx < 115; gx += 3) {
@@ -851,7 +854,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 // 自然水岸生态：沿浅滩边缘稀疏点缀芦苇与睡莲（按气候/季节/海陆水体自适应：冬季冰面不长，荒漠与海岸仅生芦苇不生睡莲）
                 const isFrozenWater = glLayer.isIce || baseTerrain === 'sn2' || baseTerrain === 'snf' || baseTerrain === 'snr' || baseTerrain === 'ic3' || baseTerrain === 'ice';
                 const allowWaterLily = !isFrozenWater && !isBarrenBase && this.sceneSeason === 0 && this.environmentPlan?.waterKind !== 'sea' && !/^(ds|drt|sav|sa2|zn)/.test(baseTerrain);
-                if (!isMarathon && !isFrozenWater) {
+                if (!hasAuthoredGroundDecor && !isFrozenWater) {
                     for (let gy = 4; gy < 116; gy += 4) {
                         for (let gx = 4; gx < 116; gx += 4) {
                             const dens = glLayer.getWaterDensityAt(gx, gy);
@@ -904,7 +907,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 }
             }
             // 专用会战地形排除通用村落和矿点。
-            if (!isCannae && !isIssus && !isMarathon && rawMapData?.header?.skeleton?.siteId !== 'evt_0229') spawnBattlefieldRelics.call(this, glLayer, VW, VH);
+            if (!isCannae && !isIssus && !hasAuthoredGroundDecor && rawMapData?.header?.skeleton?.siteId !== 'evt_0229') spawnBattlefieldRelics.call(this, glLayer, VW, VH);
             // 🔴 [2026-10-31 主人问「高昌的冬天，植被上有雪吗？」] 非真积雪区兜底：高昌这类极旱区（冬季标志 4＝零星残雪）
             //    场景里不许出现任何挂雪树 —— 不管这棵树是 DE 烘焙物件、气候主题主树还是城郊庭院树走哪条支路带进来的，
             //    收尾时统一把 SNOW_* 剥回同族无雪树（真积雪区 1/2/3 不动，数据查不到也不动）。
