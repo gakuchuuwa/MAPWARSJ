@@ -424,31 +424,29 @@ async function buildFromZoom13() {
                 continue;
             }
 
-            // ③ 穿过中部剑阁山口的自然古道（Dirt 3 + 古道车辙贴花）
+            // ③ 穿过中部剑阁山口的自然土径（仅用 Dirt 3 连续势场自然过渡，不散撒院落专用的十字路贴花 DECAL_PATH_*）
             const roadAxisY = 66 - Math.max(0, gx - 38) * 0.15 + Math.sin(gx * 0.08) * 3.2;
             const onAncientPassRoad = gx >= 16 && gx <= 102 && Math.abs(gy - roadAxisY) < 1.5 && e < 9.0;
             if (onAncientPassRoad) {
                 sTerrain[idx] = 3;
                 sLayer[idx] = 3;
-                if (hRand < 0.12) {
-                    const decals = ['DECAL_PATH_1', 'DECAL_PATH_2', 'DECAL_PATH_3', 'DECAL_PATH_4'];
-                    pushObj(decals[(gx + gy) % decals.length], gx, gy);
-                }
                 continue;
             }
 
-            // ④ 高地斜坡与高山岩台：铺设青灰山岩（40 Rock）+ 协调的石灰岩/青苔石/石矿（剔除沙漠红黄砂岩与海蚀拱门！）
-            const nearSummitPeak = customMountains.some((m) => Math.hypot(gx - m.gx, gy - m.gy) < 4.5);
+            // ④ 高地斜坡与高山岩台：严格按 DE 温带草林/高山岩地组合（ROCK1 / ROCK2 / ROCK_MOSSY / 高处 ROCK_LIMESTONE，剔除橙褐荒漠岩 ROCK3）
+            const nearSummitPeak = customMountains.some((m) => Math.hypot(gx - m.gx, gy - m.gy) < 6.8);
             if (sl >= 0.48 || (e >= 10 && nForestPatch < 0.10)) {
                 sTerrain[idx] = 40;
                 sLayer[idx] = 40;
                 if (!nearSummitPeak && gx > 3 && gx < N - 3 && gy > 3 && gy < N - 3 && protectWeightAt(gx, gy) > 0.6) {
-                    if (hRand < 0.072) {
-                        const mountainRocks = ['ROCK1', 'ROCK2', 'ROCK3', 'ROCK_LIMESTONE', 'ROCK_MOSSY'];
+                    if (hRand < 0.068) {
+                        const mountainRocks = e >= 9
+                            ? ['ROCK1', 'ROCK2', 'ROCK_LIMESTONE', 'ROCK_MOSSY']
+                            : ['ROCK1', 'ROCK2', 'ROCK_MOSSY'];
                         pushObj(mountainRocks[(gx * 7 + gy * 3) % mountainRocks.length], gx, gy);
-                    } else if (sl >= 0.70 && hRand > 0.986) {
+                    } else if (sl >= 0.72 && hRand > 0.986) {
                         pushObj('MINE_STONE', gx, gy);
-                    } else if (e >= 11 && hRand > 0.968 && hRand <= 0.986) {
+                    } else if (e >= 11 && hRand > 0.970 && hRand <= 0.986) {
                         pushObj('DEAD_TREE', gx, gy);
                     }
                 }
@@ -504,20 +502,18 @@ async function buildFromZoom13() {
                         ? ['WILLOW', 'PEACH_BLOSSOM', 'BAMBOO']
                         : ['ASIAN_PINE', 'GREEN_OAK', 'ASIAN_MAPLE_AUTUMN'];
                     pushObj(stragglers[(gx + gy) % stragglers.length], gx, gy, { riparian: dw < 10 });
-                } else if (hRand >= 0.015 && hRand < 0.045) {
-                    const bushes = ['BUSH_GREEN', 'BUSH_TREE_A', 'BUSH_TREE_B', 'SHRUB_GREEN', 'FORAGE_BUSH', 'FORAGE_FRUIT'];
+                } else if (hRand >= 0.015 && hRand < 0.042) {
+                    const bushes = ['BUSH_GREEN', 'BUSH_TREE_A', 'BUSH_TREE_B', 'SHRUB_GREEN', 'FORAGE_BUSH'];
                     pushObj(bushes[(gx * 11 + gy * 3) % bushes.length], gx, gy);
-                } else if (hRand >= 0.045 && hRand < 0.090) {
-                    const flora = [
-                        'FLOWER', 'FLOWER_1', 'FLOWER_2', 'FLOWER_3', 'FLOWER_4',
-                        'FERNPATCH', 'HEATHER', 'PLANT', 'GRASS_GREEN_PATCH', 'GRASS_DRY_PATCH', 'WEED',
-                    ];
+                } else if (hRand >= 0.042 && hRand < 0.078) {
+                    // 严格对齐 DE 亚洲温带 gr2/gr7 装饰表（剔除欧洲专属 HEATHER、青藏高山大花甸 FLOWER_1~4、30格大补丁草片与荒漠龟裂地）
+                    const flora = dw < 5.5
+                        ? ['FERNPATCH', 'SHRUB_GREEN', 'WEED', 'GRASS_GREEN']
+                        : ['FLOWER', 'SHRUB_GREEN', 'BUSH_GREEN', 'WEED', 'GRASS_GREEN'];
                     pushObj(flora[(gx * 7 + gy * 13) % flora.length], gx, gy);
-                } else if (e >= 2 && hRand >= 0.090 && hRand < 0.106) {
-                    const fieldRocks = ['ROCK1', 'ROCK2', 'ROCK3', 'ROCK_LIMESTONE', 'ROCK_MOSSY'];
+                } else if (e >= 2 && hRand >= 0.078 && hRand < 0.092) {
+                    const fieldRocks = ['ROCK1', 'ROCK2', 'ROCK_MOSSY'];
                     pushObj(fieldRocks[(gx + gy * 5) % fieldRocks.length], gx, gy);
-                } else if (sl > 0.38 && hRand >= 0.106 && hRand < 0.114) {
-                    pushObj('DECAL_CRACK', gx, gy);
                 }
             }
         }

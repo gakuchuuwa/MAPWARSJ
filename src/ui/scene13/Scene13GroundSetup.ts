@@ -31,9 +31,9 @@ import { clampMapWaterRatio, enrichDeBattlefieldMidfield } from './Scene13MapWat
 import { BATTLEFIELDS } from '../../data/Battlefields';
 
 /** 已制作专属古地理烘焙图（public/battlefields/site_bf_*.json）的野战战场白名单 */
-const BAKED_BATTLEFIELD_SITE_IDS = new Set<string>(['bf_wenquanguan', 'bf_bosimen', 'bf_haidasipaisihe', 'bf_changping', 'bf_kanni', 'bf_fcam7_3']);
+const BAKED_BATTLEFIELD_SITE_IDS = new Set<string>(['bf_wenquanguan', 'bf_bosimen', 'bf_haidasipaisihe', 'bf_changping', 'bf_kanni', 'bf_fcam7_3', 'bf_sifaketeliya']);
 const BAKED_EVENT_SITE_IDS = new Set([
-    'evt_0072', 'evt_0083', 'evt_0084', 'evt_0226', 'evt_0229', 'evt_0266', 'evt_0273', 'evt_0290', 'evt_0299', 'evt_0335', 'evt_0336', 'evt_0342', 'evt_0343', 'evt_0352', 'evt_0357',
+    'evt_0072', 'evt_0083', 'evt_0084', 'evt_0131', 'evt_0226', 'evt_0229', 'evt_0266', 'evt_0273', 'evt_0290', 'evt_0299', 'evt_0335', 'evt_0336', 'evt_0342', 'evt_0343', 'evt_0352', 'evt_0357',
     'evt_0368', 'evt_0372', 'evt_0373', 'evt_0374', 'evt_0375', 'evt_0380', 'evt_0988',
 ]);
 
@@ -230,10 +230,19 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
         const mapDataClamped = clampMapWaterRatio(mapDataRaw, 0.25);
         const isSogdianRock = rawMapData?.header?.skeleton?.siteId === 'city_suogediyanayan';
         const isYiRiver = rawMapData?.header?.skeleton?.siteId === 'evt_0342';
+        const headerGroundTiles = rawMapData?.header?.groundTiles as Partial<Record<string, string>> | undefined;
         const noSnowSubtropical = rawMapData?.header?.noSnowGround === true;
         const dryWinterGround = isYiRiver || rawMapData?.header?.dryWinterGround === true;
-        const groundBaseTerrain = isSogdianRock ? 'sno' : noSnowSubtropical ? 'gr2' : dryWinterGround ? 'gr7' : this.environmentPlan?.baseTerrain ?? DEFAULT_TERRAIN_TILE;
-        if ((isSogdianRock || noSnowSubtropical || dryWinterGround) && this.environmentPlan) {
+        const groundBaseTerrain = isSogdianRock
+            ? 'sno'
+            : headerGroundTiles?.grass
+                ? headerGroundTiles.grass
+                : noSnowSubtropical
+                    ? 'gr2'
+                    : dryWinterGround
+                        ? 'gr7'
+                        : this.environmentPlan?.baseTerrain ?? DEFAULT_TERRAIN_TILE;
+        if ((isSogdianRock || headerGroundTiles?.grass || noSnowSubtropical || dryWinterGround) && this.environmentPlan) {
             this.environmentPlan.baseTerrain = groundBaseTerrain;
         }
         const preCityRec = this.defenderCityRecord();
@@ -293,12 +302,17 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
             : isYiRiver ? { ...bakedGroundTiles, grass: groundBaseTerrain, dry: 'gr5', dirt: 'ds3', forest: 'for', sand: 'beach_wet', water: 'river_clean_green' }
             : dryWinterGround ? { ...bakedGroundTiles, grass: groundBaseTerrain, dry: 'gr5',
                 dirt: rawMapData?.header?.skeleton?.siteId === 'evt_0373' ? 'rck' : 'ds3', forest: 'for', sand: 'beach_wet', water: 'river_clean_green' }
-            : noSnowSubtropical ? { ...bakedGroundTiles, grass: 'gr2', dry: 'gr7', dirt: 'rck', forest: 'for', sand: 'beach_wet', water: 'river_clean_green' }
+            : (isZ13AutoMap && headerGroundTiles) ? {
+                ...bakedGroundTiles,
+                ...headerGroundTiles,
+                moatWater: headerGroundTiles.moatWater ?? headerGroundTiles.water ?? bakedGroundTiles?.moatWater,
+            }
+            : noSnowSubtropical ? { ...bakedGroundTiles, grass: 'gr2', dry: 'gr7', dirt: 'ds3', forest: 'for', sand: 'beach_wet', water: 'river_clean_green', moatWater: 'river_clean_green' }
             : isFloodedSiege ? { ...bakedGroundTiles, sand: 'beach_wet', dirt: 'beach_wet', water: 'wt_brown', moatWater: 'wt_brown' }
             : hasBakedRiver ? { ...bakedGroundTiles, sand: 'beach_wet', water: 'river_clean_green' }
             : isHydaspes ? { ...bakedGroundTiles, grass: 'gr7', dry: 'gr5', sand: 'beach_wet', dirt: 'beach_wet', water: 'wt_brown', moatWater: 'wt_brown' }
             : isJaxartes329 || isChangping ? { ...bakedGroundTiles, sand: 'beach_wet', water: 'river_clean_green' } : bakedGroundTiles;
-        if (groundTiles && (deGroundTiles || isSogdianRock || isPersianGate || isJaxartes329 || isHydaspes || isChangping || isBakedEvent) && this.environmentPlan) this.environmentPlan.groundTiles = groundTiles;
+        if (groundTiles && (deGroundTiles || isZ13AutoMap || isSogdianRock || isPersianGate || isJaxartes329 || isHydaspes || isChangping || isBakedEvent) && this.environmentPlan) this.environmentPlan.groundTiles = groundTiles;
         try {
             if (this.groundLayerGL) this.groundLayerGL.destroy();
             // 🔴 [2026-10-11] 底面四张素材（草/沙/林/水）按战场所在气候主题取，来源＝一份 environmentPlan.groundTiles（沙漠＝沙地、雪原＝雪林等），不再恒为 gr2 绿草 + bch 沙 + for 林 + 绿河
@@ -1352,6 +1366,20 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                 ? ['BUILDING:YURT_B', 'BUILDING:YURT_C', 'BUILDING:YURT_D', 'BUILDING:YURT_E', 'BUILDING:YURT_F', 'BUILDING:YURT_G']
                 : [`BUILDING:${deStyle}_HOUSE_AGE2`, `BUILDING:${deStyle}_HOUSE_AGE3`];
 
+    // 清理压在 MOUNTAIN_* 山峰贴图视觉范围（约 720×400 px × scale）内的地面岩石与草丛，杜绝「石头上山」
+    const clearRocksOnMountain = (mx: number, my: number, mScale: number): void => {
+        const rxM = 395 * mScale;
+        const ryM = 235 * mScale;
+        for (let i = this.decorSprites.length - 1; i >= 0; i--) {
+            const sp = this.decorSprites[i];
+            if (sp.asset.startsWith('MOUNTAIN_')) continue;
+            if (!/^(ROCK|MINE_STONE|GRASS_|FLOWER|WEED|PLANT|SHRUB|BUSH_GREEN|FERNPATCH|UNDERBRUSH|FALLEN_LEAVES|DECAL_|STUMP_|FELLED_|FORAGE_)/.test(sp.asset)) continue;
+            if (((sp.x - mx) / rxM) ** 2 + ((sp.y - (my + 12 * mScale)) / ryM) ** 2 < 1.0) {
+                this.decorSprites.splice(i, 1);
+            }
+        }
+    };
+
     // ── 0. 野战远翼大山（专属战场图若声明 customMountains 则按古地理山脊锚点精准布置；其余高地/山地随机摆 1 座 DE 大山） ──
     const customMountains = (glLayer.data?.header?.customMountains as Array<{ gx: number; gy: number; scale?: number; flip?: boolean; asset?: string }> | undefined);
     if (Array.isArray(customMountains) && customMountains.length > 0) {
@@ -1361,6 +1389,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
                 const pt = glLayer.cellToScreen(cm.gx + 0.5, cm.gy + 0.5, VW, VH);
                 const mAsset = cm.asset ?? mountainPool[idx % mountainPool.length];
                 const mScale = cm.scale ?? 1.8;
+                clearRocksOnMountain(pt.x, pt.y, mScale);
                 pushRelic(mAsset, pt.x, pt.y, cm.flip ?? (idx % 2 === 1), mScale, 0, 0, true);
                 spawnMountainFoothillTrees.call(this, pt.x, pt.y, mScale, idx, {
                     inCorridor: (p) => Math.abs(p.y - cy) < 340,
@@ -1443,6 +1472,7 @@ export function spawnBattlefieldRelics(this: Scene13WarLayer, glLayer: Scene13Gr
         if (poolCands.length > 0) {
             const hc = poolCands[Math.floor(Math.random() * poolCands.length)];
             const mAsset = mountainPool[Math.floor(Math.random() * mountainPool.length)];
+            clearRocksOnMountain(hc.x, hc.y, 1.85);
             pushRelic(mAsset, hc.x, hc.y, Math.random() < 0.5, 1.85, 0, 0, true);
             spawnMountainFoothillTrees.call(this, hc.x, hc.y, 1.85, 0, {
                 inCorridor: (pt) => isInMainBattlefield(pt.x, pt.y, 40),

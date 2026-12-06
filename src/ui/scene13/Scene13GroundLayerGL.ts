@@ -84,6 +84,7 @@ const NATURE_ALIAS: Record<string, [string, string]> = {
   //    FISHS 8810 个 / 634 张图、TURTLES 3113 个 / 216 张图；北极狼 / 海象 / 海豹 / 猞猁各若干。
   FISHS: ['RESOURCE', 'SHORE_FISH'], TURTLES: ['RESOURCE', 'BOX_TURTLES'],
   PERCH_FISH: ['RESOURCE', 'PERCH_FISH'], SALMON_FISH: ['RESOURCE', 'SALMON_FISH'], SNAPPER_FISH: ['RESOURCE', 'SNAPPER_FISH'], DORADO_FISH: ['RESOURCE', 'DORADO_FISH'],
+  TUNA_FISH: ['RESOURCE', 'TUNA_FISH'], MARLIN_FISH: ['RESOURCE', 'MARLIN_FISH'], DOLPHIN: ['RESOURCE', 'DOLPHIN'],
   ARCTICWOLF: ['ANIMAL', 'WOLF_ARCTIC'], WALRUS: ['ANIMAL', 'WALRUS'], SEAL: ['ANIMAL', 'SEAL'], LYNX: ['ANIMAL', 'LYNX']
 };
 
@@ -1140,8 +1141,9 @@ export class Scene13GroundLayerGL {
     for (let i = 0; i < N * N; i++) {
       fieldPixels[i * 4 + 0] = Math.round(Math.min(1, Math.max(0, sw[i])) * 255);
       fieldPixels[i * 4 + 1] = Math.round(Math.min(1, Math.max(0, sb[i])) * 255);
-      // 林岛保留树木和森林势场，关闭与护城河共用的着色通道，避免河水出现青色岸线。
-      fieldPixels[i * 4 + 2] = isHydaspes ? 0 : Math.round(Math.min(1, Math.max(0, sf[i])) * 255);
+      // 天然水体（sw > 0.20）屏蔽森林势场，防止岸边竹林/芦苇模糊溢入水面误触发护城河 moatMark 采样冰面或青色岸线。
+      const dryForestMask = Math.max(0, Math.min(1, 1 - (sw[i] - 0.18) / 0.16));
+      fieldPixels[i * 4 + 2] = isHydaspes ? 0 : Math.round(Math.min(1, Math.max(0, sf[i] * dryForestMask)) * 255);
       fieldPixels[i * 4 + 3] = Math.round(Math.min(1, Math.max(0, sd[i])) * 255);
     }
 
