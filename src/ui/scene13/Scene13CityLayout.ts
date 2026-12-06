@@ -1,4 +1,4 @@
-﻿/**
+/**
  * 🔴 [2026-10-20 主人令「按功能模块拆分 Scene13WarLayer.ts，保证原有功能完全正常」]
  * 战术模式（Scene13）**城池与营地布置**：从 Scene13WarLayer.ts 原样搬出（逻辑一行未改）。
  *   · 攻城战守方城池（战略地图同款，摆在地图中心）：buildDeCity / applyDeCityToGround / syncDeCityGround
@@ -3964,15 +3964,55 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1): void {
             this.decorSprites.push(sp);
         };
         if (f === 0) {
-            // 诺曼军（攻方）前进营地：中排＝马厩/兵营/靶场三营成一行，前排＝两翼哨站与木塔、当中是主帐。
-            put(midRow[0], 'CAMP_STABLE');
-            put(midRow[1], 'CAMP_BARRACKS');
-            put(midRow[2], 'CAMP_ARCHERY_RANGE');
-            put(frontRow[0], 'FORTIFIED_OUTPOST');
-            put(frontRow[1], 'GREEK_WAR_TENT');
-            put(frontRow[2], `${hStyle}_TOWER_AGE2`);
-            // 教宗亚历山大二世赐旗，威廉随军携带（《巴约挂毯》）。
-            flag(frontRow[1], 'SCEN_FLAG_S', 96);
+            // 🔴 [2026-12-06「在战术地图上做一个军营看看，只做军营」＋「拒马一般都在围栏外」]
+            //    诺曼军军营：**正式的栅墙**围一圈（FENCE 片段接缝），朝敌一面开营门、门件居中、两侧望楼；
+            //    拒马只摆在栅墙**外面的朝敌一侧**，不入营内。后排马厩/兵营/靶场并排，中庭一列帐幕，营心插军旗。
+            //    格距＝1 格 96×48 px（与世界同式），全部围绕中排营心排布，不再用引擎的随机九格。
+            const ax = midRow[1]?.x ?? midRow[0]?.x ?? 0;
+            const ay = midRow[1]?.y ?? midRow[0]?.y ?? 0;
+            const at = (dgx: number, dgy: number) => ({ x: ax + dgx * 96, y: ay + dgy * 48 });
+            const fence = (dgx: number, dgy: number, asset: string): void => {
+                const sp = place(at(dgx, dgy), asset, { scale: 1 });
+                this.decorSprites.push(sp);
+            };
+            // 栅墙：沿 gx 的两面用 FENCE_WALL_NE、沿 gy 的两面用 FENCE_WALL_SE；步距 0.375 格（36×18 px）接缝。
+            // 前墙朝敌（dgy −5）：中段留两格营门。
+            for (let t = -5; t <= 5.001; t += 0.375) {
+                if (t < -1.2 || t > 1.2) fence(t, -5, 'FENCE_WALL_NE');
+                fence(t, 2, 'FENCE_WALL_NE');
+            }
+            for (let t = -4.6; t <= 1.6; t += 0.375) { fence(-5, t, 'FENCE_WALL_SE'); fence(5, t, 'FENCE_WALL_SE'); }
+            fence(-5, -5, 'FENCE_CORNER');
+            fence(5, -5, 'FENCE_CORNER');
+            fence(-5, 2, 'FENCE_CORNER');
+            fence(5, 2, 'FENCE_CORNER');
+            // 营门：门件居中，两侧各一座木塔（望楼）
+            fence(0, -5, 'FENCE_GATE_NE');
+            put(at(-2.1, -4.9), `${hStyle}_TOWER_AGE2`);
+            put(at(2.1, -4.9), `${hStyle}_TOWER_AGE2`);
+            // 拒马：只放在栅墙外面朝敌的一侧（营门前与两翼），营内不放
+            this.ensureNatureAsset('BATTLEFIELD:STAKE_BARRICADE');
+            const stake = (dgx: number, dgy: number, flip: boolean): void => {
+                const p = at(dgx, dgy);
+                this.decorSprites.push({
+                    asset: 'BATTLEFIELD:STAKE_BARRICADE', frame: 0, x: p.x, y: p.y, flip, scale: 1,
+                    layer: 'world', z: 0,
+                    obstruction: undefined, obstructionContactSec: 0, obstructionTouched: false, obstructionDisabled: true,
+                });
+            };
+            for (const gx of [-3.1, -1.55, 0, 1.55, 3.1]) stake(gx, -6.2, false);
+            // 后排三营并排（马厩离营门最远、兵营居中、靶场在东）
+            put(at(-3.4, 0.8), 'CAMP_STABLE');
+            put(at(0, 0.8), 'CAMP_BARRACKS');
+            put(at(3.4, 0.8), 'CAMP_ARCHERY_RANGE');
+            // 中庭一列帐幕，前列留出操练场
+            for (const gx of [-3.2, -1.1, 1.1, 3.2]) {
+                const sp = place(at(gx, -2.6), 'GREEK_WAR_TENT', { scale: SIEGE_CITY_BUILDING_SCALE });
+                this.decorSprites.push(sp);
+            }
+            // 教宗亚历山大二世赐旗，威廉随军携带（《巴约挂毯》）：插在营心帐前。
+            const flagSp = place(at(0, -1.2), 'SCEN_FLAG_S', { scale: 1 });
+            this.decorSprites.push(flagSp);
         } else {
             // 英军（守方）脊上集结营地：只有辎重、王帐与马群；不建塔、不围棚（史实无野战工事）。
             put(midRow[0], 'GREEK_WAR_TENT');
@@ -4017,6 +4057,7 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1): void {
     placeCamp(7, 'FORTIFIED_OUTPOST');
     placeCamp(8, `${style}_TOWER_AGE2`);
 }
+
 
 
 
