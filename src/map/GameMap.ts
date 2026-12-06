@@ -20,7 +20,6 @@ import { WeatherLayer } from './WeatherLayer';
 import { setAnimalAmbientLayerVisible, setLandAnimalVisible, setFlyingAnimalVisible } from './AnimalAmbientLayer';
 import { setTradeTrafficLayerVisible } from './TradeTrafficLayer';
 import { isMacroMapZoom } from '../config/StrategicView';
-import { installDirectionalPrefetchOnLayer } from './directionalTilePrefetch';
 import { gameLog } from '../utils/GameLogger';
 
 /**
@@ -432,13 +431,10 @@ export class GameMap {
                     errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',
                 }
             );
-            // 🔴 [2026-12-06] 跟拍时沿行进方向多预取 2 圈，减轻「瓦片跟上慢」
-            installDirectionalPrefetchOnLayer(this.currentTileLayer);
             this.currentTileLayer.addTo(this.map);
         } else {
             this.currentSourceKey = sourceKey;
             this.currentTileLayer = L.tileLayer(tileUrl, layerOptions);
-            installDirectionalPrefetchOnLayer(this.currentTileLayer);
             this.currentTileLayer.addTo(this.map);
         }
 
@@ -593,7 +589,6 @@ export class GameMap {
                     terraceExp: this.isTerraceExpEnabled,
                     civ6LightExp: this.isCiv6LightExpEnabled,
                 });
-                // 🔴 [2026-12-06] 方向预取不装晕渲：Worker 一块块现算，前方多圈会跟屏内块抢算力，海面矩形色块更明显
                 // 沙漠河流绿带要河流线段：已加载就直接给，没加载就触发一次（加载完会自动转交）
                 if (this.riverSegmentsCache) this.hillshadeLayer.setRiverSegments(this.riverSegmentsCache);
                 else this.loadRiverData().catch(() => { /* 失败已通知 Worker，河流图层那边会报错 */ });

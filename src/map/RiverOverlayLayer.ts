@@ -1,7 +1,5 @@
 import L from 'leaflet';
 import { gameLog } from '../utils/GameLogger';
-import { STRATEGIC_WATER_PALETTE } from './StrategicWaterMaterial';
-import { LandSeaSystem } from '../world/land-sea/LandSeaSystem';
 
 /**
  * RiverOverlayLayer - 基于 Canvas 的河流滤镜图层
@@ -9,16 +7,6 @@ import { LandSeaSystem } from '../world/land-sea/LandSeaSystem';
  * 
  * [OPTIMIZED] 使用 Web Worker 进行像素处理，避免阻塞主线程。
  */
-
-/** 未算出水深前，外海先铺战略深海，避免透出下层异色竖条 */
-const RIVER_SEA_PLACEHOLDER = `rgb(${STRATEGIC_WATER_PALETTE.deep.join(',')})`;
-
-function tileCenterLatLng(z: number, x: number, y: number): { lat: number; lng: number } {
-    const n = 2 ** z;
-    const lng = ((x + 0.5) / n) * 360 - 180;
-    const lat = Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + 0.5) / n))) * 180 / Math.PI;
-    return { lat, lng };
-}
 
 // Worker Interface
 interface RiverWorkerResponse {
@@ -73,7 +61,6 @@ export class RiverOverlayLayer extends L.GridLayer {
             tileSize: 256,
             // 🔴 [2026-09-18] 与底图同口径：跟拍平移时 50ms 补一次瓦片，别让边缘留空（默认 200ms）
             updateInterval: 50,
-            keepBuffer: 6,
             pane: 'riverPane',
             zIndex: 340, // 位于领土/道路(350)之下
             // DE texture supplies water detail; hide discontinuous DEM colors below.
@@ -279,16 +266,6 @@ export class RiverOverlayLayer extends L.GridLayer {
         if (!ctx) {
             done(undefined, tile);
             return tile;
-        }
-
-        // 外海/未知：立刻铺深海占位，Worker 回传后再覆盖；陆地格保持透明让晕渲露出来
-        {
-            const { lat, lng } = tileCenterLatLng(coords.z, coords.x, coords.y);
-            const kind = LandSeaSystem.probeLandSea(lat, lng);
-            if (kind !== 'land') {
-                ctx.fillStyle = RIVER_SEA_PLACEHOLDER;
-                ctx.fillRect(0, 0, size.x, size.y);
-            }
         }
 
         const cacheKey = `${coords.z}/${coords.x}/${coords.y}`;

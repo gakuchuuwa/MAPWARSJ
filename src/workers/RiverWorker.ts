@@ -197,15 +197,16 @@ self.onmessage = async (e: MessageEvent<RiverWorkerRequest | { removeId: number 
     tile.coverage = coverage;
     putTile(keyOf(tile), tile);
     // 先等水深算好再画第一次：避免「先平色、后变深」的闪烁与新旧块混排
-    const [texture, depthRaw] = await Promise.all([
+    let [texture, depthT] = await Promise.all([
         loadStrategicWaterTexture(),
         hasWater ? computeDepthT(x, y, z, width, height).catch(() => null) : Promise.resolve(null),
     ]);
-    // 缺 DEM 时绝不留下 null→浅海中蓝方块：开阔水按深海(1)回落；带陆块也先深海，近岸仍由 render 的 dist 浅化帽压住
-    let depthT = depthRaw;
-    if (hasWater && !depthT) {
-        depthT = new Float32Array(width * height);
-        depthT.fill(1);
+    // 高程下载失败（行船时请求挤、超时）：不画、不缓存平色，退避重试到拿齐为止；瓦片卸载即停。
+    // 旧做法按水深 0 涂整格浅蓝并永久缓存，就是海上深浅蓝方块的来源。
+    for (let wait = 1000; hasWater && !depthT; wait = Math.min(wait * 2, 8000)) {
+        await new Promise<void>((r) => setTimeout(r, wait));
+        if (tiles.get(keyOf(tile)) !== tile) return;
+        depthT = await computeDepthT(x, y, z, width, height).catch(() => null);
     }
     tile.depthT = depthT;
     if (tiles.get(keyOf(tile)) !== tile) return;
@@ -294,7 +295,7 @@ async function computeDepthT(x: number, y: number, z: number, w: number, h: numb
         }
     }
     await Promise.all(need);
-    for (const d of tiles.values()) if (!d) return null;   // 缺一块不半深半浅；上层按深海回落，避免浅色方块
+    for (const d of tiles.values()) if (!d) return null;   // 缺一块就返回 null，由调用方等数据到齐再画，绝不半深半浅
     const n = 2 ** dz;
     const coarseWorldPx = n * 256;
     const rawElevAt = (gx: number, gy: number): number => {

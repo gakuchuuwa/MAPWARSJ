@@ -38,14 +38,14 @@ const REGIONAL_PALETTES = {
         midForestIds: [10, 104],
         midTrees: ['ASIAN_PINE', 'GREEN_OAK', 'ASIAN_MAPLE_GREEN', 'ASIAN_MAPLE_AUTUMN', 'BAMBOO', 'AUTUMN_OAK'],
         highForestIds: [19, 131],
-        highTrees: ['SPRUCE', 'ASIAN_PINE', 'GREEN_OAK'],
+        highTrees: ['ASIAN_PINE', 'ASIAN_MAPLE_GREEN', 'GREEN_OAK'],
         forestFloor: ['FALLEN_LEAVES_MAPLE_AUTUMN', 'FALLEN_LEAVES_MAPLE_RED', 'FERNPATCH', 'UNDERBRUSH', 'STUMP_GENERIC', 'FELLED_GENERIC'],
         riparianFloor: ['STUMP_BAMBOO', 'FELLED_BAMBOO', 'FERNPATCH'],
         stragglers: ['ASIAN_PINE', 'GREEN_OAK', 'ASIAN_MAPLE_AUTUMN'],
         riparianStragglers: ['WILLOW', 'BAMBOO', 'PEACH_BLOSSOM'],
         bushes: ['BUSH_GREEN', 'BUSH_TREE_A', 'BUSH_TREE_B', 'SHRUB_GREEN', 'FORAGE_BUSH'],
         flora: ['FLOWER', 'SHRUB_GREEN', 'BUSH_GREEN', 'WEED', 'GRASS_GREEN'],
-        wetFlora: ['FERNPATCH', 'SHRUB_GREEN', 'WEED', 'GRASS_GREEN'],
+        wetFlora: ['SHRUB_GREEN', 'WEED', 'GRASS_GREEN'],
         lowRocks: ['ROCK1', 'ROCK2', 'ROCK_MOSSY'],
         highRocks: ['ROCK1', 'ROCK2', 'ROCK_LIMESTONE', 'ROCK_MOSSY'],
         mountains: ['MOUNTAIN_01', 'MOUNTAIN_02', 'MOUNTAIN_05'],
@@ -86,7 +86,7 @@ const REGIONAL_PALETTES = {
     mediterranean: {
         theme: 'palaearctic_europe_mediterranean',
         noSnowGround: true,
-        groundTiles: { grass: 'gr7', dry: 'gr3', dirt: 'ds3', forest: 'for', sand: 'bc4', water: 'wtr', moatWater: 'wtr' },
+        groundTiles: { grass: 'gr7', dry: 'gr3', dirt: 'ds3', forest: 'for', sand: 'bch', water: 'wtr', moatWater: 'wtr' },
         riparianForestIds: [88],
         riparianTrees: ['OLIVE', 'CYPRESS', 'ITALIAN_PINE'],
         midForestIds: [88, 133],
@@ -102,7 +102,7 @@ const REGIONAL_PALETTES = {
         wetFlora: ['SHRUB_GREEN', 'WEED', 'GRASS_GREEN'],
         lowRocks: ['ROCK1', 'ROCK2', 'ROCK_LIMESTONE'],
         highRocks: ['ROCK_LIMESTONE', 'ROCK1', 'ROCK2'],
-        mountains: ['MOUNTAIN_01', 'MOUNTAIN_03', 'MOUNTAIN_02'],
+        mountains: ['MOUNTAIN_01', 'MOUNTAIN_02', 'MOUNTAIN_05'],
         landAnimals: ['DEER', 'BOAR', 'HAREB', 'REDFOX'],
         apexAnimal: 'WOLF',
         waterBirds: ['STORK', 'GOOSE'],
@@ -126,7 +126,7 @@ const REGIONAL_PALETTES = {
         riparianStragglers: ['WILLOW', 'BIRCH_GREEN'],
         bushes: ['BUSH_GREEN', 'BUSH_TREE_A', 'SHRUB_GREEN', 'FORAGE_BUSH'],
         flora: ['FLOWER', 'BUSH_GREEN', 'SHRUB_GREEN', 'WEED', 'HEATHER', 'GRASS_GREEN'],
-        wetFlora: ['FERNPATCH', 'WEED', 'GRASS_GREEN'],
+        wetFlora: ['SHRUB_GREEN', 'WEED', 'GRASS_GREEN'],
         lowRocks: ['ROCK1', 'ROCK2', 'ROCK_MOSSY'],
         highRocks: ['ROCK1', 'ROCK2', 'ROCK_LIMESTONE'],
         mountains: ['MOUNTAIN_01', 'MOUNTAIN_02', 'MOUNTAIN_05'],
@@ -206,7 +206,7 @@ const REGIONAL_PALETTES = {
         stragglers: ['SPRUCE', 'CYPRESS', 'DEAD_TREE'],
         riparianStragglers: ['BIRCH_GREEN'],
         bushes: ['SHRUB_GREEN', 'BUSH_TREE_A'],
-        flora: ['FLOWER_1', 'FLOWER_2', 'GRASS_DRY', 'WEED'],
+        flora: ['FLOWER', 'SHRUB_GREEN', 'GRASS_DRY', 'WEED'],
         wetFlora: ['GRASS_GREEN', 'WEED'],
         lowRocks: ['ROCK1', 'ROCK2', 'ROCK_LIMESTONE'],
         highRocks: ['ROCK_LIMESTONE', 'ROCK_PILLAR', 'ROCK1', 'ROCK2'],
@@ -233,8 +233,8 @@ const REGIONAL_PALETTES = {
         stragglers: ['PALM', 'LUSH_BAMBOO', 'RAINFOREST'],
         riparianStragglers: ['PALM', 'LUSH_BAMBOO'],
         bushes: ['BUSH_GREEN', 'SHRUB_GREEN', 'FORAGE_PAPAYA', 'FORAGE_PINEAPPLE'],
-        flora: ['PLANT_JUNGLE', 'UNDERBRUSH_JUNGLE', 'FERNPATCH', 'GRASS_GREEN'],
-        wetFlora: ['FERNPATCH', 'PLANT_RAINFOREST', 'GRASS_GREEN'],
+        flora: ['PLANT_JUNGLE', 'UNDERBRUSH_JUNGLE', 'SHRUB_GREEN', 'GRASS_GREEN'],
+        wetFlora: ['PLANT_RAINFOREST', 'UNDERBRUSH_JUNGLE', 'GRASS_GREEN'],
         lowRocks: ['ROCK_JUNGLE', 'ROCK1', 'ROCK2'],
         highRocks: ['ROCK_JUNGLE', 'ROCK1', 'ROCK_LIMESTONE'],
         mountains: ['MOUNTAIN_01', 'MOUNTAIN_05'],
@@ -428,7 +428,27 @@ export async function generateBattlefieldFromZ13(targetId, aliasIds = []) {
     }
 
     const isCoastalSea = hMin <= 1.5 && seaElevCells >= 180;
-    if (!isCoastalSea) {
+    if (isCoastalSea) {
+        // 滨海图：WorldCover 缓存为 45° 旋转网格，四角外海可能超出缓存框而 Terrarium 海面高程恰为 0m；
+        // 从已知海格沿 H <= 0.45m 连通洪水填充，还原完整无切角的真实海湾水面。
+        const seaQ = [];
+        for (let i = 0; i < N * N; i++) {
+            if (isWater[i] && H[i] <= 1.8) seaQ.push(i);
+        }
+        for (let head = 0; head < seaQ.length; head++) {
+            const cur = seaQ[head];
+            const cx = cur % N, cy = (cur / N) | 0;
+            for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+                const nx = cx + dx, ny = cy + dy;
+                if (nx < 0 || nx >= N || ny < 0 || ny >= N) continue;
+                const ni = ny * N + nx;
+                if (!isWater[ni] && H[ni] <= 0.45) {
+                    isWater[ni] = 1;
+                    seaQ.push(ni);
+                }
+            }
+        }
+    } else {
         // 内陆河流：修补 1~3 格桥梁断口
         for (let pass = 0; pass < 2; pass++) {
             const nextW = new Uint8Array(isWater);
@@ -488,8 +508,44 @@ export async function generateBattlefieldFromZ13(targetId, aliasIds = []) {
         for (let k = 0; k < toDry; k++) {
             isWater[waterList[k].idx] = 0;
         }
-        curWaterCount = maxWaterCells;
     }
+
+    // 清除面积 < 20 格的孤立碎水洼与单格毛刺（避免 blur 后低于水面阈值 0.42 却触发岸沙 sb > 0.18 形成旱地孤立沙斑）
+    {
+        const visited = new Uint8Array(N * N);
+        for (let i = 0; i < N * N; i++) {
+            if (!isWater[i] || visited[i]) continue;
+            const comp = [i];
+            visited[i] = 1;
+            for (let head = 0; head < comp.length; head++) {
+                const cur = comp[head];
+                const cx = cur % N, cy = (cur / N) | 0;
+                for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
+                    const nx = cx + dx, ny = cy + dy;
+                    if (nx < 0 || nx >= N || ny < 0 || ny >= N) continue;
+                    const ni = ny * N + nx;
+                    if (isWater[ni] && !visited[ni]) {
+                        visited[ni] = 1;
+                        comp.push(ni);
+                    }
+                }
+            }
+            if (comp.length < 20) {
+                for (const ci of comp) isWater[ci] = 0;
+            }
+        }
+        // 剥除三面皆陆的单格细刺
+        for (let gy = 1; gy < N - 1; gy++) {
+            for (let gx = 1; gx < N - 1; gx++) {
+                const idx = gy * N + gx;
+                if (!isWater[idx]) continue;
+                const wNbr = isWater[idx - 1] + isWater[idx + 1] + isWater[idx - N] + isWater[idx + N];
+                if (wNbr <= 1) isWater[idx] = 0;
+            }
+        }
+    }
+    curWaterCount = 0;
+    for (let i = 0; i < N * N; i++) if (isWater[i]) curWaterCount++;
 
     const waterVariant = curWaterCount < 30 ? 'none' : (isCoastalSea ? 'sea' : 'river');
     const palette = selectRegionalPalette(site.lat, site.lng, avgElev);
@@ -610,12 +666,12 @@ export async function generateBattlefieldFromZ13(targetId, aliasIds = []) {
         return (k + sharpRamp) * stepUnit;
     }
 
-    // 从 Z13 高程自动寻找安全画幅 [14..104] 内的最高真实山峰锚点（最多 2 座且相距 >= 34 格）
+    // 从 Z13 高程自动寻找安全画幅 [18..102] 内的最高真实山峰锚点（最多 2 座且相距 >= 36 格）
     const summitAnchors = [];
     if (reliefM >= 140) {
         const rawPeaks = [];
-        for (let gy = 14; gy <= N - 16; gy += 2) {
-            for (let gx = 14; gx <= N - 16; gx += 2) {
+        for (let gy = 18; gy <= N - 18; gy += 2) {
+            for (let gx = 18; gx <= N - 18; gx += 2) {
                 if (distToWater[gy * N + gx] < 10) continue;
                 rawPeaks.push({ gx, gy, h: H[gy * N + gx] });
             }
@@ -623,12 +679,12 @@ export async function generateBattlefieldFromZ13(targetId, aliasIds = []) {
         rawPeaks.sort((a, b) => b.h - a.h);
         for (const pk of rawPeaks) {
             if (summitAnchors.length >= 2) break;
-            if ((pk.h - baseFloorM) / Math.max(1, hMax - baseFloorM) < 0.62) break;
+            if ((pk.h - baseFloorM) / Math.max(1, hMax - baseFloorM) < 0.58) break;
             if (summitAnchors.some((s) => Math.hypot(s.cx - pk.gx, s.cy - pk.gy) < 36)) continue;
             const topH = summitAnchors.length === 0
-                ? Math.min(15.5, targetMacroTop + 2.8)
-                : Math.min(14.5, targetMacroTop + 1.8);
-            summitAnchors.push({ cx: pk.gx, cy: pk.gy, rx: 12.0, ry: 10.0, topH });
+                ? Math.min(15.5, targetMacroTop + 3.2)
+                : Math.min(14.5, targetMacroTop + 2.2);
+            summitAnchors.push({ cx: pk.gx, cy: pk.gy, rx: 14.0, ry: 12.0, topH });
         }
     }
 
@@ -751,7 +807,7 @@ export async function generateBattlefieldFromZ13(targetId, aliasIds = []) {
             }
 
             // ② 海岸沙滩/砾石滩与河岸芦苇湿滩
-            if (dw < (waterVariant === 'sea' ? 2.5 : 1.85) + nPatch2 * 0.85) {
+            if (dw < (waterVariant === 'sea' ? 1.85 : 1.75) + nPatch2 * 0.55) {
                 if (waterVariant !== 'sea' && nPatch2 > 0.22) {
                     sTerrain[idx] = 92; // Reed Bed
                     if (hRand < 0.28) pushObj('REEDS', gx, gy);

@@ -9,8 +9,7 @@ body {
 #map {
     width: 100%;
     height: 100%;
-    /* 与战略深海 deep[22,62,100] 同色：跟拍时尚未建格的空隙透出海色，不再露羊皮纸米色竖条 */
-    background: #163e64;
+    background: #b8a377;
     position: relative;
 }
 
