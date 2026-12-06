@@ -538,6 +538,75 @@ body:has(.world-minimap:not(.is-collapsed)) #event-display.event-panel {
     transform: none !important;
 }
 
+/* 战术顶栏：暗金微雕按键悬停态 + 自定义黑金缩放滑轨 */
+#player-scene13-bar .s13-bar-cmd:hover,
+#player-scene13-bar .s13-bar-speed:hover,
+#player-scene13-bar .s13-bar-zoom-btn:hover {
+    border-color: rgba(245, 206, 108, 0.85) !important;
+    color: #fff6dc !important;
+    box-shadow: 0 0 8px rgba(218, 180, 94, 0.32), inset 0 1px 0 rgba(255, 238, 185, 0.22) !important;
+}
+
+#player-scene13-bar .s13-bar-zoom-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+}
+
+#player-scene13-bar .s13-bar-zoom-slider::-webkit-slider-runnable-track {
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, rgba(168, 132, 62, 0.45), rgba(232, 196, 112, 0.85));
+    border: 1px solid rgba(212, 175, 55, 0.32);
+}
+
+#player-scene13-bar .s13-bar-zoom-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    margin-top: -4.5px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff6d2 0%, #e4b64c 58%, #8f6012 100%);
+    border: 1px solid rgba(255, 236, 168, 0.92);
+    box-shadow: 0 0 6px rgba(245, 198, 78, 0.55), 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+/* 战术模式（13）专属：左右武将竖排铭牌、势力牌与名将朱砂官印漆面精修（不改定位尺寸，非 13 不受影响） */
+#combat-ui-panel.is-scene13 .combat-general-name-tag {
+    background: linear-gradient(180deg, rgba(44, 28, 16, 0.97) 0%, rgba(16, 10, 6, 0.99) 100%) !important;
+    border: 1px solid rgba(226, 188, 96, 0.72) !important;
+    border-top: 2px solid rgba(255, 224, 128, 0.92) !important;
+    border-bottom: 2px solid rgba(196, 146, 52, 0.85) !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 232, 162, 0.14),
+        inset 0 -6px 12px rgba(0, 0, 0, 0.72),
+        0 8px 22px rgba(0, 0, 0, 0.92),
+        0 0 12px rgba(218, 176, 82, 0.22) !important;
+    color: #fff6dc !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 1), 0 0 10px rgba(255, 208, 86, 0.35) !important;
+}
+
+#combat-ui-panel.is-scene13 .combat-legion-name-tag {
+    background: linear-gradient(180deg, rgba(36, 22, 12, 0.97) 0%, rgba(14, 9, 5, 0.99) 100%) !important;
+    border: 1px solid rgba(232, 192, 92, 0.78) !important;
+    box-shadow:
+        0 5px 14px rgba(0, 0, 0, 0.92),
+        inset 0 1px 0 rgba(255, 238, 182, 0.25),
+        inset 0 0 6px rgba(218, 176, 82, 0.18) !important;
+    color: #ffefc2 !important;
+}
+
+#combat-ui-panel.is-scene13 .combat-famous-badge {
+    background: linear-gradient(180deg, rgba(154, 34, 22, 0.98) 0%, rgba(78, 12, 8, 0.99) 100%) !important;
+    border: 1px solid rgba(248, 206, 98, 0.88) !important;
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.9),
+        inset 0 0 0 1px rgba(255, 224, 138, 0.22),
+        0 0 10px rgba(180, 42, 24, 0.42) !important;
+    color: #ffefc0 !important;
+}
+
 #combat-ui-panel:not(.is-scene13) .combat-bar-track {
     width: calc(100% - 32px) !important;
     max-width: calc(100% - 32px) !important;
