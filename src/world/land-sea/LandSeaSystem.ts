@@ -9,6 +9,7 @@ import {
 } from './TerrariumCodec';
 import { WaterMaskSampler } from './WaterMaskSampler';
 import { latLngToTile } from '../../map/TileMapConfig';
+import { expandBoundsByPanHint } from '../../map/directionalTilePrefetch';
 
 type LandSeaKind = 'land' | 'sea';
 
@@ -63,13 +64,17 @@ export class LandSeaSystem {
         let lastKey = '';
         const prefetch = () => {
             const b = map.getBounds();
-            const nw = latLngToTile(b.getNorth(), b.getWest(), DEM_ZOOM);
-            const se = latLngToTile(b.getSouth(), b.getEast(), DEM_ZOOM);
+            // 跟拍时沿行进方向多预取 2 圈 DEM/水域瓦片（与底图方向预取同口径）
+            const ext = expandBoundsByPanHint(
+                b.getNorth(), b.getSouth(), b.getWest(), b.getEast(), DEM_ZOOM,
+            );
+            const nw = latLngToTile(ext.north, ext.west, DEM_ZOOM);
+            const se = latLngToTile(ext.south, ext.east, DEM_ZOOM);
             const key = `${Math.min(nw.x, se.x)},${Math.max(nw.x, se.x)},${Math.min(nw.y, se.y)},${Math.max(nw.y, se.y)}`;
             if (key === lastKey) return;
             lastKey = key;
-            this.sampler.prefetchBounds(b.getNorth(), b.getSouth(), b.getWest(), b.getEast());
-            this.waterSampler.prefetchBounds(b.getNorth(), b.getSouth(), b.getWest(), b.getEast());
+            this.sampler.prefetchBounds(ext.north, ext.south, ext.west, ext.east);
+            this.waterSampler.prefetchBounds(ext.north, ext.south, ext.west, ext.east);
         };
         map.on('moveend', prefetch);
         map.on('zoomend', prefetch);
@@ -78,8 +83,11 @@ export class LandSeaSystem {
 
     static prefetchViewport(map: L.Map): void {
         const b = map.getBounds();
-        this.sampler.prefetchBounds(b.getNorth(), b.getSouth(), b.getWest(), b.getEast());
-        this.waterSampler.prefetchBounds(b.getNorth(), b.getSouth(), b.getWest(), b.getEast());
+        const ext = expandBoundsByPanHint(
+            b.getNorth(), b.getSouth(), b.getWest(), b.getEast(), DEM_ZOOM,
+        );
+        this.sampler.prefetchBounds(ext.north, ext.south, ext.west, ext.east);
+        this.waterSampler.prefetchBounds(ext.north, ext.south, ext.west, ext.east);
     }
 
     /**

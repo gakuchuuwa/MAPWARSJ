@@ -456,7 +456,8 @@ export class PlayerQuestSystem {
             // 🔴 切玩法 = 「告辞过谁」这一轮作废（新玩法下重新按规矩找下一位）；编年史同步启停
             if (planChanged) {
                 this.declinedGenerals.clear();
-                if (plan !== 'centenarian' && isChronicleActive()) {
+                // 不能用 isChronicleActive() 判：它看的是当前模式，切走那一刻已经不是历史模式，永远为假 → 编年史从没停过
+                if (plan !== 'centenarian') {
                     cancelChronicleOpening();
                     stopChronicle();
                     this.chronicleNarrativeSeq++;

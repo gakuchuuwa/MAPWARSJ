@@ -7,6 +7,18 @@ import { gameLog } from '../utils/GameLogger';
 import { ESRI_SHADED_RELIEF_URL } from '../world/land-sea/WaterMask';
 import { MATERIAL_BUDGET_BYTES } from './StrategicTerrainMaterial';
 import type { RiverSegmentsMessage } from './RiverStripData';
+import { LandSeaSystem } from '../world/land-sea/LandSeaSystem';
+import { DEM_ZOOM, TERRARIUM_TILE_SIZE } from '../world/land-sea/TerrariumCodec';
+
+/**
+ * 晕渲未就绪时的陆海分色占位（2026-12-06）。
+ * 颜色来自爱琴海视口已出图晕渲 canvas 实测（probeLandSea 分类，n_sea=1764 / n_land=4851），
+ * 禁止拍脑袋；也禁止单一底色（历史海蓝/灰雾/羊皮纸都会在海或陆一侧露方块）。
+ */
+const PLACEHOLDER_SEA_RGB = [41, 78, 113] as const;
+const PLACEHOLDER_LAND_RGB = [117, 129, 85] as const;
+/** 分块铺色边长（像素）：整格逐像素太慢，8px 一块兼顾海岸锯齿与主线程耗时 */
+const PLACEHOLDER_BLOCK = 8;
 
 // 转换 HistoricalRegion 为 Worker 友好结构(扁平化, 默认值)
 const REGIONS_FOR_WORKER: HillshadeRegion[] = HISTORICAL_REGIONS.map(r => ({
@@ -158,6 +170,9 @@ export class HillshadeLayer extends L.GridLayer {
     // [诊断 2026-07-27] 只读计数器，供 ZoomPerfProbe 判断某次缩放到底新算了多少块瓦片
     private statTilesComputed = 0;
     private statCacheHits = 0;
+    /** 陆海分色占位：次数与累计主线程毫秒（供安科纳行船探针读） */
+    private placeholderPaintCount = 0;
+    private placeholderPaintMs = 0;
 
     /** 供性能探针读取的瓦片统计（不影响任何渲染行为） */
     public getStats() {
@@ -169,7 +184,75 @@ export class HillshadeLayer extends L.GridLayer {
             pending: this.pendingTiles.size,
             materialBytes: [...this.materialBytesByWorker.values()].reduce((sum, bytes) => sum + bytes, 0),
             workerRenderMeanMs: this.workerRenderSamples ? this.workerRenderMs / this.workerRenderSamples : 0,
+            placeholderPaintCount: this.placeholderPaintCount,
+            placeholderPaintMs: this.placeholderPaintMs,
+            placeholderPaintMeanMs: this.placeholderPaintCount
+                ? this.placeholderPaintMs / this.placeholderPaintCount
+                : 0,
         };
+    }
+
+    /**
+     * 晕渲 Worker 未回传前：按已预取陆海掩膜分块铺海/陆平均色，避免透出 #map 羊皮纸底成方洞。
+     * 只读 LandSeaSystem 同步缓存，不占 Worker。返回本次主线程耗时（ms）。
+     */
+    private paintLandSeaPlaceholder(
+        ctx: CanvasRenderingContext2D,
+        coords: L.Coords,
+        size: L.Point,
+    ): number {
+        const t0 = performance.now();
+        // 战略锁 zoom9＝DEM_ZOOM；更高 zoom 借父级像素（与 createTile 原生路径同口径）
+        const z = Math.min(coords.z, DEM_ZOOM);
+        const shift = coords.z > DEM_ZOOM ? coords.z - DEM_ZOOM : 0;
+        const baseX = shift ? coords.x >> shift : coords.x;
+        const baseY = shift ? coords.y >> shift : coords.y;
+        const prober = LandSeaSystem.createBlockProber(z);
+        const img = ctx.createImageData(size.x, size.y);
+        const data = img.data;
+        const sea = PLACEHOLDER_SEA_RGB;
+        const land = PLACEHOLDER_LAND_RGB;
+        const B = PLACEHOLDER_BLOCK;
+        let any = false;
+        for (let by = 0; by < size.y; by += B) {
+            for (let bx = 0; bx < size.x; bx += B) {
+                // 父级瓦片内子像素：高 zoom 时落在 256 父格的对应象限
+                const localX = shift
+                    ? ((coords.x - (baseX << shift)) * (TERRARIUM_TILE_SIZE >> shift)) + bx
+                    : bx;
+                const localY = shift
+                    ? ((coords.y - (baseY << shift)) * (TERRARIUM_TILE_SIZE >> shift)) + by
+                    : by;
+                const gx = baseX * TERRARIUM_TILE_SIZE + localX + (B >> 1);
+                const gy = baseY * TERRARIUM_TILE_SIZE + localY + (B >> 1);
+                const kind = prober(gx, gy);
+                if (kind === 'pending') continue;
+                const rgb = kind === 'sea' ? sea : land;
+                const y1 = Math.min(by + B, size.y);
+                const x1 = Math.min(bx + B, size.x);
+                for (let y = by; y < y1; y++) {
+                    let i = (y * size.x + bx) * 4;
+                    for (let x = bx; x < x1; x++) {
+                        data[i] = rgb[0];
+                        data[i + 1] = rgb[1];
+                        data[i + 2] = rgb[2];
+                        data[i + 3] = 255;
+                        i += 4;
+                    }
+                }
+                any = true;
+            }
+        }
+        if (any) {
+            ctx.putImageData(img, 0, 0);
+            // Leaflet 未 done 前默认透明；占位必须立刻可见，否则仍透底
+            (ctx.canvas as HTMLCanvasElement).style.opacity = '1';
+        }
+        const dt = performance.now() - t0;
+        this.placeholderPaintCount++;
+        this.placeholderPaintMs += dt;
+        perfDoctor.note('HillshadeLayer.paintLandSeaPlaceholder(陆海分色占位)', dt, 'src/map/HillshadeLayer.ts:paintLandSeaPlaceholder');
+        return dt;
     }
 
     constructor(options?: HillshadeOptions) {
@@ -880,8 +963,6 @@ export class HillshadeLayer extends L.GridLayer {
             return tile;
         }
 
-        // 创建时保持透明，在 Worker 计算完成前自然透出底图，彻底消除棋盘方块闪烁
-
         this.ensureWorkers();
         if (coords.z > HILLSHADE_MAX_NATIVE_Z) {
             const d = coords.z - HILLSHADE_MAX_NATIVE_Z;
@@ -931,6 +1012,8 @@ export class HillshadeLayer extends L.GridLayer {
                 paintSub(bmp);
                 done(undefined, tile);
             });
+            // 等原生父瓦片时先按陆海分色占位，避免透出 #map 底色方洞
+            this.paintLandSeaPlaceholder(ctx, coords, size);
             if (isFirst) {
                 const dummy = document.createElement('canvas');
                 dummy.width = size.x;
@@ -971,7 +1054,8 @@ export class HillshadeLayer extends L.GridLayer {
             return tile;
         }
 
-        // 未命中缓存（需网络请求 + Worker 计算）：先铺上无缝「未探索灰雾」遮罩，算完后自动拨雾显现地形
+        // 未命中：主线程按陆海掩膜分色占位（不占 Worker），再派发精算；算完后 paintTileCanvas 覆盖
+        this.paintLandSeaPlaceholder(ctx, coords, size);
         this.dispatchTile(coords, size, bounds, ctx, tile, done, cacheKey, isExpTile, isValleyTile, 0);
         return tile;
     }

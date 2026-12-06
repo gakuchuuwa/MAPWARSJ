@@ -20,6 +20,7 @@ import { WeatherLayer } from './WeatherLayer';
 import { setAnimalAmbientLayerVisible, setLandAnimalVisible, setFlyingAnimalVisible } from './AnimalAmbientLayer';
 import { setTradeTrafficLayerVisible } from './TradeTrafficLayer';
 import { isMacroMapZoom } from '../config/StrategicView';
+import { installDirectionalPrefetchOnLayer } from './directionalTilePrefetch';
 import { gameLog } from '../utils/GameLogger';
 
 /**
@@ -60,7 +61,7 @@ function installZoomProjectSlicing(): void {
 /**
  * 🔴 [2026-09-17 修] 消除 Chromium / WebKit 在非整数缩放（如 125%/150%）及亚像素位移下的瓦片接缝。
  * 原理：Leaflet 以 256px 瓦片排布，在非 1.0 的 devicePixelRatio 或带小数的 transform 变换下，
- * 邻接瓦片边缘会在 GPU 光栅化时因亚像素舍入产生 0.5~1px 的透明间隙，导致底色（#6395b8）透出形成网格方框。
+ * 邻接瓦片边缘会在 GPU 光栅化时因亚像素舍入产生 0.5~1px 的透明间隙，导致 #map 底色透出形成网格方框。
  * 瓦片尺寸微扩 0.5px（相当于 0.2% 重叠）可严密封堵接缝，且肉眼完全无形变失真。
  */
 let _tileSeamPatchInstalled = false;
@@ -424,17 +425,20 @@ export class GameMap {
                     updateWhenZooming: false, // [OPTIMIZATION] 缩放动画中保留上一层级瓦片不立刻释放，维持连续性
                     // 🔴 [2026-09-18 主人报障「移动时屏幕边部出现没刷新的边缘」]
                     //    Leaflet 的 updateInterval 默认 200ms —— 跟拍连续平移时，瓦片请求每 200ms 才补一次，
-                    //    这 200ms 里新露出来的那一条还没有瓦片，露出的是 #map 的海蓝底色（style.css: #6395b8），
-                    //    看起来就是「边缘没刷新」。压到 50ms：请求跟着镜头走，露边时间缩到 1/4。
+                    //    这 200ms 里新露出来的那一条还没有瓦片，会透出 #map 底色，看起来像「边缘没刷新」。
+                    //    压到 50ms：请求跟着镜头走，露边时间缩到 1/4。
                     //    ⚠️ 别改成 0 —— 每帧都跑一次 _update 会在 fps 低的时候雪上加霜。
                     updateInterval: 50,
                     errorTileUrl: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',
                 }
             );
+            // 🔴 [2026-12-06] 跟拍时沿行进方向多预取 2 圈，减轻「瓦片跟上慢」
+            installDirectionalPrefetchOnLayer(this.currentTileLayer);
             this.currentTileLayer.addTo(this.map);
         } else {
             this.currentSourceKey = sourceKey;
             this.currentTileLayer = L.tileLayer(tileUrl, layerOptions);
+            installDirectionalPrefetchOnLayer(this.currentTileLayer);
             this.currentTileLayer.addTo(this.map);
         }
 
@@ -589,6 +593,7 @@ export class GameMap {
                     terraceExp: this.isTerraceExpEnabled,
                     civ6LightExp: this.isCiv6LightExpEnabled,
                 });
+                // 🔴 [2026-12-06] 方向预取不装晕渲：Worker 一块块现算，前方多圈会跟屏内块抢算力，海面矩形色块更明显
                 // 沙漠河流绿带要河流线段：已加载就直接给，没加载就触发一次（加载完会自动转交）
                 if (this.riverSegmentsCache) this.hillshadeLayer.setRiverSegments(this.riverSegmentsCache);
                 else this.loadRiverData().catch(() => { /* 失败已通知 Worker，河流图层那边会报错 */ });
