@@ -20,6 +20,7 @@ import { passValleyDirAngle, type PassValleyDir } from './Scene13Types';
 import { resolveTacticalSeasonalGroundUniforms, type CalendarSeason4 } from '../../world/environment/seasonalGround';
 
 export const DE_TILE_W = 96, DE_TILE_H = 48, DE_ELEV_H = 24;
+export const MAX_TAC_ELEV = 16;
 // 🔴 [2026-10-12 主人令「地面放大到 96×48」「保留长方形」] 原 64×32：建筑/城墙/兵模按 DE 原生像素画（1.0），
 //    DE 原生素材对应的一格是 96×48（墙段原生宽 107 ≈ 1 格、城堡 468 ≈ 4×4 格），地面用 64×32 ⇒ 建筑相对地图大 1.5 倍。
 const TW = DE_TILE_W, TH = DE_TILE_H;
@@ -82,10 +83,11 @@ const NATURE_ALIAS: Record<string, [string, string]> = {
   // 🔴 [2026-10-30 审计 scratch/audit_unresolved_objects_20261030.py] 烘焙战场图里这些物件此前解析不出、被静默丢弃：
   //    FISHS 8810 个 / 634 张图、TURTLES 3113 个 / 216 张图；北极狼 / 海象 / 海豹 / 猞猁各若干。
   FISHS: ['RESOURCE', 'SHORE_FISH'], TURTLES: ['RESOURCE', 'BOX_TURTLES'],
+  PERCH_FISH: ['RESOURCE', 'PERCH_FISH'], SALMON_FISH: ['RESOURCE', 'SALMON_FISH'], SNAPPER_FISH: ['RESOURCE', 'SNAPPER_FISH'], DORADO_FISH: ['RESOURCE', 'DORADO_FISH'],
   ARCTICWOLF: ['ANIMAL', 'WOLF_ARCTIC'], WALRUS: ['ANIMAL', 'WALRUS'], SEAL: ['ANIMAL', 'SEAL'], LYNX: ['ANIMAL', 'LYNX']
 };
 
-const NATURE_DIRS = new Set(`ACACIA ASIAN_MAPLE_AUTUMN ASIAN_MAPLE_GREEN ASIAN_PINE AUTUMN_OAK BAMBOO BAOBAB BARRELS BIRCH_AUTUMN BIRCH_GREEN BIRCH_WINTER BRAZILWOOD BUSH_GREEN BUSH_TREE_A BUSH_TREE_B BUSH_TREE_C CACTUS CHERRY_BLOSSOM CYPRESS CYPRESS_DEC DEAD_TREE DRAGON_TREE EUCALYPTUS FERNPATCH FLOWER FLOWERBED FLOWER_1 FLOWER_2 FLOWER_3 FLOWER_4 FORAGE_BUSH FORAGE_FRUIT FORAGE_PAPAYA FORAGE_PINEAPPLE GINKGO GRASS_DRY GRASS_DRY_PATCH GRASS_GREEN GRASS_GREEN_PATCH GRAVES GREEN_OAK ITALIAN_PINE JUNGLE LUSH_BAMBOO MANGROVE MINE_STONE MONKEY_PUZZLE OAK OLIVE OYSTERS PALM PEACH_BLOSSOM PINE PLANT PLANT_DEAD PLANT_JUNGLE PLANT_RAINFOREST RAINFOREST REEDS ROCK1 ROCK2 ROCK3 ROCK_BEACH ROCK_FORMATION1 ROCK_FORMATION2 ROCK_FORMATION3 ROCK_JUNGLE ROCK_LIMESTONE ROCK_PILLAR ROCK_SEA1 ROCK_SEA2 ROCK_MOSSY ROCK_SNOW SPRUCE SPRUCE_SNOW HEATHER KELP_SEAWEEDS SHRUB_GREEN SKELETON SNOW_AUTUMN_OAK SNOW_BIRCH SNOW_DEAD_TREE SNOW_PINE UNDERBRUSH UNDERBRUSH_JUNGLE UNDERBRUSH_RAINFOREST WATER_LILY WAX_PALM WEED WILLOW`.split(' '));
+const NATURE_DIRS = new Set(`ACACIA ASIAN_MAPLE_AUTUMN ASIAN_MAPLE_GREEN ASIAN_PINE AUTUMN_OAK BAMBOO BAOBAB BARRELS BIRCH_AUTUMN BIRCH_GREEN BIRCH_WINTER BRAZILWOOD BUSH_GREEN BUSH_TREE_A BUSH_TREE_B BUSH_TREE_C CACTUS CHERRY_BLOSSOM CYPRESS CYPRESS_DEC DEAD_TREE DECAL_CRACK DECAL_CRATER DECAL_PATH_1 DECAL_PATH_2 DECAL_PATH_3 DECAL_PATH_4 DRAGON_TREE EUCALYPTUS FALLEN_LEAVES_MAPLE_AUTUMN FALLEN_LEAVES_MAPLE_RED FALLEN_LEAVES_PEACH FELLED_BAMBOO FELLED_BAOBAB FELLED_GENERIC FELLED_LUSH_BAMBOO FERNPATCH FLOWER FLOWERBED FLOWER_1 FLOWER_2 FLOWER_3 FLOWER_4 FORAGE_BUSH FORAGE_FRUIT FORAGE_PAPAYA FORAGE_PINEAPPLE GINKGO GRASS_DRY GRASS_DRY_PATCH GRASS_GREEN GRASS_GREEN_PATCH GRAVES GREEN_OAK ITALIAN_PINE JUNGLE LUSH_BAMBOO MANGROVE MINE_STONE MONKEY_PUZZLE OAK OLIVE OYSTERS PALM PEACH_BLOSSOM PINE PLANT PLANT_DEAD PLANT_JUNGLE PLANT_RAINFOREST RAINFOREST REEDS ROCK1 ROCK2 ROCK3 ROCK_BEACH ROCK_FORMATION1 ROCK_FORMATION2 ROCK_FORMATION3 ROCK_JUNGLE ROCK_LIMESTONE ROCK_PILLAR ROCK_SEA1 ROCK_SEA2 ROCK_MOSSY ROCK_SNOW RUGS SCENARIO_TREE_A SCENARIO_TREE_B SCENARIO_TREE_C SCENARIO_TREE_D SCENARIO_TREE_E SCENARIO_TREE_F SCENARIO_TREE_G SCENARIO_TREE_H SCENARIO_TREE_I SCENARIO_TREE_J SCENARIO_TREE_K SCENARIO_TREE_L SPRUCE SPRUCE_SNOW STUMP_BAMBOO STUMP_BAOBAB STUMP_GENERIC STUMP_LUSH_BAMBOO HEATHER KELP_SEAWEEDS SHRUB_GREEN SKELETON SNOW_AUTUMN_OAK SNOW_BIRCH SNOW_DEAD_TREE SNOW_PINE UNDERBRUSH UNDERBRUSH_JUNGLE UNDERBRUSH_RAINFOREST WATER_LILY WAX_PALM WEED WILLOW`.split(' '));
 
 export function resolveNatureSprite(name: string): [string, string] | null {
   if (!name) return null;
@@ -816,7 +818,7 @@ export class Scene13GroundLayerGL {
       const origElev = this.origElev;
       let seed = 2166136261;
       for (let i = 0; i < N * N; i++) {
-        const v = Math.max(0, Math.min(7, elev[i] ?? 0));
+        const v = Math.max(0, Math.min(MAX_TAC_ELEV, elev[i] ?? 0));
         origElev[i] = v;
         if (i < 256) {
           seed = Math.imul(seed ^ (v + i), 16777619) >>> 0;
@@ -927,8 +929,10 @@ export class Scene13GroundLayerGL {
         }
       }
 
-      // 3. DE 原版平滑梯级约束：强制保证全图相邻格落差 ≤ 1（消除任何悬空或垂直阶梯破面）
-      for (let pass = 0; pass < 4; pass++) {
+      // 3. DE 原版平滑梯级约束：保证相邻格落差平滑（preserveElev 高程图放宽至 1.25 级/格、16 遍松弛以承载最高 16 级山岭且无破面）
+      const maxElevStep = preserveElev ? 1.25 : 1;
+      const relaxPasses = preserveElev ? MAX_TAC_ELEV : 4;
+      for (let pass = 0; pass < relaxPasses; pass++) {
         for (let y = 1; y < N - 1; y++) {
           for (let x = 1; x < N - 1; x++) {
             if (!preserveElev && Math.hypot(x - cx, y - cy) < 11) {
@@ -937,8 +941,8 @@ export class Scene13GroundLayerGL {
             }
             const cur = elev[y * N + x];
             const minNbr = Math.min(elev[y * N + (x - 1)], elev[y * N + (x + 1)], elev[(y - 1) * N + x], elev[(y + 1) * N + x]);
-            if (cur > minNbr + 1) {
-              elev[y * N + x] = minNbr + 1;
+            if (cur > minNbr + maxElevStep) {
+              elev[y * N + x] = minNbr + maxElevStep;
             }
           }
         }
@@ -1954,7 +1958,7 @@ export class Scene13GroundLayerGL {
     const p1 = ((seed * 1.73) % 6.28318);
     const p2 = ((seed * 2.91 + 1.1) % 6.28318);
     const curCenterElev = this.elevationLevelAt(screenX, screenY, W, H);
-    const summitH = Math.min(7.0, Math.max(curCenterElev + 2.0, 5.2 + ((Math.abs(seed) % 3) * 0.7)));
+    const summitH = Math.min(MAX_TAC_ELEV, Math.max(curCenterElev + (mScale <= 1.05 ? 1.1 : 2.0), 5.2 + ((Math.abs(seed) % 3) * 0.7)));
     const benchH = Math.max(4.0, summitH - 1.2);
 
     const x0 = Math.max(1, Math.floor(c.gx - maxR - 1));
