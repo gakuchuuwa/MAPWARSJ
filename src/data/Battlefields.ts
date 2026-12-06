@@ -460,6 +460,8 @@ export const BATTLEFIELDS: BattlefieldData[] = [
         lat: 50.9147,
         lng: 0.4878,
         scriptYear: 1066,
+        // 《盎格鲁-撒克逊编年史》《巴约挂毯》：诺曼军自南面特勒姆山一线北进，英军据森拉克山脊面南列阵。
+        fronts: { normandy: 'S', yinggelan: 'N' },
         note: '黑斯廷斯战役（DE 关卡 fcam7_3 · C4_3_Hastings）1066 年，征服者威廉 攻、哈罗德二世 守。坐标取主人 2026-10-25 全表（50.9147, 0.4878）；本批只加战场点，未配剧本事件、不画路。',
     },
     {

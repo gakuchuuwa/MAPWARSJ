@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 🔴 [2026-10-20 主人令「按功能模块拆分 Scene13WarLayer.ts，保证原有功能完全正常」]
  * 战术模式（Scene13）**城池与营地布置**：从 Scene13WarLayer.ts 原样搬出（逻辑一行未改）。
  *   · 攻城战守方城池（战略地图同款，摆在地图中心）：buildDeCity / applyDeCityToGround / syncDeCityGround
@@ -3313,9 +3313,16 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1): void {
     if (f === 1 && this.deCity) { buildDeCity.call(this); return; }
     // 🔴 [2026-10-22] 小队模式（故事块小仗）没有营地：不铺营帐、不围拒马
     if (this.isSkirmish()) return;
+    // 🔴 [2026-12-06 主人令「请设计下营地」] 黑斯廷斯 1066 逐场营地：诺曼军前进营地 / 英军脊上集结营地。
+    //    认这一场用「攻方主将＝征服者威廉」或战场坐标（50.912, 0.487）；两种判据都在开战前就绪，
+    //    不能等据点图（applySpawnBuildings 早于 GL 地面加载）。
+    const isHastingsField = this.battleType === 'field'
+        && Math.abs((this.centerLat ?? 0) - 50.912) < 0.03 && Math.abs((this.centerLng ?? 0) - 0.487) < 0.03;
     // 攻击方（攻城/野战）、野战防守方，以及**攻城城寨(stockade)/漠北蒙古(MOBEI_MONGOL)守方**都在最前排营地前铺一道木桩拒马线。
     // 其余攻城守方（中城/大城/关隘）有城墙，不摆（主人 2026-09-03：城寨前面用拒马，不用篱笆）。
-    const skipBarricade = this.battleType === 'siege' && f === 1 && this.defenderCityType !== 'stockade' && !this.isMobeiMongolDefender();
+    const skipBarricade = this.battleType === 'siege' && f === 1 && this.defenderCityType !== 'stockade' && !this.isMobeiMongolDefender()
+    // 🔴 黑斯廷斯英军（守方）史实无野战工事：不围拒马（诺曼军仍围）
+    || (isHastingsField && f === 1);
     if (!skipBarricade && side.length > 0) {
         const barricadeAsset = 'BATTLEFIELD:STAKE_BARRICADE';
         // 🔴 [2026-10-11 主人令「攻方在右，拒马就反了，营地应该放一圈拒马」＋「拒马应该是照着敌方的方向」]
@@ -3931,6 +3938,54 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1): void {
         return;
     }
 
+    // 🔴 [2026-12-06 主人令「请设计下营地」] 黑斯廷斯 1066 逐场营地。
+    //    史载（《盎格鲁-撒克逊编年史》《巴约挂毯》）：诺曼军自南面携带马匹与辎重而来，营地成行成列、有木塔与哨位；
+    //    英军当夜急行军赶到森拉克脊，未立营栅、未筑塔，阵后只有王帐与辎重。故：
+    //      诺曼军 后排＝马厩/兵营/靶场三营，中排＝帐幕成列，前排两翼＝加固哨站＋木塔，主帐旁插随军军旗；
+    //      英军   后排＝辎重＋王帐与寝帐，中排＝马群与两顶帐幕，前排留空（盾墙就站在那儿），不围拒马、不建塔。
+    if (isHastingsField) {
+        const hStyle = this.buildingStyleFor(f as 0 | 1);
+        const rowOf = (r: number) => side.filter((s) => s.row === r).sort((a, b) => a.x - b.x);
+        // ⚠️ 出兵口第三排（row 2）在南北向对进时落在 120×120 图外（实测 gy≈123，通用营地同样越界），
+        //    营件只摆进图的中排与前排；离图那排留给列阵的兵。
+        const midRow = rowOf(1), frontRow = rowOf(0);
+        const put = (s: { x: number; y: number } | undefined, asset: string, fwdPx = 0): void => {
+            if (!s) return;
+            // fwdPx：朝敌方一侧挪（攻方在上方 −y、守方在下方 +y），只用来把建筑从图边拉回图内
+            const sp = place({ x: s.x, y: s.y + (f === 0 ? -1 : 1) * fwdPx }, asset, { scale: SIEGE_CITY_BUILDING_SCALE });
+            this.decorSprites.push(sp);
+            this.registerDefBuilding(sp, asset, undefined, undefined, f as 0 | 1);
+            this.ensureDestrAssetsFor(asset);
+        };
+        /** 军旗＝纯装饰（不入建筑表、不可攻击）：插在主帐旁 */
+        const flag = (s: { x: number; y: number } | undefined, asset: string, dx: number): void => {
+            if (!s) return;
+            const sp = place({ x: s.x + dx, y: s.y }, asset, { scale: 1, flip: f === 1 });
+            this.decorSprites.push(sp);
+        };
+        if (f === 0) {
+            // 诺曼军（攻方）前进营地：中排＝马厩/兵营/靶场三营成一行，前排＝两翼哨站与木塔、当中是主帐。
+            put(midRow[0], 'CAMP_STABLE');
+            put(midRow[1], 'CAMP_BARRACKS');
+            put(midRow[2], 'CAMP_ARCHERY_RANGE');
+            put(frontRow[0], 'FORTIFIED_OUTPOST');
+            put(frontRow[1], 'GREEK_WAR_TENT');
+            put(frontRow[2], `${hStyle}_TOWER_AGE2`);
+            // 教宗亚历山大二世赐旗，威廉随军携带（《巴约挂毯》）。
+            flag(frontRow[1], 'SCEN_FLAG_S', 96);
+        } else {
+            // 英军（守方）脊上集结营地：只有辎重、王帐与马群；不建塔、不围棚（史实无野战工事）。
+            put(midRow[0], 'GREEK_WAR_TENT');
+            put(midRow[1], 'GREEK_WAR_TENT');
+            put(midRow[2], 'CAMP_STABLE');
+            put(frontRow[0], 'GREEK_WAR_TENT');
+            put(frontRow[1], 'GREEK_WAR_TENT');
+            // 哈罗德的龙旗（《巴约挂毯》所绘英格兰军旗）。
+            flag(midRow[1], 'SCEN_FLAG_D', 92);
+        }
+        return;
+    }
+
     // 野战双方 + 攻城攻方：蒙古 8 蒙古包 + 瞭望塔；其余 3 营地 + 4 帐篷 + 1 强化哨站 + 1 瞭望塔
     // 🔴 [2026-09-18] 同上：判据改用建筑风格 YURT，覆盖 STEPPE 与 MOBEI_MONGOL 两种文化区
     // 🔴 [2026-10-15 主人令「我们算建筑，有坍塌动画的都是建筑」] 营寨**算建筑**：
@@ -3962,6 +4017,8 @@ export function applyBuildingsForSide(this: Scene13WarLayer, f: 0 | 1): void {
     placeCamp(7, 'FORTIFIED_OUTPOST');
     placeCamp(8, `${style}_TOWER_AGE2`);
 }
+
+
 
 
 
