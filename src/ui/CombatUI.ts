@@ -588,10 +588,33 @@ export class CombatUI {
 
     private applyBattleBarOrientation(): void {
         if (!this.attackerBar || !this.defenderBar) return;
-        const attackerFill = 'repeating-linear-gradient(-45deg, transparent, transparent 4px, rgba(0,0,0,0.15) 4px, rgba(0,0,0,0.15) 8px), linear-gradient(90deg, #7a1528 0%, #b04818 30%, #d47020 60%, #f0a830 100%)';
-        const defenderFill = 'repeating-linear-gradient(-45deg, transparent, transparent 4px, rgba(0,0,0,0.12) 4px, rgba(0,0,0,0.12) 8px), linear-gradient(90deg, #162530 0%, #2a5565 35%, #3d7a8f 65%, #5aacbe 100%)';
+        const attackerFill = 'linear-gradient(180deg, rgba(255,245,215,0.22) 0%, transparent 40%, rgba(0,0,0,0.34) 100%), repeating-linear-gradient(-45deg, transparent, transparent 5px, rgba(0,0,0,0.15) 5px, rgba(0,0,0,0.15) 10px), linear-gradient(90deg, #6e1220 0%, #a83c14 32%, #d46e1c 66%, #f2ac2e 100%)';
+        const defenderFill = 'linear-gradient(180deg, rgba(225,248,255,0.20) 0%, transparent 40%, rgba(0,0,0,0.34) 100%), repeating-linear-gradient(-45deg, transparent, transparent 5px, rgba(0,0,0,0.13) 5px, rgba(0,0,0,0.13) 10px), linear-gradient(90deg, #102230 0%, #1f4b62 35%, #327490 68%, #54b2cc 100%)';
         this.attackerBar.style.background = this.scene13SidesFlipped ? defenderFill : attackerFill;
         this.defenderBar.style.background = this.scene13SidesFlipped ? attackerFill : defenderFill;
+        if (this.scene13LayoutOn) {
+            const warmStyle = (el: HTMLElement | null) => {
+                if (!el) return;
+                el.style.border = '1px solid rgba(255, 214, 102, 0.92)';
+                el.style.color = '#fff4c2';
+                el.style.background = 'linear-gradient(180deg, rgba(54, 22, 8, 0.95) 0%, rgba(24, 9, 3, 0.98) 100%)';
+                el.style.boxShadow = '0 2px 8px rgba(0,0,0,0.9), 0 0 10px rgba(245, 178, 45, 0.32), inset 0 1px 0 rgba(255,240,185,0.25)';
+            };
+            const coolStyle = (el: HTMLElement | null) => {
+                if (!el) return;
+                el.style.border = '1px solid rgba(118, 208, 238, 0.92)';
+                el.style.color = '#d8f6ff';
+                el.style.background = 'linear-gradient(180deg, rgba(10, 36, 54, 0.95) 0%, rgba(4, 16, 26, 0.98) 100%)';
+                el.style.boxShadow = '0 2px 8px rgba(0,0,0,0.9), 0 0 10px rgba(82, 182, 225, 0.32), inset 0 1px 0 rgba(210,245,255,0.22)';
+            };
+            if (this.scene13SidesFlipped) {
+                coolStyle(this.leftBarTroopsBadge);
+                warmStyle(this.rightBarTroopsBadge);
+            } else {
+                warmStyle(this.leftBarTroopsBadge);
+                coolStyle(this.rightBarTroopsBadge);
+            }
+        }
     }
 
     private currentBattle: Battle | null = null;
@@ -1566,12 +1589,14 @@ export class CombatUI {
         const playerBar = document.getElementById('player-scene13-bar');
         const speedButton = document.createElement('button');
         speedButton.type = 'button';
+        speedButton.className = 's13-bar-speed';
         speedButton.textContent = '10 倍';
         speedButton.title = '切换战术战斗速度（1 倍／10 倍）';
         speedButton.setAttribute('aria-pressed', 'false');
-        const normalSpeedBackground = playerBar ? 'rgba(255,255,255,0.06)' : 'rgba(28,22,16,0.94)';
-        speedButton.style.cssText = `padding:2px 8px; cursor:pointer; font:900 12px 'Noto Serif SC',serif;
-            color:#f5e6c8; background:${normalSpeedBackground}; border:1px solid rgba(212,175,55,0.5); border-radius:5px;`;
+        const normalSpeedBackground = playerBar ? 'rgba(18,14,10,0.82)' : 'rgba(28,22,16,0.94)';
+        speedButton.style.cssText = `order:5; height:22px; padding:0 8px; cursor:pointer; font:800 11.5px 'Noto Serif SC',serif;
+            display:inline-flex; align-items:center; font-variant-numeric:tabular-nums;
+            color:#e6d5b8; background:${normalSpeedBackground}; border:1px solid rgba(212,175,55,0.38); border-radius:4px; transition:all 0.16s ease;`;
         if (!playerBar) {
             speedButton.style.position = 'fixed';
             speedButton.style.top = '6px';
@@ -1587,7 +1612,11 @@ export class CombatUI {
             const fast = war.battleSpeed !== 10;
             war.battleSpeed = fast ? 10 : 1;
             speedButton.setAttribute('aria-pressed', String(fast));
-            speedButton.style.background = fast ? 'rgba(125,91,32,0.96)' : normalSpeedBackground;
+            speedButton.style.background = fast
+                ? 'linear-gradient(180deg, rgba(138,98,28,0.92), rgba(72,48,12,0.96))'
+                : normalSpeedBackground;
+            speedButton.style.borderColor = fast ? 'rgba(245,204,102,0.85)' : 'rgba(212,175,55,0.38)';
+            speedButton.style.color = fast ? '#fff6dc' : '#e6d5b8';
         });
         (playerBar ?? document.body).prepend(speedButton);
         this.scene13SpeedButton = speedButton;
@@ -1622,7 +1651,7 @@ export class CombatUI {
             frame.style.display = 'block';
         }
 
-        // ② 血槽在最下（固定贴底 0px）
+        // ② 血槽在最下（固定贴底 0px，青铜镶金战局横槽）
         if (this.centerPanel) {
             this.centerPanel.style.position = 'fixed';
             this.centerPanel.style.top = 'auto';
@@ -1631,7 +1660,7 @@ export class CombatUI {
             this.centerPanel.style.right = '0';
             this.centerPanel.style.width = '100vw';
             this.centerPanel.style.maxWidth = '100vw';
-            this.centerPanel.style.height = '38px';
+            this.centerPanel.style.height = '42px';
             this.centerPanel.style.transform = 'none';
             this.centerPanel.style.padding = '0';
             this.centerPanel.style.margin = '0';
@@ -1645,33 +1674,45 @@ export class CombatUI {
         if (this.healthBarContainer) {
             this.healthBarContainer.style.width = '100vw';
             this.healthBarContainer.style.maxWidth = '100vw';
-            this.healthBarContainer.style.height = '38px';
+            this.healthBarContainer.style.height = '42px';
             this.healthBarContainer.style.margin = '0';
             this.healthBarContainer.style.borderRadius = '0';
             this.healthBarContainer.style.border = 'none';
+            this.healthBarContainer.style.borderTop = '1.5px solid rgba(226, 188, 96, 0.82)';
+            this.healthBarContainer.style.boxShadow = '0 -6px 20px rgba(0, 0, 0, 0.78), inset 0 2px 8px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 240, 185, 0.28)';
             this.healthBarContainer.style.clipPath = 'none';
             this.healthBarContainer.style.position = 'relative';
         }
+        for (const badge of [this.leftBarTroopsBadge, this.rightBarTroopsBadge]) {
+            if (!badge) continue;
+            badge.style.fontSize = '15px';
+            badge.style.fontFamily = "'JetBrains Mono', 'Noto Serif SC', serif";
+            badge.style.fontWeight = '900';
+            badge.style.letterSpacing = '0.5px';
+            badge.style.padding = '3px 11px';
+            badge.style.borderRadius = '4px';
+        }
+        this.applyBattleBarOrientation();
 
         // 🔴 [2026-09-10 主人定] 战役标题移入顶部玩家面板（player-scene13-bar），避免在血槽中央遮挡兵力
         if (this.battleTitle) {
+            this.battleTitle.style.order = '1';
             this.battleTitle.style.position = 'relative';
             this.battleTitle.style.top = 'auto';
             this.battleTitle.style.left = 'auto';
             this.battleTitle.style.transform = 'none';
             this.battleTitle.style.margin = '0';
-            this.battleTitle.style.padding = '0 10px 0 0';
+            this.battleTitle.style.padding = '0 4px 0 0';
             this.battleTitle.style.border = 'none';
-            this.battleTitle.style.borderRight = '1px solid rgba(212, 175, 55, 0.4)';
-            this.battleTitle.style.fontSize = '13px';
+            this.battleTitle.style.fontSize = '15.5px';
             this.battleTitle.style.fontWeight = '900';
-            this.battleTitle.style.letterSpacing = '1.5px';
+            this.battleTitle.style.letterSpacing = '1.8px';
             this.battleTitle.style.display = 'inline-flex';
             this.battleTitle.style.alignItems = 'center';
             this.battleTitle.style.whiteSpace = 'nowrap';
             this.battleTitle.style.zIndex = '1';
             this.battleTitle.style.pointerEvents = 'none';
-            this.battleTitle.style.filter = 'drop-shadow(0 1px 2px rgba(0,0,0,0.95))';
+            this.battleTitle.style.filter = 'drop-shadow(0 1px 3px rgba(0,0,0,0.98))';
         }
         // 隐藏多余的独立 64px 黑色大底板，释放全部纵向视野
         if (this.centerBackdrop) {
@@ -1696,7 +1737,7 @@ export class CombatUI {
         } else {
             if (this.leftTechBox) {
                 this.leftTechBox.style.position = 'fixed';
-                this.leftTechBox.style.bottom = '38px';
+                this.leftTechBox.style.bottom = '44px';
                 this.leftTechBox.style.top = 'auto';
                 this.leftTechBox.style.right = 'calc(50vw + 238px)';
                 this.leftTechBox.style.left = 'auto';
@@ -1709,7 +1750,7 @@ export class CombatUI {
             }
             if (this.rightTechBox) {
                 this.rightTechBox.style.position = 'fixed';
-                this.rightTechBox.style.bottom = '38px';
+                this.rightTechBox.style.bottom = '44px';
                 this.rightTechBox.style.top = 'auto';
                 this.rightTechBox.style.left = 'calc(50vw + 238px)';
                 this.rightTechBox.style.right = 'auto';
@@ -1732,12 +1773,12 @@ export class CombatUI {
         }
         // 攻守分界徽记 + 战斗类型标签（野战/攻城/守城）：钉在两侧六技能面板的中缝上（血槽正上方中央）
         if (this.techDivider) {
-            this.techDivider.style.width = '42px';
+            this.techDivider.style.width = '44px';
             this.techDivider.style.height = 'auto';
             this.techDivider.style.left = '50%';
             this.techDivider.style.right = 'auto';
             this.techDivider.style.top = 'auto';
-            this.techDivider.style.bottom = '40px';
+            this.techDivider.style.bottom = '45px';
             this.techDivider.style.transform = 'translateX(-50%)';
             this.techDivider.style.zIndex = String(T.zIndex.panel + 4);
             this.techDivider.style.display = 'flex';
@@ -2094,19 +2135,19 @@ export class CombatUI {
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 2px 8px;
-            border-radius: 4px;
-            background: linear-gradient(135deg, rgba(28, 16, 8, 0.94) 0%, rgba(14, 8, 3, 0.96) 100%);
-            border: 1px solid rgba(212, 175, 55, 0.48);
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 0 4px rgba(212, 175, 55, 0.14);
-            min-width: 56px;
+            padding: 3px 9px;
+            border-radius: 5px;
+            background: linear-gradient(180deg, rgba(30, 23, 16, 0.95) 0%, rgba(12, 9, 6, 0.98) 100%);
+            border: 1px solid rgba(218, 180, 94, 0.52);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 236, 175, 0.18), inset 0 0 6px rgba(212, 175, 55, 0.10);
+            min-width: 60px;
             min-height: 38px;
             width: 100%;
             box-sizing: border-box;
             white-space: nowrap;
             cursor: help;
             pointer-events: auto;
-            gap: 1px;
+            gap: 1.5px;
         `;
         const fallback = isAtt ? '古典时代华夏军团' : '古典时代华夏军团';
         const name = (rawLegionName || fallback).trim();
@@ -2119,10 +2160,10 @@ export class CombatUI {
         eraSpan.textContent = eraText;
         eraSpan.style.cssText = `
             font-size: 10px;
-            font-weight: bold;
+            font-weight: 700;
             line-height: 1.15;
-            color: #d8b068;
-            letter-spacing: 0.3px;
+            color: #c9a66b;
+            letter-spacing: 0.5px;
             white-space: nowrap;
         `;
 
@@ -2130,11 +2171,12 @@ export class CombatUI {
         const bodySpan = document.createElement('span');
         bodySpan.textContent = bodyText;
         bodySpan.style.cssText = `
-            font-size: 11px;
-            font-weight: 800;
+            font-size: 11.5px;
+            font-weight: 900;
             line-height: 1.15;
-            color: #fff2d0;
-            letter-spacing: 0.3px;
+            color: #fff4d8;
+            letter-spacing: 0.4px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.92);
             white-space: nowrap;
         `;
 
@@ -2158,12 +2200,12 @@ export class CombatUI {
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 2px 8px;
-            border-radius: 4px;
-            background: linear-gradient(135deg, rgba(36, 20, 6, 0.94) 0%, rgba(18, 10, 2, 0.96) 100%);
-            border: 1px solid rgba(255, 215, 0, 0.62);
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 0 4px rgba(255, 215, 0, 0.16);
-            min-width: 56px;
+            padding: 3px 9px;
+            border-radius: 5px;
+            background: linear-gradient(180deg, rgba(46, 28, 12, 0.96) 0%, rgba(18, 11, 4, 0.98) 100%);
+            border: 1px solid rgba(242, 198, 84, 0.72);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 240, 185, 0.24), inset 0 0 8px rgba(242, 190, 60, 0.16);
+            min-width: 60px;
             min-height: 34px;
             width: 100%;
             box-sizing: border-box;
@@ -2177,11 +2219,12 @@ export class CombatUI {
         const nameSpan = document.createElement('span');
         nameSpan.textContent = eliteName;
         nameSpan.style.cssText = `
-            font-size: 11px;
-            font-weight: 800;
+            font-size: 11.5px;
+            font-weight: 900;
             line-height: 1.15;
-            color: #ffe68a;
-            letter-spacing: 0.3px;
+            color: #ffea96;
+            letter-spacing: 0.5px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95);
             white-space: nowrap;
         `;
 
@@ -2278,46 +2321,46 @@ export class CombatUI {
             this.fitScene13TechBox(box);
         });
 
-        // 科技分类色彩与主题辅助
+        // 科技分类色彩与主题辅助（黑金玄漆乌铜兵符风：深漆底 + 2px 类别金属顶脊，彻底消除浅白贴纸噪点）
         const getTechCardTheme = (techId: string) => {
             if (techId === 'forging' || techId === 'iron_casting' || techId === 'blast_furnace') {
                 return {
-                    border: 'rgba(185, 80, 20, 0.35)',
-                    bg: 'rgba(255, 245, 235, 0.75)',
-                    nameColor: '#8b3500',
-                    effColor: '#b33c00',
+                    topAccent: '#e07232',
+                    border: 'rgba(224, 114, 50, 0.42)',
+                    nameColor: '#f7ebd2',
+                    effColor: '#ffad70',
                 };
             }
             if (techId === 'scale_mail' || techId === 'chain_mail' || techId === 'plate_mail') {
                 return {
-                    border: 'rgba(40, 95, 160, 0.35)',
-                    bg: 'rgba(240, 246, 255, 0.75)',
-                    nameColor: '#1a4c7e',
-                    effColor: '#0f3862',
+                    topAccent: '#5ca8dc',
+                    border: 'rgba(92, 168, 220, 0.42)',
+                    nameColor: '#eef6fc',
+                    effColor: '#8cd0ff',
                 };
             }
             if (techId === 'scale_barding' || techId === 'chain_barding' || techId === 'plate_barding') {
                 return {
-                    border: 'rgba(130, 50, 150, 0.35)',
-                    bg: 'rgba(252, 242, 255, 0.75)',
-                    nameColor: '#6d227f',
-                    effColor: '#521262',
+                    topAccent: '#b47ae8',
+                    border: 'rgba(180, 122, 232, 0.42)',
+                    nameColor: '#f5edfc',
+                    effColor: '#d9b3ff',
                 };
             }
             if (techId === 'fletching' || techId === 'bodkin' || techId === 'bracer'
                 || techId.includes('archer') || techId === 'thumb_ring' || techId === 'parthian_tactics') {
                 return {
-                    border: 'rgba(35, 125, 75, 0.35)',
-                    bg: 'rgba(240, 255, 245, 0.75)',
-                    nameColor: '#175c36',
-                    effColor: '#0f4526',
+                    topAccent: '#48b884',
+                    border: 'rgba(72, 184, 132, 0.42)',
+                    nameColor: '#ecf9f2',
+                    effColor: '#7ce6b4',
                 };
             }
             return {
-                border: 'rgba(100, 90, 80, 0.35)',
-                bg: 'rgba(250, 248, 245, 0.75)',
-                nameColor: '#4a423a',
-                effColor: '#322a22',
+                topAccent: '#c9a252',
+                border: 'rgba(201, 162, 82, 0.40)',
+                nameColor: '#f5e8cc',
+                effColor: '#e6c884',
             };
         };
 
@@ -2325,34 +2368,43 @@ export class CombatUI {
         const eliteChip = eliteName ? this.createEliteChip(eliteName) : null;
         if (eliteChip && garrisonLabel) eliteChip.title = garrisonLabel;
 
-        // 科技标签
+        // 科技标签（黑金兵符角标）
         const tag = document.createElement('span');
-        tag.textContent = isAtt ? (own.length ? '⚔️ 攻方科技' : '⚔️ 攻方') : (own.length ? '守方科技 🛡️' : '守方 🛡️');
-        tag.style.cssText = `color: ${isAtt ? '#8b5a00' : '#1d5f36'}; font-weight: bold; font-size: 11px; white-space: nowrap; ${isLeftBox ? 'padding-right: 2px;' : 'padding-left: 2px;'} cursor: help; align-self: center; flex-shrink: 0;`;
+        tag.textContent = isAtt ? (own.length ? '攻科技' : '攻方') : (own.length ? '守科技' : '守方');
+        tag.style.cssText = `
+            display: inline-flex; align-items: center; justify-content: center;
+            height: 30px; padding: 0 7px; border-radius: 4px; box-sizing: border-box;
+            background: linear-gradient(180deg, rgba(32, 24, 16, 0.92), rgba(14, 10, 7, 0.96));
+            border: 1px solid ${isAtt ? 'rgba(235, 178, 72, 0.52)' : 'rgba(98, 188, 220, 0.52)'};
+            color: ${isAtt ? '#f6d282' : '#9ee0f8'};
+            font-weight: 900; font-size: 10.5px; letter-spacing: 0.8px; white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.65); text-shadow: 0 1px 2px rgba(0,0,0,0.95);
+            cursor: help; align-self: center; flex-shrink: 0;
+        `;
         const totalSummary = summarizeTechEffects(own).join(' · ');
-        tag.title = `${isAtt ? '⚔️ 攻方' : '🛡️ 守方'}科技累计效果 (${own.length}项):\n${totalSummary || '暂无已研发科技'}`;
+        tag.title = `${isAtt ? '攻方' : '守方'}科技累计效果 (${own.length}项):\n${totalSummary || '暂无已研发科技'}`;
 
         const isDense = own.length >= 7;
         const makeTechChip = (t: MilitaryTech): HTMLDivElement => {
             const effText = summarizeSingleTechEffect(t);
             const theme = getTechCardTheme(t.id);
             const chip = document.createElement('div');
+            chip.className = 'combat-tech-chip';
             chip.title = `${t.name} (${t.de}): ${effText}${t.basis ? ' · ' + t.basis : ''}`;
             chip.style.cssText = `
                 display: inline-flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
-                padding: 1.5px ${isDense ? '4px' : '5px'};
+                padding: 2px ${isDense ? '4.5px' : '6px'};
                 border-radius: 4px;
                 border: 1px solid ${theme.border};
-                background: ${theme.bg};
-                backdrop-filter: blur(2px);
-                -webkit-backdrop-filter: blur(2px);
-                box-shadow: 0 1px 2px rgba(0,0,0,0.04);
-                gap: 0px;
-                min-width: ${isDense ? '28px' : '32px'};
-                min-height: 27px;
+                border-top: 2px solid ${theme.topAccent};
+                background: linear-gradient(180deg, rgba(25, 20, 15, 0.94) 0%, rgba(11, 9, 7, 0.97) 100%);
+                box-shadow: 0 2px 6px rgba(0,0,0,0.68), inset 0 1px 0 rgba(255,240,200,0.08);
+                gap: 1px;
+                min-width: ${isDense ? '30px' : '34px'};
+                min-height: 30px;
                 box-sizing: border-box;
                 flex-shrink: 0;
             `;
@@ -2361,10 +2413,11 @@ export class CombatUI {
             nameSpan.textContent = t.name;
             nameSpan.style.cssText = `
                 font-size: 10.5px;
-                font-weight: bold;
-                line-height: 1.1;
+                font-weight: 800;
+                line-height: 1.12;
                 color: ${theme.nameColor};
                 letter-spacing: 0.2px;
+                text-shadow: 0 1px 2px rgba(0,0,0,0.95);
                 white-space: nowrap;
             `;
             chip.appendChild(nameSpan);
@@ -2373,9 +2426,11 @@ export class CombatUI {
             effSpan.textContent = effText;
             effSpan.style.cssText = `
                 font-size: 9.5px;
-                line-height: 1.1;
-                font-weight: 700;
+                line-height: 1.12;
+                font-weight: 800;
+                font-variant-numeric: tabular-nums;
                 color: ${theme.effColor};
+                text-shadow: 0 1px 2px rgba(0,0,0,0.95);
                 white-space: nowrap;
             `;
             chip.appendChild(effSpan);
@@ -2446,21 +2501,21 @@ export class CombatUI {
         bar.dataset.combatUiDetached = 'true';
         bar.style.cssText = `
             position: fixed;
-            bottom: 40px;
+            bottom: 44px;
             ${isLeft ? 'right' : 'left'}: calc(50vw + 22px);
             ${isLeft ? 'left' : 'right'}: auto;
             z-index: ${T.zIndex.panel + 3};
             display: none;
             flex-direction: column;
             align-items: stretch;
-            gap: 4px;
-            padding: 5px 7px;
+            gap: 4.5px;
+            padding: 6px 8px;
             width: 214px;
             box-sizing: border-box;
             border-radius: 6px;
-            background: linear-gradient(180deg, rgba(24, 18, 12, 0.92) 0%, rgba(12, 9, 6, 0.96) 100%);
-            border: 1px solid rgba(212, 175, 55, 0.52);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.82), inset 0 0 8px rgba(212, 175, 55, 0.14);
+            background: linear-gradient(180deg, rgba(28, 22, 16, 0.96) 0%, rgba(12, 9, 7, 0.98) 100%);
+            border: 1px solid rgba(218, 180, 94, 0.58);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 236, 175, 0.22), inset 0 0 10px rgba(212, 175, 55, 0.10);
             pointer-events: auto;
             user-select: none;
             font-family: 'Noto Serif SC', serif;
@@ -2583,13 +2638,13 @@ export class CombatUI {
         track.style.cssText = `
             flex: 1;
             min-width: 146px;
-            height: 7px;
-            border-radius: 3.5px;
-            background: rgba(6, 5, 4, 0.92);
-            border: 1px solid rgba(195, 158, 78, 0.52);
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(6, 5, 4, 0.95);
+            border: 1px solid rgba(208, 170, 88, 0.55);
             overflow: hidden;
             position: relative;
-            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.9);
+            box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.92);
         `;
 
         const fill = document.createElement('div');
@@ -2656,12 +2711,12 @@ export class CombatUI {
             baizhan: '减敌兵',
         };
         const THEME_OF: Record<TacticalSixSet, { color: string; bg: string; border: string; glow: string }> = {
-            gongzhan: { color: '#FFEADB', bg: 'linear-gradient(135deg, rgba(155, 58, 12, 0.96), rgba(58, 18, 6, 0.96))', border: '#f97316', glow: 'rgba(249, 115, 22, 0.7)' },
-            shengzhan: { color: '#E2FFED', bg: 'linear-gradient(135deg, rgba(22, 115, 52, 0.96), rgba(6, 44, 18, 0.96))', border: '#22c55e', glow: 'rgba(34, 197, 94, 0.7)' },
-            dizhan: { color: '#D6F9FF', bg: 'linear-gradient(135deg, rgba(12, 82, 138, 0.96), rgba(6, 30, 56, 0.96))', border: '#38bdf8', glow: 'rgba(56, 189, 248, 0.7)' },
-            hunzhan: { color: '#F3E8FF', bg: 'linear-gradient(135deg, rgba(102, 34, 136, 0.96), rgba(34, 8, 50, 0.96))', border: '#a855f7', glow: 'rgba(168, 85, 247, 0.7)' },
-            bingzhan: { color: '#FEF9C3', bg: 'linear-gradient(135deg, rgba(145, 108, 10, 0.96), rgba(52, 36, 4, 0.96))', border: '#eab308', glow: 'rgba(234, 179, 8, 0.7)' },
-            baizhan: { color: '#FEE2E2', bg: 'linear-gradient(135deg, rgba(138, 24, 24, 0.96), rgba(50, 6, 6, 0.96))', border: '#ef4444', glow: 'rgba(239, 68, 68, 0.7)' },
+            gongzhan: { color: '#ffeedb', bg: 'linear-gradient(180deg, rgba(146, 56, 18, 0.96), rgba(62, 20, 6, 0.98))', border: '#e88234', glow: 'rgba(232, 130, 52, 0.55)' },
+            shengzhan: { color: '#e6faee', bg: 'linear-gradient(180deg, rgba(26, 98, 56, 0.96), rgba(10, 40, 22, 0.98))', border: '#46b878', glow: 'rgba(70, 184, 120, 0.55)' },
+            dizhan: { color: '#dff5ff', bg: 'linear-gradient(180deg, rgba(18, 78, 118, 0.96), rgba(8, 30, 50, 0.98))', border: '#54aed8', glow: 'rgba(84, 174, 216, 0.55)' },
+            hunzhan: { color: '#f4eaff', bg: 'linear-gradient(180deg, rgba(94, 42, 126, 0.96), rgba(36, 12, 52, 0.98))', border: '#ad73dc', glow: 'rgba(173, 115, 220, 0.55)' },
+            bingzhan: { color: '#fff7d6', bg: 'linear-gradient(180deg, rgba(136, 98, 16, 0.96), rgba(54, 36, 6, 0.98))', border: '#dca82e', glow: 'rgba(220, 168, 46, 0.55)' },
+            baizhan: { color: '#ffe6e4', bg: 'linear-gradient(180deg, rgba(134, 28, 28, 0.96), rgba(52, 10, 10, 0.98))', border: '#dc5652', glow: 'rgba(220, 86, 82, 0.55)' },
         };
 
         const updateVisualSide = (visualSide: 'left' | 'right') => {
@@ -2790,10 +2845,10 @@ export class CombatUI {
                         btn.style.boxShadow = `0 0 7px ${theme.glow}`;
                         btn.style.transform = 'translateY(-0.5px)';
                     } else {
-                        btn.style.color = 'rgba(220, 210, 195, 0.52)';
-                        btn.style.background = 'rgba(22, 18, 14, 0.82)';
-                        btn.style.border = '1px solid rgba(110, 95, 75, 0.42)';
-                        btn.style.boxShadow = 'none';
+                        btn.style.color = 'rgba(228, 214, 188, 0.68)';
+                        btn.style.background = 'linear-gradient(180deg, rgba(22, 17, 13, 0.90), rgba(12, 9, 7, 0.94))';
+                        btn.style.border = '1px solid rgba(168, 138, 82, 0.34)';
+                        btn.style.boxShadow = 'inset 0 1px 0 rgba(255, 235, 185, 0.06)';
                         btn.style.transform = 'none';
                     }
                 }
@@ -6361,17 +6416,17 @@ export class CombatUI {
 
     private getBattleKindTheme(kindLabel: '野战' | '攻城' | '守城' | '海战'): { color: string; bg: string; border: string } {
         if (kindLabel === '攻城') {
-            return { color: '#fecaca', bg: 'rgba(68, 16, 16, 0.92)', border: 'rgba(248, 113, 113, 0.82)' };
+            return { color: '#ffe4dc', bg: 'linear-gradient(180deg, rgba(122, 28, 26, 0.95), rgba(62, 12, 12, 0.98))', border: 'rgba(236, 132, 108, 0.85)' };
         }
         if (kindLabel === '守城' || kindLabel === '海战') {
-            return { color: '#bae6fd', bg: 'rgba(12, 42, 68, 0.92)', border: 'rgba(56, 189, 248, 0.82)' };
+            return { color: '#d8f3ff', bg: 'linear-gradient(180deg, rgba(18, 64, 98, 0.95), rgba(8, 28, 48, 0.98))', border: 'rgba(104, 192, 232, 0.85)' };
         }
-        return { color: '#a7f3d0', bg: 'rgba(12, 48, 34, 0.92)', border: 'rgba(52, 211, 153, 0.82)' };
+        return { color: '#dcfaea', bg: 'linear-gradient(180deg, rgba(20, 76, 52, 0.95), rgba(8, 34, 22, 0.98))', border: 'rgba(92, 198, 146, 0.85)' };
     }
 
     private renderBattleKindBadgeHtml(kindLabel: '野战' | '攻城' | '守城' | '海战'): string {
         const th = this.getBattleKindTheme(kindLabel);
-        return `<span class="combat-battle-kind-badge" style="display:inline-block;padding:1px 6px;margin-right:6px;border-radius:4px;font-family:'Noto Serif SC','SimSun',serif;font-size:11.5px;font-weight:900;line-height:1.2;letter-spacing:1px;color:${th.color};background:${th.bg};border:1px solid ${th.border};box-shadow:0 1px 4px rgba(0,0,0,0.75);vertical-align:middle;">${kindLabel}</span>`;
+        return `<span class="combat-battle-kind-badge" style="display:inline-flex;align-items:center;padding:2px 7px;margin-right:8px;border-radius:4px;font-family:'Noto Serif SC','SimSun',serif;font-size:11.5px;font-weight:900;line-height:1.15;letter-spacing:1.2px;color:${th.color};background:${th.bg};border:1px solid ${th.border};box-shadow:0 2px 5px rgba(0,0,0,0.78),inset 0 1px 0 rgba(255,255,255,0.16);vertical-align:middle;">${kindLabel}</span>`;
     }
 
     private syncBattleKindUI(kindLabel: '野战' | '攻城' | '守城' | '海战'): void {
@@ -6393,7 +6448,7 @@ export class CombatUI {
         this.battleTitle.style.border = 'none';
         this.battleTitle.style.boxShadow = 'none';
         if (this.scene13LayoutOn) {
-            this.battleTitle.style.borderRight = '1px solid rgba(212, 175, 55, 0.4)';
+            this.battleTitle.style.borderRight = 'none';
         }
         if (suffix) {
             const badgeHtml = `<span class="combat-title-badge" style="display:inline-block;padding:2px 7px;border:1px solid rgba(212,175,55,0.75);border-radius:4px;font-size:0.42em;font-weight:700;line-height:1.2;background:rgba(25,18,12,0.85);margin-left:10px;color:#ffdf73;vertical-align:middle;transform:translateY(-3px);letter-spacing:1px;box-shadow:0 2px 6px rgba(0,0,0,0.85),inset 0 0 5px rgba(212,175,55,0.25);">${suffix}</span>`;

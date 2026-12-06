@@ -160,21 +160,23 @@ export class PlayerScene13Control {
         const bar = document.createElement('div');
         bar.id = 'player-scene13-bar';
         // 🔴 [2026-10-29 主人令「还是改为两行吧，把弹幕控将开始，为第二行」]
-        // 采用 flex-wrap:wrap：第一行容纳 CombatUI 插入的 battleTitle + 玩家信息与操作按钮，
-        // 第二行由 ViewerLivePanel（flex-basis:100%）独占一行
+        // 采用黑金玄漆顶冠横幅：左侧主视觉为战役纪年铭牌与倒计时，中部为随军勋章信息，右侧收束低噪点操控槽
         bar.style.cssText = `
             position:fixed; top:0; left:50%; transform:translateX(-50%); z-index:10055; display:none;
-            flex-wrap:nowrap; justify-content:center; align-items:center; gap:6px; width:max-content; max-width:96vw;
-            padding:3px 10px; font-family:${FONT}; font-size:12.5px; color:#f5e6c8;
-            background:linear-gradient(180deg, rgba(28,22,16,0.94) 0%, rgba(12,10,8,0.96) 100%);
-            border:1px solid rgba(212,175,55,0.6); border-radius:0 0 10px 10px; pointer-events:auto; user-select:none;
-            box-shadow:0 2px 12px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,215,0,0.25); white-space:nowrap;`;
+            flex-wrap:nowrap; justify-content:center; align-items:center; gap:8px; width:max-content; max-width:96vw;
+            padding:5px 16px 6px; font-family:${FONT}; font-size:12.5px; color:#f5e6c8;
+            background:linear-gradient(180deg, rgba(26,20,14,0.96) 0%, rgba(12,9,7,0.98) 100%);
+            border:1px solid rgba(218,180,94,0.62); border-top:none; border-radius:0 0 10px 10px; pointer-events:auto; user-select:none;
+            box-shadow:0 6px 22px rgba(0,0,0,0.72), 0 1px 0 rgba(255,228,150,0.18), inset 0 -1px 0 rgba(255,225,140,0.22); white-space:nowrap;`;
         const info = document.createElement('span');
+        info.className = 's13-bar-info';
+        info.style.cssText = 'order:3; display:inline-flex; align-items:center; gap:4px; padding:0 8px; border-left:1px solid rgba(212,175,55,0.28); border-right:1px solid rgba(212,175,55,0.28); height:22px; font-variant-numeric:tabular-nums;';
         bar.appendChild(info);
         const btnVeto = document.createElement('button');
+        btnVeto.className = 's13-bar-veto';
         btnVeto.textContent = '否决';
         btnVeto.title = '一键否决观众改名，恢复上一个名字，出价积分不退';
-        btnVeto.style.cssText = 'display:none; cursor:pointer; background:rgba(120,32,32,0.85); border:1px solid rgba(235,110,110,0.65); color:#ffd8d8; font-family:inherit; font-size:12px; padding:2px 8px; border-radius:4px;';
+        btnVeto.style.cssText = 'order:4; display:none; cursor:pointer; background:linear-gradient(180deg, rgba(132,34,32,0.92), rgba(74,16,16,0.96)); border:1px solid rgba(235,110,110,0.68); color:#ffe2de; font-family:inherit; font-weight:800; font-size:11.5px; padding:2px 8px; border-radius:4px;';
         btnVeto.addEventListener('click', (e) => {
             e.stopPropagation();
             this.hud?.vetoViewerRename();
@@ -183,41 +185,48 @@ export class PlayerScene13Control {
         bar.appendChild(btnVeto);
         this.btnVeto = btnVeto;
         const countdown = document.createElement('span');
+        countdown.className = 's13-bar-countdown';
         countdown.title = '战术模式 9 分钟倒计时（到时未攻下城池则算打平）';
         countdown.style.cssText = `
-            padding:2px 7px; font-weight:900; font-size:12.5px; color:#ffd27a;
-            background:rgba(212,175,55,0.14); border:1px solid rgba(212,175,55,0.55); border-radius:5px;`;
-        countdown.textContent = '⏳ 9:00';
+            order:2; display:inline-flex; align-items:center; height:22px; box-sizing:border-box;
+            padding:0 8px; font-weight:900; font-size:12.5px; color:#ffe08c; font-variant-numeric:tabular-nums; letter-spacing:0.5px;
+            background:linear-gradient(180deg, rgba(48,36,18,0.88), rgba(22,16,8,0.94)); border:1px solid rgba(218,180,94,0.52); border-radius:4px;
+            box-shadow:inset 0 1px 0 rgba(255,235,175,0.16), 0 1px 3px rgba(0,0,0,0.55);`;
+        countdown.textContent = '⧗ 9:00';
         bar.appendChild(countdown);
         this.countdownEl = countdown;
-        const mk = (label: string, cmd: 'attack' | 'hold') => {
+        const mk = (label: string, cmd: 'attack' | 'hold', orderIdx: number) => {
             const b = document.createElement('button');
+            b.className = 's13-bar-cmd';
             b.textContent = label;
             b.style.cssText = `
-                padding:2px 8px; cursor:pointer; font-family:inherit; font-weight:900; font-size:12px; color:#f5e6c8;
-                background:rgba(255,255,255,0.06); border:1px solid rgba(212,175,55,0.5); border-radius:5px;`;
+                order:${orderIdx}; height:22px; padding:0 8px; cursor:pointer; font-family:inherit; font-weight:800; font-size:11.5px; color:#e6d5b8;
+                background:rgba(18,14,10,0.82); border:1px solid rgba(212,175,55,0.36); border-radius:4px; transition:all 0.16s ease;`;
             b.addEventListener('click', () => { this.scene.setPlayerCommand(cmd); this.refresh(); });
             bar.appendChild(b);
             return b;
         };
         // 🔴 [2026-09-09 主人定「设置两个选项，自动和待命」「默认自动」]
         //    自动 = 玩家本人与受控编队一起索敌开打；待命 = 都不主动动，够得着才还手。
-        this.btnAttack = mk('Q 自动', 'attack');
-        this.btnHold = mk('E 待命', 'hold');
+        this.btnAttack = mk('Q 自动', 'attack', 6);
+        this.btnHold = mk('E 待命', 'hold', 7);
 
         // 🔴 [2026-10-11 主人令「在上方的玩家面板中，给战术模式添加一个地图缩放功能」]
         const zoomWrap = document.createElement('div');
+        zoomWrap.className = 's13-bar-zoom';
         zoomWrap.style.cssText = `
-            display:inline-flex; align-items:center; gap:5px; padding:2px 8px;
-            background:rgba(255,255,255,0.04); border:1px solid rgba(212,175,55,0.45); border-radius:6px;`;
+            order:8; display:inline-flex; align-items:center; gap:4px; height:22px; box-sizing:border-box; padding:0 7px;
+            background:rgba(10,8,6,0.78); border:1px solid rgba(212,175,55,0.34); border-radius:4px;
+            box-shadow:inset 0 1px 3px rgba(0,0,0,0.65);`;
         const mkZoomBtn = (txt: string, title: string, delta: number) => {
             const b = document.createElement('button');
+            b.className = 's13-bar-zoom-btn';
             b.textContent = txt;
             b.title = title;
             b.style.cssText = `
-                width:22px; height:22px; line-height:20px; padding:0; cursor:pointer;
-                font-family:inherit; font-weight:900; font-size:14px; color:#ffd27a;
-                background:rgba(255,255,255,0.08); border:1px solid rgba(212,175,55,0.5); border-radius:4px;`;
+                width:18px; height:16px; line-height:14px; padding:0; cursor:pointer;
+                font-family:inherit; font-weight:900; font-size:13px; color:#dfc288;
+                background:rgba(212,175,55,0.08); border:1px solid rgba(212,175,55,0.38); border-radius:3px;`;
             b.addEventListener('click', (e) => {
                 e.stopPropagation();
                 this.setTacticalZoom(this.getTacticalZoom() + delta);
@@ -226,22 +235,24 @@ export class PlayerScene13Control {
         };
         const btnZoomOut = mkZoomBtn('−', '缩小战场画面', -0.15);
         const slider = document.createElement('input');
+        slider.className = 's13-bar-zoom-slider';
         slider.type = 'range';
         slider.min = '0.45';
         slider.max = '2.5';
         slider.step = '0.05';
         slider.value = '1';
         slider.title = '拖动缩放战术地图视角';
-        slider.style.cssText = 'width:54px; height:14px; cursor:pointer; accent-color:#d4af37; margin:0;';
+        slider.style.cssText = 'width:52px; height:12px; cursor:pointer; accent-color:#d4af37; margin:0;';
         slider.addEventListener('input', (e) => {
             e.stopPropagation();
             this.setTacticalZoom( parseFloat(slider.value) || 1.0 );
         });
         const btnZoomIn = mkZoomBtn('+', '放大战场画面', 0.15);
         const zoomLabel = document.createElement('span');
+        zoomLabel.className = 's13-bar-zoom-pct';
         zoomLabel.textContent = '100%';
         zoomLabel.title = '点击重置为 100% 默认缩放';
-        zoomLabel.style.cssText = 'min-width:38px; text-align:right; font-size:12px; font-weight:700; color:#ffd27a; cursor:pointer;';
+        zoomLabel.style.cssText = 'min-width:34px; text-align:right; font-size:11.5px; font-weight:800; font-variant-numeric:tabular-nums; color:#e5c687; cursor:pointer;';
         zoomLabel.addEventListener('click', (e) => {
             e.stopPropagation();
             this.setTacticalZoom(1.0);
@@ -256,22 +267,23 @@ export class PlayerScene13Control {
 
         // 🔴 [2026-09-10 主人定] 战术模式退出战斗按钮移入战术模式玩家面板
         const btnExit = document.createElement('button');
+        btnExit.className = 's13-bar-exit';
         btnExit.textContent = '退出';
         btnExit.title = '点击后按当前战况自动结算战果并退出';
         btnExit.style.cssText = `
-            padding:2px 8px; cursor:pointer; font-family:inherit; font-weight:900; font-size:12px; color:#f5e6c8;
-            background:linear-gradient(180deg, rgba(60,20,20,0.85) 0%, rgba(30,10,10,0.9) 100%);
-            border:1px solid rgba(212,175,55,0.6); border-radius:5px; transition:all 0.2s ease;
-            box-shadow:0 1px 4px rgba(0,0,0,0.4);`;
+            order:9; height:22px; padding:0 9px; cursor:pointer; font-family:inherit; font-weight:900; font-size:11.5px; color:#f5e6c8;
+            background:linear-gradient(180deg, rgba(108,32,30,0.92) 0%, rgba(56,14,14,0.96) 100%);
+            border:1px solid rgba(218,165,85,0.58); border-radius:4px; transition:all 0.2s ease;
+            box-shadow:0 1px 4px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,210,180,0.18);`;
         btnExit.addEventListener('mouseenter', () => {
             btnExit.style.borderColor = '#ffd700';
             btnExit.style.color = '#ffffff';
-            btnExit.style.boxShadow = '0 0 8px rgba(255,215,0,0.4)';
+            btnExit.style.boxShadow = '0 0 8px rgba(255,215,0,0.38)';
         });
         btnExit.addEventListener('mouseleave', () => {
-            btnExit.style.borderColor = 'rgba(212,175,55,0.6)';
+            btnExit.style.borderColor = 'rgba(218,165,85,0.58)';
             btnExit.style.color = '#f5e6c8';
-            btnExit.style.boxShadow = '0 1px 4px rgba(0,0,0,0.4)';
+            btnExit.style.boxShadow = '0 1px 4px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,210,180,0.18)';
         });
         btnExit.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -282,7 +294,7 @@ export class PlayerScene13Control {
         this.btnExit = btnExit;
 
         const hint = document.createElement('span');
-        hint.style.cssText = 'font-size:11px; color:#c9b58a;';
+        hint.style.cssText = 'order:11; font-size:11px; color:#c9b58a;';
         hint.textContent = 'Q 自动 · E 待命（原地可攻击）';
         bar.appendChild(hint);
         this.hint = hint;
@@ -303,9 +315,9 @@ export class PlayerScene13Control {
         this.syncZoomUI();
         if (this.countdownEl) {
             const rem = this.scene.getRemainingSec();
-            this.countdownEl.textContent = `⏳ ${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}`;
-            this.countdownEl.style.color = rem <= 60 ? '#ff6b6b' : '#ffd27a';
-            this.countdownEl.style.borderColor = rem <= 60 ? 'rgba(255,107,107,0.75)' : 'rgba(212,175,55,0.55)';
+            this.countdownEl.textContent = `⧗ ${Math.floor(rem / 60)}:${String(rem % 60).padStart(2, '0')}`;
+            this.countdownEl.style.color = rem <= 60 ? '#ff7b7b' : '#ffe08c';
+            this.countdownEl.style.borderColor = rem <= 60 ? 'rgba(255,107,107,0.75)' : 'rgba(218,180,94,0.52)';
         }
         // 🔴 [2026-11-10 主人令「乱入者前面有一个旗帜旗号，请删除。改为玩家加入的势力名」]
         //    原来这里画一面势力旗（旗面＋旗号字），现已删除，只显示玩家所属势力的名字。
@@ -313,10 +325,11 @@ export class PlayerScene13Control {
         if (this.hero.factionId) {
             const factionName = this.hud?.getFactionName?.(this.hero.factionId) ?? '';
             if (factionName) {
-                factionHtml = `<span style="color:#7cd4a0; font-weight:700; margin-right:4px;">${factionName}</span>`;
+                factionHtml = `<span style="color:#86d8aa; font-weight:800; margin-right:2px;">${factionName}</span>`;
             }
         }
         const st = this.isControlling() ? this.scene.getPlayerBattleState() : null;
+        const sep = `<span style="color:rgba(212,175,55,0.38); margin:0 2px;">·</span>`;
         if (st) {
             const rank = this.hero.getRank();
             const hp = Math.max(0, Math.round(st.heroHp));
@@ -329,36 +342,47 @@ export class PlayerScene13Control {
             const ctl = ctlMap[rank.control] || '单枪匹马';
             const respawnSec = Math.ceil(st.heroRespawnSec ?? 0);
             const hpText = st.heroAlive
-                ? `血 ${hp}/${Math.round(st.heroMaxHp)}`
+                ? `<span style="color:#d6c3a3;">血</span> <b style="color:#f5e6c8;">${hp}/${Math.round(st.heroMaxHp)}</b>`
                 : (respawnSec > 0
                     ? `<span style="color:#ff6b6b; font-weight:900;">阵亡（${respawnSec}秒后复活）</span>`
                     : '<span style="color:#ff8585; font-weight:900;">阵亡复活中</span>');
             this.info.title = `统率权限：${ctl}`;
             this.info.innerHTML =
-                `${factionHtml}<b style="color:#ffd27a;">${this.hero.name}</b>·${rank.title}·`
-                + `${hpText}·`
-                + `斩<b>${st.kills}</b>·功${this.hero.merit}`;
-            const on = 'rgba(212,175,55,0.35)';
-            const off = 'rgba(255,255,255,0.06)';
+                `${factionHtml}<b style="color:#ffe08c;">${this.hero.name}</b>`
+                + `${sep}<span style="color:#cbb592;">${rank.title}</span>`
+                + `${sep}${hpText}`
+                + `${sep}<span style="color:#cbb592;">斩</span><b style="color:#ffd27a;">${st.kills}</b>`
+                + `${sep}<span style="color:#cbb592;">功</span><b style="color:#f5e6c8;">${this.hero.merit}</b>`;
+            const onBg = 'linear-gradient(180deg, rgba(132,94,28,0.88), rgba(68,46,12,0.94))';
+            const offBg = 'rgba(18,14,10,0.82)';
             if (this.btnAttack) {
-                this.btnAttack.style.display = 'inline-block';
-                this.btnAttack.style.background = st.command === 'attack' ? on : off;
+                this.btnAttack.style.display = 'inline-flex';
+                this.btnAttack.style.alignItems = 'center';
+                this.btnAttack.style.background = st.command === 'attack' ? onBg : offBg;
+                this.btnAttack.style.borderColor = st.command === 'attack' ? 'rgba(245,204,102,0.85)' : 'rgba(212,175,55,0.36)';
+                this.btnAttack.style.color = st.command === 'attack' ? '#fff6dc' : '#cbb898';
                 this.btnAttack.disabled = false;
             }
             if (this.btnHold) {
-                this.btnHold.style.display = 'inline-block';
-                this.btnHold.style.background = st.command === 'hold' ? on : off;
+                this.btnHold.style.display = 'inline-flex';
+                this.btnHold.style.alignItems = 'center';
+                this.btnHold.style.background = st.command === 'hold' ? onBg : offBg;
+                this.btnHold.style.borderColor = st.command === 'hold' ? 'rgba(245,204,102,0.85)' : 'rgba(212,175,55,0.36)';
+                this.btnHold.style.color = st.command === 'hold' ? '#fff6dc' : '#cbb898';
                 this.btnHold.disabled = false;
             }
             if (this.hint) this.hint.style.display = 'none';
         } else {
             this.info.innerHTML =
-                `${factionHtml}<b style="color:#ffd27a;">${this.hero.name}</b> · 观战中`;
+                `${factionHtml}<b style="color:#ffe08c;">${this.hero.name}</b>${sep}<span style="color:#ba9e7b;">观战中</span>`;
             if (this.btnAttack) this.btnAttack.style.display = 'none';
             if (this.btnHold) this.btnHold.style.display = 'none';
             if (this.hint) this.hint.style.display = 'none';
         }
-        if (this.btnExit) this.btnExit.style.display = 'inline-block';
+        if (this.btnExit) {
+            this.btnExit.style.display = 'inline-flex';
+            this.btnExit.style.alignItems = 'center';
+        }
         if (this.btnVeto) this.btnVeto.style.display = this.hud?.hasViewerRename() ? 'inline-block' : 'none';
     }
 

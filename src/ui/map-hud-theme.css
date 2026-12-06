@@ -496,11 +496,11 @@ body:has(.world-minimap:not(.is-collapsed)) #event-display.event-panel {
     display: inline-flex !important;
     align-items: center !important;
     margin: 0 !important;
-    padding: 0 10px 0 0 !important;
+    order: 1 !important;
+    padding: 0 4px 0 0 !important;
     border: none !important;
-    border-right: 1px solid rgba(212, 175, 55, 0.4) !important;
-    font-size: 13px !important;
-    letter-spacing: 1.5px !important;
+    font-size: 15.5px !important;
+    letter-spacing: 1.8px !important;
     line-height: 1.2 !important;
     white-space: nowrap !important;
     box-shadow: none !important;
@@ -512,8 +512,8 @@ body:has(.world-minimap:not(.is-collapsed)) #event-display.event-panel {
 #player-scene13-bar .combat-title-text {
     font-family: 'Noto Serif SC', 'SimSun', serif !important;
     font-weight: 900 !important;
-    font-size: 13px !important;
-    letter-spacing: 1.5px !important;
+    font-size: 15.5px !important;
+    letter-spacing: 1.8px !important;
     color: transparent !important;
     background: linear-gradient(180deg, #fffbe0 0%, #ffdf73 35%, #d4951a 65%, #8f5a0a 100%) !important;
     -webkit-background-clip: text !important;

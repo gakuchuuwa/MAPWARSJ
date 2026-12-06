@@ -139,9 +139,9 @@ export class ViewerLivePanel {
 
     private applyScene13MergedStyle(): void {
         this.root.style.cssText = `
-            position:relative; display:inline-flex; align-items:center; justify-content:center;
-            width:auto; padding-left:6px; margin-left:2px;
-            border-left:1px solid rgba(212,175,55,0.45);
+            order:10; position:relative; display:inline-flex; align-items:center; justify-content:center;
+            width:auto; padding-left:8px; margin-left:2px;
+            border-left:1px solid rgba(212,175,55,0.34);
             color:#f5e6c8; font-family:${FONT}; font-size:${FS_S13.sub}px; line-height:1.2;
             pointer-events:auto; user-select:none;`;
         this.contentRow.style.alignItems = 'center';

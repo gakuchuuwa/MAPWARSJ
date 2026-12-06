@@ -230,9 +230,12 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
         const mapDataClamped = clampMapWaterRatio(mapDataRaw, 0.25);
         const isSogdianRock = rawMapData?.header?.skeleton?.siteId === 'city_suogediyanayan';
         const isYiRiver = rawMapData?.header?.skeleton?.siteId === 'evt_0342';
+        const noSnowSubtropical = rawMapData?.header?.noSnowGround === true;
         const dryWinterGround = isYiRiver || rawMapData?.header?.dryWinterGround === true;
-        const groundBaseTerrain = isSogdianRock ? 'sno' : dryWinterGround ? 'gr7' : this.environmentPlan?.baseTerrain ?? DEFAULT_TERRAIN_TILE;
-        if ((isSogdianRock || dryWinterGround) && this.environmentPlan) this.environmentPlan.baseTerrain = groundBaseTerrain;
+        const groundBaseTerrain = isSogdianRock ? 'sno' : noSnowSubtropical ? 'gr2' : dryWinterGround ? 'gr7' : this.environmentPlan?.baseTerrain ?? DEFAULT_TERRAIN_TILE;
+        if ((isSogdianRock || noSnowSubtropical || dryWinterGround) && this.environmentPlan) {
+            this.environmentPlan.baseTerrain = groundBaseTerrain;
+        }
         const preCityRec = this.defenderCityRecord();
         const preLat = preCityRec?.lat ?? this.centerLat ?? 30;
         const preLng = preCityRec?.lng ?? this.centerLng ?? 110;
@@ -290,6 +293,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
             : isYiRiver ? { ...bakedGroundTiles, grass: groundBaseTerrain, dry: 'gr5', dirt: 'ds3', forest: 'for', sand: 'beach_wet', water: 'river_clean_green' }
             : dryWinterGround ? { ...bakedGroundTiles, grass: groundBaseTerrain, dry: 'gr5',
                 dirt: rawMapData?.header?.skeleton?.siteId === 'evt_0373' ? 'rck' : 'ds3', forest: 'for', sand: 'beach_wet', water: 'river_clean_green' }
+            : noSnowSubtropical ? { ...bakedGroundTiles, grass: 'gr2', dry: 'gr7', dirt: 'rck', forest: 'for', sand: 'beach_wet', water: 'river_clean_green' }
             : isFloodedSiege ? { ...bakedGroundTiles, sand: 'beach_wet', dirt: 'beach_wet', water: 'wt_brown', moatWater: 'wt_brown' }
             : hasBakedRiver ? { ...bakedGroundTiles, sand: 'beach_wet', water: 'river_clean_green' }
             : isHydaspes ? { ...bakedGroundTiles, grass: 'gr7', dry: 'gr5', sand: 'beach_wet', dirt: 'beach_wet', water: 'wt_brown', moatWater: 'wt_brown' }
@@ -306,7 +310,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 return;
             }
             this.groundLayerGL = glLayer;
-            glLayer.setSeasonalGroundProfile(preLat, preLng, isSnowGround, calendarSeason);
+            glLayer.setSeasonalGroundProfile(preLat, preLng, isSnowGround, noSnowSubtropical ? 2 : calendarSeason);
             setCachedViennaMapData(glLayer.data);
             // 🔴 [2026-11-26 性能优化] 将原本挂在最后一张地形图 onload 微任务里的 570ms 连续同步计算拆分为分片宏任务，
             //    且等城基、植被与遗迹全部落定后再置 useGroundGL=true 与显示画布，杜绝半成品画面与长帧卡顿。
@@ -354,7 +358,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
             //    只有天山坡地、雪线以上的真积雪区才出 SNOW_*。数据查不到（null）时按底图判，维持原状。
             const snowRec = this.defenderCityRecord();
             const winterSnowFlag = queryWinterSnow(snowRec?.lat ?? this.centerLat ?? 30, snowRec?.lng ?? this.centerLng ?? 110);
-            const winterSnowArea = winterSnowFlag === null ? true : (winterSnowFlag > 0 && winterSnowFlag !== 4);
+            const winterSnowArea = noSnowSubtropical ? false : (winterSnowFlag === null ? true : (winterSnowFlag > 0 && winterSnowFlag !== 4));
             let runMicroDecor: (() => void) | null = null;
             if (data && data.objects) {
                 // 🔴 [2026-10-11 主人「让植被，建筑等固定在地基上」] 给每栋建筑 / 城门 / 塔 / 墙脚下清出一块干燥平地（地基），
@@ -426,7 +430,7 @@ export function requestGroundLayerGL(this: Scene13WarLayer, battleYear?: number 
                 const defCityRec = this.defenderCityRecord();
                 const mapLat = defCityRec?.lat ?? this.centerLat ?? 30;
                 const mapLng = defCityRec?.lng ?? this.centerLng ?? 110;
-                const rawCalSeason = calendarSeason ?? (window as any).game?.timeSystem?.getSeason?.();
+                const rawCalSeason = noSnowSubtropical ? 2 : (calendarSeason ?? (window as any).game?.timeSystem?.getSeason?.());
                 const rawSeason4: TreeSeason = (rawCalSeason === 0 || rawCalSeason === 1 || rawCalSeason === 2 || rawCalSeason === 3)
                     ? rawCalSeason
                     : (this.sceneSeason === 2 ? 3 : this.sceneSeason === 1 ? 2 : 1);
