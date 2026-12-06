@@ -778,7 +778,7 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
         if (bfId) markBattlefieldFought(bfId);
         const quest = app.playerQuests?.getQuest();
         const isQuestStoryBattle = !!quest
-            && (quest.kind === 'first_battle' || quest.kind === 'general_event')
+            && quest.kind === 'first_battle'
             && (battle.attacker.id === quest.legionId || battle.defender.id === quest.legionId);
         const isBattlefieldEvent = isQuestStoryBattle || isStoryOrFirstBattleUnit(battle.attacker) || isStoryOrFirstBattleUnit(battle.defender);
         returnParkedCameraIfPlayerFights(app, [battle.attacker.id, battle.defender.id], isBattlefieldEvent);
@@ -923,7 +923,7 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
         const allIds = allUnits.map((u) => u.id);
         const quest = app.playerQuests?.getQuest();
         const isQuestStoryBattle = !!quest
-            && (quest.kind === 'first_battle' || quest.kind === 'general_event')
+            && quest.kind === 'first_battle'
             && allIds.includes(quest.legionId);
         const isBattlefieldEvent = isQuestStoryBattle || allUnits.some(isStoryOrFirstBattleUnit);
         returnParkedCameraIfPlayerFights(app, allIds, isBattlefieldEvent);

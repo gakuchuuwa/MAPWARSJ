@@ -1112,6 +1112,15 @@ function renderHillshade(
             const x4 = plng * 190.0 + 37.9; const ix4 = Math.floor(x4); const fx4 = x4 - ix4; WN_IX4[x] = ix4; WN_UX4[x] = fx4 * fx4 * (3 - 2 * fx4);
         }
     }
+    // 整格 ≥85% 为水 → 缺水深回退用深海，避免外海「水面高度」瓦片整块涂成浅色方块
+    let mostlyOcean = false;
+    if (waterMask) {
+        let wc = 0;
+        const n = width * height;
+        for (let i = 0; i < n; i++) if (waterMask[i] !== 0) wc++;
+        mostlyOcean = wc * 20 >= n * 17; // 85%
+    }
+
     if (params.useElevationColor) {
         // --- COLORED RENDERING PATH ---
         // 【2026-07-19 主人定：移除近岸晕染】原有 4 环扩散预计算每瓦片约 200 万次数组读取，
@@ -1328,9 +1337,11 @@ function renderHillshade(
                 }
                 //const shadeFactor = Math.min(1.0, ambientBase + hillshade * shadowStrength);
 
-                // [2026-07-28 / 2026-09-14] 取色高度：
+                // [2026-07-28 / 2026-09-14 / 2026-12-06] 取色高度：
                 // 1. 低于海平面但掩膜说不是水（里海低地、吐鲁番盆地）→ 按低地陆地上色；
-                // 2. 是水且高程被高分辨率数据裁切为 0m（如沿海瓦片与外海瓦片交界）→ 取上级层级真实水深或浅海蓝，消除边界直边方块；
+                // 2. 是水且高程被高分辨率数据裁切为 0m（如沿海瓦片与外海瓦片交界）→ 取上级层级真实水深；
+                //    🔴 若上级也没有水深：近岸瓦片回退 -15m（浅海）；整格几乎全是海则回退 -500m（深海），
+                //    禁止再用 -15 把外海整格涂成浅色方块（与邻格真深海交界成笔直双色缝）。
                 // 3. 是里海且被抹平为水面海拔 -29m → 取 Z6 真实盆地水深，消除湖内垂直跳崖断层；
                 // 4. 正常深海保留原生负高程与海洋六级色阶。
                 let colorZ = zC;
@@ -1345,15 +1356,17 @@ function renderHillshade(
                         const pz = caspianDem[py * 256 + px];
                         colorZ = pz < -0.5 ? pz : -29;
                     } else if (colorZ >= -0.5) {
+                        // mostlyOcean 在像素环外预计算：全海瓦片缺水深时绝不能涂成浅海蓝
+                        const surfaceFallback = mostlyOcean ? -500 : -15;
                         if (parentDem && req.coords) {
                             const subX = ((req.coords.x % 2) + 2) % 2;
                             const subY = ((req.coords.y % 2) + 2) % 2;
                             const px = subX * 128 + Math.floor(x / 2);
                             const py = subY * 128 + Math.floor(y / 2);
                             const pz = parentDem[py * 256 + px];
-                            colorZ = pz < -0.5 ? pz : -15;
+                            colorZ = pz < -0.5 ? pz : surfaceFallback;
                         } else {
-                            colorZ = -15;
+                            colorZ = surfaceFallback;
                         }
                     }
                 } else if (zC < 0) {

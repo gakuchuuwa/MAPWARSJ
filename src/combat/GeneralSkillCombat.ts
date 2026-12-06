@@ -189,7 +189,6 @@ export const OPENING_TACTICAL_UI_DELAY_SEC = 3;
 // 三幕分界已移至 TacticalConstants（零依赖叶子），供 map 层等直接取用；此处原样再导出保持旧引用可用
 export { PHASE_STALEMATE_START, PHASE_COLLAPSE_START } from './TacticalConstants';
 import { PHASE_STALEMATE_START, PHASE_COLLAPSE_START } from './TacticalConstants';
-import { isScriptPeriod } from '../events/scriptPeriod';
 import { getGameMode } from '../data/generalOnStage';
 
 /**
@@ -205,7 +204,7 @@ export function setStrategicSkillsOffProvider(fn: (() => boolean) | null): void 
 }
 
 function strategicSkillsOff(): boolean {
-    return isScriptPeriod() || getGameMode() === 'centenarian' || strategicSkillsOffOverride?.() === true;
+    return getGameMode() === 'centenarian' || strategicSkillsOffOverride?.() === true;
 }
 
 // 开局脉冲按本场目标时长比例后移；慢直播：短战略提早亮相留错开窗，长战对齐第一幕末。

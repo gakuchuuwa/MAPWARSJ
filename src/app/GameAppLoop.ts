@@ -193,7 +193,7 @@ function fireMoveTimed(map: L.Map, type: 'move' | 'moveend' = 'move'): void {
  *  🔴 [2026-11-16] 海战场面的镜头也走这一个（逐帧 moveend 会让「停稳才补画」的地图层永远不刷新）。 */
 export function panByThrottledMoveEnd(map: L.Map, pt: L.Point): void {
     const now = performance.now();
-    // 跟拍行进方向 → 底图/晕渲/陆海预取沿此方向多拉几圈（见 directionalTilePrefetch）
+    // 跟拍行进方向 → 底图与陆海 DEM/水域预取沿此方向多拉几圈（晕渲不加，见 directionalTilePrefetch）
     noteMapPanHint(pt.x, pt.y);
     // DEV A/B 量具：`__moveEndNoThrottle = true` 退回改前行为（每帧都 fire moveend），
     // 用于同一次运行内对照（惯例同 TileDecoder.__tileDecodeNoBudget）。

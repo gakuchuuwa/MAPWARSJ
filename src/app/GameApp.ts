@@ -75,13 +75,10 @@ import { exposeGameAppGlobals } from './GameAppExpose';
 import { wireGameAppCombatUiHooks, wireGeneralSkillCombat } from './boot/GameAppCombatHooks';
 import { handleGameAppCityEditorSave, loadGameAppCityData } from './boot/GameAppCityLoader';
 import { setupGameAppMapListeners } from './boot/GameAppMapListeners';
-import { ScriptCityVisibility, findCurrentScriptEventCity, scriptEventStartCityId } from '../events/scriptCityVisibility';
-import { syncScriptHistoricalOwners } from '../events/scriptHistoricalOwnersSync';
-import { syncScriptBuildingStyles } from '../events/scriptBuildingStylesSync';
 import { syncCityFoundedTypes } from '../events/cityFoundedTypeSync';
 import { refreshEraFactionDisplays, isFactionIdle } from '../data/eraFactionDisplay';
 import { syncCentenarianGeneralOwners, resetCentenarianGeneralOwnersForYearJump } from '../events/centenarianGeneralOwnersSync';
-import { setScriptYearProvider, setCentenarianYearProvider, setActiveLegionGeneralChecker, setGameModeProvider, setFirstBattleStatusProvider, isGeneralOnStage, getGameMode } from '../data/generalOnStage';
+import { setCentenarianYearProvider, setActiveLegionGeneralChecker, setGameModeProvider, setFirstBattleStatusProvider, isGeneralOnStage, getGameMode } from '../data/generalOnStage';
 import { getGeneralFirstBattle, isFirstBattleDoneForBattle } from '../data/GeneralFirstBattles';
 import { getCityAnchoredGenerals } from '../data/CityGeneralBridge';
 import { chronicleOwnershipAt, firstChronicleEvent, isChronicleActive, onChronicleEventConcluded, startChronicle } from '../data/chronicle/ChronicleDirector';
@@ -90,7 +87,6 @@ import { armChronicleOpening, releaseChronicleOpeningBootHold } from '../data/ch
 import { setWonderGateYearProvider } from '../data/wonderFoundedYears';
 import { applyCityDisplayNames, syncCityEraDisplayNames } from '../events/cityDisplayNamesSync';
 import { onBattlefieldFought } from '../events/battlefieldState';
-import { setScriptPeriodProvider, setScriptCommanderUnitResolver, setScriptEventStartResolver, setScriptSiegeDefenderResolver, isScriptPeriod } from '../events/scriptPeriod';
 import { setCityStyleSessionSeed } from '../systems/cityWallShared';
 import { ViewerLive } from '../live/ViewerLive';
 import { syncMeleeRandomOwners } from '../events/meleeRandomOwners';
@@ -113,8 +109,6 @@ import {
 
 export { STARTING_CAPITALS } from '../data/StartingCapitals';
 
-/** 剧本模式开局：玩家出生点离归属武将所在城的距离（度，≈65 公里） */
-const SCRIPT_SPAWN_DIST_DEG = 0.6;
 /** 编年史开局「离主将据点约 200 公里」的兜底距离（路网找不到远城时用）
  *  ⚠️ [2026-11-14 主人令「把人物起始位置设计到君士坦丁堡」] 历史模式开局已固定出生在君士坦丁堡
  *  （`PLAYER_START_CITY_ID`），下面这两条「按赶路时长挑城」的口径不再是开局路径。 */
@@ -175,7 +169,6 @@ export class GameApp {
     // [2026-09-05 玩家] 乱入者
     public playerHero: PlayerHero | null = null;
     /** 剧本期据点显示（只显示剧本事件用到的据点） */
-    public scriptCityVisibility: ScriptCityVisibility | null = null;
     public playerQuests: PlayerQuestSystem | null = null;
     public playerHUD: PlayerHUD | null = null;
     public playerScene13Control: PlayerScene13Control | null = null;
@@ -368,15 +361,6 @@ export class GameApp {
             this.cityManager.bindViewportCitySync();
             // 🔴 [2026-10-02 主人定「不要确定随机，要每局随机」] 开局生成每局随机种子，注入据点样式哈希
             setCityStyleSessionSeed(String(Math.floor(Math.random() * 0x7fffffff)));
-            setScriptPeriodProvider(() => false);
-            // 🔴 [2026-09-23 主人定] 剧本期只显示剧本事件用到的据点（累积显示），剧本结束全部恢复。
-            //    玩家对象晚于此处创建 → 取不到时按默认的历史模式算（非剧本期）。
-            this.scriptCityVisibility = new ScriptCityVisibility(
-                () => this.cityManager.getCities(),
-                () => false,
-            );
-            // 🔴 [2026-10-16 主人定] 剧本模式武将严格按「登场年～卒年」出现：年份 = 当前这一场历史事件的年份
-            setScriptYearProvider(() => this.scriptCityVisibility?.getCurrentEvent()?.year ?? null);
             // 🔴 [2026-10-20 主人令「历史模式出城的军团真归秦；乱斗模式一个据点一个武将一个势力，多武将不并存」]
             //    数据层按模式分流（FactionGenerals / Army），玩家对象晚于此处创建 → 取不到按默认历史模式算。
             setGameModeProvider(() => this.playerHero?.autoPlan ?? 'centenarian');
@@ -404,12 +388,8 @@ export class GameApp {
                     ? (isFirstBattleDoneForBattle(generalId) ? 'done' : 'pending')
                     : 'none',
             );
-            // 🔴 [2026-09-25 主人定「写剧本的时候，战略地图上据点的旗帜上的字，应该符合历史」]
-            //    剧本期据点旗号换成那一年的史实归属（scriptHistoricalOwners.ts），切回乱斗原样换回。
-            //    唯一一份定义 = `syncScriptOwners()`（年份每场在前进，故开局、切模式、打完一场都要重跑）。
             // 🔴 [2026-11-24 主人定·据点显示规则] 历史模式（编年史主线）按当年游戏年份过 cityExistsInYear：
             //    据点从「建城年（史书首次提到）与挂此据点武将最早登场年」中更早的那年起才显示，之前整座不画（连名字）。
-            //    原来历史模式下 scriptCityVisibility 的 isScriptPeriod 恒为 false，全部据点一律显示（前550年就有玉门关、敦煌）。
             //    按年份缓存：渲染每帧都会问，逐城查武将登场年太费。
             let visYear = NaN;
             const visCache = new Map<string, boolean>();
@@ -421,37 +401,14 @@ export class GameApp {
                 if (v === undefined) { v = cityExistsInYear(city.id, y); visCache.set(city.id, v); }
                 return v;
             };
-            this.cityManager.setVisibilityFilter((city) => chronicleCityVisible(city) ?? this.scriptCityVisibility!.isCityVisible(city));
+            this.cityManager.setVisibilityFilter((city) => chronicleCityVisible(city) ?? true);
             // 🔴 [2026-09-27 主人定「全图的据点名称都显示出来，样貌按年代」]（剧本模式）
             //    渲染放宽到全库（名字都要看得见）；样貌照旧由年代闸门决定 —— 不过闸的只画灰字名字。历史模式按上面的规则整座不画。
             this.cityManager.setRenderFilter((city) => chronicleCityVisible(city) ?? true);
-            TerritorySystem.setSpriteFilter((city: any) => chronicleCityVisible(city) ?? this.scriptCityVisibility!.isCityVisible(city));
+            TerritorySystem.setSpriteFilter((city: any) => chronicleCityVisible(city) ?? true);
             setCityLifePresenceFilter((cityId) => {
                 const c = this.cityManager.getCity(cityId);
                 return !c || this.cityManager.isCityRenderable(c);
-            });
-            // 🔴 [2026-09-23] 剧本期：当前这一场归属武将的军团出发据点（事件 startCityId）
-            setScriptEventStartResolver(() => {
-                const ev = this.scriptCityVisibility?.getCurrentEvent();
-                // 写明的出发据点，或同一武将上一场打完的地方（见 scriptEventStart.ts）
-                const cityId = ev?.generalId ? scriptEventStartCityId(ev, this.cityManager.getCities()) : null;
-                return ev?.generalId && cityId ? { generalId: ev.generalId, cityId } : null;
-            });
-            // 🔴 [2026-09-25] 剧本期攻城战：被攻那座城的守将 = 事件写的守将（见 scriptPeriod.getScriptSiegeDefenderGeneral）
-            setScriptSiegeDefenderResolver((cityId) => {
-                const sd = this.scriptCityVisibility?.getCurrentEvent()?.siegeData as { defenderCityId?: string; defenderGeneralId?: string } | undefined;
-                return sd?.defenderCityId === cityId ? sd.defenderGeneralId ?? null : null;
-            });
-            // 🔴 [2026-09-23] 剧本期：当前这一场归属武将的主将队兵种（事件 commanderUnit）
-            setScriptCommanderUnitResolver((generalId) => {
-                const ev = this.scriptCityVisibility?.getCurrentEvent();
-                if (!ev) return null;
-                if (ev.generalId === generalId) return ev.commanderUnit || null;
-                // 对手一方主帅：foeCommanderUnit（第十队必须是英雄）
-                const d = ev.siegeData ?? ev.fieldBattleData;
-                const isFoe = !!d && generalId !== ev.generalId
-                    && (d.attackerGeneralId === generalId || d.defenderGeneralId === generalId);
-                return isFoe ? (ev.foeCommanderUnit || null) : null;
             });
             // 🔴 [2026-10-20 主人令「给所有的特殊建筑也设计一个建城年，和据点一样。不到时间不显示。」]
             //    特殊建筑（城内奇观）建成年代闸门的「当前年份」—— 与据点建城年同一套模式口径：
@@ -459,7 +416,6 @@ export class GameApp {
             setWonderGateYearProvider(() => {
                 if (this.cityManager?.getIsEditorMode()) return null;
                 const mode = this.playerHero?.autoPlan ?? 'centenarian';
-                if (mode === 'script') return this.scriptCityVisibility?.getCurrentEvent()?.year ?? null;
                 if (mode === 'centenarian') return this.timeSystem?.getYear() ?? null;
                 return null;
             });
@@ -470,8 +426,6 @@ export class GameApp {
             });
             // 🔴 [2026-09-30 主人令「给每个特殊建筑添加一个建好的年代」] 奇观建成年代闸门：按当前年份重画
             this.map.getMonumentLayer()?.syncFoundedYear();
-            // 战场同理：剧本期只显示已打过的与当前这一场（主人：「该显示的战场显示，不该显示的不能显示」）
-            this.map.getBattlefieldLayer()?.setVisibilityFilter((bfId) => this.scriptCityVisibility!.isBattlefieldVisible(bfId));
             this.cityManager.setOnYearOrEditorChange(() => {
                 this.syncCityFoundedTypes();
                 // 历史模式跨年 / 编辑器切换 → 特殊建筑与战场按新建成年份重画
@@ -479,11 +433,8 @@ export class GameApp {
                 this.map.getBattlefieldLayer()?.renderBattlefields();
             });
             onBattlefieldFought(() => {
-                this.scriptCityVisibility?.invalidate();
                 this.syncCityFoundedTypes();
                 this.cityManager.refreshCityVisibility();
-                // 🔴 [2026-10-03 修] 换属也要跟着年份重跑（原缺这一行 → 前331 场次露出的亚历山大城仍是乱斗旗号「托勒」）
-                this.syncScriptOwners();
                 this.historicalEventManager?.getLegionManager()?.refreshCultureFormations();
                 this.map.getBattlefieldLayer()?.renderBattlefields();
                 // 打完一场 → 当前事件年份前进 → 奇观建成年代闸门按新年份重画
@@ -776,13 +727,13 @@ export class GameApp {
             //    「其他军团不能随机产生」「军团在历史剧本期间不能随意寻敌，剧本都结束后自动切换到乱斗模式」。
             //    玩家对象晚于此处创建 → 取不到时按默认的历史模式算（非剧本期）。
             // 🔴 [2026-11-13 编年史] 主线推演中后台 AI 不出征、不募兵（据点归属只按史实跳年重算）
-            const isScriptPeriod = () => isChronicleActive();
+            const isChronicleRunning = () => isChronicleActive();
             this.aiController = new AIController(
                 legionManager,
                 this.cityManager,
                 roadRegistry,
                 this.historicalEventManager,
-                isScriptPeriod,
+                isChronicleRunning,
             );
             this.recruitmentSystem = new RecruitmentSystem(
                 this.cityManager,
@@ -790,7 +741,7 @@ export class GameApp {
                 this.historicalEventManager.getSiegeManager(),
                 // 剧本期：开局首发 + 季末募兵两条路一起闸（原面板「🚫 不出军团」已并入剧本模式）；
                 //    战役双方军团由战场事件自己 forceCreate，不走募兵系统，不受此闸影响。
-                isScriptPeriod,
+                isChronicleRunning,
             );
             this.followResupplySystem = new FollowResupplySystem(this.cityManager);
             legionManager.setFollowResupplySystem(this.followResupplySystem);
@@ -968,21 +919,6 @@ export class GameApp {
      * 镜头开局对准该处，玩家可自行前往面见城中武将接任务入伍，或在世界大地图自由漫游。
      * 🔴 [2026-09-15 主人定]「请在游戏开局，让玩家随机出现在世界的某一处」
      */
-    /**
-     * 🔴 [2026-09-25 主人定「写剧本的时候，战略地图上据点的旗帜上的字，应该符合历史」]
-     * 剧本期把据点旗号换成**那一年**的史实归属（数据 `src/data/scriptHistoricalOwners.ts`），
-     * 离开剧本期原样换回 —— 乱斗逐字不变。唯一一份定义，三处调用：开局套完名字后、乱斗↔剧本切换、
-     * **打完一场**（`onBattlefieldFought`）。
-     * 🔴 [2026-10-03 修] 打完一场也必须调：年份每场在前进，而本表是**按年份**查的，不重跑就会一直
-     *    挂着开局那一年的旗号（例：前331 才露出的亚历山大城，该挂「马其」却挂着乱斗的「托勒」）。
-     */
-    private syncScriptOwners(): void {
-        syncScriptHistoricalOwners(
-            this.cityManager,
-            false,
-            this.scriptCityVisibility?.getCurrentEvent()?.year ?? null,
-        );
-    }
 
     /**
      * 按当前年份同步据点城级（剧本模式取事件年份，历史模式取日历年份）。
@@ -990,11 +926,7 @@ export class GameApp {
      */
     private syncCityFoundedTypes(): void {
         const mode = this.playerHero?.autoPlan ?? 'centenarian';
-        const year = mode === 'script'
-            ? (this.scriptCityVisibility?.getCurrentEvent()?.year ?? null)
-            : mode === 'centenarian'
-                ? (this.timeSystem?.getYear() ?? null)
-                : null;
+        const year = mode === 'centenarian' ? (this.timeSystem?.getYear() ?? null) : null;
         if (syncCityFoundedTypes(this.cityManager, mode, year)) {
             this.cityManager.refreshCityVisibility();
         }
@@ -1097,10 +1029,6 @@ export class GameApp {
         //    弹幕控将仍仅本地（见上方 `live` 的 PROD 闸门）。
         const allCities = this.cityManager.getCities();
         if (allCities.length === 0) return;
-        // 🔴 [2026-09-23 主人定「把玩家拉到附近」] 剧本模式：出生在当前这一场历史事件
-        //    归属武将的城外（格拉尼库斯河战役 = 佩拉）；乱斗模式照旧在全世界随机挑一个据点。
-        const scriptStart = findCurrentScriptEventCity(allCities);
-        // 🔴 [2026-10-08 主人令「开局玩家出现的位置请随机」] 不再绑定剧本事件城：一律在全部据点里随机挑一个（scriptStart 只留给下面的出生距离判定）
         // 🔴 [2026-10-21 主人令「历史模式开局必须在欧亚，因为美洲哪里都没武将」「能排除的都排除」]
         //    历史模式随机出生点：只在「有在场武将的据点」里挑（美洲/无将之地自然排除）；
         //    一座都没有 → 退而排除美洲（经度 < -30°）；再不行才用全部据点。
@@ -1186,10 +1114,8 @@ export class GameApp {
         } else if (candidateEdges.length > 0) {
             const edge = candidateEdges[Math.floor(Math.random() * candidateEdges.length)];
             // 沿道路挑一个离开据点一定距离的节点（>= 判定到达阈值，保证在城外）
-            // 🔴 [2026-09-24 主人「玩家上来就接任务了，你能不能把玩家拉的远一点呀」]
-            //    剧本模式出生在归属武将城外约 0.6°（≈65 公里）的路上，要先走一段才见到他；
-            //    路比这短就生在这条路的另一头。乱斗模式照旧只要出城（到达判定距离之外）。
-            const minDist = chronicleStart ? CHRONICLE_SPAWN_DIST_DEG : (scriptStart ? SCRIPT_SPAWN_DIST_DEG : PLAYER_CITY_ARRIVE_DIST);
+            // 乱斗只要出城（到达判定距离之外）
+            const minDist = chronicleStart ? CHRONICLE_SPAWN_DIST_DEG : PLAYER_CITY_ARRIVE_DIST;
             let picked: [number, number] | null = null;
             for (let i = 1; i < edge.coordinates.length; i++) {
                 const c = edge.coordinates[i];
@@ -1238,30 +1164,20 @@ export class GameApp {
         //    由 `syncCityEraDisplayNames` 每年重算，乱斗与编辑器不受影响。
         //    **显示与否**另由年代闸门管，判的是**这地方什么时候成城**（`cityFoundedYears.ts`），与名字无关。
         applyCityDisplayNames(this.cityManager);
-        // 🔴 [2026-09-26 主人令「你要符合历史，看看这些据点符合建筑风格吗」→「符合历史，不要问我，直接改」]
-        //    剧本期据点**建筑风格**换成那一年该有的那一套（scriptBuildingStyles.ts），切回乱斗原样换回。
-        //    （`buildingStyle` 与乱斗 `factionId` 同一个病：取的是这城最有名那段历史的风格 ——
-        //      阿卡挂十字军、索非亚挂保加利亚，放进前 335 就是穿越。）
-        const syncBuildingStyles = () => syncScriptBuildingStyles(this.cityManager, false);
-        //    名字不随模式变（上面已套完），故这里不再有 syncCityNames()
-        syncBuildingStyles();
         this.syncEraFactionDisplays();
-        this.syncScriptOwners();
         this.syncCityFoundedTypes();
-        // 玩家对象建好后按模式重算一次特殊建筑建成年代闸门（剧本=事件年份 / 历史模式=日历年份 / 乱斗=不拦）
+        // 玩家对象建好后按模式重算一次特殊建筑建成年代闸门（历史模式=日历年份 / 乱斗=不拦）
         this.map.getMonumentLayer()?.syncFoundedYear();
         hero.onChange(() => {
             if (hero.autoPlan === lastPlan) return;
             lastPlan = hero.autoPlan;
             // 切玩法模式：旧局面的「野战刚打掉据点武将」战功不能带进新玩法
             clearAllFieldDefeats();
-            syncBuildingStyles();
+            // 切玩法＝据点全部先回原主：历史年表／战后变旗／路过改旗是直接写城主的，不还原就会被乱斗当成「已被打下」原样保留
+            resetCentenarianGeneralOwnersForYearJump(this.cityManager);
             this.syncEraFactionDisplays();
-            this.syncScriptOwners();
-            if (hero.autoPlan === 'centenarian') {
-                if (!isChronicleActive()) startChronicle();
-                this.applyChronicleCityOwnership(this.timeSystem.getYear());
-            }
+            // 编年史由 PlayerQuestSystem 的切换处理负责开演（跳到首场年份、播章节）；这里先开演会让那边以为已在演而跳过
+            if (hero.autoPlan === 'centenarian') this.applyChronicleCityOwnership(this.timeSystem.getYear());
             this.syncCityFoundedTypes();
             this.cityManager.refreshCityVisibility();
             this.map.getBattlefieldLayer()?.renderBattlefields();
@@ -1324,10 +1240,6 @@ export class GameApp {
         this.playerQuests = quests;
         quests.onLiveJoinResolved = (res) => this.live?.onJoinResolved(res);
 
-        // 🔴 [2026-09-26 主人「我说的隐藏是最小化，你要把展开的UI按钮留着呀」]
-        //    剧本期右下角 HUD 只**最小化一次**（只留那个展开按钮），之后主人自己点开就点开，不再被轮播按回去。
-        let scriptHudMinimizedOnce = false;
-
         this.playerHUD = new PlayerHUD(hero, quests, {
             getFactionName: (id) => this.cityManager.getFactionName(id),
             getCityName: (id) => this.cityManager.getCity(id)?.name ?? id,
@@ -1359,27 +1271,6 @@ export class GameApp {
                     this.livePanel?.setCollapsed(true);
                     return;
                 }
-                // 🔴 [2026-09-24 主人定] 剧本期：军团/军情两块不显示（CSS 藏）也不展开（免得白刷列表）。
-                // 🔴 [2026-09-26 主人两道令] 先令「把右下角的信息面板也隐藏」，随即报障
-                //    「你把信息面板的展开按钮也给隐藏啦，我怎么开打呀」，再澄清「我说的隐藏是最小化，
-                //    你要把展开的UI按钮留着呀」→ 口径定死：**剧本期只把右下角 HUD 最小化**，
-                //    那个展开按钮（`#toggle-time-hud-btn`，收起时显示「控制」）必须留着，
-                //    点它就能展开去按「播放」开打。绝不 display:none 整块 —— 那会把按钮一起带走。
-                //    只做**一次**（边沿触发）：主人自己点开后，轮播不再把它按回去。
-                if (isScriptPeriod()) {
-                    this.cameraFollowUI.closeList();
-                    this.brawlFeedPanel?.setExpanded(false);
-                    if (!scriptHudMinimizedOnce) {
-                        scriptHudMinimizedOnce = true;
-                        this.gameTimeHUD?.setCollapsed(true, false);
-                    }
-                    // 进战术模式（13）仍然照旧收起（临时让位给战斗画面，不改相位）
-                    if (this.scene13War?.isActive?.() === true || this.battleScene?.isActive?.() === true) {
-                        this.gameTimeHUD?.setCollapsed(true, false);
-                    }
-                    return;
-                }
-                scriptHudMinimizedOnce = false;   // 剧本打完切乱斗：下次再进剧本时重新最小化一次
                 // 🔴 [2026-11-14 主人令「历史模式中，把军团面板，和军情面板默认最小化，不自动展开」]
                 //    军团／军情两块在历史模式里**不参与轮播**：轮播的展开相不去开它们（＝不自动展开），
                 //    收起相也不去动它们（主人手点开的就留着，不按回去 —— 与 2026-09-26「我说的隐藏是最小化」同口径）。

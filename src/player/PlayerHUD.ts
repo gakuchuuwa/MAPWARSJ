@@ -13,7 +13,6 @@ import { applyPortraitAdjustToElement } from '../config/PortraitAdjust';
 import { resolvePortraitSourceFacing } from '../config/portrait_defaults';
 import { LegionPhalanxDrawer } from '../map/legion/LegionPhalanxDrawer';
 import { preloadPlayerTourModels, TOUR_CARAVAN_CHOICES, TOUR_SHIP_CHOICES } from '../map/player/PlayerTourSpriteDrawer';
-import { isScriptPeriod } from '../events/scriptPeriod';
 import { toggleHorseStablePanel, horseBrief, horseStatusColor } from './HorseStablePanel';
 import { formatBcYearChinese } from '../data/QinRegnalCalendar';
 
@@ -312,9 +311,6 @@ export class PlayerHUD {
 
     public refresh(force = false): void {
         if (!this.panel || !this.body) return;
-        // 🔴 [2026-09-24 主人定] 剧本期不显示军团/军情面板（CSS body.script-period 藏），乱斗期照旧。
-        //    每秒对齐一次：剧本打完自动切乱斗时，两块面板随之回来。
-        document.body.classList.toggle('script-period', isScriptPeriod());
         const inScene13 = this.deps.isScene13Active();
         if (inScene13) {
             /* 🔴 [2026-09-17 主人报障「战术模式下右下角信息面板不缩小，应该缩小」]
@@ -381,13 +377,9 @@ export class PlayerHUD {
             : quest
                 ? (quest.kind === 'restore'
                     ? `助${quest.generalName}复国【${quest.cityName}】`
-                    // 🔴 [2026-09-19 主人定]「战场名称要写为XXX战役」——武将的那场史实战役照这条走，
-                    //    显示战役全称（如【格拉尼库斯河战役】），不显示战场地名给玩家当任务名。
-                    : quest.kind === 'general_event' && quest.event
-                        ? `随${quest.generalName}赴【${quest.event.title}】`
-                        : quest.kind === 'first_battle' && quest.firstBattle
-                            ? `随${quest.generalName}赴【${quest.firstBattle.battleName}】`
-                            : `随${quest.generalName}攻【${quest.targetCityName}】`)
+                    : quest.kind === 'first_battle' && quest.firstBattle
+                        ? `随${quest.generalName}赴【${quest.firstBattle.battleName}】`
+                        : `随${quest.generalName}攻【${quest.targetCityName}】`)
                 : chasing
                     ? `追击武将${chaseName ? `【${chaseName}】` : ''}`
                     : travelPoint
@@ -1123,7 +1115,6 @@ export class PlayerHUD {
      */
     public notify(msg: string, durationMs = 4000, scriptRelated = false): (() => void) | void {
         if (!this.toast) return;
-        if (isScriptPeriod() && !scriptRelated) return;
         // 🔴 [2026-09-24 主人「这种短时间，显示一下就没了的信息，都不要显示，显示就1秒，你显示它干什么」]
         //    一闪而过的短提示（默认 4 秒）一律不显示，剧本、乱斗都一样；
         //    只留按字数给足阅读时间的长段（战役背景解说在无声环境下的字幕）。

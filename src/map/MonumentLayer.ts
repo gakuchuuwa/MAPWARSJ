@@ -5,7 +5,6 @@ import { WONDER_NAME } from '../data/WonderNames';
 import { WONDER_COORD } from '../data/WonderCoords';
 import { CITIES_V2 } from '../data/cities_v2';
 import { deHashString } from '../systems/cityWallShared';
-import { isScriptPeriod } from '../events/scriptPeriod';
 import { DE_SPRITE_BOX_W } from '../systems/battlefield/deSpriteSizes';
 import { STRATEGIC_WONDER_SCALE } from './strategicSpriteScale';
 
@@ -201,8 +200,7 @@ export class MonumentLayer {
         // 2. 添加新出现的奇观（已存在的保持不动，避免重复渐显或闪烁）
         for (const [id, mon] of visibleMonuments) {
             if (this.markers.has(id)) continue;
-            const fadeIn = isScriptPeriod();
-            const marker = this.createMonumentMarker(mon, fadeIn);
+            const marker = this.createMonumentMarker(mon, false);
             this.markers.set(id, marker);
         }
         this.scheduleLabelLayout();

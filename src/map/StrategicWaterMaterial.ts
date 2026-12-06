@@ -75,7 +75,8 @@ export interface WaterTileMask {
     coverage?: Uint8Array | null;
     /**
      * 逐像素水深权重 0..1（0 = 浅/湖/河，1 = 深海）。由 RiverWorker 从**同一张粗级（z6）高程**双线性采样得出，
-     * 全图每块用同一份数据、同一种算法 → 块与块之间天然连续，没有「这块深、那块浅」的方块。取不到为 null → 平色。
+     * 全图每块用同一份数据、同一种算法 → 块与块之间天然连续，没有「这块深、那块浅」的方块。
+     * 取不到为 null → 按深海回落（勿用浅海中蓝平色，否则外海会与邻块拼出浅色直线方块）。
      */
     depthT?: Float32Array | null;
     /** 上次渲染时已就绪的 8 邻域位掩码，用于缓存重绑时检测是否有新邻块补齐 */
@@ -206,6 +207,8 @@ export function renderStrategicWater(
     const out = new Uint8ClampedArray(w * h * 4);
     const { base, deep, coastalAzure, shallowReef } = STRATEGIC_WATER_PALETTE;
     const depthT = tile.depthT ?? null;
+    // 仅「缺 depthT」的无陆外海强制深海。有 depthT 的浅海（如马尔马拉）必须保留真实浅色，禁止按均值误抬成深海。
+    const openOceanForceDeep = !hasLand && depthT == null;
     const wavePoints: number[] = [];
     const worldPx = 2 ** tile.z * w;
 
@@ -255,7 +258,8 @@ export function renderStrategicWater(
             const tone = waterToneAt(wx, wy);
 
             // 三段连续渐变：浅滩/河流浅蓝 (effD=0, 与矢量河流同色) → 浅海渐变蓝 (effD=0.50) → 深海深蓝 (effD=1.0)
-            const d = depthT ? depthT[y * w + x] : 0;
+            // 缺/坏 depthT 的开阔外海回落深海(1)；近岸有陆地时仍用真实 d，由下方 dist 浅化帽压住
+            const d = openOceanForceDeep ? 1 : (depthT != null ? depthT[y * w + x] : 1);
             const dist = distance[i];
             // 连续离岸加深（无 d<0.03 硬阈值跳变，彻底消除海面暗沙/小岛周边的深蓝雀斑）：
             // 河道与近岸（dist <= 8px）保持 0（与矢量河流完全同色）；离岸 8~28px 平滑推向浅海中蓝 (0.50)

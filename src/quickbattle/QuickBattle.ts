@@ -54,7 +54,6 @@ import { releaseDeploy } from '../legion/DeployGate';
 import {
     setGameModeProvider,
     setCentenarianYearProvider,
-    setScriptYearProvider,
 } from '../data/generalOnStage';
 import { refreshEraFactionDisplays } from '../data/eraFactionDisplay';
 import { setWonderGateYearProvider } from '../data/wonderFoundedYears';
@@ -725,7 +724,6 @@ class QuickBattle {
         // 解除历史模式/剧本年份闸门：保证全库武将显示真名、武将技生效、据点保持真实城级与奇观，并清空历史模式前 800 年的时代泛称覆盖
         setGameModeProvider(() => 'melee');
         setCentenarianYearProvider(() => null);
-        setScriptYearProvider(() => null);
         setWonderGateYearProvider(() => null);
         refreshEraFactionDisplays(null);
         (this.app as unknown as { syncCityFoundedTypes?: () => void }).syncCityFoundedTypes?.();
@@ -2363,7 +2361,6 @@ export function startQuickBattleMode(app: GameApp): void {
             if (app.playerHero) (app.playerHero as unknown as Record<string, unknown>).autoPlan = 'melee';
             setGameModeProvider(() => 'melee');
             setCentenarianYearProvider(() => null);
-            setScriptYearProvider(() => null);
             setWonderGateYearProvider(() => null);
             refreshEraFactionDisplays(null);
             (app as unknown as { syncCityFoundedTypes?: () => void }).syncCityFoundedTypes?.();

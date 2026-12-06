@@ -26,7 +26,6 @@ import { getEuclideanDistance, joinStartToRoadPolyline } from '../core/DistanceU
 import { gameLog } from '../utils/GameLogger';
 import { getCityAnchoredGenerals } from '../data/CityGeneralBridge';
 import { getGameMode, isGeneralOnStage } from '../data/generalOnStage';
-import { getScriptEventStart } from '../events/scriptPeriod';
 import { HorseStable, type HorseStableSave } from './HorseStable';
 import {
     clonePlayerPeakStats,
@@ -70,7 +69,7 @@ import { downloadLifeStoryPack } from './PlayerLifeStoryPack';
  * `'script'` 只作**旧存档迁移字面量**保留，任何入口进来都会被 `setAutoPlan` 迁成 `'centenarian'`；
  * 面板不再提供该选项，运行期也不会再进入剧本期。
  */
-export type PlayerAutoPlan = 'centenarian' | 'melee' | 'script';
+export type PlayerAutoPlan = 'centenarian' | 'melee';
 export type PlayerPlayMode = 'auto' | 'rest' | 'globe';
 
 /** 从 fromLng 往西走到 toLng 要跨多少经度（0~360，跨 180° 经线自动接续） */
@@ -1786,10 +1785,7 @@ export class PlayerHero {
         // 🔴 [2026-10-25 主人令「攻城战就去攻打的城」] 例外：远距经典战的接任务城（被攻的城）由
         //    PlayerQuestSystem 显式传 allowNoGeneral 放行，只有这一条路能去「此刻无将」的城。
         if (!keepChase && !opts?.allowNoGeneral) {
-            const start = getScriptEventStart();
-            const hasOnStage = (start && start.cityId === cityId)
-                ? isGeneralOnStage(start.generalId)
-                : getCityAnchoredGenerals(cityId).some((g) => isGeneralOnStage(g.generalId));
+            const hasOnStage = getCityAnchoredGenerals(cityId).some((g) => isGeneralOnStage(g.generalId));
             if (!hasOnStage) {
                 this.deps.notify(`【${city.name}】武将不在场`);
                 return false;

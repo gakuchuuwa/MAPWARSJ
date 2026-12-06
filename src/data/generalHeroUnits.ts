@@ -11,7 +11,6 @@
  * 编制数据（各层军团表）一个字不改；第 10 队在展开编制时追加。据点城防不带主将，仍是 9 队。
  * 🔴 剧本模式：每个主角武将的主将队兵种在事件编辑器里**必选**（事件字段 commanderUnit），按素材样貌选、不看兵名。
  */
-import { getScriptCommanderUnit } from '../events/scriptPeriod';
 import { WAR_TYPES } from './WarTypes';
 
 /**
@@ -304,14 +303,12 @@ export const GENERAL_HERO_UNITS: Readonly<Record<string, string>> = {
  *    军团 commanderUnit 只给**没有专属英雄的武将**兜底，不再走 248 英雄随机池。
  */
 export function commanderUnitOf(generalId: string | null | undefined, expandedSlots: readonly string[], ctx?: { factionId?: string | null; seedKey?: string; legionCommanderUnit?: string | null }): string | null {
-    const rawPicked = generalId ? getScriptCommanderUnit(generalId) : null;
-    const picked = rawPicked && !isShipUnitKey(rawPicked) ? rawPicked : null;
     const rawHero = generalId ? GENERAL_HERO_UNITS[generalId] : undefined;
     const hero = rawHero && !isShipUnitKey(rawHero) ? rawHero : undefined;
     const rawLegionCmd = ctx?.legionCommanderUnit ? ctx.legionCommanderUnit : null;
     const legionCmd = rawLegionCmd && !isShipUnitKey(rawLegionCmd) ? rawLegionCmd : null;
     const fallbackSlot = expandedSlots.find((k) => !isShipUnitKey(k)) ?? null;
-    return picked ?? hero ?? legionCmd ?? fallbackSlot;
+    return hero ?? legionCmd ?? fallbackSlot;
 }
 
 /** 编制 9 队展开后追加主将队 → 10 队；不是 9 队的（异常/旧数据）原样返回 */

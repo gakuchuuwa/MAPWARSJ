@@ -48,7 +48,6 @@ import { getCultureTier, resolveCityLegionComposition, type FormationMode } from
 import { readSiegeGarrisonGeneralId } from '../combat/SiegeGarrisonTier';
 import { HeroSpriteDrawer } from './player/HeroSpriteDrawer'; // [2026-09-05 玩家] 单骑精灵
 import { PlayerTourSpriteDrawer } from './player/PlayerTourSpriteDrawer'; // [2026-11-06 玩家] 环球商队 / 航行商船
-import { isScriptPeriod } from '../events/scriptPeriod';
 
 /** [2026-08-10 编队外框] 命中查询结果：目标编队的位置 + 算它外框所需的全部参数 */
 interface SquadHit {
@@ -2986,9 +2985,7 @@ export class GlobalUnitRenderer {
             const flagAt = cmdOffNow
                 ? { x: centerPoint.x + cmdOffNow.x, y: centerPoint.y + cmdOffNow.y }
                 : { x: centerPoint.x, y: centerPoint.y };
-            // 🔴 [2026-09-23 主人「旗杆和旗帜是不是应该高一点」] 剧本模式军旗加高（旗杆与旗面同一系数，旗面贴杆顶）；
-            //    行军纵队与展开成阵一样高，不在展开那一刻变矮。乱斗 1 = 原样。
-            const flagPoleRatio = (!useNavalVisual && isScriptPeriod()) ? 1.6 : 1;
+            const flagPoleRatio = 1;
             if (!playerNoFaction) {
                 LegionFlagDrawer.drawPole(
                     ctx,

@@ -17,7 +17,6 @@ import { GameConfig } from '../../config/GameConfig';
 import { getEuclideanDistance } from '../../core/DistanceUtils';
 import { generalHasStrategicEffect, emitFollowedGeneralStrategicMapFx } from '../../combat/GeneralSkillCombat';
 import type { Army } from '../Army';
-import { isScriptPeriod } from '../../events/scriptPeriod';
 import { CITIES_V2 } from '../../data/cities_v2';
 import { toCulture66 } from '../../systems/CultureHierarchy';
 
@@ -124,9 +123,6 @@ export function tickMarchAttrition(army: Army, deltaTime: number): number {
     // 亚历山大恢复常规战略地图减兵（2026-09-13）。
     if (army.isScriptArmy && army.generalId !== 'gen_alexander_great') return 0;
     if ((army as { isFirstBattleMarch?: boolean }).isFirstBattleMarch || army.scriptMarchExempt) return 0;
-    // 🔴 [2026-09-23 主人定「剧本模式下，士兵数会在15秒自动减少，这个没有关闭」]
-    //    历史剧本期一律不扣兵：兵力按史料写死，路上不许被啃掉。乱斗模式照旧。
-    if (isScriptPeriod()) return 0;
 
     const troops = army.getTroops();
     if (troops <= 0) return 0;

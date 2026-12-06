@@ -14,11 +14,8 @@
  *   · 生卒年表里没有的武将 → 在场（不拦）。
  */
 import { GENERAL_LIFE_YEARS, getGeneralDebutYear } from './GeneralLifeYears';
-import { isScriptPeriod } from '../events/scriptPeriod';
 import { GameConfig } from '../config/GameConfig';
 
-/** 当前剧本年份（由 GameApp 注入 = 当前这一场历史事件的年份）；未注入 → null */
-let scriptYearProvider: () => number | null = () => null;
 /** 历史模式当前年份（由 GameApp 注入：历史模式时返回当前游戏年份，其余模式返回 null） */
 let centenarianYearProvider: () => number | null = () => null;
 /**
@@ -26,10 +23,6 @@ let centenarianYearProvider: () => number | null = () => null;
  * 历史模式下，该武将此刻是否有尚未完全战败的在场军团（由 GameApp 注入）。
  */
 let activeLegionGeneralChecker: (generalId: string) => boolean = () => false;
-
-export function setScriptYearProvider(fn: () => number | null): void {
-    scriptYearProvider = fn;
-}
 
 export function setCentenarianYearProvider(fn: () => number | null): void {
     centenarianYearProvider = fn;
@@ -89,13 +82,12 @@ export function clearClassicBattleForcedOnStage(): void {
     classicBattleForcedOnStage.clear();
 }
 
-/** 取当前模式下的判定年份（剧本＝事件年，历史模式＝日历年，其余＝null） */
+/** 取当前模式下的判定年份（历史模式＝日历年，其余＝null） */
 export function getCurrentStageYear(): number | null {
     if (inYearLookup) return null;
-    const scriptMode = isScriptPeriod();
     inYearLookup = true;
     try {
-        return scriptMode ? scriptYearProvider() : centenarianYearProvider();
+        return centenarianYearProvider();
     } finally {
         inYearLookup = false;
     }
@@ -121,26 +113,18 @@ function withStageLookup<T>(generalId: string, onReentry: () => T, compute: () =
     }
 }
 
-/** 武将此刻是否在场（false = 剧本期不在[登场年,卒年] 或 历史模式不在[登场年,百岁年]且无在场未败军团 → 按普通守将处理） */
+/** 武将此刻是否在场（false = 历史模式不在[登场年,卒年] → 按普通守将处理） */
 export function isGeneralOnStage(generalId: string | null | undefined): boolean {
     if (!generalId || inYearLookup) return true;
     if (classicBattleForcedOnStage.has(generalId)) return true;
-    const scriptMode = isScriptPeriod();
     inYearLookup = true;
     let year: number | null = null;
     try {
-        year = scriptMode ? scriptYearProvider() : centenarianYearProvider();
+        year = centenarianYearProvider();
     } finally {
         inYearLookup = false;
     }
     if (year == null) return true;
-    if (scriptMode) {
-        // 🔴 [2026-10-31 主人令「登场年一律改为20岁，只在历史模式生效」]
-        //    剧本模式不再按登场年拦人，只按卒年（剧本自身的事件表已决定谁在场）
-        const life = GENERAL_LIFE_YEARS[generalId];
-        if (!life) return false;
-        return year <= life.death;
-    }
     // 重入（经典战档位又绕回来问是不是在场）→ 不再重算窗口，按「在场」处理，避免无限递归
     const win = withStageLookup<{ from: number; to: number } | null>(
         generalId,
@@ -155,7 +139,7 @@ export function isGeneralOnStage(generalId: string | null | undefined): boolean 
 
 /** 历史模式下该武将是否已满退场年纪（year > win.to） */
 export function isGeneralPastCentenarianAge(generalId: string | null | undefined): boolean {
-    if (!generalId || inYearLookup || isScriptPeriod()) return false;
+    if (!generalId || inYearLookup) return false;
     inYearLookup = true;
     let year: number | null = null;
     try {

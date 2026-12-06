@@ -71,7 +71,6 @@ import bgmManifest from 'virtual:bgm-manifest';
 
 
 
-import { isScriptPeriod } from '../events/scriptPeriod';
 
 
 
@@ -4822,111 +4821,6 @@ const OPENING_BGM_FOLDER = 'age_of_kings';
 
 
 
-/**
-
-
-
-
-
-
-
- * 🔴 [2026-10-02 主人定「亚历山大的剧本的背景音乐只采用西方歌曲循环播放」]
-
-
-
-
-
-
-
- * 历史剧本期（亚历山大东征）专用轮播池：只放西方 / 地中海 / 中东史诗曲，不放中国、日本、蒙古、印度、南美曲。
-
-
-
-
-
-
-
- * 判据 = 曲目真实来源（西方电影 / 游戏 / 史诗配乐），不是 folder 名字：
-
-
-
-
-
-
-
- *   WEST_ASIA=出埃及记、BERBER=征服天堂(Vangelis)、GERMANIC=The Mass(Era)、
-
-
-
-
-
-
-
- *   victory=Victory(TSFH)、rock_house_jail=勇闯夺命岛、helmet_to_helmet=Brand X、
-
-
-
-
-
-
-
- *   hes_a_pirate=加勒比海盗(Hans Zimmer)、age_of_kings=帝国时代2主题。
-
-
-
-
-
-
-
- * 排除：shadow_assassin（暗影刺客·中国琵琶曲）、SLAVIC（北欧瑞典曲）、AFRICA（自制非洲器乐：鼓组+kora+木琴），
-
-
-
-
-
-
-
- *   以及全部中国 / 日本 / 朝鲜 / 草原 / 中亚 / 青藏 / 印度 / 东南亚 / 南美曲。
-
-
-
-
-
-
-
- */
-
-
-
-
-
-
-
-const SCRIPT_WESTERN_BGM_FOLDERS: readonly string[] = Object.freeze([
-
-
-
-
-
-
-
-    'WEST_ASIA', 'BERBER', 'GERMANIC',
-
-
-
-
-
-
-
-    'victory', 'rock_house_jail', 'helmet_to_helmet',
-
-
-
-
-
-
-
-    'hes_a_pirate', 'age_of_kings', 'ezios_family']);
 
 
 
@@ -12406,7 +12300,6 @@ export class AudioManager {
     private rotationPoolSize(): number {
         if (this.tacticalBgmPool.length > 0) return this.tacticalBgmPool.length;
         if (this.currentBgmPool.length > 0) return this.currentBgmPool.length;
-        if (isScriptPeriod()) return SCRIPT_WESTERN_BGM_FOLDERS.length;
         return BGM_ROTATION_FOLDERS.length;
     }
 
@@ -12543,22 +12436,6 @@ export class AudioManager {
 
 
             pool = this.currentBgmPool;
-
-
-
-
-
-
-
-        } else if (isScriptPeriod()) {
-
-
-
-
-
-
-
-            pool = SCRIPT_WESTERN_BGM_FOLDERS;
 
 
 

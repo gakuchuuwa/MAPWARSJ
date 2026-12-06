@@ -17,7 +17,6 @@ import { REGION_TO_DE_STYLE } from '../../systems/cityDeStyle';
 import { gameLog } from '../../utils/GameLogger';
 import { popCostOf } from '../../data/UnitPopCost';
 import { OrientationSystem } from '../../core/OrientationSystem';
-import { isScriptPeriod } from '../../events/scriptPeriod';
 import { layoutColumn } from './columnMarchLayout';
 import { SPRITE_BASE_H, STRATEGIC_SPACING_X, STRATEGIC_SPACING_Y } from '../../config/LegionSpacing';
 
@@ -2635,12 +2634,9 @@ export class LegionPhalanxDrawer {
                 const a0 = this.sampleNavalPath(path, backDist - smoothSpan, flagAng);
                 const a1 = this.sampleNavalPath(path, backDist + smoothSpan, flagAng);
                 localAng = Math.atan2(a0.y - a1.y, a0.x - a1.x);
-                // 🔴 [2026-09-23 主人「船队的行军模式怎么和陆军不一样呢？一个掉头都掉头」]
-                //    剧本模式行军与陆军纵队同一个规矩：每条船朝向**自己脚下那段航迹**，
-                //    行驶到拐点才转；各船单独按回转率转过去（键 = 军团#船序），不会一帧拧头。
-                //    旗舰仍用上面的舰队平滑航向；乱斗模式照旧全队同向（09-11 的做法）。
-                // 🔴 [2026-09-24] 乱斗期玩家所随军团（columnMarch）同样每船朝自己脚下航迹
-                if (activeTrail && (columnMarch || (state === 'MOVE' && isScriptPeriod()))) {
+                // 🔴 [2026-09-24] 玩家所随军团（columnMarch）每条船朝自己脚下那段航迹，行驶到拐点才转（键 = 军团#船序）；
+                //    旗舰仍用上面的舰队平滑航向，其余军团全队同向。
+                if (activeTrail && columnMarch) {
                     const ownDeg = LegionPhalanxDrawer.stepNavalCourse(
                         `${unitId}#${i}`, (localAng + Math.PI / 2) * 180 / Math.PI, tick);
                     faceAng = ownDeg * Math.PI / 180 - Math.PI / 2;

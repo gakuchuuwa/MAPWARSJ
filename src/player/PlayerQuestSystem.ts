@@ -10,7 +10,7 @@
  * 军团使用普通行军与行为树，本系统只发令、跟踪结果、收尾。
  */
 import type { Army } from '../legion/Army';
-import type { City, HistoricalEvent } from '../types/core';
+import type { City } from '../types/core';
 import { getCityAnchoredGeneral, getCityAnchoredGenerals, isGeneralAnchoredAtCity } from '../data/CityGeneralBridge';
 import { isGeneralOnStage, isOpeningQueueGeneral, getGameMode, getCurrentStageYear, setClassicBattleForcedOnStage, clearClassicBattleForcedOnStage } from '../data/generalOnStage';
 import { getCityEliteLegionName, getFactionEliteConfig, getGeneralEliteConfig } from '../data/ExpeditionLegions';
@@ -32,16 +32,15 @@ import { getEuclideanDistance, joinStartToRoadPolyline, minDistanceToPolyline, n
 import { CITY_FOUNDED_YEAR } from '../data/cityFoundedYears';
 import { roadRegistry } from '../roads/RoadRegistry';
 import { clampCityTroops } from '../config/CityConfig';
-import { findPathFromPoint, prefetchEntrySea, battlefieldRoadNode, findPathToBattlefield, cutPathBeforeEnd, BATTLE_STAND_KM, pruneRouteStopsOnTheWay, buildChronicleLeg, type ChronicleLeg } from '../events/scriptMarchPath';
+import { findPathFromPoint, pruneRouteStopsOnTheWay, buildChronicleLeg, type ChronicleLeg } from '../events/scriptMarchPath';
 import { gameLog } from '../utils/GameLogger';
 import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 import type { PlayerHero } from './PlayerHero';
 import { PLAYER_CITY_ARRIVE_DIST, PLAYER_QUEST_TARGET_MAX_HOPS } from './PlayerConfig';
 import { BATTLEFIELDS, battlefieldBattleName, getBattlefield, type BattlefieldData } from '../data/Battlefields';
 import { EVENT_SITES, findEventSite } from '../data/eventSites';
-import { HISTORICAL_EVENT_SCRIPT, findHistoricalEventsOfGeneral, findGeneralOfBattlefield, resolveEventBattlefieldId } from '../data/HistoricalEventScript';
+import { HISTORICAL_EVENT_SCRIPT, resolveEventBattlefieldId } from '../data/HistoricalEventScript';
 import { isBattlefieldFought } from '../events/battlefieldState';
-import { getScriptEventStart, isScriptPeriod } from '../events/scriptPeriod';
 import { journeyBriefingDuration, journeyBriefingParagraphs, briefingAnchors } from './JourneyBriefing';
 import { CITY_DISPLAY_NAMES } from '../data/cityDisplayNames';
 import { CITY_NAME_BY_ERA } from '../data/cityNameByEra';
@@ -68,7 +67,7 @@ import { marchTimeRecorder } from '../debug/MarchTimeRecorder';
 /** 编年史随行军团「途经据点」判定半径（度，约 9 km；与环游经过据点同口径） */
 const ROUTE_CLAIM_RADIUS_DEG = 0.08;
 
-export type PlayerQuestKind = 'restore' | 'campaign' | 'general_event' | 'first_battle';
+export type PlayerQuestKind = 'restore' | 'campaign' | 'first_battle';
 
 /**
  * 🔴 [2026-10-25 主人令「不新增出发点，攻城战就去攻打的城，野战就去战场，防守战就原地」]
@@ -140,30 +139,6 @@ export interface PlayerQuest {
     targetCityId: string;
     targetCityName: string;
     /** 出征任务奖励精锐 */
-    /**
-     * 🔴 [2026-09-19 主人定] 只给 `kind: 'general_event'` 用 —— **这位武将的那一场史实战役**。
-     * 主人原话：「每个武将一个真实的历史事件」。战役的战场、坐标、胜负、兵力全在
-     * `HistoricalEventScript` + `Battlefields` 里（照搬，不在本系统里另存一份免得出现第二真源）。
-     */
-    event?: {
-        /** 战场 id（`bf_*`） */
-        battlefieldId: string;
-        /** 战场地名（标牌上那个） */
-        battlefieldName: string;
-        /** 战役全称，如【格拉尼库斯河战役】 */
-        title: string;
-        lat: number;
-        lng: number;
-        /**
-         * 攻城战才有：**要打的那座城**。
-         * 🔴 [2026-09-19] 攻城战的战场标在**史实地点**（一之谷 34.64,135.10），
-         *    而要打的城是姬路城（34.8394,134.6939）—— 两者差 0.2 度。军团赶路必须开向**城**，
-         *    否则会停在史实地点、离城二十公里，这一仗永远触发不了。
-         */
-        defenderCityId: string | null;
-        /** 终局一路（战场 → 终局落点）：没有战斗，抵达即结束；只有末场战后才会有 */
-        terminal?: boolean;
-    };
     /** 武将首次会面·历史经典战状态 */
     firstBattle?: {
         /** 🔴 [2026-11-11 一名将多场] 这一场的编号（第一场＝generalId） */
@@ -361,9 +336,6 @@ export interface PlayerQuestDeps {
 }
 
 const TICK_MS = 400;
-/** 战场寻路失败后的重试冷却，避免每 tick 重试刷屏并打断行程 */
-/** 剧本模式行军纵队：离战场多少公里展开成阵（2026-09-23） */
-const BF_RETRY_COOLDOWN_MS = 60_000;
 /**
  * 🔴 [2026-09-25 主人「军团移动的时候才播报」] 判「军团在不在走」的位移门槛（度）：
  *    约 0.9 公里 —— 一次采样窗口里走出这么远才算在走；站着不动的位移是 0。
@@ -517,7 +489,7 @@ export class PlayerQuestSystem {
         this.chronicleFollowStopKey = null;
         marchTimeRecorder.reset();
         const q = this.quest;
-        if (q?.kind === 'general_event' || (q?.kind === 'first_battle' && !this.deps.hero.isAttached())) {
+        if (q?.kind === 'first_battle' && !this.deps.hero.isAttached()) {
             this.cleanupFirstBattleState(q);
             const host = this.deps.legionManager.getLegionById(q.legionId);
             if (host && !host.isDestroyed) {
@@ -528,11 +500,7 @@ export class PlayerQuestSystem {
             }
             this.quest = null;
         }
-        this.armyMarchPoint = null;
-        this.headingToEventGeneralId = null;
         this.pendingFrontGeneralId = null;
-        this.pendingEventGeneralId = null;
-        this.pendingEventOptions = [];
         this.declinedGenerals.clear();   // 切模式/关自动 = 这一轮「告辞过谁」作废
         this.chaseCityId = null;
         const hero = this.deps.hero;
@@ -588,9 +556,6 @@ export class PlayerQuestSystem {
         const q = this.quest;
         if (q?.kind === 'restore') {
             return `助${q.generalName}复国【${q.cityName}】`;
-        }
-        if (q?.kind === 'general_event' && q.event) {
-            return `随${q.generalName}赴【${q.event.title}】`;
         }
         if (q?.kind === 'first_battle' && q.firstBattle) {
             return `随${q.generalName}赴【${q.firstBattle.battleName}】`;
@@ -673,21 +638,7 @@ export class PlayerQuestSystem {
     ): { generalId: string; generalName: string; portrait: string } | null {
         const requireInCity = opts?.requireInCity ?? false;
         const preferUnvisited = opts?.preferUnvisited ?? true;
-        const start = getScriptEventStart();
-        if (start && start.cityId === cityId) {
-            if (!isGeneralOnStage(start.generalId)) return null;
-            if (requireInCity && this.armyOfGeneral(start.generalId)) return null;
-            const rec0 = getGeneralRecordByGeneralId(start.generalId);
-            if (rec0) {
-                return {
-                    generalId: start.generalId,
-                    generalName: rec0.generalName,
-                    portrait: rec0.portrait,
-                };
-            }
-        }
         const candidates = getCityAnchoredGenerals(cityId).filter((g) => {
-            if (start && start.generalId === g.generalId && start.cityId !== cityId) return false;
             if (!isGeneralOnStage(g.generalId)) return false;
             if (requireInCity && this.armyOfGeneral(g.generalId)) return false;
             return true;
@@ -730,7 +681,6 @@ export class PlayerQuestSystem {
     // ── 抵达对话 ──────────────────────────────────────────
     private onArrive(city: City): void {
         // 已抵达（见到人或到了城）→ 「赶去与武将碰头」这一轮作废，下一拍按需重规划
-        this.headingToEventGeneralId = null;
         const hero = this.deps.hero;
         if (hero.isAttached()) return;
         // 🔴 [2026-11-20 编年史] 同路跟进攻城：到了被攻之城 → 够近入伍／否则等军团（勿弹城中对话）
@@ -820,32 +770,6 @@ export class PlayerQuestSystem {
             factionId: original,
             region: getCityRegion(city),
         });
-
-        // 🔴 [2026-09-19 主人定] **武将优先**：这位武将有归属他的史实战役 → 就是他请壮士同赴此役。
-        //    主人原话：「我希望和武将对话后，加入武将军团，然后触发事件任务。……
-        //      之前是时间来触发，我想改为找到武将后，第一次触发，每个武将一个真实的历史事件。」
-        //    排在复国/乱斗两条老路之前 —— 有史实的一律走史实，没配的才回落到原来的随机乱斗。
-        //    （主人：「一个一个武将写，先写名将，名将肯定都有，不是名将的玩家也不会找。」）
-        const ge = this.generalEventFor(g.generalId);
-        if (ge) {
-            const ev = this.describeGeneralEvent(ge);
-            if (ev) {
-                // 🔴 [2026-10-03 主人定] 面板讲**参军**，不报「本场是哪一仗、打谁」——
-                //    玩家只入伍一次、之后 21 场随军连打，报战役名那句只对得上第一场（见 `enlistmentPanelText`）。
-                const narrativeText = enlistmentPanelText(g.generalId);
-                this.deps.showDialogue({
-                    speaker: g.generalName,
-                    portrait,
-                    factionName,
-                    text: narrativeText,
-                    options: [
-                        { label: ENLIST_OPTION_LABEL, accent: true, onPick: () => this.joinGeneralEvent(city, g, ev, null) },
-                        { label: "告辞", onPick: () => this.leaveAndFindNextGeneral(city, g.generalId) },
-                    ],
-                });
-                return;
-            }
-        }
 
         // 武将首次会面·历史经典战：第一次找到武将时触发真实历史场景对话，配备历史兵力直奔战场
         const fb = this.hasPendingFirstBattle(g.generalId);
@@ -941,12 +865,6 @@ export class PlayerQuestSystem {
             this.declinedGenerals.add(generalId);
             this.visitedGenerals.add(generalId);
             if (city) this.rememberVisit(city, generalId);
-            // 这位武将那一仗还没打的记事也作废：人都告辞了，别让 resumePendingGeneralEvent 又把他找回来
-            if (this.pendingEventGeneralId === generalId) {
-                this.pendingEventGeneralId = null;
-                this.pendingEventOptions = this.pendingEventOptions.filter((id) => id !== generalId);
-            }
-            this.headingToEventGeneralId = null;
             const fieldArmy = this.armyOfGeneral(generalId);
             if (fieldArmy && !fieldArmy.isScriptArmy && fieldArmy.id !== this.quest?.legionId) {
                 delete (fieldArmy as { __scriptPinned?: boolean }).__scriptPinned;
@@ -977,11 +895,6 @@ export class PlayerQuestSystem {
     private findNextGeneralNow(): void {
         const hero = this.deps.hero;
         if (hero.isAttached() || this.quest || hero.isHeld?.()) return;
-        if (hero.autoPlan === 'script') {
-            // 剧本模式：剧本链的目标若是刚告辞的那位，checkAndTriggerNextBattlefield 会跳过并返回 false
-            this.headingToEventGeneralId = null;
-            if (this.checkAndTriggerNextBattlefield()) return;
-        }
         this.autoTravelToBestCity();
     }
 
@@ -1038,24 +951,22 @@ export class PlayerQuestSystem {
         //    那是「玩家单骑点战场」那条老路的闸门。武将触发这条链上，玩家**本来就是随军来的** ——
         //    跟着自己的主帅走到战场，理应能选边开打。
         //    闸门保留原意（在军中不许另投一方），只放行一种情形：**这就是我随的这位武将的那一仗**。
-        if (this.deps.hero.isAttached() && !this.isFollowingGeneralEvent(bfId)) {
+        if (this.deps.hero.isAttached()) {
             this.deps.notify('你正在军中，随军出征，军团解散前不可另投一方');
             return;
         }
 
         // 先看「能不能打」里与距离无关的那些（打过了 / 主帅在外 / 已有战事）
-        // 随武将赶来的这一仗：他本人率领的赶路军团不算「主帅率军在外」
-        const ownMarchArmyId = this.isFollowingGeneralEvent(bfId) ? this.quest?.legionId : undefined;
         const fbForRecall = bfApi.findBattle(bfId);
         if (fbForRecall) {
             if (fbForRecall.attackerGeneralId) this.recallEnemyGeneralFieldArmy(fbForRecall.attackerGeneralId, true);
             if (fbForRecall.defenderGeneralId) this.recallEnemyGeneralFieldArmy(fbForRecall.defenderGeneralId, true);
         }
-        const hardBlock = bfApi.checkReady(bfId, undefined, ownMarchArmyId);
+        const hardBlock = bfApi.checkReady(bfId, undefined);
         if (hardBlock) { this.deps.notify(hardBlock); return; }
 
         // 没到战场 → 不是报错，是**自动赶过去**，到了再弹选边（主人：玩家要抵达战场才能触发）
-        const far = bfApi.checkReady(bfId, this.deps.hero.getPosition(), ownMarchArmyId);
+        const far = bfApi.checkReady(bfId, this.deps.hero.getPosition());
         if (far) {
             const pos = bfApi.locate(bfId);
             if (!pos) { this.deps.notify(far); return; }
@@ -1076,15 +987,6 @@ export class PlayerQuestSystem {
         const defGeneral = fb.defenderGeneralId
             ? getGeneralRecordByGeneralId(fb.defenderGeneralId)?.generalName ?? defName : defName;
 
-        // 🔴 [2026-09-19 主人令「谁的人物，玩家就帮谁」] 随武将而来的这一仗：**默认就是这位武将那一方**。
-        //    见 `ownSideOfFollowingEvent` 的血训说明 —— accent 一给错，自动模式就会反帮敌人。
-        //    自己单骑跑来战场（没随军）时才回到「可自择一方」的老口径。
-        const ownSide = this.ownSideOfFollowingEvent(bfId);
-        const ownGeneral = ownSide === 'attacker' ? atkGeneral : ownSide === 'defender' ? defGeneral : '';
-        const otherSide: 'attacker' | 'defender' = ownSide === 'attacker' ? 'defender' : 'attacker';
-        const otherGeneral = otherSide === 'attacker' ? atkGeneral : defGeneral;
-        const otherFaction = otherSide === 'attacker' ? atkName : defName;
-
         const join = (side: 'attacker' | 'defender' | null) => {
             this.deps.closeDialogue();
             // 已经在战场上了 → 清掉「正奔赴【XXX战役】」的标注，HUD 动向栏不再指着这里
@@ -1096,32 +998,6 @@ export class PlayerQuestSystem {
             const msg = bfApi.start(
                 bfId,
                 ({ attacker, defender }) => {
-                    // 🔴 [2026-09-19 主人定] 战场上打的是**为这一仗生成的两支史实军团**，玩家先前随的
-                    //    那支「赶路军团」到这里就功成身退 —— 必须收掉，否则两件事同时出问题：
-                    //    ① 它身上还挂着这位武将（`army.generalId`），而战场准入要判「主帅在城，
-                    //       不能东边打完西边又打」（`HistoricalEventManager.isGeneralAvailable`）；
-                    //       不散掉这支军团，玩家自己跟着来的那一仗会被一句「主帅正率军在外」挡死。
-                    //    ② 它不属于战场玩法，不会随 `withdrawBattlefieldLegions` 班师，
-                    //       会变成棋盘上一支多出来的、没人管的军团。
-                    //
-                    // 🔴 [2026-09-23 主人三问「为什么玩家要脱离军团？为什么不能从第一战场继续行军？」]
-                    //    **剧本期例外**：战场若**复用**了玩家随的这支军团当主力
-                    //    （`HistoricalEventManager.reusableScriptArmy`）——那它就是主角的连续军团，
-                    //    当然不能收，也不能再生成第二支。只有没被复用的情形（例如主角在**守方**的
-                    //    攻城战：那一路守将必须落到**城**上，见 `reusableScriptArmy` 的说明）
-                    //    才照旧收掉赶路军团、改用战场上新生成的那一支。
-                    const hostIdNow = this.deps.hero.getHostLegionId();
-                    const reusedByBattlefield = !!hostIdNow
-                        && (attacker.id === hostIdNow || defender?.id === hostIdNow);
-                    if (!reusedByBattlefield) this.disposeHostMarchLegion();
-                    // 🔴 [2026-09-23 修] 赶路军团收掉后，任务改为盯**战场上本将那一方的史实军团**；
-                    //    否则任务每拍检查发现赶路军团没了，就误报「❌ 军团覆灭，未能抵达【XX战役】」并丢掉任务，
-                    //    打完也走不到 finishGeneralEvent 收尾。
-                    const q = this.quest;
-                    if (q?.kind === 'general_event' && q.event?.battlefieldId === bfId) {
-                        const sideArmy = (side ?? ownSide ?? 'attacker') === 'attacker' ? attacker : defender;
-                        if (sideArmy) q.legionId = sideArmy.id;
-                    }
                     if (!side) return;   // 只观战
                     const host = side === 'attacker' ? attacker : defender;
                     // 剧本攻城战的守方是城、没有军团可随：只在旁观战
@@ -1134,53 +1010,20 @@ export class PlayerQuestSystem {
                     if (!side) return;   // 只观战
                     // 战后双方军团会撤场（见 withdrawBattlefieldLegions）。玩家若还挂在上面，
                     // 军团一没就成了"随一支不存在的军团"，所以这里把他放回单骑，好去找下一家。
-                    //
-                    // 🔴 [2026-09-23 主人三问「为什么玩家要脱离军团？为什么不能从第一战场继续行军？
-                    //    历史上不是这样的吗？」] **剧本期不脱队**：主角军团打完不撤场
-                    //    （见 `withdrawBattlefieldLegions` 的新判据），玩家自当继续随它东征 ——
-                    //    既不脱队，也不该按"脱离军团"把功勋清零（`detach()` 里有那条统一铁律）。
-                    //    只有乱斗模式（战场军团打完就散）才需要把玩家放回单骑另寻他处。
-                    if (this.deps.hero.isAttached() && !isScriptPeriod()) {
+                    if (this.deps.hero.isAttached()) {
                         this.deps.hero.detach();
                         this.deps.notify('解甲归为单骑，可另寻他处');
                     }
-                    // 🔴 [2026-09-19 主人定] 武将触发的那条链，打完由这里收尾（战役名与结算一起报）
-                    this.finishGeneralEvent(bfId, battleTitle);
                     this.emitChange();
                 },
-                ownMarchArmyId,
             );
             if (msg) { this.deps.notify(msg); return; }
         };
 
-        // 🔴 [2026-09-23 主人定「玩家抵达战场后有必要选择势力吗？选择失败方干什么？又不是游戏，这是历史剧本」]
-        //    剧本模式不弹选边：随归属武将而来就站他那一方；不是随他来的，站史实上的胜方。乱斗模式照旧选边。
-        if (this.deps.hero.autoPlan === 'script') {
-            const winner: 'attacker' | 'defender' = fb.result === 'defender_win' ? 'defender' : 'attacker';
-            join(ownSide ?? winner);
-            return;
-        }
 
         // 🔴 [2026-09-19 主人令「抵达据点接任务…为什么自动接攻击方的？谁的人物，玩家就帮谁」]
         //    随军而来的这一仗：加粗高亮（= HUD 3 秒后自动确认的那一个）改成**自己主帅那一方**，
         //    文案也点明「你随他而来，自当与他并肩」；想换边的仍可手动转投，但不再默认站到对面去。
-        if (ownSide) {
-            this.deps.showDialogue({
-                speaker: battleTitle,
-                portrait: null,
-                factionName: battleTitle,
-                text: `${atkName}【${atkGeneral}】与${defName}【${defGeneral}】将于此地会战。`
-                    + `壮士既随【${ownGeneral}】而来，此役自当与其并肩，共击${otherFaction}。`,
-                options: [
-                    { label: `⚔ 与${ownGeneral}并肩`, accent: true, onPick: () => join(ownSide) },
-                    { label: `⚔ 转投${otherFaction}·${otherGeneral}`, onPick: () => join(otherSide) },
-                    { label: '👁 只在旁观战', onPick: () => join(null) },
-                    { label: '告辞', onPick: () => this.deps.closeDialogue() },
-                ],
-            });
-            return;
-        }
-
         this.deps.showDialogue({
             speaker: battleTitle,
             portrait: null,
@@ -1194,755 +1037,6 @@ export class PlayerQuestSystem {
                 { label: '告辞', onPick: () => this.deps.closeDialogue() },
             ],
         });
-    }
-
-    // ══════════════════════════════════════════════════════════════════
-    // 武将的史实战役（🔴 2026-09-19 主人定，「一个武将一个真实的历史事件」）
-    //
-    // 主人原话：「我希望和武将对话后，加入武将军团，然后触发事件任务。
-    //   ……之前是时间来触发，我想改为找到武将后，第一次触发，每个武将一个真实的历史事件，
-    //   然后就随机。」
-    // 主人原话（乱斗）：「现在游戏是乱斗，所有先不要时间这个限定条件了，但是再写事件的时候，
-    //   还要写上时间，万一以后还要用。」
-    //
-    // 落点只有三条，其余全部复用现成的战场玩法：
-    //   ① 触发判据：`HistoricalEvent.generalId === 这位武将`（不看攻守主帅，也不看游戏年份）；
-    //   ② 行军：军团（host）自己沿路网开赴战场坐标，玩家随军（attach 后位置本来就跟军团走）；
-    //   ③ 开打：抵达后走**现成的** `onBattlefieldClicked` → 选边 → `startBattlefieldBattle`。
-    // ══════════════════════════════════════════════════════════════════
-
-    /**
-     * 这位武将**此刻该接的那一场史实战役**。
-     *
-     * 🔴 [2026-09-19 主人定] 一位武将可以有**多场**戏（亚历山大东征 11 场），
-     *    定案是「**按年份早→晚依次解锁**」：
-     *    · 取他名下**还没打过**的战役里年份最早的那一场（打过 = 战场遗址已点亮）；
-     *    · 全部打完 → 返回 null，他回到乱斗（主人定「第一次触发……然后就随机」）；
-     *    · 某一场一时去不了（`bfRetryAfter` 里正在冷却，例如寻路失败）→ **退到下一场**，
-     *      免得玩家的整条线被一个暂时到不了的战场钉死。
-     */
-    private generalEventFor(
-        generalId: string,
-    ): { event: HistoricalEvent; battlefieldId: string } | null {
-        if (!generalId) return null;
-        // 🔴 [2026-10-05 主人报障「我选乱斗模式，自动后，依然会执行剧本」]
-        //    实测（headless Chrome，真 UI 下拉切乱斗）：抵达据点弹出的「⚔ 入伍随军」对话框
-        //    3 秒后自动确认（见 `PlayerHUD.showDialogue` 的 accent 自动点）→ 走
-        //    `onArrive` → 这条链 → 又接了亚历山大的「海姆斯山战役」，77 路 21 场照跑。
-        //    口径（主人 2026-10-05）：「剧本的自动是去找亚历山大，走剧本 21 场；
-        //      乱斗的自动是去找武将、找名将，按 62+3 个地区去找」——**两套玩法分开**。
-        //    本函数是剧本链的唯一入口（`onArrive` 城中会面、`onMeetArmy` 野外会面两处都只经它），
-        //    乱斗期返回 null → 两处都落回原有乱斗路（出征 / 复国 / 随军），剧本一场都不触发。
-        if (this.deps.hero.autoPlan !== 'script') return null;
-        const all = findHistoricalEventsOfGeneral(generalId, (id) => {
-            const c = this.deps.cityManager.getCity(id);
-            return c ? { lat: c.latitude, lng: c.longitude } : undefined;
-        });
-        if (!all.length) return null;
-        const unfought = all.filter((h) => !isBattlefieldFought(h.battlefieldId));
-        if (!unfought.length) return null;
-        const now = Date.now();
-        const reachable = unfought.find((h) => now >= (this.bfRetryAfter.get(h.battlefieldId) ?? 0));
-        return reachable ?? unfought[0];
-    }
-
-    /**
-     * 把一条史实事件摊成界面要用的几样：战役名、战场地名、坐标、对手主帅名。
-     * 战场地名与坐标一律取自 `Battlefields`（**战场记录才是地名的真源**，标牌上显示的也是它）。
-     */
-    private describeGeneralEvent(
-        hit: { event: HistoricalEvent; battlefieldId: string },
-    ): {
-        title: string; battlefieldId: string; battlefieldName: string;
-        lat: number; lng: number;
-        /** 攻城战：要打的那座城（赶路终点是**城**，不是史实战场坐标） */
-        defenderCityId: string | null;
-        /** 主人设定的行军路标（据点 id，按顺序经过） */
-        marchWaypoints: string[];
-        /** 战役背景说明（第三人称纪实） */
-        description?: string | null;
-        // 🔴 [2026-10-03] 原有一个 `dialogue?: string | null`（武将邀约第一人称台词）—— 已按「全剧 0 对话」物理删除。
-        /** 战役背景播报旁白（攻城战等没有独立战场记录的，旁白写在事件上） */
-        briefing?: string | null;
-    } | null {
-        const bf = findEventSite(hit.battlefieldId);
-        if (!bf) return null;
-        const data = hit.event.siegeData ?? hit.event.fieldBattleData;
-        return {
-            title: this.getBattlefieldBattleTitle(bf.id, bf.name),
-            battlefieldId: bf.id,
-            battlefieldName: bf.name,
-            lat: bf.lat,
-            lng: bf.lng,
-            // 🔴 [2026-10-03] 原有一个 `foeGeneralName`（对手主帅名）—— 只给会面面板那句「与【对手】展开【战役】」用；
-            //    面板改成「报名参军一句话，不报本场是哪一仗」后它再没人读，连同 `foeId` 一并删掉（不留死字段）。
-            // 🔴 [2026-09-19 主人定「建立一个一之谷战场」] 攻城战的赶路终点：
-            //   · **战场要塞**（`targetBattlefieldId`）→ 就是这块战场本身的坐标；
-            //   · 普通攻城（打下某座**据点**）→ 那座城的坐标。
-            //   原先一律取 `defenderCityId`，一之谷改成打战场后就没有城可取了。
-            defenderCityId: hit.event.type === 'siege' && !hit.event.siegeData?.targetBattlefieldId
-                ? (hit.event.siegeData?.defenderCityId ?? null)
-                : null,
-            marchWaypoints: [...(data?.marchWaypoints ?? [])],
-            description: hit.event.description?.trim() || null,
-            // 🔴 [2026-10-03] `dialogue` 已按「全剧 0 对话」从类型与数据里物理删除，这里不再透出。
-            briefing: hit.event.briefing?.trim() || null,
-        };
-    }
-
-    // ══════════════════════════════════════════════════════════════════
-    // 终局一路（战场 → 终局落点，如 科塞亚 ➜ 巴比伦）
-    //
-    // 🔴 [2026-10-03 主人怒斥「其他路都没问题，为什么偏偏最后一路修了这么多次？不能统一逻辑吗」]
-    //    病根：其余 76 路都是「任务 → 行军 → 抵达」同一条链；最后一路没有战斗，前两版另造了一套
-    //    独立状态机（pending / queued / epilogue 三个状态字段 + 自己的铺路 + 自己的抵达），
-    //    于是战斗刚结束那一拍的各种闸（交战标记、战后休整、路径被清）它全得自己再扛一遍。
-    //    现在：终局一路就是**一个没有战斗的 general_event 任务**（event.terminal），
-    //    铺路 `startMarchToBattlefield`、卡住重铺 `followPendingGeneralEvent`、抵达回调
-    //    `onHostReachBattlefield`、转乱斗前的 `!this.quest` 闸，全部复用现成的；
-    //    只多一个看门狗（watchTerminalLeg）：45 秒不动 / 旁白卡住就收尾，**绝不死锁**。
-    // ══════════════════════════════════════════════════════════════════
-
-    /** 终局一路已走完（或兜底放弃）；之后不再重启 */
-    private terminalSettled = false;
-    /** 终局一路的行军监视：抵达时刻 / 最近一次挪动 */
-    private terminalWatch: { arrivedAt: number | null; lastPos: { lat: number; lng: number } | null; lastMoveAt: number } | null = null;
-    /** 战斗刚结束、军团交战标记还没放手时，等待的起点（真实毫秒） */
-    private terminalWaitSince = 0;
-    private terminalInfoCache: { bfId: string; pre: string; text: string; dest: City; title: string } | null | undefined = undefined;
-
-    /**
-     * 这一场的路表若以「战场 → 某城」收尾，那一路是**战后班师**：
-     * 旁白最后一段拆出来留到战毕念，赶赴战场的路上只念前面各段。
-     */
-    private epilogueOf(
-        scriptEv: unknown, text: string,
-    ): { pre: string; text: string; dest: City; title: string } | null {
-        const n = HISTORICAL_EVENT_SCRIPT.indexOf(scriptEv as never);
-        if (n < 0) return null;
-        const seg = SCRIPT_ROAD_SEGMENTS.find((s) => s.scene === n + 1);
-        const last = seg?.roads[seg.roads.length - 1];
-        if (!seg || !last || !last.from.startsWith('⚔')) return null;
-        const dest = this.deps.cityManager.getCities().find((c) => c.name === last.to);
-        if (!dest) return null;
-        const parts = text.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
-        if (parts.length < 2) return null;
-        const tail = parts.pop() as string;
-        return { pre: parts.join('\n\n'), text: tail, dest, title: `班师${dest.name}` };
-    }
-
-    /** 终局一路的静态信息（末场战场、落点、旁白最后一段）；据点没加载完时不缓存 */
-    private terminalLegInfo(): { bfId: string; pre: string; text: string; dest: City; title: string } | null {
-        if (this.terminalInfoCache !== undefined) return this.terminalInfoCache;
-        if (!this.deps.cityManager.getCities().length) return null;
-        const last = HISTORICAL_EVENT_SCRIPT[HISTORICAL_EVENT_SCRIPT.length - 1];
-        const posOf = (id: string) => {
-            const c = this.deps.cityManager.getCity(id);
-            return c ? { lat: c.latitude, lng: c.longitude } : undefined;
-        };
-        const bfId = last ? resolveEventBattlefieldId(last, posOf) : null;
-        const text = ((bfId ? findEventSite(bfId)?.briefing : null) ?? last?.briefing ?? '').trim();
-        const split = last && bfId ? this.epilogueOf(last, text) : null;
-        this.terminalInfoCache = split && bfId ? { bfId, ...split } : null;
-        return this.terminalInfoCache;
-    }
-
-    /** 终局一路此刻是否还没走：末场已打完、军团还没到落点（走完 / 放弃后恒 null） */
-    private terminalLegPending(): { bfId: string; pre: string; text: string; dest: City; title: string } | null {
-        if (this.terminalSettled || this.deps.hero.autoPlan !== 'script' || !this.deps.hero.autoMode) return null;
-        const info = this.terminalLegInfo();
-        if (!info || !isBattlefieldFought(info.bfId)) return null;
-        const hid = this.deps.hero.getHostLegionId();
-        const host = hid ? this.deps.legionManager.getLegionById(hid) : null;
-        if (!host || host.isDestroyed) return null;
-        if (getEuclideanDistance(host.getPosition(), { lat: info.dest.latitude, lng: info.dest.longitude }) * 111 <= 15) return null;
-        return info;
-    }
-
-    /** 接在「下一场战场」之后的链条上：没有下一场了，就开拔去终局落点。true = 已开拔 / 正在等 */
-    private startTerminalLeg(): boolean {
-        const info = this.terminalLegPending();
-        if (!info || this.quest || !roadRegistry.isInitialized()) return false;
-        const hid = this.deps.hero.getHostLegionId();
-        const host = hid ? this.deps.legionManager.getLegionById(hid) : null;
-        if (!host) return false;
-        // 战术模式刚结算完，交战标记可能还没放手：等一等，等不到就强行解除（别把剧本钉死）
-        if (host.getIsInCombat()) {
-            if (!this.terminalWaitSince) this.terminalWaitSince = Date.now();
-            if (Date.now() - this.terminalWaitSince < 10000) return true;
-            gameLog('expedition', '[玩家] 终局一路：军团交战标记超过 10 秒未放，强行解除');
-            host.clearExternalCombatState();
-        }
-        this.terminalWaitSince = 0;
-        host.clearPostBattleRest();
-        const dest = info.dest;
-        const last = HISTORICAL_EVENT_SCRIPT[HISTORICAL_EVENT_SCRIPT.length - 1];
-        const generalId = last?.generalId ?? host.generalId ?? '';
-        const factionId = host.getFactionId();
-        this.quest = {
-            kind: 'general_event',
-            cityId: dest.id,
-            cityName: dest.name,
-            factionId,
-            factionName: this.deps.cityManager.getFactionName(factionId),
-            generalId,
-            generalName: getGeneralRecordByGeneralId(generalId)?.generalName ?? '',
-            legionId: host.id,
-            targetCityId: dest.id,
-            targetCityName: dest.name,
-            event: {
-                battlefieldId: '',
-                battlefieldName: dest.name,
-                title: info.title,
-                lat: dest.latitude,
-                lng: dest.longitude,
-                defenderCityId: null,
-                terminal: true,
-            },
-        };
-        this.marchBattlefieldId = null;
-        this.marchWaypointsLeft = [];
-        this.armyMarchPoint = null;
-        this.terminalWatch = { arrivedAt: null, lastPos: null, lastMoveAt: Date.now() };
-        this.startMarchToBattlefield(host, { lat: dest.latitude, lng: dest.longitude }, false, 0);
-        this.deps.hero.setTravelPointLabel(info.title);
-        this.startJourneyBriefing(null, info.title, info.text, []);
-        gameLog('expedition', `[玩家] 终局一路：军团自战场开赴【${dest.name}】`);
-        this.emitChange();
-        return true;
-    }
-
-    /** 军团抵达终局落点（由 onHostReachBattlefield 转来）：停止重铺，等旁白念完由看门狗收尾 */
-    private onTerminalArrived(): void {
-        this.armyMarchPoint = null;
-        if (this.terminalWatch && this.terminalWatch.arrivedAt === null) this.terminalWatch.arrivedAt = Date.now();
-    }
-
-    /** 终局一路收尾（正常到达或兜底放弃）：清任务、动向栏与旁白，剧本随即转乱斗 */
-    private finishTerminalLeg(why: string | null): void {
-        if (why) gameLog('expedition', `[玩家] 终局一路收尾：${why}`);
-        this.terminalSettled = true;
-        this.terminalWatch = null;
-        this.quest = null;
-        this.armyMarchPoint = null;
-        this.deps.hero.setTravelPointLabel(null);
-        this.clearJourneyBriefing();
-        // 🔴 [2026-10-03 主人令]「剧本结束后，远征军要解散，这样才能正确进入乱斗模式」
-        //    病灶（改前）：本函数只清任务/动向栏/旁白，**人还 attach 在那支剧本军团（远征军）上**；
-        //      而乱斗模式的自动链要 `!hero.isAttached()` 才启动（见本文件 tick 里 canAdvance 的判据，
-        //      切乱斗后 scriptChain 为假）→ 模式切了、人却被钉在远征军上，
-        //      寻将 / 赶路 / 入伍一步都跑不起来，只能一路跟着那支军团走到底。
-        //    口径（主人 2026-10-03 亲定）：解散＝脱离军团，按**既有唯一口径**办 ——
-        //      `detach()` 的「功勋归零降职 + 退出势力」（见 PlayerHero.detach 头注那条统一铁律）。
-        //    ⚠️ 顺序：**先 disband 再 detach**，让 hostLegionId 在同一拍清空；
-        //      否则下一帧 PlayerHero.update 会走「军团没了」那条路触发 onHostLost，
-        //      而它会置 postDefeatHunt（「下次寻将避开战场周边」）—— 那是战败语义，收官不该沾。
-        const hostId = this.deps.hero.getHostLegionId();
-        const host = hostId ? this.deps.legionManager.getLegionById(hostId) : null;
-        if (host && !host.isDestroyed) {
-            host.disband();
-            gameLog('expedition', `[玩家] 剧本收官：远征军 ${host.name} 班师解散（玩家脱离军团，转乱斗）`);
-            this.deps.hero.detach();
-        }
-        this.emitChange();
-    }
-
-    /**
-     * 终局一路的看门狗（每拍）：行军 / 重铺 / 抵达都走通用链，这里只管「别死锁」。
-     * 抵达 → 等最后一段旁白念完（卡住最多再等 45 秒）；45 秒原地不动 → 放弃班师。
-     */
-    private watchTerminalLeg(): void {
-        const q = this.quest;
-        const w = this.terminalWatch;
-        if (!q?.event?.terminal || !w) return;
-        const host = this.deps.legionManager.getLegionById(q.legionId);
-        const now = Date.now();
-        if (!host || host.isDestroyed) { this.finishTerminalLeg('军团已不在'); return; }
-        const pos = host.getPosition();
-        const dest = { lat: q.event.lat, lng: q.event.lng };
-        if (w.arrivedAt === null && getEuclideanDistance(pos, dest) * 111 <= 5) this.onTerminalArrived();
-        if (w.arrivedAt !== null) {
-            if ((!this.briefingBusy && this.briefingPending === null) || now - w.arrivedAt > 45000) this.finishTerminalLeg(null);
-            return;
-        }
-        if (!w.lastPos || getEuclideanDistance(pos, w.lastPos) * 111 >= 0.5) {
-            w.lastPos = { lat: pos.lat, lng: pos.lng };
-            w.lastMoveAt = now;
-        }
-        const idle = now - w.lastMoveAt;
-        if (idle > 10000 && host.getIsInCombat()) host.clearExternalCombatState();   // 交战标记残留 → 解除
-        if (idle > 45000) this.finishTerminalLeg('军团 45 秒原地不动，放弃班师');       // 兜底：不死锁
-    }
-
-    /** 玩家此刻随的这位武将，打的是不是这个战场（是 → 放行「在军中也能开打」） */
-    private isFollowingGeneralEvent(bfId: string): boolean {
-        const q = this.quest;
-        return !!q && q.kind === 'general_event' && q.event?.battlefieldId === bfId;
-    }
-
-    /**
-     * 玩家随的那位武将，在他自己那一仗里站**哪一方**。
-     *
-     * 🔴 [2026-09-19 主人令「谁的人物，玩家就帮谁」] 血训：HUD 对话是「3 秒后自动点 accent 那一个」，
-     *    而选边对话原先把 accent **永远给攻方** —— 玩家跟着楠木正成去守千早城，
-     *    自动确认却把他塞进**攻方**，等于反帮敌人。
-     *    故此处给出「本将所在的一方」，供选边默认用。没随军 / 本将不在阵中 → null（回到自择一方）。
-     */
-    private ownSideOfFollowingEvent(bfId: string): 'attacker' | 'defender' | null {
-        if (!this.isFollowingGeneralEvent(bfId)) return null;
-        const gid = this.quest?.generalId;
-        if (!gid) return null;
-        const fb = this.deps.battlefields?.findBattle(bfId);
-        if (!fb) return null;
-        if (fb.attackerGeneralId === gid) return 'attacker';
-        if (fb.defenderGeneralId === gid) return 'defender';
-        return null;
-    }
-
-    /**
-     * 入伍 + 接下这位武将的史实战役。
-     * @param army 已在野外的现成军团（野外会面走这条）；城内对话时为 null（自己起兵）
-     */
-    private joinGeneralEvent(
-        city: City,
-        g: { generalId: string; generalName: string; portrait: string },
-        ev: { title: string; battlefieldId: string; battlefieldName: string; lat: number; lng: number; defenderCityId?: string | null; marchWaypoints?: string[] },
-        army: Army | null,
-        /** 🔴 [2026-09-23] true = **剧本期连续行军**续接下一场（军团与玩家都在场上）：
-         *  此时"自某城起兵奔赴"那两条播报/日志是错的（人根本没回城），由调用方自己打。 */
-        continuation = false,
-    ): void {
-        if (army && this.dialoguePinnedArmyId === army.id) this.dialoguePinnedArmyId = null;
-        else this.releaseDialoguePinnedArmy();
-        this.deps.closeDialogue();
-        // 接下这一位 = 「告辞过谁」这一轮作废（告辞只是这一次不接，不是永远不见）
-        this.declinedGenerals.clear();   // 接了任务 = 「告辞过谁」这一轮作废（告辞只是这一次不接，不是永远不见）
-        // 🔴 [2026-09-23 主人报障「第一事件结束后，军团就消失了，玩家原地不动，没有继续第二事件」]
-        //    **谈定这一仗 = 「赶去与他会面」这件事作废**，标记必须在这里清掉。
-        //    不清的后果（实机复现，非推测）：
-        //      ① 抵达城 → onArrive 把标记清成 null → 弹对话（对话框自己把游戏**暂停**）；
-        //      ② 就在**同一帧**里 `playerQuests.tick()` 还会跑一遍（暂停判定在帧首，已经过去了）
-        //         → 又走 checkAndTriggerNextBattlefield → 此刻玩家已在城中 → travelToCity 走
-        //         「已在城里」分支 → 标记**又被设成这位武将**（此后 tick 见到「标记 === owner」
-        //         就直接 return true 不再重铺，对话因此不会被反复重建）；
-        //      ③ 3 秒后对话自动确认入伍 → quest 建立 → tick 不再进那条分支
-        //         → **标记就永久钉在 owner 上了**；
-        //      ④ 第一场打完（quest 清空）→ 第二场的归属武将**还是他**（亚历山大 11 场戏都归他）
-        //         → `headingToEventGeneralId === owner` 成立 → checkAndTriggerNextBattlefield 每拍
-        //         返回 true 却一步不动 → 玩家钉死在上一处战场上；第三场、第四场同理。
-        //    症状与 §16.2 第 33 条（`getScriptedWinner` 那次「打完不动 / 下一场衔接断」）同族，
-        //    但根因不同：那次是主角被销毁，这次是这个「防重铺」标记成了僵尸状态。
-        this.headingToEventGeneralId = null;
-        // 🔴 [2026-09-23] 剧本模式：军团属于这一仗里本将那一方的势力（出发据点可能是别家的城），
-        //    也不抽出发据点的城防（史实军团的兵力来自事件数据）
-        const scriptSideFaction = this.deps.hero.autoPlan === 'script' ? this.sideFactionOf(ev.battlefieldId, g.generalId) : null;
-        const cityTroopsBefore = city.troops;
-        const validArmy = (army && !army.isDestroyed ? army : null) ?? this.armyOfGeneral(g.generalId);
-        if (validArmy) {
-            this.deps.legionManager.disconnectArmyFromCombat?.(validArmy.id);
-        }
-        const host = validArmy ?? this.raiseLegion(city, scriptSideFaction ?? city.factionId, g, city.id);
-        if (!validArmy && scriptSideFaction) city.troops = cityTroopsBefore;
-        if (!host) {
-            this.deps.notify('起兵失败（军团未能建立）');
-            return;
-        }
-        // 🔴 [2026-09-23 主人定「路上就显示史实兵力和军团名」] 赶路军团直接用这一仗的史实兵力与军团名
-        //    （如亚历山大 35000、古典时代马其顿军团·伙伴骑兵），与战场上生成的史实军团同源。
-        //    只在剧本模式；乱斗模式保持原样（起兵 = 本城兵力九成）。
-        const scriptMode = this.deps.hero.autoPlan === 'script';
-        if (validArmy && scriptSideFaction && host.getFactionId() !== scriptSideFaction) {
-            host.setFactionId(scriptSideFaction);
-        }
-        const side = scriptMode ? this.deps.battlefields?.sideOfGeneral?.(ev.battlefieldId, g.generalId) : null;
-        if (side) {
-            host.setTroops(side.troops);
-            host.name = side.legionName;
-        }
-        applyLegionCultureComposition(host, host.cultureRegion ?? undefined);
-        const factionId = host.getFactionId() || city.factionId;
-        const factionName = this.deps.cityManager.getFactionName(factionId);
-        this.quest = {
-            kind: 'general_event',
-            cityId: city.id,
-            cityName: city.name,
-            factionId,
-            factionName,
-            generalId: g.generalId,
-            generalName: g.generalName,
-            legionId: host.id,
-            // 「目标」是战场：这两个字段照旧填，任务条/HUD 用的是 event.title
-            targetCityId: city.id,
-            targetCityName: ev.battlefieldName,
-            event: {
-                battlefieldId: ev.battlefieldId,
-                battlefieldName: ev.battlefieldName,
-                title: ev.title,
-                lat: ev.lat,
-                lng: ev.lng,
-                defenderCityId: ev.defenderCityId ?? null,
-            },
-        };
-        // 记一笔「这一仗还没打完、归属这位武将」：中途被打断（军团覆灭/离队）时靠它把战役接回来
-        this.pendingEventGeneralId = g.generalId;
-        if (!this.pendingEventOptions.includes(g.generalId)) this.pendingEventOptions.unshift(g.generalId);
-        // 🔴 随军：**先 attach 再驱动军团**。attach 之后玩家位置每帧跟着 host 走（PlayerHero.update），
-        //    所以只要把 host 送出去，玩家就在他身边，不需要另给玩家开一条「在军中还能自己走」的路。
-        this.recordJoinAndAttach(factionId, host, g.generalId, city);
-        this.deps.ensureUnpaused();
-        // 🔴 钉住这支军团，不让 AI 行为树把它拉去攻别的城：本仗有**史实目标**，不是乱斗选目标。
-        //    走引擎既有的 `__scriptPinned`（AIController.tickArmy 第一句就 return）——
-        //    不新加任何开关，也不改行为树。
-        (host as Army & { __scriptPinned?: boolean }).__scriptPinned = true;
-        // 与剧本军同口径：赶路途中不主动与别人交战（免得半路被野战拦住去不了战场）
-        host.scriptMarchExempt = true;
-        // 本仗由剧本路线接管，取消起兵时的普通行军路径。
-        host.stopMovement(false);
-        this.armyMarchPoint = null;
-        // 攻城战：赶路终点是**被攻的那座城**（战场标牌仍在史实地点，那是给玩家看的地理参照）
-        const defCity = ev.defenderCityId ? this.deps.cityManager.getCity(ev.defenderCityId) : null;
-        // 🔴 [2026-09-24 主人令「按历史」] 剧本期：行军终点 = 本方对阵位（开战复用这支军团时就摆在这里），
-        //    不再先走到战场正中心、开战又被拽回阵位（实测瞬移 15 公里）。乱斗照旧。
-        // 🔴 [2026-09-25 主人「不然我连线干什么，你能不能一步到位」] 剧本野战、战场连了路（或归为一点）：
-        //    沿主人画的路开进战场，在离战场 BATTLE_STAND_KM 处停下列阵（见 startMarchToBattlefield）。
-        const bfNode = scriptMode && !defCity ? battlefieldRoadNode(ev.battlefieldId) : null;
-        this.marchBattlefieldId = bfNode ? ev.battlefieldId : null;
-        const stand = scriptMode && !bfNode && !defCity ? this.deps.battlefields?.standOfGeneral?.(ev.battlefieldId, g.generalId) ?? null : null;
-        const marchTarget = (bfNode ? { lat: bfNode.lat, lng: bfNode.lng } : null)
-            ?? (defCity
-                ? { lat: defCity.latitude, lng: defCity.longitude }
-                : null)
-            ?? stand
-            ?? { lat: ev.lat, lng: ev.lng };
-        // 行军路标只在剧本模式走；乱斗模式照旧走最近的路
-        this.marchWaypointsLeft = scriptMode ? [...(ev.marchWaypoints ?? [])] : [];
-        // 行军纵队（长蛇阵）由 Army.updateColumnMarch 统一管：起步才变纵队、离终点 40 公里展开；攻城战在城外 BATTLE_STAND_KM 停下列阵
-        this.startMarchToBattlefield(host, marchTarget, false, defCity ? BATTLE_STAND_KM : 0);
-        // 与战场玩法同一条赶路播报（HUD 动向栏也跟着显示【XXX战役】）
-        this.deps.hero.setTravelPointLabel(ev.title);
-        // 🔴 [2026-09-25 主人「不是战斗结束后播报，是军团开始移动的时候播报」]
-        //    攻城战没有战场记录，它的旁白写在**事件**上（`ev.briefing`）—— 这里按事件标题回查脚本取出来，
-        //    兵团一起步就念（原来只认 `bf.briefing`，攻城战那一场等于没有播报 ✗）。
-        // 🔴 [2026-09-26 血训 · 真机里逐段挂点一直没生效] **不许按标题全等查脚本事件**：
-        //    任务里的标题是 `getBattlefieldBattleTitle()` 给的「海姆斯山战役」（**没有「公元前335年」前缀**），
-        //    而脚本事件表里的标题是「公元前335年 海姆斯山战役」—— `e.title === ev.title` 永远 false，
-        //    于是 `scriptEv` 恒为 undefined → 锚点一个都读不到 → **一直在「起步一口气念完」**
-        //    （真机实测：`briefingBounds` 长度 0，与「逐段生效」的静态探针结论相反）。改按「战场 id 优先、去前缀标题兜底」认。
-        const scriptEv = this.findScriptEvent(ev);
-        // 🔴 [2026-09-26 主人「第二段你听听」] **锚点必须从「真正要念的那段文字」里读**：
-        //    野战场（场1/4/7/10/11/14/18/20）的旁白写在**战场记录** `bf.briefing` 上，
-        //    而 `scriptEv.briefing` 是空的 —— 原来这里传的是后者，锚点一个都读不到，
-        //    那几场全退回「起步一口气念完」（按路标分段白做了）。现按 bf 优先、事件兜底。
-        const bfSite = findEventSite(ev.battlefieldId) ?? null;
-        const briefText = (bfSite as any)?.briefing ?? scriptEv?.briefing ?? undefined;
-        // 🔴 [2026-10-03 主人报障「亚历山大剧本没有最后一路：科塞亚 ➜ 巴比伦」] 末场战后还有一路班师：
-        //    旁白最后一段（挂在战场节点之后）不在赶赴战场的路上念，留到战毕后军团真走这一路时再念。
-        const epi = scriptEv ? this.epilogueOf(scriptEv, briefText ?? '') : null;
-        this.startJourneyBriefing(
-            bfSite, ev.title, scriptEv?.briefing ?? undefined,
-            this.scriptSegmentStarts(scriptEv ?? null, epi ? epi.pre : briefText, !!epi),
-            epi?.pre,
-        );
-        if (!continuation) {
-            gameLog('expedition',
-                `[玩家] 武将史实战役：${g.generalName} 率 ${host.name} 自 ${city.name} 奔赴【${ev.title}】`);
-        }
-        this.emitChange();
-    }
-
-    /** 这一趟还没走到的行军路标（据点 id，按顺序） */
-    private marchWaypointsLeft: string[] = [];
-
-    /**
-     * 🔴 [2026-09-24] 最后一段在路上离目标最近的那一点下路，直奔目标，别走过头再折回。
-     *    实测格拉尼库斯：寻路终点落在路网节点（原格拉尼库斯城，阵位以东 15 公里），
-     *    而路其实在阵位 5.7 公里外经过 → 军团走到节点再掉头往西 15 公里 = 回头路。
-     */
-    private leaveRoadNearest(leg: { lat: number; lng: number }[], target: { lat: number; lng: number }): { lat: number; lng: number }[] {
-        if (leg.length < 3) return leg;
-        // 在每一段路上求离目标最近的那一点（路网里常有几十上百公里一笔直连的长边，只看顶点会漏）
-        let bestSeg = -1;
-        let bestPt: { lat: number; lng: number } | null = null;
-        let bestD = Infinity;
-        for (let i = 0; i < leg.length - 2; i++) {   // 最后一段是「节点 → 目标」的离路直线，不参与
-            const a = leg[i], b = leg[i + 1];
-            if ((a as { sea?: boolean }).sea || (b as { sea?: boolean }).sea) continue;   // 海上不下路
-            const dx = b.lng - a.lng, dy = b.lat - a.lat;
-            const len2 = dx * dx + dy * dy;
-            const t = len2 > 0 ? Math.max(0, Math.min(1, ((target.lng - a.lng) * dx + (target.lat - a.lat) * dy) / len2)) : 0;
-            const p = { lat: a.lat + dy * t, lng: a.lng + dx * t };
-            const d = getEuclideanDistance(p, target);
-            if (d < bestD) { bestD = d; bestSeg = i; bestPt = p; }
-        }
-        if (!bestPt || bestSeg < 0) return leg;
-        // 路本来就是在最后一个节点离目标最近：照原路走
-        const lastNodeD = getEuclideanDistance(leg[leg.length - 2], target);
-        if (bestD >= lastNodeD - 1e-9) return leg;
-        if (bestD * 111 > 15) return leg;             // 路离目标还远：不拿长直线去抄近道，照原路走
-        return [...leg.slice(0, bestSeg + 1), bestPt, target];
-    }
-
-    /** 路标段 + 最后一段拼成一条路；最后一段不通 → null（交给调用方兜底） */
-    private withViaPath(
-        via: { lat: number; lng: number }[],
-        last: { lat: number; lng: number }[] | null,
-    ): { lat: number; lng: number }[] | null {
-        if (!last || last.length < 2) return null;
-        return via.length ? [...via, ...last.slice(1)] : last;
-    }
-
-    /**
-     * 续路时去掉已经走过的路标：军团已进入该据点 15 公里以内，说明已到达过该据点。
-     * 🔴 [2026-09-29 修复] 绝不使用「军团离下站 < 路标离下站」的直线比较！
-     * 在折返/迂回路线（如 海姆斯山 -> 德鲁斯塔尔 -> 特尔诺沃）上，海姆斯山到特尔诺沃 68km 远小于
-     * 德鲁斯塔尔到特尔诺沃 213km，会导致德鲁斯塔尔被 100% 误杀，大军直接跳过德鲁斯塔尔直奔索非亚。
-     */
-    private dropPassedWaypoints(pos: { lat: number; lng: number }): void {
-        while (this.marchWaypointsLeft.length) {
-            const wp = this.deps.cityManager.getCity(this.marchWaypointsLeft[0]);
-            if (!wp) { this.marchWaypointsLeft.shift(); continue; }
-            const wpPos = { lat: wp.latitude, lng: wp.longitude };
-            const reached = getEuclideanDistance(pos, wpPos) * 111 <= 15;
-            if (reached) {
-                this.marchWaypointsLeft.shift();
-                continue;
-            }
-            break;
-        }
-    }
-
-    /** 军团自己沿路网开赴战场坐标（玩家随军，位置跟着走） */
-    /** 剧本野战沿路开进的战场（连了路的战场 id；null = 按旧的对阵位兜底） */
-    private marchBattlefieldId: string | null = null;
-
-    private startMarchToBattlefield(host: Army, target: { lat: number; lng: number }, resume = false, standBeforeKm = 0): void {
-        if (this.marchBattlefieldId && this.startMarchAlongBattlefieldRoad(host, resume)) return;
-        // 🔴 [2026-09-19 主人定「把战场和据点分开」] **本来就在战场上**（战场自带攻守、军团就生成在战场）
-        //    → 没有"赶路"这一段，立刻接战。否则 `moveAlongPath` 收到零长路径不会触发抵达回调，
-        //    玩家会永远站在战场上等一个不会来的对话框。
-        if (getEuclideanDistance(host.getPosition(), target) * 111 <= 2) {
-            this.armyMarchPoint = { lat: target.lat, lng: target.lng };
-            this.onHostReachBattlefield();
-            return;
-        }
-        if (!roadRegistry.isInitialized()) return;
-        const from = host.getPosition();
-        // 🔴 [2026-09-23 主人定「军团按你设的路线走」] 先依次经过主人设的行军路标（据点），最后一段奔战场。
-        //    续路时（卡住重铺）已走过的路标不再回头去走（见 dropPassedWaypoints）。
-        if (resume) this.dropPassedWaypoints(from);
-        let legStart: { lat: number; lng: number } = from;
-        const viaPath: { lat: number; lng: number }[] = [];
-        for (const wpId of this.marchWaypointsLeft) {
-            const wp = this.deps.cityManager.getCity(wpId);
-            if (!wp) continue;
-            const wpPos = { lat: wp.latitude, lng: wp.longitude };
-            const leg = findPathFromPoint(legStart, wpPos);
-            if (!leg || leg.length < 2) {
-                gameLog('expedition', `[玩家] 行军路标【${wp.name}】无路可达，跳过`);
-                continue;
-            }
-            viaPath.push(...(viaPath.length ? leg.slice(1) : leg));
-            legStart = wpPos;
-        }
-        const lastLeg = findPathFromPoint(legStart, target);
-        let path = this.withViaPath(viaPath, lastLeg ? this.leaveRoadNearest(lastLeg, target) : null);
-        if (!path || path.length < 2) {
-            // 战场不在路网上（波斯门深在扎格罗斯山里就是这种）→ 沿路网走到最近那座城，
-            // 最后一段直奔战场。与 `PlayerHero.travelToPoint` 同一套兜底，别再写第二套。
-            const anchor = roadRegistry.getNearestCityPos(target.lat, target.lng, 5);
-            if (anchor) {
-                const via = findPathFromPoint(legStart, anchor);
-                if (via && via.length >= 2) path = this.withViaPath(viaPath, this.leaveRoadNearest([...via, target], target));
-            }
-        }
-        if (!path || path.length < 2) {
-            this.deps.notify(`无路可达【${this.quest?.event?.battlefieldName ?? '战场'}】`, undefined, true);
-            return;
-        }
-        // 攻城战沿路接近城池：在离城 standBeforeKm 处停步，直接在来路一侧城外列阵，不踩进城心
-        if (standBeforeKm > 0 && path.length >= 2) {
-            const cut = cutPathBeforeEnd(path, standBeforeKm);
-            path = cut.path;
-            target = cut.stand;
-        }
-        const marchPath = joinStartToRoadPolyline(from, path, GameConfig.ROAD.JOIN_EPS);
-        if (marchPath.length >= 2) {
-            host.lastPath = marchPath.map((p) => ({ lat: p.lat, lng: p.lng, sea: (p as { sea?: boolean }).sea }));
-        }
-        host.setTargetCity(null);
-        host.setOnArriveCallback(() => this.onHostReachBattlefield());
-        host.moveAlongPath(marchPath.slice(1).map((p) => ({ lat: p.lat, lng: p.lng, sea: (p as { sea?: boolean }).sea })));
-        this.armyMarchPoint = { lat: target.lat, lng: target.lng };
-    }
-
-    /**
-     * 🔴 [2026-09-25] 沿主人画的战场支线开进战场：先走完行军路标，最后一段沿路网走向战场节点，
-     * 在离战场 BATTLE_STAND_KM（沿路量）处停下 —— 那一点就是本方阵位（armyMarchPoint），
-     * 开战时原地不动、对手隔着战场与之对称（HistoricalEventManager.startBattlefieldBattle）。
-     * @returns false = 这条路铺不出来，交回原来的对阵位兜底
-     */
-    private startMarchAlongBattlefieldRoad(host: Army, resume: boolean): boolean {
-        const bfId = this.marchBattlefieldId;
-        const node = bfId ? battlefieldRoadNode(bfId) : null;
-        if (!bfId || !node || !roadRegistry.isInitialized()) return false;
-        const from = host.getPosition();
-        if (resume) this.dropPassedWaypoints(from);
-        let legStart: { lat: number; lng: number } = from;
-        const viaPath: { lat: number; lng: number }[] = [];
-        for (const wpId of this.marchWaypointsLeft) {
-            const wp = this.deps.cityManager.getCity(wpId);
-            if (!wp) continue;
-            const wpPos = { lat: wp.latitude, lng: wp.longitude };
-            const leg = findPathFromPoint(legStart, wpPos);
-            if (!leg || leg.length < 2) {
-                gameLog('expedition', `[玩家] 行军路标【${wp.name}】无路可达，跳过`);
-                continue;
-            }
-            viaPath.push(...(viaPath.length ? leg.slice(1) : leg));
-            legStart = wpPos;
-        }
-        const toBf = findPathToBattlefield(legStart, bfId);
-        if (!toBf) return false;
-        const cut = cutPathBeforeEnd(toBf, BATTLE_STAND_KM);
-        const stand = cut.stand;
-        const lastLeg = cut.path.length >= 2 ? cut.path : [legStart, stand];
-        const path = viaPath.length ? [...viaPath, ...lastLeg.slice(1)] : lastLeg;
-        this.armyMarchPoint = { lat: stand.lat, lng: stand.lng };
-        // 已经站在阵位上（出发点就在战场跟前）→ 直接开打
-        if (getEuclideanDistance(from, stand) * 111 <= 2 && !viaPath.length) {
-            this.onHostReachBattlefield();
-            return true;
-        }
-        const marchPath = joinStartToRoadPolyline(from, path, GameConfig.ROAD.JOIN_EPS);
-        if (marchPath.length >= 2) {
-            host.lastPath = marchPath.map((p) => ({ lat: p.lat, lng: p.lng, sea: (p as { sea?: boolean }).sea }));
-        }
-        host.setTargetCity(null);
-        host.setOnArriveCallback(() => this.onHostReachBattlefield());
-        host.moveAlongPath(marchPath.slice(1).map((p) => ({ lat: p.lat, lng: p.lng, sea: (p as { sea?: boolean }).sea })));
-        return true;
-    }
-
-    /** 军团抵达战场 → 弹选边（与点击战场同一条路，不另写开战逻辑） */
-    private onHostReachBattlefield(): void {
-        const q = this.quest;
-        if (!q || q.kind !== 'general_event' || !q.event) return;
-        if (q.event.terminal) { this.onTerminalArrived(); return; }   // 终局一路：没有战斗，到了就是到了
-        // 打完从这里开拔去下一场：先把入路直线上的海陆瓦片拉下来（见 prefetchEntrySea）
-        if (this.armyMarchPoint) prefetchEntrySea(this.armyMarchPoint);
-        this.armyMarchPoint = null;
-        this.onBattlefieldClicked(q.event.battlefieldId, q.event.battlefieldName);
-    }
-
-    /** 武将事件打完的收尾：战功 */
-    private finishGeneralEvent(bfId: string, battleTitle: string): void {
-        const q = this.quest;
-        if (!q || q.kind !== 'general_event' || q.event?.battlefieldId !== bfId) return;
-        this.quest = null;
-        this.armyMarchPoint = null;
-        // 🔴 [2026-09-23 主人令「以后每个事件的衔接，都不要犯同样的错误」]
-        //    这一仗打完了 → 「正在赶去与这位武将会面」的状态一律作废。
-        //    与 joinGeneralEvent 里那处是同一个字段的**同一件事**（会面结束），两处都要清：
-        //    这里兜住「凡是被标记挡住的下一场」，免得再出现「checkAndTriggerNextBattlefield
-        //    每拍返回 true 却一步不动」的僵尸状态（见 joinGeneralEvent 里的完整血训）。
-        this.headingToEventGeneralId = null;
-        // 这一仗打完了 → 这位武将的记事作废（主人定：第一次触发，之后就随机）
-        this.pendingEventGeneralId = null;
-        this.pendingEventOptions = this.pendingEventOptions.filter((id) => id !== q.generalId);
-        this.deps.hero.addMerit(500);
-        gameLog('expedition', `[玩家] 武将史实战役战毕：【${battleTitle}】`);
-    }
-
-    /** 军团正在奔赴的战场坐标（抵达判定与失败重试用；null = 没在赶赴战场） */
-    private armyMarchPoint: { lat: number; lng: number } | null = null;
-
-    /**
-     * 未入伍时把「还没打完的那场武将战役」续上。
-     *
-     * 为什么要它：玩家在赶赴战场途中军团被灭/主动离队后，`quest` 就空了，
-     * 而战役还没打（遗址没点亮）。此时若按老规矩去乱斗选城，那场史实战役就再也接不上
-     * —— 主人定「第一次触发」，指的是**这一仗没打过就该还能打**，不是「接一次就作废」。
-     * 所以先找回那位武将（人在城里就去城、带兵在外就追出去），再走 `onArrive` / `onMeetArmy`
-     * 同一条对话链，由它们决定还是不是他那一仗。
-     *
-     * @returns true = 已经接手（调用方不要再另选目标）
-     */
-    private resumePendingGeneralEvent(): boolean {
-        const gid = this.pendingEventGeneralId;
-        if (!gid || this.pendingEventOptions.length === 0) return false;
-        if (this.deps.hero.autoPlan === 'script') return false;   // 剧本模式那条链由 checkAndTriggerNextBattlefield 负责
-        if (this.deps.hero.isTraveling()) return true;           // 正在赶路，别打断
-        // 从「最后谈过的那位武将」往回找，找到第一个还在场的就重新去谈
-        while (this.pendingEventOptions.length) {
-            const id = this.pendingEventOptions.shift()!;
-            if (!isGeneralOnStage(id)) continue;
-            const cityId = [...this.deps.cityManager.getCities()]
-                .find((c) => isGeneralAnchoredAtCity(c.id, id))?.id;
-            if (!cityId) continue;
-            const army = this.armyOfGeneral(id);
-            if (army) {
-                this.chaseCityId = cityId;
-                if (this.deps.hero.travelToArmy(army.id, getGeneralRecordByGeneralId(id)?.generalName ?? '将军')) return true;
-            }
-            this.chaseCityId = null;
-            if (this.deps.hero.travelToCity(cityId)) return true;
-        }
-        this.pendingEventGeneralId = null;
-        return false;
-    }
-
-    /** 随军赶赴战场途中的每拍维护：HUD 动向栏 + 播报续念 + 卡住时续路 */
-    private followPendingGeneralEvent(): void {
-        const q = this.quest;
-        if (!q?.event) return;
-        this.deps.hero.setTravelPointLabel(q.event.title);
-        const host = this.deps.legionManager.getLegionById(q.legionId);
-        if (!host || !this.armyMarchPoint) return;
-        if (host.scriptMarchExempt && host.getIsInCombat()) {
-            this.deps.legionManager.disconnectArmyFromCombat?.(host.id);
-        }
-        // 动态移出途中已到达的路标（距离当前队首路标 <= 15km）
-        while (this.marchWaypointsLeft.length) {
-            const wp = this.deps.cityManager.getCity(this.marchWaypointsLeft[0]);
-            if (!wp) { this.marchWaypointsLeft.shift(); continue; }
-            if (getEuclideanDistance(host.getPosition(), { lat: wp.latitude, lng: wp.longitude }) * 111 <= 15) {
-                this.marchWaypointsLeft.shift();
-                continue;
-            }
-            break;
-        }
-        // 🔴 卡住续路：军团若因故停住（被野战打断、复员等）而人还没到战场，就重新铺一次路，
-        //    免得玩家被永远钉在半路。重铺有冷却，不会每 400ms 刷屏。
-        //    正在驻足听播报（isMarchHeld / briefingHold）属于正常停留，绝不触发续路。
-        const atTarget = getEuclideanDistance(host.getPosition(), this.armyMarchPoint) * 111 <= 3;
-        if (atTarget || host.isMarching() || host.isMarchHeld?.() || this.briefingHold) return;
-        const now = Date.now();
-        if (now < this.marchRetryAfter) return;
-        this.marchRetryAfter = now + 10_000;
-        this.startMarchToBattlefield(host, this.armyMarchPoint, true);
-    }
-
-
-    /** 续路冷却（与战场寻路冷却同口径，避免每拍重铺） */
-    private marchRetryAfter = 0;
-    /** 武将战役被中断后，还能去找回的那几位武将（最近谈过的在前；用掉即清） */
-    private pendingEventGeneralId: string | null = null;
-    private pendingEventOptions: string[] = [];
-
-    /**
-     * 收掉「赶路军团」：仗一开打，随玩家赶路的那支军团就没用了（战场上用的是新生成的史实军团）。
-     * 只在**确实是武将史实战役那条链**上动手 —— 乱斗出征/复国两条老路的军团照旧不动。
-     *
-     * 不清空玩家对它的引用：`attachTo` 紧接在后面把玩家挂到战场那支军团上，
-     * 万一没挂上（选了观战），`PlayerHero.update` 会走「军团没了 → onHostLost」那条现成的清理路。
-     */
-    private disposeHostMarchLegion(): void {
-        const q = this.quest;
-        if (!q || q.kind !== 'general_event') return;
-        const host = this.deps.legionManager.getLegionById(q.legionId);
-        if (!host || host.isDestroyed) return;
-        host.disband();
-        gameLog('expedition', `[玩家] 赶路军团 ${host.name} 归队解散（战场改用史实军团）`);
     }
 
     /** 沿路网优先选同建筑文化敌城（先统一本文化内部，全部统一后再对外），同档按跳数与距离由近到远 */
@@ -2149,7 +1243,6 @@ export class PlayerQuestSystem {
     // ── 武将首次会面·历史经典战（2026-10-18 主人定）────────────────────
     private hasPendingFirstBattle(generalId: string | null | undefined): GeneralFirstBattle | null {
         if (!generalId) return null;
-        if (this.deps.hero.autoPlan === 'script') return null;
         // 🔴 [2026-11-13 编年史] 主线推演中只认当前这一场的随行主将与这一仗
         if (isChronicleActive()) return chronicleBattleFor(generalId);
         // 🔴 [2026-11-11 主人令「不要在一局中触发同一场战役」「一名将多场、按年份触发」]
@@ -2358,7 +1451,6 @@ export class PlayerQuestSystem {
         }
         markFirstBattleCompleted(g.generalId);
         markClassicBattleCompleted(fb);   // 🔴 接下即记：这一局里这场（含攻守另一方）不再触发
-        this.headingToEventGeneralId = null;
         this.pendingClassicChain = null;   // 手上已经开打一场了，之前排的连战作废
 
         // 🔴 [2026-11-27 R2.3] 编年史：战役级 leadFactionId 覆盖档案势力（易帜）；同将续行原地换旗换编制不断开
@@ -4671,146 +3763,6 @@ export class PlayerQuestSystem {
     }
 
     /**
-     * 战场 id → 它对应的事件记录（`describeGeneralEvent` 的入参形态）。
-     * 判据与 `ScriptCityVisibility.compute` / `HistoricalEventManager.findBattleForBattlefield`
-     * 同源：`resolveEventBattlefieldId(ev, 城坐标)`。
-     */
-    private eventOfBattlefield(bfId: string): { event: HistoricalEvent; battlefieldId: string } | null {
-        for (const ev of HISTORICAL_EVENT_SCRIPT) {
-            if (resolveEventBattlefieldId(ev, (id) => {
-                const c = this.deps.cityManager.getCity(id);
-                return c ? { lat: c.latitude, lng: c.longitude } : undefined;
-            }) === bfId) {
-                return { event: ev, battlefieldId: bfId };
-            }
-        }
-        return null;
-    }
-
-    /**
-     * 🔴 [2026-09-23 主人三问「为什么第一个事件和第二个事件之间不能衔接呢？为什么玩家要脱离军团？
-     *    为什么不能从第一战场继续行军？历史上不是这样的吗？」]
-     *
-     * **剧本期连续行军**：玩家还在军中时，不脱队、不回城、不重新起兵 —— 直接把手上这支军团
-     * 从**当前所在的战场**开赴下一个战场（沿主人设的行军路标走）。史上亚历山大东征自始至终
-     * 是同一支马其顿军团，衔接处不该出现「解散 → 回城 → 再起兵」。
-     *
-     * 复用 `joinGeneralEvent` 整条赶路链：它本来就接受一支现成军团（`army` 入参非空就不起兵），
-     * 所以这里只负责备齐「下一场是哪个战场、归属武将是谁、从哪座城算起」。
-     * 兵力由它按这一场的史料值重置（AGENTS：每场按 `attackerTroops/defenderTroops` 开战，不继承上战损）。
-     */
-    private continueScriptCampaign(bfId: string, owner: string, title: string): boolean {
-        const hostId = this.deps.hero.getHostLegionId();
-        const army = hostId ? this.deps.legionManager.getLegionById(hostId) : null;
-        if (!army || army.isDestroyed || army.getTroops() <= 0) return false;
-        const rec = getGeneralRecordByGeneralId(owner);
-        if (!rec) return false;
-        const hit = this.eventOfBattlefield(bfId);
-        if (!hit) return false;
-        const ev = this.describeGeneralEvent(hit);
-        if (!ev) return false;
-        // 城只用于任务条与奖励口径；连续行军时人在军中，取他的本城，没有就取脚下最近的城
-        const cityId = this.generalCityId(owner)
-            ?? roadRegistry.getNearestCityId(army.getPosition().lat, army.getPosition().lng);
-        const city = cityId ? this.deps.cityManager.getCity(cityId) : null;
-        if (!city) return false;
-        this.joinGeneralEvent(city, {
-            generalId: owner,
-            generalName: rec.generalName,
-            portrait: rec.portrait ?? '',
-        }, ev, army, true);
-        gameLog('expedition', `[玩家] 连续行军：${rec.generalName} 率 ${army.name} 自战场续赴【${title}】（同一支军团，不重新起兵）`);
-        return true;
-    }
-
-    /**
-     * 检查并自动引导玩家前往下一个历史战场：
-     * 🔴 [2026-09-16 主人定]
-     * 「如果玩家没有加入势力，就优先参加去战场，触发战争事件。游戏开始是-334年，就去格拉尼库斯河战役。
-     *   战场名称要写为XXX战役。打完后如果时间没到-333年就先去找武将加入势力乱斗，如果时间到了-333年就接着去下一个战场。
-     *   同理-332年也是如此。如果玩家加入了势力后，就不在触发战场事件，是跟着武将走，直至玩家离开势力，
-     *   先看时间触发战场时间，然后再去找武将乱斗。」
-     */
-    private checkAndTriggerNextBattlefield(): boolean {
-        const next = this.findNextAvailableBattlefield();
-        if (!next) return this.startTerminalLeg();   // 没有下一场战场了：接终局一路（若有）
-
-        const { bf, title } = next;
-        const bfApi = this.deps.battlefields;
-        if (!bfApi) return false;
-
-        // 🔴 [2026-09-19 主人令「也改成『先找该战场的武将对话、随他一起去』」]
-        //    剧本模式原来是把玩家**一个人**赶到战场坐标、到场才选边；
-        //    现在先去找**这一仗归属的那位武将**（战场事件的 `generalId`）：
-        //    走到他身边（在城里就进城、带兵在外就追出去）→ 触发对话 → 随他一起赶赴战场。
-        const owner = this.eventOwnerOfBattlefield(bf.id);
-        // 🔴 [2026-09-23 主人三问「为什么第一个事件和第二个事件之间不能衔接？为什么玩家要脱离军团？
-        //    为什么不能从第一战场继续行军？」] **剧本期连续行军**：玩家本就随在归属武将的军中，
-        //    直接把这支军团从当前战场开赴下一个战场 —— 不脱队、不回城、不重新起兵。
-        //    （乱斗模式不走这条：那边玩家不在军中，照旧"先去找他"或单骑赴战场。）
-        if (owner && this.deps.hero.isAttached() && isScriptPeriod()) {
-            return this.continueScriptCampaign(bf.id, owner, title);
-        }
-        if (owner && !this.deps.hero.isAttached()) {
-            // 🔴 [2026-10-21 主人令「告辞之后应该换下一个人物接任务」]
-            //    刚告辞过这一位 → 剧本链这次不找他（也让出位置给 tick 回落「换下一位武将」），
-            //    否则下一拍 travelToCity 会原路把他送回来，玩家就永远卡在「见他 → 告辞 → 又见他」里。
-            if (owner && this.declinedGenerals.has(owner)) return false;
-            // 上次寻路失败还在冷却：不打断当前行程，先让玩家去找别的武将乱斗
-            const now2 = Date.now();
-            if (now2 < (this.bfRetryAfter.get(bf.id) ?? 0)) return false;
-            const name = getGeneralRecordByGeneralId(owner)?.generalName ?? '将军';
-            if (this.headingToEventGeneralId !== owner) {
-                const cityId = this.generalCityId(owner);
-                const army = this.armyOfGeneral(owner);
-                this.deps.hero.cancelTravel();
-                this.chaseCityId = army ? (cityId ?? null) : null;
-                const ok = army
-                    ? this.deps.hero.travelToArmy(army.id, name)
-                    : cityId
-                        ? this.deps.hero.travelToCity(cityId)
-                        : false;
-                if (ok) {
-                    this.headingToEventGeneralId = owner;
-                    this.bfRetryAfter.delete(bf.id);
-                    return true;
-                }
-                // 这位武将既不在城、也无在外军团（孤立无援）→ 冷却后回落「单骑赴战场」老路
-                this.bfRetryAfter.set(bf.id, now2 + BF_RETRY_COOLDOWN_MS);
-                return false;
-            }
-            return true;   // 正在赶去找他的路上，别重铺
-        }
-
-        // 已经在前往该战场的路上，继续行军
-        if (this.deps.hero.getTravelPointLabel() === title) {
-            return true;
-        }
-
-        // 上次寻路失败还在冷却里：不打断当前行程，先让玩家去找武将乱斗
-        const now = Date.now();
-        if (now < (this.bfRetryAfter.get(bf.id) ?? 0)) return false;
-
-        const pos = bfApi.locate(bf.id) ?? { lat: bf.lat, lng: bf.lng };
-        this.chaseCityId = null;
-        this.deps.hero.cancelChase();
-        this.deps.hero.cancelTravel();
-
-        const ok = this.deps.hero.travelToPoint(pos, title, () => {
-            this.onBattlefieldClicked(bf.id, title);
-        });
-
-        if (ok) {
-            this.bfRetryAfter.delete(bf.id);
-            this.startJourneyBriefing(bf);
-            return true;
-        }
-        // 寻路失败（无路可达/正在军中）→ 冷却 60 秒再试，期间走找武将那条路
-        this.bfRetryAfter.set(bf.id, now + BF_RETRY_COOLDOWN_MS);
-        return false;
-    }
-
-    /**
      * 🔴 [2026-09-16 主人定] 赶路背景播报：玩家**在奔赴战场的路上**逐段播这场仗的背景。
      * 空行分段，按各段字数保留阅读时间；**念完为止**（2026-09-25 主人改：抵达不再掐断）。
      * 同一个战场只播一次（`briefedBattlefields`），中途改道或再次触发都不重播。
@@ -5281,29 +4233,13 @@ export class PlayerQuestSystem {
             }
             return;
         }
-        // 🔴 [2026-09-23 主人定]「只有等剧本都结束后，自动切换到乱斗模式。」
-        //    剧本都结束 = 战场表里没有未打的战场（战场在战毕那一刻才标记打过，故此时已无战役在打）。
-        //    切过去之后募兵（含推迟的开局首发）与 AI 寻敌随之恢复（二者都看 autoPlan）。
-        // 🔴 [2026-10-03] 班师：战毕后军团脱离交战再开拔（战斗收尾会清掉同一拍下的路径）；
-        //    到了终点还要等最后一段旁白念完才收尾、才转乱斗
-        if (this.deps.hero.autoPlan === 'script' && !this.quest && this.findNextAvailableBattlefield() === null
-            && !this.terminalLegPending()) {   // 终局一路还没走完 → 先别转乱斗
-            this.deps.hero.setAutoPlan('melee');
-            this.deps.notify('📜 历史剧本已全部演完，转入乱斗模式', undefined, true);
-            gameLog('expedition', '[玩家] 历史剧本全部结束 → 自动切换乱斗模式');
-        }
         // 🔴 [2026-09-19 主人定] **武将优先**：未入伍时若身上还有一场没打完的武将史实战役，
         //    接着赶赴那个战场（赶路途中解散/失败/改道后能自动续上），而不是另选一座城。
         //    判据只有一条：这场战役还没打过（`isBattlefieldFought`）—— 主人定「第一次触发……然后就随机」。
         // 🔴 [2026-09-23 主人三问「为什么玩家要脱离军团？为什么不能从第一战场继续行军？」]
         //    剧本期玩家**随军**是常态（同一支军团连续东征），不能因为"在军中"就停掉事件链
         //    —— 否则战场打完就永远停在那儿等一个不会来的"去找武将"。
-        const scriptChain = this.deps.hero.autoPlan === 'script' && isScriptPeriod();
-        const canAdvance = this.deps.hero.autoMode && !this.quest
-            && (!this.deps.hero.isAttached() || scriptChain);
-        if (canAdvance) {
-            if (this.resumePendingGeneralEvent()) return;
-        }
+        const canAdvance = this.deps.hero.autoMode && !this.quest && !this.deps.hero.isAttached();
         // 🔴 [2026-09-16 主人定]
         // 玩家未加入势力（未入伍、无任务）时：
         // 优先前往历史战场触发战役事件；
@@ -5312,7 +4248,7 @@ export class PlayerQuestSystem {
         // 🔴 [2026-09-17 主人定]「剧本和乱斗模式分开……乱斗模式的话，玩家不去战场。」
         //    乱斗模式下整条战场分支不走，直接去找武将入伍。切模式时已出发的行程由 setAutoPlan 掐掉。
         // 编年史：出发据点不一定挂着随行主将，不按「目标城无在场将」掐行程，也不改道追军
-        if (!this.quest && !this.deps.hero.isAttached() && this.deps.hero.autoPlan !== 'script' && !this.deps.hero.isTourMode() && this.deps.hero.isTraveling()
+        if (!this.quest && !this.deps.hero.isAttached() && !this.deps.hero.isTourMode() && this.deps.hero.isTraveling()
             && !isChronicleActive()) {
             const targetCityId = this.deps.hero.getTravelCityId();
             const chaseArmyId = this.deps.hero.getChaseArmyId();
@@ -5358,15 +4294,7 @@ export class PlayerQuestSystem {
             }
         }
         if (canAdvance) {
-            const headingToBattlefield = this.deps.hero.autoPlan === 'script'
-                && this.checkAndTriggerNextBattlefield();
-            // 🔴 [2026-09-23] 剧本期不去找武将乱斗：军团此时不寻敌，起兵入伍只会原地停着；
-            //    战场一时去不了（寻路冷却）就等冷却后再试。
-            // 🔴 [2026-10-21 主人令「告辞之后换下一个人物接任务」] **刚告辞过武将**时例外：
-            //    剧本链这次不找那位（见 checkAndTriggerNextBattlefield 的 declined 跳过），
-            //    这里就按「换下一位武将」去自动寻将 —— 否则剧本模式下玩家会一直杵在原地。
-            if (!headingToBattlefield && !this.deps.hero.isTraveling() && !this.deps.hero.isHeld?.()
-                && (this.deps.hero.autoPlan !== 'script' || this.declinedGenerals.size > 0)) {
+            if (!this.deps.hero.isTraveling() && !this.deps.hero.isHeld?.()) {
                 this.autoTravelToBestCity();
             }
         }
@@ -5378,7 +4306,7 @@ export class PlayerQuestSystem {
         }
         if (!q) {
             // 随军攻下首座城后，玩家仍留在军中继续跟随军团：当军团锁定下一座进攻敌城时，自动续接出征任务
-            if (this.deps.hero.isAttached() && this.deps.hero.autoPlan !== 'script') {
+            if (this.deps.hero.isAttached()) {
                 const host = this.deps.hero.getHostLegion();
                 if (host && !host.isDestroyed && host.getTroops() > 0 && host.generalId && isGeneralOnStage(host.generalId)) {
                     const nextTarget = this.resolveHostAttackCity(host);
@@ -5414,23 +4342,6 @@ export class PlayerQuestSystem {
         // 🔴 [2026-09-25 主人「一段一条播报」] 行军途中每帧看一眼：走到下一段的起点，就念这一段的旁白
         this.updateSegmentBriefing();
 
-        // 🔴 武将史实战役：目标是**战场坐标**，故成败判据与出征/复国两条不同
-        if (q.kind === 'general_event' && q.event) {
-            if (q.event.terminal) { this.watchTerminalLeg(); if (this.quest !== q) return; }
-            this.followPendingGeneralEvent();
-            const host = this.deps.legionManager.getLegionById(q.legionId);
-            if (!host || host.isDestroyed || (host.getTroops() <= 0 && !host.getIsInCombat())) {
-                this.deps.notify(`❌ 军团覆灭，未能抵达【${q.event.title}】`, undefined, true);
-                gameLog('expedition', `[玩家] 武将史实战役中断：${q.event.title}`);
-                this.quest = null;
-                        this.armyMarchPoint = null;
-                // 留下「这位武将那一仗还没打」的记事，好让自动模式把他找回来续上（见 resumePendingGeneralEvent）
-                this.pendingEventGeneralId = q.generalId;
-                if (!this.pendingEventOptions.includes(q.generalId)) this.pendingEventOptions.unshift(q.generalId);
-                this.emitChange();
-            }
-            return;
-        }
 
         if (q.kind === 'first_battle') {
             const hero = this.deps.hero;
@@ -5542,12 +4453,6 @@ export class PlayerQuestSystem {
      * 抵达触发点（被攻的城／战场坐标）时据此弹出**他的**经典战，而不是该地别人的对话。
      */
     private pendingFrontGeneralId: string | null = null;
-    /**
-     * 战场寻路失败的冷却表：bfId -> 在此时间戳之前不再重试。
-     * tick 每 400ms 跑一次，若不记冷却，无路可达的战场会每秒 2.5 次
-     * 打断玩家去找武将的行程并重复弹「无路可达」，把玩家钉死在原地。
-     */
-    private bfRetryAfter = new Map<string, number>();
     /** 已经播过赶路背景的战场：同一个战场只播一次，改道或再次触发都不重播 */
     private briefedBattlefields = new Set<string>();
     private briefingTimer: number | null = null;
@@ -5717,7 +4622,6 @@ export class PlayerQuestSystem {
             if (runningFor) this.classicBriefing.stopAfterCurrent();
             return;
         }
-        if (this.deps.hero.autoPlan === 'script') return;
         const target = this.huntingGeneralId();
         const fb = target ? this.hasPendingFirstBattle(target) : null;
         if (target && fb) {
@@ -5800,7 +4704,6 @@ export class PlayerQuestSystem {
      */
     public onMeetArmy(army: Army): void {
         // 已经追上了 → 「赶去与武将碰头」这一轮作废
-        this.headingToEventGeneralId = null;
         const hero = this.deps.hero;
         // 编年史／经典战已开拔的军团：追上即入伍，随军走完剩下的路
         // 🔴 [2026-11-19] 不单认 awaitingPlayerLegionId：只要本场 first_battle 任务军团就是这支，
@@ -5842,34 +4745,6 @@ export class PlayerQuestSystem {
             factionId,
             region: getCityRegion(city),
         });
-        // 🔴 [2026-09-19 主人定] 野外会面同城中对话一个口径：这位武将若有归属他的史实战役，
-        //    谈的就是那一仗（主人：「和武将对话后，加入武将军团，然后触发事件任务」）。
-        //    军团现成的，直接随他奔赴战场，不起兵。
-        const ge = this.generalEventFor(gid);
-        if (ge) {
-            const ev = this.describeGeneralEvent(ge);
-            if (ev) {
-                this.releaseDialoguePinnedArmy();
-                this.deps.legionManager.disconnectArmyFromCombat?.(army.id);
-                (army as Army & { __scriptPinned?: boolean }).__scriptPinned = true;
-                army.scriptMarchExempt = true;
-                army.stopMovement(false);
-                if (!army.isScriptArmy) this.dialoguePinnedArmyId = army.id;
-                // 🔴 [2026-10-03 主人定] 与城中会面**同一句**（每位英雄只此一句，见 `enlistmentPanelText`）。
-                const narrativeText = enlistmentPanelText(gid);
-                this.deps.showDialogue({
-                    speaker: generalName,
-                    portrait,
-                    factionName,
-                    text: narrativeText,
-                    options: [
-                        { label: ENLIST_OPTION_LABEL, accent: true, onPick: () => this.joinGeneralEvent(city, { generalId: gid, generalName, portrait: rec?.portrait ?? "" }, ev, army) },
-                        { label: "告辞", onPick: () => this.leaveAndFindNextGeneral(city, gid) },
-                    ],
-                });
-                return;
-            }
-        }
         const fb = this.hasPendingFirstBattle(gid);
         if (fb) {
             this.releaseDialoguePinnedArmy();
@@ -5992,42 +4867,14 @@ export class PlayerQuestSystem {
         ) ?? null;
     }
 
-    /** 这一仗里某位主帅所属那一方的势力；不是本仗主帅 → null */
-    private sideFactionOf(bfId: string, generalId: string): string | null {
-        const fb = this.deps.battlefields?.findBattle(bfId);
-        if (!fb) return null;
-        if (fb.attackerGeneralId === generalId) return fb.attackerFactionId;
-        if (fb.defenderGeneralId === generalId) return fb.defenderFactionId;
-        return null;
-    }
-
     /** 这位武将的**本城**（据点锚定他的那座城）；找不到返回 null */
     private generalCityId(generalId: string): string | null {
-        // 🔴 [2026-09-23] 剧本期：当前这一场的归属武将在「军团出发据点」
-        const start = getScriptEventStart();
-        if (start && start.generalId === generalId) return start.cityId;
         for (const c of this.deps.cityManager.getCities()) {
             if (isGeneralAnchoredAtCity(c.id, generalId)) return c.id;
         }
         return null;
     }
 
-    /**
-     * 🔴 [2026-09-19 主人令「先找该战场的武将对话、随他一起去」]
-     * **这块战场归属哪位武将** —— 走 `findGeneralOfBattlefield`（数据层唯一口径）。
-     */
-    private eventOwnerOfBattlefield(bfId: string): string | null {
-        return findGeneralOfBattlefield(bfId, (id) => {
-            const c = this.deps.cityManager.getCity(id);
-            return c ? { lat: c.latitude, lng: c.longitude } : undefined;
-        });
-    }
-
-    /**
-     * 剧本模式：正在赶去与哪位武将碰头（先谈、再随他赴战场）。
-     * 只用来避免每 400ms 重铺一次路；见到人（`onArrive` / `onMeetArmy`）即清空。
-     */
-    private headingToEventGeneralId: string | null = null;
 
     /**
      * 🔴 [2026-11-11 主人定「只在排队这批人里挑最近的那位」「只用于开局这批」]
@@ -6401,7 +5248,7 @@ export class PlayerQuestSystem {
         if (!hero.isAttached() && !this.quest && !this.awaitingPlayerLegionId) return;
         const q = this.quest;
         // 编年史／经典战／武将史实战役行军中玩家主动离队：只解绑玩家，军团继续按剧本路线进发，绝不交回普通 AI 返城
-        if (!opts?.forceAbort && (q?.kind === 'first_battle' || q?.kind === 'general_event')) {
+        if (!opts?.forceAbort && q?.kind === 'first_battle') {
             const host = this.deps.legionManager.getLegionById(q.legionId);
             if (host && !host.isDestroyed) {
                 const isChronicle = q.kind === 'first_battle' && isChronicleBattleId(q.firstBattle?.battleId);
@@ -6417,7 +5264,7 @@ export class PlayerQuestSystem {
                     hero.cancelChase();
                     hero.cancelTravel();
                 }
-                const targetName = q.targetCityName || q.event?.title || '目标';
+                const targetName = q.targetCityName || '目标';
                 this.deps.notify(`离队（军团继续按剧本路线进发【${targetName}】）`);
                 this.emitChange();
                 return;
@@ -6572,7 +5419,7 @@ export class PlayerQuestSystem {
      */
     public getLiveJoinCandidates(allowWhileAttached = false): LiveJoinCandidate[] {
         const hero = this.deps.hero;
-        if (hero.autoPlan === 'script' || (!allowWhileAttached && (hero.isAttached() || this.quest))) {
+        if (!allowWhileAttached && (hero.isAttached() || this.quest)) {
             this.cachedLiveCandidatesKey = '';
             this.cachedLiveCandidates = [];
             return [];
@@ -6844,7 +5691,6 @@ export class PlayerQuestSystem {
         const hero = this.deps.hero;
         const q = name.trim();
         if (!q) return { ok: false, reason: '请输入武将名' };
-        if (hero.autoPlan === 'script') return { ok: false, reason: '剧本模式按史实推进，乱斗或历史模式可投奔' };
         if (hero.getHostLegion()?.getIsInCombat()) return { ok: false, reason: '所随军团正在交战，战后再投奔' };
 
         type Hit = { city: City; generalId: string; generalName: string; exact: boolean; ready: boolean };

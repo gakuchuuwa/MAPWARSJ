@@ -7,7 +7,6 @@ import {
 import { getCityAnchoredGenerals } from '../data/CityGeneralBridge';
 import { getGeneralRecordByGeneralId } from '../data/FactionGenerals';
 import { isGeneralOnStage } from '../data/generalOnStage';
-import { getScriptSiegeDefenderGeneral } from '../events/scriptPeriod';
 import { resolveGeneralPortraitPath } from '../config/portrait_defaults';
 import { getCityRegion } from '../systems/RegionSystem';
 import {
@@ -114,9 +113,6 @@ export function assignSiegeGarrisonTier(
     // 谁占城谁得将：将/精锐锚定 cityId，占领换旗后仍随城发给当前守方（与出兵路径一致）
     const anchorFaction = getCityAnchorFactionId(city.id);
 
-    // 🔴 [2026-09-25] 剧本期攻城：事件写了这座城的守将就用他（底比斯＝菲尼克斯，不是伊巴密浓达）
-    const scriptDefenderId = getScriptSiegeDefenderGeneral(city.id);
-    const scriptDefender = scriptDefenderId ? getGeneralRecordByGeneralId(scriptDefenderId) : null;
     // 🔴 [2026-10-19 主人定：「一个据点，一个势力，可以多个武将，一个武将一支精锐」]
     //    若该城有多位武将，优先选尚未在攻守军团中参战的在场武将守城，并使用该武将专属精锐番号
     const busyGenIds = new Set<string>();
@@ -127,7 +123,7 @@ export function assignSiegeGarrisonTier(
     //    定陶彭越未登场仍把「梁地游兵」挂给城防。精锐全跟武将走（AGENTS §二.2），无在场将 → 不发精锐（界面显示「XX驻军」）。
     const availableCityGeneral =
         allCityGenerals.find((g) => !busyGenIds.has(g.generalId)) ?? allCityGenerals[0] ?? null;
-    const anchoredGeneral = scriptDefender ?? availableCityGeneral;
+    const anchoredGeneral = availableCityGeneral;
     const eliteName = anchoredGeneral ? getGeneralEliteLegionName(anchoredGeneral.generalId) : null;
 
     // ② 城内已有自家军团带了（守城军团或在场援军），城防就不发了

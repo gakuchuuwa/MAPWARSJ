@@ -2279,16 +2279,16 @@ export function resolveCultureEraLegionName(year: number, buildingStyle: string 
 /**
  * 🔴 [2026-10-21 主人令「如果守城时武将不在场、只剩普通守军，就看当时的年份+建筑风格找军团，武将也是这么找的」]
  * 据点守军的军团：有在场武将（或只在这一仗出场的战场人物）→ 武将的军团；
- * 没有 → 剧本期事件指名的剧本军团 → 「当时年份所属时代 × 据点建筑风格」的二级军团。
+ * 没有 → 「当时年份所属时代 × 据点建筑风格」的二级军团。
  */
 function hasStageGeneral(generalId: string | null | undefined): generalId is string {
     return !!generalId && (isBattlefieldCharacter(generalId) || isGeneralOnStage(generalId));
 }
 
-/** 当前游戏年份：剧本期取当前事件年份，否则取日历年份；都取不到（编辑器/离线脚本）按开局前 550 年（= GameConfig.TIME.TIMELINE_START_YEAR） */
+/** 当前游戏日历年份；取不到（编辑器/离线脚本）按开局前 550 年（= GameConfig.TIME.TIMELINE_START_YEAR） */
 function currentGameYear(): number {
     const g = typeof window !== 'undefined' ? (window as any).game : null;
-    const y = g?.scriptCityVisibility?.getCurrentEvent?.()?.year ?? g?.timeSystem?.getYear?.();
+    const y = g?.timeSystem?.getYear?.();
     return typeof y === 'number' && !Number.isNaN(y) ? y : -550;
 }
 

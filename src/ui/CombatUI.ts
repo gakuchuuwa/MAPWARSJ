@@ -39,7 +39,6 @@ import {
 import {COMBAT_UI_TOKENS, uiPx} from '../config/combat-ui-tokens';
 import {summarizeTechEffects, summarizeSingleTechEffect} from '../systems/MilitaryTechState';
 import type { MilitaryTech } from '../data/MilitaryTechs';
-import { isScriptPeriod } from '../events/scriptPeriod';
 import { PortraitConfigManager } from '../core/PortraitConfigManager';
 import { getClassicBattleById, GENERAL_FIRST_BATTLES } from '../data/GeneralFirstBattles';
 import { GENERAL_EXTRA_CLASSIC_BATTLES } from '../data/GeneralExtraClassicBattles';
@@ -1730,46 +1729,41 @@ export class CombatUI {
         if (topHud) {
             topHud.style.display = 'none';
         }
-        // ③ 科技与军团/精锐行 → 🔴 [2026-10-03 主人令] 剧本模式不用显示科技，双方军团名称与精锐番号也不用留，这一行都隐藏
-        if (isScriptPeriod()) {
-            if (this.leftTechBox) this.leftTechBox.style.display = 'none';
-            if (this.rightTechBox) this.rightTechBox.style.display = 'none';
-        } else {
-            if (this.leftTechBox) {
-                this.leftTechBox.style.position = 'fixed';
-                this.leftTechBox.style.bottom = '44px';
-                this.leftTechBox.style.top = 'auto';
-                this.leftTechBox.style.right = 'calc(50vw + 238px)';
-                this.leftTechBox.style.left = 'auto';
-                this.leftTechBox.style.maxWidth = 'none';
-                this.leftTechBox.style.flexWrap = 'nowrap';
-                this.leftTechBox.style.zIndex = String(T.zIndex.panel + 1);
-                this.leftTechBox.style.color = '#e8dcc0';
-                this.leftTechBox.style.alignItems = 'flex-end';
-                this.leftTechBox.style.transformOrigin = 'right bottom';
-            }
-            if (this.rightTechBox) {
-                this.rightTechBox.style.position = 'fixed';
-                this.rightTechBox.style.bottom = '44px';
-                this.rightTechBox.style.top = 'auto';
-                this.rightTechBox.style.left = 'calc(50vw + 238px)';
-                this.rightTechBox.style.right = 'auto';
-                this.rightTechBox.style.maxWidth = 'none';
-                this.rightTechBox.style.flexWrap = 'nowrap';
-                this.rightTechBox.style.zIndex = String(T.zIndex.panel + 1);
-                this.rightTechBox.style.color = '#e8dcc0';
-                this.rightTechBox.style.alignItems = 'flex-end';
-                this.rightTechBox.style.transformOrigin = 'left bottom';
-            }
-            this.scene13TechSizeObserver?.disconnect();
-            if (typeof ResizeObserver !== 'undefined') {
-                this.scene13TechSizeObserver = new ResizeObserver(() => {
-                    this.fitScene13TechBoxes();
-                });
-                this.scene13TechSizeObserver.observe(document.documentElement);
-                if (this.leftTechBox) this.scene13TechSizeObserver.observe(this.leftTechBox);
-                if (this.rightTechBox) this.scene13TechSizeObserver.observe(this.rightTechBox);
-            }
+        // ③ 科技与军团/精锐行
+        if (this.leftTechBox) {
+            this.leftTechBox.style.position = 'fixed';
+            this.leftTechBox.style.bottom = '44px';
+            this.leftTechBox.style.top = 'auto';
+            this.leftTechBox.style.right = 'calc(50vw + 238px)';
+            this.leftTechBox.style.left = 'auto';
+            this.leftTechBox.style.maxWidth = 'none';
+            this.leftTechBox.style.flexWrap = 'nowrap';
+            this.leftTechBox.style.zIndex = String(T.zIndex.panel + 1);
+            this.leftTechBox.style.color = '#e8dcc0';
+            this.leftTechBox.style.alignItems = 'flex-end';
+            this.leftTechBox.style.transformOrigin = 'right bottom';
+        }
+        if (this.rightTechBox) {
+            this.rightTechBox.style.position = 'fixed';
+            this.rightTechBox.style.bottom = '44px';
+            this.rightTechBox.style.top = 'auto';
+            this.rightTechBox.style.left = 'calc(50vw + 238px)';
+            this.rightTechBox.style.right = 'auto';
+            this.rightTechBox.style.maxWidth = 'none';
+            this.rightTechBox.style.flexWrap = 'nowrap';
+            this.rightTechBox.style.zIndex = String(T.zIndex.panel + 1);
+            this.rightTechBox.style.color = '#e8dcc0';
+            this.rightTechBox.style.alignItems = 'flex-end';
+            this.rightTechBox.style.transformOrigin = 'left bottom';
+        }
+        this.scene13TechSizeObserver?.disconnect();
+        if (typeof ResizeObserver !== 'undefined') {
+            this.scene13TechSizeObserver = new ResizeObserver(() => {
+                this.fitScene13TechBoxes();
+            });
+            this.scene13TechSizeObserver.observe(document.documentElement);
+            if (this.leftTechBox) this.scene13TechSizeObserver.observe(this.leftTechBox);
+            if (this.rightTechBox) this.scene13TechSizeObserver.observe(this.rightTechBox);
         }
         // 攻守分界徽记 + 战斗类型标签（野战/攻城/守城）：钉在两侧六技能面板的中缝上（血槽正上方中央）
         if (this.techDivider) {
@@ -6555,7 +6549,7 @@ export class CombatUI {
                 : (g?.navalWar?.isActive?.() === true ? g.navalWar : null);
             const is13 = !!activeWar;
             // 小队模式（故事块小仗）也不显示科技、军团、精锐这一行
-            const hideRow = isScriptPeriod() || activeWar?.isSkirmish?.() === true;
+            const hideRow = activeWar?.isSkirmish?.() === true;
             if (is13 && !hideRow) {
                 const sideTechs = activeWar?.getSideTechs?.() ?? { attacker: [], defender: [] };
                 this.renderTechSide(

@@ -21,7 +21,6 @@ import { gameLog } from '../utils/GameLogger';
 import { markBattlefieldFought, isBattlefieldFought, setActiveBattleTitle } from './battlefieldState';
 import { matchesBattlefield } from '../data/Battlefields';
 import { findEventSite } from '../data/eventSites';
-import { isScriptPeriod } from './scriptPeriod';
 // 🔴 [2026-09-19 主人令「精锐凭什么不能挂战场」] 精锐**按势力**取番号与档位。
 // 🔴 [2026-11-07 主人令「远征军团名…没用的删除」] 原「势力远征番号表」（factionId → 番号）已整表删除；
 //    现在 `getFactionEliteConfig` 取的是该势力**武将自己的精锐**（无将则 null），不再另编势力番号。
@@ -217,13 +216,8 @@ export class HistoricalEventManager {
         ...armies: (Army | null)[]
     ): void {
         setTimeout(() => {
-            // 剧本期：主角那一方留下继续东征（判据＝本事件归属武将带的那支）
-            const owner = fb.scriptGeneralId;
-            const keepId = isScriptPeriod() && owner
-                ? armies.find((a) => a && a.generalId === owner)?.id ?? null
-                : null;
             for (const army of armies) {
-                if (!army || army.id === keepId) continue;
+                if (!army) continue;
                 if (!this.legionManager.getLegionById(army.id)) continue;   // 已经没了就别重复清
                 // 🔴 [2026-09-16 主人报障「战役结束后亚历山大军团不消失」]
                 //    原来直接 removeArmy —— 整支军团连人带旗**凭空瞬消**，很突兀。
@@ -233,9 +227,7 @@ export class HistoricalEventManager {
                 //    不给锚点城挂将/精锐冷却，下一场战役照常出将。
                 army.disband();
             }
-            gameLog('expedition', keepId
-                ? `⚔️ [战场]【${bfName}】战毕，主角军团留驻战场待命（继续东征），敌军班师`
-                : `⚔️ [战场]【${bfName}】双方班师，主帅归城（下一个战场方可触发）`);
+            gameLog('expedition', `⚔️ [战场]【${bfName}】双方班师，主帅归城（下一个战场方可触发）`);
         }, 8000);
     }
 
@@ -396,38 +388,6 @@ export class HistoricalEventManager {
         return null;
     }
 
-    /**
-     * 🔴 [2026-09-23 主人三问「为什么玩家要脱离军团？为什么不能从第一战场继续行军？历史上不是这样的吗？」]
-     *
-     * **剧本期该复用哪支现成军团。** 历史上亚历山大东征自始至终是**同一支马其顿军团**：
-     * 格拉尼库斯 → 伊苏斯 → 推罗 → 高加米拉 → …… 一路打下去，绝不每场凭空重造一支、
-     * 打完就解散让主帅回城再重新起兵（那正是主人看到的「衔接不上 / 要脱离军团」）。
-     *
-     * 判据（只认这三条，别的一律新生成）：
-     *   ① 剧本期（`isScriptPeriod()`）—— **乱斗模式逐字不变**，照旧每场就地生成；
-     *   ② 这一方的主帅就是**本事件的归属武将**（`scriptGeneralId`）—— 敌军人换场就换，照旧现生成；
-     *   ③ 他此刻确实带着一支军团（玩家随军随的就是它）。
-     *
-     * ⚠️ **攻城战的守方不复用**：那一路的守将必须由 `SiegeManager` 挂到**城**上
-     * （见 `spawnBattlefieldSide` 里 `isSiegeDefender` 的长注释），复用一支带将的守方军团
-     * 会让 `assignSiegeGarrisonTier` 的 `hasLegionGeneral` 判成「城内已有自家军团带这个将」
-     * → 城拿不到守将 → 攻城战永远进不了 13。此路保稳，不为连续性砸掉准入。
-     */
-    private reusableScriptArmy(
-        fb: FieldBattleData & { type?: 'field_battle' | 'siege'; scriptGeneralId?: string },
-        side: 'attacker' | 'defender',
-    ): Army | null {
-        const owner = fb.scriptGeneralId;
-        if (!owner) return null;
-        const isAtk = side === 'attacker';
-        const gen = (isAtk ? fb.attackerGeneralId : fb.defenderGeneralId) ?? null;
-        if (gen !== owner) return null;
-        if (fb.type === 'siege' && !isAtk) return null;
-        return this.legionManager.getArmies().find(
-            (a) => !a.isDestroyed && a.getTroops() > 0 && a.generalId === owner,
-        ) ?? null;
-    }
-
     /** 一方的对阵位：野战东西对阵；攻城战守方在城内原点，攻方兜底在城外（优先由 resolveScriptFieldStands 原地就位） */
     private static sideStand(
         fb: { type?: 'field_battle' | 'siege' },
@@ -455,38 +415,6 @@ export class HistoricalEventManager {
     }
 
     /**
-     * 🔴 [2026-09-25 主人「不然我连线干什么，你能不能一步到位」] 剧本战役的双方阵位：
-     *   主角军团沿主人画的路开到哪（离战场/城池 BATTLE_STAND_KM 处），就**原地**列阵开打：
-     *   - 攻城战：守方在城内（loc），攻方在来路一侧的城外（own）原地列阵，绝不跨城瞬移；
-     *   - 野战：对手隔着战场与之对称。两军之间就是战场。
-     *   主角不在战场附近（例如不是一路行军过来的）→ null，走兜底对阵。
-     */
-    private resolveScriptFieldStands(
-        fb: FieldBattleData & { type?: 'field_battle' | 'siege'; scriptGeneralId?: string },
-    ): { attacker: { lat: number; lng: number }; defender: { lat: number; lng: number } } | null {
-        if (!isScriptPeriod() || !fb.location) return null;
-        const loc = fb.location;
-        const atk = this.reusableScriptArmy(fb, 'attacker');
-        const def = atk ? null : this.reusableScriptArmy(fb, 'defender');
-        const hero = atk ?? def;
-        if (!hero) return null;
-        const p = hero.getPosition();
-        const km = getEuclideanDistance(p, loc) * 111;
-        if (km < 1 || km > 40) return null;   // 太近完全重叠 / 太远不是一路开过来的 → 走兜底对阵
-        const own = { lat: p.lat, lng: p.lng };
-
-        if (fb.type === 'siege') {
-            // 攻城战：城池/据点固定在 loc（守方）；攻城方沿路行军开到城外哪一侧，就在哪一侧就地列阵，绝不瞬移
-            return atk
-                ? { attacker: own, defender: { lat: loc.lat, lng: loc.lng } }
-                : { attacker: { lat: loc.lat * 2 - p.lat, lng: loc.lng * 2 - p.lng }, defender: { lat: loc.lat, lng: loc.lng } };
-        }
-
-        const foe = { lat: loc.lat * 2 - p.lat, lng: loc.lng * 2 - p.lng };
-        return atk ? { attacker: own, defender: foe } : { attacker: foe, defender: own };
-    }
-
-    /**
      * 为战役备一方军团，就地摆在对阵位上。
      * 攻城战：攻方在城外陆侧（稍偏东），守方在城内驻守；
      * 野战：攻守双方东西对阵。
@@ -505,33 +433,6 @@ export class HistoricalEventManager {
         const sourceCityId = (isAtk ? fb.attackerSourceCityId : fb.defenderSourceCityId) ?? undefined;
 
         const stand = standOverride ?? HistoricalEventManager.sideStand(fb, side, loc);
-
-        // 🔴 [2026-09-23 主人三问「为什么玩家要脱离军团？为什么不能从第一战场继续行军？
-        //    历史上不是这样的吗？」] 剧本期：主角那一方**不新造军团，直接用现成的那一支** ——
-        //    摆到对阵位、兵力按这一场的史料值重置，其余状态（番号、精锐、跟拍）全部沿用。
-        //    这样玩家随的始终是同一支军团，战场打完它也不散，直接开赴下一场。
-        const reuse = isScriptPeriod() ? this.reusableScriptArmy(fb, side) : null;
-        if (reuse) {
-            reuse.setTroops(troops);
-            reuse.isElite = true;
-            reuse.name = this.sideBaseLegionName(fb, side);
-            // 🔴 [2026-10-20 主人令「每个武将都要给安置据点」] 武将条目自带精锐（eliteName/eliteTier）优先 ——
-            //    原「科塞亚」「乌克西亚」两个无城战役势力已删，守将改挂米底/埃兰，但精锐番号
-            //    「科塞亚山兵」「乌克西亚弓」仍随武将走，不被换成本城精锐。
-            const reuseRec = reuse.generalId ? getGeneralRecordByGeneralId(reuse.generalId) : null;
-            reuse.eliteOverride = (reuseRec?.eliteName
-                ? { name: reuseRec.eliteName, tier: (reuseRec.eliteTier ?? 0) as EliteTier }
-                : null) ?? getFactionEliteConfig(factionId) ?? null;
-            applyLegionCultureComposition(reuse, reuse.cultureRegion ?? undefined);
-            reuse.scriptMarchExempt = true;
-            reuse.isScriptArmy = true;
-            reuse.stopMovement();
-            reuse.setTargetCity(null);
-            reuse.setPosition(stand.lat, stand.lng);
-            gameLog('expedition',
-                `⚔️ [战场]【${fb.title ?? '战役'}】主角军团续战：沿用 ${reuse.name}（${troops} 兵），不另起新军`);
-            return reuse;
-        }
 
         // 🔴 [2026-09-16 修「战场事件攻城战进不去战术模式」]
         //    攻城战的守方是**城**（走 SiegeManager.startSiegeWithArmy 打 targetCity），
@@ -634,33 +535,17 @@ export class HistoricalEventManager {
         const bf = findEventSite(bfId)!;
         const fb = this.findBattleForBattlefield(bfId)!;
 
-        const stands = this.resolveScriptFieldStands(fb);
-        const attacker = this.spawnBattlefieldSide(fb, 'attacker', stands?.attacker);
+        const attacker = this.spawnBattlefieldSide(fb, 'attacker');
         if (!attacker) return `【${bf.name}】攻方军团没能建起来`;
-        // 🔴 [2026-09-24 主人报「剧本中的攻防战，好像是有援军的战斗」，令「按历史」]
-        //    剧本期攻城战：守方**就是被攻的那座城**，史料守军全在城里 —— 不另造守方军团。
-        //    改前另造一支 defenderTroops 的军团放在城上，攻城一开打就被「城市增援」当援军拉进城，
-        //    再加上城自己的开局驻军 10000，守方成了史料的两倍（推罗 9000 → 约 19000），面板还多出一行援军。
-        //    现在：开打前把城的驻军直接设为史料守军数，守方只有城这一份。乱斗期不走这里。
-        const scriptSiegeCity = isScriptPeriod() && fb.type === 'siege' && fb.defenderCityId
-            ? this.cityManager.getCity(fb.defenderCityId) : null;
-        let defender: Army | null = null;
-        if (scriptSiegeCity) {
-            const troops = fb.defenderTroops ?? 10000;
-            this.cityManager.updateCity(scriptSiegeCity.id, { troops });
-            gameLog('expedition',
-                `🏯 [战场]【${fb.title ?? bf.name}】守方即城池【${scriptSiegeCity.name}】：驻军按史料设为 ${troops}，不另造守方军团`);
-        } else {
-            defender = this.spawnBattlefieldSide(fb, 'defender', stands?.defender);
-            if (!defender) return `【${bf.name}】守方军团没能建起来`;
-        }
+        const defender = this.spawnBattlefieldSide(fb, 'defender');
+        if (!defender) return `【${bf.name}】守方军团没能建起来`;
 
         this.battlefieldBattleRunning = bfId;
         // 13 顶部玩家面板要显示「XXX战役」，名字从这里传出去
         setActiveBattleTitle(fb.title ?? `${bf.name}战役`);
         onSpawned?.({ attacker, defender });
         gameLog('expedition',
-            `⚔️ [战场]【${fb.title ?? bf.name}】开打：${attacker.name} vs ${defender?.name ?? scriptSiegeCity?.name ?? '?'}`
+            `⚔️ [战场]【${fb.title ?? bf.name}】开打：${attacker.name} vs ${defender.name}`
             + ` @(${fb.location?.lat}, ${fb.location?.lng}) [${fb.type ?? 'field_battle'}]`);
 
         // 🔴 [2026-09-16 主人定]「必须严格符合历史，该攻城就是攻城，该野战就野战。如果是攻城战，战斗要改据点归属。一切按历史，无论输赢。」
@@ -703,12 +588,9 @@ export class HistoricalEventManager {
                 this.withdrawBattlefieldLegions(bf.name, fb, attacker, defender);
             });
         } else {
-            // 野战推演（野战守方必是军团：只有剧本攻城战才不造守方军团，见上）
-            if (!defender) return `【${bf.name}】守方军团没能建起来`;
             this.fieldBattleManager.handleFieldBattleEvent(
                 {
                     ...fb, attackerLegionName: attacker.name, defenderLegionName: defender.name,
-                    ...(stands ? { attackerStand: stands.attacker, defenderStand: stands.defender } : {}),
                 },
                 () => {
                     this.battlefieldBattleRunning = null;

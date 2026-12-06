@@ -1,9 +1,12 @@
 /**
  * 跟拍行军：沿行进方向多预取几圈瓦片，减少「镜头先到、底图后到」的露边。
  *
+ * 只给底图 TileLayer 与陆海 DEM/水域预取用。
+ * 🔴 禁止装到 HillshadeLayer：晕渲靠 Worker 现算，前方多圈会跟屏内块抢算力。
+ *
  * Leaflet GridLayer 只按当前视口拉新瓦片，keepBuffer 只管离开后不立刻卸。
- * 高速 panBy 时前缘永远要等新块下载 —— 这里把 `_getTiledPixelBounds` 在行进方向加宽，
- * 让 `_update` / move 节流更新自然多请求前方瓦片；静止时 hint≈0，行为与改前一致。
+ * 高速 panBy 时把 `_getTiledPixelBounds` 在行进方向加宽，让 `_update` 多请求前方瓦片；
+ * 静止时 hint≈0，行为与改前一致。
  */
 import type L from 'leaflet';
 
@@ -19,10 +22,6 @@ let panHintY = 0;
 export function noteMapPanHint(dx: number, dy: number): void {
     panHintX = panHintX * 0.7 + dx * 0.3;
     panHintY = panHintY * 0.7 + dy * 0.3;
-}
-
-export function getMapPanHint(): { x: number; y: number } {
-    return { x: panHintX, y: panHintY };
 }
 
 /**
@@ -54,7 +53,7 @@ type GridLayerInternal = L.GridLayer & {
     __dirPrefetchInstalled?: boolean;
 };
 
-/** 给底图 / 晕渲等 GridLayer 装方向加宽（只装一次） */
+/** 给底图 TileLayer 装方向加宽（只装一次；勿装晕渲） */
 export function installDirectionalPrefetchOnLayer(layer: L.GridLayer): void {
     const gl = layer as GridLayerInternal;
     if (gl.__dirPrefetchInstalled) return;

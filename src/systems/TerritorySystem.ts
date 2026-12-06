@@ -34,7 +34,6 @@ import { CITY_WONDER, CITY_WONDER_EXTRA } from '../data/CityWonders';
 import { getWonderGateYear, isWonderFounded } from '../data/wonderFoundedYears';
 import { roadRegistry } from '../roads/RoadRegistry';
 import { CityAssetManager } from '../assets/CityAssetManager';
-import { isScriptPeriod } from '../events/scriptPeriod';
 // [PERF] Import Territory Worker
 import TerritoryWorker from '../workers/TerritoryWorker?worker';
 import { TerritoryRequest, TerritoryResponse } from '../workers/TerritoryWorker';
@@ -3668,10 +3667,7 @@ export class TerritorySystem {
     public static hasCitySprite(city: City): boolean { return !TerritorySystem.spriteFilter || TerritorySystem.spriteFilter(city); }
 
     private static buildCityLabelHtml(city: City, fadeIn = false, dim = false): string {
-        // 🔴 [2026-09-27 主人定「不在据点显示兵力」] **剧本期（历史教程）据点标签一律不带兵力数字**：
-        //    这是历史剧本，不是乱斗数值面板；也免得「那一年这城驻多少兵」穿帮。
-        //    乱斗模式照旧显示兵力。
-        const troopsSpan = isScriptPeriod() ? '' : `
+        const troopsSpan = `
             <span style="
                 color: #f0c75e; font-weight: bold;
                 text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
@@ -3957,7 +3953,7 @@ export class TerritorySystem {
             if (el) {
                 const contentEl = el.querySelector('.city-label-content');
                 const spans = contentEl?.querySelectorAll('span');
-                if (!isScriptPeriod() && spans && spans.length >= 2) {
+                if (spans && spans.length >= 2) {
                     const nextTroopText = TerritorySystem.formatTroopsLabel(city.troops ?? 0);
                     if (spans[0].textContent !== city.name) spans[0].textContent = city.name;
                     if (spans[1].textContent !== nextTroopText) spans[1].textContent = nextTroopText;
