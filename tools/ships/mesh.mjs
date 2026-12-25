@@ -11,8 +11,8 @@ export const strSeed = s => { let h = 2166136261; for (const c of s) h = Math.im
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 export const norm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 
-/** 花样：0 素面 1 船壳板（横缝）2 甲板（顺缝）3 布帆 4 硬帆（竹篾横条）5 席、草、芦苇 6 瓦 7 金属 8 皮 9 布旗 10 龟甲 */
-export const M = { plain: 0, plank: 1, deck: 2, cloth: 3, batten: 4, mat: 5, tile: 6, metal: 7, hide: 8, flag: 9, scute: 10 };
+/** 花样：0 素面 1 船壳板（横缝）2 甲板（顺缝）3 布帆 4 硬帆（竹篾横条）5 席、草、芦苇 6 瓦 7 金属 8 皮 9 布旗 10 龟甲 11 破帆 */
+export const M = { plain: 0, plank: 1, deck: 2, cloth: 3, batten: 4, mat: 5, tile: 6, metal: 7, hide: 8, flag: 9, scute: 10, torn: 11 };
 
 export class Mesh {
     constructor() { this.v = []; this.n = 0; }
