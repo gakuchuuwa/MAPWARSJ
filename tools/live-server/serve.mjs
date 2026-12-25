@@ -1,5 +1,5 @@
 /**
- * 晋级赛直播版的网页服务：只发打包好的程序和 public 里的素材，再把 /live-api 转给弹幕服务。
+ * 晋级赛直播版的网页服务：发打包好的程序和 public 里的素材，把 /live-api 转给弹幕服务，并接 F2 立绘校正的读写。
  * 不带 Vite、不监听文件、不会让页面刷新；由 start.mjs 拉起，崩了自动重启。
  * 用法：node serve.mjs <打包目录> <public 目录>
  */
@@ -7,12 +7,14 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pipeline } from 'node:stream';
+import { fileURLToPath } from 'node:url';
 
 // 与开发版同一个地址：浏览器按「地址＋端口」存晋级赛进度和音量，换端口就全没了
 export const PORT = 5173;
 export const HOME = '/?quickbattle=1';
 const LIVE_API = { host: '127.0.0.1', port: 8787 };
 const ROOTS = process.argv.slice(2, 4).map((dir) => path.resolve(dir));
+const PROJECT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const LOOPBACK = new Set(['127.0.0.1', '::1', '::ffff:127.0.0.1']);
 const TYPES = {
     '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
@@ -36,6 +38,20 @@ function proxyLiveApi(req, res) {
     req.pipe(up);
 }
 
+/** F2 立绘校正：与开发版共用 tools/portrait-api.ts，第一次用到才加载；加载失败只影响 F2，不影响直播 */
+let portraitApi = null;
+async function servePortraitApi(pathname, req, res) {
+    portraitApi ??= import('../portrait-api.ts').then((m) => m.createPortraitApi(PROJECT));
+    let api;
+    try { api = await portraitApi; } catch (error) { portraitApi = null; throw error; }
+    const run = Object.hasOwn(api, pathname) ? api[pathname] : null;
+    // 会改文件的请求只认本页发来的，别的网站借浏览器发来的不收
+    const origin = req.headers.origin;
+    if (!run || (req.method !== 'GET' && origin && origin !== `http://${req.headers.host}`)) { res.writeHead(run ? 403 : 404); res.end(); return; }
+    res.setHeader('cache-control', 'no-store');
+    run(req, res);
+}
+
 /** 先找打包目录，再找 public；越出目录或不是文件都算没有 */
 async function findFile(pathname) {
     for (const root of ROOTS) {
@@ -52,6 +68,7 @@ async function handle(req, res) {
     const url = new URL(req.url || '/', 'http://localhost');
     if (url.pathname.startsWith('/live-api/')) { proxyLiveApi(req, res); return; }
     if (url.pathname === '/__live-health') { res.writeHead(200, { 'cache-control': 'no-store' }); res.end('mapwar-live'); return; }
+    if (url.pathname.startsWith('/api/')) { await servePortraitApi(url.pathname, req, res); return; }
     if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(404); res.end(); return; }
     if ((url.pathname === '/' && !url.search) || url.pathname === '/quick-battle.html') {
         res.writeHead(302, { location: HOME, 'cache-control': 'no-store' }); res.end(); return;
@@ -95,4 +112,4 @@ server.keepAliveTimeout = 65_000;
 process.on('disconnect', () => process.exit(0));
 server.on('error', (error) => { console.error('[直播版] 网页服务起不来：', error.message); process.exit(1); });
 // 与 Vite 一样占住双栈地址：直播时再开开发版，Vite 会自动让到 5174；别的电脑来访由 LOOPBACK 挡掉
-server.listen(PORT, '::', () => console.log(`[直播版] 网页服务已启动：http://localhost:${PORT}${HOME}`));
+server.listen(Number(process.env.MAPWAR_LIVE_PORT) || PORT, '::', () => console.log(`[直播版] 网页服务已启动：http://localhost:${PORT}${HOME}`));

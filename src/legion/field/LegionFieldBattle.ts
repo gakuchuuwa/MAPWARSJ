@@ -400,6 +400,10 @@ function startFieldBattleBetween(
         const endIdx = endLegions.findIndex((l) => l.id === endFollowedId);
         const follower = endLegions[endIdx];
         const endEnemyPrimary = endOnAtt ? defenderPrimary : attackerPrimary;
+        if (fieldBattleField.isDraw) {
+            speechAnnouncer.announceFieldBattleDraw(displayFactionOf(follower), displayFactionOf(endEnemyPrimary));
+            return;
+        }
         const endFollowerFaction = endOnAtt ? attFaction : defFaction;
         const endFlR = fieldBattleField.getInitialAttDefRatio();
         const endFollowerR = endOnAtt ? endFlR : (1 / Math.max(endFlR, 0.001));

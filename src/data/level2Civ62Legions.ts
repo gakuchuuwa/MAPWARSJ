@@ -526,7 +526,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'SHU_CASTLE_AGE3', castleName: '巴蜀 汉式斗拱望楼',
         formationMode: 'balance_yoke',
         shipId: 'INCENDIARY_SHIP',
-        commanderUnit: 'hero_zhangfei',
+        commanderUnit: 'hero_liubei',
         slots: [
             { type: 'elite_white_feather_guard', count: 4 },
             { type: 'chukonu', count: 2 },
@@ -543,7 +543,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         castleId: 'SHU_CASTLE_AGE3', castleName: '巴蜀 汉式斗拱望楼',
         formationMode: 'balance_yoke',
         shipId: 'FIRE_GALLEY',
-        commanderUnit: 'hero_liubei',
+        commanderUnit: 'hero_zhangfei',
         // 🔴 [2026-10-16 主人令] 城堡兵普通档进同文化封建军团：蜀白毦兵（普通档）替下借来的中国诸葛弩。
         slots: [
             { type: 'liao_dao', count: 4 },
@@ -711,7 +711,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         slots: [
             { type: 'elite_liao_dao', count: 4 },
             { type: 'elite_iron_pagoda', count: 2 },
-            { type: 'kipchak', count: 3 },
+            { type: 'khan', count: 3 },
         ],
     },
     // ── 白山黑水 · 帝国时代 · 帝国时代八旗军团　（三级升二级）────────────────
@@ -4291,7 +4291,7 @@ export const LEVEL_2_CIV_62_LEGIONS: Level2CivLegionDef[] = [
         slots: [
             { type: 'hill_tribesman', count: 4 },
             { type: 'recurve_bowman', count: 3 },
-            { type: 'kipchak', count: 2 },
+            { type: 'elite_kipchak', count: 2 },
         ],
     },
     // ── 西域 · 帝国时代 · 帝国时代叶尔羌军团　（本次新建）────────────────

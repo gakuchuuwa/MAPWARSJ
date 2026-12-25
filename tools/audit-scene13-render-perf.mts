@@ -9,7 +9,7 @@
  */
 import { readFileSync } from 'node:fs';
 
-/** 每帧都会执行的绘制文件（开场烘图、换场淡出的不算） */
+/** 每帧都会执行的绘制文件（开场烘图、换场淡出的不算；写成「??=」的只在头一次建，也不算） */
 const PER_FRAME = ['Scene13Render', 'Scene13ProjectilesAndFx'];
 const COSTLY: [RegExp, string][] = [
     [/\.createPattern\(/, '每帧重建纹理图案'],
@@ -22,7 +22,7 @@ const COSTLY: [RegExp, string][] = [
 let fail = 0;
 for (const name of PER_FRAME) {
     const lines = readFileSync(`src/ui/scene13/${name}.ts`, 'utf8').split('\n');
-    const hits = lines.flatMap((line, i) => /^\s*(?:\*|\/\/)/.test(line) ? [] : COSTLY.filter(([re]) => re.test(line)).map(([, what]) => `${name}.ts:${i + 1} ${what}：${line.trim().slice(0, 100)}`));
+    const hits = lines.flatMap((line, i) => /^\s*(?:\*|\/\/)|\?\?=/.test(line) ? [] : COSTLY.filter(([re]) => re.test(line)).map(([, what]) => `${name}.ts:${i + 1} ${what}：${line.trim().slice(0, 100)}`));
     if (hits.length) { fail += hits.length; hits.forEach((h) => console.log(`  🔴 ${h}`)); }
     else console.log(`  ✅ ${name}.ts 没有昂贵画法`);
 }

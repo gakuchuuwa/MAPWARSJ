@@ -4632,6 +4632,10 @@ export class Scene13GroundLayerGL {
     if (this.paintAtlasTex) gl.deleteTexture(this.paintAtlasTex);
     if (this.mudTex) gl.deleteTexture(this.mudTex);
     if (this.cloudTex) gl.deleteTexture(this.cloudTex);
+    if (this.paintAtlasCanvas) {
+      this.paintAtlasCanvas.width = this.paintAtlasCanvas.height = 0;   // 64MB 像素当场归还
+      this.paintAtlasCanvas = null;
+    }
     // 程序不删：按上下文缓存给下一场复用（见 getProgram）
   }
 

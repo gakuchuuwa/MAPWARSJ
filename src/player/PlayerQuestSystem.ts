@@ -1942,25 +1942,8 @@ export class PlayerQuestSystem {
         if (host.isMarching()) return;
         const hPos = host.getPosition();
         const isNavalStandby = fbState.battleCategory === '海战';
-        if (isNavalStandby) {
-            host.isOnSea = true;
-            const hr = host.getRenderer();
-            if (hr) hr.isOnSea = true;
-            if (enemyAlive) {
-                enemyArmy.isOnSea = true;
-                const er = enemyArmy.getRenderer();
-                if (er) er.isOnSea = true;
-            }
-        } else {
-            host.isOnSea = false;
-            const hr = host.getRenderer();
-            if (hr) hr.isOnSea = false;
-            if (enemyAlive) {
-                enemyArmy.isOnSea = false;
-                const er = enemyArmy.getRenderer();
-                if (er) er.isOnSea = false;
-            }
-        }
+        host.holdSeaForm(isNavalStandby);
+        if (enemyAlive) enemyArmy.holdSeaForm(isNavalStandby);
         const hostTarget = enemyAlive
             ? enemyArmy.getPosition()
             : (getEuclideanDistance(hPos, targetPos) >= 0.01 ? targetPos : { lat: hPos.lat, lng: hPos.lng + 0.03 });
@@ -2209,12 +2192,8 @@ export class PlayerQuestSystem {
                 const ePos = enemyArmy.getPosition();
                 // 是否海战只看事件的战役属性（battleCategory === '海战'），禁靠坐标或船态猜测
                 const sea = fbState.battleCategory === '海战';
-                host.isOnSea = sea;
-                enemyArmy.isOnSea = sea;
-                const hr = host.getRenderer();
-                const er = enemyArmy.getRenderer();
-                if (hr) hr.isOnSea = sea;
-                if (er) er.isOnSea = sea;
+                host.holdSeaForm(sea);
+                enemyArmy.holdSeaForm(sea);
                 const toHost = [{ lat: hPos.lat, lng: hPos.lng, sea }];
                 const toEnemy = [{ lat: ePos.lat, lng: ePos.lng, sea }];
                 if (fbState.role === 'defender') {
@@ -2364,17 +2343,8 @@ export class PlayerQuestSystem {
         if (fbState.enemyGeneralId) enemyArmy.generalId = fbState.enemyGeneralId;
         if (fbState.enemyPortrait) enemyArmy.portraitPath = fbState.enemyPortrait;
         const isNavalBattle = fbState.battleCategory === '海战';
-        if (isNavalBattle) {
-            host.isOnSea = true;
-            enemyArmy.isOnSea = true;
-        } else {
-            host.isOnSea = false;
-            enemyArmy.isOnSea = false;
-            const hr = host.getRenderer();
-            const er = enemyArmy.getRenderer();
-            if (hr) hr.isOnSea = false;
-            if (er) er.isOnSea = false;
-        }
+        host.holdSeaForm(isNavalBattle);
+        enemyArmy.holdSeaForm(isNavalBattle);
         enemyArmy.setPosition(spawnPos.lat, spawnPos.lng);
         enemyArmy.lastPath = isNavalBattle
             ? [{ lat: spawnPos.lat, lng: spawnPos.lng, sea: true }, { lat: hPos.lat, lng: hPos.lng, sea: true }]
@@ -2801,6 +2771,11 @@ export class PlayerQuestSystem {
         if (chronicle) {
             const heroAttached = this.deps.hero.isAttached();
             const lastPos = host ? { ...host.getPosition() } : { lat: fbState!.targetLat, lng: fbState!.targetLng };
+            // 打过了、两边的军团都还在＝相持未决（黄天荡），不报失利；要在清理撤下敌军之前看
+            const enemyArmy = fbState?.enemyArmyId ? this.deps.legionManager.getLegionById(fbState.enemyArmyId) : undefined;
+            const stalemate = fbState?.battleType === 'field' && !!fbState.engaged
+                && !!host && !host.isDestroyed && host.getTroops() > 0
+                && !!enemyArmy && !enemyArmy.isDestroyed && enemyArmy.getTroops() > 0;
             this.cleanupFirstBattleState(q, false);
             if (!fbState?.engaged && host && !host.isDestroyed) {
                 if (fbState?.battleType === 'siege' && fbState?.role === 'attacker') {
@@ -2840,8 +2815,8 @@ export class PlayerQuestSystem {
                     host.destroy();
                 }
             }
-            this.deps.notify(`⚔️ 【${fbState?.battleName ?? '编年史战役'}】战失利，历史洪流仍往前推进`);
-            gameLog('expedition', `[编年史] 战败收场（按史续推）：${q.generalName}【${fbState?.battleName ?? ''}】`);
+            this.deps.notify(`⚔️ 【${fbState?.battleName ?? '编年史战役'}】${stalemate ? '相持未决' : '战失利'}，历史洪流仍往前推进`);
+            gameLog('expedition', `[编年史] ${stalemate ? '相持' : '战败'}收场（按史续推）：${q.generalName}【${fbState?.battleName ?? ''}】`);
             this.chronicleAfterBattle(q, survivingHost, fbState?.battleId, lastPos, heroAttached);
             return;
         }

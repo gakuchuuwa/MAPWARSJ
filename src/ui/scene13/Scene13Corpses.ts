@@ -1,5 +1,5 @@
 /**
- * 尸体：倒地、随河漂走、烙进地面。
+ * 尸体：倒地、随河漂走、躺在地上慢慢淡没（见 Scene13CorpseGround）。
  *
  * [2026-12-24 主人令整理 Scene13WarLayer.ts] 从主文件原样搬出，逻辑一行未改；写法同 Scene13Render.ts：
  * 函数以 `this: Scene13WarLayer` 调用，状态仍在战斗主类上。
@@ -7,13 +7,13 @@
 // 与主文件互相引用：只在函数调用时取值，模块加载期不读
 import { Scene13WarLayer } from '../Scene13WarLayer';
 import { WAR_TYPES } from '../../data/WarTypes';
-import { FLEE_CONTAGION_MAX, FLEE_CONTAGION_R, FLEE_CONTAGION_SEC, FLEE_CONTAGION_STEP, FLEE_SPD, UNIT_PX, corpseKeepChance } from './Scene13CombatMath';
+import { FLEE_SPD, UNIT_PX } from './Scene13CombatMath';
 import { Scene13GroundLayerGL, TAC_MAP_HALF_H, TAC_MAP_HALF_W, TAC_TILE_H, TAC_TILE_W } from './Scene13GroundLayerGL';
 import { DEATH_ANIM, SUICIDE_TYPES } from './Scene13ProjectilesAndFx';
-import { CORPSE_SHADE_COLOR, CORPSE_SHADE_SCALE } from './Scene13BattleLook';
+import { countsAsTroop, fewLeft } from './Scene13Finale';
 import type { WarCorpse, WarMan } from './Scene13Types';
 
-/** 每帧最多烙进地面的尸体数（见 stepCorpses）：【败】一次几百具时分摊到后续几帧 */
+/** 每帧最多放到地面的尸体数（见 stepCorpses）：【败】一次几百具时分摊到后续几帧 */
 const CORPSE_BAKE_PER_FRAME = 24;
 const RIVER_CORPSE_DRIFT_LIMIT = 64;
 const RIVER_CORPSE_DRIFT_INTERVAL = 2;
@@ -26,11 +26,9 @@ const RIVER_CORPSE_AXES = Array.from({ length: 8 }, (_, i) => {
     return { x: Math.cos(angle), y: Math.sin(angle) };
 });
 
-/** 兵阵亡去向：累加器裁定留尸体（死亡动画→烙地面）还是溃逃（反向移动渐隐）——主人 2026-08-16 */
+/** 兵阵亡去向：留尸体（死亡动画→躺在地面慢慢淡没）还是溃逃（反向移动渐隐），一比一轮着来 */
 export function pushCorpse(this: Scene13WarLayer, m: WarMan): void {
     // 死人打点：唯一的死亡入口，卡死检测（NO_KILL_SEC）就靠它。留尸/溃逃两条路都要记。
-    // 各方阵亡人口（败战计、攻城器械也算：士气只看自己死了多少）
-    this.deadPop[m.f] += Math.max(1, m.pop || 1);
     this.lastKillSec = this.battleSec;
     // 🔴 自爆单位（火焰骆驼/爆破兵）被击杀：满载火油炸药当场殉爆，绝不留四蹄站立的假尸体，永不逃跑
     if (SUICIDE_TYPES.has(m.key)) {
@@ -60,14 +58,19 @@ export function pushCorpse(this: Scene13WarLayer, m: WarMan): void {
         this.corpses.push({ x: m.x, y: m.y, f: m.f, key: m.key, dir: Math.floor(Math.random() * 8), t: 0 });
         return;
     }
-    // 🔴 [2026-10-27 主人令「败战计改为全为尸体」] 被「败」计折损的兵一律留尸体，不走留尸累加器（取代 10-21「溃逃不留尸」）
-    // 晋级赛一方最后一个兵必倒在原地，不许变成溃逃淡出：导播要给他特写。
+    // 🔴 [2026-10-27 主人令「败战计改为全为尸体」] 被「败」计折损的兵一律留尸体，不参加一比一
+    // 🔴 [2026-12-25 主人「不要逃跑」] 晋级赛任一方再无后援、只剩十个兵以内：双方阵亡的都倒在原地，不许溃逃。
     const forceCorpse = (m as WarMan & { forceCorpse?: boolean }).forceCorpse === true
-        || (!!this.tournament && !this.troopPools.some(p => p.f === m.f && p.pool > 0)
-            && !this.men.some(o => o !== m && o.f === m.f && o.hp > 0 && !o.siegeW && o.pop > 0));
-    if (forceCorpse || this.takeCorpseSlot(m)) {
+        || (!!this.tournament && (fewLeft(0, this.men, this.troopPools) || fewLeft(1, this.men, this.troopPools)));
+    if (forceCorpse || this.takeCorpseSlot(m.f)) {
         if (!mk.includes('elephant') && !mk.includes('wagon') && !mk.includes('chariot') && Math.random() < 0.35) {
             this.playBattleSound(this.statsFor(m.key, m.f).cls === 'cav' ? 'death_horse' : 'death_infantry', m.x, m.y);
+        }
+        // 晋级赛一方最后倒下的兵：特写里看着他倒，朝向接着生前的，不突然转身，也不随河水漂走
+        const finale = this.tournament?.finale;
+        if (finale && !this.troopPools.some(p => p.f === m.f && p.pool > 0) && !this.men.some(o => o !== m && o.f === m.f && countsAsTroop(o))) {
+            this.corpses.push(finale.corpse = { x: m.x, y: m.y, f: m.f, key: m.key, dir: m.dir, t: 0, drift: false });
+            return;
         }
         // 尸体朝向随机：每具倒向不同方向，避免全部同朝向呆板（主人 2026-08-21 定）
         this.corpses.push({ x: m.x, y: m.y, f: m.f, key: m.key, dir: Math.floor(Math.random() * 8), t: 0 });
@@ -88,28 +91,11 @@ export function pushCorpse(this: Scene13WarLayer, m: WarMan): void {
 }
 
 /**
- * 这具尸体留不留？[2026-11-11 主人定：前期大多留尸、后期大多溃逃，按各方自己的损失比例] 取代 08-22 的固定 40%。
- * 用**累加器**而不是随机丢弃：每具加本方当时的留尸概率，攒够 1 才留一具 —— 均匀取样，
- * 随机丢弃会让尸体分布斑驳。
+ * 这一个留尸体还是逃跑？
+ * 🔴 [2026-12-25 主人「把战术模式中所有模式的尸体和逃跑改为1：1」] 每一方自己轮着来：倒一个、跑一个，全场从头到尾一样。
  */
-export function takeCorpseSlot(this: Scene13WarLayer, m: WarMan): boolean {
-    // 🔴 [2026-11-11 主人定] 留尸概率只看这一方自己的损失比例（见 corpseKeepChance），
-    //    再按「逃跑传染」压低：附近刚有同袍溃逃，这个兵也更容易跑。
-    const f = m.f as 0 | 1;
-    let keep = corpseKeepChance(this.deadPop[f] / Math.max(1, this.initPool[f]));
-    let near = 0;
-    const r2 = FLEE_CONTAGION_R * FLEE_CONTAGION_R;
-    for (const fl of this.fleers) {
-        if (fl.f !== f || fl.t > FLEE_CONTAGION_SEC) continue;
-        const dx = fl.x - m.x, dy = fl.y - m.y;
-        if (dx * dx + dy * dy <= r2) near++;
-    }
-    keep = Math.max(0.25, keep - Math.min(FLEE_CONTAGION_MAX, near * FLEE_CONTAGION_STEP));
-    // 累加器取样（不随机丢弃）：攒够 1 留一具，尸体分布均匀不斑驳
-    this.corpseAcc[f] += keep;
-    if (this.corpseAcc[f] < 1) return false;
-    this.corpseAcc[f] -= 1;
-    return true;
+export function takeCorpseSlot(this: Scene13WarLayer, f: 0 | 1): boolean {
+    return (this.corpseTurn[f] = !this.corpseTurn[f]);
 }
 
 /** 地形未记录上下游，统一顺风向按「从左向右」（纯南北竖河取从上向下）确定全河流向。 */
@@ -135,12 +121,13 @@ function getRiverCorpseFlow(this: Scene13WarLayer, ground: Scene13GroundLayerGL)
 }
 
 /**
- * 尸体推进：死亡动画播完后，部分河中尸体先漂行，再烙进地面。
+ * 尸体推进：死亡动画播完后，部分河中尸体先漂行，再交给 CorpseGround 躺在地上慢慢淡没。
  * 🔴 [2026-10-27 主人报「释放败战计，就是减兵，会卡一下」] 【败】同一帧折损几百人且全部留尸 ⇒ 3 秒后几百具同帧播完、
  *    同帧 bakeCorpse（每具一次带 filter 的 drawImage）⇒ 一帧卡住。每帧最多烙 CORPSE_BAKE_PER_FRAME 具，
  *    其余照旧按死亡末帧逐帧画着（Scene13Render 里 fr ≥ DEATH_ANIM 冻结末帧），下几帧再烙，画面不变。
  */
 export function stepCorpses(this: Scene13WarLayer, dt: number): void {
+    this.corpseGround.step(dt);
     let baked = 0;
     let drifting = 0;
     const gl = this.groundLayerGL;
@@ -214,11 +201,9 @@ export function stepCorpses(this: Scene13WarLayer, dt: number): void {
     if (baked > 0) this.corpses = this.corpses.filter(c => c.keep !== true);
 }
 
-/** 把一具尸体的死亡末帧永久烙进地面图（留不留已由 takeCorpseSlot 裁定） */
+/** 把一具尸体的死亡末帧放到地面上（留不留已由 takeCorpseSlot 裁定） */
 function bakeCorpse(this: Scene13WarLayer, c: WarCorpse): boolean {
     this.lastBakeCorpseAt = performance.now();
-    const g = this.groundCtx;
-    if (!g) return false;
     const b = this.bank[c.key];
     if (!b) return false;
     const img = b.sets.die?.[c.f]?.[c.dir];
@@ -275,41 +260,6 @@ function bakeCorpse(this: Scene13WarLayer, c: WarCorpse): boolean {
         dh = px;
     }
 
-    if (inWater) {
-        // 🔴 [2026-10-15 主人令「尸体能做成在水下吗」] 水域尸体沉入水下：
-        //   ① 先用 destination-out 擦除同位置旧尸体的重叠不透明度，防止密集叠死把水面叠成 100% 不透明；
-        //   ② 再以水下蓝青滤镜 + 0.38 半透明烙入，让蓝色水体透出，视觉上呈沉入水底效果。
-        g.save();
-        g.globalCompositeOperation = 'destination-out';
-        g.globalAlpha = 1.0;
-        g.drawImage(stamp, 0, 0, srcW, srcH, dx, dy, dw, dh);
-        g.globalCompositeOperation = 'source-over';
-        g.globalAlpha = 0.38;
-        g.drawImage(stamp, 0, 0, srcW, srcH, dx, dy, dw, dh);
-        g.restore();
-    } else {
-        // [环境融入] 仅做轻微压暗。去除 sepia（战场底色因地貌多变），保持 100% 不透明
-        g.drawImage(stamp, 0, 0, srcW, srcH, dx, dy, dw, dh);
-        bakeCorpseShade.call(this, stamp, dx, dy, dw, dh);
-    }
-    this.groundHasContent = true;
+    this.corpseGround.add({ stamp, x: dx, y: dy, w: dw, h: dh, footX: gx, footY: gy, water: inWater, born: this.corpseGround.clock - c.t });
     return true;
-}
-
-/** 同一具尸体再烙一份纯色低清剪影，见 Scene13BattleLook.drawCorpseShade */
-function bakeCorpseShade(this: Scene13WarLayer, stamp: HTMLCanvasElement, dx: number, dy: number, dw: number, dh: number): void {
-    if (!this.corpseShade) {
-        this.corpseShade = document.createElement('canvas');
-        this.corpseShade.width = Math.ceil(TAC_MAP_HALF_W * 2 * CORPSE_SHADE_SCALE);
-        this.corpseShade.height = Math.ceil(TAC_MAP_HALF_H * 2 * CORPSE_SHADE_SCALE);
-    }
-    const g = this.corpseShade.getContext('2d');
-    if (!g) return;
-    g.save();
-    g.scale(CORPSE_SHADE_SCALE, CORPSE_SHADE_SCALE);
-    g.drawImage(stamp, dx, dy, dw, dh);
-    g.globalCompositeOperation = 'source-atop';
-    g.fillStyle = CORPSE_SHADE_COLOR;
-    g.fillRect(dx, dy, dw, dh);
-    g.restore();
 }

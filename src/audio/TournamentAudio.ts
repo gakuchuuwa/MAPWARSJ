@@ -3,23 +3,29 @@ import type { SoundKey } from './AudioManager';
 // 晋级赛直播。以各音效原有的音量、分类滑杆为基准，依次为解说间歇、解说开口。
 // 实测六计约 -13 LUFS，弓弦约 -33 LUFS，不能按同一比例压低。密集齐射另留叠加余量。
 const LEVELS: Partial<Record<SoundKey, readonly [number, number]>> = {
-    land_contact: [0.40, 0.20],
+    land_contact: [0.42, 0.21],
     battle_loop: [0.40, 0.20],
-    naval_battle_loop: [0.40, 0.20],
+    naval_battle_loop: [0.42, 0.21],
+    march_loop: [1, 0.5],
+    cavalry_march_loop: [1, 0.5],
     arrow_fire: [1.35, 0.95],
-    arrow_storm: [0.80, 0.42],
-    battle_horn: [1.45, 0.90],
+    arrow_storm: [0.82, 0.44],
+    battle_horn: [0.95, 0.60],
     gun_fire: [0.95, 0.62],
     explosion: [1.30, 0.95],
-    siege_launch: [0.65, 0.34],
-    siege_impact: [0.75, 0.38],
-    wall_collapse: [0.36, 0.17],
-    building_collapse: [1.25, 0.85],
+    siege_launch: [0.68, 0.36],
+    siege_impact: [0.78, 0.42],
+    wall_collapse: [0.52, 0.28],
+    building_collapse: [1.35, 0.95],
     monk_cast: [0.50, 0.26],
     elephant_attack: [0.75, 0.40],
     elephant_die: [0.75, 0.40],
-    battle_victory: [0.70, 0.32],
-    general_skill: [0.55, 0.28],
+    battle_victory: [0.72, 0.34],
+    tournament_wave_drum: [0.86, 0.46],
+    tournament_sortie_horn: [0.80, 0.46],
+    tournament_viewer_rally: [0.68, 0.36],
+    tournament_champion_fanfare: [0.95, 0.48],
+    general_skill: [0.58, 0.30],
     weather_sandstorm_loop: [0.24, 0.10],
 };
 
@@ -37,7 +43,7 @@ export const SHOT_LEVELS: Record<TournamentShot, readonly [number, number]> = {
 export function tournamentBattleGain(key: SoundKey, speaking: boolean): number {
     const level = LEVELS[key];
     if (level) return level[speaking ? 1 : 0];
-    if (key.startsWith('skill_')) return speaking ? 0.15 : 0.32;
+    if (key.startsWith('skill_')) return speaking ? 0.26 : 0.48;
     if (key.startsWith('weather_')) return speaking ? 0.23 : 0.48;
     return speaking ? 0.55 : 0.90;
 }
@@ -71,7 +77,7 @@ export class TournamentAudio {
             this.voiceLevel = new GainNode(ctx, { gain: master });
             this.voice.connect(presence).connect(level).connect(this.voiceLevel).connect(ctx.destination);
 
-            // 多发命中共用一条压缩器，城墙连塌不会压低解说。末级衰减抵消浏览器的自动增益。
+            // 多发命中共用一条压缩器，城墙连塌不会压低解说。末级 0.48 正好抵消浏览器压缩器的自动增益（约 2 倍），不是额外衰减；哪种音效轻了改 LEVELS，别动这里。
             this.effects = new DynamicsCompressorNode(ctx, { threshold: -15, knee: 8, ratio: 4, attack: 0.003, release: 0.22 });
             this.effects.connect(new GainNode(ctx, { gain: 0.48 })).connect(ctx.destination);
             void this.loadDirections(ctx, this.effects).catch(error => {

@@ -115,6 +115,11 @@ export class UnitRenderer implements IAnimatedUnit {
         return (this.unit as any).generalId;
     }
 
+    /** 军团所属文化区：认不出武将和势力军团时，船队按它取 */
+    public get cultureRegion(): string | null {
+        return (this.unit as any).cultureRegion ?? null;
+    }
+
     public get cultureSlots(): string[] | null {
         return (this.unit as any).cultureSlots || null;
     }

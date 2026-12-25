@@ -691,7 +691,8 @@ export const FIRE_LANCER_VOLLEY = 3;
 export const FIRE_LANCER_CHARGE = 30;
 
 /** 穿墙（攀爬城垣/潜行渗透）特种兵白名单：
- *  🔴 [2026-10-13 主人令] 忍者 + 马来爪刀勇士 + 凯尔特靛蓝突袭者 + 图皮战棍勇士（各含普通与精锐） */
+ *  🔴 [2026-10-13 主人令] 忍者 + 马来爪刀勇士 + 凯尔特靛蓝突袭者 + 图皮战棍勇士（各含普通与精锐）
+ *  忍者另有一套（12-25 主人令）：建筑、栅栏也照穿，没出手前敌方看不见，见 Scene13Types 的 isNinja / unseen */
 export const WALL_PASS_TYPES = new Set([
     'ninja',
     'karambit_warrior', 'karambit_warrior_elite',

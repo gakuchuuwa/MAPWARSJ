@@ -15,7 +15,7 @@ export class HowToPlayCard {
         const now = Date.now();
         if (now - this.lastShownAt < MIN_GAP_MS) return;
         this.lastShownAt = now;
-        // 🔴 [2026-11-09 主人「语音播报好长」→「缩成一句」] 只念最关键的一句；六计、押注、送分等细节看底栏面板
+        // 🔴 [2026-11-09 主人「语音播报好长」→「缩成一句」] 只念最关键的一句；押注、送分等细节看底栏面板
         speechAnnouncer.announceViewerNotice(line);
     }
 }

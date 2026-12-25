@@ -12,7 +12,7 @@
  *   - Scene13Skills.ts           ：六计——集计槽、AI 选计、放计结算、伏兵援兵，六计数值也在里面
  *   - Scene13PlayerUnits.ts      ：玩家（乱入者）与维序者的入场、走位、重生、并队
  *   - Scene13CityFight.ts        ：城墙城门倒塌、箭塔与城内建筑射击
- *   - Scene13Corpses.ts          ：尸体倒地、随河漂走、烙进地面
+ *   - Scene13Corpses.ts          ：尸体倒地、随河漂走、慢慢淡没
  *   - Scene13UnitAssets.ts       ：兵模、抛射物、特效素材加载
  *   - Scene13NatureAssets.ts     ：树木、建筑、动物、车船素材加载
  *   - Scene13DecorDraw.ts        ：地物绘制（Scene13Render.ts 调用）
@@ -43,6 +43,7 @@ import { REGION_TO_DE_STYLE, resolveCityDeBuildingStyle } from '../systems/cityD
 import type { BattleType } from '../combat/CombatSystem';
 import type { CityType } from '../types/core';
 import { resolveEnvironmentClimate, freezeWaterOnSnow, SNOW_GROUND_RE, type Scene13ClimatePlan, type Scene13ClimateInput } from './scene13/Scene13EnvironmentGenerator';
+import { fillFlags, passFlags } from './scene13/Scene13SquadFlag';
 import { resolveTimeOfDay, isNightBattle, Scene13TimeOfDayGrader } from './scene13/Scene13TimeOfDay';
 import { selectLegionTechs, applyTechsToStats, normalizeTechCulture66 } from '../systems/MilitaryTechState';
 import type { MilitaryTech, TechCulture } from '../data/MilitaryTechs';
@@ -60,7 +61,6 @@ import { categorizeUnit } from '../legion/formation/deUnitCategories';
 import { computeDeFormationLayout, type DeCategoryGroup } from '../legion/formation/deFormationLayout';
 import type { Scene13PlayerSetup } from '../player/PlayerHero';
 import { withPlayerPeakStats } from '../player/PlayerGrowth';
-import { playerLiveSkillAffects } from '../player/PlayerLiveSkill';
 import { withCommander } from '../data/generalHeroUnits';
 import { currentChronicleEvent } from '../data/chronicle/ChronicleDirector';
 import { isGeneralOnStage } from '../data/generalOnStage';
@@ -74,6 +74,7 @@ import { type TacticalSixSet } from '../data/TacticalSkillCatalog';
 import {
     PASS_VALLEY_DIRS_8,
     type PassValleyDir,
+    isNinja,
     shapeMan,
     type WarBuilding, type ArrowTower, type CityBuildingEntry, type WarSpawn, type WarMan, type ViewerTroop, type ViewerTroopSource, type WarArrow,
     type ProjAsset, type WarFallenFlag, type SceneCloud, type NatureAsset, type DecorSprite,
@@ -136,6 +137,7 @@ import { requestGroundLayerGL } from './scene13/Scene13GroundSetup';
 import { TerrainRouter } from './scene13/Scene13TerrainRouter';
 import { rollTournamentGates, TOURNAMENT_FORT_X, TOURNAMENT_FORT_Y, type TournamentGatePlan } from './scene13/Scene13TournamentGround';
 import { TournamentCamera } from './scene13/Scene13TournamentCamera';
+import { FINALE_LINGER_MS, TournamentFinale } from './scene13/Scene13Finale';
 import { CLASH_DUST, FOOT_DUST, stepBattleDust, battleLookOn } from './scene13/Scene13BattleLook';
 import { FireVeil } from './scene13/Scene13FireLight';
 import { rollTournamentVenue, tournamentGroundKind } from './scene13/Scene13TournamentVenue';
@@ -144,13 +146,15 @@ import { CLEAR_LAND_WEATHER, hitPercent, landWeatherOf, weatherStats } from './s
 import { Scene13WallIndex } from './scene13/Scene13WallIndex';
 import { PerformanceMonitor } from '../debug/PerformanceMonitor';
 import { render } from './scene13/Scene13Render';
-import { initScene13SkillSystem, resolveAutoNextSkill, castViewerSkill, getScene13SkillState, tickScene13Skills, denseClusterCenter, drainSidePool, ambushFlankAnchors, spawnImmediateSkillReinforcements, triggerScene13Skill, castLoafSummary, stepSkillKills, SKILL_FRENZY_DMG, SKILL_FRENZY_ATKSPD, SKILL_SHIELD_TAKEN, SKILL_DEFECT_INVULN_SEC, SKILL_PANIC_TAKEN, SKILL_PANIC_SEC, SKILL_SHIELD_SEC, SKILL_FRENZY_MOVE, SKILL_PANIC_MOVE } from './scene13/Scene13Skills';
+import { initScene13SkillSystem, resolveAutoNextSkill, getScene13SkillState, tickScene13Skills, denseClusterCenter, drainSidePool, ambushFlankAnchors, spawnImmediateSkillReinforcements, triggerScene13Skill, castLoafSummary, stepSkillKills, SKILL_FRENZY_DMG, SKILL_FRENZY_ATKSPD, SKILL_SHIELD_TAKEN, SKILL_DEFECT_INVULN_SEC, SKILL_PANIC_TAKEN, SKILL_PANIC_SEC, SKILL_SHIELD_SEC, SKILL_FRENZY_MOVE, SKILL_PANIC_MOVE } from './scene13/Scene13Skills';
 import { rebuildPlayerCtlLanes, setHeroMoveToScreen, setupPlayerUnits, stepHeroInput, heroDown, syncRepToLiveSquad, respawnRepUnit, keepRepWithTroops } from './scene13/Scene13PlayerUnits';
 import { loadDynMeta, preserveCompletedBank, ensureType, ensureProj, ensureFx } from './scene13/Scene13UnitAssets';
 import { collapseGateSideSegment, collapseOneWall, collapsibleSprites, ensureDestrAssetsFor, collapseToRubble, pickCenterBuilding, applyWallGateFloor, onDefBuildingHit, trackCityBuilding, stepArrowTowers, fireDefBuildingVolley } from './scene13/Scene13CityFight';
-import { loadNatureAsset } from './scene13/Scene13NatureAssets';
+import { perfDoctor } from '../debug/PerfDoctor';
+import { loadNatureAsset, natureAssetBytes, trimNatureCache, NATURE_CACHE_MAX_BYTES } from './scene13/Scene13NatureAssets';
 import { distAt, endpoint, Scene13SiegeFlow, stepsAt, waypoint } from './scene13/Scene13SiegeFlow';
 import { ObstructionIndex, resolveWorldObstructions } from './scene13/Scene13Obstruction';
+import { CorpseGround } from './scene13/Scene13CorpseGround';
 import { pushCorpse, takeCorpseSlot, stepCorpses } from './scene13/Scene13Corpses';
 
 /** 🔴 [2026-10-27 主人令「寻敌优先前方」] search 前方加权：横向距离按 ×1.5、身后距离按 ×2 计（正前方按原距离） */
@@ -205,14 +209,18 @@ export class Scene13WarLayer {
     /** 场上只保留当前两将的出兵口。后续各将预排原有阵型，共享同一场的总兵力与战斗时钟。 */
     tournament: {
         camera: TournamentCamera;
+        /** 最后一个兵的慢动作收场 */
+        finale: TournamentFinale;
         pools: WarSpawn[];
         reserves: { generalId: string; ports: WarSpawn[] }[][];
         /** 本场双方各批出兵基座（上门/下门与落点随机，开局抽定） */
         gates: TournamentGatePlan;
         /** 双方各自的 67 文化（用于左右两座三层要塞分别套用各自文明的 DE 建筑风格） */
         cultures: [string, string];
-        /** 双方各自已上场到第几批（开局首批 = 1，每接下一将 +1；到点必出下一批用，见 spawnTick） */
+        /** 双方各自已上场到第几批（开局首批 = 1，每出一批 +1；到点必出下一批用，见 spawnTick） */
         waveOut: [number, number];
+        /** 双方已领兵上场、还没轮到掌帅的武将，按上场先后，见 tickTournamentCommand */
+        heirs: [string[], string[]];
         /** 双方第五批还在警戒岗上的兵数（出生 +1；全军出击时清零，见 releaseTournamentSentries） */
         sentries: [number, number];
         /** 双方已上阵的观众兵，按上阵先后（给解说用） */
@@ -264,15 +272,15 @@ export class Scene13WarLayer {
     private mudT = 0;
     /** 阴天程度 0～1：雨雪风沙天慢慢收掉阳光光斑 */
     lookOvercast = 0;
-    /** 已烙尸体的低清剪影，用来压暗尸体，关掉美化就不画 */
-    corpseShade: HTMLCanvasElement | null = null;
     /** DE 攻击特效实例（爆炸/炮口焰，一次性生命周期） */
     fxs: WarFx[] = [];
-    /** 六计释放特效：Canvas 手绘大形＋真实受影响士兵高光，付费计另带金色认主扫光。 */
+    /** 六计释放特效，见 scene13/Scene13SkillVfx.ts */
     skillVfx: Scene13SkillVfx[] = [];
     /** DE 攻击特效素材缓存（单组 1 向 / 炮口焰 8 向） */
     fxBank: Record<string, FxAsset> = {};
     fallenFlags: WarFallenFlag[] = [];
+    /** 离下次补队旗还有几秒（见 Scene13SquadFlag） */
+    private squadFlagT = 0;
     /** 场景云（最上层飘动装饰） */
     clouds: SceneCloud[] = [];
     /** 本场季节（0=绿夏 1=橙秋 2=白冬）：start 时定一次，树/湖全场统一，禁混季 */
@@ -288,15 +296,8 @@ export class Scene13WarLayer {
     /** 战场中心坐标（海拔判定用；start 时从 init 读） */
     centerLat: number | undefined;
     centerLng: number | undefined;
-    /**
-     * 地面图（尸体永久层）。🔴 主人 2026-08-11「保留所有尸体」：
-     * 一场打下来双方共 6000 个精灵，全留成活动尸体的话每帧要多画 6000 个、还要参与排序。
-     * 所以死亡动画播完就把最后一帧**烙**进这张图，之后每帧只 drawImage 一次，开销恒定。
-     * 代价：窗口 resize 会丢失已烙的尸体（画布尺寸变了，位置无从换算）。
-     */
-    ground: HTMLCanvasElement | null = null;
-    groundCtx: CanvasRenderingContext2D | null = null;
-    groundHasContent = false;
+    /** 躺在地上的尸体：死亡动画播完就交给它，180 秒慢慢淡没，见 Scene13CorpseGround */
+    readonly corpseGround = new CorpseGround();
     decorSprites: DecorSprite[] = [];
     tacticalAnimals: TacticalAnimal[] = [];
     /** 🔴 [2026-10-31] 战术飞鸟群编号（一递增，一场一个号，与战略动物层 flock 同一概念）：同群共用一个号，见 Scene13GroundSetup */
@@ -324,7 +325,7 @@ export class Scene13WarLayer {
     private tournamentBreachSec = -1;
     /** 野战地形代价寻路（见 Scene13TerrainRouter）；挡路件数变了就重标 */
     /** 野战地形代价寻路器：[0] 通用（晋级赛为左方）；[1] 只在晋级赛建（右方）——双方自家要塞门不同 */
-    private terrainRouter: [TerrainRouter | null, TerrainRouter | null] = [null, null];
+    private terrainRouter: [TerrainRouter | null, TerrainRouter | null, TerrainRouter?] = [null, null];
     private terrainRouterSig = -1;
     private terrainRouterCheckSec = -99;
     private tournamentBreach: boolean[][] = [[false, false, false], [false, false, false]];
@@ -353,6 +354,9 @@ export class Scene13WarLayer {
     /** 🔴 [2026-08-29 主人需求] 攻城战守城 9 建筑（含城堡/城镇中心/城市塔楼）；30 秒随机三形态 + 未坍塌射冷箭 */
     cityBuildings: CityBuildingEntry[] = [];
     natureCache: Record<string, NatureAsset> = {};
+    /** 每个地物/建筑图最近一次被备用的次序，收场清缓存时用 */
+    private natureUsed = new Map<string, number>();
+    private natureTick = 0;
     campTentImages: [Map<string, HTMLCanvasElement>, Map<string, HTMLCanvasElement>] = [new Map(), new Map()];
     /** M3 WebGL 地面层渲染器与底层画布（开战由 requestGroundLayerGL 启用；真实地理＝site 烘焙，非 Scene13RealGeography） */
     glCanvas: HTMLCanvasElement | null = null;
@@ -558,12 +562,10 @@ export class Scene13WarLayer {
     /** 本场场上人口上限 / 补兵触发线（随 troopsPerSprite 缩放，保持一波≈1 万兵） */
     private sideCap = SIDE_CAP;
     private trigger = TRIGGER;
-    /** 尸体保留累加器（每方一个，攒够 1 留一具）：确定性均匀，不随机斑驳。见 corpseKeepChance */
-    corpseAcc: [number, number] = [0, 0];
+    /** 双方上一个阵亡的兵是不是留了尸体，见 takeCorpseSlot */
+    corpseTurn: [boolean, boolean] = [false, false];
     riverCorpseCount = 0;
     readonly riverCorpseFlow = new WeakMap<Scene13GroundLayerGL, { x: number; y: number }>();
-    /** 各方已阵亡人口（象车按 pop 加权，与 initPool 同口径），算留尸/溃逃比例用；每场开局在 initPool 处清零 */
-    deadPop: [number, number] = [0, 0];
     /** 本场已打了多少秒（真实秒，开场列阵也算）。见 HARD_STOP_SEC / NO_KILL_SEC */
     battleSec = 0;
     public battleSpeed: 1 | 10 = 1;
@@ -593,6 +595,8 @@ export class Scene13WarLayer {
     private meleeQuietSec = 0;
     /** 音景此刻是否开着（只为省掉每帧重复调用，start/stop 本身幂等） */
     private contactSfxOn = false;
+    /** 开局接战前的冲锋行军音景（一进入近战立即淡出让位给 land_contact） */
+    private chargeSfxKey: 'march_loop' | 'cavalry_march_loop' | null = null;
     /** 🔴 [2026-12-07] 常规远程兵（弓/弩/标枪/飞斧…）最近的放箭时刻（battleSec），只留最近 RANGED_STORM_WINDOW 秒，喂给远程对射音景 */
     private rangedShotSecs: number[] = [];
     /** 上一次播远程对射「万箭齐发」的 battleSec */
@@ -669,11 +673,7 @@ export class Scene13WarLayer {
     private skillPanicBleedRate: [number, number] = [0.03, 0.03];
     /** 剧本模式历史胜方阵营（0=攻方 / 1=守方 / null=平局或非指定胜负） */
     historicalWinnerSide: 0 | 1 | null = null;
-    /** 玩家（观众）按官职局部释放六计时的持续计时（斥候本人 / 探马本队 / 先锋本排；将军及以上仍走全军计时） */
-    playerSixFrenzyTimer = 0;
-    playerSixShieldTimer = 0;
-    /** 玩家献计在官职范围内的加倍：斥候 ×3、探马 ×2、先锋 ×1.5（将军全军 = 武将同档，不走这里） */
-    playerSixBoost = 1;
+    /** 被法师迷住的兵里最长还剩几秒（tickScene13Skills 据此逐个倒计时） */
     playerSixPanicMaxTimer = 0;
     /** 双方武将技错开释放冷却（秒）：禁止双方同帧同时放技；同时满槽时攻方（0）先放，守方（1）隔 SKILL_CAST_GAP_SEC 再放 */
     skillCastCooldown: number = 0;
@@ -723,9 +723,6 @@ export class Scene13WarLayer {
     /** 🔴 [2026-10-22] 本场是不是小队模式（故事块小仗）；界面与布景据此隐藏军团战专属的东西 */
     public isSkirmish(): boolean { return this.skirmish !== null; }
 
-    /** 见 scene13/Scene13Skills.ts */
-    public castViewerSkill(side: 0 | 1, six: TacticalSixSet, viewerName: string, paid?: boolean): 'cast' | 'wait' | 'closed' { return castViewerSkill.call(this, side, six, viewerName, paid); }
-
     /** 渲染层每帧各读一次；持续余效直接跟随战斗计时，不另存第二份 Buff 状态。 */
     public getScene13SkillVisualState(f: 0 | 1): Scene13SkillVisualState {
         return {
@@ -735,23 +732,6 @@ export class Scene13WarLayer {
         };
     }
 
-    public hasExtraPlayerSkillVisuals(): boolean {
-        return this.playerSixFrenzyTimer > 0
-            || this.playerSixShieldTimer > 0
-            || this.playerSixPanicMaxTimer > 0;
-    }
-
-    public getUnitSkillVisualState(m: WarMan): Scene13SkillVisualState {
-        const affects = this.playerLiveAffects(m);
-        return {
-            frenzy: Math.max(0, this.skillFrenzyTimer[m.f], affects ? this.playerSixFrenzyTimer : 0),
-            shield: Math.max(0, this.skillShieldTimer[m.f], affects ? this.playerSixShieldTimer : 0),
-            panic: Math.max(0, this.skillPanicTimer[m.f], m.playerPanicTimer ?? 0),
-        };
-    }
-
-    /** 正在替哪位观众放计（大字上带他的名字） */
-    viewerCaster: { name: string; paid: boolean } | null = null;
     /** 这一方刚放的那一计叫什么（直播播报用） */
     public lastSkillNameOf(side: 0 | 1): string { return this.lastCastSkillName[side] ?? ''; }
     /** 这一方现在显示的势力名（直播面板用） */
@@ -854,7 +834,7 @@ export class Scene13WarLayer {
      */
     heroClickOrder: { x: number; y: number } | null = null;
     heroMan: WarMan | null = null;
-    /** 🔴 [2026-11-07 主人定·战术模式「乱入者 VS 维序者」] 敌方对峙代表士兵（维序者），属性同兵模、阵亡10秒重整 */
+    /** 🔴 [2026-11-07 主人定·战术模式「乱入者 VS 维序者」] 敌方对峙代表士兵（维序者），血量为同兵模两倍（12-25 主人令），其他属性同兵模、阵亡10秒重整 */
     keeperMan: WarMan | null = null;
     /** 晋级赛：两名代表兵头顶改写两队文明名（[攻方, 守方]），别的模式为 null 照旧乱入者／维序者 */
     repTagNames: [string, string] | null = null;
@@ -919,6 +899,7 @@ export class Scene13WarLayer {
             over: this.over,
             troops: [troops.attacker, troops.defender],
             generalId: [...this.sideGeneralId],
+            out: [...t.waveOut],
             sentry: [t.sentries[0] > 0, t.sentries[1] > 0],
             breach: [[...this.tournamentBreach[0]], [...this.tournamentBreach[1]]],
             casts: [...this.skillCastSeq],
@@ -1051,7 +1032,6 @@ export class Scene13WarLayer {
                     angle: 0,
                     startMs: performance.now(),
                     dur: 2.3,
-                    playerCast: true,
                     anchor,
                     kills: this.playerKills,
                     targets: [],
@@ -1061,45 +1041,25 @@ export class Scene13WarLayer {
         }
     }
 
-    /** 玩家本人的最大血量：历史峰值 + 当场科技/军团血量修正。出生、重整与 HUD 只走这里。 */
+    /** 乱入者、维序者的最大血量：同兵模基数 + 当场科技/军团血量修正，再 ×HERO_HP_MULT。出生、重整、血条与 HUD 只走这里。 */
     public heroMaxHp(key: string, f: number): number {
         return Math.max(1, Math.round(this.statsFor(key, f, true).hp * HERO_HP_MULT));
     }
 
-    /** 玩家技范围只跟官职与既有编队关系走，不读武将技、六计或主将光环。 */
-    playerLiveAffects(m: WarMan): boolean {
-        const setup = this.playerSetup;
-        return !!setup && playerLiveSkillAffects(
-            setup.control, setup.side, m.f, m === this.heroMan, this.playerCtlLanes.has(m.lane),
-        );
-    }
-    unitHasFrenzy(m: WarMan): boolean {
-        return (this.skillFrenzyTimer?.[m.f] ?? 0) > 0 || (this.playerSixFrenzyTimer > 0 && this.playerLiveAffects(m));
-    }
-    private unitHasShield(m: WarMan): boolean {
-        return (this.skillShieldTimer?.[m.f] ?? 0) > 0 || (this.playerSixShieldTimer > 0 && this.playerLiveAffects(m));
-    }
-    /** 玩家献计在官职范围内的加成倍数（武将放的计 = 1）；同时吃到两种取强的 */
-    private frenzyK(m: WarMan): number {
-        const player = this.playerSixFrenzyTimer > 0 && this.playerLiveAffects(m) ? this.playerSixBoost : 0;
-        const general = (this.skillFrenzyTimer?.[m.f] ?? 0) > 0 ? 1 : 0;
-        return Math.max(player, general);
-    }
+    unitHasFrenzy(m: WarMan): boolean { return this.skillFrenzyTimer[m.f] > 0; }
+    private unitHasShield(m: WarMan): boolean { return this.skillShieldTimer[m.f] > 0; }
     private frenzyDmgMul(m: WarMan): number {
-        if (this.tournament) return this.skillFrenzyTimer[m.f] > 0 ? this.skillFrenzyDmg[m.f] : 1;
-        return 1 + (SKILL_FRENZY_DMG - 1) * this.frenzyK(m);
+        if (this.skillFrenzyTimer[m.f] <= 0) return 1;
+        return this.tournament ? this.skillFrenzyDmg[m.f] : SKILL_FRENZY_DMG;
     }
     private frenzyAtkSpdMul(m: WarMan): number {
-        if (this.tournament) return this.skillFrenzyTimer[m.f] > 0 ? TOURNAMENT_SIX.frenzy : 1;
-        return 1 + (SKILL_FRENZY_ATKSPD - 1) * this.frenzyK(m);
+        if (this.skillFrenzyTimer[m.f] <= 0) return 1;
+        return this.tournament ? TOURNAMENT_SIX.frenzy : SKILL_FRENZY_ATKSPD;
     }
-    /** 【胜】受伤倍率：玩家献计按倍数叠乘（×3 ⇒ 0.4³ ≈ 0.06）；【并】倒戈后 3 秒内无敌（0） */
+    /** 【胜】受伤倍率；【并】倒戈后 3 秒内无敌（0） */
     shieldTakenMul(m: WarMan): number {
         if ((m.defectInvulnTimer ?? 0) > 0) return 0;
-        const player = this.playerSixShieldTimer > 0 && this.playerLiveAffects(m) ? this.playerSixBoost : 0;
-        const general = (this.skillShieldTimer?.[m.f] ?? 0) > 0 ? 1 : 0;
-        const k = Math.max(player, general);
-        return k > 0 ? SKILL_SHIELD_TAKEN ** k : 1.0;
+        return this.skillShieldTimer[m.f] > 0 ? SKILL_SHIELD_TAKEN : 1;
     }
     unitHasPanic(m: WarMan): boolean {
         return ((this.skillPanicTimer?.[m.f] ?? 0) > 0 || (m.playerPanicTimer ?? 0) > 0) && !m.hero && !m.siegeW;
@@ -1359,10 +1319,6 @@ export class Scene13WarLayer {
         document.body.appendChild(glCv);
         this.glCanvas = glCv;
 
-        this.ground = document.createElement('canvas');
-        this.ground.width = TAC_MAP_HALF_W * 2;
-        this.ground.height = TAC_MAP_HALF_H * 2;
-        this.groundCtx = this.ground.getContext('2d', { alpha: true });
         // [2026-09-10 主人需求] 战术模式右上角退出战斗按钮已删除/移入战术模式玩家面板（PlayerScene13Control）
         const onResize = () => {
             if (!this.canvas) return;
@@ -1517,12 +1473,12 @@ export class Scene13WarLayer {
         if (wall) return wall;
         const y = this.techYearGetter?.() ?? this.techYear;
         if (y !== this.techYear) this.onTechYearChanged(y);
-        // 玩家与普通同兵模士兵分缓存：玩家用历史峰值，当前兵模只保留外观和攻击/受击类别。
+        // 玩家与普通同兵模士兵分缓存；两者基数相同，血量加倍在 heroMaxHp 里另乘。
         const cacheKey = playerHero ? `player:${key}` : key;
         let v = this.techStats[f].get(cacheKey);
         if (!v) {
             const current = WAR_TYPES[key] ?? WAR_TYPES.light_infantry;
-            // 🔴 [2026-11-07 主人定「探马者和捣乱者（乱入者与维序者）都是其中一名士兵，属性同兵模属性，并无特殊能力」]
+            // 🔴 [2026-11-07 主人定] 乱入者与维序者都是其中一名士兵，属性同兵模；唯一例外是血量 ×2（2026-12-25 主人令，见 HERO_HP_MULT）。
             // 100% 沿用当前兵模与本方军团科技的普通士兵属性，不再叠加历史峰值超模数值。
             const base: WarType = current;
             const side: 0 | 1 = f === 0 ? 0 : 1;
@@ -1593,12 +1549,14 @@ export class Scene13WarLayer {
             story: !!init.classicBattle, title: init.title ?? null,
         });
         this.attach();
-        // 战术模式严格按参战方所属 67 文化曲池播放背景音乐（若已在播该文化曲池内的曲子则不打断，否则切入该文化 DE 主题曲）
-        const tacGid = init.followedOnDefenderSide
-            ? (init.defenderGeneralId || (init.defenderFactionId ? getFactionGeneral(init.defenderFactionId)?.generalId : undefined))
+        // 战术模式严格按参战方所属 67 文化曲池播放背景音乐
+        // 🔴 [2026-12-25 主人「把背景音乐和地形底图都用守方的」] 晋级赛守方是主场，配乐与地形（见下面 tourHomeCulture）同取守方文化
+        const pickDefenderBgm = !!init.tournamentLineups || !!init.followedOnDefenderSide;
+        const tacGid = pickDefenderBgm
+            ? (init.tournamentLineups?.[1][0]?.generalId || init.defenderGeneralId || (init.defenderFactionId ? getFactionGeneral(init.defenderFactionId)?.generalId : undefined))
             : (init.attackerGeneralId || (init.attackerFactionId ? getFactionGeneral(init.attackerFactionId)?.generalId : undefined));
         const tacCulture = (tacGid ? getGeneralCulture(tacGid) : undefined)
-            || (init.followedOnDefenderSide ? (init.defenderRegion ?? init.attackerRegion) : (init.attackerRegion ?? init.defenderRegion));
+            || (pickDefenderBgm ? (init.defenderRegion ?? init.attackerRegion) : (init.attackerRegion ?? init.defenderRegion));
         audioManager.enterScene13Bgm(tacCulture);
         this.active = true;
         this.lingering = false;
@@ -1607,10 +1565,12 @@ export class Scene13WarLayer {
         this.spawns = [];
         this.tournament = init.tournamentLineups ? {
             camera: new TournamentCamera(),
+            finale: new TournamentFinale(),
             pools: [],
             reserves: [[], []],
             gates: rollTournamentGates(Math.max(init.tournamentLineups[0].length, init.tournamentLineups[1].length)),
             waveOut: [1, 1],
+            heirs: [[], []],
             sentries: [0, 0],
             viewerSquads: [[], []],
             blasts: [0, 1].map(() => ({ gid: null, used: [], nextSec: 0 })),
@@ -1634,7 +1594,7 @@ export class Scene13WarLayer {
         this.skillVfx = [];
         this.fallenFlags = [];
         this.clouds = [];
-        this.clearGround();
+        this.corpseGround.clear();
         this.restoreStrategyMap();
         this.cancelCanvasFade();    // 上一场的淡出还没走完就开新一场：画布回到满不透明、正常大小
         this.flushPanelRestore();   // 上一场延后的面板还原先做掉，再让下面的 onEnter 记「进场前状态」
@@ -2132,6 +2092,7 @@ export class Scene13WarLayer {
                         lane: this.tournament ? side.f * SIDE_LANES + idx : this.spawns.length + idx,
                         row: cell.row,
                         commander: idx >= 9,
+                        leads: this.tournament && idx >= 9 ? side.generalId ?? undefined : undefined,
                         outFwd, outSide, turn, sentry: sentry || undefined,
                     });
                 });
@@ -2168,8 +2129,7 @@ export class Scene13WarLayer {
             }
 
             // 开局总兵力存档（精灵），供 getInitialTroops 回写战斗面板演出进度用
-            this.deadPop = [0, 0];
-            this.corpseAcc = [0, 0];
+            this.corpseTurn = [false, false];
             this.riverCorpseCount = 0;
             this.initPool = [0, 1].map(f =>
                 Math.max(1, this.troopPools.reduce((n, s) => n + (s.f === f ? s.pool * s.pop : 0), 0)),
@@ -2244,15 +2204,9 @@ export class Scene13WarLayer {
                 ? (this.forcedWeatherKind === null)
                 : (init.forceClearWeather === true && !this.forcedWeatherKind);
             syncTacticalWeatherAt(this.getTacticalWeatherContext());
-            // [2026-09-03 主人定] 时段色调：按环境种子确定性抽时段，叠季节/群系/纬度偏色，每场看起来都不一样
+            // 昼夜：一律白天，只有史实夜战才入夜（不随机抽时段，见 Scene13TimeOfDay 头注）
             {
                 const grade = resolveTimeOfDay({
-                    seed: this.environmentPlan.seed,
-                    calendarSeason: effectiveCalSeason ?? (window as any).game?.timeSystem?.getSeason?.() ?? 0,
-                    biome: this.environmentPlan.biome ?? null,
-                    lat: tourClimate ? tourClimate.lat : (init.centerLat ?? null),
-                    isSiege: init.battleType === 'siege',
-                    isNaval: !!init.isNaval,
                     weatherKind: this.forcedWeatherKind,
                     // 🔴 [2026-10-05 主人令「佩利昂的战术，只有在剧本中才套用夜晚滤镜，乱斗和夜晚滤镜没有关系」]
                     //    夜晚滤镜（2026-10-03「21 场中有夜战」）只属于**按史实演的那一仗**：历史模式（centenarian）
@@ -2261,7 +2215,7 @@ export class Scene13WarLayer {
                     //       21 场史实夜战一场都没黑过（2026-11-19 修）。
                     //    `isNightBattle(init)` 只认守方据点 id（佩利昂=city_peiliang），它不知道现在是不是史实战，
                     //    所以这道闸必须加在这里，不能写在 Scene13TimeOfDay 里（那边没有模式概念）。
-                    forceNight: (init.isNightBattle === true || isNightBattle(init)) && (init.classicBattle === true || getGameMode() === 'centenarian'),
+                    forceNight: !init.tournamentLineups && (init.isNightBattle === true || isNightBattle(init)) && (init.classicBattle === true || getGameMode() === 'centenarian'),
                 });
                 this.timeOfDay.begin(grade, performance.now());
                 this.diagPush('timeOfDay', { phase: grade.phase, multiply: grade.multiply, drift: !!grade.driftTo });
@@ -2562,10 +2516,10 @@ export class Scene13WarLayer {
      * 🔴 [2026-12-22 主人「变攻城武器的士兵改为，距离城门的距离，离城门近的变攻城武器，优先打门」]
      * 晋级赛：只看士兵（近战、远程都算）离前方敌方城门（tournamentGatesAhead）多远，进到 TOURNAMENT_SIEGE_CONVERT_R 以内的由近到远先后变；靠着墙段不算。
      * 每队（分队 lane；观众兵按所出那一队 vt）场上同时只许有一件由本队变出的器械，打坏了本队才能再变。
-     * 器械只取本方当时在场武将的军团配置（siegeKitFor，每支二级、三级军团按史实配的 9 件），场上缺哪件补哪件；
+     * 器械只取本方当时掌帅武将的军团配置（siegeKitFor，每支二级、三级军团按史实配的 9 件），场上缺哪件补哪件；
      * 每方场上同时最多 kit.length（≤9）件，打坏一件才能再补。乱入者/维序者、旗手、主将队不变。
      * 🔴 [2026-12-23 主人「攻城武器中有自爆兵，会出现连续变身，自爆现象」] 自爆兵一炸就算少一件，照上面的规则会立刻又变一个再炸。
-     * 改为：配置里有几个，这位武将就只有几个，炸完不补，下一位武将出城再给；同一方两次之间至少隔 TOURNAMENT_BLAST_GAP_SEC。
+     * 改为：配置里有几个，这位武将就只有几个，炸完不补，换将以后再给；同一方两次之间至少隔 TOURNAMENT_BLAST_GAP_SEC。
      * 变身的兵退出兵力（器械不计兵力，同攻城战）。只在胜负判定里 men 已滤过死者之后调用，被替下的兵不留尸、不算阵亡。
      */
     private convertTournamentSiege(): void {
@@ -2586,7 +2540,7 @@ export class Scene13WarLayer {
             const gatesAt: WarBuilding[][] = [];   // 按自己在敌要塞第几圈，每圈只算一次
             const nearGate: { m: WarMan; d2: number }[] = [];
             for (const m of this.men) {
-                if (m.f !== f || m.hp <= 0 || m.hero || m.siegeW || m.flag || this.spawns[m.lane]?.commander) continue;
+                if (m.f !== f || m.hp <= 0 || m.hero || m.siegeW || m.flag || isNinja(m.key) || this.spawns[m.lane]?.commander) continue;   // 忍者不用破门，不变器械
                 if (busyTeams.has(m.vt ?? m.lane)) continue;
                 const ring = this.tournamentRingOf(s, m.x, m.y);
                 let d2 = r2;
@@ -2675,7 +2629,7 @@ export class Scene13WarLayer {
 
     /**
      * 演出结束（战斗被外部终结）→ 清场。
-     * @param keepFrame 战败停留用：true = 保留最后一帧画面（canvas 不隐藏、尸体烙图不丢），
+     * @param keepFrame 战败停留用：true = 保留最后一帧画面（canvas 不隐藏、尸体不丢），
      *   只停逻辑（men/spawns 清空）——13 画面冻结在战场残局，直到 linger 到期 exit 才真正清场。
      *   正常结束（胜方画面）默认 false 直接清空。
      */
@@ -2692,10 +2646,7 @@ export class Scene13WarLayer {
         if (!this.active) return;
         this.active = false;
         this.lingering = true;
-        if (this.contactSfxOn) {
-            this.contactSfxOn = false;
-            audioManager.stopSceneLoop('land_contact');
-        }
+        this.stopTacticalLoops();
         // [2026-08-19 主人需求] 战斗已结束（残局待命）→ 退出按钮无意义，隐藏
         if (this.exitBtn) this.exitBtn.style.display = 'none';
     }
@@ -2802,11 +2753,11 @@ export class Scene13WarLayer {
         for (const m of this.men) m.ph += dt * 8 / 1.5;
         // 攻击特效继续播完（不推会原地冻住 5 秒，见 stepEffects 的说明）
         this.stepEffects(dt);
-        // 尸体照常推进：死亡动画播完烙地面
+        // 尸体照常推进：死亡动画播完躺在地上慢慢淡没
         this.stepCorpses(dt);
-        // 溃逃兵继续跑 + 渐隐
+        // 溃逃兵继续跑 + 渐隐；慢动作里照原来的快慢淡掉，不在特写里慢慢跑
         for (const f of this.fleers) {
-            f.t += dt;
+            f.t += dt / (this.tournament?.finale.rate ?? 1);
             f.x += f.vx * dt;
             f.y += f.vy * dt;
             f.ph += dt * 8;
@@ -3022,8 +2973,8 @@ export class Scene13WarLayer {
             console.warn(`⏹️ [Scene13War] 停止（${reason}）：演出已判负=${this.over} 场上${field}精灵 池${Math.round(pool)}精灵`);
         }
         this.active = false;
-        // 接触交战音景随演出退场淡出（循环音，不停会一直响下去）。
-        audioManager.stopSceneLoop('land_contact');
+        // 接触与冲锋循环音景随演出退场淡出（循环音，不停会一直响下去）。
+        this.stopTacticalLoops();
         audioManager.exitScene13Bgm();
         // 退出战术模式继续播放当前 BGM，只在进入战术模式时切歌。
         this.spawns = [];
@@ -3046,7 +2997,9 @@ export class Scene13WarLayer {
         this.skillVfx = [];
         this.fallenFlags = [];
         this.clouds = [];
+        this.corpseGround.clear();
         this.decorSprites = [];
+        trimNatureCache(this.natureCache, this.natureUsed);
         this.tacticalAnimals = [];
         this.wallGates = [];
         this.tournamentBreachSec = -1;
@@ -3075,8 +3028,6 @@ export class Scene13WarLayer {
         this.pendingKeeperLane = -1;
         this.heroRespawnTimer = 0;
         this.keeperRespawnTimer = 0;
-        this.playerSixFrenzyTimer = 0;
-        this.playerSixShieldTimer = 0;
         this.playerSixPanicMaxTimer = 0;
         this.resetCamFollow();
         // [2026-08-19 主人需求] 演出停止 → 隐藏退出按钮（自然结束/退出结算都会走到这里）
@@ -3756,8 +3707,9 @@ export class Scene13WarLayer {
     /**
      * 🔴 [2026-12-21 主人「从城里走出来要三道城墙……卡墙怎么办」] 晋级赛双方各一台：自家要塞门对自家兵不算挡路（碰撞本就放行自家门），
      *    路线才会从门里穿出城；原来门和墙同价，出城的兵照直顶墙。非晋级赛只用 [0]。
+     * 忍者用 [2]：只算水、林、沼泽，墙和房屋不算挡路（terrainRouterNow(f, true)）。
      */
-    private terrainRouterNow(f: 0 | 1): TerrainRouter | null {
+    private terrainRouterNow(f: 0 | 1, ninja = false): TerrainRouter | null {
         if (!this.groundLayerGL || !this.canvas) return null;
         const side = this.tournament ? f : 0;
         const routers = this.terrainRouter;
@@ -3771,6 +3723,10 @@ export class Scene13WarLayer {
             routers[1] = new TerrainRouter(this.worldCX - TAC_MAP_HALF_W, this.worldCY - TAC_MAP_HALF_H,
                 TAC_MAP_HALF_W * 2, TAC_MAP_HALF_H * 2, routers[0]);
             this.terrainRouterSig = -1;
+        }
+        if (ninja) {
+            return routers[2] ??= new TerrainRouter(this.worldCX - TAC_MAP_HALF_W, this.worldCY - TAC_MAP_HALF_H,
+                TAC_MAP_HALF_W * 2, TAC_MAP_HALF_H * 2, routers[0]);
         }
         if (this.battleSec - this.terrainRouterCheckSec >= 1) {
             this.terrainRouterCheckSec = this.battleSec;
@@ -3816,7 +3772,7 @@ export class Scene13WarLayer {
         m.wadeT = (m.wadeT ?? (m.zid % 8) * 0.05) - dt;   // 首次按 zid 错开重算时刻
         let routed = false;
         if ((m.wadeT <= 0 || m.wadeAng === undefined) && dist >= WADE_MIN_DIST) {
-            const wp = this.terrainRouterNow(m.f as 0 | 1)?.steer(m.x, m.y, m.x + ux * dist, m.y + uy * dist, this.battleSec, !!m.wadeAng);
+            const wp = this.terrainRouterNow(m.f as 0 | 1, isNinja(m.key))?.steer(m.x, m.y, m.x + ux * dist, m.y + uy * dist, this.battleSec, !!m.wadeAng);
             // 本帧算图名额用完：已有方向的兵保持原方向、下一帧再算（wadeT 不重置），刚起步的兵才用旧的就近探路
             if (wp === undefined && m.wadeAng !== undefined) routed = true;
             if (wp !== undefined) {
@@ -3975,6 +3931,13 @@ export class Scene13WarLayer {
 
     /** 懒加载地物素材，命中缓存即返回（见 scene13/Scene13NatureAssets.ts） */
     ensureNatureAsset(asset: string): void {
+        if (import.meta.env.DEV && this.natureTick === 0) perfDoctor.registerCache({
+            name: 'Scene13WarLayer:natureCache(地物建筑图)', where: 'src/ui/Scene13WarLayer.ts:natureCache',
+            entries: () => Object.keys(this.natureCache).length,
+            bytes: () => Object.values(this.natureCache).reduce((n, na) => n + natureAssetBytes(na), 0),
+            limitKind: 'bytes', limitValue: NATURE_CACHE_MAX_BYTES,
+        });
+        this.natureUsed.set(asset, ++this.natureTick);
         if (this.natureCache[asset]) return;
         const na: NatureAsset = { img: null, meta: null };
         this.natureCache[asset] = na;
@@ -4246,7 +4209,9 @@ export class Scene13WarLayer {
             if (onField[f] >= this.trigger && !forceWave) continue;   // 场上达到本场触发线不补（到点必出的除外）
 
             let ports = this.spawns.filter(s => s.f === f && s.pool > 0);
-            // 双方独立轮换，当前将的一万兵全部领出后才接下一将。旧部仍在场上作战。
+            // 双方独立出兵：场上不足触发线或到点，下一位武将就领一万兵上场，旧部仍在场上作战。
+            // 出兵不等于换将，指挥权见 tickTournamentCommand。
+            let waveSwitched = false;
             while (this.tournament && !ports.length && this.tournament.reserves[f].length) {
                 const wave = this.tournament.reserves[f].shift()!;
                 this.tournament.waveOut[f]++;
@@ -4254,7 +4219,11 @@ export class Scene13WarLayer {
                 if (!ports.length) continue;
                 if (wave.ports[0]?.sentry) this.sentryWaveOutsideIfAhead(f, wave.ports);
                 for (const p of wave.ports) this.spawns[p.lane] = p;
-                this.setCommand(f, wave.generalId, getGeneralEliteConfig(wave.generalId)?.tier ?? null);
+                this.tournament.heirs[f].push(wave.generalId);
+                waveSwitched = true;
+            }
+            if (waveSwitched && ports.length && this.deployT <= 0) {
+                this.playBattleSound('tournament_wave_drum', ports[0].x, ports[0].y);
             }
             if (!ports.length) continue;
             // 🔴 [2026-11-19] 满编每队 100 模（SIDE_CAP 1000 ÷ 10 队）；按人口分兵，某队兵源用完就停，不挪给别队
@@ -4316,7 +4285,7 @@ export class Scene13WarLayer {
                 const isHeroSlot = heroSpawnPort === s && slotIdx === heroTargetSlot && !this.heroMan && !!this.playerSetup;
                 const isKeeperSlot = !isHeroSlot && keeperSpawnPort === s && slotIdx === keeperTargetSlot && !this.keeperMan;
                 const isRep = isHeroSlot || isKeeperSlot;
-                // 旗手身份出生时定死（勿改成每帧现挑，见 FLAG_EVERY）。代表士兵不挂旗，且不消耗本口旗手计数。
+                // 旗手出生时定（见 FLAG_EVERY）；队里最后一面旗的旗手死了由同队接旗（见 Scene13SquadFlag）。代表士兵不挂旗，且不消耗本口旗手计数。
                 let bearer = false;
                 if (!isRep) {
                     s.spawned++;
@@ -4361,7 +4330,7 @@ export class Scene13WarLayer {
                 const manKey = isHeroSlot ? this.playerSetup!.heroKey : s.key;
                 const spawnedMan: WarMan = shapeMan({
                     f: s.f, key: manKey, jx, jy,
-                     ...(isRep ? { hero: true } : {}),
+                     ...(isRep ? { hero: true } : { leads: s.leads }),
                     zid: this.manSeq++,
                     x: spawnX,
                     y: spawnY,
@@ -4416,6 +4385,27 @@ export class Scene13WarLayer {
         this.batchCd = BATCH_COOLDOWN;
     }
 
+    /**
+     * 🔴 [2026-12-26 主人令「主将队全部战死才换将」「军队照常出，减半，和到时间」]
+     * 出兵照旧（场上减半或到点出下一批，见 spawnTick），换将另算：掌帅武将的主将队还有一个兵活着，就仍由他指挥；
+     * 死光了，由已上场的武将里排在最前、主将队还有人的接掌。没人可接就先不换，等下一批上场立即接。
+     * 乱入者、维序者会复活，不算主将队的兵。
+     */
+    private tickTournamentCommand(): void {
+        for (const f of [0, 1] as const) {
+            const heirs = this.tournament!.heirs[f];
+            if (!heirs.length) continue;
+            const stands = (gid: string | null): boolean => this.men.some((m) => m.leads === gid && m.f === f && m.hp > 0);
+            if (stands(this.sideGeneralId[f])) continue;
+            while (heirs.length) {
+                const gid = heirs.shift()!;   // 还没轮到就已打光主将队的，直接跳过
+                if (!stands(gid)) continue;
+                this.setCommand(f, gid, getGeneralEliteConfig(gid)?.tier ?? null);
+                break;
+            }
+        }
+    }
+
     /** 观众的兵一发弹幕就算进本方兵力：还没上阵的记在一个只计数的出兵口里，兵力条、判负、出击判定都从兵力池一起算到 */
     private countViewerLine(f: 0 | 1): WarSpawn | null {
         const t = this.tournament!, n = (this.viewerTroopSource?.waiting(f) ?? 0) * Math.round(VIEWER_TROOPS / this.troopsPerSprite);
@@ -4449,6 +4439,9 @@ export class Scene13WarLayer {
         const orders = this.viewerTroopSource!.take(f, Math.min(room, ports.length * (withWave ? 1 : 2)));
         line.pool -= orders.length * squad;
         this.tournament!.viewerSquads[f].push(...orders);
+        if (orders.length > 0 && this.deployT <= 0 && ports.length > 0) {
+            this.playBattleSound('tournament_viewer_rally', ports[0].x, ports[0].y);
+        }
         if (march && this.deployT <= 0 && !this.marching && !this.waveMarch[f]) {
             this.adv[f] = 0;
             this.waveMarch[f] = true;
@@ -4762,6 +4755,7 @@ export class Scene13WarLayer {
     private canKeepTarget(m: WarMan, sight: number): boolean {
         const target = m.foe;
         if (!target || target.f === m.f) return false;
+        if (!('sprite' in target) && target.unseen) return false;
         if ('sprite' in target && (target.sprite.destroyed || (!target.bld && target.sprite.obstructionDisabled))) return false;
         if ('sprite' in target && target.bld && (target.sprite.collapse || target.sprite.asset.includes('_RUBBLE'))) return false;
         const td2 = 'sprite' in target ? this.bldDist2(m.x, m.y, target) : (target.x - m.x) ** 2 + (target.y - m.y) ** 2;
@@ -4877,7 +4871,7 @@ export class Scene13WarLayer {
         const key = m.f * 4 + this.tournamentRingOf(1 - m.f, m.x, m.y);
         let any = this.tourOpenFoe.get(key);
         if (any === undefined) {
-            any = this.men.some(o => o.f !== m.f && o.hp > 0 && !o.siegeW && !this.tournamentWallBetween(m.f, m.x, m.y, o.x, o.y));
+            any = this.men.some(o => o.f !== m.f && o.hp > 0 && !o.siegeW && !o.unseen && !this.tournamentWallBetween(m.f, m.x, m.y, o.x, o.y));
             this.tourOpenFoe.set(key, any);
         }
         return any;
@@ -4984,6 +4978,8 @@ export class Scene13WarLayer {
         for (const f of [0, 1] as const) {
             if (!t.sentries[f] || (alive[f] <= alive[1 - f] && !this.tournamentMidGateDown(f))) continue;
             t.sentries[f] = 0;
+            const c = this.tournamentFortCenter(f);
+            this.playBattleSound('tournament_sortie_horn', c.x, c.y);
             for (const u of this.men) {
                 if (u.f !== f || !u.guardPost?.sentry) continue;
                 u.guardPost = undefined;
@@ -5072,10 +5068,11 @@ export class Scene13WarLayer {
      * 「打得到」：城墙未破、自己在城外时，墙里射程外的敌兵不算（隔墙够不着，见 rangedHoldsOutside）。
      * 🔴 [2026-10-21 主人批「先追本队锁定的敌队」] 顺序：本队锁定的敌队（laneTargets.targetLane）里最近那个 →
      *    本队没锁敌队（或那队已打不到）→ 全图最近的敌兵；都没有 → null（才轮到城门/建筑）。不是普通远程兵恒 null。
+     * 忍者同走这条：墙挡不住他，全图敌兵都打得到，不去砍门拆房。
      */
     private rangedMapFoe(m: WarMan): WarMan | null {
         if (!this.rangedMapFoeEligible(m)) return null;
-        const tour = !!this.tournament;
+        const tour = !!this.tournament && !isNinja(m.key);
         const hold = !tour && this.rangedHoldsOutside(m);
         const reach2 = (hold || tour) ? this.rangedShootReach2(m) : 0;
         const laneFoe = m.lane >= 0 ? this.laneTargets.get(m.lane)?.targetLane : undefined;
@@ -5087,7 +5084,7 @@ export class Scene13WarLayer {
             let lbd = Infinity;
             for (let i = 0; i < laneList.length; i++) {
                 const o = laneList[i];
-                if (o.f === m.f || o.hp <= 0 || o.siegeW) continue;
+                if (o.f === m.f || o.hp <= 0 || o.siegeW || o.unseen) continue;
                 const d = (o.x - m.x) ** 2 + (o.y - m.y) ** 2;
                 if (hold && d > reach2 && this.insideRing(o.x, o.y)) continue;
                 if (tour && d > reach2 && this.tournamentWallBetween(m.f, m.x, m.y, o.x, o.y)) continue;
@@ -5099,7 +5096,7 @@ export class Scene13WarLayer {
             let bd = Infinity;
             for (let i = 0; i < foes.length; i++) {
                 const o = foes[i];
-                if (o.f === m.f || o.hp <= 0 || o.siegeW) continue;
+                if (o.f === m.f || o.hp <= 0 || o.siegeW || o.unseen) continue;
                 const d = (o.x - m.x) ** 2 + (o.y - m.y) ** 2;
                 if (hold && d > reach2 && this.insideRing(o.x, o.y)) continue;
                 if (tour && d > reach2 && this.tournamentWallBetween(m.f, m.x, m.y, o.x, o.y)) continue;
@@ -5117,7 +5114,7 @@ export class Scene13WarLayer {
             const [a, b] = this.tourIntruders;
             a.length = 0; b.length = 0;
             for (const o of this.men) {
-                if (o.hp <= 0) continue;
+                if (o.hp <= 0 || o.unseen) continue;
                 const s = 1 - o.f as 0 | 1;
                 if (this.tournamentRingOf(s, o.x, o.y) < 3) this.tourIntruders[s].push(o);
             }
@@ -5147,14 +5144,15 @@ export class Scene13WarLayer {
      * 晋级赛「打得到」＝没隔着敌方立着的墙圈，或在射程内可隔墙射。
      */
     private rangedMapFoeEligible(m: WarMan): boolean {
-        if (!m.key || m.siegeW || WALL_PASS_TYPES.has(m.key)) return false;
+        if (!m.key || m.siegeW || (WALL_PASS_TYPES.has(m.key) && !isNinja(m.key))) return false;
         if (this.tournament ? m.guardPost?.sentry === true : (this.battleType !== 'siege' || m.f !== 0)) return false;
+        if (isNinja(m.key)) return true;
         return this.statsFor(m.key, m.f, m.hero === true).rng > 65 && !this.rangedHitsBuildings(m.key, m.f, m.hero === true);
     }
     /** 只问「有没有」：与 !!rangedMapFoe(m) 等价，找到第一个就停 */
     private rangedMapFoeAny(m: WarMan): boolean {
         if (!this.rangedMapFoeEligible(m)) return false;
-        const tour = !!this.tournament;
+        const tour = !!this.tournament && !isNinja(m.key);
         const hold = !tour && this.rangedHoldsOutside(m);
         const reach2 = (hold || tour) ? this.rangedShootReach2(m) : 0;
         this.foeIdx();
@@ -5162,7 +5160,7 @@ export class Scene13WarLayer {
         let any = false;
         for (let i = 0; i < foes.length; i++) {
             const o = foes[i];
-            if (o.f === m.f || o.hp <= 0 || o.siegeW) continue;
+            if (o.f === m.f || o.hp <= 0 || o.siegeW || o.unseen) continue;
             const d = (o.x - m.x) ** 2 + (o.y - m.y) ** 2;
             if (hold && d > reach2 && this.insideRing(o.x, o.y)) continue;
             if (tour && d > reach2 && this.tournamentWallBetween(m.f, m.x, m.y, o.x, o.y)) continue;
@@ -5232,7 +5230,7 @@ export class Scene13WarLayer {
         let best: WarMan | null = null, bd = Infinity;
         for (let i = 0; i < foes.length; i++) {
             const o = foes[i];
-            if (o.f === m.f || o.hp <= 0 || o.siegeW) continue;
+            if (o.f === m.f || o.hp <= 0 || o.siegeW || o.unseen) continue;
             if (isSiegeDef && (o.hero || this.isInsideAttackerCamp(o.x, o.y))) continue;
             const d = (o.x - m.x) ** 2 + (o.y - m.y) ** 2;
             if (closedOut && this.insideRing(o.x, o.y) && (rng <= 65 || d > reach2)) continue;
@@ -5253,7 +5251,7 @@ export class Scene13WarLayer {
         let any = false;
         for (let i = 0; i < foes.length; i++) {
             const o = foes[i];
-            if (o.f === m.f || o.hp <= 0 || o.siegeW) continue;
+            if (o.f === m.f || o.hp <= 0 || o.siegeW || o.unseen) continue;
             if (isSiegeDef && (o.hero || this.isInsideAttackerCamp(o.x, o.y))) continue;
             if (closedOut && this.insideRing(o.x, o.y) && (rng <= 65 || (o.x - m.x) ** 2 + (o.y - m.y) ** 2 > reach2)) continue;
             any = true;
@@ -5398,7 +5396,7 @@ export class Scene13WarLayer {
 
     private updateLaneTargets(): void {
         const MAX_LANE_ATTACKERS = 4;
-        const laneInfo = new Map<number, { f: number; x: number; y: number; n: number; inside: number; meleeOnly: boolean; guard: boolean }>();
+        const laneInfo = new Map<number, { f: number; x: number; y: number; n: number; inside: number; meleeOnly: boolean; guard: boolean; seen: number; ninja: boolean }>();
         if (this.battleType === 'siege' && this.siegeWithWalls) this.ensureGateInfo();
         const regularLanes = new Set<number>();
         for (const m of this.men) {
@@ -5414,9 +5412,10 @@ export class Scene13WarLayer {
             const inR = (this.battleType === 'siege' && this.siegeWithWalls && this.insideRing(m.x, m.y)) ? 1 : 0;
             const isMelee = !WALL_PASS_TYPES.has(m.key) && this.statsFor(m.key, m.f, false).rng <= 65;
             const isGuard = !!m.guardPost;
+            const seen = m.unseen ? 0 : 1, ninja = isNinja(m.key);
             const cur = laneInfo.get(laneKey);
             if (!cur) {
-                laneInfo.set(laneKey, { f: m.f, x: m.x, y: m.y, n: 1, inside: inR, meleeOnly: isMelee, guard: isGuard });
+                laneInfo.set(laneKey, { f: m.f, x: m.x, y: m.y, n: 1, inside: inR, meleeOnly: isMelee, guard: isGuard, seen, ninja });
             } else if (cur.guard && !isGuard) {
                 // 本队尚有第一波城外作战守军存活时，分队目标只按城外第一波守军算，不被城内补出的第二波 guardPost 守军污染
                 cur.x = m.x;
@@ -5425,6 +5424,8 @@ export class Scene13WarLayer {
                 cur.inside = inR;
                 cur.meleeOnly = isMelee;
                 cur.guard = false;
+                cur.seen = seen;
+                cur.ninja = ninja;
             } else if (!cur.guard && isGuard) {
                 continue;
             } else {
@@ -5432,6 +5433,8 @@ export class Scene13WarLayer {
                 cur.y += m.y;
                 cur.n++;
                 cur.inside += inR;
+                cur.seen += seen;
+                if (!ninja) cur.ninja = false;
                 if (!isMelee) cur.meleeOnly = false;
             }
         }
@@ -5444,14 +5447,15 @@ export class Scene13WarLayer {
         }
 
         const cityCen = this.deCity ? this.deCityCenter : this.spawnBases[1];
-        const canReachLane = (info: { f: number; x: number; y: number; inside: number; n: number; meleeOnly: boolean; guard: boolean }, eInfo: { x: number; y: number; inside: number; n: number }): boolean => {
+        const canReachLane = (info: { f: number; x: number; y: number; inside: number; n: number; meleeOnly: boolean; guard: boolean; ninja: boolean }, eInfo: { x: number; y: number; inside: number; n: number; seen: number }): boolean => {
+            if (eInfo.seen === 0) return false;   // 整队都是还没露面的忍者
             if (this.battleType === 'siege') {
                 // 攻城战守方绝不远征打进攻方营地，只迎击已离开营地逼近城池之敌
                 if (info.f === 1 && this.isInsideAttackerCamp(eInfo.x, eInfo.y)) return false;
                 // 城门被摧毁前，城门刷新的守军原地守门；城门被摧毁后 guard 已清除，集体发动反攻
                 if (info.f === 1 && info.guard) return false;
                 if (this.siegeWithWalls) {
-                    if (info.f === 0 && !this.ringOpen() && info.inside === 0 && eInfo.inside === eInfo.n) return false;
+                    if (info.f === 0 && !info.ninja && !this.ringOpen() && info.inside === 0 && eInfo.inside === eInfo.n) return false;
                 }
             }
             if (info.guard && (eInfo.x - info.x) ** 2 + (eInfo.y - info.y) ** 2 > 420 * 420) return false;
@@ -5652,7 +5656,8 @@ export class Scene13WarLayer {
         // 🔴 [2026-10-12 主人报「士兵挤在墙边也不打城墙」] 攻方近战兵：城外、墙还封着没路进城时，城里的敌兵够不着 ⇒ 不锁定他们，
         //    于是落到下面的城墙兜底（先兵、墙最后，但「兵」够不着就不算兵）。有缺口（flowOpen）则正常追兵。
         const gateFocus = !!lt?.targetBld && lt.targetBld.key === 'STONE_GATE' && this.wallStanding(lt.targetBld);
-        const outOnly = m.f === 0 && this.battleType === 'siege' && this.siegeWithWalls && !!wm.key
+        const ninja = isNinja(wm.key);
+        const outOnly = m.f === 0 && this.battleType === 'siege' && this.siegeWithWalls && !!wm.key && !ninja
             && !(m as { siegeW?: boolean }).siegeW && this.statsFor(wm.key, m.f as 0 | 1, (m as { hero?: boolean }).hero === true).rng <= 65
             && (this.ensureGateInfo(), !this.insideRing(m.x, m.y)) && (!this.ringOpen() || gateFocus);
         // 🔴 [2026-10-20 主人报「远程不攻击建筑后，远程兵就在城外转，也进不了城」]
@@ -5718,7 +5723,7 @@ export class Scene13WarLayer {
         if (span >= 6) {
             for (let i = 0; i < this.men.length; i++) {
                 const o = this.men[i];
-                if (o.f === m.f || o.hp <= 0) continue;
+                if (o.f === m.f || o.hp <= 0 || o.unseen) continue;
                 const d = (o.x - m.x) ** 2 + (o.y - m.y) ** 2;
                 if (d < r2) consider(o, d);
             }
@@ -5739,7 +5744,7 @@ export class Scene13WarLayer {
                         if (!a) continue;
                         for (let i = 0; i < a.length; i++) {
                             const o = a[i];
-                            if (o.f === m.f || o.hp <= 0) continue;
+                            if (o.f === m.f || o.hp <= 0 || o.unseen) continue;
                             const d = (o.x - m.x) ** 2 + (o.y - m.y) ** 2;
                             if (d < r2) consider(o, d);
                         }
@@ -5819,7 +5824,7 @@ export class Scene13WarLayer {
             // 🔴 [2026-10-21 主人令「远程兵现在是不打建筑，这样是不对的，我的意思是最后打建筑」]
             //    普通远程兵：有敌兵先打敌兵；没有敌兵可打才落到下面打城门/建筑（与近战同一套就近口径）。
             //    「不是视野内，是地图中优先打人」：视野里没兵、但全图还有打得到的敌兵 ⇒ 不锁建筑（由 aimAtRaw 带去打人）。
-            if (mRng > 65 && (!mKey || !this.rangedHitsBuildings(mKey, m.f as 0 | 1, isHero))) {
+            if (ninja || (mRng > 65 && (!mKey || !this.rangedHitsBuildings(mKey, m.f as 0 | 1, isHero)))) {
                 if (manChosen) {
                     if (reserve) manChosen.claims++;
                     return manChosen;
@@ -5896,7 +5901,7 @@ export class Scene13WarLayer {
             const bg = melee ? this.blockedWall(wm) : null, wall = bg && bg.f !== m.f ? bg : null;
             const near = this.tournamentStructureFor(m, r2);
             if (!near && !wall) return null;
-            const goMen = melee || this.rangedHitsBuildings(wm.key, m.f, isHero)
+            const goMen = ninja ? this.hasRangedMapFoe(m as WarMan) : melee || this.rangedHitsBuildings(wm.key, m.f, isHero)
                 ? !!this.tournamentIntruderFor(m as WarMan) : this.tournamentHasOpenFoe(m as WarMan);
             const b = goMen ? null : near;
             const inHand = !!b && this.bldDist2(m.x, m.y, b) <= (Math.max(rng, 65) + this.radiusOf(wm.key)) ** 2;
@@ -6192,7 +6197,7 @@ export class Scene13WarLayer {
                     const g = x * u.x + y * u.y - front;
                     if (g > -60 && g < gap) gap = g;
                 };
-                for (const o of this.men) if (o.f !== f && o.hp > 0 && !o.siegeW) ahead(o.x, o.y);
+                for (const o of this.men) if (o.f !== f && o.hp > 0 && !o.siegeW && !o.unseen) ahead(o.x, o.y);
                 for (const b of this.wallGates) if (b.f !== f && this.wallStanding(b)) ahead(b.x, b.y);
             }
             if (this.marchLingerDone(f, gap < MARCH_REL)) this.disperseWaveMarch(f);
@@ -6290,12 +6295,12 @@ export class Scene13WarLayer {
         //    照常过流场（攻方绕缺口进城）与出城路线（守方走城门；险要的「守墙」此时不再生效，见 gateExit）。
         if (m.lane >= 0 && this.remnantLanes.has(m.lane)) {
             const siegeDef = this.battleType === 'siege' && m.f === 1;
-            const siegeAtkOutClosed = this.battleType === 'siege' && this.siegeWithWalls && m.f === 0
+            const siegeAtkOutClosed = this.battleType === 'siege' && this.siegeWithWalls && m.f === 0 && !isNinja(m.key)
                 && (this.ensureGateInfo(), !this.ringOpen() && !this.insideRing(m.x, m.y));
             const cityCen = this.deCity ? this.deCityCenter : this.spawnBases[1];
             let t: WarMan | null = null, td = Infinity;
             for (const o of this.men) {
-                if (o.f === m.f || o.hp <= 0 || o.siegeW) continue;
+                if (o.f === m.f || o.hp <= 0 || o.siegeW || o.unseen) continue;
                 if (siegeDef && (o.hero || this.isInsideAttackerCamp(o.x, o.y))) continue;
                 if (siegeAtkOutClosed && this.insideRing(o.x, o.y)) continue;
                 if (this.tournament && this.statsFor(m.key, m.f, m.hero === true).rng > 65 && this.wallSeparates(m, o)) continue;
@@ -6711,7 +6716,7 @@ export class Scene13WarLayer {
             const cityCen = this.deCity ? this.deCityCenter : this.spawnBases[1];
             let bestCityFoe: WarMan | null = null, bestCityD2 = Infinity;
             for (const o of this.men) {
-                if (o.f === m.f || o.hp <= 0 || o.hero || this.isInsideAttackerCamp(o.x, o.y)) continue;
+                if (o.f === m.f || o.hp <= 0 || o.hero || o.unseen || this.isInsideAttackerCamp(o.x, o.y)) continue;
                 const d2 = (o.x - cityCen.x) ** 2 + (o.y - cityCen.y) ** 2;
                 if (d2 < bestCityD2) { bestCityD2 = d2; bestCityFoe = o; }
             }
@@ -6946,6 +6951,21 @@ export class Scene13WarLayer {
     /** 见 scene13/Scene13Obstruction.ts */
     private resolveWorldObstructions(m: WarMan, activeObstructions: typeof this.decorSprites): void { resolveWorldObstructions.call(this, m, activeObstructions); }
 
+    /** 停掉近战与冲锋两条循环音 */
+    private stopTacticalLoops(): void {
+        if (this.contactSfxOn) {
+            this.contactSfxOn = false;
+            audioManager.stopSceneLoop('land_contact');
+        }
+        this.stopChargeLoop();
+    }
+
+    private stopChargeLoop(): void {
+        if (!this.chargeSfxKey) return;
+        audioManager.stopSceneLoop(this.chargeSfxKey);
+        this.chargeSfxKey = null;
+    }
+
     /**
      * 接触交战音景（land_contact）的开关：**只跟近战接触走**。
      *
@@ -6962,10 +6982,7 @@ export class Scene13WarLayer {
      */
     private tickContactSfx(dt: number): void {
         if (this.skirmish) {
-            if (this.contactSfxOn) {
-                this.contactSfxOn = false;
-                audioManager.stopSceneLoop('land_contact');
-            }
+            this.stopTacticalLoops();
             return;
         }
 
@@ -6982,13 +6999,47 @@ export class Scene13WarLayer {
         }
 
         if (this.meleeContactCount > 0) {
+            this.stopChargeLoop();
             this.meleeQuietSec = 0;
+            // 按当前活跃近战规模平滑缩放 land_contact（残局几人对砍清爽不吵，千军绞杀饱满厚重）
+            const scale = Math.min(1, 0.36 + 0.64 * Math.sqrt(Math.min(1, this.meleeContactCount / 55)));
+            audioManager.setSceneLoopScale('land_contact', scale, 400);
             if (!this.contactSfxOn) {
                 this.contactSfxOn = true;
                 audioManager.startSceneLoop('land_contact');
             }
             return;
         }
+
+        // 开战冲锋阶段（列阵结束、尚未见血交战）：千军奔向中线轻铺行军/马蹄底音，一接战即淡出让位
+        if (!this.over && this.deployT <= 0 && this.lastKillSec <= 0 && !this.contactSfxOn) {
+            let moving = 0, cav = 0;
+            for (const m of this.men) {
+                // 只数真在跑的：站着对射、贴墙砍门都不算冲锋
+                if (m.hp <= 0 || m.siegeW || m.idlePose || m.guardPost || m.st !== 0 || m.stuckT > STUCK_IDLE_SEC) continue;
+                moving++;
+                const rc = rowClassOf(m.key);
+                if (rc === '骑兵' || rc === '弓骑' || rc === '战车') cav++;
+            }
+            if (moving >= 12) {
+                const want: 'march_loop' | 'cavalry_march_loop' = cav >= moving * 0.35 ? 'cavalry_march_loop' : 'march_loop';
+                const scale = 0.5 + 0.5 * Math.min(1, moving / 220);
+                if (this.chargeSfxKey && this.chargeSfxKey !== want) {
+                    audioManager.stopSceneLoop(this.chargeSfxKey);
+                    this.chargeSfxKey = null;
+                }
+                audioManager.setSceneLoopScale(want, scale, 450);
+                if (!this.chargeSfxKey) {
+                    this.chargeSfxKey = want;
+                    audioManager.startSceneLoop(want);
+                }
+            } else {
+                this.stopChargeLoop();
+            }
+        } else {
+            this.stopChargeLoop();
+        }
+
         if (!this.contactSfxOn) return;
         this.meleeQuietSec += dt;
         if (this.meleeQuietSec >= MELEE_QUIET_SEC) {
@@ -7038,7 +7089,10 @@ export class Scene13WarLayer {
             }
         }
         this.spawnTick(dt);
-        if (this.tournament) this.tickViewerTroops();
+        if (this.tournament) {
+            this.tickTournamentCommand();
+            this.tickViewerTroops();
+        }
         // 🔴 [2026-09-09 主人定] 玩家 / 维序者阵亡 10 秒复活倒计时
         if (this.heroRespawnTimer > 0) {
             this.heroRespawnTimer -= dt;
@@ -7080,17 +7134,23 @@ export class Scene13WarLayer {
                 //    部署结束开始移动时 stuckT 仍 > STUCK_IDLE_SEC，渲染层误播待命帧 = 人平移脚不迈（滑步）。
                 //    部署结束这一帧清空 stuckT，移动立刻切回走路帧。
                 for (const m of this.men) m.stuckT = 0;
-                if (!this.battleBriefingSpeaking && !audioManager.isSpeechDucking() && !speechAnnouncer.isSpeaking()) {
+                // 晋级赛自身已配号角闪避系数（TournamentAudio.LEVELS.battle_horn），开战必吹号角不哑火
+                if (this.tournament || (!this.battleBriefingSpeaking && !audioManager.isSpeechDucking() && !speechAnnouncer.isSpeaking())) {
                     audioManager.play('battle_horn', { fadeInMs: 150 });
                 }
             }
         }
         const deploying = this.deployT > 0;
         this.tickScene13Skills(dt, deploying);
-        // 敌军重心（每帧 O(n)，供 aimAt 兜底）
-        const cx = [0, 0], cy = [0, 0], cn = [0, 0];
-        for (const m of this.men) { cx[m.f] += m.x; cy[m.f] += m.y; cn[m.f]++; }
-        this.enemyCen = [0, 1].map(f => cn[f] ? { x: cx[f] / cn[f], y: cy[f] / cn[f] } : null);
+        // 敌军重心（每帧 O(n)，供 aimAt 兜底）。没露面的忍者不算；一方只剩这样的忍者时，对面只知道往他的营地去
+        const cx = [0, 0], cy = [0, 0], cn = [0, 0], hidden = [0, 0];
+        for (const m of this.men) {
+            if (m.unseen) hidden[m.f]++;
+            else { cx[m.f] += m.x; cy[m.f] += m.y; cn[m.f]++; }
+        }
+        // 双方场上都只剩没露面的忍者：谁也看不见谁就永远打不起来，一起现身
+        if (!deploying && hidden[0] && hidden[1] && !cn[0] && !cn[1]) for (const m of this.men) m.unseen = false;
+        this.enemyCen = [0, 1].map(f => cn[f] ? { x: cx[f] / cn[f], y: cy[f] / cn[f] } : hidden[f] ? this.spawnBases[f] : null);
         this.phaseMark('pre');
         this.marchTick(dt, deploying);
         this.phaseMark('march');
@@ -7186,7 +7246,7 @@ export class Scene13WarLayer {
                 const ref = laneLeaders.get(m.lane) ?? m;
                 let best: WarMan | null = this.tournamentIntruderFor(m, ref), bd = best ? -1 : Infinity;   // 晋级赛先回城打入城敌兵
                 for (const o of this.men) {
-                    if (o.f === m.f || o.hp <= 0) continue;
+                    if (o.f === m.f || o.hp <= 0 || o.unseen) continue;
                     const d = (o.x - ref.x) ** 2 + (o.y - ref.y) ** 2;
                     if (d < bd) { bd = d; best = o; }
                 }
@@ -7358,11 +7418,11 @@ export class Scene13WarLayer {
             }
             m.prevX = m.x; m.prevY = m.y;
         }
-        // 旗手战死 → 原地留下一面倒下的军旗。men 数组只在这一处出人，死亡侦测放这里最稳。
-        for (const m of this.men) {
-            if (m.hp <= 0 && m.flag) this.fallenFlags.push({ x: m.x, y: m.y, f: m.f, t: 0, fo: m.fo });
-        }
+        // 旗手战死 → 队里只剩这一面旗就有人接过去，否则原地留下一面倒下的军旗。men 数组只在这一处出人，死亡侦测放这里最稳。
+        for (const m of passFlags(this.men)) this.fallenFlags.push({ x: m.x, y: m.y, f: m.f, t: 0, fo: m.fo });
         this.men = this.men.filter(m => m.hp > 0);
+        this.squadFlagT -= dt;
+        if (this.squadFlagT <= 0) { this.squadFlagT = 1; fillFlags(this.men); }
         // 🔴 [2026-10-11 主人令] 陆战口径：水/树林/建筑一律可通行 ⇒ 删去「逐帧把落水的士兵推回岸上」
         //    （原逻辑等于把水体当成不可通行区域，与新令冲突）
         for (const ff of this.fallenFlags) ff.t += dt;
@@ -7393,12 +7453,12 @@ export class Scene13WarLayer {
                 if (c.x > this.worldCX + TAC_MAP_HALF_W + w) c.x = this.worldCX - TAC_MAP_HALF_W - w;
             }
         }
-        // 留下的尸体：死亡动画播完 → 烙进地面图永久保留（不再逐帧重画、不再参与排序）
+        // 留下的尸体：死亡动画播完 → 躺在地上慢慢淡没（不再参与排序）
         this.stepCorpses(dt);
         // 溃逃兵：反向移动 + 渐隐，跑完即消失（主人 2026-08-16）；穿林涉水同受地形减速
         for (const f of this.fleers) {
             const fSpdK = this.terrainSpeedAt(f.x, f.y) * this.uphillSpeedK(f.x, f.y, f.vx, f.vy);
-            f.t += dt;
+            f.t += dt / (this.tournament?.finale.rate ?? 1);
             f.x += f.vx * fSpdK * dt;
             f.y += f.vy * fSpdK * dt;
             f.ph += dt * 8;
@@ -7549,10 +7609,7 @@ export class Scene13WarLayer {
         if (noTroopDecision || (!waitCollapse && (centerDown || timeUp))) {
             this.over = true;
             // 🔴 [2026-11-20 主人令] 判负不掐战术播报；退场由 BattleSceneLayer 等 isBattleBriefingSpeaking 变假后再 exit
-            if (this.contactSfxOn) {
-                this.contactSfxOn = false;
-                audioManager.stopSceneLoop('land_contact');
-            }
+            this.stopTacticalLoops();
             // 🔴 [2026-10-15 主人令] 300 秒倒计时到点仍未攻下城池（攻方未全灭且未拆掉中心建筑）⇒ 此次战斗算打平（'draw'）；野战无城池超时按残兵多少判胜负
             // 🔴 双方同时无兵（且中心建筑未倒）= 平局；中心建筑已倒塌 = 攻方胜（不被「攻方打光」改判）
             const isDraw = this.tournament ? alive[0] === alive[1]
@@ -7569,8 +7626,9 @@ export class Scene13WarLayer {
             this.diagFlush('decision');
             // 胜负已定时先锁住残局与退场计时，再做战略结算，避免结算回调提前切图。
             // 停留期间士兵待命、旗帜继续飘；到期由 BattleSceneLayer.exit() 走现有画布渐变。
+            const finale = noTroopDecision && !!this.tournament?.finale.settle();
             this.beginLinger();
-            (window as any).game?.battleScene?.beginLingerAfterDefeat?.();
+            (window as any).game?.battleScene?.beginLingerAfterDefeat?.(finale ? FINALE_LINGER_MS : undefined);
             this.onDecision?.(
                 resultWinner,
                 { attacker: Math.round(alive[0] * this.troopsPerSprite), defender: Math.round(alive[1] * this.troopsPerSprite) },
@@ -7723,7 +7781,7 @@ export class Scene13WarLayer {
                 this.convertSoldierByCaster(m, m.casterConvertF);
                 return;
             }
-            if (isGuard) {
+            if (isGuard || this.tournament?.finale.standsFirm(m)) {   // 晋级赛最后一个兵乱了阵脚也不跑，原地发愣
                 m.tx = m.x; m.ty = m.y;
                 if (m.fadeT > 0) m.fadeT -= dt;
                 m.ph += dt * (8 / LOOP_WINDOW_IDLE_SEC);
@@ -7886,7 +7944,7 @@ export class Scene13WarLayer {
         // 晋级赛士兵正打建筑（远程含射城门）：每个索敌周期看一眼，有打得到的敌兵、或本方城里进了敌兵就放手去打人；
         // 没有就把手上这座打完，不换别的建筑。近战砍门砍墙不看：门墙后面的兵本来就够不着
         let leaveBld = false;
-        if (this.tournament && m.next <= 0 && !m.siegeW && !wallStuck && m.foe && 'sprite' in m.foe && (stats.rng > 65 || m.foe.bld)) {
+        if (this.tournament && m.next <= 0 && !m.siegeW && !wallStuck && m.foe && 'sprite' in m.foe && (stats.rng > 65 || m.foe.bld || isNinja(m.key))) {
             const alt = this.search(m, SIGHT, MIN_RANGE_TYPES[m.key] ?? 0, false);
             leaveBld = !alt || !('sprite' in alt);
             if (!leaveBld) m.next = 0.2;
@@ -7985,7 +8043,7 @@ export class Scene13WarLayer {
                 const slot = this.laneSlotTarget(m, laneLeaders);
                 if (slot) {
                     [m.tx, m.ty] = slot;
-                } else if (this.battleType === 'siege' && m.f === 1 && !this.men.some(o => o.f !== m.f && o.hp > 0 && !o.hero && !this.isInsideAttackerCamp(o.x, o.y))) {
+                } else if (this.battleType === 'siege' && m.f === 1 && !this.men.some(o => o.f !== m.f && o.hp > 0 && !o.hero && !o.unseen && !this.isInsideAttackerCamp(o.x, o.y))) {
                     const ret = this.defenderCityReturnGoal(m);
                     if ((m.x - ret.x) ** 2 + (m.y - ret.y) ** 2 > 180 * 180) {
                         const aim = this.gateExit(m, ret) ?? ret;
@@ -8055,7 +8113,8 @@ export class Scene13WarLayer {
              * ⚠️ 这不是 DE 还原：DE 骑射手必须停下才能射。这是按史实（帕提亚回马射、草原骑射）做的我们的设计。
              */
             const kiteR = wt.kite;
-            if (kiteR && !isGuard && !holdCmd && !m.march && !this.heroOrderPending(m)) {
+            if (this.tournament?.finale.standsFirm(m)) m.kiting = false;   // 晋级赛最后一个兵不边退边射，站住打到底
+            else if (kiteR && !isGuard && !holdCmd && !m.march && !this.heroOrderPending(m)) {
                 const uB = this.fwdOf(m);
                 if ((m.rideHoldT ?? 0) > 0) m.rideHoldT = Math.max(0, (m.rideHoldT ?? 0) - dt);
                 let threat: WarMan | null = null;
@@ -8321,6 +8380,7 @@ export class Scene13WarLayer {
                 this.lastKillSec = this.battleSec;
                 return;
             }
+            if (m.unseen) m.unseen = false;   // 忍者出手即现身
             m.st = (stats.rng && close && this.bank[m.key]?.realMelee) ? 2 : 1;
             // 交战中同样走带确认与冷却锁的 steerManDir：贴身互推时目标方位每帧摆动，禁止贴图在两个朝向间高频跳变
             // 骑射（边走边射）这一帧马头朝跑的方向（step 末尾按位移定），不扭回去对着目标
@@ -8815,19 +8875,11 @@ export class Scene13WarLayer {
         this.ensureNatureAsset(asset);
     }
 
-    private clearGround(): void {
-        if (this.ground && this.groundCtx) {
-            this.groundCtx.clearRect(0, 0, this.ground.width, this.ground.height);
-        }
-        this.corpseShade?.getContext('2d')?.clearRect(0, 0, this.corpseShade.width, this.corpseShade.height);
-        this.groundHasContent = false;
-    }
-
     /** 见 scene13/Scene13Corpses.ts */
     pushCorpse(m: WarMan): void { pushCorpse.call(this, m); }
 
     /** 见 scene13/Scene13Corpses.ts */
-    takeCorpseSlot(m: WarMan): boolean { return takeCorpseSlot.call(this, m); }
+    takeCorpseSlot(f: 0 | 1): boolean { return takeCorpseSlot.call(this, f); }
 
     /** 见 scene13/Scene13Skills.ts */
     stepSkillKills(dt: number): void { stepSkillKills.call(this, dt); }
@@ -8857,11 +8909,19 @@ export class Scene13WarLayer {
         if (this.active && !this.over) this.forceResultByRatio(1, byTroops);
     }
 
-    /** 每帧推进（GameAppLoop 场景激活分支调用；dt = 真实秒） */
+    /** 慢动作累计落后真实时间多少毫秒，旗帜飘动按它一起放慢 */
+    slowLagMs = 0;
+
+    /** 每帧推进（GameAppLoop 场景激活分支调用；dt = 场景秒，已乘 SCENE13_TIME_SCALE） */
     public tick(dt: number): void {
+        // 晋级赛最后一个兵的慢动作：只放慢战场，镜头照走真实时间
+        const finale = this.tournament?.finale;
+        const rate = finale?.rate ?? 1, real = dt / GameConfig.COMBAT.SCENE13_TIME_SCALE;
+        if (rate < 1) this.slowLagMs += (1 - rate) * real * 1000;
         // 残局待命：战斗已结束、场景还没退（5 秒切换延迟）——继续跑，只是不打仗
         if (!this.active && this.lingering) {
-            this.lingerStep(dt);
+            this.lingerStep(dt * rate);
+            finale?.update(this.men, this.troopPools, dt * rate, real, this.tacticalZoom);
             if (this.tournament) this.updateTournamentCamera(dt);
             render.call(this);
             return;
@@ -8921,11 +8981,12 @@ export class Scene13WarLayer {
         // 🔴 2026-12-03 主人录屏要 60 帧：多算的几步只在 STEP_BUDGET_MS 内做，超时就留到下一帧（实测 737 人一步约 8ms，大仗只到 2～3 倍）
         const budgetEnd = performance.now() + Scene13WarLayer.STEP_BUDGET_MS;
         let ran = 0;
-        while (ran < this.battleSpeed && this.active && !this.over && (ran === 0 || performance.now() < budgetEnd)) {
-            this.step(dt);
+        while (ran < (rate < 1 ? 1 : this.battleSpeed) && this.active && !this.over && (ran === 0 || performance.now() < budgetEnd)) {
+            this.step(dt * rate);
             ran++;
         }
         this.effSpeed = Math.max(1, ran);
+        finale?.update(this.men, this.troopPools, dt * rate * ran, real, this.tacticalZoom);
         if (this.tournament) this.updateTournamentCamera(dt);
         if (import.meta.env.DEV) {
             const t1 = performance.now();
@@ -8962,7 +9023,7 @@ export class Scene13WarLayer {
                 this.spikeLog.push({
                     t: +this.battleSec.toFixed(2),
                     stepMs: +stepMs.toFixed(1), renderMs: +renderMs.toFixed(1),
-                    men: this.men.length, corpses: this.corpses.length,
+                    men: this.men.length, corpses: this.corpses.length + this.corpseGround.count,
                     arrows: this.arrows.length, slashes: this.slashes.length,
                     wallGates: this.wallGates.length,
                     decorSprites: this.decorSprites.length,

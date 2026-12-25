@@ -1,5 +1,6 @@
 import { transposeMapData } from './Scene13GroundLayerGL';
 import { perfDoctor } from '../../debug/PerfDoctor';
+import { isQuickBattleMode } from '../../app/UnattendedStream';
 
 /** 🔴 上策（2026-08-16 主人定）：抠绿 + Base64 结果跨战斗缓存。
  *  抠绿（getImageData 逐像素去绿幕）+ toDataURL（PNG 编码）是素材处理最耗时的一步，
@@ -45,8 +46,8 @@ export const DECROMA_CACHE = new Map<string, string>();
  * 🔴 [2026-08-30] 原来是「2000 条」。实测一条 data URL 平均 **0.81MB**（UTF-16 约 1.6MB 堆），
  *    2000 条 = 名义 3.2GB，而浏览器 jsHeapSizeLimit 只有 4096MB。条数上限在这里等于没有上限。
  */
-// 🔴 [2026-08-31] 实测顶死在 199MB，同上，放到 500MB。
-export const DECROMA_CACHE_MAX_BYTES = 500 * 1024 * 1024;
+// 即时战斗/晋级赛以 DE 透明素材为主（跳过抠绿），收紧 data URL 与干净图上限避免与染色缓存叠加推高整页内存。
+export const DECROMA_CACHE_MAX_BYTES = (isQuickBattleMode() ? 256 : 500) * 1024 * 1024;
 let decromaCacheBytes = 0;
 
 /** 按字节预算写入抠绿缓存（FIFO，Map 天然有序）。 */
@@ -74,7 +75,7 @@ export function decromaCachePut(url: string, dataUrl: string): void {
  *    上限 CLEAN_CACHE_MAX_BYTES 字节，超了淘汰最久未用的（命中会提到队尾 = LRU）。
  */
 export const CLEAN_CACHE = new Map<string, HTMLImageElement>();
-export const CLEAN_CACHE_MAX_BYTES = 700 * 1024 * 1024;
+export const CLEAN_CACHE_MAX_BYTES = (isQuickBattleMode() ? 450 : 700) * 1024 * 1024;
 let cleanCacheBytes = 0;
 
 /**

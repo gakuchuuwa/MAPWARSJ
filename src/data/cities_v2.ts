@@ -12,8 +12,8 @@
  * - 朝代切换时, 通过 historicalNames 数组 (待实现) 动态改名
  *
  * 距离约束 (来自 cities.ts / AGENTS §2.1 / §2.1.1):
- * - 全图任意两据点距离 >= 50km
- * - 新建/改坐标前 --probe：与全图任意已有城均须 >= 50km
+ * - 全图任意两据点距离 > 45km（主人 2026-12-25 定，没有特批例外；不够就两边各错开一点）
+ * - 新建/改坐标前 --probe：与全图任意已有城均须 > 45km
  * - 已校验所有 T0 之间满足
  *
  * 14 区文化中心 (14 城, 见 RegionSystem.REGION_CENTERS):
@@ -1171,8 +1171,8 @@ buildingStyle: 'KOREA', troops: 10000,
         id: 'city_kyoto',
         name: '京都',
         factionId: 'ashikaga',
-        lat: 35.01,
-        lng: 135.77,
+        lat: 35.0254,
+        lng: 135.7621,
         type: 'big_city',
         troops: 10000,
         tier: 1,
@@ -1939,7 +1939,7 @@ export const RESTORED_CITIES: CityDataV2[] = [
 buildingStyle: 'CENTRAL', troops: 10000,
         note: '[春秋郑国三百九十九年国都与战国韩国百四十五年王都新郑·双洎洧水交汇16平方公里夯土巨垣故城] 郑桓公武公东迁至韩哀侯前375年灭郑迁都新郑，郑韩故城东西两城围合实测16平方公里、夯土墙残高近18米（全国重点文保发掘报告及《史记·韩世家》），战国韩都盛期城居达5–7万，>1万定小城。',
     },
-    { id: 'city_xuchang', name: '许昌', factionId: 'caowei', lat: 34.02, lng: 113.85, type: 'small_city', region: 'CENTRAL',
+    { id: 'city_xuchang', name: '许昌', factionId: 'caowei', lat: 34.005, lng: 113.875, type: 'small_city', region: 'CENTRAL',
 buildingStyle: 'CENTRAL', troops: 10000,
         note: '[东汉建安元年曹操迎汉献帝迁都许县至曹魏五都许昌宫·颍水支流夯土包砖二十五载汉魏皇都] 建安元年至二十五年东汉王朝政治中枢与曹魏五都之一，屯田许下招聚州郡衣冠军民（《三国志·武帝纪》《文帝纪》），汉末魏初都城极盛期城居达5–7万，>1万定小城。',
     },
@@ -1951,7 +1951,7 @@ buildingStyle: 'NORTHEAST', troops: 10000,
 buildingStyle: 'WESTERN', troops: 10000,
         note: '[前2世纪至公元6世纪康居国冬夏行宫卑阗城与古康卡故城·锡尔河支流阿汉加兰河口泥砖夯土三重河城] 《汉书·西域传》康居国行国随畜迁徙，乌兹别克斯坦Kanka遗址发掘泥砖内堡与生土夯墙，后重心北移赭时（塔什干）而荒废，古典中亚泥砖旧邑人口查无确数且无烧砖石墙，定城寨。',
     },
-    { id: 'city_asuka', name: '千早城', factionId: 'nanchou', lat: 34.336668, lng: 135.689392, type: 'pass', region: 'JAPAN',
+    { id: 'city_asuka', name: '千早城', factionId: 'nanchou', lat: 34.318, lng: 135.703, type: 'pass', region: 'JAPAN',
 buildingStyle: 'JAPAN', troops: 10000,
         note: '[日本镰仓末元弘之乱·金刚山绝壁石垒土垒山城] 元弘三年（1333）楠木正成以千余兵据河内千早城抗镰仓幕府大军围攻百日不拔（《太平记》卷七），纯军事绝壁山城要塞且具石垒土垣，常住不足千人，定险要。',
     },
@@ -2551,7 +2551,7 @@ export const CITIES_V2: CityDataV2[] = [
     { id: 'city_talavera', name: '塔拉韦拉', factionId: 'kasidiliya', lat: 39.96, lng: -4.83, type: 'small_city', troops: 10000, region: 'CASTILE', buildingStyle: 'SPANISH', note: '[罗马凯撒罗布里加至卡斯蒂利亚塔拉韦拉·塔霍河石砌双层城墙与阿尔巴拉内斯塔] 控塔霍河古渡（塔古斯津），具完整中世纪石城墙与近万城区人口（李维《建城以来史》及西班牙史志），定小城。' },
     { id: 'city_sicca', name: '锡卡', factionId: 'luoma_diguo', lat: 36.18, lng: 8.71, type: 'small_city', troops: 10000, region: 'CARTHAGE', buildingStyle: 'ROMA', note: '[努米底亚—罗马殖民城锡卡维内里亚（勒凯夫）·阿非利加西境石墙重镇] 罗马非洲行省军道枢纽与拜占庭—奥斯曼卡斯巴石堡，具石墙且盛期城居逾万，定小城（李维《建城以来史》及《巴林顿希腊罗马世界图集》）。' },
     { id: 'city_ruspina', name: '鲁斯皮纳', factionId: 'luoma_gongheguo', lat: 35.76, lng: 10.82, type: 'small_city', isPort: true, troops: 10000, region: 'CARTHAGE', buildingStyle: 'ROMA', note: '[前46年凯撒阿非利加登陆基地鲁斯皮纳（莫纳斯提尔）·腓尼基—阿格拉布石砌里巴特海堡港城] 具完整石灰岩城墙与八世纪大里巴特石堡（凯撒《阿非利加战记》），定小城。' },
-    { id: 'city_obulco', name: '奥布尔科', factionId: 'luoma_gongheguo', lat: 37.9755, lng: -4.2669, type: 'small_city', troops: 10000, region: 'CASTILE', buildingStyle: 'ROMA', note: '[前45年凯撒蒙达战役前驻军重镇奥布尔科（波尔库纳）·伊比利亚—罗马石墙名城] 拥有高大伊比利亚切石城墙与圣贝尼托石塔（阿庇安《罗马史·西班牙战纪》），定小城。' },
+    { id: 'city_obulco', name: '奥布尔科', factionId: 'luoma_gongheguo', lat: 37.8708, lng: -4.1848, type: 'small_city', troops: 10000, region: 'CASTILE', buildingStyle: 'ROMA', note: '[前45年凯撒蒙达战役前驻军重镇奥布尔科（波尔库纳）·伊比利亚—罗马石墙名城] 拥有高大伊比利亚切石城墙与圣贝尼托石塔（阿庇安《罗马史·西班牙战纪》），定小城。' },
     { id: 'city_brescia', name: '布里克西亚', factionId: 'lunbadi', lat: 45.54, lng: 10.22, type: 'small_city', troops: 10000, region: 'LOMBARDS', buildingStyle: 'LATIN', note: '[伦巴第公爵重城至威尼斯陆疆名邑布雷西亚（布里克西亚）·切石山堡与环城砖石墙] 1850年前城居达3.5–4.5万，定小城（李维《建城以来史》及《巴林顿希腊罗马世界图集》）。' },
     { id: 'city_trento', name: '特里登图姆', factionId: 'lunbadi', lat: 46.07, lng: 11.12, type: 'small_city', troops: 10000, region: 'ITALIANS', buildingStyle: 'LATIN', note: '[罗马特里登图姆至神罗特伦托采邑主教首府·阿迪杰河石砌环城墙与布翁孔西利奥石堡] 1545–1563年特伦托公会议驻地，1850年前城居约1.5万且具石墙，定小城（李维《建城以来史》及《巴林顿希腊罗马世界图集》）。' },
     { id: 'city_bolzano', name: '庞斯德鲁西', factionId: 'habusibao', lat: 46.5, lng: 11.35, type: 'small_city', troops: 10000, region: 'GERMANIC_FEUDAL', buildingStyle: 'GERMANIC', note: '[前15年德鲁苏斯建桥设镇庞斯德鲁西（博尔扎诺）·南蒂罗尔河谷石堡商市] 扼布伦纳南口，中世纪筑马雷奇等石堡与市镇围墙，1850年前具完整中世纪石砌市镇城墙与马雷奇石堡（《蒂罗尔文献》），定小城。' },
@@ -2568,7 +2568,7 @@ export const CITIES_V2: CityDataV2[] = [
     { id: 'city_cheb', name: '埃格尔', factionId: 'boximiya', lat: 50.08, lng: 12.37, type: 'small_city', troops: 10000, region: 'BOHEMIANS', buildingStyle: 'BOHEMIANS', note: '[神罗巴巴罗萨行宫埃格尔（波希米亚海布）·黑塔红砂岩皇宫堡与中世纪石墙重镇] 1634年华伦斯坦遇刺之地，1850年前城居约1.1万且具完整石墙，定小城（de Vries《欧洲城市化》及 Chandler《四千年城市发展》）。' },
     { id: 'city_ribe', name: '里伯', factionId: 'danmai', lat: 55.33, lng: 8.76, type: 'small_city', isPort: true, troops: 10000, region: 'VIKINGS', buildingStyle: 'VIKINGS', note: '[705年维京时代建城之丹麦最古港市里伯·里伯胡斯砖石王堡与日德兰海港] 北海维京贸易中心与中世纪主教座城，具砖石王堡与城垣，定小城（de Vries《欧洲城市化》及 Chandler《四千年城市发展》）。' },
     { id: 'city_ulm', name: '乌尔姆', factionId: 'habusibao', lat: 48.4, lng: 9.99, type: 'small_city', troops: 10000, region: 'GERMANIC_FEUDAL', buildingStyle: 'GERMANIC', note: '[神圣罗马帝国施瓦本自由市乌尔姆·多瑙河砖石棱堡名城] 1805年拿破仑乌尔姆战役围歼奥军之地，1850年前城居约2.1万且具完整城垣，定小城（de Vries《欧洲城市化》及 Chandler《四千年城市发展》）。' },
-    { id: 'city_troia', name: '特罗亚', factionId: 'xixiliwangguo', lat: 41.3769, lng: 15.4636, type: 'small_city', troops: 10000, region: 'ITALIANS', buildingStyle: 'LATIN', note: '[1019年拜占庭博约安内斯筑城特罗亚·阿普利亚卡皮塔纳塔石墙重镇] 1053年与诺曼罗伯特·吉斯卡尔交兵前线，具石砌环城墙与主教堂，（安娜·科穆宁娜《阿莱克修斯传》），定小城。' },
+    { id: 'city_troia', name: '特罗亚', factionId: 'xixiliwangguo', lat: 41.367, lng: 15.3, type: 'small_city', troops: 10000, region: 'ITALIANS', buildingStyle: 'LATIN', note: '[1019年拜占庭博约安内斯筑城特罗亚·阿普利亚卡皮塔纳塔石墙重镇] 1053年与诺曼罗伯特·吉斯卡尔交兵前线，具石砌环城墙与主教堂，（安娜·科穆宁娜《阿莱克修斯传》），定小城。' },
     { id: 'city_mileto', name: '米莱托', factionId: 'xixiliwangguo', lat: 38.61, lng: 16.06, type: 'small_city', troops: 10000, region: 'SICILIANS', buildingStyle: 'SICILIANS', note: '[11世纪诺曼罗杰一世卡拉布里亚大本营与伯爵首府米莱托·石砌城堡主教城] 诺曼征服西西里出发基地，具石堡城垣，定小城（李维《建城以来史》及《巴林顿希腊罗马世界图集》）。' },
     { id: 'city_oslo', name: '奥斯陆', factionId: 'nuowei', lat: 59.91, lng: 10.75, type: 'small_city', isPort: true, troops: 10000, region: 'VIKINGS', buildingStyle: 'VIKINGS', note: '[1040年哈拉尔·哈德拉达建城奥斯陆·阿克什胡斯海岸巨石城堡与挪威王都] 1850年前城居约2.8–3.2万，具完整阿克什胡斯石堡，定小城（de Vries《欧洲城市化》及 Chandler《四千年城市发展》）。' },
     { id: 'city_pevensey', name: '佩文西', factionId: 'yinggelan', lat: 50.82, lng: 0.28, type: 'small_city', isPort: true, troops: 10000, region: 'BRITONS', buildingStyle: 'BRITONS', note: '[罗马安德雷图姆海防石堡至1066年征服者威廉登陆堡垒佩文西·完整罗马厚石环墙与诺曼石堡] 现存高9米完整罗马石城墙，定小城（de Vries《欧洲城市化》及 Chandler《四千年城市发展》）。' },
@@ -3797,7 +3797,7 @@ buildingStyle: 'TIBET', troops: 10000,
     //    结果间距全部 ≥50km：镰仓↔箱根关 52.1 / 镰仓↔江户城 53.0 / 江户城↔箱根关 95.9。
     { id: 'city_kamakura', name: '镰仓', factionId: 'genji', lat: 35.3195, lng: 139.5503, type: 'medium_city', isPort: true, troops: 10000, region: 'JAPAN', buildingStyle: 'JAPAN' , note: '[13世纪镰仓幕府执权盛期·切通山隘土垒武家都城] 北条执权后期镰仓七口切通与由比滨连片武家屋敷町屋建成区，城居峰值约8–12万（河野真一郎镰仓考古及鬼头宏估6–10万、Chandler 1250年表估20万，取审慎区间8–12万），≥8万定中城。' },
 
-    { id: 'city_osaka', name: '大阪', factionId: 'toyotomi', lat: 34.6873, lng: 135.5262, type: 'big_city', isPort: true, troops: 20000, region: 'JAPAN', buildingStyle: 'JAPAN', note: '[丰臣至江户宝历盛期·巨石垣水网天下台所商都] 江户宝历年间（1749–1760）大坂三乡町人实测40.4–41.9万，合大坂城代与藏屋敷武家常住逾42万（《新修大阪市史》实测户籍），≤1850年峰值≥40万容差线，定大城。', },
+    { id: 'city_osaka', name: '大阪', factionId: 'toyotomi', lat: 34.687, lng: 135.488, type: 'big_city', isPort: true, troops: 20000, region: 'JAPAN', buildingStyle: 'JAPAN', note: '[丰臣至江户宝历盛期·巨石垣水网天下台所商都] 江户宝历年间（1749–1760）大坂三乡町人实测40.4–41.9万，合大坂城代与藏屋敷武家常住逾42万（《新修大阪市史》实测户籍），≤1850年峰值≥40万容差线，定大城。', },
 
 
 
@@ -4034,17 +4034,16 @@ buildingStyle: 'TIBET', troops: 10000,
     { id: 'city_emesa', name: '埃梅萨', factionId: 'mamuluke', lat: 34.73, lng: 36.71, type: 'small_city', troops: 10000, region: 'ORIE', buildingStyle: 'ORIE', note: '[罗马塞维鲁皇室母邦至阿尤布马穆鲁克叙利亚中枢·黑色玄武岩七门环城墙霍姆斯] 罗马太阳神庙名城埃梅萨，阿尤布希尔库王系都城（1281年马穆鲁克大破伊利汗国蒙军于城外），筑黑色玄武岩环城墙与卫城，中世纪至奥斯曼前期城居约1.5–2.5万且具石墙，定小城（雅库特《地名辞典》及伊本·豪卡勒《大地之形》）。' },
 
     { id: 'city_yelusaleng', name: '耶路撒冷', factionId: 'xibolai', lat: 31.77, lng: 35.21, type: 'medium_city', troops: 10000, region: 'HEBREWS', buildingStyle: 'ORIE', note: '[公元1世纪第二圣殿末期·希律巨石三重城墙圣城] 公元41–66年阿格里帕一世增筑第三道巨石城墙后，城垣围合180公顷，扣除逾越节临时朝圣客后常住城居约8–10万（Levine 2002《第二圣殿时期耶路撒冷》及Geva考古测算），≥8万容差线，定中城。' },
-    { id: 'city_ake', name: '阿卡', factionId: 'yelusalengwg', lat: 32.92139, lng: 35.06889, type: 'small_city', isPort: true, troops: 10000, region: 'ORIE', buildingStyle: 'FRANKS', mirror: true, note: '[1191至1291年十字军耶路撒冷王国后期首都圣让达克尔·双层巨石高塔海陆城墙] 第三次十字军收复后为东地中海十字军王都及三大骑士团总部，外扩蒙穆萨尔新城区并筑双道巨石高墙，1291年马穆鲁克破城前城居达3–4万（Jacoby十字军阿卡人口考），>1万定小城（雅库特《地名辞典》及伊本·豪卡勒《大地之形》）。' },
+    { id: 'city_ake', name: '阿卡', factionId: 'yelusalengwg', lat: 32.9, lng: 35.083, type: 'small_city', isPort: true, troops: 10000, region: 'ORIE', buildingStyle: 'FRANKS', mirror: true, note: '[1191至1291年十字军耶路撒冷王国后期首都圣让达克尔·双层巨石高塔海陆城墙] 第三次十字军收复后为东地中海十字军王都及三大骑士团总部，外扩蒙穆萨尔新城区并筑双道巨石高墙，1291年马穆鲁克破城前城居达3–4万（Jacoby十字军阿卡人口考），>1万定小城（雅库特《地名辞典》及伊本·豪卡勒《大地之形》）。' },
     { id: 'city_beirut', name: '贝鲁特', factionId: 'mamuluke', lat: 33.8900, lng: 35.5000, type: 'small_city', isPort: true, region: 'ORIE', buildingStyle: 'ORIE', troops: 10000, note: '[马穆鲁克至17世纪法赫尔丁埃米尔都城·砂岩石砌环城墙黎凡特商港] 1291年后大马士革首席外港，17世纪初德鲁兹埃米尔法赫尔丁二世扩建宫苑与砂岩石砌城墙，≤1850年城居约1–1.5万且具完整石墙，定小城（雅库特《地名辞典》及伊本·豪卡勒《大地之形》）。' },
     // 🔴 [2026-09-23 主人令「先添加据点」] 推罗城（腓尼基母城、黎凡特海岛港市）。
-    //    id / 坐标取**英文维基百科 Tyre, Lebanon 的坐标 33.27083,35.19611**；2026-09-12 主人特批时它与阿卡相距 39.42 km、
-    //    曾列入 §2.1.1.1 唯一一条特许例外；🔴 [2026-09-24 主人令「可以稍微移动一点坐标」] 阿卡锚点改取旧城坐标后，
-    //    两城现距 40.63 公里，已过 ≥40 公里硬闸，**特许例外清单清空、无需特批**。
+    //    真址＝推罗 33.27083,35.19611、阿卡旧城 32.92139,35.06889（英文维基百科），两地实距约 40.6 公里；
+    //    🔴 [2026-12-25 主人令「全部据点的间距要大于45KM」] 沿海岸各错开不到 3 公里（推罗向北、阿卡向南），现距 45.3 公里。
     //    理由同主人原批：「攻城战必须打一座真据点，战场承载不了」——亚历山大剧本第三段「推罗战役」的攻城载体。
     //    🔴 [2026-09-24 主人定「攻城战必须有据点，攻城战不要搞什么战场」] 此后再无 `bf_tuile` 战场记录：
     //    攻城战的目标就是这座城，地点/坐标以本据点为准，战后以据点易主（cityUpdates）体现战果。
     //    region 取 ORIE：迦南的番号「推罗水师」登记在 OrieExpeditionLegions（本区）；同区大马士革/加沙/耶路撒冷亦为 ORIE 系。
-    { id: 'city_tuile', name: '推罗', factionId: 'kanan', lat: 33.2709, lng: 35.1962, type: 'small_city', isPort: true, troops: 10000, region: 'ORIE', buildingStyle: 'ORIE', note: '[前10至前4世纪腓尼基海上母邦与十字军大主教坚城·高达45米海岛巨石城墙推罗] 前332年亚历山大筑跨海长堤围攻七个月破推罗岛城，阿里安II.24.4–5与狄奥多罗斯XVII.46明载城破战死八千、被卖为奴平民三万人（合逾4万）且具巨石高墙，>1万定小城。' },
+    { id: 'city_tuile', name: '推罗', factionId: 'kanan', lat: 33.292, lng: 35.215, type: 'small_city', isPort: true, troops: 10000, region: 'ORIE', buildingStyle: 'ORIE', note: '[前10至前4世纪腓尼基海上母邦与十字军大主教坚城·高达45米海岛巨石城墙推罗] 前332年亚历山大筑跨海长堤围攻七个月破推罗岛城，阿里安II.24.4–5与狄奥多罗斯XVII.46明载城破战死八千、被卖为奴平民三万人（合逾4万）且具巨石高墙，>1万定小城。' },
 
     { id: 'city_kolossi', name: '科洛西', factionId: 'shengdian_qishi', lat: 34.664, lng: 32.934, type: 'pass', isPort: true, troops: 10000, region: 'ATHENIANS', buildingStyle: 'FRANKS', note: '[13至15世纪圣殿与医院骑士团·塞浦路斯南岸切石方形主楼军堡] 1210年吕西尼昂王赐地筑堡、1454年医院骑士团重建高21米石灰岩切石方堡控利马索尔海岸平原（大海纯军事统领驻所，Pringle考证），石堡要塞且无万人镇，定险要（区域历史地理志及考古实录）。' },
     { id: 'city_mengfeisi', name: '孟菲斯', factionId: 'aiji', lat: 29.85, lng: 31.25, type: 'medium_city', troops: 10000, region: 'EGYPT', buildingStyle: 'ORIE' , note: '[古埃及古王国至托勒密期·白墙泥砖石庙尼罗河大都会] 埃及千年旧都孟菲斯（「白墙城」），新王国至晚埃及、托勒密时期建成区逾6平方公里，城居峰值约10–15万（斯特拉波XVII.1.32称埃及第二大城，Chandler前430年表10万、Thompson 2012考算8–15万），≥10万定中城。' },

@@ -1,26 +1,14 @@
 /**
- * ZOOM 13 时段色调（2026-09-03 主人定：先做，很重要）。
+ * 战术战场的昼夜：只有白天和史实夜战两种。
  *
- * 目的：每场战斗按「时段 × 季节 × 生物群系 × 纬度」给整个战场一层统一调色，
- * 让同一块地图打十场看起来不是同一场。
- *
- * 实现约束（13 性能史）：
- *   - 第一版用 DOM `mix-blend-mode` 覆盖层，主人实测「卡的不行」——混合层的背景是整个 body
- *     堆叠上下文（含地图 DOM 与几千个矢量元素），浏览器每帧都得把它们合成进混合组。已废。
- *   - 现行：在 13 自己的 canvas 上、所有精灵画完之后做 **两次整画布合成**（multiply 压色 + screen 提亮）。
- *     动态水面的教训是「每个 patch 每帧 3 次整画布」= 几十次；这里固定 2 次，与 patch 数无关。
- *     DEV 下单独计时进 perf.tint，落盘可查。
- *   - 开关：window.__s13Tint = false 关闭（只影响画面）。
- *
- * 时段来源：TimeSystem 没有时辰，故按环境种子确定性抽取（同一场仗重放结果相同），
- * 战斗 AI / 伤害 / 出兵一律不读这里的随机。
+ * 白天一律不调色（2026-09-17 主人删除全部时段滤镜）；夜战只给史书上就在夜里打的那一仗，由调用方传 forceNight。
+ * 🔴 [2026-12-25 主人令「清除晋级赛的夜战」] 原先按环境种子随机抽时段（黎明／上午／……／黑夜），
+ *    滤镜删了、抽签没删，约每 25 场抽中一场「黑夜」，战场美化的火光层就把它当夜战压黑。随机抽时段已整段删除，不要再加回来。
  */
 
-import { hashString } from './Random';
-import type { Biome } from '../Scene13Biome';
 import type { WeatherKind } from '../../world/environment/weatherCatalog';
 
-export type DayPhase = 'dawn' | 'morning' | 'noon' | 'afternoon' | 'dusk' | 'night';
+export type DayPhase = 'day' | 'night';
 
 type RGB = [number, number, number];
 
@@ -51,94 +39,19 @@ interface ResolveInput {
     forceNight?: boolean;
     /** 史载特殊天气（用于夜战 × 雨/雪/严寒复合叠加时微调亮度，防止过暗看不清兵） */
     weatherKind?: WeatherKind | null;
-    seed: string;
-    /** TimeSystem 枚举：春0 夏1 秋2 冬3 */
-    calendarSeason: number;
-    biome: Biome | null;
-    lat: number | null;
-    isSiege: boolean;
-    isNaval: boolean;
 }
 
-const BASE_MULTIPLY: Record<DayPhase, RGB> = {
-    dawn:      [236, 214, 206],
-    morning:   [255, 250, 236],
-    noon:      [255, 255, 250],
-    afternoon: [255, 241, 216],
-    dusk:      [226, 188, 168],
-    night:     [138, 156, 204],   // ⚠️ 已停用：2026-09-11 主人「夜晚的滤镜删除」→ resolveTimeOfDay 对 night 直接返回恒等
-};
-
-const BASE_SCREEN: Record<DayPhase, ScreenGlow> = {
-    dawn:      { rgb: [255, 160, 110], top: 0.20, fadeTo: 0.75 },
-    morning:   { rgb: [255, 245, 215], top: 0.08, fadeTo: 0.60 },
-    noon:      { rgb: [255, 255, 235], top: 0.05, fadeTo: 0 },
-    afternoon: { rgb: [255, 225, 170], top: 0.10, fadeTo: 0.65 },
-    dusk:      { rgb: [255, 120, 55],  top: 0.24, fadeTo: 0.70 },
-    night:     { rgb: [0, 0, 0],       top: 0,    fadeTo: 0 },   // 🔴 [2026-11-20] 彻底去除 screen 浮白膜，保证夜间暗部深沉纯正
-};
-
-/** 各时段抽取权重（战斗多在白天；夜战存在但少） */
-function phaseWeights(input: ResolveInput): Record<DayPhase, number> {
-    // [2026-09-03 主人定] 夜战要少：一场仗里色调基本不变（只有黄昏/黎明慢漂），夜里整场都暗没意思
-    const w: Record<DayPhase, number> = { dawn: 0.14, morning: 0.28, noon: 0.24, afternoon: 0.16, dusk: 0.14, night: 0.04 };
-    // 水战夜里基本不打
-    if (input.isNaval) { w.night = 0.01; w.morning += 0.05; w.noon += 0.02; }
-    // 高纬度太阳低：晨昏更长、正午更少
-    if (input.lat != null && Math.abs(input.lat) > 50) { w.dawn += 0.04; w.dusk += 0.05; w.noon -= 0.06; }
-    // 冬季白天短：晨昏/夜略增
-    if (input.calendarSeason === 3) { w.dusk += 0.03; w.night += 0.01; w.noon -= 0.04; }
-    // 夏季白天长
-    if (input.calendarSeason === 1) { w.noon += 0.04; w.afternoon += 0.03; w.night -= 0.03; }
-    for (const k of Object.keys(w) as DayPhase[]) w[k] = Math.max(0.01, w[k]);
-    return w;
-}
-
-function pickPhase(seed: string, input: ResolveInput): DayPhase {
-    const w = phaseWeights(input);
-    const total = Object.values(w).reduce((a, b) => a + b, 0);
-    let r = (hashString(seed + '|tod') / 0xffffffff) * total;
-    for (const k of Object.keys(w) as DayPhase[]) {
-        r -= w[k];
-        if (r <= 0) return k;
-    }
-    return 'morning';
-}
+/** 夜战压色。不加 screen 提亮：2026-11-20 主人令去掉士兵身上的膜 */
+const NIGHT_MULTIPLY: RGB = [138, 156, 204];
+const NO_SCREEN: ScreenGlow = { rgb: [0, 0, 0], top: 0, fadeTo: 0 };
 
 function mix(a: RGB, b: RGB, t: number): RGB {
     return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 }
 
-function round(c: RGB): RGB {
-    return [Math.round(c[0]), Math.round(c[1]), Math.round(c[2])];
-}
-
-/** 季节 / 群系对 multiply 色的偏移（白天生效强、夜里减半） */
-function applyClimate(base: RGB, phase: DayPhase, input: ResolveInput): RGB {
-    let c = base;
-    const k = phase === 'night' ? 0.5 : 1;
-    switch (input.calendarSeason) {
-        case 3: c = mix(c, [226, 236, 255], 0.30 * k); break;   // 冬：冷青白
-        case 2: c = mix(c, [255, 226, 190], 0.20 * k); break;   // 秋：琥珀
-        case 1: c = mix(c, [255, 246, 220], 0.12 * k); break;   // 夏：暖
-        default: break;                                        // 春：中性
-    }
-    switch (input.biome) {
-        case 'desert':              c = mix(c, [255, 236, 190], 0.25 * k); break;   // 烈日炙烤
-        case 'savanna':             c = mix(c, [255, 240, 200], 0.15 * k); break;
-        case 'tropical_rainforest': c = mix(c, [232, 255, 214], 0.18 * k); break;   // 湿热绿雾
-        case 'tundra_snow':
-        case 'boreal':              c = mix(c, [222, 234, 255], 0.22 * k); break;   // 高寒冷光
-        case 'mediterranean':       c = mix(c, [255, 248, 226], 0.10 * k); break;
-        default: break;
-    }
-    return c;
-}
-
-/** 测试口：window.__s13Phase = 'dusk' 强制时段（只影响画面，不进存档） */
-function forcedPhase(): DayPhase | null {
-    const v = (globalThis as any).__s13Phase;
-    return (v && v in BASE_MULTIPLY) ? (v as DayPhase) : null;
+/** 测试口：window.__s13Phase = 'night' 强制夜战（只影响画面，不进存档） */
+function forcedNight(): boolean {
+    return (globalThis as any).__s13Phase === 'night';
 }
 
 /**
@@ -167,7 +80,7 @@ export function isNightBattle(init: { defenderCityId?: string | null; title?: st
  */
 
 export function resolveTimeOfDay(input: ResolveInput): TimeOfDayGrade {
-    if (input.forceNight || forcedPhase() === 'night') {
+    if (input.forceNight || forcedNight()) {
         const w = input.weatherKind ?? null;
         // 夜战与雨/雷雨/雪/严寒叠加时微抬亮度与冷月提亮，防止压暗后看不清兵模与旗帜
         const isDarkWeather =
@@ -181,12 +94,11 @@ export function resolveTimeOfDay(input: ResolveInput): TimeOfDayGrade {
                 driftTo: null,
             };
         }
-        return { phase: 'night', multiply: BASE_MULTIPLY.night, screen: BASE_SCREEN.night, driftTo: null };
+        return { phase: 'night', multiply: NIGHT_MULTIPLY, screen: NO_SCREEN, driftTo: null };
     }
-    const phase = forcedPhase() ?? pickPhase(input.seed, input);
     // 🔴 [2026-09-17 主人定] 彻底删除战术模式全屏时段滤镜（黄昏/黎明/时段/季节压暗全面废除，恢复 DE 原版纯正清亮通透原色）。例外只有战场美化（2026-12-23 主人令，12-24 起全部战术模式共用，带开关，见 Scene13BattleLook）。
     return {
-        phase,
+        phase: 'day',
         multiply: [255, 255, 255],
         screen: { rgb: [255, 255, 255], top: 0, fadeTo: 0 },
         driftTo: null,

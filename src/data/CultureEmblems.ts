@@ -93,31 +93,6 @@ export const CULTURE_TEXT_FLAG: Readonly<Record<string, string>> = {};
 export const CULTURE_EMBLEM_PENDING: readonly string[] = [];
 
 /** 该文化的符号文件名（无 → null，走单字旗兜底） */
-/**
- * 晋级赛「文化队」的队号（武将不足五人的势力合在本文化名下出战）。它不是势力实体，只在取队名、队色、旗面时识别；
- * 军团仍按将领本人的势力取。
- */
-export const CULTURE_TEAM_PREFIX = 'culture_';
-
-export function cultureOfTeamId(factionId: string | null | undefined): string | null {
-    return factionId?.startsWith(CULTURE_TEAM_PREFIX) ? factionId.slice(CULTURE_TEAM_PREFIX.length) : null;
-}
-
-export function cultureTeamName(factionId: string | null | undefined): string | null {
-    const culture = cultureOfTeamId(factionId);
-    return culture && (ALL_BRANCHES_MAP[culture]?.label ?? culture).replace(/^[^\p{Script=Han}]+/u, '').split('（')[0];
-}
-
-/** 色相按黄金角错开、深浅分三档，相邻文化颜色拉得开 */
-export function cultureTeamColor(factionId: string): string {
-    const i = Math.max(0, Object.keys(CULTURE_EMBLEM).indexOf(cultureOfTeamId(factionId) ?? ''));
-    const h = (i * 137.508) % 360, s = 0.55, l = [0.34, 0.46, 0.58][i % 3];
-    const channel = (n: number) => {
-        const k = (n + h / 30) % 12;
-        return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0');
-    };
-    return `#${channel(0)}${channel(8)}${channel(4)}`;
-}
 
 export function getCultureEmblemFile(buildingStyle: string | null | undefined): string | null {
     if (!buildingStyle) return null;
@@ -128,4 +103,9 @@ export function getCultureEmblemFile(buildingStyle: string | null | undefined): 
 export function getCultureEmblemPath(buildingStyle: string | null | undefined): string | null {
     const file = getCultureEmblemFile(buildingStyle);
     return file ? `/culture-emblems/sprite/${file}.png` : null;
+}
+
+/** 文化的简名（取自 ALL_BRANCHES_MAP，去掉前面的图标和后面的括注） */
+export function cultureShortName(culture: string): string {
+    return (ALL_BRANCHES_MAP[culture]?.label ?? culture).replace(/^[^\p{Script=Han}]+/u, '').split('（')[0];
 }

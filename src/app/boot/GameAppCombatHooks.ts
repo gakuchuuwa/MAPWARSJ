@@ -26,6 +26,7 @@ import { getCultureNavalShip } from '../../types/NavalShipTiers';
 import { getLegionNavalFleetRoster } from '../../data/LegionNavalFleets.generated';
 import { countNavalBattlesNamed, findNavalBattleParam, type NavalBattleParam } from '../../data/NavalBattleParams.generated';
 import { getCultureLegionName, getLegionNameOfGeneral } from '../../types/CultureFormations';
+import { battleKey } from '../../naval/fleet/layout';
 import { FACTION_COMPOSITIONS } from '../../data/FactionCompositions';
 import { getGeneralRecordByGeneralId } from '../../data/FactionGenerals';
 import { isBattlefieldCharacter } from '../../data/BattlefieldCharacters';
@@ -359,7 +360,7 @@ function startNavalWar(
     app: GameApp,
     attacker: NavalSideUnit,
     defender: NavalSideUnit,
-    onDecision: (winner: 'attacker' | 'defender', survivors: { attacker: number; defender: number }) => void,
+    onDecision: (winner: 'attacker' | 'defender' | 'draw', survivors: { attacker: number; defender: number }) => void,
     seed: string,
     followedOnDefenderSide: boolean,
     title: string | null,
@@ -401,6 +402,7 @@ function startNavalWar(
             generalName: gName,
             region: e?.cultureRegion ?? null,
             legionName,
+            fleetLegion: resolvedLegionName ?? null,
             isFamous: !!(u.generalId && (isBattlefieldCharacter(u.generalId) || isGeneralOnStage(u.generalId))),
         };
     };
@@ -457,7 +459,9 @@ function startNavalWar(
         // 不能用 isScriptPeriod()：剧本模式已删、它恒 false。平局（draw）没有胜方，不倾斜。
         isScriptMode: historicalWinner === 'attacker' || historicalWinner === 'defender',
         scriptedWinner: scriptedWinner ?? null,
+        historicalDraw: historicalWinner === 'draw',
         title,
+        eventId: param ? battleKey(param) : null,
         battleYear,
         center: effectiveCenter,
         windCode: param?.windCode ?? null,
@@ -489,7 +493,7 @@ function startScene13War(
     title?: string | null,
     /** 🔴 [2026-10-02 主人定] 战役战斗过程播报（进入战术模式后，等行军播报结束完毕才能播放） */
     battleBriefing?: string | null,
-    /** 历史事件胜方阵营：战术模式中历史战败方不释放武将技，观众仍可放计改变战局 */
+    /** 历史事件胜方阵营：战术模式中历史战败方不释放武将技 */
     historicalWinner?: 'attacker' | 'defender' | 'draw' | null,
     /** 区域战（尤其是守城战 defender 被换为城实体时）从全员扫出的名将军团，用于解析 classicBattleId */
     classicHeroUnitOverride?: { generalId?: string | null; getEntity?(): any } | null,
@@ -833,7 +837,8 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
                 app.battleScene?.setFrozenBattle(battle);
                 startNavalWar(app, battle.attacker as any, battle.defender as any, (winner, sv) => {
                     const scripted = battle.getScriptedWinner();
-                    const finalWinner = scripted ?? winner;
+                    // 单挑引擎没有平局通道，按剩下兵力多的一方结算；编年史水战都走下面的区域战
+                    const finalWinner = scripted ?? (winner === 'draw' ? (sv.attacker > sv.defender ? 'attacker' : 'defender') : winner);
                     battle.forceScene13Result(finalWinner, finalWinner === 'attacker' ? sv.attacker : sv.defender);
                 },
                     `${battle.attacker.id}|${battle.defender.id}|${app.timeSystem.getElapsedGameSeconds()}|${app.timeSystem.getYear()}`,
@@ -1016,8 +1021,11 @@ export function wireGameAppCombatUiHooks(app: GameApp): void {
                         { factionId: att.factionId, troops: attTroops, generalId: att.generalId, name: att.name, getEntity: () => att.getEntity?.() },
                         { factionId: def.factionId, troops: defTroops, generalId: defGeneralId, name: def.name, getEntity: () => def.getEntity?.() },
                         (winner, sv) => {
-                            const scripted = battleField.getScriptedWinner();
-                            const finalWinner = scripted ?? winner;
+                            if (winner === 'draw') {
+                                if (battleField.type === 'siege') battleField.forceScene13Draw(); else battleField.forceFieldDraw(sv);
+                                return;
+                            }
+                            const finalWinner = battleField.getScriptedWinner() ?? winner;
                             battleField.forceScene13Result(finalWinner, finalWinner === 'attacker' ? sv.attacker : sv.defender);
                         },
                         `${battleField.id}|${app.timeSystem.getElapsedGameSeconds()}|${app.timeSystem.getYear()}`,

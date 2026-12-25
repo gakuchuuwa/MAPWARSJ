@@ -1,6 +1,7 @@
 import { AssetLoader } from '../../core/AssetLoader';
 import { fetchSpriteMeta } from '../../assets/spriteMeta';
 import { perfDoctor } from '../../debug/PerfDoctor';
+import { isQuickBattleMode } from '../../app/UnattendedStream';
 import type { NavalFormationMode } from '../../types/CultureFormations';
 import { FACTION_COMPOSITIONS } from '../../data/FactionCompositions';
 import { SPRITE_PATHS } from '../../config/GameConfig';
@@ -24,6 +25,10 @@ import { SPRITE_BASE_H, STRATEGIC_SPACING_X, STRATEGIC_SPACING_Y } from '../../c
 /** 启动时不预载（S10DB 860+ 素材尚未部署），首次水战再按需加载 */
 import { NavalPhalanxStateManager, NAVAL_FADE_ONLY_MS, shipCountForTroops, type NavalUnitState } from './NavalPhalanxState';
 import { NavalWakeDrawer, type WakeProjection } from './NavalWakeDrawer';
+import { drawShip, shipPixels, shipSprite, shipsBroken, type ShipSprite } from '../ships/ShipSprites';
+import { drawWakes } from '../ships/ShipWakes';
+import { shipMeters, type FleetShips } from '../ships/shipChoice';
+import { FactionTintSystem } from '../../systems/tinting/FactionTintSystem';
 import { audioManager } from '../../audio/AudioManager';
 
 // 海战音效节流（模块级，避免每帧触发；仅跟拍军团实际发声）
@@ -1398,6 +1403,7 @@ export class LegionPhalanxDrawer {
          */
         columnTrail: readonly { lat: number; lng: number }[] | null = null,
     ): void {
+        if (isQuickBattleMode()) return;   // 即时战斗里战略地图始终被底幕盖着：不画、也就不载兵种贴图
         if (!this.isLoaded) return;
 
         // --- 1. SETUP & CONFIG ---
@@ -2381,7 +2387,8 @@ export class LegionPhalanxDrawer {
         return deg;
     }
 
-    public static drawNaval(        ctx: CanvasRenderingContext2D,
+    public static drawNaval(
+        ctx: CanvasRenderingContext2D,
         center: { x: number; y: number },
         state: PhalanxAnimState,
         direction: number,
@@ -2426,7 +2433,13 @@ export class LegionPhalanxDrawer {
          */
         navalBattleActive = false,
         legionName?: string,
+        /**
+         * 自己做的船队（军团 → 海战舰队谱，见 map/ships/shipChoice）。给了就用海战同一批船模的小图，
+         * 船帆、旗、兵都在图里；不给或显卡开不了 WebGL2 才走下面 DE 素材那条老路。
+         */
+        ownFleet?: FleetShips | null,
     ): void {
+        if (isQuickBattleMode()) return;   // 即时战斗里战略地图始终被底幕盖着：不画、也就不载兵种贴图
         // 兵力驱动纵队舰队（2026-08-19 主人定）：船数随兵力、旗舰领航、后随成列。
         // 🔴 [2026-11-25 主人令「船有点大…一点一点来，不要太极端」] 战略图战船 baseHeight 72 → 60（约缩 17%，等效系数 0.90 → 0.75），
         //    海战场面 NavalWarLayer 的 HULL_BASE(72/64) 保持不动。后续若还需微调只改此值。
@@ -2501,7 +2514,10 @@ export class LegionPhalanxDrawer {
         // 🔴 [2026-10-31 主人令「海战只显示双方的旗舰对战，双方只显示一艘船」]
         //   海战（双将舰队野战）时编队固定 1 艘 = 旗舰；行军 / 停泊 / 攻城照旧按兵力档位。
         const shipCount = navalBattleActive ? 1 : (navalState?.shipCount ?? shipCountForTroops(troops));
-        const navalRoster = !lockedShipId ? getLegionNavalFleetRoster(legionName) : null;
+        const own = ownFleet && !shipsBroken() ? ownFleet : null;
+        const navalRoster: LegionNavalFleetRoster | null = own
+            ? { flagShipKey: own.flag, frontShipKey: own.front, mainShipKey: own.main, backShipKey: own.back } as unknown as LegionNavalFleetRoster
+            : !lockedShipId ? getLegionNavalFleetRoster(legionName) : null;
         const formation = this.navalFormation(shipCount, navalMode, targetShipId, navalRoster);
 
         // 按所需船型准备贴图集与绘制尺寸；缺任一档 → 触发懒加载，等下一帧
@@ -2518,10 +2534,21 @@ export class LegionPhalanxDrawer {
             dynEntry?: { dirs16?: boolean; frames: number; dirs: Record<string, { fw: number; fh: number; hx: number; hy: number }> };
             /** 参考船长 = 16 向里最长的一边（侧向船长）。**只用于编队间距**，不参与绘制缩放 */
             refLen?: number;
+            /** 自己做的船 */
+            own?: ShipSprite;
         }
         const typeDraws = new Map<NavalShipAssetId, NavalTypeDraw>();
         const neededShips = Array.from(new Set(formation.map(f => f.ship)));
-        for (const typeId of neededShips) {
+        if (own) {
+            const hex = FactionTintSystem.getTintHex(factionId) ?? '#c8b48c';
+            let any: ShipSprite | null = null;
+            const got = neededShips.map(id => { const s = shipSprite(id, own.legion, hex, shipMeters(id)); any ??= s; return [id, s] as const; });
+            if (!any) return;   // 一条都还没画好（刚下海那一下）
+            for (const [id, s] of got) {
+                const sprite = s ?? any as ShipSprite;   // 个别船型还在画，先用已经画好的顶上，队形不缺口
+                typeDraws.set(id, { set: null as never, totalFrames: sprite.beats, w: 0, h: 0, dyn: true, s: 1, refLen: shipPixels(sprite.length, scale), own: sprite });
+            }
+        } else for (const typeId of neededShips) {
             const set = this.unitSpriteCache.get(typeId);
             const sample = set?.IDLE[direction] || set?.IDLE[0];
             if (!set || !sample?.complete || sample.naturalWidth === 0) {
@@ -2553,7 +2580,7 @@ export class LegionPhalanxDrawer {
         // 🔴 [2026-10-30] 船帆（DE 独立 sail 素材）：按势力文化取组、按船型取 DE .dat 真实图层栈（多桅前后层 + offset_y）。
         const sailGroup = LegionPhalanxDrawer.sailGroupOf(factionId);
         const sailDeltasByShip = new Map<NavalShipAssetId, { part: ReturnType<typeof LegionPhalanxDrawer.getSailPart>; oy: number }[]>();
-        for (const typeId of neededShips) {
+        if (!own) for (const typeId of neededShips) {
             if (!needsSail(typeId)) continue;
             const deltas = getSailDeltas(typeId);
             if (!deltas) continue;
@@ -2566,7 +2593,7 @@ export class LegionPhalanxDrawer {
         // 编队间距以旗舰（首舰）尺寸为基准。
         // 🔴 [2026-08-19 修·叠船] 纵向间距基准 = 船长（fw）× 1.15，配 formation 的 r 步进 1.0 → 船距 1.15 船长。
         // 🔴 [2026-08-19 实测修] 横向基准 = 整个船宽，c=±0.5 → 两列中心隔一个船宽，刚好不叠。
-        const flagship = typeDraws.get(targetShipId) || typeDraws.values().next().value;
+        const flagship = typeDraws.get(own ? formation[0].ship : targetShipId) || typeDraws.values().next().value;
         if (!flagship) return;
         // 🔴 [2026-09-02 修·转弯一卡一卡] 间距基准改成**与朝向无关**的 refLen×s。
         //    旧写法取的是舰队当前朝向那一向的 fw：舰队一转弯，fw 从 128 掉到 52（GALLEY 差 2.5 倍），
@@ -2628,6 +2655,7 @@ export class LegionPhalanxDrawer {
         const smoothSpan = shipDepth * 0.45;   // 切线取前后各半档船距的弦向，抹掉 16px 采样锯齿
 
         // 收集舰队各舰位置（旗舰 + 后随），逐舰读取阵亡状态
+        const ownShips: { s: ShipSprite; x: number; y: number; deg: number; len: number; beat: number; roll: number; dy: number; alpha: number }[] = [];
         const ships: { ax: number; ay: number; ox: number; oy: number; r: number; img: CanvasImageSource; sx: number; sy: number; sw: number; sh: number; w: number; h: number; alpha?: number; rot: number; bobY?: number; roll?: number; sinkY?: number; sail?: { img: CanvasImageSource; ox: number; oy: number; w: number; h: number }[] }[] = [];
         const shipPositions: { x: number; y: number; r: number; isAlive: boolean; dir: number; rot?: number; deg?: number; shipLen?: number }[] = [];
 
@@ -2710,7 +2738,7 @@ export class LegionPhalanxDrawer {
             //   - 区分行军 MOVE 浪涌与停泊 IDLE 呼吸微澜；
             //   - 只叠在贴图绘制上，不动舰队逻辑位/尾迹。
             const microPhase = unitPhase + i * 1.7;
-            const isOared = NAVAL_OARED_ANIMATED_SHIPS.has(pos.ship ?? targetShipId);
+            const isOared = td.own ? td.own.beats > 1 : NAVAL_OARED_ANIMATED_SHIPS.has(pos.ship ?? targetShipId);
             const microCfg = isOared ? LegionPhalanxDrawer.NAVAL_MICRO.OARED : LegionPhalanxDrawer.NAVAL_MICRO.STATIC;
             const isMoving = state === 'MOVE';
             const bobAmp = (isMoving ? microCfg.MOVE_BOB_AMP : microCfg.IDLE_BOB_AMP) * scale;
@@ -2731,6 +2759,28 @@ export class LegionPhalanxDrawer {
                 x: dx, y: dy, r: pos.r, isAlive: isShipAlive, dir: shipDir,
                 rot: shipRot, deg: shipDeg, shipLen: currentShipLen,
             });
+
+            if (td.own) {
+                if (shipDead) continue;   // 沉没或掉队的，淡完即无
+                // 沉船：五秒里一边往下坐一边淡掉；掉队减员只淡出，不下沉
+                const gone = shipDying ? tick - shipSlot.stateStartTime
+                    : state === 'DEATH' ? tick - (this.ensureNavalDeathStarts(unitId, formation.length, tick)[i] ?? tick) : 0;
+                const fadeOnly = shipDying && !!shipSlot?.fadeOnly;
+                const u = Math.min(1, Math.max(0, gone) / (fadeOnly ? NAVAL_FADE_ONLY_MS : 5000));
+                if (u >= 1) continue;
+                // 桨拍跟着船速走：常速约 1.8 秒一桨，停船收桨。每支船队一个连续相位，变速不跳拍
+                let beat = 0;
+                if ((state === 'MOVE' || state === 'ATTACK') && td.own.beats > 1) {
+                    if (navalOarTick.get(unitId) !== tick) {
+                        const dtMs = Math.min(120, Math.max(0, tick - (navalOarTick.get(unitId) ?? tick)));
+                        navalOarTick.set(unitId, tick);
+                        navalOarPhase.set(unitId, (navalOarPhase.get(unitId) ?? 0) + dtMs / 1800 * Math.max(.05, Math.min(2.2, speedFactor ?? 1)));
+                    }
+                    beat = ((navalOarPhase.get(unitId) ?? 0) + i * .13) * td.own.beats;
+                }
+                ownShips.push({ s: td.own, x: dx, y: dy, deg: shipDeg, len: currentShipLen, beat, roll, dy: bobY + (fadeOnly ? 0 : u * currentShipLen * .22), alpha: 1 - u });
+                continue;
+            }
 
             let rawSprite: HTMLImageElement | undefined;
             let currentFrameIndex = 0;
@@ -2877,7 +2927,15 @@ export class LegionPhalanxDrawer {
             }
         }
 
-        // ─── 船只水上拖尾与浪花（NavalWakeDrawer：DE 16 向 WAKE_BACK / WAKE_FRONT）───
+        if (own) {
+            if (wakeProjection) drawWakes(ctx, unitId, ownShips, tick, state === 'MOVE', wakeProjection);
+            // 靠北的先画，靠南的压在上头
+            ownShips.sort((a, b) => a.y - b.y);
+            for (const s of ownShips) drawShip(ctx, s.s, s.x, s.y, s.deg, s.len, s);
+            return;
+        }
+
+        // ─── 以下为 DE 老素材（只在显卡开不了 WebGL2 时用）───
         NavalWakeDrawer.drawNavalWakes(
             ctx,
             shipPositions,

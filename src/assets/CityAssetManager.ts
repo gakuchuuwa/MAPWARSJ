@@ -2,7 +2,7 @@ import { DynamicFlagTextGenerator } from '../utils/DynamicFlagTextGenerator';
 import { getFactionFlagTextAt } from '../data/SandboxDisplayNames';
 import { getCurrentStageYear } from '../data/generalOnStage';
 import { isFactionIdle } from '../data/eraFactionDisplay';
-import { CULTURE_TEXT_FLAG, cultureOfTeamId, getCultureEmblemFile } from '../data/CultureEmblems';
+import { CULTURE_TEXT_FLAG, getCultureEmblemFile } from '../data/CultureEmblems';
 import { FACTIONS } from '../data/factions';
 import { getFactionCultureAt } from '../data/FactionCulture';
 import { FLAG_TEXT_WHITE_STYLE_FACTIONS, FLAG_TEXT_BLACK_STYLE_FACTIONS, HISTORICAL_FACTION_COLORS, FLAG_TEXT_LUM_THRESHOLD } from '../data/HistoricalFactionColors';
@@ -2022,14 +2022,6 @@ export class CityAssetManager {
         buildingStyle?: string,
         flagYear = getCurrentStageYear(),
     ): { factionId: string; variantKey: string; text: string; fill: string; stroke: string; emblemPath?: string } {
-        const teamCulture = cultureOfTeamId(factionId);
-        if (teamCulture) {
-            const ink = this.resolveFlagTextIsDark(factionId) ? 'w' : 'b';
-            return {
-                factionId, variantKey: `culture_team_${teamCulture}_${ink}`, text: '', fill: '', stroke: '',
-                emblemPath: `/culture-emblems/faction/${getCultureEmblemFile(teamCulture)}_${ink}.png`,
-            };
-        }
         if (this.isBlankRebelFlagFaction(factionId)) {
             // 🔴 [2026-11-20 主人「历史模式没有叛军」「前550年，所有没有势力的据点，看文化，用文化旗帜」]
             //   历史模式无主据点：旗面不挂势力色，贴**本据点建筑文化**的文化符号（口径同 idle 势力）

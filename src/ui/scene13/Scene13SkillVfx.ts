@@ -1,6 +1,13 @@
 import type { TacticalSixSet } from '../../data/TacticalSkillCatalog';
 import type { WarMan } from './Scene13Types';
 
+/**
+ * 六计在战场上的样子。🔴 [2026-12-25 主人令「要和陆战和海战的风格统一」]
+ * 只用战场上本来就有的东西：尘土、烟、火箭、火、盾牌、旗。不画图标、光圈、光柱、罩子、旋涡，计名大字只在立绘上（CombatUI）。
+ *   攻：全军压上，脚下扬尘；胜：举起盾牌，箭插在盾上；敌：伏兵杀出，先见尘头；
+ *   混：烟尘罩住敌阵，兵乱转、旗东倒西歪；并：旧旗倒下，换上新旗；败：一阵火箭落下，地上起火冒烟。
+ * 海战新场面（FleetView）自己画同一套，这里末尾只管还没重做的老海战。
+ */
 export interface Scene13SkillVfxPoint { x: number; y: number }
 
 /** 六计释放特效：只读视觉事件，不参与伤害、兵力或选计结算。 */
@@ -12,9 +19,6 @@ export interface Scene13SkillVfx {
     angle: number;
     startMs: number;
     dur: number;
-    playerCast: boolean;
-    /** 直播观众付费打赏释放（true = 帝王鎏金天降排面强化） */
-    paid?: boolean;
     /** 特效类型：默认六计；'hundredKill' = 百人斩战场爆发特效 */
     kind?: 'hundredKill';
     /** 跟随锚点（如触发百人斩的主将） */
@@ -33,269 +37,19 @@ export interface Scene13SkillVisualState {
 
 export type SkillVfxLayer = 'ground' | 'top';
 type Lift = (x: number, y: number) => number;
+/** 在 (x, y) 画一团火苗；素材在谁手里谁来画 */
+export type FlameDrawer = (x: number, y: number, k: number, seed: number, alpha: number) => void;
+/** 眼下扬起来的是什么：旱地扬黄尘，雪地扬雪粉，雨天、海上起白雾 */
+export type HazeTone = 'dust' | 'snow' | 'mist';
 
 const TAU = Math.PI * 2;
-const COLOR: Record<TacticalSixSet, string> = {
-    gongzhan: '#ff6a24',
-    shengzhan: '#26f065',
-    dizhan: '#38bdf8',
-    hunzhan: '#b572ff',
-    bingzhan: '#ffd228',
-    baizhan: '#f03240',
-};
-
-interface SkillPalette {
-    main: string;
-    light: string;
-    core: string;
-    rgba0: string;
-    rgbaMid: string;
-    rgbaHigh: string;
-    rgbaEdge: string;
-}
-
-const PALETTE: Record<TacticalSixSet, SkillPalette> = {
-    gongzhan: {
-        main: '#ff6a24',
-        light: '#ff9e5e',
-        core: '#fff7d6',
-        rgba0: 'rgba(255,106,36,0)',
-        rgbaMid: 'rgba(255,106,36,0.26)',
-        rgbaHigh: 'rgba(255,106,36,0.76)',
-        rgbaEdge: 'rgba(255,168,100,0.58)',
-    },
-    shengzhan: {
-        main: '#26f065',
-        light: '#8affb3',
-        core: '#eafff0',
-        rgba0: 'rgba(38,240,101,0)',
-        rgbaMid: 'rgba(38,240,101,0.24)',
-        rgbaHigh: 'rgba(38,240,101,0.75)',
-        rgbaEdge: 'rgba(120,255,168,0.55)',
-    },
-    dizhan: {
-        main: '#38bdf8',
-        light: '#9be8ff',
-        core: '#ebfbff',
-        rgba0: 'rgba(56,189,248,0)',
-        rgbaMid: 'rgba(56,189,248,0.26)',
-        rgbaHigh: 'rgba(56,189,248,0.76)',
-        rgbaEdge: 'rgba(155,232,255,0.58)',
-    },
-    hunzhan: {
-        main: '#b572ff',
-        light: '#df9eff',
-        core: '#fff0ff',
-        rgba0: 'rgba(181,114,255,0)',
-        rgbaMid: 'rgba(181,114,255,0.26)',
-        rgbaHigh: 'rgba(181,114,255,0.76)',
-        rgbaEdge: 'rgba(223,158,255,0.58)',
-    },
-    bingzhan: {
-        main: '#ffd228',
-        light: '#ffe875',
-        core: '#fffbe6',
-        rgba0: 'rgba(255,210,40,0)',
-        rgbaMid: 'rgba(255,210,40,0.28)',
-        rgbaHigh: 'rgba(255,210,40,0.78)',
-        rgbaEdge: 'rgba(255,232,117,0.58)',
-    },
-    baizhan: {
-        main: '#f03240',
-        light: '#ff7b24',
-        core: '#ffeaad',
-        rgba0: 'rgba(240,50,64,0)',
-        rgbaMid: 'rgba(240,50,64,0.28)',
-        rgbaHigh: 'rgba(240,50,64,0.78)',
-        rgbaEdge: 'rgba(255,123,36,0.58)',
-    },
-};
-
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 const easeOut = (p: number) => 1 - (1 - p) ** 3;
+const hash01 = (k: number) => { const s = Math.sin(k * 12.9898) * 43758.5453; return s - Math.floor(s); };
 
-// ── 1. 六计专属手绘图标（1024×1024 超高清内部全不透明 PNG）＋ 离屏发光印章池 ──
-const SIX_ICON_URLS: Record<TacticalSixSet, string> = {
-    gongzhan: '/SUCAI_FX/SIX_ICONS/gongzhan.png?v=six_hd1024',
-    shengzhan: '/SUCAI_FX/SIX_ICONS/shengzhan.png?v=six_hd1024',
-    dizhan: '/SUCAI_FX/SIX_ICONS/dizhan.png?v=six_hd1024',
-    hunzhan: '/SUCAI_FX/SIX_ICONS/hunzhan.png?v=six_hd1024',
-    bingzhan: '/SUCAI_FX/SIX_ICONS/bingzhan.png?v=six_hd1024_ge',
-    baizhan: '/SUCAI_FX/SIX_ICONS/baizhan.png?v=six_hd1024',
-};
+/** 一计的画面演多久（秒）；败战计的火要烧一阵 */
+export const SIX_VFX_SEC = 4.5, SIX_FIRE_SEC = 9;
 
-const sixRawImages = new Map<TacticalSixSet, HTMLImageElement>();
-const sixLoading = new Set<TacticalSixSet>();
-const sixBadgeCache = new Map<string, HTMLCanvasElement>();
-
-// ── 1.1 六计状态头顶小特效专属图标（无火焰纯器物版）──
-const SIX_SMALL_ICON_URLS: Record<TacticalSixSet, string> = {
-    gongzhan: '/SUCAI_FX/SIX_ICONS/small/gongzhan.png?v=small12',
-    shengzhan: '/SUCAI_FX/SIX_ICONS/small/shengzhan.png?v=small12',
-    dizhan: '/SUCAI_FX/SIX_ICONS/small/dizhan.png?v=small12',
-    hunzhan: '/SUCAI_FX/SIX_ICONS/small/hunzhan.png?v=small12',
-    bingzhan: '/SUCAI_FX/SIX_ICONS/small/bingzhan.png?v=small13_ge',
-    baizhan: '/SUCAI_FX/SIX_ICONS/small/baizhan.png?v=small12',
-};
-
-const sixSmallRawImages = new Map<TacticalSixSet, HTMLImageElement>();
-const sixSmallLoading = new Set<TacticalSixSet>();
-const sixSmallBadgeCache = new Map<string, HTMLCanvasElement>();
-
-function getSixSmallSkillIconBadge(six: TacticalSixSet, paid = false): HTMLCanvasElement | null {
-    if (six === 'dizhan' || six === 'hunzhan' || six === 'shengzhan') return null;
-    const cacheKey = `${six}_${paid ? 1 : 0}`;
-    const existing = sixSmallBadgeCache.get(cacheKey);
-    if (existing) return existing;
-
-    const rawImg = sixSmallRawImages.get(six);
-    if (!rawImg) {
-        if (typeof Image !== 'undefined' && !sixSmallLoading.has(six)) {
-            sixSmallLoading.add(six);
-            const img = new Image();
-            img.onload = () => {
-                sixSmallLoading.delete(six);
-                sixSmallRawImages.set(six, img);
-                setTimeout(() => {
-                    getSixSmallSkillIconBadge(six, false);
-                    getSixSmallSkillIconBadge(six, true);
-                }, 0);
-            };
-            img.onerror = () => {
-                sixSmallLoading.delete(six);
-            };
-            img.src = SIX_SMALL_ICON_URLS[six];
-        }
-        return null;
-    }
-
-    const SIZE = 64;
-    const PAD = 3;
-    const DRAW_S = SIZE - PAD * 2;
-    const cv = document.createElement('canvas');
-    cv.width = SIZE;
-    cv.height = SIZE;
-    const g = cv.getContext('2d')!;
-    g.imageSmoothingEnabled = true;
-    g.imageSmoothingQuality = 'high';
-
-    g.save();
-    g.shadowColor = paid ? 'rgba(255, 212, 72, 0.98)' : 'rgba(0, 0, 0, 0.98)';
-    g.shadowBlur = paid ? 4 : 3;
-    g.shadowOffsetX = 0;
-    g.shadowOffsetY = paid ? 0 : 1;
-    g.drawImage(rawImg, PAD, PAD, DRAW_S, DRAW_S);
-
-    // 紧贴外轮廓的深色描边，确保半透明时外圈依然清晰分明
-    g.shadowColor = 'rgba(0, 0, 0, 0.95)';
-    g.shadowBlur = 1;
-    for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) {
-        g.shadowOffsetX = ox;
-        g.shadowOffsetY = oy;
-        g.drawImage(rawImg, PAD, PAD, DRAW_S, DRAW_S);
-    }
-    g.restore();
-
-    // 掏空图标内部的黑色阴影底，只保留外圈描边，使半透明渲染时图标内部真正透出战场地面而非透出黑影
-    g.save();
-    g.globalCompositeOperation = 'destination-out';
-    g.drawImage(rawImg, PAD, PAD, DRAW_S, DRAW_S);
-    g.restore();
-
-    g.drawImage(rawImg, PAD, PAD, DRAW_S, DRAW_S);
-
-    sixSmallBadgeCache.set(cacheKey, cv);
-    return cv;
-}
-
-const SIX_BIG_ICON_BASE_R = 162;
-
-function getSixSkillIconBadge(six: TacticalSixSet, paid = false): HTMLCanvasElement | null {
-    const cacheKey = `${six}_${paid ? 1 : 0}`;
-    const existing = sixBadgeCache.get(cacheKey);
-    if (existing) return existing;
-
-    const rawImg = sixRawImages.get(six);
-    if (!rawImg) {
-        if (typeof Image !== 'undefined' && !sixLoading.has(six)) {
-            sixLoading.add(six);
-            const img = new Image();
-            img.onload = () => {
-                sixLoading.delete(six);
-                sixRawImages.set(six, img);
-                setTimeout(() => {
-                    getSixSkillIconBadge(six, false);
-                    getSixSkillIconBadge(six, true);
-                }, 0);
-            };
-            img.onerror = () => {
-                sixLoading.delete(six);
-            };
-            img.src = SIX_ICON_URLS[six];
-        }
-        return null;
-    }
-
-    const SIZE = 512;
-    const PAD = 14;
-    const DRAW_S = SIZE - PAD * 2;
-    const cv = document.createElement('canvas');
-    cv.width = SIZE;
-    cv.height = SIZE;
-    const g = cv.getContext('2d')!;
-    g.imageSmoothingEnabled = true;
-    g.imageSmoothingQuality = 'high';
-
-    g.save();
-    g.shadowColor = paid ? 'rgba(255, 212, 72, 0.96)' : 'rgba(0, 0, 0, 0.96)';
-    g.shadowBlur = paid ? 28 : 22;
-    g.shadowOffsetX = 0;
-    g.shadowOffsetY = paid ? 0 : 6;
-    g.drawImage(rawImg, PAD, PAD, DRAW_S, DRAW_S);
-
-    g.shadowColor = 'rgba(0, 0, 0, 0.92)';
-    g.shadowBlur = 11;
-    g.shadowOffsetY = 3;
-    g.drawImage(rawImg, PAD, PAD, DRAW_S, DRAW_S);
-    g.restore();
-
-    // 第三遍无阴影实心绘制，确保贴图主体 100% 实心不透底，完全盖住下方士兵
-    g.drawImage(rawImg, PAD, PAD, DRAW_S, DRAW_S);
-
-    sixBadgeCache.set(cacheKey, cv);
-    return cv;
-}
-
-// 模块初始化时预加载全部六计大小图标，确保首次释放技能时第一帧即可就绪显示
-if (typeof Image !== 'undefined') {
-    for (const six of ['gongzhan', 'shengzhan', 'dizhan', 'hunzhan', 'bingzhan', 'baizhan'] as const) {
-        getSixSkillIconBadge(six, false);
-        getSixSmallSkillIconBadge(six, false);
-    }
-}
-
-// DE 吴国精锐火焰弓箭手火箭抛射物素材（/SUCAI/PROJ_ARROW_FIRE/fly_0.png：11 帧，单帧 20×20，anchor 6×10）
-let deFireArrowImg: HTMLImageElement | null = null;
-let deFireArrowLoading = false;
-function getDeFireArrowImg(): HTMLImageElement | null {
-    if (deFireArrowImg) return deFireArrowImg;
-    if (typeof Image !== 'undefined' && !deFireArrowLoading) {
-        deFireArrowLoading = true;
-        const img = new Image();
-        img.onload = () => {
-            deFireArrowLoading = false;
-            deFireArrowImg = img;
-        };
-        img.onerror = () => {
-            deFireArrowLoading = false;
-        };
-        img.src = '/SUCAI/PROJ_ARROW_FIRE/fly_0.png';
-    }
-    return null;
-}
-getDeFireArrowImg();
-
-// DE 原生烟尘 Flipbook 序列帧素材（用于敌战计奇兵突袭的连续滚滚黄尘）
 interface DeDustFlipbookSpec {
     url: string;
     frames: number;
@@ -408,64 +162,6 @@ function drawDeDustFrame(
     }
 }
 
-const glowStampCache = new Map<string, HTMLCanvasElement>();
-const flareStampCache = new Map<string, HTMLCanvasElement>();
-
-function getGlowStamp(color: string): HTMLCanvasElement {
-    let cv = glowStampCache.get(color);
-    if (cv) return cv;
-    cv = document.createElement('canvas');
-    cv.width = 64;
-    cv.height = 64;
-    const gctx = cv.getContext('2d')!;
-    const grad = gctx.createRadialGradient(32, 32, 1, 32, 32, 30);
-    grad.addColorStop(0, '#ffffff');
-    grad.addColorStop(0.22, color);
-    grad.addColorStop(0.62, color);
-    grad.addColorStop(1, 'rgba(0,0,0,0)');
-    gctx.fillStyle = grad;
-    gctx.fillRect(0, 0, 64, 64);
-    glowStampCache.set(color, cv);
-    return cv;
-}
-
-function getFlareStamp(color: string): HTMLCanvasElement {
-    let cv = flareStampCache.get(color);
-    if (cv) return cv;
-    cv = document.createElement('canvas');
-    cv.width = 64;
-    cv.height = 64;
-    const gctx = cv.getContext('2d')!;
-    const grad = gctx.createRadialGradient(32, 32, 1, 32, 32, 26);
-    grad.addColorStop(0, '#ffffff');
-    grad.addColorStop(0.3, color);
-    grad.addColorStop(1, 'rgba(0,0,0,0)');
-    gctx.fillStyle = grad;
-    gctx.fillRect(0, 0, 64, 64);
-    gctx.fillStyle = '#ffffff';
-    gctx.beginPath();
-    gctx.moveTo(32, 2);
-    gctx.quadraticCurveTo(34.5, 29.5, 62, 32);
-    gctx.quadraticCurveTo(34.5, 34.5, 32, 62);
-    gctx.quadraticCurveTo(29.5, 34.5, 2, 32);
-    gctx.quadraticCurveTo(29.5, 29.5, 32, 2);
-    gctx.fill();
-    flareStampCache.set(color, cv);
-    return cv;
-}
-
-function drawStamp(
-    ctx: CanvasRenderingContext2D,
-    stamp: HTMLCanvasElement,
-    x: number,
-    y: number,
-    rx: number,
-    ry = rx,
-): void {
-    ctx.drawImage(stamp, x - rx, y - ry, rx * 2, ry * 2);
-}
-
-// ── 2. 锥形弯月刀罡与两头尖裂空斩刃（Tapered Crescent & Blade Mesh） ──
 function drawTaperedCrescent(
     ctx: CanvasRenderingContext2D,
     cx: number,
@@ -546,915 +242,97 @@ function drawTaperedSlash(
     ctx.fill();
 }
 
-function ellipse(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number): void {
-    ctx.beginPath();
-    ctx.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU);
+// ── 烟尘团：几个柔边圆叠成一团，预先画好反复用 ──
+const HAZE_RGB: Record<HazeTone | 'smoke', string> = { dust: '222,206,174', snow: '226,232,240', mist: '202,208,208', smoke: '58,54,51' };
+const hazeStamps = new Map<string, HTMLCanvasElement>();
+function hazeStamp(tone: HazeTone | 'smoke'): HTMLCanvasElement {
+    let cv = hazeStamps.get(tone);
+    if (cv) return cv;
+    cv = document.createElement('canvas');
+    cv.width = cv.height = 128;
+    const g = cv.getContext('2d')!, rgb = HAZE_RGB[tone];
+    for (const [x, y, r] of [[64, 64, 46], [40, 70, 32], [90, 60, 34], [58, 42, 28], [80, 86, 28], [30, 52, 20], [102, 78, 20]]) {
+        const grad = g.createRadialGradient(x, y, 0, x, y, r);
+        grad.addColorStop(0, `rgba(${rgb},0.62)`);
+        grad.addColorStop(0.5, `rgba(${rgb},0.30)`);
+        grad.addColorStop(1, `rgba(${rgb},0)`);
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 128, 128);
+    }
+    hazeStamps.set(tone, cv);
+    return cv;
+}
+function puff(ctx: CanvasRenderingContext2D, tone: HazeTone | 'smoke', x: number, y: number, r: number, alpha: number, flat = 0.62): void {
+    if (alpha <= 0.01) return;
+    ctx.globalAlpha = Math.min(1, alpha);
+    ctx.drawImage(hazeStamp(tone), x - r, y - r * flat, r * 2, r * 2 * flat);
 }
 
-// ── 3. 状态追踪与叠加规则：「技能叠加时，保留前一个色彩，上后一个技能的贴图」 ──
-// 与攻战计（10s）、胜战计（10s）、混战计（15s）统一：敌战计伏兵与并战计倒戈兵头顶小图标持续 12 秒（扣除大特效演出后仍清晰展示）
-const INSTANT_SYNC_SEC = 12.0;
-
-interface UnitSkillTag {
-    six: 'dizhan' | 'bingzhan' | 'baizhan';
-    untilSec: number;
-    seq: number;
-    paid: boolean;
-    playerCast: boolean;
+// ── 盾牌：圆皮盾、方木盾、长盾各样混着，后两种已经插了箭。按两倍大画好 ──
+const SHIELD_W = 34, SHIELD_H = 46, SHIELD_KINDS = 6;
+let shieldStrip: HTMLCanvasElement | null = null;
+function shieldSprites(): HTMLCanvasElement {
+    if (shieldStrip) return shieldStrip;
+    const cv = document.createElement('canvas');
+    cv.width = SHIELD_W * SHIELD_KINDS; cv.height = SHIELD_H;
+    const g = cv.getContext('2d')!, wood = ['#a9824f', '#94683f', '#a24a36', '#bb9560', '#9c7650', '#8f4634'];
+    for (let i = 0; i < SHIELD_KINDS; i++) {
+        const cx = i * SHIELD_W + SHIELD_W / 2, cy = SHIELD_H / 2 + 2, round = i % 3 === 0, w = round ? 13 : 11, h = round ? 14 : i % 3 === 1 ? 17 : 18;
+        const shape = () => { g.beginPath(); if (round) g.ellipse(cx, cy, w, h, 0, 0, TAU); else if (i % 3 === 1) g.roundRect(cx - w, cy - h, w * 2, h * 2, 4); else { g.moveTo(cx - w, cy - h + 3); g.quadraticCurveTo(cx, cy - h - 3, cx + w, cy - h + 3); g.lineTo(cx + w, cy + 4); g.quadraticCurveTo(cx + w * .7, cy + h - 4, cx, cy + h); g.quadraticCurveTo(cx - w * .7, cy + h - 4, cx - w, cy + 4); g.closePath(); } };
+        shape(); g.fillStyle = wood[i]; g.fill(); g.save(); g.clip();
+        g.strokeStyle = 'rgba(30,18,10,0.42)'; g.lineWidth = 1.2; for (let x = -w; x <= w; x += 5.4) { g.beginPath(); g.moveTo(cx + x, cy - h - 2); g.lineTo(cx + x, cy + h + 2); g.stroke(); }
+        const lit = g.createLinearGradient(cx - w, cy - h, cx + w, cy + h); lit.addColorStop(0, 'rgba(255,236,200,0.34)'); lit.addColorStop(.5, 'rgba(255,236,200,0)'); lit.addColorStop(1, 'rgba(12,8,4,0.46)'); g.fillStyle = lit; g.fillRect(cx - w, cy - h - 3, w * 2, h * 2 + 6); g.restore();
+        shape(); g.strokeStyle = '#2c2018'; g.lineWidth = 3; g.stroke(); shape(); g.strokeStyle = i % 2 ? '#cfc6ae' : '#d8bd78'; g.lineWidth = 1.7; g.stroke();
+        g.beginPath(); g.arc(cx, cy - 1, 3.8, 0, TAU); g.fillStyle = '#c9a964'; g.fill(); g.beginPath(); g.arc(cx - 1, cy - 2, 1.5, 0, TAU); g.fillStyle = '#e2dccb'; g.fill();
+        if (i >= 3) for (const [ax, ay, a] of [[-5, -7, -2.2], [5, 4, -.9]]) { const x = cx + ax, y = cy + ay, ex = x + Math.cos(a) * 13, ey = y + Math.sin(a) * 13; g.strokeStyle = '#4c3a28'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ey); g.stroke(); g.strokeStyle = '#e4dcc8'; g.lineWidth = 3; g.beginPath(); g.moveTo(ex, ey); g.lineTo(ex - Math.cos(a) * 4, ey - Math.sin(a) * 4); g.stroke(); }
+    }
+    return shieldStrip = cv;
+}
+/** 举在身前的一面盾。(x, y) 脚下；(fx, fy) 脸朝哪；k 举起几成；sz 兵模大小。脸朝上的在画人之前画，其余在画人之后画 */
+export function drawUnitShield(ctx: CanvasRenderingContext2D, x: number, y: number, fx: number, fy: number, zid: number, k: number, sz: number): void {
+    const kind = zid % SHIELD_KINDS, e = k * k * (3 - 2 * k), s = 0.68 * sz, w = SHIELD_W * s * (0.74 + 0.26 * Math.abs(fy)), h = SHIELD_H * s;
+    const px = x + fx * 11 * sz, py = y + fy * 6 * sz - (8 + 11 * e) * sz;
+    ctx.globalAlpha = Math.min(1, k * 3);
+    ctx.drawImage(shieldSprites(), kind * SHIELD_W, 0, SHIELD_W, SHIELD_H, px - w / 2, py - h / 2, w, h);
+    ctx.globalAlpha = 1;
 }
 
-const unitSkillTags = new WeakMap<WarMan, UnitSkillTag>();
-const taggedCastVfx = new WeakSet<Scene13SkillVfx>();
-const lockedIconEdgeSpan = new WeakMap<Scene13SkillVfx, number>();
-let unitTagActiveUntilSec = 0;
-let globalCastSeq = 0;
-
-interface SideCastState {
-    frenzyPaid: boolean;
-    frenzyPlayer: boolean;
-    frenzySeq: number;
-    shieldPaid: boolean;
-    shieldPlayer: boolean;
-    shieldSeq: number;
-    panicPaid: boolean;
-    panicPlayer: boolean;
-    panicSeq: number;
-}
-
-const sideCastTier: [SideCastState, SideCastState] = [
-    {
-        frenzyPaid: false, frenzyPlayer: false, frenzySeq: 0,
-        shieldPaid: false, shieldPlayer: false, shieldSeq: 0,
-        panicPaid: false, panicPlayer: false, panicSeq: 0,
-    },
-    {
-        frenzyPaid: false, frenzyPlayer: false, frenzySeq: 0,
-        shieldPaid: false, shieldPlayer: false, shieldSeq: 0,
-        panicPaid: false, panicPlayer: false, panicSeq: 0,
-    },
-];
-
-function registerSkillCastMeta(v: Scene13SkillVfx, nowSec: number): void {
-    if (taggedCastVfx.has(v)) return;
-    taggedCastVfx.add(v);
-    const paid = v.paid === true;
-    const player = v.playerCast === true;
-    const ef: 0 | 1 = v.side === 0 ? 1 : 0;
-    const targetSide: 0 | 1 = (v.six === 'hunzhan' || v.six === 'baizhan') ? ef : v.side;
-
-    const seq = ++globalCastSeq;
-    const meta = sideCastTier[targetSide];
-
-    if (v.six === 'gongzhan') {
-        meta.frenzyPaid = paid;
-        meta.frenzyPlayer = player;
-        meta.frenzySeq = seq;
-    } else if (v.six === 'shengzhan') {
-        meta.shieldPaid = paid;
-        meta.shieldPlayer = player;
-        meta.shieldSeq = seq;
-    } else if (v.six === 'hunzhan') {
-        meta.panicPaid = paid;
-        meta.panicPlayer = player;
-        meta.panicSeq = seq;
-        for (const m of v.targets) {
-            if (unitSkillTags.get(m)?.six === 'dizhan') {
-                unitSkillTags.delete(m);
-            }
-        }
-    } else if (v.six === 'dizhan' || v.six === 'bingzhan') {
-        const untilSec = nowSec + INSTANT_SYNC_SEC;
-        if (untilSec > unitTagActiveUntilSec) unitTagActiveUntilSec = untilSec;
-        for (const m of v.targets) {
-            unitSkillTags.set(m, { six: v.six, untilSec, seq, paid, playerCast: player });
-        }
+// ── 持续的三计（攻、胜、混）升起落下的快慢；敌战计给伏兵记名 ──
+interface Hold { frenzy: number; shield: number; panic: number }
+const holds: [Hold, Hold] = [{ frenzy: 0, shield: 0, panic: 0 }, { frenzy: 0, shield: 0, panic: 0 }];
+let holdSec = 0;
+/** 每帧推一次：计开始时慢慢起来，剩不到半秒时慢慢落下 */
+export function stepSkillHold(states: readonly [Scene13SkillVisualState, Scene13SkillVisualState], nowSec: number): void {
+    const dt = Math.max(0, Math.min(0.1, nowSec - holdSec));
+    holdSec = nowSec;
+    for (const f of [0, 1] as const) {
+        const h = holds[f], s = states[f], go = (now: number, on: boolean, up: number, down: number) => clamp01(now + (on ? dt / up : -dt / down));
+        h.frenzy = go(h.frenzy, s.frenzy > 0.4, 0.5, 0.8);
+        h.shield = go(h.shield, s.shield > 0.4, 0.45, 0.6);
+        h.panic = go(h.panic, s.panic > 0.6, 0.9, 1.6);
     }
 }
-
-function getCastPalette(v: Scene13SkillVfx): SkillPalette {
-    return PALETTE[v.six];
-}
-
-function tierScale(v: Scene13SkillVfx): number {
-    return v.paid ? 1.35 : v.playerCast ? 1.15 : 1.0;
-}
-
-// ── 4. 释放瞬间地面层（Ground Layer） ──
-function drawGroundOne(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number, lift: Lift, isNaval = false): void {
-    const e = easeOut(p);
-    const fade = (1 - p) ** 1.3;
-    const scale = tierScale(v);
-    const x = v.x, y = v.y - lift(v.x, v.y);
-    const pal = getCastPalette(v);
-    const col = pal.main;
-    const glow = getGlowStamp(col);
-
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-
-    // 1. 中心柔和能量光垫
-    const baseRx = (32 + e * (v.six === 'hunzhan' ? 140 : 168)) * scale;
-    const baseRy = baseRx * 0.48;
-    ctx.globalAlpha = fade * (v.paid ? 0.42 : 0.28);
-    drawStamp(ctx, glow, x, y, baseRx * 1.15, baseRy * 1.15);
-
-    // 2. 全军主阵内外双扩环
-    ctx.strokeStyle = col;
-    ctx.lineWidth = (v.six === 'baizhan' ? 6 : 4.2) * (v.paid ? 1.2 : 1);
-    ctx.globalAlpha = fade * 0.88;
-    ellipse(ctx, x, y, baseRx, baseRy);
-    ctx.stroke();
-
-    ctx.lineWidth = 2.6;
-    ctx.globalAlpha = fade * 0.72;
-    ctx.strokeStyle = v.paid ? '#ffe580' : '#ffffff';
-    ellipse(ctx, x, y, baseRx * 0.65, baseRy * 0.65);
-    ctx.stroke();
-
-    if (v.paid) {
-        ctx.strokeStyle = '#ffd700';
-        ctx.lineWidth = 4;
-        ctx.globalAlpha = fade * 0.92;
-        ellipse(ctx, x, y, baseRx * 1.14, baseRy * 1.14);
-        ctx.stroke();
-    }
-
-    // 3. 阵口／落点地面发光环与连续扬尘
-    if (v.six === 'dizhan') {
-        const pn = Math.min(v.points.length, 32);
-        ctx.strokeStyle = pal.light;
-        for (let i = 0; i < pn; i++) {
-            const pt = v.points[i];
-            const py = pt.y - lift(pt.x, pt.y);
-            ctx.globalAlpha = fade * 0.85;
-            ctx.lineWidth = 3;
-            ellipse(ctx, pt.x, py, (16 + e * 28) * scale, (8 + e * 14) * scale);
-            ctx.stroke();
-        }
-        // 各伏兵集结锚点持续翻涌的多波次无缝 DE 扬尘（海上只留水花与发光环，不画陆地黄土灰尘）
-        if (!isNaval) {
-            ctx.save();
-            ctx.globalCompositeOperation = 'source-over';
-            const dustClusters = Math.min(pn, 12);
-            for (let i = 0; i < dustClusters; i++) {
-                const pt = v.points[Math.floor((i + 0.5) * pn / dustClusters)];
-                const py = pt.y - lift(pt.x, pt.y);
-                for (let w = 0; w < 4; w++) {
-                    const wp = (p * 2.2 + i * 0.19 + w * 0.25) % 1;
-                    const bell = Math.sin(wp * Math.PI);
-                    const ox = Math.cos(i * 1.7 + w * 2.1) * (10 + wp * 26) * scale;
-                    const oy = Math.sin(i * 1.7 + w * 2.1) * (5 + wp * 13) * scale;
-                    drawDeDustFrame(
-                        ctx,
-                        w % 2 === 0 ? 'IMPACT_DUST' : 'UNIT_DUST',
-                        wp,
-                        pt.x + ox,
-                        py + oy + 4,
-                        (w % 2 === 0 ? 1.15 : 1.55) * scale,
-                        (w % 2 === 0 ? 1.05 : 1.40) * scale,
-                        fade * bell * 0.85,
-                        (i + w) % 2 === 1,
-                    );
-                }
-            }
-            ctx.restore();
-        }
-    } else if (v.six === 'baizhan') {
-        const useTargets = v.targets.length > 0;
-        const srcLen = useTargets ? v.targets.length : v.points.length;
-        const pn = Math.min(srcLen, 160);
-        ctx.strokeStyle = v.paid ? '#ffd700' : col;
-        ctx.lineWidth = 2.4;
-        for (let i = 0; i < pn; i++) {
-            const idx = Math.floor(i * srcLen / pn);
-            const pt = useTargets ? v.targets[idx] : v.points[idx];
-            const py = pt.y - lift(pt.x, pt.y);
-            ctx.globalAlpha = fade * 0.78;
-            ellipse(ctx, pt.x, py, 11 + e * 7, 5.5 + e * 3.5);
-            ctx.stroke();
-        }
-    }
-    ctx.restore();
-}
-
-// ── 5. 释放瞬间上层大特效（Top Layer：动画色彩取 getCastPalette，贴图取当前释放技能） ──
-function drawAttack(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number, lift: Lift): void {
-    const e = easeOut(p);
-    const fade = 1 - p;
-    const scale = tierScale(v);
-    const cx = v.x, cy = v.y - lift(v.x, v.y) - 12;
-    const dx = Math.cos(v.angle), dy = Math.sin(v.angle);
-    const px = -dy, py = dx;
-    const pal = getCastPalette(v);
-
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-
-    // 1. 3 道巨型锥形弯月破阵刀罡
-    ctx.save();
-    ctx.translate(cx + dx * (e * 78 * scale - 18), cy + dy * (e * 78 * scale - 18));
-    ctx.rotate(v.angle);
-    for (let k = 0; k < 3; k++) {
-        const r = (52 + k * 26 + e * 34) * scale;
-        const thick = (18 - k * 4) * scale * (1 - p * 0.35);
-        ctx.globalAlpha = fade * (0.95 - k * 0.22);
-        drawTaperedCrescent(
-            ctx,
-            -22 + k * 15,
-            0,
-            r,
-            thick,
-            Math.PI * (0.92 - k * 0.08),
-            k === 0 && v.paid ? '#ffd700' : pal.main,
-            pal.core,
-        );
-    }
-    ctx.restore();
-
-    // 2. 9 道锥形破阵光矛疾刺贯穿军阵
-    const flare = getFlareStamp(pal.main);
-    for (let i = 0; i < 9; i++) {
-        const off = (i - 4) * 18 * scale;
-        const travel = e * (92 + (i % 3) * 24) * scale;
-        const sx = cx + px * off + dx * (travel - 55);
-        const sy = cy + py * off + dy * (travel - 55);
-        const len = (76 - p * 22) * scale;
-        const ex = sx + dx * len;
-        const ey = sy + dy * len;
-        ctx.globalAlpha = fade * (0.75 + (i % 2) * 0.22);
-        drawTaperedSlash(ctx, sx, sy, ex, ey, (4.5 - (i % 3) * 0.8) * scale, pal.main, pal.core);
-        if (i % 2 === 0) {
-            ctx.globalAlpha = fade * 0.85;
-            drawStamp(ctx, flare, ex, ey, 11 * scale);
-        }
-    }
-    ctx.restore();
-
-    // 3. 阵心上方浮现「攻战·宝剑」专属手绘图标
-    const badge = getSixSkillIconBadge('gongzhan', v.paid);
-    if (badge) {
-        ctx.save();
-        const pulse = 1 + 0.06 * Math.sin(p * Math.PI * 6);
-        ctx.globalAlpha = (p < 0.72 ? 1 : (1 - p) / 0.28);
-        drawStamp(ctx, badge, cx, cy - 36 - e * 12 * scale, SIX_BIG_ICON_BASE_R * scale * pulse);
-        ctx.restore();
-    }
-}
-
-function drawReinforce(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number, lift: Lift): void {
-    const e = easeOut(p);
-    const fade = 1 - p;
-    const scale = tierScale(v);
-    const cx = v.x, cy = v.y - lift(v.x, v.y);
-    const pal = getCastPalette(v);
-    const flare = getFlareStamp(pal.main);
-
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.lineCap = 'round';
-
-    // 1. 前线军阵中心：巨型聚兵通天光柱
-    const mainH = (130 + 80 * easeOut(Math.min(1, p * 2))) * scale;
-    const mainGrad = ctx.createLinearGradient(0, cy - mainH, 0, cy);
-    mainGrad.addColorStop(0, pal.rgba0);
-    mainGrad.addColorStop(0.45, pal.rgbaHigh);
-    mainGrad.addColorStop(1, '#ffffff');
-    ctx.globalAlpha = fade * 0.92;
-    ctx.strokeStyle = mainGrad;
-    ctx.lineWidth = (30 - p * 12) * scale;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy - mainH);
-    ctx.lineTo(cx, cy);
-    ctx.stroke();
-
-    ctx.lineWidth = (11 - p * 4) * scale;
-    ctx.globalAlpha = fade * 0.95;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy - mainH * 0.88);
-    ctx.lineTo(cx, cy);
-    ctx.stroke();
-
-    drawStamp(ctx, flare, cx, cy - 8, 28 * scale, 16 * scale);
-    ctx.strokeStyle = v.paid ? '#ffe885' : pal.light;
-    for (let k = 0; k < 3; k++) {
-        const rise = (p * 1.45 + k * 0.33) % 1;
-        const ry = cy - rise * 92 * scale;
-        const r = (32 + (1 - rise) * 48) * scale;
-        ctx.globalAlpha = fade * (1 - rise) * 0.9;
-        ctx.lineWidth = 3.5 - rise * 1.5;
-        ellipse(ctx, cx, ry, r, r * 0.48);
-        ctx.stroke();
-    }
-
-    // 2. 各伏兵锚点：生力军天降光柱群
-    const n = Math.min(v.points.length, 24);
-    for (let i = 0; i < n; i++) {
-        const pt = v.points[i];
-        const y = pt.y - lift(pt.x, pt.y);
-        const h = (72 + 64 * easeOut(Math.min(1, p * 2))) * scale;
-        const grad = ctx.createLinearGradient(0, y - h, 0, y);
-        grad.addColorStop(0, pal.rgba0);
-        grad.addColorStop(0.5, pal.rgbaHigh);
-        grad.addColorStop(1, '#ffffff');
-        ctx.globalAlpha = fade * 0.9;
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = (10 - p * 4) * scale;
-        ctx.beginPath();
-        ctx.moveTo(pt.x, y - h * (0.35 + e * 0.65));
-        ctx.lineTo(pt.x, y);
-        ctx.stroke();
-    }
-    ctx.restore();
-
-    // 3. 阵心上方浮现「敌战·战号」专属手绘图标
-    const badge = getSixSkillIconBadge('dizhan', v.paid);
-    if (badge) {
-        ctx.save();
-        const dropOffset = (1 - easeOut(Math.min(1, p * 3.2))) * 32 * scale;
-        ctx.globalAlpha = (p < 0.72 ? 1 : (1 - p) / 0.28);
-        drawStamp(ctx, badge, cx, cy - 48 * scale - dropOffset, SIX_BIG_ICON_BASE_R * scale);
-        ctx.restore();
-    }
-}
-
-function drawShield(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number, lift: Lift): void {
-    const e = easeOut(p);
-    const fade = 1 - p;
-    const scale = tierScale(v);
-    const x = v.x, y = v.y - lift(v.x, v.y) + 28;
-    const r = (68 + e * 128) * scale;
-    const pal = getCastPalette(v);
-    const flare = getFlareStamp(pal.main);
-
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-
-    // 1. 全军巨型回血无敌穹顶（色彩跟随 getCastPalette：叠加时保留前一个技能色彩）
-    const domeGrad = ctx.createRadialGradient(x, y - r * 0.35, r * 0.15, x, y, r);
-    domeGrad.addColorStop(0, 'rgba(255,255,255,0.06)');
-    domeGrad.addColorStop(0.65, pal.rgbaMid);
-    domeGrad.addColorStop(1, pal.rgbaEdge);
-    ctx.globalAlpha = fade * 0.85;
-    ctx.fillStyle = domeGrad;
-    ctx.beginPath();
-    ctx.arc(x, y, r, Math.PI, TAU);
-    ctx.closePath();
-    ctx.fill();
-
-    // 穹顶高亮外弧 + 白炽内芯弧
-    ctx.globalAlpha = fade * 0.95;
-    ctx.strokeStyle = pal.main;
-    ctx.lineWidth = (7 - p * 2.5) * scale;
-    ctx.beginPath();
-    ctx.arc(x, y, r, Math.PI, TAU);
-    ctx.stroke();
-
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    ctx.arc(x, y, r, Math.PI + 0.03, TAU - 0.03);
-    ctx.stroke();
-
-    ctx.globalAlpha = fade * 0.82;
-    ctx.strokeStyle = pal.light;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.arc(x, y, Math.max(1, r - 18 * scale), Math.PI + 0.1, TAU - 0.1);
-    ctx.stroke();
-
-    drawStamp(ctx, flare, x, y - r * 0.65, 24 * scale);
-    ctx.restore();
-
-    // 2. 穹顶中心上方浮现「胜战·重盾」专属手绘图标
-    const badge = getSixSkillIconBadge('shengzhan', v.paid);
-    if (badge) {
-        ctx.save();
-        const slamDrop = (1 - easeOut(Math.min(1, p * 3.5))) * 32 * scale;
-        const pulse = 1 + 0.06 * Math.sin(p * Math.PI * 6);
-        ctx.globalAlpha = (p < 0.72 ? 1 : (1 - p) / 0.28);
-        drawStamp(ctx, badge, x, y - 76 * scale - slamDrop, SIX_BIG_ICON_BASE_R * scale * pulse);
-        ctx.restore();
-    }
-}
-
-function drawPanic(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number, lift: Lift): void {
-    const x = v.x, y = v.y - lift(v.x, v.y) - 12;
-    const e = easeOut(p);
-    const fade = 1 - p;
-    const scale = tierScale(v);
-    const pal = getCastPalette(v);
-    const glow = getGlowStamp(pal.main);
-
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.globalAlpha = fade * 0.45;
-    drawStamp(ctx, glow, x, y, 95 * scale, 58 * scale);
-
-    ctx.translate(x, y);
-    ctx.scale(1, 0.62);
-    for (let i = 0; i < 5; i++) {
-        const r = (28 + i * 20 + e * 26) * scale;
-        const a = (i % 2 ? -1 : 1) * p * 5.5 + i * 1.17;
-        ctx.globalAlpha = fade * (0.95 - i * 0.1);
-        drawTaperedCrescent(
-            ctx,
-            0,
-            0,
-            r,
-            (9 - i * 1.1) * scale,
-            Math.PI * 1.22,
-            i % 2 === 0 ? pal.main : pal.light,
-            pal.core,
-        );
-        ctx.rotate(a * 0.25);
-    }
-    ctx.restore();
-
-    // 阵心上方慢转「混战·眩晕双螺旋涡流」专属手绘图标（保留扁平透视并抬高不挡兵，放慢转速）
-    const badge = getSixSkillIconBadge('hunzhan', v.paid);
-    if (badge) {
-        ctx.save();
-        ctx.translate(x, y - 58 * scale);
-        ctx.scale(1, 0.75);
-        ctx.rotate(p * TAU * 0.55);
-        ctx.globalAlpha = (p < 0.72 ? 1 : (1 - p) / 0.28);
-        drawStamp(ctx, badge, 0, 0, SIX_BIG_ICON_BASE_R * scale);
-        ctx.restore();
-    }
-}
-
-function drawConvert(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number, lift: Lift): void {
-    const e = easeOut(p);
-    const fade = 1 - p;
-    const scale = tierScale(v);
-    const x = v.x, y = v.y - lift(v.x, v.y) - 14;
-    const pal = getCastPalette(v);
-    const goldFlare = getFlareStamp('#ffd76a');
-    const mainGlow = getGlowStamp(pal.main);
-
-    // 将并战计大特效与大图标偏置到倒戈目标旁边，首帧锁死 edgeSpan 避免大图标随士兵跑动左右横跳
-    const useTargets = v.targets.length > 0;
-    const srcLen = useTargets ? v.targets.length : v.points.length;
-    const sideSign = Math.cos(v.angle) >= 0 ? -1 : 1;
-    let edgeSpan = lockedIconEdgeSpan.get(v);
-    if (edgeSpan === undefined) {
-        let minDx = 0;
-        let maxDx = 0;
-        for (let i = 0; i < srcLen; i++) {
-            const pt = useTargets ? v.targets[i] : v.points[i];
-            if (useTargets && (pt as WarMan).hp <= 0) continue;
-            const dx = pt.x - x;
-            const dy = pt.y - v.y;
-            if (Math.abs(dx) < 160 && Math.abs(dy) < 160) {
-                if (dx < minDx) minDx = dx;
-                if (dx > maxDx) maxDx = dx;
-            }
-        }
-        edgeSpan = Math.min(85, Math.max(28, sideSign < 0 ? -minDx : maxDx));
-        lockedIconEdgeSpan.set(v, edgeSpan);
-    }
-    const iconX = x + sideSign * (edgeSpan + 148 * scale);
-    const iconY = y - 18 * scale;
-
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-
-    // 1. 士兵旁边：阴阳策反大漩涡（大图标底座）
-    ctx.globalAlpha = fade * 0.55;
-    drawStamp(ctx, mainGlow, iconX, iconY, 85 * scale, 50 * scale);
-    drawStamp(ctx, goldFlare, iconX, iconY, 28 * scale);
-
-    ctx.save();
-    ctx.translate(iconX, iconY);
-    ctx.scale(1, 0.6);
-    for (let i = 0; i < 4; i++) {
-        const r = (24 + i * 18 + e * 24) * scale;
-        ctx.save();
-        ctx.rotate((i % 2 ? 1 : -1) * p * 5.5 + i * 1.57);
-        ctx.globalAlpha = fade * (0.95 - i * 0.12);
-        drawTaperedCrescent(
-            ctx,
-            0,
-            0,
-            r,
-            (8 - i * 1.1) * scale,
-            Math.PI * 1.25,
-            i % 2 ? '#ffd76a' : pal.main,
-            '#ffffff',
-        );
-        ctx.restore();
-    }
-    ctx.restore();
-
-    // 2. 从旁侧虎符大图标射向每一名倒戈士兵/战船的高亮招降弧光锁链＋彗星星芒节点
-    const n = Math.min(srcLen, 96);
-    ctx.lineCap = 'round';
-    for (let i = 0; i < n; i++) {
-        const pt = useTargets ? v.targets[Math.floor(i * srcLen / n)] : v.points[Math.floor(i * srcLen / n)];
-        if (useTargets && (pt as WarMan).hp <= 0) continue;
-        const my = pt.y - lift(pt.x, pt.y);
-        const cpx = (iconX + pt.x) * 0.5;
-        const cpy = Math.min(iconY, my) - 52 - (i % 3) * 14;
-        ctx.globalAlpha = fade * 0.72;
-        ctx.strokeStyle = i % 2 ? '#ffd76a' : pal.main;
-        ctx.lineWidth = 2.6;
-        ctx.beginPath();
-        ctx.moveTo(iconX, iconY);
-        ctx.quadraticCurveTo(cpx, cpy, pt.x, my - 14);
-        ctx.stroke();
-
-        const t = clamp01(p * 1.35);
-        const u = 1 - t;
-        const px = u * u * iconX + 2 * u * t * cpx + t * t * pt.x;
-        const py = u * u * iconY + 2 * u * t * cpy + t * t * (my - 14);
-        ctx.globalAlpha = fade * 0.95;
-        drawStamp(ctx, goldFlare, px, py, 9);
-    }
-    ctx.restore();
-
-    // 3. 倒戈士兵旁侧浮现「并战·双回旋箭虎符」专属手绘大图标（不遮挡倒戈士兵与军旗）
-    const badge = getSixSkillIconBadge('bingzhan', v.paid);
-    if (badge) {
-        ctx.save();
-        const pulse = 1 + 0.06 * Math.sin(p * Math.PI * 6);
-        ctx.globalAlpha = (p < 0.72 ? 1 : (1 - p) / 0.28);
-        drawStamp(ctx, badge, iconX, iconY - 12 * scale, SIX_BIG_ICON_BASE_R * scale * pulse);
-        ctx.restore();
-    }
-}
-
-function drawDefeat(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number, lift: Lift): void {
-    const e = easeOut(p);
-    const fade = 1 - p;
-    const scale = tierScale(v);
-    const cx = v.x;
-    const cy = v.y - lift(v.x, v.y) - 12;
-    const pal = getCastPalette(v);
-    const mainGlow = getGlowStamp(pal.main);
-    const fireFlare = getFlareStamp('#ff7a18');
-
-    const usePoints = v.points.length > 0;
-    const srcLen = usePoints ? v.points.length : v.targets.length;
-
-    // 1. 阵心动画色彩层：高对比赤红（或叠加前序技能色彩）能量光环与破阵气浪
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.globalAlpha = fade * 0.52;
-    drawStamp(ctx, mainGlow, cx, cy, (88 + e * 42) * scale, (50 + e * 24) * scale);
-
-    ctx.strokeStyle = pal.main;
-    ctx.lineWidth = (5.5 - p * 2.0) * scale;
-    ctx.globalAlpha = fade * 0.92;
-    ellipse(ctx, cx, cy + 8, (56 + e * 105) * scale, (28 + e * 52) * scale);
-    ctx.stroke();
-
-    ctx.strokeStyle = pal.light;
-    ctx.lineWidth = 2.6 * scale;
-    ctx.globalAlpha = fade * 0.78;
-    ellipse(ctx, cx, cy + 8, (36 + e * 72) * scale, (18 + e * 36) * scale);
-    ctx.stroke();
-    ctx.restore();
-
-    // 放计方在左（往右推进 cos(angle) >= 0）⇒ 箭雨从左往右射；放计方在右 ⇒ 箭雨从右往左射
-    const fromLeft = Math.cos(v.angle) >= 0;
-    const dirSign = fromLeft ? 1 : -1;
-
-    // 2. 小特效：使用 DE 吴火焰弓箭手精锐的火箭（PROJ_ARROW_FIRE）作为漫天火箭雨从天而降
-    const fireArrowImg = getDeFireArrowImg();
-    if (fireArrowImg) {
-        const hash01 = (k: number) => {
-            const s = Math.sin(k * 12.9898) * 43758.5453;
-            return s - Math.floor(s);
-        };
-        const volleyCount = Math.max(96, Math.min(180, srcLen > 0 ? srcLen * 3 : 110));
-        const FLIGHT_DX = 220 * scale;
-        const FLIGHT_DY = 260 * scale;
-        const ARC_H = 52 * scale;
-        // DE PROJ_ARROW_FIRE 单帧参数：11 帧，fw=20, fh=20, hx=6, hy=10，取第 5 帧水平基准帧旋转切线角
-        const FW = 20, FH = 20, HX = 6, HY = 10, FR = 5;
-        const S = 1.35 * scale;
-
-        // 趟1：统一在 lighter 合成模式下绘制所有火箭尾迹与落地火花，避免逐箭切换合成模式打断 GPU 批次
-        ctx.save();
-        ctx.globalCompositeOperation = 'lighter';
-        ctx.lineWidth = 1.6 * scale;
-        for (let i = 0; i < volleyCount; i++) {
-            const h1 = hash01(i * 19 + 5);
-            const h2 = hash01(i * 37 + 13);
-            const h3 = hash01(i * 53 + 29);
-
-            const startP = h1 * 0.62;
-            const flightDur = 0.16 + h2 * 0.05;
-            const localP = (p - startP) / flightDur;
-            if (localP < 0) continue;
-
-            let tx: number;
-            let ty: number;
-            if (srcLen > 0) {
-                const pt = usePoints ? v.points[i % srcLen] : v.targets[i % srcLen];
-                tx = pt.x + (h2 - 0.5) * 32;
-                ty = pt.y - lift(pt.x, pt.y) + (h3 - 0.5) * 20;
-            } else {
-                const ang = h2 * TAU;
-                const rad = Math.sqrt(h3) * 125 * scale;
-                tx = cx + Math.cos(ang) * rad;
-                ty = cy + Math.sin(ang) * rad * 0.55;
-            }
-
-            const sx = tx - dirSign * FLIGHT_DX * (0.88 + h3 * 0.24);
-            const sy = ty - FLIGHT_DY * (0.88 + h2 * 0.24);
-
-            if (localP <= 1) {
-                const fp = localP;
-                const arc = 4 * ARC_H * fp * (1 - fp);
-                const ax = sx + (tx - sx) * fp;
-                const ay = sy + (ty - sy) * fp - arc;
-                const vx = tx - sx;
-                const vy = (ty - sy) - 4 * ARC_H * (1 - 2 * fp);
-                const angle = Math.atan2(vy, vx);
-
-                ctx.strokeStyle = i % 2 === 0 ? '#ffae38' : pal.main;
-                ctx.globalAlpha = Math.min(1, fp * 4) * 0.72 * fade;
-                ctx.beginPath();
-                ctx.moveTo(ax, ay);
-                ctx.lineTo(ax - Math.cos(angle) * 22 * scale, ay - Math.sin(angle) * 22 * scale);
-                ctx.stroke();
-            } else {
-                const groundT = localP - 1;
-                if (groundT < 0.32) {
-                    const burstFade = 1 - groundT / 0.32;
-                    ctx.globalAlpha = burstFade * 0.88 * fade;
-                    drawStamp(ctx, fireFlare, tx, ty, (12 + groundT * 18) * scale);
-                }
-            }
-        }
-        ctx.restore();
-
-        // 趟2：统一在 source-over 模式下绘制所有飞行火箭与插地残留火箭（逆变换复位，零内部 save/restore）
-        ctx.save();
-        const flightTailFade = p < 0.86 ? 1 : (1 - p) / 0.14;
-        const stickTailFade = p < 0.80 ? 1 : (1 - p) / 0.20;
-        for (let i = 0; i < volleyCount; i++) {
-            const h1 = hash01(i * 19 + 5);
-            const h2 = hash01(i * 37 + 13);
-            const h3 = hash01(i * 53 + 29);
-
-            const startP = h1 * 0.62;
-            const flightDur = 0.16 + h2 * 0.05;
-            const localP = (p - startP) / flightDur;
-            if (localP < 0 || localP >= 1.95) continue;
-
-            let tx: number;
-            let ty: number;
-            if (srcLen > 0) {
-                const pt = usePoints ? v.points[i % srcLen] : v.targets[i % srcLen];
-                tx = pt.x + (h2 - 0.5) * 32;
-                ty = pt.y - lift(pt.x, pt.y) + (h3 - 0.5) * 20;
-            } else {
-                const ang = h2 * TAU;
-                const rad = Math.sqrt(h3) * 125 * scale;
-                tx = cx + Math.cos(ang) * rad;
-                ty = cy + Math.sin(ang) * rad * 0.55;
-            }
-
-            const sx = tx - dirSign * FLIGHT_DX * (0.88 + h3 * 0.24);
-            const sy = ty - FLIGHT_DY * (0.88 + h2 * 0.24);
-
-            if (localP <= 1) {
-                const fp = localP;
-                const arc = 4 * ARC_H * fp * (1 - fp);
-                const ax = sx + (tx - sx) * fp;
-                const ay = sy + (ty - sy) * fp - arc;
-                const vx = tx - sx;
-                const vy = (ty - sy) - 4 * ARC_H * (1 - 2 * fp);
-                const angle = Math.atan2(vy, vx);
-
-                ctx.globalAlpha = Math.min(1, fp * 5) * flightTailFade;
-                ctx.translate(ax, ay);
-                ctx.rotate(angle);
-                ctx.drawImage(fireArrowImg, FR * FW, 0, FW, FH, -HX * S, -HY * S, FW * S, FH * S);
-                ctx.rotate(-angle);
-                ctx.translate(-ax, -ay);
-            } else {
-                const groundT = localP - 1;
-                const stickFade = (1 - groundT / 0.95) * stickTailFade;
-                if (stickFade > 0.03) {
-                    const hitAngle = Math.atan2((ty - sy) + 4 * ARC_H, tx - sx);
-                    ctx.globalAlpha = stickFade * 0.9;
-                    ctx.translate(tx, ty);
-                    ctx.rotate(hitAngle);
-                    ctx.drawImage(fireArrowImg, FR * FW, 0, FW, FH, -HX * S, -HY * S, FW * S, FH * S);
-                    ctx.rotate(-hitAngle);
-                    ctx.translate(-tx, -ty);
-                }
-            }
-        }
-        ctx.restore();
-    }
-
-    // 3. 大特效图标：使用原图「三支箭」作为大特效图标（置于受创士兵队列旁侧上方，首帧锁死位置不随士兵横跳）
-    const badge = getSixSkillIconBadge('baizhan', v.paid);
-    if (badge) {
-        const sideSign = fromLeft ? -1 : 1;
-        let edgeSpan = lockedIconEdgeSpan.get(v);
-        if (edgeSpan === undefined) {
-            let minDx = 0;
-            let maxDx = 0;
-            for (let i = 0; i < srcLen; i++) {
-                const pt = usePoints ? v.points[i] : v.targets[i];
-                const dx = pt.x - cx;
-                const dy = pt.y - v.y;
-                if (Math.abs(dx) < 160 && Math.abs(dy) < 160) {
-                    if (dx < minDx) minDx = dx;
-                    if (dx > maxDx) maxDx = dx;
-                }
-            }
-            edgeSpan = Math.min(85, Math.max(28, sideSign < 0 ? -minDx : maxDx));
-            lockedIconEdgeSpan.set(v, edgeSpan);
-        }
-        const iconX = cx + sideSign * (edgeSpan + 148 * scale);
-        const iconY = cy - 32 * scale;
-
-        const iconAlpha = p < 0.72 ? 1 : (1 - p) / 0.28;
-        const dropOffset = (1 - easeOut(Math.min(1, p * 3.8))) * 36;
-        const mainPulse = 1 + 0.06 * Math.sin(p * Math.PI * 6);
-        const drawR = SIX_BIG_ICON_BASE_R * scale * mainPulse;
-        const drawY = iconY - dropOffset * 0.6;
-
-        ctx.save();
-        ctx.globalAlpha = iconAlpha;
-        ctx.translate(iconX, drawY);
-        // baizhan.png 原图箭尖朝左下（从右往左射）；左边放计时水平翻转，使其从左往右射
-        if (fromLeft) ctx.scale(-1, 1);
-        drawStamp(ctx, badge, 0, 0, drawR);
-        ctx.restore();
-    }
-}
-
-/** 观众献计／打赏付费天降神威特效 */
-function drawPatronBurst(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number, lift: Lift): void {
-    if (!v.playerCast) return;
-    const e = easeOut(p);
-    const fade = 1 - p;
-    const x = v.x, y = v.y - lift(v.x, v.y);
-    const goldFlare = getFlareStamp('#ffd700');
-
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-
-    if (v.paid) {
-        const beamH = 260;
-        const grad = ctx.createLinearGradient(0, y - beamH, 0, y);
-        grad.addColorStop(0, 'rgba(255,215,0,0)');
-        grad.addColorStop(0.45, 'rgba(255,205,56,0.55)');
-        grad.addColorStop(1, 'rgba(255,250,210,0.95)');
-        ctx.globalAlpha = fade * 0.88;
-        ctx.strokeStyle = grad;
-        ctx.lineCap = 'round';
-        ctx.lineWidth = 38 * (1 - p * 0.5);
-        ctx.beginPath();
-        ctx.moveTo(x, y - beamH);
-        ctx.lineTo(x, y);
-        ctx.stroke();
-
-        ctx.strokeStyle = '#ffd700';
-        ctx.lineWidth = 4.5;
-        ctx.globalAlpha = fade * 0.96;
-        ellipse(ctx, x, y, 46 + e * 185, 23 + e * 90);
-        ctx.stroke();
-
-        ctx.strokeStyle = '#fff6c4';
-        ctx.lineWidth = 2.4;
-        ellipse(ctx, x, y, 30 + e * 135, 15 + e * 66);
-        ctx.stroke();
-
-        for (let k = 0; k < 8; k++) {
-            const ang = k * (TAU / 8) + p * 4;
-            const r = 36 + e * 120;
-            const sx = x + Math.cos(ang) * r;
-            const sy = y + Math.sin(ang) * r * 0.48 - e * 38;
-            ctx.globalAlpha = fade * 0.95;
-            drawStamp(ctx, goldFlare, sx, sy, 14);
-        }
-    } else {
-        ctx.globalAlpha = fade * 0.92;
-        ctx.strokeStyle = '#ffd76a';
-        ctx.lineWidth = 3.5;
-        ellipse(ctx, x, y, 38 + e * 145, 19 + e * 70);
-        ctx.stroke();
-    }
-    ctx.restore();
-}
-
-function drawTopOne(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, p: number, lift: Lift): void {
-    drawPatronBurst(ctx, v, p, lift);
-    if (v.six === 'gongzhan') drawAttack(ctx, v, p, lift);
-    else if (v.six === 'dizhan') drawReinforce(ctx, v, p, lift);
-    else if (v.six === 'shengzhan') drawShield(ctx, v, p, lift);
-    else if (v.six === 'hunzhan') drawPanic(ctx, v, p, lift);
-    else if (v.six === 'bingzhan') drawConvert(ctx, v, p, lift);
-    else drawDefeat(ctx, v, p, lift);
-}
-
-/** 海战一条船此刻的六计持续态（屏幕坐标；size＝船长像素） */
-export interface ShipSkillStatusItem {
-    x: number;
-    y: number;
-    size: number;
-    six: TacticalSixSet;
-    /** 剩余秒数（只用于末尾淡出） */
-    rem: number;
-    paid: boolean;
-    /** 船体血量比例（胜/混画血槽用，可 >1） */
-    hpRatio: number;
-    zid: number;
-}
-
-/**
- * 🔴 [2026-11-18 主人令「海战六计和陆战六计效果保持一致」] 海战版「持续阶段单兵特效」：
- * 与陆战 drawScene13SkillStatusVfx 同一套配色与图标，只把士兵换成船——
- *   · 船下脉动彩圈（lighter 叠加）；
- *   · 【胜】绿色涨血槽、【混】红色掉血槽画在船头顶（代替小图标）；
- *   · 【敌】伏兵船只留彩圈（陆战以扬尘代替图标，海上没有扬尘，船尾航迹已在）；
- *   · 其余计（攻 / 并）头顶六计小图标。
- */
-export function drawShipSkillStatusVfx(
-    ctx: CanvasRenderingContext2D,
-    items: readonly ShipSkillStatusItem[],
-    nowSec: number,
-): void {
-    if (!items.length) return;
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.lineCap = 'round';
-    for (const it of items) {
-        const pal = PALETTE[it.six];
-        const fadeOut = clamp01(it.rem / 1.0);
-        const pulse = 0.5 + 0.5 * Math.sin(nowSec * 7 + it.zid * 0.73);
-        const rx = it.size * 0.5 + pulse * 4;
-        ctx.globalAlpha = (0.42 + pulse * 0.25) * fadeOut;
-        ctx.strokeStyle = it.paid && pulse > 0.55 ? '#ffd700' : pal.main;
-        ctx.lineWidth = 3.2;
-        ellipse(ctx, it.x, it.y, rx, rx * 0.42);
-        ctx.stroke();
-    }
-    ctx.restore();
-
-    ctx.save();
-    for (const it of items) {
-        if (it.six === 'dizhan') continue;
-        const fadeOut = clamp01(it.rem / 0.6);
-        const topY = it.y - it.size * 0.42;
-        if (it.six === 'hunzhan' || it.six === 'shengzhan') {
-            const isHeal = it.six === 'shengzhan';
-            const bw = Math.max(24, Math.round(it.size * 0.34));
-            const bh = 4;
-            const x0 = Math.round(it.x - bw * 0.5);
-            const y0 = Math.round(topY - bh * 0.5);
-            const fillW = Math.max(1, Math.min(bw, Math.round(bw * clamp01(it.hpRatio))));
-            const topH = Math.ceil(bh * 0.5);
-            ctx.globalAlpha = 0.96 * fadeOut;
-            if (it.paid) {
-                ctx.fillStyle = '#ffd700';
-                ctx.fillRect(x0 - 2, y0 - 2, bw + 4, bh + 4);
-            }
-            ctx.fillStyle = '#000000';
-            ctx.fillRect(x0 - 1, y0 - 1, bw + 2, bh + 2);
-            ctx.fillStyle = isHeal ? '#0a2612' : '#3b070b';
-            ctx.fillRect(x0, y0, bw, bh);
-            ctx.fillStyle = isHeal ? '#28f568' : '#ff2a3c';
-            ctx.fillRect(x0, y0, fillW, topH);
-            ctx.fillStyle = isHeal ? '#11ad40' : '#c80e20';
-            ctx.fillRect(x0, y0 + topH, fillW, bh - topH);
-            if (fillW > 1 && fillW < bw) {
-                ctx.fillStyle = isHeal ? '#c4ffd6' : '#ffa3ad';
-                ctx.fillRect(x0 + fillW - 1, y0, 1, bh);
-            }
-            continue;
-        }
-        const badge = getSixSmallSkillIconBadge(it.six, it.paid) ?? getSixSkillIconBadge(it.six, it.paid);
-        if (!badge) continue;
-        const pulse = 0.5 + 0.5 * Math.sin(nowSec * 7 + it.zid * 0.73);
-        ctx.globalAlpha = 0.85 * clamp01(it.rem / 1.0);
-        drawStamp(ctx, badge, it.x, topY - 10 - pulse * 2, 17);
-    }
-    ctx.restore();
-}
-
-export function syncScene13SkillCastMeta(
-    effects: readonly Scene13SkillVfx[],
-    nowSec: number,
-): void {
+export function skillHold(f: 0 | 1): Readonly<Hold> { return holds[f]; }
+
+const AMBUSH_SEC = 12;
+const ambushUntil = new WeakMap<WarMan, number>();
+const ambushSeen = new WeakSet<Scene13SkillVfx>();
+let ambushActiveUntil = 0;
+export function syncScene13SkillCastMeta(effects: readonly Scene13SkillVfx[], nowSec: number): void {
     for (const v of effects) {
-        registerSkillCastMeta(v, nowSec);
+        if (v.kind || ambushSeen.has(v)) continue;
+        ambushSeen.add(v);
+        if (v.six === 'hunzhan') for (const m of v.targets) ambushUntil.delete(m);
+        if (v.six !== 'dizhan') continue;
+        ambushActiveUntil = nowSec + AMBUSH_SEC;
+        for (const m of v.targets) ambushUntil.set(m, ambushActiveUntil);
     }
 }
 
 export function getDizhanUnitEffectRatio(m: WarMan, nowSec: number): number {
-    if (nowSec >= unitTagActiveUntilSec) return 0;
-    const tag = unitSkillTags.get(m);
-    if (!tag || tag.six !== 'dizhan' || nowSec >= tag.untilSec) return 0;
-    return clamp01((tag.untilSec - nowSec) / 1.2);
+    if (nowSec >= ambushActiveUntil) return 0;
+    const until = ambushUntil.get(m);
+    return until === undefined ? 0 : clamp01((until - nowSec) / 1.2);
 }
 
 /**
@@ -1526,232 +404,160 @@ export function drawDizhanUnitContinuousDust(
     ctx.globalAlpha = 1;
 }
 
+// ── 放计那一下 ──
+/** 伏兵杀出的地方先腾起一堵尘头 */
+function drawAmbushDust(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, sec: number, lift: Lift, tone: HazeTone): void {
+    const pts = v.points.length ? v.points : [v];
+    pts.forEach((p, i) => {
+        const y = p.y - lift(p.x, p.y);
+        for (let k = 0; k < 12; k++) {
+            const h = hash01(i * 31 + k * 7 + 3), t = (sec - h * 1.6) / 2.6;
+            if (t <= 0 || t >= 1) continue;
+            const a = k / 12 * TAU, d = 16 + t * 62;
+            puff(ctx, tone, p.x + Math.cos(a) * d + t * 16, y + Math.sin(a) * d * 0.45 - t * 20, 30 + t * 50, 0.8 * Math.sin(Math.PI * Math.min(1, t * 1.25)));
+        }
+    });
+}
+
+/** 一支缚火的箭：两倍大画好，箭头朝右，箭头在 (52, 12)；三种火苗轮着用 */
+let fireArrow: HTMLCanvasElement | null = null;
+function fireArrowSprite(): HTMLCanvasElement {
+    if (fireArrow) return fireArrow;
+    const cv = document.createElement('canvas'); cv.width = 64 * 3; cv.height = 24;
+    const g = cv.getContext('2d')!;
+    for (let i = 0; i < 3; i++) {
+        const x = i * 64, y = 12;
+        g.lineCap = 'round'; g.strokeStyle = '#20160e'; g.lineWidth = 4; g.beginPath(); g.moveTo(x + 6, y); g.lineTo(x + 50, y); g.stroke();
+        g.strokeStyle = '#9c7a50'; g.lineWidth = 2; g.stroke();
+        g.fillStyle = '#e8e0cc'; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(x + 5, y); g.lineTo(x + 1, y + s * 5); g.lineTo(x + 12, y + s * 5); g.lineTo(x + 17, y); g.fill(); }
+        const glow = g.createRadialGradient(x + 46, y, 0, x + 46, y, 12); glow.addColorStop(0, 'rgba(255,150,40,0.85)'); glow.addColorStop(1, 'rgba(255,90,10,0)'); g.fillStyle = glow; g.fillRect(x + 32, 0, 28, 24);
+        for (const [c, k] of [['#e2541a', 1], ['#ffa02e', .68], ['#ffe9a0', .36]] as const) { g.fillStyle = c; g.beginPath(); g.moveTo(x + 54, y); g.quadraticCurveTo(x + 48, y - 8 * k, x + 46 - (15 + i * 4) * k, y - (3 - i * 2) * k); g.quadraticCurveTo(x + 46, y + 8 * k, x + 54, y); g.fill(); }
+    }
+    return fireArrow = cv;
+}
+/** 一阵火箭落下，落点起火冒烟。火顺着风（全场从左往右）一处接一处烧开 */
+function drawFireVolley(ctx: CanvasRenderingContext2D, v: Scene13SkillVfx, sec: number, layer: SkillVfxLayer, lift: Lift, flame?: FlameDrawer): void {
+    const src = v.points.length ? v.points : v.targets, n = src.length, dir = Math.cos(v.angle) >= 0 ? 1 : -1;
+    const at = (i: number): [number, number] => {
+        if (!n) { const a = hash01(i + 2) * TAU, r = Math.sqrt(hash01(i + 9)) * 120; return [v.x + Math.cos(a) * r, v.y + Math.sin(a) * r * 0.55]; }
+        const p = src[i % n]; return [p.x + (hash01(i * 5 + 1) - 0.5) * 34, p.y - lift(p.x, p.y) + (hash01(i * 3 + 7) - 0.5) * 22];
+    };
+    const fires = Math.min(16, Math.max(6, Math.ceil(n / 5))), step = n ? Math.max(1, Math.floor(n / fires)) : 1;
+    if (layer === 'ground') {
+        // 烧焦的地
+        for (let i = 0; i < fires; i++) { const [x, y] = at(i * step), t = sec - 1.1 - hash01(i * 17) * 1.6; if (t > 0) puff(ctx, 'smoke', x, y, 34, 0.55 * clamp01(t / 1.5) * clamp01((v.dur - sec) / 1.5), 0.45); }
+        return;
+    }
+    // 火和烟：先远后近
+    const list = Array.from({ length: fires }, (_, i) => { const [x, y] = at(i * step); return { x, y, t: sec - 1.0 - hash01(i * 17) * 1.6 - clamp01((x - v.x + 120) / 240) * 0.9, i }; }).filter((q) => q.t > 0).sort((a, b) => a.y - b.y);
+    for (const q of list) {
+        const left = v.dur - sec, k = clamp01(q.t / 0.8) * clamp01(left / 2.2), big = 0.95 + hash01(q.i * 11) * 0.6;
+        for (let s = 0; s < 6; s++) { const u = (sec * 0.32 + s / 6 + q.i * 0.37) % 1; if (u * 3 > q.t) continue; puff(ctx, 'smoke', q.x + u * 46 + Math.sin(s * 3 + q.i) * 6, q.y - 14 - u * 92, 14 + u * 34, 0.78 * k * Math.sin(Math.PI * Math.min(1, u * 1.1 + 0.08)), 0.9); }
+        flame?.(q.x, q.y + 4, big * (0.55 + 0.45 * k), q.i * 13 + 1, k);
+        if (big > 1.2) flame?.(q.x + 17, q.y + 9, big * 0.6, q.i * 7 + 5, k);
+    }
+    const img = fireArrowSprite();
+    const count = Math.max(70, Math.min(150, n * 2)), S = 0.5;
+    for (let i = 0; i < count; i++) {
+        const h1 = hash01(i * 19 + 5), h2 = hash01(i * 37 + 13), h3 = hash01(i * 53 + 29), t0 = h1 * 1.9, fly = 0.85 + h2 * 0.25, t = (sec - t0) / fly;
+        if (t < 0 || t > 3.6) continue;
+        const [tx, ty] = at(i), sx = tx - dir * 300 * (0.85 + h3 * 0.3), sy = ty - 150 * (0.85 + h2 * 0.3), arc = 95, q = Math.min(1, t), x = sx + (tx - sx) * q, y = sy + (ty - sy) * q - 4 * arc * q * (1 - q), ang = Math.atan2(ty - sy - 4 * arc * (1 - 2 * q), tx - sx);
+        if (t < 1) for (let s = 1; s <= 3; s++) puff(ctx, 'smoke', x - Math.cos(ang) * s * 9, y - Math.sin(ang) * s * 9, 4 + s * 1.8, 0.44 - s * 0.08, 1);
+        ctx.globalAlpha = t < 1 ? Math.min(1, t * 6) : clamp01((3.6 - t) / 1.2) * 0.95;
+        ctx.translate(x, y); ctx.rotate(ang);
+        ctx.drawImage(img, (i + Math.floor(sec * 12)) % 3 * 64, 0, 64, 24, -52 * S, -12 * S, 64 * S, 24 * S);
+        ctx.rotate(-ang); ctx.translate(-x, -y);
+    }
+    ctx.globalAlpha = 1;
+}
+
 export function drawScene13SkillCastVfx(
     ctx: CanvasRenderingContext2D,
     effects: readonly Scene13SkillVfx[],
     layer: SkillVfxLayer,
     lift: Lift,
     nowMs: number,
-    isNaval = false,
+    tone: HazeTone = 'dust',
+    flame?: FlameDrawer,
 ): void {
     if (!effects.length) return;
-    const nowSec = nowMs * 0.001;
     ctx.save();
     for (const v of effects) {
-        registerSkillCastMeta(v, nowSec);
-        const p = clamp01((nowMs - v.startMs) / (v.dur * 1000));
+        const sec = (nowMs - v.startMs) / 1000, p = clamp01(sec / v.dur);
         if (p >= 1) continue;
         ctx.save();
         if (v.kind === 'hundredKill') {
             if (layer === 'ground') drawHundredKillGround(ctx, v, p, lift);
             else drawHundredKillTop(ctx, v, p, lift);
-        } else {
-            if (layer === 'ground') drawGroundOne(ctx, v, p, lift, isNaval);
-            else drawTopOne(ctx, v, p, lift);
-        }
+        } else if (v.six === 'baizhan') drawFireVolley(ctx, v, sec, layer, lift, flame);
+        else if (v.six === 'dizhan' && layer === 'top') drawAmbushDust(ctx, v, sec, lift, tone);
         ctx.restore();
     }
     ctx.restore();
 }
 
-// ── 6. 持续阶段的单兵特效（叠加规则：保留前一个技能的动画色彩，上后一个技能的贴图） ──
-const _resolvedOut = {
-    six: 'gongzhan' as TacticalSixSet,
-    seq: -1,
-    rem: 0,
-    paid: false,
-};
-
-function resolveLatestUnitSkill(
-    m: WarMan,
-    st: Scene13SkillVisualState,
-    tier: SideCastState,
-    nowSec: number,
-    hasUnitTags: boolean,
-): typeof _resolvedOut | null {
-    let bestSeq = -1;
-    let bestSix: TacticalSixSet = 'gongzhan';
-    let bestRem = 0;
-    let bestPaid = false;
-
-    if (!m.siegeW) {
-        if (st.frenzy > 0 && tier.frenzySeq >= bestSeq) {
-            bestSeq = tier.frenzySeq;
-            bestSix = 'gongzhan';
-            bestRem = st.frenzy;
-            bestPaid = tier.frenzyPaid;
-        }
-        if (st.shield > 0 && tier.shieldSeq >= bestSeq) {
-            bestSeq = tier.shieldSeq;
-            bestSix = 'shengzhan';
-            bestRem = st.shield;
-            bestPaid = tier.shieldPaid;
-        }
-        if (st.panic > 0 && !m.hero && tier.panicSeq >= bestSeq) {
-            bestSeq = tier.panicSeq;
-            bestSix = 'hunzhan';
-            bestRem = st.panic;
-            bestPaid = tier.panicPaid;
-        }
-    }
-    if (hasUnitTags) {
-        const tag = unitSkillTags.get(m);
-        if (tag && nowSec < tag.untilSec && tag.seq >= bestSeq) {
-            bestSeq = tag.seq;
-            bestSix = tag.six;
-            bestRem = tag.untilSec - nowSec;
-            bestPaid = tag.paid;
-        }
-    }
-    if (bestSeq < 0) return null;
-    _resolvedOut.six = bestSix;
-    _resolvedOut.seq = bestSeq;
-    _resolvedOut.rem = bestRem;
-    _resolvedOut.paid = bestPaid;
-    return _resolvedOut;
-}
-
-const _activeStatusMen: WarMan[] = [];
-const _activeStatusY: number[] = [];
-const _activeStatusSix: TacticalSixSet[] = [];
-const _activeStatusRem: number[] = [];
-const _activeStatusPaid: boolean[] = [];
-
+// ── 计还没完的那段时间 ──
+/** ground：攻战计脚下扬尘，画在人下面；top：混战计罩住敌阵的烟尘，画在人上面。人多时隔几个画一团 */
 export function drawScene13SkillStatusVfx(
     ctx: CanvasRenderingContext2D,
     men: readonly WarMan[],
-    states: readonly [Scene13SkillVisualState, Scene13SkillVisualState],
+    layer: SkillVfxLayer,
     lift: Lift,
     nowSec: number,
-    unitStateOf?: (m: WarMan) => Scene13SkillVisualState,
-    hasExtraActive = false,
-    unitMaxHpOf?: (m: WarMan) => number,
-    viewBounds?: { minX: number; maxX: number; minY: number; maxY: number },
+    tone: HazeTone,
+    view: { minX: number; maxX: number; minY: number; maxY: number },
 ): void {
-    const hasUnitTags = nowSec < unitTagActiveUntilSec;
-    if (!hasUnitTags
-        && !hasExtraActive
-        && !states[0].frenzy && !states[0].shield && !states[0].panic
-        && !states[1].frenzy && !states[1].shield && !states[1].panic) return;
-
-    const useUnitStateFn = hasExtraActive && !!unitStateOf;
-    const vMinX = viewBounds ? viewBounds.minX - 40 : -Infinity;
-    const vMaxX = viewBounds ? viewBounds.maxX + 40 : Infinity;
-    const vMinY = viewBounds ? viewBounds.minY - 40 : -Infinity;
-    const vMaxY = viewBounds ? viewBounds.maxY + 60 : Infinity;
-
-    let count = 0;
-    for (let i = 0, len = men.length; i < len; i++) {
-        const m = men[i];
-        if (m.hp <= 0) continue;
-        if (m.x < vMinX || m.x > vMaxX) continue;
-        const st = useUnitStateFn ? unitStateOf!(m) : states[m.f];
-        const tier = sideCastTier[m.f];
-        const resolved = resolveLatestUnitSkill(m, st, tier, nowSec, hasUnitTags);
-        if (!resolved) continue;
+    const top = layer === 'top', a = top ? holds[0].panic : holds[0].frenzy, b = top ? holds[1].panic : holds[1].frenzy;
+    // 被法师迷住的单个兵也罩一小团
+    const single = top && men.some((m) => (m.playerPanicTimer ?? 0) > 0);
+    if (a <= 0.01 && b <= 0.01 && !single) return;
+    if (!top && tone === 'mist') return;   // 雨天地湿，扬不起尘
+    let seen = 0;
+    for (const m of men) if (m.hp > 0 && (m.f === 0 ? a : b) > 0.01 && m.x > view.minX && m.x < view.maxX) seen++;
+    const every = Math.max(1, Math.round(seen / (top ? 80 : 110)));
+    ctx.save();
+    for (const m of men) {
+        if (m.hp <= 0 || m.siegeW) continue;
+        const own = m.f === 0 ? a : b, solo = top ? clamp01((m.playerPanicTimer ?? 0) / 1.2) : 0, k = Math.max(own, solo);
+        if (k <= 0.01 || (top && m.hero) || (solo <= 0 && m.zid % every !== 0)) continue;
         const y = m.y - lift(m.x, m.y);
-        if (y < vMinY || y > vMaxY) continue;
-
-        _activeStatusMen[count] = m;
-        _activeStatusY[count] = y;
-        _activeStatusSix[count] = resolved.six;
-        _activeStatusRem[count] = resolved.rem;
-        _activeStatusPaid[count] = resolved.paid;
-        count++;
-    }
-    if (count === 0) return;
-
-    // 1. 先用 lighter 叠加层绘制单兵脚下动画色彩小圈
-    ctx.save();
-    ctx.globalCompositeOperation = 'lighter';
-    ctx.lineCap = 'round';
-    ctx.lineWidth = 2.4;
-
-    for (let i = 0; i < count; i++) {
-        const m = _activeStatusMen[i];
-        const y = _activeStatusY[i];
-        const six = _activeStatusSix[i];
-        const rem = _activeStatusRem[i];
-        const paid = _activeStatusPaid[i];
-        const pal = PALETTE[six];
-        const fadeOut = clamp01(rem / 1.0);
-        const pulse = 0.5 + 0.5 * Math.sin(nowSec * 7 + m.zid * 0.73);
-
-        ctx.globalAlpha = (0.36 + pulse * 0.22) * fadeOut;
-        ctx.strokeStyle = paid && pulse > 0.55 ? '#ffd700' : pal.main;
-        ellipse(ctx, m.x, y, 10.5 + pulse * 2.2, 5.2 + pulse);
-        ctx.stroke();
-    }
-    ctx.restore();
-
-    // 2. 再用正常混合模式（source-over）在士兵头顶绘制：
-    //    · 【混】乱敌阵（10秒）：去掉小图标，改为每个士兵头顶 DE 风格红色真实血槽（持续掉真血）
-    //    · 【胜】固己防（10秒）：去掉小图标，改为每个士兵头顶 DE 风格绿色真实血槽（持续涨真血）
-    //    · 【敌】伏兵袭：取消头顶小图标号角（改由脚下连续滚滚黄尘＋多人冲锋残影体现千军万马突袭）
-    //    · 其余计策：保留单张六计专属小图标
-    ctx.save();
-    const ICON_R = 14.5;
-    for (let i = 0; i < count; i++) {
-        const six = _activeStatusSix[i];
-        if (six === 'dizhan') continue;
-
-        const m = _activeStatusMen[i];
-        const y = _activeStatusY[i];
-        const rem = _activeStatusRem[i];
-        const paid = _activeStatusPaid[i];
-
-        if (six === 'hunzhan' || six === 'shengzhan') {
-            const isHeal = six === 'shengzhan';
-            const maxHp = Math.max(1, unitMaxHpOf ? unitMaxHpOf(m) : (m.skillMaxHp ?? 100));
-            const hpRatio = clamp01(m.hp / maxHp);
-            const bw = m.hero ? 24 : 18;
-            const bh = m.hero ? 4 : 3;
-            const x0 = Math.round(m.x - bw * 0.5);
-            const y0 = Math.round(y - (m.hero ? 35 : 28) - bh * 0.5);
-            const fillW = Math.max(1, Math.min(bw, Math.round(bw * hpRatio)));
-            const topH = Math.ceil(bh * 0.5);
-            const fadeOut = clamp01(rem / 0.6);
-
-            ctx.globalAlpha = 0.96 * fadeOut;
-            if (paid) {
-                ctx.fillStyle = '#ffd700';
-                ctx.fillRect(x0 - 2, y0 - 2, bw + 4, bh + 4);
-            }
-            // DE 1px 纯黑外框
-            ctx.fillStyle = '#000000';
-            ctx.fillRect(x0 - 1, y0 - 1, bw + 2, bh + 2);
-            // 空血槽底色（掉血暗红底 / 涨血暗绿底）
-            ctx.fillStyle = isHeal ? '#0a2612' : '#3b070b';
-            ctx.fillRect(x0, y0, bw, bh);
-            // 真实血量双层高光条（DE 立体血槽）
-            ctx.fillStyle = isHeal ? '#28f568' : '#ff2a3c';
-            ctx.fillRect(x0, y0, fillW, topH);
-            ctx.fillStyle = isHeal ? '#11ad40' : '#c80e20';
-            ctx.fillRect(x0, y0 + topH, fillW, bh - topH);
-            // 涨跌游标亮边（未满格时高亮当前正在掉血/涨血的切口边缘）
-            if (fillW > 1 && fillW < bw) {
-                ctx.fillStyle = isHeal ? '#c4ffd6' : '#ffa3ad';
-                ctx.fillRect(x0 + fillW - 1, y0, 1, bh);
-            }
-            continue;
+        if (m.x < view.minX - 60 || m.x > view.maxX + 60 || y < view.minY - 60 || y > view.maxY + 60) continue;
+        const h = hash01(m.zid + 1);
+        if (top) {
+            const u = nowSec * 0.55 + h * 9, r = own > 0.01 ? 44 + h * 26 : 22;
+            puff(ctx, tone, m.x + Math.sin(u) * 14, y - 12 + Math.cos(u * 0.8) * 6, r, (0.42 + 0.12 * Math.sin(u * 1.7)) * k);
+        } else {
+            // 往前冲的尘拖在身后，正在拼杀的在脚边打转
+            const back = m.st === 0 ? 1 : 0.35, r = (((9 - m.dir) % 8 + 8) % 8) * Math.PI / 4, bx = -Math.cos(r), by = Math.sin(r);
+            for (let s = 0; s < 3; s++) { const t = (nowSec * 0.9 + h + s / 3) % 1; puff(ctx, tone, m.x + (h - 0.5) * 14 + bx * (8 + t * 40) * back, y + 1 + by * (6 + t * 30) * back - t * 13, 12 + t * 26, 0.85 * k * Math.sin(Math.PI * Math.min(1, t * 0.86 + 0.14))); }
         }
-
-        const badge = getSixSmallSkillIconBadge(six, paid) ?? getSixSkillIconBadge(six, paid);
-        if (!badge) continue;
-
-        const fadeOut = clamp01(rem / 1.0);
-        const pulse = 0.5 + 0.5 * Math.sin(nowSec * 7 + m.zid * 0.73);
-        const iconR = m.hero ? ICON_R * 1.22 : ICON_R;
-        const baseAlpha = m.hero ? 0.85 : 0.74;
-
-        const hy = y - 28 - pulse * 2.0;
-        ctx.globalAlpha = baseAlpha * fadeOut;
-        drawStamp(ctx, badge, m.x, hy, iconR);
     }
     ctx.restore();
 }
 
-// ── 7. 陆战「百人斩」战场特效（脚下裂地冲击波 + 十字裂空刀罡 + 战气火星 + 头顶战印） ──
+// ── 还没重做的老海战：同一套东西，水上换成白雾和浪花 ──
+export interface ShipSkillStatusItem {
+    /** 屏幕坐标、船长（像素）、船头朝向 */
+    x: number; y: number; size: number; ang: number;
+    shield: number; panic: number; rush: number;
+    zid: number;
+}
+export function drawShipSkillStatusVfx(ctx: CanvasRenderingContext2D, items: readonly ShipSkillStatusItem[], nowSec: number): void {
+    if (!items.length) return;
+    ctx.save();
+    for (const q of items) {
+        const c = Math.cos(q.ang), s = Math.sin(q.ang) * 0.6, L = q.size, k = L / 120;
+        if (q.rush > 0.01) for (let i = 0; i < 6; i++) { const t = (nowSec * 1.9 + i / 6 + q.zid * 0.31) % 1, sd = i % 2 ? 1 : -1; puff(ctx, 'mist', q.x + c * L * 0.44 - s * sd * t * 26 * k, q.y + s * L * 0.44 + c * sd * t * 15 * k - Math.sin(t * Math.PI) * 9 * k, (5 + t * 13) * k, 0.8 * q.rush * (1 - t)); }
+        if (q.shield > 0.01) {
+            const n = Math.max(4, Math.round(L * 0.6 / (12 * k)));
+            for (let i = 0; i < n; i++) { const u = (i + 0.5) / n * 2 - 1; drawUnitShield(ctx, q.x + c * u * L * 0.31, q.y + s * u * L * 0.31 + 5 * k, 0, 1, q.zid + i, q.shield, k); }
+        }
+        if (q.panic > 0.01) for (let i = 0; i < 5; i++) { const u = nowSec * 0.4 + i * 1.7 + q.zid; puff(ctx, 'mist', q.x + c * (i - 2) * L * 0.24 + Math.sin(u) * 8 * k, q.y + s * (i - 2) * L * 0.24 + Math.cos(u) * 5 * k, (38 + (i * 37 % 5) * 5) * k, 0.62 * q.panic); }
+    }
+    ctx.restore();
+}
+
+// ── 陆战「百人斩」战场特效（脚下裂地冲击波 + 十字裂空刀罡 + 战气火星 + 头顶战印） ──
 function resolveHundredKillOrigin(v: Scene13SkillVfx, lift: Lift): { x: number; y: number } {
     const a = v.anchor;
     const wx = a && a.hp > 0 ? a.x : v.x;

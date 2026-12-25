@@ -23,7 +23,7 @@ import { BATTLEFIELDS } from '../../src/data/Battlefields';
 import { CITY_FOUNDED_YEAR } from '../../src/data/cityFoundedYears';
 import { CITY_DISPLAY_NAMES } from '../../src/data/cityDisplayNames';
 import { CITY_NAME_BY_ERA, cityNameInYear } from '../../src/data/cityNameByEra';
-import { NAVAL_BATTLE_PARAMS } from '../../src/data/NavalBattleParams.generated';
+import { NAVAL_BATTLE_PARAMS, isInlandWater } from '../../src/data/NavalBattleParams.generated';
 import { roadRegistry } from '../../src/roads/RoadRegistry';
 import { LandSeaSystem } from '../../src/world/land-sea';
 import { buildChronicleLeg, findPathFromPoint, type ChronicleLeg } from '../../src/events/scriptMarchPath';
@@ -1672,9 +1672,14 @@ for (const s of orderedScript) {
             introLines: [],
         };
     }
-    // 🔴 [2026-11-25 主人令] 海战唯一口径以事件「战役属性 === '海战'」为准（与水陆像素无关）；此处仅为海战场次挂接 NavalBattleParams 的水面坐标与纯水进场折线。
+    // 🔴 [2026-11-25 主人令] 海战唯一口径以事件「战役属性 === '海战'」为准（与水陆像素无关）；此处仅为外海／近海／海峡／河口场次挂接 NavalBattleParams 的水面坐标与纯水进场折线。
+    //    2026-12-25：大江／大湖水战（14 场）沿陆路走到江边，战场坐标取参数表里的江心、湖面，不生成海洋 seaApproach。
     const naval = ev.battleCategory === '海战' ? NAVAL_BATTLE_PARAMS.find((p) => p.eventId === s.eventId) : undefined;
-    if (naval && ev.battle && ev.battle.battleType === 'field') {
+    if (naval && ev.battle && isInlandWater(naval)) {
+        ev.battle.targetLat = naval.waterLat;
+        ev.battle.targetLng = naval.waterLng;
+        ev.place = { ...ev.place, lat: naval.waterLat, lng: naval.waterLng };
+    } else if (naval && ev.battle && ev.battle.battleType === 'field') {
         ev.battle.targetLat = naval.waterLat;
         ev.battle.targetLng = naval.waterLng;
         ev.place = { ...ev.place, lat: naval.waterLat, lng: naval.waterLng };

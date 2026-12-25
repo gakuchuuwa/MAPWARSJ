@@ -31,7 +31,7 @@ export function isUnattendedStream(): boolean {
 
 /** 即时战斗（`?quickbattle=1`）＝「只有战术模式」的单独程序：不归直播那套接管 */
 export function isQuickBattleMode(): boolean {
-    return new URLSearchParams(window.location.search).has('quickbattle');
+    return new URLSearchParams(globalThis.location?.search ?? '').has('quickbattle');
 }
 
 export function initUnattendedStream(app: GameApp, gameTimeHUD: GameTimeHUD): void {

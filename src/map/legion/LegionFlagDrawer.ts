@@ -27,7 +27,7 @@ export class LegionFlagDrawer {
     private static readonly TEXT_ROWS = 6;
     private static readonly TEXT_ROW = 4;
     /** 旗面高（scale＝1 时），单位像素 */
-    private static readonly FLAG_HEIGHT = 60;
+    public static readonly FLAG_HEIGHT = 60;
 
     private static getDefaultFlagFallback(): HTMLImageElement | null {
         // 本势力的旗还没染好时先用灰布旗（panshu＝无主）

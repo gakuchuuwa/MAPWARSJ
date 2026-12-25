@@ -7,10 +7,42 @@ import { DE_STYLE_TO_SAIL_GROUP, getSailDeltas, getSailPartDir, loadSailPartAsyn
 import { ANIMAL_BASE_URL, BATTLEFIELD_BASE_URL, BUILDING_BASE_URL, NATURE_BASE_URL } from './Scene13CombatMath';
 import type { Scene13WarLayer } from '../Scene13WarLayer';
 import type { NatureAsset, NatureMeta } from './Scene13Types';
+import { isQuickBattleMode } from '../../app/UnattendedStream';
+import { releaseGradedDecor } from './Scene13BattleLook';
 
 const animalMetaCache: Record<string, any> = {};
 /** 🔴 [2026-10-31] 动物帧图按 URL 复用同一张 Image（水怪 idle/walk/run 共用同一份 90 帧图，只解码一次） */
 const animalImgCache = new Map<string, HTMLImageElement>();
+
+/** 估算一条地物/建筑/倒塌缓存占用的解码字节数（w×h×4 + data URL 字符串）。 */
+export function natureAssetBytes(na: NatureAsset | undefined): number {
+    const img = na?.img as (HTMLImageElement | HTMLCanvasElement | null | undefined);
+    if (!img) return 0;
+    const w = (img as HTMLImageElement).naturalWidth || img.width || 0;
+    const h = (img as HTMLImageElement).naturalHeight || img.height || 0;
+    const src = (img as HTMLImageElement).src;
+    return w * h * 4 + (typeof src === 'string' && src.startsWith('data:') ? src.length * 2 : 0);
+}
+
+/** 地物/建筑图缓存的字节上限。即时战斗连播每场换文化，只留最近用过的 */
+export const NATURE_CACHE_MAX_BYTES = (isQuickBattleMode() ? 600 : 1500) * 1024 * 1024;
+
+/** 收场时调用：超过上限就从最久没用的删起，下一场用到会重新载入 */
+export function trimNatureCache(cache: Record<string, NatureAsset>, usedAt: Map<string, number>): void {
+    let total = Object.values(cache).reduce((n, na) => n + natureAssetBytes(na), 0);
+    if (total <= NATURE_CACHE_MAX_BYTES) return;
+    for (const key of Object.keys(cache).sort((a, b) => (usedAt.get(a) ?? 0) - (usedAt.get(b) ?? 0))) {
+        if (total <= NATURE_CACHE_MAX_BYTES) break;
+        const bytes = natureAssetBytes(cache[key]);
+        if (!bytes) continue;
+        total -= bytes;
+        releaseGradedDecor(cache[key].img);
+        delete cache[key];
+        usedAt.delete(key);
+    }
+    const kept = new Set<object | null>(Object.values(cache).map(na => na.img));
+    for (const [url, img] of animalImgCache) if (!kept.has(img)) animalImgCache.delete(url);
+}
 
 /**
  * 加载 frames.png + _meta.json 填进 na。buildingStyle＝守方建筑风格（只有商船配帆用得到，图到了才问）。

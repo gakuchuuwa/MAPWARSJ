@@ -1,4 +1,3 @@
-import { cultureOfTeamId } from './CultureEmblems';
 import { getFactionCultureAt } from './FactionCulture';
 
 /**
@@ -36,7 +35,7 @@ export function flagShapeOfCulture(culture: string | null | undefined): FlagShap
 }
 
 export function flagShapeOfFaction(factionId: string): FlagShape {
-    return flagShapeOfCulture(cultureOfTeamId(factionId) ?? getFactionCultureAt(factionId, undefined));
+    return flagShapeOfCulture(getFactionCultureAt(factionId, undefined));
 }
 
 /** 文化旗色（2026-11-13 主人逐个定的 67 面文化旗）：无主据点、武将不在场的势力，旗布用本据点文化的旗色 */

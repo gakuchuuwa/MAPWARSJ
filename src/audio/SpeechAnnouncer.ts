@@ -591,13 +591,40 @@ export class SpeechAnnouncer {
     this.speak(text, { ...tone, noBanner: true, maxWaitMs: 30_000, onDone: () => onDone() });
   }
 
-  private commentaryPrefetch: Promise<unknown> = Promise.resolve();
-  /** 提前合成解说，开口零等待。一句一句排着合成：同时开十几条连接容易被微软拒绝，一拒就全局停用五分钟。 */
+  private commentaryPrefetchQueue: Array<{ key: string; text: string; tone: { rate: number; pitchHz: number } }> = [];
+  private commentaryPrefetchRunning = false;
+  /** 开局一口气备九句（先锋、换将、六处破墙），要装得下 */
+  private static readonly COMMENTARY_PREFETCH_MAX = 16;
+
+  /** 换场或退出晋级赛时丢弃尚未开始的旧场预合成任务，避免堵塞新句 */
+  public clearCommentaryPrefetch(): void {
+    this.commentaryPrefetchQueue.length = 0;
+  }
+
+  /** 提前合成解说，开口零等待。一句一句合成，免得同时开多条连接被拒；后来的先合成（马上要念），开局备的空了再补。 */
   public prefetchCommentary(text: string, tone: { rate: number; pitchHz: number }): void {
-    if (!this.enabled) return;
-    this.commentaryPrefetch = this.commentaryPrefetch
-      .then(() => edgeTtsClient.synthesize(prepareSpeechText(text), { voice: this.currentEdgeVoice(), ...tone }))
-      .catch(() => { /* 合成不了就等开口时再走兜底 */ });
+    if (!this.enabled || edgeTtsClient.isTemporarilyDisabled()) return;
+    const key = `${tone.rate}|${tone.pitchHz}|${text}`;
+    if (this.commentaryPrefetchQueue.some((q) => q.key === key)) return;
+    if (this.commentaryPrefetchQueue.length >= SpeechAnnouncer.COMMENTARY_PREFETCH_MAX) {
+      this.commentaryPrefetchQueue.shift();
+    }
+    this.commentaryPrefetchQueue.push({ key, text, tone });
+    if (this.commentaryPrefetchRunning) return;
+    this.commentaryPrefetchRunning = true;
+    const drain = () => {
+      if (!this.enabled || edgeTtsClient.isTemporarilyDisabled()) this.commentaryPrefetchQueue.length = 0;
+      const next = this.commentaryPrefetchQueue.pop();
+      if (!next) {
+        this.commentaryPrefetchRunning = false;
+        return;
+      }
+      edgeTtsClient
+        .synthesize(prepareSpeechText(next.text), { voice: this.currentEdgeVoice(), ...next.tone })
+        .catch(() => { /* 合成不了就等开口时再走兜底 */ })
+        .finally(drain);
+    };
+    drain();
   }
 
   /** 🔴 [2026-11-14 主人定「一个声音」] 只剩云健一个音色，切换接口保留为空转，不再换声、不再试播 */
@@ -884,6 +911,14 @@ export class SpeechAnnouncer {
     this.speak(text);
   }
 
+  /** 野战、水战打平（史载相持未决）：「赵宋军与大金军，相持未决」 */
+  public announceFieldBattleDraw(followerFactionId: string, enemyFactionId: string): void {
+    if (!this.enabled) return;
+    this.clearSkillQueue();
+    this.sTierBusyUntilMs = 0;
+    this.speak(`${factionTroopsName(getFactionNameForSpeech(followerFactionId))}与${factionTroopsName(getFactionNameForSpeech(enemyFactionId))}，相持未决`);
+  }
+
   /**
    * 攻城失败（仅跟随军团那场，跟随军团攻城被打退）。势=跟随军团这一仗的势。
    *   「秦国军，{四字}，{败动词}{据点}」；守方无将 → 不播报。取代攻城场景的通用覆没语音。
@@ -1043,25 +1078,7 @@ export class SpeechAnnouncer {
   }
 
   /**
-   * 🔴 [2026-10-23 直播观众放计] 「感谢某某，蓝方放猛攻」——排进技能播报队列，跟大字 Cut-in 同一道闸，不与武将技抢话。
-   * 🔴 [2026-10-30 主人令「要换一个声音，不要再用云健了」] 直播间观众互动统一用晓晓女声（zh-CN-XiaoxiaoNeural），与战争旁白男声云健区分开。
-   * 🔴 [2026-11-14 补] 此为「一个声音」的**唯一例外**：旁白层只有云健，观众互动层仍是晓晓，两层互不影响。
-   */
-  public announceViewerSkill(viewerName: string, sideName: string, skillName: string, opts?: { onlyIfIdle?: boolean; syncNow?: boolean }): void {
-    if (!this.enabled) return;
-    if (opts?.onlyIfIdle && (this.skillSpeaking || this.skillSpeakQueue.length > 0 || this.isSpeaking())) return;
-    this.skillSpeakQueue.push({
-      text: `感谢${viewerName}，${sideName}放${skillName}`,
-      skipGlobalNameReplace: true,
-      voice: SpeechAnnouncer.VIEWER_LIVE_VOICE,
-      gapMs: 350,
-      syncNow: opts?.syncNow,
-    });
-    this.drainSkillQueue();
-  }
-
-  /**
-   * 🔴 [2026-10-25 直播免费模式] 直播间的感谢（订阅涨了等）——跟观众放计同一条队列，用晓晓女声播报（2026-11-14 确认为「一个声音」的例外层）。
+   * 🔴 [2026-10-25 直播免费模式] 直播间的感谢（订阅涨了等）——用晓晓女声播报（2026-11-14 确认为「一个声音」的例外层：旁白层只有云健，观众互动层是晓晓，两层互不影响）。
    */
   public announceViewerThanks(text: string): void {
     if (!this.enabled) return;
@@ -1076,7 +1093,7 @@ export class SpeechAnnouncer {
   }
 
   /**
-   * 🔴 [2026-10-30 直播观众口令状态语音回执] 用晓晓女声通知观众排队、冷却等待、迟到退分、查分、改名或选将结果，不遮挡屏幕。
+   * 🔴 [2026-10-30 直播观众口令状态语音回执] 用晓晓女声通知观众查分、改名或选将结果，不遮挡屏幕。
    */
   public announceViewerNotice(text: string): void {
     if (!this.enabled) return;
@@ -1202,7 +1219,7 @@ export class SpeechAnnouncer {
   private speakViaEdge(
     text: string,
     opts: SpeakOptions | undefined,
-    cb: { onPlay: () => void; onEnd: () => void; isSettled: () => boolean; fallback: () => void },
+    cb: { onPlay: (durationMs?: number) => void; onEnd: () => void; isSettled: () => boolean; fallback: () => void },
   ): void {
     if (edgeTtsClient.isTemporarilyDisabled()) { cb.fallback(); return; }
     edgeTtsClient
@@ -1224,12 +1241,16 @@ export class SpeechAnnouncer {
           if (this.activeEdgeAudio === audio) this.activeEdgeAudio = null;
         };
         const voiceLabel = opts?.voice === "zh-CN-XiaoxiaoNeural" ? "晓晓 Neural（观众互动层）" : "云健 Neural（旁白层）";
-        audio.onplay = () => {
-          if (cb.isSettled()) return;
+        // play 事件在音频头还没读完时就发，那时 duration 是 NaN；playing 才是真正出声，时长也有了
+        let opened = false;
+        audio.onplaying = () => {
+          if (opened || cb.isSettled()) return;
+          opened = true;
           console.log(`[Speech] 使用: ${voiceLabel} (直连微软)`);
+          const durMs = isFinite(audio.duration) && audio.duration > 0 ? audio.duration * 1000 : undefined;
           // 字幕超过两行要切屏：把这句真实时长交给字幕条配节奏（onPlay 里才 show 字幕）
-          SubtitleBanner.setNextSpeechDuration(audio.duration * 1000);
-          cb.onPlay();
+          if (durMs !== undefined) SubtitleBanner.setNextSpeechDuration(durMs);
+          cb.onPlay(durMs);
         };
         audio.onended = () => { cleanup(); cb.onEnd(); };
         audio.onerror = () => { cleanup(); if (!cb.isSettled()) cb.fallback(); };
@@ -1361,11 +1382,11 @@ export class SpeechAnnouncer {
       showBanner();          // 字幕与真正开口同刻
       opts?.onStart?.();
     };
-    const settle = (skipped = false) => {
+    const settle = (skipped = false, timedOut = false) => {
       if (settled) return;
       settled = true;
       if (this.activeSettleCallback === settle) this.activeSettleCallback = null;
-      if (skipped) {
+      if (skipped || timedOut) {
         try { synth.cancel(); } catch { /* ignore */ }
         this.stopActiveEdgeAudio();
       }
@@ -1398,9 +1419,17 @@ export class SpeechAnnouncer {
       //    字幕该停多久由它自己的 hold 管（见 showBanner），管不着语音的节奏。
       finish();
     };
+    const armSafety = (ms: number) => {
+      window.clearTimeout(safety);
+      safety = window.setTimeout(() => settle(false, true), ms);
+      if (this.currentSpeech?.seq === mySeq) {
+        this.currentSpeech.until = Math.max(this.currentSpeech.until, Date.now() + ms + 1500);
+      }
+    };
     skipSpeech = () => { if (isCurrent()) settle(true); };
     this.activeSettleCallback = settle;
-    safety = window.setTimeout(settle, duckSafetyMs);
+    // 开口前先留出连接与合成的时间，真正出声后再按实际时长重算
+    armSafety(duckSafetyMs + 4000);
 
     // Web Speech 兜底通道：仅在 Edge TTS 不可用或合成/播放失败时才查系统语音表并排序
     const startWebSpeechFallback = (retried: boolean): void => {
@@ -1469,6 +1498,7 @@ export class SpeechAnnouncer {
           utterance.onstart = () => {
             if (settled || !isCurrent()) return;
             this.beginSpeechDuckSession();
+            armSafety(duckSafetyMs);
             fireStart();
           };
           utterance.onend = () => settle();
@@ -1480,8 +1510,7 @@ export class SpeechAnnouncer {
             console.warn(`[Speech] onerror(${err}) @候选${idx}:`, picked ? this.getVoiceEffectiveName(picked.voice) : "default");
             // 损坏 Online Natural 常在此处失败 → 顺延下一男声（如康康 Desktop）
             if (idx + 1 < candidates.length) {
-              window.clearTimeout(safety);
-              safety = window.setTimeout(settle, duckSafetyMs);
+              armSafety(duckSafetyMs);
               speakWithCandidate(idx + 1);
               return;
             }
@@ -1504,10 +1533,15 @@ export class SpeechAnnouncer {
 
     // 云健优先：直连微软取回 Neural 男声；任何失败回落到 Web Speech 候选链（女声兜底）
     this.speakViaEdge(speechText, opts, {
-      onPlay: () => { this.beginSpeechDuckSession(); fireStart(); },
-      onEnd: settle,
+      onPlay: (durationMs) => {
+        this.beginSpeechDuckSession();
+        // 时长已知就等它念完，不受 maxWaitMs 限制，绝不掐半句
+        armSafety(durationMs !== undefined ? durationMs + 2500 : duckSafetyMs);
+        fireStart();
+      },
+      onEnd: () => settle(false, false),
       isSettled: () => settled || !isCurrent(),
-      fallback: () => startWebSpeechFallback(false),
+      fallback: () => { armSafety(duckSafetyMs + 1000); startWebSpeechFallback(false); },
     });
   }
 }

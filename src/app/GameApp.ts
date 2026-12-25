@@ -988,7 +988,7 @@ export class GameApp {
         territory.refreshFactionTerritoryColors(changedSet);
     }
 
-    /** 🔴 [2026-10-23] 直播观众互动：观众发字替一方放计（F9 测试面板；控制台 `game.live.onChat('某某', '攻', true)`） */
+    /** 🔴 [2026-10-23] 直播观众互动（F9 测试面板；控制台 `game.live.onChat('某某', '投1', true)`） */
     //  🔴 [2026-11-05 主人「直播控将选势力这套模式没必要上传到 mapwar.vercel.app」]
     //     线上构建（PROD）不建弹幕控将三件套；本地开发照旧。
     //     🔴 [2026-12-04] 乱入者已恢复进线上（setupPlayer），否则编年史无法推进。

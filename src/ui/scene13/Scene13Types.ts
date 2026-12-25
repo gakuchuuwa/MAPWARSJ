@@ -100,6 +100,8 @@ export interface WarSpawn {
     playerElite?: boolean;
     /** 🔴 [2026-09-23] 第 10 口主将队（row -1，前排正中再往前） */
     commander?: boolean;
+    /** 晋级赛主将队是哪位武将的（武将 id）；出来的兵都带着它，见 WarMan.leads */
+    leads?: string;
     /** 🔴 [2026-12-21 主人令「第二批…第五批的出兵点，能顺时针倾斜角度吗」] 晋级赛后几批绕战场中心顺时针转过的本口基座与前进/横向轴；没有＝本方 spawnBases/advanceVec/sideVec（见 tournamentWaveTurn） */
     turn?: { base: { x: number; y: number }; fwd: { x: number; y: number }; side: { x: number; y: number } };
     /** 🔴 [2026-12-21 主人令「第五批出现在城中心…使用警戒模式」] 晋级赛第五批：在自家要塞城中心出兵，兵挂 guardPost.sentry（见 tournamentSentrySpot）  */
@@ -134,6 +136,8 @@ export interface WarMan {
     hero?: boolean;
     /** 晋级赛观众出的兵：属于哪一队（记斩敌、画名牌用） */
     vt?: ViewerTroop;
+    /** 晋级赛主将队的兵：跟的是哪位武将。这位武将的主将队全部战死才换将，见 Scene13WarLayer.tickTournamentCommand */
+    leads?: string;
     /** 出生递增序号（终身不变）：渲染 z-order 排序的稳定 tiebreaker，防拥挤时 y 抖动导致重叠兵谁在上谁在下狂闪 */
     zid: number;
     x: number;
@@ -264,7 +268,7 @@ export interface WarMan {
     slashed?: boolean;
     /** 火矛手充能冷却（秒）：进战先喷一轮火枪弹，30 秒充能（DE 充能攻击） */
     chargeCd?: number;
-    /** 是否旗手（出生时定死，见 FLAG_EVERY）：头顶画一面势力旗，战死则军旗倒地 */
+    /** 是否旗手（出生时按 FLAG_EVERY 定）：头顶画一面势力旗；队里最后一面旗的旗手战死，由同队的人接旗（见 Scene13SquadFlag） */
     flag: boolean;
     /**
      * 旗帜飘动的相位偏移（毫秒，出生时掷定不再变）。
@@ -326,7 +330,11 @@ export interface WarMan {
     accHit?: boolean;
     /** 胡斯战车 5 发次级弹各自的 DE 75% 命中判定。 */
     hussiteSecondaryHits?: boolean[];
+    /** 忍者还没露面：敌方看不见、不会锁定他；第一次出手即现身（改为 false），此后不再隐去 */
+    unseen?: boolean;
 }
+/** 🔴 [2026-12-25 主人令] 忍者「能够穿过所有城墙，建筑，栅栏。敌方看不到忍者，除非忍者先攻击，攻击后现身」 */
+export const isNinja = (key: string | undefined): boolean => key === 'ninja';
 /**
  * [性能 2026-11-23] 士兵对象统一结构：按 WarMan 的字段顺序一次列全（可选字段为 undefined）。
  * 实测场上两千多个兵原有 50 种字段结构（5 处创建点字段顺序不同，可选字段又在不同时机加上），
@@ -341,6 +349,7 @@ export function shapeMan(s: WarMan): WarMan {
         lane: s.lane,
         hero: s.hero,
         vt: s.vt,
+        leads: s.leads,
         zid: s.zid,
         x: s.x,
         y: s.y,
@@ -436,11 +445,12 @@ export function shapeMan(s: WarMan): WarMan {
         atkSt: s.atkSt,
         accHit: s.accHit,
         hussiteSecondaryHits: s.hussiteSecondaryHits,
+        unseen: s.unseen ?? isNinja(s.key),
     };
 }
 /** 编译期校验：上面的字段必须与 WarMan 完全一致（多了少了都报错） */
 const _SHAPE_MAN_FIELDS: Record<keyof WarMan, true> = {
-    f: true, key: true, lane: true, hero: true, vt: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, cutBy: true, cutAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, sepPad: true, avoidT: true, arc: true, wadeAng: true, wadeT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, casterTurns: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, fo: true, march: true, kiting: true, rideShot: true, ridePh: true, rideRun: true, rideHoldT: true, siegeW: true, blockedBy: true, blockedAt: true, ownWallAt: true, ownWallStuckT: true, wallGhostT: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true
+    f: true, key: true, lane: true, hero: true, vt: true, leads: true, zid: true, x: true, y: true, tx: true, ty: true, hp: true, dir: true, ph: true, st: true, foe: true, reservedFoe: true, aimFoe: true, rangeWait: true, hurtBy: true, hurtAt: true, cutBy: true, cutAt: true, next: true, fightT: true, aimT: true, noFoeSec: true, fadeT: true, fadeMax: true, atkFlip: true, sepX: true, sepY: true, sepR: true, sepLarge: true, sepPad: true, avoidT: true, arc: true, wadeAng: true, wadeT: true, dirCd: true, pendingDir: true, pendingDirT: true, idlePose: true, sortY: true, panicAng: true, panicTurnT: true, playerPanicTimer: true, casterPanic: true, casterConvertF: true, casterTurns: true, skillMaxHp: true, skillHealPerSec: true, defectInvulnTimer: true, lastObsSprite: true, lastObsAt: true, y0: true, guardPost: true, outside1: true, exitGate: true, exitViaGap: true, prevX: true, prevY: true, stepMax: true, walked: true, mvX: true, mvY: true, anchorX: true, anchorY: true, netT: true, stuckT: true, jx: true, jy: true, shot: true, slashed: true, chargeCd: true, flag: true, fo: true, march: true, kiting: true, rideShot: true, ridePh: true, rideRun: true, rideHoldT: true, siegeW: true, blockedBy: true, blockedAt: true, ownWallAt: true, ownWallStuckT: true, wallGhostT: true, port: true, dep: true, slotY: true, pop: true, claims: true, claimsNext: true, atkers: true, atkNext: true, lock: true, atkSt: true, accHit: true, hussiteSecondaryHits: true, unseen: true
 };
 void _SHAPE_MAN_FIELDS;
 
@@ -701,8 +711,8 @@ export interface WarCorpse {
     /** 未判定为 undefined，漂行时记录河道方向和结束时刻，停下或留在原处为 false。 */
     drift?: { x: number; y: number; stopAge: number } | false;
     /**
-     * 已烙标记：true = 已烙进地面（待移除）。corpses 里只剩「确定保留」的尸体，
-     * 死亡动画及可能的漂行结束后烙印。留不留由 pushCorpse 在死亡时裁定。见 corpseKeepChance。
+     * true = 已交给 CorpseGround（待移除）。corpses 里只剩「确定保留」的尸体，
+     * 死亡动画及可能的漂行结束后移交。留不留由 pushCorpse 在死亡时裁定，见 takeCorpseSlot。
      */
     keep?: boolean;
 }
@@ -783,7 +793,7 @@ export interface Scene13WarInit {
     attackerBonus?: number;
     /** 🔴 [2026-11-09] 经典战（名将军团 isFirstBattleHero 参战）——只给探针分类统计用 */
     classicBattle?: boolean;
-    /** 历史事件胜方阵营（'attacker' | 'defender' | 'draw'）：战术模式中历史失败方不释放武将技，平局与未标注战斗双方照常，观众放计不受影响 */
+    /** 历史事件胜方阵营（'attacker' | 'defender' | 'draw'）：战术模式中历史失败方不释放武将技，平局与未标注战斗双方照常 */
     historicalWinner?: 'attacker' | 'defender' | 'draw' | null;
     defenderBonus?: number;
     /** 战场中心坐标（由 GameAppCombatHooks 传入；P2 地形 biome 判定用） */

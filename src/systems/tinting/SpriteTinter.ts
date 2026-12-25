@@ -12,6 +12,7 @@
 
 import { TintColor, FactionTintSystem } from './FactionTintSystem';
 import { perfDoctor } from '../../debug/PerfDoctor';
+import { isQuickBattleMode } from '../../app/UnattendedStream';
 import SpriteTintWorker from '../../workers/SpriteTintWorker?worker';
 import { tintMaskPixels } from './MaskTintPixels';
 
@@ -91,15 +92,16 @@ export class SpriteTinter {
      *    **谁要再动这个数，先看 PerfDoctor 报告里本项的 `churn.reAdds`**：
      *    还是 0 就说明没抖动，抬预算不会带来任何性能收益，只会白吃内存。
      */
-    private static readonly TINTED_CACHE_MAX_BYTES = 1600 * 1024 * 1024;
+    // 即时战斗/晋级赛每场轮换两支不同势力，收到 900MB，够装单场 10 将的工作集；
+    // 战略地图/历史模式维持 1600MB 不动。
+    private static readonly TINTED_CACHE_MAX_BYTES = (isQuickBattleMode() ? 900 : 1600) * 1024 * 1024;
     /** 当前染色缓存已占字节（随写入/淘汰增减，避免每次淘汰都重新遍历统计）。 */
     private static tintedCacheBytes = 0;
 
     // 玩家色遮罩缓存：maskSrc -> Image（加载中/完成）或 'none'（确认无遮罩）
     private static maskCache: Map<string, HTMLImageElement | 'none'> = new Map();
     /** 遮罩图缓存**字节**预算（理由同 TINTED_CACHE_MAX_BYTES：遮罩与主图同尺寸，条数上限一样失真）。 */
-    /** 同上：实测单场顶死在 300MB 说明不够用，放到 700MB 让它装得下一整场。 */
-    private static readonly MASK_CACHE_MAX_BYTES = 1000 * 1024 * 1024;
+    private static readonly MASK_CACHE_MAX_BYTES = (isQuickBattleMode() ? 500 : 1000) * 1024 * 1024;
     /** 当前遮罩缓存已占字节。 */
     private static maskCacheBytes = 0;
     /**

@@ -463,7 +463,7 @@ export class FactionEditor {
 
         // [2026-05-29 智能重排] 构建"批次执行完后"的虚拟城市状态:
         //   - 现有城被 REPLACE 时, 已搬到新坐标
-        //   - NEW 条目的 50km 检查针对这个虚拟状态 (不是当前 CITIES)
+        //   - NEW 条目的 45km 检查针对这个虚拟状态 (不是当前 CITIES)
         //   - 例: "贵山城 搬走 + 忽毡 新加在原贵山城位置" 不再误报冲突
         const virtualCities = (CITIES as any[]).map((c: any) => ({ ...c }));
         for (const e of entries) {
@@ -499,7 +499,7 @@ export class FactionEditor {
             }
             const operation = isNew ? '🆕 新建' : (moveWarn ? `📝 修改⚠` : '📝 修改');
 
-            // 50km 检查 (仅对新建城检查), 用 virtualCities 看"执行后"状态
+            // 45km 检查 (仅对新建城检查), 用 virtualCities 看"执行后"状态
             let proximityWarn = '';
             let conflictCityId = '';
             let conflictName = '';
@@ -511,10 +511,10 @@ export class FactionEditor {
                     if (Math.abs(c.lat - entry.lat) > 0.6) return false;
                     if (Math.abs(c.lng - entry.lng) > 0.6) return false;
                     const km = this.haversineKm(entry.lat, entry.lng, c.lat, c.lng);
-                    return km < 40;
+                    return km <= 45;
                 });
                 if (tooClose.length > 0) {
-                    proximityWarn = `距${tooClose[0].name}<40km`;
+                    proximityWarn = `距${tooClose[0].name}≤45km`;
                     conflictCityId = tooClose[0].id;
                     conflictName = tooClose[0].name;
                     conflictFactionId = tooClose[0].factionId;
@@ -589,7 +589,7 @@ export class FactionEditor {
         const proxCount = proximityEntries.length;
         if (proxCount > 0) {
             html += `<div style="color:#FFB74D; margin-top:4px; font-size:10px;">
-                ⚠ ${proxCount} 条距已有城不足 40km，请为每条选择操作后再保存
+                ⚠ ${proxCount} 条距已有城不足 45km，请为每条选择操作后再保存
             </div>`;
         } else {
             html += `<div style="color:#888; margin-top:4px; font-size:10px;">
@@ -673,7 +673,7 @@ export class FactionEditor {
 
         // 处理邻近条目的操作:
         //   delete → 设置 deleteExistingCityId (服务端先删原城再插入)
-        //   force  → 设置 forceProximity (跳过50km检查，新旧都保留)
+        //   force  → 设置 forceProximity (跳过45km检查，新旧都保留)
         //   skip   → 过滤掉该条目
         const processedEntries = entries
             .map((entry: any, idx: number) => {
@@ -686,7 +686,7 @@ export class FactionEditor {
                     return { ...entry, deleteExistingCityId: pe.conflictCityId };
                 }
                 if (action === 'force') {
-                    // 跳过50km检查，新旧据点都保留
+                    // 跳过45km检查，新旧据点都保留
                     return { ...entry, forceProximity: true };
                 }
                 // action === 'skip' → 跳过此条

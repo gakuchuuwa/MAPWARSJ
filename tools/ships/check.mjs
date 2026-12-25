@@ -1,5 +1,5 @@
 // 舰队表自检：250 支军团一支不漏、船型都有定义、船的年代与军团时代对得上、没有画了不用的船。用法：node tools/ships/check.mjs
-import fs from 'fs'; import { SHIPS, WAY } from './types.mjs'; import { FLEETS, liveryOf } from './fleets.mjs'; import { buildShip } from './build.mjs';
+import fs from 'fs'; import { SHIPS, WAY } from '../../src/naval/ships/types.mjs'; import { FLEETS, liveryOf } from '../../src/naval/ships/fleets.mjs'; import { buildShip } from '../../src/naval/ships/build.mjs';
 const src = fs.readFileSync('src/data/LegionNavalFleets.generated.ts', 'utf8'), names = [...src.matchAll(/^\s+"([^"]+)": \{ flagShipKey/gm)].map(m => m[1]), bad = [], used = new Map();
 const SPAN = { a: [-1300, 600], f: [500, 1130], c: [1000, 1550], i: [1450, 1900] };
 for (const n of names) if (!FLEETS[n]) bad.push('没有舰队：' + n); for (const n in FLEETS) if (!names.includes(n)) bad.push('多出来的：' + n);

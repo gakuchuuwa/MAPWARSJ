@@ -8,12 +8,12 @@ import { roadRegistry } from '../roads/RoadRegistry';
 import { SEA_ROUTE_DATA } from '../data/VectorSeaRouteData';
 import { unwrapLongitudeNear } from '../utils/GeoLongitude';
 import { OrientationSystem } from '../core/OrientationSystem';
-import { NavalWakeDrawer } from './legion/NavalWakeDrawer';
+import { drawShip, shipPixels, shipSprite, type ShipSprite } from './ships/ShipSprites';
+import { drawWakes, type WakeShip } from './ships/ShipWakes';
+import { mapYear, shipMeters, tradeHull } from './ships/shipChoice';
 import { STRATEGIC_SPRITE_SCALE } from './strategicSpriteScale';
 import { registerHumanPresence } from './strategicPresence';
 import { AmbientFrameGate } from './AmbientFrameGate';
-import { needsSail, buildSailLayers, DE_STYLE_TO_SAIL_GROUP, type SailGroup } from '../data/NavalSails';
-import { REGION_TO_DE_STYLE } from '../systems/cityDeStyle';
 
 /** 商队经过时惊走野生动物的半径（度，zoom 9 ≈ 50px） */
 const CARAVAN_SCARE_RADIUS_DEG = 0.14;
@@ -58,12 +58,13 @@ interface Caravan {
     dist: number;          // 当前在折线上的累计距离（度）
     count: number;         // 3-6 个单位
     cartDir: string;       // 陆路商队皮肤目录
-    shipDir: string;       // 商船皮肤目录
-    sailGroup: SailGroup;  // 商船帆文化组（发航时按起锚港锁定，不随中途路过据点变帆）
+    hull: { ship: string; legion: string };   // 商船船型（发航时按起锚港和年份定，路上不换）
     phase: number;         // 动画相位（帧偏移）
     ageMs: number;
     lastDirIdx: number[];  // 每单位上一帧朝向 index（迟滞用）
     lastDirDeg: number[];  // 每单位上一帧朝向角度（迟滞用）
+    course: number[];      // 每条商船眼下的船头方向和上次算它的时刻
+    courseAt: number[];
     /** 整支渐隐中的透明度倍数（1 → 0；切换跟拍后离镜头太远的车队不再一刀删，而是渐隐） */
     fadeOut?: number;
 }
@@ -97,20 +98,8 @@ const CART_ANIM_FPS = 18;           // 车 move 动画帧率
 const PANE_ZINDEX = 570;            // 商队：地面氛围层最高，仍低于 UNITS_LOW(580)
 const SCALE_BASE = STRATEGIC_SPRITE_SCALE;   // 🔴 2026-10-31 主人令「显示比例统一、大小对齐 DE」：商队与军团/家畜同一基准（原 0.35）
 
-/**
- * 🔴 [2026-11-09 主人令「中式帆船大一点」] 单型商船的**放大倍数**（只有点名的这一型放大，其余照旧 `SCALE_BASE`）。
- *    中式帆船 JUNK 素材帧框本身只有 88×108（DE 原生），×0.40 后上屏仅约 35×43px，比海里的鲸鱼小得多；
- *    ×1.5 后约 53×65px，同样是商船，但看得清是多桅中式帆。
- *    玩家「环球航行」的商船（`PlayerTourSpriteDrawer`）共用这张表，同一型船在哪都是同一个大小。
- */
-export const TRADE_SHIP_SIZE_MULT: Readonly<Record<string, number>> = {
-    JUNK: 1.5,
-};
-
-/** 商船模型放大倍数（未登记 = 1，即照旧 `SCALE_BASE`） */
-export function tradeShipSizeMult(dir: string): number {
-    return TRADE_SHIP_SIZE_MULT[dir] ?? 1;
-}
+/** 商船按真实船长定大小，比军团战船小一档（同一条船约七成大），跟陆上商队相称 */
+const TRADE_SHIP_K = 1.4;
 
 const OFFSCREEN_MARGIN = 0.25;      // 屏幕外起终点外推比例（× 视口宽；须大于车队展开长度）
 // 🔴 [2026-08-31] 30 → 8 秒。这个数是「车队生成在视口外多远」——原值意味着
@@ -119,7 +108,7 @@ const MAX_ENTRY_WAIT_SEC = 8;       // 生成后最迟 8 秒进入当前视口
 // ──────────────────────────────────────────────────────────────────────────
 
 /**
- * 22 套商贸素材全集（public/SUCAI_TRADE/）：
+ * 陆路 17 套素材（public/SUCAI_TRADE/）＋海路 5 个船位：
  *  - 陆路 17 套：
  *    · 丝路骆驼商车（满/空）：TRADE_CART_ORIE / TRADE_CART_ORIE_EMPTY
  *    · 西方四轮马车（满/空）：TRADE_CART_WEST / TRADE_CART_WEST_EMPTY
@@ -128,7 +117,7 @@ const MAX_ENTRY_WAIT_SEC = 8;       // 生成后最迟 8 秒进入当前视口
  *    · 美洲原住民商车（满/空）：TRADE_CART_MESO / TRADE_CART_MESO_EMPTY
  *    · 民间骡驴驮车（1 套）：MULE_CART
  *    · 徒步商旅/行商（6 套）：MERCHANT_ORIE / MERCHANT_ASIA / MERCHANT_WEST / MERCHANT_ANT / MERCHANT_AFRI / MERCHANT_MESO
- *  - 海路 5 套：
+ *  - 海路 5 个船位（只管轮换挑哪一类，落到哪种真船由 `ships/shipChoice.tradeHull` 按当地文化和年份定）：
  *    · 中式帆船 JUNK / 欧洲柯克船 TRADE_COG / 三角帆大商船 MERCHANT_SHIP / 远洋渡运船 TRANSPORT_SHIP / 独木舟 CANOE
  *
  * 均化原则：先按最近据点的 67 建筑文化（CITIES_V2.buildingStyle）定出当地符合历史的候选池，
@@ -312,14 +301,9 @@ export function playerTourMerchantShipDir(lat: number, lng: number): string {
     return 'MERCHANT_SHIP';
 }
 
-/** 按所在地文化映射 DE 船帆文化组（欧洲柯克船固定用欧洲帆组；双桅木板渡运船在美洲原住民海域属伊比利亚殖民海船，用十字方帆 medi，不用阿兹特克倒三角帆 meso） */
-export function tradeShipSailGroupAt(lat: number, lng: number, shipId?: string): SailGroup {
-    if (shipId === 'TRADE_COG') return 'west';
-    const style = resolveLocalCulture(lat, lng);
-    const deStyle = (REGION_TO_DE_STYLE as Record<string, string>)[style];
-    const group = (deStyle && DE_STYLE_TO_SAIL_GROUP[deStyle]) || 'west';
-    if (shipId === 'TRANSPORT_SHIP' && group === 'meso') return 'medi';
-    return group;
+/** 玩家环球航行的商船：手选了样式就照手选的，没选随当地 */
+export function playerTourHull(lat: number, lng: number, form?: string | null): { ship: string; legion: string } {
+    return tradeHull(form || playerTourMerchantShipDir(lat, lng), String(resolveLocalCulture(lat, lng)), mapYear());
 }
 
 export class TradeTrafficLayer {
@@ -604,19 +588,18 @@ export class TradeTrafficLayer {
         if (total <= 0) return;
 
         const cartDir = landAssetDir(anchor.lat, anchor.lng);
-        const shipDirName = shipDir(anchor.lat, anchor.lng);
-        const sailGroup = tradeShipSailGroupAt(anchor.lat, anchor.lng, shipDirName);
+        const hull = tradeHull(shipDir(anchor.lat, anchor.lng), String(resolveLocalCulture(anchor.lat, anchor.lng)), mapYear());
         this.loadAsset(cartDir);
-        this.loadAsset(shipDirName);
 
         const count = UNITS_MIN + Math.floor(Math.random() * (UNITS_MAX - UNITS_MIN + 1));
         const initialDist = this.initialDistForEntry(path, cum);
         this.caravans.push({
             id: `trade_${this.idSeq++}`,
             path, cumLen: cum, totalLen: total,
-            dist: initialDist, count, cartDir, shipDir: shipDirName, sailGroup,
+            dist: initialDist, count, cartDir, hull,
             phase: Math.floor(Math.random() * 30), ageMs: 0,
             lastDirIdx: new Array(count).fill(-1), lastDirDeg: new Array(count).fill(NaN),
+            course: [], courseAt: [],
         });
     }
 
@@ -711,17 +694,15 @@ export class TradeTrafficLayer {
         /** 本帧待画的精灵：位置先全部算完 —— **先画水迹、后画船体**，浪花才垫在船底下 */
         const pending: Array<{
             sheet: HTMLImageElement; frame: number; fw: number; fh: number;
-            ax: number; ay: number; ox: number; oy: number; rot: number; alpha: number;
-            /** 本精灵自己的缩放（商船按 `tradeShipSizeMult` 放大，见 TRADE_SHIP_SIZE_MULT） */
-            scale: number;
-            sails?: { img: HTMLImageElement; ox: number; oy: number; w: number; h: number }[];
+            ax: number; ay: number; ox: number; oy: number; alpha: number;
         }> = [];
+        const ships: { s: ShipSprite; x: number; y: number; deg: number; len: number; beat: number; roll: number; alpha: number }[] = [];
 
         for (const c of this.caravans) {
             const cartAsset = this.assetFor(c.cartDir);
-            const shipAsset = this.assetFor(c.shipDir);
+            const hull = shipSprite(c.hull.ship, c.hull.legion, null, shipMeters(c.hull.ship));
             /** 这一支车队里**正在海上**的单位（给它们画拖尾水迹） */
-            const seaShips: Array<{ x: number; y: number; r: number; isAlive: boolean; dir: number; rot: number; deg: number; shipLen: number }> = [];
+            const seaShips: WakeShip[] = [];
 
             for (let u = 0; u < c.count; u++) {
                 const ud = c.dist - u * UNIT_SPACING_DEG;
@@ -756,7 +737,18 @@ export class TradeTrafficLayer {
                         /* 采样器未就绪 → 按陆路 */
                     }
                 }
-                const asset = sea ? shipAsset : cartAsset;
+                const prevPos = TradeTrafficLayer.pointAt(c.path, c.cumLen, Math.max(0, ud - 0.001));
+                if (sea) {
+                    if (!hull) continue;
+                    const at = this.map.latLngToContainerPoint([pos.lat, pos.lng]), len = shipPixels(hull.length, scale * TRADE_SHIP_K);
+                    // 一支商队的船各晃各的，桨也不齐
+                    const sway = this.nowMs * 0.0024 + u * 1.9 + c.phase;
+                    const deg = this.shipCourse(c, u, OrientationSystem.getScreenCompassDeg(prevPos, pos));
+                    ships.push({ s: hull, x: at.x, y: at.y, deg, len, beat: (this.nowMs / 2000 + u * .27) * hull.beats, roll: Math.sin(sway) * .022, alpha });
+                    seaShips.push({ x: at.x, y: at.y, deg, len, alpha });
+                    continue;
+                }
+                const asset = cartAsset;
                 if (!asset) continue;
 
                 const frames = asset.frames;
@@ -764,7 +756,6 @@ export class TradeTrafficLayer {
                     ? Math.floor(this.nowMs / 1000 * CART_ANIM_FPS + c.phase) % frames
                     : 0;
 
-                const prevPos = TradeTrafficLayer.pointAt(c.path, c.cumLen, Math.max(0, ud - 0.001));
                 const dirRes = this.dirIndex(asset, prevPos, pos, c.lastDirIdx[u], c.lastDirDeg[u]);
                 const dirIdx = dirRes.idx;
                 c.lastDirIdx[u] = dirRes.idx;
@@ -776,77 +767,35 @@ export class TradeTrafficLayer {
 
                 const pt = this.map.latLngToContainerPoint([pos.lat, pos.lng]);
                 const fw = box.fw, fh = box.fh, hx = box.hx, hy = box.hy;
-                // 🔴 [2026-11-09 主人令「中式帆船大一点」] 单型商船放大（陆上车队不受影响）
-                const sprScale = sea ? scale * tradeShipSizeMult(asset.dir) : scale;
-                let shipRot = 0;
-                let shipDeg = dirRes.deg;
-                if (sea && asset.dirs16) {
-                    // 🔴 [2026-10-11 修「商船的浪花为什么是一段一段的」]
-                    //    与 LegionPhalanxDrawer.drawNaval 同源：取当前路径真实屏幕航向角 shipDeg，
-                    //    减去 16 向帧的等距屏幕角得到残差角 shipRot，船身与水迹同步微旋对齐航线，
-                    //    杜绝离散扇区夹角导致的阶梯状斜向断节水迹。
-                    shipDeg = OrientationSystem.getScreenCompassDeg(prevPos, pos);
-                    const hullRad = (45 + 22.5 * dirIdx) * Math.PI / 180;
-                    const frameScreenDeg = Math.atan2(Math.sin(hullRad), 0.5 * Math.cos(hullRad)) * 180 / Math.PI;
-                    let resDeg = shipDeg - frameScreenDeg;
-                    while (resDeg > 180) resDeg -= 360;
-                    while (resDeg < -180) resDeg += 360;
-                    shipRot = resDeg * Math.PI / 180;
-                }
-                const sails = sea && needsSail(asset.dir)
-                    ? buildSailLayers(asset.dir, dirIdx, sprScale, c.sailGroup)
-                    : undefined;
-                pending.push({ sheet, frame, fw, fh, ax: pt.x, ay: pt.y, ox: -hx * sprScale, oy: -hy * sprScale, rot: shipRot, alpha, scale: sprScale, sails });
-                if (sea) {
-                    seaShips.push({
-                        x: pt.x, y: pt.y, r: c.count - u, isAlive: true,
-                        dir: dirIdx, rot: shipRot, deg: shipDeg, shipLen: Math.max(fw, fh) * sprScale,
-                    });
-                }
+                pending.push({ sheet, frame, fw, fh, ax: pt.x, ay: pt.y, ox: -hx * scale, oy: -hy * scale, alpha });
             }
 
-            // 🔴 [2026-09-25 主人报障「商船没有拖尾」] **海上这段的商船也要拖尾水迹** ——
-            //    与军团舰队同一套 DE 水迹（`NavalWakeDrawer`：WAKE_BACK / WAKE_FRONT）；
-            //    画在船体之前（浪花垫在船底下），每支车队一份粒子池（`trade:<车队 id>`，互不串味）。
-            //    海陆判据沿用本层已有的 `sea`（优先看走的是哪条路，掩膜兜底），不另立一套。
-            if (seaShips.length) {
-                NavalWakeDrawer.drawNavalWakes(
-                    ctx, seaShips, seaShips[0].dir, scale * 1.45, this.nowMs, true,
-                    undefined, seaShips[0].shipLen, `trade:${c.id}`,
-                    {
-                        toWorld: (point) => {
-                            const ll = this.map.containerPointToLatLng(L.point(point.x, point.y));
-                            return { x: ll.lng, y: ll.lat };
-                        },
-                        toScreen: (point) => this.map.latLngToContainerPoint([point.y, point.x]),
-                    },
-                );
-            }
+            // 商船走过也留水花，跟军团船队同一套；先画水花再画船
+            if (hull) drawWakes(ctx, `trade:${c.id}`, seaShips, this.nowMs, true, {
+                toWorld: (point) => {
+                    const ll = this.map.containerPointToLatLng(L.point(point.x, point.y));
+                    return { x: ll.lng, y: ll.lat };
+                },
+                toScreen: (point) => this.map.latLngToContainerPoint([point.y, point.x]),
+            });
         }
 
         for (const p of pending) {
             ctx.globalAlpha = p.alpha;
-            if (Math.abs(p.rot) > 0.001) {
-                ctx.save();
-                ctx.translate(p.ax, p.ay);
-                ctx.rotate(p.rot);
-                ctx.drawImage(p.sheet, p.frame * p.fw, 0, p.fw, p.fh, p.ox, p.oy, p.fw * p.scale, p.fh * p.scale);
-                if (p.sails) {
-                    for (const sl of p.sails) {
-                        ctx.drawImage(sl.img, sl.ox, sl.oy, sl.w, sl.h);
-                    }
-                }
-                ctx.restore();
-            } else {
-                ctx.drawImage(p.sheet, p.frame * p.fw, 0, p.fw, p.fh, p.ax + p.ox, p.ay + p.oy, p.fw * p.scale, p.fh * p.scale);
-                if (p.sails) {
-                    for (const sl of p.sails) {
-                        ctx.drawImage(sl.img, p.ax + sl.ox, p.ay + sl.oy, sl.w, sl.h);
-                    }
-                }
-            }
+            ctx.drawImage(p.sheet, p.frame * p.fw, 0, p.fw, p.fh, p.ax + p.ox, p.ay + p.oy, p.fw * scale, p.fh * scale);
         }
         ctx.globalAlpha = 1;
+        ships.sort((a, b) => a.y - b.y);
+        for (const s of ships) drawShip(ctx, s.s, s.x, s.y, s.deg, s.len, s);
+    }
+
+    /** 商船转弯划弧：航线拐点上船头不能一下子甩过去，每秒最多转九十度 */
+    private shipCourse(c: Caravan, u: number, want: number): number {
+        const was = c.course[u], dt = Math.min(.1, Math.max(0, (this.nowMs - (c.courseAt[u] ?? this.nowMs)) / 1000));
+        c.courseAt[u] = this.nowMs;
+        if (was === undefined) return c.course[u] = want;
+        const off = ((want - was + 540) % 360 + 360) % 360 - 180, most = 90 * dt;
+        return c.course[u] = was + Math.max(-most, Math.min(most, off));
     }
 
     private dirIndex(asset: TradeAsset, from: Pt, to: Pt, lastIdx: number, lastDeg: number): { idx: number; deg: number } {

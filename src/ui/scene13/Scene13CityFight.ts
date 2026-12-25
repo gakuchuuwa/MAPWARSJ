@@ -378,7 +378,7 @@ export function fireDefBuildingVolley(this: Scene13WarLayer, baseX: number, base
     // 射程内全部敌方士兵（受高地平滑射程加成：每高 1 级射程 +5%，最高 +35%）
     const inRange: WarMan[] = [];
     for (const m of this.men) {
-        if (m.f === shooterF || m.hp <= 0) continue;
+        if (m.f === shooterF || m.hp <= 0 || m.unseen) continue;
         const dElev = srcElev - this.elevationLevelAt(m.x, m.y);
         const elevRangeMul = dElev > 0.2 ? (1.0 + Math.min(7, dElev) * 0.05) : 1.0;
         const effRange = range * DE_RULER_K * elevRangeMul * this.landWx.range;   // 塔档按旧尺（1 格 = 40px）记数，换到地图尺

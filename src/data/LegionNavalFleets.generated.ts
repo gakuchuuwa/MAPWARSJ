@@ -1,10 +1,6 @@
 /**
- * 266 支军团 10 艘船模混编组合（2026-11-17 史实重校定版）
- * 依据：GG 第1-3批史实重校交付 + NavalShipTiers.ts 现有 60 种船模库（100% 启用）
- * 结构：每支军团 10 艘船 = 旗舰(1) + 前排(3) + 中排(3) + 后排(3)
- * ── 2026-11-19：回写 GG「5 类违史重校补丁」（60 支必改／安置）──
- * ── 2026-11-21：21 条舰队键名对齐军团现名；古典时代法尔斯后排 BIREME→MONOREME（五十桨船）──
- * ── 2026-11-28：古典时代法尔斯军团三排改配古典大船（前 TRIREME / 中 ANT_ELITE_GALLEY / 后 CATAPULT_SHIP）──
+ * DE 老船模兜底舰队表（266 支军团；2026-12-25 起新海战与战略地图船模均改走 src/naval/ships/fleets.mjs 与 types.mjs，
+ * 本表仅留作无 WebGL2 机器与老场面兜底）。
  */
 export interface LegionNavalFleetRoster {
     readonly flagShipKey: string;

@@ -1,6 +1,7 @@
 import { STRATEGIC_MAX_ZOOM } from '../config/StrategicView';
 import L from 'leaflet';
 import { perfDoctor } from '../debug/PerfDoctor';
+import { isQuickBattleMode } from '../app/UnattendedStream';
 import { drawableOf, releaseDrawable } from './DecodedSprite';
 import type { GameMap } from './GameMap';
 import { CITIES_V2, type CityDataV2, type BuildingStyle } from '../data/cities_v2';
@@ -856,8 +857,10 @@ export class CityLifeAmbientLayer {
 
     private isHardHiddenNow(): boolean {
         // 独立战术画面（13 战斗模式）遮盖战略地图期间（此时 Leaflet 仍停在 zoom 8~9），暂停三层全屏画布重绘。
+        // 即时战斗里战略地图始终被底幕盖着，一律当作被盖住
         const tacticalCovered =
-            this.map.getContainer().style.visibility === 'hidden'
+            isQuickBattleMode()
+            || this.map.getContainer().style.visibility === 'hidden'
             || (window as any).game?.scene13War?.isActive?.() === true
             || (window as any).game?.battleScene?.isLingering?.() === true;
         if (tacticalCovered) return true;

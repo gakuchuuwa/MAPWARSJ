@@ -2,13 +2,13 @@
  * YouTube 单平台直播互动（公共玩家统一控制层）。
  * - 全体观众共同操作同一个公共玩家；原始弹幕先解析为结构化命令，经官职、状态、审核与积分仲裁后再驱动游戏。
  * - 积分（2026-10-29 主人「要有助于增加播放量，要让玩家一直在线就一直能玩」重定）：
- *     在场（10 分钟内说过话）每 3 分钟 +1 ⇒ 每场仗（约 10 分钟）够放一计；
+ *     在场（10 分钟内说过话）每 3 分钟 +1；
  *     第一次来送 3、每天第一次来送 3；点赞一档 / 新订阅 / 在线新高，在场的人一起加。
  *     YouTube 不给观众名单，只能认在聊天里说过话的人（不说话的看客发不了分）。
- * - 真钱（Super Chat / Super Sticker）先放一边：只照原样记账并致谢，不放技、不换积分；玩法一律用积分。
+ * - 真钱（Super Chat / Super Sticker）先放一边：只照原样记账并致谢，不换积分；玩法一律用积分。
+ * - 🔴 [2026-12-25 主人令「观众不能放技能」] 哪种模式观众都不能放计，六计只由武将自己放。
  */
 import type { GameApp } from '../app/GameApp';
-import type { TacticalSixSet } from '../data/TacticalSkillCatalog';
 import type { ViewerTroop } from '../ui/scene13/Scene13Types';
 import { speechAnnouncer } from '../audio/SpeechAnnouncer';
 import {
@@ -33,16 +33,12 @@ import { WAR_TYPES } from '../data/WarTypes';
 import { isShipUnitKey } from '../data/generalHeroUnits';
 import { GameConfig } from '../config/GameConfig';
 
-export const PRICE_PER_CAST = 100;
-export const ORDERS_PER_CAST = 1;
 /**
  * 🔴 [2026-11-07 主人令「积分筹码不要滥用，要给新人多一点机会，要让老玩家消耗更多，不要通胀」]
- *    积分库存封顶 40（原 9999）：老观众攒到这儿就不再涨，通胀被硬压住；
- *    放计一次 1 分，40 分够一个人在一晚上放 40 次，绰绰有余。
+ *    积分库存封顶 40（原 9999）：老观众攒到这儿就不再涨，通胀被硬压住。
  */
 export const ORDER_CAP = 40;
 export const MAX_SKILL_BID = 100;
-export const FREE_CAST_GAP_MS = 2000;
 const PRESENT_MS = 20 * 60_000;
 /** 在场发分：每隔这么久，在场的人各 +PRESENCE_PAY（原 2 分钟 → 5 分钟：光挂着不该比说话更值钱） */
 const PRESENCE_PAY_MS = 5 * 60_000;
@@ -71,22 +67,12 @@ const TICK_MS = 250;
 const STORE_KEY = 'mapwar-live-wallet';
 const NAME_MAX = 6;
 const STALE_BATTLE_CHAT_GRACE_MS = 2000;
-/** 战斗结束前这么久内刚放出的技能视为被直播延迟坑在收尾，自动原数退回积分 */
-const LATE_CAST_REFUND_WINDOW_MS = 6000;
+
 /** 同一观众语音提示最小间隔（防刷屏口令把语音队列塞满） */
 const VIEWER_VOICE_NOTICE_GAP_MS = 2500;
 /** 隔这么久再说话也当新来的（弹「怎么玩」卡） */
 const NEWCOMER_GAP_MS = 30 * 60_000;
 
-const SIX_BY_WORD: Record<string, TacticalSixSet> = {
-    攻: 'gongzhan', 胜: 'shengzhan', 敌: 'dizhan', 混: 'hunzhan', 并: 'bingzhan', 败: 'baizhan',
-    攻战: 'gongzhan', 胜战: 'shengzhan', 敌战: 'dizhan', 混战: 'hunzhan', 并战: 'bingzhan', 败战: 'baizhan',
-};
-const SIX_WORDS = ['攻', '胜', '敌', '混', '并', '败'] as const;
-/** 点名语音里念的六计全称 */
-const SIX_FULL_NAME: Record<string, string> = {
-    攻: '攻战计', 胜: '胜战计', 敌: '敌战计', 混: '混战计', 并: '并战计', 败: '败战计',
-};
 const TRAD_TO_SIMP: Record<string, string> = {
     勝: '胜', 敵: '敌', 並: '并', 併: '并', 敗: '败', 戰: '战', 選: '选', 號: '号',
     莊: '庄', 閒: '闲', 註: '注',
@@ -169,10 +155,10 @@ function quickBattleModeOn(): boolean {
 
 /**
  * 🔴 [2026-11-07 主人定·战术模式「乱入者 VS 维序者」统一积分押注]
- *    统一只用「积分」（orders）一本账：观众赢下押注的积分可直接用于战术模式放六计，或带回战略模式竞拍（选目标/封侯/立国）。
+ *    统一只用「积分」（orders）一本账：观众赢下押注的积分带回战略模式竞拍（选目标/封侯/立国）。
  *    不显眼展示「庄/闲/和」，界面与播报统一使用「乱入者 / 维序者 / 平局」；
  *    底层赔率沿用百家乐数学：押乱入者 1 赔 0.95、押维序者 1 赔 1、押平局 1 赔 8（平局时退还乱入者与维序者本金）。
- * 🔴 [2026-12-22 主人令「弹幕发 2，出一队兵助阵」] 晋级赛（setDuelTeams 传入两队势力名时）不收押注、不收放计，
+ * 🔴 [2026-12-22 主人令「弹幕发 2，出一队兵助阵」] 晋级赛（setDuelTeams 传入两队势力名时）不收押注，
  *    只用兵符出兵：1＝攻方＝画面左边那队，2＝守方。规则见 TOKEN_CAP。
  */
 export type BetSide = 'att' | 'def' | 'draw';
@@ -368,16 +354,6 @@ export interface YouTubeLiveEvent {
     publishedAt: string;
     payment?: YouTubePayment;
 }
-export interface ViewerQueuedCast {
-    uid: string;
-    viewer: string;
-    side: 0 | 1;
-    six: TacticalSixSet;
-    word: string;
-    paid: boolean;
-    /** 是否已在入队时预扣积分（false＝释放时再扣，未放出不扣分） */
-    deducted?: boolean;
-}
 export interface ViewerRenameRecord {
     uid: string;
     viewer: string;
@@ -406,7 +382,6 @@ export interface LiveCommandRecord {
     uid: string;
     viewer: string;
     commandType:
-        | 'skill_six'
         | 'troop'
         | 'rename'
         | 'join_choice'
@@ -442,9 +417,7 @@ export interface ViewerLedger {
     /** seen：最近一次说话（刷新页面后在场不断）；day：最近一次说话是哪天（每天第一次来送分）；earned/earnDay：当天已挣的分（每日上限） */
     orders: Record<string, { name: string; n: number; seen?: number; day?: string; earned?: number; earnDay?: string }>;
     handled: string[];
-    queue?: ViewerQueuedCast[];
     sides?: [string, 0 | 1][];
-    wanted?: [string, string][];
     renameHighestBid?: number;
     renameHistory?: ViewerRenameRecord[];
     blockedNames?: string[];
@@ -456,15 +429,6 @@ export interface ViewerLedger {
     chips?: Record<string, { name: string; n: number; day?: string }>;
 }
 
-export interface ViewerCastResult {
-    viewer: string;
-    side: 0 | 1;
-    six: TacticalSixSet;
-    paid: boolean;
-    outcome: 'cast' | 'void';
-    skillName?: string;
-}
-type QueuedCast = ViewerQueuedCast;
 interface OrderAcct {
     name: string;
     n: number;
@@ -507,11 +471,8 @@ export class ViewerLive {
     private lastVoiceNoticeAt = new Map<string, number>();
     /** 🔴 [2026-11-09 主人令「做点名语音」] 本场（这次打开游戏页起）已点过名的观众：每人只在第一次参战时念一次 */
     private greetedThisSession = new Set<string>();
-    private recentBattleCasts: { uid: string; viewer: string; cost: number; label: string; castAtMs: number }[] = [];
     private wallets = new Map<string, { name: string; cents: number }>();
-    private wanted = new Map<string, string>();
     private handled = new Set<string>();
-    private queue: QueuedCast[] = [];
     private commandSeq = 0;
     private revision = 0;
     private readonly sessionId = `live-${Date.now()}`;
@@ -520,14 +481,11 @@ export class ViewerLive {
     private lastBattleEndedAtMs = 0;
     /** 上一次发「战术战结束在场 +1」的时刻（10 分钟冷却，防每局白送） */
     private lastTacticalRewardAt = 0;
-    private lastFreeCastAt = 0;
-    /** 即时战斗两边各自的放出时刻（攻=0 / 守=1）；普通模式不用 */
-    private lastFreeCastAtBySide: [number, number] = [0, 0];
     /** 本页是不是即时战斗观战局（构造时看一次 URL，免得每 tick 解析） */
     private readonly duel = quickBattleModeOn();
     /**
      * 晋级赛本场两队势力名（1 号＝攻方，在左；2 号＝守方，在右），由 QuickBattle 设；非晋级赛为 null。
-     * 有队名时：口令、面板、语音一律用队名，不用乱入者／维序者；只收出兵，不收押注和放计。
+     * 有队名时：口令、面板、语音一律用队名，不用乱入者／维序者；只收出兵，不收押注。
      */
     private teams: [string, string] | null = null;
     /** 晋级赛本场观众出的兵，按报名先后；每场开窗清空 */
@@ -589,7 +547,6 @@ export class ViewerLive {
     private lastPresencePayAt = Date.now();
     /** 有新观众进来（在线人数涨了 / 有人本场第一次说话）；面板挂「怎么玩」卡 */
     public onNewcomer: (() => void) | null = null;
-    public onResult: ((r: ViewerCastResult) => void) | null = null;
     public onLedgerChange: ((ledger: ViewerLedger) => void) | null = null;
     /** 这一页是不是唯一记账页（由 YouTubeOfficialBridge 接上）；在场发分只在记账页做 */
     public isAccountingPage: () => boolean = () => true;
@@ -640,7 +597,7 @@ export class ViewerLive {
         this.save();
     }
 
-    /** 普通聊天刷新在场（在场才吃每 3 分钟的分）；统一命令层解析查分、改名、投靠与玩家六计。 */
+    /** 普通聊天刷新在场（在场才吃每 3 分钟的分）；统一命令层解析查分、改名、押注与投靠。 */
     public onChat(
         viewer: string,
         text: string,
@@ -661,33 +618,33 @@ export class ViewerLive {
         acc.seen = now;
         // 本场第一次说话（或隔了半小时回来）＝新来的人 → 画面弹「怎么玩」
         if (!prevSeen || now - prevSeen > NEWCOMER_GAP_MS) this.onNewcomer?.();
-        // 送分在口令之前：新来的人第一句就发「攻」也够分；老观众每满 1 分钟发言参与再 +1 分
+        // 送分在口令之前：新来的人第一句就押注也够分；老观众每满 1 分钟发言参与再 +1 分
         this.welcome(id, name, acc, isNewViewer);
         const lastChatEarn = this.lastChatEarnAt.get(id) ?? 0;
         if (now - lastChatEarn >= CHAT_EARN_GAP_MS) {
             this.lastChatEarnAt.set(id, now);
-            this.addOrders(id, name, 1, true);
+            this.addOrders(id, name, 1);
             this.save();
         }
         if (paid) {
-            this.onPayment(id, name, PRICE_PER_CAST, '测试打赏');
+            this.onPayment(id, name, 100, '测试打赏');
         }
 
-        // 晋级赛只收出兵：发 1／发 2 或给队伍加油就出一队兵，不收押注和放计
+        // 晋级赛只收出兵：发 1／发 2 或给队伍加油就出一队兵，不收押注
         if (this.teams) {
             this.topUpTokens(id, name);
             const choice = parseTroopCommand(word, this.teams);
             if (choice) return this.handleTroop(id, name, choice, eventId, pubMs);
             if (word === '兵符' || word === '积分' || word === '查分') return this.tellTroop(`${name} 还有 ${this.tokensLeft(id)} 个兵符`);
-            if (SIX_BY_WORD[word] || SIX_BY_WORD[word.match(/^[12]\s*(\S+)$/)?.[1] ?? ''] || /^(?:押|下注|买)/.test(word)) {
-                return this.tellTroop(`${name}：这里不放计、不押分，${this.campHint()}`);
+            if (/^(?:押|下注|买)/.test(word)) {
+                return this.tellTroop(`${name}：这里不押分，${this.campHint()}`);
             }
         }
 
         // 0. 查自己的积分（统一只用积分一本账）
         if (word === '积分' || word === '查分') {
             this.notifyViewerVoice(id, `${name}，你现有${acc.n}积分`);
-            return this.note(`${name} 现有 ${acc.n} 积分（押注、放计与战略竞拍通用）`);
+            return this.note(`${name} 现有 ${acc.n} 积分（押注与战略竞拍通用）`);
         }
 
         // 0.5 押注（开局 9 秒窗口：押1/押乱、押2/押维、押平；统一用积分，战术局通用，不控将）
@@ -701,11 +658,9 @@ export class ViewerLive {
             return this.note(`${name}：押注写法「押1 5」（${c1}）/「押2 5」（${c2}）/「押平 2」（单场上限 ${BET_MAX_PER_BATTLE} 分）`);
         }
 
-        // 🔴 [2026-11-13 主人令] 历史推演只受理战术放计（可定输赢，不改势力走势）；其余控将口令只在乱斗受理
-        const skillCmd = !!SIX_BY_WORD[word]
-            || !!SIX_BY_WORD[word.match(/^(?:投|选)?\s*(?:1|2|乱入者|乱入|乱|维序者|维序|维)\s*(\S+)$/)?.[1] ?? '']
-            || /^(?:投|选)?\s*(?:1|2|乱入者|乱入|乱|维序者|维序|维)$/.test(word);
-        if (!skillCmd && !this.duel && (!this.app.playerHero || this.app.playerHero.autoPlan !== 'melee')) {
+        // 历史推演只收押注和站队；其余控将口令只在乱斗受理
+        const campCmd = /^(?:投|选)?\s*(?:1|2|乱入者|乱入|乱|维序者|维序|维)$/.test(word);
+        if (!campCmd && !this.duel && (!this.app.playerHero || this.app.playerHero.autoPlan !== 'melee')) {
             return `${name}：历史推演中不受理控将口令`;
         }
 
@@ -719,37 +674,14 @@ export class ViewerLive {
             return this.note(`${name}：改名格式为「名 新名字 积分」，当前需出 ${this.renameFloor() + 1} 积分以上`);
         }
 
-        // 1.5 🔴 [2026-11-09 主人定「按1，加入乱入者，随机放六计，按2，加入维序者，随机放六计」]
-        //   · 发「1 / 2」（或 投1 / 乱入者 / 维序者）＝ 加入该阵营（投一次以后都是）；打仗时同时随机放一计（1 积分）
-        //   · 发「1攻 / 2混」＝ 加入该阵营并放指定的那一计
-        const campCombo = word.match(/^(?:投|选)?\s*(1|2|乱入者|乱入|乱|维序者|维序|维)\s*(\S+)$/);
-        if (campCombo && SIX_BY_WORD[campCombo[2]]) {
-            if (meta?.staleForBattle) {
-                this.recordCmd(eventId, id, name, 'skill_six', campCombo[2], ORDERS_PER_CAST, pubMs, now, 'rejected', '迟到于上一场战斗');
-                this.notifyViewerVoice(id, `${name}，上一仗刚结束，未扣积分`, true);
-                return this.note(`${name}：上一仗迟到口令已忽略，未扣积分`);
-            }
-            const blocked = this.playerSixBlockReason(SIX_BY_WORD[campCombo[2]]);
-            if (blocked) {
-                this.recordCmd(eventId, id, name, 'skill_six', campCombo[2], ORDERS_PER_CAST, pubMs, now, 'rejected', blocked);
-                this.notifyViewerVoice(id, `${name}，${blocked}，未扣积分`);
-                return this.note(`${name}：${blocked}`);
-            }
-            const choice: '1' | '2' = (campCombo[1] === '1' || campCombo[1].startsWith('乱')) ? '1' : '2';
-            this.setViewerCampChoice(id, choice);
-            word = campCombo[2];
-        } else if (/^(?:投|选)?\s*(1|2|乱入者|乱入|乱|维序者|维序|维)$/.test(word)) {
+        // 1.5 发「1 / 2」（或 投1 / 乱入者 / 维序者）＝站到那一边，投一次以后都是
+        if (campCmd) {
             const choice: '1' | '2' = /^(?:投|选)?\s*(?:1|乱)/.test(word) ? '1' : '2';
             this.setViewerCampChoice(id, choice);
             const repLabel = this.campLabel(choice);
-            // 打仗时：加入阵营的同时随机放一计（积分不够、排队等都交给 request 照常处理）
-            if (this.battleOn() && !meta?.staleForBattle) {
-                const randWord = SIX_WORDS[Math.floor(Math.random() * SIX_WORDS.length)];
-                return this.request(id, name, randWord, eventId, pubMs);
-            }
             this.greetFirstJoin(id, name, choice);
-            this.notifyViewerVoice(id, `${name}，已成为${repLabel}，以后每场自动助${repLabel}`);
-            return this.note(`${name} 已成为【${repLabel}】（投一次以后都是，打仗时发 ${choice} 随机放一计）`);
+            this.notifyViewerVoice(id, `${name}，已成为${repLabel}`);
+            return this.note(`${name} 已成为【${repLabel}】（投一次以后都是）`);
         }
 
         // 2. 离职后战略地图投靠竞价
@@ -829,23 +761,10 @@ export class ViewerLive {
 
         if (word === '像' || word === '图') { return this.note(this.portraitHint(name));
         }
-        // 4. 战术模式六计释放（固定 1 积分，按观众所属阵营：默认维序者，投过 1 则为乱入者，两边独立队列 FIFO）
-        if (!SIX_BY_WORD[word]) return '';
-        if (meta?.staleForBattle) {
-            this.recordCmd(eventId, id, name, 'skill_six', word, ORDERS_PER_CAST, pubMs, now, 'rejected', '迟到于上一场战斗');
-            this.notifyViewerVoice(id, `${name}，上一仗刚结束，未扣积分`, true);
-            return this.note(`${name}：上一仗迟到口令已忽略，未扣积分`);
-        }
-        const blocked = this.playerSixBlockReason(SIX_BY_WORD[word]);
-        if (blocked) {
-            this.recordCmd(eventId, id, name, 'skill_six', word, ORDERS_PER_CAST, pubMs, now, 'rejected', blocked);
-            this.notifyViewerVoice(id, `${name}，${blocked}，未扣积分`);
-            return this.note(`${name}：${blocked}`);
-        }
-        return this.request(id, name, word, eventId, pubMs);
+        return '';
     }
 
-    /** Super Chat 先放一边：只记账和致谢，不放技、不换积分。 */
+    /** Super Chat 先放一边：只记账和致谢，不换积分。 */
     public onPayment(uid: string, viewer: string, cents: number, what: string): void {
         const name = cleanViewerName(viewer);
         this.acct(uid, name).seen = Date.now();
@@ -945,8 +864,6 @@ export class ViewerLive {
         this.likeTotal = 0;
     }
 
-    public pricePerCast(): number { return PRICE_PER_CAST; }
-
     /**
      * 改名要压过的价：画面上挂的还是观众买的那个名字，才要比它出得高；
      * 新开一局（刷新页面主角名回到默认）、主播手动改名或否决后，名字已不是买来的，从 1 分起。
@@ -1005,12 +922,11 @@ export class ViewerLive {
 
     public snapshot(): {
         on: boolean; names: [string, string]; counts: [number, number];
-        queue: string[]; log: string[]; price: number; platform: string;
+        log: string[]; platform: string;
         goal: { likes: number; likeProg: number; likeStep: number; subs: number; viewers: number; present: number };
         top: { name: string; n: number }[];
         yt: string;
         lastChatAgo: number;
-        queueBrief: { name: string; paid: boolean; label?: string }[];
         renameHighestBid: number;
         hasViewerRename: boolean;
         joinCandidates: { index: number; label: string; kind: 'faction' | 'general' }[];
@@ -1107,11 +1023,7 @@ export class ViewerLive {
             on: this.battleOn(),
             names: [this.sideName(pSide), this.sideName(kSide)],
             counts: [a, d],
-            queue: [
-                ...this.queue.map((q) => `${q.viewer} 【${q.word}】 ${ORDERS_PER_CAST}分`),
-            ],
             log: [...this.log],
-            price: PRICE_PER_CAST,
             platform: this.platformStatus,
             goal: {
                 likes: this.likeTotal, likeProg: this.likeProg, likeStep: this.likeStep(),
@@ -1120,9 +1032,6 @@ export class ViewerLive {
             top,
             yt: this.ytStatus,
             lastChatAgo: this.lastChatAt > 0 ? Math.floor((Date.now() - this.lastChatAt) / 1000) : -1,
-            queueBrief: [
-                ...this.queue.map((q) => ({ name: q.viewer, paid: false, label: q.word })),
-            ],
             renameHighestBid: this.renameFloor(),
             hasViewerRename: this.hasActiveViewerRename(),
             joinCandidates,
@@ -1211,16 +1120,15 @@ export class ViewerLive {
     }
 
     /**
-     * 🔴 [2026-11-09 主人令「做点名语音」] 观众本场第一次参战（放计、押注、选阵营）时，晓晓念一句他的名字。
+     * 🔴 [2026-11-09 主人令「做点名语音」] 观众本场第一次参战（押注、选阵营、出兵）时，晓晓念一句他的名字。
      *    只念第一次，之后照旧只走底栏文字；排在技能播报队列里，不与战况播报叠在一起。
      */
-    private greetFirstJoin(uid: string, name: string, choice: '1' | '2', sixWord?: string): void {
+    private greetFirstJoin(uid: string, name: string, choice: '1' | '2'): void {
         if (this.greetedThisSession.has(uid)) return;
         this.greetedThisSession.add(uid);
         const camp = this.campLabel(choice);
         const join = this.teams ? '助阵' : '加入';
-        const plot = sixWord ? SIX_FULL_NAME[sixWord.slice(0, 1)] : undefined;
-        speechAnnouncer.announceViewerNotice(plot ? `欢迎${name}${join}${camp}，施展${plot}` : `欢迎${name}${join}${camp}`);
+        speechAnnouncer.announceViewerNotice(`欢迎${name}${join}${camp}`);
     }
 
     private notifyViewerVoice(uid: string, text: string, force = false): void {
@@ -1233,15 +1141,6 @@ export class ViewerLive {
         }
         this.lastVoiceNoticeAt.set(uid, now);
         speechAnnouncer.announceViewerNotice(text);
-    }
-
-    /** 统计该观众已在队列中排队、尚未扣分的预留积分（避免连点刷队列超支，同时保证没放出前不扣账面积分） */
-    private reservedOrders(uid: string): number {
-        let sum = 0;
-        for (const q of this.queue) {
-            if (q.uid === uid && !q.paid && q.deducted === false) sum += ORDERS_PER_CAST;
-        }
-        return sum;
     }
 
     private handleRenameCommand(id: string, name: string, rawNewName: string, explicitBid: number | null, eventId: string, pubMs: number): string {
@@ -1267,7 +1166,7 @@ export class ViewerLive {
             return this.note(`${name}：${mod.reason}（未扣积分）`);
         }
         const a = this.acct(id, name);
-        const avail = a.n - this.reservedOrders(id);
+        const avail = a.n;
         if (avail < bid) {
             this.recordCmd(eventId, id, name, 'rename', mod.name, bid, pubMs, now, 'rejected', '积分不足');
             this.notifyViewerVoice(id, `${name}，改名需要${bid}积分，你现有${avail}积分`);
@@ -1308,7 +1207,7 @@ export class ViewerLive {
             return this.note(`${name}：单次出价上限为 ${MAX_SKILL_BID} 积分`);
         }
         const a = this.acct(id, name);
-        const avail = a.n - this.reservedOrders(id);
+        const avail = a.n;
         if (avail < bid) {
             this.recordCmd(eventId, id, name, 'join_choice', String(target), bid, pubMs, now, 'rejected', '积分不足');
             this.notifyViewerVoice(id, `${name}，选将需要${bid}积分，你现有${avail}积分`);
@@ -1567,7 +1466,7 @@ export class ViewerLive {
             return this.note(`${name}：挑立绘单次上限 ${MARSHAL_PORTRAIT_MAX_BID} 分`);
         }
         const a = this.acct(id, name);
-        const avail = a.n - this.reservedOrders(id);
+        const avail = a.n;
         if (avail < bid) {
             this.recordCmd(eventId, id, name, 'pick_portrait', `图${index}`, bid, pubMs, now, 'rejected', '积分不足');
             return this.note(`${name}：挑立绘需 ${bid} 积分，现有 ${avail}/${bid}`);
@@ -1623,7 +1522,7 @@ export class ViewerLive {
             return this.note(`${name}：选目标单次上限 ${MARSHAL_TARGET_MAX_BID} 分`);
         }
         const a = this.acct(id, name);
-        const avail = a.n - this.reservedOrders(id);
+        const avail = a.n;
         if (avail < bid) {
             this.recordCmd(eventId, id, name, 'pick_target', `目标${index}`, bid, pubMs, now, 'rejected', '积分不足');
             return this.note(`${name}：选目标需 ${bid} 积分，现有 ${avail}/${bid}`);
@@ -1801,7 +1700,7 @@ export class ViewerLive {
             return this.note(`${name}：编成单次出价上限 ${DUKE_LEGION_MAX_BID} 分`);
         }
         const a = this.acct(id, name);
-        const avail = a.n - this.reservedOrders(id);
+        const avail = a.n;
         if (avail < bid) {
             this.recordCmd(eventId, id, name, 'duke_formation', cmdStr, bid, pubMs, now, 'rejected', '积分不足');
             return this.note(`${name}：组建三排军团需 ${bid} 积分，现有 ${avail}/${bid}`);
@@ -1858,7 +1757,7 @@ export class ViewerLive {
             return this.note(`${name}：${mod.reason}（未扣积分）`);
         }
         const a = this.acct(id, name);
-        const avail = a.n - this.reservedOrders(id);
+        const avail = a.n;
         if (avail < bid) {
             this.recordCmd(eventId, id, name, 'duke_legion_name', mod.name, bid, pubMs, now, 'rejected', '积分不足');
             return this.note(`${name}：命名军团需 ${bid} 积分，现有 ${avail}/${bid}`);
@@ -1954,7 +1853,7 @@ export class ViewerLive {
             return this.note(`${name}：选根据地单次上限 ${DUKE_FIEF_MAX_BID} 分`);
         }
         const a = this.acct(id, name);
-        const avail = a.n - this.reservedOrders(id);
+        const avail = a.n;
         if (avail < bid) {
             this.recordCmd(eventId, id, name, 'duke_fief', `封${index}`, bid, pubMs, now, 'rejected', '积分不足');
             return this.note(`${name}：竞拍根据地需 ${bid} 积分，现有 ${avail}/${bid}`);
@@ -2039,7 +1938,7 @@ export class ViewerLive {
             return this.note(`${name}：旗号文字不合规范（未扣积分）`);
         }
         const a = this.acct(id, name);
-        const avail = a.n - this.reservedOrders(id);
+        const avail = a.n;
         if (avail < bid) {
             this.recordCmd(eventId, id, name, 'king_faction_name', modName.name, bid, pubMs, now, 'rejected', '积分不足');
             return this.note(`${name}：立国号需 ${bid} 积分，现有 ${avail}/${bid}`);
@@ -2230,7 +2129,7 @@ export class ViewerLive {
             return this.note(`${name}：征召单次出价上限 ${KING_SUMMON_MAX_BID} 分`);
         }
         const a = this.acct(id, name);
-        const avail = a.n - this.reservedOrders(id);
+        const avail = a.n;
         if (avail < bid) {
             this.recordCmd(eventId, id, name, 'king_summon', `召${index}`, bid, pubMs, now, 'rejected', '积分不足');
             return this.note(`${name}：征召武将需 ${bid} 积分，现有 ${avail}/${bid}`);
@@ -2395,7 +2294,7 @@ export class ViewerLive {
             return this.note(`${name}：单次助力威压至少投 ${Math.min(EMPEROR_COERCE_MIN_CONTRIB, needLeft)} 积分`);
         }
         const a = this.acct(id, name);
-        const avail = a.n - this.reservedOrders(id);
+        const avail = a.n;
         if (avail < amount) {
             this.recordCmd(eventId, id, name, 'emperor_coerce', `威${index}`, amount, pubMs, now, 'rejected', '积分不足');
             return this.note(`${name}：助力威压需 ${amount} 积分，现有 ${avail}/${amount}`);
@@ -2564,11 +2463,6 @@ export class ViewerLive {
     public campHint(): string {
         return this.teams ? `发 1 给${this.teams[0]}出兵，发 2 给${this.teams[1]}出兵` : '发 1 加入乱入者，发 2 加入维序者';
     }
-    private playerSixBlockReason(_six: TacticalSixSet): string | null {
-        if (!this.battleOn()) return '现在没在打仗，等下一仗';
-        // 🔴 [2026-11-07 主人定·战术模式「乱入者 VS 维序者」] 双方观众皆可用 1 积分释放六计（攻 胜 敌 混 并 败）
-        return null;
-    }
     private sideName(side: 0 | 1): string {
         return `${side === 0 ? '攻方' : '守方'}${this.sideFaction(side)}`;
     }
@@ -2607,11 +2501,8 @@ export class ViewerLive {
     /** 礼包加分：绕开每日上限（首次来 / 每天回来），但库存照样封在 ORDER_CAP */
     private addGift(id: string, name: string, n: number): void {
         const a = this.acct(id, name);
-        const before = a.n;
         a.n = Math.max(a.n, Math.min(ORDER_CAP, a.n + n));
         a.lastEarn = Date.now();
-        if (!this.teams && before < ORDERS_PER_CAST && a.n >= ORDERS_PER_CAST) this.note(`${name} 有 ${a.n} 积分，可以放计了`);
-        this.fulfillWanted(id, name);
     }
     /** 在场发分：每 PRESENCE_PAY_MS 一次，只在唯一记账页发（别的页面拿到的是账本副本） */
     private payPresence(): void {
@@ -2765,10 +2656,10 @@ export class ViewerLive {
         }
         this.save();
         const c1 = this.campLabel('1'), c2 = this.campLabel('2');
-        this.note(`⚔️ ${c1} VS ${c2}（发「1」助${c1}、「2」助${c2}，每发一次随机放一计；${this.duel ? '押注到开战见血为止' : '9秒押注'}：发「押1 分」「押2 分」「押平 分」）`);
+        this.note(`⚔️ ${c1} VS ${c2}（${this.duel ? '押注到开战见血为止' : '9秒押注'}：发「押1 分」「押2 分」「押平 分」）`);
     }
 
-    /** 封盘（战术模式 9 秒列阵结束；快速对决见 tick）：之后不再接注，进入交战放计阶段 */
+    /** 封盘（战术模式 9 秒列阵结束；快速对决见 tick）：之后不再接注 */
     public sealBetRound(): void {
         if (!this.betOpen) return;
         this.betOpen = false;
@@ -2776,7 +2667,7 @@ export class ViewerLive {
         this.save();
         if (a + d + t <= 0) return;
         const c1 = this.campLabel('1'), c2 = this.campLabel('2');
-        this.note(`押注截止：${c1} ${a} / ${c2} ${d} / 平局 ${t} 积分，发「1」「2」或六字（攻 胜 敌 混 并 败）放计助阵！`);
+        this.note(`押注截止：${c1} ${a} / ${c2} ${d} / 平局 ${t} 积分`);
         speechAnnouncer.announceViewerNotice(`押注截止，${c1}${a}分，${c2}${d}分，平局${t}分`);
     }
 
@@ -2797,8 +2688,8 @@ export class ViewerLive {
         const closedWhen = this.duel ? '本场' : '开局9秒';
         if (!this.betOpen) {
             this.recordCmd(eventId, id, name, 'bet', `${sideName}${amount}`, amount, pubMs, now, 'rejected', '已封盘');
-            this.notifyViewerVoice(id, `${name}，${closedWhen}押注已截止，请发六字放计或等下一仗`);
-            return this.note(`${name}：${closedWhen}押注已截止，当前可发 攻 胜 敌 混 并 败（1分）助阵`);
+            this.notifyViewerVoice(id, `${name}，${closedWhen}押注已截止，请等下一仗`);
+            return this.note(`${name}：${closedWhen}押注已截止，请等下一仗`);
         }
         const list = this.bets.get(id) ?? [];
         const myStaked = list.reduce((sum, b) => sum + b.amount, 0);
@@ -2808,7 +2699,7 @@ export class ViewerLive {
             return this.note(`${name}：单场最多押 ${BET_MAX_PER_BATTLE} 积分（已押 ${myStaked} 分）`);
         }
         const a = this.acct(id, name);
-        const avail = a.n - this.reservedOrders(id);
+        const avail = a.n;
         if (avail < amount) {
             this.recordCmd(eventId, id, name, 'bet', `${sideName}${amount}`, amount, pubMs, now, 'rejected', '积分不足');
             this.notifyViewerVoice(id, `${name}，可用积分${avail}，不够押${amount}分`);
@@ -2908,19 +2799,16 @@ export class ViewerLive {
      * 🔴 [2026-11-07 主人令「积分筹码不要滥用…不要通胀」] 每天最多挣 DAILY_EARN_CAP：
      *    老观众挂一天也只能多 15 分，剩下的靠每天登录礼包和真实互动；新人礼包另走 addGift，不受此限。
      */
-    private addOrders(id: string, name: string, n: number, bulk = false): void {
+    private addOrders(id: string, name: string, n: number): void {
         const a = this.acct(id, name);
         const t = this.today();
         if (a.earnDay !== t) { a.earnDay = t; a.earned = 0; }
         const left = Math.max(0, DAILY_EARN_CAP - (a.earned ?? 0));
         if (left <= 0) return;                       // 今天的份已经挣满，不再加
         const give = Math.min(n, left);
-        const before = a.n;
         a.n = Math.max(a.n, Math.min(ORDER_CAP, a.n + give));
         a.earned = (a.earned ?? 0) + give;
         a.lastEarn = Date.now();
-        if (!bulk && before < ORDERS_PER_CAST && a.n >= ORDERS_PER_CAST) this.note(`${name} 攒够 ${ORDERS_PER_CAST} 积分，可以放计了`);
-        this.fulfillWanted(id, name);
     }
     private presentIds(): [string, string][] {
         const cut = Date.now() - PRESENT_MS;
@@ -2932,14 +2820,14 @@ export class ViewerLive {
         const ids = this.presentIds();
         for (const [id, name] of ids) {
             if (this.teams) this.addTokens(id, name, n);
-            else this.addOrders(id, name, n, true);
+            else this.addOrders(id, name, n);
         }
         this.save();
         return ids.length;
     }
     /**
      * 点赞一档要多少个：在线人数的十分之一，夹在 1~50；还不知道人数时按 5。
-     * 🔴 [2026-10-27] 原先最少 5 个一档：个位数观众的直播间一场也凑不满一档，谁都拿不到积分、什么都放不了。
+     * 🔴 [2026-10-27] 原先最少 5 个一档：个位数观众的直播间一场也凑不满一档，谁都拿不到积分。
      *    每个账号只能点一次赞（只认超过历史最高的部分），小直播间一赞一分不会被刷。
      */
     private likeStep(): number {
@@ -2957,54 +2845,6 @@ export class ViewerLive {
         this.note(`点赞新增 ${step} 个！在场 ${k} 人各 +${each} ${this.pointName()}`);
     }
 
-    private fulfillWanted(id: string, name: string): void {
-        const word = this.wanted.get(id);
-        if (!word || this.teams || !this.battleOn()) return;
-        if (this.playerSixBlockReason(SIX_BY_WORD[word]) || !this.canAffordSix(id)) return;
-        this.wanted.delete(id);
-        this.request(id, name, word, `wanted:${++this.commandSeq}`, Date.now());
-    }
-    private canAffordSix(id: string): boolean {
-        const avail = (this.orders.get(id)?.n ?? 0) - this.reservedOrders(id);
-        return avail >= ORDERS_PER_CAST && !this.hasFreeQueued(id);
-    }
-    private hasFreeQueued(id: string): boolean {
-        return this.queue.some((q) => q.uid === id);
-    }
-    private request(id: string, name: string, word: string, eventId = '', pubMs = Date.now()): string {
-        const now = Date.now();
-        // 🔴 [2026-11-07 主人定「把观众默认改为维序者，除非投1，才能成为乱入者，而且不用次次投，投一次，以后都是」]
-        //    观众未投过 1 时一律按「维序者」入队；投过一次 1（投1/1/乱入者）后永久按「乱入者」入队。
-        const unsubscribed = !this.sides.has(id);
-        const choice = this.viewerCampChoice(id);
-        if (unsubscribed) this.sides.set(id, 0);
-        const side: 0 | 1 = this.repSideOfChoice(choice);
-        const repLabel = this.campLabel(choice);
-        const a = this.acct(id, name);
-        const avail = a.n - this.reservedOrders(id);
-        if (unsubscribed) this.notifyViewerVoice(id, `${name}，默认属维序者，发 投1 可成为乱入者`);
-        if (avail < ORDERS_PER_CAST) {
-            this.wanted.set(id, word);
-            this.recordCmd(eventId, id, name, 'skill_six', word, ORDERS_PER_CAST, pubMs, now, 'rejected', '积分不足');
-            this.save();
-            this.notifyViewerVoice(id, `${name}，放${word}计需要${ORDERS_PER_CAST}积分，攒够自动释放`);
-            return this.note(`${name}：放【${word}】需 ${ORDERS_PER_CAST} 积分，现有 ${avail}/${ORDERS_PER_CAST}`);
-        }
-        // 入队时不提前扣分，等技能真正释放时再扣
-        const item: QueuedCast = { uid: id, viewer: name, side, six: SIX_BY_WORD[word], word, paid: false, deducted: false };
-        this.queue.push(item);
-        this.recordCmd(eventId, id, name, 'skill_six', word, ORDERS_PER_CAST, pubMs, now, 'queued');
-        this.greetFirstJoin(id, name, choice, word);
-        this.save();
-        // 排位按本阵营队列算（乱入者与维序者各排各的）
-        const laneQueue = this.queue.filter((q) => q.side === side);
-        const lastAt = this.lastFreeCastAtBySide[side];
-        if (laneQueue.length > 1 || Date.now() - lastAt < FREE_CAST_GAP_MS || (this.war()?.getDeployRemainingSec?.() ?? 0) > 0) {
-            const pos = laneQueue.indexOf(item) + 1;
-            this.notifyViewerVoice(id, `${name}，${word}计已排队第${pos}位，开战释放时再扣积分`);
-        }
-        return this.note(`${name} 花 ${ORDERS_PER_CAST} 积分助【${repLabel}】点【${word}】，本阵排第 ${laneQueue.indexOf(item) + 1}`);
-    }
     private credit(id: string, name: string, cents: number) {
         this.rollDay();
         const w = this.wallets.get(id) ?? { name, cents: 0 };
@@ -3019,7 +2859,6 @@ export class ViewerLive {
         if (!this.wasActive && active) {
             this.battleId++;
             this.battleStartedAtMs = Date.now();
-            this.recentBattleCasts = [];
             this.wasActive = true;
             // 进入战术模式立即开启 9 秒选阵/押注窗口（快速对决在选人阶段已提前开启）
             if (!this.duel) {
@@ -3027,8 +2866,7 @@ export class ViewerLive {
             }
             return true;
         }
-        const hasBattleState = this.wasActive || this.queue.length > 0 || this.wanted.size > 0;
-        if (hasBattleState && !active) {
+        if (this.wasActive && !active) {
             this.endBattle();
         }
         this.wasActive = active;
@@ -3041,7 +2879,7 @@ export class ViewerLive {
         this.checkEmperorCoerceValidity();
         const active = this.syncBattleLifecycle();
         if (!active) return;
-        // 战术模式开局 9 秒列阵倒计时结束时自动封盘，进入交战放计阶段
+        // 战术模式开局 9 秒列阵倒计时结束时自动封盘
         if (!this.duel && this.betOpen && (this.war()?.getDeployRemainingSec?.() ?? 0) <= 0) {
             this.sealBetRound();
         }
@@ -3049,46 +2887,6 @@ export class ViewerLive {
         if (this.duel && this.betOpen) {
             const s = this.war()?.getBetCloseInfo?.();
             if (!s || s.blooded || s.sec >= DUEL_BET_CLOSE_SEC) this.sealBetRound();
-        }
-        this.tickCastQueue();
-    }
-    /**
-     * 六计队列出队（乱入者与维序者两边各排各的队、各自 2 秒一计）。
-     */
-    private tickCastQueue(): void {
-        if (this.teams || this.queue.length === 0) return;   // 晋级赛不放计：别的模式留下的排队收场时照退
-        const lanes: (0 | 1)[] = [0, 1];
-        for (const lane of lanes) {
-            const idx = this.queue.findIndex((q) => q.side === lane);
-            if (idx < 0) continue;
-            const head = this.queue[idx];
-            const lastAt = this.lastFreeCastAtBySide[lane];
-            if (Date.now() - lastAt < FREE_CAST_GAP_MS) continue;
-            const side: 0 | 1 = head.side;
-            const r = this.war()!.castViewerSkill(side, head.six, head.viewer, false);
-            if (r === 'wait' || r === 'closed') continue;   // 演出闸同时只放一计或开局9秒尚未结束：等下一 tick
-            this.queue.splice(idx, 1);
-            if (!head.paid && head.deducted === false) {
-                const a = this.acct(head.uid, head.viewer);
-                a.n = Math.max(0, a.n - ORDERS_PER_CAST);
-                head.deducted = true;
-            }
-            const now = Date.now();
-            this.recentBattleCasts.push({
-                uid: head.uid,
-                viewer: head.viewer,
-                cost: ORDERS_PER_CAST,
-                label: `${head.word}计`,
-                castAtMs: now,
-            });
-            this.save();
-            this.lastFreeCastAtBySide[lane] = now;
-            this.lastFreeCastAt = now;
-            const skillName = this.war()!.lastSkillNameOf(side);
-            const repLabel = this.repNameOfSide(side);
-            this.note(`${head.viewer} 助【${repLabel}】（${this.sideName(side)}）施展【${skillName}】`);
-            this.report({ viewer: head.viewer, side, six: head.six, paid: false, outcome: 'cast', skillName });
-            this.fulfillWanted(head.uid, head.viewer);
         }
     }
     private endBattle(): void {
@@ -3098,23 +2896,8 @@ export class ViewerLive {
         if (!this.duel && (this.betOpen || this.bets.size > 0)) {
             this.refundBetRound();
         }
-        // 战斗收尾 6 秒内刚放出的技能（受直播画面延迟影响）：自动原数退回积分并语音告知
-        for (const c of this.recentBattleCasts) {
-            if (c.cost > 0 && now - c.castAtMs <= LATE_CAST_REFUND_WINDOW_MS) {
-                const a = this.acct(c.uid, c.viewer);
-                a.n = Math.min(ORDER_CAP, a.n + c.cost);
-                this.note(`${c.viewer} 的【${c.label}】赶上战斗收尾，${c.cost} 积分已自动退回`);
-                this.notifyViewerVoice(c.uid, `${c.viewer}，刚放的${c.label}赶上战斗结束，${c.cost}积分已退回`, true);
-            }
-        }
-        this.recentBattleCasts = [];
-        for (const q of this.queue) this.voidCast(q);
-        this.queue = [];
-        this.lastFreeCastAt = 0;
-        this.lastFreeCastAtBySide = [0, 0];
         this.lastBattleEndedAtMs = now;
         this.battleStartedAtMs = 0;
-        this.wanted.clear();
         // 🔴 [2026-11-07 主人令「不要通胀」] 战术战奖励加了 10 分钟冷却：
         //    即时战斗每局 3～5 分钟，原来「每局结束在场各 +1」＝每局白送一分，一天能送出几百。
         if (!this.teams && foughtMs >= TACTICAL_BATTLE_REWARD_MIN_MS && this.isAccountingPage()
@@ -3125,18 +2908,6 @@ export class ViewerLive {
         }
         this.save();
     }
-    private voidCast(q: QueuedCast): void {
-        if (q.paid) this.credit(q.uid, q.viewer, PRICE_PER_CAST);
-        else if (q.deducted !== false) {
-            const a = this.acct(q.uid, q.viewer);
-            a.n = Math.min(ORDER_CAP, a.n + ORDERS_PER_CAST);
-        }
-        this.note(`${q.viewer} 的【${q.word}】没轮到，这一仗结束了，积分未扣`);
-        this.notifyViewerVoice(q.uid, `${q.viewer}，战斗结束，排队的${q.word}计未扣积分`, true);
-        this.report({ viewer: q.viewer, side: q.side, six: q.six, paid: q.paid, outcome: 'void' });
-    }
-    private report(r: ViewerCastResult): void { this.onResult?.(r); }
-
     private today(): string {
         const d = new Date();
         return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
@@ -3177,9 +2948,7 @@ export class ViewerLive {
                 ...(a.earned ? { earned: a.earned } : {}), ...(a.earnDay ? { earnDay: a.earnDay } : {}),
             }])),
             handled: [...this.handled],
-            queue: this.queue.map((q) => ({ ...q })),
             sides: [...this.sides],
-            wanted: [...this.wanted],
             renameHighestBid: this.renameHighestBid,
             renameHistory: this.renameHistory.map((r) => ({ ...r })),
             blockedNames: getBlockedLiveNames(),
@@ -3268,16 +3037,8 @@ export class ViewerLive {
                 lastWhat: String(ex.lastWhat || ''),
             };
         }
-        this.queue = (Array.isArray(ledger.queue) ? ledger.queue : []).filter((q) =>
-            q && typeof q.uid === 'string' && (q.side === 0 || q.side === 1)
-            && typeof q.word === 'string' && SIX_BY_WORD[q.word] === q.six && typeof q.paid === 'boolean',
-        ).slice(0, 1000).map((q) => ({ ...q, viewer: cleanViewerName(String(q.viewer || '观众')) }));
         this.sides = new Map((Array.isArray(ledger.sides) ? ledger.sides : []).filter((x) =>
             Array.isArray(x) && typeof x[0] === 'string' && (x[1] === 0 || x[1] === 1),
-        ));
-        this.wanted = new Map((Array.isArray(ledger.wanted) ? ledger.wanted : []).filter((x) =>
-            Array.isArray(x) && typeof x[0] === 'string' && typeof x[1] === 'string'
-            && !!SIX_BY_WORD[x[1]],
         ));
         // 兵符：跨页/刷新保留；本场出的兵不进账本（n 本来就含它们，刷新等于原数还）
         this.chips.clear();

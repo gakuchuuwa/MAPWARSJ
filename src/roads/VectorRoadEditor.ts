@@ -5602,7 +5602,7 @@ export class VectorRoadEditor implements IEditor {
                         <div style="color:#ccc;line-height:1.8;">
                             1. 优先处理 <b style="color:#f44336">据点变更拉伸线</b>：删除该路后按新城位重画，或点 <b>🔧 修端点</b><br>
                             2. 在下拉框选中问题路，逐条 <b>删除</b> 或 <b>改端点</b> 修复<br>
-                            3. 看 <b style="color:#e91e63">重叠</b> 项: 如重叠源于据点过近, 考虑移据点 ≥50km<br>
+                            3. 看 <b style="color:#e91e63">重叠</b> 项: 如重叠源于据点过近, 考虑移据点 >45km<br>
                             4. 控制台 F12 有完整列表 (超过 80 条的部分)
                         </div>
                     </div>
@@ -5726,7 +5726,7 @@ export class VectorRoadEditor implements IEditor {
     }
 
 
-    /** 据点离路多近算「压在路上」(km)。据点间距 ≥40km，4km 内基本就是路穿过城 */
+    /** 据点离路多近算「压在路上」(km)。据点间距 >45km，4km 内基本就是路穿过城 */
     private static readonly CITY_ON_ROAD_KM = 4;
 
     /**

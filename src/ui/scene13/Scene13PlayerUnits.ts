@@ -92,8 +92,6 @@ export function setupPlayerUnits(this: Scene13WarLayer, init: Scene13WarInit): v
     this.keeperRespawnTimer = 0;
     this.heroStranded = false;
     this.keeperStranded = false;
-    this.playerSixFrenzyTimer = 0;
-    this.playerSixShieldTimer = 0;
     this.playerSixPanicMaxTimer = 0;
     this.playerKills = 0;
     this.heroRejoinT = 0;   // 🔴 [2026-11-07] 一开场就先查一次「玩家在不在本军阵里」

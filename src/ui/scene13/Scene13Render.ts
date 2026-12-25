@@ -11,7 +11,7 @@ import {
     PROJ_HIGH_ARC, PROJ_SCALE, PROJ_SCALE_OVERRIDE,
 } from './Scene13ProjectilesAndFx';
 import {
-    CHARGE_CYCLE, FADE_IN, FLAG_FALL, FLAG_POLE_LIFT, FLAG_POLE_RATIO, FLAG_SCALE, FLEE_DUR, UNIT_PX, faceAngleDeg,
+    CHARGE_CYCLE, FADE_IN, FLAG_FALL, FLAG_POLE_LIFT, FLAG_POLE_RATIO, FLAG_SCALE, FLEE_DUR, UNIT_PX, faceAngleDeg, isCavalryType,
 } from './Scene13CombatMath';
 import { LegionFlagDrawer } from '../../map/legion/LegionFlagDrawer';
 import { renderTacticalWeather } from '../../map/WeatherLayer';
@@ -22,19 +22,26 @@ import { gunpowderTrailSprite, gunSmokeSprite } from './Scene13SpriteCache';
 import { loopRate } from './Scene13UnitTables';
 import { syncDeCityGround } from './Scene13CityLayout';
 import { drawCityPlazas, drawDecorSprite, drawFlame, renderWadingRipples } from './Scene13DecorDraw';
-import { drawBattleDust, drawCloudShade, drawCorpseShade, drawFarHaze, LOOK_CSS_FILTER } from './Scene13BattleLook';
+import { drawBattleDust, drawCloudShade, drawFarHaze, LOOK_CSS_FILTER } from './Scene13BattleLook';
 import { NIGHT_DARK, NIGHT_DARK_WET } from './Scene13FireLight';
 import { isGroundCoverVegetation } from './DecorFit';
 import {
     drawDizhanUnitContinuousDust,
     drawScene13SkillCastVfx,
     drawScene13SkillStatusVfx,
+    drawUnitShield,
     getDizhanUnitEffectRatio,
+    skillHold,
+    stepSkillHold,
     syncScene13SkillCastMeta,
+    type HazeTone,
 } from './Scene13SkillVfx';
 import type { DecorSprite, WarBank, WarBuilding, WarMan } from './Scene13Types';
 
 /** 该动作的「整组（8 向）都到齐」判定：倒戈兵的本方染色素材是分批到的，整组齐了才换色，免得一队人花斑 */
+/** 没露面的忍者画成半透明：观众看得出他在哪，敌方看不见（旗也不举） */
+const UNSEEN_ALPHA = 0.42;
+
 /** 乱入者 / 维序者名牌字体 */
 const REP_TAG_FONT = "bold 13px 'Noto Serif SC','SimSun',serif";
 
@@ -108,6 +115,26 @@ function spriteFrameOf(b: WarBank | undefined, set: string, f: number, dir: numb
     if (wholeSpriteSet(mine)) return mine[dir];
     if (wholeSpriteSet(other)) return other[dir];
     return mine?.[dir] ?? other?.[dir];
+}
+
+let blendInk: CanvasRenderingContext2D | null = null;
+
+/** 横排帧图里两帧之间的样子：前一帧渐退、后一帧渐显，叠出来不透不亮。at 是带小数的帧号；正好落在一帧上时返回 null，照原样画 */
+function blendFrames(img: CanvasImageSource, w: number, h: number, n: number, at: number, loops: boolean): CanvasImageSource | null {
+    const whole = Math.floor(at), k = at - whole;
+    const a = loops ? whole % n : Math.min(n - 1, whole), b = loops ? (a + 1) % n : Math.min(n - 1, a + 1);
+    if (a === b || k < 0.02) return null;
+    blendInk ??= document.createElement('canvas').getContext('2d');   // 整局只建一块
+    if (!blendInk) return null;
+    const cv = blendInk.canvas;
+    if (cv.width < w || cv.height < h) { cv.width = Math.max(cv.width, Math.ceil(w)); cv.height = Math.max(cv.height, Math.ceil(h)); }
+    blendInk.globalCompositeOperation = 'copy';
+    blendInk.globalAlpha = 1 - k;
+    blendInk.drawImage(img, a * w, 0, w, h, 0, 0, w, h);
+    blendInk.globalCompositeOperation = 'lighter';
+    blendInk.globalAlpha = k;
+    blendInk.drawImage(img, b * w, 0, w, h, 0, 0, w, h);
+    return cv;
 }
 
 /** 自己会发光的箭弹 */
@@ -238,7 +265,7 @@ export function render(this: Scene13WarLayer): void {
             // 🔴 [2026-10-31 主人令「这些植被应该在士兵脚下，下层，不要遮挡士兵」]
             // 🔴 [2026-11-04 主人令「道路应该在尸体下方，应该和地图融合，有渐变。」]
             //    贴地道路（DECAL_PATH_*）走最底层（z=-12），贴地植被（草 / 花丛 / 灌丛 / 蕨 / 芦苇 / 落叶）走地面层（z=-10），
-            //    与农田/弹坑（z=-6）共同归入 aFlat(z<=-5)，在已烙印尸体（this.ground）与倒地尸体（this.corpses）之前先画，
+            //    与农田/弹坑（z=-6）共同归入 aFlat(z<=-5)，在躺下的尸体（this.corpseGround）与倒地尸体（this.corpses）之前先画，
             //    保证道路永远在尸体与士兵下方。
             it.z = /^DECAL_PATH_/.test(sprite.asset)
                 ? -12
@@ -272,6 +299,11 @@ export function render(this: Scene13WarLayer): void {
     }
     const nowSecForUnits = _tFrameStart * 0.001;
     syncScene13SkillCastMeta(this.skillVfx, nowSecForUnits);
+    stepSkillHold([this.getScene13SkillVisualState(0), this.getScene13SkillVisualState(1)], nowSecForUnits);
+    const shieldUp: readonly [number, number] = [skillHold(0).shield, skillHold(1).shield], panicUp: readonly [number, number] = [skillHold(0).panic, skillHold(1).panic];
+    const hazeTone: HazeTone = this.groundLayerGL?.snowGround ? 'snow' : this.lookWet > 0.5 ? 'mist' : 'dust';
+    // 混战计：掌旗的兵乱了，旗跟着东倒西歪
+    const flagSway = (f: 0 | 1, fo: number): number => panicUp[f] <= 0.01 ? 0 : panicUp[f] * (0.42 * Math.sin(nowSecForUnits * 3.1 + fo * 1.7) + 0.2 * Math.sin(nowSecForUnits * 5.3 + fo));
     let dizhanActiveCount = 0;
     let unitsCulled = 0;
     const manFade = (m: { fadeT: number; fadeMax: number }): number => {
@@ -294,7 +326,9 @@ export function render(this: Scene13WarLayer): void {
         //    marchTick 也 return，所以部署期全军（含列阵兵、攻城武器）都静止，应统一播 idle。
         //    之前误加 !m.march && !m.siegeW，让静止的列阵兵播走路帧 = 原地踏步/滑步。
         //    攻城武器真正开动是 deployT 归零后开打阶段，由下面 !m.siegeW 单独管。
-        if (this.lingering || this.deployT > 0) {
+        // 晋级赛最后一个兵倒下：正在挥刀拉弓的把这一下做完再收势，慢动作里不突然立正
+        const followThrough = this.lingering && !!this.tournament?.finale.fallen && m.st !== 0 && m.ph < 8 && !m.rideShot;
+        if ((this.lingering && !followThrough) || this.deployT > 0) {
             set = hasIdle ? 'idle' : 'move';
         }
         // 🔴 [2026-10-13 主人令「现在所有都改为开局就动」] 原「攻城战开战前 30 秒守方播待机帧」那条分支
@@ -345,7 +379,7 @@ export function render(this: Scene13WarLayer): void {
         if (m.sortY === undefined || Math.abs(drawY - m.sortY) > 1.8) {
             m.sortY = drawY;
         }
-        it.y = drawY; it.sortY = m.sortY; it.x = m.x; it.f = m.f; it.key = m.key; it.dir = m.dir; it.set = set; it.a = fade; it.st = m.st;
+        it.y = drawY; it.sortY = m.sortY; it.x = m.x; it.f = m.f; it.key = m.key; it.dir = m.dir; it.set = set; it.a = m.unseen ? fade * UNSEEN_ALPHA : fade; it.st = m.st;
         // 骑射跑动帧按 ridePh 推（与走路同节奏）；ph 此刻是攻击计时、每轮出手归零，拿来推马腿会一卡一卡
         it.fr = (m.rideShot && m.st !== 0 && set === 'move') ? (m.ridePh ?? m.ph) : m.ph;
         const mPanicked = (((this as any).skillPanicTimer?.[m.f] ?? 0) > 0 || (m.playerPanicTimer ?? 0) > 0) && !m.hero && !m.siegeW;
@@ -410,16 +444,17 @@ export function render(this: Scene13WarLayer): void {
         flatEndIdx++;
     }
 
-    // 2) 再画已烙的尸体：一张图搞定（压在道路、农田、地面贴花之上，且在所有活人、立面建筑、树木之下）
-    if (this.groundHasContent && this.ground) ctx.drawImage(this.ground, this.worldCX - TAC_MAP_HALF_W, this.worldCY - TAC_MAP_HALF_H);
-    if (look && this.corpseShade) drawCorpseShade(ctx, this.corpseShade, this.worldCX - TAC_MAP_HALF_W, this.worldCY - TAC_MAP_HALF_H, look);
+    // 2) 再画躺在地上的尸体（压在道路、农田、地面贴花之上，且在所有活人、立面建筑、树木之下）
+    this.corpseGround.draw(ctx, this.worldCX - TAC_MAP_HALF_W, this.worldCY - TAC_MAP_HALF_H, { minX: vMinX, maxX: vMaxX, minY: vMinY, maxY: vMaxY }, look);
 
     // 脚下的底尘：盖在地面和尸体上、活人之下
     const snowGround = this.groundLayerGL?.snowGround ?? false;
     drawBattleDust(ctx, this.battleDust, snowGround);
 
-    // 六计地面层：冲击光圈、增援/溃逃落点放在士兵之下，不遮兵模。
-    drawScene13SkillCastVfx(ctx, this.skillVfx, 'ground', (x, y) => this.elevationLiftAt(x, y), performance.now());
+    // 六计画在人脚下的：攻战计扬起的尘、败战计烧焦的地
+    const lift = (x: number, y: number) => this.elevationLiftAt(x, y), skillView = { minX: vMinX, maxX: vMaxX, minY: vMinY, maxY: vMaxY };
+    drawScene13SkillStatusVfx(ctx, this.men, 'ground', lift, nowSecForUnits, hazeTone, skillView);
+    drawScene13SkillCastVfx(ctx, this.skillVfx, 'ground', lift, performance.now(), hazeTone);
 
     // ── [2026-09-05 玩家] 受控编队脚下标记环（画在人之下）：攻击=绿 / 待命=蓝；玩家脚下金环 ──
     if (this.playerSetup && this.playerCtlLanes.size) {
@@ -457,14 +492,17 @@ export function render(this: Scene13WarLayer): void {
     // ── 旗杆：画在士兵层**之下**（主人 2026-08-12「只改旗杆，放到士兵层下面」）──
     // 与大地图同序：GlobalUnitRenderer 先 drawPole（Behind Soldiers）、后 drawFlag（On Top）。
     // 只画不等：LegionFlagDrawer 没预加载完时自己 return，绝不在 13 里 await。
-    const flagTick = performance.now();
+    const flagTick = performance.now(), flagWave = flagTick - this.slowLagMs;   // 慢动作时旗也飘得慢
     for (const m of this.men) {
-        if (!m.flag) continue;
+        if (!m.flag || m.unseen) continue;
         const fa = manFade(m);
         if (fa <= 0.005) continue;
         if (fa < 1) ctx.globalAlpha = fa;
         // 🔴 [2026-10-26] 旗杆也用**显示势力**：panshu 占位侧（史实内战经典战）要举主将自己的旗，不再是叛军无字旗。
-        LegionFlagDrawer.drawPole(ctx, { x: m.x, y: m.y - this.elevationLiftAt(m.x, m.y) }, FLAG_SCALE, this.sideDisplayFactionId(m.f), FLAG_POLE_RATIO, FLAG_POLE_LIFT);
+        const sway = flagSway(m.f, m.fo), poleY = m.y - this.elevationLiftAt(m.x, m.y);
+        if (sway) { ctx.save(); ctx.translate(m.x, poleY); ctx.rotate(sway); }
+        LegionFlagDrawer.drawPole(ctx, sway ? { x: 0, y: 0 } : { x: m.x, y: poleY }, FLAG_SCALE, this.sideDisplayFactionId(m.f), FLAG_POLE_RATIO, FLAG_POLE_LIFT);
+        if (sway) ctx.restore();
         if (fa < 1) ctx.globalAlpha = 1;
     }
 
@@ -480,6 +518,9 @@ export function render(this: Scene13WarLayer): void {
         { back: 28,  side: -2,  alpha: 0.78, frStep: 0.08 },
     ];
 
+    // 慢动作特写：画面当中的兵补上两帧之间的过渡，动作放慢了也不一跳一跳
+    const slowMotion = !!this.tournament?.finale.slow;
+    const focusX = this.worldCX - this.tacticalPanX / zoom, focusY = this.worldCY - this.tacticalPanY / zoom;
     for (let vi2 = flatEndIdx; vi2 < vis.length; vi2++) {
         const v = vis[vi2];
         if (v.kind === 'environment') {
@@ -507,9 +548,10 @@ export function render(this: Scene13WarLayer): void {
         // [2026-08-15 全帧修复] 各动作帧数不同（S10DB=8，AoE2=30~60），
         // 帧宽按该动作实际帧数算、帧号按「每秒 8 相位」换算，循环节奏与原 8 帧素材一致。
         const n = b.frames[drawSet] ?? 8;
+        const loops = drawSet !== 'die' && (drawSet === 'move' || drawSet === 'idle' || v.st === 0);
         const fr = drawSet === 'die'
             ? Math.min(n - 1, Math.floor(v.fr / DEATH_ANIM * n))   // 死亡：DEATH_ANIM 内播完 n 帧，冻结末帧
-            : (drawSet === 'move' || drawSet === 'idle' || v.st === 0)
+            : loops
                 ? Math.floor(v.fr * n * loopRate(b, drawSet) / 8) % n // 移动/待命/走路：循环
                 : Math.min(n - 1, Math.floor(v.fr * n / 8));       // 攻击/近战/冲锋：播满停末帧（ph=8 不再溢出回第一帧）
         const dm = b.dyn?.[drawSet]?.[v.dir];
@@ -578,6 +620,16 @@ export function render(this: Scene13WarLayer): void {
             }
         }
 
+        // 胜战计：人人举盾。脸朝上的盾在身后，先画盾；其余后画。骑兵的盾举在马背上；战象（护甲类 5）、攻城器械（20）没处举
+        const shieldK = v.zid > 0 && v.set !== 'die' && !wt?.armorTags?.some((t) => t === 5 || t === 20) ? shieldUp[v.f as 0 | 1] * v.a : 0;
+        const shieldY = v.y - (wt && isCavalryType(wt) && wt.spd >= 48 ? 15 * unitSize / 64 : 0);
+        let shX = 0, shY = 0;
+        if (shieldK > 0.02) {
+            const rad = faceAngleDeg(v.dir) * (Math.PI / 180);
+            shX = Math.cos(rad); shY = -Math.sin(rad);
+            if (shY < -0.3) drawUnitShield(ctx, v.x, shieldY, shX, shY, v.zid, shieldK, unitSize / 64);
+        }
+
         if (v.a > 0.004) {
             if (v.a < 1) ctx.globalAlpha = v.a;
             if (dm) {
@@ -587,13 +639,17 @@ export function render(this: Scene13WarLayer): void {
                 // 🔴 [2026-10-11 检查回滚] 上一版把这里改成 `s = 1.0`（顺手删掉 size 乘数 sz），已恢复：
                 //   UNIT_PX = 64 ⇒ 基准缩放本来就是 1.0（DE 原生），`sz` 是**兵种之间的相对尺子**
                 //   （骑兵 1.15~1.2、战象 0.7~0.8、法师 0.55，共 25 支），删掉它等于把战象凭空放大 25~43%。
-                ctx.drawImage(img, fr * dm.fw, 0, dm.fw, dm.fh, drawX, drawY, drawWidth, drawHeight);
+                const mid = slowMotion && Math.abs(v.x - focusX) < 320 && Math.abs(v.y - focusY) < 220 ? blendFrames(img, dm.fw, dm.fh, n, drawSet === 'die' ? v.fr / DEATH_ANIM * n
+                    : loops ? v.fr * n * loopRate(b, drawSet) / 8 : v.fr * n / 8, loops) : null;
+                if (mid) ctx.drawImage(mid, 0, 0, dm.fw, dm.fh, drawX, drawY, drawWidth, drawHeight);
+                else ctx.drawImage(img, fr * dm.fw, 0, dm.fw, dm.fh, drawX, drawY, drawWidth, drawHeight);
             } else {
                 // S10DB 正方形帧（原逻辑不变）
                 ctx.drawImage(img, fr * b.fh, 0, b.fh, b.fh, drawX, drawY, drawWidth, drawHeight);
             }
             if (v.a < 1) ctx.globalAlpha = 1;
         }
+        if (shieldK > 0.02 && shY >= -0.3) drawUnitShield(ctx, v.x, shieldY, shX, shY, v.zid, shieldK, unitSize / 64);
 
         if (drawDizhanGhostRank) {
             // 当后方在屏幕下方（向上冲锋 dizhanFwdY < 0）时，后排 y 更大，在本体之后由近及远绘制以保持正确遮挡
@@ -623,12 +679,14 @@ export function render(this: Scene13WarLayer): void {
     // 🔴 只画不等：LegionFlagDrawer 没预加载完时 drawFlag 自己 return（不崩、只是暂时没旗）。
     //    绝不在 13 里 await 旗帜加载 —— 启动慢那次（89s→11s）就是全屏 24 面旗 await 阻塞。
     for (const m of this.men) {
-        if (!m.flag) continue;
+        if (!m.flag || m.unseen) continue;
         const fa = manFade(m);
         if (fa <= 0.005) continue;
         if (fa < 1) ctx.globalAlpha = fa;
         const flagY = m.y - this.elevationLiftAt(m.x, m.y);
-        this.drawOneFlag(ctx, m.x, flagY, m.f, flagTick + m.fo);
+        const sway = flagSway(m.f, m.fo);
+        if (sway) { ctx.save(); ctx.translate(m.x, flagY); ctx.rotate(sway); this.drawOneFlag(ctx, 0, 0, m.f, flagWave + m.fo); ctx.restore(); }
+        else this.drawOneFlag(ctx, m.x, flagY, m.f, flagWave + m.fo);
         // 夜里掌旗兵身边举一支火把，照着自己这一队
         if (night > 0) drawNightTorch.call(this, ctx, m.x + 13, flagY + 3, 0.5, 105, 0.62, m.zid);
         if (fa < 1) ctx.globalAlpha = 1;
@@ -642,7 +700,7 @@ export function render(this: Scene13WarLayer): void {
         ctx.rotate(Math.PI / 2 * Math.min(1, p * 2));
         ctx.globalAlpha = 1 - p;
         LegionFlagDrawer.drawPole(ctx, { x: 0, y: 0 }, FLAG_SCALE, this.sideDisplayFactionId(ff.f), FLAG_POLE_RATIO, FLAG_POLE_LIFT);
-        this.drawOneFlag(ctx, 0, 0, ff.f, flagTick + ff.fo);
+        this.drawOneFlag(ctx, 0, 0, ff.f, flagWave + ff.fo);
         ctx.restore();
     }
 
@@ -651,7 +709,7 @@ export function render(this: Scene13WarLayer): void {
         if (!rep || rep.hp <= 0) return;
         const fa = manFade(rep);
         if (fa <= 0.005) return;
-        const maxHp = this.statsFor(rep.key, rep.f).hp || 1;
+        const maxHp = (rep.hero ? this.heroMaxHp(rep.key, rep.f) : this.statsFor(rep.key, rep.f).hp) || 1;
         const sx = rep.x;
         const sy = rep.y - this.elevationLiftAt(rep.x, rep.y) - UNIT_PX * 1.25;
         if (fa < 1) ctx.globalAlpha = fa;
@@ -891,19 +949,14 @@ export function render(this: Scene13WarLayer): void {
         }
     }
 
-    // 六计上层：先画单兵持续小特效，最后画技能释放大特效与大图标贴图，确保大特效贴图在所有士兵与小特效最上层、不被遮挡。
-    drawScene13SkillStatusVfx(
-        ctx,
-        this.men,
-        [this.getScene13SkillVisualState(0), this.getScene13SkillVisualState(1)],
-        (x, y) => this.elevationLiftAt(x, y),
-        flagTick * 0.001,
-        (m) => this.getUnitSkillVisualState(m),
-        this.hasExtraPlayerSkillVisuals(),
-        (m) => (!m.hero && m.skillMaxHp && m.skillMaxHp > 0) ? m.skillMaxHp : Math.max(m.hero ? this.heroMaxHp(m.key, m.f) : this.statsFor(m.key, m.f).hp, m.skillMaxHp ?? 0),
-        { minX: vMinX, maxX: vMaxX, minY: vMinY, maxY: vMaxY },
-    );
-    drawScene13SkillCastVfx(ctx, this.skillVfx, 'top', (x, y) => this.elevationLiftAt(x, y), flagTick);
+    // 六计盖在人上面的：混战计的烟尘、伏兵的尘头、败战计的火箭与火
+    drawScene13SkillStatusVfx(ctx, this.men, 'top', lift, flagTick * 0.001, hazeTone, skillView);
+    drawScene13SkillCastVfx(ctx, this.skillVfx, 'top', lift, flagTick, hazeTone, (x, y, k, seed, alpha) => {
+        ctx.globalAlpha = alpha;
+        drawFlame.call(this, ctx, x, y, k, seed, 'FX_FIRE_SMALL');
+        this.fireVeil.add(x, y - 10, 90, 0.7 * alpha);
+    });
+    ctx.globalAlpha = 1;
     if (hasTransform) ctx.restore();
     if (look) drawFarHaze(ctx, cv.width, cv.height, snowGround, look);
     this.coverStrategyMap();

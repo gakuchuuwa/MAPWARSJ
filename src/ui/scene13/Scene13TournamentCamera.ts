@@ -1,5 +1,6 @@
 import type { TournamentShot } from '../../audio/TournamentAudio';
 import type { Scene13WarLayer } from '../Scene13WarLayer';
+import { countsAsTroop } from './Scene13Finale';
 import type { WarCorpse, WarMan, WarSpawn } from './Scene13Types';
 
 type Point = { x: number; y: number };
@@ -9,6 +10,8 @@ type Watching = 'melee' | 'ranged' | 'siege' | 'march';
 
 /** 🔴 [2026-12-23 主人定] 放计拉远、中圈城门被毁拉近、最后一个兵战死特写。平时一律 100% */
 const ZOOM: Record<CloseUp, number> = { skill: 0.8, breach: 1.4, last: 1.8 };
+/** 🔴 [2026-12-25 主人「一个特写的慢动作镜头」「240% 够近，兵模会发糊。改为200%」] 最后一个兵快倒下时，随慢动作再推近 */
+const FALL_ZOOM = 2.0;
 /** 开局远景停几秒 */
 const OPEN_SEC = 3;
 /** 🔴 [2026-12-23 主人「拉近，拉远，都要慢慢来，最后都回到100」] 推拉最快每秒变约三成半，起步收尾都放缓 */
@@ -53,16 +56,11 @@ function fighting(m: WarMan): boolean {
     return !!m.st && !!m.foe && m.foe.hp > 0;
 }
 
-/** 计入胜负的兵，与判负同一口径：器械和阵亡过的乱入者、维序者不算 */
-function countsAsTroop(m: WarMan): boolean {
-    return m.hp > 0 && !m.siegeW && m.pop > 0;
-}
-
 /**
  * 每局一台导播镜头。只读战场，所有时长均按观众看到的秒数计算。
  * 🔴 [2026-12-23 主人「看的是交战」] 锁一块战场，不锁人：先近战，再对射，再攻城，同一等里哪一屏动手的兵最多就看哪里，
  * 乱入者、维序者、主将都只算一个兵；没人交战跟大部队。
- * 平时 100%，只平移；开局、放计拉远，中圈城门被毁、最后一个兵拉近，看完都慢慢回到 100%，只有最后一个兵以特写收场。
+ * 平时 100%，只平移；开局、放计拉远，中圈城门被毁、最后一个兵拉近，看完都慢慢回到 100%，只有最后一个兵以慢动作特写收场（见 Scene13Finale）。
  */
 export class TournamentCamera {
     /** 平时看的地方。看放计、破门时不动它，看完好拉回来 */
@@ -132,7 +130,7 @@ export class TournamentCamera {
         this.still += dt;
         if (ending && !this.finishing) {
             // 收场停在最后倒下的兵那里。自爆的不留尸体，看他炸开的地方
-            const fallen = this.lastFallen(view) ?? (this.close?.kind === 'last' ? this.close : undefined);
+            const fallen = match.finale.corpse ?? this.lastFallen(view) ?? (this.close?.kind === 'last' ? this.close : undefined);
             this.release();
             this.finishing = true;
             // 🔴 [2026-12-23 主人「最后以特写收场」] 一直停在特写到退场，不拉回
@@ -151,7 +149,7 @@ export class TournamentCamera {
             this.go(controlled, 'march', w, h);
             this.sampleIn = 0;
         } else if (first || (!this.finishing && this.sampleIn <= 0)) {
-            this.watchLast(view.men, match.pools);
+            this.watchLast(view.men, match.pools, match.finale.dying);
             this.look(view.men, { x: view.worldCX, y: view.worldCY }, w, h);
             this.sampleIn = 0.2;
         }
@@ -172,7 +170,7 @@ export class TournamentCamera {
 
     /** 这一刻画面该对着哪里、多大 */
     private frame(view: Scene13WarLayer): Point & { zoom: number } {
-        if (this.close) return { x: this.close.x, y: this.close.y, zoom: ZOOM[this.close.kind] };
+        if (this.close) return { x: this.close.x, y: this.close.y, zoom: this.close.kind === 'last' && view.tournament!.finale.slow ? FALL_ZOOM : ZOOM[this.close.kind] };
         if (this.opening > 0) return { x: view.worldCX, y: view.worldCY, zoom: view.tacticalMinZoom };
         return { x: this.target!.x, y: this.target!.y, zoom: 1 };
     }
@@ -299,7 +297,8 @@ export class TournamentCamera {
     }
 
     /** 一方再无后援、只剩三个兵以内：盯住正在交手的一个，直到他倒下。没人打他时不看，免得对着躲在城里的兵空等。 */
-    private watchLast(men: readonly WarMan[], pools: readonly WarSpawn[]): void {
+    private watchLast(men: readonly WarMan[], pools: readonly WarSpawn[], dying: WarMan | null): void {
+        if (dying) return this.focus('last', dying, 3, [dying]);
         for (const f of [0, 1] as const) {
             if (pools.some(p => p.f === f && p.pool > 0)) continue;
             const left = men.filter(m => m.f === f && countsAsTroop(m));

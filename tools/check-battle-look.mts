@@ -3,6 +3,7 @@
  * 用法：npm run -s battle:look-check
  */
 import { CLASH_DUST, CLOUD_SIZE, cloudSunMap, decorFilterOf, FOOT_DUST, LOOK_CSS_FILTER, setBattleLook, stepBattleDust, battleLookOn } from '../src/ui/scene13/Scene13BattleLook';
+import { resolveTimeOfDay } from '../src/ui/scene13/Scene13TimeOfDay';
 import { bakeFireVeil, FIRE_CELL, FIRE_MAX, FireVeil, NIGHT_DARK, NIGHT_DARK_WET, type FireLight } from '../src/ui/scene13/Scene13FireLight';
 
 const bad: string[] = [];
@@ -88,6 +89,10 @@ const t0 = performance.now();
 for (let i = 0; i < 60; i++) veil(many);
 const ms = (performance.now() - t0) / 60;
 ok(ms < 6, `4K 画布点满 ${FIRE_MAX} 盏，一帧算 ${ms.toFixed(1)} 毫秒`);
+
+// 昼夜不抽签：不是史实夜战就一定是白天（12-25 晋级赛野战抽中过黑夜）
+ok(resolveTimeOfDay({}).phase === 'day' && resolveTimeOfDay({ weatherKind: 'SEA_STORM' }).phase === 'day', '不是史实夜战，晴天雨天都是白天');
+ok(resolveTimeOfDay({ forceNight: true }).phase === 'night', '史实夜战照旧入夜');
 
 setBattleLook(false);
 ok(!battleLookOn(), '开关能关');

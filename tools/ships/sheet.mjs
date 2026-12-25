@@ -1,7 +1,7 @@
 // 图鉴：船型谱（132 种船）与舰队谱（250 支军团，每支四种船）。
 //   node tools/ships/sheet.mjs types <页 0～3> <输出.jpg>      船型谱，按最早用到它的时代分页
 //   node tools/ships/sheet.mjs fleets <a|f|c|i> <输出.jpg>     舰队谱，按时代分页
-import sharp from 'sharp'; import { SHIPS, WAY } from './types.mjs'; import { FLEETS, liveryOf } from './fleets.mjs'; import { buildShip } from './build.mjs'; import { render, makeSea, YK } from './raster.mjs'; import { Mesh, mix } from './mesh.mjs';
+import sharp from 'sharp'; import { SHIPS, WAY } from '../../src/naval/ships/types.mjs'; import { FLEETS, liveryOf } from '../../src/naval/ships/fleets.mjs'; import { buildShip } from '../../src/naval/ships/build.mjs'; import { render, makeSea, YK } from './raster.mjs'; import { Mesh, mix } from '../../src/naval/ships/mesh.mjs';
 const AGE = { a: '古典时代', f: '封建时代', c: '城堡时代', i: '帝国时代' }, FT = 'Microsoft YaHei', esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'), yr = y => y < 0 ? '前' + -y : '' + y;
 const ROT = .30, WIND = .75;
 /** 一条船的小图：带透明底，连影子 */

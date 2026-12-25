@@ -1,459 +1,115 @@
-#quick-battle-panel:not(.qb-tournament-open) :is(.qb-tournament, .qb-redraw),
-#quick-battle-panel.qb-tournament-open :is(.qb-meta-card, .qb-body, .qb-btn-secondary, .qb-replay) { display: none; }
-/* 晋级赛采用固定大尺寸骨架，所有动态区域锁高占位，避免因倒计时/名将标签/押注条显隐导致面板来回缩放 */
+/* ── 选队画面：铺满全屏，对阵部件在 MatchStage.css，这里只有外壳、主人的操作条和分支树 ── */
+#quick-battle-panel:not(.qb-tournament-open) :is(.qb-tournament, .qb-redraw, .qb-table),
+#quick-battle-panel.qb-tournament-open :is(.qb-meta-card, .qb-body, .qb-btn-secondary, .qb-replay, .qb-bet-strip, .qb-title-wrap) { display: none; }
 #quick-battle-panel.qb-tournament-open {
-    box-sizing: border-box;
-    width: min(1840px, 96vw);
-    height: min(1040px, 96vh);
-    max-height: none;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    padding: 10px 20px 10px;
+    inset: 0; width: auto; max-height: none; transform: none;
+    padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: hidden;
 }
-#quick-battle-panel.qb-tournament-open .qb-header {
-    flex: 0 0 auto;
-    margin-bottom: 6px;
-    padding-bottom: 8px;
+/* 换模式、抽签、手动开战这些只给主人用：鼠标动一下才出来，停三秒收起。出错时一直亮着。
+ * 全部排成一行，正好落在画面最下面留出的 60 像素里 */
+#quick-battle-panel.qb-tournament-open:not(.qb-ops-on, .qb-ops-pin) { cursor: none; }
+#quick-battle-panel.qb-tournament-open :is(.qb-header, .qb-actions, .qb-status) {
+    position: absolute; left: 0; right: 0; z-index: 5; box-sizing: border-box; margin: 0; border: 0;
+    display: flex; align-items: center; justify-content: center; flex-wrap: nowrap;
+    padding: 0 24px; background: rgba(14, 11, 8, .95);
+    opacity: 0; pointer-events: none; transition: opacity .2s;
 }
-#quick-battle-panel.qb-tournament-open .qb-bet-strip {
-    flex: 0 0 34px;
-    height: 34px;
-    margin-top: 6px;
-    padding: 0 14px;
-    font-size: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-variant-numeric: tabular-nums;
-}
-#quick-battle-panel.qb-tournament-open .qb-bet-strip[hidden] {
-    display: flex;
-    visibility: hidden;
-}
-#quick-battle-panel.qb-tournament-open .qb-actions {
-    flex: 0 0 auto;
-    margin-top: 6px;
-    padding-top: 8px;
-}
-#quick-battle-panel.qb-tournament-open .qb-actions .qb-go {
-    min-width: 224px;
-    font-variant-numeric: tabular-nums;
-}
-#quick-battle-panel.qb-tournament-open .qb-status {
-    flex: 0 0 16px;
-    height: 16px;
-    line-height: 16px;
-    font-size: 12.5px;
-    margin-top: 4px;
-    overflow: hidden;
-    white-space: nowrap;
-}
-#quick-battle-panel.qb-tournament-open .qb-side {
-    padding: 7px 14px 6px;
-}
+#quick-battle-panel.qb-tournament-open:is(.qb-ops-on, .qb-ops-pin) :is(.qb-header, .qb-actions, .qb-status) { opacity: 1; pointer-events: auto; }
+#quick-battle-panel.qb-tournament-open .qb-actions { bottom: 0; height: 56px; justify-content: space-between; }
+#quick-battle-panel.qb-tournament-open .qb-status { z-index: 6; bottom: 0; left: calc(50% + 330px); right: 320px; height: 56px; padding: 0; background: none; font-size: 14px; white-space: nowrap; overflow: hidden; }
+/* 报错的话长，另起一行写在操作条上面 */
+#quick-battle-panel.qb-tournament-open.qb-ops-pin .qb-status { bottom: 56px; left: 0; right: 0; height: 30px; background: rgba(14, 11, 8, .95); }
+#quick-battle-panel.qb-tournament-open .qb-status::after { content: attr(data-chat); margin-left: 2em; }
+#quick-battle-panel.qb-tournament-open .qb-header { z-index: 6; bottom: 0; left: calc(50% - 320px); right: calc(50% - 320px); height: 56px; padding: 0; background: none; }
+#quick-battle-panel.qb-tournament-open .qb-mode-tabs button { padding: 7px 14px; white-space: nowrap; }
 
 .qb-tournament {
-    --gold: #f3d18b;
-    --rule: #99774168;
-    --wire: rgba(196, 158, 84, 0.25);
+    --wire: rgba(214, 172, 92, .42);
     --wire-lit: #f4cf75;
-    flex: 1 1 0;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
 }
-.qb-tournament .qt-heading,
-.qb-tournament .qt-pair { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 16px; }
-.qb-tournament .qt-pair { flex: 0 0 auto; }
-.qb-tournament .qt-pair .qb-side { align-self: stretch; }
-.qb-tournament .qt-heading {
-    flex: 0 0 26px;
-    height: 26px;
-    font-size: 13.5px;
-    color: #cfb990;
-    margin-bottom: 6px;
-    font-variant-numeric: tabular-nums;
-}
-.qb-tournament .qt-heading h2 { margin: 0; font-size: 22px; color: var(--gold); letter-spacing: 2px; white-space: nowrap; }
-.qb-tournament .qt-heading div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.qb-tournament .qt-heading div:last-child { text-align: right; }
-.qb-tournament i { color: #8e7956; font-size: 12px; font-style: normal; }
-#quick-battle-panel .qt-pair .qb-vs-badge { display: flex; }
-.qb-tournament .qt-team-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; height: 28px; }
-.qb-tournament .qt-team-head strong { font-size: 22px; letter-spacing: 2px; white-space: nowrap; }
-.qb-tournament .qb-att strong { color: #ffae98; }
-.qb-tournament .qb-def strong { color: #9fcfff; }
-.qb-tournament .qt-team-head span { color: #dbccaf; font-size: 13.5px; white-space: nowrap; }
-/* 队号 1／2 与弹幕口令：观众发 1／2 助阵、押1／押2 押注，1 队开战后固定在画面左边 */
-.qb-tournament .qt-civ {
-    flex: none;
-    align-self: center;
-    margin-right: auto;
-    padding: 2px 8px;
-    border-radius: 4px;
-    font-style: normal;
-    font-size: 12px;
-    line-height: 1.25;
-    letter-spacing: 1px;
-    color: #f3d79d;
-    background: rgba(212, 168, 79, 0.14);
-    border: 1px solid rgba(212, 168, 79, 0.42);
-    white-space: nowrap;
-}
-.qb-tournament .qt-num {
-    flex: none; align-self: center; width: 24px; height: 24px; border-radius: 50%;
-    display: inline-flex; align-items: center; justify-content: center;
-    font: 900 15px/1 sans-serif; color: #1a120a;
-}
-.qb-tournament .qb-att .qt-num { background: #ffae98; }
-.qb-tournament .qb-def .qt-num { background: #9fcfff; }
-.qb-tournament .qt-cmd { margin-top: 2px; height: 20px; line-height: 20px; font-size: 13px; color: #e8d6ae; white-space: nowrap; }
-.qb-tournament .qt-cmd b { color: var(--gold); padding: 0 2px; }
-.qb-tournament ol { padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 8px; list-style: none; }
-.qb-tournament li { display: flex; flex-direction: column; align-items: center; min-width: 0; }
-.qb-tournament .qt-photo {
-    position: relative; width: 100%; height: clamp(68px, 9.2vh, 98px);
-    margin: 0 auto; overflow: visible;
-}
-.qb-tournament .qt-scale {
-    position: absolute; left: 50%; bottom: 0; height: 385px;
-    transform-origin: center bottom;
-    transform: translateX(-50%) scale(var(--qt-scale, 0.30));
-    pointer-events: none;
-}
-.qb-tournament .qt-wrap {
-    height: 100%; display: inline-block; transform-origin: center bottom;
-    filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.8));
-}
-.qb-tournament .qt-clip {
-    height: 385px; display: inline-block; overflow: hidden;
-    -webkit-mask-image:
-        linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%),
-        linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
-    mask-image:
-        linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%),
-        linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 15%, rgba(0,0,0,1) 85%, rgba(0,0,0,0) 100%);
-    -webkit-mask-composite: source-in; mask-composite: intersect;
-    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-}
-.qb-tournament .qt-clip img {
-    width: auto; height: 100%; max-width: none; display: block;
-    -webkit-mask-image:
-        linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 4.5%, rgba(0,0,0,1) 95.5%, rgba(0,0,0,0) 100%),
-        linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 4.5%, rgba(0,0,0,1) 95.5%, rgba(0,0,0,0) 100%);
-    mask-image:
-        linear-gradient(to right, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 4.5%, rgba(0,0,0,1) 95.5%, rgba(0,0,0,0) 100%),
-        linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,1) 4.5%, rgba(0,0,0,1) 95.5%, rgba(0,0,0,0) 100%);
-    -webkit-mask-composite: source-in; mask-composite: intersect;
-    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-}
-.qb-tournament .qt-name {
-    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 3px;
-    height: 30px; align-content: center; overflow: hidden;
-    font-size: 12.5px; margin-top: 2px; line-height: 1.15; text-align: center;
-    color: #fff4dd; text-shadow: 0 1px 3px #000;
-}
-.qb-tournament .qt-order {
-    font: 700 11px/1 sans-serif; color: #e2c07a; opacity: .9;
-}
-.qb-tournament .qt-famous {
-    font-style: normal; font-size: 10px; font-weight: 900; line-height: 1.15;
-    padding: 1px 4px; border-radius: 2px;
-    color: #ffe8a0;
-    background: linear-gradient(180deg, rgba(165, 32, 16, 0.96) 0%, rgba(82, 12, 6, 0.98) 100%);
-    border: 1px solid rgba(255, 215, 90, 0.82);
-}
+/* 对阵与分支树两张，同一时刻只露一张 */
+#quick-battle-panel.qb-table-on .ms-lobby,
+#quick-battle-panel:not(.qb-table-on) .qt-table { display: none; }
 
-/* ================= 比武大会 64 强全览进阶树（11 列左右对称向中央决赛汇聚） ================= */
+/* ================= 64 强分支树（11 列左右对称向中央决赛汇聚） ================= */
 .qb-tournament .qt-bracket-wrap {
     flex: 1 1 0;
     min-height: 0;
-    margin-top: 7px;
     display: flex;
     flex-direction: column;
-    background: linear-gradient(180deg, rgba(22, 17, 11, 0.72), rgba(14, 11, 8, 0.85));
-    border: 1px solid rgba(196, 158, 84, 0.34);
-    border-radius: 9px;
-    padding: 6px 10px 6px;
+    background: rgba(16, 11, 7, .82);
+    border: 1px solid rgba(214, 172, 92, .5);
+    border-radius: calc(var(--u) * 14);
+    padding: calc(var(--u) * 12) calc(var(--u) * 16);
     overflow: hidden;
 }
-.qb-tournament .qt-bracket-head {
-    flex: 0 0 24px;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(152px, 1.28fr) repeat(5, minmax(0, 1fr));
-    column-gap: 14px;
-    align-items: center;
-    margin-bottom: 6px;
-    padding-bottom: 5px;
-    border-bottom: 1px solid rgba(196, 158, 84, 0.22);
-}
-.qb-tournament .qt-rh {
-    text-align: center;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: #9e8a66;
-    white-space: nowrap;
-}
-.qb-tournament .qt-rh.qt-rh-on {
-    color: #ffe199;
-    text-shadow: 0 0 10px rgba(243, 209, 139, 0.45);
-}
-.qb-tournament .qt-rh.qt-rh-final {
-    color: #f3d18b;
-    letter-spacing: 2px;
-}
-
+.qb-tournament .qt-bracket-head,
 .qb-tournament .qt-bracket-grid {
-    flex: 1 1 0;
-    min-height: 0;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(152px, 1.28fr) repeat(5, minmax(0, 1fr));
-    column-gap: 14px;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.28fr) repeat(5, minmax(0, 1fr));
+    column-gap: calc(var(--u) * 24);
 }
-.qb-tournament .qt-col {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-    height: 100%;
-}
+.qb-tournament .qt-bracket-head { flex: none; padding-bottom: calc(var(--u) * 8); }
+.qb-tournament .qt-bracket-grid { flex: 1 1 0; min-height: 0; }
+.qb-tournament .qt-rh { text-align: center; font-size: calc(var(--u) * 28); font-weight: 700; color: #b59b6c; white-space: nowrap; }
+.qb-tournament .qt-rh.qt-rh-on { color: #ffe199; }
+.qb-tournament .qt-rh.qt-rh-final { color: #f3d18b; }
+.qb-tournament .qt-col { display: flex; flex-direction: column; min-width: 0; min-height: 0; height: 100%; }
 
-/* 每两场配对成一组，精准输出右侧（左半区）或左侧（右半区）的直角括号晋级连线 */
-.qb-tournament .qt-pair-cell {
-    position: relative;
-    flex: 1 1 0;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-}
-.qb-tournament .qt-branch {
-    flex: 1 1 0;
-    min-height: 0;
-    display: flex;
-    align-items: center;
-}
-.qb-tournament .qt-semi-cell {
-    position: relative;
-    flex: 1 1 0;
-    display: flex;
-    align-items: center;
-}
+/* 每两场配对成一组，向中央一侧接出晋级连线 */
+.qb-tournament .qt-pair-cell { position: relative; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.qb-tournament .qt-branch { flex: 1 1 0; min-height: 0; display: flex; align-items: center; }
+.qb-tournament .qt-semi-cell { position: relative; flex: 1 1 0; display: flex; align-items: center; }
 
-/* 阶梯连线：width=7px（左半段）+ trunk width=7px（右半段）= 恰好严丝合缝填满 14px 列间距 */
-.qb-tournament .qt-arm {
-    position: absolute;
-    width: 7px;
-    height: 25%;
-    pointer-events: none;
-    box-sizing: border-box;
-    border-color: var(--wire);
-    border-style: solid;
-    border-width: 0;
-}
-.qb-tournament .qt-col-left .qt-arm { right: -7px; border-right-width: 1.5px; }
-.qb-tournament .qt-col-left .qt-arm-top { top: 25%; border-top-width: 1.5px; border-top-right-radius: 3px; }
-.qb-tournament .qt-col-left .qt-arm-bot { top: 50%; border-bottom-width: 1.5px; border-bottom-right-radius: 3px; }
-.qb-tournament .qt-col-right .qt-arm { left: -7px; border-left-width: 1.5px; }
-.qb-tournament .qt-col-right .qt-arm-top { top: 25%; border-top-width: 1.5px; border-top-left-radius: 3px; }
-.qb-tournament .qt-col-right .qt-arm-bot { top: 50%; border-bottom-width: 1.5px; border-bottom-left-radius: 3px; }
-
-.qb-tournament .qt-trunk {
-    position: absolute;
-    top: calc(50% - 0.75px);
-    width: 7px;
-    height: 1.5px;
-    background: var(--wire);
-    pointer-events: none;
-}
-.qb-tournament .qt-col-left .qt-trunk { right: -14px; }
-.qb-tournament .qt-col-right .qt-trunk { left: -14px; }
-
-.qb-tournament .qt-semi-wire {
-    position: absolute;
-    top: calc(50% - 0.75px);
-    width: 14px;
-    height: 1.5px;
-    background: var(--wire);
-    pointer-events: none;
-}
-.qb-tournament .qt-col-left .qt-semi-wire { right: -14px; }
-.qb-tournament .qt-col-right .qt-semi-wire { left: -14px; }
-
+/* 折线 12 格＋横线 12 格＝正好填满 24 格的列间距 */
+.qb-tournament .qt-arm { position: absolute; width: calc(var(--u) * 12); height: 25%; box-sizing: border-box; border: 0 solid var(--wire); }
+.qb-tournament .qt-col-left .qt-arm { right: calc(var(--u) * -12); border-right-width: 2px; }
+.qb-tournament .qt-col-right .qt-arm { left: calc(var(--u) * -12); border-left-width: 2px; }
+.qb-tournament .qt-arm-top { top: 25%; border-top-width: 2px !important; }
+.qb-tournament .qt-arm-bot { top: 50%; border-bottom-width: 2px !important; }
+.qb-tournament .qt-trunk,
+.qb-tournament .qt-semi-wire { position: absolute; top: calc(50% - 1px); width: calc(var(--u) * 12); height: 2px; background: var(--wire); }
+.qb-tournament .qt-semi-wire { width: calc(var(--u) * 24); }
+.qb-tournament .qt-col-left :is(.qt-trunk, .qt-semi-wire) { right: calc(var(--u) * -24); }
+.qb-tournament .qt-col-right :is(.qt-trunk, .qt-semi-wire) { left: calc(var(--u) * -24); }
 /* 已决出胜方的晋级路径点亮金色连线 */
 .qb-tournament .qt-arm.qt-lit { border-color: var(--wire-lit); z-index: 2; }
-.qb-tournament .qt-trunk.qt-lit,
-.qb-tournament .qt-semi-wire.qt-lit,
-.qb-tournament .qt-champ-stem.qt-lit { background: var(--wire-lit); box-shadow: 0 0 6px rgba(232, 194, 107, 0.5); }
+.qb-tournament :is(.qt-trunk, .qt-semi-wire, .qt-champ-stem).qt-lit { background: var(--wire-lit); }
 
-/* 对阵节点卡片 */
+/* 对阵节点 */
 .qb-tournament .qt-node {
-    position: relative;
-    width: 100%;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(196, 158, 84, 0.24);
-    border-radius: 4px;
-    overflow: hidden;
+    position: relative; width: 100%; box-sizing: border-box; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center;
+    background: rgba(255, 255, 255, .06); border: 1px solid rgba(214, 172, 92, .36); border-radius: calc(var(--u) * 7);
 }
-.qb-tournament .qt-tier-64 { height: calc(100% - 2px); max-height: 34px; }
-.qb-tournament .qt-tier-32 { height: 38px; }
-.qb-tournament .qt-tier-16 { height: 42px; }
-.qb-tournament .qt-tier-8  { height: 48px; }
-.qb-tournament .qt-tier-4  { height: 54px; }
-.qb-tournament .qt-tier-2  { height: 64px; }
+.qb-tournament .qt-tier-64 { height: calc(100% - var(--u) * 4); max-height: calc(var(--u) * 66); }
+.qb-tournament .qt-tier-32 { height: calc(var(--u) * 76); }
+.qb-tournament .qt-tier-16 { height: calc(var(--u) * 84); }
+.qb-tournament .qt-tier-8 { height: calc(var(--u) * 92); }
+.qb-tournament .qt-tier-4 { height: calc(var(--u) * 100); }
+.qb-tournament .qt-tier-2 { height: calc(var(--u) * 136); }
+.qb-tournament .qt-node.qt-current { background: linear-gradient(135deg, rgba(219, 163, 74, .5), rgba(140, 88, 24, .42)); border: 2px solid #ffdc82; z-index: 3; }
+.qb-tournament .qt-node.qt-final-node { background: linear-gradient(180deg, rgba(92, 60, 20, .9), rgba(44, 30, 14, .94)); border: 2px solid rgba(235, 192, 98, .8); }
+.qb-tournament .qt-slot { flex: 1 1 0; min-height: 0; display: flex; align-items: center; padding: 0 calc(var(--u) * 10); font-size: calc(var(--u) * 25); line-height: 1.1; font-weight: 600; color: #f6ead0; }
+.qb-tournament .qt-slot + .qt-slot { border-top: 1px solid rgba(255, 255, 255, .08); }
+.qb-tournament .qt-slot span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qb-tournament :is(.qt-tier-16, .qt-tier-8, .qt-tier-4) .qt-slot { font-size: calc(var(--u) * 29); }
+.qb-tournament .qt-tier-2 .qt-slot { font-size: calc(var(--u) * 38); font-weight: 700; justify-content: center; }
+.qb-tournament .qt-slot.qt-tbd { color: #83745a; }
+.qb-tournament .qt-slot.qt-lost { color: #94866f; }
+.qb-tournament .qt-slot.qt-won { color: #ffe399; font-weight: 800; background: linear-gradient(90deg, rgba(232, 194, 107, .22), transparent); }
 
-.qb-tournament .qt-node.qt-done {
-    background: rgba(255, 255, 255, 0.03);
-    border-color: rgba(196, 158, 84, 0.34);
-}
-.qb-tournament .qt-node.qt-current {
-    background: linear-gradient(135deg, rgba(219, 163, 74, 0.28), rgba(140, 88, 24, 0.22));
-    border-color: #f5ce74;
-    box-shadow: 0 0 12px rgba(245, 206, 116, 0.42), inset 0 0 0 1px rgba(255, 232, 166, 0.35);
-    z-index: 3;
-}
-.qb-tournament .qt-node.qt-final-node {
-    background: linear-gradient(180deg, rgba(72, 48, 18, 0.72), rgba(34, 24, 12, 0.88));
-    border: 1.5px solid rgba(235, 192, 98, 0.78);
-    box-shadow: 0 0 18px rgba(235, 192, 98, 0.22);
-}
-
-.qb-tournament .qt-mno {
-    position: absolute;
-    right: 3px;
-    top: 50%;
-    transform: translateY(-50%);
-    font: 700 9px/1 sans-serif;
-    color: rgba(196, 168, 114, 0.42);
-    font-variant-numeric: tabular-nums;
-    pointer-events: none;
-}
-.qb-tournament .qt-node.qt-current .qt-mno { color: #ffe49c; opacity: 0.95; }
-
-.qb-tournament .qt-slot {
-    flex: 1 1 0;
-    min-height: 0;
-    display: flex;
-    align-items: center;
-    padding: 0 18px 0 6px;
-    font-size: clamp(10.5px, 1.08vh, 12px);
-    line-height: 1.15;
-    color: #efe2c8;
-}
-.qb-tournament .qt-slot + .qt-slot {
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-.qb-tournament .qt-slot span {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.qb-tournament .qt-tier-32 .qt-slot { font-size: clamp(10.5px, 1.12vh, 12px); }
-.qb-tournament .qt-tier-16 .qt-slot { font-size: clamp(11px, 1.18vh, 12.5px); }
-.qb-tournament .qt-tier-8 .qt-slot  { font-size: clamp(11.5px, 1.25vh, 13.5px); }
-.qb-tournament .qt-tier-4 .qt-slot  { font-size: clamp(12px, 1.32vh, 14px); }
-.qb-tournament .qt-tier-2 .qt-slot  { font-size: 15px; font-weight: 700; justify-content: center; padding: 0 10px; }
-
-.qb-tournament .qt-slot.qt-tbd { color: #6f614a; font-size: 10.5px; }
-.qb-tournament .qt-slot.qt-lost { color: #7e7260; text-decoration: line-through; text-decoration-color: rgba(126, 114, 96, 0.45); }
-.qb-tournament .qt-slot.qt-won {
-    color: #ffe399;
-    font-weight: 700;
-    background: linear-gradient(90deg, rgba(232, 194, 107, 0.16), transparent);
-}
-.qb-tournament .qt-slot.qt-won::after {
-    content: '✓';
-    margin-left: 4px;
-    font-size: 10px;
-    color: #ffd873;
-    flex: none;
-}
-
-/* 中央列：总决赛严格居中对齐左右半决赛中轴线（50%），上方悬接总冠军王座、下方悬接赛程进度 */
-.qb-tournament .qt-col-center {
-    justify-content: center;
-    align-items: center;
-    position: relative;
-}
+/* 中央列：总决赛对齐左右半决赛的中轴，上方是总冠军，下方是赛程进度 */
+.qb-tournament .qt-col-center { justify-content: center; align-items: center; position: relative; }
 .qb-tournament .qt-champion-box {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: calc(50% + 56px);
-    box-sizing: border-box;
-    padding: 10px 8px;
-    text-align: center;
-    border-radius: 7px;
-    background: radial-gradient(circle at 50% 0%, rgba(168, 122, 38, 0.34), rgba(32, 22, 10, 0.85));
-    border: 1.5px solid rgba(226, 184, 88, 0.65);
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+    position: absolute; left: 0; right: 0; bottom: calc(50% + var(--u) * 120); box-sizing: border-box; padding: calc(var(--u) * 22) calc(var(--u) * 10);
+    text-align: center; border-radius: calc(var(--u) * 12); border: 2px solid rgba(226, 184, 88, .7); background: rgba(58, 38, 14, .92);
 }
-.qb-tournament .qt-champion-box.qt-champ-crowned {
-    background: radial-gradient(circle at 50% 0%, rgba(238, 188, 72, 0.45), rgba(64, 40, 12, 0.92));
-    border-color: #ffe18c;
-    box-shadow: 0 0 24px rgba(243, 209, 139, 0.45);
-}
-.qb-tournament .qt-champ-crown {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: #f3d18b;
-    margin-bottom: 4px;
-}
-.qb-tournament .qt-champ-name {
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    color: #fff3cf;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.qb-tournament .qt-champ-stem {
-    position: absolute;
-    left: calc(50% - 0.75px);
-    bottom: calc(50% + 32px);
-    width: 1.5px;
-    height: 24px;
-    background: var(--wire);
-    display: block;
-}
-.qb-tournament .qt-progress-tag {
-    position: absolute;
-    top: calc(50% + 46px);
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    color: #d6c096;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(196, 158, 84, 0.28);
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-@media (max-width: 1180px) {
-    .qb-tournament .qt-bracket-head,
-    .qb-tournament .qt-bracket-grid { column-gap: 8px; }
-    .qb-tournament .qt-arm,
-    .qb-tournament .qt-trunk { width: 4px; }
-    .qb-tournament .qt-col-left .qt-arm { right: -4px; }
-    .qb-tournament .qt-col-right .qt-arm { left: -4px; }
-    .qb-tournament .qt-col-left .qt-trunk { right: -8px; }
-    .qb-tournament .qt-col-right .qt-trunk { left: -8px; }
-    .qb-tournament .qt-semi-wire { width: 8px; }
-    .qb-tournament .qt-col-left .qt-semi-wire { right: -8px; }
-    .qb-tournament .qt-col-right .qt-semi-wire { left: -8px; }
-}
+.qb-tournament .qt-champion-box.qt-champ-crowned { border-color: #ffe18c; background: linear-gradient(180deg, #a3701f, #4c300d); }
+.qb-tournament .qt-champ-crown { font-size: calc(var(--u) * 30); font-weight: 700; color: #f3d18b; }
+.qb-tournament .qt-champ-name { font-size: calc(var(--u) * 50); font-weight: 900; color: #fff3cf; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qb-tournament .qt-champ-stem { position: absolute; left: calc(50% - 1px); bottom: calc(50% + var(--u) * 68); width: 2px; height: calc(var(--u) * 52); background: var(--wire); }
+.qb-tournament .qt-progress-tag { position: absolute; top: calc(50% + var(--u) * 92); font-size: calc(var(--u) * 28); font-weight: 700; color: #e2cb9c; white-space: nowrap; }
 
 /* 战场两侧其余四将：底部原版 1V1 大立绘（当前出战主将）保持不动，其余 4 人以小立绘无框架依次排在大立绘上方。 */
 .qt-roster {

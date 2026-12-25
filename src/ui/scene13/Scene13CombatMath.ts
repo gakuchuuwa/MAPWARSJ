@@ -8,13 +8,14 @@ import type { WarBuilding, WarMan } from './Scene13Types';
 export const COLLAPSE_ANIM_DUR = 8.33;
 
 // 🔴 [2026-10-27 主人令「其他属性也高，请平衡下，看看最厉害的英雄，跟他的差不多就行。」]
-//    探马者不再享有额外倍率；基础数值取已获兵模的历史峰值，当场科技/军团加成另算。
+//    攻速、免伤、出手伤害不加倍率；基础数值就是当前兵模的数值，当场科技/军团加成另算。
+// 🔴 [2026-12-25 主人令「给乱入者和维序者的血+一倍」] 两名代表的血量 ×2，出生、重整、回血封顶、血条都经 heroMaxHp。
 export const HERO_ATTACK_RATE = 1.0;
-export const HERO_HP_MULT = 1.0;
+export const HERO_HP_MULT = 2.0;
 export const HERO_DAMAGE_TAKEN = 1.0;
 // 🔴 [2026-10-31 主人令「战术模式中，玩家移动速度特别慢，请修复」]
 //    只把玩家本人的**移速**倍率加回来（1.0 → 1.8，即 10-27 之前玩家一直用的那个值）：
-//    攻速、血量、免伤、出手伤害全部仍是 1.0，不动 10-27「跟最厉害的英雄差不多就行」那次的平衡结论。
+//    攻速、免伤、出手伤害全部仍是 1.0，不动 10-27「跟最厉害的英雄差不多就行」那次的平衡结论。
 //    玩家移速 = 他自己当前兵模的移速 × 本倍率（不再按所在出兵口兵种移速算，见 Scene13WarLayer.step）。
 export const HERO_SPEED_MULT = 1.0;
 export const HERO_DAMAGE_MULT = 1.0;
@@ -87,7 +88,7 @@ export const RANGED_STORM_EVERY = 8;
  * 🔴 [2026-10-25 主人令「战术模式中，降低武将释放技能的次数」] 战术模式武将技集气槽**基准满槽秒数**
  * （普将 × 无精锐 = 集气倍率 ×1.00 时）：原 **45 秒** → 现 **90 秒**（释放频率减半）。
  * 实际满槽秒数 = 本值 ÷ 集气倍率（名将 ×1.25、精锐 T0–T4 ×1.5~1.1，见 `Scene13WarLayer.initScene13SkillSystem`）。
- * ⚠️ 只影响「武将技」自身的集气节奏；直播观众花钱放计（`castViewerSkill`）不走集气槽，不受此值影响。
+ * ⚠️ 只影响「武将技」自身的集气节奏。
  * ⚠️ UI 集气倍率换算也读这个常量（`CombatUI.renderScene13SkillBars`），改这里一处即可。
  */
 export const SCENE13_SKILL_FILL_SEC = 90;
@@ -197,24 +198,6 @@ export const VIEWER_TROOPS = 500;
  * 这里只管同屏：本方场上（含武将的兵）到这么多兵模就先排队，倒下一批补一批，免得画面卡死；排队的照样算兵力。
  */
 export const VIEWER_FIELD_CAP = 1500;
-/**
- * 🔴 [2026-11-11 主人定「前期大部分是尸体，后期大部分是逃跑」「应该看比例」] 取代 08-22 的固定 40% 留尸。
- * 🔴 [2026-11-16 调整] 避免中后期叠传染后几乎全逃无尸（原 10%-40% 压到 5%），按真实战场溃败与追杀比例调为：
- *   0–25% → 85%；25–50% 线性降到 45%；50–70% 再降到 30%；之后 30%。
- */
-export function corpseKeepChance(lossFrac: number): number {
-    const r = Math.max(0, lossFrac);
-    if (r <= 0.25) return 0.85;
-    if (r <= 0.50) return 0.85 + (0.45 - 0.85) * ((r - 0.25) / 0.25);
-    if (r <= 0.70) return 0.45 + (0.30 - 0.45) * ((r - 0.50) / 0.20);
-    return 0.30;
-}
-/** 逃跑传染：同方在这个半径（px，约 4 格）内、刚逃不到 FLEE_CONTAGION_SEC 秒的逃兵，每个把留尸概率再压低 FLEE_CONTAGION_STEP */
-export const FLEE_CONTAGION_R = 215;
-export const FLEE_CONTAGION_SEC = 2.0;
-export const FLEE_CONTAGION_STEP = 0.03;
-/** 传染最多压低这么多（留尸概率下限见 takeCorpseSlot 的 0.25） */
-export const FLEE_CONTAGION_MAX = 0.15;
 export const FLEE_SPD = 150;
 export const FLEE_DUR = 4.0;
 export const FLAG_EVERY = 20;

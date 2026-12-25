@@ -21,6 +21,7 @@
 import L from 'leaflet';
 import { LegionPhalanxDrawer } from '../map/legion/LegionPhalanxDrawer';
 import { NavalWakeDrawer, type WakeProjection } from '../map/legion/NavalWakeDrawer';
+import { FLAG_POLE_RATIO } from '../ui/scene13/Scene13CombatMath';
 import { LegionFlagDrawer } from '../map/legion/LegionFlagDrawer';
 import { STRATEGIC_ARMY_SCALE } from '../map/strategicSpriteScale';
 import { SpriteTinter } from '../systems/tinting/SpriteTinter';
@@ -38,16 +39,20 @@ import { Scene13GroundLayerGL, resolveNatureSprite, TAC_MAP_HALF_W, TAC_MAP_HALF
 import { drawMeleeSlashEffect } from '../ui/scene13/Scene13Render';
 import { battleLookOn, drawFarHaze } from '../ui/scene13/Scene13BattleLook';
 import { FireVeil, NIGHT_DARK, NIGHT_DARK_WET } from '../ui/scene13/Scene13FireLight';
-import { drawScene13SkillCastVfx, drawShipSkillStatusVfx, type Scene13SkillVfx, type ShipSkillStatusItem } from '../ui/scene13/Scene13SkillVfx';
+import { SIX_VFX_SEC, drawScene13SkillCastVfx, drawShipSkillStatusVfx, type Scene13SkillVfx, type ShipSkillStatusItem } from '../ui/scene13/Scene13SkillVfx';
 import { ensureCleanImage } from '../ui/scene13/Scene13SpriteCache';
 import { buildNavalGroundData, type NavalDecorItem } from './NavalGroundBuilder';
 import { spawnNavalBirds, stepNavalBirds, drawNavalBird } from './NavalBirds';
 import type { TacticalAnimal } from '../ui/scene13/Scene13Types';
 import {
     NavalBattleSim, NAVAL_WORLD_W, NAVAL_WORLD_H, windName, HIST_WIN_MULT, HIST_LOSE_MULT,
-    type NavalSide, type NavalShip, type NavalEvent, type NavalPhase, type NavalWeatherKind,
+    type NavalSide, type NavalShip, type NavalEvent, type NavalPhase, type NavalWeatherKind, type NavalSimInit,
 } from './NavalBattleSim';
-import type { NavalWindCode } from '../data/NavalBattleParams.generated';
+import { findNavalBattleParam, isInlandWater, type NavalWindCode } from '../data/NavalBattleParams.generated';
+import { fleetBattle, hasFleetStage } from './fleet/setup';
+import { FleetView, YK } from './fleet/FleetView';
+import { FleetSim } from './fleet/FleetSim';
+import type { FleetStage } from './fleet/stages';
 import { TACTICAL_SKILL_ENTRIES_V1, THIRTY_SIX_BY_SET, thirtySixStratagemSetOf, type TacticalSixSet } from '../data/TacticalSkillCatalog';
 import { getGeneralProfile } from '../data/general-skills/profiles';
 import type { MilitaryTech } from '../data/MilitaryTechs';
@@ -69,26 +74,6 @@ const SIX_NAME_BY_KEY: Readonly<Record<TacticalSixSet, string>> = {
     baizhan: '败战计',
 };
 
-const SIX_COLOR_BY_KEY: Readonly<Record<TacticalSixSet, string>> = {
-    gongzhan: '#ff6a24',
-    shengzhan: '#26f065',
-    dizhan: '#38bdf8',
-    hunzhan: '#b572ff',
-    bingzhan: '#ffd228',
-    baizhan: '#f03240',
-};
-
-const sixIconImgs = new Map<TacticalSixSet, HTMLImageElement>();
-function getNavalSixIcon(six: TacticalSixSet): HTMLImageElement | null {
-    let img = sixIconImgs.get(six);
-    if (!img) {
-        img = new Image();
-        img.src = `/SUCAI_FX/SIX_ICONS/${six}.png?v=six_hd1024`;
-        sixIconImgs.set(six, img);
-    }
-    return img.complete && img.naturalWidth > 0 ? img : null;
-}
-
 export interface NavalWarSideInit {
     factionId: string;
     troops: number;
@@ -102,6 +87,8 @@ export interface NavalWarSideInit {
     region?: RegionType | null;
     /** 军团 / 精锐名（旗舰标签第二行，同战略地图） */
     legionName?: string | null;
+    /** 查舰队表（naval/ships/fleets）用的军团名 */
+    fleetLegion?: string | null;
     /** 是否名将（乱斗模式电脑放计 1.5 / 0.5 倍率判据） */
     isFamous?: boolean;
     /**
@@ -123,6 +110,8 @@ export interface NavalWarInit {
     /** 是否历史/剧本模式（电脑放计 1.9 / 0.1） */
     isScriptMode?: boolean;
     title?: string | null;
+    /** 核定海战参数的场次编号；登记过新场面（naval/fleet/stages）的场次按它走新海战 */
+    eventId?: string | null;
     /** 历史年份（公元前为负；供顶部玩家面板标题前缀展示） */
     battleYear?: number | null;
     /** 史实风向与天气 */
@@ -134,6 +123,8 @@ export interface NavalWarInit {
     isNightBattle?: boolean;
     /** 剧本写死的胜方：结算一定按它，播报与残兵也跟它走（免得字幕喊甲胜、结算乙胜） */
     scriptedWinner?: NavalSide | null;
+    /** 史载相持未决（黄天荡）：场面照打，收场报平，两边都留着残兵 */
+    historicalDraw?: boolean;
     /** 开场附加字幕（如真实史料船数与总兵力） */
     subtitleExtra?: string | null;
     /** 战役战术过程播报（与陆战 Scene13WarLayer 口径一致：等战略播报念完后开口） */
@@ -152,7 +143,7 @@ type Fx =
     | { k: 'deImpact'; key: string; x: number; y: number; t: number; dur: number; scale: number }
     | { k: 'text'; x: number; y: number; t: number; text: string; color: string }
     | { k: 'ring'; x: number; y: number; t: number; color: string }
-    | { k: 'six'; x: number; y: number; t: number; six: TacticalSixSet; color: string };
+
 
 /** 船贴图 1 像素 = 多少世界单位（模拟的船体半径按它定） */
 const SPRITE_WS = 0.85;
@@ -302,7 +293,7 @@ function drawDeFxFrame(
 
 export class NavalWarLayer {
     /** 判出胜负时回调（必须在 start 前赋值） */
-    public onDecision: ((winner: NavalSide, survivors: { attacker: number; defender: number }) => void) | null = null;
+    public onDecision: ((winner: NavalSide | 'draw', survivors: { attacker: number; defender: number }) => void) | null = null;
 
     private canvas: HTMLCanvasElement | null = null;
     private ctx: CanvasRenderingContext2D | null = null;
@@ -318,24 +309,22 @@ export class NavalWarLayer {
     private lingering = false;
     private sim: NavalBattleSim | null = null;
     private init: NavalWarInit | null = null;
+    /** 新海战场面（登记过的场次才有）：自己的画布、自己的推演，其余生命周期与老场面同一条路 */
+    private fleetStage: FleetStage | null = null;
+    private fleetView: FleetView | null = null;
+    private fleetCanvas: HTMLCanvasElement | null = null;
     private acc = 0;
     public battleSpeed: 1 | 10 = 1;
-    /** 上一帧实际倍速（受每帧预算限制）；观众放计的真实时钟间隔按它缩短 */
+    /** 上一帧实际倍速（受每帧预算限制） */
     private effSpeed = 1;
     private static readonly STEP_BUDGET_MS = 8;
     private decided = false;
     private fx: Fx[] = [];
     private skillVfx: Scene13SkillVfx[] = [];
-    /** 即时计落到的船（敌＝伏兵船、并＝倒戈船）头顶标记，同陆战 INSTANT_SYNC_SEC 12 秒（真实秒） */
-    private shipSkillTags = new Map<number, { six: TacticalSixSet; untilMs: number; seq: number; paid: boolean }>();
-    /** 持续三计（攻 / 胜 / 混）每方最近一次的施放序号与是否付费（叠加时取最新的那一计） */
-    private sideSkillSeq: Record<NavalSide, { gongzhan: number; shengzhan: number; hunzhan: number; paid: Partial<Record<TacticalSixSet, boolean>> }> = {
-        attacker: { gongzhan: 0, shengzhan: 0, hunzhan: 0, paid: {} },
-        defender: { gongzhan: 0, shengzhan: 0, hunzhan: 0, paid: {} },
-    };
-    private skillSeqCounter = 0;
-    /** 观众这一计的名号与是否付费（castViewerSkill 写、sixSkill 事件读） */
-    private viewerNext: [{ name: string; paid: boolean } | null, { name: string; paid: boolean } | null] = [null, null];
+    /** 敌战计驶入的伏兵船：船头翻浪到什么时候（真实毫秒） */
+    private ambushShips = new Map<number, number>();
+    /** 攻、胜、混三计各从什么时候开始（真实毫秒），画面据此慢慢起来 */
+    private skillSince: Record<NavalSide, { rush: number; shield: number; panic: number }> = { attacker: { rush: 0, shield: 0, panic: 0 }, defender: { rush: 0, shield: 0, panic: 0 } };
     private focus: { x: number; y: number; until: number } | null = null;
     private colors: Record<NavalSide, string> = { ...DEFAULT_COLOR };
     private wallT = 0;
@@ -347,6 +336,8 @@ export class NavalWarLayer {
     /** 海战接触交战循环音景（naval_battle_loop）的开关与静音缓冲计时（对齐陆战 Scene13WarLayer.tickContactSfx） */
     private contactSfxOn = false;
     private contactQuietSec = 0;
+    /** 海战航行接近阶段海浪船声循环（naval_march_loop），一进入近距交战立即淡出让位 */
+    private sailSfxOn = false;
     /** 战术播报状态（与陆战 Scene13WarLayer 对齐） */
     private battleBriefingSpeaking = false;
     private battleBriefingTimer: ReturnType<typeof setInterval> | null = null;
@@ -461,23 +452,6 @@ export class NavalWarLayer {
         return this.lastSkillBySide[side] || '奇谋';
     }
 
-    /** 直播观众释放六计（与陆战 Scene13WarLayer.castViewerSkill 同签名） */
-    public castViewerSkill(side: 0 | 1, six: TacticalSixSet, viewerName: string, _paid = false): 'cast' | 'wait' | 'closed' {
-        if (!this.active || this.decided || !this.sim) return 'closed';
-        if (this.getDeployRemainingSec() > 0) return 'wait';
-        const now = performance.now();
-        if (now < this.skillCastWallUntil) return 'wait';
-        const navalSide: NavalSide = side === 0 ? 'attacker' : 'defender';
-        // 同陆战：本方代表（乱入者 / 维序者）这一刻不在场（沉了、补位船还没就位）就先排队，等它就位再放
-        if (!this.sim.ships.some((s) => s.repRole && s.side === navalSide && s.state === 'alive')) return 'wait';
-        // 同陆战 SKILL_CAST_GAP_SEC：两计之间隔 3.4 秒
-        this.skillCastWallUntil = now + 3400 / this.effSpeed;
-        this.viewerNext[side] = { name: viewerName, paid: _paid === true };
-        this.sim.castSixSkill(navalSide, six, true);
-        this.handleEvents(this.sim.drainEvents());
-        return 'cast';
-    }
-
     /**
      * 战斗面板血槽用的实时兵力（引擎冻结期间数字要跟着船力走）：
      * 开战兵力 × 本方剩余船体比例（被夺的船算到夺船方）。残局待命期间也继续供数。
@@ -509,9 +483,13 @@ export class NavalWarLayer {
         return Math.max(0, Math.ceil(600 - this.wallT));
     }
 
+    /** 这一场在江上、湖上打（界面写「水战」） */
+    public isInland(): boolean { const p = findNavalBattleParam(this.init?.eventId, null); return !!p && isInlandWater(p); }
+
     public requestExitWithResult(): void {
         if (!this.active || this.decided || !this.sim || !this.init) return;
         this.decided = true;
+        if (this.isDraw()) { this.settleDraw(); return; }
         const live = this.getLiveTroops() ?? { attacker: this.init.attacker.troops, defender: this.init.defender.troops };
         const winSide: NavalSide = this.init.scriptedWinner
             ?? (live.attacker >= live.defender ? 'attacker' : 'defender');
@@ -525,6 +503,26 @@ export class NavalWarLayer {
         survivors[winSide] = Math.max(1, Math.round(real * strength));
         survivors[loseSide] = 0;
         try { this.onDecision?.(winSide, survivors); } catch (e) { console.error('[NavalWar] 提前退出写回失败', e); }
+    }
+
+    /** 史载相持未决；剧本写死了胜方的以剧本为准 */
+    private isDraw(): boolean { return this.init?.historicalDraw === true && !this.init.scriptedWinner; }
+
+    /** 平局收场：两边各按剩下的船力写回残兵，谁也不清零 */
+    private settleDraw(): void {
+        const init = this.init!;
+        const live = this.getLiveTroops() ?? { attacker: init.attacker.troops, defender: init.defender.troops };
+        const shown = { attacker: 0, defender: 0 }, survivors = { attacker: 0, defender: 0 };
+        for (const side of ['attacker', 'defender'] as NavalSide[]) {
+            const troops = init[side].troops;
+            const strength = Math.max(0.05, Math.min(1, live[side] / Math.max(1, troops)));
+            shown[side] = Math.max(1, Math.round(troops * strength));
+            survivors[side] = Math.max(1, Math.round((init[side].realTroops ?? troops) * strength));
+        }
+        this.subtitleQueue = [];
+        this.say('两军相持未决', true);
+        this.finalTroops = shown;
+        try { this.onDecision?.('draw', survivors); } catch (e) { console.error('[NavalWar] 平局写回失败', e); }
     }
 
     public getSideTechs(): { attacker: MilitaryTech[]; defender: MilitaryTech[] } | null {
@@ -611,6 +609,7 @@ export class NavalWarLayer {
         //    海战在独立全屏画布（glCanvas + canvas）上演出，全程不改战略地图 zoom 与视野，退场无需重读底图。
         navalSceneFlags.hideAllUnits = true;
         this.setupGeography(map0, init.center ?? null);
+        this.closeFleet();
         this.sim = this.makeSim(init);
         // 与陆战进战术模式同一步：接上战场所在地此刻的天气（没有就按当地气候与季节补一团）
         this.weatherKind = null;
@@ -625,24 +624,33 @@ export class NavalWarLayer {
             defender: FactionTintSystem.getTintHex(init.defender.factionId) ?? DEFAULT_COLOR.defender,
         };
         if (this.colors.attacker.toLowerCase() === this.colors.defender.toLowerCase()) this.colors.defender = DEFAULT_COLOR.defender;
+        this.openFleet(init);
         this.acc = 0;
         this.battleSpeed = 1;
         this.effSpeed = 1;
         this.decided = false;
         this.fx = [];
         this.skillVfx = [];
-        this.shipSkillTags.clear();
-        this.skillSeqCounter = 0;
+        this.ambushShips.clear();
         this.lastSkillBySide = ['', ''];
-        this.viewerNext = [null, null];
-        this.skillCastWallUntil = 0;
-        for (const sd of ["attacker", "defender"] as const) this.sideSkillSeq[sd] = { gongzhan: 0, shengzhan: 0, hunzhan: 0, paid: {} };
+        this.skillSince = { attacker: { rush: 0, shield: 0, panic: 0 }, defender: { rush: 0, shield: 0, panic: 0 } };
         this.focus = null;
         this.wallT = 0;
         this.sfxAt = {};
         this.contactSfxOn = false;
         this.contactQuietSec = 0;
+        this.sailSfxOn = false;
         audioManager.stopSceneLoop('naval_battle_loop');
+        audioManager.stopSceneLoop('naval_march_loop');
+        // 海战进入战术模式同步切入参战方文化曲池并预载六计音效（对齐陆战 Scene13WarLayer）
+        const [bgmSide, bgmFoe] = init.followedOnDefenderSide ? [init.defender, init.attacker] : [init.attacker, init.defender];
+        const navalGid = bgmSide.generalId || getFactionGeneral(bgmSide.factionId)?.generalId;
+        const navalCulture = (navalGid ? getGeneralCulture(navalGid) : undefined)
+            || bgmSide.region || bgmFoe.region;
+        audioManager.enterScene13Bgm(navalCulture);
+        if (!init.battleBriefing && !speechAnnouncer.isSTierBusy() && !audioManager.isSpeechDucking()) {
+            audioManager.play('naval_horn', { fadeInMs: 120 });
+        }
         this.lastPhase = 'approach';
         this.finalTroops = null;
         this.errorLogged = false;
@@ -666,7 +674,7 @@ export class NavalWarLayer {
         for (const k of DE_FX_KEYS) getDeFx(k);
         getDeSeaImg(0); getDeSeaImg(1); getDeSeaImg(2);
         if (this.canvas) this.canvas.style.display = 'block';
-        this.requestNavalGroundGL();
+        if (!this.fleetView) this.requestNavalGroundGL();
         this.coverStrategyMap();
         document.body.classList.add('naval-war-active');
         (window as any).game?.combatUI?.applyScene13Layout?.(true);
@@ -676,7 +684,7 @@ export class NavalWarLayer {
         );
         const wind = windName(this.sim.windAng);
         this.say(init.title || `${init.attacker.name} 迎战 ${init.defender.name}`);
-        this.say(`海上${wind}，${getNavalShipChineseName(init.attacker.shipKey)} 对 ${getNavalShipChineseName(init.defender.shipKey)}`);
+        this.say(`${this.isInland() ? '江上' : '海上'}${wind}，${getNavalShipChineseName(init.attacker.shipKey)} 对 ${getNavalShipChineseName(init.defender.shipKey)}`);
         if (init.subtitleExtra) this.say(init.subtitleExtra);
         this.cancelBattleBriefing();
         const briefingText = init.battleBriefing?.trim();
@@ -686,6 +694,8 @@ export class NavalWarLayer {
 
     /** 开战前等本场全部船型贴图与对应帆层就绪，再画首帧 */
     private async preloadBattleAssetsThenRender(init: NavalWarInit): Promise<void> {
+        // 新场面的船模、岸、海都是现算的，不等贴图
+        if (this.fleetView) { this.assetsReady = true; this.render(0); return; }
         const runId = this.runId;
         const attKeys = this.collectSideShipKeys(init.attacker);
         const defKeys = this.collectSideShipKeys(init.defender);
@@ -751,7 +761,7 @@ export class NavalWarLayer {
         return [...new Set(keys)];
     }
 
-    private makeSim(init: NavalWarInit): NavalBattleSim {
+    private makeSim(init: NavalWarInit, allowFleet = true): NavalBattleSim {
         const tierOf = (s: NavalWarSideInit) => {
             const cfg = getGeneralEliteConfig(s.generalId ?? undefined) ?? getFactionEliteConfig(s.factionId);
             return cfg ? cfg.tier : null;
@@ -763,7 +773,7 @@ export class NavalWarLayer {
             if (byGen) return byGen;
             return getFactionEraAt(s.factionId, init.battleYear ?? null) ?? null;
         };
-        return new NavalBattleSim({
+        const simInit: NavalSimInit = {
             attacker: {
                 factionId: init.attacker.factionId,
                 troops: init.attacker.troops,
@@ -797,7 +807,48 @@ export class NavalWarLayer {
             isWater: (x, y) => this.isWaterAt(x, y),
             windCode: init.windCode ?? null,
             weatherKind: (init.weatherKind as NavalWeatherKind | null | undefined) ?? null,
-        });
+        };
+        const legions = { attacker: init.attacker.fleetLegion ?? '', defender: init.defender.fleetLegion ?? '' };
+        this.fleetStage = null;
+        if (allowFleet && hasFleetStage(init.eventId, legions)) {
+            const f = fleetBattle(init.eventId!, simInit, legions);
+            if (f) { this.fleetStage = f.stage; return f.sim; }
+        }
+        return new NavalBattleSim(simInit);
+    }
+
+    /** 新场面开画布；这台电脑画不了就退回老场面，仗照打 */
+    private openFleet(init: NavalWarInit): void {
+        if (!this.fleetStage || !(this.sim instanceof FleetSim)) return;
+        const cv = document.createElement('canvas');
+        cv.id = 'naval-fleet-canvas';
+        cv.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;z-index:400;pointer-events:none;';
+        document.body.appendChild(cv);
+        this.fleetCanvas = cv;
+        try {
+            this.fleetView = new FleetView(cv, this.sim, this.fleetStage, this.colors);
+            void LegionFlagDrawer.preloadCampFlags([init.attacker.factionId, init.defender.factionId].filter(Boolean)).catch(() => { /* 没备好就先用灰布旗 */ });
+        } catch (e) {
+            console.error('[NavalWar] 新海战画面开不了，退回老场面', e);
+            this.reportFleet('openFailed', { error: String(e) });
+            this.closeFleet();
+            this.sim = this.makeSim(init, false);
+        }
+    }
+
+    private closeFleet(): void {
+        this.fleetView?.destroy();
+        this.fleetView = null;
+        this.fleetStage = null;
+        this.fleetCanvas?.remove();
+        this.fleetCanvas = null;
+    }
+
+    /** 开发期把这一场的帧时间写进 scratch/scene13_probe_log.jsonl（why=navalFleet），流畅度由 CC 自己读 */
+    private reportFleet(stage: string, extra: Record<string, unknown> = {}): void {
+        if (!import.meta.env.DEV) return;
+        const body = { at: new Date().toISOString(), why: 'navalFleet', stage, eventId: this.init?.eventId ?? null, title: this.init?.title ?? null, dpr: window.devicePixelRatio, screen: `${window.innerWidth}x${window.innerHeight}`, ...(this.fleetView?.report() ?? {}), ...extra };
+        void fetch('/api/scene13-probe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).catch(() => { /* 诊断落盘失败不影响对战 */ });
     }
 
     /** 判完胜负后的残局：船停在原地继续漂、火继续烧，等场景退场 */
@@ -811,7 +862,10 @@ export class NavalWarLayer {
     public stop(): void {
         this.cancelBattleBriefing();
         this.stopContactSfx();
+        // 陆战退场也会顺带调到这里，没打海战就不动曲池
+        if (this.active || this.lingering || this.sim) audioManager.exitScene13Bgm();
         this.restoreStrategyMap();
+        this.closeFleet();
         if (!this.active && !this.lingering && !this.sim) return;
         this.active = false;
         this.lingering = false;
@@ -819,12 +873,9 @@ export class NavalWarLayer {
         this.sim = null;
         this.fx = [];
         this.skillVfx = [];
-        this.shipSkillTags.clear();
-        this.skillSeqCounter = 0;
+        this.ambushShips.clear();
         this.lastSkillBySide = ['', ''];
-        this.viewerNext = [null, null];
-        this.skillCastWallUntil = 0;
-        for (const sd of ["attacker", "defender"] as const) this.sideSkillSeq[sd] = { gongzhan: 0, shengzhan: 0, hunzhan: 0, paid: {} };
+        this.skillSince = { attacker: { rush: 0, shield: 0, panic: 0 }, defender: { rush: 0, shield: 0, panic: 0 } };
         this.subtitleQueue = [];
         navalHiddenUnitIds.clear();
         document.body.classList.remove('naval-war-active');
@@ -896,7 +947,8 @@ export class NavalWarLayer {
             if (this.sim.result) this.decide();
         } else if (this.decided || this.lingering) {
             // 残局停留期继续推进沉船计时，让最后一艘被击沉的旗舰/战船完整播完下沉动画与气泡
-            this.sim.time += realDt;
+            if (this.sim instanceof FleetSim) this.sim.drift(realDt);
+            else this.sim.time += realDt;
             for (const s of this.sim.ships) {
                 if (s.state === 'sinking' && this.sim.time - s.sinkAt > 6) s.state = 'sunk';
             }
@@ -906,6 +958,12 @@ export class NavalWarLayer {
             this.applyWeather(true);
         }
         this.tickContactSfx(realDt);
+        if (this.fleetView) {
+            this.fx.length = 0;
+            this.fleetView.frame(realDt * (this.active && !this.decided ? this.effSpeed : 1), this.active && !this.decided ? this.acc : 0);
+            this.render(realDt);
+            return;
+        }
         this.updateFx(realDt);
         if (this.birds.length) stepNavalBirds(this.birds, realDt);
         this.pumpSubtitles();
@@ -913,9 +971,15 @@ export class NavalWarLayer {
         this.render(realDt);
     }
 
+    /** 史载天气；半路才起风的场次（弘安之役的台风），起风之前是晴的 */
+    private recordedWeather(): NonNullable<NavalWarInit['weatherKind']> | null {
+        const waiting = this.sim instanceof FleetSim && !!this.sim.stage.storm && this.sim.gale < .08;
+        return waiting ? null : this.init?.weatherKind ?? null;
+    }
+
     private weatherQuery(): TacticalWeatherContext | null {
-        const forceKind = this.init?.weatherKind ?? null;
-        const forceClear = this.init?.forceClearWeather === true && !forceKind;
+        const forceKind = this.recordedWeather();
+        const forceClear = !forceKind && (this.init?.forceClearWeather === true || !!this.init?.weatherKind);
         if (this.centerLL) return { lat: this.centerLL.lat, lng: this.centerLL.lng, isSea: true, forceKind, forceClear };
         const c = this.init?.center;
         return c ? { lat: c.lat, lng: c.lng, isSea: true, forceKind, forceClear } : null;
@@ -929,7 +993,7 @@ export class NavalWarLayer {
         const sim = this.sim;
         const q = this.weatherQuery();
         if (!sim || !q) return;
-        const forced = this.init?.weatherKind ?? null;
+        const forced = this.recordedWeather();
         // 史载天气：画面上那团天气散了就再起一团，模拟里始终按史载满强度
         if (forced) {
             try { syncTacticalWeatherAt(q); } catch { /* 天气失败不影响海战 */ }
@@ -951,12 +1015,14 @@ export class NavalWarLayer {
             return;
         }
         if (kind) this.say(WEATHER_TEXT[kind].effect, true);
-        else if (prev && WEATHER_TEXT[prev]) this.say(`${WEATHER_TEXT[prev].name}渐散，海面转晴`);
+        else if (prev && WEATHER_TEXT[prev]) this.say(`${WEATHER_TEXT[prev].name}渐散，${this.isInland() ? '江面' : '海面'}转晴`);
     }
 
     private decide(): void {
         if (this.decided || !this.sim?.result || !this.init) return;
         this.decided = true;
+        if (this.fleetView) this.reportFleet('decided', { sec: +this.wallT.toFixed(1), winner: this.isDraw() ? 'draw' : this.sim.result.winner });
+        if (this.isDraw()) { this.settleDraw(); return; }
         const r = this.sim.result;
         // 剧本写死的胜方优先（模拟偶尔打反时，播报与残兵都跟结算走）
         const winSide: NavalSide = this.init.scriptedWinner ?? r.winner;
@@ -1140,23 +1206,32 @@ export class NavalWarLayer {
                 case 'fire': {
                     if (e.weapon === 'cannon') {
                         this.fx.push({ k: 'muzzle', x: e.x, y: e.y, tx: e.tx, ty: e.ty, t: 0 });
-                        this.sfx('naval_cannon_fire', 0.35);
-                    } else if (e.weapon === 'arrow' || e.weapon === 'javelin') this.sfx('naval_arrow_fire', 0.45);
-                    else if (e.weapon === 'trebuchet') this.sfx('naval_cannon_fire', 0.9);
+                        this.playNavalSound('naval_cannon_fire', e.x, e.y, 0.35);
+                    } else if (e.weapon === 'arrow' || e.weapon === 'javelin') {
+                        this.playNavalSound('naval_arrow_fire', e.x, e.y, 0.45);
+                    } else if (e.weapon === 'trebuchet') {
+                        this.playNavalSound('siege_launch', e.x, e.y, 0.75);
+                    } else if (e.weapon === 'greekfire') {
+                        this.playNavalSound('flamethrower_fire', e.x, e.y, 0.65);
+                    }
                     break;
                 }
                 case 'impact':
                     if (e.hit) {
                         if (e.weapon === 'cannon') this.fx.push({ k: 'deImpact', key: 'FX_EXPLOSION', x: e.x, y: e.y, t: 0, dur: 0.45, scale: 0.65 });
-                        else if (e.weapon === 'trebuchet') this.fx.push({ k: 'deImpact', key: 'FX_TREBUCHET_SMOKE', x: e.x, y: e.y, t: 0, dur: 0.48, scale: 0.72 });
-                        else if (e.weapon === 'greekfire') this.fx.push({ k: 'deImpact', key: 'FLAMETHROWER_FLAME', x: e.x, y: e.y, t: 0, dur: 0.4, scale: 0.62 });
-                        else this.fx.push({ k: 'spark', x: e.x, y: e.y, t: 0 });
+                        else if (e.weapon === 'trebuchet') {
+                            this.fx.push({ k: 'deImpact', key: 'FX_TREBUCHET_SMOKE', x: e.x, y: e.y, t: 0, dur: 0.48, scale: 0.72 });
+                            this.playNavalSound('siege_impact', e.x, e.y, 0.6);
+                        } else if (e.weapon === 'greekfire') {
+                            this.fx.push({ k: 'deImpact', key: 'FLAMETHROWER_FLAME', x: e.x, y: e.y, t: 0, dur: 0.4, scale: 0.62 });
+                        } else this.fx.push({ k: 'spark', x: e.x, y: e.y, t: 0 });
                     } else {
                         this.fx.push({ k: 'splash', x: e.x, y: e.y, t: 0, big: e.weapon === 'cannon' || e.weapon === 'trebuchet' });
-                        if (e.weapon !== 'arrow' && e.weapon !== 'javelin') this.sfx('naval_cannon_splash', 0.4);
+                        if (e.weapon !== 'arrow' && e.weapon !== 'javelin') this.playNavalSound('naval_cannon_splash', e.x, e.y, 0.4);
                     }
                     break;
                 case 'ignite':
+                    this.playNavalSound('flamethrower_fire', e.x, e.y, 1.2);
                     if (e.isFlag) {
                         this.say(`${this.sideName(e.side)} 旗舰起火`, true);
                         this.focusOn(e.x, e.y, 3);
@@ -1166,10 +1241,12 @@ export class NavalWarLayer {
                     this.fx.push({ k: 'splash', x: e.x, y: e.y, t: 0, big: true });
                     this.fx.push({ k: 'deImpact', key: 'FX_WALL_DUST', x: e.x, y: e.y, t: 0, dur: 0.5, scale: 0.72 });
                     this.fx.push({ k: 'boom', x: e.x, y: e.y, t: 0, big: false });
-                    this.sfx('naval_explode', 0.6);
+                    // 战船撞击接舷：船体沉重闷撞 + 木板断裂 + 浪花溅射
+                    this.playNavalSound('naval_ram', e.x, e.y, 0.55);
                     break;
                 case 'boardStart':
                     this.fx.push({ k: 'deImpact', key: 'FX_WALL_DUST', x: e.x, y: e.y, t: 0, dur: 0.45, scale: 0.55 });
+                    this.playNavalSound('sword_clank', e.x, e.y, 0.65);
                     break;
                 case 'capture':
                     this.fx.push({ k: 'ring', x: e.x, y: e.y, t: 0, color: this.colors[e.side] });
@@ -1187,7 +1264,7 @@ export class NavalWarLayer {
                 case 'sink':
                     this.fx.push({ k: 'splash', x: e.x, y: e.y, t: 0, big: true });
                     this.fx.push({ k: 'boom', x: e.x, y: e.y, t: 0, big: e.explode || e.isFlag });
-                    this.sfx(e.explode || e.isFlag ? 'naval_explode' : 'naval_sink', 0.2);
+                    this.playNavalSound(!this.fleetView && (e.explode || e.isFlag) ? 'naval_explode' : 'naval_sink', e.x, e.y, 0.25);
                     if (e.isFlag) {
                         this.say(`${this.sideName(e.side)} 旗舰沉没`, true);
                         this.focusOn(e.x, e.y, 4);
@@ -1215,12 +1292,8 @@ export class NavalWarLayer {
                     break;
                 case 'sixSkill': {
                     const sideIdx: 0 | 1 = e.side === 'attacker' ? 0 : 1;
-                    const { skillName, skillId } = this.pickSkillNameAndId(e.side, e.six);
+                    const skillName = this.pickSkillName(e.side, e.six);
                     this.lastSkillBySide[sideIdx] = skillName;
-                    const viewer = e.isViewerCast ? this.viewerNext[sideIdx] : null;
-                    if (e.isViewerCast) this.viewerNext[sideIdx] = null;
-                    const paid = viewer?.paid === true;
-                    this.skillCastWallUntil = performance.now() + 3400 / this.effSpeed;
                     const isSelfBuff = e.six === 'gongzhan' || e.six === 'shengzhan' || e.six === 'dizhan';
                     // 即时三计（敌 / 并 / 败）动画落在实际被这一计处理的船上；持续三计落在受影响的一方全队
                     const hitShips = e.hitShipIds.map((id) => sim.getShip(id)).filter((s): s is NavalShip => !!s);
@@ -1229,48 +1302,31 @@ export class NavalWarLayer {
                         : (this.sim?.ships ?? [])
                             .filter((s) => s.state === 'alive' && (isSelfBuff ? s.side === e.side : s.side !== e.side))
                             .map((s) => ({ x: s.x, y: s.y }));
-                    const seq = ++this.skillSeqCounter;
-                    if (e.six === 'dizhan' || e.six === 'bingzhan') {
-                        const untilMs = performance.now() + 12000;
-                        for (const s of hitShips) {
-                            if (s.side === e.side) this.shipSkillTags.set(s.id, { six: e.six, untilMs, seq, paid });
-                        }
-                    }
+                    const castAt = performance.now();
+                    if (e.six === 'dizhan') for (const s of hitShips) this.ambushShips.set(s.id, castAt + 12000);
                     if (e.six === 'dizhan') {
                         // 伏兵船驶入：落点水花（陆战落点扬尘的海上对应）
                         for (const s of hitShips) this.fx.push({ k: 'splash', x: s.x, y: s.y, t: 0, big: true });
                     }
                     if (e.six === 'gongzhan' || e.six === 'shengzhan' || e.six === 'hunzhan') {
                         const tgt: NavalSide = e.six === 'hunzhan' ? (e.side === 'attacker' ? 'defender' : 'attacker') : e.side;
-                        this.sideSkillSeq[tgt][e.six] = seq;
-                        this.sideSkillSeq[tgt].paid[e.six] = paid;
-                        // 混战计解除对方攻、胜：同陆战，被混的一方攻胜余效一并清
-                        if (e.six === 'hunzhan') { this.sideSkillSeq[tgt].gongzhan = 0; this.sideSkillSeq[tgt].shengzhan = 0; }
+                        this.skillSince[tgt][e.six === 'gongzhan' ? 'rush' : e.six === 'shengzhan' ? 'shield' : 'panic'] = castAt;
                     }
                     const onLeft = (e.side === 'attacker') !== !!this.init?.followedOnDefenderSide;
-                    this.skillVfx.push({
+                    // 新场面的六计在 FleetView 里画，这里只管老场面
+                    if (!this.fleetView) this.skillVfx.push({
                         six: e.six,
                         side: sideIdx,
                         x: e.x,
                         y: e.y,
                         angle: onLeft ? 0 : Math.PI,
-                        startMs: performance.now(),
-                        dur: 3.4,
-                        playerCast: e.isViewerCast,
-                        paid,
+                        startMs: castAt,
+                        dur: SIX_VFX_SEC,
                         targets: [],
                         points,
                     });
                     if (this.skillVfx.length > 12) this.skillVfx.splice(0, this.skillVfx.length - 12);
-                    const gid = this.init?.[e.side].generalId ?? undefined;
-                    (window as any).game?.combatUI?.onScene13SkillCast?.(
-                        e.side,
-                        e.six,
-                        skillName,
-                        gid,
-                        skillId,
-                        viewer ?? undefined,
-                    );
+                    (window as any).game?.combatUI?.onScene13SkillCast?.(e.side, e.six, skillName);
                     break;
                 }
             }
@@ -1278,7 +1334,7 @@ export class NavalWarLayer {
     }
 
     /** 与陆战 Scene13WarLayer.triggerScene13Skill 同一套规则挑选四字技能名（本将专属技优先，三十六计原书六计保底） */
-    private pickSkillNameAndId(side: NavalSide, six: TacticalSixSet): { skillName: string; skillId: string } {
+    private pickSkillName(side: NavalSide, six: TacticalSixSet): string {
         const sideIdx: 0 | 1 = side === 'attacker' ? 0 : 1;
         const gid = this.init?.[side].generalId ?? null;
         const holdOrRetreatNames = new Set([
@@ -1331,7 +1387,7 @@ export class NavalWarLayer {
             skillName = pool[Math.floor(Math.random() * pool.length)];
             pickedEntry = TACTICAL_SKILL_ENTRIES_V1.find((e) => e.displayName === skillName && !e.ownerGeneralId);
         }
-        return { skillName, skillId: pickedEntry?.id ?? `tac13_${six}` };
+        return skillName;
     }
 
     private cancelBattleBriefing(): void {
@@ -1366,6 +1422,10 @@ export class NavalWarLayer {
             const speakNext = () => {
                 if (!stillThisBattle() || idx >= paras.length) {
                     this.battleBriefingSpeaking = false;
+                    // 开场被播报占着没吹船号，念完两军还没接上就补吹
+                    if (stillThisBattle() && this.active && !this.decided && this.sim?.phase === 'approach') {
+                        audioManager.play('naval_horn', { fadeInMs: 120 });
+                    }
                     return;
                 }
                 speechAnnouncer.announceBriefing(paras[idx++], (skipped) => {
@@ -1396,48 +1456,80 @@ export class NavalWarLayer {
     }
 
     private stopContactSfx(): void {
-        if (!this.contactSfxOn) return;
-        this.contactSfxOn = false;
-        this.contactQuietSec = 0;
-        audioManager.stopSceneLoop('naval_battle_loop');
+        if (this.contactSfxOn) {
+            this.contactSfxOn = false;
+            this.contactQuietSec = 0;
+            audioManager.stopSceneLoop('naval_battle_loop');
+        }
+        if (this.sailSfxOn) {
+            this.sailSfxOn = false;
+            audioManager.stopSceneLoop('naval_march_loop');
+        }
     }
 
-    /** 海战接触交战循环音景（naval_battle_loop）：舰队进入近距交战/接舷时开启，脱离/停战时淡出。播报重叠时由 AudioManager 压到 0.35（与陆战 land_contact 统一，2026-11-20 主人定） */
+    /** 海战双层动态音景：航行/远射期铺海浪船声（naval_march_loop），近距交战/接舷平滑切接战音景并按战船数缩放（naval_battle_loop）。 */
     private tickContactSfx(dt: number): void {
         if (!this.active || this.decided || this.lingering || !this.sim) {
             this.stopContactSfx();
             return;
         }
-        let attAlive = false;
-        let defAlive = false;
-        let hasBoarding = false;
+        let attAlive = 0;
+        let defAlive = 0;
+        let boardingShips = 0;
         for (const s of this.sim.ships) {
             if (s.state !== 'alive') continue;
-            if (s.side === 'attacker') attAlive = true;
-            else defAlive = true;
-            if (s.boardingWith !== null) hasBoarding = true;
+            if (s.side === 'attacker') attAlive++;
+            else defAlive++;
+            if (s.boardingWith !== null) boardingShips++;
         }
-        const inContact = attAlive && defAlive && (this.sim.phase === 'melee' || hasBoarding);
+        const inContact = attAlive > 0 && defAlive > 0 && (this.sim.phase === 'melee' || boardingShips > 0);
         if (inContact) {
+            if (this.sailSfxOn) {
+                this.sailSfxOn = false;
+                audioManager.stopSceneLoop('naval_march_loop');
+            }
             this.contactQuietSec = 0;
+            const engaged = Math.max(boardingShips, Math.min(attAlive + defAlive, 12));
+            const scale = Math.min(1, 0.42 + 0.58 * Math.sqrt(Math.min(1, engaged / 10)));
+            audioManager.setSceneLoopScale('naval_battle_loop', scale, 400);
             if (!this.contactSfxOn) {
                 this.contactSfxOn = true;
                 audioManager.startSceneLoop('naval_battle_loop');
             }
             return;
         }
+        // 航行接近与远距对射阶段：轻铺海浪行船底音
+        if (attAlive > 0 && defAlive > 0 && !this.contactSfxOn) {
+            audioManager.setSceneLoopScale('naval_march_loop', 0.55, 450);
+            if (!this.sailSfxOn) {
+                this.sailSfxOn = true;
+                audioManager.startSceneLoop('naval_march_loop');
+            }
+        } else if (this.sailSfxOn) {
+            this.sailSfxOn = false;
+            audioManager.stopSceneLoop('naval_march_loop');
+        }
         if (!this.contactSfxOn) return;
         this.contactQuietSec += dt;
         if (this.contactQuietSec >= 1.5) {
-            this.stopContactSfx();
+            this.contactSfxOn = false;
+            this.contactQuietSec = 0;
+            audioManager.stopSceneLoop('naval_battle_loop');
         }
     }
 
-    private sfx(key: string, minGap: number): void {
+    /** 海战单发音效按与镜头距离衰减，并带方位参数（与陆战 playBattleSound 对齐） */
+    private playNavalSound(key: string, worldX: number, worldY: number, minGap: number): void {
         const last = this.sfxAt[key] ?? -99;
         if (this.wallT - last < minGap) return;
         this.sfxAt[key] = this.wallT;
-        try { audioManager.play(key as any); } catch { /* 音效失败不影响演出 */ }
+        // 新海战画面有自己的镜头，camWorldX 在那边不动，要问它声源落在屏幕哪里
+        const vw = window.innerWidth, vh = window.innerHeight, xf = this.frameXf(vw, vh);
+        const p = this.fleetView?.toScreen(worldX, worldY)
+            ?? { x: xf.ax + (worldX - NAVAL_WORLD_W / 2) * xf.u, y: xf.ay + (worldY - NAVAL_WORLD_H / 2) * xf.u };
+        const dx = 2 * p.x / vw - 1, dy = 2 * p.y / vh - 1;
+        const volumeScale = Math.max(0.35, 1 / Math.max(1, Math.abs(dx), Math.abs(dy)));
+        try { audioManager.play(key as any, { pan: Math.max(-1, Math.min(1, dx)), volumeScale }); } catch { /* 音效失败不影响演出 */ }
     }
 
     /** 海战不弹底部提示横幅（2026-11-16 主人令：删除提示信息） */
@@ -1467,7 +1559,6 @@ export class NavalWarLayer {
                 : f.k === 'muzzle' ? NavalFxSprites.durationMs('CANNON_MUZZLE') / 1000
                 : f.k === 'deImpact' ? f.dur
                 : f.k === 'ring' ? 1.4
-                : f.k === 'six' ? 1.8
                 : 0.55;
             if (f.t > life) this.fx.splice(i, 1);
         }
@@ -1587,6 +1678,7 @@ export class NavalWarLayer {
         if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, vw, vh);
+        if (this.fleetView) { this.renderFleetOverlay(ctx, vw, vh, cw, ch, dpr); return; }
         const xf = this.frameXf(vw, vh);
         const mapScale = this.mapScaleAt();
         const toS = (x: number, y: number) => ({ x: xf.ax + (x - NAVAL_WORLD_W / 2) * xf.u, y: xf.ay + (y - NAVAL_WORLD_H / 2) * xf.u });
@@ -1683,7 +1775,7 @@ export class NavalWarLayer {
             ctx.save();
             ctx.translate(worldOrigin.x, worldOrigin.y);
             ctx.scale(xf.u, xf.u);
-            drawScene13SkillCastVfx(ctx, this.skillVfx, 'ground', () => 0, vfxNow, true);
+            drawScene13SkillCastVfx(ctx, this.skillVfx, 'ground', () => 0, vfxNow, 'mist');
             ctx.restore();
         }
         while (si < order.length && di < decor.length) {
@@ -1706,7 +1798,7 @@ export class NavalWarLayer {
             ctx.save();
             ctx.translate(worldOrigin.x, worldOrigin.y);
             ctx.scale(xf.u, xf.u);
-            drawScene13SkillCastVfx(ctx, this.skillVfx, 'top', () => 0, vfxNow, true);
+            drawScene13SkillCastVfx(ctx, this.skillVfx, 'top', () => 0, vfxNow, 'mist', (x, y, k, _seed, alpha) => drawDeFxFrame(ctx, 'FX_FIRE_SMALL', x, y, (this.wallT * 0.6 + x * 0.013) % 1, k, alpha));
             ctx.restore();
         }
         for (const s of order) this.drawShipBadge(ctx, s, poses.get(s.id)!, mapScale);
@@ -1738,6 +1830,34 @@ export class NavalWarLayer {
         // ④ 风向罗盘（右上，屏幕坐标）
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         this.drawWindCompass(ctx, vw);
+    }
+
+    /** 新场面盖在上面的一层：船尾势力旗、天气、风向；船、海、烟火和六计都在 FleetView 里 */
+    private renderFleetOverlay(ctx: CanvasRenderingContext2D, vw: number, vh: number, cw: number, ch: number, dpr: number): void {
+        this.drawFleetFlags(ctx);
+        const wq = this.weatherQuery();
+        if (wq) {
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            try { renderTacticalWeather(ctx, cw, ch, wq); } catch { /* 天气失败不影响海战 */ }
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        this.drawWindCompass(ctx, vw);
+    }
+
+    /** 每条船船尾立一面势力旗，与陆战、战略地图同一套旗面和旗号；倒戈时旗放倒，换成新主的旗再竖起来 */
+    private drawFleetFlags(ctx: CanvasRenderingContext2D): void {
+        const init = this.init, now = performance.now();
+        if (!init || !this.fleetView) return;
+        for (const f of this.fleetView.shipFlags()) {
+            const id = init[f.side].factionId || 'panshu', scale = f.h / LegionFlagDrawer.FLAG_HEIGHT;
+            ctx.save();
+            ctx.globalAlpha *= f.alpha;
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.lean);
+            LegionFlagDrawer.drawPole(ctx, { x: 0, y: 0 }, scale, id, FLAG_POLE_RATIO);
+            LegionFlagDrawer.drawFlag(ctx, { x: 0, y: 0 }, 0, scale, now + f.phase * 600, id, init.battleYear ?? undefined, FLAG_POLE_RATIO);
+            ctx.restore();
+        }
     }
 
     /** 屏幕位置 + 16 向帧 + 残差角 + 船长（与 LegionPhalanxDrawer.drawNaval 同一套换算） */
@@ -2286,56 +2406,22 @@ export class NavalWarLayer {
                     ctx.globalAlpha = 1;
                     break;
                 }
-                case 'six': {
-                    const k = Math.min(1, f.t / 1.8);
-                    const fade = k < 0.2 ? k / 0.2 : Math.max(0, (1 - k) / 0.8);
-                    const r = (36 + k * 140) * u;
-                    ctx.save();
-                    ctx.globalAlpha = fade * 0.88;
-                    ctx.strokeStyle = f.color;
-                    ctx.lineWidth = Math.max(2, 4 * (1 - k) * u);
-                    ctx.beginPath();
-                    ctx.ellipse(px, py, r, r * 0.5, 0, 0, Math.PI * 2);
-                    ctx.stroke();
-
-                    const icon = getNavalSixIcon(f.six);
-                    if (icon) {
-                        const sz = 48 * (0.85 + (1 - fade) * 0.18) * Math.max(0.8, u);
-                        ctx.drawImage(icon, px - sz / 2, py - 42 * u - sz / 2, sz, sz);
-                    }
-                    ctx.restore();
-                    break;
-                }
             }
         }
     }
 
-    /** 每条船此刻的六计持续态（同陆战 resolveUnitSkillLayers：多计叠加时显示最新的一计） */
+    /** 每条船此刻挂着哪几计：慢慢起来、快完时慢慢落下 */
     private collectShipSkillStatus(ships: readonly NavalShip[], poses: Map<number, ShipPose>): ShipSkillStatusItem[] {
         const sim = this.sim;
         if (!sim) return [];
-        const now = performance.now();
-        const out: ShipSkillStatusItem[] = [];
+        const now = performance.now(), out: ShipSkillStatusItem[] = [];
+        const k = (left: number, since: number) => left <= 0 ? 0 : Math.min(1, left / 0.8, (now - since) / 600);
         for (const s of ships) {
-            if (s.state !== 'alive' || s.routing) continue;
             const p = poses.get(s.id);
-            if (!p) continue;
-            const seqs = this.sideSkillSeq[s.side];
-            let best: { six: TacticalSixSet; rem: number; seq: number; paid: boolean } | null = null;
-            const consider = (six: TacticalSixSet, rem: number, seq: number, paid: boolean) => {
-                if (rem > 0 && (!best || seq >= best.seq)) best = { six, rem, seq, paid };
-            };
-            consider('gongzhan', sim.skillFrenzyTimer[s.side], seqs.gongzhan, !!seqs.paid.gongzhan);
-            consider('shengzhan', sim.skillShieldTimer[s.side], seqs.shengzhan, !!seqs.paid.shengzhan);
-            consider('hunzhan', sim.skillPanicTimer[s.side], seqs.hunzhan, !!seqs.paid.hunzhan);
-            const tag = this.shipSkillTags.get(s.id);
-            if (tag) {
-                if (now >= tag.untilMs) this.shipSkillTags.delete(s.id);
-                else consider(tag.six, (tag.untilMs - now) / 1000, tag.seq, tag.paid);
-            }
-            const b = best as { six: TacticalSixSet; rem: number; seq: number; paid: boolean } | null;
-            if (!b) continue;
-            out.push({ x: p.x, y: p.y, size: p.len, six: b.six, rem: b.rem, paid: b.paid, hpRatio: s.hp / Math.max(1, s.maxHp), zid: s.id });
+            if (s.state !== 'alive' || s.routing || !p) continue;
+            const at = this.skillSince[s.side], until = this.ambushShips.get(s.id) ?? 0;
+            const shield = k(sim.skillShieldTimer[s.side], at.shield), panic = k(sim.skillPanicTimer[s.side], at.panic), rush = Math.max(k(sim.skillFrenzyTimer[s.side], at.rush), k((until - now) / 1000, until - 12000));
+            if (shield > 0 || panic > 0 || rush > 0) out.push({ x: p.x, y: p.y, size: p.len, ang: p.deg * Math.PI / 180, shield, panic, rush, zid: s.id });
         }
         return out;
     }
@@ -2396,7 +2482,9 @@ export class NavalWarLayer {
         ctx.font = "bold 12px 'Noto Serif SC','SimSun',serif";
         ctx.textAlign = 'center';
         ctx.fillStyle = '#e8dcc0';
-        ctx.fillText('北', cx, cy - R + 13);
+        // 场面转过方向的（FleetSim.tilt），北字跟着转
+        const tilt = sim instanceof FleetSim ? sim.tilt : 0;
+        ctx.fillText('北', cx + Math.sin(tilt) * (R - 9), cy - Math.cos(tilt) * (R - 9) + 4);
         const ax = Math.cos(sim.windAng), ay = Math.sin(sim.windAng);
         ctx.strokeStyle = '#9fd4ff';
         ctx.fillStyle = '#9fd4ff';
@@ -2414,7 +2502,7 @@ export class NavalWarLayer {
         ctx.font = "bold 15px 'Noto Serif SC','SimSun',serif";
         ctx.fillStyle = '#f2e6c8';
         const wName = this.weatherKind && WEATHER_TEXT[this.weatherKind] ? ` · ${WEATHER_TEXT[this.weatherKind].name}` : '';
-        ctx.fillText(windName(sim.windAng) + wName, cx, cy + R + 20);
+        ctx.fillText(windName(sim.windAng - tilt) + wName, cx, cy + R + 20);
         const ww = sim.windwardSide();
         if (ww && this.init) {
             ctx.font = "bold 12px 'Noto Serif SC','SimSun',serif";

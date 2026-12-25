@@ -1,4 +1,3 @@
-import { cultureOfTeamId, cultureTeamColor, cultureTeamName } from '../data/CultureEmblems';
 import {
     HISTORICAL_FACTION_COLORS,
     RANDOM_PALETTE_BLACK_LIGHTNESS_MAX,
@@ -427,7 +426,6 @@ export class FactionManager {
     }
 
     public getFactionColor(id: string): string {
-        if (cultureOfTeamId(id)) return cultureTeamColor(id);
         const faction = this.factions.get(id);
         return faction?.color ?? '#999999';
     }
@@ -436,8 +434,6 @@ export class FactionManager {
         // 🔴 [2026-11-13 主人令「当然要显示势力本名，一切按历史」] 不再用时代泛称顶替势力名
         // 🔴 [2026-11-20 主人令「把叛军删除，不设置叛军势力」] 无主据点（panshu）不是势力，只显示「无主」
         if (id === BLANK_REBEL_FACTION_ID) return '无主';
-        const team = cultureTeamName(id);
-        if (team) return team;
         const faction = this.factions.get(id);
         return faction ? faction.name : '未知势力';
     }

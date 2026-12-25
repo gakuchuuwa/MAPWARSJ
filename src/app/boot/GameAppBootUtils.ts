@@ -74,6 +74,11 @@ export function showGameAppErrorOverlay(message: string): void {
             <button onclick="location.reload()" style="margin-top: 20px; padding: 10px 30px; cursor: pointer;">重试</button>
         `;
     document.body.appendChild(overlay);
+    // 即时战斗常开着直播没人看着：断网或服务重启时赶上加载失败，自己重试，不等人点
+    if (new URLSearchParams(window.location.search).has('quickbattle')) {
+        overlay.querySelector('button')!.textContent = '15 秒后自动重试，点此立即重试';
+        window.setTimeout(() => window.location.reload(), 15_000);
+    }
 }
 
 // ── 启动完成之后的未捕获错误：只在角落显示一小行，不再整屏黑框 ──

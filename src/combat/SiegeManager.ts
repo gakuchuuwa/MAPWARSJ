@@ -514,7 +514,7 @@ export class SiegeManager {
      *
      * 合成的对象只需满足攻城链实际读到的字段（id / name / lat / lng / factionId / type / troops
      * / spawnGeneralUsed / spawnEliteUsed / siege* 标志）。它**不进 `cityManager.getCities()`**，
-     * 所以不会被 AI 当目标、不占据点名额、不参与 50km 间距与四公理审计 —— 与战场单独存表的定位一致。
+     * 所以不会被 AI 当目标、不占据点名额、不参与 45km 间距与四公理审计 —— 与战场单独存表的定位一致。
      */
     private resolveSiegeTarget(siegeData: SiegeData): {
         id: string; name: string; latitude: number; longitude: number;

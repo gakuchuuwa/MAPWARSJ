@@ -1,15 +1,12 @@
 /**
- * 海战场面 · 模拟层（纯逻辑，不碰 DOM / 画布，离线可验算：tools/naval-sim-check.mts）
+ * 海战场面 · 基础模拟层（纯逻辑，不碰 DOM / 画布，离线可验算：tools/naval-sim-check.mts）
  *
- * 🔴 [2026-11-16 主人定「按这个方向做」] 舰队对舰队的海战单独进海战场面：
- *   · 每方约 10 艘（护航 + 旗舰）；船型取战略地图同款，武器照 NavalShipTiers.getNavalWeapons；
- *   · 🔴 [2026-11-19 主人定] 交战阵按军团时代双轨：
- *       古典/封建/城堡 → 横队（line abreast，船头对敌；AI 偏撞角/接舷）；
- *       帝国 → 双列纵队（line ahead / DE Column；AI 偏舷侧射击、不船头冲锋）；
- *   · 打法按帝国时代 DE 的船：弓箭/弩箭（所有船甲板）、标枪（古典撞角船）、火炮、投石、喷火（点燃）、撞角（冲撞后接舷）；
- *   · 🔴 [2026-11-19] 抛射物外观史实优先对照 DE：默认普通箭；加莱系弩箭；火箭非默认；
- *   · 胜负变数都要在画面上看得见：风向（顺风快、上风射得远、火往下风烧，中途可能转风）、
- *     火势蔓延、接舷夺船（打赢换旗）、旗舰被击沉或被夺即全军溃散、逐舰沉没。
+ * 🔴 [2026-12-25 新海战接稳] 主线与经典战打得到的海上 22 场 ＋ 江湖水战 14 场已全部改走新海战（src/naval/fleet/FleetSim.ts）：
+ *   · 船数按史实比例，大的一方最多 40 条（不再限每方 4–10 条）；
+ *   · 阵型按逐场布阵表（src/naval/ships/battles.mjs、array.mjs，32 种阵），不再只分古典横队／帝国双列纵队；
+ *   · 船型与舰队谱走 src/naval/ships/fleets.mjs、types.mjs（133 种立体船模）；
+ *   · 旗舰沉没或被夺只使士气大跌，不再当场全军溃散（除非该场史实如此）。
+ * 本类现作新海战的基类（承载六计、天气、残兵折算、胜负回写），同时保留为随机海战与不开 WebGL2 机器的兜底老场面。
  *
  * 坐标：世界平面 = 屏幕平面（与战略地图海战同一规矩），x 向右、y 向下；航向用屏幕数学角（弧度）。
  */
@@ -84,11 +81,11 @@ const ROUT_END_DELAY = 13;
  */
 const SIX_SEC = 10;
 const SIX_FRAC = 0.10;
-const FRENZY_DMG = 1.2;
-const FRENZY_ATKSPD = 1.2;
-const FRENZY_MOVE = 1.2;
+export const FRENZY_DMG = 1.2;
+export const FRENZY_ATKSPD = 1.2;
+export const FRENZY_MOVE = 1.2;
 const PANIC_TAKEN = 2.5;
-const PANIC_MOVE = 1.1;
+export const PANIC_MOVE = 1.1;
 const DEFECT_INVULN_SEC = 3;
 /** 两计之间至少隔多久（场景秒，同陆战 SKILL_CAST_GAP_SEC） */
 const SKILL_CAST_GAP_SEC = 3.4;
@@ -110,7 +107,7 @@ export const RALLY_GAP_SEC = 20;
  * 拿它把一局拉到直播要的长度（见 tools/naval-sim-check.mts 的时长统计）。
  * 🔴 [2026-11-18 主人「舰船血和兵力槽掉的有点慢，看不出效果」] 0.32 → 0.45（实测平均时长见本次提交说明）。
  */
-const COMBAT_PACE = 0.45;
+export const COMBAT_PACE = 0.45;
 
 interface WeaponSpec {
     range: number;
@@ -228,7 +225,7 @@ export type NavalEvent =
     | { type: 'windShift'; windward: NavalSide | null }
     | { type: 'rout'; side: NavalSide; reason: 'flag' | 'losses' }
     | { type: 'phase'; phase: NavalPhase }
-    | { type: 'sixSkill'; side: NavalSide; six: TacticalSixSet; mult: number; isViewerCast: boolean; x: number; y: number; hitShipIds: number[] }
+    | { type: 'sixSkill'; side: NavalSide; six: TacticalSixSet; mult: number; x: number; y: number; hitShipIds: number[] }
     | { type: 'rally'; side: NavalSide };
 
 export type NavalPhase = 'approach' | 'exchange' | 'melee' | 'rout';
@@ -328,7 +325,7 @@ function makeRng(seed: string): () => number {
     };
 }
 
-function angDiff(a: number, b: number): number {
+export function angDiff(a: number, b: number): number {
     let d = a - b;
     while (d > Math.PI) d -= Math.PI * 2;
     while (d < -Math.PI) d += Math.PI * 2;
@@ -355,32 +352,32 @@ export class NavalBattleSim {
     public routSide: NavalSide | null = null;
     public routAt = 0;
     public result: NavalResult | null = null;
-    private events: NavalEvent[] = [];
-    private readonly rng: () => number;
-    private windShiftAt: number;
-    private windShifted = false;
-    private lastDt = 0;
-    private order: number[] = [];
-    private readonly isWater: (x: number, y: number) => boolean;
+    protected events: NavalEvent[] = [];
+    protected readonly rng: () => number;
+    protected windShiftAt: number;
+    protected windShifted = false;
+    protected lastDt = 0;
+    protected order: number[] = [];
+    protected readonly isWater: (x: number, y: number) => boolean;
     public weatherKind: NavalWeatherKind | null = null;
     public weatherStrength = 0;
     /** 当前天气折算后的乘数（强度插值后） */
-    private wx: WeatherEffect = NO_WEATHER;
+    protected wx: WeatherEffect = NO_WEATHER;
     /** 风由天气接管：不再随机转风 */
-    private windLocked = false;
-    private readonly attackerRight: boolean;
-    private readonly initHp: Record<NavalSide, number> = { attacker: 0, defender: 0 };
+    protected windLocked = false;
+    protected readonly attackerRight: boolean;
+    protected readonly initHp: Record<NavalSide, number> = { attacker: 0, defender: 0 };
     /** 开战船力（战斗面板兵力按它折算：伏兵船、回血、夺船都会让兵力涨过开战数，同陆战按人头算） */
     public getInitialHull(side: NavalSide): number { return this.initHp[side]; }
-    private readonly isScriptMode: boolean;
-    private readonly favored: NavalSide | null;
-    private readonly isFamous: Record<NavalSide, boolean>;
+    protected readonly isScriptMode: boolean;
+    protected readonly favored: NavalSide | null;
+    protected readonly isFamous: Record<NavalSide, boolean>;
     public readonly skillFrenzyTimer: Record<NavalSide, number> = { attacker: 0, defender: 0 };
     public readonly skillShieldTimer: Record<NavalSide, number> = { attacker: 0, defender: 0 };
     public readonly skillPanicTimer: Record<NavalSide, number> = { attacker: 0, defender: 0 };
     /** 【混】敌方每秒掉血比例（占各船满血） */
-    private readonly skillPanicBleedRate: Record<NavalSide, number> = { attacker: 0, defender: 0 };
-    private readonly fleets: Record<NavalSide, NavalFleetInit>;
+    protected readonly skillPanicBleedRate: Record<NavalSide, number> = { attacker: 0, defender: 0 };
+    protected readonly fleets: Record<NavalSide, NavalFleetInit>;
     public readonly skillGauge: Record<NavalSide, number> = { attacker: 0, defender: 0 };
     public readonly skillRateMult: Record<NavalSide, number> = { attacker: 1, defender: 1 };
     public readonly skillRatePerSec: Record<NavalSide, number> = { attacker: 6.25, defender: 6.25 };
@@ -388,14 +385,16 @@ export class NavalBattleSim {
     public readonly lastCastSkill: Record<NavalSide, TacticalSixSet | null> = { attacker: null, defender: null };
     public readonly skillCastSeq: Record<NavalSide, number> = { attacker: 0, defender: 0 };
     public readonly skillAnsweredSeq: Record<NavalSide, number> = { attacker: 0, defender: 0 };
-    private readonly generalIds: Record<NavalSide, string | null>;
-    private readonly recentCastSkills: Record<NavalSide, TacticalSixSet[]> = { attacker: [], defender: [] };
-    private readonly plannedSkill: Record<NavalSide, { key: string; six: TacticalSixSet } | null> = { attacker: null, defender: null };
-    private skillCastCooldown = 0;
+    protected readonly generalIds: Record<NavalSide, string | null>;
+    protected readonly recentCastSkills: Record<NavalSide, TacticalSixSet[]> = { attacker: [], defender: [] };
+    protected readonly plannedSkill: Record<NavalSide, { key: string; six: TacticalSixSet } | null> = { attacker: null, defender: null };
+    protected skillCastCooldown = 0;
     /** 绝地反击冷却（场景秒） */
-    private rallyCd = 0;
-    private readonly mult: Record<NavalSide, { hp: number; dmg: number }>;
-    private readonly initCount: Record<NavalSide, number> = { attacker: 0, defender: 0 };
+    protected rallyCd = 0;
+    protected readonly mult: Record<NavalSide, { hp: number; dmg: number }>;
+    protected readonly initCount: Record<NavalSide, number> = { attacker: 0, defender: 0 };
+    /** 溃散后最多再演几秒收场 */
+    protected get routEndDelay(): number { return ROUT_END_DELAY; }
 
     constructor(init: NavalSimInit) {
         this.rng = makeRng(init.seed || 'naval');
@@ -467,7 +466,7 @@ export class NavalBattleSim {
         this.spawnFleet('defender', init.defender, n);
     }
 
-    private spawnFleet(side: NavalSide, fleet: NavalFleetInit, n: number): void {
+    protected spawnFleet(side: NavalSide, fleet: NavalFleetInit, n: number): void {
         const onLeft = (side === 'attacker') !== this.attackerRight;
         const dirX = onLeft ? 1 : -1;
         // 本方「右翼」：面向敌方时顺时针一侧（heading=0 → +y；heading=π → −y）
@@ -496,12 +495,12 @@ export class NavalBattleSim {
     }
 
     /** 本方交战阵：imperial → 纵队，其余 → 横队 */
-    private formOf(side: NavalSide): 'abreast' | 'column' {
+    protected formOf(side: NavalSide): 'abreast' | 'column' {
         return this.fleets[side].era === 'imperial' ? 'column' : 'abreast';
     }
 
     /** 记下开局相对质心的阵位，接敌前用来拉回队形 */
-    private captureFormOffsets(side: NavalSide): void {
+    protected captureFormOffsets(side: NavalSide): void {
         const c = this.centroid(side);
         if (!c) return;
         for (const s of this.ships) {
@@ -515,7 +514,7 @@ export class NavalBattleSim {
      * 横队（line abreast）：一线船头对敌 + 少量预备 + 旗舰中军略后偏右翼。
      * 桨帆撞角/接舷主战期标准交战阵。
      */
-    private spawnAbreastFleet(
+    protected spawnAbreastFleet(
         n: number,
         fleet: NavalFleetInit,
         baseX: number,
@@ -552,7 +551,7 @@ export class NavalBattleSim {
      * 双列纵队（line ahead / DE Column）：两船宽、沿进军轴列开，旗舰居中段右列。
      * 帝国舷炮/风帆战列交战阵；双列控制纵深，避免与对方舰队开局重叠。
      */
-    private spawnColumnFleet(
+    protected spawnColumnFleet(
         n: number,
         fleet: NavalFleetInit,
         baseX: number,
@@ -590,7 +589,7 @@ export class NavalBattleSim {
     }
 
     /** 这种船吃到本方哪些科技：DE 原表点名加给它的部分连乘（见 NavalShipTechs.generated） */
-    private techMulOf(side: NavalSide, key: string): { arrow: number; heavy: number; range: number; speed: number; hp: number } {
+    protected techMulOf(side: NavalSide, key: string): { arrow: number; heavy: number; range: number; speed: number; hp: number } {
         const out = { arrow: 1, heavy: 1, range: 1, speed: 1, hp: 1 };
         for (const name of this.fleets[side].techs ?? []) {
             const e = NAVAL_SHIP_TECH_EFFECTS[name]?.[key];
@@ -605,7 +604,7 @@ export class NavalBattleSim {
     }
 
     /** 造一艘船（开局列阵与【敌】伏兵船共用）。hpScale：伏兵船按补兵量缩小船体与船员 */
-    private makeShip(side: NavalSide, role: NavalRole, x0: number, y0: number, key: string, heading: number, hpScale: number): NavalShip {
+    protected makeShip(side: NavalSide, role: NavalRole, x0: number, y0: number, key: string, heading: number, hpScale: number): NavalShip {
         const fleet = this.fleets[side];
         const m = this.mult[side];
         const { x, y } = this.nearestWater(x0, y0);
@@ -657,7 +656,7 @@ export class NavalBattleSim {
     }
 
     /** 就近找水面（出生点压在陆地上时用） */
-    private nearestWater(x: number, y: number): { x: number; y: number } {
+    protected nearestWater(x: number, y: number): { x: number; y: number } {
         if (this.isWater(x, y)) return { x, y };
         for (let r = 40; r <= 900; r += 40) {
             for (let k = 0; k < 16; k++) {
@@ -670,7 +669,7 @@ export class NavalBattleSim {
     }
 
     /** 沿某航向往前看：近、中、远三处都是水才算走得通 */
-    private clearAhead(x: number, y: number, ang: number): boolean {
+    protected clearAhead(x: number, y: number, ang: number): boolean {
         const c = Math.cos(ang), sn = Math.sin(ang);
         return this.isWater(x + c * 36, y + sn * 36)
             && this.isWater(x + c * 96, y + sn * 96)
@@ -795,9 +794,8 @@ export class NavalBattleSim {
         this.checkEnd();
     }
 
-    /** 历史模式赢家 1.8 / 输家 0.2；乱斗模式名将 1.5 / 普将 0.5；观众放计恒 1.0 */
-    public computeSixMult(side: NavalSide, isViewerCast: boolean): number {
-        if (isViewerCast) return 1.0;
+    /** 历史模式赢家 1.8 / 输家 0.2；乱斗模式名将 1.5 / 普将 0.5 */
+    public computeSixMult(side: NavalSide): number {
         if (this.isScriptMode && this.favored !== null) {
             return this.favored === side ? HIST_SIX_WIN : HIST_SIX_LOSE;
         }
@@ -808,13 +806,13 @@ export class NavalBattleSim {
         return 1.0;
     }
 
-    public castSixSkill(side: NavalSide, six: TacticalSixSet, isViewerCast: boolean): { mult: number; x: number; y: number } {
+    public castSixSkill(side: NavalSide, six: TacticalSixSet): { mult: number; x: number; y: number } {
         const opp: NavalSide = side === 'attacker' ? 'defender' : 'attacker';
-        const mult = this.computeSixMult(side, isViewerCast);
+        const mult = this.computeSixMult(side);
         const allies = this.ships.filter((s) => s.side === side && s.state === 'alive');
         const enemies = this.ships.filter((s) => s.side === opp && s.state === 'alive');
         const rep = allies.find((s) => s.repRole) ?? allies.find((s) => s.role === 'flag') ?? allies[0];
-        /** 即时三计实际落到的船（敌＝新驶入的伏兵船、并＝倒戈船、败＝被打的船），画面层按它出动画和头顶小图标 */
+        /** 即时三计实际落到的船（敌＝新驶入的伏兵船、并＝倒戈船、败＝被打的船），画面层按它出动画 */
         let hitShipIds: number[] = [];
 
         if (six === 'gongzhan') {
@@ -866,23 +864,21 @@ export class NavalBattleSim {
             x = focusList.reduce((acc, s) => acc + s.x, 0) / focusList.length;
             y = focusList.reduce((acc, s) => acc + s.y, 0) / focusList.length;
         }
-        // 两计不许同时放（观众放计同样占这道间隔，同陆战）
+        // 两计不许同时放（同陆战）
         this.skillCastCooldown = SKILL_CAST_GAP_SEC;
 
         this.lastCastSkill[side] = six;
-        if (!isViewerCast) {
-            this.recentCastSkills[side].push(six);
-            if (this.recentCastSkills[side].length > 3) this.recentCastSkills[side].shift();
-            this.skillCastSeq[side]++;
-            this.skillAnsweredSeq[side] = this.skillCastSeq[opp];
-            this.plannedSkill[side] = null;
-        }
-        this.events.push({ type: 'sixSkill', side, six, mult, isViewerCast, x, y, hitShipIds });
+        this.recentCastSkills[side].push(six);
+        if (this.recentCastSkills[side].length > 3) this.recentCastSkills[side].shift();
+        this.skillCastSeq[side]++;
+        this.skillAnsweredSeq[side] = this.skillCastSeq[opp];
+        this.plannedSkill[side] = null;
+        this.events.push({ type: 'sixSkill', side, six, mult, x, y, hitShipIds });
         return { mult, x, y };
     }
 
     /** 敌方受六计的船按「随机一排 → 其余排 → 旗舰最后」排队；同排内船力小的在前（好整艘处理） */
-    private sixVictims(opp: NavalSide, skipInvuln: boolean): NavalShip[] {
+    protected sixVictims(opp: NavalSide, skipInvuln: boolean): NavalShip[] {
         const list = this.ships.filter((s) => s.side === opp && s.state === 'alive' && !(skipInvuln && s.defectInvulnT > 0));
         const rows = (['front', 'main', 'back'] as const).filter((r) => list.some((s) => s.role === r));
         const first = rows.length ? rows[Math.floor(this.rng() * rows.length)] : null;
@@ -890,7 +886,7 @@ export class NavalBattleSim {
         return list.sort((a, b) => rank(a) - rank(b) || a.hp - b.hp);
     }
 
-    private breakBoarding(s: NavalShip): void {
+    protected breakBoarding(s: NavalShip): void {
         const partner = this.getShip(s.boardingWith);
         if (partner && partner.boardingWith === s.id) partner.boardingWith = null;
         s.boardingWith = null;
@@ -902,7 +898,7 @@ export class NavalBattleSim {
      * 沿敌阵斜后翼把出生点推到战场外沿（屏边观感），再朝敌阵中心冲入；
      * 不再用旧的「敌阵旁 380/420」近距刷船。不复制唯一旗舰模。
      */
-    private spawnAmbush(side: NavalSide, quota: number): number[] {
+    protected spawnAmbush(side: NavalSide, quota: number): number[] {
         const opp: NavalSide = side === 'attacker' ? 'defender' : 'attacker';
         const fleet = this.fleets[side];
         const keys = [fleet.rowShipKeys?.main, fleet.rowShipKeys?.front, fleet.rowShipKeys?.back, fleet.shipKey]
@@ -954,7 +950,7 @@ export class NavalBattleSim {
     }
 
     /** 从原点沿方向推到战场矩形外沿内侧（inset 像素），供伏兵从屏边杀入 */
-    private pointOnWorldEdge(ox: number, oy: number, dx: number, dy: number, inset: number): { x: number; y: number } {
+    protected pointOnWorldEdge(ox: number, oy: number, dx: number, dy: number, inset: number): { x: number; y: number } {
         const len = Math.hypot(dx, dy) || 1;
         const ux = dx / len;
         const uy = dy / len;
@@ -968,7 +964,7 @@ export class NavalBattleSim {
     }
 
     /** 【并】敌船倒戈：整艘能凑进 quota 的就换旗；凑不满一艘的零头从敌船身上转到本方最伤的船上 */
-    private defectShips(side: NavalSide, opp: NavalSide, quota: number): number[] {
+    protected defectShips(side: NavalSide, opp: NavalSide, quota: number): number[] {
         let left = quota;
         const ids: number[] = [];
         const victims = this.sixVictims(opp, true);
@@ -1010,7 +1006,7 @@ export class NavalBattleSim {
     }
 
     /** 【败】直接歼灭敌方 quota 船力：先整艘打沉，剩下的零头打在下一艘身上 */
-    private strikeShips(opp: NavalSide, quota: number): number[] {
+    protected strikeShips(opp: NavalSide, quota: number): number[] {
         let left = quota;
         const ids: number[] = [];
         for (const v of this.sixVictims(opp, false)) {
@@ -1027,7 +1023,7 @@ export class NavalBattleSim {
     }
 
     /** 六计在船上的持续效果：【胜】回血、【混】掉血、【并】倒戈无敌倒计时 */
-    private stepSkillShips(dt: number): void {
+    protected stepSkillShips(dt: number): void {
         for (const s of this.ships) {
             if (s.state !== 'alive') continue;
             if (s.defectInvulnT > 0) s.defectInvulnT = Math.max(0, s.defectInvulnT - dt);
@@ -1043,12 +1039,12 @@ export class NavalBattleSim {
     }
 
     /** 受伤倍率：【胜】无敌 / 倒戈无敌 = 0，【混】×2.5 */
-    private takenMul(s: NavalShip): number {
+    protected takenMul(s: NavalShip): number {
         if (this.skillShieldTimer[s.side] > 0 || s.defectInvulnT > 0) return 0;
         return this.skillPanicTimer[s.side] > 0 ? PANIC_TAKEN : 1;
     }
 
-    private isPanicked(s: NavalShip): boolean {
+    protected isPanicked(s: NavalShip): boolean {
         return this.skillPanicTimer[s.side] > 0 && !s.routing;
     }
 
@@ -1116,7 +1112,7 @@ export class NavalBattleSim {
         return six;
     }
 
-    private stepSixSkills(dt: number): void {
+    protected stepSixSkills(dt: number): void {
         for (const side of ['attacker', 'defender'] as const) {
             if (this.skillFrenzyTimer[side] > 0) this.skillFrenzyTimer[side] = Math.max(0, this.skillFrenzyTimer[side] - dt);
             if (this.skillShieldTimer[side] > 0) this.skillShieldTimer[side] = Math.max(0, this.skillShieldTimer[side] - dt);
@@ -1151,20 +1147,20 @@ export class NavalBattleSim {
                 const manual = this.queuedSkill[side];
                 this.queuedSkill[side] = null;
                 const chosen = manual ?? this.getAutoNextSkill(side);
-                this.castSixSkill(side, chosen, false);
+                this.castSixSkill(side, chosen);
                 break;
             }
         }
     }
 
-    private updateWind(): void {
+    protected updateWind(): void {
         if (this.windLocked || this.windShifted || this.time < this.windShiftAt) return;
         this.windShifted = true;
         this.windAng += (this.rng() < 0.5 ? 1 : -1) * (1.7 + this.rng() * 1.1);
         this.events.push({ type: 'windShift', windward: this.windwardSide() });
     }
 
-    private updateBurn(s: NavalShip, dt: number, windward: NavalSide | null): void {
+    protected updateBurn(s: NavalShip, dt: number, windward: NavalSide | null): void {
         if (s.burnT <= 0) return;
         s.burnT -= dt * this.wx.burnOut;   // 雨雪天火灭得快
         this.damage(s, 1.7 * dt, 0.7 * dt, null);
@@ -1183,14 +1179,14 @@ export class NavalBattleSim {
         void windward;
     }
 
-    private ignite(s: NavalShip): void {
+    protected ignite(s: NavalShip): void {
         if (s.state !== 'alive') return;
         const fresh = s.burnT <= 0;
         s.burnT = Math.max(s.burnT, 9 + this.rng() * 7);
         if (fresh) this.events.push({ type: 'ignite', side: s.side, x: s.x, y: s.y, shipId: s.id, isFlag: s.role === 'flag' });
     }
 
-    private pickTarget(s: NavalShip): void {
+    protected pickTarget(s: NavalShip): void {
         const cur = this.getShip(s.targetId);
         if (cur && cur.state === 'alive' && cur.side !== s.side && this.rng() > 0.01) {
             // 正在打的目标太远了才换
@@ -1217,14 +1213,14 @@ export class NavalBattleSim {
         s.targetId = best ? best.id : null;
     }
 
-    private maxRange(s: NavalShip): number {
+    protected maxRange(s: NavalShip): number {
         let r = 0;
         for (const w of s.weapons) if (w !== 'ram') r = Math.max(r, WEAPON_SPECS[w].range);
         // 海雾 / 暴雨看不远：射程缩短，远程船也只能往前凑
         return (r || 200) * this.wx.range * s.tech.range;
     }
 
-    private isMelee(s: NavalShip): boolean {
+    protected isMelee(s: NavalShip): boolean {
         if (s.routing) return false;
         // 纵队：舷侧射击为主，不船头冲撞（帝国战列线）
         if (this.formOf(s.side) === 'column') return false;
@@ -1232,7 +1228,7 @@ export class NavalBattleSim {
         return s.role === 'front' || (s.weapons.includes('ram') && s.role === 'main');
     }
 
-    private steer(s: NavalShip, dt: number): void {
+    protected steer(s: NavalShip, dt: number): void {
         const t = this.getShip(s.targetId);
         const column = this.formOf(s.side) === 'column';
         let desired = s.heading;
@@ -1427,7 +1423,7 @@ export class NavalBattleSim {
         }
     }
 
-    private fireWeapons(s: NavalShip, dt: number, windward: NavalSide | null): void {
+    protected fireWeapons(s: NavalShip, dt: number, windward: NavalSide | null): void {
         const t = this.getShip(s.targetId);
         for (const w of s.weapons) {
             if (w === 'ram') continue;
@@ -1485,7 +1481,7 @@ export class NavalBattleSim {
         }
     }
 
-    private updateProjectiles(dt: number): void {
+    protected updateProjectiles(dt: number): void {
         for (let i = this.projectiles.length - 1; i >= 0; i--) {
             const p = this.projectiles[i];
             p.t += dt;
@@ -1512,7 +1508,7 @@ export class NavalBattleSim {
         }
     }
 
-    private damage(s: NavalShip, hp: number, crew: number, _from: NavalSide | null): void {
+    protected damage(s: NavalShip, hp: number, crew: number, _from: NavalSide | null): void {
         if (s.state !== 'alive') return;
         const k = this.takenMul(s) * COMBAT_PACE;
         s.hp -= hp * k;
@@ -1521,7 +1517,7 @@ export class NavalBattleSim {
         if (s.hp <= 0) this.sink(s);
     }
 
-    private sink(s: NavalShip): void {
+    protected sink(s: NavalShip): void {
         if (s.state !== 'alive') return;
         s.hp = 0;
         s.state = 'sinking';
@@ -1535,7 +1531,7 @@ export class NavalBattleSim {
     }
 
     /** 撞角冲撞 / 贴舷接舷 */
-    private resolveContacts(): void {
+    protected resolveContacts(): void {
         const list = this.ships;
         for (let i = 0; i < list.length; i++) {
             const a = list[i];
@@ -1597,7 +1593,7 @@ export class NavalBattleSim {
         }
     }
 
-    private updateBoarding(s: NavalShip, dt: number): void {
+    protected updateBoarding(s: NavalShip, dt: number): void {
         const o = this.getShip(s.boardingWith);
         if (!o || o.state !== 'alive' || o.boardingWith !== s.id) { s.boardingWith = null; return; }
         if (s.id > o.id) return;   // 一对只算一次
@@ -1673,7 +1669,7 @@ export class NavalBattleSim {
         }
     }
 
-    private capture(ship: NavalShip, by: NavalShip): void {
+    protected capture(ship: NavalShip, by: NavalShip): void {
         const wasFlag = ship.role === 'flag';
         const fromSide = ship.side;
         const moved = Math.max(8, by.crew * 0.3);
@@ -1691,7 +1687,7 @@ export class NavalBattleSim {
         if (wasFlag) this.startRout(fromSide, 'flag');
     }
 
-    private startRout(side: NavalSide, reason: 'flag' | 'losses'): void {
+    protected startRout(side: NavalSide, reason: 'flag' | 'losses'): void {
         if (this.routSide) return;
         this.routSide = side;
         this.routAt = this.time;
@@ -1703,7 +1699,7 @@ export class NavalBattleSim {
         this.events.push({ type: 'rout', side, reason });
     }
 
-    private updatePhase(): void {
+    protected updatePhase(): void {
         let next: NavalPhase = this.phase;
         if (this.routSide) next = 'rout';
         else if (this.ships.some((s) => s.boardingWith !== null) || this.minGap() < 140) next = 'melee';
@@ -1721,7 +1717,7 @@ export class NavalBattleSim {
         }
     }
 
-    private minGap(): number {
+    protected minGap(): number {
         let best = Infinity;
         for (const a of this.ships) {
             if (a.side !== 'attacker' || a.state !== 'alive') continue;
@@ -1734,7 +1730,7 @@ export class NavalBattleSim {
         return best;
     }
 
-    private strength(side: NavalSide): number {
+    protected strength(side: NavalSide): number {
         let hp = 0;
         for (const s of this.ships) {
             if (s.side !== side) continue;
@@ -1744,14 +1740,14 @@ export class NavalBattleSim {
         return Math.max(0, Math.min(1, hp / (this.initHp[side] || 1)));
     }
 
-    private checkEnd(): void {
+    protected checkEnd(): void {
         const a = this.countAlive('attacker');
         const d = this.countAlive('defender');
         let winner: NavalSide | null = null;
         if (a === 0 && d === 0) winner = this.routSide === 'attacker' ? 'defender' : 'attacker';
         else if (a === 0) winner = 'defender';
         else if (d === 0) winner = 'attacker';
-        else if (this.routSide && this.time - this.routAt > ROUT_END_DELAY) winner = this.routSide === 'attacker' ? 'defender' : 'attacker';
+        else if (this.routSide && this.time - this.routAt > this.routEndDelay) winner = this.routSide === 'attacker' ? 'defender' : 'attacker';
         else if (this.time >= NAVAL_TIME_LIMIT) winner = this.strength('attacker') >= this.strength('defender') ? 'attacker' : 'defender';
         if (!winner) return;
         const loser: NavalSide = winner === 'attacker' ? 'defender' : 'attacker';

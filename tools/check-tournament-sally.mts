@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { buildFortifiedRectRingOnGrid, buildCornerGateRectRingOnGrid, PASS_SQUARE_RINGS } from '../src/systems/cityWallShared';
 import { fortFootprint, tournamentFortBuildings } from '../src/systems/tournamentFortLayout';
 import { createRandom } from '../src/ui/scene13/Random';
+import { TournamentFinale } from '../src/ui/scene13/Scene13Finale';
 const node = (): any => ({ style: {}, dataset: {}, classList: { add() {}, remove() {}, toggle() {} }, getContext: () => null, appendChild() {}, append() {}, addEventListener() {}, removeEventListener() {}, setAttribute() {}, querySelector: () => null, querySelectorAll: () => [] });
 const store = { getItem: () => null, setItem() {}, removeItem() {} };
 Object.assign(globalThis, { window: globalThis, Image: class {}, Audio: class { addEventListener() {} }, HTMLElement: class {}, localStorage: store, sessionStorage: store,
@@ -39,7 +40,7 @@ function make(nPer: number, foeAt: [number, number], keys: string[], turn: numbe
     const spawns = keys.map((key, lane) => ({ f: 1, key, pop: 1, pool: 0, x: 0, y: 0, lane, row: 0, spawned: 0, slotN: 0 }));
     Object.assign(L, { worldCX: CX, worldCY: CY, battleSec: 1, deployT: 0, battleType: 'field', marching: false, advanceVec: [{ x: 1, y: 0 }, { x: -1, y: 0 }], sideVec: [{ x: 0, y: 1 }, { x: 0, y: 1 }], spawnTick() {}, checkEnd() {}, stepArrowTowers() {}, stepEffects() {}, tickScene13Skills() {}, convertTournamentSiege() {},
         decorSprites: sprites, wallGates: walls, defBuildings: blds, spawns, troopsPerSprite: 10, canvas: {}, groundLayerGL: { isIce: false, isWaterAt: () => false, terrainSpeedAt: () => 1, elevationLevelAt: () => 0, elevationLiftAt: () => 0 },
-        tournament: { pools: spawns, reserves: [[], []], gates: [], cultures: ['A', 'B'], waveOut: [5, 5], sentries: [0, 0], viewerSquads: [0, 0], blasts: [{ gid: null, used: [], nextSec: 0 }, { gid: null, used: [], nextSec: 0 }] } });
+        tournament: { finale: new TournamentFinale(), pools: spawns, reserves: [[], []], gates: [], cultures: ['A', 'B'], waveOut: [5, 5], heirs: [[], []], sentries: [0, 0], viewerSquads: [0, 0], blasts: [{ gid: null, used: [], nextSec: 0 }, { gid: null, used: [], nextSec: 0 }] } });
     const c = L.tournamentFortCenter(1), men: any[] = [];
     const man = (f: 0 | 1, key: string, x: number, y: number, i: number, lane: number, dep = 0, slotY = 0): any => ({ f, key, lane, zid: i, x, y, tx: x, ty: y, prevX: x, prevY: y, anchorX: x, anchorY: y, y0: y, hp: 1e9, dir: 0, ph: 0, st: 0, foe: null, next: (i % 6) * .03, fightT: 0, aimT: (i % 15) * .033, fadeT: 0, sepX: 0, sepY: 0, netT: 0, stuckT: 0, stepMax: 0, jx: Math.random() * 40 - 20, jy: Math.random() * 40 - 20, dep, slotY, pop: 1, claims: 0, claimsNext: 0, atkers: 0, atkNext: 0, lock: 0 });
     keys.forEach((key, lane) => { for (let k = 0; k < nPer; k++) {

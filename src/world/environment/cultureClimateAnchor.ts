@@ -30,7 +30,7 @@ export const CULTURE_CLIMATE_ANCHOR: Readonly<Record<string, CultureClimateAncho
     MONGOL:       { lat: 47.92, lng: 106.92, region: '漠北草原' },
     XIANBEI:      { lat: 43.88, lng: 116.09, region: '锡林郭勒草原' },
     TIBET:        { lat: 29.65, lng: 91.14,  region: '吐蕃拉萨高原' },
-    JAPAN:        { lat: 35.01, lng: 135.77, region: '京都畿内' },
+    JAPAN:        { lat: 35.0254, lng: 135.7621, region: '京都畿内' },
     KOREA:        { lat: 37.57, lng: 126.98, region: '朝鲜半岛汉城' },
 
     // ── 东南亚与南亚 ──

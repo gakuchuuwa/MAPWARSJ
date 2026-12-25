@@ -1,7 +1,7 @@
 import {FACTION_GENERALS, formatLegionEliteName, formatLegionGeneralName, getFactionIdOfGeneral, getGeneralRecordByGeneralId, setGeneralPortraitOverride} from '../data/FactionGenerals';
 import { isBlankRebelFaction } from '../data/RebelFaction';
 import { FACTIONS } from '../data/factions';
-import { CULTURE_TEAM_PREFIX, cultureTeamName, getCultureEmblemFile } from '../data/CultureEmblems';
+import { cultureShortName, getCultureEmblemFile } from '../data/CultureEmblems';
 import { registerPortraitPathRuntime, unregisterPortraitPathRuntime } from '../config/portrait_defaults';
 import { Battle, IBattleUnit } from '../core/CombatSystem';
 import { BattleField } from '../core/BattleField';
@@ -112,6 +112,8 @@ const T = COMBAT_UI_TOKENS;
 /** 滑入/技能脉冲把立绘框放大到 1.045（transform-origin: center bottom），最宽时刻按这个算 */
 /** 第二、三阶段的落点（主人定 80% 左右），与兵力比无关 */
 const CLASH_STALEMATE_PCT = 77;
+/** F2 立绘校正能不能用：要有写盘接口（tools/portrait-api.ts），只有开发版和直播打包版接了 */
+const PORTRAIT_EDIT = import.meta.env.DEV || import.meta.env.MODE === 'live';
 /** 第三阶段内部切分：前 5/6 相持（5 秒），后 1/6 断崖（1 秒） */
 const BAR_CLIFF_START = 5 / 6;
 /**
@@ -709,9 +711,8 @@ export class CombatUI {
         this.container = this.createContainer();
         this.createElements();
         document.body.appendChild(this.container);
-        // F2 立绘校正/绑定是开发期专用工具（依赖 dev-only 写盘 API），与右侧调试面板一样
-        // 仅在 DEV 启用；生产构建 import.meta.env.DEV 恒为 false，此调用被 dead-code 剥离。
-        if (import.meta.env.DEV) {
+        // F2 立绘校正／绑定要写盘接口：开发版和直播打包版（tools/live-server）都有，线上版没有，不装热键
+        if (PORTRAIT_EDIT) {
             this.setupCorrectorHotkeys();
         }
     }
@@ -2587,7 +2588,7 @@ export class CombatUI {
             shengzhan: '【胜】固己防：解除己方混乱，10秒内全军无敌，并加一万兵一成的血量',
             dizhan: '【敌】伏兵偷袭：己方在场兵力的二成从敌后杀出，至少两千人',
             hunzhan: '【混】乱敌阵：驱散敌方增益，敌军混乱10秒，不能还手、受伤加重五成，并掉一万兵一成的血量',
-            bingzhan: '【并】夺敌兵：敌方在场兵力的一成倒戈，至少一千人',
+            bingzhan: '【并】夺敌兵：敌方在场兵力的一成临阵倒戈，至少一千人，正在交战的先倒戈',
             baizhan: '【败】减敌兵：敌方在场兵力的二成当场折损，至少两千人',
         };
         const SIX_LIST: { key: TacticalSixSet; char: string; sub: string; tip: string }[] = [
@@ -2595,7 +2596,7 @@ export class CombatUI {
             { key: 'shengzhan', char: '胜', sub: '无敌', tip: '【胜】固己防：解除己方混乱，10秒内全军无敌并持续涨全军10%总血量（残血回满、满血突破上限）\n点击钦定/取消下次释放' },
             { key: 'dizhan', char: '敌', sub: '偷袭', tip: '【敌】伏兵偷袭：立即征召10%初始兵力作为伏兵从敌方斜后方杀出\n点击钦定/取消下次释放' },
             { key: 'hunzhan', char: '混', sub: '乱阵', tip: '【混】乱敌阵：驱散敌方已生效的增益，令敌军混乱10秒（四处乱跑、无法攻击、持续掉全军10%总血量，且受到伤害×2.5）\n点击钦定/取消下次释放' },
-            { key: 'bingzhan', char: '并', sub: '夺兵', tip: '【并】夺敌兵：策反敌方总兵力10%倒戈为己方，并获得3秒倒戈后无敌（先取前线在场兵，不够从敌方下一波继续）\n点击钦定/取消下次释放' },
+            { key: 'bingzhan', char: '并', sub: '夺兵', tip: '【并】夺敌兵：策反敌方总兵力10%倒戈为己方，并获得3秒倒戈后无敌（正在交战的先倒戈，不够取离阵前最近的，再不够从敌方下一波继续）\n点击钦定/取消下次释放' },
             { key: 'baizhan', char: '败', sub: '减兵', tip: '【败】减敌兵：折损敌方总兵力10%（前线敌兵当场阵亡、全部留尸，不够从敌方下一波继续）\n点击钦定/取消下次释放' },
         ];
 
@@ -2723,7 +2724,7 @@ export class CombatUI {
             const column = document.createElement('div');
             column.className = 'qt-roster ' + (left ? 'qt-left' : 'qt-right') + (f ? ' qt-def' : ' qt-att');
             const cultureKey = cultures?.[f];
-            const cultureLabel = cultureKey ? (cultureTeamName(CULTURE_TEAM_PREFIX + cultureKey) ?? cultureKey) : '';
+            const cultureLabel = cultureKey ? cultureShortName(cultureKey) : '';
             const teamName = names?.[f]?.trim() ?? '';
             if (cultureLabel || teamName) {
                 const banner = document.createElement('div');
@@ -5311,7 +5312,6 @@ export class CombatUI {
 
     /**
      * 战术模式（Scene13）武将自放技能语音：武将名 + 四字计名 + 精锐番号 + 对应六计八字诀。
-     * 观众献计（viewer !== undefined）已由 ViewerLive 播晓晓感谢语音，此处仅播 AI 武将自身释放。
      */
     private announceScene13GeneralSkillVoice(
         side: 'attacker' | 'defender',
@@ -5362,16 +5362,12 @@ export class CombatUI {
     }
 
     /**
-     * 战术六计 Cut-in：玩家／观众释放是直播的上屏时刻，金字、金光并显示献计名字；
-     * 武将自己释放只保留短小计名，不再放大立绘，不抢玩家释放的视觉重心。
+     * 战术六计 Cut-in：立绘上出计名大字，3 秒。六计只由武将自己放（2026-12-25 主人令观众不能放技能）。
      */
     public onScene13SkillCast(
         side: 'attacker' | 'defender',
         sixSet: TacticalSixSet,
         displayName: string,
-        _generalId?: string,
-        _skillId?: string,
-        viewer?: { name: string; paid: boolean },
     ): void {
         if (!this.scene13LayoutOn) {
             const war = (window as any).game?.scene13War;
@@ -5381,65 +5377,46 @@ export class CombatUI {
         }
         // 占用统一 Cut-in 闸门（错开由 Scene13WarLayer 的游戏秒＋真实秒双闸保证，此处不再顺延，保持技效与大字同刻）
         this.skillCutInBusyUntil = Date.now() + CombatUI.SKILL_CUTIN_GAP_MS;
-        audioManager.playScene13SkillSfx(sixSet, viewer !== undefined);
+        audioManager.playScene13SkillSfx(sixSet);
         if (!this.scene13LayoutOn) return;
         // 战术模式内武将自动释放六计只播 DE 六计专属音效 + 立绘大字 Cut-in，不再播放 TTS 语音播报（防遮盖 DE 战场音效及阻塞放计）
 
         const frame = this.sideElement(side, this.leftPortraitFrame, this.rightPortraitFrame);
         if (!frame) return;
-        // 观众献计：屏幕正中特大字、停 5 秒（直播间要看清是谁献的计；放在立绘上会被屏幕边裁掉）；
-        // 武将自放仍挂立绘、3 秒。新大字顶掉旧大字，免得叠字。
-        const durMs = viewer ? 5000 : 3000;
-        const host: HTMLElement = viewer ? document.body : frame;
-        host.querySelectorAll(viewer ? ':scope > [data-skill-cutin]' : '[data-skill-cutin]').forEach((el) => el.remove());
+        // 新大字顶掉旧大字，免得叠字
+        frame.querySelectorAll('[data-skill-cutin]').forEach((el) => el.remove());
         const cutIn = document.createElement('div');
         cutIn.dataset.skillCutin = '1';
-        if (viewer) {
-            const by = document.createElement('div');
-            by.textContent = `${viewer.name} 献计`;
-            by.style.cssText = `
-                display: inline-block; margin-bottom: ${uiPx(10)};
-                font-size: ${uiPx(68)}; font-weight: 700; font-style: normal; letter-spacing: ${uiPx(3)};
-                color: ${viewer.paid ? '#ffe08a' : '#ffd700'};
-                ${viewer.paid ? `border: 1px solid rgba(255, 215, 0, 0.85); border-radius: 4px; padding: 0 ${uiPx(10)}; background: rgba(60, 40, 0, 0.6);` : ''}
-            `;
-            const name = document.createElement('div');
-            name.textContent = displayName;
-            cutIn.append(by, name);
-        } else {
-            cutIn.textContent = displayName;
-        }
+        cutIn.textContent = displayName;
         const isAtt = side === 'attacker';
-        const isVisualLeft = frame === this.leftPortraitFrame;
-        const cutInLeft = viewer ? (isVisualLeft ? '28%' : '72%') : '50%';
         const coreGlow = isAtt ? 'rgba(255, 100, 0, 1)' : 'rgba(0, 150, 255, 1)';
         const wideGlow = isAtt ? 'rgba(255, 50, 0, 0.8)' : 'rgba(0, 100, 255, 0.8)';
         cutIn.style.cssText = `
-            position: ${viewer ? 'fixed' : 'absolute'};
-            top: ${viewer ? '34%' : '70%'};
-            left: ${cutInLeft};
+            position: absolute;
+            top: 70%;
+            left: 50%;
             transform: translate(-50%, -50%) scale(0.5);
             text-align: center;
-            color: ${viewer ? '#ffd700' : '#ffffff'};
-            font-size: ${uiPx(viewer ? (viewer.paid ? 136 : 124) : 46)};
+            color: #ffffff;
+            font-size: ${uiPx(46)};
             font-weight: 900;
             font-family: 'Noto Serif SC', serif;
             font-style: italic;
             letter-spacing: ${uiPx(4)};
             pointer-events: none;
-            z-index: ${viewer ? 10060 : 100};
+            z-index: 100;
             text-shadow:
                 0 2px 2px rgba(0,0,0,0.9),
                 0 0 10px ${coreGlow},
                 0 0 20px ${coreGlow},
                 0 0 40px ${wideGlow},
                 0 10px 20px rgba(0,0,0,0.9);
-            animation: skill-cut-in ${durMs}ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: skill-cut-in 3000ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
             will-change: transform, opacity;
             white-space: nowrap;
         `;
-        host.appendChild(cutIn);
-        window.setTimeout(() => cutIn.remove(), durMs);
+        frame.appendChild(cutIn);
+        window.setTimeout(() => cutIn.remove(), 3000);
     }
 
     public isBoundToBattleField(battleField: BattleField): boolean {
@@ -5693,7 +5670,7 @@ export class CombatUI {
      * 这里让战斗打开时就同步，立绘直接按最新调校显示。
      */
     private refreshCorrectorDataOnBattleOpen(): void {
-        if (!import.meta.env.DEV) return;
+        if (!PORTRAIT_EDIT) return;
         // F2 使用中 / 有未写盘的改动或待绑图时不碰内存数据，避免覆盖手上的调整
         if (this.correctorOpen || this.correctorDirtyPaths.size > 0 || this.portraitBindStaging.length > 0) return;
         const now = Date.now();
@@ -6651,16 +6628,21 @@ export class CombatUI {
         return { color: '#dcfaea', bg: 'linear-gradient(180deg, rgba(20, 76, 52, 0.95), rgba(8, 34, 22, 0.98))', border: 'rgba(92, 198, 146, 0.85)' };
     }
 
+    /** 江上、湖上打的写「水战」；数据里仍归「海战」一类 */
+    private battleKindText(kindLabel: '野战' | '攻城' | '守城' | '海战'): string {
+        return kindLabel === '海战' && (window as any).game?.navalWar?.isInland?.() ? '水战' : kindLabel;
+    }
+
     private renderBattleKindBadgeHtml(kindLabel: '野战' | '攻城' | '守城' | '海战'): string {
         const th = this.getBattleKindTheme(kindLabel);
-        return `<span class="combat-battle-kind-badge" style="display:inline-flex;align-items:center;padding:2px 7px;margin-right:8px;border-radius:4px;font-family:'Noto Serif SC','SimSun',serif;font-size:11.5px;font-weight:900;line-height:1.15;letter-spacing:1.2px;color:${th.color};background:${th.bg};border:1px solid ${th.border};box-shadow:0 2px 5px rgba(0,0,0,0.78),inset 0 1px 0 rgba(255,255,255,0.16);vertical-align:middle;">${kindLabel}</span>`;
+        return `<span class="combat-battle-kind-badge" style="display:inline-flex;align-items:center;padding:2px 7px;margin-right:8px;border-radius:4px;font-family:'Noto Serif SC','SimSun',serif;font-size:11.5px;font-weight:900;line-height:1.15;letter-spacing:1.2px;color:${th.color};background:${th.bg};border:1px solid ${th.border};box-shadow:0 2px 5px rgba(0,0,0,0.78),inset 0 1px 0 rgba(255,255,255,0.16);vertical-align:middle;">${this.battleKindText(kindLabel)}</span>`;
     }
 
     private syncBattleKindUI(kindLabel: '野战' | '攻城' | '守城' | '海战'): void {
         this.currentBattleKindLabel = kindLabel;
         if (this.techDividerKindBadge) {
             const th = this.getBattleKindTheme(kindLabel);
-            this.techDividerKindBadge.textContent = kindLabel;
+            this.techDividerKindBadge.textContent = this.battleKindText(kindLabel);
             this.techDividerKindBadge.style.color = th.color;
             this.techDividerKindBadge.style.background = th.bg;
             this.techDividerKindBadge.style.border = `1px solid ${th.border}`;

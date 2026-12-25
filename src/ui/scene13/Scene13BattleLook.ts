@@ -36,10 +36,11 @@ export function decorFilterOf(asset: string): string {
 }
 
 const graded = new WeakMap<object, Map<string, HTMLCanvasElement>>();
-/** 把一帧图调好色存起来；同一帧全场只调一次。取不到画布时返回 null，照画原图。 */
+/** 把一帧图调好色存起来；同一帧全场只调一次。倒塌长条图不入画布缓存，避免每栋建筑钉死上百张离屏画布。 */
 export function gradedDecorFrame(
     img: HTMLImageElement | HTMLCanvasElement, asset: string, sx: number, sy: number, sw: number, sh: number,
 ): HTMLCanvasElement | null {
+    if (asset.startsWith('BUILDINGANIM:') && asset.endsWith('_DESTR')) return null;
     let frames = graded.get(img);
     if (!frames) graded.set(img, frames = new Map());
     const key = `${sx},${sy}`;
@@ -54,6 +55,19 @@ export function gradedDecorFrame(
     g.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
     frames.set(key, cv);
     return cv;
+}
+
+/** 释放某张地物/建筑图对应的全部调色离屏画布（立刻归还像素缓冲，不等 GC）。 */
+export function releaseGradedDecor(img: object | null | undefined): void {
+    if (!img) return;
+    const frames = graded.get(img);
+    if (!frames) return;
+    for (const cv of frames.values()) {
+        cv.width = 0;
+        cv.height = 0;
+    }
+    frames.clear();
+    graded.delete(img);
 }
 
 // ── 云影：一张图铺满整张地图，四边首尾相接，慢慢从左飘到右 ──

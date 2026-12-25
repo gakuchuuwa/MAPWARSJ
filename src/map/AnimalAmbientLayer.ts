@@ -1,6 +1,7 @@
 import { STRATEGIC_MAX_ZOOM } from '../config/StrategicView';
 import L from 'leaflet';
 import { perfDoctor } from '../debug/PerfDoctor';
+import { isQuickBattleMode } from '../app/UnattendedStream';
 import { drawableOf, releaseDrawable } from './DecodedSprite';
 import type { GameMap } from './GameMap';
 import { LandSeaSystem } from '../world/land-sea';
@@ -1364,7 +1365,8 @@ export class AnimalAmbientLayer {
 
     /** 战略地图此刻是否被战术演出盖住（或视口尺寸为 0） */
     private isObscured(): boolean {
-        if ((window as any).game?.scene13War?.isActive?.() === true) return true;
+        // 即时战斗里战略地图始终被底幕盖着，不画也就不解码贴图
+        if (isQuickBattleMode() || (window as any).game?.scene13War?.isActive?.() === true) return true;
         const s = this.map.getSize();
         return s.x === 0 || s.y === 0;
     }

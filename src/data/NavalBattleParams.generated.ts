@@ -1,17 +1,17 @@
 /**
- * 全库核定真海战参数表（102 场，2026-11-16 生成；2026-11-20 校订）
- * 依据：GG 第 1-5 批水战核定 ＋ 海战兵力配比交付
+ * 全库核定海战与江湖水战参数表（115 场：海上 101 场 ＋ 江上湖上 14 场；2026-12-25 补入 14 场江湖水战）
+ * 依据：GG 第 1-5 批水战核定 ＋ 海战兵力配比交付 ＋ 江湖水战 14 场核定（src/naval/ships/battles.mjs RIVER）
  *
  * 兵力铁律（2026-11-22 主人定）：海战与陆战统一进场区间 5000–30000；胜方兵多各按史实后夹取；败方兵多双方取胜方兵力后夹取。
  * 史实兵力/船数只在字幕「史实编制」念；进场兵力由运行期 cappedNavalTroops(attTroops/defTroops) 重算。
  *
- * gameAttTroops / gameDefTroops：已与 cappedNavalTroops 口径对齐的进场存档值；运行期有胜方+双方兵力时不读这两字段，
+ * gameAttTroops / gameDefTroops：已与 cappedNavalTroops 口径对齐的进场存档值；运行期有胜方+双方史实兵力时不读这两字段，
  * 仅缺胜方/缺兵力时作兜底。勿再把未封顶的史实万人级数字写进这两列。
  *
- * 覆盖：主线按 eventId 命中约 38 场；其余供经典战/快战按名命中（#018/#268 等非 evt_ 号主线接不到）。
- * 🔴 内河／湖泊水战（赤壁、鄱阳湖、黄天荡、巨港等）不进本表，编年史里按陆战打（无海战场面）；本表只收外海／近海／海峡／河口型海战。
- * 🔴 [2026-11-20] 外海漏表 6 场并入（吉雄/派洛斯/基西拉/科孚/双屿港/严岛）；巨港（穆西河口内约 60km）按内河剔除。
- * 平局：表内仅 #018 winner=draw；NavalBattleSim 只产出攻/守，平局须剧本写死，模拟层不判平。
+ * 覆盖：主线按 eventId 命中海上 22 场 ＋ 江湖水战 14 场；其余供经典战/快战按名命中（#018/#268 等非 evt_ 号主线接不到）。
+ * 🔴 [2026-12-25] 14 场江湖水战（荆门、沙羡、夏口、赤壁、西陵、左里、狼尾滩、迎銮镇、黄天荡、采石、丁家洲、焦山、鄱阳湖、湖口）
+ *   并入本表（waterType 为「大江」「大湖」，坐标在江心、湖面）；大地图沿陆路走到江边，进战场走新海战场面，界面写「水战」。
+ * 平局：表内仅 #018、evt_1780（黄天荡）winner=draw；主线胜方是平局的水战，NavalWarLayer 收场报平、两边都留残兵；黄天荡的场面打到宋军海舟折到三成就收手。
  *
  * 🔴 [2026-11-16 去重] 原 103 行里 7 场是同一场仗写了两行（编年史编号一行 + GG `#` 编号或同编号再写一行）：
  *   萨拉米斯 evt_0082、羊河 evt_0152、希俄斯 evt_0201、纳克索斯 evt_0182、坛之浦 evt_1841、普雷韦扎 evt_2213、鸣梁 evt_2277。
@@ -160,7 +160,22 @@ export const NAVAL_BATTLE_PARAMS: readonly NavalBattleParam[] = [
     { eventId: "evt_0130", year: -425, name: "派洛斯战役", aliases: ["皮洛斯海战"], waterType: "近海", waterName: "美塞尼亚西岸派洛斯海岬", waterLat: 36.915, waterLng: 21.655, windZh: "不详", windCode: null, weatherZh: "不详", weatherKind: null, shipsEstimated: true, attShips: 40, defShips: 60, attTroops: 1000, defTroops: 4200, gameAttTroops: 5000, gameDefTroops: 5000, troopRule: "按史实比例", winner: 'defender', tactics: ["封锁","撞角冲撞","接舷跳帮"] },
     { eventId: "evt_0166", year: -393, name: "基西拉岛战役", waterType: "近海", waterName: "拉科尼亚南海外基西拉岛海域", waterLat: 36.13, waterLng: 22.96, windZh: "不详", windCode: null, weatherZh: "不详", weatherKind: null, shipsEstimated: true, attShips: 80, defShips: 40, attTroops: 16000, defTroops: 8000, gameAttTroops: 16000, gameDefTroops: 8000, troopRule: "按史实比例", winner: 'attacker', tactics: ["撞角冲撞","接舷跳帮"] },
     { eventId: "evt_0186", year: -372, name: "科孚岛战役", waterType: "近海", waterName: "科孚岛北侧外海", waterLat: 39.71, waterLng: 19.87, windZh: "不详", windCode: null, weatherZh: "不详", weatherKind: null, shipsEstimated: true, attShips: 70, defShips: 60, attTroops: 14000, defTroops: 12000, gameAttTroops: 14000, gameDefTroops: 12000, troopRule: "按史实比例", winner: 'attacker', tactics: ["撞角冲撞","接舷跳帮"] },
-    { eventId: "evt_2223", year: 1548, name: "双屿港破巢之战", aliases: ["双屿港之战"], waterType: "近海", waterName: "舟山六横岛双屿深水港", waterLat: 29.72, waterLng: 122.25, windZh: "不详", windCode: null, weatherZh: "不详", weatherKind: null, shipsEstimated: true, attShips: 40, defShips: 60, attTroops: 2000, defTroops: 3000, gameAttTroops: 5000, gameDefTroops: 5000, troopRule: "以少胜多按1比1", winner: 'attacker', tactics: ["火攻","接舷跳帮","封锁"] }
+    { eventId: "evt_2223", year: 1548, name: "双屿港破巢之战", aliases: ["双屿港之战"], waterType: "近海", waterName: "舟山六横岛双屿深水港", waterLat: 29.72, waterLng: 122.25, windZh: "不详", windCode: null, weatherZh: "不详", weatherKind: null, shipsEstimated: true, attShips: 40, defShips: 60, attTroops: 2000, defTroops: 3000, gameAttTroops: 5000, gameDefTroops: 5000, troopRule: "以少胜多按1比1", winner: 'attacker', tactics: ["火攻","接舷跳帮","封锁"] },
+    // 2026-12-25：14 场江湖水战由陆战改回水战（大江／大湖，大地图仍沿陆路抵岸，进战场走新海战场面）
+    { eventId: "evt_0630", year: 35, name: "荆门之战", waterType: "大江", waterName: "南郡夷陵荆门虎牙江面", waterLat: 30.565, waterLng: 111.395, windZh: "狂风", windCode: null, weatherZh: "大风", weatherKind: 'GALE', shipsEstimated: true, attShips: 60, defShips: 24, attTroops: 30000, defTroops: 30000, gameAttTroops: 30000, gameDefTroops: 30000, troopRule: "按史实比例", winner: 'attacker', tactics: ["火攻", "借风", "撞角冲撞", "弓弩"] },
+    { eventId: "evt_0808", year: 199, name: "沙羡之战", waterType: "大江", waterName: "江夏郡沙羡长江水寨", waterLat: 30.361, waterLng: 114.1145, windZh: "顺风", windCode: null, weatherZh: "晴", weatherKind: null, shipsEstimated: true, attShips: 60, defShips: 60, attTroops: 20000, defTroops: 20000, gameAttTroops: 20000, gameDefTroops: 20000, troopRule: "按史实比例", winner: 'attacker', tactics: ["火攻", "借风", "弓弩", "接舷跳帮"] },
+    { eventId: "evt_0818", year: 208, name: "夏口之战", waterType: "大江", waterName: "江夏郡夏口与沔口水寨", waterLat: 30.553, waterLng: 114.274, windZh: "不详", windCode: null, weatherZh: "晴", weatherKind: null, shipsEstimated: true, attShips: 40, defShips: 20, attTroops: 25000, defTroops: 25000, gameAttTroops: 25000, gameDefTroops: 25000, troopRule: "按史实比例", winner: 'attacker', tactics: ["接舷跳帮", "弓弩", "封锁"] },
+    { eventId: "evt_0820", year: 208, name: "赤壁之战", waterType: "大江", waterName: "江夏赤壁与长江北岸乌林水营", waterLat: 29.894, waterLng: 113.612, windZh: "东南风", windCode: 'SE', weatherZh: "大风", weatherKind: 'GALE', shipsEstimated: true, attShips: 50, defShips: 200, attTroops: 30000, defTroops: 30000, gameAttTroops: 30000, gameDefTroops: 30000, troopRule: "以少胜多按1比1", winner: 'attacker', tactics: ["火攻", "借风", "诱敌伏击", "弓弩"] },
+    { eventId: "evt_0894", year: 280, name: "西陵之战", waterType: "大江", waterName: "三峡西陵铁锁江面", waterLat: 30.775, waterLng: 111.216, windZh: "不详", windCode: null, weatherZh: "晴", weatherKind: null, shipsEstimated: true, attShips: 80, defShips: 20, attTroops: 30000, defTroops: 30000, gameAttTroops: 30000, gameDefTroops: 30000, troopRule: "按史实比例", winner: 'attacker', tactics: ["火攻", "封锁", "弓弩"] },
+    { eventId: "evt_1027", year: 411, name: "左里之战", waterType: "大湖", waterName: "江州寻阳彭蠡湖口左里", waterLat: 29.476, waterLng: 116.0985, windZh: "西风", windCode: 'W', weatherZh: "晴", weatherKind: null, shipsEstimated: true, attShips: 60, defShips: 100, attTroops: 20000, defTroops: 20000, gameAttTroops: 20000, gameDefTroops: 20000, troopRule: "以少胜多按1比1", winner: 'attacker', tactics: ["火攻", "借风", "弓弩", "接舷跳帮"] },
+    { eventId: "evt_1211", year: 588, name: "狼尾滩之战", waterType: "大江", waterName: "长江三峡西陵峡狼尾滩", waterLat: 30.795, waterLng: 111.159, windZh: "不详", windCode: null, weatherZh: "晴", weatherKind: null, shipsEstimated: true, attShips: 100, defShips: 40, attTroops: 8000, defTroops: 8000, gameAttTroops: 8000, gameDefTroops: 8000, troopRule: "按史实比例", winner: 'attacker', tactics: ["诱敌伏击", "弓弩", "接舷跳帮"] },
+    { eventId: "evt_1599", year: 958, name: "迎銮镇之战", waterType: "大江", waterName: "江苏扬州仪征迎銮镇长江水面", waterLat: 32.217, waterLng: 119.173, windZh: "不详", windCode: null, weatherZh: "晴", weatherKind: null, shipsEstimated: true, attShips: 60, defShips: 80, attTroops: 20000, defTroops: 20000, gameAttTroops: 20000, gameDefTroops: 20000, troopRule: "以少胜多按1比1", winner: 'attacker', tactics: ["火攻", "弓弩", "接舷跳帮"] },
+    { eventId: "evt_1780", year: 1130, name: "黄天荡之战", waterType: "大江", waterName: "镇江东北长江黄天荡水域", waterLat: 32.21, waterLng: 119.35, windZh: "不详", windCode: null, weatherZh: "大风", weatherKind: 'GALE', shipsEstimated: true, attShips: 20, defShips: 100, attTroops: 20000, defTroops: 20000, gameAttTroops: 20000, gameDefTroops: 20000, troopRule: "以少胜多按1比1", winner: 'draw', tactics: ["火攻", "弓弩", "接舷跳帮", "封锁"] },
+    { eventId: "evt_1815", year: 1161, name: "采石之战", waterType: "大江", waterName: "当涂北长江采石矶江面", waterLat: 31.673, waterLng: 118.411, windZh: "不详", windCode: null, weatherZh: "晴", weatherKind: null, shipsEstimated: true, attShips: 100, defShips: 24, attTroops: 18000, defTroops: 18000, gameAttTroops: 18000, gameDefTroops: 18000, troopRule: "以少胜多按1比1", winner: 'defender', tactics: ["撞角冲撞", "火攻", "诱敌伏击", "弓弩"] },
+    { eventId: "evt_1936", year: 1275, name: "丁家洲水陆会战", aliases: ["丁家洲之战"], waterType: "大江", waterName: "江南东路池州铜陵丁家洲江面", waterLat: 30.9595, waterLng: 117.7525, windZh: "顺流", windCode: null, weatherZh: "大风", weatherKind: 'GALE', shipsEstimated: true, attShips: 100, defShips: 250, attTroops: 30000, defTroops: 30000, gameAttTroops: 30000, gameDefTroops: 30000, troopRule: "以少胜多按1比1", winner: 'attacker', tactics: ["投石", "弓弩", "接舷跳帮"] },
+    { eventId: "evt_1937", year: 1275, name: "焦山之战", waterType: "大江", waterName: "镇江东侧长江焦山江面", waterLat: 32.237, waterLng: 119.4825, windZh: "不详", windCode: null, weatherZh: "大风", weatherKind: 'GALE', shipsEstimated: true, attShips: 60, defShips: 100, attTroops: 30000, defTroops: 30000, gameAttTroops: 30000, gameDefTroops: 30000, troopRule: "以少胜多按1比1", winner: 'attacker', tactics: ["火攻", "借风", "弓弩", "封锁"] },
+    { eventId: "evt_2029", year: 1363, name: "鄱阳湖之战", waterType: "大湖", waterName: "江西鄱阳湖康郎山至湖口水域", waterLat: 29.183, waterLng: 116.1, windZh: "东北风", windCode: 'NE', weatherZh: "大风", weatherKind: 'GALE', shipsEstimated: true, attShips: 60, defShips: 90, attTroops: 30000, defTroops: 30000, gameAttTroops: 30000, gameDefTroops: 30000, troopRule: "以少胜多按1比1", winner: 'attacker', tactics: ["火攻", "借风", "火炮", "弓弩", "封锁"] },
+    { eventId: "evt_2505", year: 1855, name: "湖口之战", waterType: "大湖", waterName: "江西九江长江段与鄱阳湖入江咽喉湖口", waterLat: 29.747, waterLng: 116.196, windZh: "不详", windCode: null, weatherZh: "晴", weatherKind: null, shipsEstimated: true, attShips: 60, defShips: 40, attTroops: 30000, defTroops: 25000, gameAttTroops: 30000, gameDefTroops: 25000, troopRule: "按史实比例", winner: 'attacker', tactics: ["诱敌伏击", "火攻", "封锁", "火炮"] }
 ];
 
 /** 「无」= 编年史里没有对应事件，不进编号索引（否则几行共用一个键） */
@@ -178,6 +193,9 @@ export function countNavalBattlesNamed(name: string): number {
 }
 
 /** 按事件 ID（支持 chron:evt_xxxx 或 evt_xxxx）或战役名查找核定海战参数 */
+/** 江上、湖上打的（赤壁、鄱阳湖等 14 场）：界面写「水战」，大地图沿陆路走到江边 */
+export function isInlandWater(p: Pick<NavalBattleParam, 'waterType'>): boolean { return p.waterType === '大江' || p.waterType === '大湖'; }
+
 export function findNavalBattleParam(eventId?: string | null, battleName?: string | null): NavalBattleParam | null {
     if (eventId) {
         const raw = eventId.startsWith('chron:') ? eventId.slice(6) : eventId;

@@ -11,9 +11,8 @@ import { CITY_ELITE_LEGIONS, getEliteTierDisplayName, getGeneralEliteConfig } fr
 import { getGeneralProfile } from '../../data/GeneralSkills';
 import { EFFECT_TO_SIX_SET, TACTICAL_SKILL_ENTRIES_V1, THIRTY_SIX_BY_SET, type TacticalSixSet, getTacticalSkillEntry, thirtySixStratagemSetOf } from '../../data/TacticalSkillCatalog';
 import { HIST_LOSE_MULT, HIST_SIX_LOSE, HIST_SIX_WIN, HIST_WIN_MULT, RALLY_GAP_SEC, RALLY_RATIO } from '../../naval/NavalBattleSim';
-import type { Scene13PlayerSetup } from '../../player/PlayerHero';
 import { AIM_JITTER, FADE_IN, FLAG_EVERY, MELEE_QUIET_SEC } from './Scene13CombatMath';
-import type { Scene13SkillVfxPoint } from './Scene13SkillVfx';
+import { SIX_FIRE_SEC, SIX_VFX_SEC, type Scene13SkillVfxPoint } from './Scene13SkillVfx';
 import { type Scene13WarInit, type WarMan, shapeMan } from './Scene13Types';
 import { marchDepthSpacingOf, marchSpacingOf } from './Scene13UnitTables';
 
@@ -92,13 +91,13 @@ export function pickCycleSkill(
 }
 
 /**
- * 计策「演完」的**真实秒数**：技能特效（spawnSkillVfx 的 dur）与配乐截取都以它为长，别拿它当镜头计时。
+ * 放计后镜头看过去的**真实秒数**。败战计的火还会多烧几秒（SIX_FIRE_SEC），镜头不必等它烧完。
  */
 const SKILL_CAM_SEC = 4.5;
 
 /**
  * 放计后镜头停在落点的时长，单位是**场景秒**（tick 收到的 dt 已乘 SCENE13_TIME_SCALE）：
- * 换算成真实时间正好等于 SKILL_CAM_SEC —— 镜头、特效、配乐三者同进同出，不再提前跑掉。
+ * 换算成真实时间正好等于 SKILL_CAM_SEC。
  */
 const SKILL_CAM_HOLD_SEC = SKILL_CAM_SEC * GameConfig.COMBAT.SCENE13_TIME_SCALE;
 
@@ -172,8 +171,6 @@ export function initScene13SkillSystem(this: Scene13WarLayer, init: Scene13WarIn
         this.skillRatePerSec[l] *= HIST_LOSE_MULT;
         this.skillRateMult[l] = +(this.skillRateMult[l] * HIST_LOSE_MULT).toFixed(2);
     }
-    this.playerSixFrenzyTimer = 0;
-    this.playerSixShieldTimer = 0;
     this.playerSixPanicMaxTimer = 0;
     this.skillKillQueue = [];
     // 🔴 [2026-10-22] 小队模式没有武将：不集气、不放武将技
@@ -248,46 +245,22 @@ export function resolveAutoNextSkill(this: Scene13WarLayer, f: 0 | 1, precompute
     return six;
 }
 
-/**
- * 🔴 [2026-10-23 主人「技能槽保持原定不动。既然观众花钱了，就可以直接释放。想放多少次放多少次」]
- * 直播观众替某一方放计：不走技能槽（槽照旧自己集气、自己放），只守「两计不许同时放」那道闸。
- *   'cast'＝放出去了；'wait'＝上一计的大字还没播完，稍后再试；'closed'＝这一仗没在打（没开打/布阵中/已分胜负）。
- * paid＝这一计是观众花钱放的（大字另有打赏标记）。
- */
-export function castViewerSkill(this: Scene13WarLayer, side: 0 | 1, six: TacticalSixSet, viewerName: string, paid = false): 'cast' | 'wait' | 'closed' {
-    if (!this.active || this.over) return 'closed';
-    if (this.deployT > 0) return 'wait';
-    // 🔴 [2026-11-07 主人定·战术模式「乱入者 VS 维序者」]
-    //    观众可站在乱入者或维序者任一侧释放六计；若己方代表（乱入者或维序者）正在阵亡读秒，则六计留在队列里等其复活后再放。
-    const rep = (this.playerSetup && side === this.playerSetup.side) ? this.heroMan : this.keeperMan;
-    if (rep && rep.hp <= 0) return 'wait';
-    const targetSide: 0 | 1 = side;
-    const wallNow = performance.now();
-    // 两计不许同时放：上一计大字没收尾就稍后再试（战术模式六计只播 DE 音效，不再阻塞等待 TTS 语音）
-    if (wallNow < this.skillCastWallUntil) return 'wait';
-    this.skillCastCooldown = Scene13WarLayer.SKILL_CAST_GAP_SEC;
-    this.skillCastWallUntil = wallNow + Scene13WarLayer.SKILL_CAST_GAP_SEC * 1000 / this.effSpeed;
-    this.viewerCaster = { name: viewerName, paid };
-    try { this.triggerScene13Skill(targetSide, six); } finally { this.viewerCaster = null; }
-    return 'cast';
-}
-
 /** 释放爆发按真实毫秒播放：5× 加速时仍能让直播观众看清，且绝不参与战斗结算。 */
 function spawnSkillVfx(this: Scene13WarLayer, 
     f: 0 | 1,
     six: TacticalSixSet,
     x: number,
     y: number,
-    playerCast: boolean,
     targets: WarMan[],
     points: Scene13SkillVfxPoint[],
 ): void {
-    const dur = SKILL_CAM_SEC;
+    const dur = six === 'baizhan' ? SIX_FIRE_SEC : SIX_VFX_SEC;
+    if (six === 'baizhan') this.ensureFx('FX_FIRE_SMALL');
     const dir = this.advanceVec[f];
     this.skillVfx.push({
         six, side: f, x, y,
         angle: Math.atan2(dir.y, dir.x),
-        startMs: performance.now(), dur, playerCast, paid: this.viewerCaster?.paid === true, targets, points,
+        startMs: performance.now(), dur, targets, points,
     });
     // 正常 3.4 秒释放闸下最多同时存在一条；上限只防调试接口异常连发造成无界增长。
     if (this.skillVfx.length > 12) this.skillVfx.splice(0, this.skillVfx.length - 12);
@@ -312,7 +285,7 @@ export function getScene13SkillState(this: Scene13WarLayer) {
         // 对方「刚放、我还没回应」的那一计（= 自动选计真正会去克的目标）；已回应过就不再算新招
         const oppNew = this.skillCastSeq[1 - f] > this.skillAnsweredSeq[f] ? this.lastCastSkill[1 - f] : null;
         return {
-            // 小队模式或无充能速率（不集气、不放武将技）不显示武将技栏；观众放计不走此槽，不受影响
+            // 小队模式或无充能速率（不集气、不放武将技）不显示武将技栏
             hasGeneral: !this.skirmish && this.skillRatePerSec[f] > 0,
             generalId: this.sideGeneralId[f],
             isFamous: this.sideIsFamous[f],
@@ -351,8 +324,6 @@ export function tickScene13Skills(this: Scene13WarLayer, dt: number, deploying: 
         if (this.skillShieldTimer[f] > 0) this.skillShieldTimer[f] = Math.max(0, this.skillShieldTimer[f] - dt);
         if (this.skillPanicTimer[f] > 0) this.skillPanicTimer[f] = Math.max(0, this.skillPanicTimer[f] - dt);
     }
-    if (this.playerSixFrenzyTimer > 0) this.playerSixFrenzyTimer = Math.max(0, this.playerSixFrenzyTimer - dt);
-    if (this.playerSixShieldTimer > 0) this.playerSixShieldTimer = Math.max(0, this.playerSixShieldTimer - dt);
     if (this.playerSixPanicMaxTimer > 0) {
         this.playerSixPanicMaxTimer = Math.max(0, this.playerSixPanicMaxTimer - dt);
         for (const m of this.men) {
@@ -795,9 +766,6 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
         skillName = pool[Math.floor(Math.random() * pool.length)];
         pickedEntry = TACTICAL_SKILL_ENTRIES_V1.find((e) => e.displayName === skillName && !e.ownerGeneralId);
     }
-    // 观众放的计：名字单独一行交给 CombatUI（原先拼成「某某 · 计名」一行，长名字会被屏幕边切掉）
-    const viewer = this.viewerCaster;
-    const skillId = pickedEntry?.id ?? `tac13_${six}`;
 
     this.lastCastSkill[f] = six;
     this.recentCastSkills[f] = [...this.recentCastSkills[f], six].slice(-SIX_RECENT_NO_REPEAT);
@@ -813,55 +781,24 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
     this.skillAnsweredSeq[f] = this.skillCastSeq[ef];
 
     // ── 执行六计正交战场效果 ──
-    // 🔴 [2026-10-27 主人令「武将释放技能依然是全军有效，玩家释放技能，要因官职而定」]
-    // 🔴 [2026-10-30 主人令「当玩家探马的时候，混和敌的效果和将军一致。因为不是作用在自己身上。同理，先锋后，并，败的效果也和将军一致」]
-    //   · 【攻·胜】作用在己方身上，按官职范围与倍率缩放（斥候本人×3 / 探马本队×2 / 先锋本排×1.5 / 将军全军×1）；
-    //   · 【敌·混】（探马解锁）与【并·败】（先锋解锁）不作用在自己身上，解锁后效果直接与将军一致（100% 全军有效）。
+    // 🔴 [2026-12-25 主人令「观众不能放技能」] 六计只由双方武将自己放，一律全军有效。
     // 🔴 [2026-11-07 主人定·名将VS普将六计效果差]
     //   · 同级对战（名将VS名将、普将VS普将）：基准 ×1.0（即时三计 10%、持续三计 10秒）；
     //   · 名将VS普将：名将释放效果 +50%（×1.5：即时三计 15%、持续三计 15秒），普将释放效果 -50%（×0.5：即时三计 5%、持续三计 5秒）；
     //   · 单维缩放：持续类计策（胜、混、攻）仅缩放持续时间（胜战回血总量、混战掉血总量随时间等比缩放，每秒速率不变），杜绝时间×强度二次叠乘。
     const myFamous = this.sideIsFamous[f];
     const oppFamous = this.sideIsFamous[ef];
-    // 历史模式下电脑（viewer === null）按史实胜负定倍率：赢家 ×1.8、输家 ×0.2、平局/未定 ×1.0（不论名将普将）；观众与乱斗走原口径
+    // 历史模式按史实胜负定倍率：赢家 ×1.8、输家 ×0.2、平局/未定 ×1.0（不论名将普将）；乱斗按名将普将
     //   （原挂在剧本期 isScriptPeriod() 上，剧本模式删除后恒 false、一直没生效；2026-11-16 改挂 historyTilt）
-    const famousDiffMult = viewer !== null
-        ? 1.0
-        : (this.historyTilt && this.historicalWinnerSide !== null
-            ? (this.historicalWinnerSide === f ? HIST_SIX_WIN : HIST_SIX_LOSE)
-            : (myFamous !== oppFamous ? (myFamous ? 1.5 : 0.5) : 1.0));
-    // 🔴 [2026-11-07 主人定·乱入者VS维序者] 观众积分释放六计两边完全对等（全军有效）
-    const scopedControl: Scene13PlayerSetup['control'] | null = null;
-    const scopeRatio = scopedControl === 'none' ? (1 / 18) : scopedControl === 'one' ? (1 / 9) : scopedControl === 'front' ? (1 / 3) : 1;
-    // 🔴 [2026-10-29 主人令「玩家释放的技能和武将的一样，只不过效果加倍，作用看官职」]
-    //   范围越小加得越多：斥候 ×3、探马 ×2、先锋 ×1.5；将军全军与武将同档 ×1。
-    //   对整场的影响（范围×倍数）≈ 0.17 / 0.22 / 0.5 / 1，升官越来越强又不至于一放就赢。
-    const boost = scopedControl === 'none' ? 3 : scopedControl === 'one' ? 2 : scopedControl === 'front' ? 1.5 : 1;
-    const scopeAmount = scopeRatio * boost;
-    if (scopedControl !== null && (six === 'gongzhan' || six === 'shengzhan')) this.playerSixBoost = boost;
-    let refX = camX, refY = camY;
-    if (scopedControl !== null) {
-        let sx = 0, sy = 0, sn = 0;
-        for (const m of this.men) {
-            if (m.hp > 0 && this.playerLiveAffects(m)) { sx += m.x; sy += m.y; sn++; }
-        }
-        if (sn > 0) { refX = sx / sn; refY = sy / sn; }
-        else if (this.heroMan) { refX = this.heroMan.x; refY = this.heroMan.y; }
-    }
+    const famousDiffMult = this.historyTilt && this.historicalWinnerSide !== null
+        ? (this.historicalWinnerSide === f ? HIST_SIX_WIN : HIST_SIX_LOSE)
+        : (myFamous !== oppFamous ? (myFamous ? 1.5 : 0.5) : 1.0);
     const vfxTargets: WarMan[] = [];
     const vfxPoints: Scene13SkillVfxPoint[] = [];
     // 🔴 [2026-10-27 主人令「按三十六计史实」] 胜战计＝加防（以逸待劳）、敌战计＝偷袭（暗度陈仓），两计效果对调
     if (six === 'dizhan') {
-        const fullAddPop = Math.max(Math.round(12 * famousDiffMult), this.sixInstantQuota(f, famousDiffMult, 'dizhan'));
-        const minPop = scopedControl === 'none' ? 2 : scopedControl === 'one' ? 4 : scopedControl === 'front' ? 8 : Math.round(12 * famousDiffMult);
-        const addTotalPop = scopedControl === null ? fullAddPop : Math.max(minPop, Math.round(fullAddPop * scopeAmount));
-        const allAnchors = ambushPts.length > 0 ? ambushPts : ambushAnchors.call(this, f);
-        const anchorLimit = scopedControl === null ? allAnchors.length : (scopedControl === 'front' ? 3 : 1);
-        const anchors = scopedControl === null
-            ? allAnchors
-            : [...allAnchors]
-                .sort((a, b) => ((a.x - refX) ** 2 + (a.y - refY) ** 2) - ((b.x - refX) ** 2 + (b.y - refY) ** 2))
-                .slice(0, Math.max(1, anchorLimit));
+        const addTotalPop = Math.max(Math.round(12 * famousDiffMult), this.sixInstantQuota(f, famousDiffMult, 'dizhan'));
+        const anchors = ambushPts.length > 0 ? ambushPts : ambushAnchors.call(this, f);
         if (anchors.length > 0) for (const a of anchors) vfxPoints.push({ x: a.x, y: a.y });
         else for (const sp of this.spawns) if (sp.f === f && !sp.playerElite) vfxPoints.push({ x: sp.x, y: sp.y });
         // 🔴 [2026-11-03 主人令「敌战计请改为增兵是速度快的优先吧，把近战优先取消。」]
@@ -869,13 +806,11 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
         const customKeys = fastKey ? [fastKey] : undefined;
         this.spawnImmediateSkillReinforcements(f, addTotalPop, customKeys, vfxTargets, true, anchors);
     } else if (six === 'baizhan') {
-        const fullQuota = Math.max(1, this.sixInstantQuota(ef, famousDiffMult, 'baizhan'));
-        const minQuota = scopedControl === 'none' ? 1 : scopedControl === 'one' ? 2 : scopedControl === 'front' ? 6 : 1;
-        let quotaPop = scopedControl === null ? fullQuota : Math.max(minQuota, Math.round(fullQuota * scopeAmount));
-        const enemyLiving = this.men.filter((m) => m.f === ef && m.hp > 0 && !m.hero && !m.siegeW && (m.defectInvulnTimer ?? 0) <= 0);
+        let quotaPop = Math.max(1, this.sixInstantQuota(ef, famousDiffMult, 'baizhan'));
+        const enemyLiving = this.men.filter((m) => m.f === ef && m.hp > 0 && !m.hero && !m.siegeW && !m.unseen && (m.defectInvulnTimer ?? 0) <= 0);
         // 🔴 [2026-10-30 主人令「败战计，减兵，随机一个三排兵种，伤害集中，不够再用第二兵种凑数」]
         //    取代 10-27 的「远程→步兵→骑兵」顺序；主将队仍排在最后（见 orderSixVictimsByRowType）。
-        const ordered = orderSixVictimsByRowType.call(this, enemyLiving, ef, scopedControl !== null ? { x: refX, y: refY } : null);
+        const ordered = orderSixVictimsByRowType.call(this, enemyLiving, ef);
         let lastPickedKey: string | undefined;
         for (const victim of ordered) {
             if (quotaPop <= 0) break;
@@ -888,80 +823,39 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
             //    排进队列，SKILL_KILL_SPREAD_SEC 内陆续倒下（见 stepSkillKills）
             this.skillKillQueue.push({ m: victim, f: ef, t: Math.random() * SKILL_KILL_SPREAD_SEC });
         }
-        if (scopedControl === null && quotaPop > 0) this.drainSidePool(ef, quotaPop, true, lastPickedKey);
+        if (quotaPop > 0) this.drainSidePool(ef, quotaPop, true, lastPickedKey);
     } else if (six === 'gongzhan') {
-        const frenzySec = SKILL_FRENZY_SEC * famousDiffMult;
-        if (scopedControl === null) {
-            for (const m of this.men) if (m.f === f && m.hp > 0) vfxTargets.push(m);
-            this.skillFrenzyTimer[f] = frenzySec;
-            if (this.tournament) this.skillFrenzyDmg[f] = this.sixFrenzyDmg(f);
-        } else {
-            for (const m of this.men) if (m.hp > 0 && this.playerLiveAffects(m)) vfxTargets.push(m);
-            this.playerSixFrenzyTimer = SKILL_FRENZY_SEC;
-        }
+        for (const m of this.men) if (m.f === f && m.hp > 0) vfxTargets.push(m);
+        this.skillFrenzyTimer[f] = SKILL_FRENZY_SEC * famousDiffMult;
+        if (this.tournament) this.skillFrenzyDmg[f] = this.sixFrenzyDmg(f);
     } else if (six === 'shengzhan') {
         const shieldSec = SKILL_SHIELD_SEC * famousDiffMult;
         const allyLiving = this.men.filter((m) => m.f === f && m.hp > 0 && !m.siegeW);
         const livingPop = Math.max(1, allyLiving.reduce((sum, m) => sum + Math.max(1, m.pop || 1), 0));
         const baseHealFrac = Math.min(1.0, Math.max(this.tournament ? 0.10 : 0.15, (this.sixBasePool(f) * 0.10) / livingPop));   // 晋级赛六计同一把尺，都是一成
-        if (scopedControl === null) {
-            const totalHealFrac = Math.min(1.5, baseHealFrac * famousDiffMult);
-            this.skillPanicTimer[f] = 0;
-            for (const m of this.men) {
-                if (m.f === f && m.hp > 0) {
-                    m.playerPanicTimer = 0;
-                    if (!m.siegeW) {
-                        const baseMaxHp = m.hero ? this.heroMaxHp(m.key, f) : this.statsFor(m.key, f).hp;
-                        const targetHp = Math.max(baseMaxHp, m.hp + baseMaxHp * totalHealFrac);
-                        m.skillMaxHp = targetHp;
-                        m.skillHealPerSec = Math.max(0, (targetHp - m.hp) / shieldSec);
-                    }
-                    vfxTargets.push(m);
+        const totalHealFrac = Math.min(1.5, baseHealFrac * famousDiffMult);
+        this.skillPanicTimer[f] = 0;
+        for (const m of this.men) {
+            if (m.f === f && m.hp > 0) {
+                m.playerPanicTimer = 0;
+                if (!m.siegeW) {
+                    const baseMaxHp = m.hero ? this.heroMaxHp(m.key, f) : this.statsFor(m.key, f).hp;
+                    const targetHp = Math.max(baseMaxHp, m.hp + baseMaxHp * totalHealFrac);
+                    m.skillMaxHp = targetHp;
+                    m.skillHealPerSec = Math.max(0, (targetHp - m.hp) / shieldSec);
                 }
+                vfxTargets.push(m);
             }
-            this.skillShieldTimer[f] = shieldSec;
-        } else {
-            for (const m of this.men) {
-                if (m.hp > 0 && this.playerLiveAffects(m)) {
-                    m.playerPanicTimer = 0;
-                    if (!m.siegeW) {
-                        const baseMaxHp = m.hero ? this.heroMaxHp(m.key, f) : this.statsFor(m.key, f).hp;
-                        const targetHp = Math.max(baseMaxHp, m.hp + baseMaxHp * baseHealFrac * boost);
-                        m.skillMaxHp = targetHp;
-                        m.skillHealPerSec = Math.max(0, (targetHp - m.hp) / SKILL_SHIELD_SEC);
-                    }
-                    vfxTargets.push(m);
-                }
-            }
-            this.playerSixShieldTimer = SKILL_SHIELD_SEC;
         }
+        this.skillShieldTimer[f] = shieldSec;
     } else if (six === 'hunzhan') {
         this.skillFrenzyTimer[ef] = 0;
         this.skillShieldTimer[ef] = 0;
-        if ( this.playerSetup && this.playerSetup.side === ef) {
-            this.playerSixFrenzyTimer = 0;
-            this.playerSixShieldTimer = 0;
-        }
         const enemyLiving = this.men.filter((m) => m.f === ef && m.hp > 0 && !m.hero && !m.siegeW);
         const livingPop = Math.max(1, enemyLiving.reduce((sum, m) => sum + Math.max(1, m.pop || 1), 0));
         const baseBleedFrac = Math.min(1.0, Math.max(0.10, (this.sixBasePool(ef) * 0.10) / livingPop));
-        if (scopedControl === null) {
-            for (const m of enemyLiving) { m.march = false; vfxTargets.push(m); }
-            this.startPanic(ef, baseBleedFrac, famousDiffMult);
-        } else {
-            enemyLiving.sort((m1, m2) => ((m1.x - refX) ** 2 + (m1.y - refY) ** 2) - ((m2.x - refX) ** 2 + (m2.y - refY) ** 2));
-            const minCount = scopedControl === 'none' ? 3 : scopedControl === 'one' ? 8 : 20;
-            const limit = Math.max(minCount, Math.round(enemyLiving.length * scopeRatio));
-            // 混乱的人数仍按范围，倍数加在持续时间上（10 秒 × 倍数）
-            const panicSec = SKILL_PANIC_SEC * boost;
-            for (let i = 0; i < Math.min(limit, enemyLiving.length); i++) {
-                const m = enemyLiving[i];
-                m.march = false;
-                m.playerPanicTimer = panicSec;
-                vfxTargets.push(m);
-            }
-            if (vfxTargets.length > 0) this.playerSixPanicMaxTimer = panicSec;
-        }
+        for (const m of enemyLiving) { m.march = false; vfxTargets.push(m); }
+        this.startPanic(ef, baseBleedFrac, famousDiffMult);
         if (vfxTargets.length > 0) {
             const laneSum = new Map<number, { sx: number; sy: number; n: number }>();
             let gsx = 0, gsy = 0;
@@ -998,13 +892,9 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
             }
         }
     } else if (six === 'bingzhan') {
-        const fullQuota = Math.max(1, this.sixInstantQuota(ef, famousDiffMult, 'bingzhan'));
-        const minQuota = scopedControl === 'none' ? 1 : scopedControl === 'one' ? 2 : scopedControl === 'front' ? 4 : 1;
-        let quotaPop = scopedControl === null ? fullQuota : Math.max(minQuota, Math.round(fullQuota * scopeAmount));
-        const enemyLiving = this.men.filter((m) => m.f === ef && m.hp > 0 && !m.hero && !m.siegeW && !this.spawns[m.lane]?.commander);
-        // 🔴 [2026-10-29 主人令「每次释放技能，随机只选一个兵种，兵数不够再下一个兵种。不要分散」]
-        // 🔴 [2026-10-30 主人令「并战计，夺兵，随机一个三排兵种，伤害集中，不够再用第二兵种凑数」]
-        const orderedCandidates = orderSixVictimsByRowType.call(this, enemyLiving, ef, scopedControl !== null ? { x: refX, y: refY } : null);
+        let quotaPop = Math.max(1, this.sixInstantQuota(ef, famousDiffMult, 'bingzhan'));
+        const enemyLiving = this.men.filter((m) => m.f === ef && m.hp > 0 && !m.hero && !m.siegeW && !m.unseen && !this.spawns[m.lane]?.commander);
+        const orderedCandidates = orderDefectors.call(this, enemyLiving, ef, quotaPop);
         const myLanes = this.spawns.filter((sp) => sp.f === f && !sp.playerElite);
         const converted: WarMan[] = [];
         const needSprite = new Set<string>();
@@ -1053,7 +943,10 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
             for (const o of this.men) if (o.foe && set.has(o.foe as WarMan)) o.foe = null;
             this.skillKillQueue = this.skillKillQueue.filter((item) => !set.has(item.m));
         }
-        if (scopedControl === null && quotaPop > 0) {
+        // 换旗：旧主的旗在脚边倒下，新旗随倒戈的兵打出来
+        const flagEvery = Math.max(4, Math.ceil(converted.length / 14));
+        converted.forEach((m, i) => { if (i % flagEvery === 0) this.fallenFlags.push({ x: m.x + 6, y: m.y - 1, f: ef, t: 0, fo: m.fo }); });
+        if (quotaPop > 0) {
             const taken = this.drainSidePool(ef, quotaPop, true, lastPickedKey);
             if (taken.length > 0) {
                 this.spawnImmediateSkillReinforcements(f, taken.reduce((a, t) => a + t.pop, 0), taken.map((t) => t.key), vfxTargets);
@@ -1064,8 +957,8 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
             }
         }
     }
-    let vfxX = scopedControl !== null ? refX : camX;
-    let vfxY = scopedControl !== null ? refY : camY;
+    let vfxX = camX;
+    let vfxY = camY;
     if (six === 'dizhan') {
         if (vfxPoints.length > 0) {
             vfxX = vfxPoints.reduce((a, p) => a + p.x, 0) / vfxPoints.length;
@@ -1082,23 +975,18 @@ export function triggerScene13Skill(this: Scene13WarLayer, f: 0 | 1, six: Tactic
         // 伏兵从敌后杀出：镜头跟着他们冲进战场
         if (this.userInteractingTimer <= 0) this.tournament.camera.focus('skill', { x: vfxX, y: vfxY }, SKILL_CAM_SEC, six === 'dizhan' ? vfxTargets : undefined);
     } else if (this.useGroundGL && this.userInteractingTimer <= 0) {
-        const hm = this.heroMan;
-        const nearHero = scopedControl !== null && hm && hm.hp > 0 && Math.hypot(vfxX - hm.x, vfxY - hm.y) < 150;
-        if (!nearHero) {
-            this.skillCamTimer = SKILL_CAM_HOLD_SEC;
-            this.skillCamReturn = 0;
-            this.skillCamX = vfxX;
-            this.skillCamY = vfxY;
-            this.skillCamFollowUnits = [];
-        }
+        this.skillCamTimer = SKILL_CAM_HOLD_SEC;
+        this.skillCamReturn = 0;
+        this.skillCamX = vfxX;
+        this.skillCamY = vfxY;
+        this.skillCamFollowUnits = [];
     }
     const __castT1 = performance.now();
-    spawnSkillVfx.call(this, f, six, vfxX, vfxY, viewer !== null, vfxTargets, vfxPoints);
+    spawnSkillVfx.call(this, f, six, vfxX, vfxY, vfxTargets, vfxPoints);
     const __castT2 = performance.now();
 
-    // 玩家献计与武将自动放计分开演出；技能结算仍共用上面的同一套逻辑。
     const sideKey: 'attacker' | 'defender' = f === 0 ? 'attacker' : 'defender';
-    (window as any).game?.combatUI?.onScene13SkillCast?.(sideKey, six, skillName, gid ?? undefined, skillId, viewer ?? undefined);
+    (window as any).game?.combatUI?.onScene13SkillCast?.(sideKey, six, skillName);
     // [性能探针 2026-11-23] 主人报「释放六计的时候会卡」：记下放计这一下三部分各花多久，并开一个 3 秒观察窗
     if (import.meta.env.DEV) {
         const t3 = performance.now();
@@ -1187,12 +1075,38 @@ function fastestSixRowKey(this: Scene13WarLayer, side: 0 | 1): string | undefine
 }
 
 /**
- * 🔴 [2026-10-30 主人令「并战计夺兵 / 败战计减兵：随机一个三排兵种，伤害集中，不够再用第二兵种凑数」]
+ * 🔴 [2026-12-25 主人令「夺取敌方的士兵，最好是交战中的士兵，应该是临阵倒戈，现在经常夺取敌方行军的士兵」]
+ * 并战计选兵：正在交战的先倒戈（正对着人出手，或一秒内刚挨过刀），其中仍按随机一个兵种、集中、不够再下一个兵种；
+ * 交战的不够数，才取还没接战的，谁离放计方的兵最近谁先，后面赶路的轮在最后。
+ */
+export function orderDefectors(this: Scene13WarLayer, list: WarMan[], side: 0 | 1, quotaPop: number): WarMan[] {
+    const fighting: WarMan[] = [], rest: WarMan[] = [];
+    let pop = 0;
+    for (const m of list) {
+        const hitting = m.st !== 0 && !!m.foe && !('sprite' in m.foe) && m.foe.hp > 0;
+        if (hitting || this.battleSec - (m.cutAt ?? -99) < 1) { fighting.push(m); pop += Math.max(1, m.pop || 1); }
+        else rest.push(m);
+    }
+    const out = orderSixVictimsByRowType.call(this, fighting, side);
+    if (pop >= quotaPop || !rest.length) return out;
+    const foes = this.men.filter((o) => o.f !== side && o.hp > 0 && !o.siegeW);
+    const near = rest.map((m) => {
+        let d = Infinity;
+        for (const o of foes) d = Math.min(d, (o.x - m.x) ** 2 + (o.y - m.y) ** 2);
+        return { m, d };
+    });
+    near.sort((a, b) => a.d - b.d);
+    for (const n of near) out.push(n.m);
+    return out;
+}
+
+/**
+ * 🔴 [2026-10-30 主人令「败战计，减兵，随机一个三排兵种，伤害集中，不够再用第二兵种凑数」]；并战计只在正交战的兵里这样挑，见 orderDefectors
  * 选兵顺序：对方三排兵种随机排序，一个兵种取完才轮到下一个；三排以外的兵种（策反来的、伏兵等）排在三排之后。
- * 同一兵种内锚定同一分队、离锚点近的先（集中，不全场散抽）；锚点：玩家按官职放计取离玩家本队最近的，武将放计随机。
+ * 同一兵种内锚定同一分队、离锚点近的先（集中，不全场散抽）；锚点随机。
  * 主将队一律排在最后（10-27 主人令「主将队有毅力」）。
  */
-function orderSixVictimsByRowType(this: Scene13WarLayer, list: WarMan[], side: 0 | 1, ref: { x: number; y: number } | null): WarMan[] {
+function orderSixVictimsByRowType(this: Scene13WarLayer, list: WarMan[], side: 0 | 1): WarMan[] {
     const shuffle = <T,>(a: T[]): T[] => {
         for (let i = a.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
@@ -1213,10 +1127,7 @@ function orderSixVictimsByRowType(this: Scene13WarLayer, list: WarMan[], side: 0
     const out: WarMan[] = [];
     for (const k of [...rowKeys, ...otherKeys]) {
         const group = byKey.get(k)!;
-        const anchor = ref
-            ? group.reduce((best, m) =>
-                ((m.x - ref.x) ** 2 + (m.y - ref.y) ** 2 < (best.x - ref.x) ** 2 + (best.y - ref.y) ** 2 ? m : best), group[0])
-            : group[Math.floor(Math.random() * group.length)];
+        const anchor = group[Math.floor(Math.random() * group.length)];
         const anchorLane = anchor.lane;
         const ax = anchor.x, ay = anchor.y;
         group.sort((a, b) => {
@@ -1228,7 +1139,7 @@ function orderSixVictimsByRowType(this: Scene13WarLayer, list: WarMan[], side: 0
         out.push(...group);
     }
     if (commanderTail.length > 0) {
-        const cx = ref?.x ?? commanderTail[0].x, cy = ref?.y ?? commanderTail[0].y;
+        const cx = commanderTail[0].x, cy = commanderTail[0].y;
         commanderTail.sort((a, b) => ((a.x - cx) ** 2 + (a.y - cy) ** 2) - ((b.x - cx) ** 2 + (b.y - cy) ** 2));
         out.push(...commanderTail);
     }

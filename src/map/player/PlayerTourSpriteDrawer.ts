@@ -4,22 +4,19 @@
  * 🔴 [2026-11-06 主人令]「给项目中的玩家添加商队和商船模型，如果切换到环球旅行，和环球航行的模式的时候，
  *    就自动切换到商队和商船的模式。」
  *
- * 与「商贸交通层」`TradeTrafficLayer` 同一套素材与比例口径：
- *   · 素材：`public/SUCAI_TRADE/<DIR>/`（DE 原生像素、`_meta.json` 动态帧框，含 8 向车、16 向船）；
- *   · 比例：战略地图统一素材 `STRATEGIC_SPRITE_SCALE`（0.40 × DE 原生像素，商队/商船与渔船同一档），
- *     由调用方传入的军团基准 `scale`（0.80 基准）换算；
- *   · 朝向：8 向车走 `get8DirectionFromAngle`，16 向船走「罗盘角 → 等距地面角」并在画的时候补残差微旋；
- *   · 水迹：商船用 `NavalWakeDrawer` 的 DE 水迹（与舰队/环境商船同源），画在船体之下。
+ * 商队车：与「商贸交通层」`TradeTrafficLayer` 同一套素材 `public/SUCAI_TRADE/<DIR>/`（DE 原生像素、`_meta.json` 动态帧框、8 向）。
+ * 商船：自己做的船模（`map/ships`），船型按所经据点的文化和当时年份取，跟军团战船同一把尺子、同一套水花。
  *
  * 只画**一个**精灵 + 玩家金牌（脚下光环）+ 头顶名牌；不画旗、不画方阵、不染势力色（商队/商船是原色）。
  * 素材还没加载完时 `draw()` 返回 false，调用方照旧退回人物兵模 —— 玩家任何时候都不会凭空消失。
  */
 import { OrientationSystem } from '../../core/OrientationSystem';
 import { CITIES_V2 } from '../../data/cities_v2';
-import { NavalWakeDrawer } from '../legion/NavalWakeDrawer';
-import { playerTourCaravanDir, playerTourMerchantShipDir, tradeShipSailGroupAt, tradeShipSizeMult } from '../TradeTrafficLayer';
+import { playerTourCaravanDir, playerTourHull, playerTourMerchantShipDir } from '../TradeTrafficLayer';
+import { drawShip, shipPixels, shipSprite, shipTop } from '../ships/ShipSprites';
+import { drawWakes } from '../ships/ShipWakes';
+import { shipMeters } from '../ships/shipChoice';
 import { HeroSpriteDrawer } from './HeroSpriteDrawer';
-import { needsSail, getSailDeltas, getSailPartDir, loadSailPartAsync, buildSailLayers } from '../../data/NavalSails';
 
 type Pt = { lat: number; lng: number };
 
@@ -28,7 +25,8 @@ export type PlayerTourKind = 'caravan' | 'ship';
 
 /**
  * 玩家面板里可选的商队车／商船（🔴 [2026-11-06 主人令]「这些模型请可以在玩家面板中选择」）。
- * 目录与 `public/SUCAI_TRADE/` 一一对应；面板里的「随当地文化」＝不选，按所在地文化自动换。
+ * 商队目录与 `public/SUCAI_TRADE/` 一一对应；商船只是挑个路数，落到哪种船看当地和年份（`shipChoice.tradeHull`）。
+ * 面板里的「随当地文化」＝不选，按所在地文化自动换。
  */
 export const TOUR_CARAVAN_CHOICES: ReadonlyArray<{ dir: string; name: string }> = [
     { dir: 'TRADE_CART_ORIE', name: '丝路骆驼商车' },
@@ -156,7 +154,11 @@ const picks = new Map<string, {
     readyDir: string;
     anchor: Pt;
     cityId: string | null;
+    /** 坐的哪种船：经过据点或手选变了才换，航行途中年份跨过去也不换 */
+    hull?: { key: string; ship: string; legion: string };
 }>();
+/** 玩家商船眼下的船头方向：转弯划弧，每秒最多九十度 */
+const courses = new Map<string, { deg: number; tick: number }>();
 /** 每个玩家当前的朝向（迟滞用，换皮肤时重置） */
 const headings = new Map<string, { asset: string; idx: number; deg: number }>();
 
@@ -182,20 +184,15 @@ function ensureAsset(dir: string): TourAsset {
             const nDir = asset.nDir;
             asset.sheets = new Array(nDir).fill(null);
             let loaded = 0;
-            const sailDeltas = needsSail(dir) ? getSailDeltas(dir) : null;
-            const defaultGroup = dir === 'CANOE' ? 'meso' : 'west';
-            const sailReady = sailDeltas
-                ? Promise.all(sailDeltas.map((dl) => loadSailPartAsync(getSailPartDir(dl.part, defaultGroup))))
-                : Promise.resolve(null);
             for (let d = 0; d < nDir; d++) {
                 const img = new Image();
                 img.onload = () => {
                     loaded++;
-                    if (loaded === nDir) void sailReady.then(() => { asset.ready = true; });
+                    if (loaded === nDir) asset.ready = true;
                 };
                 img.onerror = () => {
                     loaded++;
-                    if (loaded === nDir) void sailReady.then(() => { asset.ready = true; });
+                    if (loaded === nDir) asset.ready = true;
                 };
                 img.src = `${base}/${act}_${d}.png`;
                 asset.sheets[d] = img;
@@ -247,17 +244,8 @@ export function preloadPlayerTourModels(
     shipDir?: string | null,
 ): void {
     ensureAsset(caravanDir || playerTourCaravanDir(lat, lng));
-    const sDir = shipDir || playerTourMerchantShipDir(lat, lng);
-    ensureAsset(sDir);
-    if (needsSail(sDir)) {
-        const group = tradeShipSailGroupAt(lat, lng, sDir);
-        const deltas = getSailDeltas(sDir);
-        if (deltas) {
-            for (const dl of deltas) {
-                void loadSailPartAsync(getSailPartDir(dl.part, group));
-            }
-        }
-    }
+    const h = playerTourHull(lat, lng, shipDir);
+    shipSprite(h.ship, h.legion, null, shipMeters(h.ship));
 }
 
 export interface PlayerTourDrawOptions {
@@ -289,6 +277,7 @@ export class PlayerTourSpriteDrawer {
     /** 画玩家商队/商船；素材没就绪返回 false（调用方退回人物兵模） */
     public static draw(ctx: CanvasRenderingContext2D, o: PlayerTourDrawOptions): boolean {
         const targetDir = resolvePlayerTourDir(o.kind, o.to.lat, o.to.lng, o.key, o.overrideDir ?? null, o.from);
+        if (o.kind === 'ship') return this.drawShip(ctx, o);
         let dir = targetDir;
         let asset = ensureAsset(dir);
         const state = picks.get(o.key);
@@ -309,13 +298,7 @@ export class PlayerTourSpriteDrawer {
         const sheet = asset.sheets[idx];
         if (!box || !sheet || !sheet.complete || !sheet.naturalWidth) return false;
 
-        // 🔴 [2026-11-06 主人报「商船模型大小和之前不一致」] 比例改成**与军团兵模／战船／玩家人物同一基准**：
-        //    DE 原生像素 × scale（zoom9 = 0.80；`LegionPhalanxDrawer.drawNaval` 的
-        //    `SPRITE_BASE_H(64) × scale × getNavalShipDrawScale(1.0) / 64` 就是这一条）。
-        //    原来这里乘了 STRATEGIC_SPRITE_SCALE/STRATEGIC_ARMY_SCALE = 0.5，等于只有战船的一半。
-        // 🔴 [2026-11-09 主人令「中式帆船大一点」] 与战略图商船共用同一张单型放大表（`tradeShipSizeMult`），
-        //    同一型船在商队层和玩家环球商船里一样大。
-        const px = o.scale * tradeShipSizeMult(dir);
+        const px = o.scale;
         const animating = o.moving && asset.action === 'move' && asset.frames > 1;
         const frame = animating ? Math.floor(o.tick / 1000 * MOVE_ANIM_FPS) % asset.frames : 0;
 
@@ -324,76 +307,48 @@ export class PlayerTourSpriteDrawer {
         const ax = o.center.x - box.hx * px;
         const ay = o.center.y - box.hy * px;
 
-        // 16 向船：扣掉 22.5° 台阶的残差，船身与航迹同一条线（与 LegionPhalanxDrawer.drawNaval 同源）
-        let rot = 0;
-        if (asset.dirs16) {
-            const hullRad = (45 + 22.5 * idx) * Math.PI / 180;
-            const frameScreenDeg = Math.atan2(Math.sin(hullRad), 0.5 * Math.cos(hullRad)) * 180 / Math.PI;
-            let res = d.deg - frameScreenDeg;
-            while (res > 180) res -= 360;
-            while (res < -180) res += 360;
-            rot = res * Math.PI / 180;
-        }
-
-        // 1. 玩家金牌（脚下光环）垫在最底，商队/商船也照旧认人
+        // 1. 玩家金牌（脚下光环）垫在最底，商队也照旧认人
         HeroSpriteDrawer.drawAura(ctx, o.center, o.scale, o.tick);
 
-        // 2. 商船水迹（DE 水迹，画在船体之下；停船只停止发射，已有浪花自然淡出）
-        if (o.kind === 'ship') {
-            const shipLen = Math.max(box.fw, box.fh) * px;
-            NavalWakeDrawer.drawNavalWakes(
-                ctx,
-                [{ x: o.center.x, y: o.center.y, r: 1, isAlive: true, dir: idx, rot, deg: d.deg, shipLen }],
-                idx,
-                o.scale,   // 与战船同一条水迹基准（drawNaval 传的就是 scale）
-                o.tick,
-                o.moving,
-                undefined,
-                shipLen,
-                `playerTour:${o.key}`,
-                o.projection,
-            );
-        }
+        ctx.drawImage(sheet, frame * box.fw, 0, box.fw, box.fh, ax, ay, w, h);
 
-        // 3. 商队车 / 商船船体（若 DE 该船型有独立船帆图层栈，按同热点与缩放叠画；帆文化组同样锁定于所经据点）
-        const sailAnchor = state?.anchor ?? o.to;
-        const sails = o.kind === 'ship' && needsSail(dir)
-            ? buildSailLayers(dir, idx, px, tradeShipSailGroupAt(sailAnchor.lat, sailAnchor.lng, dir))
-            : undefined;
-        if (Math.abs(rot) > 0.001) {
-            ctx.save();
-            ctx.translate(o.center.x, o.center.y);
-            ctx.rotate(rot);
-            ctx.drawImage(sheet, frame * box.fw, 0, box.fw, box.fh, ax - o.center.x, ay - o.center.y, w, h);
-            if (sails) {
-                for (const sl of sails) {
-                    ctx.drawImage(sl.img, sl.ox, sl.oy, sl.w, sl.h);
-                }
-            }
-            ctx.restore();
-        } else {
-            ctx.drawImage(sheet, frame * box.fw, 0, box.fw, box.fh, ax, ay, w, h);
-            if (sails) {
-                for (const sl of sails) {
-                    ctx.drawImage(sl.img, o.center.x + sl.ox, o.center.y + sl.oy, sl.w, sl.h);
-                }
-            }
-        }
+        // 2. 头顶名牌（模型变高时名牌跟着抬高，别压在车顶上）
+        const lift = Math.max(0, box.hy * px - HeroSpriteDrawer.labelLift(o.scale));
+        HeroSpriteDrawer.drawLabel(ctx, { x: o.center.x, y: o.center.y - lift }, o.name, o.scale);
+        return true;
+    }
 
-        // 4. 头顶名牌（模型变高时名牌跟着抬高，别压在车顶/船帆上）
-        let topReach = box.hy * px;
-        if (sails) {
-            for (const sl of sails) {
-                topReach = Math.max(topReach, -sl.oy);
-            }
+    /** 玩家的商船 */
+    private static drawShip(ctx: CanvasRenderingContext2D, o: PlayerTourDrawOptions): boolean {
+        const pick = picks.get(o.key), anchor = pick?.anchor ?? o.to, key = `${pick?.cityId ?? ''}|${o.overrideDir ?? ''}|${anchor.lat.toFixed(2)},${anchor.lng.toFixed(2)}`;
+        let hull = pick?.hull;
+        if (!hull || hull.key !== key) {
+            const next = { key, ...playerTourHull(anchor.lat, anchor.lng, o.overrideDir) };
+            // 新船还没画好就先坐着旧船，不让人凭空消失
+            if (!hull || shipSprite(next.ship, next.legion, null, shipMeters(next.ship))) { hull = next; if (pick) pick.hull = next; }
         }
-        const lift = Math.max(0, topReach - HeroSpriteDrawer.labelLift(o.scale));
+        const sprite = shipSprite(hull.ship, hull.legion, null, shipMeters(hull.ship));
+        if (!sprite) return false;
+        const was = courses.get(o.key), moved = Math.abs(o.to.lat - o.from.lat) > 1e-7 || Math.abs(o.to.lng - o.from.lng) > 1e-7;
+        let deg = was?.deg ?? 90;
+        const want = typeof o.headingCompassDeg === 'number' && Number.isFinite(o.headingCompassDeg) ? o.headingCompassDeg : moved ? OrientationSystem.getScreenCompassDeg(o.from, o.to) : deg;
+        if (!was) deg = want;
+        else {
+            const off = ((want - deg + 540) % 360 + 360) % 360 - 180, most = 90 * Math.min(.25, Math.max(0, (o.tick - was.tick) / 1000));
+            deg += Math.max(-most, Math.min(most, off));
+        }
+        courses.set(o.key, { deg, tick: o.tick });
+        const len = shipPixels(sprite.length, o.scale * 1.1);
+        HeroSpriteDrawer.drawAura(ctx, o.center, o.scale, o.tick);
+        drawWakes(ctx, `playerTour:${o.key}`, [{ x: o.center.x, y: o.center.y, deg, len }], o.tick, o.moving, o.projection);
+        drawShip(ctx, sprite, o.center.x, o.center.y, deg, len, { beat: o.moving ? o.tick / 1900 * sprite.beats : 0, roll: Math.sin(o.tick * .0024) * .02, dy: Math.sin(o.tick * .003) * 1.4 * o.scale });
+        const lift = Math.max(0, shipTop(sprite, deg, len) - HeroSpriteDrawer.labelLift(o.scale));
         HeroSpriteDrawer.drawLabel(ctx, { x: o.center.x, y: o.center.y - lift }, o.name, o.scale);
         return true;
     }
 
     /**
-     * 朝向量化（与 TradeTrafficLayer.dirIndex 同一套：屏幕轴角度 + 扇区中心迟滞死区 + 16 向等距换算）。
+     * 朝向量化（与 TradeTrafficLayer.dirIndex 同一套：屏幕轴角度 + 扇区中心迟滞死区）。
      * 玩家站着不动（两个坐标一样且无权威航向）时沿用上一次朝向，不许原地转头。
      */
     private static dirIndex(
@@ -408,30 +363,14 @@ export class PlayerTourSpriteDrawer {
         const hasHeading = typeof headingCompassDeg === 'number' && Number.isFinite(headingCompassDeg);
         if (!moved && !hasHeading) {
             if (last && last.asset === asset.dir) return { idx: last.idx, deg: last.deg };
-            const deg = asset.dirs16 ? 45 : 0;
-            const idx = asset.dirs16 ? 0 : OrientationSystem.get8DirectionFromAngle(deg);
+            const deg = 0;
+            const idx = OrientationSystem.get8DirectionFromAngle(deg);
             headings.set(key, { asset: asset.dir, idx, deg });
             return { idx, deg };
         }
         const compassDeg = hasHeading
             ? (headingCompassDeg as number)
             : OrientationSystem.getScreenCompassDeg(from, to);
-        if (asset.dirs16) {
-            // 16 向帧按等距地面朝向排（竖向压 0.5），屏幕角先换算成地面朝向再取帧；
-            // 迟滞死区必须与「当前已选帧的等距扇区中心 (45 + 22.5 * last.idx)」比较，且始终返回实时罗盘角 compassDeg，
-            // 严禁与旧原始角 last.deg 比较或冻结 deg（否则从西北转向正西跨越两档扇区时会被 21.25° 死区吞掉，一路横着漂过太平洋）。
-            const rad = compassDeg * Math.PI / 180;
-            const worldDeg = ((Math.atan2(Math.sin(rad), 2 * Math.cos(rad)) * 180 / Math.PI) % 360 + 360) % 360;
-            let idx = ((Math.round((worldDeg - 45) / 22.5) % 16) + 16) % 16;
-            if (last && last.asset === asset.dir && idx !== last.idx) {
-                const centerWorldDeg = (45 + 22.5 * last.idx) % 360;
-                let diff = ((worldDeg - centerWorldDeg) % 360 + 360) % 360;
-                if (diff > 180) diff -= 360;
-                if (Math.abs(diff) <= 11.25 + 2.5) idx = last.idx;
-            }
-            headings.set(key, { asset: asset.dir, idx, deg: compassDeg });
-            return { idx, deg: compassDeg };
-        }
         const mathDeg = moved
             ? OrientationSystem.getScreenAngleDeg(from, to)
             : OrientationSystem.compassToMathDeg(compassDeg);

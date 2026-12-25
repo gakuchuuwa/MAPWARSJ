@@ -3,6 +3,7 @@
  * 用法：npm run -s tournament:camera-check
  */
 import { TournamentCamera } from '../src/ui/scene13/Scene13TournamentCamera';
+import { countsAsTroop, FINALE_LINGER_MS, fewLeft, TournamentFinale } from '../src/ui/scene13/Scene13Finale';
 
 const bad: string[] = [];
 const ok = (cond: boolean, what: string) => { console.log(`${cond ? '合格' : '不合格'}  ${what}`); if (!cond) bad.push(what); };
@@ -14,7 +15,7 @@ let zoomOff = 0, zoomFast = 0;
 function stage(open = false) {
     const view: any = {
         canvas: { width: W, height: H }, worldCX: CX, worldCY: CY, tacticalZoom: 1, tacticalMinZoom: 0.25, tacticalPanX: 0, tacticalPanY: 0,
-        men: [], tournament: { pools: [{ f: 0, pool: 1 }, { f: 1, pool: 1 }] }, corpses: [], elevationLiftAt: () => 0,
+        men: [], tournament: { pools: [{ f: 0, pool: 1 }, { f: 1, pool: 1 }], finale: new TournamentFinale() }, corpses: [], elevationLiftAt: () => 0,
     };
     const cam = new TournamentCamera();
     if (!open) cam.release();
@@ -319,6 +320,46 @@ const near = (s: ReturnType<typeof stage>, x: number, y: number) => Math.hypot(s
     t.view.corpses = Array.from({ length: 40 }, (_, i) => ({ x: CX - 600 + i, y: CY, f: 0, t: 0.02 }));
     const end = t.run(4, undefined, true);
     ok(Math.abs(end.x - CX + 580) < 60 && end.z > 1.7, '一计清场没有预兆，也以最后倒下的兵特写收场');
+}
+{ // 最后一个兵的慢动作：掉血快慢不同、镜头还在远处，都要看得清
+    for (const [name, sec, away] of [['单挑慢慢磨', 6, 300], ['众人围上来', 0.8, 300], ['在战场另一头被一下打死', 0.05, 2600]] as const) {
+        const s = stage(), cut = s.view.tournament.finale as TournamentFinale, pools = [{ f: 0, pool: 0 }, { f: 1, pool: 0 }] as any;
+        s.view.tournament.pools = pools;
+        const win = clump(0, 60, CX, CY, 300), last = Object.assign(clump(1, 1, CX + away, CY + 200, 1)[0], { hp: 100 });
+        last.st = 1; last.foe = win[0]; win[0].foe = last; win[0].st = 1;
+        s.view.men = [...win, last];
+        let slowBefore = 0, early = 0, t = 0, fall = 0, seen = 0, dead = -1;
+        const FPS = 60, REAL = 1 / FPS, SCENE = REAL * 1.7;
+        for (let i = 0; i < 60 * FPS && (dead < 0 || t - dead < FINALE_LINGER_MS / 1000); i++) {
+            t += REAL;
+            const dt = SCENE * cut.rate;
+            if (dead < 0) {
+                if (t > 3) last.hp -= 100 / sec * dt;
+                if (cut.rate < 0.5) slowBefore += REAL;
+                if (t < 3 && cut.slow) early++;
+                if (last.hp <= 0) {
+                    dead = t;
+                    s.view.men = win;
+                    s.view.corpses = [cut.corpse = { x: last.x, y: last.y, f: 1, t: 0 } as any];
+                    cut.settle();
+                }
+            } else {
+                fall += dt;
+                if (fall < 3 && s.at().z > 1.6 && near(s, last.x, last.y) < 200) seen += dt;
+            }
+            cut.update(s.view.men, pools, dt, REAL, s.view.tacticalZoom);
+            s.cam.update(s.view, REAL, dead >= 0, null);
+        }
+        ok(!early && fall > 3.3 && seen > 2 && s.at().z > 1.95 && s.at().z <= 2.01 && (sec < 0.8 || slowBefore > 0.5),
+            `${name}：倒下前慢动作 ${slowBefore.toFixed(1)} 秒，倒地过程 ${Math.round(seen / 3 * 100)}% 在特写里，退场前早已倒完，拉近到 ${Math.round(s.at().z * 100)}%`);
+    }
+    const cut = new TournamentFinale(), none = [{ f: 0, pool: 0 }, { f: 1, pool: 0 }] as any;
+    const a = clump(0, 11, CX, CY, 50), b = clump(1, 200, CX, CY, 300);
+    ok(!fewLeft(0, [...a, ...b], none) && fewLeft(0, [...a.slice(1), ...b], none) && !fewLeft(0, a.slice(1), [{ f: 0, pool: 5 }] as any), '只剩十个兵、再无后援起不许逃跑；还有后援不算');
+    cut.update([a[0], ...b], none, 0.03, 0.017, 1);
+    ok(cut.standsFirm(a[0]) && !cut.standsFirm(b[0]) && !cut.slow, '最后一个兵站住不跑；没人打他时不放慢');
+    a[0].f = 1;
+    ok(!cut.settle() && countsAsTroop(a[0]), '最后一个兵是被夺走的，没人倒下，不放慢动作');
 }
 { // 手动缩放后平滑回到 100%；帧率
     ok(zoomOff === 0, '以上所有场面，看完都回到 100%，平时一直是 100%');

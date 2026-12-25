@@ -8,7 +8,7 @@ import type { Scene13WarLayer } from '../Scene13WarLayer';
 import { STUCK_IDLE_SEC } from './Scene13CombatMath';
 import { TAC_TILE_H, TAC_TILE_W } from './Scene13GroundLayerGL';
 import { WALL_PASS_TYPES } from './Scene13ProjectilesAndFx';
-import type { DecorSprite, WarMan } from './Scene13Types';
+import { type DecorSprite, type WarMan, isNinja } from './Scene13Types';
 
 const CELL = 192;
 const LARGE_EXT = 2.5;
@@ -79,6 +79,7 @@ function isOwnBuilding(this: Scene13WarLayer, object: DecorSprite, f: number): b
  * 在 2:1 投影中先还原为地图坐标，沿较浅穿透轴推出，因而会沿树/岩石边缘滑行。
  */
 export function resolveWorldObstructions(this: Scene13WarLayer, m: WarMan, activeObstructions: typeof this.decorSprites): void {
+    if (isNinja(m.key)) return;   // 忍者：城墙、城门、栅栏、房屋一概不挡（占地只挂在这几样上）
     let px = m.x, py = m.y;
     const unitTileRadius = this.radiusOf(m.key) / 40;
     // 🔴 [2026-10-12] 占地按 DE 原生一格（96×48）换算：物件素材按原生像素画，原用旧网格 64×32 ⇒ 碰撞框只有画面的 2/3

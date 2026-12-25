@@ -1842,7 +1842,7 @@ async function handleQuickSubmit(): Promise<void> {
     const existingFaction = rows.find(r => r.id === ids.factionId);
 
     try {
-        // Step 0: 40km proximity check（游戏规则约束，保持拦截）
+        // Step 0: 45km proximity check（游戏规则约束，保持拦截）
         const proxRes = await fetch('/api/check-proximity', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1854,7 +1854,7 @@ async function handleQuickSubmit(): Promise<void> {
         const proxData = await proxRes.json();
         if (!proxData.ok && proxData.issues?.length > 0) {
             const nearest = proxData.issues[0];
-            showToast(`距 "${nearest.name}" 仅 ${nearest.km.toFixed(1)}km (< 40km)，不允许添加`, true);
+            showToast(`距 "${nearest.name}" 仅 ${nearest.km.toFixed(1)}km (≤ 45km)，不允许添加`, true);
             return;
         }
 
@@ -2699,7 +2699,7 @@ function exportCatalog(): void {
 //   全部据点列出 → 点一行 → 右侧编辑据点属性
 //   属性：据点名 / ID / 等级 / 文化区 / **建筑风格(下拉)** / 势力 / 兵力 / 纬度 / 经度 / 层级 / 镜像立绘 / 备注
 //   保存走 /api/save-city：**只改传入字段**，note / buildingStyle / tier 等其余字段一个不丢；
-//   改坐标会先过 50km 邻近检查（§2.1.1 铁律），不通过则整条不写盘。
+//   改坐标会先过 45km 邻近检查（§2.1.1 铁律），不通过则整条不写盘。
 // ═══════════════════════════════════════════════════════════════════
 
 /** 建筑风格：**与游戏侧一一对应**（cities_v2.BuildingStyle 16 套 + TerritorySystem 显式支持的 YURT 毡帐）。 */
@@ -2912,7 +2912,7 @@ function openCityPanel(cityId: string): void {
         </div>
         <p style="font-size:11px;color:#8a8272;margin-top:8px;line-height:1.6">
           建筑风格只写 buildingStyle（67 选 1），地图与战场只认这一项。<br />
-          改坐标会先做 50km 邻近检查（项目铁律），不过关则整条不写盘。
+          改坐标会先做 45km 邻近检查（项目铁律），不过关则整条不写盘。
         </p>
       </form>`;
 

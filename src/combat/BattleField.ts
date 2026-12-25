@@ -211,6 +211,33 @@ export class BattleField implements IOpeningPulseSink {
         this.onBattleComplete?.(this.defenderGroup.factionId);
     }
 
+    /**
+     * 史载相持未决的水战（黄天荡）收场：两边按残存船力写回兵力，都不解散，也不当场再接战。
+     * 编年史随后由 PlayerQuestSystem 收场：撤下敌军、主线往下走。
+     */
+    public forceFieldDraw(survivors: { attacker: number; defender: number }): void {
+        this.scene13Frozen = false;
+        if (this.isOver) return;
+        this.isOver = true;
+        this.isDraw = true;
+        this.winnerFactionId = null;
+        for (const [group, left] of [[this.attackerGroup, survivors.attacker], [this.defenderGroup, survivors.defender]] as const) {
+            const alive = group.units.filter((bu) => !bu.isDefeated && bu.unit.troops > 0);
+            const before = alive.reduce((sum, bu) => sum + bu.unit.troops, 0);
+            const k = before > 0 ? Math.min(1, left / before) : 1;
+            for (const bu of alive) bu.unit.setTroops(Math.max(1, Math.round(bu.unit.troops * k)));
+        }
+        this.releaseAllMobileCombatStates();
+        for (const bu of [...this.attackerGroup.units, ...this.defenderGroup.units]) {
+            const army = bu.unit.getEntity?.() as { scriptMarchExempt?: boolean; weakCheckAfterBattle?: boolean } | undefined;
+            if (!army || (bu.unit.unitType !== 'legion' && bu.unit.unitType !== 'army')) continue;
+            army.scriptMarchExempt = true;   // 两军还贴在一处，免得下一帧又打起来；收场清理时复原
+            army.weakCheckAfterBattle = false;
+        }
+        gameLog('battle', `⚖️ [BattleField] 相持未决，双方罢兵：攻 ${survivors.attacker} 守 ${survivors.defender}`);
+        this.onBattleComplete?.('');
+    }
+
     /** 演出胜方实际残兵（人）；null = 不写回（非 13 路径） */
     private scene13WinnerTroops: number | null = null;
 
@@ -1345,10 +1372,13 @@ export class BattleField implements IOpeningPulseSink {
         if (followedId) {
             const isWinner = winnerGroup.units.some(u => u.unit.id === followedId);
             const isLoser = loserGroup.units.some(u => u.unit.id === followedId);
-            // 晋级赛观众看的是两队，哪边赢都奏胜利乐句
-            const tournament = [...winnerGroup.units, ...loserGroup.units].some(u => u.unit.getEntity?.()?.__quickBattleTournament);
+            // 晋级赛观众看的是两队，哪边赢都奏胜利乐句；总决赛夺魁奏专属凯旋礼乐
+            const tourUnit = [...winnerGroup.units, ...loserGroup.units]
+                .map(u => u.unit.getEntity?.()?.__quickBattleTournament)
+                .find(Boolean);
+            const tournament = !!tourUnit;
             if (isWinner || (isLoser && tournament)) {
-                audioManager.play('battle_victory');
+                audioManager.play(tourUnit?.isFinal ? 'tournament_champion_fanfare' : 'battle_victory');
             } else if (isLoser) {
                 audioManager.play('battle_defeat');
             }

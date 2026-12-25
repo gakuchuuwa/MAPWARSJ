@@ -76,9 +76,20 @@ console.log('\n跨战斗缓存：');
 if (!/const CLEAN_CACHE = new Map<string, HTMLImageElement>/.test(SRC)) {
     bad('缺 CLEAN_CACHE —— 每场都要重新 HTTP + 抠绿 + 两次解码');
 } else ok('CLEAN_CACHE 存已解码 Image（模块级，bank 清空不影响）');
-const cap = /const CLEAN_CACHE_MAX_BYTES = ([\d_* ]+)/.exec(SRC)?.[1]?.trim();
-if (!cap) bad('CLEAN_CACHE 没有上限 —— 会无限吃内存');
-else ok(`CLEAN_CACHE 上限 ${cap} 字节（超了先丢最旧的）`);
+// 上限有两种写法：一个数，或者「即时战斗 ? 小 : 大」两档；光有数不算，还得真有「超了就丢」的那一段在用它
+const MB = String.raw`(\d+) \* 1024 \* 1024`;
+for (const [name, evict] of [
+    ['CLEAN_CACHE', /while \(cleanCacheBytes > CLEAN_CACHE_MAX_BYTES/],
+    ['DECROMA_CACHE', /while \(decromaCacheBytes > DECROMA_CACHE_MAX_BYTES/],
+    ['NATURE_CACHE', /if \(total <= NATURE_CACHE_MAX_BYTES\) break;[\s\S]*?delete cache\[key\][\s\S]*trimNatureCache\(this\.natureCache, this\.natureUsed\)|trimNatureCache\(this\.natureCache, this\.natureUsed\)[\s\S]*if \(total <= NATURE_CACHE_MAX_BYTES\) break;[\s\S]*?delete cache\[key\]/],
+] as const) {
+    const one = new RegExp(`const ${name}_MAX_BYTES = ${MB};`).exec(SRC);
+    const two = new RegExp(String.raw`const ${name}_MAX_BYTES = \(isQuickBattleMode\(\) \? (\d+) : (\d+)\) \* 1024 \* 1024;`).exec(SRC);
+    const caps = (one ?? two)?.slice(1).map(Number) ?? [];
+    if (!caps.length || caps.some((n) => !(n > 0))) bad(`${name} 没有上限 —— 会无限吃内存`);
+    else if (!evict.test(SRC)) bad(`${name} 写了上限，但没有超了就丢的那一段 —— 等于没有上限`);
+    else ok(`${name} 上限 ${two ? `即时战斗 ${caps[0]}MB、其余 ${caps[1]}MB` : `${caps[0]}MB`}（超了先丢最旧的）`);
+}
 
 if (fail) { console.log(`\n🔴 ${fail} 项不符`); process.exit(1); }
 console.log('\n✅ 全部符合');

@@ -2,12 +2,11 @@
  * 出图：把网格从南边斜着往下看画出来，光从西北来，跟战略地图的山河、据点同一个方向。
  *   纵向压到 YK，高度按 ZK 往上抬。海面在 z＝0（可带浪），水下的部分不画。
  */
-import { norm } from './mesh.mjs';
+import { norm, hash, noise } from '../../src/naval/ships/mesh.mjs';
+export { noise };
 export const YK = .74, ZK = .70;
 const az = 300 * Math.PI / 180, alt = 42 * Math.PI / 180;
 export const SUN = [Math.sin(az) * Math.cos(alt), -Math.cos(az) * Math.cos(alt), Math.sin(alt)];
-const hash = (x, y, s = 0) => { let v = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(s | 0, 1442695041); v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 4294967296; };
-export const noise = (x, y, s = 0) => { const i = Math.floor(x), j = Math.floor(y), f = t => t * t * (3 - 2 * t), u = f(x - i), v = f(y - j); return (hash(i, j, s) * (1 - u) + hash(i + 1, j, s) * u) * (1 - v) + (hash(i, j + 1, s) * (1 - u) + hash(i + 1, j + 1, s) * u) * v; };
 const fr = x => x - Math.floor(x);
 /** 花样：返回明暗倍数 */
 function tex(m, u, v) {

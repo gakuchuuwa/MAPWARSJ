@@ -3,7 +3,7 @@
  * 战术模式嵌入顶部控制栏，战略模式仅在直播已连接或按 F9 测试时贴底显示。
  * 积分来自频道增长目标；真钱（Super Chat）先放一边，面板不显示。
  */
-import { type ViewerLive, ORDERS_PER_CAST } from './ViewerLive';
+import type { ViewerLive } from './ViewerLive';
 import type { YouTubeOfficialBridge } from './YouTubeOfficialBridge';
 import { HowToPlayCard } from './HowToPlayCard';
 
@@ -27,7 +27,7 @@ export class ViewerLivePanel {
     private lastBodyHtml = '';
     private ytStatusEl: HTMLDivElement | null = null;
     private ytVideoInput: HTMLInputElement | null = null;
-    /** 即时战斗（`?quickbattle=1`）：观众自选攻守、六字放计、押注——主行不按官职显示 */
+    /** 即时战斗（`?quickbattle=1`）：观众自选攻守、押注——主行不按官职显示 */
     private readonly duel = new URLSearchParams(window.location.search).has('quickbattle');
 
     constructor(private readonly live: ViewerLive, private readonly link: YouTubeOfficialBridge) {
@@ -243,12 +243,7 @@ export class ViewerLivePanel {
         }
         if (s.top.length && !s.bet.teams) {
             subItems.push(`<span>积分：${s.top.slice(0, this.inScene13Bar ? 2 : 3).map((t) =>
-                `<span style="white-space:nowrap;${t.n >= ORDERS_PER_CAST ? 'color:#ffd700;' : ''}">${esc(t.name)} <b>${t.n}</b></span>`).join('　')}</span>`);
-        }
-        if (s.on && s.queueBrief.length) {
-            const q = s.queueBrief;
-            subItems.push(`<span><span style="color:#ffd700;">排队：</span>${q.slice(0, 2).map((x) =>
-                `${esc(x.name)}${x.label ? `·${esc(x.label)}` : ''}`).join('　')}${q.length > 2 ? ` 等${q.length}人` : ''}</span>`);
+                `<span style="white-space:nowrap;${t.n > 0 ? 'color:#ffd700;' : ''}">${esc(t.name)} <b>${t.n}</b></span>`).join('　')}</span>`);
         }
         if (s.log.length) {
             const lastLog = esc(s.log[s.log.length - 1]);
@@ -274,23 +269,21 @@ export class ViewerLivePanel {
             const n1 = '乱入者', n2 = '维序者';
             const betState = s.bet.open ? `${b('押1')}/${b('押2')}/${b('押平')} 押注中` : '交战中';
             const stakeTxt = `乱${b(String(stakeA))} 维${b(String(stakeD))} 平${b(String(stakeT))}`;
-            const betLine = `<span style="font-size:${f.main}px;">发${b('1')}助${b(n1)} · 发${b('2')}助${b(n2)} 随机放计 (${betState})`
+            const betLine = `<span style="font-size:${f.main}px;">${b(n1)} 对 ${b(n2)}（${betState}）`
                 + `<span style="font-size:${f.sub}px;color:#e0cfa9;"> ${stakeTxt}</span></span>`;
-            const castLine = `<span style="font-size:${f.main}px;">或发 ${b('攻 胜 敌 混 并 败')} 指定计`
-                + `<span style="font-size:${f.sub}px;color:#e0cfa9;">(${b(`${ORDERS_PER_CAST}分`)})</span></span>`;
             const troopLine = teams ? `<span style="font-size:${f.main}px;">弹幕发 ${b('1')}，${b(esc(teams[0]))}出一队兵 · 发 ${b('2')}，${b(esc(teams[1]))}出一队兵`
                 + `<span style="font-size:${f.sub}px;color:#e0cfa9;"> 已出 ${b(String(s.bet.troops[0]))} 队对 ${b(String(s.bet.troops[1]))} 队，赢了还兵符</span></span>` : '';
-            mainRow = `<div style="display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;">${titleBadge}${sep}${teams ? troopLine : `${betLine}${sep}${castLine}`}${liveInfoPart}</div>`;
+            mainRow = `<div style="display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;">${titleBadge}${sep}${teams ? troopLine : betLine}${liveInfoPart}</div>`;
         } else if (s.on) {
             const [stakeA, stakeD, stakeT] = s.bet.stakes;
             const phaseText = s.bet.open
                 ? `⏳ 押注 ${b(`${Math.max(1, s.bet.remainSec)}秒`)}：${b('押1 分')}/${b('押2 分')}/${b('押平 分')}`
                 : `⚔️ 乱入者(${s.counts[0]}人·押${b(String(stakeA))}) VS 维序者(${s.counts[1]}人·押${b(String(stakeD))})${stakeT > 0 ? `·平(押${b(String(stakeT))})` : ''}`;
             if (this.inScene13Bar) {
-                const castCompact = `<span style="font-size:${f.main}px;">${phaseText} ｜ 发 ${b('1')}/${b('2')} 或 ${b('攻 胜 敌 混 并 败')}<span style="font-size:${f.sub}px;color:#e0cfa9;">(${ORDERS_PER_CAST}分)</span>放计 · ${b(`名 名字 ${nextRename}`)}</span>`;
+                const castCompact = `<span style="font-size:${f.main}px;">${phaseText} · ${b(`名 名字 ${nextRename}`)}</span>`;
                 mainRow = `<div style="display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;">${castCompact}${liveInfoPart}</div>`;
             } else {
-                const castCmd = `<span style="font-size:${f.main}px;">${phaseText}${sep}发 ${b('1')}/${b('2')} 或 ${b('攻 胜 敌 混 并 败')}<span style="font-size:${f.sub}px;color:#e0cfa9;">(${b(`${ORDERS_PER_CAST}分`)})</span>放计</span>`;
+                const castCmd = `<span style="font-size:${f.main}px;">${phaseText}</span>`;
                 mainRow = `<div style="display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;">${titleBadge}${sep}${rankBadge}${sep}${castCmd}${sep}${renameCmd}${liveInfoPart}</div>`;
             }
         } else {
@@ -335,13 +328,13 @@ export class ViewerLivePanel {
                 joinGrid = `<div style="width:1372px;max-width:96vw;height:37px;box-sizing:border-box;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:4px;margin:0 auto 5px;padding:5px 8px;background:linear-gradient(180deg, rgba(16,12,8,0.72) 0%, rgba(10,8,5,0.84) 100%);border:1px solid rgba(212,175,55,0.32);border-radius:6px;box-shadow:inset 0 1px 4px rgba(0,0,0,0.65);">${cells}</div>`;
             } else if (civilian && s.hero.peakRankId === 'civilian') {
                 // 平民没有资历：只能改名，投奔武将后升斥候才开放技能
-                statePart = hint(`单骑寻访武将 · 入伍升斥候后可在战中释放技能`);
+                statePart = hint(`单骑寻访武将中`);
             } else if (civilian) {
                 statePart = hint(`正前往投奔目标 · 官职按资历保留，不从斥候重来`);
             } else if (s.hero.attached) {
-                statePart = hint('随军出征中 · 开战后可释放技能');
+                statePart = hint('随军出征中');
             } else {
-                statePart = hint('单骑赶路中 · 开战后可释放技能');
+                statePart = hint('单骑赶路中');
             }
             mainRow = `<div style="display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;">${titleBadge}${sep}${rankBadge}${sep}${statePart}${sep}${renameCmd}${liveInfoPart}</div>`;
         }
@@ -477,7 +470,7 @@ export class ViewerLivePanel {
             sideLabel.textContent = '即时战斗选边（1攻方 / 2守方）：';
             sideLabel.style.cssText = 'color:#8fd3ff;font-size:12px;margin-bottom:2px;';
             const betLabel = document.createElement('div');
-            betLabel.textContent = '下注（与放计同一本积分账）：';
+            betLabel.textContent = '下注：';
             betLabel.style.cssText = 'color:#8fd3ff;font-size:12px;margin-bottom:2px;';
             modeRows.push(sideLabel, row(['1', '2'], send), betLabel, row(['押1 5', '押2 5', '押和 2'], send));
         }

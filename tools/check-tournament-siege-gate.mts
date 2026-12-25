@@ -19,6 +19,7 @@ Object.assign(globalThis, {
     location: { search: '', hostname: '', href: 'http://x/', protocol: 'http:' }, requestAnimationFrame: () => 0, matchMedia: () => ({ matches: false, addEventListener() {} }),
 });
 const { Scene13WarLayer } = await import('../src/ui/Scene13WarLayer') as any;
+const { orderDefectors } = await import('../src/ui/scene13/Scene13Skills');
 
 const TW = 96, TH = 48, CX = 6000, CY = 3000;
 const seg = PASS_SQUARE_RINGS.inner.segI;
@@ -242,7 +243,7 @@ for (const key of Object.keys(MIN_RANGE_TYPES).filter((k) => RANGE[k])) {
     for (const [six, k] of [['dizhan', 2], ['baizhan', 2], ['bingzhan', 1]] as const)
         assert.deepEqual([quota(30, 1, six), quota(30, 1.5, six), quota(1000, 0.5, six), quota(1000, 1, six), quota(1500, 1, six), quota(1500, 1.5, six)].map((n) => n / k), [1000, 1500, 1000, 1000, 1500, 2250], six);
     // 增加的杀伤 × 人数：两千人放计＝一万人放计；一万五按一万五；一百人只补十倍
-    const gain = (n: number) => { army(n); Object.assign(L, { skillFrenzyTimer: [10, 0], playerSixFrenzyTimer: 0, skillFrenzyDmg: [L.sixFrenzyDmg(0), 1] }); return Math.round((L.frenzyDmgMul(L.men[0]) * L.frenzyAtkSpdMul(L.men[0]) - 1) * n); };
+    const gain = (n: number) => { army(n); Object.assign(L, { skillFrenzyTimer: [10, 0], skillFrenzyDmg: [L.sixFrenzyDmg(0), 1] }); return Math.round((L.frenzyDmgMul(L.men[0]) * L.frenzyAtkSpdMul(L.men[0]) - 1) * n); };
     assert.deepEqual([gain(1000), gain(200), gain(1500), gain(10)], [1560, 1560, 2340, 156]);
     assert.equal(L.frenzyAtkSpdMul(L.men[0]), 1.6);
     L.skillFrenzyTimer = [0, 0]; assert.equal(L.frenzyDmgMul(L.men[0]) * L.frenzyAtkSpdMul(L.men[0]), 1);
@@ -256,6 +257,23 @@ for (const key of Object.keys(MIN_RANGE_TYPES).filter((k) => RANGE[k])) {
     assert.deepEqual([1, 1.5, 0.5].map((k) => panic({}, k)), [[10, 0.1, 1.5], [15, 0.15, 1.5], [10, 0.05, 1.5]]);
     assert.deepEqual([1, 1.5, 0.5].map((k) => panic(null, k)), [[10, 0.1, 2.5], [15, 0.15, 2.5], [5, 0.05, 2.5]]);
     L.skillPanicTimer = [0, 0]; assert.equal(L.panicTakenMul(foe), 1);
+}
+// ⑨之〇 并战计临阵倒戈：正在交手的先倒戈，不够才取离阵前最近的，后面赶路的轮在最后；正在砍城门的不算交手
+{
+    const L = layer(), en = (x: number, more: object = {}) => ({ ...man(x, CY, 0), f: 1, pop: 1, st: 0, foe: null, ...more });
+    const own = Array.from({ length: 5 }, (_, i) => ({ ...man(CX + i, CY, 1), pop: 1 }));
+    const march = Array.from({ length: 200 }, (_, i) => en(CX + 400 + i * 10));
+    const fight = Array.from({ length: 30 }, (_, i) => en(CX + 40 + i, { key: i % 2 ? 'militia' : 'archer', st: 1, foe: own[i % 5] }));
+    const cut = en(CX + 50, { cutAt: L.battleSec }), gate = en(CX + 3000, { st: 1, foe: L.wallGates[0] });
+    const list = [gate, ...march, cut, ...fight];
+    L.men = [...own, ...list];
+    for (let i = 0; i < 50; i++) {
+        const few = orderDefectors.call(L, list as any, 1, 20), many = orderDefectors.call(L, list as any, 1, 100);
+        assert.equal(few.length, 31, '交战的够数，却还排了没接战的');
+        assert.ok(many.slice(0, 31).every((m: any) => m === cut || fight.includes(m)), '赶路的排到了交战的前面');
+        assert.deepEqual(many.slice(31, 100), march.slice(0, 69), '不够数时没按离阵前远近补');
+        assert.equal(many[many.length - 1], gate);
+    }
 }
 // ⑨之二 敌战计三百个伏兵贴着要塞栅栏外出现：一个不少，没有一个生在墙里
 {
@@ -358,5 +376,35 @@ for (const key of Object.keys(MIN_RANGE_TYPES).filter((k) => RANGE[k])) {
     assert.ok(L.men.every((m: any) => m.x > CX - 1700 && !m.guardPost && m.march && m.port.x === CX - 1500 + 80 && m.port.y === CY - 600 + 20 && !m.port.sentry), '第五将守城时援军没从城外来');
     assert.ok(post.sentry && post.x === CX - 3000 + 40, '改动了城里站岗的出兵口');
 }
-console.log('全部合格：观众兵随到随上、一百队照收、圈号、按离门远近变、自爆兵不连着变、破门镜头只拉中圈第一次、先打前方城门、远程器械退出盲区、进城拆建筑、有兵先打兵、落石只伤弹着点、六计一万保底、混战计乱满十秒、同时集满先后随机、卡死能收场');
+// ⑫ 出兵照旧、换将另算：兵到了旧将还掌帅；主将队死光才由已上场、主将队还有人的下一位接掌；没人可接先不换；乱入者不算主将队的兵
+{
+    const L = layer(), squad = (leads: string, n: number, over = {}) => Array.from({ length: n }, () => ({ ...man(CX, CY), f: 0, pop: 1, leads, ...over }));
+    const port = (gid: string, commander: boolean) => ({ f: 0, key: 'militia', x: CX - 2000, y: CY, row: 0, lane: commander ? 9 : 0, pop: 1, pool: 50, spawned: 0, slotN: 0, commander, leads: commander ? gid : undefined });
+    const wave = (gid: string) => ({ generalId: gid, ports: [port(gid, false), port(gid, true)] });
+    Object.assign(L, {
+        tournament: { pools: [], viewerSquads: [[], []], waveOut: [1, 1], heirs: [[], []], sentries: [0, 0], reserves: [[wave('乙'), wave('丙'), wave('丁')], []] },
+        troopsPerSprite: 10, sideCap: 1000, trigger: 500, battleSec: 0, deployT: 0, marching: false, waveMarch: [false, false], adv: [0, 0], manSeq: 1, initPool: [5000, 5000],
+        advanceVec: [{ x: 1, y: 0 }, { x: -1, y: 0 }], sideVec: [{ x: 0, y: 1 }, { x: 0, y: 1 }], enemyCen: [null, { x: CX + 2000, y: CY }], filesOfSide: () => 10, spawns: Array.from({ length: 10 }, (_, i) => ({ ...port('甲', i === 9), lane: i, pool: 0 })),
+        viewerTroopSource: null, marchNearSince: [-1, -1, -1], playBattleSound() {}, sideGeneralId: ['甲', '戊'], skillGauge: [60, 0], sideIsFamous: [false, false], sideEliteTier: [null, null], skillRateMult: [1, 1], skillRatePerSec: [1, 1], plannedSkill: [null, null], queuedSkill: [null, null],
+    });
+    const out = () => L.tournament.waveOut[0], lead = () => L.sideGeneralId[0], tick = () => { L.batchCd = 0; L.spawnTick(0.1); L.tickTournamentCommand(); };
+    const fell = (gid: string) => { for (const m of L.men) if (m.leads === gid) m.hp = 0; };
+    const crowd = squad('', 480, { leads: undefined });
+    L.men = [...crowd, ...squad('甲', 100)];
+    tick(); assert.deepEqual([out(), lead()], [1, '甲'], '没减半也没到点就出兵');
+    for (const m of L.men.slice(0, 400)) m.hp = 0;
+    tick(); assert.deepEqual([out(), lead()], [2, '甲'], '减半没照常出兵，或旧将主将队还在就换将');
+    assert.equal(L.men.filter((m: any) => m.leads === '乙').length, 50, '主将队的兵没记上跟谁');
+    L.men.push(...squad('', 600, { leads: undefined })); L.battleSec = 181; tick(); assert.equal(out(), 2, '第二批已提前出过，到三分钟又多出一批');
+    L.battleSec = 361; tick(); assert.deepEqual([out(), lead()], [3, '甲'], '到点没照常出兵');
+    L.men.filter((m: any) => m.leads === '甲').slice(1).forEach((m: any) => { m.hp = 0; });
+    tick(); assert.equal(lead(), '甲', '主将队还剩一个兵就换将');
+    fell('乙'); fell('甲'); L.men.push({ ...man(CX, CY), f: 0, pop: 1, hero: true });
+    tick(); assert.deepEqual([lead(), L.skillGauge[0]], ['丙', 60], '没跳过主将队已打光的那位，或换将丢了集气');
+    fell('丙'); tick(); assert.deepEqual([out(), lead()], [3, '丙'], '没人可接却换了将');
+    L.battleSec = 541; tick(); assert.deepEqual([out(), lead()], [4, '丁'], '下一批上场没立即接掌');
+    fell('丁'); tick(); assert.equal(lead(), '丁', '最后一位主将队打光后没了主将');
+    assert.equal(L.sideGeneralId[1], '戊');
+}
+console.log('全部合格：主将队死光才换将、出兵照旧、观众兵随到随上、一百队照收、圈号、按离门远近变、自爆兵不连着变、破门镜头只拉中圈第一次、先打前方城门、远程器械退出盲区、进城拆建筑、有兵先打兵、落石只伤弹着点、六计一万保底、混战计乱满十秒、同时集满先后随机、卡死能收场');
 process.exit(0);

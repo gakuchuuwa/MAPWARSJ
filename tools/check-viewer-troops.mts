@@ -26,7 +26,7 @@ assert.equal(left('a'), TOKEN_CAP - 3);
 assert.match(say('a', '2'), /最多出/);
 assert.match(say('a', '1'), /不能两边/);
 assert.match(say('b', '押1 5'), /不押分/);
-assert.match(say('b', '攻'), /不放计/);
+assert.equal(say('b', '攻'), '');   // 观众不能放计：发计名就是普通聊天，不扣兵符也不回话
 say('b', '1');
 // 场上站得下几队就领几队，按先后；剩下的还排着
 const take = (side: 0 | 1, max = 99) => war.viewerTroopSource.take(side, max).length, waiting = (side: 0 | 1) => war.viewerTroopSource.waiting(side);

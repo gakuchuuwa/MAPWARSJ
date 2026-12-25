@@ -19,6 +19,7 @@ import { GridSystem } from '../systems/GridSystem';
 import { MAP_LAYER_ZINDEX, MAP_PANES } from '../config/MapLayers';
 import { perfDoctor } from '../debug/PerfDoctor';
 import { STRATEGIC_ARMY_SCALE } from './strategicSpriteScale';
+import { deShipFleet, fleetOf, type FleetShips } from './ships/shipChoice';
 import { STRATEGIC_SPACING_Y } from '../config/LegionSpacing';
 import { isMacroMapZoom } from '../config/StrategicView';
 import { PlayerPhalanxDrawer } from './player/PlayerPhalanxDrawer'; // [NEW] Preload only
@@ -3082,6 +3083,7 @@ export class GlobalUnitRenderer {
                     //   海上行军 / 港口停泊不满足该判据，船数照旧按兵力。
                     this.isNavalFleetBattle(unit),
                     unit.name,
+                    this.ownFleetOf(unit),
                 );
             } else {
                 // 🔴 [2026-09-24 主人报「旗舰往北，其他的船为什么不在后面跟着？」]
@@ -3263,6 +3265,13 @@ export class GlobalUnitRenderer {
      * 而这里每帧每军团只要一个名字；名字会随年份变（在场判定），1 秒刷新足够跟上。
      */
     private labelNameCache = new Map<string, { name: string; at: number }>();
+    /** 这支船队坐什么船：军团照海战舰队谱；玩家独行坐独木舟，挑了船就坐挑的那种 */
+    private ownFleetOf(unit: IAnimatedUnit): FleetShips | null {
+        if ((unit as { isPlayerHero?: boolean }).isPlayerHero && !unit.factionId) return deShipFleet(unit.navalShipAssetLock ?? 'CANOE');
+        const region = (unit as { cultureRegion?: string | null }).cultureRegion ?? null;
+        return fleetOf(unit.factionId ?? '', unit.generalId, region, unit.name) ?? deShipFleet(unit.navalShipAssetLock ?? 'CANOE');
+    }
+
     private getLabelGeneralName(generalId: string, eventName?: string): string {
         // 春季开战可能在上一年起兵。事件名只用于当前军团，不污染普通军团的年度缓存。
         if (eventName) return eventName;

@@ -532,6 +532,14 @@ export type SoundKey =
 
 
     | 'weather_thunder'
+    // 战术陆战 / 战术海战 / 晋级赛专属仪式与战斗音效（2026-12-25 补齐）
+    | 'tournament_wave_drum'
+    | 'tournament_sortie_horn'
+    | 'tournament_viewer_rally'
+    | 'tournament_champion_fanfare'
+    | 'naval_horn'
+    | 'naval_ram'
+    | 'ui_countdown_tick'
 
 
 
@@ -1905,7 +1913,8 @@ const SOUND_DEFINITIONS: Record<SoundKey, SoundDefinition> = {
 
 
 
-    battle_horn: sound('battle', 'battle_horn', 0.60, 3000),
+    // 原声真峰只有 -13 dBFS，折算后 -34 LUFS，压在底噪下听不见；battle_horn_loud 是它整体提 10 dB（tools/synth-battle-sfx.mjs）
+    battle_horn: sound('battle', 'battle_horn_loud', 0.60, 3000),
 
 
 
@@ -2059,6 +2068,15 @@ const SOUND_DEFINITIONS: Record<SoundKey, SoundDefinition> = {
     // [2026-11-09 主人令] 信风航段（阿卡普尔科→关岛）持续风声：复用风声素材，独立于天气声道，不与天气互抢
     tradewind_sail_loop: sound('battle', 'weather_wind_loop', 0.6, 0),
     weather_thunder: sounds('battle', ['weather_thunder_1', 'weather_thunder_2', 'weather_thunder_3'], 0.85, 2200),
+
+    // 战术陆战 / 战术海战 / 晋级赛专属仪式与战斗音效（48kHz Ogg Vorbis，tools/synth-battle-sfx.mjs 标定）
+    tournament_wave_drum: sounds('battle', ['tournament_wave_drum_1', 'tournament_wave_drum_2'], 0.62, 1600),
+    tournament_sortie_horn: sound('battle', 'tournament_sortie_horn', 0.68, 2200),
+    tournament_viewer_rally: sound('battle', 'tournament_viewer_rally', 0.48, 5000),
+    tournament_champion_fanfare: sound('battle', 'tournament_champion_fanfare', 0.72, 4000),
+    naval_horn: sound('battle', 'naval_horn', 0.48, 3000),
+    naval_ram: sounds('battle', ['naval_ram_1', 'naval_ram_2'], 0.80, 700),
+    ui_countdown_tick: sound('ui', 'ui_countdown_tick', 0.60, 750),
 
 
 
@@ -5811,6 +5829,8 @@ export class AudioManager {
 
 
     private volumeRamps = new Map<HTMLAudioElement, ReturnType<typeof setInterval>>();
+    /** 各渐变预定走完的时刻 */
+    private volumeRampEnds = new WeakMap<HTMLAudioElement, number>();
 
 
 
@@ -6314,54 +6334,47 @@ export class AudioManager {
 
 
 
+    private sceneLoopScales = new Map<SoundKey, number>();
+    /** 各循环音上次改缩放的时刻。交战人数每帧都在变，渐变若每帧重起就永远走不完 */
+    private sceneLoopScaleAt = new Map<SoundKey, number>();
+    /** 由战术层（Scene13 / 海战层）主动接管的循环音集合，防止战略层 syncFollowedLegionAudio 越权误停 */
+    private activeSceneLoops = new Set<SoundKey>();
+
     public startSceneLoop(key: SoundKey): void {
-
-
-
-
-
-
-
+        this.activeSceneLoops.add(key);
         this.startLoop(key);
-
-
-
-
-
-
-
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     public stopSceneLoop(key: SoundKey): void {
-
-
-
-
-
-
-
+        this.activeSceneLoops.delete(key);
+        this.sceneLoopScales.delete(key);
+        this.sceneLoopScaleAt.delete(key);
         this.stopLoop(key);
+    }
 
+    /** 仅当该循环音未被战术层接管时才由战略层停止 */
+    private stopStrategyLoop(key: SoundKey): void {
+        if (this.activeSceneLoops.has(key)) return;
+        this.stopLoop(key);
+    }
 
-
-
-
-
-
+    /** 按实时交战人数/舰船规模动态缩放战术循环音景（平滑渐变，避免残局少兵仍满噪） */
+    public setSceneLoopScale(key: SoundKey, scale: number, durationMs = 350): void {
+        const clamped = Math.max(0.05, Math.min(1.2, scale));
+        const prev = this.sceneLoopScales.get(key) ?? 1;
+        if (Math.abs(clamped - prev) < 0.025) return;
+        const now = performance.now();
+        if (now - (this.sceneLoopScaleAt.get(key) ?? -Infinity) < durationMs) return;
+        this.sceneLoopScaleAt.set(key, now);
+        this.sceneLoopScales.set(key, clamped);
+        if (!this.wantedLoops.has(key)) return;
+        const audio = this.loopCache.get(key);
+        const def = SOUND_DEFINITIONS[key];
+        if (audio && def && !audio.paused) {
+            // 正在淡入或解说后缓升的，按原来剩下的时间走完，不被这次缩放催快
+            const left = (this.volumeRampEnds.get(audio) ?? 0) - now;
+            this.setVolume(audio, this.resolveVolume(def, key), Math.max(durationMs, left));
+        }
     }
 
 
@@ -7694,7 +7707,7 @@ export class AudioManager {
 
 
 
-    public playScene13SkillSfx(six: TacticalSixSet, playerCast: boolean): boolean {
+    public playScene13SkillSfx(six: TacticalSixSet): boolean {
 
 
 
@@ -8209,6 +8222,9 @@ export class AudioManager {
 
 
 
+        // 跟着的这支军团刚接战才吹号。镜头切到早已开打的军团、音频重开后补播都不算；晋级赛的号角由战术层吹
+        const justEngaged = !this.followedAudioState.inCombat && this.followedAudioState.armyId === state.armyId
+            && !this.commentaryMix && !this.speechDucking && !this.briefingBgmDuck;
         this.followedAudioState = { ...state, isCavalry, isNaval, isPlayer, inScene13 };
 
 
@@ -8289,7 +8305,7 @@ export class AudioManager {
 
 
 
-            for (const k of otherMarchKeys) this.stopLoop(k);
+            for (const k of otherMarchKeys) this.stopStrategyLoop(k);
 
 
 
@@ -8297,7 +8313,7 @@ export class AudioManager {
 
 
 
-            this.stopLoop(marchKey);
+            this.stopStrategyLoop(marchKey);
 
 
 
@@ -8305,7 +8321,7 @@ export class AudioManager {
 
 
 
-            this.stopLoop('battle_loop');
+            this.stopStrategyLoop('battle_loop');
 
 
 
@@ -8313,7 +8329,7 @@ export class AudioManager {
 
 
 
-            this.stopLoop('naval_battle_loop');
+            this.stopStrategyLoop('naval_battle_loop');
 
 
 
@@ -8353,7 +8369,7 @@ export class AudioManager {
 
 
 
-            for (const k of otherMarchKeys) this.stopLoop(k);
+            for (const k of otherMarchKeys) this.stopStrategyLoop(k);
 
 
 
@@ -8361,7 +8377,7 @@ export class AudioManager {
 
 
 
-            this.stopLoop(marchKey);
+            this.stopStrategyLoop(marchKey);
 
 
 
@@ -8385,7 +8401,7 @@ export class AudioManager {
 
 
 
-                this.stopLoop('battle_loop');
+                this.stopStrategyLoop('battle_loop');
 
 
 
@@ -8393,7 +8409,7 @@ export class AudioManager {
 
 
 
-                this.stopLoop('naval_battle_loop');
+                this.stopStrategyLoop('naval_battle_loop');
 
 
 
@@ -8409,7 +8425,7 @@ export class AudioManager {
 
 
 
-                this.stopLoop('battle_loop');
+                this.stopStrategyLoop('battle_loop');
 
 
 
@@ -8418,6 +8434,9 @@ export class AudioManager {
 
 
                 this.startLoop('naval_battle_loop');
+                if (justEngaged) {
+                    this.play('naval_horn', { fadeInMs: 120, volumeScale: 0.78 });
+                }
 
 
 
@@ -8433,7 +8452,7 @@ export class AudioManager {
 
 
 
-                this.stopLoop('naval_battle_loop');
+                this.stopStrategyLoop('naval_battle_loop');
 
 
 
@@ -8442,6 +8461,9 @@ export class AudioManager {
 
 
                 this.startLoop('battle_loop');
+                if (justEngaged) {
+                    this.play('battle_horn', { fadeInMs: 120, volumeScale: 0.78 });
+                }
 
 
 
@@ -8481,7 +8503,7 @@ export class AudioManager {
 
 
 
-        this.stopLoop('battle_loop');
+        this.stopStrategyLoop('battle_loop');
 
 
 
@@ -8489,7 +8511,7 @@ export class AudioManager {
 
 
 
-        this.stopLoop('naval_battle_loop');
+        this.stopStrategyLoop('naval_battle_loop');
 
 
 
@@ -8505,7 +8527,7 @@ export class AudioManager {
 
 
 
-        for (const k of otherMarchKeys) this.stopLoop(k);
+        for (const k of otherMarchKeys) this.stopStrategyLoop(k);
 
 
 
@@ -8513,7 +8535,9 @@ export class AudioManager {
 
 
 
-        if (state.marching) {
+        if (inScene13) {
+            this.stopStrategyLoop(marchKey);
+        } else if (state.marching) {
 
 
 
@@ -8537,7 +8561,7 @@ export class AudioManager {
 
 
 
-            this.stopLoop(marchKey);
+            this.stopStrategyLoop(marchKey);
 
 
 
@@ -12502,6 +12526,8 @@ export class AudioManager {
 
 
         this.syncFollowedLegionAudio(state);
+        // 战术层的循环音景只在开关变化时调一次，解锁或重开音频后要在这里补起
+        for (const key of this.activeSceneLoops) this.startLoop(key);
 
 
 
@@ -13092,6 +13118,7 @@ export class AudioManager {
         };
         const id = setInterval(update, 25);
         this.volumeRamps.set(audio, id);
+        this.volumeRampEnds.set(audio, t0 + durationMs);
         if (startedAt !== undefined) update();
 
 
@@ -13196,6 +13223,8 @@ export class AudioManager {
 
 
 
+        const loopScale = key ? (this.sceneLoopScales.get(key) ?? 1) : 1;
+
         if (!this.commentaryMix && key === 'land_contact') {
 
 
@@ -13213,7 +13242,7 @@ export class AudioManager {
 
 
 
-            const base = clamp01(this.getSpeechVolume() * 0.70);
+            const base = clamp01(this.getSpeechVolume() * 0.70 * loopScale);
             if (this.speechDucking) return clamp01(base * DUCK.battleAmbienceUnderSpeech);
             return base;
 
@@ -13278,7 +13307,7 @@ export class AudioManager {
 
 
 
-        const base = this.settings.masterVolume * categoryVolume * (definition.volume ?? 1) * weatherScale;
+        const base = this.settings.masterVolume * categoryVolume * (definition.volume ?? 1) * weatherScale * loopScale;
 
 
 

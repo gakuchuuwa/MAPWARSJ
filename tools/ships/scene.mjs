@@ -3,9 +3,9 @@
  *   node tools/ships/scene.mjs <场次> <输出.jpg> [宽 高 超采样]
  * 船、旗、桨、箭是立体模型；尾迹先铺进一张泡沫图；火、烟、水柱最后叠上去。
  */
-import sharp from 'sharp'; import { SHIPS } from './types.mjs'; import { FLEETS, liveryOf } from './fleets.mjs'; import { buildShip } from './build.mjs'; import { Mesh, rng, PI, TAU, mul } from './mesh.mjs'; import { render, makeSea, noise, YK, ZK } from './raster.mjs';
+import sharp from 'sharp'; import { SHIPS } from '../../src/naval/ships/types.mjs'; import { FLEETS, liveryOf } from '../../src/naval/ships/fleets.mjs'; import { buildShip } from '../../src/naval/ships/build.mjs'; import { Mesh, rng, PI, TAU, mul, fbm, clamp as cl, step as sm } from '../../src/naval/ships/mesh.mjs'; import { render, makeSea, noise, YK, ZK } from './raster.mjs';
 import { pathToFileURL } from 'url';
-export const cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, sm = (a, b, v) => { const t = cl((v - a) / (b - a)); return t * t * (3 - 2 * t); }, fbm = (x, y, s) => noise(x, y, s) * .55 + noise(x * 2.1, y * 2.1, s + 1) * .3 + noise(x * 4.3, y * 4.3, s + 2) * .15;
+export { cl, sm, fbm };
 
 /** 一条船放进场面。q：{legion, role 或 id, x, y, rot, v 航速 0～1, roll, sink, side, opt} */
 export function placeShip(mesh, q, wind) { const id = q.id ?? FLEETS[q.legion][q.role ?? 'main'], s = q.stow ? { ...SHIPS[id], oars: undefined } : SHIPS[id], ly = liveryOf(q.legion), sh = buildShip({ id, ...s }, { ...ly, side: q.side ?? ly.liv.TRIM, wind: wind - q.rot, phase: q.ph ?? 1, seed: q.seed ?? `${q.x | 0},${q.y | 0}`, ...q.opt }); { const k = .84 + (Math.abs(Math.sin(q.x * 12.9 + q.y * 78.2)) % 1) * .26, w = 1 + Math.sin(q.x * 3.7 + q.y) * .04; for (let i = 0; i < sh.v.length; i += 12) { sh.v[i + 6] *= k * w; sh.v[i + 7] *= k; sh.v[i + 8] *= k / w; } }

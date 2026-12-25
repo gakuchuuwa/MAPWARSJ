@@ -1,0 +1,169 @@
+/* 对阵画面：选队画面、等待画面、开局画面三处共用。
+ * 按 2560×1280 设计，--u 是其中一格，窗口大小变了整张等比缩放。
+ * 直播观众看到的大约是一半大，所以给观众看的字最小 26 格。 */
+#quick-battle-panel.qb-tournament-open,
+#quick-battle-backdrop {
+    --u: min(calc(100vw / 2560), calc(100vh / 1280));
+    --gold: #f3d18b;
+    --red: #ffb49f;
+    --blue: #a9d5ff;
+    font-family: 'Noto Serif SC', serif;
+    color: #fff3da;
+}
+
+.ms-stage {
+    position: absolute; inset: 0; box-sizing: border-box;
+    display: flex; flex-direction: column; gap: calc(var(--u) * 16);
+    /* 最下面 60 像素留给主人的操作条，条子出来时不盖住画面 */
+    padding: calc(var(--u) * 20) calc(var(--u) * 36) 60px;
+}
+
+/* ── 顶上一条 ── */
+.ms-top {
+    flex: none; height: calc(var(--u) * 112);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: calc(var(--u) * 40);
+    text-shadow: 0 2px 10px #000;
+}
+.ms-top h1 {
+    margin: 0; font-size: calc(var(--u) * 84); line-height: 1; font-weight: 900; letter-spacing: .08em;
+    color: #ffe6a6; white-space: nowrap;
+}
+.ms-round { display: flex; align-items: center; gap: calc(var(--u) * 24); font-size: calc(var(--u) * 36); font-weight: 700; color: #e9d5a8; white-space: nowrap; }
+.ms-round > b {
+    padding: calc(var(--u) * 8) calc(var(--u) * 28); border-radius: calc(var(--u) * 8);
+    font-size: calc(var(--u) * 52); font-weight: 900; letter-spacing: .06em; line-height: 1.2;
+    color: #fff0c2; background: linear-gradient(180deg, #94601a, #5a390c); border: calc(var(--u) * 2) solid #f0c768;
+}
+.ms-right { justify-self: end; display: flex; align-items: baseline; gap: calc(var(--u) * 14); font-size: calc(var(--u) * 40); font-weight: 700; color: #e9d5a8; white-space: nowrap; max-width: 100%; overflow: hidden; }
+.ms-clock { font-size: calc(var(--u) * 104); line-height: 1; font-weight: 900; color: #ffe08a; font-variant-numeric: tabular-nums; min-width: 1.15em; text-align: right; }
+
+/* ── 两队 ── */
+.ms-pair { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--u) * 120) minmax(0, 1fr); align-items: stretch; }
+.ms-vs {
+    align-self: center; justify-self: center;
+    font-size: calc(var(--u) * 76); font-weight: 900; font-style: italic; letter-spacing: -.04em; line-height: 1;
+    color: #ffe39a; text-shadow: 0 0 calc(var(--u) * 26) rgba(255, 190, 70, .55), 0 4px 10px #000;
+}
+.ms-side {
+    --tone: var(--red);
+    --deep: 116, 30, 18;
+    position: relative; min-width: 0; min-height: 0; overflow: hidden;
+    display: flex; flex-direction: column;
+    border-radius: calc(var(--u) * 14);
+    border: calc(var(--u) * 2) solid rgba(255, 150, 120, .62);
+    background: linear-gradient(180deg, rgba(var(--deep), .82), rgba(20, 11, 8, .78) 78%);
+}
+.ms-side.ms-def { --tone: var(--blue); --deep: 20, 62, 112; border-color: rgba(130, 190, 250, .62); background: linear-gradient(180deg, rgba(var(--deep), .82), rgba(8, 13, 20, .78) 78%); }
+.ms-head { flex: none; display: flex; align-items: center; gap: calc(var(--u) * 24); padding: calc(var(--u) * 16) calc(var(--u) * 28) 0; }
+.ms-def .ms-head { flex-direction: row-reverse; text-align: right; }
+.ms-title { flex: 1; min-width: 0; }
+/* 队徽取旗面连图（4×6 格、每格 128×160，图案居中于 85,63）的第一格，与兵头上的旗同一套图案 */
+.ms-emblem {
+    flex: none; width: calc(var(--u) * 124); height: calc(var(--u) * 124); box-sizing: border-box;
+    border: calc(var(--u) * 4) solid #d9b35c; border-radius: 50%;
+    background: var(--emblem) calc(var(--u) * -72) calc(var(--u) * -38.5) / calc(var(--u) * 780) calc(var(--u) * 1462) no-repeat,
+        radial-gradient(circle at 50% 38%, #6b4c2c, #22140a 78%);
+}
+.ms-name { display: flex; align-items: center; gap: calc(var(--u) * 20); white-space: nowrap; }
+.ms-def .ms-name { flex-direction: row-reverse; }
+.ms-def .ms-facts { justify-content: flex-end; }
+.ms-name strong { font-size: calc(var(--u) * 80); line-height: 1.12; font-weight: 900; letter-spacing: .04em; color: var(--tone); text-shadow: 0 3px 8px #000; overflow: hidden; text-overflow: ellipsis; }
+.ms-name span { flex: none; padding: calc(var(--u) * 4) calc(var(--u) * 16); border-radius: calc(var(--u) * 6); font-size: calc(var(--u) * 30); font-weight: 700; color: #f6dfab; background: rgba(0, 0, 0, .36); border: 1px solid rgba(226, 184, 98, .6); }
+.ms-name em { flex: none; padding: calc(var(--u) * 4) calc(var(--u) * 24); border-radius: calc(var(--u) * 8); font: 900 calc(var(--u) * 48) / 1.2 'Noto Serif SC', serif; color: #3a2204; background: linear-gradient(180deg, #ffe9a8, #dba53d); }
+.ms-name em.ms-second { background: linear-gradient(180deg, #eef1f4, #a5adb6); }
+.ms-facts { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: calc(var(--u) * 22); margin-top: calc(var(--u) * 4); font-size: calc(var(--u) * 36); line-height: 1.3; font-weight: 700; }
+.ms-facts b { font-size: calc(var(--u) * 28); font-weight: 700; color: #d9bd86; }
+
+.ms-team { flex: 1 1 0; min-height: 0; margin: 0; padding: 0 calc(var(--u) * 30); list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.ms-team li { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; }
+.ms-photo { position: relative; flex: 1 1 0; min-height: 0; width: 100%; }
+.ms-scale { position: absolute; left: 50%; bottom: 0; height: 385px; transform-origin: center bottom; transform: translateX(-50%) scale(var(--fit, .9)); pointer-events: none; }
+.ms-turn { height: 100%; }
+/* 四边渐隐与战场底部的大立绘一致 */
+.ms-clip, .ms-clip img {
+    --edge: 15%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent), linear-gradient(to bottom, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent), linear-gradient(to bottom, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.ms-clip { height: 385px; display: inline-block; overflow: hidden; }
+.ms-clip img { --edge: 4.5%; display: block; width: auto; height: 100%; max-width: none; }
+.ms-no-photo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: calc(var(--u) * 90); color: #c9a65b; }
+.ms-who { flex: none; display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 8); max-width: 100%; white-space: nowrap; text-shadow: 0 2px 6px #000; }
+.ms-who b { font-size: calc(var(--u) * 34); line-height: 1.25; font-weight: 800; color: #fff6e2; overflow: hidden; text-overflow: ellipsis; }
+.ms-who i { flex: none; font: 700 calc(var(--u) * 26) / 1 sans-serif; color: #dcbd7c; }
+.ms-photo > em { position: absolute; left: calc(var(--u) * 14); top: calc(100% - 385px * var(--fit, 1) + var(--u) * 26); padding: 0 calc(var(--u) * 8); border-radius: calc(var(--u) * 4); font: 900 calc(var(--u) * 28) / 1.4 'Noto Serif SC', serif; color: #ffe8a0; background: linear-gradient(180deg, #a52010, #520c06); border: 1px solid rgba(255, 215, 90, .82); }
+.ms-power { flex: none; max-width: 100%; padding-bottom: calc(var(--u) * 12); font-size: calc(var(--u) * 28); line-height: 1.3; font-weight: 600; color: var(--tone); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ms-solo .ms-who b { font-size: calc(var(--u) * 60); }
+.ms-solo .ms-photo > em { left: 30%; font-size: calc(var(--u) * 44); }
+.ms-solo .ms-power { font-size: calc(var(--u) * 36); }
+
+/* 观众口令：整张画面最醒目的一条 */
+.ms-order {
+    flex: none; height: calc(var(--u) * 104); display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 20);
+    font-size: calc(var(--u) * 52); font-weight: 900; color: #fff; white-space: nowrap; text-shadow: 0 2px 6px rgba(0, 0, 0, .6);
+    background: linear-gradient(180deg, #c8442c, #8d2415);
+}
+.ms-def .ms-order { background: linear-gradient(180deg, #2f7fc9, #175190); }
+.ms-order b { display: inline-flex; align-items: center; justify-content: center; width: calc(var(--u) * 88); height: calc(var(--u) * 88); border-radius: 50%; font: 900 calc(var(--u) * 74) / 1 sans-serif; color: #7c1d0f; background: #ffe39a; text-shadow: none; }
+.ms-def .ms-order b { color: #0f3c6e; }
+.ms-order small { font-size: calc(var(--u) * 36); font-weight: 700; color: #ffe9bd; font-variant-numeric: tabular-nums; }
+
+/* ── 最下面一行：上场、观众回执、下场 ── */
+.ms-news { flex: none; height: calc(var(--u) * 52); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: calc(var(--u) * 30); font-size: calc(var(--u) * 32); font-weight: 700; color: #ecdab2; white-space: nowrap; text-shadow: 0 2px 8px #000; }
+.ms-news > :last-child { text-align: right; }
+.ms-news > * { overflow: hidden; text-overflow: ellipsis; }
+.ms-news b { color: #ffe08a; }
+:is(.ms-news, .ms-load) .ms-tell { font-size: calc(var(--u) * 40); color: #ffe08a; }
+.ms-roads { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 24); }
+.ms-road { padding: calc(var(--u) * 16) calc(var(--u) * 32); border-radius: calc(var(--u) * 12); background: rgba(16, 11, 7, .8); border: 1px solid rgba(214, 172, 92, .42); }
+.ms-road b { font-size: calc(var(--u) * 44); color: var(--red); }
+.ms-road.ms-def b { color: var(--blue); }
+.ms-road div { display: flex; flex-wrap: wrap; column-gap: calc(var(--u) * 40); margin-top: calc(var(--u) * 6); font-size: calc(var(--u) * 50); font-weight: 700; line-height: 1.4; }
+
+/* ── 两家小史，载入时最下面一行换成进度 ── */
+.ms-tale { flex: none; min-height: calc(var(--u) * 150); display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 120); font-size: calc(var(--u) * 38); line-height: 1.6; font-weight: 600; color: #fbeccc; text-shadow: 0 2px 8px #000; }
+.ms-tale > div { padding: calc(var(--u) * 14) calc(var(--u) * 28); border-radius: calc(var(--u) * 12); background: rgba(12, 8, 5, .72); }
+.ms-tale > div:only-child { grid-column: 1 / 3; }
+.ms-tale p { margin: 0; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.ms-load { flex: none; display: flex; align-items: center; gap: calc(var(--u) * 28); height: calc(var(--u) * 52); font-size: calc(var(--u) * 36); font-weight: 700; color: #ffe0a0; white-space: nowrap; text-shadow: 0 2px 8px #000; font-variant-numeric: tabular-nums; }
+.ms-bar { flex: 1; height: calc(var(--u) * 14); border-radius: 999px; background: rgba(255, 232, 175, .2); overflow: hidden; }
+.ms-bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #b9832e, #ffe5a0); transform-origin: 0 50%; transform: scaleX(var(--done, 0)); transition: transform .35s ease-out; }
+
+/* ── 底幕 ──
+ * 不用 backdrop-filter：开局时主线程满载，那种图层要等显卡另画，画出来之前整张卡是空的，只剩一行字。 */
+#quick-battle-backdrop { position: fixed; inset: 0; z-index: 20040; overflow: hidden; background: #17110a; }
+body.qb-backdrop-on :is(#viewer-live-panel, #player-panel-drawer-btn, #event-panel-drawer-btn, #army-panel-drawer-btn) { display: none !important; }
+/* 战场图上沿 4.4%、下沿 14.6% 是截图时留下的旧界面，上下多伸出去切掉 */
+.qbb-bg { position: absolute; inset: -7% -4% -21%; pointer-events: none; background: url('/SUCAI_BACKGROUND/battlefield_full_scene.png') center / cover no-repeat; filter: brightness(.78) contrast(1.06); animation: qbb-drift 24s ease-in-out infinite alternate; }
+.qbb-shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(10, 7, 4, .62) 0%, rgba(10, 7, 4, .12) 30%, rgba(10, 7, 4, .12) 62%, rgba(10, 7, 4, .7) 100%); }
+@keyframes qbb-drift { from { transform: scale(1.02); } to { transform: scale(1.09) translate(-1%, -.8%); } }
+
+/* ── 开局画面 ── */
+.ms-cover { background: radial-gradient(ellipse at 50% 50%, rgba(10, 7, 4, .78), rgba(10, 7, 4, .5) 38%, transparent 68%); flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 34); text-align: center; text-shadow: 0 4px 18px #000, 0 0 60px rgba(0, 0, 0, .8); }
+.ms-cover small { font-size: calc(var(--u) * 52); font-weight: 800; letter-spacing: .2em; color: #f0d79e; }
+.ms-cover h1 { margin: 0; display: flex; align-items: baseline; gap: calc(var(--u) * 50); font-size: calc(var(--u) * 190); line-height: 1.1; font-weight: 900; letter-spacing: .06em; color: #ffe9b0; white-space: nowrap; }
+.ms-cover h1 i { font-style: normal; font-size: calc(var(--u) * 92); color: #e6c37c; }
+.ms-cover .ms-red { color: var(--red); }
+.ms-cover .ms-blue { color: var(--blue); }
+.ms-cover p { margin: 0; font-size: calc(var(--u) * 60); font-weight: 700; color: #ffeecb; }
+
+/* ── 首页 ── */
+.ms-home-auto { margin: 0; height: 1.3em; font-size: calc(var(--u) * 44); font-weight: 700; color: #ffe0a0; text-shadow: 0 2px 8px #000; font-variant-numeric: tabular-nums; }
+.ms-home { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 64); }
+.ms-home > small { font-size: calc(var(--u) * 84); font-weight: 900; letter-spacing: .12em; color: #ffe6a6; text-shadow: 0 4px 18px #000; }
+.ms-home-cards { display: grid; grid-template-columns: repeat(3, calc(var(--u) * 720)); gap: calc(var(--u) * 56); }
+.ms-home-card {
+    --deep: 116, 30, 18;
+    height: calc(var(--u) * 640); box-sizing: border-box; padding: calc(var(--u) * 60) calc(var(--u) * 56) calc(var(--u) * 48);
+    display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer;
+    font-family: inherit; color: #fff3da; border-radius: calc(var(--u) * 14); border: calc(var(--u) * 3) solid rgba(240, 199, 104, .6);
+    background: linear-gradient(180deg, rgba(var(--deep), .92), rgba(20, 11, 8, .9) 78%);
+    transition: transform .16s ease-out, border-color .16s;
+}
+.ms-home-card[data-mode="classic"] { --deep: 104, 70, 20; }
+.ms-home-card[data-mode="random"] { --deep: 20, 62, 112; }
+.ms-home-card:is(:hover, :focus-visible) { transform: translateY(calc(var(--u) * -12)); border-color: #ffe39a; outline: none; }
+.ms-home-card strong { font-size: calc(var(--u) * 104); line-height: 1.2; font-weight: 900; letter-spacing: .04em; color: #ffe6a6; white-space: nowrap; text-shadow: 0 3px 8px #000; }
+.ms-home-card p { margin: calc(var(--u) * 36) 0 0; font-size: calc(var(--u) * 42); line-height: 1.55; font-weight: 600; }
+.ms-home-card em { margin-top: auto; font-style: normal; font-size: calc(var(--u) * 36); line-height: 1.5; font-weight: 700; color: #f0d79e; }

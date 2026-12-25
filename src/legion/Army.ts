@@ -1108,6 +1108,17 @@ export class Army implements IBattleUnit {
         if (this.renderer) this.renderer.isOnSea = this.isOnSea;
     }
 
+    /**
+     * 剧本定好的水战：在战场上摆成船（或陆军）。江湖水战的战场在内陆江面上，海陆掩膜把那里当陆地，
+     * 只改 isOnSea 的话站着等三秒就被判上岸、下一刻又翻回船，来回闪；这里连同累计一起清掉。
+     */
+    public holdSeaForm(sea: boolean): void {
+        this.isOnSea = sea;
+        this.seaFlipDist = 0;
+        this.seaFlipElapsed = 0;
+        if (this.renderer) this.renderer.isOnSea = sea;
+    }
+
     private updateTerrainSpeed(deltaTime: number = 0): void {
         const pos = { lat: this.position.lat, lng: this.position.lng };
         const wasOnSea = this.isOnSea;

@@ -21,7 +21,6 @@ import type { WeatherKind } from '../src/world/environment/weatherCatalog';
 import { Tournament, type FactionPool, type TournamentTeam } from '../src/quickbattle/Tournament';
 import { SKY_HIT, TournamentCommentary, teamTales, clashes, cnInt, cnTroops, cnYear, type CommentMatch, type TournamentLive, type ViewerSquad } from '../src/quickbattle/TournamentCommentary';
 import { TOURNAMENT_FACTION_FACTS, TOURNAMENT_FACTION_HISTORY, TOURNAMENT_GENERAL_FACTS, TOURNAMENT_SKIP_CLASHES } from '../src/quickbattle/TournamentFacts';
-import { CULTURE_TEAM_PREFIX, cultureOfTeamId, cultureTeamName } from '../src/data/CultureEmblems';
 import { LAND_WEATHER } from '../src/ui/scene13/Scene13LandWeather';
 import { ALL_BRANCHES_MAP } from '../src/systems/CultureHierarchy';
 import { resolveGeneralLegionName } from '../src/types/CultureFormations';
@@ -61,7 +60,6 @@ eq(cnYear(-216), '公元前二一六年'); eq(cnYear(621), '公元六二一年')
 
 // ── 真名单抽签（口径同 QuickBattle.tournamentCandidates，只少查「据点在不在地图上」）──
 const facName = new Map<string, string>(FACTIONS.map(f => [f.id, f.name]));
-for (const key of Object.keys(ALL_BRANCHES_MAP)) facName.set(CULTURE_TEAM_PREFIX + key, cultureTeamName(CULTURE_TEAM_PREFIX + key)!);
 const genName = new Map<string, string>(), facOf = new Map<string, string>();
 const poolOf = new Map<string, { culture: string; factionId: string; generalIds: string[] }>();
 for (const f of FACTIONS) {
@@ -92,56 +90,58 @@ const isFamous = (id: string) => getGeneralProfile(id)?.tier === 'famous';
 const life = (id: string) => [getGeneralBirthYear(id)!, getGeneralDeathYear(id)!] as const;
 const drawCup = () => Tournament.draw(pools, isFamous, isFemaleGeneral, life);
 const reopen = (raw: string, from: FactionPool[]) => Tournament.restore(raw, from, isFamous, isFemaleGeneral, life);
-// 每场重选五将。2026-12-24 主人定：5 人以上的势力照旧（女将、名将、普将 1：2：2）；4 人的借同文化同时代一人；
-// 3 人以下（和借不到人的 4 人势力）合为文化队，先定一人再配年代最近的四人。
+// 每场重选五将。5 人以上的势力：女将、名将、普将 1：2：2。
+// 2026-12-25 主人定：参赛的一律是势力，打满全届；不足五人的全员先上，每场从同文化另一家补满：3 找 2、2 找 3、1 找 4 以上、4 找 1，上阵最好就两家。
 const ofCulture = (culture: string) => pools.filter(p => p.culture === culture).flatMap(p => p.generalIds);
 const allTeams = (cup: Tournament) => Array.from({ length: 32 }, (_, i) => cup.match(i)).flatMap(m => [m.att, m.def]);
 const ownOf = (t: TournamentTeam) => pools.find(p => p.culture === t.culture && p.factionId === t.factionId)!.generalIds;
 const apart = (a: string, b: string) => { const [x, y] = [life(a), life(b)]; return Math.max(0, x[0] - y[1], y[0] - x[1]); };
-const spans: number[] = [];
+const spans: number[] = [], houses: Record<number, number> = {}, fillers = new Map<string, Set<string>>();
 for (let c = 0; c < 20; c++) {
     const cup = drawCup(), again = reopen(cup.serialize(), pools)!;
     for (const t of allTeams(cup)) for (let i = 0; i < 6; i++) {
         const g = cup.lineup(t, i * 10), all = ofCulture(t.culture);
         if (g.length !== 5 || new Set(g).size !== 5 || g.some(id => !all.includes(id))) fail(`五将不满、重名或不出自本文化：${t.factionId}`);
         if (g.join() !== again.lineup(t, i * 10).join()) fail('同一场的五将前后不一致');
-        if (cultureOfTeamId(t.factionId)) {
-            const mid = g.map(id => (life(id)[0] + life(id)[1]) / 2);
-            spans.push(Math.max(...mid) - Math.min(...mid));
-            if (!g.some(id => pools.some(p => p.culture === t.culture && p.generalIds.length < 5 && p.generalIds.includes(id)))) fail(`文化队里没有一个小势力的人：${t.culture}`);
-            continue;
+        const own = ownOf(t), size = own.length, main = Math.min(5, size);
+        if (g.slice(0, main).some(id => !own.includes(id)) || g.slice(main).some(id => own.includes(id))) fail(`主势力没有全员先上：${t.factionId}`);
+        if (size < 5) {
+            const others = pools.filter(p => p.culture === t.culture && p.factionId !== t.factionId);
+            const from = others.filter(p => p.generalIds.some(id => g.includes(id))), fits = (p: FactionPool) => size === 1 ? p.generalIds.length >= 4 : p.generalIds.length === 5 - size;
+            if (others.some(fits) && !(from.length === 1 && fits(from[0]))) fail(`有人数合适的势力却没找它补：${t.factionId} ${from.map(p => p.generalIds.length)}`);
+            houses[1 + from.length] = (houses[1 + from.length] ?? 0) + 1;
+            if (from.length === 1) spans.push(Math.min(...own.flatMap(a => from[0].generalIds.map(b => apart(a, b)))));
+            const key = `${c}|${t.factionId}`;
+            fillers.set(key, (fillers.get(key) ?? new Set()).add(from.map(p => p.factionId).join()));
         }
-        const own = ownOf(t);
-        if (own.length < 4) fail(`不足四人的势力单独出队：${t.factionId}`);
-        if (g.filter(id => own.includes(id)).length !== Math.min(5, own.length)) fail(`本势力的人没有优先上场：${t.factionId}`);
-        for (const id of g.filter(id => !own.includes(id))) if (Math.min(...own.map(o => apart(id, o))) > 100) fail(`借来的人差一百年以上：${t.factionId} ${genName.get(id)}`);
         if (own.length >= 5 && (g.filter(isFemaleGeneral).length < Math.min(1, own.filter(isFemaleGeneral).length)
             || g.filter(id => !isFemaleGeneral(id) && isFamous(id)).length < Math.min(2, own.filter(id => !isFemaleGeneral(id) && isFamous(id)).length))) fail(`女将名将普将比例不对：${t.factionId}`);
     }
 }
 spans.sort((x, y) => x - y);
-console.log(`文化队抽样 ${spans.length} 场，五将最早最晚相差中位 ${spans[spans.length >> 1].toFixed(0)} 年`);
+console.log(`不足五将的势力抽样：两家上阵 ${houses[2] ?? 0} 场，三家以上 ${Object.entries(houses).reduce((n, [k, v]) => n + (+k > 2 ? v : 0), 0)} 场；两家隔一百年以内 ${spans.filter(y => y <= 100).length} 场，隔年最多 ${spans[spans.length - 1]} 年；六场里换过填补势力的 ${[...fillers.values()].filter(x => x.size > 1).length}/${fillers.size} 队`);
 // 2026-12-23 主人「确保，每个文明，势力，武将都有上场的机会」：连抽两千届，一个都不能漏。
-// 2026-12-25 主人「名将多的势力机会大一些，但不拉得太开」：同一文化里各签按「名将数加一」开平方的比例出场
+// 2026-12-25 主人「名将多的势力机会大一些，但不拉得太开」：同一文化里各签按「几家势力加几员名将」开平方的比例出场；不足五将的势力合占一签，签里再照此分
 {
-    const cups = 2000, times = new Map<string, number>(), faced = new Set<string>();
-    let cultureTeams = 0;
+    const cups = 2000, times = new Map(pools.map(p => [`${p.culture}|${p.factionId}`, 0])), faced = new Set<string>();
+    let smallTeams = 0;
     for (let c = 0; c < cups; c++) {
         const cup = drawCup();
         for (const t of allTeams(cup)) {
             const key = `${t.culture}|${t.factionId}`;
             times.set(key, (times.get(key) ?? 0) + 1);
-            if (cultureOfTeamId(t.factionId)) cultureTeams++;
+            if (ownOf(t).length < 5) smallTeams++;
             for (let i = 0; i < 6; i++) for (const id of cup.lineup(t, i)) faced.add(id);
         }
     }
     const everyone = new Set(pools.flatMap(p => p.generalIds)), cultures = new Map<string, { id: string; n: number; weight: number }[]>();
+    const rate = (ps: FactionPool[]) => Math.sqrt(ps.length + ps.flatMap(p => p.generalIds).filter(isFamous).length);
     for (const [key, n] of times) {
-        const [c, id] = key.split('|');
-        const team = cultureOfTeamId(id)
-            ? pools.filter(p => p.culture === c && !times.has(`${c}|${p.factionId}`)).flatMap(p => p.generalIds)
-            : ownOf({ culture: c, factionId: id });
-        cultures.set(c, [...cultures.get(c) ?? [], { id, n, weight: Math.sqrt(1 + team.filter(isFamous).length) }]);
+        const [c, id] = key.split('|'), mine = pools.find(p => p.culture === c && p.factionId === id)!;
+        const small = pools.filter(p => p.culture === c && p.generalIds.length < 5);
+        const weight = small.includes(mine) ? rate(small) * rate([mine]) / small.reduce((sum, p) => sum + rate([p]), 0) : rate([mine]);
+        if (!n && ofCulture(c).length >= 5) fail(`两千届一次都没参赛：${facName.get(id)}`);
+        cultures.set(c, [...cultures.get(c) ?? [], { id, n, weight }]);
     }
     for (const id of everyone) if (!faced.has(id)) fail(`两千届一次都没上场：${genName.get(id)}`);
     const twice = [...new Set(pools.filter(p => pools.some(o => o !== p && o.factionId === p.factionId && o.culture !== p.culture)).map(p => p.factionId))];
@@ -159,13 +159,13 @@ console.log(`文化队抽样 ${spans.length} 场，五将最早最晚相差中�
     const odds = [...cultures].flatMap(([c, ns]) => ns.map(({ id, n }) => ({ name: `${facName.get(id)}（${c}）`, pct: 100 * n / cups }))).sort((a, b) => a.pct - b.pct);
     console.log(`每届上场机会最低：${odds.slice(0, 3).map(o => `${o.name}${o.pct.toFixed(1)}%`).join('、')}；` +
         ['李唐', '大明', '蜀汉', '罗马帝国', '匈牙利'].map(k => { const o = odds.find(x => x.name.startsWith(k + '（')); return o ? `${k}${o.pct.toFixed(0)}%` : `${k}无`; }).join('、'));
-    console.log(`连抽 ${cups} 届：${cultures.size} 个文化、${times.size} 个签、${faced.size}/${everyone.size} 员武将全都上过场；平均每届 ${(cultureTeams / cups).toFixed(1)} 支文化队`);
+    console.log(`连抽 ${cups} 届：${cultures.size} 个文化、${times.size} 个签、${faced.size}/${everyone.size} 员武将全都上过场；平均每届 ${(smallTeams / cups).toFixed(1)} 支要找人填补`);
 }
 // 赛到一半武将改了势力（2026-12-22 公孙衍由秦归魏，整届签表打不开）：战绩照旧，下一场只从现有的人里选
 {
     const cup = drawCup();
     for (let i = 0; i < 40; i++) { cup.advance(cup.match(i).att.factionId, 1000 + i); cup.grounds[i] = i % 2 ? '草地' : '雪地'; }
-    const team = allTeams(cup).find(t => !cultureOfTeamId(t.factionId) && ownOf(t).length > 5)!;
+    const team = allTeams(cup).find(t => ownOf(t).length > 5)!;
     const drop = (ids: string[]) => pools.map(p => ({ ...p, generalIds: p.generalIds.filter(id => !ids.includes(id)) }));
     const same = reopen(cup.serialize(), pools), gone = cup.lineup(team, 40)[2];
     if (same?.serialize() !== cup.serialize()) fail('名单没变，签表却恢复得不一样');
@@ -205,7 +205,7 @@ const countdownSec = 15, newCupSec = 50, newCupWaitSec = 20, lingerSec = 3;   //
     }, () => now, () => pick);
     let frame: TournamentLive = {
         deployLeft: 0, remainingSec: 900, blooded: false, over: false, troops: [50000, 50000],
-        generalId: ['jingmen_zhaoyun', 'dajin_wanyanaguda'], sentry: [false, false],
+        generalId: ['jingmen_zhaoyun', 'dajin_wanyanaguda'], out: [1, 1], sentry: [false, false],
         breach: [[false, false, false], [false, false, false]], casts: [0, 0], lastSix: [null, null], lastSkill: ['', ''],
         weather: null, rows: [[], []], inside: [[0, 0, 0], [0, 0, 0]], siege: [0, 0], viewers: [[], []],
     };
@@ -214,6 +214,8 @@ const countdownSec = 15, newCupSec = 50, newCupWaitSec = 20, lingerSec = 3;   //
         now = at;
         occupied = busy;
         frame = { ...frame, ...change };
+        // 没单独写上场人数的，就当刚上场便掌帅
+        if (change.generalId && !change.out) frame.out = change.generalId.map((id, f) => match.teams[f].generals.findIndex(g => g.id === id) + 1) as [number, number];
         voice.live(frame);
         voice.tick();
     };
@@ -371,7 +373,7 @@ const countdownSec = 15, newCupSec = 50, newCupWaitSec = 20, lingerSec = 3;   //
         ['残兵', { troops: [400, 500] }, /谁道再无后援|且慢|变数来了|底牌已尽/],
     ] as [string, Partial<TournamentLive>, RegExp][]) {
         voice.stop(); now += 400_000; voice.pre(match); lines.length = 0;
-        const t0 = now + 10_000, last = { ...over, blooded: true, generalId: match.teams.map(t => t.generals[4].id) as [string, string] };
+        const t0 = now + 10_000, last = { ...over, blooded: true, generalId: match.teams.map(t => t.generals[4].id) as [string, string], out: [5, 5] as [number, number] };
         step(t0, { ...opening, ...last });
         for (let i = 1; i < 40; i++) step(t0 + i * 400, last);
         const at = lines.length;
@@ -409,8 +411,23 @@ const countdownSec = 15, newCupSec = 50, newCupWaitSec = 20, lingerSec = 3;   //
     if (!lines.some(x => x.includes('蜀汉骑兵') && /泥|雨/.test(x)) || lines.some(x => /大金(?:骑兵|弓手|弩手|火器手)|弓弦|火绳/.test(x))) fail(`大雨没讲蜀汉骑兵，或讲了场上没有的兵：${lines.join(' ')}`);
     pick = 0;
 
+    // 换将晚于出兵：张飞领兵到了只报出阵，赵云的主将队打光才报接掌；还没轮到就已打光的直接跳过
+    voice.stop(); now += 400_000; voice.pre(match); lines.length = 0;
+    {
+        const at = now + 10_000, lead = (id: string, out: number): Partial<TournamentLive> => ({ generalId: [id, 'dajin_wanyanaguda'], out: [out, 1] });
+        const run = (from: number, n: number, change: Partial<TournamentLive>) => { for (let i = 0; i < n; i++) step(at + (from + i) * 400, change); };
+        const taken = /主将队|亲军|一队拼尽/;
+        step(at, { ...opening, blooded: true }); run(7, 10, {});
+        run(20, 20, lead('jingmen_zhaoyun', 2));
+        if (lines.filter(x => /第二将/.test(x) && x.includes('张飞')).length !== 1 || lines.some(x => taken.test(x))) fail(`张飞领兵上场没报，或赵云还在就说换将：${lines.join(' ')}`);
+        lines.length = 0; run(40, 20, lead('langzhou_zhangfei', 2));
+        if (lines.filter(x => taken.test(x) && x.includes('赵云') && x.includes('张飞')).length !== 1 || lines.some(x => /第二将.*张飞/.test(x))) fail(`赵云主将队打光没报张飞接掌：${lines.join(' ')}`);
+        lines.length = 0; run(60, 20, lead('langzhou_zhangfei', 4)); run(80, 20, lead('huizhou_zhugeliang', 4));
+        if (lines.filter(x => taken.test(x) && x.includes('张飞') && x.includes('诸葛亮')).length !== 1) fail(`跳过关羽由诸葛亮接掌没报对：${lines.join(' ')}`);
+    }
+
     // 双方第五将决战：亮底牌、追近、反超、再反超都要报对方向；念之前又变了就不念旧的；收尾呼应过程
-    const last: Partial<TournamentLive> = { ...opening, blooded: true, remainingSec: 400, generalId: ['shu_liubei', 'mohe_wanyanzonghan'] };
+    const last: Partial<TournamentLive> = { ...opening, blooded: true, remainingSec: 400, generalId: ['shu_liubei', 'mohe_wanyanzonghan'], out: [5, 5] };
     const enterFinal = (a: number, b: number) => {
         voice.stop();
         now += 90_000;
@@ -548,6 +565,7 @@ const skies: (WeatherKind | null)[] = [null, 'SNOW', 'BLIZZARD', 'DRIZZLE_MIST',
 const corpsNames: LegionRowClass[] = ['战象', '战车', '步兵', '骑兵', '投掷', '弩手', '弓手', '弓骑', '法术', '火器'];
 const pickOne = <T,>(a: readonly T[]): T => a[Math.floor(rnd() * a.length)];
 let decided = 0, toldLeft = 0, toldLoser = 0, crowns = 0, crownsDone = 0, squadsOut = 0, squadsTold = 0, lateOut = 0, lateTold = 0, statusLines = 0, liveLines = 0, statusRuns = 0, sceneLines = 0;
+let takeovers = 0, takenTold = 0;
 let skyMatches = 0, skyTold = 0, skyLines = 0;
 let lateHorn = 0, bothTold = 0, oneTold = 0, fourTold = 0;
 const over: number[] = [], loadTalk: number[] = [];
@@ -563,7 +581,7 @@ for (let c = 0; c < cups; c++) {
         const index = cup.played, { att, def } = cup.match(index);
         const team = (x: TournamentTeam) => ({
             factionId: x.factionId, name: facName.get(x.factionId)!,
-            generals: cup.lineup(x, index).map(id => ({ id, name: genName.get(id)!, from: cultureOfTeamId(x.factionId) || facOf.get(id) === x.factionId ? undefined : facName.get(facOf.get(id)!)! })),   // 同 QuickBattle.commentMatch
+            generals: cup.lineup(x, index).map(id => ({ id, name: genName.get(id)!, from: facOf.get(id) === x.factionId ? undefined : facName.get(facOf.get(id)!)! })),   // 同 QuickBattle.commentMatch
             beaten: Array.from({ length: index }, (_, i) => cup.match(i)).filter(m => m.winner === x).map(m => facName.get((m.att === x ? m.def : m.att).factionId)!),
         });
         const teams: [ReturnType<typeof team>, ReturnType<typeof team>] = [team(att), team(def)];
@@ -598,6 +616,8 @@ for (let c = 0; c < cups; c++) {
         const weather = pickOne(skies), army = [0, 1].map(() => Array.from({ length: 5 }, () => [0, 1, 2].map(() => pickOne(corpsNames))));
         const viewers: [ViewerSquad[], ViewerSquad[]] = [[], []], fed = [-1, -1];
         const sentry: [boolean, boolean] = [false, false];
+        // 主将队打光才换将：有的场一出兵就换，有的场要再撑十几秒、四十秒
+        const cmd: [number, number] = [0, 0], fall = pickOne([1, 0.03, 0.01]);
         const live = (): TournamentLive => {
             const sec = (t - t0) / 1000, u = Math.min(1, Math.max(0, (sec - 14) / (D - 14)));
             for (const f of [0, 1] as const) {
@@ -608,6 +628,7 @@ for (let c = 0; c < cups; c++) {
             const troops: [number, number] = [left[0], left[1]];
             const order = troops.map(n => Math.min(4, Math.max(0, Math.floor((50000 - n + 4000) / 10000))));
             for (const f of [0, 1] as const) {
+                if (cmd[f] < order[f] && rnd() < fall) { if (seen.has(`g${f}${cmd[f] + 1}`)) takeovers++; cmd[f]++; }
                 if (sec > 20 && rnd() < 0.4 * 6 / D) { casts[f]++; lastSix[f] = sixes[Math.floor(rnd() * 6)]; lastSkill[f] = SIX[lastSix[f]!]; }
                 if (order[f] > 0 && !seen.has(`g${f}${order[f]}`)) {
                     seen.add(`g${f}${order[f]}`);
@@ -650,7 +671,7 @@ for (let c = 0; c < cups; c++) {
                 rows: [0, 1].map(f => army[f][order[f]]) as TournamentLive['rows'],
                 siege: [0, 1].map(f => u > 0.35 && breakAt.some(b => b.f === 1 - f && b.at < 1) ? 2 : 0) as [number, number],
                 deployLeft: Math.max(0, 5.3 - sec), remainingSec: Math.max(0, Math.ceil(900 - sec * 1.7)), blooded: sec > 14, over: false, troops,
-                generalId: [0, 1].map(f => teams[f].generals[order[f]].id) as [string, string],
+                generalId: [0, 1].map(f => teams[f].generals[cmd[f]].id) as [string, string], out: [order[0] + 1, order[1] + 1],
                 sentry: [...sentry],
                 breach, casts: [...casts], lastSix: [...lastSix], lastSkill: [...lastSkill],
             };
@@ -678,17 +699,21 @@ for (let c = 0; c < cups; c++) {
         }
 
         // ── 高潮：双方第五将都已上阵，兵力相近 ──
-        const ends = teams.map(v => v.generals[4].id), span = [...frames].filter(([, s]) => {
+        const span = [...frames].filter(([, s]) => {
             const [x, y] = s.troops;
-            return s.generalId.every((id, f) => id === ends[f]) && Math.min(x, y) >= Math.max(x, y) * 0.65;
+            return s.out.every(n => n === 5) && Math.min(x, y) >= Math.max(x, y) * 0.65;
         }).map(([at]) => at);
-        const inFinal = (s: TournamentLive) => s.generalId.every((id, f) => id === ends[f]) && Math.min(...s.troops) >= Math.max(...s.troops) * 0.5;
+        const inFinal = (s: TournamentLive) => s.out.every(n => n === 5) && Math.min(...s.troops) >= Math.max(...s.troops) * 0.5;
         if (span.length * 0.4 >= 15) {
             finals++;
             const [a, z] = [span[0], span.at(-1)!], said = log.slice(from).filter(x => x.phase === 'live' && x.t >= a && x.t <= z);
             finalSec += (z - a) / 1000; finalLines += said.length;
             finalTalk += said.reduce((n, x) => n + x.dur, 0) / 1000;
-            for (let i = 1; i < said.length; i++) finalGaps.push((said[i].t - said[i - 1].t - said[i - 1].dur) / 1000);
+            // 其间晓晓在念观众回执（每句四秒）的不算冷场
+            for (let i = 1; i < said.length; i++) {
+                const read = viewerAt.filter(v => v > said[i - 1].t && v < said[i].t).length * 4000;
+                finalGaps.push(Math.max(0, said[i].t - said[i - 1].t - said[i - 1].dur - read) / 1000);
+            }
             if (said.some(x => /十将尽出|底牌尽出|五将对五将/.test(x.text))) finalsTold++;
             // 实际易手几次：领先方换人、且多出百人又百分之三以上
             let leader = -1, n = 0;
@@ -752,7 +777,7 @@ for (let c = 0; c < cups; c++) {
                 const own = teams[f].name, foe = teams[1 - f].name, [mine0, foes] = [frame.troops[f], frame.troops[1 - f]];
                 if (x.text.startsWith(`${own}兵力落后`) && mine0 >= foes || x.text.startsWith(`${own}兵力占`) && /将/.test(x.text) && mine0 <= foes) fail(`出阵句强弱说反：${x.text}`);
                 if (new RegExp(`^(?:${foe}兵马，已入|${foe}前军冲过)`).test(x.text) && x.text.includes(own) && !(frame.breach[f][2] && frame.inside[f][0] + frame.inside[f][1] + frame.inside[f][2] >= 200)) fail(`没有敌军入城却报入城：${x.text}`);
-                const g = teams[f].generals.find(v => v.id === frame.generalId[f])!, corps = frame.rows[f].map(c => ({ 投掷: '投掷手', 弓骑: '弓骑兵', 火器: '火器手' } as Record<string, string>)[c] ?? c);
+                const g = teams[f].generals[frame.out[f] - 1], corps = frame.rows[f].map(c => ({ 投掷: '投掷手', 弓骑: '弓骑兵', 火器: '火器手' } as Record<string, string>)[c] ?? c);
                 if (/布阵|此军|所部，前后/.test(x.text) && x.text.startsWith(g.name) && !x.text.includes(corps[0])) fail(`兵种说错：${x.text}`);
             }
             if (/人人/.test(x.text) && /兵马|军/.test(x.text)) fail(`队名连读拗口：${x.text}`);
@@ -769,6 +794,11 @@ for (let c = 0; c < cups; c++) {
                 && (/昔年|再逢|辞世|此役，|开战时半数|方才还多|这一阵过后/.test(x.text) || [...facts].some(f => x.text.includes(f)))) fail(`决胜时插讲掌故或回顾：${x.text}`);
             for (const f of [0, 1] as const) {
                 const team = teams[f], k = team.generals.findIndex(g => g.id === frame.generalId[f]);
+                if (/主将队|亲军|一队拼尽/.test(x.text) && x.text.includes(team.name)) {
+                    takenTold++;
+                    if (!x.text.includes(team.generals[k].name)) fail(`接掌的不是眼下的主将：${x.text}`);
+                }
+                if (/无将可换|全系/.test(x.text) && k < 4) fail(`前面的武将还掌着帅，却说无将可换：${x.text}`);
                 if (!frame.sentry[f] && x.text.startsWith(team.name) && x.text.includes('坐镇城中')) fail(`离城后仍报守城：${x.text}`);
                 if (team.generals.slice(0, k).some(g => x.text.startsWith(g.name + '，') || x.text.startsWith(`此役，${g.name}统率`)
                     || x.text.startsWith(`${team.name}阵中，${g.name}，`))) fail(`仍在介绍上一将：${x.text}`);
@@ -844,6 +874,7 @@ console.log(`战中报兵力的句子 ${pct(statusLines, liveLines)}，连报三
 for (const i of echoDue) { flipped++; if (log.slice(i - 3, i + 4).some(x => /度反转，终是/.test(x.text))) echoed++; }
 if (missedSample) console.log('\n漏报决战开场一例：\n' + missedSample);
 console.log(`\n决战一例：\n${climaxSample}`);
+console.log(`\n换将晚于出兵 ${takeovers} 次，报出接掌 ${pct(takenTold, takeovers)}`);
 console.log(`\n双方第五将势均力敌 ${finals} 场，报出决战 ${pct(finalsTold, finals)}；平均 ${(finalSec / Math.max(1, finals)).toFixed(0)} 秒 ${(finalLines / Math.max(1, finals)).toFixed(1)} 句，开口占 ${(100 * finalTalk / Math.max(1, finalSec)).toFixed(0)}%，两句间隔中位 ${q(finalGaps, 0.5).toFixed(1)} 秒、最长 ${q(finalGaps, 1).toFixed(1)} 秒`);
 console.log(`决战中易手 ${flips} 次，报出 ${pct(flipsTold, flips)}；两度以上反转的场次，胜负句呼应 ${pct(echoed, flipped)}`);
 if (finalsTold < finals * 0.95) fail(`决战开场漏报 ${finals - finalsTold}/${finals}`);
